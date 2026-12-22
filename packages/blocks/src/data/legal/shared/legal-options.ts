@@ -5,7 +5,6 @@ import type {
   LegalClientKind,
   LegalClientStatus,
   LegalClientView,
-  LegalContext,
   LegalContractStatus,
   LegalContractType,
   LegalDeadlineStatus,
@@ -22,16 +21,6 @@ import type {
   LegalPublicationView,
   LegalSituation,
 } from './types'
-
-export const legalContexts: readonly LegalContext[] = [
-  'matters',
-  'deadlines',
-  'publications',
-  'monitoring',
-  'contracts',
-  'fees',
-  'clients',
-]
 
 export const legalMatterKinds = [
   'lawsuit',

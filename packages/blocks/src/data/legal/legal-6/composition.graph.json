@@ -1,0 +1,33 @@
+{
+  "block": "data/legal/legal-6",
+  "domains": ["lawtech"],
+  "nodes": [
+    {
+      "id": "Legal6",
+      "from": "@tc96/blocks/data/legal/legal-6"
+    },
+    {
+      "id": "Collection",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "PeopleProperty",
+      "from": "@tc96/patterns"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "Legal6",
+      "child": "Collection",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Legal6",
+      "child": "PeopleProperty",
+      "slot": "children",
+      "cardinality": "many"
+    }
+  ],
+  "reference": "blocks-data-legal--legal-6"
+}

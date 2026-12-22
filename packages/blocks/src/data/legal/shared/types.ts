@@ -1,13 +1,20 @@
-import type { DataCollectionPerson } from '../shared/collection/types'
+import type { CollectionDefinition } from '@tc96/patterns/collection/core'
+import type {
+  CollectionParts,
+  CollectionProps,
+} from '@tc96/patterns/collection/parts'
+import type { DataCollectionPerson } from '../../shared/collection/types'
 
-export type LegalContext =
-  | 'clients'
-  | 'contracts'
-  | 'deadlines'
-  | 'fees'
-  | 'matters'
-  | 'monitoring'
-  | 'publications'
+/** The props every legal block takes: the ones of `Collection`. */
+export type LegalBlockProps<D extends CollectionDefinition> = Omit<
+  CollectionProps<D, LegalPartsOptions>,
+  'definition' | 'parts'
+> & {
+  /** Overrides the definition of the block, typically produced with `extendCollection`; the names the block reads come from it. */
+  definition?: D
+  /** Overrides the parts map of the block, typically produced with `defineCollectionParts` against `definition`. */
+  parts?: CollectionParts<NoInfer<D>, LegalPartsOptions>
+}
 
 export type LegalTone = 'danger' | 'neutral' | 'warning'
 

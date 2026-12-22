@@ -1,10 +1,10 @@
 {
-  "block": "data/legal",
+  "block": "data/legal/legal-1",
   "domains": ["lawtech"],
   "nodes": [
     {
-      "id": "Legal",
-      "from": "@tc96/blocks/data/legal"
+      "id": "Legal1",
+      "from": "@tc96/blocks/data/legal/legal-1"
     },
     {
       "id": "Collection",
@@ -37,47 +37,47 @@
   ],
   "edges": [
     {
-      "parent": "Legal",
+      "parent": "Legal1",
       "child": "Collection",
       "slot": "children",
       "cardinality": "one"
     },
     {
-      "parent": "Legal",
+      "parent": "Legal1",
       "child": "TextProperty",
       "slot": "children",
       "cardinality": "many"
     },
     {
-      "parent": "Legal",
+      "parent": "Legal1",
       "child": "PeopleProperty",
       "slot": "children",
       "cardinality": "many"
     },
     {
-      "parent": "Legal",
+      "parent": "Legal1",
       "child": "TagsProperty",
       "slot": "children",
       "cardinality": "many"
     },
     {
-      "parent": "Legal",
+      "parent": "Legal1",
       "child": "Badge",
       "slot": "children",
       "cardinality": "many"
     },
     {
-      "parent": "Legal",
+      "parent": "Legal1",
       "child": "Menu",
       "slot": "children",
       "cardinality": "one"
     },
     {
-      "parent": "Legal",
+      "parent": "Legal1",
       "child": "Button",
       "slot": "children",
       "cardinality": "many"
     }
   ],
-  "reference": "blocks-data-legal--default"
+  "reference": "blocks-data-legal--legal-1"
 }

@@ -137,7 +137,7 @@ Caminho: `packages/blocks/src/<categoria>/<grupo>/<block>/`. Story: `Blocks/<Cat
 | Categoria | Pasta | Escolha quando a tela serve para… | Grupos atuais e previstos | Patterns que costuma consumir |
 | --- | --- | --- | --- | --- |
 | Application | `application/` | dar acesso ao app ou uma seção de página | `auth` (`login-1`, `signup-1`, `forgot-password-1`, `reset-password-1`, `otp-1`), `settings` (`settings-<categoria>-<n>`, em oito categorias), `stats` (`stats-1..6`), `card` (`card-1..6`), `list` (`list-1..6`), `empty-state` (`empty-state-1..6`), `timeline` (`timeline-1..4`), `dashboard` (`dashboard-1..3`), `onboarding` (`onboarding-1..3`), `rich-text-editor` (`rich-text-editor-1..5`), `flow` (`flow-1..4`), `record-dialog` (schema first por entidade: `record-dialog-tasks-1` e `-2`, `record-dialog-agenda-1`, `record-dialog-documents-1` a `-3`; ainda numerados: `Leads` 3, `Contacts` 4, `Projects` 7; e `record-dialog-legal-1`, `record-dialog-finance-1..7`), `errors` | `surfaces/settings`, `surfaces/state`, `widgets`, `record-dialog` |
-| Data | `data/` | ver e editar registros de qualquer domínio | por domínio: `calendar-1`, `crm-1` a `crm-3`, `documents-1`, `documents-2`, `finance-1` a `finance-5`, `inbox-1`, `inventory-1`, `legal`, `marketing-1`, `projects`, `revenue-1`, `revenue-2`, `support-1`, `support-2`, `tasks/tasks-1`, `tasks/tasks-2`, `team-1`; cada um é uma definição sobre `collection` (ver abaixo); o que os blocks de uma entidade dividem fica no `shared/` dela, e no `data/shared/` só `properties/` e algumas peças de registro | `collection`, `properties` |
+| Data | `data/` | ver e editar registros de qualquer domínio | por domínio: `calendar-1`, `crm-1` a `crm-3`, `documents-1`, `documents-2`, `finance-1` a `finance-5`, `inbox-1`, `inventory-1`, `legal-1` a `legal-7`, `marketing-1`, `projects`, `revenue-1`, `revenue-2`, `support-1`, `support-2`, `tasks/tasks-1`, `tasks/tasks-2`, `team-1`; cada um é uma definição sobre `collection` (ver abaixo); o que os blocks de uma entidade dividem fica no `shared/` dela, e no `data/shared/` só `properties/` e algumas peças de registro | `collection`, `properties` |
 | Charts | `charts/` | ler métricas | `dashboard`, `report` | `widgets` |
 | Solutions | `solutions/` | uma vertical sem categoria própria (CRM, helpdesk) | `crm` (candidatos: `Templates/Contacts`, `DealBoard`, `ContactDetail`) | vários |
 | AI & Agents | `ai-agents/` | conversar com IA ou acompanhar agentes | `chat` (`chat-1`) | `chat/*` |
@@ -146,12 +146,12 @@ Caminho: `packages/blocks/src/<categoria>/<grupo>/<block>/`. Story: `Blocks/<Cat
 
 **Um domínio de dados é uma definição, não um block montado à mão** ([ADR 0013](../../.specs/adr/0013-data-domain-as-collection-view-definition.md)). A pergunta de D1, "variação estrutural ou configuração por props?", tem aqui a segunda resposta: o domínio configura o pattern `collection` (`packages/patterns/src/collection`; era `collection-view` até o [ADR 0014](../../.specs/adr/0014-collection-as-single-source.md), 2026-12-12) e não monta toolbar, colunas, ações de seleção nem view settings. Em `packages/ui/src/blocks/data/<domínio>/` moram:
 
-- `<domínio>-definition.ts`: a definição, sem React, feita com `defineCollection` (ids, tamanhos, filtros, ordenações, ações, rótulos e textos); exporta `<domínio>Definition`.
-- `<domínio>-parts.tsx`: o mapa de partes, feito com `defineCollectionParts` e indexado pelos mesmos ids (células, renderizadores, ícones e encaixes); exporta `<domínio>Parts`.
-- `<domínio>.tsx`: o componente público fino, que monta `Collection` com os dois.
-- Um domínio com contextos tem uma definição por contexto, `<domínio>-<contexto>-definition.ts`, reunidas em `<domínio>-views.ts`; só `legal` as guarda em `contexts/`.
+- `<domínio>-<n>/`: um block por tipo de registro, com os arquivos abaixo; o que os blocks do domínio dividem fica no `shared/` dele.
+- `<domínio>-<n>-definition.ts`: a definição, sem React, feita com `defineCollection` (ids, tamanhos, filtros, ordenações, ações, rótulos e textos); exporta `<domínio><N>Definition`.
+- `<domínio>-<n>-parts.tsx`: o mapa de partes, feito com `defineCollectionParts` e indexado pelos mesmos ids (células, renderizadores, ícones e encaixes); exporta `<domínio><N>Parts`.
+- `<domínio>-<n>.tsx`: o componente público fino, que monta `Collection` com os dois.
 
-Os nomes de arquivo e de extensão foram decididos em `.specs/collection/design.md`. O import do consumidor não muda (`@tc96/blocks/data/<domínio>`). O consumidor muda um domínio instalado com `extendCollection(<domínio>Definition, { change, remove, add })` e passa o resultado na prop `definition` do componente. As pastas `shared/table`, `shared/grid`, a moldura e a toolbar antiga de `shared/collection` saíram: nenhum domínio as usa.
+Os nomes de arquivo e de extensão foram decididos em `.specs/collection/design.md`. O consumidor importa de `@tc96/blocks/data/<domínio>/<domínio>-<n>`. O consumidor muda um domínio instalado com `extendCollection(<domínio><N>Definition, { change, remove, add })` e passa o resultado na prop `definition` do componente. As pastas `shared/table`, `shared/grid`, a moldura e a toolbar antiga de `shared/collection` saíram: nenhum domínio as usa.
 
 Desempate de categoria, na ordem:
 

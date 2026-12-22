@@ -7,11 +7,11 @@ import {
   legalStatusLabels,
   legalTerms,
   legalTexts,
-} from '../labels'
-import { legalClientStatuses, legalClientViews } from '../legal-options'
-import type { LegalClient } from '../types'
+} from '../shared/legal-labels'
+import { legalClientStatuses, legalClientViews } from '../shared/legal-options'
+import type { LegalClient } from '../shared/types'
 
-export const legalClientsDefinition = defineCollection({
+export const legal7Definition = defineCollection({
   key: 'legal-clients',
   record: {
     type: collectionType<LegalClient>(),

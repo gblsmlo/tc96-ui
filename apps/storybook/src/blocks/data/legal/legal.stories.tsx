@@ -1,20 +1,49 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import {
-  Legal,
-  type LegalContext,
   type LegalMatter,
-  type LegalProps,
-  legalContexts,
-  legalViews,
-} from '@tc96/blocks/data/legal'
+  Legal1 as Legal1Block,
+  type Legal1Props,
+  legal1Definition,
+} from '@tc96/blocks/data/legal/legal-1'
+import {
+  Legal2 as Legal2Block,
+  type Legal2Props,
+  legal2Definition,
+} from '@tc96/blocks/data/legal/legal-2'
+import {
+  Legal3 as Legal3Block,
+  type Legal3Props,
+  legal3Definition,
+} from '@tc96/blocks/data/legal/legal-3'
+import {
+  Legal4 as Legal4Block,
+  type Legal4Props,
+  legal4Definition,
+} from '@tc96/blocks/data/legal/legal-4'
+import {
+  Legal5 as Legal5Block,
+  type Legal5Props,
+  legal5Definition,
+} from '@tc96/blocks/data/legal/legal-5'
+import {
+  Legal6 as Legal6Block,
+  type Legal6Props,
+  legal6Definition,
+} from '@tc96/blocks/data/legal/legal-6'
+import {
+  Legal7 as Legal7Block,
+  type Legal7Props,
+  legal7Definition,
+} from '@tc96/blocks/data/legal/legal-7'
 import {
   type CollectionDefinition,
   type CollectionState,
   extendCollection,
   initialCollectionState,
 } from '@tc96/patterns/collection/core'
-import { useEffect, useState } from 'react'
+import { type ComponentType, useState } from 'react'
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
+import { metaComponent } from '../../../test-utils/meta-component.ts'
 import { mountsOnce } from '../../../test-utils/mounts-once.tsx'
 import {
   expectBulkActionsDisabled,
@@ -42,7 +71,6 @@ import { legalOwners } from './fixtures/owners.ts'
 const meta = {
   args: {
     catalogs: { clients, people: owners, phases, tags },
-    context: 'matters',
     counts: matterCounts,
     onAction: fn(),
     onStateChange: fn(),
@@ -51,68 +79,83 @@ const meta = {
     records: matters,
     total: matters.length,
   },
-  component: Legal,
+  component: metaComponent<Legal1Props>(Legal1Block),
   parameters: { layout: 'padded' },
-  render: (args) => <Legal {...args} />,
+  subcomponents: {
+    Legal2: metaComponent<Legal2Props>(Legal2Block),
+    Legal3: metaComponent<Legal3Props>(Legal3Block),
+    Legal4: metaComponent<Legal4Props>(Legal4Block),
+    Legal5: metaComponent<Legal5Props>(Legal5Block),
+    Legal6: metaComponent<Legal6Props>(Legal6Block),
+    Legal7: metaComponent<Legal7Props>(Legal7Block),
+  },
   title: 'Blocks/Data/Legal',
-} satisfies Meta<LegalProps>
+} satisfies Meta<Legal1Props>
 
 export default meta
 
 type Story = StoryObj<typeof meta>
 
-export const Default: Story = {
-  name: 'Legal',
-}
+export const Legal1: Story = { name: 'Legal1' }
 
-export const Deadlines: Story = {
+export const Legal2: StoryObj<Legal2Props> = {
   args: {
-    context: 'deadlines',
     counts: deadlineCounts,
     records: deadlines,
     total: deadlines.length,
   },
+  name: 'Legal2',
+  render: (args) => <Legal2Block {...args} />,
 }
 
-export const Publications: Story = {
+export const Legal3: StoryObj<Legal3Props> = {
   args: {
-    context: 'publications',
+    counts: undefined,
     records: publications,
     total: publications.length,
   },
+  name: 'Legal3',
+  render: (args) => <Legal3Block {...args} />,
 }
 
-export const Monitoring: Story = {
+export const Legal4: StoryObj<Legal4Props> = {
   args: {
-    context: 'monitoring',
     counts: monitoringCounts,
     records: monitorings,
     total: monitorings.length,
   },
+  name: 'Legal4',
+  render: (args) => <Legal4Block {...args} />,
 }
 
-export const Contracts: Story = {
+export const Legal5: StoryObj<Legal5Props> = {
   args: {
-    context: 'contracts',
+    counts: undefined,
     records: contracts,
     total: contracts.length,
   },
+  name: 'Legal5',
+  render: (args) => <Legal5Block {...args} />,
 }
 
-export const Fees: Story = {
+export const Legal6: StoryObj<Legal6Props> = {
   args: {
-    context: 'fees',
+    counts: undefined,
     records: fees,
     total: fees.length,
   },
+  name: 'Legal6',
+  render: (args) => <Legal6Block {...args} />,
 }
 
-export const Clients: Story = {
+export const Legal7: StoryObj<Legal7Props> = {
   args: {
-    context: 'clients',
+    counts: undefined,
     records: firmClients,
     total: firmClients.length,
   },
+  name: 'Legal7',
+  render: (args) => <Legal7Block {...args} />,
 }
 
 const [firstMatter] = matters
@@ -174,7 +217,7 @@ export const MountsOnceInTheKanban: Story = {
   }),
 }
 
-const extendedMatters = extendCollection(legalViews.matters, {
+const extendedMatters = extendCollection(legal1Definition, {
   remove: { columns: ['number'] },
   change: { defaults: { sort: { id: 'title', direction: 'desc' } } },
   add: {
@@ -186,7 +229,7 @@ const extendedMatters = extendCollection(legalViews.matters, {
     },
     labels: {
       filters: { area: 'Área' },
-      options: { area: legalViews.matters.texts.areas },
+      options: { area: legal1Definition.texts.areas },
       anyValue: { area: 'Todas' },
     },
   },
@@ -270,16 +313,13 @@ const expectExtendedSort = async (canvasElement: HTMLElement) => {
 }
 
 export const ExtendedDefinition: Story = {
-  argTypes: { context: { control: false } },
-  parameters: { docs: { source: { inlineLimit: 400 } } },
   render: (args) => {
     const [sort, setSort] = useState(
       () => initialCollectionState(extendedMatters).sort,
     )
     return (
-      <Legal
+      <Legal1Block
         catalogs={{ clients, people: legalOwners, phases, tags }}
-        context="matters"
         counts={args.counts}
         definition={extendedMatters}
         onAction={args.onAction}
@@ -295,6 +335,7 @@ export const ExtendedDefinition: Story = {
     await expectExtendedSort(canvasElement)
     await closeMenus()
   },
+  tags: ['!dev', '!autodocs'],
 }
 
 export const ExtendedDefinitionReorders: Story = {
@@ -326,30 +367,80 @@ export const ExtendedDefinitionReorders: Story = {
   tags: ['!dev', '!autodocs'],
 }
 
-const extendedPerContext: Record<
-  LegalContext,
-  { readonly column: string; readonly sort: string }
-> = {
-  clients: { column: 'owner', sort: 'since' },
-  contracts: { column: 'code', sort: 'endsOn' },
-  deadlines: { column: 'lawsuit', sort: 'fatalDate' },
-  fees: { column: 'clients', sort: 'amount' },
-  matters: { column: 'number', sort: 'title' },
-  monitoring: { column: 'number', sort: 'lastChecked' },
-  publications: { column: 'number', sort: 'availableOn' },
+const legalBlocks = {
+  'legal-1': {
+    block: Legal1Block,
+    column: 'number',
+    counts: matterCounts,
+    definition: legal1Definition,
+    records: matters,
+    sort: 'title',
+  },
+  'legal-2': {
+    block: Legal2Block,
+    column: 'lawsuit',
+    counts: deadlineCounts,
+    definition: legal2Definition,
+    records: deadlines,
+    sort: 'fatalDate',
+  },
+  'legal-3': {
+    block: Legal3Block,
+    column: 'number',
+    counts: undefined,
+    definition: legal3Definition,
+    records: publications,
+    sort: 'availableOn',
+  },
+  'legal-4': {
+    block: Legal4Block,
+    column: 'number',
+    counts: monitoringCounts,
+    definition: legal4Definition,
+    records: monitorings,
+    sort: 'lastChecked',
+  },
+  'legal-5': {
+    block: Legal5Block,
+    column: 'code',
+    counts: undefined,
+    definition: legal5Definition,
+    records: contracts,
+    sort: 'endsOn',
+  },
+  'legal-6': {
+    block: Legal6Block,
+    column: 'clients',
+    counts: undefined,
+    definition: legal6Definition,
+    records: fees,
+    sort: 'amount',
+  },
+  'legal-7': {
+    block: Legal7Block,
+    column: 'owner',
+    counts: undefined,
+    definition: legal7Definition,
+    records: firmClients,
+    sort: 'since',
+  },
 }
 
-const extendView = extendCollection as unknown as (
-  view: CollectionDefinition,
+type LegalBlockName = keyof typeof legalBlocks
+
+const legalBlockNames = Object.keys(legalBlocks) as LegalBlockName[]
+
+const extendDefinition = extendCollection as unknown as (
+  definition: CollectionDefinition,
   extension: object,
 ) => CollectionDefinition
 
-const extendedViews = Object.fromEntries(
-  legalContexts.map((context) => {
-    const { column, sort } = extendedPerContext[context]
+const extendedBlocks = Object.fromEntries(
+  legalBlockNames.map((name) => {
+    const { column, definition, sort } = legalBlocks[name]
     return [
-      context,
-      extendView(legalViews[context], {
+      name,
+      extendDefinition(definition, {
         remove: { columns: [column] },
         change: { defaults: { sort: { id: sort, direction: 'desc' } } },
         add: {
@@ -364,70 +455,54 @@ const extendedViews = Object.fromEntries(
       }),
     ]
   }),
-) as unknown as Record<LegalContext, CollectionDefinition>
-
-const contextRecords: Record<
-  LegalContext,
-  Pick<LegalProps, 'counts' | 'records'>
-> = {
-  clients: { records: firmClients },
-  contracts: { records: contracts },
-  deadlines: { counts: deadlineCounts, records: deadlines },
-  fees: { records: fees },
-  matters: { counts: matterCounts, records: matters },
-  monitoring: { counts: monitoringCounts, records: monitorings },
-  publications: { records: publications },
-}
+) as unknown as Record<LegalBlockName, CollectionDefinition>
 
 const labelOf = (
   labels: Readonly<Record<string, string>> | undefined,
   id: string,
 ) => labels?.[id] ?? id
 
-export const ExtendedInEveryContext: Story = {
-  render: function ExtendedInEveryContext(args) {
-    const [context, setContext] = useState<LegalContext>(args.context)
-    useEffect(() => setContext(args.context), [args.context])
-    const { counts, records } = contextRecords[context]
+export const ExtendedInEveryBlock: Story = {
+  render: function ExtendedInEveryBlock(args) {
+    const [name, setName] = useState<LegalBlockName>('legal-1')
+    const { block, counts, records } = legalBlocks[name]
+    const Block = block as ComponentType<Record<string, unknown>>
     return (
       <div className="grid gap-4">
         <label className="flex items-center gap-2 text-sm">
-          Contexto
+          Block
           <select
-            onChange={(event) => setContext(event.target.value as LegalContext)}
-            value={context}
+            onChange={(event) => setName(event.target.value as LegalBlockName)}
+            value={name}
           >
-            {legalContexts.map((id) => (
+            {legalBlockNames.map((id) => (
               <option key={id} value={id}>
                 {id}
               </option>
             ))}
           </select>
         </label>
-        <Legal
-          {...({
-            catalogs: args.catalogs,
-            context,
-            counts,
-            definition: extendedViews[context],
-            onAction: args.onAction,
-            onStateChange: args.onStateChange,
-            records,
-            total: records.length,
-          } as unknown as LegalProps)}
+        <Block
+          catalogs={args.catalogs}
+          counts={counts}
+          definition={extendedBlocks[name]}
+          onAction={args.onAction}
+          onStateChange={args.onStateChange}
+          records={records}
+          total={records.length}
         />
       </div>
     )
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
-    for (const context of legalContexts) {
+    for (const name of legalBlockNames) {
       await userEvent.selectOptions(
-        canvas.getByRole('combobox', { name: 'Contexto' }),
-        context,
+        canvas.getByRole('combobox', { name: 'Block' }),
+        name,
       )
-      const { column, sort } = extendedPerContext[context]
-      const { labels } = legalViews[context]
+      const { column, definition, sort } = legalBlocks[name]
+      const { labels } = definition
       const removed = labelOf(labels.columns, column)
       await waitFor(() =>
         expect(headerTexts(canvasElement)).toContain(
@@ -452,7 +527,7 @@ export const ExtendedInEveryContext: Story = {
   tags: ['!dev', '!autodocs'],
 }
 
-const renamedKinds = extendCollection(legalViews.matters, {
+const renamedKinds = extendCollection(legal1Definition, {
   change: {
     texts: { kinds: { lawsuit: 'Ação judicial', matter: 'Consultivo' } },
   },
@@ -481,7 +556,7 @@ export const ExtendedKindNames: Story = {
   tags: ['!dev', '!autodocs'],
 }
 
-const withUnknownColumn = extendCollection(legalViews.matters, {
+const withUnknownColumn = extendCollection(legal1Definition, {
   add: { columns: [{ id: 'extra' }], labels: { columns: { extra: 'Extra' } } },
 })
 
@@ -499,7 +574,7 @@ const cellsUnder = (canvasElement: HTMLElement, header: string) => {
 export const UnknownColumnDrawsNothing: Story = {
   args: {
     defaultState: {
-      visibleColumns: [...legalViews.matters.defaults.visibleColumns, 'extra'],
+      visibleColumns: [...legal1Definition.defaults.visibleColumns, 'extra'],
     },
     definition: withUnknownColumn,
   } as never,

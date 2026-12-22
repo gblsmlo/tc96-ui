@@ -15,8 +15,8 @@
       "from": "@tc96/patterns"
     },
     {
-      "id": "Legal",
-      "from": "@tc96/blocks/data/legal"
+      "id": "Legal1",
+      "from": "@tc96/blocks/data/legal/legal-1"
     },
     {
       "id": "RecordPreview1",
@@ -42,7 +42,7 @@
     },
     {
       "parent": "PageFrame",
-      "child": "Legal",
+      "child": "Legal1",
       "slot": "children",
       "cardinality": "one"
     },

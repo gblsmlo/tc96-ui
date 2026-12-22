@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import { readdirSync, readFileSync } from 'node:fs'
+import { readFileSync } from 'node:fs'
 import {
   emptyValueLabels,
   propertyLabels,
@@ -10,24 +10,38 @@ import {
   initialCollectionState,
   nextCollectionState,
 } from '@tc96/patterns/collection/core'
-import { legalStatusLabels, legalTerms } from './labels'
+import { legal1Definition } from './legal-1/legal-1-definition'
+import { legal2Definition } from './legal-2/legal-2-definition'
+import { legal3Definition } from './legal-3/legal-3-definition'
+import { legal4Definition } from './legal-4/legal-4-definition'
+import { legal5Definition } from './legal-5/legal-5-definition'
+import { legal6Definition } from './legal-6/legal-6-definition'
+import { legal7Definition } from './legal-7/legal-7-definition'
+import { legalStatusLabels, legalTerms } from './shared/legal-labels'
 import {
   legalMatterTakesPhase,
   legalMonitoringTakesState,
-} from './legal-options'
-import { legalViews } from './legal-views'
+} from './shared/legal-options'
 
-describe('legalViews', () => {
-  it('stays React-free across its module graph', () => {
-    const contexts = readdirSync(new URL('./contexts', import.meta.url)).map(
-      (file) => `./contexts/${file}`,
-    )
+const definitions = {
+  'legal-1': legal1Definition,
+  'legal-2': legal2Definition,
+  'legal-3': legal3Definition,
+  'legal-4': legal4Definition,
+  'legal-5': legal5Definition,
+  'legal-6': legal6Definition,
+  'legal-7': legal7Definition,
+}
+
+describe('legal definitions', () => {
+  it('stay React-free across its module graph', () => {
     for (const file of [
-      ...contexts,
-      './legal-views.ts',
-      './legal-options.ts',
-      './labels.ts',
-      './types.ts',
+      ...Object.keys(definitions).map(
+        (name) => `./${name}/${name}-definition.ts`,
+      ),
+      './shared/legal-options.ts',
+      './shared/legal-labels.ts',
+      './shared/types.ts',
     ]) {
       const source = readFileSync(new URL(file, import.meta.url), 'utf8')
       expect(source).not.toMatch(
@@ -36,7 +50,7 @@ describe('legalViews', () => {
     }
   })
 
-  it('repeats the vocabulary labels it cannot import', () => {
+  it('repeat the vocabulary labels it cannot import', () => {
     const widen = (value: object): unknown => value
     const { situation: _situation, ...terms } = legalTerms
     expect(widen(terms)).toEqual({
@@ -86,19 +100,19 @@ describe('legalViews', () => {
     })
   })
 
-  it('groups every Kanban by stage when entered without a grouping', () => {
-    for (const [context, view] of Object.entries(legalViews)) {
+  it('group every Kanban by stage when entered without a grouping', () => {
+    for (const [name, view] of Object.entries(definitions)) {
       if (!('kanban' in view.layouts)) continue
       const start = initialCollectionState(view)
       const next = nextCollectionState(view, start, {
         layout: 'kanban',
         type: 'layout',
       })
-      expect([context, next.groupBy]).toEqual([context, 'stage'])
+      expect([name, next.groupBy]).toEqual([name, 'stage'])
     }
   })
 
-  it('offers a matter only the phases of its kind and failed only to failed monitorings', () => {
+  it('offer a matter only the phases of its kind and failed only to failed monitorings', () => {
     expect(legalMatterTakesPhase({ kind: 'lawsuit' }, { kind: 'matter' })).toBe(
       false,
     )

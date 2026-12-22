@@ -1,0 +1,43 @@
+{
+  "block": "data/legal/legal-4",
+  "domains": ["lawtech"],
+  "nodes": [
+    {
+      "id": "Legal4",
+      "from": "@tc96/blocks/data/legal/legal-4"
+    },
+    {
+      "id": "Collection",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "TextProperty",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "PeopleProperty",
+      "from": "@tc96/patterns"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "Legal4",
+      "child": "Collection",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Legal4",
+      "child": "TextProperty",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Legal4",
+      "child": "PeopleProperty",
+      "slot": "children",
+      "cardinality": "many"
+    }
+  ],
+  "reference": "blocks-data-legal--legal-4"
+}

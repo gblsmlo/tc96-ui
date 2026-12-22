@@ -7,11 +7,14 @@ import {
   legalStatusLabels,
   legalTerms,
   legalTexts,
-} from '../labels'
-import { legalMonitoringStates, legalMonitoringViews } from '../legal-options'
-import type { LegalMonitoring } from '../types'
+} from '../shared/legal-labels'
+import {
+  legalMonitoringStates,
+  legalMonitoringViews,
+} from '../shared/legal-options'
+import type { LegalMonitoring } from '../shared/types'
 
-export const legalMonitoringDefinition = defineCollection({
+export const legal4Definition = defineCollection({
   key: 'legal-monitoring',
   record: {
     type: collectionType<LegalMonitoring>(),

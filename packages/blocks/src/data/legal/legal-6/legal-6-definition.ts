@@ -7,14 +7,14 @@ import {
   legalStatusLabels,
   legalTerms,
   legalTexts,
-} from '../labels'
-import { legalContractStatuses } from '../legal-options'
-import type { LegalContract } from '../types'
+} from '../shared/legal-labels'
+import { legalFeeStatuses } from '../shared/legal-options'
+import type { LegalFee } from '../shared/types'
 
-export const legalContractsDefinition = defineCollection({
-  key: 'legal-contracts',
+export const legal6Definition = defineCollection({
+  key: 'legal-fees',
   record: {
-    type: collectionType<LegalContract>(),
+    type: collectionType<LegalFee>(),
     key: 'id',
     label: 'title',
   },
@@ -22,8 +22,7 @@ export const legalContractsDefinition = defineCollection({
   views: { items: ['all'], saved: true },
   columns: [
     { id: 'title', size: 320, loading: 'title' },
-    { id: 'code', size: 180, hideable: true, icon: 'number' },
-    { id: 'status', size: 160, hideable: true, icon: 'status' },
+    { id: 'status', size: 150, hideable: true, icon: 'status' },
     {
       id: 'clients',
       size: 200,
@@ -38,21 +37,19 @@ export const legalContractsDefinition = defineCollection({
       hideable: true,
       icon: 'person',
     },
-    { id: 'counterparty', size: 200, hideable: true, icon: 'counterparty' },
-    { id: 'type', size: 180, hideable: true, icon: 'type' },
-    { id: 'endsOn', size: 150, hideable: true, icon: 'fatalDate' },
+    { id: 'billingModel', size: 160, hideable: true, icon: 'billing' },
     { id: 'amount', size: 140, hideable: true, icon: 'amount' },
   ],
-  sorts: ['recent', 'title', 'endsOn', 'amount'],
+  sorts: ['recent', 'updated', 'title', 'amount'],
   filters: {
-    stage: { options: legalContractStatuses, multiple: true, icon: 'status' },
+    stage: { options: legalFeeStatuses, multiple: true, icon: 'status' },
     owner: { options: 'people', icon: 'person' },
     client: { options: 'clients', icon: 'client' },
   },
   groupings: {
     stage: {
       field: 'status',
-      options: legalContractStatuses,
+      options: legalFeeStatuses,
       movable: true,
       moveWhen: { readOnly: false },
     },
@@ -64,7 +61,7 @@ export const legalContractsDefinition = defineCollection({
     },
   },
   actions: {
-    stage: { on: 'selection', choices: legalContractStatuses, icon: 'phase' },
+    stage: { on: 'selection', choices: legalFeeStatuses, icon: 'phase' },
     owner: { on: 'selection', choices: 'people', icon: 'person' },
   },
   edits: ['status', 'ownerId'],
@@ -75,32 +72,29 @@ export const legalContractsDefinition = defineCollection({
   defaults: {
     view: 'all',
     sort: { id: 'recent', direction: 'asc' },
-    visibleColumns: ['title', 'code', 'status', 'clients', 'owner'],
+    visibleColumns: ['title', 'status', 'clients', 'owner'],
   },
   labels: {
     columns: {
       amount: legalTerms.amount,
+      billingModel: 'Modelo',
       clients: legalTerms.client,
-      code: 'Número',
-      counterparty: 'Parte contrária',
-      endsOn: 'Vigência até',
       owner: legalTerms.owner,
       status: legalTerms.status,
-      title: legalTerms.contract,
-      type: legalTerms.type,
+      title: 'Honorário',
     },
     sorts: {
       ...legalSortLabels,
       amount: legalTerms.amount,
-      endsOn: 'Vigência',
       title: 'Nome',
+      updated: 'Atualização',
     },
     filters: {
       client: legalTerms.client,
       owner: legalTerms.owner,
       stage: legalTerms.status,
     },
-    options: { stage: legalStatusLabels.contracts },
+    options: { stage: legalStatusLabels.fees },
     anyValue: { client: 'Todos', owner: 'Todos', stage: 'Todos' },
     groupings: { owner: legalTerms.owner, stage: legalTerms.status },
     actions: { owner: legalTerms.owner, stage: legalTerms.status },
@@ -110,25 +104,25 @@ export const legalContractsDefinition = defineCollection({
   },
   texts: {
     ...legalTexts,
-    contractTypes: {
-      fees: 'Honorários',
-      lease: 'Locação',
-      nda: 'Confidencialidade',
-      partnership: 'Parceria',
-      services: 'Prestação de serviços',
+    billingModels: {
+      contingency: 'Êxito',
+      fixed: 'Valor fixo',
+      hourly: 'Por hora',
+      other: 'Outro',
+      subscription: 'Mensalidade',
     },
-    create: 'Novo contrato',
-    empty: 'Nenhum contrato ainda.',
-    emptyColumn: 'Nenhum contrato neste grupo.',
-    emptyFiltered: 'Nenhum contrato com esses filtros.',
-    emptyGroup: 'Nenhum contrato neste grupo.',
-    errorTitle: 'Não foi possível carregar os contratos',
-    loading: 'Carregando contratos',
-    pagination: 'Paginação de contratos',
-    selectAll: 'Selecionar todos os contratos',
-    selectionActions: 'Ações dos contratos selecionados',
-    title: 'Contratos',
-    toolbar: 'Controles de contratos',
+    create: 'Novo honorário',
+    empty: 'Nenhum contrato de honorários ainda.',
+    emptyColumn: 'Nenhum contrato de honorários neste grupo.',
+    emptyFiltered: 'Nenhum contrato de honorários com esses filtros.',
+    emptyGroup: 'Nenhum contrato de honorários neste grupo.',
+    errorTitle: 'Não foi possível carregar os honorários',
+    loading: 'Carregando honorários',
+    pagination: 'Paginação de honorários',
+    selectAll: 'Selecionar todos os honorários',
+    selectionActions: 'Ações dos honorários selecionados',
+    title: 'Honorários',
+    toolbar: 'Controles de honorários',
     viewCount: {
       one: '{label}, {count} contrato',
       other: '{label}, {count} contratos',

@@ -18,28 +18,10 @@
     "blocks": ["projects"]
   },
   {
-    "rule": "folder",
-    "closedBy": "phase 4",
-    "reason": "the folder of the entity is missing",
-    "blocks": ["legal"]
-  },
-  {
-    "rule": "number",
-    "closedBy": "phase 4",
-    "reason": "one block per domain had no number",
-    "blocks": ["legal"]
-  },
-  {
     "rule": "story",
     "closedBy": "phase 4",
     "reason": "the story is named by its layout, screen or context",
     "blocks": ["stats-8"]
-  },
-  {
-    "rule": "use-case-prop",
-    "closedBy": "phase 4",
-    "reason": "`context` picks the use case",
-    "blocks": ["legal"]
   },
   {
     "rule": "page",
