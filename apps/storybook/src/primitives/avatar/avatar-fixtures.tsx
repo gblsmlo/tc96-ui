@@ -31,17 +31,17 @@ export const carla: Person = {
   photo: portrait('#bbf7d0', '#f1c27d', '#14532d'),
 }
 
-export const avatarSizes = [
-  { className: '[--avatar-size:--spacing(4)]', pixels: 16 },
-  { className: '[--avatar-size:--spacing(6)]', pixels: 24 },
-  { className: '[--avatar-size:--spacing(10)]', pixels: 40 },
-  { className: '[--avatar-size:--spacing(12)]', pixels: 48 },
+export const avatarSizeRows = [
+  { size: 'sm', pixels: 24 },
+  { size: 'default', pixels: 32 },
+  { size: 'lg', pixels: 40 },
+  { size: 'xl', pixels: 48 },
 ] as const
 
 export const AvatarSizeRow = () => (
   <div className="flex items-center gap-2">
-    {avatarSizes.map(({ className, pixels }) => (
-      <Avatar className={className} data-pixels={pixels} key={pixels}>
+    {avatarSizeRows.map(({ size, pixels }) => (
+      <Avatar data-pixels={pixels} key={size} size={size}>
         <AvatarFallback>{ana.initials}</AvatarFallback>
       </Avatar>
     ))}

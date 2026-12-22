@@ -1,6 +1,12 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { AvatarGroup } from '@tc96/primitives/avatar'
+import {
+  Avatar,
+  AvatarFallback,
+  AvatarGroup,
+  AvatarGroupCount,
+} from '@tc96/primitives/avatar'
 import { expect } from 'storybook/test'
+import { ana, bruno, carla } from '../avatar/avatar-fixtures.tsx'
 import { avatarGroupArgs, GroupAvatars } from './avatar-group-fixtures.tsx'
 
 const meta = {
@@ -42,5 +48,41 @@ export const CountMatchesTheAvatarSize: Story = {
     const first = avatars[0]?.getBoundingClientRect()
     await expect(count?.height).toBe(first?.height)
     await expect(count?.width).toBe(first?.width)
+  },
+}
+
+export const SizeReachesEveryAvatarWithoutItsOwn: Story = {
+  args: {
+    'aria-label': 'Ana Souza, Bruno Lima, Carla Mendes and 3 more',
+    children: (
+      <>
+        <Avatar aria-hidden="true">
+          <AvatarFallback>{ana.initials}</AvatarFallback>
+        </Avatar>
+        <Avatar aria-hidden="true" size="default">
+          <AvatarFallback>{bruno.initials}</AvatarFallback>
+        </Avatar>
+        <Avatar aria-hidden="true">
+          <AvatarFallback>{carla.initials}</AvatarFallback>
+        </Avatar>
+        <AvatarGroupCount aria-hidden="true">+3</AvatarGroupCount>
+      </>
+    ),
+    size: 'sm',
+  },
+  play: async ({ canvas }) => {
+    const group = canvas.getByRole('group', {
+      name: 'Ana Souza, Bruno Lima, Carla Mendes and 3 more',
+    })
+    const sizes = [...group.children].map((avatar) => {
+      const { height, width } = avatar.getBoundingClientRect()
+      return [width, height]
+    })
+    await expect(sizes).toEqual([
+      [24, 24],
+      [32, 32],
+      [24, 24],
+      [24, 24],
+    ])
   },
 }
