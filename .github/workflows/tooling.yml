@@ -35,6 +35,7 @@ jobs:
       - run: bun install --frozen-lockfile
 
       - run: bun run ui-registry:check
+      - run: bun run motion:check
       - run: bun run core:check
       - run: bun run typecheck
       - run: bun run format:check

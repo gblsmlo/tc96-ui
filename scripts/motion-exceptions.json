@@ -1,0 +1,22 @@
+[
+  {
+    "file": "packages/primitives/src/components/drawer.tsx",
+    "match": "duration-[calc(var(--drawer-swipe-strength)*400ms)]",
+    "reason": "The drawer closes faster after a stronger swipe, so its duration follows the swipe."
+  },
+  {
+    "file": "packages/primitives/src/components/toast.tsx",
+    "match": "z-[calc(9999-var(--toast-index))]",
+    "reason": "Stacks toasts by position inside the toast viewport, which already sits on z-toast."
+  },
+  {
+    "file": "packages/patterns/src/data-table/data-table-body.tsx",
+    "match": "z-[9]",
+    "reason": "The sticky body header must sit below the sticky table header and footer at z-10."
+  },
+  {
+    "file": "packages/patterns/src/chat/conversation/chat-reply-preview.tsx",
+    "match": "z-50",
+    "reason": "Local to the reply preview: it must sit above its own z-40 backdrop, inside the conversation."
+  }
+]

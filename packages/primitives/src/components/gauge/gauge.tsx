@@ -127,7 +127,7 @@ function GaugeRingGraphic({
         {empty ? null : (
           <circle
             className={cn(
-              'transition-[stroke-dashoffset] duration-700 ease-out motion-reduce:transition-none',
+              'transition-[stroke-dashoffset] duration-slow ease-out motion-reduce:transition-none',
               gaugeStrokeVariants({ tone }),
             )}
             cx="50"
@@ -288,7 +288,7 @@ export function Gauge({
           {empty ? null : (
             <MeterPrimitive.Indicator
               className={cn(
-                'block h-full rounded-full transition-[width] duration-500 motion-reduce:transition-none',
+                'block h-full rounded-full transition-[width] duration-slow motion-reduce:transition-none',
                 gaugeFillVariants({ tone }),
               )}
               data-slot="gauge-indicator"

@@ -157,7 +157,7 @@ export function PipelineWidget<TPeriod extends string = string>({
                       className="h-2 overflow-hidden rounded-full bg-muted"
                     >
                       <div
-                        className="h-full rounded-full transition-[width] duration-500"
+                        className="h-full rounded-full transition-[width] duration-slow"
                         style={{
                           backgroundColor: stageColor(stage, index),
                           width: `${width}%`,

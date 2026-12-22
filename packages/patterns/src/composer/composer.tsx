@@ -359,7 +359,7 @@ export function ComposerPopup({
         align={align}
         sideOffset={sideOffset}
         alignOffset={alignOffset}
-        className={cn('z-50 w-(--anchor-width)', positionerClassName)}
+        className={cn('z-overlay w-(--anchor-width)', positionerClassName)}
         data-slot="composer-positioner"
       >
         <PopoverPrimitive.Popup

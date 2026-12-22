@@ -91,7 +91,7 @@ export function RiskScoreWidget({
           <MeterPrimitive.Track className="relative block h-7 overflow-hidden rounded-md bg-[repeating-linear-gradient(90deg,var(--border)_0_2px,transparent_2px_5px)]">
             <MeterPrimitive.Indicator
               className={cn(
-                'block h-full rounded-md transition-[width] duration-500',
+                'block h-full rounded-md transition-[width] duration-slow',
                 indicatorTones[tone],
               )}
               data-tone={tone}

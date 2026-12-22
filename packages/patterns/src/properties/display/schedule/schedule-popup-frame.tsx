@@ -28,7 +28,7 @@ export function SchedulePopupFrame({
       <PopoverPrimitive.Positioner
         align={align}
         alignOffset={alignOffset}
-        className="z-50 max-w-(--available-width)"
+        className="z-overlay max-w-(--available-width)"
         collisionAvoidance={collisionAvoidance}
         data-slot="popover-positioner"
         side={side}
