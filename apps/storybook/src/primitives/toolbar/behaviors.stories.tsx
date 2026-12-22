@@ -71,6 +71,17 @@ export const DrawsHorizontalSeparatorsInAColumn = meta.story({
   },
 })
 
+export const StacksItsControlsWhenVertical = meta.story({
+  args: { orientation: 'vertical' },
+  play: async ({ canvas }) => {
+    const boxOf = (name: string) =>
+      canvas.getByRole('button', { name }).getBoundingClientRect()
+    await expect(boxOf('Redo').top).toBeGreaterThan(boxOf('Undo').bottom)
+    await expect(boxOf('Bold').top).toBeGreaterThan(boxOf('Redo').bottom)
+    await expect(boxOf('Save').top).toBeGreaterThan(boxOf('Underline').bottom)
+  },
+})
+
 export const IsASingleTabStop = meta.story({
   render: (args) => <ToolbarBeforeNeighbour {...args} />,
   play: async ({ canvas, userEvent }) => {

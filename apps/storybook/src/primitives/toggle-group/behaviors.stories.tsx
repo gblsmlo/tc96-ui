@@ -235,7 +235,7 @@ export const StopsAtTheEndsWithoutLoopFocus = meta.story({
 })
 
 export const UsesUpAndDownArrowsWhenVertical = meta.story({
-  args: { orientation: 'vertical', variant: 'outline' },
+  args: { orientation: 'vertical' },
   play: async ({ canvas, userEvent }) => {
     await userEvent.tab()
     await expect(canvas.getByRole('button', { name: 'Left' })).toHaveFocus()
@@ -313,7 +313,21 @@ export const SpacesItsItemsApartByDefault = meta.story({
   },
 })
 
-export const StacksItsItemsWhenVerticalAndOutline = meta.story({
+export const StacksItsItemsWhenVertical = meta.story({
+  args: { orientation: 'vertical' },
+  play: async ({ canvas }) => {
+    const left = canvas.getByRole('button', { name: 'Left' })
+    const center = canvas.getByRole('button', { name: 'Center' })
+    await expect(center.getBoundingClientRect().left).toBe(
+      left.getBoundingClientRect().left,
+    )
+    await expect(center.getBoundingClientRect().top).toBeGreaterThan(
+      left.getBoundingClientRect().bottom,
+    )
+  },
+})
+
+export const JoinsItsItemsWhenVerticalAndOutline = meta.story({
   args: { orientation: 'vertical', variant: 'outline' },
   play: async ({ canvas }) => {
     const left = canvas.getByRole('button', { name: 'Left' })
