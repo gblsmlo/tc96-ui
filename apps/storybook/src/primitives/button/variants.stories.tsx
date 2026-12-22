@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Button } from '@tc96/primitives/button'
-import { fn } from 'storybook/test'
+import { expect, fn } from 'storybook/test'
 import { ButtonVariantRow, buttonArgs } from './button-fixtures.tsx'
 
 const meta = {
@@ -38,4 +38,11 @@ export const DestructiveOutline: Story = {
 export const Ghost: Story = { args: { variant: 'ghost' } }
 
 /** For an action that reads as text inside a sentence. */
-export const Link: Story = { args: { variant: 'link' } }
+export const Link: Story = {
+  args: { variant: 'link' },
+  play: async ({ canvas }) => {
+    const style = getComputedStyle(canvas.getByRole('button', { name: 'Save' }))
+    await expect(style.paddingInlineStart).toBe('0px')
+    await expect(style.paddingInlineEnd).toBe('0px')
+  },
+}
