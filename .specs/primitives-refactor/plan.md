@@ -1,6 +1,6 @@
 # Refatoração dos primitivos para a v0.4.0: plano
 
-- **Status:** em andamento, iniciado pelo dono em 2026-12-21. Fase 0 feita; fase 1a a seguir.
+- **Status:** em andamento, iniciado pelo dono em 2026-12-21. Fases 0 e 1a feitas; fase 1b a seguir.
 - **Date:** 2026-12-21
 - **Origin:** pedido do dono em 2026-12-21: auditar e refatorar os primitivos para fechar a v0.4.0, seguir as foundations, evitar sobrescrever CSS e tirar o tamanho `xs` do design system.
 - **Base:** `main` em `c5a34b20`.
@@ -85,6 +85,12 @@ O tamanho do avatar vem só da prop. `className` continua existindo para o que n
 |---|---|---|
 | 1a.1 Primitivo | `avatar.tsx`, as stories de Avatar e AvatarGroup | há uma story por tamanho e uma do grupo, com o lado medido em teste |
 | 1a.2 Consumidores | patterns, blocks e Storybook que dão tamanho ao avatar por classe, variável ou `style` | a busca por `avatar-size` fora do primitivo e por `<Avatar` com `size-*` ou `text-*` volta vazia |
+
+Na implementação (2026-12-21):
+
+- O `ChatsPanel` não define mais o tamanho do avatar: o consumidor passa `<Avatar size="lg">`.
+- Espaços que tinham 28px foram para 32px: a coluna do avatar no chat e o botão da conta nos navbars 10 e 11.
+- Medido no navegador: no selo de pessoa, o avatar de 24px ocupa a altura inteira (24px), sem passar dela; a menção no editor aumenta a linha dela em 4px.
 
 ### Fase 1b: `xs` vira `sm`
 

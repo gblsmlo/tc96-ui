@@ -114,7 +114,7 @@ function FlowStepNodeView({
               ) : (
                 <>
                   {step.owner ? (
-                    <Avatar className="[--avatar-size:--spacing(4)] text-[0.625rem]">
+                    <Avatar size="sm">
                       {step.owner.avatarUrl ? (
                         <AvatarImage alt="" src={step.owner.avatarUrl} />
                       ) : null}

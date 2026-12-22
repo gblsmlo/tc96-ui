@@ -144,7 +144,7 @@ export function ChatReplyPreview({
             >
               {!own && (
                 <motion.div
-                  className="col-start-1 row-start-2 w-7"
+                  className="col-start-1 row-start-2 w-8"
                   initial={{ opacity: target.firstInGroup ? 1 : 0 }}
                   animate={{
                     opacity: isPresent || target.firstInGroup ? 1 : 0,

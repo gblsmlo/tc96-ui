@@ -148,7 +148,7 @@ function LeadConversation({
             <ChatMessage
               animateEntrance={message.own}
               author={lead.name}
-              avatar={<LeadAvatar className="size-7 text-xs" lead={lead} />}
+              avatar={<LeadAvatar lead={lead} />}
               footer={
                 message.own ? (
                   <>
@@ -409,7 +409,7 @@ export function LeadQualificationScreen({
 
               return (
                 <ChatsPanelItem
-                  avatar={<LeadAvatar lead={item} />}
+                  avatar={<LeadAvatar lead={item} size="lg" />}
                   channel={channels[item.channel]}
                   key={item.id}
                   name={item.name}

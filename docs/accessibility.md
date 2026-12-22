@@ -52,7 +52,7 @@ Classes e tokens:
 
 - Um condicional interno emite uma classe só por propriedade; nunca duas utilities da mesma propriedade para o merge do `cn` escolher.
 - Estado que já está num atributo é estilizado pelo atributo (`data-highlighted:` na opção do menu `/`).
-- Texto de ~10 px é `text-[0.625rem]` (rótulos de hora do calendar, iniciais do avatar de 16 px, `AvatarStack` pequeno). Nota para o consumidor: um `--text-2xs: 0.625rem` no tema cobre todos.
+- Texto de ~10 px é `text-[0.625rem]` (rótulos de hora do calendar, iniciais do `Avatar` `sm`, `AvatarStack` pequeno). Nota para o consumidor: um `--text-2xs: 0.625rem` no tema cobre todos.
 - Destaque e realce usam token: a marca do editor é `bg-warning/30` (`/25` no escuro) e o ícone das abas de modo usa `bg-primary text-primary-foreground`.
 
 ## Uso

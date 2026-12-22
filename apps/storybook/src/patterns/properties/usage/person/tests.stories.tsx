@@ -53,11 +53,11 @@ const avatarIn = (element: HTMLElement) => {
 const listClosed = () =>
   waitFor(() => expect(screen.queryByRole('listbox')).toBeNull())
 
-export const BadgeSurfaceWithXsAvatar: Story = {
+export const BadgeSurfaceWithSmAvatar: Story = {
   play: async ({ canvasElement }) => {
     await esperarSuperficieDeBadge(canvasElement)
-    await expect(avatarIn(canvasElement)).toHaveAttribute('data-size', 'xs')
-    await esperarAvatarComAresta(canvasElement, 16)
+    await expect(avatarIn(canvasElement)).toHaveAttribute('data-size', 'sm')
+    await esperarAvatarComAresta(canvasElement, 24)
   },
 }
 
@@ -65,7 +65,7 @@ export const PlainSurfaceHasNoFill: Story = {
   args: { variant: 'plain' },
   play: async ({ canvasElement }) => {
     await esperarSuperficiePlana(canvasElement)
-    await esperarAvatarComAresta(canvasElement, 16)
+    await esperarAvatarComAresta(canvasElement, 24)
   },
 }
 
@@ -102,7 +102,7 @@ export const AvatarOnlyKeepsAccessibleLabel: Story = {
       canvas.getByRole('img', { name: 'Responsável: Ana Souza' }),
     ).toBeInTheDocument()
     await expect(canvas.queryByText('Ana Souza')).toBeNull()
-    await esperarAvatarComAresta(canvasElement, 16)
+    await esperarAvatarComAresta(canvasElement, 24)
   },
 }
 
@@ -166,7 +166,7 @@ export const ListUsesSmAvatars: Story = {
   play: async ({ args, canvasElement }) => {
     const trigger = within(canvasElement).getByRole('combobox')
 
-    await esperarAvatarComAresta(trigger, 16)
+    await esperarAvatarComAresta(trigger, 24)
     await userEvent.click(trigger)
     const option = await screen.findByRole('option', { name: 'Ana Souza' })
 
@@ -223,7 +223,7 @@ export const ExplicitFallbackWins: Story = {
   },
 }
 
-export const XsKeepsTheFirstLetter: Story = {
+export const DefaultSizeKeepsFullInitials: Story = {
   render: (args) => (
     <div className="flex gap-2">
       <PersonProperty placeholder="Sem responsável" {...args} value="gm" />
@@ -231,7 +231,7 @@ export const XsKeepsTheFirstLetter: Story = {
     </div>
   ),
   play: async ({ canvasElement }) => {
-    await expect(fallbacks(canvasElement)).toEqual(['G', 'A'])
+    await expect(fallbacks(canvasElement)).toEqual(['GM', 'A!'])
   },
 }
 

@@ -129,7 +129,7 @@ export function MentionAvatar({
   label,
 }: Readonly<{ avatar: RichTextAvatar; label: string }>): ReactElement {
   return (
-    <Avatar aria-hidden="true" className="size-4 text-[0.5rem]">
+    <Avatar aria-hidden="true" size="sm">
       {avatar.url ? <AvatarImage alt="" src={avatar.url} /> : null}
       <AvatarFallback>
         {avatar.fallback ?? getInitials(label, 2)}
