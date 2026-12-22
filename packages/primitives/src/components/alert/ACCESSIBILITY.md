@@ -33,4 +33,4 @@ The COSS `success` and `warning` icons read `--success` and `--warning`, which m
 
 ## Verified by
 
-The plays of `Primitives/Alert` check the `alert` role and slots, the `status` role a standing notice passes, the icon color and background tint of each variant against its token, the icon column and where the text starts without an icon, the action callbacks, the action beside the text and under it on mobile and the 10px gap between description paragraphs; axe runs on every story in the `storybook` and `storybook-dark` projects.
+The plays of `Primitives/Alert/Behaviors` check the `status` role a standing notice passes, where the text starts with and without an icon, the action callbacks, the action beside the text and under it on mobile and the 10px gap between description paragraphs. The colors of each variant are stories in `Primitives/Alert/Variants`, not assertions; axe runs on every story in the `storybook` and `storybook-dark` projects.

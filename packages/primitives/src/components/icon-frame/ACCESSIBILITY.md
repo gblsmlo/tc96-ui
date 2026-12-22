@@ -19,4 +19,4 @@ Local accessibility and usability decisions for the icon frame. The repo-wide ru
 
 ## Verified by
 
-The plays in `apps/storybook/src/primitives/icon-frame/` check the decorative `span`, `render`, the size and shape attributes, the 32px frame with a 16px icon at `sm`, and the tint of `variant="color"` against `plain`; axe runs on every story in the `storybook` and `storybook-dark` projects.
+The plays in `apps/storybook/src/primitives/icon-frame/` check that the frame is hidden from assistive technology, that the frame and its icon grow with each size and that an icon can keep its own size. The shapes and the tint of `variant="color"` are stories in `Primitives/IconFrame/Variants`, not assertions; axe runs on every story in the `storybook` and `storybook-dark` projects.

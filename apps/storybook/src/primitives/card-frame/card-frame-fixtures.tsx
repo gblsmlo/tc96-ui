@@ -69,12 +69,12 @@ export const FrameWithStackedCards = (props: CardFrameProps) =>
   composeFrame(props, {
     children: (
       <>
-        <Card>
+        <Card data-testid="first-card">
           <CardPanel>
             <p className="text-sm">The first card holds one group.</p>
           </CardPanel>
         </Card>
-        <Card>
+        <Card data-testid="second-card">
           <CardPanel>
             <p className="text-sm">The second card holds another group.</p>
           </CardPanel>

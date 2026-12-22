@@ -1,19 +1,15 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Form } from '@tc96/primitives/form'
 import { fn } from 'storybook/test'
+import preview from '../../../.storybook/preview'
 import { EmailForm, FormColumn } from './form-fixtures.tsx'
 
-const meta = {
+const meta = preview.meta({
   title: 'Primitives/Form',
   component: Form,
   tags: ['autodocs'],
-  args: { onFormSubmit: fn() },
   decorators: [FormColumn],
+  args: { onFormSubmit: fn() },
   render: (args) => <EmailForm {...args} />,
-} satisfies Meta<typeof Form>
+})
 
-export default meta
-
-type Story = StoryObj<typeof meta>
-
-export const Default: Story = {}
+export const Default = meta.story()

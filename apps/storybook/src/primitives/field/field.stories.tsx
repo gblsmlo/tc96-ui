@@ -1,4 +1,3 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
 import {
   Field,
   FieldControl,
@@ -8,9 +7,10 @@ import {
   FieldLabel,
   FieldValidity,
 } from '@tc96/primitives/field'
+import preview from '../../../.storybook/preview'
 import { FieldColumn, NameField } from './field-fixtures.tsx'
 
-const meta = {
+const meta = preview.meta({
   title: 'Primitives/Field',
   component: Field,
   subcomponents: {
@@ -24,10 +24,6 @@ const meta = {
   tags: ['autodocs'],
   decorators: [FieldColumn],
   render: (args) => <NameField {...args} />,
-} satisfies Meta<typeof Field>
+})
 
-export default meta
-
-type Story = StoryObj<typeof meta>
-
-export const Default: Story = {}
+export const Default = meta.story()

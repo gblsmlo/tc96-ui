@@ -1,6 +1,6 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Autocomplete } from '@tc96/primitives/autocomplete'
 import { expect, fn, isInaccessible, screen, waitFor } from 'storybook/test'
+import preview from '../../../.storybook/preview'
 import {
   AutocompleteBeforeNeighbour,
   AutocompleteCanvas,
@@ -18,18 +18,14 @@ import {
   triggerLabel,
 } from './autocomplete-fixtures.tsx'
 
-const meta = {
+const meta = preview.type<{ args: ComposedAutocompleteProps }>().meta({
   title: 'Primitives/Autocomplete/Behaviors',
   component: Autocomplete,
   tags: ['!autodocs'],
   decorators: [AutocompleteCanvas],
   args: { ...autocompleteArgs, onOpenChange: fn(), onValueChange: fn() },
   render: (args) => <ComposedAutocomplete {...args} />,
-} satisfies Meta<ComposedAutocompleteProps>
-
-export default meta
-
-type Story = StoryObj<typeof meta>
+})
 
 const { empty, label } = autocompleteArgs
 
@@ -39,7 +35,7 @@ const optionNames = () =>
 const statusTexts = () =>
   screen.getAllByRole('status').map((status) => status.textContent)
 
-export const FiltersAsYouType: Story = {
+export const FiltersAsYouType = meta.story({
   play: async ({ canvas, userEvent }) => {
     await userEvent.type(canvas.getByRole('combobox', { name: label }), 'an')
     await screen.findByRole('listbox')
@@ -50,9 +46,9 @@ export const FiltersAsYouType: Story = {
     await userEvent.keyboard('{Escape}')
     await waitFor(() => expect(screen.queryByRole('listbox')).toBeNull())
   },
-}
+})
 
-export const AnnouncesWhenNothingMatches: Story = {
+export const AnnouncesWhenNothingMatches = meta.story({
   play: async ({ canvas, userEvent }) => {
     await userEvent.type(canvas.getByRole('combobox', { name: label }), 'kiwi')
     await waitFor(() => expect(statusTexts()).toContain(empty))
@@ -60,9 +56,9 @@ export const AnnouncesWhenNothingMatches: Story = {
     await userEvent.keyboard('{Escape}')
     await waitFor(() => expect(screen.queryByRole('listbox')).toBeNull())
   },
-}
+})
 
-export const MarksTheInputWhileTheListIsEmpty: Story = {
+export const MarksTheInputWhileTheListIsEmpty = meta.story({
   play: async ({ canvas, userEvent }) => {
     const input = canvas.getByRole('combobox', { name: label })
     await userEvent.type(input, 'kiwi')
@@ -71,12 +67,14 @@ export const MarksTheInputWhileTheListIsEmpty: Story = {
     await userEvent.clear(input)
     await userEvent.type(input, 'ap')
     await waitFor(() => expect(input).not.toHaveAttribute('data-list-empty'))
+    const marked = input.hasAttribute('data-list-empty')
     await userEvent.keyboard('{Escape}')
     await waitFor(() => expect(screen.queryByRole('listbox')).toBeNull())
+    await expect(marked).toBe(false)
   },
-}
+})
 
-export const KeepsFreeText: Story = {
+export const KeepsFreeText = meta.story({
   play: async ({ args, canvas, userEvent }) => {
     const input = canvas.getByRole('combobox', { name: label })
     await userEvent.type(input, 'Kiwi')
@@ -90,9 +88,9 @@ export const KeepsFreeText: Story = {
     await expect(input).not.toHaveFocus()
     await expect(input).toHaveValue('Kiwi')
   },
-}
+})
 
-export const FillsInputOnSelect: Story = {
+export const FillsInputOnSelect = meta.story({
   play: async ({ args, canvas, userEvent }) => {
     const input = canvas.getByRole('combobox', { name: label })
     await userEvent.type(input, 'pea')
@@ -111,9 +109,9 @@ export const FillsInputOnSelect: Story = {
     await waitFor(() => expect(screen.queryByRole('listbox')).toBeNull())
     await expect(input).toHaveValue('Peach')
   },
-}
+})
 
-export const HighlightingKeepsTheTypedText: Story = {
+export const HighlightingKeepsTheTypedText = meta.story({
   play: async ({ canvas, userEvent }) => {
     const input = canvas.getByRole('combobox', { name: label })
     await userEvent.type(input, 'pea')
@@ -128,9 +126,30 @@ export const HighlightingKeepsTheTypedText: Story = {
     await userEvent.keyboard('{Escape}')
     await waitFor(() => expect(screen.queryByRole('listbox')).toBeNull())
   },
-}
+})
 
-export const ClickDoesNotOpen: Story = {
+export const DisabledOptionIgnoresEnter = meta.story({
+  args: { disabledOption: 'Peach' },
+  play: async ({ args, canvas, userEvent }) => {
+    const input = canvas.getByRole('combobox', { name: label })
+    await userEvent.type(input, 'pea')
+    await screen.findByRole('listbox')
+    await userEvent.keyboard('{ArrowDown}')
+    const disabled = screen.getByRole('option', { name: 'Peach' })
+    await waitFor(() => expect(disabled).toHaveAttribute('data-highlighted'))
+    await expect(disabled).toHaveAttribute('aria-disabled', 'true')
+    await userEvent.keyboard('{Enter}')
+    await expect(screen.getByRole('listbox')).toBeVisible()
+    await userEvent.keyboard('{Escape}')
+    await waitFor(() => expect(screen.queryByRole('listbox')).toBeNull())
+    await expect(args.onValueChange).not.toHaveBeenCalledWith(
+      'Peach',
+      expect.anything(),
+    )
+  },
+})
+
+export const ClickDoesNotOpen = meta.story({
   play: async ({ args, canvas, userEvent }) => {
     const input = canvas.getByRole('combobox', { name: label })
     await userEvent.click(input)
@@ -139,9 +158,9 @@ export const ClickDoesNotOpen: Story = {
     await expect(screen.queryByRole('listbox')).toBeNull()
     await expect(args.onOpenChange).not.toHaveBeenCalled()
   },
-}
+})
 
-export const ArrowDownOpens: Story = {
+export const ArrowDownOpens = meta.story({
   play: async ({ args, canvas, userEvent }) => {
     const input = canvas.getByRole('combobox', { name: label })
     await userEvent.click(input)
@@ -157,9 +176,9 @@ export const ArrowDownOpens: Story = {
     await userEvent.keyboard('{Escape}')
     await waitFor(() => expect(screen.queryByRole('listbox')).toBeNull())
   },
-}
+})
 
-export const OpensFromTrigger: Story = {
+export const OpensFromTrigger = meta.story({
   args: { showTrigger: true },
   play: async ({ args, canvas, userEvent }) => {
     const input = canvas.getByRole('combobox', { name: label })
@@ -174,9 +193,9 @@ export const OpensFromTrigger: Story = {
     await userEvent.keyboard('{Escape}')
     await waitFor(() => expect(screen.queryByRole('listbox')).toBeNull())
   },
-}
+})
 
-export const ClosesOnEscape: Story = {
+export const ClosesOnEscape = meta.story({
   play: async ({ args, canvas, userEvent }) => {
     const input = canvas.getByRole('combobox', { name: label })
     await userEvent.type(input, 'ap')
@@ -190,9 +209,9 @@ export const ClosesOnEscape: Story = {
     await expect(input).toHaveAttribute('aria-expanded', 'false')
     await expect(input).toHaveValue('ap')
   },
-}
+})
 
-export const ClearsText: Story = {
+export const ClearsText = meta.story({
   args: { defaultValue: 'Mango', showClear: true },
   play: async ({ args, canvas, userEvent }) => {
     const input = canvas.getByRole('combobox', { name: label })
@@ -202,14 +221,14 @@ export const ClearsText: Story = {
       '',
       expect.objectContaining({ reason: 'clear-press' }),
     )
-    await expect(input).toHaveValue('')
     await waitFor(() =>
       expect(canvas.queryByRole('button', { name: clearLabel })).toBeNull(),
     )
+    await expect(input).toHaveValue('')
   },
-}
+})
 
-export const TriggerHidesWhileClearShows: Story = {
+export const TriggerHidesWhileClearShows = meta.story({
   args: { defaultValue: 'Mango', showClear: true, showTrigger: true },
   play: async ({ canvas, userEvent }) => {
     await expect(canvas.getByRole('button', { name: clearLabel })).toBeVisible()
@@ -226,9 +245,9 @@ export const TriggerHidesWhileClearShows: Story = {
     await userEvent.keyboard('{Escape}')
     await waitFor(() => expect(screen.queryByRole('listbox')).toBeNull())
   },
-}
+})
 
-export const CompletesInline: Story = {
+export const CompletesInline = meta.story({
   args: { mode: 'both' },
   play: async ({ canvas, userEvent }) => {
     const input = canvas.getByRole('combobox', { name: label })
@@ -242,9 +261,9 @@ export const CompletesInline: Story = {
     await userEvent.keyboard('{Escape}')
     await waitFor(() => expect(screen.queryByRole('listbox')).toBeNull())
   },
-}
+})
 
-export const AutoHighlightsFirstMatch: Story = {
+export const AutoHighlightsFirstMatch = meta.story({
   args: { autoHighlight: true },
   play: async ({ args, canvas, userEvent }) => {
     const input = canvas.getByRole('combobox', { name: label })
@@ -262,9 +281,9 @@ export const AutoHighlightsFirstMatch: Story = {
     await waitFor(() => expect(screen.queryByRole('listbox')).toBeNull())
     await expect(input).toHaveValue('Banana')
   },
-}
+})
 
-export const GroupsFollowTheFilter: Story = {
+export const GroupsFollowTheFilter = meta.story({
   args: { defaultOpen: true },
   render: (args) => <GroupedAutocomplete {...args} />,
   play: async ({ canvas, userEvent }) => {
@@ -282,9 +301,9 @@ export const GroupsFollowTheFilter: Story = {
     await userEvent.keyboard('{Escape}')
     await waitFor(() => expect(screen.queryByRole('listbox')).toBeNull())
   },
-}
+})
 
-export const LimitsTheList: Story = {
+export const LimitsTheList = meta.story({
   args: { limit: 3 },
   play: async ({ canvas, userEvent }) => {
     await userEvent.type(canvas.getByRole('combobox', { name: label }), 'a')
@@ -295,20 +314,22 @@ export const LimitsTheList: Story = {
     await userEvent.keyboard('{Escape}')
     await waitFor(() => expect(screen.queryByRole('listbox')).toBeNull())
   },
-}
+})
 
-export const AnnouncesHowManyMoreMatch: Story = {
+export const AnnouncesHowManyMoreMatch = meta.story({
   render: (args) => <LimitedAutocomplete {...args} />,
   play: async ({ canvas, userEvent }) => {
     await userEvent.type(canvas.getByRole('combobox', { name: label }), 'a')
     await screen.findByRole('listbox')
     await waitFor(() => expect(statusTexts()).toContain(moreResultsText(4)))
+    const announced = statusTexts()
     await userEvent.keyboard('{Escape}')
     await waitFor(() => expect(screen.queryByRole('listbox')).toBeNull())
+    await expect(announced).toContain(moreResultsText(4))
   },
-}
+})
 
-export const DisabledIsSkippedByTab: Story = {
+export const DisabledIsSkippedByTab = meta.story({
   args: { disabled: true, showTrigger: true },
   render: (args) => <AutocompleteBeforeNeighbour {...args} />,
   play: async ({ canvas, userEvent }) => {
@@ -316,18 +337,18 @@ export const DisabledIsSkippedByTab: Story = {
     await userEvent.tab()
     await expect(canvas.getByRole('button', { name: 'Next' })).toHaveFocus()
   },
-}
+})
 
-export const NamedAndDescribedByTheField: Story = {
+export const TakesItsNameAndDescriptionFromTheField = meta.story({
   render: (args) => <FieldAutocomplete {...args} />,
   play: async ({ canvas }) => {
     await expect(
       canvas.getByRole('combobox', { name: label }),
     ).toHaveAccessibleDescription(fieldDescription)
   },
-}
+})
 
-export const SubmitsThePickedOption: Story = {
+export const SubmitsThePickedOption = meta.story({
   args: { onSubmit: fn() },
   render: (args) => <AutocompleteInForm {...args} />,
   play: async ({ args, canvas, userEvent }) => {
@@ -337,9 +358,9 @@ export const SubmitsThePickedOption: Story = {
     await userEvent.click(canvas.getByRole('button', { name: 'Save' }))
     await expect(args.onSubmit).toHaveBeenLastCalledWith('Mango')
   },
-}
+})
 
-export const SubmitsFreeText: Story = {
+export const SubmitsFreeText = meta.story({
   args: { onSubmit: fn() },
   render: (args) => <AutocompleteInForm {...args} />,
   play: async ({ args, canvas, userEvent }) => {
@@ -349,18 +370,18 @@ export const SubmitsFreeText: Story = {
     await userEvent.click(canvas.getByRole('button', { name: 'Save' }))
     await expect(args.onSubmit).toHaveBeenLastCalledWith('Kiwi')
   },
-}
+})
 
-export const StartIconIsHiddenFromAssistiveTech: Story = {
+export const StartIconIsHiddenFromAssistiveTech = meta.story({
   args: { startAddon: true },
   play: async ({ canvasElement }) => {
     const icon = canvasElement.querySelector('svg') as SVGElement
     await expect(icon).toBeVisible()
     await expect(isInaccessible(icon)).toBe(true)
   },
-}
+})
 
-export const EachSizeIsTallerThanTheLast: Story = {
+export const EachSizeIsTallerThanTheLast = meta.story({
   render: (args) => <AutocompleteSizeColumn {...args} />,
   play: async ({ canvas }) => {
     const heights = ['sm', 'default', 'lg'].map(
@@ -372,4 +393,4 @@ export const EachSizeIsTallerThanTheLast: Story = {
     await expect(heights[1]).toBeGreaterThan(heights[0] as number)
     await expect(heights[2]).toBeGreaterThan(heights[1] as number)
   },
-}
+})

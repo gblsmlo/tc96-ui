@@ -49,5 +49,5 @@ cd apps/storybook && bunx vitest run --project=storybook src/ui/text
 ## Pointers
 
 - `ACCESSIBILITY.md` and `TOKENS.md` (this folder).
-- Stories: `apps/storybook/src/primitives/text/text.stories.tsx`, with the generated `Doc` page.
+- Stories: `apps/storybook/src/primitives/text/`, one file per group, with the generated `Doc` page.
 - Decision: `.specs/adr/0008-ui-owned-source.md`.

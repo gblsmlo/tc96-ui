@@ -2,6 +2,7 @@ import { Button } from '@tc96/primitives/button'
 import {
   Card,
   CardAction,
+  cardDensities,
   CardDescription,
   CardFooter,
   CardHeader,
@@ -70,6 +71,30 @@ const composeCard = (
         </CardFooter>
       )
     ) : null}
+  </Card>
+)
+
+export const CardDensityRow = () => (
+  <div className="flex flex-col gap-3">
+    {cardDensities.map((density) => (
+      <Card data-testid={density} density={density} key={density}>
+        <CardPanel>
+          <p data-testid={`${density}-content`}>{content}</p>
+        </CardPanel>
+      </Card>
+    ))}
+  </div>
+)
+
+export const NestedCards = () => (
+  <Card data-testid="outer" density="compact">
+    <CardPanel>
+      <Card data-testid="inner">
+        <CardPanel>
+          <p data-testid="inner-content">A card inside another card.</p>
+        </CardPanel>
+      </Card>
+    </CardPanel>
   </Card>
 )
 

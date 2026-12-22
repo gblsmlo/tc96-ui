@@ -50,5 +50,5 @@ cd apps/storybook && bunx vitest run --project=storybook src/ui/icon-frame
 ## Pointers
 
 - `ACCESSIBILITY.md` and `TOKENS.md` (this folder).
-- Stories: `apps/storybook/src/primitives/icon-frame/icon-frame.stories.tsx`, with the generated `Doc` page.
+- Stories: `apps/storybook/src/primitives/icon-frame/`, one file per group, with the generated `Doc` page.
 - Decisions: `.specs/adr/0008-ui-owned-source.md`, `.specs/adr/0006-flow-family-on-react-flow.md`.

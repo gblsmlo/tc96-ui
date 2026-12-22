@@ -1,10 +1,10 @@
+import { defineMain } from '@storybook/react-vite/node'
 import { dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import type { StorybookConfig } from '@storybook/react-vite'
 import remarkGfm from 'remark-gfm'
 import { storySourcePlugin } from './story-source-plugin.ts'
 
-const config: StorybookConfig = {
+export default defineMain({
   stories: ['../src/**/*.mdx', '../src/**/*.stories.@(ts|tsx)'],
   addons: [
     {
@@ -133,9 +133,7 @@ const config: StorybookConfig = {
       return 0
     },
   ],
-}
-
-export default config
+})
 
 function getAbsolutePath(value: string): string {
   return dirname(fileURLToPath(import.meta.resolve(`${value}/package.json`)))

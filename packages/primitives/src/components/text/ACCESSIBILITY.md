@@ -20,4 +20,4 @@ Local accessibility and usability decisions for the text element. The repo-wide 
 
 ## Verified by
 
-The plays in `apps/storybook/src/primitives/text/` check the default classes, the size scale, headings rendered through `render` and the truncated overflow; axe runs on every story in the `storybook` and `storybook-dark` projects.
+The plays in `apps/storybook/src/primitives/text/` check the size scale, headings rendered through `render`, the truncated overflow and a class that overrides the size; axe runs on every story in the `storybook` and `storybook-dark` projects.

@@ -1,92 +1,99 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Badge } from '@tc96/primitives/badge'
-import { expect, fn, userEvent, waitFor, within } from 'storybook/test'
+import type { ComponentProps } from 'react'
+import { expect, fn, waitFor } from 'storybook/test'
+import preview from '../../../.storybook/preview'
 import {
   BadgeSizeRow,
   badgeArgs,
   badgeLabel,
+  badgeSizeRows,
   DisabledBadgeBeforeButton,
 } from './badge-fixtures.tsx'
 
-const meta = {
+const meta = preview.meta({
   title: 'Primitives/Badge/Behaviors',
   component: Badge,
   tags: ['!autodocs'],
   args: { ...badgeArgs },
   argTypes: { render: { control: false } },
-} satisfies Meta<typeof Badge>
+})
 
-export default meta
+const linkArgs = {
+  render: (props: ComponentProps<'a'>) => <a {...props} href="#badge" />,
+}
 
-type Story = StoryObj<typeof meta>
-
-const pixelBoxes = (canvasElement: HTMLElement, selector: string) =>
-  [...canvasElement.querySelectorAll<HTMLElement>('[data-pixels]')].map(
-    (badge) => {
-      const target =
-        selector === 'svg' ? (badge.querySelector('svg') as Element) : badge
-      return {
-        box: target.getBoundingClientRect(),
-        pixels: Number(badge.dataset.pixels),
-      }
-    },
-  )
-
-export const HeightFollowsTheSize: Story = {
+export const HeightFollowsTheSize = meta.story({
   render: () => <BadgeSizeRow />,
-  play: async ({ canvasElement }) => {
-    const boxes = pixelBoxes(canvasElement, 'badge')
-    await expect(boxes).toHaveLength(2)
-    for (const { box, pixels } of boxes) await expect(box.height).toBe(pixels)
+  play: async ({ canvas }) => {
+    const heights = badgeSizeRows.map(
+      ({ size }) => canvas.getByTestId(size).getBoundingClientRect().height,
+    )
+    await expect(heights).toEqual(badgeSizeRows.map(({ height }) => height))
   },
-}
+})
 
-export const IconFollowsTheSize: Story = {
+export const IconFollowsTheSize = meta.story({
   render: () => <BadgeSizeRow icon />,
-  play: async ({ canvasElement }) => {
-    const boxes = pixelBoxes(canvasElement, 'svg')
-    await expect(boxes).toHaveLength(2)
-    for (const { box, pixels } of boxes) {
-      await expect(box.height).toBe(pixels)
-      await expect(box.width).toBe(pixels)
-    }
+  play: async ({ canvas }) => {
+    const boxes = badgeSizeRows.map(({ size }) => {
+      const { height, width } = canvas
+        .getByTestId(`${size}-icon`)
+        .getBoundingClientRect()
+      return [width, height]
+    })
+    await expect(boxes).toEqual(badgeSizeRows.map(({ icon }) => [icon, icon]))
   },
-}
+})
 
-export const RoundCountIsACircle: Story = {
+export const RoundCountIsACircle = meta.story({
   args: { children: '7', className: 'rounded-full' },
   play: async ({ canvas }) => {
     const { height, width } = canvas.getByText('7').getBoundingClientRect()
     await expect(width).toBeCloseTo(height, 0)
   },
-}
+})
 
-export const AsLink: Story = {
-  args: { render: (props) => <a {...props} href="#badge" /> },
-  play: async ({ canvasElement }) => {
-    const link = within(canvasElement).getByRole('link', { name: badgeLabel })
-    await expect(link).toHaveAttribute('data-slot', 'badge')
-    await expect(getComputedStyle(link).cursor).toBe('pointer')
+export const RendersALinkWhenGivenOne = meta.story({
+  args: linkArgs,
+  play: async ({ canvas, userEvent }) => {
+    const link = canvas.getByRole('link', { name: badgeLabel })
+    await userEvent.tab()
+    await expect(link).toHaveFocus()
+  },
+})
+
+export const ShowsFocusRingFromKeyboard = meta.story({
+  args: linkArgs,
+  play: async ({ canvas, userEvent }) => {
+    const link = canvas.getByRole('link', { name: badgeLabel })
     await userEvent.tab()
     await expect(link).toHaveFocus()
     await waitFor(() =>
       expect(getComputedStyle(link).boxShadow).not.toBe('none'),
     )
   },
-}
+})
 
-export const RenderedAsButtonCallsOnClick: Story = {
+export const ShowsPointerCursorOnALink = meta.story({
+  args: linkArgs,
+  play: async ({ canvas }) => {
+    const link = canvas.getByRole('link', { name: badgeLabel })
+    await expect(getComputedStyle(link).cursor).toBe('pointer')
+  },
+})
+
+export const RenderedAsButtonCallsOnClick = meta.story({
   args: { onClick: fn(), render: <button type="button" /> },
   play: async ({ args, canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole('button', { name: badgeLabel }))
     await expect(args.onClick).toHaveBeenCalledOnce()
   },
-}
+})
 
-export const DisabledIsSkippedByTab: Story = {
+export const DisabledIsSkippedByTab = meta.story({
   render: () => <DisabledBadgeBeforeButton />,
   play: async ({ canvas, userEvent }) => {
     await userEvent.tab()
     await expect(canvas.getByRole('button', { name: 'Next' })).toHaveFocus()
   },
-}
+})

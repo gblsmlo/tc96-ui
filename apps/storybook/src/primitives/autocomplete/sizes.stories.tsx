@@ -1,6 +1,6 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Autocomplete } from '@tc96/primitives/autocomplete'
 import { fn } from 'storybook/test'
+import preview from '../../../.storybook/preview'
 import {
   AutocompleteCanvas,
   autocompleteArgs,
@@ -8,19 +8,15 @@ import {
   type ComposedAutocompleteProps,
 } from './autocomplete-fixtures.tsx'
 
-const meta = {
+const meta = preview.type<{ args: ComposedAutocompleteProps }>().meta({
   title: 'Primitives/Autocomplete/Sizes',
   component: Autocomplete,
   tags: ['!autodocs'],
   decorators: [AutocompleteCanvas],
   args: { ...autocompleteArgs, onOpenChange: fn(), onValueChange: fn() },
   render: (args) => <ComposedAutocomplete {...args} />,
-} satisfies Meta<ComposedAutocompleteProps>
+})
 
-export default meta
+export const Small = meta.story({ args: { size: 'sm' } })
 
-type Story = StoryObj<typeof meta>
-
-export const Small: Story = { args: { size: 'sm' } }
-
-export const Large: Story = { args: { size: 'lg' } }
+export const Large = meta.story({ args: { size: 'lg' } })

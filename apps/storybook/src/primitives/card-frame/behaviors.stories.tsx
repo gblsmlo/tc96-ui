@@ -1,6 +1,6 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
 import { CardFrame } from '@tc96/primitives/card'
 import { expect } from 'storybook/test'
+import preview from '../../../.storybook/preview'
 import { CardCanvas } from '../card/card-fixtures.tsx'
 import {
   FrameWithStackedCards,
@@ -9,11 +9,10 @@ import {
   SampleFrame,
 } from './card-frame-fixtures.tsx'
 
-const meta = {
+const meta = preview.meta({
   title: 'Primitives/CardFrame/Behaviors',
   component: CardFrame,
   tags: ['!autodocs'],
-  argTypes: { render: { control: false } },
   decorators: [
     (Story) => (
       <CardCanvas>
@@ -21,14 +20,11 @@ const meta = {
       </CardCanvas>
     ),
   ],
+  argTypes: { render: { control: false } },
   render: (args) => <SampleFrame {...args} />,
-} satisfies Meta<typeof CardFrame>
+})
 
-export default meta
-
-type Story = StoryObj<typeof meta>
-
-export const ActionIsCenteredBesideTheHeader: Story = {
+export const ActionIsCenteredBesideTheHeader = meta.story({
   play: async ({ canvas }) => {
     const titleBox = canvas.getByText(frameTitle).getBoundingClientRect()
     const descriptionBox = canvas
@@ -43,18 +39,13 @@ export const ActionIsCenteredBesideTheHeader: Story = {
     const actionMiddle = (action.top + action.bottom) / 2
     await expect(Math.abs(headerMiddle - actionMiddle)).toBeLessThanOrEqual(1)
   },
-}
+})
 
-export const StackedCardsOverlapTheirBorders: Story = {
+export const StackedCardsOverlapTheirBorders = meta.story({
   render: (args) => <FrameWithStackedCards {...args} />,
   play: async ({ canvas }) => {
-    const card = (text: string) => {
-      const found = canvas.getByText(text).closest('[data-slot="card"]')
-      if (!found) throw new Error(`No card holds "${text}"`)
-      return found.getBoundingClientRect()
-    }
-    const first = card('The first card holds one group.')
-    const second = card('The second card holds another group.')
+    const first = canvas.getByTestId('first-card').getBoundingClientRect()
+    const second = canvas.getByTestId('second-card').getBoundingClientRect()
     await expect(Math.round(first.bottom - second.top)).toBe(2)
   },
-}
+})

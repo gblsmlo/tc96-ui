@@ -1,5 +1,6 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Input } from '@tc96/primitives/input'
+import { fn } from 'storybook/test'
+import preview from '../../../.storybook/preview'
 import {
   InputColumn,
   inputSizes,
@@ -7,16 +8,10 @@ import {
   LabeledInput,
 } from './input-fixtures.tsx'
 
-const meta = {
+const meta = preview.meta({
   title: 'Primitives/Input',
   component: Input,
   tags: ['autodocs'],
-  decorators: [InputColumn],
-  render: (args) => <LabeledInput {...args} />,
-  argTypes: {
-    size: { control: 'select', options: inputSizes },
-    type: { control: 'select', options: inputTypes },
-  },
   parameters: {
     controls: {
       include: [
@@ -35,10 +30,13 @@ const meta = {
       },
     },
   },
-} satisfies Meta<typeof Input>
+  decorators: [InputColumn],
+  args: { onValueChange: fn() },
+  argTypes: {
+    size: { control: 'select', options: inputSizes },
+    type: { control: 'select', options: inputTypes },
+  },
+  render: (args) => <LabeledInput {...args} />,
+})
 
-export default meta
-
-type Story = StoryObj<typeof meta>
-
-export const Default: Story = {}
+export const Default = meta.story()

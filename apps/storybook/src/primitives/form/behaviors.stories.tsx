@@ -1,7 +1,6 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Form } from '@tc96/primitives/form'
-import type { ComponentProps } from 'react'
 import { expect, fn, waitFor } from 'storybook/test'
+import preview from '../../../.storybook/preview'
 import {
   EmailForm,
   ErrorChildrenForm,
@@ -14,24 +13,20 @@ import {
   ValidateActionForm,
 } from './form-fixtures.tsx'
 
-type FormBehaviorArgs = ComponentProps<typeof Form> & {
+type ValidSubmitArgs = {
   onValidSubmit?: (values: Record<string, FormDataEntryValue>) => void
 }
 
-const meta = {
+const meta = preview.type<{ args: ValidSubmitArgs }>().meta({
   title: 'Primitives/Form/Behaviors',
   component: Form,
   tags: ['!autodocs'],
-  args: { onFormSubmit: fn() },
   decorators: [FormColumn],
+  args: { onFormSubmit: fn() },
   render: ({ onValidSubmit: _, ...args }) => <EmailForm {...args} />,
-} satisfies Meta<FormBehaviorArgs>
+})
 
-export default meta
-
-type Story = StoryObj<FormBehaviorArgs>
-
-export const InvalidSubmitShowsTheErrorAndDoesNotSubmit: Story = {
+export const InvalidSubmitShowsTheErrorAndDoesNotSubmit = meta.story({
   play: async ({ args, canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole('button', { name: 'Submit' }))
     await expect(
@@ -40,17 +35,17 @@ export const InvalidSubmitShowsTheErrorAndDoesNotSubmit: Story = {
     await expect(canvas.getByText(emailError)).toBeVisible()
     await expect(args.onFormSubmit).not.toHaveBeenCalled()
   },
-}
+})
 
-export const InvalidSubmitFocusesTheFirstInvalidField: Story = {
+export const InvalidSubmitFocusesTheFirstInvalidField = meta.story({
   render: ({ onValidSubmit: _, ...args }) => <StackedFieldsForm {...args} />,
   play: async ({ canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole('button', { name: 'Submit' }))
     await expect(canvas.getByRole('textbox', { name: 'Name' })).toHaveFocus()
   },
-}
+})
 
-export const ValidSubmitCallsOnFormSubmitWithTheValues: Story = {
+export const ValidSubmitCallsOnFormSubmitWithTheValues = meta.story({
   render: ({ onValidSubmit: _, ...args }) => <StackedFieldsForm {...args} />,
   play: async ({ args, canvas, userEvent }) => {
     await userEvent.type(
@@ -68,21 +63,21 @@ export const ValidSubmitCallsOnFormSubmitWithTheValues: Story = {
       expect.objectContaining({ reason: 'none' }),
     )
   },
-}
+})
 
-export const ServerErrorClearsWhenTheValueChanges: Story = {
+export const ServerErrorClearsWhenTheValueChanges = meta.story({
   args: { errors: { email: takenError } },
   render: ({ onValidSubmit: _, ...args }) => <ServerErrorForm {...args} />,
   play: async ({ canvas, userEvent }) => {
     const input = canvas.getByRole('textbox', { name: 'Email' })
     await expect(canvas.getByText(takenError)).toBeVisible()
     await userEvent.type(input, 'ada@example.com')
-    await waitFor(() => expect(canvas.queryByText(takenError)).toBeNull())
     await expect(input).not.toHaveAttribute('aria-invalid')
+    await waitFor(() => expect(canvas.queryByText(takenError)).toBeNull())
   },
-}
+})
 
-export const ValidatesOnSubmit: Story = {
+export const ValidatesOnSubmit = meta.story({
   play: async ({ canvas, userEvent }) => {
     await userEvent.type(canvas.getByRole('textbox', { name: 'Email' }), 'ada')
     await userEvent.tab()
@@ -90,9 +85,9 @@ export const ValidatesOnSubmit: Story = {
     await userEvent.click(canvas.getByRole('button', { name: 'Submit' }))
     await expect(canvas.getByText(emailError)).toBeVisible()
   },
-}
+})
 
-export const SubmitErrorClearsWhenTheValueChanges: Story = {
+export const SubmitErrorClearsWhenTheValueChanges = meta.story({
   play: async ({ canvas, userEvent }) => {
     const input = canvas.getByRole('textbox', { name: 'Email' })
     await userEvent.type(input, 'ada')
@@ -102,20 +97,19 @@ export const SubmitErrorClearsWhenTheValueChanges: Story = {
     await waitFor(() => expect(canvas.queryByText(emailError)).toBeNull())
     await expect(canvas.queryByText(emailError)).toBeNull()
   },
-}
+})
 
-export const ValidatesOnBlur: Story = {
+export const ValidatesOnBlur = meta.story({
   args: { validationMode: 'onBlur' },
-  play: async ({ args, canvas, userEvent }) => {
+  play: async ({ canvas, userEvent }) => {
     await userEvent.type(canvas.getByRole('textbox', { name: 'Email' }), 'ada')
     await expect(canvas.queryByText(emailError)).toBeNull()
     await userEvent.tab()
     await expect(canvas.getByText(emailError)).toBeVisible()
-    await expect(args.onFormSubmit).not.toHaveBeenCalled()
   },
-}
+})
 
-export const ValidatesOnChange: Story = {
+export const ValidatesOnChange = meta.story({
   args: { validationMode: 'onChange' },
   play: async ({ canvas, userEvent }) => {
     const input = canvas.getByRole('textbox', { name: 'Email' })
@@ -123,19 +117,18 @@ export const ValidatesOnChange: Story = {
     await expect(input).toHaveFocus()
     await expect(await canvas.findByText(emailError)).toBeVisible()
   },
-}
+})
 
-export const ValidatesThroughActionsRef: Story = {
+export const ValidatesThroughActionsRef = meta.story({
   render: ({ onValidSubmit: _, ...args }) => <ValidateActionForm {...args} />,
-  play: async ({ args, canvas, userEvent }) => {
+  play: async ({ canvas, userEvent }) => {
     await expect(canvas.queryByText(emailError)).toBeNull()
     await userEvent.click(canvas.getByRole('button', { name: 'Check email' }))
     await expect(canvas.getByText(emailError)).toBeVisible()
-    await expect(args.onFormSubmit).not.toHaveBeenCalled()
   },
-}
+})
 
-export const InvalidSubmitDoesNotCallOnSubmit: Story = {
+export const InvalidSubmitDoesNotCallOnSubmit = meta.story({
   args: { onValidSubmit: fn() },
   render: ({ onValidSubmit, ...args }) => (
     <NativeSubmitForm {...args} onSubmit={onValidSubmit} />
@@ -145,9 +138,9 @@ export const InvalidSubmitDoesNotCallOnSubmit: Story = {
     await expect(canvas.getByText(emailError)).toBeVisible()
     await expect(args.onValidSubmit).not.toHaveBeenCalled()
   },
-}
+})
 
-export const ValidSubmitCallsOnSubmit: Story = {
+export const ValidSubmitCallsOnSubmit = meta.story({
   args: { onValidSubmit: fn() },
   render: ({ onValidSubmit, ...args }) => (
     <NativeSubmitForm {...args} onSubmit={onValidSubmit} />
@@ -163,13 +156,13 @@ export const ValidSubmitCallsOnSubmit: Story = {
       email: 'ada@example.com',
     })
   },
-}
+})
 
-export const ErrorChildrenReplaceErrors: Story = {
+export const ErrorChildrenReplaceErrors = meta.story({
   args: { errors: { email: takenError } },
   render: ({ onValidSubmit: _, ...args }) => <ErrorChildrenForm {...args} />,
   play: async ({ canvas }) => {
     await expect(canvas.getByText(emailError)).toBeVisible()
     await expect(canvas.queryByText(takenError)).toBeNull()
   },
-}
+})

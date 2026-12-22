@@ -1,5 +1,5 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Field } from '@tc96/primitives/field'
+import preview from '../../../.storybook/preview'
 import {
   EmailValidityField,
   FieldColumn,
@@ -10,44 +10,40 @@ import {
   VolumeField,
 } from './field-fixtures.tsx'
 
-const meta = {
+const meta = preview.meta({
   title: 'Primitives/Field/Layouts',
   component: Field,
   tags: ['!autodocs'],
   decorators: [FieldColumn],
   render: (args) => <NameField {...args} />,
-} satisfies Meta<typeof Field>
-
-export default meta
-
-type Story = StoryObj<typeof meta>
+})
 
 /** When the label says enough and no help text is needed. */
-export const WithoutDescription: Story = {
+export const WithoutDescription = meta.story({
   render: (args) => <NameField {...args} description={false} />,
-}
+})
 
 /** When the answer takes more than one line. */
-export const WithTextarea: Story = {
+export const WithTextarea = meta.story({
   render: (args) => <NotesField {...args} />,
-}
+})
 
 /** When the whole row should toggle a checkbox. */
-export const CheckboxInLabel: Story = {
+export const CheckboxInLabel = meta.story({
   render: (args) => <TermsField {...args} />,
-}
+})
 
 /** When one field holds a group of options, each with its own label. */
-export const RadioItems: Story = {
+export const RadioItems = meta.story({
   render: (args) => <SizeRadioField {...args} />,
-}
+})
 
 /** When the control is a native input that `Input` does not style, such as a range. */
-export const WithFieldControl: Story = {
+export const WithFieldControl = meta.story({
   render: (args) => <VolumeField {...args} />,
-}
+})
 
 /** When the field shows feedback of its own from the validity state. */
-export const WithValidity: Story = {
+export const WithValidity = meta.story({
   render: (args) => <EmailValidityField {...args} />,
-}
+})

@@ -1,6 +1,6 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Checkbox } from '@tc96/primitives/checkbox'
 import { expect, fireEvent, fn } from 'storybook/test'
+import preview from '../../../.storybook/preview'
 import {
   CheckboxBeforeNeighbour,
   CheckboxForm,
@@ -11,20 +11,16 @@ import {
   LabeledCheckbox,
 } from './checkbox-fixtures.tsx'
 
-const meta = {
+const meta = preview.type<{ args: CheckboxStoryArgs }>().meta({
   title: 'Primitives/Checkbox/Behaviors',
   component: Checkbox,
   tags: ['!autodocs'],
   args: { ...checkboxArgs, onCheckedChange: fn() },
   argTypes: { render: { control: false } },
   render: (args) => <LabeledCheckbox {...args} />,
-} satisfies Meta<CheckboxStoryArgs>
+})
 
-export default meta
-
-type Story = StoryObj<typeof meta>
-
-export const TogglesOnClick: Story = {
+export const TogglesOnClick = meta.story({
   play: async ({ args, canvas, userEvent }) => {
     const checkbox = canvas.getByRole('checkbox', { name: checkboxLabel })
     await userEvent.click(checkbox)
@@ -40,9 +36,9 @@ export const TogglesOnClick: Story = {
     )
     await expect(checkbox).not.toBeChecked()
   },
-}
+})
 
-export const TogglesOnLabelClick: Story = {
+export const TogglesOnLabelClick = meta.story({
   play: async ({ args, canvas, userEvent }) => {
     await userEvent.click(canvas.getByText(checkboxLabel))
     await expect(args.onCheckedChange).toHaveBeenLastCalledWith(
@@ -53,9 +49,9 @@ export const TogglesOnLabelClick: Story = {
       canvas.getByRole('checkbox', { name: checkboxLabel }),
     ).toBeChecked()
   },
-}
+})
 
-export const TogglesOnSpace: Story = {
+export const TogglesOnSpace = meta.story({
   play: async ({ args, canvas, userEvent }) => {
     const checkbox = canvas.getByRole('checkbox', { name: checkboxLabel })
     await userEvent.tab()
@@ -73,9 +69,9 @@ export const TogglesOnSpace: Story = {
     )
     await expect(checkbox).not.toBeChecked()
   },
-}
+})
 
-export const IndeterminateStaysMixedOnClick: Story = {
+export const IndeterminateStaysMixedOnClick = meta.story({
   args: { indeterminate: true },
   play: async ({ args, canvas, userEvent }) => {
     const checkbox = canvas.getByRole('checkbox', { name: checkboxLabel })
@@ -86,9 +82,9 @@ export const IndeterminateStaysMixedOnClick: Story = {
     )
     await expect(checkbox).toBePartiallyChecked()
   },
-}
+})
 
-export const DisabledIgnoresClicks: Story = {
+export const DisabledIgnoresClicks = meta.story({
   args: { disabled: true },
   play: async ({ args, canvas }) => {
     const checkbox = canvas.getByRole('checkbox', { name: checkboxLabel })
@@ -98,18 +94,18 @@ export const DisabledIgnoresClicks: Story = {
     await expect(args.onCheckedChange).not.toHaveBeenCalled()
     await expect(checkbox).not.toBeChecked()
   },
-}
+})
 
-export const DisabledIsSkippedByTab: Story = {
+export const DisabledIsSkippedByTab = meta.story({
   args: { disabled: true },
   render: (args) => <CheckboxBeforeNeighbour {...args} />,
   play: async ({ canvas, userEvent }) => {
     await userEvent.tab()
     await expect(canvas.getByRole('button', { name: 'Next' })).toHaveFocus()
   },
-}
+})
 
-export const ReadOnlyIgnoresClickAndSpace: Story = {
+export const ReadOnlyIgnoresClickAndSpace = meta.story({
   args: { defaultChecked: true, readOnly: true },
   play: async ({ args, canvas, userEvent }) => {
     const checkbox = canvas.getByRole('checkbox', { name: checkboxLabel })
@@ -120,9 +116,9 @@ export const ReadOnlyIgnoresClickAndSpace: Story = {
     await expect(args.onCheckedChange).not.toHaveBeenCalled()
     await expect(checkbox).toBeChecked()
   },
-}
+})
 
-export const RequiredShowsErrorOnSubmit: Story = {
+export const RequiredShowsErrorOnSubmit = meta.story({
   args: { required: true, onSubmit: fn() },
   render: ({ description: _description, onSubmit, ...args }) => (
     <CheckboxForm onSubmit={onSubmit}>
@@ -136,12 +132,26 @@ export const RequiredShowsErrorOnSubmit: Story = {
     await expect(checkbox).toHaveAccessibleDescription(
       expect.stringContaining('Check the box to continue.'),
     )
+  },
+})
+
+export const CheckingClearsTheRequiredError = meta.story({
+  args: { required: true, onSubmit: fn() },
+  render: ({ description: _description, onSubmit, ...args }) => (
+    <CheckboxForm onSubmit={onSubmit}>
+      <CheckboxInField {...args} />
+    </CheckboxForm>
+  ),
+  play: async ({ canvas, userEvent }) => {
+    const checkbox = canvas.getByRole('checkbox', { name: checkboxLabel })
+    await userEvent.click(canvas.getByRole('button', { name: 'Submit' }))
+    await expect(checkbox).toBeInvalid()
     await userEvent.click(checkbox)
     await expect(checkbox).not.toBeInvalid()
   },
-}
+})
 
-export const RequiredBlocksSubmitUntilChecked: Story = {
+export const RequiredBlocksSubmitUntilChecked = meta.story({
   args: { required: true, onSubmit: fn() },
   render: ({ description: _description, onSubmit, ...args }) => (
     <CheckboxForm onSubmit={onSubmit}>
@@ -156,9 +166,9 @@ export const RequiredBlocksSubmitUntilChecked: Story = {
     await userEvent.click(submit)
     await expect(args.onSubmit).toHaveBeenCalledOnce()
   },
-}
+})
 
-export const SubmitsCheckedAndUncheckedValues: Story = {
+export const SubmitsCheckedAndUncheckedValues = meta.story({
   args: { uncheckedValue: 'no', value: 'yes', onSubmit: fn() },
   render: ({ onSubmit, ...args }) => (
     <CheckboxForm onSubmit={onSubmit}>
@@ -173,9 +183,9 @@ export const SubmitsCheckedAndUncheckedValues: Story = {
     await userEvent.click(submit)
     await expect(args.onSubmit).toHaveBeenLastCalledWith({ updates: 'yes' })
   },
-}
+})
 
-export const EnterSubmitsFormWithoutToggling: Story = {
+export const EnterSubmitsFormWithoutToggling = meta.story({
   args: { onSubmit: fn() },
   render: ({ onSubmit, ...args }) => (
     <CheckboxForm onSubmit={onSubmit}>
@@ -190,4 +200,4 @@ export const EnterSubmitsFormWithoutToggling: Story = {
     await expect(args.onSubmit).toHaveBeenCalledOnce()
     await expect(checkbox).not.toBeChecked()
   },
-}
+})

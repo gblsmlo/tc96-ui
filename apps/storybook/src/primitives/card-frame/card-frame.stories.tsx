@@ -1,4 +1,3 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
 import {
   CardFrame,
   CardFrameAction,
@@ -7,10 +6,11 @@ import {
   CardFrameHeader,
   CardFrameTitle,
 } from '@tc96/primitives/card'
+import preview from '../../../.storybook/preview'
 import { CardCanvas } from '../card/card-fixtures.tsx'
 import { SampleFrame } from './card-frame-fixtures.tsx'
 
-const meta = {
+const meta = preview.meta({
   title: 'Primitives/CardFrame',
   component: CardFrame,
   subcomponents: {
@@ -21,7 +21,6 @@ const meta = {
     CardFrameTitle,
   },
   tags: ['autodocs'],
-  argTypes: { render: { control: false } },
   decorators: [
     (Story) => (
       <CardCanvas>
@@ -29,11 +28,8 @@ const meta = {
       </CardCanvas>
     ),
   ],
+  argTypes: { render: { control: false } },
   render: (args) => <SampleFrame {...args} />,
-} satisfies Meta<typeof CardFrame>
+})
 
-export default meta
-
-type Story = StoryObj<typeof meta>
-
-export const Default: Story = {}
+export const Default = meta.story()

@@ -1,8 +1,10 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
+import { addDays } from '@tc96/core/helpers/date'
 import { Calendar } from '@tc96/primitives/calendar'
-import { expect, screen, waitFor } from 'storybook/test'
+import { expect, fireEvent, screen, waitFor } from 'storybook/test'
+import preview from '../../../.storybook/preview'
 import {
   AppointmentPicker,
+  calendarToday,
   ComposedCalendar,
   FieldDatePicker,
   PickerCanvas,
@@ -10,18 +12,14 @@ import {
   PresetsCalendar,
 } from './calendar-fixtures.tsx'
 
-const meta = {
+const meta = preview.meta({
   title: 'Primitives/Calendar/Behaviors',
   component: Calendar,
   tags: ['!autodocs'],
   render: (args) => <ComposedCalendar {...args} />,
-} satisfies Meta<typeof Calendar>
+})
 
-export default meta
-
-type Story = StoryObj<typeof meta>
-
-export const SelectsTheClickedDay: Story = {
+export const SelectsTheClickedDay = meta.story({
   play: async ({ canvas, userEvent }) => {
     await userEvent.click(
       canvas.getByRole('button', { name: 'Saturday, June 20th, 2026' }),
@@ -32,9 +30,9 @@ export const SelectsTheClickedDay: Story = {
       }),
     ).toBeInTheDocument()
   },
-}
+})
 
-export const ArrowKeysMoveBetweenDays: Story = {
+export const ArrowKeysMoveBetweenDays = meta.story({
   play: async ({ canvas, userEvent }) => {
     await userEvent.click(
       canvas.getByRole('button', { name: 'Saturday, June 20th, 2026' }),
@@ -49,9 +47,9 @@ export const ArrowKeysMoveBetweenDays: Story = {
       canvas.getByRole('button', { name: 'Sunday, June 21st, 2026' }),
     ).toHaveFocus()
   },
-}
+})
 
-export const NextMonthButtonShowsTheNextMonth: Story = {
+export const NextMonthButtonShowsTheNextMonth = meta.story({
   play: async ({ canvas, userEvent }) => {
     await userEvent.click(
       canvas.getByRole('button', { name: 'Go to the Next Month' }),
@@ -60,9 +58,46 @@ export const NextMonthButtonShowsTheNextMonth: Story = {
       canvas.getByRole('grid', { name: 'July 2026' }),
     ).toBeInTheDocument()
   },
-}
+})
 
-export const PresetSelectsItsDay: Story = {
+export const TogglesEachDayWhenSeveralCanBePicked = meta.story({
+  args: { mode: 'multiple' },
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(
+      canvas.getByRole('button', { name: 'Saturday, June 20th, 2026' }),
+    )
+    const added = canvas.getByRole('button', {
+      name: 'Saturday, June 20th, 2026, selected',
+    })
+    await expect(
+      canvas.getByRole('button', {
+        name: 'Sunday, June 21st, 2026, selected',
+      }),
+    ).toBeVisible()
+    await userEvent.click(added)
+    await expect(
+      canvas.getByRole('button', { name: 'Saturday, June 20th, 2026' }),
+    ).toBeVisible()
+  },
+})
+
+export const DisabledDayIsNotSelected = meta.story({
+  args: { disabled: { before: addDays(calendarToday, -3) } },
+  play: async ({ canvas }) => {
+    const day = canvas.getByRole('button', {
+      name: 'Wednesday, June 10th, 2026',
+    })
+    await expect(day).toBeDisabled()
+    fireEvent.click(day)
+    await expect(
+      canvas.queryByRole('button', {
+        name: 'Wednesday, June 10th, 2026, selected',
+      }),
+    ).toBeNull()
+  },
+})
+
+export const PresetSelectsItsDay = meta.story({
   render: () => <PresetsCalendar />,
   play: async ({ canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole('button', { name: 'Last week' }))
@@ -70,9 +105,9 @@ export const PresetSelectsItsDay: Story = {
       canvas.getByRole('button', { name: 'Friday, June 12th, 2026, selected' }),
     ).toBeInTheDocument()
   },
-}
+})
 
-export const PicksARangeFromThePopover: Story = {
+export const PicksARangeFromThePopover = meta.story({
   decorators: [PickerCanvas],
   render: () => <PopoverRangeCalendar />,
   play: async ({ canvas, userEvent }) => {
@@ -88,9 +123,9 @@ export const PicksARangeFromThePopover: Story = {
     await waitFor(() => expect(screen.queryByRole('grid')).toBeNull())
     await expect(trigger).toHaveTextContent(' - ')
   },
-}
+})
 
-export const PicksADateFromTheField: Story = {
+export const PicksADateFromTheField = meta.story({
   decorators: [PickerCanvas],
   render: () => <FieldDatePicker />,
   play: async ({ canvas, userEvent }) => {
@@ -103,13 +138,13 @@ export const PicksADateFromTheField: Story = {
     await waitFor(() => expect(screen.queryByRole('grid')).toBeNull())
     await expect(trigger).not.toHaveTextContent('Pick a date')
   },
-}
+})
 
-export const SelectsAnAvailableTimeSlot: Story = {
+export const SelectsAnAvailableTimeSlot = meta.story({
   render: () => <AppointmentPicker />,
   play: async ({ canvas, userEvent }) => {
     const slot = canvas.getByRole('button', { name: '10:00' })
     await userEvent.click(slot)
     await expect(slot).toHaveAttribute('aria-pressed', 'true')
   },
-}
+})

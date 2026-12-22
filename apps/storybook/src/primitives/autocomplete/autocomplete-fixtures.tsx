@@ -43,6 +43,7 @@ interface AutocompleteOptionGroup {
 }
 
 export interface ComposedAutocompleteProps {
+  align?: ComponentProps<typeof AutocompletePopup>['align']
   autoHighlight?: boolean
   defaultOpen?: boolean
   defaultValue?: string
@@ -59,6 +60,7 @@ export interface ComposedAutocompleteProps {
   placeholder: string
   showClear?: boolean
   showTrigger?: boolean
+  side?: ComponentProps<typeof AutocompletePopup>['side']
   size?: AutocompleteInputProps['size']
   startAddon?: boolean
 }
@@ -129,10 +131,14 @@ const OptionItem = ({
 )
 
 const OptionsPopup = ({
+  align,
   disabledOption,
   empty,
-}: Readonly<Pick<ComposedAutocompleteProps, 'disabledOption' | 'empty'>>) => (
-  <AutocompletePopup>
+  side,
+}: Readonly<
+  Pick<ComposedAutocompleteProps, 'align' | 'disabledOption' | 'empty' | 'side'>
+>) => (
+  <AutocompletePopup align={align} side={side}>
     <AutocompleteEmpty>{empty}</AutocompleteEmpty>
     <AutocompleteList>
       {(item: AutocompleteOption) => (
@@ -180,6 +186,7 @@ const ComposedInput = ({
 )
 
 export const ComposedAutocomplete = ({
+  align,
   autoHighlight,
   defaultOpen,
   defaultValue,
@@ -191,6 +198,7 @@ export const ComposedAutocomplete = ({
   name,
   onOpenChange,
   onValueChange,
+  side,
   ...input
 }: Readonly<ComposedAutocompleteProps>) => (
   <Autocomplete
@@ -207,7 +215,12 @@ export const ComposedAutocomplete = ({
     onValueChange={onValueChange}
   >
     <ComposedInput {...input} />
-    <OptionsPopup disabledOption={disabledOption} empty={empty} />
+    <OptionsPopup
+      align={align}
+      disabledOption={disabledOption}
+      empty={empty}
+      side={side}
+    />
   </Autocomplete>
 )
 
