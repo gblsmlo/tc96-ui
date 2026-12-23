@@ -408,7 +408,7 @@ export const DealsMapTheStageToneToABadge: Story = {
     await expect(
       stageBadges.map((stage) => stage.getAttribute('data-tone')),
     ).toEqual(['warning', 'success'])
-    await expect(stageBadges[0]).toHaveClass('text-warning-foreground')
+    await expect(stageBadges[0]).toHaveClass('bg-warning/8')
   },
 }
 

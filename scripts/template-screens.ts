@@ -21,22 +21,27 @@ interface Playwright {
   }
 }
 
-const [app, ...pages] = process.argv.slice(2)
+const args = process.argv.slice(2)
+const runFlag = '--run='
+const runFolder =
+  args.find((arg) => arg.startsWith(runFlag))?.slice(runFlag.length) ??
+  'templates-and-pages'
+const [app, ...pages] = args.filter((arg) => !arg.startsWith(runFlag))
 if (!app || pages.length === 0) {
   console.error(
-    'Usage: bun scripts/template-screens.ts <app> <page>=<path> [<page>=<path>...]',
+    'Usage: bun scripts/template-screens.ts [--run=<folder of docs/runs>] <app> <page>=<path> [<page>=<path>...]',
   )
   process.exit(1)
 }
 
 const root = path.join(import.meta.dir, '..')
 const appFolder = path.join(root, 'apps', app)
-const screens = path.join(root, 'docs/runs/templates-and-pages/screens', app)
+const screens = path.join(root, 'docs/runs', runFolder, 'screens', app)
 const port = 6119
 const origin = `http://localhost:${port}`
 
-const run = (...args: string[]) =>
-  Bun.spawn(['bunx', 'vite', ...args], {
+const run = (...viteArgs: string[]) =>
+  Bun.spawn(['bunx', 'vite', ...viteArgs], {
     cwd: appFolder,
     stderr: 'inherit',
     stdout: 'ignore',

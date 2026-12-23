@@ -122,9 +122,7 @@ export function PropertyMultiSelectShell<TOption extends OptionLike>({
           ))}
           <PropertySurface
             aria-label={hasValue ? addLabel : undefined}
-            className={cn(
-              hasValue ? 'w-6 px-0' : 'gap-1.5 text-muted-foreground',
-            )}
+            className={hasValue ? 'w-6 px-0' : 'gap-1.5'}
             muted={!hasValue}
             onClick={openList}
             render={<button disabled={disabled} type="button" />}

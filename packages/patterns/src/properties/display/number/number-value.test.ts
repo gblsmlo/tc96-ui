@@ -23,4 +23,16 @@ describe('parseNumberPropertyValue', () => {
     expect(parseNumberPropertyValue('  ', { locale: 'pt-BR' })).toBeNull()
     expect(parseNumberPropertyValue('abc', { locale: 'pt-BR' })).toBeNaN()
   })
+
+  test('reads a minus sign only when negatives are allowed', () => {
+    const cents = { fractionDigits: 2, locale: 'pt-BR' }
+    const signed = { ...cents, allowNegative: true }
+    expect(parseNumberPropertyValue('-10,50', cents)).toBeNaN()
+    expect(parseNumberPropertyValue('-R$ 1.010,50', signed)).toBe(-101050)
+    expect(parseNumberPropertyValue('R$ -10', signed)).toBe(-1000)
+    expect(parseNumberPropertyValue('\u221210,50', signed)).toBe(-1050)
+    expect(parseNumberPropertyValue('-0', signed)).toBe(0)
+    expect(parseNumberPropertyValue('--1', signed)).toBeNaN()
+    expect(parseNumberPropertyValue('-', signed)).toBeNaN()
+  })
 })

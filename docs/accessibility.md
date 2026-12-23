@@ -12,7 +12,7 @@ Fonte única das regras, boas práticas e uso de acessibilidade e usabilidade do
 | 4. Config do Storybook | `apps/storybook/.storybook/preview.ts` | O `@storybook/addon-a11y` com `test: 'error'` roda o axe depois de cada story; as regras e exclusões que valem para todas as stories ficam aqui. |
 | 5. Runner | `@storybook/addon-vitest` em `apps/storybook/vitest.config.ts` | Executa render, `play` e axe no Chromium, nos projetos `storybook` (claro) e `storybook-dark` (escuro). |
 | 6. Desenvolvimento | Storybook (`bun run storybook`) | O painel a11y e o "Run tests" da sidebar mostram a violação enquanto se trabalha. |
-| 7. CI | `.github/workflows/storybook.yml`, job `play` | Roda a suíte inteira em 5 shards nos PRs `chore/release-*` e no disparo manual. O label `skip-storybook` e o input `skip-play` pulam só os plays; `storybook:build` e `docs:build` rodam. |
+| 7. CI | `.github/workflows/storybook.yml`, job `play` | Roda a suíte inteira em 8 shards nos PRs `chore/release-*` e no disparo manual. O label `skip-storybook` e o input `skip-play` pulam só os plays; `storybook:build` e `docs:build` rodam. |
 
 A validação de acessibilidade é das camadas 4 a 7. Nenhum script local de gate a substitui.
 
@@ -313,6 +313,8 @@ Contraste: a hora e a prévia lida usam `muted-foreground`, que sobre a linha se
 Contraste no plano de trás: título 13,30:1 (claro) e 18,11:1 (escuro), descrição em `muted-foreground` 5,02:1 e 6,03:1, e na linha com hover (`bg-accent`) 4,63:1 e 5,61:1.
 
 ### `Avatar`
+
+Desde 2026-12-23 o `AvatarFallback` traz `text-foreground`. Antes as iniciais herdavam a cor do texto em volta, e dentro de um texto `muted` mediam 4,25:1 no escuro (`Dashboard4`).
 
 Iniciais: As iniciais medem 12,19:1 no claro e 13,69:1 no escuro sobre o fallback.
 

@@ -32,6 +32,9 @@ export interface SettingsAccount1Props extends SettingsLoadProps {
   labels?: Partial<SettingsAccount1Labels>
   /** Called with the field id and its value when a field loses focus. */
   onFieldCommit?: (fieldId: string, value: string) => void
-  /** Called when the avatar button is clicked. */
+  /**
+   * Called when the avatar button is clicked. Without it the avatar row is not
+   * rendered.
+   */
   onUploadAvatar?: () => void
 }

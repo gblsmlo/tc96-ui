@@ -13,6 +13,7 @@ import {
   statusAppearance,
   type VocabularyAppearance,
 } from '@tc96/primitives/lib/vocabulary'
+import { calendarLocaleOf } from '../../lib/calendar-locale'
 import { DateProperty } from '../../display/date/date-property'
 import { FilesProperty } from '../../display/files/files-property'
 import { NumberProperty } from '../../display/number/number-property'
@@ -213,6 +214,7 @@ export function RecordPropertyValue({
       <DateProperty
         allowClear={property.allowClear}
         ariaLabel={ariaLabel}
+        calendarLocale={calendarLocaleOf(locale)}
         calendarProps={limit ? { disabled: { after: limit } } : undefined}
         icon={icon}
         labels={{
@@ -233,6 +235,7 @@ export function RecordPropertyValue({
   if (property.kind === 'money' || property.kind === 'number') {
     return (
       <NumberProperty
+        allowNegative={property.allowNegative}
         ariaLabel={ariaLabel}
         currency={
           property.kind === 'money' ? (property.currency ?? 'BRL') : undefined
@@ -279,6 +282,7 @@ export function RecordPropertyValue({
     return (
       <ScheduleProperty
         ariaLabel={ariaLabel}
+        calendarLocale={calendarLocaleOf(locale)}
         icon={icon}
         labels={{
           ...labels?.schedule,
@@ -298,6 +302,7 @@ export function RecordPropertyValue({
       <TextProperty
         ariaLabel={ariaLabel}
         copyable={property.copyable}
+        editing={asString(value) ? 'inline' : 'trigger'}
         labels={{
           ...labels?.text,
           ...(placeholder ? { fallback: placeholder } : {}),

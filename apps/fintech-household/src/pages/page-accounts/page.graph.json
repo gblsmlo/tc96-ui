@@ -1,0 +1,31 @@
+{
+  "page": "PageAccounts",
+  "goal": "See the balance of each account and the total, create and edit one.",
+  "nodes": [
+    { "id": "PageAccounts", "from": "./page-accounts.tsx" },
+    { "id": "PageFrame", "from": "@tc96/ui/web" },
+    { "id": "ScrollArea", "from": "@tc96/ui/web" },
+    { "id": "Card", "from": "@tc96/ui/web" },
+    { "id": "Collapsible", "from": "@tc96/ui/web" },
+    { "id": "RecordDialogForm", "from": "@tc96/ui/web" },
+    { "id": "AlertDialog", "from": "@tc96/ui/web" }
+  ],
+  "edges": [
+    { "kind": "contains", "parent": "PageAccounts", "child": "PageFrame" },
+    { "kind": "contains", "parent": "PageFrame", "child": "ScrollArea" },
+    { "kind": "contains", "parent": "ScrollArea", "child": "Card" },
+    { "kind": "contains", "parent": "ScrollArea", "child": "Collapsible" },
+    {
+      "kind": "opens",
+      "from": "PageAccounts",
+      "to": "RecordDialogForm",
+      "on": "the buttons Nova conta and Editar"
+    },
+    {
+      "kind": "opens",
+      "from": "Card",
+      "to": "AlertDialog",
+      "on": "the button Arquivar"
+    }
+  ]
+}

@@ -270,15 +270,19 @@ export const MatterSummaryShowsThePartiesAndTheLawsuit: RecordPreview2Story = {
     const parties = within(sheet).getByRole('region', { name: /^Partes/ })
     await expect(within(parties).getByText('Mariana Costa')).toBeVisible()
     await expect(
-      within(parties).getByText('TransVale Logística S.A.'),
+      within(parties).getByDisplayValue('TransVale Logística S.A.'),
     ).toBeVisible()
     const lawsuit = within(sheet).getByRole('region', {
       name: /^Informações do processo/,
     })
     await expect(
-      within(lawsuit).getByText('Juízo da 2ª Vara do Trabalho de São Paulo'),
+      within(lawsuit).getByDisplayValue(
+        'Juízo da 2ª Vara do Trabalho de São Paulo',
+      ),
     ).toBeVisible()
-    await expect(within(lawsuit).getByText('2ª Vara do Trabalho')).toBeVisible()
+    await expect(
+      within(lawsuit).getByDisplayValue('2ª Vara do Trabalho'),
+    ).toBeVisible()
     const properties = within(sheet).getByRole('region', {
       name: /^Propriedades/,
     })

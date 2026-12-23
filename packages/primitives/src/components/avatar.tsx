@@ -66,7 +66,7 @@ export function AvatarImage({
   )
 }
 
-/** What the avatar shows without a loaded image, usually the initials, on the `border` color. */
+/** What the avatar shows without a loaded image, usually the initials, in the `foreground` color on the `border` one. */
 export function AvatarFallback({
   className,
   ...props
@@ -74,7 +74,7 @@ export function AvatarFallback({
   return (
     <AvatarPrimitive.Fallback
       className={cn(
-        'absolute inset-0 flex size-full items-center justify-center rounded-[inherit] bg-border',
+        'absolute inset-0 flex size-full items-center justify-center rounded-[inherit] bg-border text-foreground',
         className,
       )}
       data-slot="avatar-fallback"

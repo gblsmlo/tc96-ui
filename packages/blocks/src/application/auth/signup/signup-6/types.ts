@@ -30,6 +30,11 @@ export interface Signup6Labels extends AuthCommonLabels, AuthNewPasswordLabels {
 
 export interface Signup6Props extends AuthBaseProps<Signup6Labels> {
   /**
+   * E-mail of an invitation: the field shows it, cannot be changed, and it is the
+   * one `onSubmit` reports.
+   */
+  email?: string
+  /**
    * Error message per field, matched to the field by name; each one shows under
    * its field and the first invalid control takes focus.
    */

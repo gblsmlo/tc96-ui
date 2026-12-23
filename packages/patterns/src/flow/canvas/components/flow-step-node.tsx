@@ -118,7 +118,7 @@ function FlowStepNodeView({
                       {step.owner.avatarUrl ? (
                         <AvatarImage alt="" src={step.owner.avatarUrl} />
                       ) : null}
-                      <AvatarFallback className="text-foreground">
+                      <AvatarFallback>
                         {initials(step.owner.name)}
                       </AvatarFallback>
                     </Avatar>

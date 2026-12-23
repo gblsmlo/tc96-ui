@@ -1,0 +1,21 @@
+{
+  "page": "PageSignup",
+  "goal": "Create an account.",
+  "nodes": [
+    {
+      "id": "PageSignup",
+      "from": "./page-signup.tsx"
+    },
+    {
+      "id": "Signup6",
+      "from": "@tc96/blocks/application/auth/signup/signup-6"
+    }
+  ],
+  "edges": [
+    {
+      "kind": "contains",
+      "parent": "PageSignup",
+      "child": "Signup6"
+    }
+  ]
+}

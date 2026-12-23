@@ -34,6 +34,11 @@ export type SettingsCatalog1Action = 'edit' | 'add-subtag' | 'delete'
 
 /** Props of SettingsCatalog1. */
 export interface SettingsCatalog1Props extends SettingsLoadProps {
+  /**
+   * Whether the row menu of a top-level tag offers to add a subtag. Pass `false`
+   * when the tags of the app have one level only.
+   */
+  canAddSubtag?: boolean
   /** Merged into the root element's classes. */
   className?: string
   /** Overrides the pt-BR texts of the block; keys left out keep their defaults. */

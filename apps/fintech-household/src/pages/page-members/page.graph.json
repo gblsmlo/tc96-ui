@@ -1,0 +1,68 @@
+{
+  "page": "PageMembers",
+  "goal": "Invite people, change a role and remove a member.",
+  "nodes": [
+    {
+      "id": "PageMembers",
+      "from": "./page-members.tsx"
+    },
+    {
+      "id": "PageFrame",
+      "from": "@tc96/ui/web"
+    },
+    {
+      "id": "ScrollArea",
+      "from": "@tc96/ui/web"
+    },
+    {
+      "id": "SettingsWorkspace2",
+      "from": "@tc96/blocks/application/settings/workspace/settings-workspace-2"
+    },
+    {
+      "id": "StateSurface",
+      "from": "@tc96/ui/web"
+    },
+    {
+      "id": "RecordDialogForm",
+      "from": "@tc96/ui/web"
+    },
+    {
+      "id": "AlertDialog",
+      "from": "@tc96/ui/web"
+    }
+  ],
+  "edges": [
+    {
+      "kind": "contains",
+      "parent": "PageMembers",
+      "child": "PageFrame"
+    },
+    {
+      "kind": "contains",
+      "parent": "PageFrame",
+      "child": "ScrollArea"
+    },
+    {
+      "kind": "contains",
+      "parent": "ScrollArea",
+      "child": "SettingsWorkspace2"
+    },
+    {
+      "kind": "contains",
+      "parent": "ScrollArea",
+      "child": "StateSurface"
+    },
+    {
+      "kind": "opens",
+      "from": "SettingsWorkspace2",
+      "to": "RecordDialogForm",
+      "on": "onInvite"
+    },
+    {
+      "kind": "opens",
+      "from": "SettingsWorkspace2",
+      "to": "AlertDialog",
+      "on": "onMemberAction"
+    }
+  ]
+}

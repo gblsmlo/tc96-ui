@@ -26,7 +26,7 @@ export interface CollectionToolbarProps extends Omit<
 
 export type CollectionToolbarGroupProps = ComponentProps<typeof ToolbarGroup>
 
-/** The bar above a collection, with `left`, `center` and `right` slots and arrow-key focus between its controls. */
+/** The bar above a collection, with `left`, `center` and `right` slots and arrow-key focus between its controls. On a phone, without `center`, what does not fit goes to the next line. */
 export function CollectionToolbar({
   'aria-label': ariaLabel = 'Controles da coleção',
   center,
@@ -46,6 +46,7 @@ export function CollectionToolbar({
       aria-label={ariaLabel}
       className={cn(
         'min-h-9 items-center justify-between md:min-h-10',
+        !centered && 'max-sm:flex-wrap',
         mode === 'plain' && 'rounded-none border-0 bg-transparent p-0',
         className,
       )}
@@ -66,7 +67,11 @@ export function CollectionToolbar({
       ) : null}
       {right != null ? (
         <ToolbarGroup
-          className={centered ? 'flex-1 basis-0 justify-end' : 'ms-auto'}
+          className={
+            centered
+              ? 'flex-1 basis-0 justify-end'
+              : 'ms-auto max-sm:max-w-full max-sm:flex-wrap max-sm:justify-end'
+          }
         >
           {right}
         </ToolbarGroup>

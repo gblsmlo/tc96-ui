@@ -1,0 +1,31 @@
+{
+  "page": "PageBudget",
+  "goal": "Plan the month by category and compare it with what was spent.",
+  "nodes": [
+    { "id": "PageBudget", "from": "./page-budget.tsx" },
+    { "id": "PageFrame", "from": "@tc96/ui/web" },
+    { "id": "ScrollArea", "from": "@tc96/ui/web" },
+    { "id": "Card", "from": "@tc96/ui/web" },
+    { "id": "Gauge", "from": "@tc96/ui/web" },
+    { "id": "RecordDialogForm", "from": "@tc96/ui/web" },
+    { "id": "AlertDialog", "from": "@tc96/ui/web" }
+  ],
+  "edges": [
+    { "kind": "contains", "parent": "PageBudget", "child": "PageFrame" },
+    { "kind": "contains", "parent": "PageFrame", "child": "ScrollArea" },
+    { "kind": "contains", "parent": "ScrollArea", "child": "Card" },
+    { "kind": "contains", "parent": "Card", "child": "Gauge" },
+    {
+      "kind": "opens",
+      "from": "PageBudget",
+      "to": "RecordDialogForm",
+      "on": "the buttons Planejar uma categoria, Planejar and Editar"
+    },
+    {
+      "kind": "opens",
+      "from": "Card",
+      "to": "AlertDialog",
+      "on": "the button Remover"
+    }
+  ]
+}

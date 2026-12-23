@@ -80,6 +80,7 @@ export interface RecordTextProperty extends RecordPropertyBase {
 
 export interface RecordMoneyProperty extends RecordPropertyBase {
   readonly kind: 'money'
+  readonly allowNegative?: boolean
   readonly currency?: string
   readonly min?: number
   readonly max?: number
@@ -87,6 +88,7 @@ export interface RecordMoneyProperty extends RecordPropertyBase {
 
 export interface RecordNumberProperty extends RecordPropertyBase {
   readonly kind: 'number'
+  readonly allowNegative?: boolean
   readonly min?: number
   readonly max?: number
 }

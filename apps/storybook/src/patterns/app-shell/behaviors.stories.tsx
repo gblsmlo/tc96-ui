@@ -283,7 +283,7 @@ export const PickingAThemeReportsIt = meta.story({
   },
 })
 
-export const PickingANotificationReportsItsId = meta.story({
+export const PickingANotificationReportsItsIdAndClosesTheList = meta.story({
   args: { notifications },
   play: async ({ args, canvas, userEvent }) => {
     await userEvent.click(
@@ -294,7 +294,6 @@ export const PickingANotificationReportsItsId = meta.story({
     await userEvent.click(
       within(popup).getByRole('button', { name: /Convite aceito/ }),
     )
-    await userEvent.keyboard('{Escape}')
     await waitFor(() => expect(popup).not.toBeInTheDocument())
     await expect(args.onNotificationSelect).toHaveBeenCalledWith('invite')
   },

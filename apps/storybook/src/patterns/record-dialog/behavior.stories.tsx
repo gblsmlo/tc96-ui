@@ -1745,6 +1745,56 @@ export const TextsReplaceTheSchemaTextsForAnEdit: Story = {
   },
 }
 
+export const AFilledTextCanBeChanged: Story = {
+  tags: ['!dev', '!autodocs'],
+  beforeEach: resetSchemaSpies,
+  render: () => (
+    <ProjectRowsDialog
+      defaultValues={{ repository: 'lemind/web', title: 'Kickoff' }}
+      defaultVisible={['repository']}
+    />
+  ),
+  play: async ({ canvasElement }) => {
+    const dialog = await findProjectDialog(canvasElement)
+    const repository = within(dialog).getByRole('textbox', {
+      name: 'Repositório',
+    })
+    await expect(repository).toHaveValue('lemind/web')
+    await userEvent.clear(repository)
+    await userEvent.type(repository, 'lemind/api')
+    await userEvent.tab()
+    await userEvent.click(
+      within(dialog).getByRole('button', { name: /^Create project/ }),
+    )
+
+    await waitFor(() =>
+      expect(schemaOnCreate).toHaveBeenCalledWith(
+        expect.objectContaining({ repository: 'lemind/api' }),
+      ),
+    )
+  },
+}
+
+export const TheCalendarFollowsTheLocale: Story = {
+  tags: ['!dev', '!autodocs'],
+  beforeEach: resetSchemaSpies,
+  render: () => (
+    <ProjectRowsDialog
+      defaultValues={{ startAt: '2026-06-19T12:00:00.000Z' }}
+      defaultVisible={['startAt']}
+      locale="pt-BR"
+    />
+  ),
+  play: async ({ canvasElement }) => {
+    const dialog = await findProjectDialog(canvasElement)
+    await userEvent.click(
+      within(dialog).getByRole('button', { name: /19 de jun/ }),
+    )
+    const month = await screen.findByRole('grid', { name: /junho 2026/i })
+    await waitFor(() => expect(month).toBeVisible())
+  },
+}
+
 const discardRecordDialogSchema = extendRecordDialog(
   projectRecordDialogSchema,
   {
