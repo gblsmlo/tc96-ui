@@ -40,6 +40,8 @@ Each folder under `apps/` consumes the packages. None is published.
 | `apps/docs` | `@tc96/docs` | the Fumadocs site (`docs:dev`, `docs:build`), content in `content/` | none |
 | `apps/example` | `@tc96/example` | a consumer fixture: a project as `tc96` expects to find it. It is never installed in place and stays outside the root typecheck; the consumer tests copy it to a temporary folder (`apps/example/README.md`) | `@tc96/ui` |
 | `apps/saas-crm` | `@tc96/saas-crm` | a template: the CRM app whose pages show the blocks working together ([TEMPLATES.md](TEMPLATES.md)). MSW answers its requests. Port 6110 (`bun run --cwd apps/saas-crm dev`) | `@tc96/blocks`, `@tc96/ui` |
+| `apps/lawtech-office` | `@tc96/lawtech-office` | a template: the law office app, with its inbox and its matters. Port 6111 | `@tc96/blocks`, `@tc96/ui` |
+| `apps/fintech-finance` | `@tc96/fintech-finance` | a template: the finance app, with the entries of the accounts. Port 6112 | `@tc96/blocks`, `@tc96/ui` |
 
 ### Packages
 

@@ -1,0 +1,21 @@
+{
+  "page": "PageInbox",
+  "goal": "See what needs attention in the office and mark it as read.",
+  "nodes": [
+    { "id": "PageInbox", "from": "./page-inbox.tsx" },
+    { "id": "PageFrame", "from": "@tc96/ui/web" },
+    { "id": "Grid", "from": "@tc96/ui/web" },
+    { "id": "MetricWidget", "from": "@tc96/ui/web" },
+    { "id": "IconFrame", "from": "@tc96/ui/web" },
+    { "id": "Badge", "from": "@tc96/ui/web" },
+    { "id": "Inbox1", "from": "@tc96/blocks/data/inbox/inbox-1" }
+  ],
+  "edges": [
+    { "kind": "contains", "parent": "PageInbox", "child": "PageFrame" },
+    { "kind": "contains", "parent": "PageFrame", "child": "Grid" },
+    { "kind": "contains", "parent": "Grid", "child": "MetricWidget" },
+    { "kind": "contains", "parent": "MetricWidget", "child": "IconFrame" },
+    { "kind": "contains", "parent": "MetricWidget", "child": "Badge" },
+    { "kind": "contains", "parent": "PageFrame", "child": "Inbox1" }
+  ]
+}

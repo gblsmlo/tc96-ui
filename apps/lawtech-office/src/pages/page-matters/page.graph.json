@@ -1,0 +1,33 @@
+{
+  "page": "PageMatters",
+  "goal": "Follow the lawsuits and cases of the office through their phases, and create one.",
+  "nodes": [
+    { "id": "PageMatters", "from": "./page-matters.tsx" },
+    { "id": "PageFrame", "from": "@tc96/ui/web" },
+    { "id": "Legal1", "from": "@tc96/blocks/data/legal/legal-1" },
+    {
+      "id": "RecordPreview1",
+      "from": "@tc96/blocks/application/record-preview/record-preview-1"
+    },
+    {
+      "id": "RecordDialogLegal1",
+      "from": "@tc96/blocks/application/record-dialog/legal/record-dialog-legal-1"
+    }
+  ],
+  "edges": [
+    { "kind": "contains", "parent": "PageMatters", "child": "PageFrame" },
+    { "kind": "contains", "parent": "PageFrame", "child": "Legal1" },
+    {
+      "kind": "opens",
+      "from": "Legal1",
+      "to": "RecordPreview1",
+      "on": "onAction:open"
+    },
+    {
+      "kind": "opens",
+      "from": "PageMatters",
+      "to": "RecordDialogLegal1",
+      "on": "the button Novo processo"
+    }
+  ]
+}
