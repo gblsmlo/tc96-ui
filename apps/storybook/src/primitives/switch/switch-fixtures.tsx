@@ -1,3 +1,4 @@
+import type { ArgTypes } from '@storybook/react-vite'
 import { Button } from '@tc96/primitives/button'
 import {
   Field,
@@ -15,6 +16,14 @@ type SwitchProps = SwitchPrimitive.Root.Props
 export const smallSwitchClassName =
   '[--thumb-size:--spacing(4)] sm:[--thumb-size:--spacing(3)]'
 
+export const switchControls = {
+  include: ['defaultChecked', 'disabled', 'readOnly', 'aria-invalid'],
+}
+
+export const switchArgTypes = {
+  'aria-invalid': { control: 'boolean' },
+} satisfies Partial<ArgTypes<SwitchProps>>
+
 const label = 'Email notifications'
 const description = 'Get an email when someone mentions you.'
 
@@ -23,6 +32,10 @@ export const LabeledSwitch = (props: SwitchProps) => (
     <Switch {...props} />
     {label}
   </Label>
+)
+
+export const SwitchPlayground = (props: SwitchProps) => (
+  <LabeledSwitch key={String(props.defaultChecked)} {...props} />
 )
 
 export const SwitchWithDescription = (props: SwitchProps) => {

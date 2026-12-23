@@ -8,13 +8,17 @@ import {
   SwitchInField,
   SwitchInRightToLeft,
   SwitchWithDescription,
+  switchArgTypes,
+  switchControls,
 } from './switch-fixtures.tsx'
 
 const meta = preview.meta({
   title: 'Primitives/Switch/Layouts',
   component: Switch,
   tags: ['!autodocs'],
+  parameters: { controls: switchControls },
   args: { onCheckedChange: fn() },
+  argTypes: switchArgTypes,
   render: (args) => <LabeledSwitch {...args} />,
 })
 

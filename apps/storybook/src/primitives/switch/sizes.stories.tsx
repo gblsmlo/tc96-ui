@@ -5,13 +5,17 @@ import {
   LabeledSwitch,
   smallSwitchClassName,
   SwitchSizeRow,
+  switchArgTypes,
+  switchControls,
 } from './switch-fixtures.tsx'
 
 const meta = preview.meta({
   title: 'Primitives/Switch/Sizes',
   component: Switch,
   tags: ['!autodocs'],
+  parameters: { controls: switchControls },
   args: { onCheckedChange: fn() },
+  argTypes: switchArgTypes,
   render: (args) => <LabeledSwitch {...args} />,
 })
 

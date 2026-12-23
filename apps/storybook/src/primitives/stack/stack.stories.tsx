@@ -1,13 +1,13 @@
 import { Stack } from '@tc96/primitives/stack'
 import preview from '../../../.storybook/preview'
-import { stackArgs } from './stack-fixtures.tsx'
+import { stackArgs, stackArgTypes, stackControls } from './stack-fixtures.tsx'
 
 const meta = preview.meta({
   title: 'Primitives/Stack',
   component: Stack,
   tags: ['autodocs'],
   parameters: {
-    controls: { include: ['direction', 'gap', 'align', 'justify', 'wrap'] },
+    controls: stackControls,
     docs: {
       description: {
         component:
@@ -15,8 +15,8 @@ const meta = preview.meta({
       },
     },
   },
-  args: stackArgs,
-  argTypes: { render: { control: false } },
+  args: { ...stackArgs, direction: 'column', gap: '2', wrap: false },
+  argTypes: stackArgTypes,
 })
 
 export const Default = meta.story()

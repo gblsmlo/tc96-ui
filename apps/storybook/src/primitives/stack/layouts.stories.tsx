@@ -1,12 +1,20 @@
 import { Stack } from '@tc96/primitives/stack'
 import preview from '../../../.storybook/preview'
-import { NarrowCanvas, manyItems, stackArgs } from './stack-fixtures.tsx'
+import {
+  NarrowCanvas,
+  manyItems,
+  stackArgs,
+  stackArgTypes,
+  stackControls,
+} from './stack-fixtures.tsx'
 
 const meta = preview.meta({
   title: 'Primitives/Stack/Layouts',
   component: Stack,
   tags: ['!autodocs'],
+  parameters: { controls: stackControls },
   args: stackArgs,
+  argTypes: stackArgTypes,
 })
 
 /** For items that read from left to right. */
