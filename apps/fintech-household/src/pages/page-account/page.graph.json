@@ -2,10 +2,14 @@
   "page": "PageAccount",
   "goal": "Read the statement of one account.",
   "nodes": [
-    {
-      "id": "PageAccount",
-      "from": "./page-account.tsx"
-    }
+    { "id": "PageAccount", "from": "./page-account.tsx" },
+    { "id": "PageFrame", "from": "@tc96/ui/web" },
+    { "id": "MonthSwitcher", "from": "../../shell/month-switcher.tsx" },
+    { "id": "Finance3", "from": "@tc96/blocks/data/finance/finance-3" }
   ],
-  "edges": []
+  "edges": [
+    { "kind": "contains", "parent": "PageAccount", "child": "PageFrame" },
+    { "kind": "contains", "parent": "PageFrame", "child": "MonthSwitcher" },
+    { "kind": "contains", "parent": "PageFrame", "child": "Finance3" }
+  ]
 }
