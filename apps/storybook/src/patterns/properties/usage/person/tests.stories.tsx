@@ -13,11 +13,12 @@ import { PersonCanvas } from './person-canvas.tsx'
 import { personControlArgs } from './person-controls.ts'
 import { ComposedPerson } from './person-layouts.tsx'
 
-type Person = 'ana' | 'gm'
+type Person = 'ana' | 'bia' | 'gm'
 
 const options: PersonPropertyOption<Person>[] = [
   { label: 'Gabriel Melo', supportingLabel: 'Dono', value: 'gm' },
-  { fallback: 'A!', label: 'Ana Souza', value: 'ana' },
+  { label: 'Ana Souza', value: 'ana' },
+  { fallback: 'XY', label: 'Bia Prado', value: 'bia' },
 ]
 
 const meta = {
@@ -53,11 +54,10 @@ const avatarIn = (element: HTMLElement) => {
 const listClosed = () =>
   waitFor(() => expect(screen.queryByRole('listbox')).toBeNull())
 
-export const BadgeSurfaceWithSmAvatar: Story = {
+export const BadgeSurfaceWithSixteenPixelAvatar: Story = {
   play: async ({ canvasElement }) => {
     await esperarSuperficieDeBadge(canvasElement)
-    await expect(avatarIn(canvasElement)).toHaveAttribute('data-size', 'sm')
-    await esperarAvatarComAresta(canvasElement, 24)
+    await esperarAvatarComAresta(canvasElement, 16)
   },
 }
 
@@ -65,7 +65,7 @@ export const PlainSurfaceHasNoFill: Story = {
   args: { variant: 'plain' },
   play: async ({ canvasElement }) => {
     await esperarSuperficiePlana(canvasElement)
-    await esperarAvatarComAresta(canvasElement, 24)
+    await esperarAvatarComAresta(canvasElement, 16)
   },
 }
 
@@ -102,7 +102,7 @@ export const AvatarOnlyKeepsAccessibleLabel: Story = {
       canvas.getByRole('img', { name: 'Responsável: Ana Souza' }),
     ).toBeInTheDocument()
     await expect(canvas.queryByText('Ana Souza')).toBeNull()
-    await esperarAvatarComAresta(canvasElement, 24)
+    await esperarAvatarComAresta(canvasElement, 16)
   },
 }
 
@@ -166,7 +166,7 @@ export const ListUsesSmAvatars: Story = {
   play: async ({ args, canvasElement }) => {
     const trigger = within(canvasElement).getByRole('combobox')
 
-    await esperarAvatarComAresta(trigger, 24)
+    await esperarAvatarComAresta(trigger, 16)
     await userEvent.click(trigger)
     const option = await screen.findByRole('option', { name: 'Ana Souza' })
 
@@ -209,29 +209,23 @@ export const PickingCurrentPersonEmitsNothing: Story = {
   },
 }
 
-export const InitialsComeFromTheLabel: Story = {
+export const FallbackIsTheFirstLetterOfTheLabel: Story = {
+  play: async ({ canvasElement }) => {
+    await expect(fallbacks(canvasElement)).toEqual(['G'])
+  },
+}
+
+export const ExplicitFallbackWinsAndIsCutToOneLetter: Story = {
+  args: { value: 'bia' },
+  play: async ({ canvasElement }) => {
+    await expect(fallbacks(canvasElement)).toEqual(['X'])
+  },
+}
+
+export const SmAvatarAlsoShowsOneLetter: Story = {
   args: { avatarSize: 'sm' },
   play: async ({ canvasElement }) => {
-    await expect(fallbacks(canvasElement)).toEqual(['GM'])
-  },
-}
-
-export const ExplicitFallbackWins: Story = {
-  args: { avatarSize: 'sm', value: 'ana' },
-  play: async ({ canvasElement }) => {
-    await expect(fallbacks(canvasElement)).toEqual(['A!'])
-  },
-}
-
-export const DefaultSizeKeepsFullInitials: Story = {
-  render: (args) => (
-    <div className="flex gap-2">
-      <PersonProperty placeholder="Sem responsável" {...args} value="gm" />
-      <PersonProperty placeholder="Sem responsável" {...args} value="ana" />
-    </div>
-  ),
-  play: async ({ canvasElement }) => {
-    await expect(fallbacks(canvasElement)).toEqual(['GM', 'A!'])
+    await expect(fallbacks(canvasElement)).toEqual(['G'])
   },
 }
 

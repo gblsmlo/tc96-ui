@@ -21,17 +21,22 @@ export interface PersonPropertyOption<
 
 export function PersonAvatar({
   option,
-  size = 'sm',
+  size,
 }: Readonly<{
   option: PersonPropertyOption | null
   size?: PersonAvatarSize
 }>) {
-  const fallback = option ? resolveInitials(option) : null
+  const initial = option ? (Array.from(resolveInitials(option))[0] ?? '') : null
   return (
-    <Avatar size={size}>
+    <Avatar
+      className={size ? undefined : '[--avatar-size:--spacing(4)]'}
+      size={size}
+    >
       {option?.imageUrl ? <AvatarImage alt="" src={option.imageUrl} /> : null}
       <AvatarFallback className="border border-input">
-        {fallback ?? <UserIcon aria-hidden className="size-4" />}
+        {initial ?? (
+          <UserIcon aria-hidden className={size ? 'size-4' : 'size-2.5'} />
+        )}
       </AvatarFallback>
     </Avatar>
   )
