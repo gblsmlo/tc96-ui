@@ -13,6 +13,7 @@ Contract: e83fadee. Plan accepted at stop 1 (A-7).
 | PR | Tasks | State |
 |---|---|---|
 | [#979](https://github.com/gblsmlo/tc96-ui/pull/979) | T-1 to T-5 | draft |
+| [#980](https://github.com/gblsmlo/tc96-ui/pull/980) | T-6 to T-9 | draft |
 
 ## Tasks
 
@@ -25,6 +26,9 @@ Contract: e83fadee. Plan accepted at stop 1 (A-7).
 | T-6 | opus | `bun run --cwd apps/saas-crm test` | 8 passed |
 | T-7, T-8 | sonnet, review by opus | the same | 43 passed |
 | T-9 | opus | `bun run --cwd apps/saas-crm build` | built |
+| T-10 | opus | `bun test --isolate scripts/check-templates.test.ts` | 14 passed, 12 broken graphs refused |
+| T-11 | opus | `bun run test:registry`; `bun run test:consumer:registry` | 98 passed; the packed CLI brought `tasks-1` and `record-dialog-tasks-1` only |
+| T-12 | sonnet, review by opus | `bun run skills:check` | ok |
 
 ## What the work found
 
