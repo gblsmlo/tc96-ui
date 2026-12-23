@@ -62,7 +62,7 @@ export const checklistArgs = {
 }
 
 export const ChecklistCanvas: Decorator = (Story) => (
-  <div className="mx-auto w-full max-w-2xl p-8">
+  <div className="mx-auto w-139 max-w-full p-8">
     <Story />
   </div>
 )
