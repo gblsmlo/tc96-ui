@@ -49,7 +49,9 @@ The full gate was not run here. CI runs its parts.
 - `RecordDialogLeads1` takes no starting stage. `PageDeals` works around it in
   `deal-dialog.ts`.
 - `RecordProperties` does not edit a text that already has a value.
-- `Crm3` says "lead" on a page named Negócios.
+- `Crm3` said "lead" on a page named Negócios, `Crm1` "pessoa" on Contatos and
+  `Inbox1` "Inbox" on Caixa de entrada. Each app now has its own words in
+  `src/vocabulary.ts` (owner, 2026-12-22).
 - The kanban move test of `lawtech-office` failed in two of eight runs: it
   dropped the card before the board had taken the new column. It now waits for
   the column, and ten runs passed.
@@ -65,7 +67,8 @@ The full gate was not run here. CI runs its parts.
 - `PageCompanies` has no open pipeline, contacts or "Nova empresa", which the
   old Storybook screen had. The stories of `Layout1` to `Layout5` are gone.
 - `calendar-view-harness.tsx` and `calendar-workspace.tsx`, in the collection
-  fixtures of Storybook, have no reader. They had none before this delivery.
+  fixtures of Storybook, had no reader before this delivery. They were removed, which
+  leaves `calendar-toolbar.tsx` and `events.ts` with no reader.
 
 ## Screens
 

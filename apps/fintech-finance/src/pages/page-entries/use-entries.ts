@@ -7,6 +7,7 @@ import {
 import {
   defineCollection,
   defineCollectionParts,
+  extendCollection,
   initialCollectionState,
 } from '@tc96/ui/web'
 import { useState } from 'react'
@@ -18,10 +19,11 @@ import {
   entrySummaryQuery,
   settleEntry,
 } from '../../api/entries.ts'
+import { entriesVocabulary } from '../../vocabulary.ts'
 
 // The page creates from its header: the list offers no create, selection or saved preference.
 export const entriesDefinition = defineCollection({
-  ...finance1Definition,
+  ...extendCollection(finance1Definition, { change: entriesVocabulary }),
   create: undefined,
   savePreference: false,
   selection: false,

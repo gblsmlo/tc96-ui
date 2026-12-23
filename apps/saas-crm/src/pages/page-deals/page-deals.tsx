@@ -13,6 +13,7 @@ import {
   Text,
 } from '@tc96/ui/web'
 import { useState } from 'react'
+import { dealDialogVocabulary } from '../../vocabulary.ts'
 import { dealFrom, stageOptionsFrom } from './deal-dialog.ts'
 import { previewValueOf } from './deal-preview.ts'
 import { dealsDefinition, useDeals } from './use-deals.ts'
@@ -89,12 +90,7 @@ export function PageDeals() {
         value={previewed ? previewValueOf(previewed) : null}
       />
       <RecordDialogLeads1
-        labels={{
-          submit: 'Criar negócio',
-          titleAncestor: 'Negócios',
-          titlePlaceholder: 'Título do negócio',
-          titleText: 'Novo negócio',
-        }}
+        labels={dealDialogVocabulary}
         onCreate={async (values) => {
           try {
             await deals.create(dealFrom(values, startStageId))

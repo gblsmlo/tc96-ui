@@ -28,7 +28,7 @@ describe('PageDeals', () => {
     worker.use(http.get('/api/deals', held.resolver))
     renderApp('/deals')
     await expect
-      .element(page.getByLabelText('Carregando leads').first())
+      .element(page.getByLabelText('Carregando negócios').first())
       .toBeInTheDocument()
     held.release()
     await expect.element(card(firstDeal)).toBeVisible()
@@ -38,7 +38,7 @@ describe('PageDeals', () => {
     worker.use(http.get('/api/deals', failure, { once: true }))
     renderApp('/deals')
     await expect
-      .element(page.getByText('Não foi possível listar os leads'))
+      .element(page.getByText('Não foi possível listar os negócios'))
       .toBeVisible()
     await page.getByRole('button', { name: 'Tentar novamente' }).click()
     await expect.element(card(firstDeal)).toBeVisible()
@@ -49,7 +49,7 @@ describe('PageDeals', () => {
     renderApp('/deals')
     // The board also mounts a hidden narrow-screen copy, first in the DOM.
     await expect
-      .element(page.getByText('Nenhum lead nesta etapa.').last())
+      .element(page.getByText('Nenhum negócio nesta etapa.').last())
       .toBeVisible()
     await expect.element(card(firstDeal)).not.toBeInTheDocument()
   })
@@ -57,7 +57,9 @@ describe('PageDeals', () => {
   test('creates a deal and shows it on the board', async () => {
     renderApp('/deals')
     await expect.element(card(firstDeal)).toBeVisible()
-    await page.getByRole('button', { name: 'Novo negócio' }).click()
+    await page
+      .getByRole('button', { exact: true, name: 'Novo negócio' })
+      .click()
     const dialog = await createDeal('Contrato da Oficina Central')
     await expect.element(dialog).not.toBeInTheDocument()
 
@@ -69,7 +71,7 @@ describe('PageDeals', () => {
     renderApp('/deals')
     await expect.element(card(firstDeal)).toBeVisible()
     await page
-      .getByRole('button', { name: 'Novo lead em Proposta enviada' })
+      .getByRole('button', { name: 'Novo negócio em Proposta enviada' })
       .click()
     const dialog = await createDeal('Contrato da Oficina Central')
     await expect.element(dialog).not.toBeInTheDocument()
@@ -79,7 +81,9 @@ describe('PageDeals', () => {
   test('keeps the dialog open and says that the deal was not created', async () => {
     worker.use(http.post('/api/deals', failure))
     renderApp('/deals')
-    await page.getByRole('button', { name: 'Novo negócio' }).click()
+    await page
+      .getByRole('button', { exact: true, name: 'Novo negócio' })
+      .click()
     const dialog = await createDeal('Contrato da Oficina Central')
     await expect
       .element(dialog.getByText('Não foi possível criar o negócio'))

@@ -36,6 +36,9 @@ describe('PageEntries', () => {
     summary.release()
     await expect.element(page.getByText(firstEntry)).toBeVisible()
     await expect.element(page.getByText('Saldo inicial')).toBeVisible()
+    await expect
+      .element(page.getByText('Contrato', { exact: true }).first())
+      .toBeVisible()
   })
 
   test('shows the error of the list, and the retry reads again', async () => {

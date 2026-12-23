@@ -1,7 +1,7 @@
 import { Inbox1 } from '@tc96/blocks/data/inbox/inbox-1'
 import { Button, PageFrame, Stack, Text } from '@tc96/ui/web'
 import { InboxIndicators } from './inbox-indicators.tsx'
-import { useInbox } from './use-inbox.ts'
+import { inboxDefinition, useInbox } from './use-inbox.ts'
 
 export function PageInbox() {
   const inbox = useInbox()
@@ -28,6 +28,7 @@ export function PageInbox() {
     >
       <Inbox1
         counts={inbox.page?.counts}
+        definition={inboxDefinition}
         error={inbox.error}
         filtered={Object.keys(inbox.state.filters).length > 0}
         markError={inbox.markFailed}

@@ -42,6 +42,11 @@ Both shells are optional patterns of `@tc96/ui`.
 | `AppShell` | the template, in a layout route | it surrounds several pages and stays while the person navigates |
 | `SingleShell` | the page | its header, body and sidebar receive the content of that page |
 
+The layout route wraps what it puts in `AppShellSidebarHeader` in a `header`,
+because the name of the workspace would sit outside every landmark. The pattern
+does not do it: with a rail the sidebar has two headers, which would be two
+banners.
+
 A page does not know its `AppShell`. The layout route reads the active item and
 the breadcrumb from the route.
 
@@ -55,6 +60,10 @@ The page owns the data and the block stays controlled (`BLOCK-12`). In this
 repository [MSW](https://mswjs.io/docs/) answers the requests from records in
 memory. A template imports `@tc96/ui/web` and `@tc96/blocks`, as a consumer
 does.
+
+The words on the screen belong to the app. A block brings texts, and the app writes the words of its product over
+them in `src/vocabulary.ts`, with `extendCollection` or the `labels` of the
+block: `Crm3` says "lead", and `apps/saas-crm` says "negócio".
 
 ## 4. The graph of a template
 

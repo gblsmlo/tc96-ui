@@ -59,7 +59,7 @@ describe('PageInbox', () => {
     worker.use(http.get('/api/inbox', failure, { once: true }))
     renderApp('/inbox')
     await expect
-      .element(page.getByText('Não foi possível carregar a Inbox'))
+      .element(page.getByText('Não foi possível carregar a caixa de entrada'))
       .toBeVisible()
     await retry().click()
     await expect.element(firstEntry()).toBeVisible()
@@ -78,7 +78,7 @@ describe('PageInbox', () => {
     worker.use(http.get('/api/inbox', () => HttpResponse.json(emptyInbox)))
     renderApp('/inbox')
     await expect
-      .element(page.getByText('Nenhuma entrada na sua Inbox.'))
+      .element(page.getByText('Nenhuma entrada na sua caixa de entrada.'))
       .toBeVisible()
   })
 
