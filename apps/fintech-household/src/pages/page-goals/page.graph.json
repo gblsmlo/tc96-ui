@@ -2,10 +2,37 @@
   "page": "PageGoals",
   "goal": "Follow each goal and set money aside for it.",
   "nodes": [
-    {
-      "id": "PageGoals",
-      "from": "./page-goals.tsx"
-    }
+    { "id": "PageGoals", "from": "./page-goals.tsx" },
+    { "id": "PageFrame", "from": "@tc96/ui/web" },
+    { "id": "ScrollArea", "from": "@tc96/ui/web" },
+    { "id": "Card", "from": "@tc96/ui/web" },
+    { "id": "Gauge", "from": "@tc96/ui/web" },
+    { "id": "Sheet", "from": "@tc96/ui/web" },
+    { "id": "RecordDialogForm", "from": "@tc96/ui/web" },
+    { "id": "AlertDialog", "from": "@tc96/ui/web" }
   ],
-  "edges": []
+  "edges": [
+    { "kind": "contains", "parent": "PageGoals", "child": "PageFrame" },
+    { "kind": "contains", "parent": "PageFrame", "child": "ScrollArea" },
+    { "kind": "contains", "parent": "ScrollArea", "child": "Card" },
+    { "kind": "contains", "parent": "Card", "child": "Gauge" },
+    {
+      "kind": "opens",
+      "from": "PageGoals",
+      "to": "RecordDialogForm",
+      "on": "the buttons Nova meta, Editar and Guardar"
+    },
+    {
+      "kind": "opens",
+      "from": "Card",
+      "to": "Sheet",
+      "on": "the button Ver aportes"
+    },
+    {
+      "kind": "opens",
+      "from": "Card",
+      "to": "AlertDialog",
+      "on": "the button Excluir"
+    }
+  ]
 }
