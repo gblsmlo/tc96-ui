@@ -86,6 +86,11 @@ export function useKanbanDragAndDrop<TCard>({
     [],
   )
 
+  const isCardDragging = useCallback(
+    () => dragSourceColumnsRef.current !== null,
+    [],
+  )
+
   const handleDragOver = useCallback(
     (event: DragOverEvent) => {
       const { source, target } = event.operation
@@ -230,6 +235,7 @@ export function useKanbanDragAndDrop<TCard>({
     handleDragEnd,
     handleDragOver,
     handleDragStart,
+    isCardDragging,
     visibleColumns: optimisticColumns ?? columns,
   }
 }

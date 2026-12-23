@@ -11,7 +11,15 @@ import {
   KanbanColumnSettings,
   KanbanView,
 } from '@tc96/patterns'
-import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
+import {
+  expect,
+  fn,
+  mocked,
+  screen,
+  userEvent,
+  waitFor,
+  within,
+} from 'storybook/test'
 import { Slot } from '../../test-utils/anatomy-slot'
 import { metaComponent } from '../../test-utils/meta-component'
 import {
@@ -24,6 +32,7 @@ import { type KanbanControls, kanbanControlArgs } from './kanban-controls.ts'
 import { boardItems, LOAD_DELAY } from './kanban-data.ts'
 import {
   ComposedKanban,
+  DataMovedBoard,
   DealColumn,
   LoadingSampleBoard,
   TaskBoard,
@@ -70,7 +79,9 @@ interface KanbanStoryArgs extends KanbanControls {
   onRecordAdd: (columnId: string) => void
   onCollapsedGroupIdsChange: (groupIds: readonly string[]) => void
   onColorChange: (columnId: string, color: string) => void
-  onRecordMove: (move: KanbanCardMove<CollectionItem>) => boolean
+  onRecordMove: (
+    move: KanbanCardMove<CollectionItem>,
+  ) => boolean | Promise<boolean>
   onOpen: () => void
 }
 
@@ -409,6 +420,106 @@ export const RejectedMoveRollsBack: Story = {
     await expect(
       column(canvasElement, inProgressLabel).queryByText(firstCard.title),
     ).toBeNull()
+  },
+}
+
+const moveTheFirstCardRight = async (canvasElement: HTMLElement) => {
+  await tabToTheFirstHandle(canvasElement)
+  await userEvent.keyboard('[Space]')
+  await waitFor(() => expect(dragOverlay()).not.toBeEmptyDOMElement())
+  await userEvent.keyboard('[ArrowRight]')
+  await waitFor(() =>
+    expect(
+      column(canvasElement, inProgressLabel).getByText(firstCard.title),
+    ).toBeInTheDocument(),
+  )
+  await userEvent.keyboard('[Space]')
+  await waitFor(() => expect(dragOverlay()).toBeEmptyDOMElement())
+}
+
+const firstHandleIn = (canvasElement: HTMLElement, label: string) =>
+  column(canvasElement, label).findByRole('button', {
+    name: `Mover card ${firstCard.title}`,
+  })
+
+export const RefusedMoveKeepsTheFocusOnTheCard: Story = {
+  tags: ['!dev', '!autodocs'],
+  args: { onRecordMove: fn(() => false) },
+  render: ({ onRecordMove }) => (
+    <ComposedKanban {...kanbanControlArgs} onRecordMove={onRecordMove} />
+  ),
+  play: async ({ canvasElement }) => {
+    await moveTheFirstCardRight(canvasElement)
+
+    const handle = await firstHandleIn(canvasElement, todoLabel)
+    await waitFor(() => expect(handle).toHaveFocus())
+  },
+}
+
+const serverAnswer = () => {
+  let refuse = () => {}
+  const answer = new Promise<boolean>((resolve) => {
+    refuse = () => resolve(false)
+  })
+  return { answer, refuse }
+}
+
+export const MoveRefusedByTheServerKeepsTheFocusOnTheCard: Story = {
+  tags: ['!dev', '!autodocs'],
+  render: ({ onRecordMove }) => (
+    <ComposedKanban {...kanbanControlArgs} onRecordMove={onRecordMove} />
+  ),
+  play: async ({ args, canvasElement }) => {
+    const { answer, refuse } = serverAnswer()
+    mocked(args.onRecordMove).mockReturnValueOnce(answer)
+    await moveTheFirstCardRight(canvasElement)
+    const moved = await firstHandleIn(canvasElement, inProgressLabel)
+    await waitFor(() => expect(moved).toHaveFocus())
+
+    refuse()
+
+    const handle = await firstHandleIn(canvasElement, todoLabel)
+    await waitFor(() => expect(handle).toHaveFocus())
+  },
+}
+
+export const CardMovedBackByTheDataKeepsTheFocus: Story = {
+  tags: ['!dev', '!autodocs'],
+  render: ({ onRecordMove }) => <DataMovedBoard onRecordMove={onRecordMove} />,
+  play: async ({ args, canvasElement }) => {
+    const { answer, refuse } = serverAnswer()
+    mocked(args.onRecordMove).mockReturnValueOnce(answer)
+    await moveTheFirstCardRight(canvasElement)
+    const moved = await firstHandleIn(canvasElement, inProgressLabel)
+    await waitFor(() => expect(moved).toHaveFocus())
+
+    refuse()
+
+    const handle = await firstHandleIn(canvasElement, todoLabel)
+    await waitFor(() => expect(handle).toHaveFocus())
+  },
+}
+
+export const MoveRefusedByTheServerLeavesAFocusThatMovedOn: Story = {
+  tags: ['!dev', '!autodocs'],
+  render: ({ onRecordMove }) => (
+    <ComposedKanban {...kanbanControlArgs} onRecordMove={onRecordMove} />
+  ),
+  play: async ({ args, canvasElement }) => {
+    const { answer, refuse } = serverAnswer()
+    mocked(args.onRecordMove).mockReturnValueOnce(answer)
+    await moveTheFirstCardRight(canvasElement)
+    const moved = await firstHandleIn(canvasElement, inProgressLabel)
+    await waitFor(() => expect(moved).toHaveFocus())
+    const add = column(canvasElement, todoLabel).getByRole('button', {
+      name: `Adicionar item à seção ${todoLabel}`,
+    })
+    add.focus()
+
+    refuse()
+
+    await firstHandleIn(canvasElement, todoLabel)
+    await expect(add).toHaveFocus()
   },
 }
 
