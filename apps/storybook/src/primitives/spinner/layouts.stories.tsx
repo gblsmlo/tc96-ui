@@ -4,12 +4,16 @@ import {
   SpinnerBesideText,
   SpinnerInInputAddon,
   SpinnerInPlaceOfContent,
+  spinnerArgTypes,
+  spinnerControls,
 } from './spinner-fixtures.tsx'
 
 const meta = preview.meta({
   title: 'Primitives/Spinner/Layouts',
   component: Spinner,
   tags: ['!autodocs'],
+  parameters: { controls: spinnerControls },
+  argTypes: spinnerArgTypes,
 })
 
 /** When the text already says what is loading; the spinner stays silent. */
