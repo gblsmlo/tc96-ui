@@ -9,6 +9,7 @@ import { moneyPlaceholder, parseNumberPropertyValue } from './number-value'
 
 export interface NumberPropertyProps {
   value: number | null
+  allowNegative?: boolean
   ariaLabel?: string
   currency?: string
   labels?: Partial<TextPropertyLabels>
@@ -17,8 +18,9 @@ export interface NumberPropertyProps {
   onValueChange?: (value: number | null) => void
 }
 
-/** An inline number field: a whole number, or an amount in minor units (cents) when `currency` is set, which shows zero in that currency (`R$ 0,00`) while empty unless `labels.fallback` says otherwise. Text that is not a number is kept as typed and reported as `NaN`, so the form can show its issue. */
+/** An inline number field: a whole number, or an amount in minor units (cents) when `currency` is set, which shows zero in that currency (`R$ 0,00`) while empty unless `labels.fallback` says otherwise. Text that is not a number is kept as typed and reported as `NaN`, so the form can show its issue; a minus sign is one of those unless `allowNegative` is set. */
 export function NumberProperty({
+  allowNegative,
   ariaLabel,
   currency,
   labels,
@@ -53,6 +55,7 @@ export function NumberProperty({
         onValueChange
           ? (next) => {
               const parsed = parseNumberPropertyValue(next, {
+                allowNegative,
                 fractionDigits,
                 locale,
               })

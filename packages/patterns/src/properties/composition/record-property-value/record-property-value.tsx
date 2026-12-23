@@ -235,6 +235,7 @@ export function RecordPropertyValue({
   if (property.kind === 'money' || property.kind === 'number') {
     return (
       <NumberProperty
+        allowNegative={property.allowNegative}
         ariaLabel={ariaLabel}
         currency={
           property.kind === 'money' ? (property.currency ?? 'BRL') : undefined
