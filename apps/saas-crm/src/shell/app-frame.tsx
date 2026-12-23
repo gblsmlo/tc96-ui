@@ -1,0 +1,90 @@
+import { HandshakeIcon } from '@phosphor-icons/react'
+import { Link, useLocation, useNavigate } from '@tanstack/react-router'
+import {
+  AppShell,
+  AppShellMain,
+  AppShellMainBody,
+  AppShellMainHeader,
+  AppShellNav,
+  AppShellSearch,
+  AppShellSidebar,
+  AppShellSidebarContent,
+  AppShellSidebarFooter,
+  AppShellSidebarHeader,
+  AppShellUserMenu,
+  AppShellWorkspaceSwitcher,
+} from '@tc96/ui/web'
+import type { ReactNode } from 'react'
+import { navigation, navigationAt } from './navigation.tsx'
+import { useTheme } from './theme.tsx'
+
+const workspaces = [
+  {
+    description: 'Time comercial',
+    id: 'sales',
+    logo: <HandshakeIcon aria-hidden="true" />,
+    name: 'tc96 CRM',
+  },
+]
+
+const user = { email: 'marina@tc96.example', name: 'Marina Costa' }
+
+interface AppFrameProps {
+  body?: 'fill' | 'scroll'
+  children: ReactNode
+  parent?: { href: string; label: string }
+  title?: string
+}
+
+export function AppFrame({
+  body = 'fill',
+  children,
+  parent,
+  title,
+}: Readonly<AppFrameProps>) {
+  const path = useLocation({ select: (location) => location.pathname })
+  const navigate = useNavigate()
+  const { setTheme, theme } = useTheme()
+
+  return (
+    <AppShell renderLink={(href) => <Link to={href} />}>
+      <AppShellSidebar variant="inset">
+        <AppShellSidebarHeader>
+          <AppShellWorkspaceSwitcher
+            workspaceId="sales"
+            workspaces={workspaces}
+          />
+          <AppShellSearch
+            groups={navigation}
+            onNavigate={(href) => void navigate({ to: href })}
+          />
+        </AppShellSidebarHeader>
+        <AppShellSidebarContent>
+          <AppShellNav groups={navigationAt(path)} />
+        </AppShellSidebarContent>
+        <AppShellSidebarFooter>
+          <AppShellUserMenu
+            onSignOut={() => void navigate({ to: '/login' })}
+            onThemeChange={setTheme}
+            theme={theme}
+            user={user}
+          />
+        </AppShellSidebarFooter>
+      </AppShellSidebar>
+      <AppShellMain>
+        <AppShellMainHeader
+          breadcrumbs={[
+            ...(parent ? [parent] : []),
+            ...(title ? [{ label: title }] : []),
+          ]}
+        />
+        <AppShellMainBody
+          padded={body === 'fill'}
+          scrollArea={body === 'scroll'}
+        >
+          {children}
+        </AppShellMainBody>
+      </AppShellMain>
+    </AppShell>
+  )
+}
