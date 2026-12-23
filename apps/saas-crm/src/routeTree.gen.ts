@@ -12,7 +12,10 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AppRouteImport } from './routes/_app'
 import { Route as LoginRouteImport } from './routes/login'
+import { Route as AppCalendarRouteImport } from './routes/_app/calendar'
+import { Route as AppCompaniesRouteImport } from './routes/_app/companies'
 import { Route as AppDealsRouteImport } from './routes/_app/deals'
+import { Route as AppSettingsRouteImport } from './routes/_app/settings'
 import { Route as AppTasksRouteImport } from './routes/_app/tasks'
 import { Route as AppContactsIndexRouteImport } from './routes/_app/contacts/index'
 import { Route as AppContactsContactIdRouteImport } from './routes/_app/contacts/$contactId'
@@ -31,9 +34,24 @@ const LoginRoute = LoginRouteImport.update({
   path: '/login',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AppCalendarRoute = AppCalendarRouteImport.update({
+  id: '/calendar',
+  path: '/calendar',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppCompaniesRoute = AppCompaniesRouteImport.update({
+  id: '/companies',
+  path: '/companies',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppDealsRoute = AppDealsRouteImport.update({
   id: '/deals',
   path: '/deals',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppSettingsRoute = AppSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
   getParentRoute: () => AppRoute,
 } as any)
 const AppTasksRoute = AppTasksRouteImport.update({
@@ -55,7 +73,10 @@ const AppContactsContactIdRoute = AppContactsContactIdRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/login': typeof LoginRoute
+  '/calendar': typeof AppCalendarRoute
+  '/companies': typeof AppCompaniesRoute
   '/deals': typeof AppDealsRoute
+  '/settings': typeof AppSettingsRoute
   '/tasks': typeof AppTasksRoute
   '/contacts/$contactId': typeof AppContactsContactIdRoute
   '/contacts/': typeof AppContactsIndexRoute
@@ -63,7 +84,10 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/login': typeof LoginRoute
+  '/calendar': typeof AppCalendarRoute
+  '/companies': typeof AppCompaniesRoute
   '/deals': typeof AppDealsRoute
+  '/settings': typeof AppSettingsRoute
   '/tasks': typeof AppTasksRoute
   '/contacts/$contactId': typeof AppContactsContactIdRoute
   '/contacts': typeof AppContactsIndexRoute
@@ -73,7 +97,10 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/_app': typeof AppRouteWithChildren
   '/login': typeof LoginRoute
+  '/_app/calendar': typeof AppCalendarRoute
+  '/_app/companies': typeof AppCompaniesRoute
   '/_app/deals': typeof AppDealsRoute
+  '/_app/settings': typeof AppSettingsRoute
   '/_app/tasks': typeof AppTasksRoute
   '/_app/contacts/$contactId': typeof AppContactsContactIdRoute
   '/_app/contacts/': typeof AppContactsIndexRoute
@@ -81,16 +108,35 @@ export interface FileRoutesById {
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/login' | '/deals' | '/tasks' | '/contacts/$contactId' | '/contacts/'
+    | '/'
+    | '/login'
+    | '/calendar'
+    | '/companies'
+    | '/deals'
+    | '/settings'
+    | '/tasks'
+    | '/contacts/$contactId'
+    | '/contacts/'
   fileRoutesByTo: FileRoutesByTo
   to:
-    '/' | '/login' | '/deals' | '/tasks' | '/contacts/$contactId' | '/contacts'
+    | '/'
+    | '/login'
+    | '/calendar'
+    | '/companies'
+    | '/deals'
+    | '/settings'
+    | '/tasks'
+    | '/contacts/$contactId'
+    | '/contacts'
   id:
     | '__root__'
     | '/'
     | '/_app'
     | '/login'
+    | '/_app/calendar'
+    | '/_app/companies'
     | '/_app/deals'
+    | '/_app/settings'
     | '/_app/tasks'
     | '/_app/contacts/$contactId'
     | '/_app/contacts/'
@@ -125,11 +171,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LoginRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_app/calendar': {
+      id: '/_app/calendar'
+      path: '/calendar'
+      fullPath: '/calendar'
+      preLoaderRoute: typeof AppCalendarRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/companies': {
+      id: '/_app/companies'
+      path: '/companies'
+      fullPath: '/companies'
+      preLoaderRoute: typeof AppCompaniesRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/_app/deals': {
       id: '/_app/deals'
       path: '/deals'
       fullPath: '/deals'
       preLoaderRoute: typeof AppDealsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/settings': {
+      id: '/_app/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof AppSettingsRouteImport
       parentRoute: typeof AppRoute
     }
     '/_app/tasks': {
@@ -157,14 +224,20 @@ declare module '@tanstack/react-router' {
 }
 
 interface AppRouteChildren {
+  AppCalendarRoute: typeof AppCalendarRoute
+  AppCompaniesRoute: typeof AppCompaniesRoute
   AppDealsRoute: typeof AppDealsRoute
+  AppSettingsRoute: typeof AppSettingsRoute
   AppTasksRoute: typeof AppTasksRoute
   AppContactsContactIdRoute: typeof AppContactsContactIdRoute
   AppContactsIndexRoute: typeof AppContactsIndexRoute
 }
 
 const AppRouteChildren: AppRouteChildren = {
+  AppCalendarRoute: AppCalendarRoute,
+  AppCompaniesRoute: AppCompaniesRoute,
   AppDealsRoute: AppDealsRoute,
+  AppSettingsRoute: AppSettingsRoute,
   AppTasksRoute: AppTasksRoute,
   AppContactsContactIdRoute: AppContactsContactIdRoute,
   AppContactsIndexRoute: AppContactsIndexRoute,

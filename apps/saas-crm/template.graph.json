@@ -1,6 +1,6 @@
 {
   "template": "saas-crm",
-  "goal": "Sell and follow up: tasks, deals and contacts of a sales team.",
+  "goal": "Sell and follow up: tasks, deals, contacts, companies and schedule of a sales team.",
   "pages": [
     {
       "name": "login",
@@ -30,6 +30,24 @@
       "route": "/contacts/$contactId",
       "frame": "AppShell",
       "graph": "src/pages/page-contact/page.graph.json"
+    },
+    {
+      "name": "companies",
+      "route": "/companies",
+      "frame": "AppShell",
+      "graph": "src/pages/page-companies/page.graph.json"
+    },
+    {
+      "name": "calendar",
+      "route": "/calendar",
+      "frame": "AppShell",
+      "graph": "src/pages/page-calendar/page.graph.json"
+    },
+    {
+      "name": "settings",
+      "route": "/settings",
+      "frame": "AppShell",
+      "graph": "src/pages/page-settings/page.graph.json"
     }
   ],
   "edges": [
