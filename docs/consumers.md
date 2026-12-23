@@ -9,6 +9,7 @@ A consumer is the repository that uses tc96 ui. The ui components and the patter
 - [Installing elsewhere](#installing-elsewhere)
 - [The contract of every piece](#the-contract-of-every-piece)
 - [Blocks](#blocks)
+- [Templates](#templates)
 
 For the commands and their options, see [CLI](./cli.md). If your repository has ui components or patterns copied by an older `tc96 add`, see [Migrate to the package](./migrate-to-package.md).
 
@@ -96,7 +97,7 @@ The `blocks` alias only needs to resolve when you install a block. When `helpers
 
 ## Blocks
 
-168 blocks. A block is installed and then edited. It lands in `blocks/<group>/<block>`, or `blocks/<group>/<entity>/<block>` when the group holds several entities (Auth, Settings), and is imported from its own folder:
+160 blocks. A block is installed and then edited. It lands in `blocks/<group>/<block>`, or `blocks/<group>/<entity>/<block>` when the group holds several entities (Auth, Settings), and is imported from its own folder:
 
 ```bash
 npx @tc96/cli add login-1 card-1
@@ -112,7 +113,6 @@ import { Card1 } from '@tc96/blocks/card/card-1'
 | Auth | `login-1` to `login-10`, `signup-1`, `signup-2`, `signup-3`, `signup-6`, `otp-1`, `forgot-password-1`, `forgot-password-2`, `forgot-password-6`, `reset-password-1`, `reset-password-2`, `reset-password-6`, `magic-link-6` | 22 |
 | Settings | `settings-account-1` to `-4`, `settings-preference-1` to `-3`, `settings-workspace-1` and `-2`, `settings-catalog-1` to `-10`, `settings-security-1`, `settings-role-permission-1`, `settings-integration-1` to `-8`, `settings-notification-channel-1` | 30 |
 | Dashboard | `dashboard-1` to `dashboard-7` | 7 |
-| Stats | `stats-1` to `stats-8` | 8 |
 | Card | `card-1` to `card-9` | 9 |
 | List | `list-1` to `list-6` | 6 |
 | Empty state | `empty-state-1` to `empty-state-6` | 6 |
@@ -132,6 +132,8 @@ The numbers are those of the current version; `tc96 --help` lists the items of t
 
 The frame of the app is not a block: build it with the `app-shell` and `navbar` patterns of `@tc96/ui`, as in the `Patterns/App Shell` and `Patterns/Navbar/Layouts` stories.
 
+A number with its trend is not a block either: use `MetricWidget` of `@tc96/ui`, as in the `Patterns/Stats` stories.
+
 ### Blocks that need one more step
 
 **Flow editors** (`flow-1` to `flow-4`) bring `@xyflow/react`. Import its stylesheet once in your global CSS, or the canvas does not place nodes and edges:
@@ -147,3 +149,7 @@ import { Login1 } from '@tc96/blocks/auth/login/login-1'
 ```
 
 You pass `pending`, `error` and `fieldErrors` and receive `onSubmit(values)` after the native constraints pass. They never fetch, keep a session or import an auth provider; a link only appears when you pass its `href`.
+
+## Templates
+
+`tc96 add templates/<template>[/<page>]` installs the blocks of a template's pages and prints a guide. You write the pages, routes and data access. See [the command](./cli.md#add-templatestemplatepage) and [Templates and pages](./TEMPLATES.md).

@@ -30,15 +30,15 @@ const workspaces = [
 const user = { email: 'marina@tc96.example', name: 'Marina Costa' }
 
 interface AppFrameProps {
-  body?: 'fill' | 'scroll'
   children: ReactNode
+  padded?: boolean
   parent?: { href: string; label: string }
   title?: string
 }
 
 export function AppFrame({
-  body = 'fill',
   children,
+  padded,
   parent,
   title,
 }: Readonly<AppFrameProps>) {
@@ -80,10 +80,8 @@ export function AppFrame({
             ...(title ? [{ label: title }] : []),
           ]}
         />
-        <AppShellMainBody
-          padded={body === 'fill'}
-          scrollArea={body === 'scroll'}
-        >
+        <AppShellMainBody padded={padded} scrollArea={false}>
+          {title && !parent ? <h1 className="sr-only">{title}</h1> : null}
           {children}
         </AppShellMainBody>
       </AppShellMain>

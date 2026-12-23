@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { PageFrame } from '@tc96/patterns'
+import { ScrollArea } from '@tc96/primitives/scroll-area'
 import { Stack } from '@tc96/primitives/stack'
 import type { ReactNode } from 'react'
 import { expect } from 'storybook/test'
@@ -67,13 +68,15 @@ const regionOutlines = [
 const rows = Array.from({ length: 40 }, (_, index) => index + 1)
 
 const longContent = (
-  <Stack align="start">
-    {rows.map((row) => (
-      <Placeholder className="w-full" key={row}>
-        Row {row}
-      </Placeholder>
-    ))}
-  </Stack>
+  <ScrollArea className="min-h-0 flex-1">
+    <Stack align="start">
+      {rows.map((row) => (
+        <Placeholder className="w-full" key={row}>
+          Row {row}
+        </Placeholder>
+      ))}
+    </Stack>
+  </ScrollArea>
 )
 
 const meta = {
@@ -81,9 +84,7 @@ const meta = {
   component: PageFrame,
   args: {
     children: content,
-    className: inCanvas()
-      ? `${regionOutlines} [&_[data-slot=scroll-area-content]]:h-full`
-      : regionOutlines,
+    className: regionOutlines,
   },
   argTypes: {
     container: { control: 'radio', options: containers },
@@ -234,7 +235,7 @@ export const HeaderOverContent: Story = {
   },
 }
 
-export const LongContent: Story = {
+export const ContentThatScrolls: Story = {
   args: { children: longContent, footer, header },
   play: async ({ canvasElement }) => {
     const root = region(canvasElement, 'page-frame') as HTMLElement
@@ -244,7 +245,11 @@ export const LongContent: Story = {
     ) as HTMLElement
     const bottom = region(canvasElement, 'page-frame-footer') as HTMLElement
 
+    const body = region(canvasElement, 'page-frame-content') as HTMLElement
+
     await expect(viewport.scrollHeight).toBeGreaterThan(viewport.clientHeight)
+    await expect(body.scrollHeight).toBe(body.clientHeight)
+    await expect(root.scrollHeight).toBe(root.clientHeight)
     await expect(bottom.getBoundingClientRect().bottom).toBeLessThanOrEqual(
       root.getBoundingClientRect().bottom,
     )

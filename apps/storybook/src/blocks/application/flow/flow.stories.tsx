@@ -1,7 +1,6 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
+import type { Decorator, Meta, StoryObj } from '@storybook/react-vite'
 import { Flow1 as Flow1Block } from '@tc96/blocks/application/flow/flow-1'
 import { fn } from 'storybook/test'
-import { withAppShell } from '../../../templates/fixtures/app-shell'
 import {
   leadRoutingConnections,
   leadRoutingIcons,
@@ -35,6 +34,12 @@ const meta = {
 
 export default meta
 
+const withFullHeight: Decorator = (Story) => (
+  <div className="flex h-dvh flex-col">
+    <Story />
+  </div>
+)
+
 type Flow1Story = StoryObj<typeof Flow1Block>
 
 const flow1Story = {
@@ -65,12 +70,7 @@ const flow1Story = {
     stepTypes: leadRoutingStepTypes,
     steps: leadRoutingSteps,
   },
-  decorators: [
-    withAppShell({
-      breadcrumbs: [{ label: 'Workflows' }],
-      href: '/workflows',
-    }),
-  ],
+  decorators: [withFullHeight],
   globals: { viewport: { isRotated: false, value: 'desktop' } },
   parameters: {
     docs: { story: { height: '48rem', inline: false } },
@@ -120,13 +120,7 @@ const flow2Story = {
     stepTypes: collectionsStepTypes,
     steps: collectionsSteps,
   },
-  decorators: [
-    withAppShell({
-      breadcrumbs: [{ label: 'Agentes' }],
-      href: '/agents',
-      padded: false,
-    }),
-  ],
+  decorators: [withFullHeight],
   globals: { viewport: { isRotated: false, value: 'desktop' } },
   parameters: {
     docs: { story: { height: '56rem', inline: false } },

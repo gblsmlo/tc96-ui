@@ -109,14 +109,6 @@ export const blockNames = [
   'settings-account-2',
   'settings-account-3',
   'settings-account-4',
-  'stats-1',
-  'stats-2',
-  'stats-3',
-  'stats-4',
-  'stats-5',
-  'stats-6',
-  'stats-7',
-  'stats-8',
   'card-1',
   'card-2',
   'card-3',
@@ -294,14 +286,6 @@ export const blockSources: Record<BlockName, string> = {
   'settings-account-2': 'application/settings/account/settings-account-2',
   'settings-account-3': 'application/settings/account/settings-account-3',
   'settings-account-4': 'application/settings/account/settings-account-4',
-  'stats-1': 'application/stats/stats-1',
-  'stats-2': 'application/stats/stats-2',
-  'stats-3': 'application/stats/stats-3',
-  'stats-4': 'application/stats/stats-4',
-  'stats-5': 'application/stats/stats-5',
-  'stats-6': 'application/stats/stats-6',
-  'stats-7': 'application/stats/stats-7',
-  'stats-8': 'application/stats/stats-8',
   'card-1': 'application/card/card-1',
   'card-2': 'application/card/card-2',
   'card-3': 'application/card/card-3',
@@ -485,7 +469,6 @@ export const replacedItems: Record<string, BlockName[]> = {
   'document-1': ['documents-1'],
   'document-2': ['documents-2'],
   'ai-chat-1': ['chat-1'],
-  'stats-finance': ['stats-8'],
   'record-dialog-3': ['record-dialog-leads-1'],
   'record-dialog-4': ['record-dialog-contacts-1'],
   'record-dialog-7': ['record-dialog-projects-1'],
@@ -574,14 +557,13 @@ export interface PromptProp {
  */
 export interface PromptSource {
   item: string
-  kind: 'pattern' | 'block' | 'template'
+  kind: 'pattern' | 'block'
   name: string
   goal: string
   folder: string
   root: { id: string; from: string }
   parts: { id: string; from: string; props: string }[]
   edges: string[]
-  decomposition: string[]
   rows: PromptProp[]
   rendersPage: boolean
   sharedParts: string[]

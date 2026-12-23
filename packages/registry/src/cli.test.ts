@@ -371,6 +371,51 @@ test('writes a block to the templates path of a tsconfig that was not renamed', 
   }
 })
 
+test.each(['templates/shop-cards', 'templates/shop-cards/cards'])(
+  'installs only the blocks of %s and prints how they work together',
+  async (name) =>
+    withConsumer(async (root) => {
+      const result = add(root, installRegistryDirectory, name)
+      expect(result.stderr).not.toContain('Error')
+      expect(result.status).toBe(0)
+      expect(result.stdout).toContain('Wrote 2 files.')
+      expect(result.stdout).toContain('Installed: card-1.')
+      expect(result.stdout).toContain(`# Assemble templates/shop-cards`)
+      expect(result.stdout).toContain(
+        "`PageCards` contains `Card1`: `import { Card1 } from '@consumer/blocks/card/card-1'`",
+      )
+      expect(existsSync(join(root, blockFile))).toBe(true)
+      expect(existsSync(join(root, 'src/pages'))).toBe(false)
+      expect(existsSync(join(root, 'src/routes'))).toBe(false)
+    }),
+)
+
+test('--prompt prints the guide of a template and writes nothing', async () =>
+  withConsumer(async (root) => {
+    const result = prompt(
+      root,
+      installRegistryDirectory,
+      'templates/shop-cards',
+    )
+    expect(result.status).toBe(0)
+    expect(result.stdout).toStartWith('# Assemble templates/shop-cards\n')
+    expect(result.stdout).toContain('- `PageLogin` leads to `PageCards`')
+    expect(existsSync(join(root, 'src/blocks'))).toBe(false)
+  }))
+
+test('refuses a template or a page that does not exist, with or without --prompt', async () =>
+  withConsumer(async (root) => {
+    const expected =
+      'Unknown page: templates/shop-cards/ghost. Pages of templates/shop-cards: login, cards.'
+    const name = 'templates/shop-cards/ghost'
+    const result = add(root, installRegistryDirectory, name)
+    expect(result.status).toBe(1)
+    expect(result.stderr).toContain(expected)
+    expect(prompt(root, installRegistryDirectory, name).stderr).toContain(
+      expected,
+    )
+  }))
+
 const promptSource: PromptSource = {
   item: 'login-6',
   kind: 'block',
@@ -383,7 +428,6 @@ const promptSource: PromptSource = {
   },
   parts: [],
   edges: [],
-  decomposition: [],
   rows: [
     {
       name: 'onSubmit',

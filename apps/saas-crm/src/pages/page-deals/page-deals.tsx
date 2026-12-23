@@ -1,18 +1,12 @@
-import { PlusIcon } from '@phosphor-icons/react'
 import { RecordDialogLeads1 } from '@tc96/blocks/application/record-dialog/leads/record-dialog-leads-1'
 import {
   RecordPreview1,
   recordPreview1TaskSchema,
 } from '@tc96/blocks/application/record-preview/record-preview-1'
 import { Crm3 } from '@tc96/blocks/data/crm/crm-3'
-import {
-  Button,
-  PageFrame,
-  ptBRPropertyLabels,
-  Stack,
-  Text,
-} from '@tc96/ui/web'
+import { PageFrame, ptBRPropertyLabels, Text } from '@tc96/ui/web'
 import { useState } from 'react'
+import { dealDialogVocabulary } from '../../vocabulary.ts'
 import { dealFrom, stageOptionsFrom } from './deal-dialog.ts'
 import { previewValueOf } from './deal-preview.ts'
 import { dealsDefinition, useDeals } from './use-deals.ts'
@@ -23,12 +17,13 @@ export function PageDeals() {
   const [previewedId, setPreviewedId] = useState<string | null>(null)
   const [creating, setCreating] = useState(false)
   const [startStageId, setStartStageId] = useState(firstStageId)
-
-  const create = (stageId: string) => {
-    setStartStageId(stageId)
-    setCreating(true)
-  }
-  const deals = useDeals({ onCreateInStage: create, onOpen: setPreviewedId })
+  const deals = useDeals({
+    onCreate: (stageId = firstStageId) => {
+      setStartStageId(stageId)
+      setCreating(true)
+    },
+    onOpen: setPreviewedId,
+  })
   const { owners = [], stages = [], tags = [] } = deals.catalogs ?? {}
   const records = deals.page?.records ?? []
   const previewed = records.find(({ id }) => id === previewedId)
@@ -38,22 +33,11 @@ export function PageDeals() {
     <>
       <PageFrame
         header={
-          <>
-            <Stack align="center" className="justify-between" direction="row">
-              <Text render={<h1 />} size="lg" weight="semibold">
-                Negócios
-              </Text>
-              <Button onClick={() => create(firstStageId)} size="sm">
-                <PlusIcon aria-hidden="true" />
-                Novo negócio
-              </Button>
-            </Stack>
-            {deals.writeFailed ? (
-              <Text foreground="destructive" role="alert" size="sm">
-                Não foi possível salvar a mudança. Tente de novo.
-              </Text>
-            ) : null}
-          </>
+          deals.writeFailed ? (
+            <Text foreground="destructive" role="alert" size="sm">
+              Não foi possível salvar a mudança. Tente de novo.
+            </Text>
+          ) : null
         }
       >
         <Crm3
@@ -89,15 +73,11 @@ export function PageDeals() {
         value={previewed ? previewValueOf(previewed) : null}
       />
       <RecordDialogLeads1
-        labels={{
-          submit: 'Criar negócio',
-          titleAncestor: 'Negócios',
-          titlePlaceholder: 'Título do negócio',
-          titleText: 'Novo negócio',
-        }}
+        defaultValues={{ stage: startStageId }}
+        labels={dealDialogVocabulary}
         onCreate={async (values) => {
           try {
-            await deals.create(dealFrom(values, startStageId))
+            await deals.create(dealFrom(values))
           } catch {
             throw new Error('Não foi possível criar o negócio. Tente de novo.')
           }
@@ -105,7 +85,7 @@ export function PageDeals() {
         onOpenChange={setCreating}
         open={creating}
         people={people}
-        stageOptions={stageOptionsFrom(stages, startStageId)}
+        stageOptions={stageOptionsFrom(stages)}
       />
     </>
   )

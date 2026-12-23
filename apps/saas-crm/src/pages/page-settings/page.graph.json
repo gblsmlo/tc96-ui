@@ -1,0 +1,39 @@
+{
+  "page": "PageSettings",
+  "goal": "Change the data and the preferences of the workspace.",
+  "nodes": [
+    {
+      "id": "PageSettings",
+      "from": "./page-settings.tsx"
+    },
+    {
+      "id": "PageFrame",
+      "from": "@tc96/ui/web"
+    },
+    {
+      "id": "SettingsSection",
+      "from": "@tc96/ui/web"
+    },
+    {
+      "id": "SettingsRow",
+      "from": "@tc96/ui/web"
+    }
+  ],
+  "edges": [
+    {
+      "kind": "contains",
+      "parent": "PageSettings",
+      "child": "PageFrame"
+    },
+    {
+      "kind": "contains",
+      "parent": "PageFrame",
+      "child": "SettingsSection"
+    },
+    {
+      "kind": "contains",
+      "parent": "SettingsSection",
+      "child": "SettingsRow"
+    }
+  ]
+}

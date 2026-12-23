@@ -12,6 +12,27 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  graph:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.5.0
+
+      - uses: actions/cache@v4
+        with:
+          path: ~/.bun/install/cache
+          key: bun-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('bun.lock') }}
+          restore-keys: bun-${{ runner.os }}-${{ runner.arch }}-
+
+      - run: bun install --frozen-lockfile
+
+      - run: bun run templates:check
+      - run: bun test --isolate scripts/check-templates.test.ts
+
   app:
     name: ${{ matrix.app }}
     runs-on: ubuntu-24.04
@@ -19,7 +40,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        app: [saas-crm]
+        app: [saas-crm, lawtech-office, fintech-finance]
     steps:
       - uses: actions/checkout@v4
 

@@ -18,7 +18,7 @@ describe('PageContacts', () => {
     worker.use(http.get('/api/contacts', held.resolver))
     renderApp('/contacts')
     await expect
-      .element(page.getByLabelText('Carregando pessoas').first())
+      .element(page.getByLabelText('Carregando contatos').first())
       .toBeInTheDocument()
     held.release()
     await expect.element(page.getByText('Helena Prado')).toBeVisible()
@@ -28,7 +28,7 @@ describe('PageContacts', () => {
     worker.use(http.get('/api/contacts', failure, { once: true }))
     renderApp('/contacts')
     await expect
-      .element(page.getByText('Não foi possível listar as pessoas'))
+      .element(page.getByText('Não foi possível listar os contatos'))
       .toBeVisible()
     await page.getByRole('button', { name: 'Tentar novamente' }).click()
     await expect.element(page.getByText('Helena Prado')).toBeVisible()
@@ -38,7 +38,7 @@ describe('PageContacts', () => {
     worker.use(http.get('/api/contacts', () => HttpResponse.json(empty)))
     renderApp('/contacts')
     await expect
-      .element(page.getByText('Nenhuma pessoa cadastrada.'))
+      .element(page.getByText('Nenhum contato cadastrado.'))
       .toBeVisible()
   })
 

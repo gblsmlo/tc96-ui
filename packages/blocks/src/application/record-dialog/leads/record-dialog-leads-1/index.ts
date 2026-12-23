@@ -5,6 +5,7 @@ export {
 } from './options'
 export { RecordDialogLeads1 } from './record-dialog-leads-1'
 export type {
+  RecordDialogLeads1DefaultValues,
   RecordDialogLeads1Labels,
   RecordDialogLeads1NextAction,
   RecordDialogLeads1Person,
