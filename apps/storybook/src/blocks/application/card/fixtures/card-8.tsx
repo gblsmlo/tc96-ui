@@ -2,7 +2,7 @@ import type {
   Card8Action,
   Card8Meeting,
 } from '@tc96/blocks/application/card/card-8'
-import { avatarUrl } from './avatar.ts'
+import { avatarUrl } from '../../../../test-utils/avatar-url.ts'
 
 const people = [
   { id: 'ana', imageUrl: avatarUrl('Ana Souza'), label: 'Ana Souza' },
