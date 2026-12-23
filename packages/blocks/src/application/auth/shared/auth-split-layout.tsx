@@ -1,6 +1,7 @@
 'use client'
 
 import { Alert, AlertDescription, AlertTitle } from '@tc96/primitives/alert'
+import { cn } from '@tc96/utils'
 import type { ReactElement, ReactNode, Ref } from 'react'
 
 export interface AuthSplitLayoutProps {
@@ -39,7 +40,8 @@ export interface AuthSplitLayoutProps {
 /**
  * Two-pane page shell shared by the `-6` auth blocks: a `main` with the form
  * column (logo, title, description, error Alert, content, footer, legal) and a
- * `media` column hidden on small screens.
+ * `media` column hidden on small screens. Without `media` the form column takes
+ * the whole width.
  */
 export function AuthSplitLayout({
   alertRef,
@@ -56,7 +58,7 @@ export function AuthSplitLayout({
   titleRef,
 }: Readonly<AuthSplitLayoutProps>): ReactElement {
   return (
-    <div className="grid min-h-svh md:grid-cols-2">
+    <div className={cn('grid min-h-svh', media && 'md:grid-cols-2')}>
       <main className="flex flex-col gap-6 p-6">
         {logo ? <div className="flex">{logo}</div> : null}
         <div className="flex flex-1 items-center justify-center">

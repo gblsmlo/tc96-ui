@@ -34,6 +34,7 @@ function toSignup6Values(
  * Button. It never creates the account.
  */
 export function Signup6({
+  email,
   error,
   fieldErrors,
   labels: labelsProp,
@@ -137,7 +138,13 @@ export function Signup6({
         </Field>
         <Field name="email">
           <FieldLabel>{labels.email}</FieldLabel>
-          <Input autoComplete="email" required type="email" />
+          <Input
+            autoComplete="email"
+            defaultValue={email}
+            readOnly={email !== undefined}
+            required
+            type="email"
+          />
           <FieldError />
         </Field>
         <AuthPasswordField
