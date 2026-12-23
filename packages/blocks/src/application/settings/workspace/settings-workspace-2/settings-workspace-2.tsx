@@ -17,7 +17,6 @@ import {
 } from '@tc96/primitives/select'
 import { Text } from '@tc96/primitives/text'
 import { cn } from '@tc96/utils'
-import { useState } from 'react'
 import { settingsLoadState } from '../../shared/settings-load-state'
 import { SettingsRowActions } from '../../shared/settings-row-actions'
 import { defaultSettingsWorkspace2Labels } from './labels'
@@ -48,34 +47,45 @@ function MemberRow({
   owner,
   roles,
 }: Readonly<MemberRowProps>) {
-  const [role, setRole] = useState(member.role)
+  const roleLabel =
+    roles.find((option) => option.value === member.role)?.label ?? member.role
+  const menu = owner ? (
+    <span aria-hidden="true" className="size-8 sm:size-7" />
+  ) : (
+    <SettingsRowActions
+      actions={[
+        { destructive: true, id: 'remove', label: labels.removeMember },
+      ]}
+      label={labels.actions(member.name)}
+      onAction={(action) =>
+        onMemberAction?.(member.id, action as SettingsWorkspace2MemberAction)
+      }
+    />
+  )
+  const actions = onMemberAction ? menu : null
 
   return (
     <SettingsRow
       description={member.email}
       endSlot={
-        owner ? (
+        owner || !onRoleChange ? (
           <div className="flex items-center gap-3">
             <Text
               className="w-36 px-3"
               foreground="muted"
-              render={<span>{labels.owner}</span>}
+              render={<span>{owner ? labels.owner : roleLabel}</span>}
               size="sm"
             />
-            {onMemberAction ? (
-              <span aria-hidden="true" className="size-8 sm:size-7" />
-            ) : null}
+            {actions}
           </div>
         ) : (
           <div className="flex items-center gap-3">
             <Select
               items={roles}
               onValueChange={(next) => {
-                if (!next) return
-                setRole(next)
-                onRoleChange?.(member.id, next)
+                if (next) onRoleChange(member.id, next)
               }}
-              value={role}
+              value={member.role}
             >
               <SelectTrigger
                 aria-label={labels.memberRole(member.name)}
@@ -93,24 +103,7 @@ function MemberRow({
                 ))}
               </SelectPopup>
             </Select>
-            {onMemberAction ? (
-              <SettingsRowActions
-                actions={[
-                  {
-                    destructive: true,
-                    id: 'remove',
-                    label: labels.removeMember,
-                  },
-                ]}
-                label={labels.actions(member.name)}
-                onAction={(action) =>
-                  onMemberAction(
-                    member.id,
-                    action as SettingsWorkspace2MemberAction,
-                  )
-                }
-              />
-            ) : null}
+            {actions}
           </div>
         )
       }
@@ -212,7 +205,9 @@ export function SettingsWorkspace2({
               )}
               endSlot={
                 <div className="flex items-center gap-3">
-                  <Badge variant="outline">{labels.pending}</Badge>
+                  <Badge variant="outline">
+                    {invitation.status ?? labels.pending}
+                  </Badge>
                   {onInvitationAction ? (
                     <SettingsRowActions
                       actions={[

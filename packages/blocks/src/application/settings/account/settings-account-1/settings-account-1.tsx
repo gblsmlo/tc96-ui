@@ -66,7 +66,7 @@ export function SettingsAccount1({
     labels,
     onRetry,
     pending,
-    skeleton: <SettingsAccount1Skeleton />,
+    skeleton: <SettingsAccount1Skeleton avatar={Boolean(onUploadAvatar)} />,
   })
 
   const schema = {
@@ -74,7 +74,7 @@ export function SettingsAccount1({
       fields.map((field) => [field.id, field.value]),
     ),
     fields: [
-      { control: 'slot', id: 'avatar' } as const,
+      ...(onUploadAvatar ? [{ control: 'slot', id: 'avatar' } as const] : []),
       ...fields.map((field) => ({
         control: 'input' as const,
         description: field.description,

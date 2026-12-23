@@ -31,6 +31,8 @@ export interface SettingsWorkspace2Invitation {
   role: string
   /** When the invitation was sent, already formatted for display. */
   sent: string
+  /** Text of the badge, such as an expired invitation; `labels.pending` when omitted. */
+  status?: string
 }
 
 /** The seat limit of the plan. */
@@ -88,7 +90,11 @@ export interface SettingsWorkspace2Props extends SettingsLoadProps {
     memberId: string,
     action: SettingsWorkspace2MemberAction,
   ) => void
-  /** Called with the member id and the role value when another role is picked. */
+  /**
+   * Called with the member id and the role value when another role is picked.
+   * The select shows `member.role`, so a refused change leaves it as it was.
+   * Without it the role is text.
+   */
   onRoleChange?: (memberId: string, role: string) => void
   /** Value of the role that cannot be changed or removed. */
   ownerRole?: string

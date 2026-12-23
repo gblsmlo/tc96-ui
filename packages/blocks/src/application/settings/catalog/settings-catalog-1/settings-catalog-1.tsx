@@ -29,21 +29,21 @@ const tagsSchema = {
 } as const
 
 interface TagRowProps {
+  canAddSubtag: boolean
   labels: SettingsCatalog1Labels
   onTagAction?: SettingsCatalog1Props['onTagAction']
-  parent?: string
   tag: SettingsCatalog1Tag
 }
 
 function TagActions({
+  canAddSubtag,
   labels,
   onTagAction,
-  parent,
   tag,
 }: Readonly<TagRowProps>) {
   const actions = [
     { id: 'edit', label: labels.edit },
-    ...(parent ? [] : [{ id: 'add-subtag', label: labels.addSubtag }]),
+    ...(canAddSubtag ? [{ id: 'add-subtag', label: labels.addSubtag }] : []),
     { destructive: true, id: 'delete', label: labels.delete },
   ]
 
@@ -85,9 +85,9 @@ function TagGroup(props: Readonly<TagRowProps>) {
         <SettingsRow
           endSlot={
             <TagActions
+              canAddSubtag={false}
               labels={labels}
               onTagAction={onTagAction}
-              parent={tag.name}
               tag={subtag}
             />
           }
@@ -112,6 +112,7 @@ export function SettingsCatalog1({
   error,
   onRetry,
   pending,
+  canAddSubtag = true,
   className,
   labels: labelsProp,
   onCreate,
@@ -162,6 +163,7 @@ export function SettingsCatalog1({
                 <div>
                   {tags.map((tag) => (
                     <TagGroup
+                      canAddSubtag={canAddSubtag}
                       key={tag.id}
                       labels={labels}
                       onTagAction={onTagAction}

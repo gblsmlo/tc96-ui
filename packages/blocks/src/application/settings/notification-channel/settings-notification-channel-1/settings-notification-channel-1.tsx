@@ -69,7 +69,11 @@ export function SettingsNotificationChannel1({
           />
         ) : (
           <Tabs defaultValue={categories[0]?.id}>
-            <TabsList aria-label={labels.categories} variant="underline">
+            <TabsList
+              aria-label={labels.categories}
+              className="max-w-full justify-start overflow-x-auto"
+              variant="underline"
+            >
               {categories.map((category) => (
                 <TabsTab key={category.id} value={category.id}>
                   {category.name}
