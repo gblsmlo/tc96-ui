@@ -15,8 +15,8 @@
       "from": "@tc96/patterns"
     },
     {
-      "id": "Stats8",
-      "from": "@tc96/blocks/application/stats/stats-8"
+      "id": "StatementSummaryCards",
+      "from": "./statement-summary"
     },
     {
       "id": "Finance1",
@@ -46,7 +46,7 @@
     },
     {
       "parent": "PageFrame",
-      "child": "Stats8",
+      "child": "StatementSummaryCards",
       "slot": "children",
       "cardinality": "one"
     },
