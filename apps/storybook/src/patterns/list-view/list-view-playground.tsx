@@ -74,7 +74,7 @@ const headerColumnsOf = ({
         },
         {
           always: true,
-          className: action ? 'w-[60px]' : 'w-6',
+          className: action ? 'w-[52px]' : 'w-6',
           id: 'trailing',
           label: '',
         },

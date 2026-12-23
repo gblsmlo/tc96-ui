@@ -92,11 +92,7 @@ export const AppliedPersonIsAvatarAndNameChip: Story = {
       .closest<HTMLElement>('[data-slot="combobox-chip"]')
     if (!chip) throw new Error('The story did not render the chip.')
 
-    await expect(chip.querySelector('[data-slot="avatar"]')).toHaveAttribute(
-      'data-size',
-      'sm',
-    )
-    await esperarAvatarComAresta(chip, 24)
+    await esperarAvatarComAresta(chip, 16)
     await expect(
       within(chip).getByRole('button', { name: 'Remover Bruno Lima' }),
     ).toBeInTheDocument()
@@ -224,13 +220,10 @@ export const ReadOnlyHasNoEditingControls: Story = {
   },
 }
 
-export const ReadOnlyUsesSmAvatar: Story = {
+export const ReadOnlyUsesSixteenPixelAvatar: Story = {
   args: { onValueChange: undefined, readOnly: true },
   play: async ({ canvasElement }) => {
-    await expect(
-      canvasElement.querySelector('[data-slot="avatar"]'),
-    ).toHaveAttribute('data-size', 'sm')
-    await esperarAvatarComAresta(canvasElement, 24)
+    await esperarAvatarComAresta(canvasElement, 16)
   },
 }
 

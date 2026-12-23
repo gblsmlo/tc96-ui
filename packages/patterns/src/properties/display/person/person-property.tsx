@@ -41,6 +41,7 @@ export interface PersonPropertyProps<TValue extends string = string> {
   options: readonly PersonPropertyOption<TValue>[]
   action?: (value: TValue, context: PersonPropertyActionContext<TValue>) => void
   ariaLabel?: string
+  /** Size of the avatar in the value. Without it, 16px, as the icons of the other properties. */
   avatarSize?: PersonAvatarSize
   className?: string
   disabled?: boolean
@@ -55,7 +56,7 @@ export interface PersonPropertyProps<TValue extends string = string> {
 export function PersonProperty<TValue extends string = string>({
   action,
   ariaLabel,
-  avatarSize = 'sm',
+  avatarSize,
   className,
   disabled = false,
   display = 'full',
@@ -107,7 +108,11 @@ export function PersonProperty<TValue extends string = string>({
           className={propertySelectItemClassName}
           value={option}
         >
-          <PersonPropertyContent option={option} placeholder={placeholder} />
+          <PersonPropertyContent
+            avatarSize="sm"
+            option={option}
+            placeholder={placeholder}
+          />
         </SelectItem>
       ))}
     </PropertySelectShell>
@@ -137,7 +142,6 @@ export function PersonPropertyBadge<TValue extends string = string>({
       variant={variant}
     >
       <PersonPropertyContent
-        avatarSize="sm"
         display={display}
         option={option}
         placeholder={placeholder}
