@@ -185,21 +185,26 @@ describe('PageMatters', () => {
       .element(page.getByRole('button', { name: 'Novo processo ou caso' }))
       .not.toBeInTheDocument()
 
-    const move = async (key: 'ArrowLeft' | 'ArrowRight') => {
-      const handle = page.getByRole('button', {
-        name: `Mover card ${lawsuit}`,
-      })
+    const overlay = () =>
+      document.querySelector('[data-dnd-overlay]')?.innerHTML
+    const cardIn = (phase: string) =>
+      page
+        .getByRole('region', { name: phase })
+        .getByRole('button', { name: `Mover card ${lawsuit}` })
+    const move = async (key: 'ArrowLeft' | 'ArrowRight', over: string) => {
+      const handle = cardIn('Petição inicial')
       await expect.element(handle).toBeInTheDocument()
       ;(handle.element() as HTMLElement).focus()
       await userEvent.keyboard('[Space]')
+      await expect.poll(overlay).toBeTruthy()
       await userEvent.keyboard(`[${key}]`)
+      await expect.element(cardIn(over)).toBeInTheDocument()
       await userEvent.keyboard('[Space]')
-      await expect
-        .poll(() => document.querySelector('[data-dnd-overlay]')?.innerHTML)
-        .toBe('')
+      await expect.poll(overlay).toBe('')
     }
-    await move('ArrowLeft')
-    await move('ArrowRight')
+    await move('ArrowLeft', 'Negociação')
+    await expect.element(cardIn('Negociação')).not.toBeInTheDocument()
+    await move('ArrowRight', 'Instrução')
 
     await expect
       .poll(() => writes)
