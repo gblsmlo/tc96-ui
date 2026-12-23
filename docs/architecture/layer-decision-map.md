@@ -11,7 +11,7 @@ Este arquivo responde a uma pergunta: **onde vive um pedaço de UI novo?** Prime
 ## Camadas
 
 ```text
-blocks  →  patterns  →  ui  →  utils          helpers: sem React; patterns e blocks podem importar
+templates  →  pages  →  blocks  →  patterns  →  ui  →  utils          helpers: sem React; patterns e blocks podem importar
 ```
 
 | Camada | Pacote | Alias no consumidor | Item do registry | Raiz do Storybook |
@@ -20,7 +20,8 @@ blocks  →  patterns  →  ui  →  utils          helpers: sem React; patterns
 | `primitives` | `@tc96/primitives` | `ui` | `registry:ui` | `Primitives` |
 | `patterns` | `@tc96/patterns` | `patterns` | `registry:block` (só transporte) | `Patterns` |
 | `blocks` | `@tc96/blocks` | `blocks` | `registry:block` | `Blocks` |
-| templates | nenhum (só Storybook, ADR 0004) | nenhum | nenhum | `Templates` |
+| `pages` | `src/pages/` do template | nenhum | nenhum | nenhum |
+| `templates` | `apps/<domain>-<template>` ([`TEMPLATES.md`](../TEMPLATES.md), [ADR 0020](../../.specs/adr/0020-templates-hold-pages.md)) | nenhum | blocks e roteiro | nenhum |
 
 ## Barra lateral do Storybook
 
@@ -34,7 +35,6 @@ Patterns/
   Page/                  Main
   <outros patterns>/
 Blocks/                  partes de página com conteúdo realista, para copiar
-Templates/               páginas inteiras, montadas sobre um AppShell e Patterns/PageFrame
 ```
 
 | Ordem | Raiz | Critério de entrada | Pode usar |
@@ -44,7 +44,6 @@ Templates/               páginas inteiras, montadas sobre um AppShell e Pattern
 | 3 | `Primitives` | Uma peça única, construída sobre a Base UI ou de layout, sem nenhum domínio do produto: `Button`, `Input`, `Box`, `Stack`, `Slot`, `Grid`, `Container` | Foundations |
 | 4 | `Patterns` | Junta dois ou mais primitivos, é importado como componente (tem API e props) e serve a mais de um caso. O miolo da página fica no grupo `Patterns/Page` | Primitives |
 | 5 | `Blocks` | Uma parte de página com conteúdo realista, copiada e adaptada, não importada | Primitives, Patterns |
-| 6 | `Templates` | Uma página inteira pronta para copiar, montada sobre um `AppShell*` e `Patterns/PageFrame` | todas as anteriores |
 
 ### Regras que fecham a estrutura
 
@@ -83,9 +82,9 @@ mindmap
         eCommerce
         Marketing
     templates
-      Tela de demonstração com fixtures
-      Só no Storybook
-      Copiada com story:source
+      App com rotas e várias pages
+      A page escolhe blocks e dados
+      O consumidor recebe blocks e roteiro
 ```
 
 ## Árvore de decisão
@@ -100,7 +99,7 @@ flowchart TD
   Q3 -->|não, cada forma é outra estrutura| BLK
   Q2 -->|não, ele define a página ou a seção| Q4{"É para o consumidor instalar e editar?"}
   Q4 -->|sim, com conteúdo real| BLK["block"]
-  Q4 -->|não, só demonstra uma tela com dados de exemplo| TPL["template do Storybook"]
+  Q4 -->|não, junta blocks em uma rota, com dados| TPL["page de um template"]
   BLK --> CAT{"Categoria: ver a tabela de categorias"}
 ```
 
@@ -114,21 +113,21 @@ Regras de desempate, na ordem:
 
 ## Matriz de decisão
 
-| Critério | `ui` | pattern | block | template (Storybook) |
+| Critério | `ui` | pattern | block | page |
 | --- | --- | --- | --- | --- |
-| Pergunta que responde | "como é esta peça?" | "como funciona este pedaço de produto?" | "como mostro esta entidade, para este uso?" | "como fica uma tela real com esses patterns?" |
-| Quem decide onde aparece | quem o usa | quem o usa | o próprio block | a story |
+| Pergunta que responde | "como é esta peça?" | "como funciona este pedaço de produto?" | "como mostro esta entidade, para este uso?" | "quais blocks esta tela junta, e com quais dados?" |
+| Quem decide onde aparece | quem o usa | quem o usa | o próprio block | a rota |
 | Instâncias | muitas por tela | uma ou mais, em várias telas | uma por rota ou por seção | uma |
 | Como varia | `variant`, `size` | props, slots, compound | um número por caso de uso (`BLOCK-10`) | não varia |
-| Depois de instalar | o consumidor pode editar; o CLI reaproveita o arquivo dele | o consumidor usa pela API; atualiza com `--diff` | `BLOCK-16`: props, depois definição ou schema (em `data`, com `extendCollection`), depois a cópia | não se instala |
+| Depois de instalar | o consumidor pode editar; o CLI reaproveita o arquivo dele | o consumidor usa pela API; atualiza com `--diff` | `BLOCK-16`: props, depois definição ou schema (em `data`, com `extendCollection`), depois a cópia | não se instala; o CLI entrega os blocks dela e o roteiro |
 | Contrato público | props do componente | `index.ts` no `public-api-exports.json` | `index.ts` no `public-api-exports.json` como `block:<nome>` | nenhum |
 | Pode importar | `utils` | `ui`, `helpers`, outro pattern por caminho | `ui`, `helpers`, patterns por arquivo | tudo |
-| Nunca importa | pattern, block | block | outro block | — |
-| Estado | só de interação | só de interação | só de interação (inspector aberto, aba) | fixture |
-| Textos | do consumidor | do consumidor ou `labels` | `labels` (`BLOCK-14`) | fixture |
-| Testes | `play` no Storybook | `play` mais `bun test` em `core.ts` e `lib/` | `play` (axe) e o teste do item no registry | `play` (axe) |
+| Nunca importa | pattern, block | block | outro block | outra page, `AppShell` |
+| Estado | só de interação | só de interação | só de interação (inspector aberto, aba) | os dados da tela e o que está aberto |
+| Textos | do consumidor | do consumidor ou `labels` | `labels` (`BLOCK-14`) | do app |
+| Testes | `play` no Storybook | `play` mais `bun test` em `core.ts` e `lib/` | `play` (axe) e o teste do item no registry | testes do app, com axe |
 | Nome no registry | nome do COSS | domínio (`record-dialog`) | `BLOCK-05` a `BLOCK-09` (`login-1`) | — |
-| Exemplo | `Button`, `IconFrame` | `collection`, `wizard`, `settings`, `app-shell` | `tasks-1`, `login-1` | `Templates/Contacts` |
+| Exemplo | `Button`, `IconFrame` | `collection`, `wizard`, `settings`, `app-shell` | `tasks-1`, `login-1` | `PageTasks` |
 
 ## Categorias de block
 
@@ -139,7 +138,7 @@ Caminho: `packages/blocks/src/<categoria>/<entidade>/<block>/`, com a pasta do g
 | Application | `application/` | dar acesso ao app ou uma seção de página | `auth` (`login-1`, `signup-1`, `forgot-password-1`, `reset-password-1`, `otp-1`, `magic-link-6`), `settings` (`settings-<categoria>-<n>`, em oito categorias), `stats` (`stats-1..8`), `card` (`card-1..9`), `list` (`list-1..6`), `empty-state` (`empty-state-1..6`), `timeline` (`timeline-1..4`), `dashboard` (`dashboard-1..7`), `onboarding` (`onboarding-1..3`), `rich-text-editor` (`rich-text-editor-1..5`), `flow` (`flow-1..4`), `record-dialog` (por entidade: `record-dialog-tasks-1` e `-2`, `record-dialog-calendar-1`, `record-dialog-documents-1..3`, `record-dialog-leads-1`, `record-dialog-contacts-1`, `record-dialog-projects-1`, `record-dialog-legal-1`, `record-dialog-finance-1..7`), `record-group` (`record-group-1..3`), `record-preview` (`record-preview-1..3`), `record-properties` (`record-properties-<entidade>-1`, em seis entidades), `view-settings` (`view-settings-1..5`), `errors` | `surfaces/settings`, `surfaces/state`, `widgets`, `record-dialog` |
 | Data | `data/` | ver e editar registros de qualquer domínio | por domínio: `calendar-1`, `crm-1` a `crm-3`, `documents-1`, `documents-2`, `finance-1` a `finance-5`, `inbox-1`, `inventory-1`, `legal-1` a `legal-7`, `marketing-1`, `projects`, `revenue-1`, `revenue-2`, `support-1`, `support-2`, `tasks-1`, `tasks-2`, `team-1`; cada um é uma definição sobre `collection` (ver abaixo); o que os blocks de uma entidade dividem fica no `shared/` dela, e no `data/shared/` só `properties/` e algumas peças de registro | `collection`, `properties` |
 | Charts | `charts/` | ler métricas | `dashboard`, `report` | `widgets` |
-| Solutions | `solutions/` | uma vertical sem categoria própria (CRM, helpdesk) | `crm` (candidatos: `Templates/Contacts`, `DealBoard`, `ContactDetail`) | vários |
+| Solutions | `solutions/` | uma vertical sem categoria própria (CRM, helpdesk) | `crm` | vários |
 | AI & Agents | `ai-agents/` | conversar com IA ou acompanhar agentes | `chat` (`chat-1`) | `chat/*` |
 | eCommerce | `ecommerce/` | catálogo, carrinho, checkout, pedidos | nenhum ainda | `collection`, `widgets` |
 | Marketing | `marketing/` | páginas públicas e suas seções (hero, pricing, CTA) | nenhum ainda | poucos; quase sempre só `ui` |
@@ -206,7 +205,6 @@ O `bun run lint` (zonas de `bunfig.toml`) impede que `patterns` importe `blocks`
 
 | # | Decisão | Recomendação | Alternativa |
 | --- | --- | --- | --- |
-| 1 | Raiz `Templates` do Storybook | manter, só com telas de demonstração, até elas virarem blocks de Solutions | renomear para `Screens` |
 | 2 | Página de Marketing feita de seções | a página copia as seções que usa (block não importa block) | permitir que um block de página importe blocks de seção da mesma categoria |
 | 3 | Lacuna 3: blocks importando o interior dos patterns | a revisão aceita só `index.ts`, `core.ts` e `composition/<nome>/index.ts` | ficar como está |
 

@@ -1,6 +1,6 @@
 # Templates and pages
 
-- **Status:** Draft, waiting for the owner's yes at stop 1
+- **Status:** Accepted by the owner on 2026-12-22 (A-7)
 - **Date:** 2026-12-22
 - **Origin:** owner, in the conversation of 2026-12-22. Issues #955, #701 and #845
 - **Run:** [docs/runs/templates-and-pages](../../docs/runs/templates-and-pages/tasks.md)
@@ -33,7 +33,7 @@ holds several pages. The roles are the same: structure and content
 
 | ID | Rule | Level | Proof |
 |---|---|---|---|
-| AC-1 | One doc defines template and page and answers the eight questions of #955 | review | `docs/TEMPLATES.md` |
+| AC-1 | One doc defines template and page and answers the eight questions of #955 | static | `scripts/check-templates.test.ts`, which looks for the eight headings of `docs/TEMPLATES.md` |
 | AC-2 | `SingleShell` keeps the body, the sidebar and the footer in place in each combination of its props, in both themes, with no axe violation | component | `apps/storybook/src/patterns/page/single-shell.stories.tsx` |
 | AC-3 | A person moves between the pages of `saas-crm` by the menu and by the browser history, and the active item and the breadcrumb follow the route | component | `apps/saas-crm/src/test/navigation.test.tsx` |
 | AC-4 | `PageLogin` renders with no `AppShell`; every other page renders inside one | component | `apps/saas-crm/src/test/navigation.test.tsx` |
@@ -73,8 +73,17 @@ page → hook → api (fetch) → MSW handler → in-memory records
   (<https://mswjs.io/docs/best-practices/structuring-handlers>).
 - The app renders after `worker.start()` resolves
   (<https://mswjs.io/docs/integrations/browser>).
-- The records are plain arrays. A reload brings the first records back.
+- A reload brings the first records back (D-4).
 - The mocks stay in the app. The CLI never installs them.
+
+## Actions
+
+| Page | Reads | Writes |
+|---|---|---|
+| `PageTasks` | list tasks | create a task, change a task |
+| `PageDeals` | list deals | create a deal, change its stage |
+| `PageContacts` | list contacts | none |
+| `PageContact` | read a contact | change a property |
 
 ## Out of scope
 

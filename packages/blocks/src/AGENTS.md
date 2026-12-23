@@ -6,7 +6,7 @@ The source of `@tc96/blocks`, installed by `tc96 add <block>` and edited by the 
 - **Prefixes and open exceptions:** [`docs/BLOCKS.md`](../../../docs/BLOCKS.md). The unnumbered blocks and the `context` props described below are exceptions listed there, never a model for a new block.
 - **Block, pattern or primitive, and which category:** [`docs/architecture/layer-decision-map.md`](../../../docs/architecture/layer-decision-map.md).
 
-The screens that only live in Storybook, and the page frames (app shells, layouts), stay in [`apps/storybook/src/templates/`](../../../apps/storybook/src/templates/AGENTS.md) and are not blocks.
+The pages that put blocks together, and the frame around them, live in the template apps and are not blocks: [`docs/TEMPLATES.md`](../../../docs/TEMPLATES.md).
 
 ## Map
 

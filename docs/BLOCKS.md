@@ -7,7 +7,8 @@ The rules are in [foundations/blocks.md](foundations/blocks.md) (`BLOCK-*`),
 decided in [ADR 0019](../.specs/adr/0019-blocks-foundation.md). This map holds
 what belongs to this project: the prefix of each group and the open exceptions.
 Whether a new piece is a block at all:
-[architecture/layer-decision-map.md](architecture/layer-decision-map.md).
+[architecture/layer-decision-map.md](architecture/layer-decision-map.md). The
+pages that put blocks together: [TEMPLATES.md](TEMPLATES.md).
 
 The old and new name of each item:
 [migrate-to-package.md](migrate-to-package.md#10-block-names-that-changed).

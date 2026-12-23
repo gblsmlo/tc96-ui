@@ -2,7 +2,7 @@
 
 | ID | Row | Source | How checked |
 |---|---|---|---|
-| C-1 | One doc defines template and page and answers the eight questions of #955 | design:AC-1 | read `docs/TEMPLATES.md` against the eight questions of #955 |
+| C-1 | One doc defines template and page and answers the eight questions of #955 | design:AC-1 | `bun test --isolate scripts/check-templates.test.ts`; read the answers |
 | C-2 | `SingleShell` keeps the body, the sidebar and the footer in place in each combination of its props, in both themes, with no axe violation | design:AC-2 | `bun run --cwd apps/storybook test --project=storybook --project=storybook-dark src/patterns/page/` |
 | C-3 | A person moves between the pages of `saas-crm` by the menu and by the browser history, and the active item and the breadcrumb follow the route | design:AC-3 | `bun run --cwd apps/saas-crm test src/test/navigation.test.tsx` |
 | C-4 | `PageLogin` renders with no `AppShell`; every other page renders inside one | design:AC-4 | `bun run --cwd apps/saas-crm test src/test/navigation.test.tsx` |
@@ -53,10 +53,41 @@
 | C-49 | The new versions are pinned exactly | TOOL-05 | read the `package.json` of each app and `docs/REQUIREMENTS.md` |
 | C-50 | No commit skips a hook | TOOL-07 | read `run.md` |
 | C-51 | Files change only inside the tree of `tasks.md` | placement | `git diff --name-only f86fa958` |
+| C-52 | `apps/fintech-finance` and `apps/lawtech-office` exist | A-6 | `ls apps` |
+| C-53 | `run.md` shows a screenshot of each page of each app | A-7 | read `run.md` and `docs/runs/templates-and-pages/screens/` |
+| C-54 | Page, hook, api and handler each call only the next one | DF-01 | read one page of each app from top to bottom |
+| C-55 | Each call of `src/api` ends in a value or a thrown failure | DF-08 | read `src/api` |
+| C-56 | An optimistic change ends replaced or rolled back | DF-10 | read the hooks; the error cases of `pages.test.tsx` |
+| C-57 | A GET handler changes no record, and a write answers with the record | DF-14 | read `src/mocks/handlers` |
+| C-58 | The spec lists the actions of each page | DF-15 | read § Actions of the spec |
+| C-59 | The route loads the data of its first paint | PERF-05 | read the loaders in `src/routes` |
+| C-60 | Every list the handlers answer is paged | PERF-06 | read `src/mocks/handlers` |
+| C-61 | State is not only color in `SingleShell` and the pages | A11Y-05 | `SingleShell` draws no state; read the pages |
+| C-62 | Tooling files are committed apart from feature code | TOOL-11 | `git log --stat` of `bunfig.toml` and `.github/workflows` |
+| C-63 | CI type-checks every app | TOOL-12 | read `.github/workflows/templates.yml` |
+| C-64 | The decisions of the conversation are in ADR 0020 | DOC-01 | read it |
+| C-65 | The new map opens with Status and Applies to | DOC-02 | read `docs/TEMPLATES.md` |
+| C-66 | `docs/index.md` says which doc governs a template | DOC-03 | read it |
+| C-67 | No doc restates a `BLOCK-*` rule | DOC-04 | read the docs of the diff |
+| C-68 | `AGENTS.md` only points to the new doc | DOC-05 | read the diff |
+| C-69 | The new docs do not repeat file layouts the code shows | DOC-06 | read them |
+| C-70 | Every relative link of the changed docs opens | DOC-07 | follow the links of the diff |
+| C-71 | The new apps have their rows in `docs/STRUCTURE.md` | DOC-08 | read it |
+| C-72 | Each section names its subject | WRITE-01 | read the new docs |
+| C-73 | One word for each of template, page, frame | WRITE-05 | read the new docs |
+| C-74 | A doc over 100 lines has a contents list | WRITE-06 | `wc -l` of the new docs |
+| C-75 | No text depends on a date | WRITE-07 | read the new docs |
+| C-76 | The skill description follows the writing foundation | WRITE-09 | read `template-assembly/SKILL.md` |
+| C-77 | `templates:check` says what failed, the doc and the fix | WRITE-10 | read its messages |
+| C-78 | External claims link their source | WRITE-11 | read the new docs |
+| C-79 | The new docs are in English | WRITE-12 | read them |
 
 ## Not applicable
 
 - `TEST-06` — no flaky test is touched; the ones open in #911 and #913 leave with their stories.
-- `A11Y-05`, `A11Y-06`, `A11Y-07` — state, form fields and motion are drawn by the blocks and patterns, which this delivery does not change.
+- `A11Y-06`, `A11Y-07` — `SingleShell` has no form field and no motion; those of the pages are drawn by blocks this delivery does not change.
+- `DF-02`, `DF-03`, `DF-04`, `DF-05`, `DF-06`, `DF-07`, `DF-09`, `DF-11`, `DF-12`, `DF-13` — server rules; the repo has no server (`AGENTS.md`), and MSW stands in for one only in a demo.
+- `PERF-01`, `PERF-02`, `PERF-03`, `PERF-04`, `PERF-07` — no performance change, budget or service.
+- `WRITE-02`, `WRITE-03`, `WRITE-04`, `WRITE-08` — no foundation is added and no rule gets a new ID.
 - `BLOCK-01`, `BLOCK-03`, `BLOCK-04`, `BLOCK-05`, `BLOCK-06`, `BLOCK-07`, `BLOCK-08`, `BLOCK-09`, `BLOCK-10`, `BLOCK-11`, `BLOCK-14`, `BLOCK-15`, `BLOCK-16`, `BLOCK-17`, `BLOCK-18`, `BLOCK-19`, `BLOCK-20`, `BLOCK-21`, `BLOCK-22` — no block is added, renamed or changed.
-- `TOOL-01`, `TOOL-06`, `TOOL-08`, `TOOL-09`, `TOOL-10`, `TOOL-11`, `TOOL-12` — the formatter, the hooks and the type-check layers stay as they are.
+- `TOOL-01`, `TOOL-06`, `TOOL-08`, `TOOL-09`, `TOOL-10` — the formatter and the hooks stay as they are.
