@@ -1,13 +1,12 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Layout3 } from '.'
-import { Stats1 } from '@tc96/blocks/application/stats/stats-1'
 import { Crm1 } from '@tc96/blocks/data/crm/crm-1'
 import { Button } from '@tc96/primitives/button'
 import { Text } from '@tc96/primitives/text'
 import { fn } from 'storybook/test'
 import { withAppShell } from '../../fixtures/app-shell'
 import { people, tags } from '../../../blocks/data/crm/fixtures/crm.ts'
-import { stats } from '../../../blocks/application/stats/fixtures/stats-1.ts'
+import { PeopleStats } from '../fixtures/people-stats.tsx'
 
 const meta = {
   args: {
@@ -29,7 +28,7 @@ const meta = {
         records={people}
       />
     ),
-    top: <Stats1 stats={stats} />,
+    top: <PeopleStats />,
   },
   component: Layout3,
   decorators: [

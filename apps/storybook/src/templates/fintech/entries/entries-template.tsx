@@ -18,8 +18,6 @@ import {
   type ShellBreadcrumbItem,
   type ShellNavGroup,
 } from '../../shell/app-shell-inset-sidebar'
-import type { Stats8Summary } from '@tc96/blocks/application/stats/stats-8'
-import { Stats8 } from '@tc96/blocks/application/stats/stats-8'
 import {
   Finance1,
   type FinanceAccount,
@@ -39,6 +37,8 @@ import {
 import { Button } from '@tc96/primitives/button'
 import { Stack } from '@tc96/primitives/stack'
 import { useState } from 'react'
+import type { StatementSummary } from '../../../blocks/data/finance/fixtures/dataset.ts'
+import { StatementSummaryCards } from './statement-summary'
 
 const navigation: ShellNavGroup[] = [
   {
@@ -143,7 +143,7 @@ export interface EntriesTemplateProps {
   /** The preview data of every entry, matched to the list by id. */
   previewRecords: readonly EntriesPreviewRecord[]
   /** Balances and flows of the summary cards above the list. */
-  summary: Stats8Summary
+  summary: StatementSummary
   /** The current calendar day (`2026-12-01`) the dialog uses as the default due date. */
   today: string
   /** IANA time zone of the dialog dates. */
@@ -154,7 +154,7 @@ export interface EntriesTemplateProps {
 
 /**
  * The entries page of a finance app (Lançamentos): `AppShellInsetSidebar` with the finance navigation and a `PageFrame` whose header holds the title and the
- * "Novo lançamento" action, and whose content is the summary cards and the entries list. Mounts `Stats8`,
+ * "Novo lançamento" action, and whose content is the summary cards and the entries list. Mounts `StatementSummaryCards`,
  * `Finance1`, `RecordPreview1` with its finance schema and `RecordDialogFinance1`. The primary action opens the dialog and
  * activating a row opens the preview of that entry; the page keeps only that UI state.
  */
@@ -206,7 +206,7 @@ export function EntriesTemplate({
         }
       >
         <Stack gap="4">
-          <Stats8 locale="pt-BR" summary={summary} />
+          <StatementSummaryCards summary={summary} />
           <Finance1
             accounts={accounts}
             catalogs={{ owners }}
