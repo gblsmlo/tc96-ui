@@ -188,7 +188,6 @@ A block you already installed keeps working: nothing in your repository changes.
 | `record-properties-notes` | `record-properties-notes-1` |
 | `record-properties-projects` | `record-properties-projects-1` |
 | `revenue` | `revenue-1`, `revenue-2` |
-| `stats-finance` | `stats-8` |
 | `support` | `support-1`, `support-2` |
 | `tasks` | `tasks-1`, `tasks-2` |
 | `team` | `team-1` |
@@ -197,6 +196,7 @@ A block you already installed keeps working: nothing in your repository changes.
 - The component, its props type, the definition and the parts follow the new name: `Inventory`, `inventoryDefinition` and `inventoryParts` are `Inventory1`, `inventory1Definition` and `inventory1Parts` in `inventory-1`.
 - The Auth blocks keep their names and move into the folder of their entity: `auth/login-1` is `auth/login/login-1`.
 - `app-shell-*`, `navbar-*`, `layout-*` and `single-shell-1` left the catalog with no new name. Build the frame of the app with the `app-shell` and `navbar` patterns.
+- `stats-1` to `stats-8` (`stats-finance` before) left the catalog with no new name. Build the row of numbers with `MetricWidget` in a `Grid`. Installed copies do not change.
 
 To move to a new name, install it next to the old folder, carry your edits over and delete the old folder.
 

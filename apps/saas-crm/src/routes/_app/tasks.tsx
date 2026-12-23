@@ -9,5 +9,5 @@ export const Route = createFileRoute('/_app/tasks')({
     void queryClient.prefetchQuery(tasksQuery(initialTasksState))
     void queryClient.prefetchQuery(taskCatalogsQuery)
   },
-  staticData: { body: 'fill', title: 'Tarefas' },
+  staticData: { title: 'Tarefas' },
 })

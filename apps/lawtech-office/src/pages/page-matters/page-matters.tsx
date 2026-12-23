@@ -1,18 +1,15 @@
-import { PlusIcon } from '@phosphor-icons/react'
 import { useQuery } from '@tanstack/react-query'
 import { RecordDialogLegal1 } from '@tc96/blocks/application/record-dialog/legal/record-dialog-legal-1'
 import {
   RecordPreview1,
   recordPreview1MatterSchema,
 } from '@tc96/blocks/application/record-preview/record-preview-1'
-import { Legal1, legalMatterTakesPhase } from '@tc96/blocks/data/legal/legal-1'
 import {
-  Button,
-  PageFrame,
-  ptBRPropertyLabels,
-  Stack,
-  Text,
-} from '@tc96/ui/web'
+  Legal1,
+  type LegalMatterKind,
+  legalMatterTakesPhase,
+} from '@tc96/blocks/data/legal/legal-1'
+import { PageFrame, ptBRPropertyLabels, Text } from '@tc96/ui/web'
 import { useState } from 'react'
 import { matterFilesQuery } from '../../api/matters.ts'
 import { matterFrom } from './matter-dialog.ts'
@@ -31,8 +28,15 @@ const initialsOf = (name: string) =>
 
 export function PageMatters() {
   const [creating, setCreating] = useState(false)
+  const [kind, setKind] = useState<LegalMatterKind>('lawsuit')
   const [previewedId, setPreviewedId] = useState<string | null>(null)
-  const matters = useMatters({ onOpen: setPreviewedId })
+  const matters = useMatters({
+    onCreate: (option) => {
+      setKind(option)
+      setCreating(true)
+    },
+    onOpen: setPreviewedId,
+  })
   const catalogs = matters.catalogs
   const { clients = [], people = [], phases = [], tags = [] } = catalogs ?? {}
   const records = matters.page?.records ?? []
@@ -57,22 +61,11 @@ export function PageMatters() {
     <>
       <PageFrame
         header={
-          <>
-            <Stack align="center" className="justify-between" direction="row">
-              <Text render={<h1 />} size="lg" weight="semibold">
-                Processos
-              </Text>
-              <Button onClick={() => setCreating(true)} size="sm">
-                <PlusIcon aria-hidden="true" />
-                Novo processo
-              </Button>
-            </Stack>
-            {matters.writeFailed ? (
-              <Text foreground="destructive" role="alert" size="sm">
-                Não foi possível salvar a mudança. Tente de novo.
-              </Text>
-            ) : null}
-          </>
+          matters.writeFailed ? (
+            <Text foreground="destructive" role="alert" size="sm">
+              Não foi possível salvar a mudança. Tente de novo.
+            </Text>
+          ) : null
         }
       >
         <Legal1
@@ -137,16 +130,18 @@ export function PageMatters() {
           contracts={catalogs.contracts}
           currentUserId={currentUserId}
           divisions={catalogs.divisions}
-          kind="lawsuit"
+          kind={kind}
           lawyers={[]}
           matterPhases={phasesOf('matter')}
           onOpenChange={setCreating}
           onSave={async (values) => {
             try {
-              await matters.create(matterFrom(values, clients))
+              await matters.create(matterFrom(values, clients, kind))
             } catch {
               throw new Error(
-                'Não foi possível criar o processo. Tente de novo.',
+                kind === 'lawsuit'
+                  ? 'Não foi possível criar o processo. Tente de novo.'
+                  : 'Não foi possível criar o caso. Tente de novo.',
               )
             }
           }}

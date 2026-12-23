@@ -181,9 +181,6 @@ describe('PageMatters', () => {
     await page.getByRole('button', { name: 'Exibição' }).click()
     await page.getByRole('menuitemradio', { name: 'Kanban' }).click()
     await userEvent.keyboard('{Escape}')
-    await expect
-      .element(page.getByRole('button', { name: 'Novo processo ou caso' }))
-      .not.toBeInTheDocument()
 
     const overlay = () =>
       document.querySelector('[data-dnd-overlay]')?.innerHTML
@@ -211,10 +208,15 @@ describe('PageMatters', () => {
       .toEqual([{ ids: ['proc-502'], values: { phaseId: 'instrucao' } }])
   })
 
+  const startNew = async (kind: 'Caso' | 'Processo') => {
+    await page.getByRole('button', { name: 'Novo processo ou caso' }).click()
+    await page.getByRole('menuitem', { name: kind }).click()
+  }
+
   test('creates a lawsuit and shows it in the list', async () => {
     renderApp('/matters')
     await expect.element(page.getByText(firstMatter)).toBeVisible()
-    await page.getByRole('button', { name: 'Novo processo' }).click()
+    await startNew('Processo')
     const dialog = page.getByRole('dialog')
     await dialog.getByRole('textbox').first().fill('Ação de despejo da loja')
     await dialog.getByRole('button', { name: 'Criar processo' }).click()
@@ -224,10 +226,28 @@ describe('PageMatters', () => {
       .toBeVisible()
   })
 
+  test('creates a case, with the words and the kind of a case', async () => {
+    const bodies: unknown[] = []
+    worker.events.on('request:start', async ({ request }) => {
+      if (request.method === 'POST') bodies.push(await request.clone().json())
+    })
+    renderApp('/matters')
+    await expect.element(page.getByText(firstMatter)).toBeVisible()
+    await startNew('Caso')
+    const dialog = page.getByRole('dialog')
+    await dialog.getByRole('textbox').first().fill('Revisão do contrato social')
+    await dialog.getByRole('button', { name: 'Criar caso' }).click()
+    await expect.element(dialog).not.toBeInTheDocument()
+    await expect
+      .element(page.getByText('Revisão do contrato social'))
+      .toBeVisible()
+    expect(bodies).toMatchObject([{ kind: 'matter' }])
+  })
+
   test('keeps the dialog open and says that the lawsuit was not created', async () => {
     worker.use(http.post('/api/matters', failure))
     renderApp('/matters')
-    await page.getByRole('button', { name: 'Novo processo' }).click()
+    await startNew('Processo')
     const dialog = page.getByRole('dialog')
     await dialog.getByRole('textbox').first().fill('Ação de despejo da loja')
     await dialog.getByRole('button', { name: 'Criar processo' }).click()

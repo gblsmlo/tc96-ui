@@ -24,7 +24,7 @@ The old and new name of each item:
 | Settings | `Settings` | `SettingsAccount1` |
 | Record Dialog | `RecordDialog` | `RecordDialogTasks1` |
 | Record Properties | `RecordProperties` | `RecordPropertiesLeads1` |
-| Card, Chat, Dashboard, Empty State, Flow, List, Onboarding, Record Group, Record Preview, Rich Text Editor, Stats, Timeline, View Settings | none: the group is the entity | `Card1`, `Chat1` |
+| Card, Chat, Dashboard, Empty State, Flow, List, Onboarding, Record Group, Record Preview, Rich Text Editor, Timeline, View Settings | none: the group is the entity | `Card1`, `Chat1` |
 
 ## Exceptions
 

@@ -9,5 +9,5 @@ export const Route = createFileRoute('/_app/inbox')({
     void queryClient.prefetchQuery(inboxQuery(initialInboxState))
     void queryClient.prefetchQuery(inboxSummaryQuery)
   },
-  staticData: { body: 'fill', title: 'Caixa de entrada' },
+  staticData: { title: 'Caixa de entrada' },
 })

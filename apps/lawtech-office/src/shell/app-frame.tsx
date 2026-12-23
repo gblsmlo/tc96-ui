@@ -30,18 +30,12 @@ const workspaces = [
 const user = { email: 'helena@escritorio.example', name: 'Helena Prado' }
 
 interface AppFrameProps {
-  body?: 'fill' | 'scroll'
   children: ReactNode
   parent?: { href: string; label: string }
   title?: string
 }
 
-export function AppFrame({
-  body = 'fill',
-  children,
-  parent,
-  title,
-}: Readonly<AppFrameProps>) {
+export function AppFrame({ children, parent, title }: Readonly<AppFrameProps>) {
   const path = useLocation({ select: (location) => location.pathname })
   const navigate = useNavigate()
   const { setTheme, theme } = useTheme()
@@ -79,10 +73,8 @@ export function AppFrame({
             ...(title ? [{ label: title }] : []),
           ]}
         />
-        <AppShellMainBody
-          padded={body === 'fill'}
-          scrollArea={body === 'scroll'}
-        >
+        <AppShellMainBody scrollArea={false}>
+          {title && !parent ? <h1 className="sr-only">{title}</h1> : null}
           {children}
         </AppShellMainBody>
       </AppShellMain>

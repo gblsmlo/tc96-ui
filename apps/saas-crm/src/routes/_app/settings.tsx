@@ -7,5 +7,5 @@ export const Route = createFileRoute('/_app/settings')({
   loader: ({ context: { queryClient } }) => {
     void queryClient.prefetchQuery(settingsQuery)
   },
-  staticData: { body: 'fill', title: 'Configurações' },
+  staticData: { title: 'Configurações' },
 })

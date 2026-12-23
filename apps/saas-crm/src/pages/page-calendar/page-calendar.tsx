@@ -13,16 +13,11 @@ export function PageCalendar() {
   return (
     <PageFrame
       header={
-        <>
-          <Text render={<h1 />} size="lg" weight="semibold">
-            Agenda
+        calendar.writeFailed ? (
+          <Text foreground="destructive" role="alert" size="sm">
+            Não foi possível salvar a mudança. Tente de novo.
           </Text>
-          {calendar.writeFailed ? (
-            <Text foreground="destructive" role="alert" size="sm">
-              Não foi possível salvar a mudança. Tente de novo.
-            </Text>
-          ) : null}
-        </>
+        ) : null
       }
     >
       <Calendar1

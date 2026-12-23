@@ -78,6 +78,28 @@ describe('PageDeals', () => {
     expect(store.deals[0]?.stageId).toBe('proposta')
   })
 
+  test('each opening of the dialog starts on the stage that asked for it', async () => {
+    renderApp('/deals')
+    await expect.element(card(firstDeal)).toBeVisible()
+    const stage = page.getByRole('dialog').getByRole('combobox', {
+      name: 'Etapa',
+    })
+    await page
+      .getByRole('button', { name: 'Novo negócio em Proposta enviada' })
+      .click()
+    await expect.element(stage).toHaveTextContent('Proposta enviada')
+    await stage.click()
+    await page.getByRole('option', { name: 'Negociação' }).click()
+    await expect.element(stage).toHaveTextContent('Negociação')
+    await page.getByRole('button', { name: 'Cancelar' }).click()
+    await expect.element(page.getByRole('dialog')).not.toBeInTheDocument()
+
+    await page
+      .getByRole('button', { exact: true, name: 'Novo negócio' })
+      .click()
+    await expect.element(stage).toHaveTextContent('Novo contato')
+  })
+
   test('keeps the dialog open and says that the deal was not created', async () => {
     worker.use(http.post('/api/deals', failure))
     renderApp('/deals')

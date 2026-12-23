@@ -168,6 +168,8 @@ export function ListView<TRecord>({
       (grouping === null ? [] : projectCollection(collection, grouping)),
     [collection, grouping, preparedGroups],
   )
+  const flat = grouping === null && preparedGroups === undefined
+  const flatRecords = flat ? collection.records : []
 
   const resolveCollapsed = (
     group: CollectionGroup<TRecord>,
@@ -288,7 +290,7 @@ export function ListView<TRecord>({
       ) : null}
       <ListViewTreeContext.Provider value={tree}>
         <div className="flex flex-col gap-1 p-1" data-slot="list-view-body">
-          {grouping === null && preparedGroups === undefined ? (
+          {flat || groups.length === 0 ? (
             <ListRowHeadingLevelContext.Provider value={2}>
               <div
                 className="flex flex-col gap-0.5"
@@ -304,8 +306,8 @@ export function ListView<TRecord>({
                       />
                     ),
                   )
-                ) : collection.records.length ? (
-                  collection.records.map((record, position) => (
+                ) : flatRecords.length ? (
+                  flatRecords.map((record, position) => (
                     <Fragment key={collection.getKey(record)}>
                       {separated && position > 0 ? (
                         <Separator className="bg-border/40" />

@@ -24,6 +24,7 @@ import { useRecordDialogLeads1Draft } from './use-record-dialog-leads-1-draft'
 /** The create dialog of a lead, built on `RecordDialog`: a title and description headline, then the stage, source, next action and owner rows, with the create-more switch in the footer. It never saves and never fetches: `onCreate` receives the values. */
 export function RecordDialogLeads1({
   className,
+  defaultValues,
   labels: labelsProp,
   nextActionOptions: nextActionOptionsProp,
   onCreate,
@@ -51,18 +52,22 @@ export function RecordDialogLeads1({
       createRecordDialogLeads1NextActionOptions(labels),
     [labels, nextActionOptionsProp],
   )
+  const defaultStage = (defaultValues?.stage ??
+    'new') as RecordDialogLeads1Stage
   const {
     draft,
-    latest,
+    read,
     reset: resetDraft,
     update,
-  } = useRecordDialogLeads1Draft(() => ({
-    nextAction: null as RecordDialogLeads1NextAction | null,
-    ownerId: null as string | null,
-    source: null as RecordDialogLeads1Source | null,
-    stage: 'new' as RecordDialogLeads1Stage,
-    title: '',
-  }))
+  } = useRecordDialogLeads1Draft<Omit<RecordDialogLeads1Values, 'description'>>(
+    {
+      nextAction: defaultValues?.nextAction ?? null,
+      ownerId: defaultValues?.ownerId ?? null,
+      source: defaultValues?.source ?? null,
+      stage: defaultStage,
+      title: defaultValues?.title ?? '',
+    },
+  )
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
   const [createMore, setCreateMore] = useState(false)
 
@@ -91,7 +96,7 @@ export function RecordDialogLeads1({
       onSubmit={async (event) => {
         setErrorMessage(null)
         const data = new FormData(event.currentTarget)
-        const values = latest.current
+        const values = read()
         const parsed: RecordDialogLeads1Values = {
           description: String(data.get('description') ?? '').trim(),
           nextAction: values.nextAction,
@@ -139,7 +144,8 @@ export function RecordDialogLeads1({
             ariaLabel={labels.stage}
             onValueChange={(value) =>
               update({
-                stage: (value as RecordDialogLeads1Stage | null) ?? 'new',
+                stage:
+                  (value as RecordDialogLeads1Stage | null) ?? defaultStage,
               })
             }
             options={stageOptions}

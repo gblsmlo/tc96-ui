@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import {
   type Legal1Props,
+  type LegalMatterKind,
   legal1Definition,
   legal1Parts,
   legalMatterTakesPhase,
@@ -16,7 +17,7 @@ import {
   mattersQuery,
 } from '../../api/matters.ts'
 
-// The page creates from its header, and the app stores no saved view. No matter has a closed situation.
+// The app stores no saved view. No matter has a closed situation.
 const {
   filters: { situation: _situation, ...filters },
   savePreference: _savePreference,
@@ -30,9 +31,7 @@ export const mattersDefinition = {
   views: { items: views.items },
 }
 
-const { slots: _slots, ...mattersParts } = legal1Parts
-
-export { mattersParts }
+export const mattersParts = legal1Parts
 
 export const initialMattersState = initialCollectionState(mattersDefinition)
 
@@ -58,7 +57,13 @@ function changeOfRun(
   }
 }
 
-export function useMatters({ onOpen }: { onOpen: (matterId: string) => void }) {
+export function useMatters({
+  onCreate,
+  onOpen,
+}: {
+  onCreate: (kind: LegalMatterKind) => void
+  onOpen: (matterId: string) => void
+}) {
   const queryClient = useQueryClient()
   const [state, setState] = useState(initialMattersState)
   const matters = useQuery(mattersQuery(state))
@@ -84,6 +89,8 @@ export function useMatters({ onOpen }: { onOpen: (matterId: string) => void }) {
 
   const onAction = (action: MattersAction) => {
     switch (action.type) {
+      case 'create':
+        return onCreate(action.option === 'matter' ? 'matter' : 'lawsuit')
       case 'open':
         return onOpen(action.id)
       case 'retry':

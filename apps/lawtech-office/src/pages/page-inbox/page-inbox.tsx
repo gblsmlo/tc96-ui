@@ -10,7 +10,6 @@ export function PageInbox() {
     <PageFrame
       header={
         <>
-          <h1 className="sr-only">Caixa de entrada</h1>
           {inbox.summaryFailed ? (
             <Stack align="center" direction="row">
               <Text foreground="destructive" role="alert" size="sm">

@@ -47,6 +47,18 @@ because the name of the workspace would sit outside every landmark. The pattern
 does not do it: with a rail the sidebar has two headers, which would be two
 banners.
 
+The page scrolls in the body of its collection, never in `AppShell` or
+`PageFrame`: the toolbar and the pagination stay on screen. The layout route
+sets `scrollArea={false}`, and `PageFrame` passes the height on. A page with no
+collection scrolls its own content: `SingleShell` does it for a record, and
+`PageSettings` brings a `ScrollArea`.
+
+A page shows no title of its own. The breadcrumb and the active menu item
+already name it, and the layout route renders the same name as an `h1` for
+screen readers. The action that creates a record stays in the toolbar of the
+block. The page of one record is the exception: its header holds the name of
+the record.
+
 A page does not know its `AppShell`. The layout route reads the active item and
 the breadcrumb from the route.
 

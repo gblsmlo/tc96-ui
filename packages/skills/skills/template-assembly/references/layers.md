@@ -157,18 +157,14 @@ export function PageClients({ deps }: { deps: ClientsDeps }) {
   if (firstUse) return <FirstClientPage />
 
   return (
-    <PageFrame
-      header={
-        <Text render={<h1 />} size="lg" weight="semibold">
-          Clientes
-        </Text>
-      }
-    >
+    <PageFrame>
       <ClientsTable state={state} />
     </PageFrame>
   )
 }
 ```
+
+The page shows no title: the breadcrumb already names it, and the action that creates a record stays in the toolbar of the block. `header` is for what the block does not hold, such as stats or the error of a write. `PageFrame` does not scroll: the collection scrolls in its own body, and content with no scroll of its own brings a `ScrollArea`.
 
 The page of one record uses `SingleShell` instead of `PageFrame`, with its `header`, body and `sidebar`. The first-use page is a decision of the consumer's screen; an empty result after a search is the block's own empty state.
 
@@ -205,7 +201,8 @@ function AppLayout() {
       </AppShellSidebar>
       <AppShellMain>
         <AppShellMainHeader breadcrumbs={title ? [{ label: title }] : []} />
-        <AppShellMainBody>
+        <AppShellMainBody scrollArea={false}>
+          {title ? <h1 className="sr-only">{title}</h1> : null}
           <Outlet />
         </AppShellMainBody>
       </AppShellMain>
@@ -214,4 +211,4 @@ function AppLayout() {
 }
 ```
 
-`navigationAt` returns the menu groups with the item of the current path marked active. The page under `<Outlet />` does not know the shell. `SingleShell` scrolls in the shell, so its route needs `AppShellMainBody` with `padded={false}` and the default scroll area.
+`navigationAt` returns the menu groups with the item of the current path marked active. The page under `<Outlet />` does not know the shell. The shell does not scroll the page. `SingleShell` brings its padding and scrolls its own body, so its route needs `padded={false}`, and its header holds the `h1` with the name of the record.

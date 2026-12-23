@@ -9,7 +9,7 @@ export const Route = createFileRoute('/_app/contacts/$contactId')({
     void queryClient.prefetchQuery(contactCatalogsQuery)
   },
   staticData: {
-    body: 'scroll',
+    padded: false,
     parent: { href: '/contacts', label: 'Contatos' },
     title: 'Contato',
   },
