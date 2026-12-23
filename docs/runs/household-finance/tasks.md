@@ -52,11 +52,11 @@ answer 404; writes of a viewer, 403; writes in a closed month, 409.
 | transactions | `GET w/transactions` (page, filters, sort, search, `month`), `GET w/transactions/catalogs`, `POST w/entries`, `POST w/transfers`, `PATCH w/transactions/:id`, `DELETE w/transactions/:id` |
 | accounts | `GET w/accounts` (with balances), `POST w/accounts`, `PATCH w/accounts/:id`, `GET w/accounts/:id/statement` |
 | cards | `GET w/cards` (with the current invoice and the limit), `POST w/cards`, `PATCH w/cards/:id`, `GET w/cards/:id` (all invoices), `POST w/cards/:id/invoices/:month/payments` |
-| budget | `GET w/budget?month`, `PUT w/budget/:month/:categoryId { plannedCents }`, `POST w/budget/:month/copy` |
-| goals | `GET w/goals`, `POST w/goals`, `PATCH w/goals/:id`, `POST w/goals/:id/contributions` |
+| budget | `GET w/budget?month`, `PUT w/budget/:month/:categoryId { plannedCents }`, `DELETE w/budget/:month/:categoryId`, `POST w/budget/:month/copy` |
+| goals | `GET w/goals`, `POST w/goals`, `PATCH w/goals/:id`, `DELETE w/goals/:id`, `POST w/goals/:id/contributions`, `DELETE w/goals/:id/contributions/:contributionId` |
 | overview | `GET w/overview?month` |
 | closing | `GET w/closings` (closed months), `GET w/closings/:month` (issues, summary, settlement, closing), `POST w/closings/:month { destination }`, `DELETE w/closings/:month` |
-| settings | `PATCH /api/me`, `GET/POST /api/workspaces`, `PATCH w`, `GET /api/members` (with invites), `PATCH/DELETE /api/members/:personId`, `POST /api/invites`, `POST /api/invites/:id/resend`, `DELETE /api/invites/:id`, `GET/POST w/categories`, `PATCH w/categories/:id`, `GET/POST w/tags`, `PATCH/DELETE w/tags/:id`, `GET/PUT /api/me/notification-preferences` |
+| settings | `PATCH /api/me`, `PATCH /api/organization`, `POST /api/workspaces`, `PATCH w`, `GET /api/members` (with invites), `PATCH/DELETE /api/members/:personId`, `POST /api/invites`, `POST /api/invites/:id/resend`, `DELETE /api/invites/:id`, `GET/POST w/categories`, `PATCH w/categories/:id`, `GET/POST w/tags`, `PATCH/DELETE w/tags/:id`, `GET/PUT /api/me/notification-preferences` |
 | notifications | `GET /api/notifications`, `PATCH /api/notifications/:id { read }`, `POST /api/notifications/read-all` |
 
 ## Records (T1)
