@@ -4,7 +4,6 @@ import type {
   FinanceRecordDialogCategoryOption,
   FinanceRecordDialogPerson,
 } from '@tc96/blocks/application/record-dialog/finance/record-dialog-finance-1'
-import type { Stats8Summary } from '@tc96/blocks/application/stats/stats-8'
 import type {
   FinanceAccount,
   FinanceEntry,
@@ -29,6 +28,22 @@ export interface EntryCatalogs {
     owners: FinanceRecordDialogPerson[]
   }
   owners: FinancePerson[]
+}
+
+export type StatementStatus = 'divergent' | 'pending' | 'reconciled'
+
+export interface EntrySummary {
+  account: string
+  closingBalanceCents: number
+  from: string
+  inflowCents: number
+  inflowChange: number
+  openingBalanceCents: number
+  outflowCents: number
+  outflowChange: number
+  previousPeriod: string
+  status: StatementStatus
+  to: string
 }
 
 export type NewEntry = Pick<
@@ -56,7 +71,7 @@ export const entriesQuery = (state: ListState & { view: string | null }) => {
 }
 
 export const entrySummaryQuery = queryOptions({
-  queryFn: () => request<Stats8Summary>('/api/entries/summary'),
+  queryFn: () => request<EntrySummary>('/api/entries/summary'),
   queryKey: [...entriesKey, 'summary'],
 })
 

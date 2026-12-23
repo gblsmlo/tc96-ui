@@ -1,8 +1,8 @@
 import { DragDropProvider, DragOverlay } from '@dnd-kit/react'
 import { ScrollArea } from '@tc96/primitives/scroll-area'
 import { cn } from '@tc96/utils'
-import type { ReactNode } from 'react'
-import { useLayoutEffect, useMemo, useRef } from 'react'
+import type { FocusEvent, ReactNode } from 'react'
+import { useCallback, useLayoutEffect, useMemo, useRef } from 'react'
 import { useCollapsedGroups } from '../../../layout-shared/hooks/use-collapsed-groups'
 import type {
   CollectionViewLoadingProps,
@@ -116,6 +116,7 @@ export function KanbanView<TCard>({
     handleDragEnd,
     handleDragOver,
     handleDragStart,
+    isCardDragging,
     visibleColumns,
   } = useKanbanDragAndDrop({
     columns: shownColumns,
@@ -124,6 +125,7 @@ export function KanbanView<TCard>({
   })
   const { isDragging: isBoardDragging, rootRef } = useHorizontalDragScroll()
   const boardContentRef = useRef<HTMLDivElement | null>(null)
+  const focusedCardDragIdRef = useRef<string | null>(null)
   const columnOptions = createColumnOptions(shownColumns)
   const cardsByDragId = useMemo(
     () =>
@@ -179,31 +181,54 @@ export function KanbanView<TCard>({
     }
   }
 
+  const focusCard = useCallback((cardDragId: string) => {
+    const card = Array.from(
+      boardContentRef.current?.querySelectorAll<HTMLElement>(
+        '[data-kanban-card-drag-id]',
+      ) ?? [],
+    ).find(
+      (element) =>
+        element.getAttribute('data-kanban-card-drag-id') === cardDragId,
+    )
+
+    if (!card) return false
+    card.focus({ preventScroll: true })
+    card.scrollIntoView({
+      behavior: 'instant',
+      block: 'nearest',
+      inline: 'nearest',
+    })
+    return true
+  }, [])
+
   useLayoutEffect(() => {
     if (!focusCardDragId) return
 
     const frame = requestAnimationFrame(() => {
-      const card = Array.from(
-        boardContentRef.current?.querySelectorAll<HTMLElement>(
-          '[data-kanban-card-drag-id]',
-        ) ?? [],
-      ).find(
-        (element) =>
-          element.getAttribute('data-kanban-card-drag-id') === focusCardDragId,
-      )
-
-      if (!card) return
-      card.focus({ preventScroll: true })
-      card.scrollIntoView({
-        behavior: 'instant',
-        block: 'nearest',
-        inline: 'nearest',
-      })
-      handleCardFocusRestored()
+      if (focusCard(focusCardDragId)) handleCardFocusRestored()
     })
 
     return () => cancelAnimationFrame(frame)
-  }, [focusCardDragId, handleCardFocusRestored])
+  }, [focusCard, focusCardDragId, handleCardFocusRestored])
+
+  // A card that changes column mounts again, so its focused handle is removed.
+  // React holds its events during the commit: that removal never reaches
+  // `onBlur`, while a focus the person moved elsewhere does.
+  useLayoutEffect(() => {
+    const cardDragId = focusedCardDragIdRef.current
+    const { activeElement, body } = boardContentRef.current?.ownerDocument ?? {}
+    if (!cardDragId || isCardDragging() || activeElement !== body) return
+    if (!focusCard(cardDragId)) focusedCardDragIdRef.current = null
+  }, [focusCard, isCardDragging, visibleColumns])
+
+  const handleBoardFocus = (event: FocusEvent<HTMLElement>) => {
+    focusedCardDragIdRef.current = event.target.getAttribute(
+      'data-kanban-card-drag-id',
+    )
+  }
+  const handleBoardBlur = () => {
+    focusedCardDragIdRef.current = null
+  }
 
   return (
     <div
@@ -256,7 +281,12 @@ export function KanbanView<TCard>({
             ref={cardDragEnabled ? rootRef : undefined}
             scrollFade
           >
-            <div className={KANBAN_BOARD_CLASS} ref={boardContentRef}>
+            <div
+              className={KANBAN_BOARD_CLASS}
+              onBlur={handleBoardBlur}
+              onFocus={handleBoardFocus}
+              ref={boardContentRef}
+            >
               {visibleColumns.map((column) => (
                 <KanbanColumn
                   column={column}

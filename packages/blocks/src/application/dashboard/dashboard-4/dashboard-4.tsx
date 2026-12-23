@@ -10,7 +10,7 @@ import { Badge } from '@tc96/primitives/badge'
 import { Button } from '@tc96/primitives/button'
 import type { AmountFormatOptions } from '@tc96/core/helpers/format'
 import { resolveInitials } from '@tc96/core/helpers/initials'
-import { AreaMetricWidget } from '@tc96/patterns/stats/area-metric-widget'
+import { MetricWidget } from '@tc96/patterns/stats/metric-widget'
 import { StateSurface } from '@tc96/patterns/surfaces/state/composition/state-surface/state-surface'
 import {
   clampRatio,
@@ -40,6 +40,7 @@ import {
 import type { DashboardValueFormat } from '../shared/types'
 import { Dashboard4Skeleton } from './dashboard-4-skeleton'
 import { defaultDashboard4Labels } from './labels'
+import { MetricAreaChart } from './metric-area-chart'
 import type { Dashboard4Props, Dashboard4SortKey } from './types'
 
 const metricFormat = (
@@ -60,9 +61,9 @@ const metricFormat = (
       : { locale, maximumFractionDigits: 0, style: 'decimal' }
 
 /**
- * Workspace dashboard: area metric widgets and a searchable, filterable,
+ * Workspace dashboard: metric cards with an area chart and a searchable, filterable,
  * sortable modules table with progress rings and favorites. Composes
- * AreaMetricWidget, ProgressRing and StateSurface; it never fetches data.
+ * MetricWidget, ProgressRing and StateSurface; it never fetches data.
  */
 export function Dashboard4({
   className,
@@ -173,9 +174,15 @@ export function Dashboard4({
             >
               {metrics.map((metric, index) => (
                 <li className="min-w-0" key={metric.id}>
-                  <AreaMetricWidget
-                    caption={metric.caption}
-                    color={`var(--chart-${(index % 5) + 1})`}
+                  <MetricWidget
+                    aside={
+                      <MetricAreaChart
+                        color={`var(--chart-${(index % 5) + 1})`}
+                        points={metric.points}
+                      />
+                    }
+                    changeLabel={metric.caption}
+                    className="h-full"
                     data-kpi={metric.id}
                     format={metricFormat(
                       metric.format ?? 'number',
@@ -183,7 +190,7 @@ export function Dashboard4({
                       currency,
                     )}
                     label={metric.label}
-                    points={metric.points}
+                    size="sm"
                     value={metric.value}
                   />
                 </li>

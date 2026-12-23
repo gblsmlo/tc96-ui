@@ -19,7 +19,7 @@
       "from": "@tc96/patterns"
     },
     {
-      "id": "AreaMetricWidget",
+      "id": "MetricWidget",
       "from": "@tc96/patterns"
     },
     {
@@ -94,7 +94,7 @@
     },
     {
       "parent": "Dashboard4",
-      "child": "AreaMetricWidget",
+      "child": "MetricWidget",
       "slot": "children",
       "cardinality": "one"
     },

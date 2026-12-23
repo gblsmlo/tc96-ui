@@ -1,21 +1,10 @@
 import {
-  ArrowDownIcon,
-  ArrowUpIcon,
   HourglassMediumIcon,
-  MinusIcon,
   NewspaperIcon,
   TrayIcon,
   WarningOctagonIcon,
 } from '@phosphor-icons/react'
-import {
-  Badge,
-  formatAmount,
-  Grid,
-  IconFrame,
-  MetricWidget,
-  Skeleton,
-  trendDirection,
-} from '@tc96/ui/web'
+import { Grid, IconFrame, MetricWidget, Skeleton } from '@tc96/ui/web'
 import type { ReactNode } from 'react'
 import type { InboxSummary } from '../../api/inbox.ts'
 
@@ -48,33 +37,11 @@ const countFormat = {
   style: 'decimal',
 } as const
 
-const trends = {
-  down: { icon: ArrowDownIcon, label: 'Queda de', variant: 'success' },
-  flat: { icon: MinusIcon, label: 'Sem variação', variant: 'secondary' },
-  up: { icon: ArrowUpIcon, label: 'Alta de', variant: 'error' },
+const trendFormat = {
+  locale: 'pt-BR',
+  maximumFractionDigits: 0,
+  style: 'percent',
 } as const
-
-function TrendBadge({ value }: Readonly<{ value: number }>) {
-  const direction = trendDirection(value)
-  const { icon: Icon, label, variant } = trends[direction]
-
-  return (
-    <Badge
-      className="tabular-nums"
-      data-direction={direction}
-      size="large"
-      variant={variant}
-    >
-      <Icon aria-hidden="true" />
-      <span className="sr-only">{label} </span>
-      {formatAmount(Math.abs(value), {
-        locale: 'pt-BR',
-        maximumFractionDigits: 0,
-        style: 'percent',
-      })}
-    </Badge>
-  )
-}
 
 export function InboxIndicators({
   summary,
@@ -98,17 +65,15 @@ export function InboxIndicators({
         return (
           <li key={id}>
             <MetricWidget
-              changeLabel={
-                <>
-                  <TrendBadge value={change} />
-                  vs. {summary.previousPeriod}
-                </>
-              }
+              change={change}
+              changeFormat={trendFormat}
+              changeLabel={`vs. ${summary.previousPeriod}`}
               className="h-full"
               compact
               format={countFormat}
               icon={<IconFrame shape="rounded">{icon}</IconFrame>}
               label={label}
+              lowerIsBetter
               size="sm"
               value={value}
             />

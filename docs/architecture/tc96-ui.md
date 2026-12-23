@@ -695,6 +695,10 @@ Decidido em 2026-11-24, a pedido do dono: `Patterns/Widgets/Stats` voltou a ser 
 
 No mesmo dia, o `Usages` de `Patterns/Stats` passou a mostrar uma unidade por story: um card com conteúdo real e seus estados (receita do mês, licenças ativas, e cada número da tela de campanhas, com o estado vazio). Conjuntos de cards, como a grade de dez cards e a linha de resumo das campanhas, são trabalho de bloco (`Blocks/Application/Stats`, `Blocks/Application/Dashboard`), não do `Usages` do pattern.
 
+Em 2026-12-23, a pedido do dono, as stories passaram a mostrar um arranjo do card por story, em `Layouts`, `Variants`, `Sizes`, `States` e `Behaviors`. Saíram os cards de campanha e os que não usavam o componente. O `AreaMetricWidget` saiu: era o mesmo card com um segundo encaixe ao lado do valor, que agora é `aside` no `MetricWidget`; o gráfico foi para o `dashboard-4`. O card ganhou `density` e `lowerIsBetter`, e `label` ficou opcional.
+
+No mesmo dia, o dono tirou Stats do catálogo de blocks: `stats-1` a `stats-8` saíram sem nome novo, e Stats fica só em patterns. Uma linha de cards é um `Grid` de `MetricWidget`, como nos templates `Layout2`, `Layout3`, `Inbox` e `Entries`.
+
 ## UI: Gauge
 
 Decidido em 2026-11-24, a pedido do dono: barra, barra segmentada, barra empilhada e anel passam a ter um componente próprio em `packages/ui/src/gauge/` (item `gauge` do `ui.manifest.json`, `origin: "own"`, ADR 0008), e não um pattern, porque o [mapa de decisão das camadas](layer-decision-map.md) põe em `ui` a peça sem domínio que varia por `variant` e `size`. O COSS tem `Meter` e `Progress`, mas não tem segmentos, pilha nem anel; até então cada widget e cada bloco montava o seu.
@@ -702,7 +706,7 @@ Decidido em 2026-11-24, a pedido do dono: barra, barra segmentada, barra empilha
 - `Gauge` é o `Meter` do Base UI com `variant` `bar`, `segmented` ou `ring`, `size` `sm`, `default` ou `lg` e seis tons do tema; o valor é limitado a `[min, max]` e `empty` (sem valor ainda) se distingue de zero.
 - `GaugeRing` é só o desenho do anel, decorativo e sem papel `meter`. Existe porque a raiz do `Meter` do Base UI insere um nó de texto oculto (`x`): um `Gauge` com `aria-hidden` ainda mudava o `textContent` de quem o contém, o que quebrou o `ProgressFooter`.
 - `GaugeStack` é a barra empilhada, uma `ul` em que cada parte traz o próprio texto `sr-only`, já formatado pelo app.
-- `ProgressRing` (`widgets/shared/`) continua exportado com o mesmo nome, DOM e `data-slot`, agora sobre `GaugeRing`. O card de leads de `Patterns/Stats/Layouts` usa `Gauge` nas duas barras.
+- `ProgressRing` (`widgets/shared/`) continua exportado com o mesmo nome, DOM e `data-slot`, agora sobre `GaugeRing`. O medidor de meta de `Patterns/Stats/Layouts` usa `Gauge`.
 - No mesmo dia, os medidores dos widgets (`BudgetWidget`, `QuestsWidget`, `XpMeter`, `ProjectCardWidget`), o `RecordGroupMetric` e os blocos `stats-3` (`SegmentedMeter`), `stats-6`, `settings-account-2` e `app-shell-3` passaram para o `Gauge`, que ganhou `color` para a cor por categoria do orçamento. Ficaram de fora, de propósito: o `Progress` onde uma tarefa avança (`flow-run-card`, `flow-3`, `flow-4`, `dashboard-3`, `stats-4`, `onboarding-2`), porque é um `progressbar` e o `Gauge` é um `meter`; o `RiskScoreWidget`, uma régua listrada; o `ShareBar`, com uma coluna de tendência por segmento; e o `stats-2`, que não desenha barra.
 
 
