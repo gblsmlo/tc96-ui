@@ -53,7 +53,7 @@ const pages = [
   [
     'PageContact',
     '/contacts/person-101',
-    () => page.getByText('helena.prado@gmail.com'),
+    () => page.getByRole('textbox', { name: 'E-mail' }),
   ],
   [
     'PageCompanies',

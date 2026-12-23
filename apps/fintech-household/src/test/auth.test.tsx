@@ -383,8 +383,12 @@ describe('PageWelcome', () => {
   })
 
   test('when the session cannot be read, the retry shows the form', async () => {
-    failOnce('get', '/api/session')
+    worker.use(
+      http.get('/api/session', () => HttpResponse.json(null, { status: 500 })),
+    )
     renderApp('/welcome', { session: newcomer() })
+    await expect.element(button('Tentar novamente')).toBeVisible()
+    worker.resetHandlers()
     await button('Tentar novamente').click()
     await expect.element(button('Criar organização')).toBeVisible()
   })

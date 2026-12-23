@@ -80,12 +80,13 @@ describe('the session', () => {
 
   test('when the session cannot be read, the retry opens the app', async () => {
     worker.use(
-      http.get('/api/session', () => HttpResponse.json(null, { status: 500 }), {
-        once: true,
-      }),
+      http.get('/api/session', () => HttpResponse.json(null, { status: 500 })),
     )
     renderApp('/overview')
-    await page.getByRole('button', { name: 'Tentar novamente' }).click()
+    const retry = page.getByRole('button', { name: 'Tentar novamente' })
+    await expect.element(retry).toBeVisible()
+    worker.resetHandlers()
+    await retry.click()
     await expect.element(menu()).toBeVisible()
   })
 })

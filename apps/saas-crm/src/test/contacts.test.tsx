@@ -64,7 +64,9 @@ describe('PageContact', () => {
       .toBeInTheDocument()
     held.release()
     await expect.element(heading('Helena Prado')).toBeVisible()
-    await expect.element(page.getByText('helena.prado@gmail.com')).toBeVisible()
+    await expect
+      .element(page.getByRole('textbox', { name: 'E-mail' }))
+      .toHaveValue('helena.prado@gmail.com')
   })
 
   test('shows the error, and the retry reads again', async () => {
@@ -93,11 +95,11 @@ describe('PageContact', () => {
     )
     await userEvent.keyboard('{Enter}')
     await expect
-      .element(page.getByText('(11) 90000-1234').first())
-      .toBeVisible()
-    expect(store.contacts.find(({ id }) => id === 'person-103')?.phone).toBe(
-      '(11) 90000-1234',
-    )
+      .poll(() => store.contacts.find(({ id }) => id === 'person-103')?.phone)
+      .toBe('(11) 90000-1234')
+    await expect
+      .element(page.getByRole('textbox', { name: 'Telefone' }))
+      .toHaveValue('(11) 90000-1234')
   })
 
   test('says that a change was not saved', async () => {
