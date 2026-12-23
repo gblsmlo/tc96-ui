@@ -1,6 +1,6 @@
 ---
 name: template-assembly
-description: Use when a whole screen built from tc96-ui blocks must be assembled in a consumer monorepo, with its data, states and layers — "assemble the finance template", "build the clients screen from the data blocks", "wire this page to our API", "where do the fetch, the hook and the block mapping go", "the screen flashes empty while it reloads", "add loading and error to this screen". Prints the assembly prompt and composition graph (`tc96 add <template-or-block> --prompt`), maps each node of the graph to one layer and one file (route, feature api, hook, page, block component, schema-ui), installs missing blocks through block-write, writes the layers bottom-up, passes one `pending` state for every read, error with retry and empty to the block as props instead of building a loading or empty component, then proves each state with the consumer's own tests and gates. Not for installing or porting a single block (block-write), changing a block or the tc96-ui library, installing a theme, or designing a backend API. Ui components and patterns come from `@tc96/ui`; `tc96 add` refuses them.
+description: Use when a whole screen built from tc96-ui blocks must be assembled in a consumer monorepo, with its data, states and layers — "assemble the CRM template", "build the clients screen from the data blocks", "wire this page to our API", "where do the fetch, the hook and the block mapping go", "the screen flashes empty while it reloads", "add loading and error to this screen". Reads the guide of a template or page and the prompt of each block (`tc96 add <item> --prompt`), maps each part to one layer and one file (layout route, route, feature api, hook, page, block component, schema-ui), installs missing blocks, writes the layers bottom-up, passes one `pending` state for every read, error with retry and empty to the block as props instead of building a loading or empty component, then proves each state with the consumer's own tests and gates. Not for installing or porting a single block (block-write), changing a block or the tc96-ui library, installing a theme, or designing a backend API. Ui components and patterns come from `@tc96/ui`; `tc96 add` refuses them.
 tags:
   - skill
   - tc96-ui
@@ -10,7 +10,9 @@ tags:
 
 # Assemble a tc96-ui template in a consumer
 
-A template is a whole page: an app shell block, the page main area and the blocks it mounts. This skill decides where each part lives in the consumer, who owns each state, and proves every state. Installing a single block is [block-write](../block-write/SKILL.md); this skill uses it for every block the screen needs and adds what block-write does not cover: the layers around the blocks and the data states.
+A template holds pages, and a page mounts blocks: Template → Page → Blocks. The template is the frame, routes and navigation: `AppShell`, a pattern of `@tc96/ui`, is mounted once in a layout route around the pages. A page is one screen: its blocks and data, inside `SingleShell` or `PageFrame` when it needs one. A page does not know `AppShell`.
+
+This skill decides where each part lives in the consumer, who owns each state, and proves every state. Installing a single block is [block-write](../block-write/SKILL.md); this skill uses it for every block the screen needs and adds what block-write does not cover: the layers around the blocks and the data states.
 
 The layer table, folder tree and code examples are in [references/layers.md](references/layers.md); the states contract, the tests and the anti-patterns are in [references/states.md](references/states.md).
 
@@ -19,7 +21,7 @@ The layer table, folder tree and code examples are in [references/layers.md](ref
 | Input | Example |
 | --- | --- |
 | Consumer repo | a worktree of the consumer |
-| Template or blocks | `templates/finance/overview`, or `clients-table` plus an app shell |
+| Template, page or blocks | `templates/saas-crm`, `templates/saas-crm/tasks`, or `crm-1` |
 | Data source | the consumer's real API, client and data library |
 
 `tc96` means the `@tc96/cli` CLI run with the consumer's package runner, from the consumer's root or with `--cwd <consumer>`.
@@ -37,36 +39,42 @@ The layer table, folder tree and code examples are in [references/layers.md](ref
 
 ## Step 1: Read the contract
 
-1. `tc96 add <item> --prompt --cwd <consumer>`, once for the template and once for each block it mounts. Read each prompt whole.
-2. From the template's composition graph list the nodes: the shell, the page main area, each block, and which node contains which.
-3. Survey the consumer: its aliases, its data library and client, its router, how its screens are laid out (apps, features), its tests and gates. Follow the layout it already has; [references/layers.md](references/layers.md) is the default when it has none.
+1. For a template or a page, read its guide once: `tc96 add templates/<template>[/<page>] --prompt --cwd <consumer>`. It gives the pages, their routes and these relations:
+   - `contains`: a part is drawn inside another.
+   - `opens`: a gesture in one block opens another. The page holds what is open, and for which record.
+   - `alternative`: a block that can take the place of another. It is not installed with the template; choose it only when its condition holds.
+   - `navigates`: a gesture leads to another page. The consumer's router does it.
+2. Then read the prompt of each block: `tc96 add <blocks> --prompt --cwd <consumer>`. Read each one whole. Without a template item, this is the first step, and you write the relations yourself.
+3. Survey the consumer: its aliases, its data library and client, its router and layout routes, the app shell it already has, how its screens are laid out (apps, features), its tests and gates. Follow the layout it already has; [references/layers.md](references/layers.md) is the default when it has none.
 
-## Step 2: Map the graph to layers
+## Step 2: Map the guide to layers
 
 Fill this table before writing code. Each row is one file.
 
-| Graph node or concern | Layer | File |
+| Part or concern | Layer | File |
 | --- | --- | --- |
-| URL params, prefetch, error boundary | route | `routes/.../<screen>` |
+| `AppShell`, menu, active item, breadcrumb (once per app) | layout route | `routes/_app` |
+| URL params, prefetch, error boundary | route | `routes/_app/<screen>` |
 | HTTP call and wire to domain mapping | feature api | `features/<f>/api/...` |
 | Queries and states | feature hook | `features/<f>/hooks/...` |
-| Shell and page main area, block placement, first-use page | feature page | `features/<f>/pages/...` |
+| `SingleShell` or `PageFrame`, block placement, `opens` state, first-use page | feature page | `features/<f>/pages/...` |
 | One block | feature component | `features/<f>/components/<block>/<block>.tsx` |
 | The block's view settings schema | feature component | `.../<block>/schema-ui.ts` |
 
-A node with no row is a node you forgot; a row with no node is code the template does not need.
+A part or relation with no row is one you forgot; a row with none is code the screen does not need. A page the template frames goes under the layout route; a page with no frame does not.
 
 ## Step 3: Install the blocks
 
-Run block-write for every block and the shell that is not in the consumer yet, one family at a time. Stop at its Step 3 (install and typecheck); the wiring below replaces its Step 4 for blocks that sit inside this screen.
+For a template or a page, install its blocks with one command: `tc96 add templates/<template>[/<page>]`. It writes blocks only; the pages, routes and data are yours. Otherwise run block-write for the blocks that are not in the consumer yet, one family at a time, and stop at its Step 3 (install and typecheck). The wiring below replaces its Step 4 for blocks that sit inside this screen. `AppShell`, `SingleShell` and `PageFrame` are not installed: import them from `@tc96/ui/web`.
 
 ## Step 4: Write the layers, bottom-up
 
 1. api: the HTTP call and the mapping to the shape the block takes. One query options object per read, with a key that includes every dependency.
 2. hook: runs the queries and returns the data plus `pending` (`isPending || isPlaceholderData`) and `error`, and the catalog loading flags. No JSX.
 3. block component and `schema-ui.ts`: map domain data and callbacks to the block's props and pass the states. A schema is data only, built from the block's exported default schema.
-4. page: the shell and the page main area, which blocks go where, the first-use page. No fetching, no import of the api layer.
+4. page: `SingleShell` or `PageFrame`, which blocks go where, what `opens` what, the first-use page. No `AppShell`, no fetching, no import of the api layer.
 5. route: URL params, loader or prefetch, mounts the page.
+6. layout route: `AppShell`, once. Skip it when the app already has one; add the menu item only.
 
 Take each prop from the block's prompt (Mount table). Every handler calls the consumer's real action; a feature the consumer lacks is left out and reported, never a no-op.
 

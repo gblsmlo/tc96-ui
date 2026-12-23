@@ -1,7 +1,7 @@
 ---
 title: Blocks
 kind: foundation
-version: 1.1.0
+version: 1.2.0
 description: "What a block is, how it is named, when a new number is born, what it promises and what a consumer may change, with the BLOCK-* rules. Read before adding, renaming, splitting or reviewing a block."
 origin: tc96-ui
 local-changes: []
@@ -51,7 +51,7 @@ does this piece work", and has no entity.
   accepted.
 - **`BLOCK-23` No part of the frame inside a block.** A block brings no navbar,
   sidebar, breadcrumb or other part of an app shell, and has no slot for one.
-  They belong to the page that mounts the block. A control that acts on the
+  They belong to the template that holds the page. A control that acts on the
   content of the block stays in it, in a toolbar beside that content.
 
 ## 2. Name
@@ -151,6 +151,10 @@ is how a fix reaches every app.
   none.
 
 ## 8. History
+
+### 1.2.0
+
+`BLOCK-23` says the template, not the page, owns the frame.
 
 ### 1.1.0
 

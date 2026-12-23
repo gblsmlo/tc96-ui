@@ -2,6 +2,10 @@
   "pattern": "page",
   "nodes": [
     {
+      "id": "SingleShell",
+      "from": "@tc96/patterns"
+    },
+    {
       "id": "PageFrame",
       "from": "@tc96/patterns"
     },
@@ -11,6 +15,12 @@
     }
   ],
   "edges": [
+    {
+      "parent": "SingleShell",
+      "child": "PageFrame",
+      "slot": "children",
+      "cardinality": "one"
+    },
     {
       "parent": "PageFrame",
       "child": "Stack",

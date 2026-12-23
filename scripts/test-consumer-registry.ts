@@ -1,7 +1,11 @@
 import { existsSync } from 'node:fs'
 import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
-import { blockNames, blockSources } from '../packages/registry/src/manifest'
+import {
+  type BlockName,
+  blockNames,
+  blockSources,
+} from '../packages/registry/src/manifest'
 import { cli, createConsumer, installBlocks, saveReport } from './consumer'
 
 // ADR 0016, phase 4: ui components and patterns come from the packed
@@ -21,18 +25,35 @@ for (const name of refused) {
     throw new Error(`The refusal of ${name} names no import:\n${result.stderr}`)
 }
 
-const installed = await installBlocks(consumer, [...blockNames])
+const folderOf = (name: BlockName) =>
+  join(
+    consumer.root,
+    consumer.blocks,
+    blockSources[name].replace(/^[^/]+\//, ''),
+  )
+
+// ADR 0020: a template brings the blocks of its pages and a guide, never a
+// page, a route or a mock.
+const template = 'templates/saas-crm/tasks'
+const templateBlocks: BlockName[] = ['tasks-1', 'record-dialog-tasks-1']
+const guide = cli(consumer, ['add', template, '--prompt'])
+if (guide.status !== 0 || !guide.stdout.includes('`PageTasks` contains'))
+  throw new Error(`${template} printed no guide:\n${guide.stderr}`)
+for (const file of await installBlocks(consumer, [template]))
+  if (/\/(?:pages|routes|mocks)\//.test(file) || file.includes('page-tasks'))
+    throw new Error(`${template} wrote ${file}, which the consumer owns`)
 for (const name of blockNames)
   if (
-    !existsSync(
-      join(
-        consumer.root,
-        consumer.blocks,
-        blockSources[name].replace(/^[^/]+\//, ''),
-        'index.ts',
-      ),
-    )
+    existsSync(join(folderOf(name), 'index.ts')) !==
+    templateBlocks.includes(name)
   )
+    throw new Error(
+      `${template} should install ${templateBlocks.join(' and ')} only; check ${name}`,
+    )
+
+const installed = await installBlocks(consumer, [...blockNames])
+for (const name of blockNames)
+  if (!existsSync(join(folderOf(name), 'index.ts')))
     throw new Error(`The CLI did not install ${name}`)
 let importsFromPackage = 0
 for (const file of installed)
@@ -52,6 +73,7 @@ if (!manifest.dependencies['@tc96/ui'])
 await saveReport('consumer-registry', {
   passed: true,
   refused,
+  template,
   blocks: blockNames.length,
   installedFiles: installed.length,
   filesImportingTheWebEntry: importsFromPackage,
@@ -59,5 +81,5 @@ await saveReport('consumer-registry', {
   helpersPath: consumer.helpers,
 })
 console.log(
-  `Refused ${refused.join(', ')}; installed ${blockNames.length} blocks (${installed.length} files, ${importsFromPackage} importing @tc96/ui/web) and they type-check against the packed @tc96/ui.`,
+  `Refused ${refused.join(', ')}; ${template} brought ${templateBlocks.join(' and ')}; installed ${blockNames.length} blocks (${installed.length} files, ${importsFromPackage} importing @tc96/ui/web) and they type-check against the packed @tc96/ui.`,
 )

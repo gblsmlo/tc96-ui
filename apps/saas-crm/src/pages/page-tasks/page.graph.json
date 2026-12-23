@@ -1,0 +1,50 @@
+{
+  "page": "PageTasks",
+  "goal": "Read, change and create the tasks of the team.",
+  "nodes": [
+    {
+      "id": "PageTasks",
+      "from": "./page-tasks.tsx"
+    },
+    {
+      "id": "PageFrame",
+      "from": "@tc96/ui/web"
+    },
+    {
+      "id": "Tasks1",
+      "from": "@tc96/blocks/data/tasks/tasks-1"
+    },
+    {
+      "id": "RecordDialogTasks1",
+      "from": "@tc96/blocks/application/record-dialog/tasks/record-dialog-tasks-1"
+    },
+    {
+      "id": "Tasks2",
+      "from": "@tc96/blocks/data/tasks/tasks-2"
+    }
+  ],
+  "edges": [
+    {
+      "kind": "contains",
+      "parent": "PageTasks",
+      "child": "PageFrame"
+    },
+    {
+      "kind": "contains",
+      "parent": "PageFrame",
+      "child": "Tasks1"
+    },
+    {
+      "kind": "opens",
+      "from": "Tasks1",
+      "to": "RecordDialogTasks1",
+      "on": "onAction:create"
+    },
+    {
+      "kind": "alternative",
+      "from": "Tasks1",
+      "to": "Tasks2",
+      "when": "The tasks have sub-tasks."
+    }
+  ]
+}

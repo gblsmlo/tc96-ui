@@ -1,0 +1,30 @@
+{
+  "page": "PageContact",
+  "goal": "Read one contact and change its properties.",
+  "nodes": [
+    {
+      "id": "PageContact",
+      "from": "./page-contact.tsx"
+    },
+    {
+      "id": "SingleShell",
+      "from": "@tc96/ui/web"
+    },
+    {
+      "id": "RecordPropertiesContacts1",
+      "from": "@tc96/blocks/application/record-properties/contacts/record-properties-contacts-1"
+    }
+  ],
+  "edges": [
+    {
+      "kind": "contains",
+      "parent": "PageContact",
+      "child": "SingleShell"
+    },
+    {
+      "kind": "contains",
+      "parent": "SingleShell",
+      "child": "RecordPropertiesContacts1"
+    }
+  ]
+}

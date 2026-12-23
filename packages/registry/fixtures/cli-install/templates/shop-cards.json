@@ -1,0 +1,53 @@
+{
+  "name": "templates/shop-cards",
+  "type": "tc96:template",
+  "graph": {
+    "template": "shop-cards",
+    "goal": "Keep the cards of a shop.",
+    "pages": [
+      {
+        "name": "login",
+        "route": "/login",
+        "graph": "src/pages/page-login/page.graph.json"
+      },
+      {
+        "name": "cards",
+        "route": "/cards",
+        "frame": "AppShell",
+        "graph": "src/pages/page-cards/page.graph.json"
+      }
+    ],
+    "edges": [
+      { "kind": "navigates", "from": "login", "to": "cards", "on": "onSubmit" }
+    ]
+  },
+  "pages": {
+    "login": {
+      "page": "PageLogin",
+      "goal": "Sign in.",
+      "nodes": [
+        { "id": "PageLogin", "from": "./page-login.tsx" },
+        { "id": "Card1", "from": "@tc96/blocks/data/card/card-1" }
+      ],
+      "edges": [{ "kind": "contains", "parent": "PageLogin", "child": "Card1" }]
+    },
+    "cards": {
+      "page": "PageCards",
+      "goal": "Read the cards.",
+      "nodes": [
+        { "id": "PageCards", "from": "./page-cards.tsx" },
+        { "id": "Card1", "from": "@tc96/blocks/data/card/card-1" },
+        { "id": "Card2", "from": "@tc96/blocks/data/card/card-2" }
+      ],
+      "edges": [
+        { "kind": "contains", "parent": "PageCards", "child": "Card1" },
+        {
+          "kind": "alternative",
+          "from": "Card1",
+          "to": "Card2",
+          "when": "The cards have a picture."
+        }
+      ]
+    }
+  }
+}

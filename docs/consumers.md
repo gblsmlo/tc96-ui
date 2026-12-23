@@ -9,6 +9,7 @@ A consumer is the repository that uses tc96 ui. The ui components and the patter
 - [Installing elsewhere](#installing-elsewhere)
 - [The contract of every piece](#the-contract-of-every-piece)
 - [Blocks](#blocks)
+- [Templates](#templates)
 
 For the commands and their options, see [CLI](./cli.md). If your repository has ui components or patterns copied by an older `tc96 add`, see [Migrate to the package](./migrate-to-package.md).
 
@@ -148,3 +149,7 @@ import { Login1 } from '@tc96/blocks/auth/login/login-1'
 ```
 
 You pass `pending`, `error` and `fieldErrors` and receive `onSubmit(values)` after the native constraints pass. They never fetch, keep a session or import an auth provider; a link only appears when you pass its `href`.
+
+## Templates
+
+`tc96 add templates/<template>[/<page>]` installs the blocks of a template's pages and prints a guide. You write the pages, routes and data access. See [the command](./cli.md#add-templatestemplatepage) and [Templates and pages](./TEMPLATES.md).

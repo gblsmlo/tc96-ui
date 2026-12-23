@@ -557,14 +557,13 @@ export interface PromptProp {
  */
 export interface PromptSource {
   item: string
-  kind: 'pattern' | 'block' | 'template'
+  kind: 'pattern' | 'block'
   name: string
   goal: string
   folder: string
   root: { id: string; from: string }
   parts: { id: string; from: string; props: string }[]
   edges: string[]
-  decomposition: string[]
   rows: PromptProp[]
   rendersPage: boolean
   sharedParts: string[]

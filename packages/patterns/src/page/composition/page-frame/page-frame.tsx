@@ -2,12 +2,12 @@ import {
   type ContainerProps,
   containerVariants,
 } from '@tc96/primitives/container'
-import { ScrollArea } from '@tc96/primitives/scroll-area'
 import { cn } from '@tc96/utils'
 import type { ReactElement, ReactNode } from 'react'
+import { PageScrollArea } from '../../components/page-scroll-area'
 
 export interface PageFrameProps {
-  /** The page content, in the region that takes the remaining space and scrolls when it overflows. */
+  /** The page content, in the region that takes the remaining space. The region does not scroll: the content takes its height and scrolls inside itself, as `Collection` does in its body. */
   children?: ReactNode
   /** Classes merged on the root. */
   className?: string
@@ -39,8 +39,6 @@ const columnTemplates = {
   none: 'grid-cols-[minmax(0,1fr)]',
   right: 'grid-cols-[minmax(0,1fr)_auto]',
 } as const
-
-const scrollAreaClassName = 'min-h-0 w-auto flex-1 -mx-2'
 
 function rowTemplate(hasHeader: boolean, hasFooter: boolean): string {
   if (hasHeader && hasFooter) return rowTemplates.both
@@ -104,12 +102,7 @@ export function PageFrame({
         )}
         data-slot="page-frame-content"
       >
-        <ScrollArea
-          className={scrollAreaClassName}
-          contentProps={{ className: 'px-2' }}
-        >
-          {children}
-        </ScrollArea>
+        {children}
       </div>
       {hasSidebar ? (
         <div
@@ -120,12 +113,7 @@ export function PageFrame({
           )}
           data-slot="page-frame-sidebar"
         >
-          <ScrollArea
-            className={scrollAreaClassName}
-            contentProps={{ className: 'px-2' }}
-          >
-            {sidebar}
-          </ScrollArea>
+          <PageScrollArea>{sidebar}</PageScrollArea>
         </div>
       ) : null}
       {hasFooter ? (

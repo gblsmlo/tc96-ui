@@ -1,4 +1,4 @@
-import { existsSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { readFile, realpath } from 'node:fs/promises'
 import { dirname, join, relative, resolve } from 'node:path'
 import { createInterface } from 'node:readline/promises'
@@ -22,12 +22,19 @@ import {
   prepareItem,
   publishedMessage,
   type RegistryItem,
+  rewriteRepoSpecifier,
   selectItems,
   uiPackage,
   unknownBlockMessage,
   webEntry,
 } from './manifest'
 import { promptConfig, renderPrompt } from './prompt'
+import {
+  renderConsumerGuide,
+  selectTemplate,
+  type TemplateItem,
+  templatePrefix,
+} from './template-graph'
 import {
   planTheme,
   readTheme,
@@ -42,6 +49,13 @@ const defaultRegistryDirectory = join(
 )
 const themeList =
   themeNames(defaultRegistryDirectory).join(' ') || 'none in this build'
+const templateList =
+  readTemplates(defaultRegistryDirectory)
+    .flatMap(({ graph, name }) => [
+      name,
+      ...graph.pages.map((page) => `${name}/${page.name}`),
+    ])
+    .join(' ') || 'none in this build'
 const help = `Usage: tc96 init [options]
 
 writes components.json with the tc96-mono layout and adds the missing exports of the core and blocks packages
@@ -56,7 +70,8 @@ installs blocks as source, with the helpers and npm dependencies they need.
 ui components and patterns come from the ${uiPackage} package: the blocks import them from ${webEntry}.
 
 Arguments:
-  items           the blocks to install
+  items           the blocks to install, or templates/<template>[/<page>]: the blocks
+                  of its pages, and a guide with how they work together
 
 Options:
   --cwd <path>    the working directory. defaults to the current directory.
@@ -67,10 +82,12 @@ Options:
   --overwrite     replace existing files that differ without asking.
   --force         install even when the blocks do not type-check against your project.
   --theme <name>  also install a theme. see add --theme.
-  --prompt        print the assembly prompt of each block with your aliases, without writing files.
+  --prompt        print the assembly prompt of each block, or the guide of a template, with your aliases, without writing files.
   -h, --help      display help for command
 
 Blocks: ${blockNames.join(' ')}
+
+Templates: ${templateList}
 
 Usage: tc96 add --theme <name> [options] [items...]
 
@@ -173,7 +190,16 @@ async function main() {
   const refused = names.flatMap((name) => published.get(name) ?? [])
   if (refused.length)
     throw new Error(refused.map(publishedMessage).join('\n\n'))
-  const selected = selectItems(names)
+  const templates = readTemplates(registryDirectory)
+  const guides = names
+    .filter((name) => name.startsWith(templatePrefix))
+    .map((name) => selectTemplate(name, templates))
+  const selected = selectItems([
+    ...new Set([
+      ...names.filter((name) => !name.startsWith(templatePrefix)),
+      ...guides.flatMap(({ blocks }) => blocks),
+    ]),
+  ])
   const configuration = await readInstallConfig(cwd, { blocks: true })
   for (const warning of configuration.warnings) console.warn(warning)
   const items = await Promise.all(
@@ -296,6 +322,21 @@ async function main() {
   console.log(
     `Installed: ${selected.join(', ')}. They import ui components and patterns from ${webEntry}. Visual and behavioral compatibility still require consumer validation.`,
   )
+  for (const guide of guides)
+    console.log(
+      `\n${renderConsumerGuide(guide, (specifier) => rewriteRepoSpecifier(specifier, configuration))}`,
+    )
+}
+function readTemplates(registryDirectory: string): TemplateItem[] {
+  const directory = join(registryDirectory, 'templates')
+  if (!existsSync(directory)) return []
+  return readdirSync(directory)
+    .filter((file) => file.endsWith('.json'))
+    .sort()
+    .map(
+      (file) =>
+        JSON.parse(readFileSync(join(directory, file), 'utf8')) as TemplateItem,
+    )
 }
 /** Items of the layers @tc96/ui publishes, by the name tc96 add refuses. */
 async function readPublished(registryDirectory: string) {
@@ -316,11 +357,18 @@ async function blockPrompts(
   for (const name of names) {
     const item = published.get(name)
     if (item) throw new Error(publishedMessage(item))
+    if (name.startsWith(templatePrefix)) continue
     if (!isBlock(name)) throw new Error(unknownBlockMessage(name))
   }
   const { config, source } = await promptConfig(cwd, true)
+  const templates = readTemplates(registryDirectory)
   const prompts = await Promise.all(
     names.map(async (name) => {
+      if (name.startsWith(templatePrefix))
+        return renderConsumerGuide(
+          selectTemplate(name, templates),
+          (specifier) => rewriteRepoSpecifier(specifier, config),
+        )
       const item = JSON.parse(
         await readFile(join(registryDirectory, `${name}.json`), 'utf8'),
       ) as RegistryItem

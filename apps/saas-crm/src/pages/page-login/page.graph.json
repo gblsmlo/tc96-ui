@@ -1,0 +1,21 @@
+{
+  "page": "PageLogin",
+  "goal": "Sign in to the CRM.",
+  "nodes": [
+    {
+      "id": "PageLogin",
+      "from": "./page-login.tsx"
+    },
+    {
+      "id": "Login1",
+      "from": "@tc96/blocks/application/auth/login/login-1"
+    }
+  ],
+  "edges": [
+    {
+      "kind": "contains",
+      "parent": "PageLogin",
+      "child": "Login1"
+    }
+  ]
+}

@@ -5,60 +5,26 @@ import {
   ListChecksIcon,
   MoneyIcon,
   RadioButtonIcon,
-  UsersIcon,
 } from '@phosphor-icons/react'
 import { formatDate } from '@tc96/core/helpers/date'
 import { formatAmount } from '@tc96/core/helpers/format'
 import {
-  CollectionToolbar,
   KanbanCard,
   KanbanCardBody,
   KanbanCardControl,
   KanbanCardDescription,
   KanbanCardFooter,
   KanbanCardHeader,
-  type KanbanCardMove,
   KanbanCardOpenTrigger,
   type KanbanCardProps,
   KanbanCardTitle,
-  type KanbanColumnData,
-  KanbanView,
   PersonProperty,
-  projectCollection,
   SelectProperty,
-  ViewSettings,
-  ViewSettingsSection,
 } from '@tc96/patterns'
-import {
-  CollectionFrame,
-  CollectionFrameBody,
-  CollectionFrameHeader,
-} from '@tc96/patterns/collection/composition/collection-frame'
-import { Action } from '@tc96/patterns/collection/shared/components/collection-action'
-import {
-  MenuCheckboxItem,
-  MenuGroup,
-  MenuGroupLabel,
-  MenuSub,
-  MenuSubPopup,
-  MenuSubTrigger,
-} from '@tc96/primitives/menu'
-import { useCallback, useMemo, useState } from 'react'
-import {
-  createDealCollection,
-  type Deal,
-  type DealStage,
-  dealGroupings,
-  isDealStage,
-  isOpenStage,
-  STAGE_COLOR,
-  initialDeals as seedDeals,
-  stageOptions,
-} from './deals'
+import { type Deal, type DealStage, isDealStage, stageOptions } from './deals'
 import { CardCountMenu, CardField, CardMenu } from './kanban-card-parts'
 import { personOptions } from './task-fields'
-import { people, TIME_ZONE } from './tasks'
-import { ViewSwitcherPicker } from './view-switcher-picker'
+import { TIME_ZONE } from './tasks'
 
 const LOCALE = 'pt-BR'
 
@@ -68,23 +34,6 @@ const formatValue = (value: number) =>
     locale: LOCALE,
     maximumFractionDigits: 0,
   })
-
-const formatCompactValue = (value: number) =>
-  formatAmount(value, { currency: 'BRL', locale: LOCALE, notation: 'compact' })
-
-const sumValues = (deals: readonly Deal[]) =>
-  deals.reduce((total, deal) => total + deal.value, 0)
-
-const stageGrouping = dealGroupings.find(({ id }) => id === 'stage')
-
-const projectDealColumns = (deals: readonly Deal[]): KanbanColumnData<Deal>[] =>
-  projectCollection(createDealCollection(deals), 'stage').map((group) => ({
-    cards: [...group.records],
-    color: STAGE_COLOR[group.value as DealStage],
-    count: group.count,
-    id: group.value ?? group.id,
-    title: group.label,
-  }))
 
 export function DealCard({
   deal,
@@ -191,170 +140,5 @@ export function DealCard({
         {owner}
       </KanbanCardFooter>
     </KanbanCard>
-  )
-}
-
-type PresetScope = 'all' | 'mine' | 'open'
-
-const presets: readonly { id: PresetScope; label: string }[] = [
-  { id: 'all', label: 'Todos os negócios' },
-  { id: 'mine', label: 'Meus negócios' },
-  { id: 'open', label: 'Em aberto' },
-]
-
-const CURRENT_USER_ID = 'ana'
-
-const matchesScope = (deal: Deal, scope: PresetScope) => {
-  if (scope === 'mine') return deal.ownerId === CURRENT_USER_ID
-  if (scope === 'open') return isOpenStage(deal.stage)
-  return true
-}
-
-const toggle = <TValue,>(values: readonly TValue[], value: TValue) =>
-  values.includes(value)
-    ? values.filter((current) => current !== value)
-    : [...values, value]
-
-export interface PipelineUsageProps {
-  initialDeals?: readonly Deal[]
-  loading?: boolean
-}
-
-export function PipelineUsage({
-  initialDeals = seedDeals,
-  loading = false,
-}: Readonly<PipelineUsageProps>) {
-  const [deals, setDeals] = useState<Deal[]>(() => [...initialDeals])
-  const [presetId, setPresetId] = useState<PresetScope>('all')
-  const [ownerFilter, setOwnerFilter] = useState<readonly string[]>([])
-
-  const visibleDeals = useMemo(() => {
-    return deals.filter(
-      (deal) =>
-        matchesScope(deal, presetId) &&
-        (ownerFilter.length === 0 || ownerFilter.includes(deal.ownerId)),
-    )
-  }, [deals, ownerFilter, presetId])
-  const columns = useMemo(
-    () => projectDealColumns(visibleDeals),
-    [visibleDeals],
-  )
-
-  const moveDeal = useCallback(
-    ({ card, sourceColumnId, targetColumnId }: KanbanCardMove<Deal>) => {
-      if (!stageGrouping?.setGroupId || sourceColumnId === targetColumnId)
-        return false
-      const next = stageGrouping.setGroupId(card, targetColumnId)
-      setDeals((current) =>
-        current.map((deal) => (deal.id === next.id ? next : deal)),
-      )
-      return true
-    },
-    [],
-  )
-
-  const changeOwner = (dealId: string, ownerId: string) =>
-    setDeals((current) =>
-      current.map((deal) => (deal.id === dealId ? { ...deal, ownerId } : deal)),
-    )
-
-  const changeStage = (dealId: string, stage: DealStage) =>
-    setDeals((current) =>
-      current.map((deal) => (deal.id === dealId ? { ...deal, stage } : deal)),
-    )
-
-  const activeFilterCount = ownerFilter.length
-  const clearFilters = () => {
-    setOwnerFilter([])
-  }
-
-  return (
-    <div className="mx-auto flex min-h-0 w-full max-w-7xl flex-1 flex-col gap-4">
-      <CollectionFrame>
-        <CollectionFrameHeader>
-          <CollectionToolbar
-            aria-label="Controles do pipeline de vendas"
-            right={
-              <>
-                <ViewSettings
-                  activeFilterCount={activeFilterCount}
-                  onClearFilters={clearFilters}
-                >
-                  <ViewSettingsSection label="Filtrado por">
-                    <MenuSub>
-                      <MenuSubTrigger>
-                        <UsersIcon aria-hidden="true" />
-                        Responsável
-                      </MenuSubTrigger>
-                      <MenuSubPopup>
-                        <MenuGroup>
-                          <MenuGroupLabel>Responsável</MenuGroupLabel>
-                          {people.map((person) => (
-                            <MenuCheckboxItem
-                              checked={ownerFilter.includes(person.id)}
-                              closeOnClick={false}
-                              key={person.id}
-                              onCheckedChange={() =>
-                                setOwnerFilter((current) =>
-                                  toggle(current, person.id),
-                                )
-                              }
-                            >
-                              {person.name}
-                            </MenuCheckboxItem>
-                          ))}
-                        </MenuGroup>
-                      </MenuSubPopup>
-                    </MenuSub>
-                  </ViewSettingsSection>
-                </ViewSettings>
-                <Action label="Novo negócio" onClick={() => undefined} />
-              </>
-            }
-            left={
-              <ViewSwitcherPicker
-                onSelect={(id) => {
-                  const next = presets.find((preset) => preset.id === id)
-                  if (next) setPresetId(next.id)
-                }}
-                selectedId={presetId}
-                views={presets}
-              />
-            }
-          />
-        </CollectionFrameHeader>
-
-        <CollectionFrameBody
-          aria-label="Visualização da coleção"
-          scroll={false}
-        >
-          <KanbanView
-            columns={columns}
-            emptyGroupLabel="Nenhum negócio nesta etapa."
-            getRecordLabel={(deal) => deal.company}
-            getKey={(deal) => deal.id}
-            loading={loading}
-            loadingCount={2}
-            loadingLabel="Carregando negócio"
-            onRecordMove={moveDeal}
-            renderRecord={(deal) => (
-              <DealCard
-                deal={deal}
-                onOwnerChange={(ownerId) => changeOwner(deal.id, ownerId)}
-                onStageChange={(stage) => changeStage(deal.id, stage)}
-              />
-            )}
-            renderGroupTitle={(column) => (
-              <>
-                {column.title}{' '}
-                <span className="font-normal text-muted-foreground tabular-nums">
-                  {formatCompactValue(sumValues(column.cards))}
-                </span>
-              </>
-            )}
-          />
-        </CollectionFrameBody>
-      </CollectionFrame>
-    </div>
   )
 }
