@@ -1,11 +1,68 @@
 {
   "page": "PageWorkspaces",
-  "goal": "See the organization and its workspaces, and set the month and the split of the home.",
+  "goal": "Organize the workspaces and how the home divides its expenses.",
   "nodes": [
     {
       "id": "PageWorkspaces",
       "from": "./page-workspaces.tsx"
+    },
+    {
+      "id": "PageFrame",
+      "from": "@tc96/ui/web"
+    },
+    {
+      "id": "ScrollArea",
+      "from": "@tc96/ui/web"
+    },
+    {
+      "id": "SettingsSection",
+      "from": "@tc96/ui/web"
+    },
+    {
+      "id": "SettingsRow",
+      "from": "@tc96/ui/web"
+    },
+    {
+      "id": "RecordDialogForm",
+      "from": "@tc96/ui/web"
+    },
+    {
+      "id": "AlertDialog",
+      "from": "@tc96/ui/web"
     }
   ],
-  "edges": []
+  "edges": [
+    {
+      "kind": "contains",
+      "parent": "PageWorkspaces",
+      "child": "PageFrame"
+    },
+    {
+      "kind": "contains",
+      "parent": "PageFrame",
+      "child": "ScrollArea"
+    },
+    {
+      "kind": "contains",
+      "parent": "ScrollArea",
+      "child": "SettingsSection"
+    },
+    {
+      "kind": "contains",
+      "parent": "SettingsSection",
+      "child": "SettingsRow"
+    },
+    {
+      "kind": "opens",
+      "from": "SettingsSection",
+      "to": "RecordDialogForm",
+      "on": "onClick"
+    },
+    {
+      "kind": "opens",
+      "from": "SettingsSection",
+      "to": "AlertDialog",
+      "on": "onClick"
+    }
+  ]
 }

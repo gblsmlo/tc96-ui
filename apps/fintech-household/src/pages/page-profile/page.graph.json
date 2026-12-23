@@ -1,11 +1,22 @@
 {
   "page": "PageProfile",
-  "goal": "Change the data of the person and the day their month starts.",
+  "goal": "Change your name, e-mail and the day your month starts.",
   "nodes": [
+    { "id": "PageProfile", "from": "./page-profile.tsx" },
+    { "id": "PageFrame", "from": "@tc96/ui/web" },
+    { "id": "ScrollArea", "from": "@tc96/ui/web" },
     {
-      "id": "PageProfile",
-      "from": "./page-profile.tsx"
-    }
+      "id": "SettingsAccount1",
+      "from": "@tc96/blocks/application/settings/account/settings-account-1"
+    },
+    { "id": "SettingsSection", "from": "@tc96/ui/web" },
+    { "id": "SettingsRow", "from": "@tc96/ui/web" }
   ],
-  "edges": []
+  "edges": [
+    { "kind": "contains", "parent": "PageProfile", "child": "PageFrame" },
+    { "kind": "contains", "parent": "PageFrame", "child": "ScrollArea" },
+    { "kind": "contains", "parent": "ScrollArea", "child": "SettingsAccount1" },
+    { "kind": "contains", "parent": "ScrollArea", "child": "SettingsSection" },
+    { "kind": "contains", "parent": "SettingsSection", "child": "SettingsRow" }
+  ]
 }

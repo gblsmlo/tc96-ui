@@ -1,11 +1,57 @@
 {
   "page": "PageNotifications",
-  "goal": "Read what happened and open its page.",
+  "goal": "Read the notifications and go to what they are about.",
   "nodes": [
     {
       "id": "PageNotifications",
       "from": "./page-notifications.tsx"
+    },
+    {
+      "id": "PageFrame",
+      "from": "@tc96/ui/web"
+    },
+    {
+      "id": "Tabs",
+      "from": "@tc96/ui/web"
+    },
+    {
+      "id": "ScrollArea",
+      "from": "@tc96/ui/web"
+    },
+    {
+      "id": "List",
+      "from": "@tc96/ui/web"
+    },
+    {
+      "id": "StateSurface",
+      "from": "@tc96/ui/web"
     }
   ],
-  "edges": []
+  "edges": [
+    {
+      "kind": "contains",
+      "parent": "PageNotifications",
+      "child": "PageFrame"
+    },
+    {
+      "kind": "contains",
+      "parent": "PageFrame",
+      "child": "Tabs"
+    },
+    {
+      "kind": "contains",
+      "parent": "Tabs",
+      "child": "ScrollArea"
+    },
+    {
+      "kind": "contains",
+      "parent": "ScrollArea",
+      "child": "List"
+    },
+    {
+      "kind": "contains",
+      "parent": "ScrollArea",
+      "child": "StateSurface"
+    }
+  ]
 }

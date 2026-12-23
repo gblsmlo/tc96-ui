@@ -5,7 +5,55 @@
     {
       "id": "PageTags",
       "from": "./page-tags.tsx"
+    },
+    {
+      "id": "PageFrame",
+      "from": "@tc96/ui/web"
+    },
+    {
+      "id": "ScrollArea",
+      "from": "@tc96/ui/web"
+    },
+    {
+      "id": "SettingsCatalog1",
+      "from": "@tc96/blocks/application/settings/catalog/settings-catalog-1"
+    },
+    {
+      "id": "RecordDialogForm",
+      "from": "@tc96/ui/web"
+    },
+    {
+      "id": "AlertDialog",
+      "from": "@tc96/ui/web"
     }
   ],
-  "edges": []
+  "edges": [
+    {
+      "kind": "contains",
+      "parent": "PageTags",
+      "child": "PageFrame"
+    },
+    {
+      "kind": "contains",
+      "parent": "PageFrame",
+      "child": "ScrollArea"
+    },
+    {
+      "kind": "contains",
+      "parent": "ScrollArea",
+      "child": "SettingsCatalog1"
+    },
+    {
+      "kind": "opens",
+      "from": "SettingsCatalog1",
+      "to": "RecordDialogForm",
+      "on": "onCreate"
+    },
+    {
+      "kind": "opens",
+      "from": "SettingsCatalog1",
+      "to": "AlertDialog",
+      "on": "onTagAction:delete"
+    }
+  ]
 }

@@ -1,11 +1,29 @@
 {
   "page": "PageNotificationSettings",
-  "goal": "Choose which events notify the person, and where.",
+  "goal": "Choose by which channel each event reaches you.",
   "nodes": [
     {
       "id": "PageNotificationSettings",
       "from": "./page-notification-settings.tsx"
+    },
+    { "id": "PageFrame", "from": "@tc96/ui/web" },
+    { "id": "ScrollArea", "from": "@tc96/ui/web" },
+    {
+      "id": "SettingsNotificationChannel1",
+      "from": "@tc96/blocks/application/settings/notification-channel/settings-notification-channel-1"
     }
   ],
-  "edges": []
+  "edges": [
+    {
+      "kind": "contains",
+      "parent": "PageNotificationSettings",
+      "child": "PageFrame"
+    },
+    { "kind": "contains", "parent": "PageFrame", "child": "ScrollArea" },
+    {
+      "kind": "contains",
+      "parent": "ScrollArea",
+      "child": "SettingsNotificationChannel1"
+    }
+  ]
 }
