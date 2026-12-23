@@ -29,7 +29,7 @@ export function List1({
   className,
   currency = 'BRL',
   labels: labelsProp,
-  locale = 'pt-BR',
+  locale = 'en-US',
   metrics,
 }: Readonly<List1Props>) {
   const labels = { ...defaultList1Labels, ...labelsProp }

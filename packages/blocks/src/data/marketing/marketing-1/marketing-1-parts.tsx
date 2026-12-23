@@ -31,5 +31,5 @@ export const marketing1Parts = defineCollectionParts<
   },
   icons: { status: PulseIcon },
   slots: { toolbarEnd: MarketingExportButton, toolbarStart: MarketingSearch },
-  options: { format: createMarketingFormat('BRL', 'pt-BR') },
+  options: { format: createMarketingFormat('BRL', 'en-US') },
 })

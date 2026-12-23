@@ -23,7 +23,7 @@ export type CollectionVocabulary = Pick<
 
 type TextTree = { readonly [key: string]: unknown }
 
-const defaultLocale = 'pt-BR'
+const defaultLocale = 'en-US'
 const placeholderPattern = /\{(\w+)\}/g
 
 function isTextTree(value: unknown): value is TextTree {
@@ -156,9 +156,9 @@ export function resolveCollectionTexts<const D extends CollectionDefinition>(
   definition: D,
   locale?: string,
 ): CollectionTextsOf<D> {
-  const vocabulary = locale?.toLowerCase().startsWith('en')
-    ? enVocabularyLabels
-    : ptBRVocabularyLabels
+  const vocabulary = locale?.toLowerCase().startsWith('pt')
+    ? ptBRVocabularyLabels
+    : enVocabularyLabels
   const defaults = collectionDefaultTexts(vocabulary)
   const override = (definition as CollectionDefinition).texts
   const merged =

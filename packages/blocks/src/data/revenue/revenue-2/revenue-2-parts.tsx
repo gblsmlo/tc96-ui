@@ -17,7 +17,7 @@ import {
 import { revenue2Definition } from './revenue-2-definition'
 import type { RevenueRegionsPartsOptions } from './types'
 
-const format = createRevenueFormat('BRL', 'pt-BR')
+const format = createRevenueFormat('BRL', 'en-US')
 
 export const revenue2Parts = defineCollectionParts<
   typeof revenue2Definition,

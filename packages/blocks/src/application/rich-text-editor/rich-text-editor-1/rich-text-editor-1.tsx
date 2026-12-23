@@ -46,6 +46,7 @@ export function RichTextEditor1({
   defaultValue,
   description,
   labels: labelsProp,
+  locale,
   onChange,
   onClear,
   onCopy,
@@ -113,6 +114,7 @@ export function RichTextEditor1({
         data-slot="rich-text-editor-1"
       >
         <RichTextEditor
+          locale={locale}
           aria-label={labels.document}
           blockLabels={{
             blockquote: labels.quote,

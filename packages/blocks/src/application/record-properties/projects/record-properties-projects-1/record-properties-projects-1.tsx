@@ -3,7 +3,7 @@
 import { RecordProperties } from '@tc96/patterns/record-properties/composition/record-properties/record-properties'
 import {
   recordPropertiesLabelsPtBr,
-  recordPropertiesLocalePtBr,
+  defaultRecordPropertiesLocale,
   resolveRecordPropertiesDisplayLabelsPtBr,
 } from '../../shared/labels'
 import type { DomainRecordPropertiesProps } from '../../shared/types'
@@ -19,7 +19,7 @@ export type RecordPropertiesProjects1Props =
 export function RecordPropertiesProjects1({
   displayLabels,
   labels,
-  locale = recordPropertiesLocalePtBr,
+  locale = defaultRecordPropertiesLocale,
   ...props
 }: Readonly<RecordPropertiesProjects1Props>) {
   return (

@@ -1,7 +1,7 @@
 import { formatAmount } from '@tc96/core/helpers/format'
 import type { DashboardFormatProps, DashboardValueFormat } from './types'
 
-export const defaultDashboardLocale = 'pt-BR'
+export const defaultDashboardLocale = 'en-US'
 export const defaultDashboardCurrency = 'BRL'
 
 export function createDashboardFormatter({

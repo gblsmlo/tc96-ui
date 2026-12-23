@@ -25,7 +25,7 @@ export function List3({
   className,
   currency = 'BRL',
   labels: labelsProp,
-  locale = 'pt-BR',
+  locale = 'en-US',
   onPeriodChange,
   period,
   periods = defaultPeriods,

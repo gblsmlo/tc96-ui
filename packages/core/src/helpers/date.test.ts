@@ -73,8 +73,8 @@ describe('serializeIsoDay', () => {
 })
 
 describe('defaults', () => {
-  test('writes in Portuguese and shows instants in the viewer zone', () => {
-    expect(defaultDateLocale).toBe('pt-BR')
+  test('writes in English and shows instants in the viewer zone', () => {
+    expect(defaultDateLocale).toBe('en-US')
     expect(defaultDateTimeZone).toBeUndefined()
   })
 })
@@ -120,8 +120,8 @@ describe('formatDate', () => {
       else expect(inPortuguese).toMatch(portuguese)
     })
 
-  test('writes in Portuguese when no locale is given', () => {
-    expect(formatDate(instant, 'day', zone)).toBe('19 de jun.')
+  test('writes in English when no locale is given', () => {
+    expect(formatDate(instant, 'day', zone)).toBe('Jun 19')
   })
 
   test('shows an instant in the given time zone', () => {
@@ -205,9 +205,9 @@ describe('formatRelativeTime', () => {
     expect(formatRelativeTime(at(90), now, 'en-US')).toBe('in 2 hours')
   })
 
-  test('writes in Portuguese when no locale is given', () => {
+  test('writes in English when no locale is given', () => {
     expect(formatRelativeTime(new Date(now.getTime() - 300_000), now)).toBe(
-      'há 5 minutos',
+      '5 minutes ago',
     )
   })
 

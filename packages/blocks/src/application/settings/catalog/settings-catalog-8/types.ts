@@ -55,7 +55,7 @@ export interface SettingsCatalog8Props extends SettingsLoadProps {
   defaultAccountId?: string
   /** Overrides the pt-BR texts of the block; keys left out keep their defaults. */
   labels?: Partial<SettingsCatalog8Labels>
-  /** BCP 47 locale used to format amounts. Defaults to `pt-BR`. */
+  /** BCP 47 locale used to format amounts. Defaults to `en-US`. */
   locale?: string
   /** Called with the id of the account and the action picked in its row menu. */
   onAccountAction?: (accountId: string, action: SettingsCatalog8Action) => void

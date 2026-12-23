@@ -69,6 +69,7 @@ export function RichTextEditor3({
   defaultValue,
   formatTime,
   labels: labelsProp,
+  locale,
   onChange,
   onDecision,
   onExport,
@@ -158,6 +159,7 @@ export function RichTextEditor3({
       activeId={activeId}
       changes={changes}
       formatTime={formatTime}
+      locale={locale}
       labels={labels}
       onAccept={(id) => decide(id, 'accept')}
       onAcceptAll={() => setConfirm('accept')}
@@ -203,6 +205,7 @@ export function RichTextEditor3({
         <div className="min-w-0 flex-1 px-6 pt-10 pb-6 sm:px-12">
           <div className="mx-auto max-w-3xl">
             <RichTextEditor
+              locale={locale}
               aria-label={labels.document}
               blockLabels={labels.blocks}
               contentClassName="min-h-96 pb-16 leading-7"

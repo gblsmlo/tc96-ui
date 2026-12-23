@@ -127,6 +127,8 @@ export interface RichTextEditor5Props {
   defaultValue: RichTextValue
   /** Formats the time of a change; defaults to a numeric date and time. */
   formatTime?: (date: Date) => string
+  /** BCP 47 locale of the dates and times. Defaults to `en-US`. */
+  locale?: string
   /** Overrides the texts of the block. */
   labels?: Partial<RichTextEditor5Labels>
   /** Called with the document after every edit. */

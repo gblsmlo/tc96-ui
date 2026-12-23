@@ -17,6 +17,7 @@ import {
 } from '../../shared/property-labels'
 import type { PropertyVariant } from '../../shared/property-surface'
 import { IconLabelProperty } from '../icon-label/icon-label-property'
+import { calendarLocaleOf } from '../../lib/calendar-locale'
 import { formatDateRangeProperty } from './date-range-format'
 
 export type { DateRange }
@@ -25,7 +26,7 @@ export interface DateRangePropertyProps {
   value: DateRange | undefined
   allowClear?: boolean
   ariaLabel?: string
-  /** DayPicker locale object for the calendar grid, which does not accept a tag. */
+  /** DayPicker locale object for the calendar grid, which does not accept a tag; follows `locale` by default. */
   calendarLocale?: DayPickerLocale
   calendarProps?: PropertyCalendarProps
   className?: string
@@ -110,7 +111,7 @@ export function DateRangeProperty({
     >
       <Calendar
         defaultMonth={value?.from}
-        locale={calendarLocale}
+        locale={calendarLocale ?? calendarLocaleOf(locale)}
         mode="range"
         numberOfMonths={numberOfMonths}
         selected={value}

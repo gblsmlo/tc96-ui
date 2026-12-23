@@ -44,7 +44,7 @@ export function RecordDialogFinance1<
   category,
   defaultValues,
   displayLabels,
-  locale = 'pt-BR',
+  locale = 'en-US',
   options,
   schema,
   texts,

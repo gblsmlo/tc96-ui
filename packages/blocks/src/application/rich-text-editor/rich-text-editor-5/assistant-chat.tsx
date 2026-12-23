@@ -87,6 +87,8 @@ export interface AssistantChatProps {
   chatRef: RefObject<HTMLElement | null>
   /** Formats the time of a change; defaults to a numeric date and time. */
   formatTime?: ((date: Date) => string) | undefined
+  /** BCP 47 locale of the default time format. Defaults to `en-US`. */
+  locale?: string | undefined
   /** The texts of the block, already resolved with their defaults. */
   labels: RichTextEditor5Labels
   /** Called with the change id when its accept button is pressed. */
@@ -218,6 +220,7 @@ function Review({
   canUndo,
   changes,
   formatTime,
+  locale,
   labels,
   onAccept,
   onAcceptAll,
@@ -233,6 +236,7 @@ function Review({
     | 'canUndo'
     | 'changes'
     | 'formatTime'
+    | 'locale'
     | 'labels'
     | 'onAccept'
     | 'onAcceptAll'
@@ -282,6 +286,7 @@ function Review({
         activeId={activeId}
         changes={changes}
         {...(formatTime ? { formatTime } : {})}
+        locale={locale}
         labels={labels.review}
         onAccept={onAccept}
         onReject={onReject}

@@ -8,7 +8,7 @@ import {
   type Icon,
 } from '@phosphor-icons/react'
 import { Button } from '@tc96/primitives/button'
-import { ptBRVocabularyLabels } from '@tc96/primitives/lib/vocabulary'
+import { enVocabularyLabels } from '@tc96/primitives/lib/vocabulary'
 import {
   Pagination,
   PaginationContent,
@@ -78,7 +78,7 @@ export function CollectionPagination({
 }: Readonly<CollectionPaginationProps>): ReactNode {
   const pageSizeLabelId = useId()
   const resolved: CollectionPaginationTexts = {
-    ...ptBRVocabularyLabels.collection,
+    ...enVocabularyLabels.collection,
     ...texts,
   }
   const { lastPage, page: current } = clampPage(page, pageCount)

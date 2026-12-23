@@ -354,7 +354,7 @@ export type CollectionProps<
   error?: boolean
   /** The records are narrowed by a filter or a view, so an empty page shows `texts.emptyFiltered`. */
   filtered?: boolean
-  /** Defaults to `pt-BR`. */
+  /** Defaults to `en-US`. */
   locale?: string
   /** Passed to every cell, record renderer and slot; without it an instant shows in the viewer's zone. */
   timeZone?: string

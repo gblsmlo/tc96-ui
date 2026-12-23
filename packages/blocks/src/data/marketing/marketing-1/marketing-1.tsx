@@ -32,7 +32,7 @@ export function Marketing1<
   const {
     currency = 'BRL',
     definition,
-    locale = 'pt-BR',
+    locale = 'en-US',
     parts,
     records,
     search,

@@ -11,7 +11,7 @@ import type {
   DataPropertyVariant as PropertyVariant,
 } from './types'
 
-const defaultDataLocale = 'pt-BR'
+const defaultDataLocale = 'en-US'
 const defaultDataTimeZone = resolveTimeZone()
 
 export function dataSelectOptions<TValue extends string>(

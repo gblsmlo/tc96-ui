@@ -61,7 +61,7 @@ export interface ContactWidgetProps extends Omit<
   entries?: readonly ActivityEntry[]
   /** Text shown when `entries` is empty. */
   emptyLabel?: ReactNode
-  /** The language of the activity times; `pt-BR` by default. */
+  /** The language of the activity times; `en-US` by default. */
   locale?: string
   /** The reference instant of the relative times; without it, the time of the first render. */
   now?: Date

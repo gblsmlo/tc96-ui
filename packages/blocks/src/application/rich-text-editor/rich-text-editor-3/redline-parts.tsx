@@ -26,6 +26,8 @@ export interface RedlineReviewPanelProps {
   changes: readonly SuggestionChange[]
   /** Formats the time of a change; defaults to a numeric date and time. */
   formatTime?: ((date: Date) => string) | undefined
+  /** BCP 47 locale of the default time format. Defaults to `en-US`. */
+  locale?: string | undefined
   /** The texts of the block, already resolved with their defaults. */
   labels: RichTextEditor3Labels
   /** Called with the change id when its accept button is pressed. */
@@ -63,6 +65,7 @@ export function RedlineReviewPanel({
   activeId,
   changes,
   formatTime,
+  locale,
   labels,
   onAccept,
   onAcceptAll,
@@ -147,6 +150,7 @@ export function RedlineReviewPanel({
         activeId={activeId}
         changes={changes}
         {...(formatTime ? { formatTime } : {})}
+        locale={locale}
         labels={review}
         onAccept={onAccept}
         onReject={onReject}

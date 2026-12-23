@@ -23,7 +23,7 @@ export function SettingsAccount2({
   className,
   currency = 'BRL',
   labels: labelsProp,
-  locale = 'pt-BR',
+  locale = 'en-US',
   onChangePlan,
   plan,
   usage,

@@ -31,7 +31,7 @@ export interface List6Props extends ListLoadProps {
   currency?: string
   /** Overrides any of the block texts. */
   labels?: Partial<List6Labels>
-  /** BCP 47 locale of the amounts and dates; defaults to `pt-BR`. */
+  /** BCP 47 locale of the amounts and dates; defaults to `en-US`. */
   locale?: string
   /** Rows of the table in display order; the app filters them by `query`. An empty list renders the empty state, or the no-result state while a query is set. */
   movers: readonly List6Mover[]

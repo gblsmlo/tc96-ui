@@ -27,7 +27,7 @@ export function List2({
   currency = 'BRL',
   entries,
   labels: labelsProp,
-  locale = 'pt-BR',
+  locale = 'en-US',
   onRangeChange,
   range,
   ranges = defaultRanges,

@@ -20,7 +20,7 @@ import type { RecordDialogCalendarProps } from '../../shared/calendar-types'
 export function RecordDialogCalendar1({
   displayLabels,
   draft,
-  locale = 'pt-BR',
+  locale = 'en-US',
   onCreate,
   people,
   slot = defaultRecordDialogCalendarSlot,

@@ -33,7 +33,7 @@ export interface Card3Props extends CardLoadProps {
   className?: string
   /** Texts of the block; any key left out keeps its pt-BR default. */
   labels?: Partial<Card3Labels>
-  /** Locale used to format the stat numbers. Defaults to `pt-BR`. */
+  /** Locale used to format the stat numbers. Defaults to `en-US`. */
   locale?: string
   /** Called with the profile id by the Follow button; without it the button is not rendered. */
   onFollow?: (id: string) => void

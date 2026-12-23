@@ -65,7 +65,7 @@ export function useFinanceCollectionProps<D extends CollectionDefinition>({
   definition,
   exportError = false,
   exporting = false,
-  locale = 'pt-BR',
+  locale = 'en-US',
   onStateChange,
   parts,
   records,

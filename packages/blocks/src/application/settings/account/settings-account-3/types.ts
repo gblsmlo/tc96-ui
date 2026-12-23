@@ -39,7 +39,7 @@ export interface SettingsAccount3Props extends SettingsLoadProps {
   invoices: SettingsAccount3Invoice[]
   /** Overrides the pt-BR texts of the block; keys left out keep their defaults. */
   labels?: Partial<SettingsAccount3Labels>
-  /** BCP 47 locale used to format amounts. Defaults to `pt-BR`. */
+  /** BCP 47 locale used to format amounts. Defaults to `en-US`. */
   locale?: string
   /**
    * Called with the invoice id when its download button is clicked. Without it

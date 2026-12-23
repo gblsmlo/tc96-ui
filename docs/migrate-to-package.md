@@ -12,6 +12,7 @@ The ui components and the patterns are no longer copied into your repository. Th
 - [8. Blocks already installed](#8-blocks-already-installed)
 - [9. components.json](#9-componentsjson)
 - [10. Block names that changed](#10-block-names-that-changed)
+- [11. Default locale](#11-default-locale)
 - [Checklist](#checklist)
 
 For the package entries and the styles, see the [`@tc96/ui` README](../packages/ui/README.md).
@@ -200,6 +201,19 @@ A block you already installed keeps working: nothing in your repository changes.
 
 To move to a new name, install it next to the old folder, carry your edits over and delete the old folder.
 
+## 11. Default locale
+
+Dates, numbers and money are now written in `en-US` when no `locale` is passed. Before, they were written in `pt-BR`. An app in Portuguese passes its locale:
+
+```tsx
+<DateProperty locale="pt-BR" onValueChange={setDue} value={due} />
+```
+
+- `Collection` and the data blocks also take their built-in texts from `locale`: Portuguese when it starts with `pt`, English otherwise.
+- The calendar grid follows `locale` for Portuguese and English. For another language, pass `calendarLocale` too.
+- The default currency is still `BRL`.
+- Installed copies of a block keep their own default, but the components they import from `@tc96/ui` change. Pass `locale` to them.
+
 ## Checklist
 
 - [ ] `@tc96/ui` is a dependency of every package that imports it
@@ -208,4 +222,5 @@ To move to a new name, install it next to the old folder, carry your edits over 
 - [ ] the stylesheet imports `theme.css` and `tokens.css` (or `styles.css`), with no `@source` for the old folders
 - [ ] `components.json` points `ui`, `components` and `patterns` at `@tc96/ui/web`
 - [ ] no `xs` size is left on `Button`, `IconFrame` or `PersonProperty`, and no `Avatar` is sized by class
+- [ ] every component that writes a date, a number or money receives the `locale` of the app
 - [ ] the typecheck passes

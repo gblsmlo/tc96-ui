@@ -2,7 +2,7 @@
 
 import { Empty, EmptyDescription } from '@tc96/primitives/empty'
 import {
-  ptBRVocabularyLabels,
+  enVocabularyLabels,
   viewStatusLabels,
 } from '@tc96/primitives/lib/vocabulary'
 import { ScrollArea } from '@tc96/primitives/scroll-area'
@@ -116,7 +116,7 @@ export interface ListViewProps<
   getExpandToggleLabel?: (record: TRecord, expanded: boolean) => string
 }
 
-const { collapseRecord, expandRecord } = ptBRVocabularyLabels.collection
+const { collapseRecord, expandRecord } = enVocabularyLabels.collection
 
 /**
  * A flat or grouped list of one collection. Controlled: the consumer passes

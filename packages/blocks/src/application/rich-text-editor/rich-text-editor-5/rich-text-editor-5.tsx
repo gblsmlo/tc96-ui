@@ -62,6 +62,7 @@ export function RichTextEditor5({
   defaultValue,
   formatTime,
   labels: labelsProp,
+  locale,
   onChange,
   onDecision,
   planner = defaultPlanner,
@@ -294,6 +295,7 @@ export function RichTextEditor5({
       >
         <div className="relative mx-auto max-w-3xl" ref={surface}>
           <RichTextEditor
+            locale={locale}
             aria-label={labels.document}
             contentClassName="min-h-96 leading-7"
             editor={editor}
@@ -333,6 +335,7 @@ export function RichTextEditor5({
             changes={changes}
             chatRef={chat}
             formatTime={formatTime}
+            locale={locale}
             labels={labels}
             onAccept={(id) => decide(id, 'accept')}
             onAcceptAll={() => decideAll('accept')}

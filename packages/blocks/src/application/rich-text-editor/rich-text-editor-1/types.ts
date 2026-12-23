@@ -92,6 +92,8 @@ export interface RichTextEditor1Props {
   defaultValue?: RichTextValue
   /** Line under the title. */
   description?: string
+  /** BCP 47 locale of the dates and times. Defaults to `en-US`. */
+  locale?: string
   /** Overrides the texts of the block. */
   labels?: Partial<RichTextEditor1Labels>
   /** Called with the document after every edit. */

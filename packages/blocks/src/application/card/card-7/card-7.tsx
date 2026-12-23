@@ -23,7 +23,7 @@ export function Card7({
   error,
   items = [],
   labels: labelsProp,
-  locale = 'pt-BR',
+  locale = 'en-US',
   onAction,
   onRetry,
   pending,

@@ -46,7 +46,7 @@ export function SettingsAccount3({
   currency = 'BRL',
   invoices,
   labels: labelsProp,
-  locale = 'pt-BR',
+  locale = 'en-US',
   onDownload,
 }: Readonly<SettingsAccount3Props>) {
   const labels = { ...defaultSettingsAccount3Labels, ...labelsProp }

@@ -120,7 +120,7 @@ export function Card6({
   currency = 'BRL',
   jobs,
   labels: labelsProp,
-  locale = 'pt-BR',
+  locale = 'en-US',
   onApply,
   onSaveChange,
   saved = [],

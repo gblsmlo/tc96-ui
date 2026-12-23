@@ -298,7 +298,7 @@ export interface RecordGroupViewProps<
   labels?: Partial<RecordGroupViewLabels>
   /** Keeps the labels and swaps every value for a skeleton. */
   loading?: boolean
-  /** DayPicker locale of the calendars of `date` and `schedule` fields, such as `ptBR` from `@daypicker/react/locale`; English by default. */
+  /** DayPicker locale of the calendars of `date` and `schedule` fields, such as `ptBR` from `@daypicker/react/locale`; follows `locale` by default. */
   calendarLocale?: DayPickerLocale
   /** BCP 47 locale of the dates. */
   locale?: string

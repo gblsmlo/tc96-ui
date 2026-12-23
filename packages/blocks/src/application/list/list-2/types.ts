@@ -29,7 +29,7 @@ export interface List2Props extends ListLoadProps {
   entries: List2Entry[]
   /** Overrides any of the block texts. */
   labels?: Partial<List2Labels>
-  /** BCP 47 locale of the amounts and dates; defaults to `pt-BR`. */
+  /** BCP 47 locale of the amounts and dates; defaults to `en-US`. */
   locale?: string
   /** Called with the range the user picked; the app refetches. */
   onRangeChange?: (range: List2Range) => void

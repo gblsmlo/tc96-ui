@@ -18,7 +18,7 @@ Import direction: `components/` → `layout-shared/lib/page-range.ts`, `@tc96/pr
 ## Invariants
 
 - Controlled: it keeps no page state. The page-size selector renders only with `pageSizes` and `onPageSizeChange`; the range text only with `total` and `pageSize`.
-- Texts default to the pt-BR vocabulary of `collection`; the consumer overrides any of them.
+- Texts default to the English vocabulary of `collection`; the consumer overrides any of them.
 - `busy` disables every control and sets `aria-busy`.
 
 ## Styling

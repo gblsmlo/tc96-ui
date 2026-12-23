@@ -124,6 +124,6 @@ export const financeDefaultOptions: FinancePartsOptions = {
   categories: [],
   exportError: false,
   exporting: false,
-  formatAmount: createFinanceAmountFormatter('BRL', 'pt-BR'),
+  formatAmount: createFinanceAmountFormatter('BRL', 'en-US'),
   truncated: false,
 }

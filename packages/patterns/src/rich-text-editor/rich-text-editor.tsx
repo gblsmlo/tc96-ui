@@ -27,6 +27,7 @@ import type {
   RefObject,
 } from 'react'
 import { useEffect, useId, useImperativeHandle, useMemo, useRef } from 'react'
+import { defaultDateLocale } from '@tc96/core/helpers/date'
 import {
   type BlockDragLabels,
   defaultBlockDragLabels,
@@ -36,6 +37,7 @@ import {
   insertImage,
   type RichTextExtraBlock,
   type RichTextImage,
+  RichTextLocaleContext,
 } from './extra-blocks'
 import { FloatingToolbar } from './floating-toolbar'
 import type { LinkButtonLabels } from './link-button'
@@ -132,6 +134,8 @@ export interface RichTextEditorProps {
   floatingToolbarActions?: ReactNode
   /** Mark buttons the floating toolbar shows; defaults to all marks. */
   floatingToolbarMarks?: readonly RichTextMark[]
+  /** BCP 47 locale of the date blocks. Defaults to `en-US`. */
+  locale?: string
   /** Labels of the link button and its popover; defaults to pt-BR. */
   linkLabels?: LinkButtonLabels
   /** Labels of the mark buttons (bold, italic and so on); defaults to pt-BR. */
@@ -488,6 +492,7 @@ function RichTextEditorView({
   floatingToolbarActions,
   floatingToolbarMarks,
   linkLabels = defaultLinkLabels,
+  locale = defaultDateLocale,
   markLabels = defaultMarkLabels,
   mentionEmptyLabel = 'Ninguém com esse nome',
   mentionLabel = 'Pessoas',
@@ -512,47 +517,49 @@ function RichTextEditorView({
   }))
 
   return (
-    <Plate
-      editor={editor}
-      onValueChange={withoutSlashInput(onValueChange)}
-      readOnly={readOnly}
-    >
-      <div className={cn('w-full', className)} data-slot="rich-text-editor">
-        {toolbar}
-        <EditorContent
-          aria-label={ariaLabel}
-          autoFocus={autoFocus}
-          blockLabels={blockLabels}
-          extraBlockLabels={extraBlockLabels}
-          mentionEmptyLabel={mentionEmptyLabel}
-          mentionLabel={mentionLabel}
-          paragraphLabel={paragraphLabel}
-          selectableBlocks={draggableBlocks}
-          slashMenuEmptyLabel={slashMenuEmptyLabel}
-          slashMenuLabel={slashMenuLabel}
-          toolbarRef={toolbarRef}
-          {...(contentClassName ? { contentClassName } : {})}
-          {...(mentions ? { mentions } : {})}
-          {...(onExitStart ? { onExitStart } : {})}
-          {...(onPickImage ? { onPickImage } : {})}
-          {...(placeholder ? { placeholder } : {})}
-        />
-        {floatingToolbar && !readOnly ? (
-          <FloatingToolbar
-            actions={floatingToolbarActions}
+    <RichTextLocaleContext value={locale}>
+      <Plate
+        editor={editor}
+        onValueChange={withoutSlashInput(onValueChange)}
+        readOnly={readOnly}
+      >
+        <div className={cn('w-full', className)} data-slot="rich-text-editor">
+          {toolbar}
+          <EditorContent
+            aria-label={ariaLabel}
+            autoFocus={autoFocus}
             blockLabels={blockLabels}
-            blockTypeLabel={blockTypeLabel}
-            label={toolbarLabel}
-            linkLabels={linkLabels}
-            markLabels={markLabels}
+            extraBlockLabels={extraBlockLabels}
+            mentionEmptyLabel={mentionEmptyLabel}
+            mentionLabel={mentionLabel}
             paragraphLabel={paragraphLabel}
+            selectableBlocks={draggableBlocks}
+            slashMenuEmptyLabel={slashMenuEmptyLabel}
+            slashMenuLabel={slashMenuLabel}
             toolbarRef={toolbarRef}
-            {...(floatingToolbarMarks ? { marks: floatingToolbarMarks } : {})}
+            {...(contentClassName ? { contentClassName } : {})}
+            {...(mentions ? { mentions } : {})}
+            {...(onExitStart ? { onExitStart } : {})}
+            {...(onPickImage ? { onPickImage } : {})}
+            {...(placeholder ? { placeholder } : {})}
           />
-        ) : null}
-        {children}
-      </div>
-    </Plate>
+          {floatingToolbar && !readOnly ? (
+            <FloatingToolbar
+              actions={floatingToolbarActions}
+              blockLabels={blockLabels}
+              blockTypeLabel={blockTypeLabel}
+              label={toolbarLabel}
+              linkLabels={linkLabels}
+              markLabels={markLabels}
+              paragraphLabel={paragraphLabel}
+              toolbarRef={toolbarRef}
+              {...(floatingToolbarMarks ? { marks: floatingToolbarMarks } : {})}
+            />
+          ) : null}
+          {children}
+        </div>
+      </Plate>
+    </RichTextLocaleContext>
   )
 }
 

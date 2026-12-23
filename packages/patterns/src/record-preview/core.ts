@@ -283,7 +283,7 @@ export type RecordPreviewGroupsProps<S> = {
 export interface RecordPreviewViewProps<
   S extends RecordPreviewDefinition = RecordPreviewDefinition,
 > {
-  /** DayPicker locale of the calendars of the groups, such as `ptBR` from `@daypicker/react/locale`; English by default. */
+  /** DayPicker locale of the calendars of the groups, such as `ptBR` from `@daypicker/react/locale`; follows `locale` by default. */
   calendarLocale?: DayPickerLocale
   /** Adds classes to the popup. */
   className?: string

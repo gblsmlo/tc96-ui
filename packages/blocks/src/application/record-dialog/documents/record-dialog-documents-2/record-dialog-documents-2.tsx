@@ -17,6 +17,7 @@ import type { RecordDialogDocumentProps } from '../../shared/document-types'
 /** The create and edit dialog of a document page: `RecordDialogForm` in the same readable layout as `RecordDialogDocuments1`, drawn from `documentRecordDialogSchema` (`shared/document-schema-ui.ts`), with the title and the rich text body and no property values under it. With `document` it edits that page (its title and body filled in, Editar documento, Salvar documento, and a copy link button when `onCopyLink` is passed); without it, it creates one. `onSave` receives the title, `Sem título` when left empty, and the body. Texts are pt-BR. It never saves and never fetches. */
 export function RecordDialogDocuments2({
   document = null,
+  locale = 'en-US',
   onCopyLink,
   onOpenChange,
   onSave,
@@ -63,6 +64,7 @@ export function RecordDialogDocuments2({
       defaultValues={defaultValues}
       dirty={bodyEdited}
       layout="inline"
+      locale={locale}
       onCreate={(values) =>
         onSave({ body, title: values.title || recordDialogDocumentUntitled })
       }
@@ -86,6 +88,7 @@ export function RecordDialogDocuments2({
         aria-label={recordDialogDocumentBody.label}
         defaultValue={body.length > 0 ? body : undefined}
         key={editorKey}
+        locale={locale}
         onValueChange={(value) => {
           setBody(value)
           setBodyEdited(true)

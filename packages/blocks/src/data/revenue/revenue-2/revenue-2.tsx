@@ -44,7 +44,7 @@ export function Revenue2<
   const {
     currency = 'BRL',
     definition = revenue2Definition,
-    locale = 'pt-BR',
+    locale = 'en-US',
     onAction,
     parts = revenue2Parts,
     records,
