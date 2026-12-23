@@ -55,6 +55,8 @@ export interface RichTextEditor2Props {
    * The initial document; the editor owns it afterwards and reports changes through `onChange`.
    */
   defaultValue?: RichTextValue
+  /** BCP 47 locale of the dates and times. Defaults to `en-US`. */
+  locale?: string
   /** Overrides the texts of the block; `blockKinds` merges key by key. */
   labels?: Partial<Omit<RichTextEditor2Labels, 'blockKinds'>> & {
     blockKinds?: Partial<RichTextEditor2Labels['blockKinds']>

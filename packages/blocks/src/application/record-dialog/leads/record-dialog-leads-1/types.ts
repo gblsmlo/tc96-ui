@@ -31,6 +31,8 @@ export interface RecordDialogLeads1Labels {
   addNextAction: string
   addSource: string
   cancel: string
+  /** Accessible name of the close button; without it the name is "Close". */
+  close?: string
   createMore: string
   description: string
   descriptionPlaceholder: string

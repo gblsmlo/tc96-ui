@@ -18,6 +18,8 @@ export interface RecordDialogProjects1Values {
 
 export interface RecordDialogProjects1Labels {
   cancel: string
+  /** Accessible name of the close button; without it the name is "Close". */
+  close?: string
   createMore: string
   date: { clear: string; fallback: string }
   description: string

@@ -63,6 +63,7 @@ interface CommentsContextValue {
   activeId: string | null
   beginCompose: () => void
   labels: CommentLabels
+  locale: string | undefined
   openThread: (id: string, anchor?: Element | null) => void
   popover: PopoverState
   resolvedIds: ReadonlySet<string>
@@ -122,6 +123,7 @@ export function useCommentsController({
   doc,
   editor,
   labels,
+  locale,
   now,
   onCommentsChange,
   user,
@@ -129,6 +131,7 @@ export function useCommentsController({
   doc: Y.Doc
   editor: PlateEditor
   labels: CommentLabels
+  locale: string | undefined
   now: () => number
   onCommentsChange?: (threads: RichTextEditor4Thread[]) => void
   user: RichTextEditor4User
@@ -273,13 +276,23 @@ export function useCommentsController({
       activeId: popover?.kind === 'thread' ? popover.id : null,
       beginCompose,
       labels,
+      locale,
       openThread,
       popover,
       resolvedIds,
       threads,
       user,
     }),
-    [beginCompose, labels, openThread, popover, resolvedIds, threads, user],
+    [
+      beginCompose,
+      labels,
+      locale,
+      openThread,
+      popover,
+      resolvedIds,
+      threads,
+      user,
+    ],
   )
 
   return {
@@ -329,6 +342,7 @@ function Message({
   body: string
   createdAt: number
 }>): ReactElement {
+  const { locale } = useComments()
   return (
     <li className="flex gap-2" data-slot="comment-message">
       <Avatar size="sm">
@@ -341,7 +355,7 @@ function Message({
             className="text-muted-foreground text-xs"
             dateTime={new Date(createdAt).toISOString()}
           >
-            {formatDate(new Date(createdAt), 'time')}
+            {formatDate(new Date(createdAt), 'time', { locale })}
           </time>
         </p>
         <p className="whitespace-pre-wrap break-words text-sm">{body}</p>

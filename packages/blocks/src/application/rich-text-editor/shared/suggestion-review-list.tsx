@@ -31,6 +31,8 @@ export interface SuggestionReviewListProps {
   formatTime?: (date: Date) => string
   /** The texts of the block, already resolved with their defaults. */
   labels: SuggestionReviewLabels
+  /** BCP 47 locale of the default time format. Defaults to `en-US`. */
+  locale?: string | undefined
   /** Called with the change id when its accept button is pressed. */
   onAccept: (id: string) => void
   /** Called with the change id when its reject button is pressed. */
@@ -40,8 +42,6 @@ export interface SuggestionReviewListProps {
    */
   onSelect?: (id: string) => void
 }
-
-const defaultFormatTime = (date: Date) => formatDate(date, 'dateTimeNumeric')
 
 const kindVariant = {
   delete: 'error',
@@ -56,8 +56,9 @@ export function SuggestionReviewList({
   activeId = null,
   changes,
   className,
-  formatTime = defaultFormatTime,
   labels,
+  locale,
+  formatTime = (date) => formatDate(date, 'dateTimeNumeric', { locale }),
   onAccept,
   onReject,
   onSelect,

@@ -1,4 +1,10 @@
-import { Pagination } from '@tc96/primitives/pagination'
+import {
+  Pagination,
+  PaginationContent,
+  PaginationItem,
+  PaginationNext,
+  PaginationPrevious,
+} from '@tc96/primitives/pagination'
 import { expect, fn, isInaccessible, within } from 'storybook/test'
 import preview from '../../../.storybook/preview'
 import { Pages } from './pagination-fixtures.tsx'
@@ -47,6 +53,33 @@ export const NamesThePreviousAndNextLinks = meta.story({
     await expect(
       canvas.getByRole('link', { name: 'Go to next page' }),
     ).toBeVisible()
+  },
+})
+
+export const TakesThePreviousAndNextTextsItIsGiven = meta.story({
+  render: (args) => (
+    <Pagination {...args}>
+      <PaginationContent>
+        <PaginationItem>
+          <PaginationPrevious aria-label="Ir para a página anterior" href="#1">
+            Anterior
+          </PaginationPrevious>
+        </PaginationItem>
+        <PaginationItem>
+          <PaginationNext aria-label="Ir para a próxima página" href="#3">
+            Próxima
+          </PaginationNext>
+        </PaginationItem>
+      </PaginationContent>
+    </Pagination>
+  ),
+  play: async ({ canvas }) => {
+    await expect(
+      canvas.getByRole('link', { name: 'Ir para a página anterior' }),
+    ).toHaveTextContent(/^Anterior$/)
+    await expect(
+      canvas.getByRole('link', { name: 'Ir para a próxima página' }),
+    ).toHaveTextContent(/^Próxima$/)
   },
 })
 

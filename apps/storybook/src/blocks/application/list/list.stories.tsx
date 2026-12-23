@@ -36,13 +36,13 @@ export const List1: StoryObj<typeof List1Block> = {
 export const List2: StoryObj<typeof List2Block> = {
   args: { entries, onRangeChange: fn(), onRetry: fn(), range: '30d' },
   name: 'List2',
-  render: (args) => <List2Block {...args} />,
+  render: (args) => <List2Block locale="pt-BR" {...args} />,
 }
 
 export const List3: StoryObj<typeof List3Block> = {
   args: { onPeriodChange: fn(), onRetry: fn(), period: 'month', transactions },
   name: 'List3',
-  render: (args) => <List3Block {...args} />,
+  render: (args) => <List3Block locale="pt-BR" {...args} />,
 }
 
 export const List4: StoryObj<typeof List4Block> = {
@@ -60,5 +60,5 @@ export const List5: StoryObj<typeof List5Block> = {
 export const List6: StoryObj<typeof List6Block> = {
   args: { movers, onQueryChange: fn(), onRetry: fn(), query: '' },
   name: 'List6',
-  render: (args) => <List6Block {...args} />,
+  render: (args) => <List6Block locale="pt-BR" {...args} />,
 }

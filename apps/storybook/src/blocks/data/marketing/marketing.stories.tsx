@@ -41,7 +41,7 @@ export function CampaignsScreen({ campaigns, search, page, state, onStateChange,
     },
     layout: 'padded',
   },
-  render: (args) => <Marketing1 {...args} />,
+  render: (args) => <Marketing1 locale="pt-BR" {...args} />,
   title: 'Blocks/Data/Marketing',
 } satisfies Meta<Marketing1Props>
 

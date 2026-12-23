@@ -45,7 +45,7 @@ export function List6({
   className,
   currency = 'BRL',
   labels: labelsProp,
-  locale = 'pt-BR',
+  locale = 'en-US',
   movers,
   onQueryChange,
   query,

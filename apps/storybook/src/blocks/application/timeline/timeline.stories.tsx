@@ -36,7 +36,7 @@ export const Timeline2: StoryObj<typeof Timeline2Block> = {
     releases,
   },
   name: 'Timeline2',
-  render: (args) => <Timeline2Block {...args} />,
+  render: (args) => <Timeline2Block locale="pt-BR" {...args} />,
 }
 
 export const Timeline3: StoryObj<typeof Timeline3Block> = {

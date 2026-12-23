@@ -39,7 +39,7 @@ export interface Card6Props extends CardLoadProps {
   jobs: readonly Card6Job[]
   /** Texts of the block; any key left out keeps its pt-BR default. */
   labels?: Partial<Card6Labels>
-  /** Locale used to format salaries. Defaults to `pt-BR`. */
+  /** Locale used to format salaries. Defaults to `en-US`. */
   locale?: string
   /** Called with the job id by the Apply button; without it no button is rendered. */
   onApply?: (jobId: string) => void

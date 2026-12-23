@@ -34,6 +34,7 @@ function TeamScreen({
 
   return (
     <Team1
+      locale="pt-BR"
       {...props}
       catalogs={catalogs}
       onAction={(action) => {
@@ -83,7 +84,7 @@ export function TeamScreen({ members, state, onStateChange, onAction }) {
     },
     layout: 'padded',
   },
-  render: (args) => <TeamScreen {...args} />,
+  render: (args) => <TeamScreen locale="pt-BR" {...args} />,
   title: 'Blocks/Data/Team',
 } satisfies Meta<TeamStoryArgs>
 

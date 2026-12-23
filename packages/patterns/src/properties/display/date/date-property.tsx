@@ -31,6 +31,7 @@ import {
   type PropertyVariant,
 } from '../../shared/property-surface'
 import { PropertyTooltip } from '../../shared/property-tooltip'
+import { calendarLocaleOf } from '../../lib/calendar-locale'
 import {
   formatDateProperty,
   parseDatePropertyValue,
@@ -48,7 +49,7 @@ export interface DatePropertyProps {
   action?: (value: string | null, context: DatePropertyActionContext) => void
   allowClear?: boolean
   ariaLabel?: string
-  /** DayPicker locale object for the calendar grid, which does not accept a tag. */
+  /** DayPicker locale object for the calendar grid, which does not accept a tag; follows `locale` by default. */
   calendarLocale?: DayPickerLocale
   calendarProps?: PropertyCalendarProps
   className?: string
@@ -161,7 +162,7 @@ export function DateProperty({
     >
       <Calendar
         defaultMonth={selectedDate ?? undefined}
-        locale={calendarLocale}
+        locale={calendarLocale ?? calendarLocaleOf(locale)}
         mode="single"
         selected={selectedDate ?? undefined}
         onSelect={(date) => {

@@ -494,6 +494,7 @@ export function RecordDialogForm<S extends RecordDialogDefinition>({
         bodyWidth={bodyWidth}
         cancelLabel={texts.cancel}
         className={className}
+        closeLabel={texts.close}
         description={texts.description}
         errorMessage={errorMessage}
         footerStart={

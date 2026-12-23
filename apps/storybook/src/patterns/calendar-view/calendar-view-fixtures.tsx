@@ -155,6 +155,7 @@ export const StatefulCalendar = ({
 
   return (
     <CalendarView<CalendarSample>
+      locale="pt-BR"
       {...props}
       anchor={CALENDAR_ANCHOR}
       collection={collection}
@@ -192,7 +193,11 @@ export const calendarArgs: CalendarStoryArgs = {
 
 export const ComposedCalendar = (args: Readonly<CalendarStoryArgs>) => (
   <CalendarFrame>
-    <StatefulCalendar {...args} initialRecords={calendarSamples} />
+    <StatefulCalendar
+      locale="pt-BR"
+      {...args}
+      initialRecords={calendarSamples}
+    />
   </CalendarFrame>
 )
 
@@ -211,6 +216,7 @@ export const RefusedMoveCalendar = ({
 }>) => (
   <CalendarFrame>
     <StatefulCalendar
+      locale="pt-BR"
       initialRecords={[firstSample]}
       mode="week"
       onRecordReschedule={async (change) => {

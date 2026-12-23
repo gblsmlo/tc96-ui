@@ -1,6 +1,5 @@
 'use client'
 
-import { ptBR } from '@daypicker/react/locale'
 import {
   calendarDateFromDate,
   calendarDateKey,
@@ -195,7 +194,6 @@ export const ProjectsTasksStartCell: ProjectsTasksCell = ({
   <DateProperty
     allowClear={false}
     ariaLabel={labels.columns.start}
-    calendarLocale={ptBR}
     locale={locale}
     onValueChange={(startAt) => {
       if (startAt)
@@ -225,7 +223,6 @@ export function ProjectsTasksDueCell({
   return (
     <DateProperty
       ariaLabel={labels.columns.due}
-      calendarLocale={ptBR}
       isOverdue={Boolean(record.overdue)}
       locale={locale}
       onValueChange={(dueAt) =>

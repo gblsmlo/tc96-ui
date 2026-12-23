@@ -129,7 +129,7 @@ export interface ResolveViewSwitcherOptions<S> {
 
 type RuntimeRecord<T> = Readonly<Record<string, T | undefined>>
 
-const defaultLocale = 'pt-BR'
+const defaultLocale = 'en-US'
 
 function fail(message: string): never {
   throw new Error(`defineViewSwitcher: ${message}`)

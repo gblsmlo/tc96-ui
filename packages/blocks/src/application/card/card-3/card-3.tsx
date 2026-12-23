@@ -18,7 +18,7 @@ export function Card3({
   pending,
   className,
   labels: labelsProp,
-  locale = 'pt-BR',
+  locale = 'en-US',
   onFollow,
   onMessage,
   profile,

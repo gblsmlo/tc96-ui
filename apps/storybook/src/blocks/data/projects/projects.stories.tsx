@@ -74,7 +74,7 @@ export function QueueScreen({ tasks, total, state, onStateChange, onAction }) {
     },
     layout: 'padded',
   },
-  render: (args) => <Projects<undefined> {...args} />,
+  render: (args) => <Projects<undefined> locale="pt-BR" {...args} />,
   title: 'Blocks/Data/Projects',
 } satisfies Meta<ProjectsProps>
 

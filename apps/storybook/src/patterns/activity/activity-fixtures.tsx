@@ -313,6 +313,7 @@ export function FilterableFeed({
 
   return (
     <ActivityFeed
+      locale="pt-BR"
       now={now}
       people={people}
       renderBody={(entry) => <CommentBody entry={entry} />}
@@ -384,6 +385,7 @@ export function ThreadFeed() {
   }
   return (
     <FilterableFeed
+      locale="pt-BR"
       composer={
         <ActivityComposer
           leading={

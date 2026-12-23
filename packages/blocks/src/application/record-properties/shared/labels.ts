@@ -1,7 +1,7 @@
 import type { RecordPropertyDisplayLabels } from '@tc96/patterns/properties/composition/record-property-value/record-property-value'
 import type { RecordPropertiesLabels } from '@tc96/patterns/record-properties/core'
 
-export const recordPropertiesLocalePtBr = 'pt-BR'
+export const defaultRecordPropertiesLocale = 'en-US'
 
 export const recordPropertiesLabelsPtBr: RecordPropertiesLabels = {
   loadingValue: (label) => `Carregando ${label}`,

@@ -28,7 +28,7 @@ export interface List3Props extends ListLoadProps {
   currency?: string
   /** Overrides any of the block texts. */
   labels?: Partial<List3Labels>
-  /** BCP 47 locale of the amounts and dates; defaults to `pt-BR`. */
+  /** BCP 47 locale of the amounts and dates; defaults to `en-US`. */
   locale?: string
   /** Called with the period the user picked; the app refetches. */
   onPeriodChange?: (period: List3Period) => void

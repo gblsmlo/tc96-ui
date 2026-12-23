@@ -48,7 +48,7 @@ export interface Card7Props extends CardLoadProps {
   items?: readonly Card7Item[]
   /** Texts of the block; any key left out keeps its pt-BR default. */
   labels?: Partial<Card7Labels>
-  /** Locale used to format amounts. Defaults to `pt-BR`. */
+  /** Locale used to format amounts. Defaults to `en-US`. */
   locale?: string
   /** Called by the action button; without it the button is not rendered. */
   onAction?: () => void

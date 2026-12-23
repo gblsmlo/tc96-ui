@@ -162,6 +162,7 @@ function Statement({
         records={records.slice(start, start + pageSize)}
         state={state}
         total={records.length}
+        locale="pt-BR"
       />
     </PageFrame>
   )

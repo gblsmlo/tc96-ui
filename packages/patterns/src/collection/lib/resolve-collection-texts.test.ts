@@ -151,9 +151,9 @@ function expectedTexts(labels: VocabularyLabels) {
 }
 
 describe('resolveCollectionTexts: no texts in the definition', () => {
-  test('gives the Portuguese vocabulary when no locale is given', () => {
+  test('gives the English vocabulary when no locale is given', () => {
     expect(resolveCollectionTexts(bare)).toEqual(
-      expectedTexts(ptBRVocabularyLabels),
+      expectedTexts(enVocabularyLabels),
     )
   })
 

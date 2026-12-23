@@ -41,6 +41,8 @@ export interface RecordDialogContacts1CreatableLabels {
 
 export interface RecordDialogContacts1Labels {
   cancel: string
+  /** Accessible name of the close button; without it the name is "Close". */
+  close?: string
   company: string
   companyLabels: RecordDialogContacts1CreatableLabels
   createMore: string

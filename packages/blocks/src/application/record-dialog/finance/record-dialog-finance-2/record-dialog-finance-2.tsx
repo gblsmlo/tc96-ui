@@ -40,7 +40,7 @@ export function RecordDialogFinance2<
   children,
   defaultValues,
   displayLabels,
-  locale = 'pt-BR',
+  locale = 'en-US',
   options,
   schema,
   target,

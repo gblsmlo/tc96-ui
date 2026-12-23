@@ -40,7 +40,7 @@ const meta = {
   args: { ...activityArgs, onValueChange: fn() },
   component: ActivityFeed,
   decorators: [ActivityCanvas],
-  render: (args) => <FilterableFeed {...args} />,
+  render: (args) => <FilterableFeed locale="pt-BR" {...args} />,
   tags: ['!autodocs'],
   title: 'Patterns/Activity/Layouts',
 } satisfies Meta<typeof ActivityFeed>
@@ -85,6 +85,7 @@ export const PartsNestedInAFeed: Story = {
                     actor="Rafael Souza"
                     time={
                       <ActivityTime
+                        locale="pt-BR"
                         at="2026-12-06T17:55:00.000Z"
                         now={now}
                         timeZone={timeZone}
@@ -106,6 +107,7 @@ export const PartsNestedInAFeed: Story = {
               actor="Marina Alves"
               time={
                 <ActivityTime
+                  locale="pt-BR"
                   at="2026-12-06T17:48:00.000Z"
                   now={now}
                   timeZone={timeZone}
@@ -129,6 +131,7 @@ export const PartsNestedInAFeed: Story = {
               object="Carlos Menezes"
               time={
                 <ActivityTime
+                  locale="pt-BR"
                   at="2026-12-06T17:20:00.000Z"
                   now={now}
                   timeZone={timeZone}
@@ -137,6 +140,7 @@ export const PartsNestedInAFeed: Story = {
               verb="enviou e-mail para"
             />
             <ActivityConnectorStatus
+              locale="pt-BR"
               detail={longDetail}
               schema={schema}
               state="sent"
@@ -191,6 +195,7 @@ export const UnlabeledDayList: Story = {
     <ActivityGroup>
       <ActivityItem kind="action">
         <ActivityTime
+          locale="pt-BR"
           at="2026-12-06T17:48:00.000Z"
           now={now}
           timeZone={timeZone}
@@ -198,6 +203,7 @@ export const UnlabeledDayList: Story = {
       </ActivityItem>
       <ActivityItem kind="action">
         <ActivityTime
+          locale="pt-BR"
           at="2026-12-05T21:20:00.000Z"
           now={now}
           timeZone={timeZone}

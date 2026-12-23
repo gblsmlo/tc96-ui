@@ -27,6 +27,7 @@ import {
 } from './schedule-popup-frame'
 import type { ScheduleFooterLayout } from './schedule-section'
 import type { ScheduleTimeControl } from './schedule-time-section'
+import { calendarLocaleOf } from '../../lib/calendar-locale'
 import {
   formatScheduleProperty,
   type ScheduleValue,
@@ -39,7 +40,7 @@ import {
 export interface SchedulePropertyProps {
   ariaLabel: string
   value: ScheduleValue
-  /** DayPicker locale object for the calendar grid, which does not accept a tag. */
+  /** DayPicker locale object for the calendar grid, which does not accept a tag; follows `locale` by default. */
   calendarLocale?: DayPickerLocale
   calendarProps?: PropertyCalendarProps
   className?: string
@@ -164,7 +165,7 @@ export function ScheduleProperty({
       </PopoverTrigger>
       <SchedulePopupFrame ariaLabel={ariaLabel} placement={dropdownPlacement}>
         <SchedulePopup
-          calendarLocale={calendarLocale}
+          calendarLocale={calendarLocale ?? calendarLocaleOf(locale)}
           calendarProps={calendarProps}
           dateOnly={dateOnly}
           footerLayout={footerLayout}

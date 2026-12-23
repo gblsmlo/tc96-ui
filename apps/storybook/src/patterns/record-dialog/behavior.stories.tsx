@@ -3,6 +3,7 @@ import {
   extendRecordDialog,
   RecordDialog,
   RecordDialogBarShell,
+  RecordDialogForm,
   RecordDialogHeadline,
   RecordDialogInlineShell,
   RecordDialogRowShell,
@@ -644,6 +645,47 @@ export const ModEnterIsOnByDefault: Story = {
     )
     modEnter(input, 'ctrlKey')
     await waitFor(() => expect(args.onSubmit).toHaveBeenCalledTimes(1))
+  },
+}
+
+export const TakesTheCloseButtonNameItIsGiven: Story = {
+  tags: ['!dev', '!autodocs'],
+  render: ({ onOpenChange, onSubmit }) => (
+    <RecordDialog
+      closeLabel="Fechar"
+      onOpenChange={onOpenChange}
+      onSubmit={onSubmit}
+      open
+      submitLabel="Create project"
+      title="New project"
+    />
+  ),
+  play: async ({ args, canvasElement }) => {
+    mocked(args.onOpenChange).mockClear()
+    const dialog = within(await findDialog(canvasElement))
+    await expect(dialog.queryByRole('button', { name: 'Close' })).toBeNull()
+    await userEvent.click(dialog.getByRole('button', { name: 'Fechar' }))
+    await expect(openChanges(args)).toEqual([false])
+  },
+}
+
+export const TakesTheCloseButtonNameOfItsSchema: Story = {
+  tags: ['!dev', '!autodocs'],
+  render: ({ onOpenChange }) => (
+    <RecordDialogForm
+      onCreate={() => undefined}
+      onOpenChange={onOpenChange}
+      open
+      schema={projectRecordDialogSchema}
+      texts={{ close: 'Fechar' }}
+    />
+  ),
+  play: async ({ canvasElement }) => {
+    const dialog = within(await page(canvasElement).findByRole('dialog'))
+    await expect(
+      dialog.getByRole('button', { name: 'Fechar' }),
+    ).toBeInTheDocument()
+    await expect(dialog.queryByRole('button', { name: 'Close' })).toBeNull()
   },
 }
 

@@ -20,7 +20,7 @@ import { useState } from 'react'
 import type { RecordDialogContacts1CreatableLabels } from './types'
 
 const isSameItem = (a: string, b: string) =>
-  a.localeCompare(b, 'pt-BR', { sensitivity: 'base' }) === 0
+  a.localeCompare(b, 'en-US', { sensitivity: 'base' }) === 0
 
 /** A select property whose list also takes a new item typed by the user, reported through `onCreate`. It adds nothing to `items` itself. */
 export function CreatableProperty({

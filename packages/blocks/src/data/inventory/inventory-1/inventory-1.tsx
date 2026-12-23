@@ -38,7 +38,7 @@ export function Inventory1<
   const {
     currency = 'BRL',
     definition,
-    locale = 'pt-BR',
+    locale = 'en-US',
     lowStockThreshold,
     parts,
     records,

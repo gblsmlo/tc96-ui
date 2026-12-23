@@ -27,7 +27,7 @@ export interface WidgetActivityEntriesProps {
   entries: readonly ActivityEntry[]
   /** Collapse settings of the list. */
   expand?: WidgetExpandProps
-  /** The language of the times; `pt-BR` by default. */
+  /** The language of the times; `en-US` by default. */
   locale?: string
   /** The reference instant of the relative times; without it the clock is read on every render and refreshes once a minute. */
   now?: Date

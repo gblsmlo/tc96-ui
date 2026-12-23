@@ -16,7 +16,7 @@ export type RecordGroup2Props<
 export function RecordGroup2<S extends RecordGroupListDefinition>({
   icons,
   labels,
-  locale = 'pt-BR',
+  locale = 'en-US',
   ...props
 }: Readonly<RecordGroup2Props<S>>) {
   return (

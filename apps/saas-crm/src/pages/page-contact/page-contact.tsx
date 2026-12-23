@@ -143,6 +143,7 @@ export function PageContact() {
           tags: tags.map(({ id, label }) => ({ label, value: id })),
         }}
         value={record ? valueOf(record) : undefined}
+        locale="pt-BR"
       />
     </SingleShell>
   )

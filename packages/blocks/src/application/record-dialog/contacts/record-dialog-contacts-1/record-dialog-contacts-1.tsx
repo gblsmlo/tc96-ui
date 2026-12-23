@@ -39,7 +39,7 @@ import type {
 import { useRecordDialogContacts1Draft } from './use-record-dialog-contacts-1-draft'
 
 const uniqueSorted = (items: readonly string[]) =>
-  [...new Set(items)].sort((a, b) => a.localeCompare(b, 'pt-BR'))
+  [...new Set(items)].sort((a, b) => a.localeCompare(b, 'en-US'))
 
 /** The create dialog of a contact, built on `RecordDialog` and its inline shell: name headline, phone, email, stage, company and role pickers that take new items, tags, and a menu that adds optional properties. It never saves and never fetches: `onCreate` receives the values. */
 export function RecordDialogContacts1({
@@ -124,6 +124,7 @@ export function RecordDialogContacts1({
   return (
     <RecordDialog
       cancelLabel={labels.cancel}
+      closeLabel={labels.close}
       className={className}
       errorMessage={errorMessage}
       footerStart={

@@ -12,7 +12,7 @@ const meta = {
   args: { ...activityArgs, onValueChange: fn() },
   component: ActivityFeed,
   decorators: [ActivityCanvas],
-  render: (args) => <FilterableFeed {...args} />,
+  render: (args) => <FilterableFeed locale="pt-BR" {...args} />,
   tags: ['!autodocs'],
   title: 'Patterns/Activity/States',
 } satisfies Meta<typeof ActivityFeed>

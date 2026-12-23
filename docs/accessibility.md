@@ -302,7 +302,7 @@ O tom `purple` (`--purple-foreground`) foi criado em 2026-11-25 (com o nome `com
 
 ### `Toast`
 
-O viewport do `AnchoredToastProvider` se chama `Anchored notifications`, porque no COSS os dois viewports são `role="region"` com o `aria-label="Notifications"` do Base UI. Com os dois providers montados, como a instalação do COSS pede, a página fica com duas landmarks iguais, e o axe reprova (`landmark-unique`). Os providers não repassam props ao viewport, então a correção fica no arquivo.
+O viewport do `AnchoredToastProvider` se chama `Anchored notifications`, porque no COSS os dois viewports são `role="region"` com o `aria-label="Notifications"` do Base UI. Com os dois providers montados, como a instalação do COSS pede, a página fica com duas landmarks iguais, e o axe reprova (`landmark-unique`). O consumidor troca os dois nomes com `viewportProps={{ 'aria-label': … }}` e deve manter um diferente do outro.
 
 ### `chats-panel`
 

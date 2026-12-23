@@ -279,9 +279,9 @@ function categoryOf(value: DomainState | StatusCategory): StatusCategory {
 }
 
 function vocabularyOf(locale: string) {
-  return locale.toLowerCase().startsWith('en')
-    ? enVocabularyLabels
-    : ptBRVocabularyLabels
+  return locale.toLowerCase().startsWith('pt')
+    ? ptBRVocabularyLabels
+    : enVocabularyLabels
 }
 
 /** Validates an activity schema and returns it, throwing on the first problem found. */
@@ -326,7 +326,7 @@ export function clearActivityFilters(value: ActivityValue): ActivityValue {
 
 /**
  * Resolves the category and the label of a connector state from the schema, so the tone and the icon come from the vocabulary.
- * Without a `label` in the schema the label is the vocabulary text of the category, or of the domain state when the category is one, in the `locale` (`pt-BR` unless it starts with `en`).
+ * Without a `label` in the schema the label is the vocabulary text of the category, or of the domain state when the category is one, in the `locale` (`en-US` unless it starts with `en`).
  * An id the schema does not declare gives the neutral `todo` category and the id as label, so a bad entry never breaks the feed.
  */
 export function resolveConnectorState<D extends ActivityDefinition>(

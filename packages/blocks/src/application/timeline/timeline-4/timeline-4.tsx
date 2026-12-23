@@ -101,7 +101,10 @@ export function Timeline4({
       <SheetTrigger render={<Button className={className} size="sm" />}>
         {labels.trigger}
       </SheetTrigger>
-      <SheetPopup side="right">
+      <SheetPopup
+        closeProps={labels.close ? { 'aria-label': labels.close } : undefined}
+        side="right"
+      >
         <SheetHeader>
           <SheetTitle>{labels.title}</SheetTitle>
           <SheetDescription>{labels.description}</SheetDescription>

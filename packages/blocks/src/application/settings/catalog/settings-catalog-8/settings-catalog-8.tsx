@@ -117,7 +117,7 @@ export function SettingsCatalog8({
   currency = 'BRL',
   defaultAccountId,
   labels: labelsProp,
-  locale = 'pt-BR',
+  locale = 'en-US',
   onAccountAction,
   onCreate,
 }: Readonly<SettingsCatalog8Props>) {

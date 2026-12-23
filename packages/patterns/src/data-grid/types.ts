@@ -105,7 +105,7 @@ export interface DataGridColumnMeta extends ColumnWidthMeta {
    * column id.
    */
   label?: string
-  /** Locale of the `date` variant. Defaults to `pt-BR`. */
+  /** Locale of the `date` variant. Defaults to `en-US`. */
   locale?: string
   /** Text of an empty `select` trigger or `badge` cell. */
   placeholder?: string

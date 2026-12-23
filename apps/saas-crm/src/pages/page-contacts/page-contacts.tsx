@@ -29,6 +29,7 @@ export function PageContacts() {
         search={contacts.search}
         state={contacts.state}
         total={contacts.page?.total}
+        locale="pt-BR"
       />
     </PageFrame>
   )

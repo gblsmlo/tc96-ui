@@ -56,6 +56,7 @@ export interface RecordDialogTexts {
   readonly moreProperties?: string
   readonly submitting?: string
   readonly cancel?: string
+  readonly close?: string
   readonly createMore?: string
   readonly titleRequired?: string
   readonly saveFailed?: string

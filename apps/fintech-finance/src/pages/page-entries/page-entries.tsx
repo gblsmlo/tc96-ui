@@ -70,6 +70,7 @@ export function PageEntries() {
           records={records.map(readOnly)}
           state={entries.state}
           total={entries.page?.total}
+          locale="pt-BR"
         />
       </PageFrame>
       <RecordPreview1
@@ -95,6 +96,7 @@ export function PageEntries() {
         timeZone={timeZone}
         title={previewed?.title}
         value={previewed ? previewValueOf(previewed) : null}
+        locale="pt-BR"
       />
       {dialog ? (
         <RecordDialogFinance1
@@ -117,6 +119,7 @@ export function PageEntries() {
           timeZone={timeZone}
           today={today}
           type="income"
+          locale="pt-BR"
         />
       ) : null}
     </>

@@ -28,6 +28,8 @@ export interface RecordDialogProps {
   bodyWidth?: RecordDialogBodyWidth
   /** Sets the text of a ghost cancel button before the submit; without it there is no cancel button. */
   cancelLabel?: string
+  /** Sets the accessible name of the close button; without it the name is "Close". */
+  closeLabel?: string
   /** Sets the fields inside the form; without it no panel renders. */
   children?: ReactNode
   /** Adds classes to the popup. */

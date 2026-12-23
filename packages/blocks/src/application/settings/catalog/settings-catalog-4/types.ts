@@ -36,6 +36,8 @@ export type SettingsCatalog4Action = 'edit' | 'move-up' | 'move-down' | 'delete'
 export interface SettingsCatalog4Labels extends SettingsLoadLabels {
   actions: (name: string) => string
   cancel: string
+  /** Accessible name of the close button; without it the name is "Close". */
+  close?: string
   createStage: string
   delete: string
   description: string

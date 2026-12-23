@@ -28,6 +28,7 @@ export function PageCompanies() {
         search={companies.search}
         state={companies.state}
         total={companies.page?.total}
+        locale="pt-BR"
       />
     </PageFrame>
   )

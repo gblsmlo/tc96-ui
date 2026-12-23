@@ -26,7 +26,7 @@ export function RecordDialogFinance5<
   category,
   defaultValues,
   displayLabels,
-  locale = 'pt-BR',
+  locale = 'en-US',
   schema,
   texts,
   timeZone,

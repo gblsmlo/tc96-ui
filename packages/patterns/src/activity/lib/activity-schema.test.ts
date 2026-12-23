@@ -268,13 +268,14 @@ describe('resolveConnectorState', () => {
   })
 
   test('falls back to the vocabulary label of the category in pt-BR', () => {
-    expect(resolveConnectorState(schema, 'running')).toEqual({
+    expect(resolveConnectorState(schema, 'running', 'pt-BR')).toEqual({
       category: 'in-progress',
       label: 'Em andamento',
     })
   })
 
-  test('falls back to the vocabulary label of the category in en', () => {
+  test('falls back to the vocabulary label of the category in English', () => {
+    expect(resolveConnectorState(schema, 'running').label).toBe('In progress')
     expect(resolveConnectorState(schema, 'running', 'en')).toEqual({
       category: 'in-progress',
       label: 'In progress',
@@ -285,7 +286,7 @@ describe('resolveConnectorState', () => {
   })
 
   test('maps a domain state to its category and keeps its own label', () => {
-    expect(resolveConnectorState(schema, 'failed')).toEqual({
+    expect(resolveConnectorState(schema, 'failed', 'pt-BR')).toEqual({
       category: 'blocked',
       label: 'Falhou',
     })

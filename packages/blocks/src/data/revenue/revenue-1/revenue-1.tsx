@@ -56,7 +56,7 @@ export function Revenue1<
     currency = 'BRL',
     definition = revenue1Definition,
     error,
-    locale = 'pt-BR',
+    locale = 'en-US',
     owners: ownersProp,
     parts = revenue1Parts,
     pending,

@@ -93,6 +93,7 @@ The `blocks` alias only needs to resolve when you install a block. When `helpers
 
 - **Controlled.** Your app passes prepared data and handles the events. Nothing fetches, filters, sorts, persists or keeps a session.
 - **No CSS, tokens or theme.** Only layout classes on top of the `@tc96/ui` components. A theme is a separate install (`tc96 add --theme`).
+- **Your app chooses the locale.** Dates, numbers and money are written in `en-US` unless you pass `locale` (a BCP 47 tag, such as `pt-BR`). Pass it to every component that formats one; the calendar grid follows it.
 - **Texts in `labels`.** Blocks take every text through `labels`, in Brazilian Portuguese by default, and links through `renderLink`.
 
 ## Blocks

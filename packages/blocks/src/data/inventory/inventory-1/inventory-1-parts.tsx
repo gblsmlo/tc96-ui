@@ -28,7 +28,7 @@ export const inventory1Parts = defineCollectionParts<
   icons: { status: propertyIcons.status },
   slots: { footer: InventorySaveBar, toolbarStart: InventorySearch },
   options: {
-    format: createInventoryFormat('BRL', 'pt-BR'),
+    format: createInventoryFormat('BRL', 'en-US'),
     lowStockThreshold: 10,
     saving: false,
   },

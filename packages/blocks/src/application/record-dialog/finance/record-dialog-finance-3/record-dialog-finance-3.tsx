@@ -37,7 +37,7 @@ export function RecordDialogFinance3<
   divisionError,
   divisionLoading = false,
   lawsuit,
-  locale = 'pt-BR',
+  locale = 'en-US',
   onCreate,
   onOpenChange,
   onPreview,

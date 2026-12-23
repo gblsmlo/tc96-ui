@@ -17,6 +17,7 @@ const pageSize = 10
 
 const meta = {
   args: {
+    locale: 'pt-BR',
     onAction: fn(),
     onStateChange: fn(),
     owners,
@@ -57,7 +58,7 @@ type Story = StoryObj<typeof meta>
 
 export const Support1: Story = {
   name: 'Support1',
-  render: (args) => <Support1Block {...args} />,
+  render: (args) => <Support1Block locale="pt-BR" {...args} />,
 }
 
 function moved<T>(items: readonly T[], from: number, to: number): T[] {
@@ -71,6 +72,7 @@ function RoutingRules({ onAction, ...props }: Support2Props) {
   const [order, setOrder] = useState<readonly SupportRule[]>(rules)
   return (
     <Support2Block
+      locale="pt-BR"
       {...props}
       onAction={(action) => {
         onAction?.(action)
@@ -88,13 +90,13 @@ type RulesStory = StoryObj<Support2Props>
 
 const routingRules = {
   args: { records: rules },
-  render: (args) => <Support2Block {...args} />,
+  render: (args) => <Support2Block locale="pt-BR" {...args} />,
 } satisfies RulesStory
 
 export const Support2: RulesStory = {
   ...routingRules,
   name: 'Support2',
-  render: (args) => <RoutingRules {...args} />,
+  render: (args) => <RoutingRules locale="pt-BR" {...args} />,
 }
 
 const [firstRule, secondRule] = rules
@@ -126,7 +128,7 @@ export const RuleSwitchReportsAnEdit: RulesStory = {
 
 export const RuleKeyboardMoveReportsOneReorder: RulesStory = {
   ...routingRules,
-  render: (args) => <RoutingRules {...args} />,
+  render: (args) => <RoutingRules locale="pt-BR" {...args} />,
   play: async ({ args, canvasElement }) => {
     const canvas = within(canvasElement)
     const handle = await waitFor(() =>
@@ -167,7 +169,7 @@ export const RuleKeyboardMoveReportsOneReorder: RulesStory = {
 
 export const RuleEscapeReportsNothing: RulesStory = {
   ...routingRules,
-  render: (args) => <RoutingRules {...args} />,
+  render: (args) => <RoutingRules locale="pt-BR" {...args} />,
   play: async ({ args, canvasElement }) => {
     const handle = await waitFor(() =>
       within(canvasElement).getByRole('button', {

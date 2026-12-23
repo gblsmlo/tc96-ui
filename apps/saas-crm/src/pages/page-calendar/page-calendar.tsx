@@ -33,6 +33,7 @@ export function PageCalendar() {
         period={calendar.period}
         records={calendar.records}
         timeZone={calendarTimeZone}
+        locale="pt-BR"
       />
     </PageFrame>
   )

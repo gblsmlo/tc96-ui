@@ -42,7 +42,7 @@ export interface SettingsAccount2Props extends SettingsLoadProps {
   currency?: string
   /** Overrides the pt-BR texts of the block; keys left out keep their defaults. */
   labels?: Partial<SettingsAccount2Labels>
-  /** BCP 47 locale used to format amounts. Defaults to `pt-BR`. */
+  /** BCP 47 locale used to format amounts. Defaults to `en-US`. */
   locale?: string
   /**
    * Called when the change-plan button is clicked. Without it the button is not

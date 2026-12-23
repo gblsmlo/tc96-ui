@@ -110,6 +110,8 @@ export interface RichTextEditor4Props {
    * The initial document; the editor owns it afterwards and reports changes through `onChange`.
    */
   defaultValue?: RichTextValue
+  /** BCP 47 locale of the dates and times. Defaults to `en-US`. */
+  locale?: string
   /** Overrides the texts of the block, merged group by group. */
   labels?: RichTextEditor4LabelsInput
   /** Clock used to stamp comments; defaults to `Date.now`. */

@@ -19,6 +19,7 @@ export interface CollectionSubRecordField {
 
 export interface CollectionSubRecordCreateTexts {
   readonly cancel: string
+  readonly close: string
   readonly createSubRecord: string
   readonly newSubRecord: string
   readonly subRecordDescription: string
@@ -66,6 +67,7 @@ export function CollectionSubRecordCreateDialog({
   return (
     <RecordDialog
       cancelLabel={texts.cancel}
+      closeLabel={texts.close}
       onOpenChange={changeOpen}
       onSubmit={() => {
         const trimmed = description.trim()

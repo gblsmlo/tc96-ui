@@ -21,7 +21,6 @@ export interface RecordDialogDocumentProps extends Omit<
   | 'displayLabels'
   | 'icons'
   | 'layout'
-  | 'locale'
   | 'onCreate'
   | 'onVisibleChange'
   | 'options'

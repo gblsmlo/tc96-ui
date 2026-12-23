@@ -8,6 +8,7 @@ import {
 
 const meta = {
   args: {
+    locale: 'pt-BR',
     onCreate: fn(),
     onOpenChange: fn(),
     onVisibleChange: fn(),

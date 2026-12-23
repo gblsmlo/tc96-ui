@@ -113,7 +113,7 @@ export const Dashboard2: StoryObj<typeof Dashboard2Block> = {
     sort: dashboard2InitialSort,
   },
   name: 'Dashboard2',
-  render: (args) => <Dashboard2Block {...args} />,
+  render: (args) => <Dashboard2Block locale="pt-BR" {...args} />,
 }
 
 export const Dashboard3: StoryObj<typeof Dashboard3Block> = {
@@ -130,7 +130,7 @@ export const Dashboard3: StoryObj<typeof Dashboard3Block> = {
     queue,
   },
   name: 'Dashboard3',
-  render: (args) => <Dashboard3Block {...args} />,
+  render: (args) => <Dashboard3Block locale="pt-BR" {...args} />,
 }
 
 export const Dashboard4: StoryObj<typeof Dashboard4Block> = {
@@ -143,7 +143,7 @@ export const Dashboard4: StoryObj<typeof Dashboard4Block> = {
     sort: dashboard4InitialSort,
   },
   name: 'Dashboard4',
-  render: (args) => <Dashboard4Block {...args} />,
+  render: (args) => <Dashboard4Block locale="pt-BR" {...args} />,
 }
 
 export const Dashboard5: StoryObj<typeof Dashboard5Block> = {
@@ -159,7 +159,7 @@ export const Dashboard5: StoryObj<typeof Dashboard5Block> = {
     timeZone: dashboard5TimeZone,
   },
   name: 'Dashboard5',
-  render: (args) => <Dashboard5Block {...args} />,
+  render: (args) => <Dashboard5Block locale="pt-BR" {...args} />,
 }
 
 export const Dashboard6: StoryObj<typeof Dashboard6Block> = {
@@ -173,7 +173,7 @@ export const Dashboard6: StoryObj<typeof Dashboard6Block> = {
     summary,
   },
   name: 'Dashboard6',
-  render: (args) => <Dashboard6Block {...args} />,
+  render: (args) => <Dashboard6Block locale="pt-BR" {...args} />,
 }
 
 export const Dashboard7: StoryObj<typeof Dashboard7Block> = {
@@ -196,5 +196,5 @@ export const Dashboard7: StoryObj<typeof Dashboard7Block> = {
     timeZone: 'America/Sao_Paulo',
   },
   name: 'Dashboard7',
-  render: (args) => <Dashboard7Block {...args} />,
+  render: (args) => <Dashboard7Block locale="pt-BR" {...args} />,
 }

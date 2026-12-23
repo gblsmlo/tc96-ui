@@ -501,6 +501,9 @@ export function SubTaskList({
     <ListView<SubTask>
       collection={subTaskCollection}
       {...(defaultExpandedIds ? { defaultExpandedIds } : {})}
+      getExpandToggleLabel={(record, expanded) =>
+        `${expanded ? 'Recolher' : 'Expandir'} ${record.title}`
+      }
       getSubRecords={(record) => record.subtasks}
       grouping={null}
       {...(onExpandedIdsChange ? { onExpandedIdsChange } : {})}

@@ -4,7 +4,7 @@ import { fn } from 'storybook/test'
 import { recordPropertiesNotes1 } from '../fixtures/domains.ts'
 
 const meta = {
-  args: { ...recordPropertiesNotes1, onValueChange: fn() },
+  args: { ...recordPropertiesNotes1, locale: 'pt-BR', onValueChange: fn() },
   component: RecordPropertiesNotes1,
   decorators: [
     (Story) => (

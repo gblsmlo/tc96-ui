@@ -4,7 +4,7 @@ import { toZonedDateTime } from './zoned-date-time'
 /**
  * The language dates are written in when a component receives no `locale`.
  */
-export const defaultDateLocale = 'pt-BR'
+export const defaultDateLocale = 'en-US'
 
 /**
  * The IANA time zone an instant is shown in when a component receives no

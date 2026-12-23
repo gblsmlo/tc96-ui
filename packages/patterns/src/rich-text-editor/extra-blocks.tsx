@@ -11,7 +11,11 @@ import {
   TableRowPlugin,
 } from '@platejs/table/react'
 import { Checkbox } from '@tc96/primitives/checkbox'
-import { formatDate, parseDayOrInstant } from '@tc96/core/helpers/date'
+import {
+  defaultDateLocale,
+  formatDate,
+  parseDayOrInstant,
+} from '@tc96/core/helpers/date'
 import { cn } from '@tc96/utils'
 import type { Path, SlateEditor } from 'platejs'
 import {
@@ -21,8 +25,8 @@ import {
   useEditorRef,
   useReadOnly,
 } from 'platejs/react'
-import type { ReactElement, RefObject } from 'react'
-import { useRef } from 'react'
+import type { Context, ReactElement, RefObject } from 'react'
+import { createContext, useContext, useRef } from 'react'
 import { MIN_TABLE_COLUMN_WIDTH, setTableColumnWidth } from './table-actions'
 
 /** Blocks reachable from the `/` menu and `RichTextExtraBlockButton`, besides the core blocks. */
@@ -168,10 +172,15 @@ function HrElement(props: PlateElementProps): ReactElement {
   )
 }
 
+/** The locale of the date block, provided by `RichTextEditor`. */
+export const RichTextLocaleContext: Context<string> =
+  createContext(defaultDateLocale)
+
 function DateElement(props: PlateElementProps): ReactElement {
+  const locale = useContext(RichTextLocaleContext)
   const iso = String(props.element.date ?? '')
   const parsed = parseDayOrInstant(iso)
-  const label = parsed ? formatDate(parsed, 'date') : iso
+  const label = parsed ? formatDate(parsed, 'date', { locale }) : iso
   return (
     <PlateElement
       {...props}

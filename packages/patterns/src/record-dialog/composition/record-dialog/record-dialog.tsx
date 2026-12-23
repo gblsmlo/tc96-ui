@@ -42,6 +42,7 @@ export function RecordDialog({
   cancelLabel,
   children,
   className,
+  closeLabel,
   description,
   errorMessage,
   footerStart,
@@ -106,6 +107,7 @@ export function RecordDialog({
       actions={actions}
       bodyWidth={bodyWidth}
       className={className}
+      closeLabel={closeLabel}
       description={description}
       dismissible={!pending}
       errorMessage={errorMessage}

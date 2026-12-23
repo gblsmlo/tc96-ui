@@ -25,7 +25,7 @@ export interface ActivityFeedWidgetProps extends Omit<
    * else `Atividades`.
    */
   listLabel?: string
-  /** The language of the times; `pt-BR` by default. */
+  /** The language of the times; `en-US` by default. */
   locale?: string
   /** The reference instant of the relative times; without it, the time of the first render. */
   now?: Date

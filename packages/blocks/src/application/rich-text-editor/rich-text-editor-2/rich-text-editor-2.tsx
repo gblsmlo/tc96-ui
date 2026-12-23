@@ -27,6 +27,7 @@ export function RichTextEditor2({
   defaultSettings: settingsProp,
   defaultValue,
   labels: labelsProp,
+  locale,
   onSave,
   onSettingsChange,
   people = [],
@@ -100,6 +101,7 @@ export function RichTextEditor2({
         )}
       >
         <RichTextEditor
+          locale={locale}
           aria-label={labels.editor}
           blockLabels={{
             blockquote: labels.blockKinds.blockquote,

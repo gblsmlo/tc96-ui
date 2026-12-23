@@ -29,7 +29,7 @@ export function RecordDialogFinance6<
   accounts,
   defaultValues,
   displayLabels,
-  locale = 'pt-BR',
+  locale = 'en-US',
   options,
   schema,
   texts,

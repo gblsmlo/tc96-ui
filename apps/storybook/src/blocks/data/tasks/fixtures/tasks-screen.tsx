@@ -219,11 +219,17 @@ function apply(records: readonly TasksTask[], action: Action): TasksTask[] {
 }
 
 export const Tasks1Screen = (props: TasksScreenProps) => (
-  <TasksScreen {...props} block={Tasks1} definition={tasks1Definition} />
+  <TasksScreen
+    locale="pt-BR"
+    {...props}
+    block={Tasks1}
+    definition={tasks1Definition}
+  />
 )
 
 export const Tasks2Screen = (props: TasksScreenProps) => (
   <TasksScreen
+    locale="pt-BR"
     {...props}
     block={Tasks2 as unknown as TasksBlock['block']}
     definition={tasks2Definition}
@@ -274,6 +280,7 @@ function TasksScreen({
         total={shown.total}
       />
       <RecordDialogTasks1
+        locale="pt-BR"
         defaultValues={{ status: 'todo', visibility: 'workspace' }}
         onCreate={(values) => {
           const id = `nova-${nextId.current++}`

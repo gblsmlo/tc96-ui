@@ -1,6 +1,5 @@
 'use client'
 
-import { ptBR } from '@daypicker/react/locale'
 import {
   calendarDateFromDate,
   calendarDateKey,
@@ -157,7 +156,6 @@ export const TasksDueCell: TasksCell = ({
 }) => (
   <DateProperty
     ariaLabel={labels.columns.due}
-    calendarLocale={ptBR}
     className={record.overdue ? 'text-warning-foreground' : undefined}
     isOverdue={Boolean(record.overdue)}
     labels={{ clear: texts.clearDate, fallback: texts.noDue }}

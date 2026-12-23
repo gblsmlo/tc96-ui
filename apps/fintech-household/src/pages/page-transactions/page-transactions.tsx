@@ -152,6 +152,7 @@ function Transactions() {
             records={records.map((record) => rowOf(record, today))}
             state={transactions.state}
             total={page?.total}
+            locale="pt-BR"
           />
         </SearchText>
       </PageFrame>
@@ -189,6 +190,7 @@ function Transactions() {
           schema={transferSchema}
           titleAncestor="Transações"
           today={today}
+          locale="pt-BR"
         />
       ) : null}
 

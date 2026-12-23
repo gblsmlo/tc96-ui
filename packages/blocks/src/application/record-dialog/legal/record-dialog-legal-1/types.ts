@@ -180,6 +180,8 @@ export interface RecordDialogLegal1OabText {
 export interface RecordDialogLegal1Labels {
   back: string
   cancel: string
+  /** Accessible name of the close button; without it the name is "Close". */
+  close?: string
   failed: string
   fields: Record<
     RecordDialogLegal1FieldId | 'title' | 'description',

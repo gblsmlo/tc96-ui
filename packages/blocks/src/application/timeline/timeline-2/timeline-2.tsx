@@ -27,7 +27,7 @@ export function Timeline2({
   className,
   error = false,
   labels: labelsProp,
-  locale = 'pt-BR',
+  locale = 'en-US',
   onRetry,
   pending = false,
   releases,

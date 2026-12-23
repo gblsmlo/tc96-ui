@@ -1,4 +1,5 @@
 import {
+  AnchoredToastProvider,
   anchoredToastManager,
   ToastProvider,
   toastManager,
@@ -283,5 +284,27 @@ export const PlacesTheStackByPosition = meta.story({
       )
     })
     await closeAllToasts()
+  },
+})
+
+export const TakesTheRegionNamesItIsGiven = meta.story({
+  render: () => (
+    <ToastProvider viewportProps={{ 'aria-label': 'Notificações' }}>
+      <AnchoredToastProvider
+        viewportProps={{ 'aria-label': 'Notificações ancoradas' }}
+      >
+        {null}
+      </AnchoredToastProvider>
+    </ToastProvider>
+  ),
+  play: async () => {
+    await expect(
+      screen.getAllByRole('region').map((region) => region.ariaLabel),
+    ).toEqual(
+      expect.arrayContaining(['Notificações', 'Notificações ancoradas']),
+    )
+    await expect(
+      screen.queryByRole('region', { name: /notifications/i }),
+    ).toBeNull()
   },
 })

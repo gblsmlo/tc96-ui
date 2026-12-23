@@ -15,6 +15,7 @@ import {
 } from '../../properties/shared/property-labels'
 import { PropertySurface } from '../../properties/shared/property-surface'
 import type { RecordGroupScheduleValue } from '../lib/record-group-schema'
+import { calendarLocaleOf } from '../../properties/lib/calendar-locale'
 import { fromScheduleValue, toScheduleValue } from '../lib/schedule'
 
 interface RecordGroupTimeSlotProps {
@@ -70,7 +71,7 @@ export function RecordGroupTimeSlot({
     >
       <Calendar
         defaultMonth={schedule.from ?? undefined}
-        locale={calendarLocale}
+        locale={calendarLocale ?? calendarLocaleOf(locale)}
         mode="single"
         onSelect={(day) => {
           if (day) onValueChange(fromScheduleValue({ ...schedule, from: day }))

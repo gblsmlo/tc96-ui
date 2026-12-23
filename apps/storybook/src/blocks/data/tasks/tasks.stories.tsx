@@ -119,7 +119,7 @@ export function TasksScreen({ records, people, kinds, tags, state, onStateChange
     },
     layout: 'padded',
   },
-  render: (args) => <Tasks1 {...args} />,
+  render: (args) => <Tasks1 locale="pt-BR" {...args} />,
   title: 'Blocks/Data/Tasks',
 } satisfies Meta<Tasks1Props>
 
@@ -130,7 +130,7 @@ type Story = StoryObj<typeof meta>
 export const Default: Story = {
   args: { records: tasksByDue },
   name: 'Tasks1',
-  render: (args) => <Tasks1Screen {...args} />,
+  render: (args) => <Tasks1Screen locale="pt-BR" {...args} />,
 }
 
 const [firstTree] = tasks2.filter((task) => task.subtasks?.length)
@@ -146,6 +146,7 @@ export const Tasks2: Story = {
   name: 'Tasks2',
   render: (args) => (
     <Tasks2Screen
+      locale="pt-BR"
       {...args}
       defaultState={{
         ...args.defaultState,
@@ -158,7 +159,7 @@ export const Tasks2: Story = {
 const tasks2Args = Tasks2.args
 
 const renderTasks2 = (args: Parameters<NonNullable<Story['render']>>[0]) => (
-  <Tasks2Screen {...args} />
+  <Tasks2Screen locale="pt-BR" {...args} />
 )
 
 const treeTitle = firstTree?.title ?? ''
@@ -495,7 +496,9 @@ export const Tasks2KanbanCreatesAndChecksSubtask: Story = {
         name: 'Revisar o contrato de licença',
       }),
     )
-    await userEvent.click(view.getByRole('button', { name: 'Fechar' }))
+    const closers = view.getAllByRole('button', { name: 'Fechar' })
+    await expect(closers).toHaveLength(2)
+    await userEvent.click(closers[0] as HTMLElement)
     await waitFor(() =>
       expect(subtasksCount(canvasElement)).toHaveTextContent(
         `${done + 1}/${total + 1}`,
@@ -530,7 +533,9 @@ export const Tasks1FilterChangesTheRows: Story = {
       ),
     )
   },
-  render: (args) => <Tasks1Screen {...args} records={tasksByDue} />,
+  render: (args) => (
+    <Tasks1Screen locale="pt-BR" {...args} records={tasksByDue} />
+  ),
   tags: ['!dev', '!autodocs'],
 }
 
@@ -551,7 +556,9 @@ export const Tasks1EditChangesTheCell: Story = {
       ).toHaveLength(done.length - 1),
     )
   },
-  render: (args) => <Tasks1Screen {...args} records={tasksByDue} />,
+  render: (args) => (
+    <Tasks1Screen locale="pt-BR" {...args} records={tasksByDue} />
+  ),
   tags: ['!dev', '!autodocs'],
 }
 

@@ -93,6 +93,7 @@ function CollaborativeEditor({
   className,
   defaultValue = emptyValue,
   labels: labelsInput,
+  locale,
   now = Date.now,
   onCommentsChange,
   room,
@@ -235,6 +236,7 @@ function CollaborativeEditor({
     doc: room.doc,
     editor,
     labels: labels.comments,
+    locale,
     now,
     ...(onCommentsChange ? { onCommentsChange } : {}),
     user,
@@ -349,6 +351,7 @@ function CollaborativeEditor({
           >
             <div className="relative mx-auto max-w-3xl" ref={contentRef}>
               <RichTextEditor
+                locale={locale}
                 aria-label={labels.editor}
                 blockLabels={{
                   ...labels.blocks,

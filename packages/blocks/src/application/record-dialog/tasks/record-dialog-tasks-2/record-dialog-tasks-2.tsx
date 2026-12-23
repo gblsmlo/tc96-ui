@@ -15,7 +15,7 @@ export function RecordDialogTasks2<
   S extends RecordDialogDefinition = TaskRecordDialogSchema,
 >({
   displayLabels,
-  locale = 'pt-BR',
+  locale = 'en-US',
   schema,
   titleAncestor = 'Tarefas',
   ...props

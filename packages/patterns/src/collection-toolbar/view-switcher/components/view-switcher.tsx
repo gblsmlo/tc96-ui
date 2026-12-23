@@ -77,7 +77,7 @@ export interface ViewSwitcherProps<S extends AnyViewSwitcherSchema> {
   icons?: ViewSwitcherIconMap
   /** By runtime group id: shows skeleton rows after the group's views. */
   loading?: ViewSwitcherRuntimeLoading<S>
-  /** Locale of the search match. Defaults to `pt-BR`. */
+  /** Locale of the search match. Defaults to `en-US`. */
   locale?: string
   /** The selected view differs from what is saved: the trigger uses `labels.modified` and the update item shows. */
   modified?: boolean

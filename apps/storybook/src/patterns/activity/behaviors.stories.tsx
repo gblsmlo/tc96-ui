@@ -23,7 +23,7 @@ const meta = {
   args: { ...activityArgs, onValueChange: fn() },
   component: ActivityFeed,
   decorators: [ActivityCanvas],
-  render: (args) => <FilterableFeed {...args} />,
+  render: (args) => <FilterableFeed locale="pt-BR" {...args} />,
   tags: ['!autodocs'],
   title: 'Patterns/Activity/Behaviors',
 } satisfies Meta<typeof ActivityFeed>
@@ -111,6 +111,7 @@ export const FilterCountNamesTheTrigger: Story = {
 export const ClearFiltersKeepsTheMenuOpen: Story = {
   render: (args) => (
     <FilterableFeed
+      locale="pt-BR"
       {...args}
       initialValue={{
         filters: { kind: ['comment', 'connector'] },
@@ -276,6 +277,7 @@ export const UnlabeledGroupShowsTheDayOfAnotherDay: Story = {
     <ActivityGroup>
       <ActivityItem kind="action">
         <ActivityTime
+          locale="pt-BR"
           at="2026-12-06T17:48:00.000Z"
           now={now}
           timeZone={timeZone}
@@ -283,6 +285,7 @@ export const UnlabeledGroupShowsTheDayOfAnotherDay: Story = {
       </ActivityItem>
       <ActivityItem kind="action">
         <ActivityTime
+          locale="pt-BR"
           at="2026-12-05T21:20:00.000Z"
           now={now}
           timeZone={timeZone}

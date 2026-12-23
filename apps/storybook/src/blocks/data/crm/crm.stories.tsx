@@ -30,6 +30,7 @@ const meta = {
   args: {
     catalogs: { tags },
     counts,
+    locale: 'pt-BR',
     onAction: fn(),
     onStateChange: fn(),
     pageCount: 1,
@@ -75,7 +76,7 @@ type Story = StoryObj<typeof meta>
 
 export const Crm1: Story = {
   name: 'Crm1',
-  render: (args) => <Crm1Block {...args} />,
+  render: (args) => <Crm1Block locale="pt-BR" {...args} />,
 }
 
 export const Crm2: StoryObj<Crm2Props> = {
@@ -85,7 +86,7 @@ export const Crm2: StoryObj<Crm2Props> = {
     total: companies.length,
   },
   name: 'Crm2',
-  render: (args) => <Crm2Block {...args} />,
+  render: (args) => <Crm2Block locale="pt-BR" {...args} />,
 }
 
 type LeadsStory = StoryObj<Crm3Props>
@@ -100,7 +101,7 @@ const leads = {
     stages,
     tags: leadTags,
   },
-  render: (args) => <Crm3Block {...args} />,
+  render: (args) => <Crm3Block locale="pt-BR" {...args} />,
 } satisfies LeadsStory
 
 // The board's stage grouping would carry into the table; the consumer orders a grouped table by the grouping.

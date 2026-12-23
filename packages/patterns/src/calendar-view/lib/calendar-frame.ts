@@ -3,7 +3,7 @@ import { formatDate } from '@tc96/core/helpers/date'
 
 export const CALENDAR_VIEW_CLASS = 'flex h-full min-h-0 min-w-0 flex-col'
 
-export const DEFAULT_CALENDAR_LOCALE = 'pt-BR'
+export const DEFAULT_CALENDAR_LOCALE = 'en-US'
 
 export const DEFAULT_CALENDAR_WEEK_STARTS_ON = 0
 

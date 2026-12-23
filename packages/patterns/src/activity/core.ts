@@ -140,7 +140,7 @@ export interface ActivityTimeProps extends Omit<
 > {
   /** The instant, in ISO 8601; it is the `dateTime` of the element. */
   at: string
-  /** The language of the text; `pt-BR` by default. */
+  /** The language of the text; `en-US` by default. */
   locale?: string
   /** The reference instant of the relative text. Without it the clock is read on every render and the text refreshes once a minute; a server render or a story passes it, because the two clocks differ. */
   now?: Date
@@ -171,7 +171,7 @@ export interface ActivityConnectorStatusProps<
 > extends Omit<ComponentProps<'div'>, 'children'> {
   /** One line of text after the state, cut with an ellipsis and whole in `title`. */
   detail?: string
-  /** The language of a state label that falls back to the vocabulary; `pt-BR` by default. */
+  /** The language of a state label that falls back to the vocabulary; `en-US` by default. */
   locale?: string
   /** The activity schema; the label and the tone of the state come from it. */
   schema: D
@@ -216,7 +216,7 @@ export interface ActivityFeedProps<D extends ActivityDefinition> {
   icons?: ActivityIconMap
   /** Marks the feed busy and, without entries, draws placeholder rows. */
   loading?: boolean
-  /** The language of the days, the times and the state labels; `pt-BR` by default. */
+  /** The language of the days, the times and the state labels; `en-US` by default. */
   locale?: string
   /** The reference instant of the days and the relative times. Without it the clock is read on every render and the feed refreshes once a minute; a server render or a story passes it, because the two clocks differ. */
   now?: Date

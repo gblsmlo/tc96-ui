@@ -51,6 +51,7 @@ export function PageTasks() {
           state={tasks.state}
           tags={tags}
           total={tasks.page?.total}
+          locale="pt-BR"
         />
       </PageFrame>
       <RecordDialogTasks1
@@ -69,6 +70,7 @@ export function PageTasks() {
           kindId: kinds.map(toOption),
           tagIds: tags.map((tag) => ({ ...toOption(tag), tone: tag.tone })),
         }}
+        locale="pt-BR"
       />
     </>
   )

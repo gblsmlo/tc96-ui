@@ -95,6 +95,7 @@ export const RecordDialogFinance1: Story = {
   name: 'RecordDialogFinance1',
   render: (args) => (
     <RecordDialogFinance1Block
+      locale="pt-BR"
       {...(args as unknown as RecordDialogFinance1Props)}
     />
   ),
@@ -110,6 +111,7 @@ export const RecordDialogFinance2: Story = {
   name: 'RecordDialogFinance2',
   render: (args) => (
     <RecordDialogFinance2Block
+      locale="pt-BR"
       {...(args as unknown as RecordDialogFinance2Props)}
     />
   ),
@@ -131,6 +133,7 @@ export const RecordDialogFinance3: Story = {
     const [loading, setLoading] = useState(false)
     return (
       <RecordDialogFinance3Block
+        locale="pt-BR"
         {...props}
         division={division}
         divisionLoading={loading}
@@ -161,6 +164,7 @@ export const RecordDialogFinance4: Story = {
   name: 'RecordDialogFinance4',
   render: (args) => (
     <RecordDialogFinance4Block
+      locale="pt-BR"
       {...(args as unknown as RecordDialogFinance4Props)}
     />
   ),
@@ -171,6 +175,7 @@ export const RecordDialogFinance5: Story = {
   name: 'RecordDialogFinance5',
   render: (args) => (
     <RecordDialogFinance5Block
+      locale="pt-BR"
       {...(args as unknown as RecordDialogFinance5Props)}
     />
   ),
@@ -187,6 +192,7 @@ export const RecordDialogFinance6: Story = {
   name: 'RecordDialogFinance6',
   render: (args) => (
     <RecordDialogFinance6Block
+      locale="pt-BR"
       {...(args as unknown as RecordDialogFinance6Props)}
     />
   ),
@@ -197,6 +203,7 @@ export const RecordDialogFinance7: Story = {
   name: 'RecordDialogFinance7',
   render: (args) => (
     <RecordDialogFinance7Block
+      locale="pt-BR"
       {...(args as unknown as RecordDialogFinance7Props)}
     />
   ),

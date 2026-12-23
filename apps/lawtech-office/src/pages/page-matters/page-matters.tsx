@@ -82,6 +82,7 @@ export function PageMatters() {
           records={records}
           state={matters.state}
           total={matters.page?.total}
+          locale="pt-BR"
         />
       </PageFrame>
       <RecordPreview1
@@ -118,6 +119,7 @@ export function PageMatters() {
         value={
           previewed && files.data ? previewValueOf(previewed, files.data) : null
         }
+        locale="pt-BR"
       />
       {catalogs ? (
         <RecordDialogLegal1
@@ -152,6 +154,7 @@ export function PageMatters() {
           subjects={catalogs.subjects}
           timeZone={timeZone}
           venues={catalogs.venues}
+          locale="pt-BR"
         />
       ) : null}
     </>

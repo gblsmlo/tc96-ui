@@ -202,6 +202,24 @@ export const ClosesFromCloseButton = meta.story({
   },
 })
 
+export const TakesTheCloseButtonNameItIsGiven = meta.story({
+  args: {
+    closeProps: { 'aria-label': 'Fechar' },
+    defaultOpen: true,
+    showCloseButton: true,
+  },
+  play: async ({ userEvent }) => {
+    const drawer = await screen.findByRole('dialog')
+    await expect(
+      within(drawer).queryByRole('button', { name: 'Close' }),
+    ).toBeNull()
+    await userEvent.click(
+      within(drawer).getByRole('button', { name: 'Fechar' }),
+    )
+    await closed()
+  },
+})
+
 export const CancelCloses = meta.story({
   args: { defaultOpen: true },
   play: async ({ args, userEvent }) => {
