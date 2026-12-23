@@ -24,7 +24,7 @@ export function StateGuard(props: StateGuardProps): ReactNode {
         data-slot="state-guard-loading"
       >
         <span className="text-muted-foreground">
-          <Spinner aria-hidden="true" className="size-5" />
+          <Spinner aria-hidden="true" size="default" />
         </span>
         <p className="font-medium text-sm">{title}</p>
         {description ? (

@@ -34,7 +34,7 @@ function StatusIcon({ status }: Readonly<{ status: RecordStatus }>) {
       {Icon ? (
         <Icon aria-hidden="true" className="size-4" />
       ) : (
-        <Spinner className="size-4" />
+        <Spinner size="sm" />
       )}
     </span>
   )
