@@ -74,7 +74,7 @@ describe('access', () => {
       await refusalOf(() => requireOpenMonth(casa, '2026-12-10', '2026-10-31')),
     ).toEqual({
       message:
-        'Outubro de 2026 está fechado. Reabra o mês para mudar as transações dele.',
+        'Outubro de 2026 está fechado. Reabra o mês para mudar o que é desse mês.',
       status: 409,
     })
     expect(await refusalOf(() => requireOpenMonth(casa, '2026-11-01'))).toBe(

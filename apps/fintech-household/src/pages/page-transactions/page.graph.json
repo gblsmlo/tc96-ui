@@ -2,10 +2,29 @@
   "page": "PageTransactions",
   "goal": "Read, record, settle and correct the movements of the month.",
   "nodes": [
+    { "id": "PageTransactions", "from": "./page-transactions.tsx" },
+    { "id": "PageFrame", "from": "@tc96/ui/web" },
+    { "id": "Finance1", "from": "@tc96/blocks/data/finance/finance-1" },
+    { "id": "RecordDialogForm", "from": "@tc96/ui/web" },
     {
-      "id": "PageTransactions",
-      "from": "./page-transactions.tsx"
+      "id": "RecordDialogFinance7",
+      "from": "@tc96/blocks/application/record-dialog/finance/record-dialog-finance-7"
     }
   ],
-  "edges": []
+  "edges": [
+    { "kind": "contains", "parent": "PageTransactions", "child": "PageFrame" },
+    { "kind": "contains", "parent": "PageFrame", "child": "Finance1" },
+    {
+      "kind": "opens",
+      "from": "PageTransactions",
+      "to": "RecordDialogForm",
+      "on": "the button Novo lançamento, or Editar in the details"
+    },
+    {
+      "kind": "opens",
+      "from": "PageTransactions",
+      "to": "RecordDialogFinance7",
+      "on": "the button Transferir"
+    }
+  ]
 }

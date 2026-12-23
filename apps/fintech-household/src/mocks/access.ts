@@ -109,7 +109,7 @@ export function requireOpenMonth(
   if (closing)
     throw refusal(
       409,
-      `${formatMonth(closing.month)} está fechado. Reabra o mês para mudar as transações dele.`,
+      `${formatMonth(closing.month)} está fechado. Reabra o mês para mudar o que é desse mês.`,
     )
 }
 
