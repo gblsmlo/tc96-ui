@@ -49,7 +49,7 @@ export function CollectionSearchField({
 
   return (
     <form
-      className={cn('flex w-56 items-center gap-2 sm:w-64', className)}
+      className={cn('flex w-full items-center gap-2 sm:w-64', className)}
       onSubmit={submit}
     >
       <MagnifyingGlassIcon
