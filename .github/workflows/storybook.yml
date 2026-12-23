@@ -24,19 +24,19 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  # One runner closed the browser mid-run with 232 story files (PR #425) and with 448 per shard (PR #429).
+  # One runner closed the browser mid-run with 232 story files (PR #425), with 448 per shard (PR #429) and with 210 per shard (PR #990).
   play:
     if: >-
       ${{ (github.event_name == 'workflow_dispatch' && !inputs.skip-play)
       || (startsWith(github.head_ref, 'chore/release-')
       && !contains(github.event.pull_request.labels.*.name, 'skip-storybook')) }}
-    name: storybook (${{ matrix.shard }}/5)
+    name: storybook (${{ matrix.shard }}/8)
     runs-on: ${{ inputs.storybook-runner || 'ubuntu-24.04' }}
     timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2, 3, 4, 5]
+        shard: [1, 2, 3, 4, 5, 6, 7, 8]
     steps:
       - uses: actions/checkout@v4
 
@@ -83,7 +83,7 @@ jobs:
           path: ~/.cache/ms-playwright
           key: ${{ steps.playwright-cache.outputs.cache-primary-key }}
 
-      - run: bun run test --passWithNoTests --shard=${{ matrix.shard }}/5
+      - run: bun run test --passWithNoTests --shard=${{ matrix.shard }}/8
         working-directory: apps/storybook
 
   build:
