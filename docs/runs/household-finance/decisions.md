@@ -43,3 +43,8 @@
   without it, the current financial month.
 - **D-13.** A refused write answers `{ message }` in Portuguese with 403, 404,
   409 or 422, and the page shows that message. `HttpError` carries it.
+- **D-14.** The closing and due days of a card with purchases do not change: the
+  invoices are derived from them, so a new day would move old purchases to
+  other invoices. Keeping the days of each period is left for a real backend.
+- **D-15.** A closing stores the first and the last day it locks, so a new start
+  day never moves what is locked.

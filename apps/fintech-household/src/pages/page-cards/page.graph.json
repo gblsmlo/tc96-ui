@@ -2,10 +2,30 @@
   "page": "PageCards",
   "goal": "See the limit, the current invoice and the dates of each card.",
   "nodes": [
-    {
-      "id": "PageCards",
-      "from": "./page-cards.tsx"
-    }
+    { "id": "PageCards", "from": "./page-cards.tsx" },
+    { "id": "PageFrame", "from": "@tc96/ui/web" },
+    { "id": "ScrollArea", "from": "@tc96/ui/web" },
+    { "id": "Card", "from": "@tc96/ui/web" },
+    { "id": "Gauge", "from": "@tc96/ui/web" },
+    { "id": "RecordDialogForm", "from": "@tc96/ui/web" },
+    { "id": "AlertDialog", "from": "@tc96/ui/web" }
   ],
-  "edges": []
+  "edges": [
+    { "kind": "contains", "parent": "PageCards", "child": "PageFrame" },
+    { "kind": "contains", "parent": "PageFrame", "child": "ScrollArea" },
+    { "kind": "contains", "parent": "ScrollArea", "child": "Card" },
+    { "kind": "contains", "parent": "Card", "child": "Gauge" },
+    {
+      "kind": "opens",
+      "from": "PageCards",
+      "to": "RecordDialogForm",
+      "on": "the buttons Novo cartão and Editar"
+    },
+    {
+      "kind": "opens",
+      "from": "Card",
+      "to": "AlertDialog",
+      "on": "the button Arquivar"
+    }
+  ]
 }

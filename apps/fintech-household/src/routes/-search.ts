@@ -16,12 +16,15 @@ export const invoiceSearch = ({ invoice }: RawSearch): { invoice?: Month } => ({
   invoice: monthOf(invoice),
 })
 
-/** Keeps only a path of the app: another site in the link would be an open redirect. */
+/**
+ * Keeps only a path of the app: another site in the link would be an open
+ * redirect. A browser drops tabs and line breaks, so `/\t/site` is another site.
+ */
 export const redirectSearch = ({
   redirect,
 }: RawSearch): { redirect?: string } => ({
   redirect:
-    typeof redirect === 'string' && /^\/(?![/\\])/.test(redirect)
+    typeof redirect === 'string' && /^\/(?![/\\])[^\t\n\r]*$/.test(redirect)
       ? redirect
       : undefined,
 })

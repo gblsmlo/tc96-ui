@@ -5,7 +5,17 @@
     {
       "id": "PageInvite",
       "from": "./page-invite.tsx"
+    },
+    {
+      "id": "Signup6",
+      "from": "@tc96/blocks/application/auth/signup/signup-6"
     }
   ],
-  "edges": []
+  "edges": [
+    {
+      "kind": "contains",
+      "parent": "PageInvite",
+      "child": "Signup6"
+    }
+  ]
 }

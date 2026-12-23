@@ -5,7 +5,17 @@
     {
       "id": "PageResetPassword",
       "from": "./page-reset-password.tsx"
+    },
+    {
+      "id": "ResetPassword6",
+      "from": "@tc96/blocks/application/auth/reset-password/reset-password-6"
     }
   ],
-  "edges": []
+  "edges": [
+    {
+      "kind": "contains",
+      "parent": "PageResetPassword",
+      "child": "ResetPassword6"
+    }
+  ]
 }

@@ -5,7 +5,17 @@
     {
       "id": "PageForgotPassword",
       "from": "./page-forgot-password.tsx"
+    },
+    {
+      "id": "ForgotPassword6",
+      "from": "@tc96/blocks/application/auth/forgot-password/forgot-password-6"
     }
   ],
-  "edges": []
+  "edges": [
+    {
+      "kind": "contains",
+      "parent": "PageForgotPassword",
+      "child": "ForgotPassword6"
+    }
+  ]
 }

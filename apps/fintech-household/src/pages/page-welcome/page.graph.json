@@ -5,7 +5,17 @@
     {
       "id": "PageWelcome",
       "from": "./page-welcome.tsx"
+    },
+    {
+      "id": "SingleShell",
+      "from": "@tc96/ui/web"
     }
   ],
-  "edges": []
+  "edges": [
+    {
+      "kind": "contains",
+      "parent": "PageWelcome",
+      "child": "SingleShell"
+    }
+  ]
 }
