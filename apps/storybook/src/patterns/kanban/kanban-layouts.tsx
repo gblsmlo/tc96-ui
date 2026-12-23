@@ -51,7 +51,9 @@ export interface ComposedKanbanProps extends KanbanControls {
   onRecordAdd?: (columnId: string) => void
   onCollapsedGroupIdsChange?: (groupIds: readonly string[]) => void
   onColorChange?: (columnId: string, color: string) => void
-  onRecordMove?: (move: KanbanCardMove<CollectionItem>) => boolean
+  onRecordMove?: (
+    move: KanbanCardMove<CollectionItem>,
+  ) => boolean | Promise<boolean>
 }
 
 export function ComposedKanban({
@@ -131,9 +133,14 @@ export function ComposedKanban({
       loadingCount={2}
       loadingLabel="Carregando card"
       onRecordMove={(move) => {
-        if (onRecordMove && !onRecordMove(move)) return false
-        setColumns((current) => applyCardMove(current, move))
-        return true
+        const settle = (accepted: boolean) => {
+          if (accepted) setColumns((current) => applyCardMove(current, move))
+          return accepted
+        }
+        const answer = onRecordMove?.(move) ?? true
+        return typeof answer === 'boolean'
+          ? settle(answer)
+          : answer.then(settle)
       }}
       renderRecord={(card) => (
         <SampleKanbanCard
@@ -145,6 +152,41 @@ export function ComposedKanban({
           footer={footer}
           menu={menu}
           openTrigger={openTrigger}
+          selected={false}
+        />
+      )}
+    />
+  )
+}
+
+export function DataMovedBoard({
+  onRecordMove,
+}: Readonly<Required<Pick<ComposedKanbanProps, 'onRecordMove'>>>) {
+  const [columns, setColumns] = useState(boardColumns)
+
+  return (
+    <KanbanView<CollectionItem>
+      columns={columns}
+      getGroupActions={() => ({ onRecordAdd: ignore })}
+      getKey={(card) => card.id}
+      getRecordLabel={(card) => card.title}
+      onRecordMove={(move) => {
+        setColumns(applyCardMove(columns, move))
+        void Promise.resolve(onRecordMove(move)).then((accepted) => {
+          if (!accepted) setColumns(columns)
+        })
+        return false
+      }}
+      renderRecord={(card) => (
+        <SampleKanbanCard
+          card={card}
+          description={false}
+          dimmed={false}
+          display="full"
+          fields={false}
+          footer={false}
+          menu={false}
+          openTrigger={false}
           selected={false}
         />
       )}

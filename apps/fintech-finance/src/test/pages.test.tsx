@@ -55,7 +55,7 @@ describe('PageEntries', () => {
     worker.use(http.get('/api/entries/summary', failure, { once: true }))
     renderApp('/entries')
     await expect.element(page.getByText(firstEntry)).toBeVisible()
-    await page.getByRole('button', { name: 'Tentar novamente' }).click()
+    await page.getByRole('button', { name: 'Recarregar saldos' }).click()
     await expect.element(page.getByText('Saldo inicial')).toBeVisible()
   })
 

@@ -4,10 +4,8 @@
   "nodes": [
     { "id": "PageEntries", "from": "./page-entries.tsx" },
     { "id": "PageFrame", "from": "@tc96/ui/web" },
-    {
-      "id": "Stats8",
-      "from": "@tc96/blocks/application/stats/stats-8"
-    },
+    { "id": "Grid", "from": "@tc96/ui/web" },
+    { "id": "MetricWidget", "from": "@tc96/ui/web" },
     { "id": "Finance1", "from": "@tc96/blocks/data/finance/finance-1" },
     {
       "id": "RecordPreview1",
@@ -20,7 +18,8 @@
   ],
   "edges": [
     { "kind": "contains", "parent": "PageEntries", "child": "PageFrame" },
-    { "kind": "contains", "parent": "PageFrame", "child": "Stats8" },
+    { "kind": "contains", "parent": "PageFrame", "child": "Grid" },
+    { "kind": "contains", "parent": "Grid", "child": "MetricWidget" },
     { "kind": "contains", "parent": "PageFrame", "child": "Finance1" },
     {
       "kind": "opens",

@@ -18,7 +18,7 @@ The pattern has no bun tests and no `test/dom.ts`; its interface tests are Story
 
 - `crm/activity-feed-widget.tsx` and `crm/contact-widget.tsx` draw their rows with `ActivityEntryItem` of `activity/`: renaming or moving `activity/components/activity-entry-item.tsx`, `activity/hooks/use-activity-now.ts` or `ActivityGroup` breaks them. `ActivityTimeline` and the widgets' `Activity` type left the catalog on 2026-12-06 (owner); both widgets take `entries: readonly ActivityEntry[]` plus `now`, `locale`, `timeZone` and an optional `schema` for connector entries.
 - `packages/patterns/src/index.ts` re-exports `widgets/index`; the stories import from `@tc96/patterns`, not by path.
-- `stats/metric-widget.tsx` and `stats/area-metric-widget.tsx` import `shared/amount`, `shared/trend-indicator` and `shared/widget-shell` by relative path; moving or renaming those files breaks the `stats` pattern.
+- `stats/metric-widget.tsx` imports `shared/amount`, `shared/trend-indicator` and `shared/widget-shell` by relative path; moving or renaming those files breaks the `stats` pattern.
 - `packages/registry/src/manifest.ts` and `scripts/test-patterns.ts` list `widgets`; `packages/registry/src/manifest.test.ts` asserts the path `parttens/src/widgets/index.ts`. Renaming the folder or the barrel breaks both.
 - `WidgetShell` (`shared/widget-shell.tsx`) renders `Card` from `@tc96/primitives/card`; the registry item for `widgets` depends on that COSS component. `AvatarStack` and `ContactWidget` import `@tc96/primitives/avatar` the same way, and `ProgressRing` renders `GaugeRing` from `@tc96/primitives/gauge`. The meters of `BudgetWidget`, `QuestsWidget`, `XpMeter` and `ProjectCardWidget` are `Gauge`; `RiskScoreWidget` keeps its striped scale on the Base UI `Meter`, and `ShareBar` its own columns.
 
@@ -78,7 +78,7 @@ bun run typecheck && bun run lint && bun run public-api:check
 cd apps/storybook && bunx vitest run --project=storybook src/patterns/widgets
 ```
 
-Interface tests are `play` functions in `apps/storybook/src/patterns/widgets/`: `behavior.stories.tsx` at the root (`Patterns/Widgets/Behavior`: amount, trend indicator, period toggle, shell, expandable list, stat list, progress ring, avatar stack) and `<domain>/behavior.stories.tsx` (`Patterns/Widgets/<Domain>/Behavior`), next to the other five pages of each node. `MetricWidget` and `AreaMetricWidget` moved to the `stats` pattern on 2026-11-24 (`packages/patterns/src/stats/AGENTS.md`). There are no bun tests in this folder. Stories run axe with `test: 'error'`; `crm`, `finance` and `productivity` declare `color-contrast` exceptions on specific stories, and `productivity/behavior.stories.tsx` repeats the calendar one for the agenda play.
+Interface tests are `play` functions in `apps/storybook/src/patterns/widgets/`: `behavior.stories.tsx` at the root (`Patterns/Widgets/Behavior`: amount, trend indicator, period toggle, shell, expandable list, stat list, progress ring, avatar stack) and `<domain>/behavior.stories.tsx` (`Patterns/Widgets/<Domain>/Behavior`), next to the other five pages of each node. `MetricWidget` moved to the `stats` pattern on 2026-11-24 (`packages/patterns/src/stats/AGENTS.md`). There are no bun tests in this folder. Stories run axe with `test: 'error'`; `crm`, `finance` and `productivity` declare `color-contrast` exceptions on specific stories, and `productivity/behavior.stories.tsx` repeats the calendar one for the agenda play.
 
 ## Pointers
 
