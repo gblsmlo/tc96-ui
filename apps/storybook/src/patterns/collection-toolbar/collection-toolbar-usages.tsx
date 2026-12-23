@@ -300,6 +300,14 @@ export function SearchFieldToolbar() {
 
   return (
     <CollectionToolbar
+      center={
+        <CollectionSearchField
+          label="Buscar contatos"
+          onCommit={setSearch}
+          placeholder="Nome, e-mail ou telefone"
+          value={search}
+        />
+      }
       right={
         <>
           <ViewSettings
@@ -338,14 +346,6 @@ export function SearchFieldToolbar() {
           </ViewSettings>
           <Action label="Novo contato" onClick={ignore} />
         </>
-      }
-      left={
-        <CollectionSearchField
-          label="Buscar contatos"
-          onCommit={setSearch}
-          placeholder="Nome, e-mail ou telefone"
-          value={search}
-        />
       }
     />
   )

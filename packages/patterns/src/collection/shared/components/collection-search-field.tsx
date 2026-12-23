@@ -48,18 +48,18 @@ export function CollectionSearchField({
   }
 
   return (
-    <form className={cn('relative', className)} onSubmit={submit}>
+    <form
+      className={cn('flex w-56 items-center gap-2 sm:w-64', className)}
+      onSubmit={submit}
+    >
       <MagnifyingGlassIcon
         aria-hidden="true"
-        className="pointer-events-none absolute top-1/2 left-2.5 z-1 size-4 -translate-y-1/2 text-muted-foreground"
+        className="size-4 shrink-0 text-muted-foreground"
       />
       <ToolbarInput
         render={
-          // O recuo vai no invólucro do Input, não no campo: só o invólucro
-          // aceita classe, e é ele que abre o espaço para a lupa.
           <Input
             aria-label={label}
-            className="w-56 ps-6 sm:w-64"
             nativeInput
             onChange={(event) => {
               setDraft(event.target.value)
