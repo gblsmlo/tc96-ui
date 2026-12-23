@@ -2,6 +2,7 @@
 
 import { CaretDownIcon, DotsThreeIcon, PlusIcon } from '@phosphor-icons/react'
 import { Button } from '@tc96/primitives/button'
+import { Input } from '@tc96/primitives/input'
 import { Menu, MenuPopup, MenuTrigger } from '@tc96/primitives/menu'
 import {
   Popover,
@@ -101,9 +102,8 @@ export function ViewSwitcherSearch({
 }: Readonly<ViewSwitcherSearchProps>): ReactElement {
   return (
     <div className="pb-1" data-slot="view-switcher-search">
-      <input
+      <Input
         aria-label={label}
-        className="h-8 w-full rounded-md bg-transparent px-2 text-sm outline-none placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring"
         onChange={(event) => onValueChange(event.target.value)}
         placeholder={placeholder}
         type="search"
