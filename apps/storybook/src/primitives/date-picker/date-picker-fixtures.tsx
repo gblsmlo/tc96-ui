@@ -1,6 +1,6 @@
 import type { DateRange } from '@daypicker/react'
 import { CalendarBlankIcon } from '@phosphor-icons/react'
-import type { Decorator } from '@storybook/react-vite'
+import type { ArgTypes, Decorator } from '@storybook/react-vite'
 import {
   addDays,
   formatDate,
@@ -44,7 +44,10 @@ export type DatePickerStoryArgs = {
 }
 
 type ComposedDatePickerProps = DatePickerStoryArgs &
-  Pick<CalendarProps, 'captionLayout' | 'mode' | 'numberOfMonths'> & {
+  Pick<
+    CalendarProps,
+    'captionLayout' | 'disabled' | 'mode' | 'numberOfMonths'
+  > & {
     id?: string
   }
 
@@ -64,7 +67,29 @@ export const popupLabels = {
 export const datePickerArgs = {
   icon: true,
   placeholder: 'Pick a date',
+  presets: false,
 }
+
+export const datePickerControls = {
+  include: [
+    'mode',
+    'captionLayout',
+    'numberOfMonths',
+    'presets',
+    'icon',
+    'placeholder',
+  ],
+}
+
+export const datePickerArgTypes = {
+  captionLayout: {
+    control: 'inline-radio',
+    options: ['label', 'dropdown', 'dropdown-months', 'dropdown-years'],
+  },
+  mode: { control: 'inline-radio', options: ['single', 'range'] },
+  numberOfMonths: { control: 'inline-radio', options: [1, 2] },
+  presets: { control: 'boolean' },
+} satisfies Partial<ArgTypes<ComposedDatePickerProps>>
 
 export const fieldLabel = 'Start date'
 
@@ -105,6 +130,7 @@ const DatePickerState = ({
   captionLayout,
   closeOnSelect,
   defaultOpen,
+  disabled,
   icon,
   id,
   initialDate,
@@ -138,6 +164,7 @@ const DatePickerState = ({
   const calendarProps = {
     captionLayout,
     className: presets ? 'max-sm:pb-3 sm:ps-2' : undefined,
+    disabled,
     month,
     numberOfMonths,
     onMonthChange: setMonth,

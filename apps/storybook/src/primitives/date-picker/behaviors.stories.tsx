@@ -118,8 +118,10 @@ export const StaysOpenAfterAPick = meta.story({
       hidden: true,
     })
     await expect(trigger).toHaveAttribute('aria-expanded', 'true')
-    await expect(args.onOpenChange).not.toHaveBeenCalled()
     await expect(popup).toBeVisible()
+    await expect(args.onOpenChange).not.toHaveBeenCalled()
+    await userEvent.keyboard('{Escape}')
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
   },
 })
 
@@ -224,6 +226,28 @@ export const PresetSelectsItsDate = meta.story({
   },
 })
 
+export const DisabledDayIsNotPicked = meta.story({
+  args: { defaultOpen: true, disabled: { before: sampleDate } },
+  play: async ({ args, canvas, userEvent }) => {
+    const popup = await findPopup()
+    const day = within(popup).getByRole('button', {
+      name: 'Monday, March 2nd, 2026',
+    })
+    await expect(day).toBeDisabled()
+    await fireEvent.click(day)
+    await userEvent.click(
+      within(popup).getByRole('button', { name: 'Monday, March 16th, 2026' }),
+    )
+    await userEvent.keyboard('{Escape}')
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+    await expect(
+      canvas.getByRole('button', { name: 'March 16, 2026' }),
+    ).toBeVisible()
+    await expect(args.onPick).toHaveBeenCalledOnce()
+    await expect(args.onPick).toHaveBeenCalledWith(march(16))
+  },
+})
+
 export const DropdownsJumpToAMonth = meta.story({
   args: { captionLayout: 'dropdown', defaultOpen: true },
   play: async ({ userEvent }) => {
@@ -239,15 +263,15 @@ export const DropdownsJumpToAMonth = meta.story({
     await expect(
       await within(popup).findByRole('grid', { name: 'January 2000' }),
     ).toBeVisible()
+    await userEvent.keyboard('{Escape}')
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
   },
 })
 
 export const SelectsTheTypedDateInTheCalendar = meta.story({
   render: (args) => <InputDatePicker {...args} />,
   play: async ({ canvas, userEvent }) => {
-    fireEvent.change(canvas.getByLabelText(inputLabel), {
-      target: { value: '2026-07-09' },
-    })
+    await userEvent.type(canvas.getByLabelText(inputLabel), '2026-07-09')
     await userEvent.click(
       canvas.getByRole('button', { name: inputTriggerLabel }),
     )
@@ -262,6 +286,8 @@ export const SelectsTheTypedDateInTheCalendar = meta.story({
         name: 'Thursday, July 9th, 2026, selected',
       }),
     ).toBeVisible()
+    await userEvent.keyboard('{Escape}')
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
   },
 })
 
