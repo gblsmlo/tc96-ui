@@ -65,7 +65,7 @@ export function KanbanColumnSettings({
           {colorOptions ? (
             <fieldset className="flex flex-col gap-2">
               <legend className="mb-2 text-muted-foreground text-xs">
-                {actions.colorLabel ?? 'Cor'}
+                {actions.colorLabel ?? 'Color'}
               </legend>
               <div
                 className="flex flex-wrap gap-2"
@@ -107,7 +107,7 @@ export function KanbanColumnSettings({
               data-slot="kanban-column-collapse"
             >
               <label className="text-sm" htmlFor={collapseId}>
-                {actions.collapseLabel ?? 'Recolher coluna'}
+                {actions.collapseLabel ?? 'Collapse column'}
               </label>
               <Switch
                 checked={Boolean(column.collapsed)}

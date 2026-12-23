@@ -37,7 +37,7 @@ export type Revenue2Props<
   search?: string
 }
 
-/** Regiões: the revenue book as a Tabela grouped by region, each region row with the ARR total, the ARR-weighted NRR and the next renewal of its accounts on the page. Controlled: it never fetches, filters, sorts, pages or edits records; every gesture reaches `onStateChange` or `onAction`. Exportar shows with `onAction`, and Expandir tudo or Recolher tudo with `onAction` and `state`. */
+/** Regions: the revenue book as a Table grouped by region, each region row with the ARR total, the ARR-weighted NRR and the next renewal of its accounts on the page. Controlled: it never fetches, filters, sorts, pages or edits records; every gesture reaches `onStateChange` or `onAction`. Export shows with `onAction`, and Expand all or Collapse all with `onAction` and `state`. */
 export function Revenue2<
   const D extends CollectionDefinition = typeof revenue2Definition,
 >(props: Revenue2Props<D>): ReactNode {

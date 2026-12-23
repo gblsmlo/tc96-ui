@@ -9,17 +9,19 @@ import type { DataGridTable } from '../lib/data-grid-features'
 export interface DataGridSelectionSummaryProps<
   TData extends RowData,
 > extends Omit<React.ComponentProps<'span'>, 'children'> {
+  /** Text of the count. Defaults to `{count} selected`. */
+  countLabel?: (count: number) => string
   /** Table whose selected rows are counted. */
   table: DataGridTable<TData>
 }
 
-/** Live-region count of selected rows, as `N selecionado(s)`. */
+/** Live-region count of selected rows, as `N selected`. */
 export function DataGridSelectionSummary<TData extends RowData>({
   className,
+  countLabel = (count) => `${count} selected`,
   table,
   ...props
 }: DataGridSelectionSummaryProps<TData>): React.ReactElement {
-  const count = table.getSelectedRowModel().rows.length
   return (
     <span
       aria-live="polite"
@@ -30,7 +32,7 @@ export function DataGridSelectionSummary<TData extends RowData>({
       data-slot="data-grid-selection-summary"
       {...props}
     >
-      {count} {count === 1 ? 'selecionado' : 'selecionados'}
+      {countLabel(table.getSelectedRowModel().rows.length)}
     </span>
   )
 }

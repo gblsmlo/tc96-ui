@@ -20,7 +20,7 @@ export interface SettingsIntegration6App {
   name: string
 }
 
-/** The texts of the block; every key has a pt-BR default. */
+/** The texts of the block; every key has an English default. */
 export interface SettingsIntegration6Labels extends SettingsLoadLabels {
   connect: string
   connectAction: (name: string) => string
@@ -39,7 +39,7 @@ export interface SettingsIntegration6Props extends SettingsLoadProps {
   apps: SettingsIntegration6App[]
   /** Merged into the root element's classes. */
   className?: string
-  /** Overrides the pt-BR texts of the block; keys left out keep their defaults. */
+  /** Overrides the English texts of the block; keys left out keep their defaults. */
   labels?: Partial<SettingsIntegration6Labels>
   /** Called with the app id when its connect button is clicked. */
   onConnect?: (appId: string) => void

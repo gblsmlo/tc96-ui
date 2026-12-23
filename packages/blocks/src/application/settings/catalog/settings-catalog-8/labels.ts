@@ -5,27 +5,28 @@ import type {
 } from './types'
 
 const accountTypeLabels: Record<SettingsCatalog8AccountType, string> = {
-  bank: 'Banco',
-  cash: 'Dinheiro',
+  bank: 'Bank',
+  cash: 'Cash',
 }
 
 export const defaultSettingsCatalog8Labels: SettingsCatalog8Labels = {
   ...defaultSettingsLoadLabels,
-  errorTitle: 'Não foi possível carregar as contas',
-  loading: 'Carregando contas',
+  errorTitle: 'Could not load the accounts',
+  loading: 'Loading accounts',
   accountType: (type) => accountTypeLabels[type],
-  actions: (name) => `Ações de ${name}`,
-  archive: 'Arquivar',
-  archived: 'Arquivadas',
-  default: 'Padrão',
+  actions: (name) => `Actions for ${name}`,
+  archive: 'Archive',
+  archived: 'Archived',
+  default: 'Default',
   description:
-    'Bancos e caixas onde os lançamentos são liquidados. Novos lançamentos começam na conta padrão.',
-  edit: 'Editar',
-  emptyDescription: 'Crie uma conta para começar a registrar lançamentos.',
-  emptyTitle: 'Nenhuma conta ainda',
-  makeDefault: 'Tornar padrão',
-  newAccount: 'Nova conta',
-  opening: (type, balance, date) => `${type} · Abre com ${balance} em ${date}`,
-  restore: 'Restaurar',
-  title: 'Contas',
+    'Banks and cash registers where entries are settled. New entries start on the default account.',
+  edit: 'Edit',
+  emptyDescription: 'Create an account to start recording entries.',
+  emptyTitle: 'No accounts yet',
+  makeDefault: 'Make default',
+  newAccount: 'New account',
+  opening: (type, balance, date) =>
+    `${type} · Opens with ${balance} on ${date}`,
+  restore: 'Restore',
+  title: 'Accounts',
 }

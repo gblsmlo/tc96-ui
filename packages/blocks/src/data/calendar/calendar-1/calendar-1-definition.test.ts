@@ -1,9 +1,11 @@
 import { describe, expect, it } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import {
+  emptyValueLabels,
   eventCalendarLabels,
   propertyIcons,
   propertyLabels,
+  statusLabels,
   viewSettingsIcons,
 } from '@tc96/primitives/lib/vocabulary'
 import { calendar1Definition } from './calendar-1-definition'
@@ -32,6 +34,12 @@ describe('calendar1Definition', () => {
     expect<Record<string, string>>(
       calendar1Definition.labels.options.calendar,
     ).toEqual(eventCalendarLabels)
+    expect<string>(calendar1Definition.texts.completedCaption).toBe(
+      statusLabels.done,
+    )
+    expect<string>(calendar1Definition.texts.noLocation).toBe(
+      emptyValueLabels.display(calendar1Definition.labels.columns.location),
+    )
   })
 
   it('names only icons the vocabulary resolves', () => {

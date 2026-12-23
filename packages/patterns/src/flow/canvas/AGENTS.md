@@ -11,7 +11,7 @@ A controlled graph editor on `@xyflow/react`: `FlowCanvas` (its own `ReactFlowPr
 | `composition/flow-canvas-minimap/` | `FlowCanvasMinimap` |
 | `components/` | the node (`flow-step-node.tsx`), the edge and its controls, the node toolbar, context menu and actions menu, the shortcuts popover, the empty state and small helpers; never public except `FlowShortcutsPopover` |
 | `hooks/` | `useFlowShortcuts` (key handler for the canvas wrapper; it ignores events whose target is outside the wrapper) and `useFlowDrop` (`onDragOver` and `onDrop` over `screenToFlowPosition`) |
-| `lib/` | `to-react-flow.ts` (steps and connections to nodes and edges, move, drag-end, selection and measured-size helpers), `steps.ts` (kind, icons, action lists), `labels.ts` (pt-BR defaults), `variants.ts` (every class) |
+| `lib/` | `to-react-flow.ts` (steps and connections to nodes and edges, move, drag-end, selection and measured-size helpers), `steps.ts` (kind, icons, action lists), `labels.ts` (English defaults), `variants.ts` (every class) |
 | `store/` | `flow-canvas-context.ts`: mode, labels, icons, connections and callbacks for the node, edge and controls |
 | `types/` | the props, labels and the React Flow node and edge types |
 | `core.ts` | the React-free vocabulary of the whole `flow` family (`FlowStep`, `FlowConnection`, `tidyTree`, `flowStepNodeSize`, `parseStepTransfer`, ...), with `core.test.ts`; owned by the plan, not edited by the canvas. `flowStepNodeSize` moved here from `lib/steps.ts` in T5 so a template reaches it through `@tc96/patterns/flow/canvas/core`, the only `.ts` entry of the `exports` map |

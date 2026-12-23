@@ -27,7 +27,7 @@ export interface Card7Item {
   label: string
 }
 
-/** Texts of `Card7`; every key has a pt-BR default. */
+/** Texts of `Card7`; every key has an English default. */
 export interface Card7Labels extends CardLoadLabels {
   action: string
   items: string
@@ -46,7 +46,7 @@ export interface Card7Props extends CardLoadProps {
   currency?: string
   /** Rows of the list, each with an icon, a label and a raw amount the block formats. */
   items?: readonly Card7Item[]
-  /** Texts of the block; any key left out keeps its pt-BR default. */
+  /** Texts of the block; any key left out keeps its English default. */
   labels?: Partial<Card7Labels>
   /** Locale used to format amounts. Defaults to `en-US`. */
   locale?: string

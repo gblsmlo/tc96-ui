@@ -24,6 +24,8 @@ export { CalendarMonthGrid } from './components/calendar-month-grid'
 export type { CalendarTimeGridProps } from './components/calendar-time-grid'
 export { CalendarTimeGrid } from './components/calendar-time-grid'
 export * from './composition/index'
+export type { CalendarViewLabels } from './lib/calendar-labels'
+export { defaultCalendarViewLabels } from './lib/calendar-labels'
 export type {
   CalendarDate,
   CalendarItemPlacement,

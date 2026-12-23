@@ -13,21 +13,27 @@ import {
   recordDialogCalendarScheduleDay,
   recordDialogCalendarSlotSchedule,
 } from '../../shared/calendar-schedule'
-import { calendarRecordDialogSchema } from '../../shared/calendar-schema-ui'
+import {
+  type CalendarRecordDialogSchema,
+  calendarRecordDialogSchema,
+} from '../../shared/calendar-schema-ui'
 import type { RecordDialogCalendarProps } from '../../shared/calendar-types'
 
-/** The create dialog of a calendar event with one labeled row per property: `RecordDialogForm` in its row layout, drawn from `calendarRecordDialogSchema` (`shared/calendar-schema-ui.ts`, the file to edit), each value a `badge` with the property icon inside it. Date (day, time window, repeat and reminders), Tipo, Local and Convidados show first; the menu adds Agenda and Disponibilidade. Labels and icons come from the vocabulary; texts are pt-BR. For an edit, `draft` fills the form with the entry and `texts` renames the title and hides Criar outro (`createMore: ''`). It never saves and never fetches: `onCreate` receives the values with the day and time window already turned into ISO `start` and `end`, and a missing time or an end before the start shows its message in the dialog instead of calling it. */
+/** The create dialog of a calendar event with one labeled row per property: `RecordDialogForm` in its row layout, drawn from `calendarRecordDialogSchema` (`shared/calendar-schema-ui.ts`, the file to edit), each value a `badge` with the property icon inside it. Date (day, time window, repeat and reminders), Type, Location and Guests show first; the menu adds Calendar and Availability. Labels and icons come from the vocabulary; texts are English. For an edit, `draft` fills the form with the entry and `texts` renames the title and hides Create another (`createMore: ''`). It never saves and never fetches: `onCreate` receives the values with the day and time window already turned into ISO `start` and `end`, and a missing time or an end before the start shows its message in the dialog instead of calling it. */
 export function RecordDialogCalendar1({
   displayLabels,
   draft,
+  labels,
   locale = 'en-US',
   onCreate,
   people,
+  schema,
   slot = defaultRecordDialogCalendarSlot,
   timeZone = RECORD_DIALOG_CALENDAR_TIME_ZONE,
-  titleAncestor = 'Agenda',
+  titleAncestor = 'Calendar',
   ...props
 }: Readonly<RecordDialogCalendarProps>) {
+  const messages = { ...recordDialogCalendarMessages, ...labels }
   const defaults = useMemo(
     () => ({
       availability: 'busy' as const,
@@ -55,10 +61,10 @@ export function RecordDialogCalendar1({
           timeZone,
         })
         if (!window.start || !window.end) {
-          throw new Error(recordDialogCalendarMessages.missingTime)
+          throw new Error(messages.missingTime)
         }
         if (window.end <= window.start) {
-          throw new Error(recordDialogCalendarMessages.endBeforeStart)
+          throw new Error(messages.endBeforeStart)
         }
         await onCreate({
           allDay: schedule.allDay,
@@ -77,7 +83,10 @@ export function RecordDialogCalendar1({
         })
       }}
       options={{ guestIds: people }}
-      schema={calendarRecordDialogSchema}
+      schema={
+        (schema as CalendarRecordDialogSchema | undefined) ??
+        calendarRecordDialogSchema
+      }
       timeZone={timeZone}
       titleAncestor={titleAncestor}
       variant="badge"

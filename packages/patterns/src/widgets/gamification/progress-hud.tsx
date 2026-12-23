@@ -18,7 +18,7 @@ export interface ProgressHudProps extends Omit<
   /** Achievement count; the pill is hidden when omitted. */
   achievements?: { total: number; unlocked: number }
   /**
-   * Screen reader text after the achievement count. Defaults to `conquistas`.
+   * Screen reader text after the achievement count. Defaults to `achievements`.
    */
   achievementsLabel?: string
   /** Accessible name of the HUD. */
@@ -27,18 +27,18 @@ export interface ProgressHudProps extends Omit<
   format?: AmountFormatOptions
   /** Current level. */
   level: number
-  /** Text for the current level; receives the level. Defaults to `Nível N`. */
+  /** Text for the current level; receives the level. Defaults to `Level N`. */
   levelLabel?: (level: number) => ReactNode
   /**
    * Accessible name of the XP meter; receives the next level. Defaults to
-   * `Progresso para o nível N`.
+   * `Progress to level N`.
    */
   meterLabel?: (nextLevel: number) => string
   /** Days in a row; the pill is hidden when omitted. */
   streakDays?: number
   /**
-   * Screen reader text after the streak; receives the days. Defaults to `dia
-   * seguido` or `dias seguidos`.
+   * Screen reader text after the streak; receives the days. Defaults to `day in a
+   * row` or `days in a row`.
    */
   streakLabel?: (days: number) => string
   /** XP of the current level and in total. */
@@ -53,15 +53,15 @@ const defaultFormat: AmountFormatOptions = {
 /** Compact bar with level, XP meter, streak and achievements. */
 export function ProgressHud({
   achievements,
-  achievementsLabel = 'conquistas',
+  achievementsLabel = 'achievements',
   'aria-label': ariaLabel,
   className,
   format = defaultFormat,
   level,
-  levelLabel = (value) => `Nível ${value}`,
-  meterLabel = (next) => `Progresso para o nível ${next}`,
+  levelLabel = (value) => `Level ${value}`,
+  meterLabel = (next) => `Progress to level ${next}`,
   streakDays,
-  streakLabel = (days) => (days === 1 ? 'dia seguido' : 'dias seguidos'),
+  streakLabel = (days) => (days === 1 ? 'day in a row' : 'days in a row'),
   xp,
   ...props
 }: Readonly<ProgressHudProps>): ReactElement {

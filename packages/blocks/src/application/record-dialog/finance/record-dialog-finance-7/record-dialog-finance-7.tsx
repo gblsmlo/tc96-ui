@@ -14,6 +14,7 @@ import {
 import {
   financeRecordDialogEditTexts,
   resolveFinanceRecordDialogDisplayLabels,
+  resolveFinanceRecordDialogLabels,
 } from '../../shared/finance-labels'
 import {
   validateFinanceTransfer,
@@ -29,7 +30,7 @@ import {
 } from '../../shared/finance-values'
 import type { RecordDialogFinance7Props } from './types'
 
-/** The create and edit dialog of a transfer between two accounts: `RecordDialogForm` in its row layout, drawn from `financeTransferRecordDialogSchema` (`shared/finance-transfers-schema-ui.ts`, the file to edit). Valor is the title, typed as an amount, `R$ 0,00` while empty and shown in reais once it loses focus; under it, Data (no later than `today`), Conta de origem, Conta de destino (each account with its type icon or its logo, `imageUrl`) and an optional Categoria from `categories`. Valor is above zero and the two accounts differ. Passing `values` edits that record. It never saves and never fetches: `onCreate` receives `amountCents` in integer cents (there is no `title`), Data as `dueOn` (`YYYY-MM-DD`), `accountId`, `counterpartAccountId` and `categoryId`. An app adds, changes or removes properties and steps with `extendRecordDialog` on the schema and passes the result to `schema`; its own `validate` runs beside the two-accounts rule. */
+/** The create and edit dialog of a transfer between two accounts: `RecordDialogForm` in its row layout, drawn from `financeTransferRecordDialogSchema` (`shared/finance-transfers-schema-ui.ts`, the file to edit). Amount is the title, typed as an amount, `R$ 0,00` while empty and shown in reais once it loses focus; under it, Data (no later than `today`), Source account, Destination account (each account with its type icon or its logo, `imageUrl`) and an optional Category from `categories`. Amount is above zero and the two accounts differ. Passing `values` edits that record. It never saves and never fetches: `onCreate` receives `amountCents` in integer cents (there is no `title`), Data as `dueOn` (`YYYY-MM-DD`), `accountId`, `counterpartAccountId` and `categoryId`. An app adds, changes or removes properties and steps with `extendRecordDialog` on the schema and passes the result to `schema`; its own `validate` runs beside the two-accounts rule. */
 export function RecordDialogFinance7<
   S extends RecordDialogDefinition = FinanceTransferRecordDialogSchema,
 >({
@@ -37,17 +38,19 @@ export function RecordDialogFinance7<
   categories,
   defaultValues,
   displayLabels,
+  labels,
   locale = 'en-US',
   options,
   schema,
   texts,
   timeZone,
-  titleAncestor = 'Lançamentos',
+  titleAncestor = 'Entries',
   today,
   validate,
   values,
   ...props
 }: Readonly<RecordDialogFinance7Props<S>>) {
+  const resolved = resolveFinanceRecordDialogLabels(labels)
   const editing = values !== undefined
   const shown: RecordDialogDefinition =
     schema ?? financeTransferRecordDialogSchema
@@ -92,7 +95,8 @@ export function RecordDialogFinance7<
       today={day}
       validate={
         withFinanceRule(
-          validateFinanceTransfer,
+          (current: Readonly<Record<string, unknown>>) =>
+            validateFinanceTransfer(current, resolved.sameAccount),
           validate as Parameters<typeof withFinanceRule>[1],
         ) as RecordDialogFormProps<S>['validate']
       }

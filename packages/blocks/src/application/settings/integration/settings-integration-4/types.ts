@@ -37,7 +37,7 @@ export interface SettingsIntegration4Section {
   title: string
 }
 
-/** The texts of the block; every key has a pt-BR default. */
+/** The texts of the block; every key has an English default. */
 export interface SettingsIntegration4Labels extends SettingsLoadLabels {
   actions: (name: string) => string
   connected: string
@@ -56,7 +56,7 @@ export interface SettingsIntegration4Labels extends SettingsLoadLabels {
 export interface SettingsIntegration4Props extends SettingsLoadProps {
   /** Merged into the root element's classes. */
   className?: string
-  /** Overrides the pt-BR texts of the block; keys left out keep their defaults. */
+  /** Overrides the English texts of the block; keys left out keep their defaults. */
   labels?: Partial<SettingsIntegration4Labels>
   /** Called with the app id and the action picked in its row menu. */
   onAction?: (appId: string, action: SettingsIntegration4Action) => void

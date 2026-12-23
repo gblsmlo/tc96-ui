@@ -38,14 +38,14 @@ export interface CashFlowWidgetProps<
 > extends Omit<ComponentProps<'div'>, 'children' | 'title'> {
   /**
    * Accessible name of the chart. Defaults to the title when it is a string,
-   * else `Gráfico`.
+   * else `Chart`.
    */
   chartLabel?: string
   /** Periods in chart order. */
   data: readonly CashFlowPoint[]
   /** Bar color of the expenses. Defaults to `var(--chart-2)`. */
   expensesColor?: string
-  /** Name of the expenses series. Defaults to `Saídas`. */
+  /** Name of the expenses series. Defaults to `Outflow`. */
   expensesLabel?: ReactNode
   /** Intl formatting options for the amounts. */
   format?: AmountFormatOptions
@@ -53,9 +53,9 @@ export interface CashFlowWidgetProps<
   height?: number
   /** Bar color of the income. Defaults to `var(--chart-1)`. */
   incomeColor?: string
-  /** Name of the income series. Defaults to `Entradas`. */
+  /** Name of the income series. Defaults to `Inflow`. */
   incomeLabel?: ReactNode
-  /** Name of the net result. Defaults to `Saldo`. */
+  /** Name of the net result. Defaults to `Net`. */
   netLabel?: ReactNode
   /** Called with the chosen period. */
   onPeriodChange?: (period: TPeriod) => void
@@ -124,12 +124,12 @@ export function CashFlowWidget<TPeriod extends string = string>({
   className,
   data,
   expensesColor = 'var(--chart-2)',
-  expensesLabel = 'Saídas',
+  expensesLabel = 'Outflow',
   format,
   height = 160,
   incomeColor = 'var(--chart-1)',
-  incomeLabel = 'Entradas',
-  netLabel = 'Saldo',
+  incomeLabel = 'Inflow',
+  netLabel = 'Net',
   onPeriodChange,
   period,
   periodLabel,
@@ -191,7 +191,7 @@ export function CashFlowWidget<TPeriod extends string = string>({
         <div className="grid gap-3">
           <div
             aria-label={
-              chartLabel ?? (typeof title === 'string' ? title : 'Gráfico')
+              chartLabel ?? (typeof title === 'string' ? title : 'Chart')
             }
             className="-mx-1 min-w-0"
             data-slot="cash-flow-widget-chart"

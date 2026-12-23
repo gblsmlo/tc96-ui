@@ -9,7 +9,7 @@ export interface ActionProps {
   className?: string
   /** Disables the action. */
   disabled?: boolean
-  /** Text of the button. Defaults to `Adicionar`. */
+  /** Text of the button. Defaults to `Add`. */
   label?: string
   /** Called when the button is pressed. */
   onClick: () => void
@@ -19,7 +19,7 @@ export interface ActionProps {
 export function Action({
   className,
   disabled = false,
-  label = 'Adicionar',
+  label = 'Add',
   onClick,
 }: Readonly<ActionProps>): ReactElement {
   return (

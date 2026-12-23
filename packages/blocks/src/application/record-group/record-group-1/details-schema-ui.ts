@@ -13,8 +13,8 @@ export const recordGroup1DetailsSchema = defineRecordGroup({
       icon: 'date',
       id: 'birthDate',
       kind: 'date',
-      label: 'Nascimento',
-      placeholder: empty('Nascimento'),
+      label: 'Birth date',
+      placeholder: empty('Birth date'),
     },
     {
       copyable: true,
@@ -22,24 +22,24 @@ export const recordGroup1DetailsSchema = defineRecordGroup({
       id: 'cpf',
       kind: 'text',
       label: 'CPF',
-      placeholder: 'Sem CPF',
+      placeholder: 'No CPF',
     },
     {
       icon: 'case',
       id: 'occupation',
       kind: 'text',
-      label: 'Profissão',
-      placeholder: empty('Profissão'),
+      label: 'Occupation',
+      placeholder: empty('Occupation'),
     },
     {
       icon: 'link',
       id: 'source',
       kind: 'select',
-      label: 'Origem',
-      placeholder: empty('Origem'),
+      label: 'Source',
+      placeholder: empty('Source'),
       options: [
         { label: 'Instagram', value: 'instagram' },
-        { label: 'Indicação', value: 'referral' },
+        { label: 'Referral', value: 'referral' },
         { label: 'Google', value: 'google' },
       ],
     },
@@ -52,10 +52,10 @@ export const recordGroup1DetailsSchema = defineRecordGroup({
     },
   ],
   labels: {
-    empty: 'Nenhuma informação ainda',
-    loading: 'Carregando informações',
+    empty: 'No information yet',
+    loading: 'Loading information',
   },
-  title: 'Mais informações',
+  title: 'More information',
 })
 
 export type RecordGroup1DetailsSchema = typeof recordGroup1DetailsSchema

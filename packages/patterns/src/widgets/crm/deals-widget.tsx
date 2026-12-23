@@ -88,7 +88,7 @@ export interface DealListItemProps extends Omit<
   name: ReactNode
   /** Person in charge of the deal. */
   owner?: AvatarStackPerson
-  /** Accessible name of the owner avatar. Defaults to `Responsável`. */
+  /** Accessible name of the owner avatar. Defaults to `Owner`. */
   ownerLabel?: string
   /** Current stage, shown as a badge. */
   stage?: DealStage
@@ -105,7 +105,7 @@ export function DealListItem({
   icon,
   name,
   owner,
-  ownerLabel = 'Responsável',
+  ownerLabel = 'Owner',
   stage,
   value,
   ...props
@@ -164,7 +164,7 @@ export interface DealsWidgetProps extends Omit<
   action?: ReactNode
   /** Deals in display order. */
   deals: readonly Deal[]
-  /** Text shown when there are no deals. Defaults to `Sem negócios`. */
+  /** Text shown when there are no deals. Defaults to `No deals`. */
   emptyLabel?: ReactNode
   /** Collapse settings of the list. */
   expand?: WidgetExpandProps
@@ -172,7 +172,7 @@ export interface DealsWidgetProps extends Omit<
   format?: AmountFormatOptions
   /**
    * Accessible name of the list. Defaults to the title when it is a string,
-   * else `Negócios`.
+   * else `Deals`.
    */
   listLabel?: string
   /** Accessible name of each owner avatar. */
@@ -186,7 +186,7 @@ export function DealsWidget({
   action,
   className,
   deals,
-  emptyLabel = 'Sem negócios',
+  emptyLabel = 'No deals',
   expand,
   format,
   listLabel,
@@ -211,7 +211,7 @@ export function DealsWidget({
             {(shown) => (
               <DealList
                 aria-label={
-                  listLabel ?? (typeof title === 'string' ? title : 'Negócios')
+                  listLabel ?? (typeof title === 'string' ? title : 'Deals')
                 }
               >
                 {shown.map(({ id, ...deal }) => (

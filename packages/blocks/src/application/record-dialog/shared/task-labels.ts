@@ -1,17 +1,17 @@
 import type { RecordPropertyDisplayLabels } from '@tc96/patterns/properties/composition/record-property-value/record-property-value'
-import { ptBRPropertyLabels } from '@tc96/patterns/properties/core'
+import { defaultPropertyLabels } from '@tc96/patterns/properties/core'
 
 export const recordDialogTaskDisplayLabels = {
-  date: ptBRPropertyLabels.date,
+  date: defaultPropertyLabels.date,
   people: {
-    ...ptBRPropertyLabels.people,
-    add: 'Adicionar responsável',
+    ...defaultPropertyLabels.people,
+    add: 'Add assignee',
     count: (count: number) =>
-      `${count} ${count === 1 ? 'responsável' : 'responsáveis'}`,
+      `${count} ${count === 1 ? 'assignee' : 'assignees'}`,
   },
-  select: ptBRPropertyLabels.select,
-  tags: ptBRPropertyLabels.tags,
-  text: ptBRPropertyLabels.text,
+  select: defaultPropertyLabels.select,
+  tags: defaultPropertyLabels.tags,
+  text: defaultPropertyLabels.text,
 } satisfies RecordPropertyDisplayLabels
 
 export function resolveRecordDialogTaskDisplayLabels(

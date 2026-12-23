@@ -73,9 +73,9 @@ export const propertiesRecordGroupSchema = defineRecordGroup({
       label: propertyLabels.type,
       placeholder: empty(propertyLabels.type),
       options: [
-        { label: 'Atividade interna', value: 'internal' },
-        { label: 'Reunião', value: 'meeting' },
-        { label: 'Ligação', value: 'call' },
+        { label: 'Internal activity', value: 'internal' },
+        { label: 'Meeting', value: 'meeting' },
+        { label: 'Call', value: 'call' },
       ],
     },
     {
@@ -84,9 +84,9 @@ export const propertiesRecordGroupSchema = defineRecordGroup({
       label: propertyLabels.tags,
       placeholder: empty(propertyLabels.tags),
       options: [
-        { label: 'Campanha', value: 'campaign' },
-        { label: 'Proposta', value: 'proposal' },
-        { label: 'Urgente', value: 'urgent' },
+        { label: 'Campaign', value: 'campaign' },
+        { label: 'Proposal', value: 'proposal' },
+        { label: 'Urgent', value: 'urgent' },
       ],
     },
     {
@@ -101,14 +101,14 @@ export const propertiesRecordGroupSchema = defineRecordGroup({
       label: propertyLabels.visibility,
       placeholder: empty(propertyLabels.visibility),
       options: [
-        { label: 'Criador e responsável', value: 'owners' },
-        { label: 'Equipe', value: 'team' },
-        { label: 'Todos', value: 'everyone' },
+        { label: 'Creator and assignee', value: 'owners' },
+        { label: 'Team', value: 'team' },
+        { label: 'Everyone', value: 'everyone' },
       ],
     },
   ],
-  labels: { loading: 'Carregando propriedades' },
-  title: 'Propriedades',
+  labels: { loading: 'Loading properties' },
+  title: 'Properties',
 })
 
 export type PropertiesRecordGroupSchema = typeof propertiesRecordGroupSchema

@@ -46,7 +46,7 @@ describe('accountsForRole', () => {
 describe('accountOptions', () => {
   it('shows the account type after the name', () => {
     expect(accountOptions(accounts, 'expense')[2]).toEqual({
-      label: 'Visa · Cartão de crédito',
+      label: 'Visa · Credit card',
       value: 'card',
     })
     expect(accountOptions(accounts, 'expense')[3]?.label).toBe('Legacy')

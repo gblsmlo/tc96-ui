@@ -41,7 +41,7 @@ export interface DataSelectProps<TValue extends string> {
   variant?: PropertyVariant
 }
 
-/** Renders the select part of `Data`. Takes prepared data through props; it never fetches or persists. */
+/** Renders the select part of `Date`. Takes prepared data through props; it never fetches or persists. */
 export function DataSelect<TValue extends string>({
   ariaLabel,
   onChange,
@@ -74,7 +74,7 @@ export interface DataOwnerProps {
   avatarOnly?: boolean
   /** Called with the new value when the user changes it. */
   onChange?: (ownerId: string) => void
-  /** Owner catalog for the Responsável filter and the owner cells. */
+  /** Owner catalog for the Owner filter and the owner cells. */
   owners: readonly DataPerson[]
   /** Text shown while the field is empty. */
   placeholder: string
@@ -84,7 +84,7 @@ export interface DataOwnerProps {
   variant?: PropertyVariant
 }
 
-/** Renders the owner part of `Data`. Takes prepared data through props; it never fetches or persists. */
+/** Renders the owner part of `Date`. Takes prepared data through props; it never fetches or persists. */
 export function DataOwner({
   ariaLabel,
   avatarOnly = false,
@@ -143,7 +143,7 @@ function formatDateWithTime(
   return formatDate(date, 'dayTime', { locale, timeZone })
 }
 
-/** Renders the date part of `Data`. Takes prepared data through props; it never fetches or persists. */
+/** Renders the date part of `Date`. Takes prepared data through props; it never fetches or persists. */
 export function DataDate({
   ariaLabel,
   displayLabel,

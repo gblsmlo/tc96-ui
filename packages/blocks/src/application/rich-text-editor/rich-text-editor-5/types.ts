@@ -1,9 +1,13 @@
-import type { RichTextValue } from '@tc96/patterns/rich-text-editor'
+import type {
+  RichTextContentLabels,
+  RichTextValue,
+} from '@tc96/patterns/rich-text-editor'
 import type {
   SuggestionAuthor,
   SuggestionChange,
   SuggestionReviewLabels,
 } from '../shared/suggestions'
+import type { RichTextEditor5PlannerData } from './planner-data'
 
 export type RichTextEditor5Author = SuggestionAuthor
 
@@ -70,6 +74,8 @@ export type RichTextEditor5Decision =
   | { action: 'accept-all' | 'reject-all'; changes: RichTextEditor5Change[] }
 
 export interface RichTextEditor5Labels {
+  /** Texts of the to-do checkbox and of the table resize handle; each one defaults to English. */
+  content?: Partial<RichTextContentLabels>
   acceptAll: string
   assistant: string
   bubble: string
@@ -139,6 +145,8 @@ export interface RichTextEditor5Props {
    * Turns a request into a plan or a stream of events; the default is a built-in local planner. Plug a model in here.
    */
   planner?: RichTextEditor5Planner
+  /** Words and texts of the built-in planner; replace them for a document in another language. */
+  plannerData?: RichTextEditor5PlannerData
   /** Milliseconds between steps and edits; `0` runs at once. */
   stepDelay?: number
 }

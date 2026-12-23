@@ -9,7 +9,10 @@ import type { ComponentProps, ReactElement, ReactNode } from 'react'
 import { useId } from 'react'
 import { Bar, BarChart, ResponsiveContainer, Tooltip, XAxis } from 'recharts'
 import { StatList, type WidgetStat } from '../shared/stat-list'
-import { TrendIndicator } from '../shared/trend-indicator'
+import {
+  TrendIndicator,
+  type TrendIndicatorLabels,
+} from '../shared/trend-indicator'
 import { WidgetHeader } from '../shared/widget-header'
 import { WidgetPeriodToggle } from '../shared/widget-period-toggle'
 import { WidgetShell } from '../shared/widget-shell'
@@ -34,11 +37,13 @@ export interface TaskProgressWidgetProps<
   change?: number
   /** Intl formatting options for the change. Defaults to a percentage. */
   changeFormat?: AmountFormatOptions
+  /** Words screen readers hear before the change. Defaults to `Up`, `No change` and `Down`. */
+  trendLabels?: TrendIndicatorLabels
   /** Caption next to the trend badge. */
   changeLabel?: ReactNode
   /**
    * Accessible name of the chart. Defaults to the title when it is a string,
-   * else `Gráfico`.
+   * else `Chart`.
    */
   chartLabel?: string
   /** Bar color. Defaults to `var(--chart-1)`. */
@@ -108,6 +113,7 @@ export function TaskProgressWidget<TPeriod extends string = string>({
   stats,
   title,
   tone = 'default',
+  trendLabels,
   ...props
 }: Readonly<TaskProgressWidgetProps<TPeriod>>): ReactElement {
   const titleId = useId()
@@ -134,6 +140,7 @@ export function TaskProgressWidget<TPeriod extends string = string>({
               <TrendIndicator
                 value={change}
                 {...(changeFormat ? { format: changeFormat } : {})}
+                {...(trendLabels ? { labels: trendLabels } : {})}
               />
               {changeLabel}
             </div>
@@ -148,13 +155,14 @@ export function TaskProgressWidget<TPeriod extends string = string>({
             <TrendIndicator
               value={change}
               {...(changeFormat ? { format: changeFormat } : {})}
+              {...(trendLabels ? { labels: trendLabels } : {})}
             />
             {changeLabel}
           </div>
         ) : null}
         <div
           aria-label={
-            chartLabel ?? (typeof title === 'string' ? title : 'Gráfico')
+            chartLabel ?? (typeof title === 'string' ? title : 'Chart')
           }
           className="-mx-1 min-w-0"
           data-slot="task-progress-chart"

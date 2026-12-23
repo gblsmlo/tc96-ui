@@ -3,20 +3,20 @@ import { defineRecordProperties } from '@tc96/patterns/properties/core'
 
 export const recordPropertiesContacts1Schema = defineRecordProperties({
   properties: [
-    { icon: 'client', id: 'company', kind: 'text', label: 'Empresa' },
+    { icon: 'client', id: 'company', kind: 'text', label: 'Company' },
     {
       copyable: true,
       icon: 'email',
       id: 'email',
       kind: 'text',
-      label: 'E-mail',
+      label: 'Email',
     },
     {
       copyable: true,
       icon: 'phone',
       id: 'phone',
       kind: 'text',
-      label: 'Telefone',
+      label: 'Phone',
     },
     {
       icon: 'person',

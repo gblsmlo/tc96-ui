@@ -72,7 +72,11 @@ describe('crm definitions', () => {
     expect(widen(crm2Definition.labels.columns.tags)).toBe(propertyLabels.tags)
     for (const contacts of [crm1Definition, crm2Definition]) {
       expect(widen(contacts.labels.filters.tags)).toBe(propertyLabels.tags)
-      expect(widen(contacts.labels.options.lead.open)).toBe(stateLabels.open)
+      expect(widen(contacts.labels.options.lead)).toEqual({
+        lost: stateLabels.lost,
+        open: stateLabels.open,
+        won: stateLabels.won,
+      })
     }
   })
 
@@ -137,8 +141,8 @@ describe('crmLeadsCatalogsOf', () => {
     expect(catalogs.ownerColumns).toEqual([{ id: 'ana', label: 'Ana' }])
     expect(catalogs.owners).toHaveLength(2)
     expect(catalogs.originColumns).toEqual([
-      { id: 'referral', label: 'Indicação' },
-      { id: 'website', label: 'Site' },
+      { id: 'referral', label: 'Referral' },
+      { id: 'website', label: 'Website' },
     ])
   })
 })

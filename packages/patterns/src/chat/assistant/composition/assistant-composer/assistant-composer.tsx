@@ -21,11 +21,12 @@ import type { AssistantComposerProps } from '../../types'
 /** A controlled composer: `Enter` sends the trimmed draft, `Shift + Enter` breaks the line. */
 export function AssistantComposer({
   className,
+  labels: labelOverrides,
   onAttach,
   onSend,
   placeholder = assistantDefaultPlaceholder,
 }: Readonly<AssistantComposerProps>): ReactElement {
-  const labels = useAssistantLabels()
+  const labels = useAssistantLabels(labelOverrides)
   const [draft, setDraft] = useState<ComposerValue>([])
 
   return (

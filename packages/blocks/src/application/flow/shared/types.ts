@@ -54,7 +54,7 @@ export interface FlowOwner {
   avatarUrl?: string
   /** Stable id stored in `FlowStepValues.ownerId`. */
   id: string
-  /** Display name shown in the Responsável select. */
+  /** Display name shown in the Owner select. */
   name: string
 }
 
@@ -167,7 +167,7 @@ export interface FlowPageLabels {
 }
 
 export interface FlowEditorProps {
-  /** Mounts the AI assistant card; without it the Pergunte à IA button is not drawn. */
+  /** Mounts the AI assistant card; without it the Ask AI button is not drawn. */
   assistant?: FlowAssistantConfig
   /** Extra classes merged into the page root. */
   className?: string
@@ -187,7 +187,7 @@ export interface FlowEditorProps {
   onConnect?: (connection: FlowConnectInput) => void
   /** Called with the whole list when connections change. */
   onConnectionsChange?: (connections: FlowConnection[]) => void
-  /** Called by Copiar como JSON; without it the menu item is not rendered. */
+  /** Called by Copy as JSON; without it the menu item is not rendered. */
   onCopyJson?: () => void
   /** Called by the run action. */
   onRun?: () => void
@@ -205,7 +205,7 @@ export interface FlowEditorProps {
   onStepsChange?: (steps: FlowStep[]) => void
   /** Called once per drag and once per tidy; use it for one undo entry. */
   onStepsChangeEnd?: (steps: FlowStep[]) => void
-  /** Options of the Responsável select of the step form. */
+  /** Options of the Owner select of the step form. */
   owners?: readonly FlowOwner[]
   /** Last run summary shown in the library card; computed from `steps` when omitted. */
   run?: FlowRunSummary

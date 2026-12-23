@@ -6,7 +6,7 @@ import type { Chat1Labels, Chat1Starter } from './types'
 export interface Chat1StarterViewProps {
   /** Disables the control. */
   disabled: boolean
-  /** Texts the component shows; any key left out keeps its pt-BR default. */
+  /** Texts the component shows; any key left out keeps its English default. */
   labels: Chat1Labels
   /** Called with the prompt the user picked from the starters. */
   onPrompt: (prompt: string) => void

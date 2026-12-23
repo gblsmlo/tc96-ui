@@ -14,7 +14,7 @@ export type Tasks1Props<
   D extends CollectionDefinition = typeof tasks1Definition,
 > = TasksBlockProps<D>
 
-/** A flat list of tasks as Lista, Kanban or Tabela, on `Collection` with `tasks1Definition` and `tasks1Parts` by default. Controlled: it never fetches, filters, sorts, pages or edits tasks. */
+/** A flat list of tasks as List, Kanban or Table, on `Collection` with `tasks1Definition` and `tasks1Parts` by default. Controlled: it never fetches, filters, sorts, pages or edits tasks. */
 export function Tasks1<
   const D extends CollectionDefinition = typeof tasks1Definition,
 >(props: Tasks1Props<D>): ReactNode {

@@ -3,12 +3,12 @@ import type { Login3Labels } from './types'
 
 export const defaultLogin3Labels: Login3Labels = {
   ...defaultAuthCommonLabels,
-  asideLabel: 'Informações sobre o produto',
-  description: 'Informe seu e-mail e sua senha para acessar a conta.',
-  forgotPassword: 'Esqueceu a senha?',
-  noAccount: 'Não tem uma conta?',
-  remember: 'Lembrar de mim',
-  signup: 'Criar conta',
-  submit: 'Entrar',
-  title: 'Entrar',
+  asideLabel: 'Product information',
+  description: 'Enter your email and password to access your account.',
+  forgotPassword: 'Forgot your password?',
+  noAccount: 'Do not have an account?',
+  remember: 'Remember me',
+  signup: 'Create account',
+  submit: 'Sign in',
+  title: 'Sign in',
 }

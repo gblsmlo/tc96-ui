@@ -42,6 +42,8 @@ export interface KanbanColumnProps<TCard = unknown> {
   getCardDragId?: (card: TCard) => string
   /** Accessible name of a card. */
   getRecordLabel?: (card: TCard) => string
+  /** Accessible name of a card that can be dragged, given its label. Defaults to `Move {label}`. */
+  getRecordMoveLabel?: (label: string) => string
   /** Whether a card drags while `sortableCards` is on. */
   getRecordCanMove?: (card: TCard) => boolean
   /** Renders skeleton cards. */
@@ -87,6 +89,7 @@ interface KanbanColumnCardsProps<TCard> {
   emptyGroupLabel: ReactNode
   getCardDragId?: (card: TCard) => string
   getRecordLabel: (card: TCard) => string
+  getRecordMoveLabel: (label: string) => string
   getRecordCanMove?: (card: TCard) => boolean
   getKey: (card: TCard) => string | number
   loading: boolean
@@ -102,6 +105,7 @@ function KanbanColumnCards<TCard>({
   emptyGroupLabel,
   getCardDragId,
   getRecordLabel,
+  getRecordMoveLabel,
   getRecordCanMove,
   getKey,
   loading,
@@ -136,7 +140,7 @@ function KanbanColumnCards<TCard>({
     <KanbanColumnCard
       card={card}
       columnId={column.id}
-      dragLabel={`Mover card ${getRecordLabel(card)}`}
+      dragLabel={getRecordMoveLabel(getRecordLabel(card))}
       index={index}
       key={getKey(card)}
       renderRecord={renderRecord}
@@ -207,6 +211,7 @@ export function KanbanColumn<TCard>({
   className,
   getCardDragId,
   getRecordLabel = (card) => String(getKey(card)),
+  getRecordMoveLabel = (label) => `Move ${label}`,
   getRecordCanMove,
   loading = false,
   loadingAnatomy,
@@ -247,6 +252,7 @@ export function KanbanColumn<TCard>({
         column={column}
         emptyGroupLabel={emptyGroupLabel}
         getRecordLabel={getRecordLabel}
+        getRecordMoveLabel={getRecordMoveLabel}
         {...(getRecordCanMove ? { getRecordCanMove } : {})}
         getKey={getKey}
         loading={loading}

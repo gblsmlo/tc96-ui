@@ -15,7 +15,7 @@ export type RecordDialogFinance2Props<
 > = FinanceRecordDialogBaseProps<S> & {
   /** Accounts with their type; the default account, never a card, starts selected. */
   accounts: readonly FinanceRecordDialogAccount[]
-  /** When false, Reembolsável pelo cliente stays off and locked, with a hint to link a contract to the case. Defaults to true. */
+  /** When false, Reimbursable by the client stays off and locked, with a hint to link a contract to the case. Defaults to true. */
   canReimburse?: boolean
   /** Categories with their direction; the income ones are left out. */
   categories: readonly FinanceRecordDialogCategoryOption[]

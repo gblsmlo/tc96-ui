@@ -127,18 +127,18 @@ const valuesStep = {
 
 const entryTexts = {
   ...financeRecordDialogCommonTexts,
-  submitting: 'Criando…',
-  title: 'Novo lançamento',
-  titleRequired: 'Dê uma descrição ao lançamento.',
+  submitting: 'Creating…',
+  title: 'New entry',
+  titleRequired: 'Give the entry a description.',
 } as const
 
 const headlineOf = (placeholder: string) => ({
-  title: { label: 'Descrição', placeholder, required: true },
+  title: { label: 'Description', placeholder, required: true },
 })
 
 export const financeLawtechIncomeRecordDialogSchema = defineRecordDialog({
   key: 'finance-entry-lawtech-income',
-  headline: headlineOf('Descrição da receita'),
+  headline: headlineOf('Revenue description'),
   properties: [
     amount,
     dueOn,
@@ -194,12 +194,12 @@ export const financeLawtechIncomeRecordDialogSchema = defineRecordDialog({
       properties: ['categoryId', 'costCenterId', 'ownerId'],
     },
   ],
-  texts: { ...entryTexts, submit: 'Criar receita' },
+  texts: { ...entryTexts, submit: 'Create revenue' },
 })
 
 export const financeLawtechExpenseRecordDialogSchema = defineRecordDialog({
   key: 'finance-entry-lawtech-expense',
-  headline: headlineOf('Descrição da despesa'),
+  headline: headlineOf('Expense description'),
   properties: [
     amount,
     dueOn,
@@ -228,12 +228,12 @@ export const financeLawtechExpenseRecordDialogSchema = defineRecordDialog({
       properties: ['caseId', 'categoryId', 'costCenterId', 'ownerId'],
     },
   ],
-  texts: { ...entryTexts, submit: 'Criar despesa' },
+  texts: { ...entryTexts, submit: 'Create expense' },
 })
 
 export const financeSaasIncomeRecordDialogSchema = defineRecordDialog({
   key: 'finance-entry-saas-income',
-  headline: headlineOf('Descrição da receita'),
+  headline: headlineOf('Revenue description'),
   properties: [amount, dueOn, installments, account, client, category, owner],
   defaults: [
     'amountCents',
@@ -252,12 +252,12 @@ export const financeSaasIncomeRecordDialogSchema = defineRecordDialog({
       properties: ['clientId', 'categoryId', 'ownerId'],
     },
   ],
-  texts: { ...entryTexts, submit: 'Criar receita' },
+  texts: { ...entryTexts, submit: 'Create revenue' },
 })
 
 export const financeSaasExpenseRecordDialogSchema = defineRecordDialog({
   key: 'finance-entry-saas-expense',
-  headline: headlineOf('Descrição da despesa'),
+  headline: headlineOf('Expense description'),
   properties: [amount, dueOn, installments, account, category, owner],
   defaults: [
     'amountCents',
@@ -275,7 +275,7 @@ export const financeSaasExpenseRecordDialogSchema = defineRecordDialog({
       properties: ['categoryId', 'ownerId'],
     },
   ],
-  texts: { ...entryTexts, submit: 'Criar despesa' },
+  texts: { ...entryTexts, submit: 'Create expense' },
 })
 
 export const financeEntryRecordDialogSchemas = {

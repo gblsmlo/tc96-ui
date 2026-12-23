@@ -5,6 +5,7 @@ import type {
   RecordDialogValue,
 } from '@tc96/patterns/record-dialog/core'
 import type { AccountType } from '@tc96/primitives/lib/vocabulary'
+import type { FinanceRecordDialogLabelsInput } from './finance-labels'
 
 export type FinanceRecordDialogPerson = PersonPropertyOption
 
@@ -77,6 +78,8 @@ export type FinanceRecordDialogBaseProps<S extends RecordDialogDefinition> =
     RecordDialogFormProps<S>,
     'icons' | 'layout' | 'schema' | 'today' | 'variant'
   > & {
+    /** Overrides the texts that are not in the schema: the account and fee types, the messages of the block's rules and the court payout split. */
+    labels?: FinanceRecordDialogLabelsInput
     /** The schema with the app's own properties, built with `extendRecordDialog` on the block's schema; defaults to the block's schema. */
     schema?: S
     /** The current calendar day (`2026-12-01`): the date the form starts with, and the last day a past-only date accepts. */

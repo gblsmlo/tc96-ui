@@ -10,12 +10,12 @@ import { metricsRecordGroupSchema } from '../shared/record-group/metrics/metrics
 
 export const recordPreview2MatterSchema = defineRecordPreview({
   display: 'tabs',
-  labels: { fallbackTitle: 'Processo', loading: 'Carregando processo' },
+  labels: { fallbackTitle: 'Lawsuit', loading: 'Loading lawsuit' },
   tabs: [
     {
       icon: 'summary',
       id: 'summary',
-      label: 'Resumo',
+      label: 'Summary',
       sections: [
         { group: matterRecordGroupSchema, id: 'properties', kind: 'group' },
         { group: partiesRecordGroupSchema, id: 'parties', kind: 'group' },
@@ -25,7 +25,7 @@ export const recordPreview2MatterSchema = defineRecordPreview({
     {
       icon: 'finance',
       id: 'finance',
-      label: 'Financeiro',
+      label: 'Finance',
       sections: [
         { group: metricsRecordGroupSchema, id: 'metrics', kind: 'group' },
         { group: feesRecordGroupSchema, id: 'fees', kind: 'group' },
@@ -35,7 +35,7 @@ export const recordPreview2MatterSchema = defineRecordPreview({
     {
       icon: 'documents',
       id: 'documents',
-      label: 'Documentos',
+      label: 'Documents',
       sections: [
         { group: documentsRecordGroupSchema, id: 'documents', kind: 'group' },
       ],
@@ -43,7 +43,7 @@ export const recordPreview2MatterSchema = defineRecordPreview({
     {
       icon: 'record',
       id: 'record',
-      label: 'Registro',
+      label: 'Record',
       sections: [{ group: infoRecordGroupSchema, id: 'info', kind: 'group' }],
     },
   ],

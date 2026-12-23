@@ -3,6 +3,7 @@
 import { Text } from '@tc96/primitives/text'
 import type { ReactElement, ReactNode } from 'react'
 import { EditableText } from '../../properties/display/editable-text/editable-text'
+import type { ChecklistLabels } from '../lib/labels'
 import {
   CHECKLIST_TITLE_BUTTON_CLASSNAME,
   CHECKLIST_TITLE_CLASSNAME,
@@ -44,11 +45,13 @@ export function ChecklistItemCard({
 export function ChecklistTitle({
   density,
   item,
+  labels,
   onItemClick,
   onRename,
 }: Readonly<{
   density: ChecklistDensity
   item: ChecklistItem
+  labels: ChecklistLabels
   onItemClick?: ChecklistProps['onItemClick']
   onRename?: (title: string) => void
 }>): ReactElement {
@@ -57,7 +60,7 @@ export function ChecklistTitle({
   if (onItemClick) {
     return (
       <Text
-        aria-label={`Abrir ${item.title}`}
+        aria-label={labels.openItem(item.title)}
         className={CHECKLIST_TITLE_BUTTON_CLASSNAME}
         data-slot="checklist-title"
         onClick={() => onItemClick(item)}
@@ -73,7 +76,7 @@ export function ChecklistTitle({
     return (
       <span className="min-w-0 flex-1" data-slot="checklist-title">
         <EditableText
-          ariaLabel={`Título: ${item.title}`}
+          ariaLabel={labels.itemTitle(item.title)}
           className={CHECKLIST_TITLE_CLASSNAME}
           onCommit={(next) => next && onRename(next)}
           revertWhenEmpty

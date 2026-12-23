@@ -36,7 +36,7 @@ export type SettingsNotificationChannel1Matrix = Record<
   Record<string, boolean>
 >
 
-/** The texts of the block; every key has a pt-BR default. */
+/** The texts of the block; every key has an English default. */
 export interface SettingsNotificationChannel1Labels extends SettingsLoadLabels {
   categories: string
   cell: (event: string, channel: string) => string
@@ -55,7 +55,7 @@ export interface SettingsNotificationChannel1Props extends SettingsLoadProps {
   channels: SettingsNotificationChannel1Channel[]
   /** Merged into the root element's classes. */
   className?: string
-  /** Overrides the pt-BR texts of the block; keys left out keep their defaults. */
+  /** Overrides the English texts of the block; keys left out keep their defaults. */
   labels?: Partial<SettingsNotificationChannel1Labels>
   /** The current state of every event and channel pair. */
   matrix: SettingsNotificationChannel1Matrix

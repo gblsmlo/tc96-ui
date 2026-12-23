@@ -23,7 +23,7 @@ export interface Timeline3Step {
   status: Timeline3Status
 }
 
-/** The texts of `Timeline3`, with pt-BR defaults. */
+/** The texts of `Timeline3`, with English defaults. */
 export interface Timeline3Labels {
   /** Text of the approve button. */
   approve: string

@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs'
 import {
   enVocabularyLabels,
   propertyLabels,
+  stateLabels,
 } from '@tc96/primitives/lib/vocabulary'
 import { initialCollectionState } from '@tc96/patterns/collection/core'
 import { marketing1Definition } from './marketing-1-definition'
@@ -27,6 +28,9 @@ describe('marketing1Definition', () => {
     )
     expect(marketing1Definition.labels.filters.status).toBe(
       propertyLabels.status,
+    )
+    expect<string>(marketing1Definition.labels.options.status.active).toBe(
+      stateLabels.active,
     )
     expect<string>(marketing1Definition.texts.channels.display).toBe(
       enVocabularyLabels.viewSettings.display,

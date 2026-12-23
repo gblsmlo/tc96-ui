@@ -52,7 +52,7 @@ export const financeAlvaraRecordDialogSchema = defineRecordDialog({
       id: 'sucumbenciaPayerId',
       kind: 'select',
       label: financeRecordDialogFieldLabels.sucumbenciaPayer,
-      placeholder: 'Escolher pagador',
+      placeholder: 'Choose payer',
     },
   ],
   defaults: [
@@ -82,9 +82,9 @@ export const financeAlvaraRecordDialogSchema = defineRecordDialog({
   ],
   texts: {
     ...financeRecordDialogCommonTexts,
-    submit: 'Confirmar divisão',
-    submitting: 'Confirmando…',
-    title: 'Registrar alvará',
+    submit: 'Confirm split',
+    submitting: 'Confirming…',
+    title: 'Record court payout',
   },
 })
 

@@ -14,17 +14,17 @@ import type { ReactElement, ReactNode } from 'react'
 import type { FlowPageLabels } from './types'
 
 export interface FlowPageHeaderProps {
-  /** Disables Adicionar passo, for a locked canvas. */
+  /** Disables Add step, for a locked canvas. */
   addStepDisabled?: boolean
-  /** Extra items of the Ações menu. */
+  /** Extra items of the Actions menu. */
   children?: ReactNode
   /** Resolved page labels. */
   labels: FlowPageLabels
   /** Name of the workflow or agent. */
   name: string
-  /** Called by Adicionar passo. */
+  /** Called by Add step. */
   onAddStep?: () => void
-  /** Called by Pergunte à IA; without it the button is not rendered. */
+  /** Called by Ask AI; without it the button is not rendered. */
   onAskAi?: () => void
   /** Called by the run action. */
   onRun?: () => void
@@ -32,7 +32,7 @@ export interface FlowPageHeaderProps {
   running?: boolean
 }
 
-/** Bar of a flow page: the name of the flow and its actions (Atalhos, Pergunte à IA, Adicionar passo, run and the Ações menu). */
+/** Bar of a flow page: the name of the flow and its actions (Shortcuts, Ask AI, Add step, run and the Actions menu). */
 export function FlowPageHeader({
   addStepDisabled = false,
   children,

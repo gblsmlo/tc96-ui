@@ -9,7 +9,7 @@ export interface SettingsWorkspace2Role {
 
 /** A member of the workspace. */
 export interface SettingsWorkspace2Member {
-  /** E-mail shown under the name. */
+  /** Email shown under the name. */
   email: string
   /** Identifies the member in the callbacks. */
   id: string
@@ -23,7 +23,7 @@ export interface SettingsWorkspace2Member {
 
 /** A pending invitation. */
 export interface SettingsWorkspace2Invitation {
-  /** E-mail the invitation was sent to. */
+  /** Email the invitation was sent to. */
   email: string
   /** Identifies the invitation in the callbacks. */
   id: string
@@ -49,7 +49,7 @@ export type SettingsWorkspace2MemberAction = 'remove'
 /** Action ids that `onInvitationAction` reports. */
 export type SettingsWorkspace2InvitationAction = 'resend' | 'revoke'
 
-/** The texts of the block; every key has a pt-BR default. */
+/** The texts of the block; every key has an English default. */
 export interface SettingsWorkspace2Labels extends SettingsLoadLabels {
   actions: (name: string) => string
   invitationMeta: (role: string, sent: string) => string
@@ -71,7 +71,7 @@ export interface SettingsWorkspace2Props extends SettingsLoadProps {
   className?: string
   /** The pending invitations, listed after the members. */
   invitations: SettingsWorkspace2Invitation[]
-  /** Overrides the pt-BR texts of the block; keys left out keep their defaults. */
+  /** Overrides the English texts of the block; keys left out keep their defaults. */
   labels?: Partial<SettingsWorkspace2Labels>
   /** The members to list. */
   members: SettingsWorkspace2Member[]

@@ -5,7 +5,7 @@ import type {
   CollectionRecords,
 } from '../types/collection-records'
 
-const DEFAULT_UNASSIGNED_LABEL = 'Sem valor'
+const DEFAULT_UNASSIGNED_LABEL = 'No value'
 
 interface MutableCollectionGroup<TRecord> extends Omit<
   CollectionGroup<TRecord>,

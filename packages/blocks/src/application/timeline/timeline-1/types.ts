@@ -26,7 +26,7 @@ export interface Timeline1Event {
   time: string
 }
 
-/** The texts of `Timeline1`, with pt-BR defaults. */
+/** The texts of `Timeline1`, with English defaults. */
 export interface Timeline1Labels {
   /** Accessible name of the attachments list. */
   attachments: string

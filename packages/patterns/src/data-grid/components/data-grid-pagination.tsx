@@ -34,14 +34,14 @@ export interface DataGridPaginationButtonLabels {
 }
 
 const defaultButtonLabels: DataGridPaginationButtonLabels = {
-  first: 'Primeira página',
-  last: 'Última página',
-  next: 'Próxima página',
-  previous: 'Página anterior',
+  first: 'First page',
+  last: 'Last page',
+  next: 'Next page',
+  previous: 'Previous page',
 }
 
 const defaultFormatRange = (first: number, last: number, total: number) =>
-  total === 0 ? '0 de 0' : `${first}–${last} de ${total}`
+  total === 0 ? '0 of 0' : `${first}–${last} of ${total}`
 
 /** Structural table `DataGridPagination` reads. */
 export interface PaginatedTable {
@@ -62,11 +62,11 @@ export interface DataGridPaginationProps extends Omit<
   React.ComponentProps<'div'>,
   'children'
 > {
-  /** Accessible names of the page buttons; each one missing keeps its pt-BR default. */
+  /** Accessible names of the page buttons; each one missing keeps its English default. */
   buttonLabels?: Partial<DataGridPaginationButtonLabels>
   /** Formats the visible range text; receives `0, 0, 0` for an empty table. Defaults to `first–last de total`. */
   formatRange?: (first: number, last: number, total: number) => string
-  /** Accessible name of the pagination. Defaults to `Paginação da tabela`. */
+  /** Accessible name of the pagination. Defaults to `Table pagination`. */
   label?: string
   /** Disables every button and the size selector and sets `aria-busy`, keeping the bar mounted while a page loads. */
   loading?: boolean
@@ -89,7 +89,7 @@ export function DataGridPagination({
   buttonLabels: buttonLabelsProp,
   className,
   formatRange = defaultFormatRange,
-  label = 'Paginação da tabela',
+  label = 'Table pagination',
   loading = false,
   pageSizeLabel,
   pageSizeOptions,

@@ -24,11 +24,11 @@ export type Support2Props<
   parts?: CollectionParts<NoInfer<D>, SupportRulesPartsOptions>
   /** The rules in evaluation order; the position column is the index plus one. A drop or a keyboard move reports `reorder`: move the rule and pass the new array. */
   records: readonly SupportRule[]
-  /** Whether the order differs from the saved one; when set, the toolbar shows Restaurar ordem, enabled only when `true`, which reports the `resetOrder` event. */
+  /** Whether the order differs from the saved one; when set, the toolbar shows Restore order, enabled only when `true`, which reports the `resetOrder` event. */
   orderChanged?: boolean
 }
 
-/** Regras de roteamento: the routing rules as a Tabela in evaluation order, reordered by drag or keyboard, each with its switch. Controlled: it never fetches or reorders records; every gesture reaches `onAction`. A row opens only when its record sets `openable`. */
+/** Routing rules: the routing rules as a Table in evaluation order, reordered by drag or keyboard, each with its switch. Controlled: it never fetches or reorders records; every gesture reaches `onAction`. A row opens only when its record sets `openable`. */
 export function Support2<
   const D extends CollectionDefinition = typeof support2Definition,
 >(props: Support2Props<D>): ReactNode {

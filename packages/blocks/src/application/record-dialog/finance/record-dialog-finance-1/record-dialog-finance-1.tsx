@@ -19,8 +19,8 @@ import {
 } from '../../shared/finance-entries-schema-ui'
 import {
   financeRecordDialogEditTexts,
-  financeRecordDialogFeeTypeLabels,
   resolveFinanceRecordDialogDisplayLabels,
+  resolveFinanceRecordDialogLabels,
 } from '../../shared/finance-labels'
 import {
   validateFinanceIncomeAnchor,
@@ -35,7 +35,7 @@ import type { RecordDialogFinance1Props } from './types'
 
 const savedFeeTypes = ['contractual', 'success', 'sucumbencia'] as const
 
-/** The create and edit dialog of a finance entry with one labeled row per property: `RecordDialogForm` in its row layout, drawn from the entry schema of `category` and `type` (`shared/finance-entries-schema-ui.ts`, the file to edit), in steps (Valores, Vínculos, Classificação) when it has more than five rows. A receita and a despesa ask for a Descrição; a transferência between two accounts is `RecordDialogFinance7`. Valor is in cents and above zero, Parcelas is picked from a list (À vista, 2x to 12x, then 18x up to 120x), arrives as text (`'3'`) and renames Vencimento to 1º vencimento above one, Tipo de honorário shows once a Contrato is chosen, and a lawtech receita needs a Contrato or a Caso ou processo. Passing `values` edits that record: Parcelas leaves the form and the title and submit change. It never saves and never fetches: `onCreate` receives the values of the schema, named like a `FinanceEntry`. An app adds, changes or removes properties and steps with `extendRecordDialog` on the schema and passes the result to `schema`; its own `validate` runs beside the block's rules. */
+/** The create and edit dialog of a finance entry with one labeled row per property: `RecordDialogForm` in its row layout, drawn from the entry schema of `category` and `type` (`shared/finance-entries-schema-ui.ts`, the file to edit), in steps (Amounts, Links, Classification) when it has more than five rows. Income and an expense ask for a Description; a transfer between two accounts is `RecordDialogFinance7`. Amount is in cents and above zero, Installments is picked from a list (In full, 2x to 12x, then 18x up to 120x), arrives as text (`'3'`) and renames Payment due to First due date above one, Fee type shows once a Contract is chosen, and a lawtech income needs a Contract or a Case or lawsuit. Passing `values` edits that record: Installments leaves the form and the title and submit change. It never saves and never fetches: `onCreate` receives the values of the schema, named like a `FinanceEntry`. An app adds, changes or removes properties and steps with `extendRecordDialog` on the schema and passes the result to `schema`; its own `validate` runs beside the block's rules. */
 export function RecordDialogFinance1<
   S extends RecordDialogDefinition = FinanceEntryRecordDialogSchema,
 >({
@@ -44,18 +44,20 @@ export function RecordDialogFinance1<
   category,
   defaultValues,
   displayLabels,
+  labels,
   locale = 'en-US',
   options,
   schema,
   texts,
   timeZone,
-  titleAncestor = 'Lançamentos',
+  titleAncestor = 'Entries',
   today,
   type,
   validate,
   values,
   ...props
 }: Readonly<RecordDialogFinance1Props<S>>) {
+  const resolved = resolveFinanceRecordDialogLabels(labels)
   const editing = values !== undefined
   const base: RecordDialogDefinition =
     schema ?? financeEntryRecordDialogSchemas[category][type]
@@ -95,12 +97,12 @@ export function RecordDialogFinance1<
       options={
         {
           ...options,
-          accountId: accountOptions(accounts, type),
+          accountId: accountOptions(accounts, type, resolved.accountTypes),
           categoryId: categoryChoices,
           ...(saved?.feeType === 'success'
             ? {
                 feeType: savedFeeTypes.map((value) => ({
-                  label: financeRecordDialogFeeTypeLabels[value],
+                  label: resolved.feeTypes[value],
                   value,
                 })),
               }
@@ -118,7 +120,8 @@ export function RecordDialogFinance1<
       validate={
         withFinanceRule(
           category === 'lawtech' && type === 'income'
-            ? validateFinanceIncomeAnchor
+            ? (current: Readonly<Record<string, unknown>>) =>
+                validateFinanceIncomeAnchor(current, resolved.anchor)
             : undefined,
           validate as Parameters<typeof withFinanceRule>[1],
         ) as RecordDialogFormProps<S>['validate']

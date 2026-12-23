@@ -12,7 +12,7 @@ import {
 } from '../shared/expandable-list'
 
 const widgetActivitySchema = defineActivity({
-  labels: { empty: 'Sem atividades', filter: 'Filtrar', title: 'Atividades' },
+  labels: { empty: 'No activities', filter: 'Filter', title: 'Activities' },
   version: 1,
 })
 
@@ -21,7 +21,7 @@ export interface WidgetActivityEntriesProps {
   /** Accessible name of the list. */
   'aria-label': string
   className?: string
-  /** Text shown when there are no entries. Defaults to `Sem atividades`. */
+  /** Text shown when there are no entries. Defaults to `No activities`. */
   emptyLabel?: ReactNode
   /** The entries in display order. */
   entries: readonly ActivityEntry[]
@@ -41,7 +41,7 @@ export interface WidgetActivityEntriesProps {
 export function WidgetActivityEntries({
   'aria-label': ariaLabel,
   className,
-  emptyLabel = 'Sem atividades',
+  emptyLabel = 'No activities',
   entries,
   expand,
   locale = defaultDateLocale,

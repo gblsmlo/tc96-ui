@@ -125,8 +125,10 @@ export interface DataTableProps<TData extends RowData>
   onCollapsedGroupIdsChange?: (groupIds: readonly string[]) => void
   /** Renders the content of a group row's cell per visible column; without it the label spans every column. */
   renderGroupCell?: (context: DataTableGroupCellContext<TData>) => ReactNode
-  /** Accessible name of a group's toggle. Receives the visible name. Defaults to `Expandir` or `Recolher` plus that name. */
+  /** Accessible name of a group's toggle. Receives the visible name. Defaults to `Expand` or `Collapse` plus that name. */
   getGroupToggleLabel?: (group: string, collapsed: boolean) => string
+  /** Accessible name of a column's resize handle, given the column label. Defaults to `Resize column {label}`. */
+  getResizeLabel?: (columnLabel: string) => string
   /** Icon shown before a group's label, from the group returned by `getRowGroup`. */
   getGroupIcon?: (group: string) => ReactNode
   /** Enables row reorder and reports each move. Handles render disabled while grouped, sorted or `loading`. */
@@ -181,6 +183,7 @@ export function DataTable<TData extends RowData>({
   onCollapsedGroupIdsChange,
   renderGroupCell,
   getGroupToggleLabel,
+  getResizeLabel,
   getGroupIcon,
   onRowMove,
   rowDragAnnouncements,
@@ -350,7 +353,11 @@ export function DataTable<TData extends RowData>({
                     !header.isPlaceholder &&
                     header.subHeaders.length === 0 &&
                     header.column.getCanResize() ? (
-                      <DataTableResizeHandle header={header} table={table} />
+                      <DataTableResizeHandle
+                        getLabel={getResizeLabel}
+                        header={header}
+                        table={table}
+                      />
                     ) : null}
                   </TableHead>
                 ))}

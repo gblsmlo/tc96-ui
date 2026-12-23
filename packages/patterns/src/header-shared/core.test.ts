@@ -3,8 +3,8 @@ import { defaultHeaderLabels } from './core'
 
 test('the notifications text agrees with the number of unread ones', () => {
   expect([0, 1, 2].map(defaultHeaderLabels.notificationsTrigger)).toEqual([
-    'Notificações',
-    'Notificações, 1 não lida',
-    'Notificações, 2 não lidas',
+    'Notifications',
+    'Notifications, 1 unread',
+    'Notifications, 2 unread',
   ])
 })

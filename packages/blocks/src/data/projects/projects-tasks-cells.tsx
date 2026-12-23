@@ -121,7 +121,7 @@ export const ProjectsTasksStatusCell: ProjectsTasksCell = ({
   />
 )
 
-/** Renders the priority of a task, with Sem prioridade; choosing another reports an `edit` action for `priority`, `null` for none. */
+/** Renders the priority of a task, with No priority; choosing another reports an `edit` action for `priority`, `null` for none. */
 export function ProjectsTasksPriorityCell({
   labels,
   record,

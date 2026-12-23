@@ -31,7 +31,7 @@ const cardFields = [
   { Cell: ProjectsTasksTagsCell, id: 'tags' },
 ] as const
 
-/** Renders a task as a Kanban card: the title that opens it, the description and Vencimento, Prioridade and Tags, each editable in place. */
+/** Renders a task as a Kanban card: the title that opens it, the description and Payment due, Priority and Tags, each editable in place. */
 export function ProjectsTasksKanbanCard(props: ProjectsTasksRecordProps) {
   const { labels, record, report, texts } = props
   return (

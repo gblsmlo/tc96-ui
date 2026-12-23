@@ -6,12 +6,12 @@ import { activityRecordGroupSchema } from '../shared/record-group/list/activity-
 
 export const recordPreview2TaskSchema = defineRecordPreview({
   display: 'tabs',
-  labels: { fallbackTitle: 'Tarefa', loading: 'Carregando tarefa' },
+  labels: { fallbackTitle: 'Task', loading: 'Loading task' },
   tabs: [
     {
       icon: 'overview',
       id: 'overview',
-      label: 'Visão geral',
+      label: 'Overview',
       sections: [
         { group: propertiesRecordGroupSchema, id: 'properties', kind: 'group' },
         { group: scheduleRecordGroupSchema, id: 'schedule', kind: 'group' },
@@ -20,7 +20,7 @@ export const recordPreview2TaskSchema = defineRecordPreview({
     {
       icon: 'activity',
       id: 'activity',
-      label: 'Atividade',
+      label: 'Activity',
       sections: [
         { group: activityRecordGroupSchema, id: 'activity', kind: 'group' },
       ],
@@ -28,7 +28,7 @@ export const recordPreview2TaskSchema = defineRecordPreview({
     {
       icon: 'record',
       id: 'record',
-      label: 'Registro',
+      label: 'Record',
       sections: [{ group: infoRecordGroupSchema, id: 'info', kind: 'group' }],
     },
   ],

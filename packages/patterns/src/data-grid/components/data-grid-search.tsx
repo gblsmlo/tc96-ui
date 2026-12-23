@@ -33,7 +33,7 @@ export interface DataGridSearchProps<
 export function DataGridSearch<TData extends RowData>({
   'aria-label': ariaLabel,
   className,
-  placeholder = 'Buscar…',
+  placeholder = 'Search…',
   table,
   ...props
 }: DataGridSearchProps<TData>): React.ReactElement {

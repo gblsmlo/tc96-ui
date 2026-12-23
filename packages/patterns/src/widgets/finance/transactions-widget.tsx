@@ -139,13 +139,13 @@ export interface TransactionsWidgetProps extends Omit<
   action?: ReactNode
   /**
    * Label of the button that collapses the list; no button when empty.
-   * Defaults to `Ver menos`.
+   * Defaults to `View less`.
    */
   collapseLabel?: ReactNode
   /** Initial state when the list is uncontrolled. Defaults to `false`. */
   defaultExpanded?: boolean
   /**
-   * Text shown when there are no transactions. Defaults to `Sem transações`.
+   * Text shown when there are no transactions. Defaults to `No transactions`.
    */
   emptyLabel?: ReactNode
   /**
@@ -172,16 +172,16 @@ export interface TransactionsWidgetProps extends Omit<
 }
 
 function defaultExpandLabel(hidden: number): ReactNode {
-  return `Ver todas (+${hidden})`
+  return `View all (+${hidden})`
 }
 
 /** Card with a list of transactions that collapses past a number of rows. */
 export function TransactionsWidget({
   action,
   className,
-  collapseLabel = 'Ver menos',
+  collapseLabel = 'View less',
   defaultExpanded = false,
-  emptyLabel = 'Sem transações',
+  emptyLabel = 'No transactions',
   expandLabel = defaultExpandLabel,
   expanded: controlledExpanded,
   format,

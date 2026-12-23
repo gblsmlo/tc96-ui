@@ -29,7 +29,7 @@ export interface CalendarEntry {
 
 /** An entry as the collection draws it: `day` is the key (`YYYY-MM-DD`) of the day the list and the table group it under, never before the first day of the period. */
 export interface CalendarRecord extends CalendarEntry {
-  /** An appointment not yet done: the only entry Cancelar acts on. */
+  /** An appointment not yet done: the only entry Cancel acts on. */
   cancelable: boolean
   day: string
 }
@@ -66,7 +66,7 @@ export interface CalendarPartsOptions {
   readonly onAnchorChange: (anchor: CalendarDate) => void
   /** Called with the period the person picks. */
   readonly onPeriodChange: (period: CalendarPeriod) => void
-  /** The owner catalog of the Responsável cells; the cells render nothing without it. */
+  /** The owner catalog of the Owner cells; the cells render nothing without it. */
   readonly owners: readonly CalendarPerson[]
   readonly period: CalendarPeriod
   readonly today: CalendarDate

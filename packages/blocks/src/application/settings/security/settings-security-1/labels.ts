@@ -3,10 +3,10 @@ import type { SettingsSecurity1Labels } from './types'
 
 export const defaultSettingsSecurity1Labels: SettingsSecurity1Labels = {
   ...defaultSettingsLoadLabels,
-  errorTitle: 'Não foi possível carregar a privacidade',
-  loading: 'Carregando privacidade',
+  errorTitle: 'Could not load the privacy settings',
+  loading: 'Loading privacy settings',
   beta: 'Beta',
-  description: 'Decida o que é coletado e compartilhado sobre sua conta.',
+  description: 'Decide what is collected and shared about your account.',
   pro: 'Pro',
-  title: 'Privacidade',
+  title: 'Privacy',
 }

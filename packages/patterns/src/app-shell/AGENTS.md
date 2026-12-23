@@ -11,7 +11,7 @@ The frame of an application ([ADR 0017](../../../../.specs/adr/0017-app-shell-pa
 | `composition/app-shell-main/` | `AppShellMain`, its header with the breadcrumb, body and footer |
 | `composition/app-shell-<part>/` | one ready part each: navigation, search, workspace switcher, user menu, back button, notifications, projects, usage, sections |
 | `store/` | the context the parts read; a part outside an `AppShell` throws |
-| `core.ts` | the `Shell*` types, the pt-BR labels and `toShellRoutes`, with `core.test.ts` |
+| `core.ts` | the `Shell*` types, the English labels and `toShellRoutes`, with `core.test.ts` |
 
 It imports `widgets/shared/progress-ring` (projects) by file path, and takes the breadcrumb, the search, the notifications and the account items from `header-shared`, which `navbar` uses too.
 

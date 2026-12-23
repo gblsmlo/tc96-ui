@@ -13,7 +13,7 @@ The panel on the left of the flow editors: step types grouped by `group`, each o
 | `components/` | `step-library-skeleton.tsx`, the loading placeholder |
 | `lib/` | `variants.ts`: the class strings and the item `cva` (`collapsed`) |
 | `types/` | the props of the components |
-| `core.ts` | React-free surface: `FlowStepGroup`, `groupStepTypes`, the label types and their pt-BR defaults, with `core.test.ts` |
+| `core.ts` | React-free surface: `FlowStepGroup`, `groupStepTypes`, the label types and their English defaults, with `core.test.ts` |
 
 Import direction: `composition/` → `components/`, `lib/`, `types/`, `core.ts`; `components/` → `lib/`, `core.ts`, `@tc96/ui`, `@tc96/primitives/icon-frame`. Imports into the canvas go only to `../../../canvas/core` (or `../canvas/core` from `core.ts`) and only for types, `FLOW_STEP_TRANSFER_TYPE` and `serializeStepTransfer`; nothing else from `flow/canvas` and never `@xyflow/react`.
 
@@ -32,7 +32,7 @@ Import direction: `composition/` → `components/`, `lib/`, `types/`, `core.ts`;
 - `loading` puts `aria-busy` on the section and renders the skeleton instead of the groups; with no groups and no loading it renders `Empty`.
 - `FlowRunCard` is a `role="region"` named by `labels.title`. Its progress is `completed / total` rounded, zero when `total` is zero, and its `Progress` is named `<title>: <n>%`. The description is the `note` when there is one, otherwise the `summary` label with `{completed}` and `{total}`.
 - `collapsed` hides the title, the hint, the group labels and the item text, but the names stay on the buttons and the groups through `sr-only` and `aria-label`. The panel is 4.25rem wide (`w-17`, `data-collapsed`); the footer is still rendered, so the consumer decides whether to pass one.
-- `labels` are pt-BR by default; a consumer `labels` object merges with the defaults key by key, and the run card `statuses` merge one level down.
+- `labels` are English by default; a consumer `labels` object merges with the defaults key by key, and the run card `statuses` merge one level down.
 
 ## Styling
 

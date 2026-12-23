@@ -43,7 +43,7 @@ export interface AuthBaseProps<TLabels> {
    */
   error?: string
   /**
-   * Overrides the default (Portuguese) labels; a key left out keeps its
+   * Overrides the default (English) labels; a key left out keeps its
    * default.
    */
   labels?: Partial<TLabels>

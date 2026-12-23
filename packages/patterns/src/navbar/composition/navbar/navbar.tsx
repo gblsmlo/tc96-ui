@@ -17,7 +17,7 @@ export interface NavbarProps {
   /** `NavbarStart`, `NavbarCenter` and `NavbarEnd`, each optional, then any `NavbarRow`. */
   children?: ReactNode
   /**
-   * Overrides the texts of the parts; every visible or accessible text has a pt-BR default.
+   * Overrides the texts of the parts; every visible or accessible text has an English default.
    */
   labels?: Partial<NavbarLabels>
   /**

@@ -1,10 +1,9 @@
 import type { EmptyState5Labels } from './types'
 
 export const defaultEmptyState5Labels: EmptyState5Labels = {
-  connect: 'Conectar',
-  connected: 'Conectado',
-  connectors: 'Serviços de armazenamento',
-  description:
-    'Conecte um serviço de armazenamento para importar e sincronizar seus arquivos.',
-  title: 'Nenhum armazenamento conectado',
+  connect: 'Connect',
+  connected: 'Connected',
+  connectors: 'Storage services',
+  description: 'Connect a storage service to import and sync your files.',
+  title: 'No storage connected',
 }

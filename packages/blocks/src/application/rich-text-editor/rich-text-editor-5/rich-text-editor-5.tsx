@@ -32,7 +32,8 @@ import {
 import { AssistantChat, type AssistantTurn } from './assistant-chat'
 import { passageLines } from './document-text'
 import { defaultRichTextEditor5Labels } from './labels'
-import { defaultPlanner, matchTask, selectionTasks } from './planner'
+import { createPlanner, matchTask, selectionTasks } from './planner'
+import { defaultPlannerData } from './planner-data'
 import { SelectionBubble } from './selection-bubble'
 import type {
   RichTextEditor5Finding,
@@ -43,7 +44,7 @@ import type {
 import { type Passage, useAssistantRun } from './use-assistant-run'
 import { caretPosition, jumpToText, pruneEmptyBlocks } from './write-edit'
 
-const assistantId = 'assistente'
+const assistantId = 'assistant'
 
 function SelectionWatcher({
   onSelection,
@@ -65,7 +66,8 @@ export function RichTextEditor5({
   locale,
   onChange,
   onDecision,
-  planner = defaultPlanner,
+  plannerData = defaultPlannerData,
+  planner = createPlanner(plannerData),
   stepDelay = 450,
 }: Readonly<RichTextEditor5Props>) {
   const labels: RichTextEditor5Labels = {
@@ -221,7 +223,7 @@ export function RichTextEditor5({
   }, [composerFocus])
 
   const request = (text: string) => {
-    const task = matchTask(text)
+    const task = matchTask(text, plannerData)
     if (!task) {
       addTurn({ fallback: text, kind: 'fallback', prompt: text })
       return
@@ -297,6 +299,7 @@ export function RichTextEditor5({
           <RichTextEditor
             locale={locale}
             aria-label={labels.document}
+            contentLabels={labels.content}
             contentClassName="min-h-96 leading-7"
             editor={editor}
             floatingToolbar={false}

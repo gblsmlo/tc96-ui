@@ -3,7 +3,7 @@ import { defineRecordProperties } from '@tc96/patterns/properties/core'
 
 export const recordPropertiesNotes1Schema = defineRecordProperties({
   properties: [
-    { icon: 'person', id: 'owner', kind: 'person', label: 'Autor' },
+    { icon: 'person', id: 'owner', kind: 'person', label: 'Author' },
     {
       display: 'count',
       icon: 'tags',
@@ -22,7 +22,7 @@ export const recordPropertiesNotes1Schema = defineRecordProperties({
       icon: 'schedule',
       id: 'updatedAt',
       kind: 'date',
-      label: 'Atualizado em',
+      label: 'Updated',
       readOnly: true,
     },
   ],

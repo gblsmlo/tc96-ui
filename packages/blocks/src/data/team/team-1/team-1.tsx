@@ -18,11 +18,11 @@ export type Team1Props<
   definition?: D
   /** Overrides the default `team1Parts` map, typically produced with `defineCollectionParts`. */
   parts?: CollectionParts<NoInfer<D>, TeamPartsOptions>
-  /** The state of Mostrar membros pausados; when set, the toolbar shows the switch, which reports the `showPaused` event. The block does not filter `records` by it. */
+  /** The state of Show paused members; when set, the toolbar shows the switch, which reports the `showPaused` event. The block does not filter `records` by it. */
   showPaused?: boolean
 }
 
-/** The team members as a Tabela built on `Collection` with `team1Definition` and `team1Parts` by default: avatar with presence, role, team, rating, last seen, activity, priority, location and join date, with sort, displayed columns, row height, the Papel and Time filters and Salvar preferência in the display menu, and the pagination with Linhas por página (10, 20 or 50). Controlled: it never fetches, filters, sorts or pages; the sort, the filters, the density, the visible columns, the page and the page size are `state`, while Mostrar membros pausados is a consumer value reported as the `showPaused` event. The filter options come from `catalogs` (`teamCatalogsOf`). A row opens only when its record sets `openable`. */
+/** The team members as a Table built on `Collection` with `team1Definition` and `team1Parts` by default: avatar with presence, role, team, rating, last seen, activity, priority, location and join date, with sort, displayed columns, row height, the Papel and Time filters and Save preference in the display menu, and the pagination with Rows per page (10, 20 or 50). Controlled: it never fetches, filters, sorts or pages; the sort, the filters, the density, the visible columns, the page and the page size are `state`, while Show paused members is a consumer value reported as the `showPaused` event. The filter options come from `catalogs` (`teamCatalogsOf`). A row opens only when its record sets `openable`. */
 export function Team1<
   const D extends CollectionDefinition = typeof team1Definition,
 >(props: Team1Props<D>): ReactNode {

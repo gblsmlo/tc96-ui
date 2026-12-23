@@ -75,7 +75,7 @@ export interface Dashboard5CountSummaryItem {
 
 /**
  * User-visible and screen-reader strings of Dashboard5; pass a partial object
- * to override the pt-BR defaults.
+ * to override the English defaults.
  */
 export interface Dashboard5Labels {
   agendaLink: string

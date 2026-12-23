@@ -25,7 +25,7 @@ export interface QuestsWidgetProps extends Omit<
   description?: ReactNode
   /** Icon color of a done quest. Defaults to `var(--success-foreground)`. */
   doneColor?: string
-  /** Badge text of a done quest. Defaults to `Concluída`. */
+  /** Badge text of a done quest. Defaults to `Completed`. */
   doneLabel?: ReactNode
   /** Collapse settings of the list. */
   expand?: WidgetExpandProps
@@ -52,7 +52,7 @@ export function QuestsWidget({
   className,
   description,
   doneColor = 'var(--success-foreground)',
-  doneLabel = 'Concluída',
+  doneLabel = 'Completed',
   expand,
   quests,
   title,

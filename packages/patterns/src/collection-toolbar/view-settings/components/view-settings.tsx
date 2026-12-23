@@ -96,9 +96,9 @@ export function ViewSettings<TMode extends string = string>({
   activeFilterCount = 0,
   children,
   className,
-  clearLabel = 'Limpar filtros',
+  clearLabel = 'Clear filters',
   formatTriggerLabel = defaultTriggerLabel,
-  label = 'Exibição',
+  label = 'Display',
   mode,
   modeLayout,
   modes = [],
@@ -107,9 +107,9 @@ export function ViewSettings<TMode extends string = string>({
   onReset,
   onSavePreference,
   resetDisabled = false,
-  resetLabel = 'Redefinir',
+  resetLabel = 'Reset',
   savePreferenceDisabled = false,
-  savePreferenceLabel = 'Salvar preferência',
+  savePreferenceLabel = 'Save preference',
 }: Readonly<ViewSettingsProps<TMode>>): ReactElement {
   const normalizedActiveCount = Math.max(0, activeFilterCount)
   const triggerLabel = normalizedActiveCount

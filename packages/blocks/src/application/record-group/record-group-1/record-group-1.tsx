@@ -5,13 +5,13 @@ import type {
   RecordGroupFieldsDefinition,
   RecordGroupViewProps,
 } from '@tc96/patterns/record-group/core'
-import { recordGroupLabelsPtBr } from '../shared/labels'
+import { recordGroupLabels } from '../shared/labels'
 
 export type RecordGroup1Props<
   S extends RecordGroupFieldsDefinition = RecordGroupFieldsDefinition,
 > = RecordGroupViewProps<S>
 
-/** A record group built from a `display: 'fields'` schema made with `defineRecordGroup`, rendered as rows of label and value: one `RecordGroupRow` per field of the schema, with the property display of its kind or a toned badge. The schemas sit next to it (`<category>-schema-ui.ts`, the files to edit). Texts are pt-BR by default and dates `en-US`; `labels`, `locale` and `calendarLocale` override them. It holds no state: values arrive through `value` and leave through the handlers. */
+/** A record group built from a `display: 'fields'` schema made with `defineRecordGroup`, rendered as rows of label and value: one `RecordGroupRow` per field of the schema, with the property display of its kind or a toned badge. The schemas sit next to it (`<category>-schema-ui.ts`, the files to edit). Texts are English by default and dates `en-US`; `labels`, `locale` and `calendarLocale` override them. It holds no state: values arrive through `value` and leave through the handlers. */
 export function RecordGroup1<S extends RecordGroupFieldsDefinition>({
   labels,
   locale = 'en-US',
@@ -20,7 +20,7 @@ export function RecordGroup1<S extends RecordGroupFieldsDefinition>({
   return (
     <RecordGroupView
       {...props}
-      labels={{ ...recordGroupLabelsPtBr, ...labels }}
+      labels={{ ...recordGroupLabels, ...labels }}
       locale={locale}
     />
   )

@@ -61,25 +61,25 @@ export interface HeaderLabels {
 }
 
 export const defaultHeaderLabels: HeaderLabels = {
-  account: 'Conta',
-  breadcrumb: 'Trilha de navegação',
-  markAllRead: 'Marcar todas como lidas',
-  notifications: 'Notificações',
-  notificationsEmpty: 'Nenhuma notificação.',
+  account: 'Account',
+  breadcrumb: 'Breadcrumb',
+  markAllRead: 'Mark all as read',
+  notifications: 'Notifications',
+  notificationsEmpty: 'No notifications.',
   notificationsTrigger: (unread) => {
-    if (!unread) return 'Notificações'
-    return `Notificações, ${unread} ${unread === 1 ? 'não lida' : 'não lidas'}`
+    if (!unread) return 'Notifications'
+    return `Notifications, ${unread} unread`
   },
-  search: 'Buscar',
-  searchClose: 'Fechar',
-  searchEmpty: 'Nenhum resultado encontrado.',
-  searchNavigate: 'Navegar',
-  searchOpen: 'Abrir',
-  searchPlaceholder: 'Buscar…',
-  signOut: 'Sair',
-  theme: 'Tema',
-  themeDark: 'Escuro',
-  themeLight: 'Claro',
-  themeSystem: 'Sistema',
-  unread: 'Não lida',
+  search: 'Search',
+  searchClose: 'Close',
+  searchEmpty: 'No results found.',
+  searchNavigate: 'Navigate',
+  searchOpen: 'Open',
+  searchPlaceholder: 'Search…',
+  signOut: 'Sign out',
+  theme: 'Theme',
+  themeDark: 'Dark',
+  themeLight: 'Light',
+  themeSystem: 'System',
+  unread: 'Unread',
 }

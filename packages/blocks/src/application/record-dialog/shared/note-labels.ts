@@ -1,20 +1,20 @@
 import type { RecordPropertyDisplayLabels } from '@tc96/patterns/properties/composition/record-property-value/record-property-value'
-import { ptBRPropertyLabels } from '@tc96/patterns/properties/core'
+import { defaultPropertyLabels } from '@tc96/patterns/properties/core'
 
 export const recordDialogNoteBody = {
-  label: 'Conteúdo da nota',
-  placeholder: 'Comece a escrever sua nota',
+  label: 'Note content',
+  placeholder: 'Start writing your note',
 } as const
 
 export const recordDialogNoteEditTexts = {
-  copyLink: 'Copiar link',
-  submit: 'Salvar nota',
-  title: 'Editar nota',
+  copyLink: 'Copy link',
+  submit: 'Save note',
+  title: 'Edit note',
 } as const
 
 export const recordDialogNoteDisplayLabels = {
-  select: ptBRPropertyLabels.select,
-  text: ptBRPropertyLabels.text,
+  select: defaultPropertyLabels.select,
+  text: defaultPropertyLabels.text,
 } satisfies RecordPropertyDisplayLabels
 
 export function resolveRecordDialogNoteDisplayLabels(
@@ -30,3 +30,16 @@ export function resolveRecordDialogNoteDisplayLabels(
     text: { ...base.text, ...labels?.text },
   }
 }
+
+export const defaultRecordDialogNoteLabels = {
+  bodyLabel: recordDialogNoteBody.label,
+  bodyPlaceholder: recordDialogNoteBody.placeholder,
+  copyLink: recordDialogNoteEditTexts.copyLink,
+  editSubmit: recordDialogNoteEditTexts.submit,
+  editTitle: recordDialogNoteEditTexts.title,
+}
+
+export type RecordDialogNoteLabels = Record<
+  keyof typeof defaultRecordDialogNoteLabels,
+  string
+>

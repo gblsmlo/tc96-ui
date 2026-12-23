@@ -8,7 +8,7 @@ import {
 } from './finance-labels'
 
 const headline = {
-  title: { label: 'Descrição', placeholder: 'Descrição', required: true },
+  title: { label: 'Description', placeholder: 'Description', required: true },
 } as const
 
 const client = {
@@ -75,8 +75,8 @@ const groups = [
 
 const texts = {
   ...financeRecordDialogCommonTexts,
-  submitting: 'Salvando…',
-  titleRequired: 'Dê uma descrição ao valor.',
+  submitting: 'Saving…',
+  titleRequired: 'Give the amount a description.',
 } as const
 
 export const financeClientMoneyReceivedRecordDialogSchema = defineRecordDialog({
@@ -102,8 +102,8 @@ export const financeClientMoneyReceivedRecordDialogSchema = defineRecordDialog({
   groups,
   texts: {
     ...texts,
-    submit: 'Registrar recebimento',
-    title: 'Valor de cliente recebido',
+    submit: 'Record receipt',
+    title: 'Client money received',
   },
 })
 
@@ -129,8 +129,8 @@ export const financeClientMoneyTransferRecordDialogSchema = defineRecordDialog({
   groups,
   texts: {
     ...texts,
-    submit: 'Registrar repasse',
-    title: 'Repasse ao cliente',
+    submit: 'Record payout',
+    title: 'Payout to client',
   },
 })
 

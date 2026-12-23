@@ -4,7 +4,10 @@ import { cn } from '@tc96/utils'
 import type { ComponentProps, ReactElement, ReactNode } from 'react'
 import { useId } from 'react'
 import { Amount } from '../widgets/shared/amount'
-import { TrendIndicator } from '../widgets/shared/trend-indicator'
+import {
+  TrendIndicator,
+  type TrendIndicatorLabels,
+} from '../widgets/shared/trend-indicator'
 import { WidgetShell } from '../widgets/shared/widget-shell'
 import { densityGapClassName } from './density'
 
@@ -25,6 +28,8 @@ export interface MetricWidgetProps extends Omit<
   change?: number
   /** How the trend reads. Defaults to a percent. */
   changeFormat?: AmountFormatOptions
+  /** Words screen readers hear before the change. Defaults to `Up`, `No change` and `Down`. */
+  trendLabels?: TrendIndicatorLabels
   /** Rendered after the trend on the same row, such as a period or a status `Badge`. */
   changeLabel?: ReactNode
   /** Content below the value, such as a sparkline, a meter or a breakdown. */
@@ -68,6 +73,7 @@ export function MetricWidget({
   size = 'default',
   tone = 'default',
   value,
+  trendLabels,
   ...props
 }: Readonly<MetricWidgetProps>): ReactElement {
   const titleId = useId()
@@ -94,6 +100,7 @@ export function MetricWidget({
             lowerIsBetter={lowerIsBetter}
             value={change}
             {...(changeFormat ? { format: changeFormat } : {})}
+            {...(trendLabels ? { labels: trendLabels } : {})}
           />
         )}
         {changeLabel}

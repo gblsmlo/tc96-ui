@@ -74,6 +74,6 @@ export interface DocumentsPartsOptions {
   readonly typeVariant: 'badge' | 'plain'
   /** File types the upload picker accepts, as an `accept` attribute value. */
   readonly uploadAccept?: string
-  /** The records of the pinned strip, drawn above the cards only while the layout is Galeria; `Documents1` fills it from its `pinnedRecords` prop. */
+  /** The records of the pinned strip, drawn above the cards only while the layout is Gallery; `Documents1` fills it from its `pinnedRecords` prop. */
   readonly pinnedRecords?: readonly DocumentsRecord[]
 }

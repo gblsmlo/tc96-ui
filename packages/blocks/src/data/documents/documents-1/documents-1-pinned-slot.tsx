@@ -7,7 +7,7 @@ import type { documents1Definition } from './documents-1-definition'
 
 const noRecords: readonly DocumentsRecord[] = []
 
-/** The `beforeRecords` slot of `documents1Parts`: the pinned strip from `options.pinnedRecords`, only in the Galeria layout and never during the first load; in the Tabela the pinned rows stay under the header instead. */
+/** The `beforeRecords` slot of `documents1Parts`: the pinned strip from `options.pinnedRecords`, only in the Gallery layout and never during the first load; in the Table the pinned rows stay under the header instead. */
 export function Documents1PinnedSlot({
   labels,
   options,

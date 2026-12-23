@@ -27,7 +27,7 @@ export interface ForgotPassword6Labels extends Pick<
 
 export interface ForgotPassword6Props extends AuthBaseProps<ForgotPassword6Labels> {
   /**
-   * E-mail the link was sent to, named in the description; without it the text
+   * Email the link was sent to, named in the description; without it the text
    * is generic.
    */
   destination?: string

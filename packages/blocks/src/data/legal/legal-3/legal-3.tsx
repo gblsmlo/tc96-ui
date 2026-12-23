@@ -11,7 +11,7 @@ export type Legal3Props<
   D extends CollectionDefinition = typeof legal3Definition,
 > = LegalBlockProps<D>
 
-/** Publicações: the publications of the courts as a Tabela, linked or not to a Processo. A publication has no stage, so there is no Kanban. Controlled like `Collection`: it never fetches, filters, sorts, pages or edits records; every gesture reaches `onStateChange` or `onAction`. */
+/** Publications: the publications of the courts as a Table, linked or not to a Lawsuit. A publication has no stage, so there is no Kanban. Controlled like `Collection`: it never fetches, filters, sorts, pages or edits records; every gesture reaches `onStateChange` or `onAction`. */
 export function Legal3<
   const D extends CollectionDefinition = typeof legal3Definition,
 >(props: Legal3Props<D>): ReactNode {

@@ -16,7 +16,7 @@ export interface SettingsCatalog8Account {
   type: SettingsCatalog8AccountType
 }
 
-/** The texts of the block; every key has a pt-BR default. */
+/** The texts of the block; every key has an English default. */
 export interface SettingsCatalog8Labels extends SettingsLoadLabels {
   accountType: (type: SettingsCatalog8AccountType) => string
   actions: (name: string) => string
@@ -53,7 +53,7 @@ export interface SettingsCatalog8Props extends SettingsLoadProps {
   currency?: string
   /** Id of the account that new entries start in; it carries the default flag. */
   defaultAccountId?: string
-  /** Overrides the pt-BR texts of the block; keys left out keep their defaults. */
+  /** Overrides the English texts of the block; keys left out keep their defaults. */
   labels?: Partial<SettingsCatalog8Labels>
   /** BCP 47 locale used to format amounts. Defaults to `en-US`. */
   locale?: string

@@ -10,11 +10,13 @@ const DEFAULT_MIN_COLUMN_SIZE = 20
 const DEFAULT_MAX_COLUMN_SIZE = Number.MAX_SAFE_INTEGER
 
 export interface DataTableResizeHandleProps<TData extends RowData> {
+  getLabel?: ((columnLabel: string) => string) | undefined
   header: Header<DataTableFeatures, TData, unknown>
   table: DataTableTable<TData>
 }
 
 export function DataTableResizeHandle<TData extends RowData>({
+  getLabel = (columnLabel) => `Resize column ${columnLabel}`,
   header,
   table,
 }: DataTableResizeHandleProps<TData>): ReactElement {
@@ -45,7 +47,7 @@ export function DataTableResizeHandle<TData extends RowData>({
   return (
     // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- the grab area is an ::after box, which a void <hr> cannot render
     <div
-      aria-label={`Redimensionar coluna ${label}`}
+      aria-label={getLabel(label)}
       aria-orientation="vertical"
       aria-valuemax={max}
       aria-valuemin={min}

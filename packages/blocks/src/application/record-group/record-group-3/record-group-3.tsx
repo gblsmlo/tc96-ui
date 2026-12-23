@@ -5,13 +5,13 @@ import type {
   RecordGroupMetricsDefinition,
   RecordGroupViewProps,
 } from '@tc96/patterns/record-group/core'
-import { recordGroupLabelsPtBr } from '../shared/labels'
+import { recordGroupLabels } from '../shared/labels'
 
 export type RecordGroup3Props<
   S extends RecordGroupMetricsDefinition = RecordGroupMetricsDefinition,
 > = RecordGroupViewProps<S>
 
-/** A record group built from a `display: 'metrics'` schema made with `defineRecordGroup`, rendered as indicator tiles: one `RecordGroupMetric` per metric of the schema, with its target and progress. The schemas sit next to it (`<category>-schema-ui.ts`, the files to edit). Texts are pt-BR by default; `labels` and `locale` override them. It holds no state: values arrive through `value` and leave through the handlers. */
+/** A record group built from a `display: 'metrics'` schema made with `defineRecordGroup`, rendered as indicator tiles: one `RecordGroupMetric` per metric of the schema, with its target and progress. The schemas sit next to it (`<category>-schema-ui.ts`, the files to edit). Texts are English by default; `labels` and `locale` override them. It holds no state: values arrive through `value` and leave through the handlers. */
 export function RecordGroup3<S extends RecordGroupMetricsDefinition>({
   labels,
   locale = 'en-US',
@@ -20,7 +20,7 @@ export function RecordGroup3<S extends RecordGroupMetricsDefinition>({
   return (
     <RecordGroupView
       {...props}
-      labels={{ ...recordGroupLabelsPtBr, ...labels }}
+      labels={{ ...recordGroupLabels, ...labels }}
       locale={locale}
     />
   )

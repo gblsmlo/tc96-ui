@@ -35,6 +35,10 @@ export const calendarModalities: readonly CalendarModality[] = [
   'phone',
 ]
 
+export const calendarCalendars: readonly NonNullable<
+  CalendarEntry['calendar']
+>[] = ['appointments', 'personal', 'sales']
+
 export const calendarReschedulableKinds: readonly CalendarKind[] = [
   'appointment',
   'task',

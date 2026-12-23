@@ -16,7 +16,7 @@ export interface SettingsCatalog9Category {
   subcategories?: SettingsCatalog9Category[]
 }
 
-/** The texts of the block; every key has a pt-BR default. */
+/** The texts of the block; every key has an English default. */
 export interface SettingsCatalog9Labels extends SettingsLoadLabels {
   actions: (name: string) => string
   addSubcategory: string
@@ -52,7 +52,7 @@ export interface SettingsCatalog9Props extends SettingsLoadProps {
   categories: SettingsCatalog9Category[]
   /** Merged into the root element's classes. */
   className?: string
-  /** Overrides the pt-BR texts of the block; keys left out keep their defaults. */
+  /** Overrides the English texts of the block; keys left out keep their defaults. */
   labels?: Partial<SettingsCatalog9Labels>
   /** Called with the id of the category and the action picked in its row menu. */
   onCategoryAction?: (

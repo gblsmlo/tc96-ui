@@ -26,7 +26,7 @@ export interface AppShellProps {
    */
   defaultOpen?: boolean
   /**
-   * Overrides the texts of the shell; every visible or accessible text has a pt-BR default.
+   * Overrides the texts of the shell; every visible or accessible text has an English default.
    */
   labels?: Partial<ShellLabels>
   /** The columns of the sidebar: `single`, or `rail` for an `AppShellSidebarRail` beside an `AppShellSidebarPanel`. Defaults to `single`. */

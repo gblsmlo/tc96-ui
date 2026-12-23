@@ -2,6 +2,7 @@ import { describe, expect, it } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { propertyLabels, stateLabels } from '@tc96/primitives/lib/vocabulary'
 import { initialCollectionState } from '@tc96/patterns/collection/core'
+import { defaultDataPriorityLabels } from '../shared/properties/data-priority'
 import { support1Definition } from './support-1/support-1-definition'
 import { support2Definition } from './support-2/support-2-definition'
 import { supportRuleRowsOf } from './support-2/support-2-options'
@@ -33,8 +34,12 @@ describe('support definitions', () => {
       propertyLabels.status,
       propertyLabels.status,
     ])
-    expect(widen(support1Definition.labels.options.status.pending)).toBe(
-      stateLabels.pending,
+    expect(widen(support1Definition.labels.options.status)).toMatchObject({
+      open: stateLabels.open,
+      pending: stateLabels.pending,
+    })
+    expect(defaultDataPriorityLabels).toMatchObject(
+      support1Definition.texts.priorities,
     )
   })
 

@@ -84,6 +84,10 @@ export function DataGridColumnHeader<TData extends RowData>({
           column={column}
           header={header}
           isLastColumn={isLastColumn}
+          label={(
+            columnMenuLabels?.getResizeLabel ??
+            defaultColumnMenuLabels.getResizeLabel
+          )(meta.label ?? column.id)}
           table={table}
         />
       ) : null}

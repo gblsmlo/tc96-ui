@@ -1,25 +1,25 @@
 import type { AuthCommonLabels, AuthNewPasswordLabels } from './types'
 
 export const defaultAuthCommonLabels: AuthCommonLabels = {
-  email: 'E-mail',
-  errorTitle: 'Não foi possível continuar',
-  hidePassword: 'Ocultar senha',
-  password: 'Senha',
-  providerContinue: (label) => `Continuar com ${label}`,
-  providersGroup: 'Entrar com outro serviço',
-  providersSeparator: 'ou continue com e-mail',
-  showPassword: 'Mostrar senha',
+  email: 'Email',
+  errorTitle: 'Could not continue',
+  hidePassword: 'Hide password',
+  password: 'Password',
+  providerContinue: (label) => `Continue with ${label}`,
+  providersGroup: 'Sign in with another service',
+  providersSeparator: 'or continue with email',
+  showPassword: 'Show password',
 }
 
 export const defaultAuthNewPasswordLabels: AuthNewPasswordLabels = {
-  confirmPassword: 'Confirmar senha',
-  passwordMismatch: 'As senhas não coincidem.',
-  suggestionLowercase: 'minúscula',
-  suggestionMet: 'atendida',
-  suggestionMissing: 'faltando',
-  suggestionNumber: 'número',
-  suggestionSymbol: 'símbolo',
-  suggestionUppercase: 'maiúscula',
+  confirmPassword: 'Confirm password',
+  passwordMismatch: 'The passwords do not match.',
+  suggestionLowercase: 'lowercase letter',
+  suggestionMet: 'met',
+  suggestionMissing: 'missing',
+  suggestionNumber: 'number',
+  suggestionSymbol: 'symbol',
+  suggestionUppercase: 'uppercase letter',
 }
 
 export function resolveAuthLabels<TLabels>(

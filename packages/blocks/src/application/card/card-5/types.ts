@@ -10,7 +10,7 @@ export interface Card5Shortcut {
   title: string
 }
 
-/** Texts of `Card5`; every key has a pt-BR default. */
+/** Texts of `Card5`; every key has an English default. */
 export interface Card5Labels extends CardLoadLabels {
   emptyDescription: string
   emptyTitle: string
@@ -21,7 +21,7 @@ export interface Card5Labels extends CardLoadLabels {
 export interface Card5Props extends CardLoadProps {
   /** Extra classes merged into the root element. */
   className?: string
-  /** Texts of the block; any key left out keeps its pt-BR default. */
+  /** Texts of the block; any key left out keeps its English default. */
   labels?: Partial<Card5Labels>
   /** Called with the shortcut id when a shortcut without `href` is pressed. */
   onSelect?: (shortcutId: string) => void

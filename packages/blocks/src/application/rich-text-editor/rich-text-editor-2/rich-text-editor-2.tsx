@@ -103,6 +103,7 @@ export function RichTextEditor2({
         <RichTextEditor
           locale={locale}
           aria-label={labels.editor}
+          contentLabels={labels.content}
           blockLabels={{
             blockquote: labels.blockKinds.blockquote,
             h2: labels.blockKinds.h2,

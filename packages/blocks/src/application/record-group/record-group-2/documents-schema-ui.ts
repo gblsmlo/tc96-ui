@@ -2,33 +2,33 @@ import { propertyLabels } from '@tc96/primitives/lib/vocabulary'
 import { defineRecordGroup } from '@tc96/patterns/record-group/core'
 
 export const recordGroup2DocumentsSchema = defineRecordGroup({
-  actions: [{ icon: 'download', id: 'download', label: 'Baixar' }],
+  actions: [{ icon: 'download', id: 'download', label: 'Download' }],
   add: {
     items: [
-      { icon: 'contract', id: 'document', label: 'Documento' },
+      { icon: 'contract', id: 'document', label: 'Document' },
       { icon: 'link', id: 'link', label: 'Link' },
     ],
   },
   display: 'list',
   filters: [
     {
-      allLabel: 'Todos',
+      allLabel: 'All',
       id: 'type',
       label: propertyLabels.type,
       options: [
         { label: 'PDF', value: 'pdf' },
-        { label: 'Imagem', value: 'image' },
-        { label: 'Texto', value: 'doc' },
+        { label: 'Image', value: 'image' },
+        { label: 'Text', value: 'doc' },
       ],
     },
   ],
   icon: 'contract',
   labels: {
-    add: 'Novo documento',
-    empty: 'Nenhum documento ainda',
-    loading: 'Carregando documentos',
+    add: 'New document',
+    empty: 'No documents yet',
+    loading: 'Loading documents',
   },
-  title: 'Documentos',
+  title: 'Documents',
 })
 
 export type RecordGroup2DocumentsSchema = typeof recordGroup2DocumentsSchema

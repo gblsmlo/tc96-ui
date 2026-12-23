@@ -1,8 +1,10 @@
 import type { ComponentPropsWithoutRef, ReactNode } from 'react'
 import type { PersonPropertyOption } from '../../properties/display/person/person-property'
 import type { RecordGroupFilterProps } from '../../record-group/core'
+import type { ChecklistLabels } from '../lib/labels'
 import type { ChecklistDensity, ChecklistVariant } from '../lib/variants'
 
+export type { ChecklistLabels } from '../lib/labels'
 export type { ChecklistDensity, ChecklistVariant } from '../lib/variants'
 
 /** One item of a checklist. */
@@ -33,9 +35,11 @@ export interface ChecklistBaseProps {
   feedback?: ReactNode
   /** Items to show, in display order. */
   items: readonly ChecklistItem[]
+  /** Texts of the checklist. Each one defaults to English. */
+  labels?: Partial<ChecklistLabels>
   /** Locale of due-date labels. */
   locale?: string
-  /** Placeholder of the draft row. Defaults to `Adicionar uma nova etapa`. */
+  /** Placeholder of the draft row. Defaults to `labels.draftPlaceholder`. */
   newItemPlaceholder?: string
   /** Controlled text of the draft row. */
   newItemTitle: string

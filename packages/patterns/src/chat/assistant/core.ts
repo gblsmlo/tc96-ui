@@ -35,27 +35,27 @@ export interface AssistantLabels {
 }
 
 export const assistantDefaultLabels: AssistantLabels = {
-  attach: 'Anexar contexto',
+  attach: 'Attach context',
   beta: 'Beta',
-  composer: 'Mensagem para o assistente',
-  conversation: 'Mensagens do assistente',
-  end: 'Encerrar',
-  expand: 'Expandir',
-  history: 'Histórico',
-  jump: 'Ir para a mais recente',
-  minimize: 'Minimizar',
-  newChat: 'Nova conversa',
-  retry: 'Tentar de novo',
-  send: 'Enviar',
-  suggestions: 'Experimente perguntar',
-  title: 'Assistente',
-  typing: 'O assistente está digitando',
+  composer: 'Message to the assistant',
+  conversation: 'Assistant messages',
+  end: 'End',
+  expand: 'Expand',
+  history: 'History',
+  jump: 'Jump to latest',
+  minimize: 'Minimize',
+  newChat: 'New chat',
+  retry: 'Try again',
+  send: 'Send',
+  suggestions: 'Try asking',
+  title: 'Assistant',
+  typing: 'The assistant is typing',
 }
 
 export const assistantDefaultDisclaimer =
-  'As respostas podem estar erradas. Confira antes de publicar.'
+  'Answers can be wrong. Check them before you publish.'
 
-export const assistantDefaultPlaceholder = 'Pergunte sobre este fluxo…'
+export const assistantDefaultPlaceholder = 'Ask about this flow…'
 
 export function mergeAssistantLabels(
   labels?: Partial<AssistantLabels>,

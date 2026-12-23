@@ -10,7 +10,7 @@ Not a pattern: the header parts that `app-shell` and `navbar` share ([ADR 0018](
 | `components/header-notifications.tsx` | the bell, its popover and the list |
 | `components/header-search.tsx` | the command dialog and the ⌘K / Ctrl+K listener; the trigger comes from the pattern |
 | `components/header-account-items.tsx` | the items of the account menu: extra actions, theme and sign out |
-| `core.ts` | the types and the pt-BR labels, with `core.test.ts` |
+| `core.ts` | the types and the English labels, with `core.test.ts` |
 
 ## Invariants
 

@@ -1,5 +1,6 @@
 import type { PropertyOption } from '@tc96/patterns/properties/core'
 import {
+  type AccountType,
   accountTypeIcons,
   accountTypeLabels,
 } from '@tc96/primitives/lib/vocabulary'
@@ -31,9 +32,10 @@ export function accountsForRole(
 export function accountOptions(
   accounts: readonly FinanceRecordDialogAccount[],
   role: FinanceRecordAccountRole,
+  typeLabels: Readonly<Record<AccountType, string>> = accountTypeLabels,
 ): readonly PropertyOption[] {
   return accountsForRole(accounts, role).map(({ id, label, type }) => ({
-    label: type ? `${label} · ${accountTypeLabels[type]}` : label,
+    label: type ? `${label} · ${typeLabels[type]}` : label,
     value: id,
   }))
 }

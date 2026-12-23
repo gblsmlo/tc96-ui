@@ -11,12 +11,14 @@ import {
   dueStatus,
   formatChecklistDueDate,
 } from '../lib/due-date'
+import type { ChecklistLabels } from '../lib/labels'
 import { checklistDueDateVariants } from '../lib/variants'
 import type { ChecklistItem, ChecklistProps } from '../types/index'
 
 export function ChecklistMetadata({
   authorOptions,
   item,
+  labels,
   locale,
   onItemAuthorChange,
   onItemDueDateChange,
@@ -25,6 +27,7 @@ export function ChecklistMetadata({
 }: Readonly<{
   authorOptions: readonly PersonPropertyOption[]
   item: ChecklistItem
+  labels: ChecklistLabels
   locale: string
   onItemAuthorChange?: ChecklistProps['onItemAuthorChange']
   onItemDueDateChange?: ChecklistProps['onItemDueDateChange']
@@ -43,10 +46,10 @@ export function ChecklistMetadata({
     >
       {item.authorId !== undefined ? (
         <PersonProperty
-          ariaLabel="Author"
+          ariaLabel={labels.author}
           className="max-w-none"
           options={authorOptions}
-          placeholder="Sem responsável"
+          placeholder={labels.noAuthor}
           readOnly={readOnly || !onItemAuthorChange}
           value={item.authorId}
           variant="plain"
@@ -55,16 +58,20 @@ export function ChecklistMetadata({
       ) : null}
       {item.dueDate !== undefined ? (
         <DateProperty
-          ariaLabel="Due date"
+          ariaLabel={labels.dueDate}
           className={checklistDueDateVariants({ status })}
           displayLabel={formatChecklistDueDate(
             item.dueDate,
             locale,
             timeZone,
             dueDayOffset,
+            labels.noDueDate,
           )}
           isOverdue={status === 'overdue'}
-          labels={{ clear: 'Limpar data', fallback: 'No due date' }}
+          labels={{
+            clear: labels.clearDueDate,
+            fallback: labels.noDueDate,
+          }}
           locale={locale}
           readOnly={readOnly || !onItemDueDateChange}
           timeZone={timeZone}

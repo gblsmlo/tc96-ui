@@ -20,6 +20,10 @@ import {
 
 export interface CollectionKanbanSubRecordsTexts extends CollectionSubRecordCreateTexts {
   readonly addSubRecord: string
+  readonly draftCompleted: string
+  readonly draftTitle: string
+  readonly openRecord: (label: string) => string
+  readonly progress: (completed: number, total: number) => string
   readonly viewSubRecords: string
 }
 
@@ -90,6 +94,12 @@ export function CollectionKanbanSubRecords({
         <Checklist
           ariaLabel={label}
           items={items}
+          labels={{
+            draftCompleted: texts.draftCompleted,
+            draftTitle: texts.draftTitle,
+            openItem: texts.openRecord,
+            progress: texts.progress,
+          }}
           newItemPlaceholder={texts.addSubRecord}
           newItemTitle={itemDraft}
           onCreate={(created, completed) => {

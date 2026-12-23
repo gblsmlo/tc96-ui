@@ -12,7 +12,7 @@ import type {
 
 /** Inputs of the data grid columns of the block. */
 export interface SettingsIntegration8ColumnsInput {
-  /** Overrides the pt-BR texts of the block; keys left out keep their defaults. */
+  /** Overrides the English texts of the block; keys left out keep their defaults. */
   labels: SettingsIntegration8Labels
   /** Called with the integration id when its copy button is clicked. */
   onCopyKey?: SettingsIntegration8Props['onCopyKey']

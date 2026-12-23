@@ -9,7 +9,7 @@ export interface Card4Meeting {
   title: string
 }
 
-/** Texts of `Card4`; every key has a pt-BR default. */
+/** Texts of `Card4`; every key has an English default. */
 export interface Card4Labels extends CardLoadLabels {
   attendees: (title: string) => string
   emptyDescription: string
@@ -23,7 +23,7 @@ export interface Card4Labels extends CardLoadLabels {
 export interface Card4Props extends CardLoadProps {
   /** Extra classes merged into the root element. */
   className?: string
-  /** Texts of the block; any key left out keeps its pt-BR default. */
+  /** Texts of the block; any key left out keeps its English default. */
   labels?: Partial<Card4Labels>
   /** How many attendee avatars show before the stack collapses into a count. Defaults to 4. */
   maxAttendees?: number

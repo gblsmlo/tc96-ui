@@ -53,7 +53,7 @@ function ShortcutsPopover({
                   <span>{rule.label}</span>
                   <KbdGroup>
                     <Kbd>{rule.syntax}</Kbd>
-                    <Kbd>Espaço</Kbd>
+                    <Kbd>{shortcuts.spaceKey}</Kbd>
                   </KbdGroup>
                 </li>
               ))}

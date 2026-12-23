@@ -40,7 +40,7 @@ export interface DataTableGroupRowProps<TData extends RowData> {
 }
 
 const defaultGroupToggleLabel = (group: string, collapsed: boolean) =>
-  collapsed ? `Expandir ${group}` : `Recolher ${group}`
+  collapsed ? `Expand ${group}` : `Collapse ${group}`
 
 const groupCellClassName =
   'h-10 whitespace-nowrap bg-muted/40 align-middle font-medium'

@@ -41,10 +41,10 @@ export interface ContactWidgetProps extends Omit<
 > {
   /** Control shown beside the contact, such as a menu. */
   action?: ReactNode
-  /** Title of the activity section. Defaults to `Atividade recente`. */
+  /** Title of the activity section. Defaults to `Recent activity`. */
   activitiesLabel?: string
   /**
-   * Labels of the channel buttons. Defaults to `E-mail`, `Ligar` and
+   * Labels of the channel buttons. Defaults to `Email`, `Call` and
    * `WhatsApp`.
    */
   channelLabels?: ContactChannelLabels
@@ -84,8 +84,8 @@ export interface ContactWidgetProps extends Omit<
 }
 
 const defaultChannelLabels: ContactChannelLabels = {
-  email: 'E-mail',
-  phone: 'Ligar',
+  email: 'Email',
+  phone: 'Call',
   whatsapp: 'WhatsApp',
 }
 
@@ -97,7 +97,7 @@ export function whatsappHref(phone: string): string {
 /** Card with a contact summary, channel buttons and recent activity. */
 export function ContactWidget({
   action,
-  activitiesLabel = 'Atividade recente',
+  activitiesLabel = 'Recent activity',
   channelLabels = defaultChannelLabels,
   className,
   company,

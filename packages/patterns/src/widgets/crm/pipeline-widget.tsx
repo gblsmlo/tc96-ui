@@ -51,7 +51,7 @@ export interface PipelineWidgetProps<
   format?: AmountFormatOptions
   /**
    * Accessible name of the list. Defaults to the title when it is a string,
-   * else `Etapas`.
+   * else `Stages`.
    */
   listLabel?: string
   /** Called with the chosen period. */
@@ -66,7 +66,7 @@ export interface PipelineWidgetProps<
   stages: readonly PipelineStage[]
   /** Card heading; also names the card region. */
   title: ReactNode
-  /** Caption under the total. Defaults to `Total no funil`. */
+  /** Caption under the total. Defaults to `Pipeline total`. */
   totalLabel?: ReactNode
 }
 
@@ -88,7 +88,7 @@ export function PipelineWidget<TPeriod extends string = string>({
   periods,
   stages,
   title,
-  totalLabel = 'Total no funil',
+  totalLabel = 'Pipeline total',
   ...props
 }: Readonly<PipelineWidgetProps<TPeriod>>): ReactElement {
   const titleId = useId()
@@ -128,7 +128,7 @@ export function PipelineWidget<TPeriod extends string = string>({
           {(shown) => (
             <ol
               aria-label={
-                listLabel ?? (typeof title === 'string' ? title : 'Etapas')
+                listLabel ?? (typeof title === 'string' ? title : 'Stages')
               }
               className="grid gap-4"
               data-slot="pipeline-stages"

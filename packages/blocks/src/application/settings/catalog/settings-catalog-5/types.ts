@@ -15,7 +15,7 @@ export interface SettingsCatalog5Status {
   toneClassName?: string
 }
 
-/** A group of project statuses, for example "Em andamento". */
+/** A group of project statuses, for example "In progress". */
 export interface SettingsCatalog5Group {
   /** Identifies the group in the callbacks. */
   id: string
@@ -25,7 +25,7 @@ export interface SettingsCatalog5Group {
   title: string
 }
 
-/** The texts of the block; every key has a pt-BR default. */
+/** The texts of the block; every key has an English default. */
 export interface SettingsCatalog5Labels extends SettingsLoadLabels {
   actions: (name: string) => string
   delete: string
@@ -45,7 +45,7 @@ export interface SettingsCatalog5Props extends SettingsLoadProps {
   className?: string
   /** The status groups, in order. */
   groups: SettingsCatalog5Group[]
-  /** Overrides the pt-BR texts of the block; keys left out keep their defaults. */
+  /** Overrides the English texts of the block; keys left out keep their defaults. */
   labels?: Partial<SettingsCatalog5Labels>
   /**
    * Called when the create button is clicked. Without it the button is not

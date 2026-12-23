@@ -74,7 +74,11 @@ export function FlowInspectorLogs({
           data-slot="flow-inspector-log-list"
         >
           {entries.map((entry) => (
-            <LogEntry entry={entry} key={entry.id} />
+            <LogEntry
+              entry={entry}
+              key={entry.id}
+              statusLabel={labels.statuses[entry.status]}
+            />
           ))}
         </ul>
       ) : (

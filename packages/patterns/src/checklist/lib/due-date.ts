@@ -5,6 +5,7 @@ import {
   parseDayOrInstant,
 } from '@tc96/core/helpers/date'
 import { toZonedDateTime } from '@tc96/core/helpers/zoned-date-time'
+import { defaultChecklistLabels } from './labels'
 import type { ChecklistDueStatus } from './variants'
 
 export function calendarDayOffset(
@@ -33,9 +34,10 @@ export function formatChecklistDueDate(
   locale: string,
   timeZone: string,
   dayOffset: number | null,
+  emptyLabel: string = defaultChecklistLabels.noDueDate,
 ): string {
   if (dayOffset !== null && Math.abs(dayOffset) <= 1)
     return formatRelativeDay(dayOffset, locale)
   const due = parseDayOrInstant(value)
-  return due ? formatDate(due, 'day', { locale, timeZone }) : 'No due date'
+  return due ? formatDate(due, 'day', { locale, timeZone }) : emptyLabel
 }

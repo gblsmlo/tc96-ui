@@ -54,7 +54,7 @@ export interface ViewSettingsMenuProps<S extends AnyViewSettingsSchema> {
   icons?: ViewSettingsIconMap
   /** Items whose options are still loading, by item id. Only items without options in the schema. */
   loading?: { readonly [Id in RuntimeItemIdOf<S>]?: boolean }
-  /** A setting the consumer keeps outside the menu differs from its default: "Redefinir" and "Salvar preferência" enable as for a change in the menu. */
+  /** A setting the consumer keeps outside the menu differs from its default: "Reset" and "Save preference" enable as for a change in the menu. */
   modifiedOutside?: boolean
   /** Called with the whole next value and what changed it. */
   onValueChange?: (
@@ -113,8 +113,8 @@ function insertInOrder(
 /**
  * The whole display menu from a schema and one value: layout tabs, sections of
  * submenus and switches, the fields group and the footer. The package counts
- * the active filters and decides what "Limpar filtros", "Redefinir" and
- * "Salvar preferência" do; the consumer stores the value and handles
+ * the active filters and decides what "Limpar filtros", "Reset" and
+ * "Save preference" do; the consumer stores the value and handles
  * `onValueChange`. Compose `ViewSettings` by hand only for a menu that does
  * not follow this shape.
  */

@@ -75,7 +75,7 @@ function KanbanColumnHeader<TCard>({
   titleId: string
 }>) {
   const settingsLabel =
-    actions?.settingsLabel ?? `Configurar seção ${column.title}`
+    actions?.settingsLabel ?? `Configure section ${column.title}`
   const settingsPopover = Boolean(
     (actions?.onColorChange && actions.colorOptions?.length) ||
     onCollapsedChange,
@@ -136,7 +136,7 @@ function KanbanColumnHeader<TCard>({
           {!column.collapsed && actions?.onRecordAdd ? (
             <Button
               aria-label={
-                actions.addLabel ?? `Adicionar item à seção ${column.title}`
+                actions.addLabel ?? `Add item to section ${column.title}`
               }
               disabled={loading}
               onClick={() => actions.onRecordAdd?.(column.id)}

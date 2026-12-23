@@ -1,4 +1,4 @@
-/** Texts of `EmptyState4`; every key has a pt-BR default. */
+/** Texts of `EmptyState4`; every key has an English default. */
 export interface EmptyState4Labels {
   copied: string
   copyLink: string

@@ -18,7 +18,7 @@ export interface SettingsSecurity1Control {
   title: string
 }
 
-/** The texts of the block; every key has a pt-BR default. */
+/** The texts of the block; every key has an English default. */
 export interface SettingsSecurity1Labels extends SettingsLoadLabels {
   beta: string
   description: string
@@ -32,7 +32,7 @@ export interface SettingsSecurity1Props extends SettingsLoadProps {
   className?: string
   /** The controls, one row each. */
   controls: SettingsSecurity1Control[]
-  /** Overrides the pt-BR texts of the block; keys left out keep their defaults. */
+  /** Overrides the English texts of the block; keys left out keep their defaults. */
   labels?: Partial<SettingsSecurity1Labels>
   /** Called with the control id when its button is clicked. */
   onAction?: (controlId: string) => void

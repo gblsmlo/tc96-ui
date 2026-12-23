@@ -15,7 +15,7 @@ export interface SettingsCatalog1Tag {
   tasks: number
 }
 
-/** The texts of the block; every key has a pt-BR default. */
+/** The texts of the block; every key has an English default. */
 export interface SettingsCatalog1Labels extends SettingsLoadLabels {
   actions: (name: string) => string
   addSubtag: string
@@ -41,7 +41,7 @@ export interface SettingsCatalog1Props extends SettingsLoadProps {
   canAddSubtag?: boolean
   /** Merged into the root element's classes. */
   className?: string
-  /** Overrides the pt-BR texts of the block; keys left out keep their defaults. */
+  /** Overrides the English texts of the block; keys left out keep their defaults. */
   labels?: Partial<SettingsCatalog1Labels>
   /**
    * Called when the create button is clicked. Without it the button is not

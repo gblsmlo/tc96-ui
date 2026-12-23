@@ -22,15 +22,15 @@ export interface OnboardingBaseProps {
   error?: string
   /** Called by the action of the last step, after `onContinue`; the consumer submits and then sets `completed`. */
   onComplete?: () => void
-  /** Called before Continuar moves or completes; returning `false` keeps the step, which is where a step validates. */
+  /** Called before Continue moves or completes; returning `false` keeps the step, which is where a step validates. */
   onContinue?: (stepId: string) => boolean | undefined
   /** Called by the start action of the success state. */
   onFinish: () => void
   /** Called by Pular with the current step id; without it the skip action is not rendered. */
   onSkip?: (stepId: string) => void
-  /** Called with the id of the step to show when Voltar or Continuar moves. */
+  /** Called with the id of the step to show when Back or Continue moves. */
   onStepChange: (id: string) => void
-  /** Disables Voltar and Pular and puts Continuar in its loading state. */
+  /** Disables Back and Pular and puts Continue in its loading state. */
   pending?: boolean
   /** The `id` of the current step; an unknown `id` renders no step and disables the moves. */
   step: string
@@ -38,7 +38,7 @@ export interface OnboardingBaseProps {
   steps: OnboardingStep[]
 }
 
-/** The texts every onboarding block owns, with pt-BR defaults. */
+/** The texts every onboarding block owns, with English defaults. */
 export interface OnboardingBaseLabels {
   /** Text of the back action. */
   back: string

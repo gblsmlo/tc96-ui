@@ -49,7 +49,11 @@ export function DataGridCell<TData extends RowData>({
           ) : (
             <MinusIcon aria-hidden="true" className="size-4 opacity-40" />
           )}
-          <span className="sr-only">{checked ? 'Marcado' : 'Desmarcado'}</span>
+          <span className="sr-only">
+            {checked
+              ? (meta.checkedLabel ?? 'Checked')
+              : (meta.uncheckedLabel ?? 'Not checked')}
+          </span>
         </span>
       )
     }
@@ -66,7 +70,7 @@ export function DataGridCell<TData extends RowData>({
           selectedOption?.label ??
           meta.placeholder ??
           meta.emptyLabel ??
-          'Sem valor'
+          'No value'
         return (
           <Select
             itemToStringLabel={optionToLabel}
@@ -99,7 +103,7 @@ export function DataGridCell<TData extends RowData>({
             >
               <SelectValue
                 className="min-w-0"
-                placeholder={meta.placeholder ?? 'Selecionar'}
+                placeholder={meta.placeholder ?? 'Select'}
               />
             </SelectPrimitive.Trigger>
             <SelectPopup alignItemWithTrigger={false}>

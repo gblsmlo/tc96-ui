@@ -20,7 +20,7 @@ export interface AssistantPanelProps {
   expanded?: boolean
   /** Heading of the empty state. */
   greeting?: ReactNode
-  /** Overrides the default pt-BR texts and accessible names. */
+  /** Overrides the default English texts and accessible names. */
   labels?: Partial<AssistantLabels>
   /** The conversation; an empty list shows the empty state. */
   messages: readonly AssistantMessage[]
@@ -54,6 +54,8 @@ export interface AssistantPanelProps {
 export interface AssistantSuggestionsProps {
   /** Extra classes for the root element. */
   className?: string
+  /** Overrides for the texts; inside `AssistantPanel`, over the ones of the panel. */
+  labels?: Partial<AssistantLabels>
   /** Receives the suggestion the user picked. */
   onSuggestion?: (suggestion: AssistantSuggestion) => void
   /** Questions to offer. */
@@ -64,6 +66,8 @@ export interface AssistantSuggestionsProps {
 export interface AssistantComposerProps {
   /** Extra classes for the root element. */
   className?: string
+  /** Overrides for the texts; inside `AssistantPanel`, over the ones of the panel. */
+  labels?: Partial<AssistantLabels>
   /** Adds the attach button to the composer. */
   onAttach?: () => void
   /** Receives the trimmed draft when the user sends. */

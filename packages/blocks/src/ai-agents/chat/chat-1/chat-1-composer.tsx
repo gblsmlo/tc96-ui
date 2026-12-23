@@ -45,7 +45,7 @@ export interface Chat1ComposerProps {
   disabled: boolean
   /** Whether extended thinking is on. */
   extendedThinking?: boolean | undefined
-  /** Texts the component shows; any key left out keeps its pt-BR default. */
+  /** Texts the component shows; any key left out keeps its English default. */
   labels: Chat1Labels
   /** Whether voice input is listening. */
   listening?: boolean | undefined

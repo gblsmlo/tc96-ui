@@ -16,7 +16,7 @@ export interface SettingsOption {
   value: string
 }
 
-/** The texts of the block; every key has a pt-BR default. */
+/** The texts of the block; every key has an English default. */
 export interface SettingsLoadLabels {
   errorDescription: string
   errorTitle: string

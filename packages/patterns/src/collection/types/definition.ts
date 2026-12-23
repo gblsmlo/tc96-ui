@@ -136,8 +136,10 @@ export interface CollectionPluralText {
 export interface CollectionTexts {
   readonly actions: string
   readonly addSubRecord: string
+  readonly allDay: string
   readonly anyValue: string
   readonly cancel: string
+  readonly checklistProgress: CollectionPluralText
   readonly clearFilters: string
   readonly clearSelection: string
   readonly close: string
@@ -161,10 +163,12 @@ export interface CollectionTexts {
   readonly filters: string
   readonly firstPage: string
   readonly groupBy: string
+  readonly kanbanColumn: string
   readonly lastPage: string
   readonly layouts: { readonly [L in CollectionLayout]: string }
   readonly loading: string
   readonly moreActions: string
+  readonly moveRecord: string
   readonly newSubRecord: string
   readonly nextPage: string
   readonly noGroupValue: string
@@ -186,10 +190,14 @@ export interface CollectionTexts {
   readonly selectedCount: CollectionPluralText
   readonly selectionActions: string
   readonly showAllColumns: string
+  readonly showAllRecords: string
+  readonly showMoreRecords: CollectionPluralText
   readonly showSubRecords: string
   readonly sortBy: string
   readonly sortDescending: string
   readonly subRecordDescription: string
+  readonly subRecordDraft: string
+  readonly subRecordDraftCompleted: string
   readonly subRecordTitle: string
   readonly subRecordsOf: string
   readonly title?: string

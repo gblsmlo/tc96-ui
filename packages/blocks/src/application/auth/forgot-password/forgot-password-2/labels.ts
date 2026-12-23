@@ -3,14 +3,14 @@ import type { ForgotPassword2Labels } from './types'
 
 export const defaultForgotPassword2Labels: ForgotPassword2Labels = {
   description:
-    'Informe seu e-mail e enviaremos um link para redefinir a senha.',
+    'Enter your email and we will send you a link to reset your password.',
   email: defaultAuthCommonLabels.email,
   errorTitle: defaultAuthCommonLabels.errorTitle,
   sentDescription: (destination) =>
     destination
-      ? `Enviamos um link para redefinir a senha para ${destination}.`
-      : 'Enviamos um link para redefinir a senha para o seu e-mail.',
-  sentTitle: 'Verifique seu e-mail',
-  submit: 'Enviar link',
-  title: 'Esqueceu a senha?',
+      ? `We sent a link to reset your password to ${destination}.`
+      : 'We sent a link to reset your password to your email.',
+  sentTitle: 'Check your email',
+  submit: 'Send link',
+  title: 'Forgot your password?',
 }

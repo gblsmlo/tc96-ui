@@ -13,13 +13,13 @@ import { useFlowPageState } from '../shared/use-flow-page-state'
 import { Flow2Canvas, Flow2Dialogs, Flow2Library, Flow2Menu } from './partials'
 
 export interface Flow2Props extends FlowEditorProps {
-  /** Called after the confirmation of Limpar resultados; without it the menu item is not rendered. */
+  /** Called after the confirmation of Clear results; without it the menu item is not rendered. */
   onClearResults?: () => void
-  /** Called by Restaurar exemplo; without it the menu item is not rendered. */
+  /** Called by Restore example; without it the menu item is not rendered. */
   onRestoreExample?: () => void
 }
 
-/** Builder for AI agents as a tree of steps: the page of `Flow1` with a vertical `FlowCanvas` (edge controls and a node menu), an Organizar árvore button in the canvas controls, no minimap and Caminho in place of Responsável in the step form. Composes `Flow2Menu`, `Flow2Canvas`, `Flow2Library` and `Flow2Dialogs` over the shared page layout and inspector. It keeps only ephemeral state; steps, connections, selection and every result are props. It never fetches, persists or runs anything. Import `@xyflow/react/dist/base.css` once in the global CSS. */
+/** Builder for AI agents as a tree of steps: the page of `Flow1` with a vertical `FlowCanvas` (edge controls and a node menu), an Arrange tree button in the canvas controls, no minimap and Path in place of Owner in the step form. Composes `Flow2Menu`, `Flow2Canvas`, `Flow2Library` and `Flow2Dialogs` over the shared page layout and inspector. It keeps only ephemeral state; steps, connections, selection and every result are props. It never fetches, persists or runs anything. Import `@xyflow/react/dist/base.css` once in the global CSS. */
 export function Flow2(props: Readonly<Flow2Props>): ReactElement {
   const {
     assistant,

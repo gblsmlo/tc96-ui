@@ -18,10 +18,6 @@ import type {
   CollectionParts,
   CollectionProps,
 } from '@tc96/patterns/collection/parts'
-import {
-  type EventCalendar,
-  eventCalendarLabels,
-} from '@tc96/primitives/lib/vocabulary'
 import { type ReactNode, useMemo, useState } from 'react'
 import {
   defaultDataCollectionLocale,
@@ -32,6 +28,7 @@ import { calendar1Definition } from './calendar-1-definition'
 import { calendar1Parts } from './calendar-1-parts'
 import {
   calendarCanCancel,
+  calendarCalendars,
   calendarKinds,
   calendarModalities,
   calendarReschedulableKinds,
@@ -70,7 +67,7 @@ export type Calendar1Props<
   onPeriodChange?: (period: CalendarPeriod) => void
   /** Instant treated as now, as an ISO string; defaults to the mount time. */
   now?: string
-  /** Owner catalog for the Responsável cells. */
+  /** Owner catalog for the Owner cells. */
   owners?: readonly CalendarPerson[]
   /** First day of the week: `0` Sunday, `1` Monday. */
   weekStartsOn?: 0 | 1
@@ -86,10 +83,9 @@ const calendarGroupings = {
   calendar: { catalog: 'calendars', field: 'calendar' },
 } as const
 
-const eventCalendars = Object.keys(eventCalendarLabels) as EventCalendar[]
 const noRows: readonly CalendarRecord[] = []
 
-/** Calendar window of a person or a team: appointments, tasks, due dates and deadlines as Calendário (Dia, Semana or Mês), Lista or Tabela, built on `Collection` with `calendar1Definition` and `calendar1Parts` by default. The period and its anchor stay with the consumer; a drag reports the `reschedule` event, in the selection bar of Lista and Tabela Abrir runs the `open` action on one selected entry and Cancelar the `cancel` action on the selected appointments not yet done, and a click on an empty slot the `createAt` event. Controlled: it never fetches, filters or pages `records`. */
+/** Calendar window of a person or a team: appointments, tasks, due dates and deadlines as Calendar (Day, Week or Month), List or Table, built on `Collection` with `calendar1Definition` and `calendar1Parts` by default. The period and its anchor stay with the consumer; a drag reports the `reschedule` event, in the selection bar of List and Table, Open runs the `open` action on one selected entry and Cancel the `cancel` action on the selected appointments not yet done, and a click on an empty slot the `createAt` event. Controlled: it never fetches, filters or pages `records`. */
 export function Calendar1<
   const D extends CollectionDefinition = typeof calendar1Definition,
 >(props: Calendar1Props<D>): ReactNode {
@@ -177,9 +173,9 @@ export function Calendar1<
         .filter(({ id }) => rows.some((row) => row.ownerId === id))
         .map(({ id, label }) => ({ id, label })),
       people: owners.map(({ id, label }) => ({ id, label })),
-      calendars: eventCalendars
+      calendars: calendarCalendars
         .filter((calendar) => rows.some((row) => row.calendar === calendar))
-        .map((id) => ({ id, label: eventCalendarLabels[id] })),
+        .map((id) => ({ id, label: texts.calendars[id] })),
     }),
     [anchorDate, catalogs, formatters, owners, rows, texts],
   )

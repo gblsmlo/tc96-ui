@@ -1,7 +1,6 @@
 import {
   defaultPlannerData,
   type RichTextEditor5PlannerData,
-  stepText,
 } from './planner-data'
 import type {
   RichTextEditor5Edit,
@@ -12,15 +11,6 @@ import type {
   RichTextEditor5StepKind,
   RichTextEditor5Task,
 } from './types'
-
-const taskNames: Record<RichTextEditor5Task, string> = {
-  checklist: 'adicionar um checklist',
-  owners: 'listar responsáveis',
-  questions: 'listar perguntas em aberto',
-  spelling: 'corrigir a ortografia',
-  summary: 'escrever um resumo',
-  tighten: 'enxugar o texto',
-}
 
 export const matchOrder: readonly RichTextEditor5Task[] = [
   'spelling',
@@ -132,7 +122,7 @@ function summaryEdits(
   return [
     {
       after: last.slice(-30),
-      text: ` Resumindo: ${clipped}`,
+      text: ` ${data.summaryOf(clipped)}`,
       type: 'insert',
     },
   ]
@@ -154,11 +144,20 @@ function checklistEdits(
   })
 }
 
-function questionFindings(lines: readonly string[]): RichTextEditor5Finding[] {
+const anyOf = (words: readonly string[]) => words.map(escapePattern).join('|')
+
+function questionFindings(
+  lines: readonly string[],
+  data: RichTextEditor5PlannerData,
+): RichTextEditor5Finding[] {
   const found: RichTextEditor5Finding[] = []
+  const undefinedPattern = new RegExp(
+    `(?<!\\p{L})(${anyOf(data.undefinedWords)})(?!\\p{L})`,
+    'iu',
+  )
   for (const line of lines)
     for (const sentence of sentencesOf(line)) {
-      const tbd = /\b(TBD|a definir|a confirmar|a combinar)\b/i.test(sentence)
+      const tbd = undefinedPattern.test(sentence)
       if (!tbd && !sentence.endsWith('?')) continue
       found.push({
         id: `${tbd ? 'tbd' : 'question'}-${found.length + 1}`,
@@ -178,10 +177,13 @@ function ownerFindings(
   for (const line of lines)
     for (const name of data.teammates) {
       const acts = new RegExp(
-        `${escapePattern(name)}[^.]*\\b(fica|cuida|valida|revisa|entrega|prepara|aprova|publica|conduz|lidera|responde)`,
+        `${escapePattern(name)}[^.]*(?<!\\p{L})(${anyOf(data.ownerVerbs)})`,
         'u',
       )
-      const owns = new RegExp(`respons[aá]vel[^.]*${escapePattern(name)}`, 'iu')
+      const owns = new RegExp(
+        `(${anyOf(data.ownerWords)})[^.]*${escapePattern(name)}`,
+        'iu',
+      )
       if (!acts.test(line) && !owns.test(line)) continue
       found.push({
         id: `owner-${found.length + 1}`,
@@ -213,30 +215,33 @@ export function planAction(
             : []
   const findings =
     task === 'questions'
-      ? questionFindings(lines)
+      ? questionFindings(lines, data)
       : task === 'owners'
         ? ownerFindings(lines, data)
         : []
   const steps: RichTextEditor5Step[] = [
-    step(task, 1, 'planning', stepText.planning(taskNames[task])),
+    step(task, 1, 'planning', data.steps.planning(data.taskNames[task])),
     step(
       task,
       2,
       'reading',
       scoped
-        ? stepText.readingPassage
-        : stepText.readingDocument(lines.filter(Boolean).length),
+        ? data.steps.readingPassage
+        : data.steps.readingDocument(lines.filter(Boolean).length),
     ),
-    step(task, 3, 'reviewing', stepText.reviewing[task]),
+    step(task, 3, 'reviewing', data.steps.reviewing[task]),
   ]
   if (edits.length > 0)
-    steps.push(step(task, 4, 'editing', stepText.editing(edits.length)))
+    steps.push(step(task, 4, 'editing', data.steps.editing(edits.length)))
   return { edits, findings, steps }
 }
 
-export const defaultPlanner: RichTextEditor5Planner = (request) =>
-  planAction(
-    request.task,
-    request.selection ?? request.text,
-    request.selection !== null,
-  )
+export const createPlanner =
+  (data: RichTextEditor5PlannerData): RichTextEditor5Planner =>
+  (request) =>
+    planAction(
+      request.task,
+      request.selection ?? request.text,
+      request.selection !== null,
+      data,
+    )

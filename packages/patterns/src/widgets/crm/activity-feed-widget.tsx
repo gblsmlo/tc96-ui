@@ -16,13 +16,13 @@ export interface ActivityFeedWidgetProps extends Omit<
   action?: ReactNode
   /** Collapse settings of the list. */
   expand?: WidgetExpandProps
-  /** Text shown when there are no entries. Defaults to `Sem atividades`. */
+  /** Text shown when there are no entries. Defaults to `No activities`. */
   emptyLabel?: ReactNode
   /** Entries in display order, newest first; `at` is an ISO 8601 instant. */
   entries: readonly ActivityEntry[]
   /**
    * Accessible name of the list. Defaults to the title when it is a string,
-   * else `Atividades`.
+   * else `Activities`.
    */
   listLabel?: string
   /** The language of the times; `en-US` by default. */
@@ -66,7 +66,7 @@ export function ActivityFeedWidget({
       <CardPanel className="grid gap-5">
         <WidgetActivityEntries
           aria-label={
-            listLabel ?? (typeof title === 'string' ? title : 'Atividades')
+            listLabel ?? (typeof title === 'string' ? title : 'Activities')
           }
           emptyLabel={emptyLabel}
           entries={entries}

@@ -1,5 +1,9 @@
-import type { RecordDialogFormProps } from '@tc96/patterns/record-dialog/core'
+import type {
+  RecordDialogDefinition,
+  RecordDialogFormProps,
+} from '@tc96/patterns/record-dialog/core'
 import type { RichTextValue } from '@tc96/patterns/rich-text-editor/rich-text-editor'
+import type { RecordDialogDocumentLabels } from './document-labels'
 import type { DocumentRecordDialogSchema } from './document-schema-ui'
 
 export interface RecordDialogDocumentValues {
@@ -33,8 +37,12 @@ export interface RecordDialogDocumentProps extends Omit<
 > {
   /** The document to edit; without it, the dialog creates one. */
   document?: RecordDialogDocument | null
+  /** Overrides the texts of the body, of the copy link button and of the edit dialog. */
+  labels?: Partial<RecordDialogDocumentLabels>
   /** Called with the document id by the copy link button, which shows only while editing and when this is passed. */
   onCopyLink?: (id: string) => void
+  /** The schema of the dialog with the app's own texts and choices, built with `extendRecordDialog(documentRecordDialogSchema, …)`; it keeps the property ids. Defaults to `documentRecordDialogSchema`. */
+  schema?: RecordDialogDefinition
   /** Called with the title and the body when the user submits; the app creates or updates the document. A rejection shows its message in the dialog. */
   onSave: (values: RecordDialogDocumentValues) => void | Promise<void>
 }

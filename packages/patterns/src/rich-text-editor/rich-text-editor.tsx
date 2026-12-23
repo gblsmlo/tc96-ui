@@ -34,10 +34,12 @@ import {
   selectCurrentBlock,
 } from './block-draggable'
 import {
+  defaultContentLabels,
   insertImage,
+  RichTextContentContext,
+  type RichTextContentLabels,
   type RichTextExtraBlock,
   type RichTextImage,
-  RichTextLocaleContext,
 } from './extra-blocks'
 import { FloatingToolbar } from './floating-toolbar'
 import type { LinkButtonLabels } from './link-button'
@@ -86,7 +88,7 @@ export interface RichTextEditorHandle {
 
 /** Options of `useRichTextEditor`; they decide which plugins the editor has. */
 export interface RichTextEditorOptions {
-  /** Labels of the drag handle and its menu; defaults to the pt-BR labels. */
+  /** Labels of the drag handle and its menu; defaults to the English labels. */
   blockDragLabels?: BlockDragLabels
   /** Initial document, read once when the editor is created. */
   defaultValue?: RichTextValue
@@ -106,7 +108,7 @@ export interface RichTextEditorProps {
   'aria-label': string
   /** Moves the caret to the end of the document on mount. Defaults to `false`. */
   autoFocus?: boolean
-  /** Labels of the block types in the block select and the `/` menu; defaults to pt-BR. */
+  /** Labels of the block types in the block select and the `/` menu; defaults to English. */
   blockLabels?: Readonly<Record<RichTextBlock, string>>
   /** Labels of the drag handle and its menu; only read when the editor is not passed. */
   blockDragLabels?: BlockDragLabels
@@ -114,7 +116,7 @@ export interface RichTextEditorProps {
   blockTypeLabel?: string
   /** Content rendered inside the editor context, below the content and the floating toolbar. */
   children?: ReactNode
-  /** Labels of the extra blocks (callout, code, date, divider, image, table, to-do) in the `/` menu; defaults to pt-BR. */
+  /** Labels of the extra blocks (callout, code, date, divider, image, table, to-do) in the `/` menu; defaults to English. */
   extraBlockLabels?: Readonly<Record<RichTextExtraBlock, string>>
   /** Class names for the editor root. */
   className?: string
@@ -134,15 +136,17 @@ export interface RichTextEditorProps {
   floatingToolbarActions?: ReactNode
   /** Mark buttons the floating toolbar shows; defaults to all marks. */
   floatingToolbarMarks?: readonly RichTextMark[]
+  /** Texts of the to-do checkbox and of the table resize handle. Each one defaults to English. */
+  contentLabels?: Partial<RichTextContentLabels>
   /** BCP 47 locale of the date blocks. Defaults to `en-US`. */
   locale?: string
-  /** Labels of the link button and its popover; defaults to pt-BR. */
+  /** Labels of the link button and its popover; defaults to English. */
   linkLabels?: LinkButtonLabels
-  /** Labels of the mark buttons (bold, italic and so on); defaults to pt-BR. */
+  /** Labels of the mark buttons (bold, italic and so on); defaults to English. */
   markLabels?: Readonly<Record<RichTextMark, string>>
   /** Deepest list nesting allowed; ignored when `editor` is passed. Defaults to 4. */
   maxListDepth?: number
-  /** Text shown in the `@` menu when no person matches. Defaults to "Ninguém com esse nome". */
+  /** Text shown in the `@` menu when no person matches. Defaults to "Nobody with that name". */
   mentionEmptyLabel?: string
   /** Accessible name of the `@` menu. Defaults to "Pessoas". */
   mentionLabel?: string
@@ -168,7 +172,7 @@ export interface RichTextEditorProps {
   slashMenuLabel?: string
   /** Fixed toolbar rendered inside the editor context, above the content. */
   toolbar?: ReactNode
-  /** Accessible name of the floating toolbar. Defaults to "Formatação". */
+  /** Accessible name of the floating toolbar. Defaults to "Formatting". */
   toolbarLabel?: string
 }
 
@@ -176,37 +180,37 @@ export interface RichTextEditorProps {
 export const defaultMaxListDepth = 4
 
 const defaultLinkLabels = {
-  apply: 'Aplicar',
+  apply: 'Apply',
   button: 'Link',
-  remove: 'Remover',
-  url: 'Endereço do link',
+  remove: 'Remove',
+  url: 'Link address',
 } as const satisfies LinkButtonLabels
 
 const defaultMarkLabels = {
-  bold: 'Negrito',
-  code: 'Código',
-  highlight: 'Destaque de texto',
-  italic: 'Itálico',
-  strikethrough: 'Tachado',
-  underline: 'Sublinhado',
+  bold: 'Bold',
+  code: 'Code',
+  highlight: 'Highlight',
+  italic: 'Italic',
+  strikethrough: 'Strikethrough',
+  underline: 'Underline',
 } as const satisfies Record<RichTextMark, string>
 
 export const defaultExtraBlockLabels = {
-  callout: 'Destaque',
-  code: 'Bloco de código',
-  date: 'Data de hoje',
-  hr: 'Divisor',
-  image: 'Imagem',
-  table: 'Tabela',
-  todo: 'Lista de tarefas',
+  callout: 'Callout',
+  code: 'Code block',
+  date: "Today's date",
+  hr: 'Divider',
+  image: 'Image',
+  table: 'Table',
+  todo: 'To-do list',
 } as const satisfies Record<RichTextExtraBlock, string>
 
 const defaultBlockLabels = {
-  blockquote: 'Citação',
-  h2: 'Título de seção',
-  h3: 'Subtítulo',
-  ol: 'Lista numerada',
-  ul: 'Lista com marcadores',
+  blockquote: 'Quote',
+  h2: 'Section heading',
+  h3: 'Subheading',
+  ol: 'Numbered list',
+  ul: 'Bulleted list',
 } as const satisfies Record<RichTextBlock, string>
 
 type PlaceholderProps = Parameters<
@@ -481,10 +485,11 @@ function RichTextEditorView({
   'aria-label': ariaLabel,
   autoFocus = false,
   blockLabels = defaultBlockLabels,
-  blockTypeLabel = 'Tipo de bloco',
+  blockTypeLabel = 'Block type',
   children,
   className,
   contentClassName,
+  contentLabels,
   draggableBlocks = false,
   editor,
   extraBlockLabels = defaultExtraBlockLabels,
@@ -494,22 +499,26 @@ function RichTextEditorView({
   linkLabels = defaultLinkLabels,
   locale = defaultDateLocale,
   markLabels = defaultMarkLabels,
-  mentionEmptyLabel = 'Ninguém com esse nome',
-  mentionLabel = 'Pessoas',
+  mentionEmptyLabel = 'Nobody with that name',
+  mentionLabel = 'People',
   mentions,
   onExitStart,
   onPickImage,
   onValueChange,
-  paragraphLabel = 'Texto',
+  paragraphLabel = 'Text',
   placeholder,
   readOnly = false,
   ref,
-  slashMenuEmptyLabel = 'Nenhum bloco com esse nome',
-  slashMenuLabel = 'Blocos',
+  slashMenuEmptyLabel = 'No blocks with that name',
+  slashMenuLabel = 'Blocks',
   toolbar,
-  toolbarLabel = 'Formatação',
+  toolbarLabel = 'Formatting',
 }: Readonly<EditorViewProps>): ReactElement {
   const toolbarRef = useRef<HTMLDivElement>(null)
+  const contentContext = useMemo(
+    () => ({ labels: { ...defaultContentLabels, ...contentLabels }, locale }),
+    [contentLabels, locale],
+  )
 
   useImperativeHandle(ref, () => ({
     editor,
@@ -517,7 +526,7 @@ function RichTextEditorView({
   }))
 
   return (
-    <RichTextLocaleContext value={locale}>
+    <RichTextContentContext value={contentContext}>
       <Plate
         editor={editor}
         onValueChange={withoutSlashInput(onValueChange)}
@@ -559,7 +568,7 @@ function RichTextEditorView({
           {children}
         </div>
       </Plate>
-    </RichTextLocaleContext>
+    </RichTextContentContext>
   )
 }
 

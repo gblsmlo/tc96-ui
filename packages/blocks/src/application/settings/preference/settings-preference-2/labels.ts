@@ -3,13 +3,13 @@ import type { SettingsPreference2Labels } from './types'
 
 export const defaultSettingsPreference2Labels: SettingsPreference2Labels = {
   ...defaultSettingsLoadLabels,
-  errorTitle: 'Não foi possível carregar as configurações',
-  loading: 'Carregando configurações',
-  emailNotifications: 'Notificações por e-mail',
-  emailNotificationsDescription: 'Envia um resumo da atividade do dia',
-  fontSize: 'Tamanho da fonte',
-  fontSizeDescription: 'Ajusta o tamanho do texto em todo o app',
-  language: 'Idioma',
-  languageDescription: 'O idioma dos menus e das mensagens',
-  title: 'Interface e tema',
+  errorTitle: 'Could not load the settings',
+  loading: 'Loading settings',
+  emailNotifications: 'Email notifications',
+  emailNotificationsDescription: "Sends a summary of the day's activity",
+  fontSize: 'Font size',
+  fontSizeDescription: 'Adjusts the text size across the app',
+  language: 'Language',
+  languageDescription: 'The language of the menus and messages',
+  title: 'Interface and theme',
 }

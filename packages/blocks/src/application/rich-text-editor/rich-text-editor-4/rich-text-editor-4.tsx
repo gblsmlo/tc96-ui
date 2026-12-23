@@ -353,6 +353,7 @@ function CollaborativeEditor({
               <RichTextEditor
                 locale={locale}
                 aria-label={labels.editor}
+                contentLabels={labels.content}
                 blockLabels={{
                   ...labels.blocks,
                   ol: labels.tools.numberedList,

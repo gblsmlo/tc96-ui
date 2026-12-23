@@ -16,7 +16,7 @@ export interface Card6Job {
   workMode: Card6WorkMode
 }
 
-/** Texts of `Card6`; every key has a pt-BR default. */
+/** Texts of `Card6`; every key has an English default. */
 export interface Card6Labels extends CardLoadLabels {
   apply: string
   applyTo: (title: string, company: string) => string
@@ -37,7 +37,7 @@ export interface Card6Props extends CardLoadProps {
   currency?: string
   /** Jobs in display order; an empty list renders the empty state. */
   jobs: readonly Card6Job[]
-  /** Texts of the block; any key left out keeps its pt-BR default. */
+  /** Texts of the block; any key left out keeps its English default. */
   labels?: Partial<Card6Labels>
   /** Locale used to format salaries. Defaults to `en-US`. */
   locale?: string

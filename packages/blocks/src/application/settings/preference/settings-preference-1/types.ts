@@ -29,7 +29,7 @@ export interface SettingsPreference1Options {
   theme: SettingsPreference1SettingOption[]
 }
 
-/** The texts of the block; every key has a pt-BR default. */
+/** The texts of the block; every key has an English default. */
 export interface SettingsPreference1Labels extends SettingsLoadLabels {
   displayNames: string
   displayNamesDescription: string
@@ -47,7 +47,7 @@ export interface SettingsPreference1Labels extends SettingsLoadLabels {
 export interface SettingsPreference1Props extends SettingsLoadProps {
   /** Merged into the root element's classes. */
   className?: string
-  /** Overrides the pt-BR texts of the block; keys left out keep their defaults. */
+  /** Overrides the English texts of the block; keys left out keep their defaults. */
   labels?: Partial<SettingsPreference1Labels>
   /**
    * Called with the preference key and its next value when a select or the

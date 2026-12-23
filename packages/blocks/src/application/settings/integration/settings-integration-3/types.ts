@@ -18,7 +18,7 @@ export interface SettingsIntegration3Key {
   name: string
 }
 
-/** The texts of the block; every key has a pt-BR default. */
+/** The texts of the block; every key has an English default. */
 export interface SettingsIntegration3Labels extends SettingsLoadLabels {
   actions: (name: string) => string
   columnActions: string
@@ -48,7 +48,7 @@ export interface SettingsIntegration3Props extends SettingsLoadProps {
   className?: string
   /** The keys to list. An empty list shows the empty state. */
   keys: SettingsIntegration3Key[]
-  /** Overrides the pt-BR texts of the block; keys left out keep their defaults. */
+  /** Overrides the English texts of the block; keys left out keep their defaults. */
   labels?: Partial<SettingsIntegration3Labels>
   /** Called with the key id and the next value when its switch is toggled. */
   onActiveChange?: (keyId: string, active: boolean) => void

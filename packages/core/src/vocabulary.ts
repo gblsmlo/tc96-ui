@@ -431,6 +431,7 @@ export type ViewSwitcherLabelKey =
 export type CollectionLabelKey =
   | 'actions'
   | 'addSubRecord'
+  | 'allDay'
   | 'cancel'
   | 'clearSelection'
   | 'close'
@@ -442,8 +443,10 @@ export type CollectionLabelKey =
   | 'expandGroup'
   | 'expandRecord'
   | 'firstPage'
+  | 'kanbanColumn'
   | 'lastPage'
   | 'moreActions'
+  | 'moveRecord'
   | 'newSubRecord'
   | 'nextPage'
   | 'noGroupValue'
@@ -464,13 +467,17 @@ export type CollectionLabelKey =
   | 'selectAll'
   | 'selectRecord'
   | 'selectionActions'
+  | 'showAllRecords'
   | 'subRecordDescription'
   | 'subRecordTitle'
   | 'subRecordsOf'
+  | 'subRecordDraft'
+  | 'subRecordDraftCompleted'
   | 'toolbar'
   | 'viewSubRecords'
 
-export type CollectionCountLabelKey = 'selectedCount' | 'viewCount'
+export type CollectionCountLabelKey =
+  'checklistProgress' | 'selectedCount' | 'showMoreRecords' | 'viewCount'
 
 export type ViewLayoutLabelKey =
   'calendar' | 'datagrid' | 'datatable' | 'gallery' | 'kanban' | 'list'
@@ -522,6 +529,7 @@ export const ptBRVocabularyLabels: VocabularyLabels = {
   collection: {
     actions: 'Ações',
     addSubRecord: 'Adicionar sub-registro',
+    allDay: 'Dia inteiro',
     cancel: 'Cancelar',
     clearSelection: 'Limpar seleção',
     close: 'Fechar',
@@ -533,8 +541,10 @@ export const ptBRVocabularyLabels: VocabularyLabels = {
     expandGroup: 'Expandir {group}',
     expandRecord: 'Expandir {label}',
     firstPage: 'Primeira página',
+    kanbanColumn: 'Coluna',
     lastPage: 'Última página',
     moreActions: 'Mais ações',
+    moveRecord: 'Mover {label}',
     newSubRecord: 'Novo sub-registro',
     nextPage: 'Próxima página',
     noGroupValue: 'Sem {grouping}',
@@ -556,16 +566,27 @@ export const ptBRVocabularyLabels: VocabularyLabels = {
     selectAll: 'Selecionar todos',
     selectRecord: 'Selecionar {label}',
     selectionActions: 'Ações dos itens selecionados',
+    showAllRecords: 'Mostrar todos os {count} itens de {day}',
     subRecordDescription: 'Adicionar descrição…',
     subRecordTitle: 'Título do sub-registro',
+    subRecordDraft: 'Novo item',
+    subRecordDraftCompleted: 'Concluir novo item',
     subRecordsOf: 'Sub-registros de {label}',
     toolbar: 'Controles da coleção',
     viewSubRecords: 'Ver sub-registros',
   },
   collectionCount: {
+    checklistProgress: {
+      one: '{completed} de {total} concluído',
+      other: '{completed} de {total} concluídos',
+    },
     selectedCount: {
       one: '{count} selecionado',
       other: '{count} selecionados',
+    },
+    showMoreRecords: {
+      one: 'Mostrar mais {count} item de {day}',
+      other: 'Mostrar mais {count} itens de {day}',
     },
     viewCount: {
       one: '{label}, {count} registro',
@@ -745,6 +766,7 @@ export const enVocabularyLabels: VocabularyLabels = {
   collection: {
     actions: 'Actions',
     addSubRecord: 'Add sub-record',
+    allDay: 'All day',
     cancel: 'Cancel',
     clearSelection: 'Clear selection',
     close: 'Close',
@@ -756,8 +778,10 @@ export const enVocabularyLabels: VocabularyLabels = {
     expandGroup: 'Expand {group}',
     expandRecord: 'Expand {label}',
     firstPage: 'First page',
+    kanbanColumn: 'Column',
     lastPage: 'Last page',
     moreActions: 'More actions',
+    moveRecord: 'Move {label}',
     newSubRecord: 'New sub-record',
     nextPage: 'Next page',
     noGroupValue: 'No {grouping}',
@@ -779,16 +803,27 @@ export const enVocabularyLabels: VocabularyLabels = {
     selectAll: 'Select all',
     selectRecord: 'Select {label}',
     selectionActions: 'Selected items actions',
+    showAllRecords: 'Show all {count} items on {day}',
     subRecordDescription: 'Add description…',
     subRecordTitle: 'Sub-record title',
+    subRecordDraft: 'New item',
+    subRecordDraftCompleted: 'Complete the new item',
     subRecordsOf: 'Sub-records of {label}',
     toolbar: 'Collection controls',
     viewSubRecords: 'View sub-records',
   },
   collectionCount: {
+    checklistProgress: {
+      one: '{completed} of {total} completed',
+      other: '{completed} of {total} completed',
+    },
     selectedCount: {
       one: '{count} selected',
       other: '{count} selected',
+    },
+    showMoreRecords: {
+      one: 'Show {count} more item on {day}',
+      other: 'Show {count} more items on {day}',
     },
     viewCount: {
       one: '{label}, {count} record',
@@ -952,30 +987,30 @@ export const enVocabularyLabels: VocabularyLabels = {
   },
 }
 
-export const statusLabels = ptBRVocabularyLabels.status
+export const statusLabels = enVocabularyLabels.status
 
-export const priorityLabels = ptBRVocabularyLabels.priority
+export const priorityLabels = enVocabularyLabels.priority
 
-export const propertyLabels = ptBRVocabularyLabels.property
+export const propertyLabels = enVocabularyLabels.property
 
-export const stateLabels = ptBRVocabularyLabels.state
+export const stateLabels = enVocabularyLabels.state
 
-export const paymentMethodLabels = ptBRVocabularyLabels.paymentMethod
+export const paymentMethodLabels = enVocabularyLabels.paymentMethod
 
-export const accountRoleLabels = ptBRVocabularyLabels.accountRole
+export const accountRoleLabels = enVocabularyLabels.accountRole
 
-export const accountTypeLabels = ptBRVocabularyLabels.accountType
+export const accountTypeLabels = enVocabularyLabels.accountType
 
-export const emptyValueLabels = ptBRVocabularyLabels.emptyValue
+export const emptyValueLabels = enVocabularyLabels.emptyValue
 
-export const viewSettingsLabels = ptBRVocabularyLabels.viewSettings
+export const viewSettingsLabels = enVocabularyLabels.viewSettings
 
-export const viewStatusLabels = ptBRVocabularyLabels.viewStatus
+export const viewStatusLabels = enVocabularyLabels.viewStatus
 
-export const visibilityLabels = ptBRVocabularyLabels.visibility
+export const visibilityLabels = enVocabularyLabels.visibility
 
-export const eventTypeLabels = ptBRVocabularyLabels.eventType
+export const eventTypeLabels = enVocabularyLabels.eventType
 
-export const eventAvailabilityLabels = ptBRVocabularyLabels.eventAvailability
+export const eventAvailabilityLabels = enVocabularyLabels.eventAvailability
 
-export const eventCalendarLabels = ptBRVocabularyLabels.eventCalendar
+export const eventCalendarLabels = enVocabularyLabels.eventCalendar

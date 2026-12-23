@@ -3,14 +3,14 @@ import type { SettingsCatalog5Labels } from './types'
 
 export const defaultSettingsCatalog5Labels: SettingsCatalog5Labels = {
   ...defaultSettingsLoadLabels,
-  errorTitle: 'Não foi possível carregar os status',
-  loading: 'Carregando status',
-  actions: (name) => `Ações de ${name}`,
-  delete: 'Excluir',
+  errorTitle: 'Could not load the statuses',
+  loading: 'Loading statuses',
+  actions: (name) => `Actions for ${name}`,
+  delete: 'Delete',
   description:
-    'Os status definem o fluxo que os projetos percorrem do início à conclusão',
-  edit: 'Editar',
-  newStatus: 'Novo status',
-  projects: (count) => `${count} ${count === 1 ? 'projeto' : 'projetos'}`,
-  title: 'Status de projetos',
+    'Statuses define the flow that projects go through from start to finish',
+  edit: 'Edit',
+  newStatus: 'New status',
+  projects: (count) => `${count} ${count === 1 ? 'project' : 'projects'}`,
+  title: 'Project statuses',
 }

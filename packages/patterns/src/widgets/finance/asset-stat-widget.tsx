@@ -3,7 +3,10 @@ import type { AmountFormatOptions } from '@tc96/core/helpers/format'
 import type { ComponentProps, ReactElement, ReactNode } from 'react'
 import { useId } from 'react'
 import { Amount } from '../shared/amount'
-import { TrendIndicator } from '../shared/trend-indicator'
+import {
+  TrendIndicator,
+  type TrendIndicatorLabels,
+} from '../shared/trend-indicator'
 import { WidgetShell } from '../shared/widget-shell'
 
 /** Props of `AssetStatWidget`. */
@@ -18,6 +21,8 @@ export interface AssetStatWidgetProps extends Omit<
   change?: number
   /** Intl formatting options for the change. Defaults to a percentage. */
   changeFormat?: AmountFormatOptions
+  /** Words screen readers hear before the change. Defaults to `Up`, `No change` and `Down`. */
+  trendLabels?: TrendIndicatorLabels
   /** Intl formatting options for the value. */
   format?: AmountFormatOptions
   /** Icon or logo shown at the start of the card. */
@@ -49,6 +54,7 @@ export function AssetStatWidget({
   symbol,
   tone = 'default',
   value,
+  trendLabels,
   ...props
 }: Readonly<AssetStatWidgetProps>): ReactElement {
   const titleId = useId()
@@ -69,6 +75,7 @@ export function AssetStatWidget({
               className="ms-auto"
               value={change}
               {...(changeFormat ? { format: changeFormat } : {})}
+              {...(trendLabels ? { labels: trendLabels } : {})}
             />
           )}
         </div>

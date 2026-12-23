@@ -20,25 +20,25 @@ export interface FlowRunCardLabels {
   title: string
 }
 
-/** Default pt-BR texts of `FlowStepLibrary`. */
+/** Default English texts of `FlowStepLibrary`. */
 export const defaultFlowStepLibraryLabels: FlowStepLibraryLabels = {
-  empty: 'Nenhum passo disponível',
-  hint: 'Arraste um passo para o canvas ou clique para adicionar',
-  title: 'Passos',
+  empty: 'No steps available',
+  hint: 'Drag a step to the canvas or click to add it',
+  title: 'Steps',
 }
 
-/** Default pt-BR texts of `FlowRunCard`. */
+/** Default English texts of `FlowRunCard`. */
 export const defaultFlowRunCardLabels: FlowRunCardLabels = {
   statuses: {
-    failed: 'Falhou',
-    idle: 'Pronta',
-    'not-run': 'Não executada',
-    running: 'Executando',
-    skipped: 'Ignorada',
-    success: 'Concluída',
+    failed: 'Failed',
+    idle: 'Ready',
+    'not-run': 'Not run',
+    running: 'Running',
+    skipped: 'Skipped',
+    success: 'Completed',
   },
-  summary: '{completed} de {total} passos concluídos',
-  title: 'Última execução',
+  summary: '{completed} of {total} steps completed',
+  title: 'Last run',
 }
 
 /** Groups step types by their `group`, in order of first appearance. */

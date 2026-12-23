@@ -12,7 +12,7 @@ test('mergeAssistantLabels keeps the defaults and applies overrides', () => {
     ...assistantDefaultLabels,
     title: 'Copiloto',
   })
-  expect(assistantDefaultLabels.title).toBe('Assistente')
+  expect(assistantDefaultLabels.title).toBe('Assistant')
 })
 
 test('assistantDraftText trims and rejects blank drafts', () => {

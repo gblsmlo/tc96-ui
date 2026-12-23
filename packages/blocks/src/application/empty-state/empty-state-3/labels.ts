@@ -1,10 +1,10 @@
 import type { EmptyState3Labels } from './types'
 
 export const defaultEmptyState3Labels: EmptyState3Labels = {
-  create: 'Criar projeto',
+  create: 'Create project',
   description:
-    'Organize tarefas, prazos e pessoas em um só lugar. Comece do zero ou use um modelo pronto.',
-  import: 'Importar projeto',
-  templates: 'Comece por um modelo',
-  title: 'Crie seu primeiro projeto',
+    'Organize tasks, deadlines and people in one place. Start from scratch or use a ready-made template.',
+  import: 'Import project',
+  templates: 'Start from a template',
+  title: 'Create your first project',
 }

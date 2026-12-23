@@ -39,9 +39,9 @@ export interface DataGridSortTable {
 
 /** Props of `DataGridSortSubmenu`. */
 export interface DataGridSortSubmenuProps<_TData extends RowData = RowData> {
-  /** Trigger label. Defaults to `Ordenação`. */
+  /** Trigger label. Defaults to `Sort`. */
   label?: string
-  /** Label of the item that clears sorting. Defaults to `Limpar ordenação`. */
+  /** Label of the item that clears sorting. Defaults to `Clear sort`. */
   clearLabel?: string
   /**
    * Label of an ascending or descending item, given the column label and
@@ -53,15 +53,15 @@ export interface DataGridSortSubmenuProps<_TData extends RowData = RowData> {
 }
 
 const defaultOptionLabel = (columnLabel: string, direction: 'asc' | 'desc') =>
-  `${columnLabel}: ${direction === 'asc' ? 'crescente' : 'decrescente'}`
+  `${columnLabel}: ${direction === 'asc' ? 'ascending' : 'descending'}`
 
 /**
  * Menu submenu with an ascending and a descending item per sortable column,
  * and one to clear sorting when it is active.
  */
 export function DataGridSortSubmenu<TData extends RowData>({
-  label = 'Ordenação',
-  clearLabel = 'Limpar ordenação',
+  label = 'Sort',
+  clearLabel = 'Clear sort',
   getOptionLabel = defaultOptionLabel,
   table,
 }: DataGridSortSubmenuProps<TData>): React.ReactElement | null {

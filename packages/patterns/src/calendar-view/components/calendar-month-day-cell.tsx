@@ -16,6 +16,7 @@ import type { CalendarItemSegment } from '../lib/calendar-layout'
 import { createCalendarDropId } from '../lib/drag-and-drop'
 import type { CalendarDate } from '../types'
 import { CalendarItemSkeleton } from './calendar-item-skeleton'
+import type { CalendarViewLabels } from '../lib/calendar-labels'
 import { CalendarMonthDayCellFrame } from './calendar-month-grid-frame'
 
 export interface CalendarMonthDayCellProps<TRecord> {
@@ -24,6 +25,7 @@ export interface CalendarMonthDayCellProps<TRecord> {
   dropEnabled: boolean
   isOutsideMonth: boolean
   isToday: boolean
+  labels: Pick<CalendarViewLabels, 'showAll' | 'showMore'>
   loadingLabel?: string
   maxVisibleRecords: number
   onDaySelect?: (date: CalendarDate) => void
@@ -39,6 +41,7 @@ export function CalendarMonthDayCell<TRecord>({
   dropEnabled,
   isOutsideMonth,
   isToday,
+  labels,
   loadingLabel,
   maxVisibleRecords,
   onDaySelect,
@@ -85,7 +88,7 @@ export function CalendarMonthDayCell<TRecord>({
       {hiddenCount > 0 ? (
         <Popover>
           <PopoverTrigger
-            aria-label={`Mostrar mais ${hiddenCount} ${hiddenCount === 1 ? 'item' : 'itens'} de ${dayLabel}`}
+            aria-label={labels.showMore(hiddenCount, dayLabel)}
             className="min-h-6 self-start rounded-sm px-1.5 text-muted-foreground text-xs outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring data-popup-open:text-foreground"
           >
             {overflowLabel(hiddenCount)}
@@ -94,7 +97,7 @@ export function CalendarMonthDayCell<TRecord>({
             <div className="flex flex-col gap-2">
               {onDaySelect ? (
                 <PopoverClose
-                  aria-label={`Mostrar todos os ${segments.length} itens de ${dayLabel}`}
+                  aria-label={labels.showAll(segments.length, dayLabel)}
                   className="self-start rounded-sm text-start font-medium text-sm outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring"
                   onClick={() => onDaySelect(date)}
                 >

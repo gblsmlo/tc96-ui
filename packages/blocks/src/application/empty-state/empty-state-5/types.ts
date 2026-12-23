@@ -6,7 +6,7 @@ export interface EmptyState5Connector {
   name: string
 }
 
-/** Texts of `EmptyState5`; every key has a pt-BR default. */
+/** Texts of `EmptyState5`; every key has an English default. */
 export interface EmptyState5Labels {
   connect: string
   connected: string

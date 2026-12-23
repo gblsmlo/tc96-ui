@@ -5,7 +5,7 @@ import { financeRecordGroupSchema as entriesRecordGroupSchema } from '../shared/
 
 export const recordPreview1FinanceSchema = defineRecordPreview({
   display: 'groups',
-  labels: { fallbackTitle: 'Contrato', loading: 'Carregando contrato' },
+  labels: { fallbackTitle: 'Contract', loading: 'Loading contract' },
   sections: [
     { group: feesRecordGroupSchema, id: 'fees', kind: 'group' },
     { group: entriesRecordGroupSchema, id: 'entries', kind: 'group' },

@@ -25,7 +25,7 @@ export interface FlowConnectInput {
   sourceHandle?: string
 }
 
-/** Texts of `FlowCanvas`, in pt-BR by default. */
+/** Texts of `FlowCanvas`, in English by default. */
 export interface FlowCanvasLabels {
   canvas: string
   stepRoleDescription: string
@@ -114,7 +114,7 @@ export interface FlowEdgeData extends Record<string, unknown> {
 export type FlowNodeType = Node<FlowNodeData, 'step'>
 export type FlowEdgeType = Edge<FlowEdgeData, 'step'>
 
-/** Texts of `FlowShortcutsPopover`, in pt-BR by default. */
+/** Texts of `FlowShortcutsPopover`, in English by default. */
 export interface FlowShortcutsLabels {
   trigger: string
   title: string

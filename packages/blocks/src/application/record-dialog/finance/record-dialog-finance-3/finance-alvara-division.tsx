@@ -8,7 +8,7 @@ import {
 import { RecordGroup } from '@tc96/patterns/record-group/composition/record-group/record-group'
 import { RecordGroupRow } from '@tc96/patterns/record-group/composition/record-group-row/record-group-row'
 import { useEffect, useRef } from 'react'
-import { financeRecordDialogDivisionLabels as text } from '../../shared/finance-labels'
+import type { FinanceRecordDialogLabels } from '../../shared/finance-labels'
 import type {
   FinanceRecordDialogAlvaraDivision,
   FinanceRecordDialogAlvaraPreviewInput,
@@ -23,6 +23,7 @@ interface FinanceAlvaraDivisionProps {
   division: FinanceRecordDialogAlvaraDivision | undefined
   error?: string
   input: FinanceRecordDialogAlvaraPreviewInput | null
+  labels: FinanceRecordDialogLabels['division']
   loading: boolean
   locale: string
   onChange: (division: FinanceRecordDialogAlvaraDivision) => void
@@ -40,7 +41,7 @@ const centsOf = (value: RecordPropertyRawValue) =>
 const moneyProperty = (id: string, label: string, currency: string) =>
   ({ currency, id, kind: 'money', label }) as const
 
-/** The division of an alvará under the last step of `RecordDialogFinance3`: Honorário de êxito, the reimbursement chosen among `reimbursements` (none by default), Sucumbência, Repasse ao cliente and its due date, each amount editable, requesting the division through `onPreview` after `delayMs` once the input changes. Internal to `RecordDialogFinance3`. */
+/** The division of a court payout under the last step of `RecordDialogFinance3`: Success fee, the reimbursement chosen among `reimbursements` (none by default), Award of legal fees, Payout to client and its due date, each amount editable, requesting the division through `onPreview` after `delayMs` once the input changes. Internal to `RecordDialogFinance3`. */
 export function FinanceAlvaraDivision({
   currency,
   delayMs,
@@ -48,6 +49,7 @@ export function FinanceAlvaraDivision({
   division,
   error,
   input,
+  labels: text,
   loading,
   locale,
   onChange,

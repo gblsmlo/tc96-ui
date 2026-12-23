@@ -21,7 +21,7 @@ export interface Otp1Labels extends Pick<AuthCommonLabels, 'errorTitle'> {
 
 export interface Otp1Props extends AuthBaseProps<Otp1Labels> {
   /**
-   * E-mail the link or code was sent to, named in the description; without it
+   * Email the link or code was sent to, named in the description; without it
    * the text is generic.
    */
   destination?: string

@@ -21,7 +21,6 @@ import {
   ListRowTitle,
   ListRowTrailing,
 } from '@tc96/patterns/list-view/components/list-row'
-import { statusLabels } from '@tc96/primitives/lib/vocabulary'
 import { DataCollectionCaption } from '../../../shared/collection/data-collection-record-parts'
 import type { calendar1Definition } from '../calendar-1-definition'
 import { calendarChipTones } from '../lib/calendar-options'
@@ -31,7 +30,7 @@ import type { CalendarCellProps } from './calendar-cells'
 const openLabelOf = ({ record, texts }: CalendarCellProps) =>
   texts.openRecord.replace('{label}', record.title)
 
-/** An entry as a list row: the select box when the definition has `selection`, the title that opens it, its caption and, once done, Concluído under it, and the `fields` the collection draws from `layouts.list`. */
+/** An entry as a list row: the select box when the definition has `selection`, the title that opens it, its caption and, once done, Completed under it, and the `fields` the collection draws from `layouts.list`. */
 export function CalendarListRow(
   props: CollectionRecordProps<
     typeof calendar1Definition,
@@ -41,7 +40,7 @@ export function CalendarListRow(
   const { fields, onSelectedChange, record, report, selected, texts } = props
   const caption = [
     ...(record.caption ? [record.caption] : []),
-    ...(record.completed ? [statusLabels.done] : []),
+    ...(record.completed ? [texts.completedCaption] : []),
   ]
   return (
     <ListRow interactive selected={selected}>

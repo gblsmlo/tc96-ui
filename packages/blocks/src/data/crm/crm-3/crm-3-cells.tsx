@@ -291,7 +291,7 @@ export function CrmLeadsKanbanCard(
   )
 }
 
-/** The header of a board column: the total value of the column (`stageValues` when grouped by stage, else the sum of its leads) and, by stage, the Novo lead em button that reports the `createInStage` event. */
+/** The header of a board column: the total value of the column (`stageValues` when grouped by stage, else the sum of its leads) and, by stage, the New lead em button that reports the `createInStage` event. */
 export function CrmLeadsColumnHeader({
   group,
   locale,

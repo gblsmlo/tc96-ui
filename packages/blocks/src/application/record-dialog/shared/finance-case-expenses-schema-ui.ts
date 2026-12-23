@@ -11,8 +11,8 @@ export const financeCaseExpenseRecordDialogSchema = defineRecordDialog({
   key: 'finance-case-expense',
   headline: {
     title: {
-      label: 'Descrição',
-      placeholder: 'Descrição da despesa',
+      label: 'Description',
+      placeholder: 'Expense description',
       required: true,
     },
   },
@@ -89,10 +89,10 @@ export const financeCaseExpenseRecordDialogSchema = defineRecordDialog({
   ],
   texts: {
     ...financeRecordDialogCommonTexts,
-    submit: 'Adicionar despesa',
-    submitting: 'Adicionando…',
-    title: 'Nova despesa',
-    titleRequired: 'Dê uma descrição à despesa.',
+    submit: 'Add expense',
+    submitting: 'Adding…',
+    title: 'New expense',
+    titleRequired: 'Give the expense a description.',
   },
 })
 

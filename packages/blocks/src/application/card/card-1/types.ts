@@ -18,7 +18,7 @@ export interface Card1Fact {
   value: string
 }
 
-/** Texts of `Card1`; every key has a pt-BR default. */
+/** Texts of `Card1`; every key has an English default. */
 export interface Card1Labels extends CardLoadLabels {
   title: string
 }
@@ -29,6 +29,6 @@ export interface Card1Props extends CardLoadProps {
   className?: string
   /** Tiles in display order; each takes an optional accent: a badge, an avatar stack (`people`) or an icon. */
   facts: Card1Fact[]
-  /** Texts of the block; any key left out keeps its pt-BR default. */
+  /** Texts of the block; any key left out keeps its English default. */
   labels?: Partial<Card1Labels>
 }

@@ -32,7 +32,7 @@ export type Documents2Props<
 
 const noRecords: readonly DocumentsRecord[] = []
 
-/** Notes, pages, weblinks and files as a Galeria built on `Collection`, using `documents2Definition` and `documents2Parts` by default, with the strip of `pinnedRecords` above the cards and no other layout to switch to. Controlled: it never uploads, filters, sorts or pages records; every gesture reaches `onStateChange` or `onAction`. */
+/** Notes, pages, weblinks and files as a Gallery built on `Collection`, using `documents2Definition` and `documents2Parts` by default, with the strip of `pinnedRecords` above the cards and no other layout to switch to. Controlled: it never uploads, filters, sorts or pages records; every gesture reaches `onStateChange` or `onAction`. */
 export function Documents2<
   const D extends CollectionDefinition = typeof documents2Definition,
 >(props: Documents2Props<D>): ReactNode {

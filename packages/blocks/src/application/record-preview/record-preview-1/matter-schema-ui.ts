@@ -8,7 +8,7 @@ import { documentsRecordGroupSchema } from '../shared/record-group/list/document
 
 export const recordPreview1MatterSchema = defineRecordPreview({
   display: 'groups',
-  labels: { fallbackTitle: 'Processo', loading: 'Carregando processo' },
+  labels: { fallbackTitle: 'Lawsuit', loading: 'Loading lawsuit' },
   sections: [
     { group: matterRecordGroupSchema, id: 'properties', kind: 'group' },
     { group: partiesRecordGroupSchema, id: 'parties', kind: 'group' },

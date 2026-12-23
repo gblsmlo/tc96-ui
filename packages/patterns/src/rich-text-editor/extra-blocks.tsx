@@ -106,14 +106,34 @@ export function applyExtraBlock(
   )
 }
 
+/** Texts of the controls drawn inside the content. */
+export interface RichTextContentLabels {
+  /** Accessible name of the handle that resizes a table column. */
+  resizeColumn: string
+  /** Accessible name of the checkbox of a to-do. */
+  todo: string
+}
+
+export const defaultContentLabels: RichTextContentLabels = {
+  resizeColumn: 'Resize column',
+  todo: 'Completed',
+}
+
+/** The locale of the date block and the texts of the content controls, provided by `RichTextEditor`. */
+export const RichTextContentContext: Context<{
+  labels: RichTextContentLabels
+  locale: string
+}> = createContext({ labels: defaultContentLabels, locale: defaultDateLocale })
+
 function TodoElement(props: PlateElementProps): ReactElement {
   const { editor, element, path } = props
+  const { labels } = useContext(RichTextContentContext)
   const checked = element.checked === true
   return (
     <PlateElement {...props} as="div" className="my-1 flex items-start gap-2">
       <span className="mt-1 flex shrink-0 select-none" contentEditable={false}>
         <Checkbox
-          aria-label="Concluída"
+          aria-label={labels.todo}
           checked={checked}
           onCheckedChange={(next) =>
             editor.tf.setNodes({ checked: next === true }, { at: path })
@@ -172,12 +192,8 @@ function HrElement(props: PlateElementProps): ReactElement {
   )
 }
 
-/** The locale of the date block, provided by `RichTextEditor`. */
-export const RichTextLocaleContext: Context<string> =
-  createContext(defaultDateLocale)
-
 function DateElement(props: PlateElementProps): ReactElement {
-  const locale = useContext(RichTextLocaleContext)
+  const { locale } = useContext(RichTextContentContext)
   const iso = String(props.element.date ?? '')
   const parsed = parseDayOrInstant(iso)
   const label = parsed ? formatDate(parsed, 'date', { locale }) : iso
@@ -245,6 +261,7 @@ function ColumnResizeHandle({
   path: Path
 }>): ReactElement | null {
   const editor = useEditorRef()
+  const { labels } = useContext(RichTextContentContext)
   const readOnly = useReadOnly()
   if (readOnly) return null
   const colIndex = path.at(-1) ?? 0
@@ -254,7 +271,7 @@ function ColumnResizeHandle({
   return (
     // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- a focusable separator is the WAI-ARIA window splitter, an hr cannot take focus or a value
     <div
-      aria-label="Redimensionar coluna"
+      aria-label={labels.resizeColumn}
       aria-orientation="vertical"
       aria-valuemin={MIN_TABLE_COLUMN_WIDTH}
       aria-valuenow={Math.round(current())}

@@ -34,9 +34,9 @@ export interface CollectionSearchFieldProps {
  */
 export function CollectionSearchField({
   className,
-  label = 'Buscar',
+  label = 'Search',
   onCommit,
-  placeholder = 'Buscar',
+  placeholder = 'Search',
   value = '',
 }: Readonly<CollectionSearchFieldProps>): ReactElement {
   const [draft, setDraft] = useState(value)

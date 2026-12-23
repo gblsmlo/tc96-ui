@@ -18,7 +18,7 @@ export interface SettingsIntegration1Endpoint {
 /** Action ids that `onEndpointAction` reports. */
 export type SettingsIntegration1Action = 'edit' | 'send-test' | 'delete'
 
-/** The texts of the block; every key has a pt-BR default. */
+/** The texts of the block; every key has an English default. */
 export interface SettingsIntegration1Labels extends SettingsLoadLabels {
   actions: (url: string) => string
   delete: string
@@ -43,7 +43,7 @@ export interface SettingsIntegration1Props extends SettingsLoadProps {
   className?: string
   /** The endpoints to list. An empty list shows the empty state. */
   endpoints: SettingsIntegration1Endpoint[]
-  /** Overrides the pt-BR texts of the block; keys left out keep their defaults. */
+  /** Overrides the English texts of the block; keys left out keep their defaults. */
   labels?: Partial<SettingsIntegration1Labels>
   /**
    * Called when the create button is clicked. Without it the button is not

@@ -3,18 +3,18 @@ import { defineRecordGroup } from '@tc96/patterns/record-group/core'
 
 export const financeRecordGroupSchema = defineRecordGroup({
   actions: [
-    { icon: 'pay', id: 'pay', label: 'Registrar pagamento' },
-    { icon: 'edit', id: 'edit', label: 'Editar' },
-    { destructive: true, icon: 'remove', id: 'remove', label: 'Excluir' },
+    { icon: 'pay', id: 'pay', label: 'Record payment' },
+    { icon: 'edit', id: 'edit', label: 'Edit' },
+    { destructive: true, icon: 'remove', id: 'remove', label: 'Delete' },
   ],
   display: 'list',
   filters: [
     {
-      allLabel: 'Todos os status',
+      allLabel: 'All statuses',
       id: 'status',
       label: propertyLabels.status,
       options: [
-        { label: 'A vencer', value: 'pending' },
+        { label: 'Upcoming', value: 'pending' },
         { label: stateLabels.overdue, value: 'overdue' },
         { label: stateLabels.paid, value: 'paid' },
       ],
@@ -22,11 +22,11 @@ export const financeRecordGroupSchema = defineRecordGroup({
   ],
   icon: 'amount',
   labels: {
-    add: 'Novo lançamento',
-    empty: 'Nenhum lançamento ainda',
-    loading: 'Carregando lançamentos',
+    add: 'New entry',
+    empty: 'No entries yet',
+    loading: 'Loading entries',
   },
-  title: 'Lançamentos',
+  title: 'Entries',
 })
 
 export type FinanceRecordGroupSchema = typeof financeRecordGroupSchema

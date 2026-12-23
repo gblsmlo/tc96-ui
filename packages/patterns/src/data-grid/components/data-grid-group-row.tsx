@@ -48,7 +48,7 @@ export interface DataGridGroupRowProps<TData extends RowData> {
 }
 
 const defaultGroupToggleLabel = (group: string, collapsed: boolean) =>
-  collapsed ? `Expandir ${group}` : `Recolher ${group}`
+  collapsed ? `Expand ${group}` : `Collapse ${group}`
 
 function DataGridGroupToggle({
   className,

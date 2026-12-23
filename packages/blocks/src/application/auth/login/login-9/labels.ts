@@ -2,15 +2,15 @@ import { defaultAuthCommonLabels } from '../../shared/labels'
 import type { Login9Labels } from './types'
 
 export const defaultLogin9Labels: Login9Labels = {
-  asideLabel: 'Depoimento de cliente',
-  description: 'Informe seu e-mail e enviaremos um link para você entrar.',
+  asideLabel: 'Customer testimonial',
+  description: 'Enter your email and we will send you a link to sign in.',
   email: defaultAuthCommonLabels.email,
-  emailHint: 'Seu link de acesso vale por 15 minutos.',
+  emailHint: 'Your access link is valid for 15 minutes.',
   errorTitle: defaultAuthCommonLabels.errorTitle,
   providerContinue: defaultAuthCommonLabels.providerContinue,
   providersGroup: defaultAuthCommonLabels.providersGroup,
-  providersSeparator: 'ou continue com',
-  rating: (stars) => `Avaliação: ${stars} de 5 estrelas`,
-  submit: 'Enviar link de acesso',
-  title: 'Entrar na sua conta',
+  providersSeparator: 'or continue with',
+  rating: (stars) => `Rating: ${stars} out of 5 stars`,
+  submit: 'Send access link',
+  title: 'Sign in to your account',
 }

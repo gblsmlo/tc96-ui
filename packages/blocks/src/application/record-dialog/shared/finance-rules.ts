@@ -24,17 +24,19 @@ const isFilled = (value: unknown) =>
 
 export function validateFinanceTransfer(
   values: FinanceRecordValues,
+  message: string = financeRecordDialogMessages.sameAccount,
 ): { counterpartAccountId: string } | null {
   const { accountId, counterpartAccountId } = values
   return isFilled(counterpartAccountId) && accountId === counterpartAccountId
-    ? { counterpartAccountId: financeRecordDialogMessages.sameAccount }
+    ? { counterpartAccountId: message }
     : null
 }
 
 export function validateFinanceIncomeAnchor(
   values: FinanceRecordValues,
+  message: string = financeRecordDialogMessages.anchor,
 ): { caseId: string } | null {
   return isFilled(values.contractId) || isFilled(values.caseId)
     ? null
-    : { caseId: financeRecordDialogMessages.anchor }
+    : { caseId: message }
 }

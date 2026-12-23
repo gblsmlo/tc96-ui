@@ -56,7 +56,7 @@ export interface MagicLinkFormProps {
 }
 
 /**
- * E-mail form of the passwordless pages (Login8 and Login9): an error Alert,
+ * Email form of the passwordless pages (Login8 and Login9): an error Alert,
  * the e-mail Field with its hint, the submit Button and the stacked providers.
  * It owns the focus of the first invalid field.
  */

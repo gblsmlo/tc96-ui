@@ -2,6 +2,7 @@
 
 import { DragDropProvider } from '@dnd-kit/react'
 import type { ReactElement, Ref } from 'react'
+import type { ChecklistLabels } from '../lib/labels'
 import { handleDragEnd } from '../lib/sortable'
 import type { ChecklistDensity, ChecklistFrame } from '../lib/variants'
 import type { ChecklistItem, ChecklistProps } from '../types/index'
@@ -17,6 +18,7 @@ export interface ChecklistBodyProps {
   draftInputRef?: Ref<HTMLInputElement>
   frame: ChecklistFrame
   items: readonly ChecklistItem[]
+  labels: ChecklistLabels
   locale: string
   newItemPlaceholder?: string
   newItemTitle: string
@@ -42,6 +44,7 @@ export function ChecklistBody({
   draftInputRef,
   frame,
   items,
+  labels,
   locale,
   newItemPlaceholder,
   newItemTitle,
@@ -69,6 +72,7 @@ export function ChecklistBody({
             item={item}
             key={item.id}
             authorOptions={authorOptions}
+            labels={labels}
             locale={locale}
             onItemClick={onItemClick}
             timeZone={timeZone}
@@ -92,6 +96,7 @@ export function ChecklistBody({
             itemIndex={index}
             key={item.id}
             authorOptions={authorOptions}
+            labels={labels}
             locale={locale}
             onItemClick={onItemClick}
             onItemAuthorChange={onItemAuthorChange}
@@ -110,6 +115,7 @@ export function ChecklistBody({
           creating={creating}
           density={density}
           inputRef={draftInputRef}
+          labels={labels}
           variant={frame}
           onCreate={onCreate}
           onEscape={onDraftEscape}

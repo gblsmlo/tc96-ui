@@ -18,13 +18,13 @@ import { finance1Parts } from './finance-1-parts'
 export type Finance1Props<
   D extends CollectionDefinition = typeof finance1Definition,
 > = FinanceBlockProps<D, FinanceEntry> & {
-  /** The accounts of the account cells, the Conta filter and the Pagar choices; a `credit_card` account is not offered to pay a selection that holds an inflow. */
+  /** The accounts of the account cells, the Conta filter and the Pay choices; a `credit_card` account is not offered to pay a selection that holds an inflow. */
   accounts?: readonly FinanceAccount[]
   /** The categories the category cell offers, by direction. */
   categories?: readonly FinanceCategory[]
 }
 
-/** Lançamentos: the entries with the views Todos, A receber and A pagar, paid, assigned, exported or deleted from the selection bar. Controlled like every finance block: the page arrives in `records`, every gesture reaches `onStateChange` or `onAction`, and amounts are integer cents. */
+/** Entries: the entries with the views All, Receivable and Payable, paid, assigned, exported or deleted from the selection bar. Controlled like every finance block: the page arrives in `records`, every gesture reaches `onStateChange` or `onAction`, and amounts are integer cents. */
 export function Finance1<
   const D extends CollectionDefinition = typeof finance1Definition,
 >(props: Finance1Props<D>): ReactNode {

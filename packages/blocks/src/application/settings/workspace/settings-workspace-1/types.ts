@@ -7,7 +7,7 @@ export interface SettingsWorkspace1TimeZone {
   value: string
 }
 
-/** The texts of the block; every key has a pt-BR default. */
+/** The texts of the block; every key has an English default. */
 export interface SettingsWorkspace1Labels extends SettingsLoadLabels {
   dangerTitle: string
   deleteDescription: string
@@ -32,7 +32,7 @@ export interface SettingsWorkspace1Props extends SettingsLoadProps {
   className?: string
   /** Initials shown in the logo avatar. */
   initials: string
-  /** Overrides the pt-BR texts of the block; keys left out keep their defaults. */
+  /** Overrides the English texts of the block; keys left out keep their defaults. */
   labels?: Partial<SettingsWorkspace1Labels>
   /** Starting value of the name field. */
   name: string

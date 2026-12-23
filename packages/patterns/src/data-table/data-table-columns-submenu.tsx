@@ -14,7 +14,7 @@ import type { DataTableTable } from './data-table-features'
 
 /** Props of `DataTableColumnsSubmenu`. */
 export interface DataTableColumnsSubmenuProps<TData extends RowData> {
-  /** Trigger label. Defaults to `Colunas`. */
+  /** Trigger label. Defaults to `Columns`. */
   label?: string
   /** Table whose hideable columns are listed. */
   table: DataTableTable<TData>
@@ -22,7 +22,7 @@ export interface DataTableColumnsSubmenuProps<TData extends RowData> {
 
 /** Menu submenu with one checkbox per hideable column, named by `meta.label` or the column id. Renders nothing when no column can be hidden. */
 export function DataTableColumnsSubmenu<TData extends RowData>({
-  label = 'Colunas',
+  label = 'Columns',
   table,
 }: DataTableColumnsSubmenuProps<TData>): React.ReactElement | null {
   const columns = table

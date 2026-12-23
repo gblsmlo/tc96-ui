@@ -1,4 +1,7 @@
-import type { RichTextValue } from '@tc96/patterns/rich-text-editor'
+import type {
+  RichTextContentLabels,
+  RichTextValue,
+} from '@tc96/patterns/rich-text-editor'
 import type {
   SuggestionAuthor,
   SuggestionChange,
@@ -18,6 +21,8 @@ export type RichTextEditor3Decision =
   | { action: 'accept-all' | 'reject-all'; changes: RichTextEditor3Change[] }
 
 export interface RichTextEditor3Labels {
+  /** Texts of the to-do checkbox and of the table resize handle; each one defaults to English. */
+  content?: Partial<RichTextContentLabels>
   acceptAll: string
   blocks: Record<'blockquote' | 'h2' | 'h3' | 'ol' | 'ul', string>
   cancel: string

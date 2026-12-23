@@ -11,7 +11,7 @@ export interface SettingsAccount1Field {
   value: string
 }
 
-/** The texts of the block; every key has a pt-BR default. */
+/** The texts of the block; every key has an English default. */
 export interface SettingsAccount1Labels extends SettingsLoadLabels {
   avatarDescription: string
   avatarTitle: string
@@ -28,7 +28,7 @@ export interface SettingsAccount1Props extends SettingsLoadProps {
   className?: string
   /** The editable rows of the profile section, in order. */
   fields: SettingsAccount1Field[]
-  /** Overrides the pt-BR texts of the block; keys left out keep their defaults. */
+  /** Overrides the English texts of the block; keys left out keep their defaults. */
   labels?: Partial<SettingsAccount1Labels>
   /** Called with the field id and its value when a field loses focus. */
   onFieldCommit?: (fieldId: string, value: string) => void

@@ -25,7 +25,7 @@ export interface ForgotPassword1Labels extends Pick<
 
 export interface ForgotPassword1Props extends AuthBaseProps<ForgotPassword1Labels> {
   /**
-   * E-mail the link or code was sent to, named in the description; without it
+   * Email the link or code was sent to, named in the description; without it
    * the text is generic.
    */
   destination?: string

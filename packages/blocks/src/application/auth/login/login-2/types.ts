@@ -26,7 +26,7 @@ export interface Login2Props {
    */
   fieldErrors?: AuthFieldErrors<Login2Values>
   /**
-   * Overrides the default (Portuguese) labels; a key left out keeps its
+   * Overrides the default (English) labels; a key left out keeps its
    * default.
    */
   labels?: Partial<Login2Labels>

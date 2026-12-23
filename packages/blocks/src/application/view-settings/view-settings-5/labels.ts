@@ -3,16 +3,14 @@ import type { ViewSettings5Labels } from './types'
 
 export const defaultViewSettings5Labels: ViewSettings5Labels = {
   activeFilters: (count) =>
-    count === 1
-      ? 'Filtrar, 1 filtro ativo'
-      : `Filtrar, ${count} filtros ativos`,
+    count === 1 ? 'Filter, 1 active filter' : `Filter, ${count} active filters`,
   clearFilters: viewSettingsLabels.clearFilters,
-  filter: 'Filtrar',
-  filterSection: 'Filtrar por',
-  group: 'Agrupar',
+  filter: 'Filter',
+  filterSection: 'Filter by',
+  group: 'Group',
   groupSection: viewSettingsLabels.groupBy,
   layout: 'Layout',
-  layoutSection: 'Exibir como',
-  sort: 'Ordenar',
+  layoutSection: 'Display as',
+  sort: 'Sort',
   sortSection: viewSettingsLabels.sortBy,
 }

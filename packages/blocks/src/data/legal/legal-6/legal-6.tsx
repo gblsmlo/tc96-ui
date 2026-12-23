@@ -14,7 +14,7 @@ export type Legal6Props<
   currency?: string
 }
 
-/** Honorários: the fee agreements of the office as a Tabela, or as a Kanban by Status or Responsável. Controlled like `Collection`: it never fetches, filters, sorts, pages or edits records; every gesture reaches `onStateChange` or `onAction`. */
+/** Fees: the fee agreements of the office as a Table, or as a Kanban by Status or Owner. Controlled like `Collection`: it never fetches, filters, sorts, pages or edits records; every gesture reaches `onStateChange` or `onAction`. */
 export function Legal6<
   const D extends CollectionDefinition = typeof legal6Definition,
 >(props: Legal6Props<D>): ReactNode {

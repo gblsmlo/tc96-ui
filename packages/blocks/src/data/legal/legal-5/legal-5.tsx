@@ -14,7 +14,7 @@ export type Legal5Props<
   currency?: string
 }
 
-/** Contratos: the contracts of the office as a Tabela, or as a Kanban by Status or Responsável. Controlled like `Collection`: it never fetches, filters, sorts, pages or edits records; every gesture reaches `onStateChange` or `onAction`. */
+/** Contracts: the contracts of the office as a Table, or as a Kanban by Status or Owner. Controlled like `Collection`: it never fetches, filters, sorts, pages or edits records; every gesture reaches `onStateChange` or `onAction`. */
 export function Legal5<
   const D extends CollectionDefinition = typeof legal5Definition,
 >(props: Legal5Props<D>): ReactNode {

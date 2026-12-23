@@ -51,7 +51,7 @@ Charts, time and markup:
 - `ContactWidget` builds a channel link only for a value it receives and renders it as a COSS `Button` through `render={<a />}`; WhatsApp opens with `target="_blank" rel="noreferrer"`.
 - Every avatar of the widgets (`AvatarStack`, `ContactWidget`) is the `@tc96/primitives/avatar` `Avatar`, sized by its `size` prop, never a class, and sits in a `rounded-full border border-input bg-card` wrapper so the COSS fallback stays visible on the card. The avatars of the activity rows come from the `activity` pattern (`ActivityLeading`) and have no wrapper. The `AvatarStack` overflow chip is not an `Avatar`: its `size-*` classes in `overflowClassNames` (`avatar-stack.tsx`) must match the pixels of each `Avatar` `size` (`default` 32px, `sm` 24px), or the chip and the avatars drift apart.
 - `ProgressFooter` renders the ring `empty` and omits `srLabel` when `score.value` is `null`.
-- Default labels are pt-BR strings exposed as props; the CRM, finance and productivity stories pass English labels, the gamification stories keep the defaults.
+- Default labels are English strings exposed as props. A widget that draws a `TrendIndicator` passes its words through `trendLabels`.
 
 ## Styling
 

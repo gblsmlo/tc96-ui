@@ -13,19 +13,10 @@ import {
   FinanceTextField,
   FinanceTitleCell,
 } from '../shared/finance-fields'
-import { financeLabels } from '../shared/finance-labels'
 import { financePaymentStatuses } from '../shared/finance-options'
 import { FinanceExportButton } from '../shared/finance-slots'
 import type { FinancePartsOptions } from '../shared/types'
 import { finance4Definition } from './finance-4-definition'
-
-const { paymentStatuses } = financeLabels
-
-const paymentStageOptions = financeStageOptions(
-  financePaymentStatuses,
-  paymentStatuses,
-  financePaymentStatusAppearance,
-)
 
 export const finance4Parts = defineCollectionParts<
   typeof finance4Definition,
@@ -61,7 +52,11 @@ export const finance4Parts = defineCollectionParts<
               }
             : undefined
         }
-        options={paymentStageOptions.filter(
+        options={financeStageOptions(
+          financePaymentStatuses,
+          labels.options.stage,
+          financePaymentStatusAppearance,
+        ).filter(
           (stage) => stage.id !== 'failed' || record.status === 'failed',
         )}
         value={record.status}

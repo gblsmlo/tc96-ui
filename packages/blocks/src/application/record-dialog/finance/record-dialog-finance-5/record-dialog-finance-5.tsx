@@ -19,7 +19,7 @@ import {
 } from '../../shared/finance-values'
 import type { RecordDialogFinance5Props } from './types'
 
-/** The create and edit dialog of a payment with one labeled row per property: `RecordDialogForm` in its row layout, drawn from the schema of `category` (`shared/finance-payments-schema-ui.ts`, the file to edit) in two steps, Valores (Valor, Data, Status) and Cliente e forma de pagamento (Cliente, Forma de pagamento, Final do cartão). Every row is required; Data is no later than `today`, and Final do cartão shows only for a card and takes exactly four digits. It starts as Pix and Pago on `today`. Passing `values` edits that record. It never saves and never fetches: `onCreate` receives the values of the schema. An app adds, changes or removes properties with `extendRecordDialog` on the schema and passes the result to `schema`. */
+/** The create and edit dialog of a payment with one labeled row per property: `RecordDialogForm` in its row layout, drawn from the schema of `category` (`shared/finance-payments-schema-ui.ts`, the file to edit) in two steps, Valores (Amount, Data, Status) and Client and payment method (Client, Payment method, Card ending). Every row is required; Data is no later than `today`, and Card ending shows only for a card and takes exactly four digits. It starts as Pix and Pago on `today`. Passing `values` edits that record. It never saves and never fetches: `onCreate` receives the values of the schema. An app adds, changes or removes properties with `extendRecordDialog` on the schema and passes the result to `schema`. */
 export function RecordDialogFinance5<
   S extends RecordDialogDefinition = FinancePaymentRecordDialogSchema,
 >({
@@ -30,7 +30,7 @@ export function RecordDialogFinance5<
   schema,
   texts,
   timeZone,
-  titleAncestor = 'Pagamentos',
+  titleAncestor = 'Payments',
   today,
   values,
   ...props

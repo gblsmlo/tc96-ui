@@ -9,7 +9,7 @@ export interface SettingsCatalog10CostCenter {
   name: string
 }
 
-/** The texts of the block; every key has a pt-BR default. */
+/** The texts of the block; every key has an English default. */
 export interface SettingsCatalog10Labels extends SettingsLoadLabels {
   actions: (name: string) => string
   archive: string
@@ -38,7 +38,7 @@ export interface SettingsCatalog10Props extends SettingsLoadProps {
   className?: string
   /** The active cost centers. An empty list shows the empty state. */
   costCenters: SettingsCatalog10CostCenter[]
-  /** Overrides the pt-BR texts of the block; keys left out keep their defaults. */
+  /** Overrides the English texts of the block; keys left out keep their defaults. */
   labels?: Partial<SettingsCatalog10Labels>
   /**
    * Called with the id of the cost center and the action picked in its row

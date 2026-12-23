@@ -113,7 +113,7 @@ export interface Chat1Props {
   error?: boolean
   /** Whether extended thinking is on. */
   extendedThinking?: boolean
-  /** Texts the component shows; any key left out keeps its pt-BR default. */
+  /** Texts the component shows; any key left out keeps its English default. */
   labels?: Partial<Chat1Labels>
   /** Whether voice input is listening. */
   listening?: boolean

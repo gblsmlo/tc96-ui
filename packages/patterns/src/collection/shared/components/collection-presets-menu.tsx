@@ -34,7 +34,10 @@ export function PresetsMenu({
       <CollectionToolbarMenuTrigger className={className}>
         <span className="min-w-0 truncate font-medium">{label}</span>
         <Badge
-          aria-label={countLabel ?? `${normalizedCount} itens`}
+          aria-label={
+            countLabel ??
+            `${normalizedCount} ${normalizedCount === 1 ? 'item' : 'items'}`
+          }
           variant="secondary"
         >
           {normalizedCount}

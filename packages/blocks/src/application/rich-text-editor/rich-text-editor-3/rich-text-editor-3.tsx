@@ -207,6 +207,7 @@ export function RichTextEditor3({
             <RichTextEditor
               locale={locale}
               aria-label={labels.document}
+              contentLabels={labels.content}
               blockLabels={labels.blocks}
               contentClassName="min-h-96 pb-16 leading-7"
               editor={editor}

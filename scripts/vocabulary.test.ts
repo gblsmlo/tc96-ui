@@ -34,18 +34,18 @@ test('every domain state has a label in both languages', () => {
 
 test('derived account labels are built from the noun', () => {
   expect(accountRoleLabels.counterpart(propertyLabels.account)).toBe(
-    'Conta de contrapartida',
+    'Counterpart account',
   )
   expect(accountRoleLabels.origin(propertyLabels.account)).toBe(
-    'Conta de origem',
+    'Source account',
   )
 })
 
 test('empty value texts are generated from the property label', () => {
-  expect(emptyValueLabels.display(propertyLabels.account)).toBe('Sem conta')
-  expect(emptyValueLabels.display(propertyLabels.owner)).toBe('Sem responsável')
+  expect(emptyValueLabels.display(propertyLabels.account)).toBe('No account')
+  expect(emptyValueLabels.display(propertyLabels.owner)).toBe('No owner')
   expect(emptyValueLabels.placeholder(propertyLabels.account)).toBe(
-    'Escolher conta',
+    'Choose account',
   )
 })
 

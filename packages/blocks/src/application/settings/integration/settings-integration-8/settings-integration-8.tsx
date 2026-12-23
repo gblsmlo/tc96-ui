@@ -124,6 +124,7 @@ export function SettingsIntegration8({
             aria-label={labels.title}
             footer={
               <DataGridPagination
+                {...labels.pagination}
                 pageSizeLabel={labels.rowsPerPage}
                 pageSizeOptions={pageSizeOptions}
                 table={table}

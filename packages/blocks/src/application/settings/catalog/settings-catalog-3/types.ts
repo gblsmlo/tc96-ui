@@ -12,7 +12,7 @@ export interface SettingsCatalog3Rule {
   field: string
   /** Identifies the rule in the callbacks. */
   id: string
-  /** The comparison, already worded (for example "é igual a"). */
+  /** The comparison, already worded (for example "is equal to"). */
   operator: string
   /** The value compared against: its label and an optional icon. */
   value: { icon?: SettingsCatalog3RuleIcon; label: string }
@@ -21,7 +21,7 @@ export interface SettingsCatalog3Rule {
 /** Action ids that `onRuleAction` reports. */
 export type SettingsCatalog3Action = 'edit' | 'delete'
 
-/** The texts of the block; every key has a pt-BR default. */
+/** The texts of the block; every key has an English default. */
 export interface SettingsCatalog3Labels extends SettingsLoadLabels {
   actions: (field: string, operator: string, value: string) => string
   addRule: string
@@ -40,7 +40,7 @@ export interface SettingsCatalog3Labels extends SettingsLoadLabels {
 export interface SettingsCatalog3Props extends SettingsLoadProps {
   /** Merged into the root element's classes. */
   className?: string
-  /** Overrides the pt-BR texts of the block; keys left out keep their defaults. */
+  /** Overrides the English texts of the block; keys left out keep their defaults. */
   labels?: Partial<SettingsCatalog3Labels>
   /**
    * Called when the create button is clicked. Without it the button is not

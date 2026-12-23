@@ -8,7 +8,7 @@ export interface EmptyState3Template {
   title: string
 }
 
-/** Texts of `EmptyState3`; every key has a pt-BR default. */
+/** Texts of `EmptyState3`; every key has an English default. */
 export interface EmptyState3Labels {
   create: string
   description: string

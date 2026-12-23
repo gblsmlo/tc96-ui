@@ -5,27 +5,27 @@ export const activityRecordGroupSchema = defineRecordGroup({
   display: 'list',
   filters: [
     {
-      allLabel: 'Todos',
+      allLabel: 'All',
       id: 'kind',
       label: propertyLabels.type,
       options: [
-        { label: 'Criação', value: 'create' },
-        { label: 'Alteração', value: 'update' },
-        { label: 'Automação', value: 'automation' },
+        { label: 'Creation', value: 'create' },
+        { label: 'Change', value: 'update' },
+        { label: 'Automation', value: 'automation' },
       ],
     },
   ],
   icon: 'phase',
   labels: {
-    add: 'Registrar atividade',
-    empty: 'Nenhuma atividade ainda',
-    loading: 'Carregando atividades',
+    add: 'Log activity',
+    empty: 'No activity yet',
+    loading: 'Loading activity',
   },
   sortOptions: [
-    { label: 'Mais recentes', value: 'newest' },
-    { label: 'Mais antigas', value: 'oldest' },
+    { label: 'Newest', value: 'newest' },
+    { label: 'Oldest', value: 'oldest' },
   ],
-  title: 'Atividade',
+  title: 'Activity',
 })
 
 export type ActivityRecordGroupSchema = typeof activityRecordGroupSchema

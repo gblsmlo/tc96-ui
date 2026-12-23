@@ -8,7 +8,10 @@ import {
 import { cn } from '@tc96/utils'
 import type { ComponentProps, ReactElement, ReactNode } from 'react'
 import { useId } from 'react'
-import { TrendIndicator } from '../shared/trend-indicator'
+import {
+  TrendIndicator,
+  type TrendIndicatorLabels,
+} from '../shared/trend-indicator'
 import { WidgetHeader } from '../shared/widget-header'
 import { WidgetPeriodToggle } from '../shared/widget-period-toggle'
 import { WidgetShell } from '../shared/widget-shell'
@@ -36,6 +39,8 @@ export interface ShareBarProps extends Omit<ComponentProps<'ul'>, 'children'> {
    * Intl formatting options for the segment changes. Defaults to a percentage.
    */
   changeFormat?: AmountFormatOptions
+  /** Words screen readers hear before the change. Defaults to `Up`, `No change` and `Down`. */
+  trendLabels?: TrendIndicatorLabels
   /** Locale used for the share announced to screen readers. */
   locale?: string
   /** Segments in display order. */
@@ -52,6 +57,7 @@ export function ShareBar({
   className,
   locale,
   segments,
+  trendLabels,
   ...props
 }: Readonly<ShareBarProps>): ReactElement {
   const total = segments.reduce(
@@ -82,6 +88,7 @@ export function ShareBar({
                   value={segment.change}
                   variant="plain"
                   {...(changeFormat ? { format: changeFormat } : {})}
+                  {...(trendLabels ? { labels: trendLabels } : {})}
                 />
               )}
             </div>
@@ -114,6 +121,8 @@ export interface MarketShareWidgetProps<
    * Intl formatting options for the segment changes. Defaults to a percentage.
    */
   changeFormat?: AmountFormatOptions
+  /** Words screen readers hear before the change. Defaults to `Up`, `No change` and `Down`. */
+  trendLabels?: TrendIndicatorLabels
   /** Caption under the end of the bar. */
   endLabel?: ReactNode
   /** Locale used for the share announced to screen readers. */
@@ -148,6 +157,7 @@ export function MarketShareWidget<TPeriod extends string = string>({
   segments,
   startLabel,
   title,
+  trendLabels,
   ...props
 }: Readonly<MarketShareWidgetProps<TPeriod>>): ReactElement {
   const titleId = useId()
@@ -179,6 +189,7 @@ export function MarketShareWidget<TPeriod extends string = string>({
           <ShareBar
             segments={segments}
             {...(changeFormat ? { changeFormat } : {})}
+            {...(trendLabels ? { trendLabels } : {})}
             {...(locale ? { locale } : {})}
           />
           {startLabel || endLabel ? (

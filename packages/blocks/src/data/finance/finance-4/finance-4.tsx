@@ -15,7 +15,7 @@ export type Finance4Props<
   D extends CollectionDefinition = typeof finance4Definition,
 > = FinanceBlockProps<D, FinancePayment>
 
-/** Histórico de pagamentos: the payments received, refunded, flagged or exported from the selection bar. Controlled like every finance block: the page arrives in `records`, every gesture reaches `onStateChange` or `onAction`, and amounts are integer cents. */
+/** Payment history: the payments received, refunded, flagged or exported from the selection bar. Controlled like every finance block: the page arrives in `records`, every gesture reaches `onStateChange` or `onAction`, and amounts are integer cents. */
 export function Finance4<
   const D extends CollectionDefinition = typeof finance4Definition,
 >(props: Finance4Props<D>): ReactNode {

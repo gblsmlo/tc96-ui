@@ -58,7 +58,7 @@ export interface Dashboard4Sort {
 
 /**
  * User-visible and screen-reader strings of Dashboard4; pass a partial object
- * to override the pt-BR defaults.
+ * to override the English defaults.
  */
 export interface Dashboard4Labels extends DashboardTableLabels {
   addModule: string

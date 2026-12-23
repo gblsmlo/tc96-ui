@@ -8,9 +8,9 @@ import type { DataTableColumnDef } from './data-table-features'
 
 /** Options of `createDataTableSelectColumn`. */
 export interface CreateDataTableSelectColumnOptions<TData extends RowData> {
-  /** Accessible name of the select-all checkbox. Defaults to `Selecionar todos os registros`. */
+  /** Accessible name of the select-all checkbox. Defaults to `Select all records`. */
   selectAllLabel?: string
-  /** Accessible name of a row checkbox. Defaults to `Selecionar registro`. */
+  /** Accessible name of a row checkbox. Defaults to `Select record`. */
   getRowLabel?: (row: TData) => string
   /** Column width in pixels. Defaults to 40. */
   size?: number
@@ -34,7 +34,7 @@ export function createDataTableSelectColumn<TData extends RowData>(
     meta: { skeleton: checkboxSkeleton },
     header: ({ table }) => (
       <CollectionHeaderSelect
-        aria-label={options.selectAllLabel ?? 'Selecionar todos os registros'}
+        aria-label={options.selectAllLabel ?? 'Select all records'}
         checked={table.getIsAllPageRowsSelected()}
         indeterminate={
           table.getIsSomePageRowsSelected() && !table.getIsAllPageRowsSelected()
@@ -46,9 +46,7 @@ export function createDataTableSelectColumn<TData extends RowData>(
     ),
     cell: ({ row }) => (
       <Checkbox
-        aria-label={
-          options.getRowLabel?.(row.original) ?? 'Selecionar registro'
-        }
+        aria-label={options.getRowLabel?.(row.original) ?? 'Select record'}
         checked={row.getIsSelected()}
         disabled={!row.getCanSelect()}
         onCheckedChange={(checked) => row.toggleSelected(Boolean(checked))}

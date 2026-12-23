@@ -3,15 +3,16 @@ import type { SettingsIntegration7Labels } from './types'
 
 export const defaultSettingsIntegration7Labels: SettingsIntegration7Labels = {
   ...defaultSettingsLoadLabels,
-  errorTitle: 'Não foi possível carregar os conectores',
-  loading: 'Carregando conectores',
+  errorTitle: 'Could not load the connectors',
+  loading: 'Loading connectors',
   action: (name, actionLabel) => `${actionLabel} ${name}`,
-  available: 'Disponível',
-  build: 'Criar conector',
-  connected: 'Conectado',
-  description: 'Configure os conectores ou instale novos para o seu espaço.',
-  emptyDescription: 'Os conectores disponíveis aparecem aqui.',
-  emptyTitle: 'Nenhum conector disponível',
-  preview: 'Prévia',
-  title: 'Conectores',
+  available: 'Available',
+  build: 'Create connector',
+  connected: 'Connected',
+  description:
+    'Configure the connectors or install new ones for your workspace.',
+  emptyDescription: 'The available connectors appear here.',
+  emptyTitle: 'No connectors available',
+  preview: 'Preview',
+  title: 'Connectors',
 }

@@ -1,13 +1,13 @@
 import type { RecordPreviewViewLabels } from '@tc96/patterns/record-preview/core'
 
-export const recordPreviewLabelsPtBr: RecordPreviewViewLabels = {
-  close: 'Fechar',
-  errorTitle: 'Não foi possível carregar o registro',
-  expand: 'Ampliar',
-  fallbackTitle: 'Registro',
-  loading: 'Carregando registro',
-  more: 'Mais ações',
-  notFoundTitle: 'Registro não encontrado',
-  retry: 'Tentar novamente',
-  tabs: 'Seções',
+export const recordPreviewLabels: RecordPreviewViewLabels = {
+  close: 'Close',
+  errorTitle: 'Could not load the record',
+  expand: 'Enlarge',
+  fallbackTitle: 'Record',
+  loading: 'Loading record',
+  more: 'More actions',
+  notFoundTitle: 'Record not found',
+  retry: 'Try again',
+  tabs: 'Sections',
 }

@@ -12,7 +12,10 @@ import {
   type FinanceAlvaraRecordDialogSchema,
   financeAlvaraRecordDialogSchema,
 } from '../../shared/finance-alvaras-schema-ui'
-import { resolveFinanceRecordDialogDisplayLabels } from '../../shared/finance-labels'
+import {
+  resolveFinanceRecordDialogDisplayLabels,
+  resolveFinanceRecordDialogLabels,
+} from '../../shared/finance-labels'
 import {
   financeRecordDayOf,
   financeRecordDialogSeed,
@@ -26,7 +29,7 @@ const currencyOf = (schema: RecordDialogDefinition) => {
   return (amount?.kind === 'money' ? amount.currency : undefined) ?? 'BRL'
 }
 
-/** The dialog that registers an alvará received on a lawsuit and confirms its division, with one labeled row per property: `RecordDialogForm` in its row layout, drawn from `financeAlvaraRecordDialogSchema` (`shared/finance-alvaras-schema-ui.ts`, the file to edit) in two steps, Alvará (Valor, Recebido em, Conta, Número do alvará) and Sucumbência (Sucumbência, Pagador da sucumbência). Under the last step it shows the division the app computes (Honorário de êxito, Reembolso de despesa as a choice among the reimbursements the app offers, Sem reembolso by default, which asks the app for a new division, Sucumbência, Repasse ao cliente and its due date), which the user may adjust: once Valor and Recebido em are filled it calls `onPreview` after `previewDelayMs`, and Confirmar divisão stays locked while the division is loading, failed, has no due date or belongs to other values. It never computes the division, saves or fetches: `onCreate` receives the values of the schema and the division. An app adds, changes or removes properties with `extendRecordDialog` on the schema and passes the result to `schema`. */
+/** The dialog that registers a court payout received on a lawsuit and confirms its division, with one labeled row per property: `RecordDialogForm` in its row layout, drawn from `financeAlvaraRecordDialogSchema` (`shared/finance-alvaras-schema-ui.ts`, the file to edit) in two steps, Court payout (Amount, Received on, Conta, Court payout number) and Award of legal fees (Award of legal fees, Payer of the award). Under the last step it shows the division the app computes (Success fee, Expense reimbursement as a choice among the reimbursements the app offers, No reimbursement by default, which asks the app for a new division, Award of legal fees, Payout to client and its due date), which the user may adjust: once Amount and Received on are filled it calls `onPreview` after `previewDelayMs`, and Confirm split stays locked while the division is loading, failed, has no due date or belongs to other values. It never computes the division, saves or fetches: `onCreate` receives the values of the schema and the division. An app adds, changes or removes properties with `extendRecordDialog` on the schema and passes the result to `schema`. */
 export function RecordDialogFinance3<
   S extends RecordDialogDefinition = FinanceAlvaraRecordDialogSchema,
 >({
@@ -37,6 +40,7 @@ export function RecordDialogFinance3<
   divisionError,
   divisionLoading = false,
   lawsuit,
+  labels,
   locale = 'en-US',
   onCreate,
   onOpenChange,
@@ -50,6 +54,7 @@ export function RecordDialogFinance3<
   today,
   ...props
 }: Readonly<RecordDialogFinance3Props<S>>) {
+  const resolved = resolveFinanceRecordDialogLabels(labels)
   const shown: RecordDialogDefinition =
     schema ?? financeAlvaraRecordDialogSchema
   const [edited, setEdited] = useState(division)
@@ -120,7 +125,7 @@ export function RecordDialogFinance3<
       options={
         {
           ...options,
-          accountId: accountOptions(accounts, 'income'),
+          accountId: accountOptions(accounts, 'income', resolved.accountTypes),
         } as RecordDialogFormProps<S>['options']
       }
       schema={shown as unknown as S}
@@ -148,6 +153,7 @@ export function RecordDialogFinance3<
             division={currentOf(values) ? edited : undefined}
             error={divisionError}
             input={input}
+            labels={resolved.division}
             loading={divisionLoading && input !== null}
             locale={locale}
             onChange={setEdited}

@@ -88,9 +88,9 @@ describe('projects views', () => {
       actions.type,
     ]).toEqual([
       propertyLabels.type,
-      propertyLabels.due,
+      propertyLabels.dueDate,
       propertyLabels.tags,
-      propertyLabels.due,
+      propertyLabels.dueDate,
       propertyLabels.priority,
       propertyLabels.status,
       propertyLabels.tags,

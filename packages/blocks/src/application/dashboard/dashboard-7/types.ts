@@ -129,7 +129,7 @@ export interface Dashboard7AmountSummaryItem {
 
 /**
  * User-visible and screen-reader strings of Dashboard7; pass a partial object
- * to override the pt-BR defaults.
+ * to override the English defaults.
  */
 export interface Dashboard7Labels {
   account: string

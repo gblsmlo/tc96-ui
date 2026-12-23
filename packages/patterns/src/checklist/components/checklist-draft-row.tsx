@@ -4,6 +4,7 @@ import { PlusIcon } from '@phosphor-icons/react'
 import { Checkbox } from '@tc96/primitives/checkbox'
 import { InputPrimitive } from '@tc96/primitives/input'
 import type { ReactElement, Ref } from 'react'
+import type { ChecklistLabels } from '../lib/labels'
 import {
   type ChecklistDensity,
   type ChecklistFrame,
@@ -19,17 +20,19 @@ export function ChecklistDraftRow({
   creating,
   density,
   inputRef,
+  labels,
   variant,
   onCreate,
   onEscape,
   onLeave,
   onTitleChange,
-  placeholder = 'Adicionar uma nova etapa',
+  placeholder = labels.draftPlaceholder,
   title,
 }: Readonly<{
   callToAction: boolean
   creating: boolean
   density: ChecklistDensity
+  labels: ChecklistLabels
   inputRef?: Ref<HTMLInputElement>
   variant: ChecklistFrame
   onCreate: ChecklistProps['onCreate']
@@ -63,7 +66,7 @@ export function ChecklistDraftRow({
               />
             ) : (
               <Checkbox
-                aria-label="Concluir novo item"
+                aria-label={labels.draftCompleted}
                 checked={false}
                 className={checklistCheckboxVariants({ density })}
                 disabled={!actionable}
@@ -75,7 +78,7 @@ export function ChecklistDraftRow({
           }
           title={
             <InputPrimitive
-              aria-label="Novo item"
+              aria-label={labels.draftTitle}
               className={checklistDraftInputVariants({ density })}
               disabled={creating}
               onBlur={(event) => {

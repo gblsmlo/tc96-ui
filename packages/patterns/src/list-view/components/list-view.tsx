@@ -112,7 +112,7 @@ export interface ListViewProps<
   defaultExpandedIds?: readonly string[]
   /** Called with the next expanded keys when a toggle is pressed. */
   onExpandedIdsChange?: (ids: readonly string[]) => void
-  /** Accessible name of the expand toggle. Defaults to the pt-BR `Expandir {label}` and `Recolher {label}` with the record label. */
+  /** Accessible name of the expand toggle. Defaults to `Expand {label}` and `Collapse {label}` with the record label. */
   getExpandToggleLabel?: (record: TRecord, expanded: boolean) => string
 }
 
