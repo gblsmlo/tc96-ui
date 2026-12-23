@@ -8,6 +8,7 @@ import {
   viewSwitcherControlArgs,
 } from './view-switcher-controls.ts'
 import { ComposedViewSwitcher } from './view-switcher-layouts.tsx'
+import { viewSwitcherLabelsPtBr } from '../../vocabulary/pt-br/patterns/collection.ts'
 
 const meta = {
   args: viewSwitcherControlArgs,
@@ -43,7 +44,7 @@ const savedGroupSchema = defineViewSwitcher({
       showLabel: true,
     },
   ],
-  labels: { empty: 'Nada encontrado' },
+  labels: { ...viewSwitcherLabelsPtBr, empty: 'Nada encontrado' },
   search: { label: 'Procurar', minViews: 0, placeholder: 'Procurar...' },
 })
 

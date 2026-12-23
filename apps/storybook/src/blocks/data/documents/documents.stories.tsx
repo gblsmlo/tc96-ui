@@ -15,6 +15,8 @@ import {
   records,
   savedViews,
 } from './fixtures/documents.ts'
+import { documents1DefinitionPtBr } from '../../../vocabulary/pt-br/blocks/data/documents/documents-1/documents-1-definition.ts'
+import { documents2DefinitionPtBr } from '../../../vocabulary/pt-br/blocks/data/documents/documents-2/documents-2-definition.ts'
 
 const pageSize = 12
 
@@ -39,7 +41,13 @@ const meta = {
     ),
   ],
   parameters: { layout: 'padded' },
-  render: (args) => <Documents1Block locale="pt-BR" {...args} />,
+  render: (args) => (
+    <Documents1Block
+      definition={documents1DefinitionPtBr}
+      locale="pt-BR"
+      {...args}
+    />
+  ),
   subcomponents: {
     Documents2: metaComponent<Documents2Props>(Documents2Block),
   },
@@ -55,6 +63,10 @@ export const Documents1: Story = { name: 'Documents1' }
 export const Documents2: Story = {
   name: 'Documents2',
   render: (args) => (
-    <Documents2Block locale="pt-BR" {...(args as Documents2Props)} />
+    <Documents2Block
+      definition={documents2DefinitionPtBr}
+      locale="pt-BR"
+      {...(args as Documents2Props)}
+    />
   ),
 }

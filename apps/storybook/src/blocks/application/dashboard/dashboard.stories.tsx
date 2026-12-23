@@ -63,6 +63,13 @@ import {
   indicators,
   receivables,
 } from './fixtures/dashboard-7.ts'
+import { dashboard1PtBr } from '../../../vocabulary/pt-br/blocks/application/dashboard/dashboard-1.ts'
+import { dashboard2PtBr } from '../../../vocabulary/pt-br/blocks/application/dashboard/dashboard-2.ts'
+import { dashboard3PtBr } from '../../../vocabulary/pt-br/blocks/application/dashboard/dashboard-3.ts'
+import { dashboard4PtBr } from '../../../vocabulary/pt-br/blocks/application/dashboard/dashboard-4.ts'
+import { dashboard5PtBr } from '../../../vocabulary/pt-br/blocks/application/dashboard/dashboard-5.ts'
+import { dashboard6PtBr } from '../../../vocabulary/pt-br/blocks/application/dashboard/dashboard-6.ts'
+import { dashboard7PtBr } from '../../../vocabulary/pt-br/blocks/application/dashboard/dashboard-7.ts'
 
 const meta = {
   component: Dashboard1Block,
@@ -82,6 +89,7 @@ export default meta
 
 export const Dashboard1: StoryObj<typeof Dashboard1Block> = {
   args: {
+    ...dashboard1PtBr,
     capacity,
     exceptions,
     filter: 'all',
@@ -113,7 +121,9 @@ export const Dashboard2: StoryObj<typeof Dashboard2Block> = {
     sort: dashboard2InitialSort,
   },
   name: 'Dashboard2',
-  render: (args) => <Dashboard2Block locale="pt-BR" {...args} />,
+  render: (args) => (
+    <Dashboard2Block {...dashboard2PtBr} locale="pt-BR" {...args} />
+  ),
 }
 
 export const Dashboard3: StoryObj<typeof Dashboard3Block> = {
@@ -130,7 +140,9 @@ export const Dashboard3: StoryObj<typeof Dashboard3Block> = {
     queue,
   },
   name: 'Dashboard3',
-  render: (args) => <Dashboard3Block locale="pt-BR" {...args} />,
+  render: (args) => (
+    <Dashboard3Block {...dashboard3PtBr} locale="pt-BR" {...args} />
+  ),
 }
 
 export const Dashboard4: StoryObj<typeof Dashboard4Block> = {
@@ -143,7 +155,9 @@ export const Dashboard4: StoryObj<typeof Dashboard4Block> = {
     sort: dashboard4InitialSort,
   },
   name: 'Dashboard4',
-  render: (args) => <Dashboard4Block locale="pt-BR" {...args} />,
+  render: (args) => (
+    <Dashboard4Block {...dashboard4PtBr} locale="pt-BR" {...args} />
+  ),
 }
 
 export const Dashboard5: StoryObj<typeof Dashboard5Block> = {
@@ -159,7 +173,9 @@ export const Dashboard5: StoryObj<typeof Dashboard5Block> = {
     timeZone: dashboard5TimeZone,
   },
   name: 'Dashboard5',
-  render: (args) => <Dashboard5Block locale="pt-BR" {...args} />,
+  render: (args) => (
+    <Dashboard5Block {...dashboard5PtBr} locale="pt-BR" {...args} />
+  ),
 }
 
 export const Dashboard6: StoryObj<typeof Dashboard6Block> = {
@@ -173,7 +189,9 @@ export const Dashboard6: StoryObj<typeof Dashboard6Block> = {
     summary,
   },
   name: 'Dashboard6',
-  render: (args) => <Dashboard6Block locale="pt-BR" {...args} />,
+  render: (args) => (
+    <Dashboard6Block {...dashboard6PtBr} locale="pt-BR" {...args} />
+  ),
 }
 
 export const Dashboard7: StoryObj<typeof Dashboard7Block> = {
@@ -196,5 +214,7 @@ export const Dashboard7: StoryObj<typeof Dashboard7Block> = {
     timeZone: 'America/Sao_Paulo',
   },
   name: 'Dashboard7',
-  render: (args) => <Dashboard7Block locale="pt-BR" {...args} />,
+  render: (args) => (
+    <Dashboard7Block {...dashboard7PtBr} locale="pt-BR" {...args} />
+  ),
 }

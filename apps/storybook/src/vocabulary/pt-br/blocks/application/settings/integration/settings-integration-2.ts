@@ -1,0 +1,23 @@
+import { settingsLoadLabels } from '../shared.ts'
+import type { SettingsIntegration2Labels } from '@tc96/blocks/application/settings/integration/settings-integration-2/types'
+
+const labels: SettingsIntegration2Labels = {
+  ...settingsLoadLabels,
+  errorTitle: 'Não foi possível carregar os aplicativos',
+  loading: 'Carregando aplicativos',
+  connect: 'Conectar',
+  connectAction: (name) => `Conectar ${name}`,
+  connected: 'Conectado',
+  description: 'Gerencie os aplicativos conectados ao seu espaço de trabalho.',
+  disconnect: 'Desconectar',
+  disconnectAction: (name) => `Desconectar ${name}`,
+  disconnected: 'Desconectado',
+  emptyDescription: 'Os aplicativos disponíveis para conexão aparecem aqui.',
+  emptyTitle: 'Nenhum aplicativo disponível',
+  error: 'Erro',
+  reconnect: 'Reconectar',
+  reconnectAction: (name) => `Reconectar ${name}`,
+  title: 'Aplicativos conectados',
+}
+
+export const settingsIntegration2PtBr = { labels }

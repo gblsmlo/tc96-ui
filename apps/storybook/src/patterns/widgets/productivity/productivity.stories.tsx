@@ -6,10 +6,7 @@ import {
   UpcomingEventWidget,
   WorldClockWidget,
 } from '@tc96/patterns'
-import {
-  enVocabularyLabels,
-  statusLabels,
-} from '@tc96/primitives/lib/vocabulary'
+import { enVocabularyLabels } from '@tc96/primitives/lib/vocabulary'
 import { expect, fn, userEvent, within } from 'storybook/test'
 import { metaComponent } from '../../../test-utils/meta-component'
 import {
@@ -32,6 +29,7 @@ import {
   SubtasksOnlyProject,
   TaskProgress,
 } from './productivity-layouts.tsx'
+import { statusLabels } from '../../../vocabulary/pt-br/vocabulary.ts'
 
 type Args = ProductivityControls & ProductivityBehaviorArgs
 
@@ -157,7 +155,7 @@ export const Overview: Story = {
       canvas.getByRole('region', { name: 'Task progress' }),
     ).toHaveTextContent('12.00%')
     await expect(
-      canvas.getByRole('meter', { name: 'Progresso' }),
+      canvas.getByRole('meter', { name: 'Progress' }),
     ).toHaveAttribute('aria-valuenow', '60')
     await expect(
       canvas.getByRole('region', { name: 'World clock' }),
@@ -284,14 +282,10 @@ export const TaskProgressMovesTheTrendWithThePeriods: Story = {
     const header = (name: string) =>
       region(canvasElement, name).querySelector('[data-slot="card-header"]')
     await expect(region(canvasElement, 'With periods').textContent).toContain(
-      'Alta de 12.00%',
+      'Up 12.00%',
     )
-    await expect(header('With periods')?.textContent).not.toContain(
-      'Alta de 12.00%',
-    )
-    await expect(header('Without periods')?.textContent).toContain(
-      'Alta de 12.00%',
-    )
+    await expect(header('With periods')?.textContent).not.toContain('Up 12.00%')
+    await expect(header('Without periods')?.textContent).toContain('Up 12.00%')
   },
 }
 
@@ -378,7 +372,7 @@ export const UpcomingEventCopiesTheLink: Story = {
   ),
   play: async ({ args, canvasElement }) => {
     await userEvent.click(
-      within(canvasElement).getByRole('button', { name: 'Copiar link' }),
+      within(canvasElement).getByRole('button', { name: 'Copy link' }),
     )
     await expect(args.onCopy).toHaveBeenCalledOnce()
     await expect(args.onCopy).toHaveBeenLastCalledWith(
@@ -413,13 +407,13 @@ export const ProjectCardDerivesProgressFromSubtasks: Story = {
   ),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
-    const meter = canvas.getByRole('meter', { name: 'Progresso' })
+    const meter = canvas.getByRole('meter', { name: 'Progress' })
     await expect(meter).toHaveAttribute('aria-valuenow', '50')
     await expect(
       canvas.getByRole('region', { name: 'Design Website' }),
-    ).toHaveTextContent('Progresso50%')
+    ).toHaveTextContent('Progress50%')
     await expect(
-      canvas.getByRole('list', { name: 'Subtarefas' }).querySelectorAll('li'),
+      canvas.getByRole('list', { name: 'Subtasks' }).querySelectorAll('li'),
     ).toHaveLength(4)
   },
 }
@@ -435,7 +429,7 @@ export const ProjectCardProgressPropWinsOverSubtasks: Story = {
   ),
   play: async ({ canvasElement }) => {
     await expect(
-      within(canvasElement).getByRole('meter', { name: 'Progresso' }),
+      within(canvasElement).getByRole('meter', { name: 'Progress' }),
     ).toHaveAttribute('aria-valuenow', '80')
   },
 }
@@ -471,7 +465,7 @@ export const ProjectCardStacksPeople: Story = {
     />
   ),
   play: async ({ canvasElement }) => {
-    const list = within(canvasElement).getByRole('list', { name: 'Pessoas' })
+    const list = within(canvasElement).getByRole('list', { name: 'People' })
     await expect(list.textContent).toContain('+1')
     await expect(list.textContent).toContain('João Lima')
   },
@@ -488,7 +482,7 @@ export const AgendaListsEventsOfTheSelectedDay: Story = {
   ),
   play: async ({ canvasElement }) => {
     const list = within(canvasElement).getByRole('list', {
-      name: 'Eventos do dia',
+      name: 'Events of the day',
     })
     await expect(list.textContent).toContain('Yoga Class')
     await expect(list.textContent).toContain('5:30 PM – 6:30 PM')
@@ -519,7 +513,7 @@ export const AgendaEmitsTheSelectedDate: Story = {
       new Date(2023, 3, 20).toDateString(),
     )
     await expect(
-      canvas.getByRole('list', { name: 'Eventos do dia' }).textContent,
+      canvas.getByRole('list', { name: 'Events of the day' }).textContent,
     ).toContain('Gym')
   },
 }
@@ -538,7 +532,7 @@ export const AgendaShowsTheEmptyLabel: Story = {
     await userEvent.click(
       canvas.getByRole('button', { name: 'Friday, April 21st, 2023' }),
     )
-    await expect(canvas.getByText('Sem eventos')).toBeVisible()
+    await expect(canvas.getByText('No events')).toBeVisible()
   },
 }
 
@@ -559,7 +553,7 @@ export const WorldClockRendersZonesFromOneInstant: Story = {
     />
   ),
   play: async ({ canvasElement }) => {
-    const widget = region(canvasElement, 'Relógios')
+    const widget = region(canvasElement, 'Clocks')
     const times = [...widget.querySelectorAll('time')]
     await expect(times.map((time) => time.textContent)).toEqual([
       '10:11:20 PM',

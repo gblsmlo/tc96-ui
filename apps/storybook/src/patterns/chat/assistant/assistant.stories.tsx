@@ -22,6 +22,11 @@ import {
 } from './assistant-frame.tsx'
 import { ComposedAssistant } from './assistant-layouts.tsx'
 import { messages, suggestions } from './fixtures/assistant'
+import {
+  assistantComposerPtBr,
+  assistantPanelPtBr,
+  assistantSuggestionsPtBr,
+} from '../../../vocabulary/pt-br/patterns/assistant.ts'
 
 interface BehaviorArgs {
   onAttach: () => void
@@ -81,7 +86,7 @@ export const Default: Story = {
       description="Li o fluxo, a última execução e o que você anexar."
       expanded={false}
       greeting="Oi, Gabriel"
-      labels={{ title: 'Assistente' }}
+      labels={{ ...assistantPanelPtBr.labels, title: 'Assistente' }}
       messages={[]}
       onAttach={() => {}}
       onEnd={() => {}}
@@ -123,12 +128,23 @@ export const WithoutAttach: Story = { args: { attach: false } }
 
 export const StandaloneSuggestions: Story = {
   decorators: [ComposerCanvas],
-  render: () => <AssistantSuggestions suggestions={suggestions} />,
+  render: () => (
+    <AssistantSuggestions
+      {...assistantSuggestionsPtBr}
+      suggestions={suggestions}
+    />
+  ),
 }
 
 export const StandaloneComposer: Story = {
   decorators: [ComposerCanvas],
-  render: () => <AssistantComposer onAttach={() => {}} onSend={() => {}} />,
+  render: () => (
+    <AssistantComposer
+      {...assistantComposerPtBr}
+      onAttach={() => {}}
+      onSend={() => {}}
+    />
+  ),
 }
 
 const AnatomyCanvas: Decorator = (Story) => (
@@ -145,7 +161,7 @@ export const Anatomy: Story = {
       description={<Slot name="description" />}
       disclaimer={<Slot name="disclaimer" />}
       greeting={<Slot name="greeting" />}
-      labels={{ title: 'labels.title' }}
+      labels={{ ...assistantPanelPtBr.labels, title: 'labels.title' }}
       messages={[]}
       onAttach={() => {}}
       onEnd={() => {}}
@@ -169,7 +185,7 @@ export const ConversationAnatomy: Story = {
   render: () => (
     <AssistantPanel
       disclaimer={<Slot name="disclaimer" />}
-      labels={{ title: 'labels.title' }}
+      labels={{ ...assistantPanelPtBr.labels, title: 'labels.title' }}
       messages={[
         { id: 'user', role: 'user', text: 'messages: role "user"' },
         {
@@ -244,7 +260,9 @@ const headerActionNames = [
 
 export const DockedByDefault: Story = {
   tags: ['!dev', '!autodocs'],
-  render: ({ onSend }) => <AssistantPanel messages={[]} onSend={onSend} />,
+  render: ({ onSend }) => (
+    <AssistantPanel {...assistantPanelPtBr} messages={[]} onSend={onSend} />
+  ),
   play: async ({ canvasElement }) => {
     const root = panel(canvasElement)
     await expect(root.tagName).toBe('SECTION')
@@ -405,7 +423,9 @@ export const RetryNeedsCallback: Story = {
 
 export const HeaderActionsNeedCallbacks: Story = {
   tags: ['!dev', '!autodocs'],
-  render: ({ onSend }) => <AssistantPanel messages={[]} onSend={onSend} />,
+  render: ({ onSend }) => (
+    <AssistantPanel {...assistantPanelPtBr} messages={[]} onSend={onSend} />
+  ),
   play: async ({ canvasElement }) => {
     const canvas = within(panel(canvasElement))
     for (const name of headerActionNames) {
@@ -512,17 +532,14 @@ export const DefaultCopy: Story = {
   tags: ['!dev', '!autodocs'],
   render: ({ onSend }) => <AssistantPanel messages={[]} onSend={onSend} />,
   play: async ({ canvasElement }) => {
-    const canvas = within(panel(canvasElement))
+    const canvas = within(panel(canvasElement, 'Assistant'))
     await expect(canvas.getByText('Beta')).toBeVisible()
     await expect(
-      canvas.getByText(
-        'As respostas podem estar erradas. Confira antes de publicar.',
-      ),
+      canvas.getByText('Answers can be wrong. Check them before you publish.'),
     ).toBeVisible()
-    await expect(composerInput(canvasElement)).toHaveAttribute(
-      'placeholder',
-      'Pergunte sobre este fluxo…',
-    )
+    await expect(
+      canvas.getByRole('textbox', { name: 'Message to the assistant' }),
+    ).toHaveAttribute('placeholder', 'Ask about this flow…')
   },
 }
 
@@ -538,7 +555,11 @@ export const LabelsOverrideDefaults: Story = {
   tags: ['!dev', '!autodocs'],
   render: ({ onSend }) => (
     <AssistantPanel
-      labels={{ send: 'Mandar', title: 'Copiloto' }}
+      labels={{
+        ...assistantPanelPtBr.labels,
+        send: 'Mandar',
+        title: 'Copiloto',
+      }}
       messages={[]}
       onSend={onSend}
     />
@@ -576,7 +597,9 @@ export const EnterSendsAndClears: Story = {
 export const ShiftEnterBreaksLine: Story = {
   tags: ['!dev', '!autodocs'],
   decorators: [ComposerCanvas],
-  render: ({ onSend }) => <AssistantComposer onSend={onSend} />,
+  render: ({ onSend }) => (
+    <AssistantComposer {...assistantComposerPtBr} onSend={onSend} />
+  ),
   play: async ({ args, canvasElement }) => {
     const input = composerInput(canvasElement)
     await userEvent.type(input, 'Primeira{Shift>}{Enter}{/Shift}Segunda')
@@ -588,7 +611,9 @@ export const ShiftEnterBreaksLine: Story = {
 export const SendTrimsAndClears: Story = {
   tags: ['!dev', '!autodocs'],
   decorators: [ComposerCanvas],
-  render: ({ onSend }) => <AssistantComposer onSend={onSend} />,
+  render: ({ onSend }) => (
+    <AssistantComposer {...assistantComposerPtBr} onSend={onSend} />
+  ),
   play: async ({ args, canvasElement }) => {
     const input = composerInput(canvasElement)
     await userEvent.type(input, '  Por que falhou?  ')
@@ -604,7 +629,9 @@ export const SendTrimsAndClears: Story = {
 export const SendDisabledWhileEmpty: Story = {
   tags: ['!dev', '!autodocs'],
   decorators: [ComposerCanvas],
-  render: ({ onSend }) => <AssistantComposer onSend={onSend} />,
+  render: ({ onSend }) => (
+    <AssistantComposer {...assistantComposerPtBr} onSend={onSend} />
+  ),
   play: async ({ canvasElement }) => {
     await expect(
       within(canvasElement).getByRole('button', { name: 'Enviar' }),
@@ -615,7 +642,9 @@ export const SendDisabledWhileEmpty: Story = {
 export const BlankDraftSendsNothing: Story = {
   tags: ['!dev', '!autodocs'],
   decorators: [ComposerCanvas],
-  render: ({ onSend }) => <AssistantComposer onSend={onSend} />,
+  render: ({ onSend }) => (
+    <AssistantComposer {...assistantComposerPtBr} onSend={onSend} />
+  ),
   play: async ({ args, canvasElement }) => {
     await userEvent.type(composerInput(canvasElement), '   {Enter}')
     await expect(args.onSend).not.toHaveBeenCalled()
@@ -625,7 +654,9 @@ export const BlankDraftSendsNothing: Story = {
 export const AttachHiddenWithoutCallback: Story = {
   tags: ['!dev', '!autodocs'],
   decorators: [ComposerCanvas],
-  render: ({ onSend }) => <AssistantComposer onSend={onSend} />,
+  render: ({ onSend }) => (
+    <AssistantComposer {...assistantComposerPtBr} onSend={onSend} />
+  ),
   play: async ({ canvasElement }) => {
     await expect(
       within(canvasElement).queryByRole('button', { name: 'Anexar contexto' }),
@@ -637,7 +668,11 @@ export const AttachCallsOnAttach: Story = {
   tags: ['!dev', '!autodocs'],
   decorators: [ComposerCanvas],
   render: ({ onAttach, onSend }) => (
-    <AssistantComposer onAttach={onAttach} onSend={onSend} />
+    <AssistantComposer
+      {...assistantComposerPtBr}
+      onAttach={onAttach}
+      onSend={onSend}
+    />
   ),
   play: async ({ args, canvasElement }) => {
     await userEvent.click(
@@ -652,7 +687,11 @@ export const PlaceholderFromProp: Story = {
   tags: ['!dev', '!autodocs'],
   decorators: [ComposerCanvas],
   render: ({ onSend }) => (
-    <AssistantComposer onSend={onSend} placeholder="Pergunte algo" />
+    <AssistantComposer
+      {...assistantComposerPtBr}
+      onSend={onSend}
+      placeholder="Pergunte algo"
+    />
   ),
   play: async ({ canvasElement }) => {
     await expect(composerInput(canvasElement)).toHaveAttribute(
@@ -669,6 +708,7 @@ export const EmptyStateReturnsWhenCleared: Story = {
       useState<readonly AssistantMessage[]>(messages)
     return (
       <AssistantPanel
+        {...assistantPanelPtBr}
         greeting="Oi, Gabriel"
         messages={current}
         onNewChat={() => {
@@ -738,6 +778,7 @@ function WorkflowAssistant() {
 
   return (
     <AssistantPanel
+      {...assistantPanelPtBr}
       description="Li o fluxo Roteamento de leads, a última execução e o que você anexar."
       expanded={expanded}
       greeting="Oi, Gabriel"
@@ -781,6 +822,7 @@ export const InspectorSidebar: Story = {
   render: () => (
     <div className="ms-auto h-full w-96 border-s">
       <AssistantPanel
+        {...assistantPanelPtBr}
         description="Li o passo Enriquecer empresa e as três últimas execuções."
         greeting="Pergunte sobre este passo"
         messages={[]}

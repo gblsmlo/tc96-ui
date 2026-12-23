@@ -27,6 +27,10 @@ import {
 import { useRef, useState } from 'react'
 import { readStored, writeStored } from '../../../test-utils/usage-kit'
 import { ptBRPropertyLabels } from '../../properties/properties-labels.ts'
+import {
+  editorTitlePtBr,
+  richTextEditorPtBr,
+} from '../../../vocabulary/pt-br/patterns/rich-text-editor.ts'
 
 export interface CampaignBrief {
   body: RichTextValue
@@ -178,6 +182,7 @@ export function CampaignBriefEditor({
       >
         <div className="flex flex-col gap-1" data-slot="campaign-brief-heading">
           <EditorTitle
+            {...editorTitlePtBr}
             defaultValue={brief.title}
             emptyLabel="Briefing sem título"
             onArrowDownAtEnd={() => body.current?.focusStart()}
@@ -201,6 +206,7 @@ export function CampaignBriefEditor({
         />
       </header>
       <RichTextEditor
+        {...richTextEditorPtBr}
         aria-label="Briefing"
         defaultValue={brief.body}
         onExitStart={() => title.current?.focusEnd()}

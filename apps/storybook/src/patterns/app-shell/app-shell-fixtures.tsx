@@ -46,6 +46,7 @@ import {
   type ShellWorkspace,
 } from '@tc96/patterns'
 import type { ReactNode } from 'react'
+import { appShellPtBr } from '../../vocabulary/pt-br/patterns/app-shell.ts'
 
 export const navigation: ShellNavGroup[] = [
   {
@@ -237,7 +238,7 @@ export function ComposedShell({
   )
 
   return (
-    <AppShell {...shell}>
+    <AppShell {...appShellPtBr} {...shell}>
       <AppShellSidebar edgeToggle={edgeToggle} variant={sidebarVariant}>
         <AppShellSidebarHeader>
           {settingsLevel ? (
@@ -311,7 +312,7 @@ export function RailShell({
   ...shell
 }: Readonly<RailShellProps>) {
   return (
-    <AppShell {...shell} layout="rail">
+    <AppShell {...appShellPtBr} {...shell} layout="rail">
       <AppShellSidebar>
         <AppShellSidebarRail>
           <AppShellSidebarHeader>

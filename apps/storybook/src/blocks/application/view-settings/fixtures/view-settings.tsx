@@ -23,16 +23,18 @@ import type {
 import { CollectionToolbar } from '@tc96/patterns'
 import {
   priorityAppearance,
-  priorityLabels,
   propertyIcons,
-  propertyLabels,
   statusAppearance,
-  statusLabels,
 } from '@tc96/primitives/lib/vocabulary'
 import {
   type PropertyMeta,
   PropertyMetaIcon,
 } from '@tc96/primitives/property-meta'
+import {
+  priorityLabels,
+  propertyLabels,
+  statusLabels,
+} from '../../../../vocabulary/pt-br/vocabulary.ts'
 
 const options = (...labels: string[]) =>
   labels.map((label) => ({ label, value: label }))
@@ -121,7 +123,7 @@ export const agendaModes = [
 
 export const ViewSettingsToolbar: Decorator = (Story) => (
   <div className="flex justify-center p-6">
-    <CollectionToolbar right={<Story />} />
+    <CollectionToolbar aria-label="Controles da coleção" right={<Story />} />
   </div>
 )
 

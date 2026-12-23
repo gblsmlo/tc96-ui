@@ -2,27 +2,22 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import {
   Finance1 as Finance1Block,
   type Finance1Props,
-  finance1Definition,
 } from '@tc96/blocks/data/finance/finance-1'
 import {
   Finance2 as Finance2Block,
   type Finance2Props,
-  finance2Definition,
 } from '@tc96/blocks/data/finance/finance-2'
 import {
   Finance3 as Finance3Block,
   type Finance3Props,
-  finance3Definition,
 } from '@tc96/blocks/data/finance/finance-3'
 import {
   Finance4 as Finance4Block,
   type Finance4Props,
-  finance4Definition,
 } from '@tc96/blocks/data/finance/finance-4'
 import {
   Finance5 as Finance5Block,
   type Finance5Props,
-  finance5Definition,
 } from '@tc96/blocks/data/finance/finance-5'
 import { fn } from 'storybook/test'
 import { metaComponent } from '../../../test-utils/meta-component.ts'
@@ -37,6 +32,11 @@ import {
 import { FinanceScreen } from './fixtures/finance-screen.tsx'
 import { fintechDataset } from './fixtures/fintech.ts'
 import { lawtechDataset } from './fixtures/lawtech.ts'
+import { finance1DefinitionPtBr } from '../../../vocabulary/pt-br/blocks/data/finance/finance-1/finance-1-definition.ts'
+import { finance2DefinitionPtBr } from '../../../vocabulary/pt-br/blocks/data/finance/finance-2/finance-2-definition.ts'
+import { finance3DefinitionPtBr } from '../../../vocabulary/pt-br/blocks/data/finance/finance-3/finance-3-definition.ts'
+import { finance4DefinitionPtBr } from '../../../vocabulary/pt-br/blocks/data/finance/finance-4/finance-4-definition.ts'
+import { finance5DefinitionPtBr } from '../../../vocabulary/pt-br/blocks/data/finance/finance-5/finance-5-definition.ts'
 
 const { accounts, cases, categories, clients, entries, owners } = lawtechDataset
 
@@ -46,6 +46,7 @@ const meta = {
     catalogs: { cases, clients, owners },
     categories,
     counts: entryCountsOf(entries),
+    locale: 'pt-BR',
     onAction: fn(),
     onStateChange: fn(),
     records: entries,
@@ -57,7 +58,7 @@ const meta = {
       {...args}
       block={Finance1Block as never}
       create={createFinanceEntry(lawtechDataset)}
-      definition={finance1Definition}
+      definition={finance1DefinitionPtBr}
     />
   ),
   subcomponents: {
@@ -83,7 +84,7 @@ export const Finance2: Story = {
       {...args}
       block={Finance2Block as never}
       create={createFinanceReceivable(lawtechDataset)}
-      definition={finance2Definition}
+      definition={finance2DefinitionPtBr}
     />
   ),
 }
@@ -102,7 +103,7 @@ export const Finance3: Story = {
       {...args}
       block={Finance3Block as never}
       create={createFinanceAdjustment(fintechDataset)}
-      definition={finance3Definition}
+      definition={finance3DefinitionPtBr}
     />
   ),
 }
@@ -115,7 +116,7 @@ export const Finance4: Story = {
       {...args}
       block={Finance4Block as never}
       create={createFinancePayment()}
-      definition={finance4Definition}
+      definition={finance4DefinitionPtBr}
     />
   ),
 }
@@ -128,7 +129,7 @@ export const Finance5: Story = {
       {...args}
       block={Finance5Block as never}
       create={createFinanceClientMoney(lawtechDataset)}
-      definition={finance5Definition}
+      definition={finance5DefinitionPtBr}
     />
   ),
 }

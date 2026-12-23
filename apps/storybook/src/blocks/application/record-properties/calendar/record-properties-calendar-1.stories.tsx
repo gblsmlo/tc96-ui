@@ -2,9 +2,15 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { RecordPropertiesCalendar1 } from '@tc96/blocks/application/record-properties/calendar/record-properties-calendar-1/record-properties-calendar-1'
 import { fn } from 'storybook/test'
 import { recordPropertiesCalendar1 } from '../fixtures/domains.ts'
+import { recordPropertiesCalendar1PtBr } from '../../../../vocabulary/pt-br/blocks/application/record-properties/calendar/record-properties-calendar-1.ts'
 
 const meta = {
-  args: { ...recordPropertiesCalendar1, locale: 'pt-BR', onValueChange: fn() },
+  args: {
+    ...recordPropertiesCalendar1PtBr,
+    ...recordPropertiesCalendar1,
+    locale: 'pt-BR',
+    onValueChange: fn(),
+  },
   component: RecordPropertiesCalendar1,
   decorators: [
     (Story) => (

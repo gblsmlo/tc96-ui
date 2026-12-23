@@ -58,14 +58,21 @@ export const KeepsATextValueAsWritten: Story = {
 
 export const AnnouncesARise: Story = {
   play: async ({ canvas }) => {
-    await expect(canvas.getByRole('region')).toHaveTextContent('Alta de 20.10%')
+    await expect(canvas.getByRole('region')).toHaveTextContent('Up 20.10%')
   },
 }
 
 export const AnnouncesAFall: Story = {
   args: { change: -0.043 },
   play: async ({ canvas }) => {
-    await expect(canvas.getByRole('region')).toHaveTextContent('Queda de 4.30%')
+    await expect(canvas.getByRole('region')).toHaveTextContent('Down 4.30%')
+  },
+}
+
+export const ReplacesTheTrendWords: Story = {
+  args: { trendLabels: { down: 'Fell', flat: 'Steady at', up: 'Rose' } },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole('region')).toHaveTextContent('Rose 20.10%')
   },
 }
 

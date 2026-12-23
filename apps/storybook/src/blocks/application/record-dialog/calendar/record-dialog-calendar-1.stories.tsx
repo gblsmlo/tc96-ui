@@ -5,9 +5,11 @@ import {
   recordDialogCalendarPeople,
   recordDialogCalendarSlot,
 } from '../fixtures/record-dialog-calendar.ts'
+import { recordDialogCalendar1PtBr } from '../../../../vocabulary/pt-br/blocks/application/record-dialog/calendar/record-dialog-calendar-1.ts'
 
 const meta = {
   args: {
+    ...recordDialogCalendar1PtBr,
     locale: 'pt-BR',
     onCreate: fn(),
     onOpenChange: fn(),

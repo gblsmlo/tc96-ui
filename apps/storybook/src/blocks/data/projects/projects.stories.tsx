@@ -19,6 +19,8 @@ import {
   tasks,
   types,
 } from './fixtures/projects.ts'
+import { projectsQueueDefinitionPtBr } from '../../../vocabulary/pt-br/blocks/data/projects/projects-queue-definition.ts'
+import { projectsTasksDefinitionPtBr } from '../../../vocabulary/pt-br/blocks/data/projects/projects-tasks-definition.ts'
 
 const active = tasks.filter((task) => !task.archived)
 
@@ -43,6 +45,7 @@ const lastChange = (spy: unknown) =>
 const meta = {
   args: {
     context: 'queue',
+    definition: projectsQueueDefinitionPtBr,
     defaultState: { expandedIds: queueExpandedIds },
     onAction: fn(),
     onStateChange: fn(),
@@ -89,6 +92,7 @@ export const Default: Story = {
 const tasksArgs = {
   catalogs: { people: assignees, tags, types },
   context: 'tasks',
+  definition: projectsTasksDefinitionPtBr,
   defaultState: {},
   pageCount: Math.ceil(active.length / pageSize),
   pageSize,
@@ -424,7 +428,7 @@ export const TasksReloading: Story = {
 const pendingArgs = { pending: true, records: [], total: 0 }
 
 export const TasksMountOnceInTheTable: Story = {
-  args: tasksArgs,
+  args: { ...tasksArgs, locale: 'pt-BR' },
   ...mountsOnce(pendingArgs, {
     footer: true,
     mode: 'table',
@@ -434,7 +438,7 @@ export const TasksMountOnceInTheTable: Story = {
 }
 
 export const TasksMountOnceInTheKanban: Story = {
-  args: { ...tasksArgs, defaultState: { layout: 'kanban' } },
+  args: { ...tasksArgs, locale: 'pt-BR', defaultState: { layout: 'kanban' } },
   ...mountsOnce(pendingArgs, {
     footer: false,
     mode: 'kanban',

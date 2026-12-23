@@ -15,6 +15,10 @@ import {
   pixel,
   sampleMentions,
 } from './rich-text-editor-data.ts'
+import {
+  editorTitlePtBr,
+  richTextEditorPtBr,
+} from '../../vocabulary/pt-br/patterns/rich-text-editor.ts'
 
 export interface ComposedRichTextEditorProps extends RichTextEditorControls {
   autoFocusTitle?: boolean
@@ -74,6 +78,7 @@ export const ComposedRichTextEditor = ({
     >
       {title ? (
         <EditorTitle
+          {...editorTitlePtBr}
           autoFocus={autoFocusTitle}
           counterFrom={titleCounter ? 60 : undefined}
           defaultValue={titleSeed(content, titleCounter)}
@@ -87,6 +92,7 @@ export const ComposedRichTextEditor = ({
         />
       ) : null}
       <RichTextEditor
+        {...richTextEditorPtBr}
         {...labelProps}
         aria-label={names.ariaLabel}
         defaultValue={content ? fullDocument : undefined}

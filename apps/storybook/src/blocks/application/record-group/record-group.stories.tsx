@@ -1,14 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import {
-  recordGroup1DetailsSchema,
-  recordGroup1FinanceSchema,
-  recordGroup1IndicatorsSchema,
-  recordGroup1InfoSchema,
-  recordGroup1LeadSchema,
-  recordGroup1PropertiesSchema,
-  RecordGroup1 as RecordGroup1Block,
-  recordGroup1ScheduleSchema,
-} from '@tc96/blocks/application/record-group/record-group-1'
+import { RecordGroup1 as RecordGroup1Block } from '@tc96/blocks/application/record-group/record-group-1'
 import { expect, screen, userEvent, waitFor, within, fn } from 'storybook/test'
 import {
   recordGroupArgs,
@@ -32,18 +23,21 @@ import {
   leadListValue,
   metricsValue,
 } from './record-group-values.ts'
-import {
-  recordGroup2ActivitySchema,
-  recordGroup2AutomationSchema,
-  recordGroup2DocumentsSchema,
-  recordGroup2FinanceSchema,
-  recordGroup2LeadSchema,
-  RecordGroup2 as RecordGroup2Block,
-} from '@tc96/blocks/application/record-group/record-group-2'
-import {
-  recordGroup3MetricsSchema,
-  RecordGroup3 as RecordGroup3Block,
-} from '@tc96/blocks/application/record-group/record-group-3'
+import { RecordGroup2 as RecordGroup2Block } from '@tc96/blocks/application/record-group/record-group-2'
+import { RecordGroup3 as RecordGroup3Block } from '@tc96/blocks/application/record-group/record-group-3'
+import { recordGroup1DetailsSchemaPtBr } from '../../../vocabulary/pt-br/blocks/application/record-group/record-group-1/details-schema-ui.ts'
+import { recordGroup1FinanceSchemaPtBr } from '../../../vocabulary/pt-br/blocks/application/record-group/record-group-1/finance-schema-ui.ts'
+import { recordGroup1IndicatorsSchemaPtBr } from '../../../vocabulary/pt-br/blocks/application/record-group/record-group-1/indicators-schema-ui.ts'
+import { recordGroup1InfoSchemaPtBr } from '../../../vocabulary/pt-br/blocks/application/record-group/record-group-1/info-schema-ui.ts'
+import { recordGroup1LeadSchemaPtBr } from '../../../vocabulary/pt-br/blocks/application/record-group/record-group-1/lead-schema-ui.ts'
+import { recordGroup1PropertiesSchemaPtBr } from '../../../vocabulary/pt-br/blocks/application/record-group/record-group-1/properties-schema-ui.ts'
+import { recordGroup1ScheduleSchemaPtBr } from '../../../vocabulary/pt-br/blocks/application/record-group/record-group-1/schedule-schema-ui.ts'
+import { recordGroup2ActivitySchemaPtBr } from '../../../vocabulary/pt-br/blocks/application/record-group/record-group-2/activity-schema-ui.ts'
+import { recordGroup2AutomationSchemaPtBr } from '../../../vocabulary/pt-br/blocks/application/record-group/record-group-2/automation-schema-ui.ts'
+import { recordGroup2DocumentsSchemaPtBr } from '../../../vocabulary/pt-br/blocks/application/record-group/record-group-2/documents-schema-ui.ts'
+import { recordGroup2FinanceSchemaPtBr } from '../../../vocabulary/pt-br/blocks/application/record-group/record-group-2/finance-schema-ui.ts'
+import { recordGroup2LeadSchemaPtBr } from '../../../vocabulary/pt-br/blocks/application/record-group/record-group-2/lead-schema-ui.ts'
+import { recordGroup3MetricsSchemaPtBr } from '../../../vocabulary/pt-br/blocks/application/record-group/record-group-3/metrics-schema-ui.ts'
 
 const meta = {
   argTypes: recordGroupArgTypes,
@@ -64,7 +58,7 @@ type RecordGroup1Story = StoryObj<typeof RecordGroup1Block>
 const recordGroup1Story = {
   args: {
     ...recordGroupArgs,
-    schema: recordGroup1DetailsSchema,
+    schema: recordGroup1DetailsSchemaPtBr,
     value: detailsValue,
   },
   render: (args) => (
@@ -82,7 +76,7 @@ export const RecordGroup1Finance: RecordGroup1Story = {
   ...recordGroup1Story,
   args: {
     ...recordGroup1Story.args,
-    schema: recordGroup1FinanceSchema,
+    schema: recordGroup1FinanceSchemaPtBr,
     value: financeFieldsValue,
   },
   tags: ['!dev'],
@@ -92,7 +86,7 @@ export const RecordGroup1Indicators: RecordGroup1Story = {
   ...recordGroup1Story,
   args: {
     ...recordGroup1Story.args,
-    schema: recordGroup1IndicatorsSchema,
+    schema: recordGroup1IndicatorsSchemaPtBr,
     value: indicatorsValue,
   },
   tags: ['!dev'],
@@ -102,7 +96,7 @@ export const RecordGroup1Lead: RecordGroup1Story = {
   ...recordGroup1Story,
   args: {
     ...recordGroup1Story.args,
-    schema: recordGroup1LeadSchema,
+    schema: recordGroup1LeadSchemaPtBr,
     value: leadFieldsValue,
   },
   tags: ['!dev'],
@@ -113,7 +107,7 @@ export const RecordGroup1Properties: RecordGroup1Story = {
   args: {
     ...recordGroup1Story.args,
     options: { owner: owners },
-    schema: recordGroup1PropertiesSchema,
+    schema: recordGroup1PropertiesSchemaPtBr,
     value: propertiesValue,
   },
   tags: ['!dev'],
@@ -123,7 +117,7 @@ export const RecordGroup1Schedule: RecordGroup1Story = {
   ...recordGroup1Story,
   args: {
     ...recordGroup1Story.args,
-    schema: recordGroup1ScheduleSchema,
+    schema: recordGroup1ScheduleSchemaPtBr,
     value: scheduleValue,
   },
   tags: ['!dev'],
@@ -134,7 +128,7 @@ export const RecordGroup1Info: RecordGroup1Story = {
   args: {
     ...recordGroup1Story.args,
     options: { createdBy: owners },
-    schema: recordGroup1InfoSchema,
+    schema: recordGroup1InfoSchemaPtBr,
     timeZone: 'America/Sao_Paulo',
     value: infoValue,
   },
@@ -166,7 +160,7 @@ const recordGroup2Story = {
     onItemAction: fn(),
     onItemOpen: fn(),
     onViewAll: fn(),
-    schema: recordGroup2ActivitySchema,
+    schema: recordGroup2ActivitySchemaPtBr,
     value: activityValue,
   },
   render: (args) => (
@@ -185,7 +179,7 @@ export const RecordGroup2Automation: RecordGroup2Story = {
     ...recordGroup2Story.args,
     onAdd: undefined,
     onViewAll: undefined,
-    schema: recordGroup2AutomationSchema,
+    schema: recordGroup2AutomationSchemaPtBr,
     value: automationValue,
   },
   tags: ['!dev'],
@@ -195,7 +189,7 @@ export const RecordGroup2Documents: RecordGroup2Story = {
   ...recordGroup2Story,
   args: {
     ...recordGroup2Story.args,
-    schema: recordGroup2DocumentsSchema,
+    schema: recordGroup2DocumentsSchemaPtBr,
     value: documentsValue,
   },
   tags: ['!dev'],
@@ -205,7 +199,7 @@ export const RecordGroup2Finance: RecordGroup2Story = {
   ...recordGroup2Story,
   args: {
     ...recordGroup2Story.args,
-    schema: recordGroup2FinanceSchema,
+    schema: recordGroup2FinanceSchemaPtBr,
     value: financeListValue,
   },
   tags: ['!dev'],
@@ -215,7 +209,7 @@ export const RecordGroup2Lead: RecordGroup2Story = {
   ...recordGroup2Story,
   args: {
     ...recordGroup2Story.args,
-    schema: recordGroup2LeadSchema,
+    schema: recordGroup2LeadSchemaPtBr,
     value: leadListValue,
   },
   tags: ['!dev'],
@@ -224,7 +218,7 @@ export const RecordGroup2Lead: RecordGroup2Story = {
 export const RecordGroup3: StoryObj<typeof RecordGroup3Block> = {
   args: {
     ...recordGroupArgs,
-    schema: recordGroup3MetricsSchema,
+    schema: recordGroup3MetricsSchemaPtBr,
     value: metricsValue,
   },
   name: 'RecordGroup3',

@@ -12,12 +12,17 @@ import { ChatEmptyState } from '@tc96/patterns/chat/conversation/chat-states'
 import { MenuRadioGroup, MenuRadioItem } from '@tc96/primitives/menu'
 import type { ChatsPanelControls } from './chats-panel-controls.ts'
 import { ChatAvatar, channels, chats, unreadLabel } from './fixtures/chats'
+import {
+  collectionToolbarPtBr,
+  viewSettingsPtBr,
+} from '../../../vocabulary/pt-br/patterns/collection.ts'
 
 export const SortActions = () => (
   <CollectionToolbar
+    {...collectionToolbarPtBr}
     aria-label="Ajustes das conversas"
     right={
-      <ViewSettings onClearFilters={() => {}}>
+      <ViewSettings {...viewSettingsPtBr} onClearFilters={() => {}}>
         <ViewSettingsSection label="Ordenação">
           <MenuRadioGroup defaultValue="recent">
             <MenuRadioItem value="recent">Mais recentes</MenuRadioItem>

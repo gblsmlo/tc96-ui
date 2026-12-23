@@ -32,8 +32,6 @@ import { defineRecordProperties } from '@tc96/patterns/properties/core'
 import {
   enVocabularyLabels,
   propertyIcons,
-  propertyLabels,
-  statusLabels,
 } from '@tc96/primitives/lib/vocabulary'
 import { useEffect, useState } from 'react'
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
@@ -164,6 +162,10 @@ import {
   textControlArgTypes,
 } from './usage/text/text-controls.ts'
 import { ComposedText } from './usage/text/text-layouts.tsx'
+import {
+  propertyLabels,
+  statusLabels,
+} from '../../vocabulary/pt-br/vocabulary.ts'
 
 type StoryArgs = PropertiesControls & {
   action: (value: unknown, context: unknown) => void

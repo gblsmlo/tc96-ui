@@ -20,6 +20,7 @@ import {
   DefaultSlots,
   LeftCenterRightSlots,
 } from './collection-toolbar-layouts.tsx'
+import { collectionToolbarPtBr } from '../../vocabulary/pt-br/patterns/collection.ts'
 
 const meta = {
   args: collectionToolbarControlArgs,
@@ -93,6 +94,7 @@ export const CenterBetweenEqualWidthGroups: Story = {
 export const CenterSitsAtTheMidpoint: Story = {
   render: () => (
     <CollectionToolbar
+      {...collectionToolbarPtBr}
       center={<button type="button">Período</button>}
       left={
         <button className="w-60" type="button">
@@ -118,6 +120,7 @@ export const CenterSitsAtTheMidpoint: Story = {
 export const GroupGathersItsControls: Story = {
   render: () => (
     <CollectionToolbar
+      {...collectionToolbarPtBr}
       left={
         <CollectionToolbarGroup aria-label="Atalhos de prazo">
           <ToolbarButton>Hoje</ToolbarButton>
@@ -142,6 +145,7 @@ export const GroupGathersItsControls: Story = {
 export const ArrowKeysMoveFocusBetweenToolbarItems: Story = {
   render: () => (
     <CollectionToolbar
+      {...collectionToolbarPtBr}
       left={
         <>
           <ToolbarButton>Primeiro</ToolbarButton>
@@ -165,6 +169,7 @@ export const ArrowKeysMoveFocusBetweenToolbarItems: Story = {
 export const PresetsWithLabelCountAndMenu: Story = {
   render: () => (
     <CollectionToolbar
+      {...collectionToolbarPtBr}
       left={
         <PresetsMenu count={24} countLabel="24 tarefas" label="Minhas tarefas">
           <MenuItem>Todos os filtros</MenuItem>
@@ -192,6 +197,7 @@ export const PresetsWithLabelCountAndMenu: Story = {
 export const PrimaryActionHasNoIcon: Story = {
   render: () => (
     <CollectionToolbar
+      {...collectionToolbarPtBr}
       right={<Action label="Nova tarefa" onClick={onAction} />}
     />
   ),

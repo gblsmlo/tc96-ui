@@ -5,6 +5,8 @@ import { type ComponentProps, useState } from 'react'
 import { fn } from 'storybook/test'
 import { timeZones, workspace } from '../fixtures/settings-workspace-1.ts'
 import { roles, seats, team } from '../fixtures/settings-workspace-2.ts'
+import { settingsWorkspace1PtBr } from '../../../../vocabulary/pt-br/blocks/application/settings/workspace/settings-workspace-1.ts'
+import { settingsWorkspace2PtBr } from '../../../../vocabulary/pt-br/blocks/application/settings/workspace/settings-workspace-2.ts'
 
 const meta = {
   args: {
@@ -32,6 +34,7 @@ function Team(props: Readonly<ComponentProps<typeof SettingsWorkspace2Block>>) {
 
   return (
     <SettingsWorkspace2Block
+      {...settingsWorkspace2PtBr}
       {...props}
       members={members}
       onRoleChange={(id, role) =>
@@ -47,7 +50,10 @@ function Team(props: Readonly<ComponentProps<typeof SettingsWorkspace2Block>>) {
 
 type Story = StoryObj<typeof meta>
 
-export const SettingsWorkspace1: Story = { name: 'SettingsWorkspace1' }
+export const SettingsWorkspace1: Story = {
+  args: { ...settingsWorkspace1PtBr },
+  name: 'SettingsWorkspace1',
+}
 
 export const SettingsWorkspace2: Story = {
   name: 'SettingsWorkspace2',

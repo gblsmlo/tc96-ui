@@ -6,17 +6,21 @@ import {
   Tasks1,
   type Tasks1Props,
   type TasksTask,
-  tasks1Definition,
   tasksPriorities,
 } from '@tc96/blocks/data/tasks/tasks-1'
-import { Tasks2, tasks2Definition } from '@tc96/blocks/data/tasks/tasks-2'
+import { Tasks2 } from '@tc96/blocks/data/tasks/tasks-2'
 import {
   type CollectionDefinition,
   initialCollectionState,
 } from '@tc96/patterns/collection/core'
 import { type ComponentType, useMemo, useRef, useState } from 'react'
+import { recordDialogTasks1PtBr } from '../../../../vocabulary/pt-br/blocks/application/record-dialog/tasks/record-dialog-tasks-1.ts'
+import { tasks1DefinitionPtBr } from '../../../../vocabulary/pt-br/blocks/data/tasks/tasks-1/tasks-1-definition.ts'
+import { tasks2DefinitionPtBr } from '../../../../vocabulary/pt-br/blocks/data/tasks/tasks-2/tasks-2-definition.ts'
 
-type State = ReturnType<typeof initialCollectionState<typeof tasks1Definition>>
+type State = ReturnType<
+  typeof initialCollectionState<typeof tasks1DefinitionPtBr>
+>
 
 interface Action {
   readonly action?: string
@@ -223,7 +227,7 @@ export const Tasks1Screen = (props: TasksScreenProps) => (
     locale="pt-BR"
     {...props}
     block={Tasks1}
-    definition={tasks1Definition}
+    definition={tasks1DefinitionPtBr}
   />
 )
 
@@ -232,7 +236,7 @@ export const Tasks2Screen = (props: TasksScreenProps) => (
     locale="pt-BR"
     {...props}
     block={Tasks2 as unknown as TasksBlock['block']}
-    definition={tasks2Definition}
+    definition={tasks2DefinitionPtBr}
   />
 )
 
@@ -264,6 +268,7 @@ function TasksScreen({
       <Block
         {...rest}
         defaultState={defaultState}
+        definition={definition as typeof tasks1DefinitionPtBr}
         onAction={(action) => {
           const { option, type } = action as Action & { option?: string }
           if (type === 'create' && (option === undefined || option === 'task'))
@@ -280,6 +285,7 @@ function TasksScreen({
         total={shown.total}
       />
       <RecordDialogTasks1
+        {...recordDialogTasks1PtBr}
         locale="pt-BR"
         defaultValues={{ status: 'todo', visibility: 'workspace' }}
         onCreate={(values) => {

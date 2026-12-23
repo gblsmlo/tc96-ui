@@ -8,7 +8,6 @@ import {
 import {
   enVocabularyLabels,
   propertyIcons,
-  propertyLabels,
 } from '@tc96/primitives/lib/vocabulary'
 import { useState } from 'react'
 import type { PropertiesControls } from './properties-controls'
@@ -19,6 +18,7 @@ import {
   tagOptions,
 } from './properties-data'
 import { ptBRPropertyLabels } from './properties-labels.ts'
+import { propertyLabels } from '../../vocabulary/pt-br/vocabulary.ts'
 
 function TaskProperties({
   ariaLabel,

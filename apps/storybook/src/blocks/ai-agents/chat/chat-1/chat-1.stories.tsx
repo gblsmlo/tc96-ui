@@ -8,9 +8,11 @@ import {
   copilotModels,
   copilotStarters,
 } from '../fixtures/chat-1.tsx'
+import { chat1PtBr } from '../../../../vocabulary/pt-br/blocks/ai-agents/chat/chat-1.ts'
 
 const meta = {
   args: {
+    ...chat1PtBr,
     attachActions: copilotAttachActions,
     chips: copilotChips,
     messages: copilotMessages,

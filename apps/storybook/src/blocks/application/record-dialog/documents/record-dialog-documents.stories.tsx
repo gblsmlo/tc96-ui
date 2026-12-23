@@ -9,6 +9,9 @@ import {
   type RecordDialogDocuments3Props,
 } from '@tc96/blocks/application/record-dialog/documents/record-dialog-documents-3'
 import { useEffect, useRef, useState } from 'react'
+import { recordDialogDocuments1PtBr } from '../../../../vocabulary/pt-br/blocks/application/record-dialog/documents/record-dialog-documents-1.ts'
+import { recordDialogDocuments2PtBr } from '../../../../vocabulary/pt-br/blocks/application/record-dialog/documents/record-dialog-documents-2.ts'
+import { recordDialogDocuments3PtBr } from '../../../../vocabulary/pt-br/blocks/application/record-dialog/documents/record-dialog-documents-3.ts'
 
 const meta = {
   component: RecordDialogDocuments1Block,
@@ -27,6 +30,7 @@ export const RecordDialogDocuments1: StoryObj<
   typeof RecordDialogDocuments1Block
 > = {
   args: {
+    ...recordDialogDocuments1PtBr,
     onSave: fn(),
     onOpenChange: fn(),
     open: true,
@@ -46,7 +50,9 @@ export const RecordDialogDocuments2: StoryObj<
     titleAncestor: 'Acme',
   },
   name: 'RecordDialogDocuments2',
-  render: (args) => <RecordDialogDocuments2Block {...args} />,
+  render: (args) => (
+    <RecordDialogDocuments2Block {...recordDialogDocuments2PtBr} {...args} />
+  ),
 }
 
 const svgDataUrl = (svg: string) =>
@@ -72,6 +78,7 @@ function RecordDialogDocuments3Demo(
 
   return (
     <RecordDialogDocuments3Block
+      {...recordDialogDocuments3PtBr}
       {...props}
       onUrlChange={(url) => {
         props.onUrlChange?.(url)

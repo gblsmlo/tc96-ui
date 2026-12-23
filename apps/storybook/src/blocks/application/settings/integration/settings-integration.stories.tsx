@@ -16,6 +16,14 @@ import { settingsIntegration5Apps } from '../fixtures/settings-integration-5.ts'
 import { settingsIntegration6Apps } from '../fixtures/settings-integration-6.ts'
 import { settingsIntegration7Apps } from '../fixtures/settings-integration-7.ts'
 import { settingsIntegration8Items } from '../fixtures/settings-integration-8.ts'
+import { settingsIntegration1PtBr } from '../../../../vocabulary/pt-br/blocks/application/settings/integration/settings-integration-1.ts'
+import { settingsIntegration2PtBr } from '../../../../vocabulary/pt-br/blocks/application/settings/integration/settings-integration-2.ts'
+import { settingsIntegration3PtBr } from '../../../../vocabulary/pt-br/blocks/application/settings/integration/settings-integration-3.ts'
+import { settingsIntegration4PtBr } from '../../../../vocabulary/pt-br/blocks/application/settings/integration/settings-integration-4.ts'
+import { settingsIntegration5PtBr } from '../../../../vocabulary/pt-br/blocks/application/settings/integration/settings-integration-5.ts'
+import { settingsIntegration6PtBr } from '../../../../vocabulary/pt-br/blocks/application/settings/integration/settings-integration-6.ts'
+import { settingsIntegration7PtBr } from '../../../../vocabulary/pt-br/blocks/application/settings/integration/settings-integration-7.ts'
+import { settingsIntegration8PtBr } from '../../../../vocabulary/pt-br/blocks/application/settings/integration/settings-integration-8.ts'
 
 const meta = {
   args: {
@@ -42,13 +50,17 @@ export default meta
 
 type Story = StoryObj<typeof meta>
 
-export const SettingsIntegration1: Story = { name: 'SettingsIntegration1' }
+export const SettingsIntegration1: Story = {
+  args: { ...settingsIntegration1PtBr },
+  name: 'SettingsIntegration1',
+}
 
 export const SettingsIntegration2: Story = {
   name: 'SettingsIntegration2',
   parameters: { controls: { disable: true } },
   render: () => (
     <SettingsIntegration2Block
+      {...settingsIntegration2PtBr}
       apps={settingsIntegration2Apps}
       onConnect={() => undefined}
       onDisconnect={() => undefined}
@@ -61,6 +73,7 @@ export const SettingsIntegration3: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
     <SettingsIntegration3Block
+      {...settingsIntegration3PtBr}
       keys={settingsIntegration3Keys}
       onActiveChange={() => undefined}
       onCopy={() => undefined}
@@ -75,6 +88,7 @@ export const SettingsIntegration4: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
     <SettingsIntegration4Block
+      {...settingsIntegration4PtBr}
       onAction={() => undefined}
       onCreate={() => undefined}
       sections={settingsIntegration4Sections}
@@ -87,6 +101,7 @@ export const SettingsIntegration5: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
     <SettingsIntegration5Block
+      {...settingsIntegration5PtBr}
       apps={settingsIntegration5Apps}
       onChannelChange={() => undefined}
       onConnect={() => undefined}
@@ -100,6 +115,7 @@ export const SettingsIntegration6: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
     <SettingsIntegration6Block
+      {...settingsIntegration6PtBr}
       apps={settingsIntegration6Apps}
       onConnect={() => undefined}
       onDisconnect={() => undefined}
@@ -113,6 +129,7 @@ export const SettingsIntegration7: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
     <SettingsIntegration7Block
+      {...settingsIntegration7PtBr}
       apps={settingsIntegration7Apps}
       onAction={() => undefined}
       onBuild={() => undefined}
@@ -125,6 +142,7 @@ export const SettingsIntegration8: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
     <SettingsIntegration8Block
+      {...settingsIntegration8PtBr}
       integrations={settingsIntegration8Items}
       onAllPausedChange={() => undefined}
       onCopyKey={() => undefined}

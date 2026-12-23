@@ -35,9 +35,14 @@ import {
   twoStepsTypes,
 } from './fixtures/two-steps'
 import { useFlowState } from './fixtures/use-flow-state'
+import {
+  flowCanvasPtBr,
+  flowShortcutsPopoverPtBr,
+} from '../../../vocabulary/pt-br/patterns/flow.ts'
 
 const meta = {
   args: {
+    ...flowCanvasPtBr,
     connections: leadRoutingConnections,
     icons: leadRoutingIcons,
     onConnectionsChange: fn(),
@@ -72,6 +77,7 @@ export const Default: Story = {
     const [locked, setLocked] = useState(false)
     return (
       <FlowCanvas
+        {...flowCanvasPtBr}
         connections={flow.connections}
         icons={leadRoutingIcons}
         locked={locked}
@@ -97,7 +103,7 @@ export const Default: Story = {
           >
             <LockIcon aria-hidden="true" />
           </Toggle>
-          <FlowShortcutsPopover />
+          <FlowShortcutsPopover {...flowShortcutsPopoverPtBr} />
         </FlowCanvasControls>
         <FlowCanvasMinimap />
       </FlowCanvas>
@@ -225,7 +231,7 @@ const closeTooltips = async (trigger: Element | null) => {
 }
 
 export const StepNamedByNameTypeAndState: Story = {
-  render: () => <FlowCanvas {...twoStepsProps} />,
+  render: () => <FlowCanvas {...flowCanvasPtBr} {...twoStepsProps} />,
   play: async ({ canvasElement }) => {
     const step = await mailStep(canvasElement)
     await expect(step).toHaveAttribute('aria-roledescription', 'passo')
@@ -235,7 +241,7 @@ export const StepNamedByNameTypeAndState: Story = {
 
 export const ClickSelectsStep: Story = {
   render: ({ onSelect }) => (
-    <FlowCanvas {...leadRoutingProps} onSelect={onSelect} />
+    <FlowCanvas {...flowCanvasPtBr} {...leadRoutingProps} onSelect={onSelect} />
   ),
   play: async ({ args, canvasElement }) => {
     const step = await within(canvasElement).findByRole('group', {
@@ -253,6 +259,7 @@ export const KeyboardSelectsStep: Story = {
     const [selected, setSelected] = useState<string | null>(null)
     return (
       <FlowCanvas
+        {...flowCanvasPtBr}
         {...twoStepsProps}
         onSelect={(id) => {
           onSelect?.(id)
@@ -293,6 +300,7 @@ export const KeyboardSelectsStep: Story = {
 export const SelectedStepToolbar: Story = {
   render: ({ onStepAction }) => (
     <FlowCanvas
+      {...flowCanvasPtBr}
       {...leadRoutingProps}
       onStepAction={onStepAction}
       selectedStepId="qualified"
@@ -329,7 +337,11 @@ export const SelectedStepToolbar: Story = {
 
 export const ContextMenuOfTrigger: Story = {
   render: ({ onStepAction }) => (
-    <FlowCanvas {...leadRoutingProps} onStepAction={onStepAction} />
+    <FlowCanvas
+      {...flowCanvasPtBr}
+      {...leadRoutingProps}
+      onStepAction={onStepAction}
+    />
   ),
   play: async ({ args, canvasElement }) => {
     const trigger = await within(canvasElement).findByRole('group', {
@@ -359,7 +371,11 @@ export const ContextMenuOfTrigger: Story = {
 
 export const EdgeAddsStepAfterSource: Story = {
   render: ({ onStepAction }) => (
-    <FlowCanvas {...collectionsProps} onStepAction={onStepAction} />
+    <FlowCanvas
+      {...flowCanvasPtBr}
+      {...collectionsProps}
+      onStepAction={onStepAction}
+    />
   ),
   play: async ({ args, canvasElement }) => {
     const add = await within(canvasElement).findByRole('button', {
@@ -382,6 +398,7 @@ export const EdgeAddsStepAfterSource: Story = {
 export const EdgeRemovesConnection: Story = {
   render: ({ onConnectionsChange }) => (
     <FlowCanvas
+      {...flowCanvasPtBr}
       {...collectionsProps}
       onConnectionsChange={onConnectionsChange}
     />
@@ -402,7 +419,11 @@ export const EdgeRemovesConnection: Story = {
 
 export const StepMenuAddsBranch: Story = {
   render: ({ onStepAction }) => (
-    <FlowCanvas {...collectionsProps} onStepAction={onStepAction} />
+    <FlowCanvas
+      {...flowCanvasPtBr}
+      {...collectionsProps}
+      onStepAction={onStepAction}
+    />
   ),
   play: async ({ args, canvasElement }) => {
     await userEvent.click(
@@ -432,7 +453,9 @@ export const StepMenuAddsBranch: Story = {
 }
 
 export const LockedBlocksDragging: Story = {
-  render: () => <FlowCanvas {...leadRoutingProps} locked snapToGrid />,
+  render: () => (
+    <FlowCanvas {...flowCanvasPtBr} {...leadRoutingProps} locked snapToGrid />
+  ),
   play: async ({ canvasElement }) => {
     await within(canvasElement).findByRole('group', {
       name: 'Lead qualificado?, Condição, Sucesso',
@@ -453,6 +476,7 @@ export const LockedBlocksDragging: Story = {
 export const LockedDisablesMutatingControls: Story = {
   render: () => (
     <FlowCanvas
+      {...flowCanvasPtBr}
       {...twoStepsProps}
       direction="vertical"
       locked
@@ -480,7 +504,7 @@ export const LockForcesSelectMode: Story = {
   render: function LockableCanvas() {
     const [locked, setLocked] = useState(false)
     return (
-      <FlowCanvas {...twoStepsProps} locked={locked}>
+      <FlowCanvas {...flowCanvasPtBr} {...twoStepsProps} locked={locked}>
         <FlowCanvasControls>
           <LockToggle locked={locked} onLockedChange={setLocked} />
         </FlowCanvasControls>
@@ -505,7 +529,7 @@ export const LockForcesSelectMode: Story = {
 
 export const ControlsSwitchMode: Story = {
   render: () => (
-    <FlowCanvas {...twoStepsProps}>
+    <FlowCanvas {...flowCanvasPtBr} {...twoStepsProps}>
       <FlowCanvasControls />
     </FlowCanvas>
   ),
@@ -530,7 +554,7 @@ export const ControlsSwitchMode: Story = {
 }
 
 export const LoadingIsBusy: Story = {
-  render: () => <FlowCanvas {...twoStepsProps} loading />,
+  render: () => <FlowCanvas {...flowCanvasPtBr} {...twoStepsProps} loading />,
   play: async ({ canvasElement }) => {
     await expect(canvasRegion(canvasElement)).toHaveAttribute(
       'aria-busy',
@@ -547,7 +571,7 @@ export const LoadingIsBusy: Story = {
 }
 
 export const EmptyWithoutSteps: Story = {
-  render: () => <FlowCanvas connections={[]} steps={[]} />,
+  render: () => <FlowCanvas {...flowCanvasPtBr} connections={[]} steps={[]} />,
   play: async ({ canvasElement }) => {
     await expect(canvasElement.querySelector('.react-flow')).not.toBeNull()
     await expect(
@@ -559,7 +583,11 @@ export const EmptyWithoutSteps: Story = {
 
 export const DropCallsOnStepDrop: Story = {
   render: ({ onStepDrop }) => (
-    <FlowCanvas {...twoStepsProps} onStepDrop={onStepDrop} />
+    <FlowCanvas
+      {...flowCanvasPtBr}
+      {...twoStepsProps}
+      onStepDrop={onStepDrop}
+    />
   ),
   play: async ({ args, canvasElement }) => {
     drop(await pane(canvasElement), {
@@ -580,7 +608,12 @@ export const DropCallsOnStepDrop: Story = {
 
 export const DropSnapsToGrid: Story = {
   render: ({ onStepDrop }) => (
-    <FlowCanvas {...twoStepsProps} onStepDrop={onStepDrop} snapToGrid />
+    <FlowCanvas
+      {...flowCanvasPtBr}
+      {...twoStepsProps}
+      onStepDrop={onStepDrop}
+      snapToGrid
+    />
   ),
   play: async ({ args, canvasElement }) => {
     drop(await pane(canvasElement), {
@@ -597,7 +630,11 @@ export const DropSnapsToGrid: Story = {
 
 export const DropIgnoresInvalidPayload: Story = {
   render: ({ onStepDrop }) => (
-    <FlowCanvas {...twoStepsProps} onStepDrop={onStepDrop} />
+    <FlowCanvas
+      {...flowCanvasPtBr}
+      {...twoStepsProps}
+      onStepDrop={onStepDrop}
+    />
   ),
   play: async ({ args, canvasElement }) => {
     const target = await pane(canvasElement)
@@ -610,7 +647,12 @@ export const DropIgnoresInvalidPayload: Story = {
 
 export const DropIgnoredWhileLocked: Story = {
   render: ({ onStepDrop }) => (
-    <FlowCanvas {...twoStepsProps} locked onStepDrop={onStepDrop} />
+    <FlowCanvas
+      {...flowCanvasPtBr}
+      {...twoStepsProps}
+      locked
+      onStepDrop={onStepDrop}
+    />
   ),
   play: async ({ args, canvasElement }) => {
     drop(await pane(canvasElement), {
@@ -624,6 +666,7 @@ export const DropIgnoredWhileLocked: Story = {
 export const BackspaceDeletesSelectedStep: Story = {
   render: ({ onStepAction }) => (
     <FlowCanvas
+      {...flowCanvasPtBr}
       {...twoStepsProps}
       onStepAction={onStepAction}
       selectedStepId="mail"
@@ -650,6 +693,7 @@ export const BackspaceDeletesSelectedStep: Story = {
 export const BackspaceKeepsTrigger: Story = {
   render: ({ onStepAction }) => (
     <FlowCanvas
+      {...flowCanvasPtBr}
       {...twoStepsProps}
       onStepAction={onStepAction}
       selectedStepId="form"
@@ -665,7 +709,7 @@ export const BackspaceKeepsTrigger: Story = {
 }
 
 export const VAndHSwitchMode: Story = {
-  render: () => <FlowCanvas {...twoStepsProps} />,
+  render: () => <FlowCanvas {...flowCanvasPtBr} {...twoStepsProps} />,
   play: async ({ canvasElement }) => {
     await mailStep(canvasElement)
     const region = canvasRegion(canvasElement)
@@ -687,9 +731,9 @@ export const VAndHSwitchMode: Story = {
 
 export const IgnoresKeysFromOutsideCanvas: Story = {
   render: () => (
-    <FlowCanvas {...twoStepsProps}>
+    <FlowCanvas {...flowCanvasPtBr} {...twoStepsProps}>
       <FlowCanvasControls>
-        <FlowShortcutsPopover />
+        <FlowShortcutsPopover {...flowShortcutsPopoverPtBr} />
       </FlowCanvasControls>
     </FlowCanvas>
   ),
@@ -719,7 +763,7 @@ export const IgnoresKeysFromOutsideCanvas: Story = {
 }
 
 export const ShortcutsListed: Story = {
-  render: () => <FlowShortcutsPopover />,
+  render: () => <FlowShortcutsPopover {...flowShortcutsPopoverPtBr} />,
   play: async ({ canvasElement }) => {
     await userEvent.click(
       within(canvasElement).getByRole('button', {
@@ -754,6 +798,7 @@ function LeadRouting() {
   const flow = useFlowState(leadRoutingSteps, leadRoutingConnections)
   return (
     <FlowCanvas
+      {...flowCanvasPtBr}
       connections={flow.connections}
       icons={leadRoutingIcons}
       onConnect={({ source, target }) => flow.connect(source, target)}
@@ -789,6 +834,7 @@ function CollectionsAgent() {
   const flow = useFlowState(collectionsSteps, collectionsConnections)
   return (
     <FlowCanvas
+      {...flowCanvasPtBr}
       connections={flow.connections}
       direction="vertical"
       icons={collectionsIcons}

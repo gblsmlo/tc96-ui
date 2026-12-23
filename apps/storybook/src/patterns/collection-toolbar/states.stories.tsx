@@ -9,6 +9,7 @@ import {
   collectionToolbarControlArgs,
 } from './collection-toolbar-controls.ts'
 import { ComposedToolbar } from './collection-toolbar-layouts.tsx'
+import { collectionToolbarPtBr } from '../../vocabulary/pt-br/patterns/collection.ts'
 
 const meta = {
   args: collectionToolbarControlArgs,
@@ -44,6 +45,7 @@ export const HeadingWithoutDescription: Story = {
 export const DisabledAction: Story = {
   render: () => (
     <CollectionToolbar
+      {...collectionToolbarPtBr}
       right={<Action disabled label="Nova tarefa" onClick={onAction} />}
     />
   ),

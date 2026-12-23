@@ -11,6 +11,10 @@ import {
 } from '../fixtures/settings-account-2.ts'
 import { settingsAccount3Invoices } from '../fixtures/settings-account-3.ts'
 import { settingsAccount4General } from '../fixtures/settings-account-4.ts'
+import { settingsAccount1PtBr } from '../../../../vocabulary/pt-br/blocks/application/settings/account/settings-account-1.ts'
+import { settingsAccount2PtBr } from '../../../../vocabulary/pt-br/blocks/application/settings/account/settings-account-2.ts'
+import { settingsAccount3PtBr } from '../../../../vocabulary/pt-br/blocks/application/settings/account/settings-account-3.ts'
+import { settingsAccount4PtBr } from '../../../../vocabulary/pt-br/blocks/application/settings/account/settings-account-4.ts'
 
 const meta = {
   args: {
@@ -38,6 +42,7 @@ export const SettingsAccount1: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
     <SettingsAccount1Block
+      {...settingsAccount1PtBr}
       {...settingsAccount1Profile}
       onFieldCommit={() => undefined}
       onUploadAvatar={() => undefined}
@@ -50,6 +55,7 @@ export const SettingsAccount2: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
     <SettingsAccount2Block
+      {...settingsAccount2PtBr}
       locale="pt-BR"
       onChangePlan={() => undefined}
       plan={settingsAccount2Plan}
@@ -63,6 +69,7 @@ export const SettingsAccount3: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
     <SettingsAccount3Block
+      {...settingsAccount3PtBr}
       locale="pt-BR"
       invoices={settingsAccount3Invoices}
       onDownload={() => undefined}
@@ -70,4 +77,7 @@ export const SettingsAccount3: Story = {
   ),
 }
 
-export const SettingsAccount4: Story = { name: 'SettingsAccount4' }
+export const SettingsAccount4: Story = {
+  args: { ...settingsAccount4PtBr },
+  name: 'SettingsAccount4',
+}

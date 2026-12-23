@@ -24,6 +24,10 @@ import { ChatInbox } from './chats-panel-inbox.tsx'
 import { ComposedChatsPanel, StandaloneList } from './chats-panel-layouts.tsx'
 import { LeadQualificationScreen } from './chats-panel-lead-qualification.tsx'
 import { ChatAvatar, channels, chats, unreadLabel } from './fixtures/chats'
+import {
+  collectionToolbarPtBr,
+  viewSettingsPtBr,
+} from '../../../vocabulary/pt-br/patterns/collection.ts'
 
 const meta = {
   args: chatsPanelControlArgs,
@@ -49,9 +53,10 @@ export const Default: Story = {
     <ChatsPanel
       actions={
         <CollectionToolbar
+          {...collectionToolbarPtBr}
           aria-label="Ajustes das conversas"
           right={
-            <ViewSettings onClearFilters={() => {}}>
+            <ViewSettings {...viewSettingsPtBr} onClearFilters={() => {}}>
               <ViewSettingsSection label="Ordenação">
                 <MenuRadioGroup defaultValue="recent">
                   <MenuRadioItem value="recent">Mais recentes</MenuRadioItem>

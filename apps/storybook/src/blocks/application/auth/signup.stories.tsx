@@ -6,6 +6,10 @@ import { Signup6 as Signup6Block } from '@tc96/blocks/application/auth/signup/si
 import { fn } from 'storybook/test'
 import { authLogo, authProviders, gradientMedia } from './fixtures/auth-data'
 import { signup3Brands, signup3Heading } from './fixtures/signup-3'
+import { signup1PtBr } from '../../../vocabulary/pt-br/blocks/application/auth/signup/signup-1.ts'
+import { signup2PtBr } from '../../../vocabulary/pt-br/blocks/application/auth/signup/signup-2.ts'
+import { signup3PtBr } from '../../../vocabulary/pt-br/blocks/application/auth/signup/signup-3.ts'
+import { signup6PtBr } from '../../../vocabulary/pt-br/blocks/application/auth/signup/signup-6.ts'
 
 const meta = {
   args: {
@@ -33,13 +37,17 @@ export default meta
 
 type Story = StoryObj<typeof meta>
 
-export const Signup1: Story = { name: 'Signup1' }
+export const Signup1: Story = {
+  args: { ...signup1PtBr },
+  name: 'Signup1',
+}
 
 export const Signup2: Story = {
   name: 'Signup2',
   parameters: { controls: { disable: true } },
   render: () => (
     <Signup2Block
+      {...signup2PtBr}
       onSubmit={() => undefined}
       passwordMinLength={8}
       passwordSuggestions={['lowercase', 'uppercase', 'number', 'symbol']}
@@ -55,7 +63,7 @@ export const Signup3: Story = {
       badge="Novo: relatórios com IA"
       brands={signup3Brands}
       brandsLabel="Times que já vendem mais com a Acme"
-      labels={{ heading: signup3Heading }}
+      labels={{ ...signup3PtBr.labels, heading: signup3Heading }}
       loginHref="/login"
       logo={authLogo}
       onProviderSelect={() => undefined}
@@ -72,6 +80,7 @@ export const Signup6: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
     <Signup6Block
+      {...signup6PtBr}
       loginHref="/login"
       logo={authLogo}
       media={gradientMedia}

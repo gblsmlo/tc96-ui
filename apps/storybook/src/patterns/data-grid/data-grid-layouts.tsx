@@ -12,7 +12,6 @@ import {
   type DataGridColumnDef,
   useDataGrid,
 } from '@tc96/patterns'
-import { propertyLabels } from '@tc96/primitives/lib/vocabulary'
 import { type ReactElement, useCallback, useMemo, useState } from 'react'
 import { createDataGridColumns } from '../collection/fixtures/task-fields'
 import { useTasks } from '../collection/fixtures/task-renderers'
@@ -25,6 +24,12 @@ import {
   itemPrioritySelectOptions,
   itemStatusSelectOptions,
 } from './data-grid-data.ts'
+import { propertyLabels } from '../../vocabulary/pt-br/vocabulary.ts'
+import { actionBarPtBr } from '../../vocabulary/pt-br/patterns/action-bar.ts'
+import {
+  dataGridPtBr,
+  dataGridSelectColumnPtBr,
+} from '../../vocabulary/pt-br/patterns/data-grid.ts'
 
 export const TASK_PAGE_SIZE = 5
 
@@ -40,6 +45,7 @@ const selectionActionBar = <TData,>({
   selectedRows: readonly TData[]
 }>) => (
   <ActionBar
+    {...actionBarPtBr}
     actions={[
       {
         items: [
@@ -144,14 +150,18 @@ const itemColumns = (selection: boolean): DataGridColumnDef<GridItem>[] => {
       header: 'Faturável',
       meta: {
         align: 'center',
+        checkedLabel: 'Marcado',
         label: 'Faturável',
         type: 'checkbox',
+        uncheckedLabel: 'Desmarcado',
         variant: 'checkbox',
       },
       size: 120,
     },
   ]
-  return selection ? [createSelectColumn<GridItem>(), ...columns] : columns
+  return selection
+    ? [createSelectColumn<GridItem>(dataGridSelectColumnPtBr), ...columns]
+    : columns
 }
 
 function ItemsGrid({
@@ -219,6 +229,7 @@ function ItemsGrid({
   return (
     <div className="flex min-w-0 flex-col gap-2">
       <DataGrid<GridItem>
+        {...dataGridPtBr}
         aria-label="Itens da coleção"
         emptyMessage={emptyMessage}
         loading={loading}
@@ -282,6 +293,7 @@ export function TasksGrid({
 
   return (
     <DataGrid
+      {...dataGridPtBr}
       aria-label="Tarefas do lançamento"
       density={density}
       emptyMessage="Nenhuma tarefa para exibir."

@@ -64,6 +64,19 @@ import {
   TASK_PAGE_SIZE,
   TasksTable,
 } from './data-table-layouts.tsx'
+import { actionBarPtBr } from '../../vocabulary/pt-br/patterns/action-bar.ts'
+import {
+  collectionToolbarPtBr,
+  viewSettingsPtBr,
+} from '../../vocabulary/pt-br/patterns/collection.ts'
+import {
+  dataGridDensitySubmenuPtBr,
+  dataGridSortSubmenuPtBr,
+} from '../../vocabulary/pt-br/patterns/data-grid.ts'
+import {
+  dataTableColumnsSubmenuPtBr,
+  dataTablePtBr,
+} from '../../vocabulary/pt-br/patterns/data-table.ts'
 
 const meta = {
   args: {
@@ -443,7 +456,7 @@ function InvoicesTable() {
     getRowId: (invoice) => invoice.id,
   })
 
-  return <DataTable aria-label="Faturas" table={table} />
+  return <DataTable {...dataTablePtBr} aria-label="Faturas" table={table} />
 }
 
 const contentEndOf = (cell: HTMLElement) => {
@@ -536,6 +549,7 @@ function LedgerTable({
   return (
     <div className="flex h-80 flex-col">
       <DataTable<Transaction>
+        {...dataTablePtBr}
         aria-label="Extrato"
         loadingMore={loadingMore || loading}
         onEndReached={handleEndReached}
@@ -699,7 +713,9 @@ function QueueTable({
     ...(onExpandedChange ? { onExpandedChange } : {}),
   })
 
-  return <DataTable aria-label="Fila de tarefas" table={table} />
+  return (
+    <DataTable {...dataTablePtBr} aria-label="Fila de tarefas" table={table} />
+  )
 }
 
 function ControlledQueueTable({
@@ -770,7 +786,11 @@ function SwappableSubRowsTable() {
       <Button onClick={() => setWithSubTasks(false)} type="button">
         Remover subtarefas
       </Button>
-      <DataTable aria-label="Fila de tarefas" table={table} />
+      <DataTable
+        {...dataTablePtBr}
+        aria-label="Fila de tarefas"
+        table={table}
+      />
     </>
   )
 }
@@ -883,6 +903,7 @@ function CollapseAllAccounts() {
         {allCollapsed ? 'Expandir todos' : 'Recolher todos'}
       </Button>
       <DataTable
+        {...dataTablePtBr}
         aria-label="Contas por região"
         collapsedGroupIds={collapsed}
         getGroupLabel={regionLabel}
@@ -1079,6 +1100,7 @@ function RulesTable({
 
   return (
     <DataTable<RoutingRule>
+      {...dataTablePtBr}
       aria-label="Regras de roteamento"
       onRowMove={(move) => {
         onMove?.(move)
@@ -1227,12 +1249,19 @@ function MembersToolbar({
 }: Readonly<{ table: DataTableTable<Member> }>) {
   return (
     <CollectionToolbar
+      {...collectionToolbarPtBr}
       right={
-        <ViewSettings onClearFilters={() => undefined}>
+        <ViewSettings {...viewSettingsPtBr} onClearFilters={() => undefined}>
           <ViewSettingsSection label="Organizado por">
-            <DataGridSortSubmenu table={table} />
-            <DataGridDensitySubmenu table={table} />
-            <DataTableColumnsSubmenu table={table} />
+            <DataGridSortSubmenu {...dataGridSortSubmenuPtBr} table={table} />
+            <DataGridDensitySubmenu
+              {...dataGridDensitySubmenuPtBr}
+              table={table}
+            />
+            <DataTableColumnsSubmenu
+              {...dataTableColumnsSubmenuPtBr}
+              table={table}
+            />
           </ViewSettingsSection>
         </ViewSettings>
       }
@@ -1266,9 +1295,11 @@ function MembersTable() {
     <div className="flex flex-col gap-2">
       <MembersToolbar table={table} />
       <DataTable<Member>
+        {...dataTablePtBr}
         aria-label="Membros"
         selectionActions={({ clearSelection, selectedCount, selectedRows }) => (
           <ActionBar
+            {...actionBarPtBr}
             actions={[{ items: [{ label: 'Arquivar' }] }]}
             clearSelectionLabel="Limpar seleção"
             onClearSelection={clearSelection}
@@ -1443,7 +1474,11 @@ function FilteredMembersTable() {
         onConditionsChange={onConditionsChange}
         operatorLabels={operatorLabels}
       />
-      <DataTable<Member> aria-label="Membros" table={table} />
+      <DataTable<Member>
+        {...dataTablePtBr}
+        aria-label="Membros"
+        table={table}
+      />
     </div>
   )
 }
@@ -1522,7 +1557,9 @@ function InventoryTable() {
     },
   })
 
-  return <DataTable<Product> aria-label="Estoque" table={table} />
+  return (
+    <DataTable<Product> {...dataTablePtBr} aria-label="Estoque" table={table} />
+  )
 }
 
 export const EditableCellValidatesAndCommits: Story = {
@@ -1641,7 +1678,7 @@ function AnatomyTable() {
     getRowId: (record) => record.id,
   })
 
-  return <DataTable aria-label="Anatomy" table={table} />
+  return <DataTable {...dataTablePtBr} aria-label="Anatomy" table={table} />
 }
 
 export const Anatomy: Story = {

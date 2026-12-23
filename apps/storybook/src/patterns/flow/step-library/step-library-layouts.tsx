@@ -7,6 +7,10 @@ import {
 import { workflowStepTypes } from './fixtures/workflow'
 import type { StepLibraryControls } from './step-library-controls.ts'
 import { stepLibraryRuns } from './step-library-variants.ts'
+import {
+  flowRunCardPtBr,
+  flowStepLibraryPtBr,
+} from '../../../vocabulary/pt-br/patterns/flow.ts'
 
 export const workflowGroups = groupStepTypes(workflowStepTypes)
 
@@ -29,10 +33,16 @@ export const ComposedStepLibrary = ({
     collapsed={collapsed}
     disabled={disabled}
     groups={empty ? [] : workflowGroups}
-    labels={{ ...(hint ? { hint } : {}), ...(title ? { title } : {}) }}
+    labels={{
+      ...flowStepLibraryPtBr.labels,
+      ...(hint ? { hint } : {}),
+      ...(title ? { title } : {}),
+    }}
     loading={loading}
     onAdd={onAdd}
   >
-    {runCard ? <FlowRunCard run={stepLibraryRuns[run]} /> : null}
+    {runCard ? (
+      <FlowRunCard {...flowRunCardPtBr} run={stepLibraryRuns[run]} />
+    ) : null}
   </FlowStepLibrary>
 )

@@ -34,6 +34,8 @@ import {
   rescheduleRefusal,
   wait,
 } from './fixtures/calendar-1-server.ts'
+import { recordDialogCalendar1PtBr } from '../../../vocabulary/pt-br/blocks/application/record-dialog/calendar/record-dialog-calendar-1.ts'
+import { calendar1DefinitionPtBr } from '../../../vocabulary/pt-br/blocks/data/calendar/calendar-1/calendar-1-definition.ts'
 
 const { from, to } = calendarWindow(calendarAnchor, 'week', calendarTimeZone)
 
@@ -99,8 +101,12 @@ export const Default: Story = {
     const paged = pageOfEntries(arranged, arrangement)
 
     return (
-      <ToastProvider position="bottom-center">
+      <ToastProvider
+        position="bottom-center"
+        viewportProps={{ 'aria-label': 'Notificações' }}
+      >
         <Calendar1
+          definition={calendar1DefinitionPtBr}
           locale="pt-BR"
           {...args}
           anchor={view.anchor}
@@ -187,6 +193,7 @@ export const Default: Story = {
           total={paged.total}
         />
         <RecordDialogCalendar1
+          {...recordDialogCalendar1PtBr}
           locale="pt-BR"
           key={slot === null || slot === 'toolbar' ? String(slot) : slot.start}
           onCreate={async (values) => {
@@ -211,6 +218,7 @@ export const Default: Story = {
           timeZone={calendarTimeZone}
         />
         <RecordDialogCalendar1
+          {...recordDialogCalendar1PtBr}
           locale="pt-BR"
           draft={editing ? dialogDraftOf(editing) : undefined}
           key={editing?.id ?? 'closed'}
@@ -251,6 +259,7 @@ export const PeriodNavigation: Story = {
     const range = calendarWindow(anchor, period, calendarTimeZone)
     return (
       <Calendar1
+        definition={calendar1DefinitionPtBr}
         locale="pt-BR"
         {...args}
         anchor={anchor}

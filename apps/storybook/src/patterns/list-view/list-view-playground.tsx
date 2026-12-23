@@ -15,7 +15,6 @@ import {
 } from '@tc96/patterns'
 import { Button } from '@tc96/primitives/button'
 import { IconFrame } from '@tc96/primitives/icon-frame'
-import { propertyLabels } from '@tc96/primitives/lib/vocabulary'
 import { useState } from 'react'
 import { DescriptionSegments } from '../collection/fixtures/description-segments'
 import {
@@ -33,6 +32,7 @@ import {
 } from '../collection/fixtures/tasks'
 import type { ListControls } from './list-view-controls.ts'
 import { createTaskCollection } from './list-view-data.tsx'
+import { propertyLabels } from '../../vocabulary/pt-br/vocabulary.ts'
 
 const ignore = () => undefined
 

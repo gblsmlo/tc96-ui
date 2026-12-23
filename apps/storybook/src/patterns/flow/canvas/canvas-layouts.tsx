@@ -15,6 +15,10 @@ import {
   leadRoutingStepTypes,
 } from './fixtures/lead-routing'
 import { useFlowState } from './fixtures/use-flow-state'
+import {
+  flowCanvasPtBr,
+  flowShortcutsPopoverPtBr,
+} from '../../../vocabulary/pt-br/patterns/flow.ts'
 
 export const LockToggle = ({
   locked,
@@ -56,6 +60,7 @@ const SampleCanvas = ({
 
   return (
     <FlowCanvas
+      {...flowCanvasPtBr}
       connections={flow.connections}
       direction={direction}
       edgeControls={edgeControls || undefined}
@@ -78,7 +83,9 @@ const SampleCanvas = ({
       {controls ? (
         <FlowCanvasControls>
           <LockToggle locked={locked} onLockedChange={setLocked} />
-          {shortcuts ? <FlowShortcutsPopover /> : null}
+          {shortcuts ? (
+            <FlowShortcutsPopover {...flowShortcutsPopoverPtBr} />
+          ) : null}
         </FlowCanvasControls>
       ) : null}
       {minimap ? <FlowCanvasMinimap /> : null}

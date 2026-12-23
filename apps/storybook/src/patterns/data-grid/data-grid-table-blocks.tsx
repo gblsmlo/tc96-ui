@@ -13,12 +13,16 @@ import {
   DataGridPagination,
   useDataGrid,
 } from '@tc96/patterns'
+import { type ReactElement, useCallback, useMemo, useState } from 'react'
+import { gridItems } from './data-grid-data.ts'
 import {
   propertyLabels,
   viewSettingsLabels,
-} from '@tc96/primitives/lib/vocabulary'
-import { type ReactElement, useCallback, useMemo, useState } from 'react'
-import { gridItems } from './data-grid-data.ts'
+} from '../../vocabulary/pt-br/vocabulary.ts'
+import {
+  dataGridPaginationPtBr,
+  dataGridPtBr,
+} from '../../vocabulary/pt-br/patterns/data-grid.ts'
 
 export interface RenewalRecord {
   account: string
@@ -269,6 +273,7 @@ export function RenewalsGrid({
         operatorLabels={operatorLabels}
       />
       <DataGrid<RenewalRecord>
+        {...dataGridPtBr}
         aria-label="Renovações"
         emptyMessage="Nenhuma renovação encontrada."
         table={table}
@@ -369,6 +374,7 @@ export function InventoryGrid({
 
   return (
     <DataGrid<InventoryRecord>
+      {...dataGridPtBr}
       aria-label="Estoque"
       fillColumn={false}
       table={table}
@@ -416,9 +422,11 @@ export function PageSizeGrid(): ReactElement {
 
   return (
     <DataGrid<ItemRow>
+      {...dataGridPtBr}
       aria-label="Itens"
       footer={
         <DataGridPagination
+          {...dataGridPaginationPtBr}
           pageSizeLabel="Linhas por página"
           pageSizeOptions={PAGE_SIZE_OPTIONS}
           table={table}

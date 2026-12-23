@@ -18,6 +18,10 @@ import {
   viewSwitcherControlArgTypes,
 } from './view-switcher-controls.ts'
 import { ComposedViewSwitcher } from './view-switcher-layouts.tsx'
+import {
+  viewSwitcherLabelsPtBr,
+  viewSwitcherSearchPtBr,
+} from '../../vocabulary/pt-br/patterns/collection.ts'
 
 const meta = {
   args: viewSwitcherControlArgs,
@@ -72,7 +76,7 @@ const savedGroupSchema = defineViewSwitcher({
       showLabel: true,
     },
   ],
-  labels: { empty: 'Nada encontrado' },
+  labels: { ...viewSwitcherLabelsPtBr, empty: 'Nada encontrado' },
   search: { label: 'Procurar', minViews: 0, placeholder: 'Procurar...' },
 })
 
@@ -181,8 +185,8 @@ export const SearchDefaults: Story = {
   play: async ({ canvasElement }) => {
     const dialog = within(await open(canvasElement))
     await expect(
-      dialog.getByRole('searchbox', { name: 'Buscar views' }),
-    ).toHaveAttribute('placeholder', 'Buscar views...')
+      dialog.getByRole('searchbox', { name: 'Search views' }),
+    ).toHaveAttribute('placeholder', 'Search views...')
     await closeDialog()
   },
 }
@@ -192,7 +196,11 @@ const onSearch = fn()
 export const SearchReports: Story = {
   render: () => (
     <ViewSwitcherMenu label="Todas">
-      <ViewSwitcherSearch onValueChange={onSearch} value="" />
+      <ViewSwitcherSearch
+        {...viewSwitcherSearchPtBr}
+        onValueChange={onSearch}
+        value=""
+      />
     </ViewSwitcherMenu>
   ),
   play: async ({ canvasElement }) => {
@@ -767,14 +775,14 @@ export const UpdateDefaultTexts: Story = {
       defaultValue="mine"
       modified
       onAction={onAction}
-      schema={savedGroupSchema}
+      schema={defineViewSwitcher({ ...savedGroupSchema, labels: {} })}
       views={{ saved: savedFixture }}
     />
   ),
   play: async ({ canvasElement }) => {
     const dialog = within(await open(canvasElement, 'Minha fila'))
     await expect(
-      dialog.getByRole('button', { name: 'Atualizar view' }),
+      dialog.getByRole('button', { name: 'Update view' }),
     ).toBeVisible()
     await closeDialog()
   },

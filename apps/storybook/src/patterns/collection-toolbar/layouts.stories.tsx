@@ -11,8 +11,10 @@ import {
   SearchFieldToolbar,
   ViewMenusToolbar,
 } from './collection-toolbar-usages.tsx'
+import { collectionToolbarPtBr } from '../../vocabulary/pt-br/patterns/collection.ts'
 
 const meta = {
+  args: collectionToolbarPtBr,
   component: CollectionToolbar,
   decorators: [CollectionToolbarCanvas],
   parameters: { layout: 'fullscreen' },

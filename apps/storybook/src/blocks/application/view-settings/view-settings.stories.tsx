@@ -26,13 +26,20 @@ import {
 import {
   type PriorityLevel,
   priorityAppearance,
-  priorityLabels,
   propertyIcons,
   type StatusCategory,
   statusAppearance,
-  statusLabels,
 } from '@tc96/primitives/lib/vocabulary'
 import { PropertyMetaIcon } from '@tc96/primitives/property-meta'
+import { viewSettings1PtBr } from '../../../vocabulary/pt-br/blocks/application/view-settings/view-settings-1.ts'
+import { viewSettings2PtBr } from '../../../vocabulary/pt-br/blocks/application/view-settings/view-settings-2.ts'
+import { viewSettings3PtBr } from '../../../vocabulary/pt-br/blocks/application/view-settings/view-settings-3.ts'
+import { viewSettings4PtBr } from '../../../vocabulary/pt-br/blocks/application/view-settings/view-settings-4.ts'
+import { viewSettings5PtBr } from '../../../vocabulary/pt-br/blocks/application/view-settings/view-settings-5.ts'
+import {
+  priorityLabels,
+  statusLabels,
+} from '../../../vocabulary/pt-br/vocabulary.ts'
 
 const meta = {
   component: ViewSettings1Block,
@@ -51,6 +58,7 @@ export default meta
 
 export const ViewSettings1: StoryObj<typeof ViewSettings1Block> = {
   args: {
+    ...viewSettings1PtBr,
     density: 'comfortable',
     filters: taskFilters,
     filterValues: noFilterValues,
@@ -88,7 +96,7 @@ export const ViewSettings2: StoryObj<typeof ViewSettings2Block> = {
     sortOptions: taskSortOptions,
   },
   name: 'ViewSettings2',
-  render: (args) => <ViewSettings2Block {...args} />,
+  render: (args) => <ViewSettings2Block {...viewSettings2PtBr} {...args} />,
 }
 
 export const ViewSettings3: StoryObj<typeof ViewSettings3Block> = {
@@ -111,7 +119,7 @@ export const ViewSettings3: StoryObj<typeof ViewSettings3Block> = {
     sortOptions: taskSortOptions,
   },
   name: 'ViewSettings3',
-  render: (args) => <ViewSettings3Block {...args} />,
+  render: (args) => <ViewSettings3Block {...viewSettings3PtBr} {...args} />,
 }
 
 export const ViewSettings4: StoryObj<typeof ViewSettings4Block> = {
@@ -134,7 +142,7 @@ export const ViewSettings4: StoryObj<typeof ViewSettings4Block> = {
     sortOptions: taskSortOptionsWithIcons,
   },
   name: 'ViewSettings4',
-  render: (args) => <ViewSettings4Block {...args} />,
+  render: (args) => <ViewSettings4Block {...viewSettings4PtBr} {...args} />,
 }
 
 const statuses: readonly [StatusCategory, string][] = [
@@ -219,5 +227,5 @@ export const ViewSettings5: StoryObj<typeof ViewSettings5Block> = {
     sortOptions: taskSortOptionsWithIcons,
   },
   name: 'ViewSettings5',
-  render: (args) => <ViewSettings5Block {...args} />,
+  render: (args) => <ViewSettings5Block {...viewSettings5PtBr} {...args} />,
 }

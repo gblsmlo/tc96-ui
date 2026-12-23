@@ -173,7 +173,7 @@ export const owners: SupportPerson[] = [
   { id: 'bianca', label: 'Bianca Torres' },
 ]
 
-import { propertyLabels } from '@tc96/primitives/lib/vocabulary'
+import { propertyLabels } from '../../../../vocabulary/pt-br/vocabulary.ts'
 
 export const rules: SupportRule[] = [
   {

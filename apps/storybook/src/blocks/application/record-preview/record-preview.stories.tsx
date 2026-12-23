@@ -1,11 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import {
-  recordPreview1DetailsSchema,
-  recordPreview1FinanceSchema,
-  recordPreview1MatterSchema,
-  RecordPreview1 as RecordPreview1Block,
-  recordPreview1TaskSchema,
-} from '@tc96/blocks/application/record-preview/record-preview-1'
+import { RecordPreview1 as RecordPreview1Block } from '@tc96/blocks/application/record-preview/record-preview-1'
 import { expect, screen, userEvent, waitFor, within, fn } from 'storybook/test'
 import {
   detailsPreviewValue,
@@ -21,16 +15,16 @@ import {
   documentThumbnail,
   documentValue,
 } from './record-preview-story.tsx'
-import {
-  recordPreview2MatterSchema,
-  RecordPreview2 as RecordPreview2Block,
-  recordPreview2TaskSchema,
-} from '@tc96/blocks/application/record-preview/record-preview-2'
-import {
-  recordPreview3DocumentDetailsSchema,
-  recordPreview3DocumentSchema,
-  RecordPreview3 as RecordPreview3Block,
-} from '@tc96/blocks/application/record-preview/record-preview-3'
+import { RecordPreview2 as RecordPreview2Block } from '@tc96/blocks/application/record-preview/record-preview-2'
+import { RecordPreview3 as RecordPreview3Block } from '@tc96/blocks/application/record-preview/record-preview-3'
+import { recordPreview1DetailsSchemaPtBr } from '../../../vocabulary/pt-br/blocks/application/record-preview/record-preview-1/details-schema-ui.ts'
+import { recordPreview1FinanceSchemaPtBr } from '../../../vocabulary/pt-br/blocks/application/record-preview/record-preview-1/finance-schema-ui.ts'
+import { recordPreview1MatterSchemaPtBr } from '../../../vocabulary/pt-br/blocks/application/record-preview/record-preview-1/matter-schema-ui.ts'
+import { recordPreview1TaskSchemaPtBr } from '../../../vocabulary/pt-br/blocks/application/record-preview/record-preview-1/task-schema-ui.ts'
+import { recordPreview2MatterSchemaPtBr } from '../../../vocabulary/pt-br/blocks/application/record-preview/record-preview-2/matter-schema-ui.ts'
+import { recordPreview2TaskSchemaPtBr } from '../../../vocabulary/pt-br/blocks/application/record-preview/record-preview-2/task-schema-ui.ts'
+import { recordPreview3DocumentDetailsSchemaPtBr } from '../../../vocabulary/pt-br/blocks/application/record-preview/record-preview-3/document-details-schema-ui.ts'
+import { recordPreview3DocumentSchemaPtBr } from '../../../vocabulary/pt-br/blocks/application/record-preview/record-preview-3/document-schema-ui.ts'
 
 const meta = {
   component: RecordPreview1Block,
@@ -51,7 +45,7 @@ const recordPreview1Story = {
     ...recordPreviewArgs,
     description: 'Recurso ordinário contra a sentença da 2ª Vara do Trabalho.',
     groups: ownerGroups,
-    schema: recordPreview1TaskSchema,
+    schema: recordPreview1TaskSchemaPtBr,
     title: 'Protocolar recurso ordinário',
     value: taskValue,
   },
@@ -71,7 +65,7 @@ export const RecordPreview1Details: RecordPreview1Story = {
   args: {
     ...recordPreview1Story.args,
     description: undefined,
-    schema: recordPreview1DetailsSchema,
+    schema: recordPreview1DetailsSchemaPtBr,
     title: 'Mariana Costa',
     value: detailsPreviewValue,
   },
@@ -87,7 +81,7 @@ export const RecordPreview1Finance: RecordPreview1Story = {
       entries: { onAdd: () => {}, onItemAction: () => {} },
       info: ownerGroups.info,
     },
-    schema: recordPreview1FinanceSchema,
+    schema: recordPreview1FinanceSchemaPtBr,
     title: 'Contrato 2026/014',
     value: financeValue,
   },
@@ -100,7 +94,7 @@ export const RecordPreview1Matter: RecordPreview1Story = {
     ...recordPreview1Story.args,
     description: '0001234-56.2026.5.02.0002',
     groups: matterGroups,
-    schema: recordPreview1MatterSchema,
+    schema: recordPreview1MatterSchemaPtBr,
     title: 'Reclamação trabalhista, Mariana Costa',
     value: matterValue,
   },
@@ -195,7 +189,7 @@ const recordPreview2Story = {
     description: 'Recurso ordinário contra a sentença da 2ª Vara do Trabalho.',
     groups: ownerGroups,
     onTabChange: fn(),
-    schema: recordPreview2TaskSchema,
+    schema: recordPreview2TaskSchemaPtBr,
     title: 'Protocolar recurso ordinário',
     value: taskValue,
   },
@@ -219,7 +213,7 @@ export const RecordPreview2Matter: RecordPreview2Story = {
       ...matterGroups,
       entries: { onAdd: () => {}, onItemAction: () => {} },
     },
-    schema: recordPreview2MatterSchema,
+    schema: recordPreview2MatterSchemaPtBr,
     title: 'Reclamação trabalhista, Mariana Costa',
     value: matterValue,
   },
@@ -306,7 +300,7 @@ const recordPreview3Story = {
     },
     description: 'PDF, 12 páginas',
     groups: ownerGroups,
-    schema: recordPreview3DocumentSchema,
+    schema: recordPreview3DocumentSchemaPtBr,
     title: 'Contrato de honorários.pdf',
     value: documentValue,
   },
@@ -325,7 +319,7 @@ export const RecordPreview3Details: RecordPreview3Story = {
   ...recordPreview3Story,
   args: {
     ...recordPreview3Story.args,
-    schema: recordPreview3DocumentDetailsSchema,
+    schema: recordPreview3DocumentDetailsSchemaPtBr,
     value: documentDetailsValue,
   },
   tags: ['!dev'],

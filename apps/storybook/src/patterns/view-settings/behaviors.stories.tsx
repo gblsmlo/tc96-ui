@@ -13,7 +13,6 @@ import {
   ViewSettingsShowAllFields,
   ViewSettingsSubmenu,
 } from '@tc96/patterns'
-import { statusLabels } from '@tc96/primitives/lib/vocabulary'
 import { MenuItem } from '@tc96/primitives/menu'
 import type { ComponentType } from 'react'
 import { useState } from 'react'
@@ -27,6 +26,11 @@ import {
 import { viewModes } from './view-settings-data.tsx'
 import { PropertySubmenusLayout } from './view-settings-layouts.tsx'
 import { tasksViewSettingsSchema } from './view-settings-schema-ui.ts'
+import { statusLabels } from '../../vocabulary/pt-br/vocabulary.ts'
+import {
+  collectionToolbarPtBr,
+  viewSettingsPtBr,
+} from '../../vocabulary/pt-br/patterns/collection.ts'
 
 const meta = {
   args: viewSettingsControlArgs,
@@ -75,6 +79,7 @@ const openSettings = async (canvasElement: HTMLElement, name = 'Exibição') => 
 export const TriggerIsAGhostToolbarButton: Story = {
   render: () => (
     <CollectionToolbar
+      {...collectionToolbarPtBr}
       right={<PropertySubmenusLayout {...viewSettingsControlArgs} />}
     />
   ),
@@ -90,8 +95,10 @@ export const TriggerIsAGhostToolbarButton: Story = {
 export const PickingATabCallsOnModeChangeAndCloses: Story = {
   render: () => (
     <CollectionToolbar
+      {...collectionToolbarPtBr}
       right={
         <ViewSettings
+          {...viewSettingsPtBr}
           mode="kanban"
           modes={viewModes}
           onModeChange={onModeChange}
@@ -118,14 +125,19 @@ export const PickingATabCallsOnModeChangeAndCloses: Story = {
 export const SavePreferenceRendersOnlyWithItsHandler: Story = {
   render: () => (
     <CollectionToolbar
+      {...collectionToolbarPtBr}
       right={
         <>
-          <ViewSettings label="Sem salvar">
+          <ViewSettings {...viewSettingsPtBr} label="Sem salvar">
             <ViewSettingsSection label="Organizado por">
               <MenuItem>Densidade</MenuItem>
             </ViewSettingsSection>
           </ViewSettings>
-          <ViewSettings label="Com salvar" onSavePreference={onSavePreference}>
+          <ViewSettings
+            {...viewSettingsPtBr}
+            label="Com salvar"
+            onSavePreference={onSavePreference}
+          >
             <ViewSettingsSection label="Organizado por">
               <MenuItem>Densidade</MenuItem>
             </ViewSettingsSection>
@@ -153,8 +165,10 @@ export const SavePreferenceRendersOnlyWithItsHandler: Story = {
 export const ModeTabsComeBeforeTheSections: Story = {
   render: () => (
     <CollectionToolbar
+      {...collectionToolbarPtBr}
       right={
         <ViewSettings
+          {...viewSettingsPtBr}
           mode="kanban"
           modes={viewModes}
           onClearFilters={() => undefined}
@@ -188,8 +202,13 @@ export const ModeTabsComeBeforeTheSections: Story = {
 export const ClearFiltersKeepsTheMenuOpen: Story = {
   render: () => (
     <CollectionToolbar
+      {...collectionToolbarPtBr}
       right={
-        <ViewSettings activeFilterCount={2} onClearFilters={onClearFilters}>
+        <ViewSettings
+          {...viewSettingsPtBr}
+          activeFilterCount={2}
+          onClearFilters={onClearFilters}
+        >
           <ViewSettingsSection label="Filtrado por">
             <MenuItem>Status</MenuItem>
           </ViewSettingsSection>
@@ -213,6 +232,7 @@ export const ClearFiltersKeepsTheMenuOpen: Story = {
 
 const fullMenu = () => (
   <CollectionToolbar
+    {...collectionToolbarPtBr}
     right={<PropertySubmenusLayout {...viewSettingsControlArgs} />}
   />
 )
@@ -279,8 +299,9 @@ function AllSubmenuToolbar() {
   const [value, setValue] = useState<string>()
   return (
     <CollectionToolbar
+      {...collectionToolbarPtBr}
       right={
-        <ViewSettings>
+        <ViewSettings {...viewSettingsPtBr}>
           <ViewSettingsSection label="Filtrado por">
             <ViewSettingsSubmenu
               all={{ label: 'Todos', onSelect: () => setValue(undefined) }}
@@ -325,6 +346,7 @@ export const AllIsCheckedUntilAFilterValueIsPicked: Story = {
 export const SubmenuTriggerFollowsTheCurrentOption: Story = {
   render: () => (
     <CollectionToolbar
+      {...collectionToolbarPtBr}
       right={<PropertySubmenusLayout {...viewSettingsControlArgs} />}
     />
   ),
@@ -359,6 +381,7 @@ export const SubmenuTriggerFollowsTheCurrentOption: Story = {
 export const ResetComesBeforeSaveAndKeepsTheMenuOpen: Story = {
   render: () => (
     <CollectionToolbar
+      {...collectionToolbarPtBr}
       right={<PropertySubmenusLayout {...viewSettingsControlArgs} />}
     />
   ),
@@ -398,14 +421,19 @@ export const ResetComesBeforeSaveAndKeepsTheMenuOpen: Story = {
 export const ResetRendersOnlyWithItsHandler: Story = {
   render: () => (
     <CollectionToolbar
+      {...collectionToolbarPtBr}
       right={
         <>
-          <ViewSettings label="Sem redefinir">
+          <ViewSettings {...viewSettingsPtBr} label="Sem redefinir">
             <ViewSettingsSection label="Organizado por">
               <MenuItem>Densidade</MenuItem>
             </ViewSettingsSection>
           </ViewSettings>
-          <ViewSettings label="Com redefinir" onReset={onReset}>
+          <ViewSettings
+            {...viewSettingsPtBr}
+            label="Com redefinir"
+            onReset={onReset}
+          >
             <ViewSettingsSection label="Organizado por">
               <MenuItem>Densidade</MenuItem>
             </ViewSettingsSection>
@@ -651,6 +679,7 @@ const startingValue = defaultViewSettingsValue(tasksViewSettingsSchema)
 export const FieldsInAnotherOrderAreNotAChange: Story = {
   render: () => (
     <CollectionToolbar
+      {...collectionToolbarPtBr}
       right={
         <ViewSettingsMenu
           defaultValue={{

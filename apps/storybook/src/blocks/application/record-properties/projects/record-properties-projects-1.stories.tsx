@@ -2,9 +2,15 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { RecordPropertiesProjects1 } from '@tc96/blocks/application/record-properties/projects/record-properties-projects-1/record-properties-projects-1'
 import { fn } from 'storybook/test'
 import { recordPropertiesProjects1 } from '../fixtures/domains.ts'
+import { recordPropertiesProjects1PtBr } from '../../../../vocabulary/pt-br/blocks/application/record-properties/projects/record-properties-projects-1.ts'
 
 const meta = {
-  args: { ...recordPropertiesProjects1, locale: 'pt-BR', onValueChange: fn() },
+  args: {
+    ...recordPropertiesProjects1PtBr,
+    ...recordPropertiesProjects1,
+    locale: 'pt-BR',
+    onValueChange: fn(),
+  },
   component: RecordPropertiesProjects1,
   decorators: [
     (Story) => (

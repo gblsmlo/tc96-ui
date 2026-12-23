@@ -103,6 +103,7 @@ import {
   sourceOptions,
   user,
 } from './navbar-fixtures'
+import { navbarPtBr } from '../../vocabulary/pt-br/patterns/navbar.ts'
 
 const meta = preview.type<{ args: ComposedNavbarProps }>().meta({
   component: Navbar,
@@ -215,7 +216,7 @@ export const BrandAsLink = meta.story({
 /** For a project page people open together: the path, who is there and how to share it. */
 export const BreadcrumbWithPeopleAndShare = meta.story({
   render: () => (
-    <Navbar>
+    <Navbar {...navbarPtBr}>
       <NavbarStart>
         <NavbarBreadcrumb items={breadcrumbs} />
       </NavbarStart>
@@ -238,7 +239,7 @@ export const BreadcrumbWithPeopleAndShare = meta.story({
 /** For an app where each level of the path is a choice: organization, project and environment. */
 export const SwitchersInBreadcrumb = meta.story({
   render: () => (
-    <Navbar>
+    <Navbar {...navbarPtBr}>
       <NavbarStart>
         <Breadcrumb aria-label="Contexto">
           <BreadcrumbList>
@@ -275,7 +276,7 @@ export const SwitchersInBreadcrumb = meta.story({
 /** For the top of an app with many pages: search first, then what is new and the account. */
 export const SearchFieldBetweenBrandAndAccount = meta.story({
   render: () => (
-    <Navbar>
+    <Navbar {...navbarPtBr}>
       <NavbarStart>
         <NavbarBrand
           logo={<HexagonIcon className="size-5" weight="fill" />}
@@ -299,7 +300,7 @@ export const TitleWithEditorActions = meta.story({
     const isMobile = useIsMobile()
 
     return (
-      <Navbar>
+      <Navbar {...navbarPtBr}>
         <NavbarStart>
           <Button aria-label="Fechar editor" size="icon-sm" variant="ghost">
             <XIcon aria-hidden="true" />
@@ -346,7 +347,7 @@ export const TitleWithEditorActions = meta.story({
 /** For a page that goes live: its status beside the publish button, with the other ways to publish in the menu. */
 export const StatusAndPublishAtEnd = meta.story({
   render: () => (
-    <Navbar>
+    <Navbar {...navbarPtBr}>
       <NavbarStart>
         <NavbarBreadcrumb items={breadcrumbs} />
       </NavbarStart>
@@ -376,7 +377,7 @@ export const StatusAndPublishAtEnd = meta.story({
 /** For a board: the filter and the order apply to the whole page, so they sit in the bar. */
 export const FilterAndSortAtEnd = meta.story({
   render: () => (
-    <Navbar>
+    <Navbar {...navbarPtBr}>
       <NavbarStart>
         <NavbarBreadcrumb items={breadcrumbs} />
       </NavbarStart>
@@ -440,7 +441,7 @@ export const PeriodAndSearchInSecondRow = meta.story({
     })
 
     return (
-      <Navbar>
+      <Navbar {...navbarPtBr}>
         <NavbarStart>
           <NavbarBreadcrumb items={breadcrumbs} />
         </NavbarStart>
@@ -534,7 +535,7 @@ export const CategoriesAtCenter = meta.story({
     )
 
     return (
-      <Navbar>
+      <Navbar {...navbarPtBr}>
         <NavbarStart>
           <NavbarBrand
             href="#inicio"
@@ -560,7 +561,7 @@ export const CategoriesAtCenter = meta.story({
 /** For a repository: the brand and the path on one side, the branch or tag in use on the other. */
 export const BranchSwitcherAtEnd = meta.story({
   render: () => (
-    <Navbar>
+    <Navbar {...navbarPtBr}>
       <NavbarStart>
         <NavbarBrand name="Orbit" />
         <NavbarBreadcrumb items={breadcrumbs} />
@@ -635,7 +636,7 @@ export const RequestFormAtCenter = meta.story({
     )
 
     return (
-      <Navbar>
+      <Navbar {...navbarPtBr}>
         <NavbarStart>
           <NavbarBrand
             logo={<HexagonIcon className="size-5" weight="fill" />}
@@ -678,7 +679,7 @@ export const TabsAtCenter = meta.story({
     )
 
     return (
-      <Navbar>
+      <Navbar {...navbarPtBr}>
         <NavbarStart>
           <NavbarBrand
             logo={<HexagonIcon className="size-5" weight="fill" />}
@@ -712,7 +713,7 @@ export const TabsAtCenter = meta.story({
 /** For a public site: the menu of links beside the brand and one call to action. On a phone the links open from the button at the end. */
 export const SiteMenuWithCallToAction = meta.story({
   render: () => (
-    <Navbar>
+    <Navbar {...navbarPtBr}>
       <NavbarStart>
         <NavbarBrand
           href="#inicio"

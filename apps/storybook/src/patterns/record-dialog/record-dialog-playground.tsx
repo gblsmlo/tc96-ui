@@ -28,6 +28,7 @@ import type {
   RecordDialogDefaultControls,
 } from './record-dialog-controls.ts'
 import { SchemaRecordDialog } from './record-dialog-layouts.tsx'
+import { richTextEditorPtBr } from '../../vocabulary/pt-br/patterns/rich-text-editor.ts'
 
 export interface ComposedRecordDialogProps extends RecordDialogControls {
   children?: ReactNode
@@ -319,7 +320,11 @@ export const RowPropertiesFormation = ({
 
 export const PropertyBarOverBodyFormation = () => (
   <RecordDialogBarShell bar={<ProjectPropertyBar />}>
-    <RichTextEditor aria-label="Project brief" placeholder="Write the brief" />
+    <RichTextEditor
+      {...richTextEditorPtBr}
+      aria-label="Project brief"
+      placeholder="Write the brief"
+    />
   </RecordDialogBarShell>
 )
 

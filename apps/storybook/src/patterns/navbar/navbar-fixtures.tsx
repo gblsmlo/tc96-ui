@@ -28,6 +28,7 @@ import {
 } from '@tc96/patterns'
 import { Badge } from '@tc96/primitives/badge'
 import type { ReactNode } from 'react'
+import { navbarPtBr } from '../../vocabulary/pt-br/patterns/navbar.ts'
 
 export const user: NavbarUser = { email: 'ana@example.com', name: 'Ana Lima' }
 
@@ -280,7 +281,7 @@ export function ComposedNavbar({
   ...navbar
 }: Readonly<ComposedNavbarProps>) {
   return (
-    <Navbar {...navbar}>
+    <Navbar {...navbarPtBr} {...navbar}>
       <NavbarStart>{start}</NavbarStart>
       {center ? <NavbarCenter align={align}>{center}</NavbarCenter> : null}
       <NavbarEnd>{end}</NavbarEnd>

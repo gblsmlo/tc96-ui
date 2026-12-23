@@ -37,6 +37,10 @@ import {
   LoadingSampleBoard,
   TaskBoard,
 } from './kanban-layouts.tsx'
+import {
+  kanbanColumnActionsPtBr,
+  kanbanViewPtBr,
+} from '../../vocabulary/pt-br/patterns/kanban.ts'
 
 interface AnatomyCard {
   id: string
@@ -144,9 +148,14 @@ export const Anatomy: Story = {
   tags: ['!dev', '!autodocs'],
   render: () => (
     <KanbanView<AnatomyCard>
+      {...kanbanViewPtBr}
       columns={anatomyColumns}
       emptyGroupLabel="emptyGroupLabel"
-      getGroupActions={() => ({ onRecordAdd: ignore, onSettingsOpen: ignore })}
+      getGroupActions={(column) => ({
+        ...kanbanColumnActionsPtBr(column.title),
+        onRecordAdd: ignore,
+        onSettingsOpen: ignore,
+      })}
       getKey={(card) => card.id}
       renderRecord={() => (
         <KanbanCard>

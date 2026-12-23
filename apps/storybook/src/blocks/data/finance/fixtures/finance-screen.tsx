@@ -64,6 +64,7 @@ export function FinanceScreen({
   const props = {
     ...rest,
     defaultState,
+    definition,
     onAction: (action: Edit) => {
       if (action.type === 'create' && create) setCreating(true)
       if (action.type === 'edit' && action.field && action.id) {

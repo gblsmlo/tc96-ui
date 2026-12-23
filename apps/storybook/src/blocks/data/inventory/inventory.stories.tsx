@@ -10,6 +10,7 @@ import { useMemo, useState } from 'react'
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
 import { metaComponent } from '../../../test-utils/meta-component.ts'
 import { products, rows } from './fixtures/inventory.ts'
+import { inventory1DefinitionPtBr } from '../../../vocabulary/pt-br/blocks/data/inventory/inventory-1/inventory-1-definition.ts'
 
 const pageSize = 10
 
@@ -47,7 +48,13 @@ export function InventoryScreen({ products, drafts, errors, state, onStateChange
     },
     layout: 'padded',
   },
-  render: (args) => <Inventory1 locale="pt-BR" {...args} />,
+  render: (args) => (
+    <Inventory1
+      definition={inventory1DefinitionPtBr}
+      locale="pt-BR"
+      {...args}
+    />
+  ),
   title: 'Blocks/Data/Inventory',
 } satisfies Meta<Inventory1Props>
 
@@ -274,6 +281,7 @@ function InventoryWithDrafts(props: Inventory1Props) {
   )
   return (
     <Inventory1
+      definition={inventory1DefinitionPtBr}
       locale="pt-BR"
       {...props}
       onAction={(action) => {

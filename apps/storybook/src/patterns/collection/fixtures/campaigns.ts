@@ -10,9 +10,11 @@ import type { CollectionRecords, PropertyOption } from '@tc96/patterns'
 import {
   createVocabularyOptions,
   defineStatusAppearance,
+} from '@tc96/primitives/lib/vocabulary'
+import {
   propertyLabels,
   statusLabels,
-} from '@tc96/primitives/lib/vocabulary'
+} from '../../../vocabulary/pt-br/vocabulary.ts'
 
 export type CampaignObjective =
   'awareness' | 'traffic' | 'engagement' | 'leads' | 'app-promotion' | 'sales'

@@ -23,9 +23,13 @@ import { workflowStepTypes } from './fixtures/workflow'
 import { stepLibraryControlArgs } from './step-library-controls.ts'
 import { EditorFrame, PartFrame } from './step-library-frame.tsx'
 import { ComposedStepLibrary, workflowGroups } from './step-library-layouts.tsx'
+import {
+  flowRunCardPtBr,
+  flowStepLibraryPtBr,
+} from '../../../vocabulary/pt-br/patterns/flow.ts'
 
 const meta = {
-  args: { groups: workflowGroups, onAdd: fn() },
+  args: { ...flowStepLibraryPtBr, groups: workflowGroups, onAdd: fn() },
   component: FlowStepLibrary,
   decorators: [EditorFrame],
   parameters: { layout: 'padded' },
@@ -91,7 +95,7 @@ export const StandaloneGroup: Story = {
 
 export const StandaloneRunCard: Story = {
   decorators: [PartFrame],
-  render: () => <FlowRunCard run={failedRun} />,
+  render: () => <FlowRunCard {...flowRunCardPtBr} run={failedRun} />,
 }
 
 const sendEmail: FlowStepType = {
@@ -119,7 +123,9 @@ const item = (canvasElement: HTMLElement) =>
 
 export const GroupsOfDraggableButtons: Story = {
   decorators: [EditorFrame],
-  render: ({ onAdd }) => <FlowStepLibrary groups={groups} onAdd={onAdd} />,
+  render: ({ onAdd }) => (
+    <FlowStepLibrary {...flowStepLibraryPtBr} groups={groups} onAdd={onAdd} />
+  ),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     await expect(
@@ -143,7 +149,9 @@ export const GroupsOfDraggableButtons: Story = {
 
 export const ClickCallsOnAdd: Story = {
   decorators: [EditorFrame],
-  render: ({ onAdd }) => <FlowStepLibrary groups={groups} onAdd={onAdd} />,
+  render: ({ onAdd }) => (
+    <FlowStepLibrary {...flowStepLibraryPtBr} groups={groups} onAdd={onAdd} />
+  ),
   play: async ({ args, canvasElement }) => {
     await userEvent.click(
       within(canvasElement).getByRole('button', { name: 'Ler registro' }),
@@ -156,7 +164,9 @@ export const ClickCallsOnAdd: Story = {
 
 export const KeyboardAddsStep: Story = {
   decorators: [EditorFrame],
-  render: ({ onAdd }) => <FlowStepLibrary groups={groups} onAdd={onAdd} />,
+  render: ({ onAdd }) => (
+    <FlowStepLibrary {...flowStepLibraryPtBr} groups={groups} onAdd={onAdd} />
+  ),
   play: async ({ args, canvasElement }) => {
     const canvas = within(canvasElement)
     const tabTo = async (target: Element) => {
@@ -184,7 +194,9 @@ export const KeyboardAddsStep: Story = {
 
 export const DragStartWritesStepType: Story = {
   decorators: [EditorFrame],
-  render: ({ onAdd }) => <FlowStepLibrary groups={groups} onAdd={onAdd} />,
+  render: ({ onAdd }) => (
+    <FlowStepLibrary {...flowStepLibraryPtBr} groups={groups} onAdd={onAdd} />
+  ),
   play: async ({ args, canvasElement }) => {
     const dataTransfer = new DataTransfer()
     let effectAllowed = 'all'
@@ -213,7 +225,14 @@ export const DragStartWritesStepType: Story = {
 
 export const LoadingShowsSkeletons: Story = {
   decorators: [EditorFrame],
-  render: ({ onAdd }) => <FlowStepLibrary groups={[]} loading onAdd={onAdd} />,
+  render: ({ onAdd }) => (
+    <FlowStepLibrary
+      {...flowStepLibraryPtBr}
+      groups={[]}
+      loading
+      onAdd={onAdd}
+    />
+  ),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     await expect(
@@ -229,7 +248,9 @@ export const LoadingShowsSkeletons: Story = {
 
 export const EmptyWithoutGroups: Story = {
   decorators: [EditorFrame],
-  render: ({ onAdd }) => <FlowStepLibrary groups={[]} onAdd={onAdd} />,
+  render: ({ onAdd }) => (
+    <FlowStepLibrary {...flowStepLibraryPtBr} groups={[]} onAdd={onAdd} />
+  ),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     await expect(canvas.getByText('Nenhum passo disponível')).toBeVisible()
@@ -243,7 +264,11 @@ export const LabelsNameAndDescribePanel: Story = {
   render: ({ onAdd }) => (
     <FlowStepLibrary
       groups={groups}
-      labels={{ hint: 'Dica', title: 'Biblioteca' }}
+      labels={{
+        ...flowStepLibraryPtBr.labels,
+        hint: 'Dica',
+        title: 'Biblioteca',
+      }}
       onAdd={onAdd}
     />
   ),
@@ -262,7 +287,7 @@ export const LabelsNameAndDescribePanel: Story = {
 export const ChildrenFillFooter: Story = {
   decorators: [EditorFrame],
   render: ({ onAdd }) => (
-    <FlowStepLibrary groups={groups} onAdd={onAdd}>
+    <FlowStepLibrary {...flowStepLibraryPtBr} groups={groups} onAdd={onAdd}>
       <p>Última execução</p>
     </FlowStepLibrary>
   ),
@@ -278,7 +303,12 @@ export const ChildrenFillFooter: Story = {
 export const CollapsedKeepsNames: Story = {
   decorators: [EditorFrame],
   render: ({ onAdd }) => (
-    <FlowStepLibrary collapsed groups={groups} onAdd={onAdd} />
+    <FlowStepLibrary
+      {...flowStepLibraryPtBr}
+      collapsed
+      groups={groups}
+      onAdd={onAdd}
+    />
   ),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
@@ -342,6 +372,7 @@ export const RunCardStatusAndProgress: Story = {
   decorators: [PartFrame],
   render: () => (
     <FlowRunCard
+      {...flowRunCardPtBr}
       run={{
         completed: 2,
         note: 'Enviar e-mail falhou',
@@ -367,7 +398,10 @@ export const RunCardStatusAndProgress: Story = {
 export const RunCardDescribesCompletedSteps: Story = {
   decorators: [PartFrame],
   render: () => (
-    <FlowRunCard run={{ completed: 3, status: 'success', total: 3 }} />
+    <FlowRunCard
+      {...flowRunCardPtBr}
+      run={{ completed: 3, status: 'success', total: 3 }}
+    />
   ),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
@@ -382,7 +416,10 @@ export const RunCardDescribesCompletedSteps: Story = {
 export const RunCardZeroProgressWithoutSteps: Story = {
   decorators: [PartFrame],
   render: () => (
-    <FlowRunCard run={{ completed: 0, status: 'not-run', total: 0 }} />
+    <FlowRunCard
+      {...flowRunCardPtBr}
+      run={{ completed: 0, status: 'not-run', total: 0 }}
+    />
   ),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
@@ -405,8 +442,12 @@ const agentIcons = {
 
 export const WorkflowSteps: Story = {
   render: () => (
-    <FlowStepLibrary groups={workflowGroups} onAdd={addStep}>
-      <FlowRunCard run={failedRun} />
+    <FlowStepLibrary
+      {...flowStepLibraryPtBr}
+      groups={workflowGroups}
+      onAdd={addStep}
+    >
+      <FlowRunCard {...flowRunCardPtBr} run={failedRun} />
     </FlowStepLibrary>
   ),
   play: async ({ canvasElement }) => {
@@ -427,12 +468,13 @@ export const AgentTools: Story = {
       groups={agentGroups}
       icons={agentIcons}
       labels={{
+        ...flowStepLibraryPtBr.labels,
         hint: 'Arraste uma ferramenta para o agente',
         title: 'Ferramentas',
       }}
       onAdd={addStep}
     >
-      <FlowRunCard run={notRunRun} />
+      <FlowRunCard {...flowRunCardPtBr} run={notRunRun} />
     </FlowStepLibrary>
   ),
   play: async ({ canvasElement }) => {

@@ -1,5 +1,5 @@
 import type { Card1Fact } from '@tc96/blocks/application/card/card-1'
-import { propertyLabels } from '@tc96/primitives/lib/vocabulary'
+import { propertyLabels } from '../../../../vocabulary/pt-br/vocabulary.ts'
 
 export const facts: Card1Fact[] = [
   { id: 'owner', label: propertyLabels.owner, value: 'Marina Costa' },

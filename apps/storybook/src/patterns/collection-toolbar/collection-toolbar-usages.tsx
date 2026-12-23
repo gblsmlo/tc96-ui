@@ -36,7 +36,7 @@ import {
 import { Action } from '@tc96/patterns/collection/shared/components/collection-action'
 import { Badge } from '@tc96/primitives/badge'
 import { Button } from '@tc96/primitives/button'
-import { propertyIcons, propertyLabels } from '@tc96/primitives/lib/vocabulary'
+import { propertyIcons } from '@tc96/primitives/lib/vocabulary'
 import {
   Menu,
   MenuItem,
@@ -58,6 +58,12 @@ import {
   type TaskPriority,
   type TaskStatus,
 } from '../view-settings/view-settings-data.tsx'
+import { propertyLabels } from '../../vocabulary/pt-br/vocabulary.ts'
+import {
+  collectionSearchFieldPtBr,
+  collectionToolbarPtBr,
+  viewSettingsPtBr,
+} from '../../vocabulary/pt-br/patterns/collection.ts'
 
 const ignore = () => undefined
 
@@ -199,6 +205,7 @@ export function ViewMenusToolbar() {
 
   return (
     <CollectionToolbar
+      {...collectionToolbarPtBr}
       aria-label="Controles das tarefas"
       left={
         <CollectionToolbarHeading>
@@ -208,6 +215,7 @@ export function ViewMenusToolbar() {
       right={
         <>
           <CollectionSearchField
+            {...collectionSearchFieldPtBr}
             label="Buscar tarefas"
             onCommit={setSearch}
             placeholder="Buscar tarefas"
@@ -300,8 +308,10 @@ export function SearchFieldToolbar() {
 
   return (
     <CollectionToolbar
+      {...collectionToolbarPtBr}
       center={
         <CollectionSearchField
+          {...collectionSearchFieldPtBr}
           label="Buscar contatos"
           onCommit={setSearch}
           placeholder="Nome, e-mail ou telefone"
@@ -311,6 +321,7 @@ export function SearchFieldToolbar() {
       right={
         <>
           <ViewSettings
+            {...viewSettingsPtBr}
             activeFilterCount={activeFilterCount}
             onClearFilters={() => {
               setSearch('')
@@ -404,6 +415,7 @@ export function AppointmentsToolbar() {
 
   return (
     <CollectionToolbar
+      {...collectionToolbarPtBr}
       aria-label="Controles da agenda"
       center={
         <ToggleGroup

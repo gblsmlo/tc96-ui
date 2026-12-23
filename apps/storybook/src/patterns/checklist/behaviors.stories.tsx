@@ -7,6 +7,7 @@ import {
   checklistArgs,
   dueDateFromToday,
 } from './checklist-fixtures.tsx'
+import { checklistPtBr } from '../../vocabulary/pt-br/patterns/checklist.ts'
 
 const meta = {
   title: 'Patterns/Checklist/Behaviors',
@@ -14,6 +15,7 @@ const meta = {
   decorators: [ChecklistCanvas],
   tags: ['!autodocs'],
   args: {
+    ...checklistPtBr,
     ...checklistArgs,
     items: bareItems,
     onCreate: fn(),
@@ -260,7 +262,7 @@ export const DelegatesAuthorChange: Story = {
   args: { items: [{ ...bareItems[0], authorId: 'gabriel' }] },
   play: async ({ args, canvas, userEvent }) => {
     await userEvent.click(
-      canvas.getByRole('combobox', { name: 'Author: Gabriel Melo' }),
+      canvas.getByRole('combobox', { name: 'Autor: Gabriel Melo' }),
     )
     await userEvent.click(
       await screen.findByRole('option', { name: 'Ana Souza' }),
@@ -280,7 +282,7 @@ export const DelegatesDueDateChange: Story = {
     items: [{ ...bareItems[0], dueDate: '2026-10-01T12:00:00.000Z' }],
   },
   play: async ({ args, canvas, userEvent }) => {
-    await userEvent.click(canvas.getByRole('button', { name: /^Due date:/ }))
+    await userEvent.click(canvas.getByRole('button', { name: /^Prazo:/ }))
     await userEvent.click(
       await screen.findByRole('button', { name: 'Limpar data' }),
     )
@@ -310,8 +312,8 @@ export const UndefinedHidesMetadataAndNullShowsItEmpty: Story = {
   },
   play: async ({ canvas }) => {
     await expect(canvas.getAllByRole('listitem')).toHaveLength(2)
-    await expect(canvas.getAllByText('No due date')).toHaveLength(1)
-    await expect(canvas.getAllByRole('img', { name: /^Author:/ })).toHaveLength(
+    await expect(canvas.getAllByText('Sem prazo')).toHaveLength(1)
+    await expect(canvas.getAllByRole('img', { name: /^Autor:/ })).toHaveLength(
       1,
     )
   },

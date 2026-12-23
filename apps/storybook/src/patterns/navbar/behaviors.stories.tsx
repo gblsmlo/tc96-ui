@@ -29,6 +29,7 @@ import {
   siteLinks,
   user,
 } from './navbar-fixtures'
+import { navbarLabels } from '../../vocabulary/pt-br/patterns/navbar.ts'
 
 type BehaviorsArgs = ComposedNavbarProps &
   Pick<NavbarNotificationsProps, 'onMarkAllRead' | 'onNotificationSelect'> &
@@ -46,7 +47,7 @@ const meta = preview.type<{ args: BehaviorsArgs }>().meta({
       align={align}
       center={center}
       end={end}
-      labels={labels}
+      labels={{ ...navbarLabels, ...labels }}
       renderLink={renderLink}
       row={row}
       start={start}

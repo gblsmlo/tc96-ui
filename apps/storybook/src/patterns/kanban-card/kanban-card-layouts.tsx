@@ -49,6 +49,7 @@ import {
   useTasks,
 } from '../collection/fixtures/task-renderers'
 import type { KanbanCardControls } from './kanban-card-controls.ts'
+import { checklistPtBr } from '../../vocabulary/pt-br/patterns/checklist.ts'
 
 type CardParts = Omit<KanbanCardControls, 'loading' | 'title'>
 
@@ -263,6 +264,7 @@ export function SubTasksCardExample({
             title="Lançar o site"
           >
             <Checklist
+              {...checklistPtBr}
               ariaLabel="Subtarefas de Lançar o site"
               items={subTasks}
               newItemPlaceholder="Adicionar subtarefa"

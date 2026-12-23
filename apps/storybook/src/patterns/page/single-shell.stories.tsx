@@ -13,6 +13,7 @@ import {
   TaskProperties,
 } from './fixtures/single-task.tsx'
 import preview from '../../../.storybook/preview'
+import { checklistGroupPtBr } from '../../vocabulary/pt-br/patterns/checklist.ts'
 
 const meta = preview.meta({
   args: {
@@ -152,6 +153,7 @@ function CompleteChecklist() {
 
   return (
     <ChecklistGroup
+      {...checklistGroupPtBr}
       ariaLabel="Subtarefas"
       items={items}
       locale="pt-BR"

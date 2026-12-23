@@ -17,6 +17,13 @@ import {
   week,
   xp,
 } from './gamification-data.tsx'
+import {
+  achievementsWidgetPtBr,
+  levelWidgetPtBr,
+  progressHudPtBr,
+  questsWidgetPtBr,
+  streakWidgetPtBr,
+} from '../../../vocabulary/pt-br/patterns/widgets.ts'
 
 interface FirstDayOptions {
   firstDay?: boolean | undefined
@@ -40,6 +47,7 @@ export function LearnerLevel({
 }: Readonly<ActionOptions>): ReactElement {
   return (
     <LevelWidget
+      {...levelWidgetPtBr}
       action={action ? seeAll : undefined}
       level={firstDay ? 1 : 4}
       title={title}
@@ -55,6 +63,7 @@ export function LearnerStreak({
 }: Readonly<ActionOptions>): ReactElement {
   return (
     <StreakWidget
+      {...streakWidgetPtBr}
       action={action ? seeAll : undefined}
       days={firstDay ? 0 : 2}
       title={title}
@@ -70,6 +79,7 @@ export function LearnerAchievements({
 }: Readonly<ActionOptions>): ReactElement {
   return (
     <AchievementsWidget
+      {...achievementsWidgetPtBr}
       achievements={
         firstDay
           ? achievements.map((achievement) => ({
@@ -91,6 +101,7 @@ export function LearnerQuests({
 }: Readonly<ActionOptions>): ReactElement {
   return (
     <QuestsWidget
+      {...questsWidgetPtBr}
       action={action ? seeAll : undefined}
       description={
         firstDay ? '0 XP - sem sequência' : '930 XP - 2 dias seguidos'
@@ -109,6 +120,7 @@ export function LearnerHud({
 }: Readonly<FirstDayOptions & { title?: string | undefined }>): ReactElement {
   return (
     <ProgressHud
+      {...progressHudPtBr}
       achievements={{ total: 3, unlocked: firstDay ? 0 : 1 }}
       aria-label={title}
       level={firstDay ? 1 : 4}
@@ -168,7 +180,14 @@ export function ComposedGamification({
 }
 
 export function PlainHud(): ReactElement {
-  return <ProgressHud aria-label="Seu progresso" level={4} xp={xp} />
+  return (
+    <ProgressHud
+      {...progressHudPtBr}
+      aria-label="Seu progresso"
+      level={4}
+      xp={xp}
+    />
+  )
 }
 
 export function LearningDashboard(): ReactElement {

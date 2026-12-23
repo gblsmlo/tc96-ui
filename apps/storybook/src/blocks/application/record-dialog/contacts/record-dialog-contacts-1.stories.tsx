@@ -5,11 +5,13 @@ import {
   recordDialogContacts1Companies,
   recordDialogContacts1Roles,
 } from '../fixtures/record-dialog-contacts-1.ts'
+import { recordDialogContacts1PtBr } from '../../../../vocabulary/pt-br/blocks/application/record-dialog/contacts/record-dialog-contacts-1.ts'
 
 const meta = {
   args: {
+    ...recordDialogContacts1PtBr,
     companies: recordDialogContacts1Companies,
-    labels: { titleAncestor: 'Contatos' },
+    labels: { ...recordDialogContacts1PtBr.labels, titleAncestor: 'Contatos' },
     onCreate: fn(),
     onOpenChange: fn(),
     open: true,

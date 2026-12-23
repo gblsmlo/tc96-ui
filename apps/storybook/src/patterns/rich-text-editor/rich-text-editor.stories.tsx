@@ -76,6 +76,10 @@ import {
   startTyping,
   valuesOf,
 } from './rich-text-editor-plays.ts'
+import {
+  editorTitlePtBr,
+  richTextEditorPtBr,
+} from '../../vocabulary/pt-br/patterns/rich-text-editor.ts'
 
 const articleKey = 'tc96:usage:blog'
 const tasksKey = 'tc96:usage:tasks'
@@ -293,6 +297,7 @@ const titleKeys = [
 
 const TitleSurface = (args: EditorTitleProps) => (
   <EditorTitle
+    {...editorTitlePtBr}
     {...(Object.fromEntries(
       titleKeys.filter((key) => key in args).map((key) => [key, args[key]]),
     ) as unknown as EditorTitleProps)}
@@ -301,6 +306,7 @@ const TitleSurface = (args: EditorTitleProps) => (
 
 const meta = {
   args: {
+    ...richTextEditorPtBr,
     'aria-label': 'Nota',
     onExitStart: fn(),
     onValueChange: fn(),
@@ -340,8 +346,13 @@ export const Default: Story = {
     const editor = useRichTextEditor({ features })
     return (
       <div className="flex flex-col gap-4">
-        <EditorTitle emptyLabel="Nota sem título" label="Título" />
+        <EditorTitle
+          {...editorTitlePtBr}
+          emptyLabel="Nota sem título"
+          label="Título"
+        />
         <RichTextEditor
+          {...richTextEditorPtBr}
           aria-label="Nota"
           editor={editor}
           onValueChange={onValueChange}
@@ -1187,7 +1198,7 @@ export const ExitByTheStartCallsOnExitStart: Story = {
         <button onClick={() => editor.current?.focusStart()} type="button">
           Ir ao início
         </button>
-        <RichTextEditor {...args} ref={editor} />
+        <RichTextEditor {...richTextEditorPtBr} {...args} ref={editor} />
       </div>
     )
   },
@@ -1310,6 +1321,7 @@ function FixedToolbarEditor(
   const editor = useRichTextEditor({ features })
   return (
     <RichTextEditor
+      {...richTextEditorPtBr}
       aria-label="Nota"
       editor={editor}
       floatingToolbar={false}
@@ -1430,6 +1442,7 @@ function ReplaceableDocument() {
   const editor = useRichTextEditor({ defaultValue: [paragraph('Primeira')] })
   return (
     <RichTextEditor
+      {...richTextEditorPtBr}
       aria-label="Nota"
       editor={editor}
       toolbar={<ReplaceButton editor={editor} />}
@@ -1532,6 +1545,7 @@ function TableActionsEditor(
   const editor = useRichTextEditor({ defaultValue: table })
   return (
     <RichTextEditor
+      {...richTextEditorPtBr}
       aria-label="Nota"
       editor={editor}
       toolbar={

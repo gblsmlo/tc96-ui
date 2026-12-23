@@ -26,6 +26,13 @@ import {
   LearningDashboard,
   PlainHud,
 } from './gamification-layouts.tsx'
+import {
+  achievementsWidgetPtBr,
+  levelWidgetPtBr,
+  progressHudPtBr,
+  questsWidgetPtBr,
+  streakWidgetPtBr,
+} from '../../../vocabulary/pt-br/patterns/widgets.ts'
 
 type Args = GamificationControls
 
@@ -162,7 +169,9 @@ export const DeckFooters: Story = {
 
 export const LevelReportsXpOnANamedMeter: Story = {
   tags: ['!dev', '!autodocs'],
-  render: () => <LevelWidget level={4} title="Seu progresso" xp={xp} />,
+  render: () => (
+    <LevelWidget {...levelWidgetPtBr} level={4} title="Seu progresso" xp={xp} />
+  ),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     const meter = canvas.getByRole('meter', {
@@ -180,6 +189,7 @@ export const LevelClampsXpBeyondTarget: Story = {
   tags: ['!dev', '!autodocs'],
   render: () => (
     <LevelWidget
+      {...levelWidgetPtBr}
       level={4}
       title="Seu progresso"
       xp={{ current: 300, target: 250, total: 1050 }}
@@ -200,6 +210,7 @@ export const StreakAnnouncesDayState: Story = {
   tags: ['!dev', '!autodocs'],
   render: () => (
     <StreakWidget
+      {...streakWidgetPtBr}
       days={3}
       title="Sequência"
       week={[
@@ -222,7 +233,14 @@ export const StreakAnnouncesDayState: Story = {
 
 export const StreakKeepsTheWeekOnOneRow: Story = {
   tags: ['!dev', '!autodocs'],
-  render: () => <StreakWidget days={2} title="Sequência" week={week} />,
+  render: () => (
+    <StreakWidget
+      {...streakWidgetPtBr}
+      days={2}
+      title="Sequência"
+      week={week}
+    />
+  ),
   play: async ({ canvasElement }) => {
     const days = within(canvasElement).getByRole('list', {
       name: 'Dias de estudo',
@@ -241,6 +259,7 @@ export const AchievementsCountAndNameState: Story = {
   tags: ['!dev', '!autodocs'],
   render: () => (
     <AchievementsWidget
+      {...achievementsWidgetPtBr}
       achievements={[
         {
           detail: 'Conclua uma sessão',
@@ -278,6 +297,7 @@ export const AchievementsActionReplacesTheCount: Story = {
   tags: ['!dev', '!autodocs'],
   render: () => (
     <AchievementsWidget
+      {...achievementsWidgetPtBr}
       achievements={[
         {
           detail: 'Conclua uma sessão',
@@ -308,6 +328,7 @@ export const QuestsListOpenBeforeFinished: Story = {
   tags: ['!dev', '!autodocs'],
   render: () => (
     <QuestsWidget
+      {...questsWidgetPtBr}
       description="930 XP - 2 dias seguidos"
       quests={[
         {
@@ -354,6 +375,7 @@ export const ProgressHudNamesStreakAndAchievements: Story = {
   tags: ['!dev', '!autodocs'],
   render: () => (
     <ProgressHud
+      {...progressHudPtBr}
       achievements={{ total: 3, unlocked: 1 }}
       aria-label="Seu progresso"
       level={4}
@@ -375,6 +397,7 @@ export const ProgressHudStaysOnOneLine: Story = {
   tags: ['!dev', '!autodocs'],
   render: () => (
     <ProgressHud
+      {...progressHudPtBr}
       achievements={{ total: 3, unlocked: 1 }}
       aria-label="Seu progresso"
       level={4}

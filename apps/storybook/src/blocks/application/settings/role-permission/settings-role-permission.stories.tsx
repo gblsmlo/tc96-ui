@@ -2,9 +2,11 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { SettingsRolePermission1 as SettingsRolePermission1Block } from '@tc96/blocks/application/settings/role-permission/settings-role-permission-1'
 import { fn } from 'storybook/test'
 import { capabilities, roles } from '../fixtures/settings-role-permission-1.ts'
+import { settingsRolePermission1PtBr } from '../../../../vocabulary/pt-br/blocks/application/settings/role-permission/settings-role-permission-1.ts'
 
 const meta = {
   args: {
+    ...settingsRolePermission1PtBr,
     capabilities,
     onCapabilityChange: fn(),
     onRoleChange: fn(),

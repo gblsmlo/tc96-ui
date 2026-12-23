@@ -12,11 +12,7 @@ import {
   RecordGroupRow,
   useRecordDraft,
 } from '@tc96/patterns'
-import {
-  enVocabularyLabels,
-  propertyLabels,
-  statusLabels,
-} from '@tc96/primitives/lib/vocabulary'
+import { enVocabularyLabels } from '@tc96/primitives/lib/vocabulary'
 import { type FormEvent, useEffect, useState } from 'react'
 import {
   expect,
@@ -45,6 +41,10 @@ import {
   PropertyBarOverBodyFormation,
   RowPropertiesFormation,
 } from './record-dialog-playground.tsx'
+import {
+  propertyLabels,
+  statusLabels,
+} from '../../vocabulary/pt-br/vocabulary.ts'
 
 type BehaviorArgs = ComposedRecordDialogProps & {
   onCreateMoreChange: (checked: boolean) => void
@@ -1456,7 +1456,7 @@ export const TitleAndDescriptionWithoutBreadcrumb: Story = {
   },
 }
 
-export const SchemaPropertiesAreBadgesAndEmptyShowsSem: Story = {
+export const SchemaPropertiesAreBadgesAndEmptyShowsNo: Story = {
   tags: ['!dev', '!autodocs'],
   render: () => <InlinePropertiesDialog />,
   play: async ({ canvasElement }) => {
@@ -1464,9 +1464,24 @@ export const SchemaPropertiesAreBadgesAndEmptyShowsSem: Story = {
     const status = within(dialog).getByRole('combobox', { name: /^Status/ })
 
     await expect(status).toHaveAttribute('data-variant', 'badge')
-    await expect(status).toHaveTextContent('Sem status')
+    await expect(status).toHaveTextContent('No status')
     await expect(status.querySelector('svg')).not.toBeNull()
-    await expect(within(dialog).getByText('Sem lead')).toBeVisible()
+    await expect(within(dialog).getByText('No lead')).toBeVisible()
+  },
+}
+
+const emptyValueSchema = extendRecordDialog(projectRecordDialogSchema, {
+  change: { texts: { emptyValue: 'Sem {property}' } },
+})
+
+export const EmptyPropertyTakesTheTextOfItsSchema: Story = {
+  tags: ['!dev', '!autodocs'],
+  render: () => <ProjectRowsDialog schema={emptyValueSchema} />,
+  play: async ({ canvasElement }) => {
+    const dialog = await findProjectDialog(canvasElement)
+
+    await expect(within(dialog).getAllByText(/^Sem /).length).toBeGreaterThan(0)
+    await expect(within(dialog).queryByText(/^No /)).toBeNull()
   },
 }
 

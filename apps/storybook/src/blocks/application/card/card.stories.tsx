@@ -18,6 +18,15 @@ import { Card8 as Card8Block } from '@tc96/blocks/application/card/card-8'
 import { meetingActions, card8Meetings } from './fixtures/card-8.tsx'
 import { Card9 as Card9Block } from '@tc96/blocks/application/card/card-9'
 import { delivery, deliveryActions } from './fixtures/card-9.ts'
+import { card1PtBr } from '../../../vocabulary/pt-br/blocks/application/card/card-1.ts'
+import { card2PtBr } from '../../../vocabulary/pt-br/blocks/application/card/card-2.ts'
+import { card3PtBr } from '../../../vocabulary/pt-br/blocks/application/card/card-3.ts'
+import { card4PtBr } from '../../../vocabulary/pt-br/blocks/application/card/card-4.ts'
+import { card5PtBr } from '../../../vocabulary/pt-br/blocks/application/card/card-5.ts'
+import { card6PtBr } from '../../../vocabulary/pt-br/blocks/application/card/card-6.ts'
+import { card7PtBr } from '../../../vocabulary/pt-br/blocks/application/card/card-7.ts'
+import { card8PtBr } from '../../../vocabulary/pt-br/blocks/application/card/card-8.ts'
+import { card9PtBr } from '../../../vocabulary/pt-br/blocks/application/card/card-9.ts'
 
 const meta = {
   component: Card1Block,
@@ -38,9 +47,7 @@ const meta = {
 export default meta
 
 export const Card1: StoryObj<typeof Card1Block> = {
-  args: {
-    facts,
-  },
+  args: { ...card1PtBr, facts },
   name: 'Card1',
 }
 
@@ -50,7 +57,7 @@ export const Card2: StoryObj<typeof Card2Block> = {
     onConnect: fn(),
   },
   name: 'Card2',
-  render: (args) => <Card2Block {...args} />,
+  render: (args) => <Card2Block {...card2PtBr} {...args} />,
 }
 
 export const Card3: StoryObj<typeof Card3Block> = {
@@ -60,7 +67,7 @@ export const Card3: StoryObj<typeof Card3Block> = {
     profile,
   },
   name: 'Card3',
-  render: (args) => <Card3Block locale="pt-BR" {...args} />,
+  render: (args) => <Card3Block {...card3PtBr} locale="pt-BR" {...args} />,
 }
 
 export const Card4: StoryObj<typeof Card4Block> = {
@@ -69,7 +76,7 @@ export const Card4: StoryObj<typeof Card4Block> = {
     onJoin: fn(),
   },
   name: 'Card4',
-  render: (args) => <Card4Block {...args} />,
+  render: (args) => <Card4Block {...card4PtBr} {...args} />,
 }
 
 export const Card5: StoryObj<typeof Card5Block> = {
@@ -78,7 +85,7 @@ export const Card5: StoryObj<typeof Card5Block> = {
     shortcuts,
   },
   name: 'Card5',
-  render: (args) => <Card5Block {...args} />,
+  render: (args) => <Card5Block {...card5PtBr} {...args} />,
 }
 
 export const Card6: StoryObj<typeof Card6Block> = {
@@ -89,7 +96,7 @@ export const Card6: StoryObj<typeof Card6Block> = {
     saved: ['data'],
   },
   name: 'Card6',
-  render: (args) => <Card6Block locale="pt-BR" {...args} />,
+  render: (args) => <Card6Block {...card6PtBr} locale="pt-BR" {...args} />,
 }
 
 export const Card7: StoryObj<typeof Card7Block> = {
@@ -101,7 +108,7 @@ export const Card7: StoryObj<typeof Card7Block> = {
     stats,
   },
   name: 'Card7',
-  render: (args) => <Card7Block locale="pt-BR" {...args} />,
+  render: (args) => <Card7Block {...card7PtBr} locale="pt-BR" {...args} />,
 }
 
 export const Card8: StoryObj<typeof Card8Block> = {
@@ -112,7 +119,7 @@ export const Card8: StoryObj<typeof Card8Block> = {
     onJoin: fn(),
   },
   name: 'Card8',
-  render: (args) => <Card8Block {...args} />,
+  render: (args) => <Card8Block {...card8PtBr} {...args} />,
 }
 
 export const Card9: StoryObj<typeof Card9Block> = {
@@ -123,5 +130,5 @@ export const Card9: StoryObj<typeof Card9Block> = {
     onActionSelect: fn(),
   },
   name: 'Card9',
-  render: (args) => <Card9Block {...args} />,
+  render: (args) => <Card9Block {...card9PtBr} {...args} />,
 }

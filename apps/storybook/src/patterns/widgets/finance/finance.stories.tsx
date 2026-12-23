@@ -428,7 +428,7 @@ export const BudgetSumsAndFlagsOverspend: Story = {
     const canvas = within(canvasElement)
     const widget = region(canvasElement, 'Monthly budget')
     await expect(widget.textContent).toContain('$680.00')
-    await expect(widget.textContent).toContain('Limite $800.00')
+    await expect(widget.textContent).toContain('Limit $800.00')
     await expect(widget.textContent).toContain('70.00%')
     await expect(
       canvas.getByRole('meter', { name: 'Groceries' }),
@@ -656,9 +656,7 @@ export const TransactionsCollapseAndExpand: Story = {
     const scoped = within(widget)
     await expect(widget).toHaveAttribute('data-expanded', 'false')
     await expect(scoped.getAllByRole('listitem')).toHaveLength(5)
-    await userEvent.click(
-      scoped.getByRole('button', { name: 'Ver todas (+7)' }),
-    )
+    await userEvent.click(scoped.getByRole('button', { name: 'View all (+7)' }))
     await expect(args.onExpandedChange).toHaveBeenCalledOnce()
     await expect(args.onExpandedChange).toHaveBeenLastCalledWith(true)
     await expect(widget).toHaveAttribute('data-expanded', 'true')
@@ -666,7 +664,7 @@ export const TransactionsCollapseAndExpand: Story = {
     await expect(
       canvasElement.querySelector('[data-slot="transactions-scroll"]'),
     ).not.toBeNull()
-    await userEvent.click(scoped.getByRole('button', { name: 'Ver menos' }))
+    await userEvent.click(scoped.getByRole('button', { name: 'View less' }))
     await expect(args.onExpandedChange).toHaveBeenCalledTimes(2)
     await expect(scoped.getAllByRole('listitem')).toHaveLength(5)
   },

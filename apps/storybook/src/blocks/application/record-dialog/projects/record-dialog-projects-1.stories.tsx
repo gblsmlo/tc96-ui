@@ -5,10 +5,12 @@ import {
   recordDialogProjects1People,
   recordDialogProjects1Repos,
 } from '../fixtures/record-dialog-projects-1.ts'
+import { recordDialogProjects1PtBr } from '../../../../vocabulary/pt-br/blocks/application/record-dialog/projects/record-dialog-projects-1.ts'
 
 const meta = {
   args: {
-    labels: { titleAncestor: 'Lemind' },
+    ...recordDialogProjects1PtBr,
+    labels: { ...recordDialogProjects1PtBr.labels, titleAncestor: 'Lemind' },
     onCreate: fn(),
     onOpenChange: fn(),
     open: true,

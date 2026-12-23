@@ -3,6 +3,8 @@ import { RecordDialogTasks1 as RecordDialogTasks1Block } from '@tc96/blocks/appl
 import { fn } from 'storybook/test'
 import { recordDialogTaskOptions } from '../fixtures/record-dialog-tasks.ts'
 import { RecordDialogTasks2 as RecordDialogTasks2Block } from '@tc96/blocks/application/record-dialog/tasks/record-dialog-tasks-2'
+import { recordDialogTasks1PtBr } from '../../../../vocabulary/pt-br/blocks/application/record-dialog/tasks/record-dialog-tasks-1.ts'
+import { recordDialogTasks2PtBr } from '../../../../vocabulary/pt-br/blocks/application/record-dialog/tasks/record-dialog-tasks-2.ts'
 
 const meta = {
   component: RecordDialogTasks1Block,
@@ -16,6 +18,7 @@ export default meta
 
 export const RecordDialogTasks1: StoryObj<typeof RecordDialogTasks1Block> = {
   args: {
+    ...recordDialogTasks1PtBr,
     defaultValues: { status: 'todo', visibility: 'workspace' },
     onCreate: fn(),
     onOpenChange: fn(),
@@ -36,5 +39,11 @@ export const RecordDialogTasks2: StoryObj<typeof RecordDialogTasks2Block> = {
     options: recordDialogTaskOptions,
   },
   name: 'RecordDialogTasks2',
-  render: (args) => <RecordDialogTasks2Block locale="pt-BR" {...args} />,
+  render: (args) => (
+    <RecordDialogTasks2Block
+      {...recordDialogTasks2PtBr}
+      locale="pt-BR"
+      {...args}
+    />
+  ),
 }

@@ -33,6 +33,11 @@ import {
   rolloutTime,
   rolloutValue,
 } from './fixtures/rich-text-editor-5.ts'
+import { richTextEditor1PtBr } from '../../../vocabulary/pt-br/blocks/application/rich-text-editor/rich-text-editor-1.ts'
+import { richTextEditor2PtBr } from '../../../vocabulary/pt-br/blocks/application/rich-text-editor/rich-text-editor-2.ts'
+import { richTextEditor3PtBr } from '../../../vocabulary/pt-br/blocks/application/rich-text-editor/rich-text-editor-3.ts'
+import { richTextEditor4PtBr } from '../../../vocabulary/pt-br/blocks/application/rich-text-editor/rich-text-editor-4.ts'
+import { richTextEditor5PtBr } from '../../../vocabulary/pt-br/blocks/application/rich-text-editor/rich-text-editor-5.ts'
 
 const meta = {
   component: RichTextEditor1Block,
@@ -50,6 +55,7 @@ export default meta
 
 export const RichTextEditor1: StoryObj<typeof RichTextEditor1Block> = {
   args: {
+    ...richTextEditor1PtBr,
     defaultTitle: launchBriefTitle,
     defaultValue: launchBrief,
     description: launchBriefDescription,
@@ -74,7 +80,7 @@ export const RichTextEditor2: StoryObj<typeof RichTextEditor2Block> = {
     saveDelay: 800,
   },
   name: 'RichTextEditor2',
-  render: (args) => <RichTextEditor2Block {...args} />,
+  render: (args) => <RichTextEditor2Block {...richTextEditor2PtBr} {...args} />,
 }
 
 export const RichTextEditor3: StoryObj<typeof RichTextEditor3Block> = {
@@ -88,7 +94,7 @@ export const RichTextEditor3: StoryObj<typeof RichTextEditor3Block> = {
     onExport: fn(),
   },
   name: 'RichTextEditor3',
-  render: (args) => <RichTextEditor3Block {...args} />,
+  render: (args) => <RichTextEditor3Block {...richTextEditor3PtBr} {...args} />,
 }
 
 export const RichTextEditor4: StoryObj<typeof RichTextEditor4Block> = {
@@ -100,13 +106,16 @@ export const RichTextEditor4: StoryObj<typeof RichTextEditor4Block> = {
   },
   decorators: [
     (Story) => (
-      <ToastProvider position="bottom-center">
+      <ToastProvider
+        position="bottom-center"
+        viewportProps={{ 'aria-label': 'Notificações' }}
+      >
         <Story />
       </ToastProvider>
     ),
   ],
   name: 'RichTextEditor4',
-  render: (args) => <RichTextEditor4Block {...args} />,
+  render: (args) => <RichTextEditor4Block {...richTextEditor4PtBr} {...args} />,
 }
 
 export const RichTextEditor5: StoryObj<typeof RichTextEditor5Block> = {
@@ -119,5 +128,5 @@ export const RichTextEditor5: StoryObj<typeof RichTextEditor5Block> = {
     stepDelay: 0,
   },
   name: 'RichTextEditor5',
-  render: (args) => <RichTextEditor5Block {...args} />,
+  render: (args) => <RichTextEditor5Block {...richTextEditor5PtBr} {...args} />,
 }
