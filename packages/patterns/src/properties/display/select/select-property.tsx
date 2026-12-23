@@ -1,7 +1,6 @@
+'use client'
+
 import { propertyIcons } from '@tc96/primitives/lib/vocabulary'
-
-;('use client')
-
 import {
   SelectGroup,
   SelectGroupLabel,
