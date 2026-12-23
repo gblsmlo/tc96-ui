@@ -1,7 +1,6 @@
+'use client'
+
 import { statusAppearance } from '@tc96/primitives/lib/vocabulary'
-
-;('use client')
-
 import { MinusCircleIcon, WarningCircleIcon } from '@phosphor-icons/react'
 import { Spinner } from '@tc96/primitives/spinner'
 import { Text } from '@tc96/primitives/text'
