@@ -67,6 +67,14 @@ describe.each(['light', 'dark'] as const)('in the %s theme', (theme) => {
     expect(await violations()).toEqual([])
   })
 
+  test('a row under the pointer keeps the contrast of its badge', async () => {
+    preferTheme(theme)
+    renderApp('/transactions')
+    await pageLoaded('Transações')
+    await page.getByRole('row').nth(1).hover()
+    expect(await violations()).toEqual([])
+  })
+
   test('the new entry, with the values still empty, has no axe violation', async () => {
     preferTheme(theme)
     renderApp('/transactions')

@@ -15,7 +15,7 @@ Spec: [.specs/household-finance/design.md](../../../.specs/household-finance/des
 | T6 | `vitest run src/test/{budget,goals}.test.tsx` | 45 passed |
 | T7 | `vitest run src/test/{overview,closing}.test.tsx` | 31 passed |
 | T8 | `vitest run src/test/{settings,notifications}.test.tsx` | 57 passed |
-| T9 | `vitest run src/test/{accessibility,page-scroll}.test.tsx` | 91 passed: every page in both themes, at 1440 x 640 and at 390 x 844 |
+| T9 | `vitest run src/test/{accessibility,page-scroll}.test.tsx` | 93 passed: every page in both themes, at 1440 x 640 and at 390 x 844 |
 
 ## What the work found, fixed in the library (A-7)
 
@@ -28,6 +28,7 @@ Spec: [.specs/household-finance/design.md](../../../.specs/household-finance/des
   create button left the screen.
 - Money and number fields refused the minus sign; `allowNegative` accepts it.
 - Empty multi-select value: 4.24:1 on the dark theme.
+- Warning badge: 4.36:1 when the row under it was highlighted.
 - `SettingsCatalog1`, `SettingsAccount1`, `SettingsWorkspace2` and
   `SettingsNotificationChannel1`: actions the app does not have could not be
   removed, a refused role stayed on screen, and the tabs were cut on a phone.

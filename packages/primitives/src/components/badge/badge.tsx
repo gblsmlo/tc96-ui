@@ -33,7 +33,8 @@ export const badgeVariants = cva(
         secondary:
           'bg-secondary text-secondary-foreground [button&,a&]:hover:bg-secondary/90',
         success: 'bg-success/8 text-success-foreground dark:bg-success/16',
-        warning: 'bg-warning/8 text-warning-foreground dark:bg-warning/16',
+        warning:
+          'bg-warning/8 text-[color-mix(in_srgb,var(--warning-foreground),var(--color-black)_12%)] dark:bg-warning/16 dark:text-warning-foreground',
       },
     },
   },
