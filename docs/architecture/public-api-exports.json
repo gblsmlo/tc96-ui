@@ -700,12 +700,7 @@
     "trendDirection",
     "whatsappHref"
   ],
-  "stats": [
-    "AreaMetricWidget",
-    "AreaMetricWidgetProps",
-    "MetricWidget",
-    "MetricWidgetProps"
-  ],
+  "stats": ["MetricWidget", "MetricWidgetProps"],
   "rich-text-editor": [
     "EditorTitle",
     "EditorTitleHandle",
@@ -1206,8 +1201,6 @@
     "AppShellUserMenuProps",
     "AppShellWorkspaceSwitcher",
     "AppShellWorkspaceSwitcherProps",
-    "AreaMetricWidget",
-    "AreaMetricWidgetProps",
     "AssetList",
     "AssetListItem",
     "AssetListItemProps",

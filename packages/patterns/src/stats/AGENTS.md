@@ -1,15 +1,16 @@
 # Stats pattern
 
-One number per card: `MetricWidget` (label, value, trend, a header slot and `children` for whatever sharpens the number) and `AreaMetricWidget` (the same card with an area chart under the value). The consumer passes the value already aggregated and formatted through `format`; the pattern never fetches, sums or stores anything and keeps no state. A row or grid of cards is a block, never this pattern.
+One number per card: `MetricWidget` (label, value, trend, a header slot, `aside` beside the value and `children` below for whatever sharpens the number). The consumer passes the value already aggregated and formatted through `format`; the pattern never fetches, sums or stores anything and keeps no state. The consumer lays out a row or grid of cards with `Grid`; Stats has no blocks.
 
 ## Map
 
 | Folder | Holds |
 | --- | --- |
-| `metric-widget.tsx`, `area-metric-widget.tsx` | the two cards |
+| `metric-widget.tsx` | the card |
+| `density.ts` | the row gap of each `density` |
 | `index.ts` | the barrel the `stats` registry item and the public API baseline read |
 
-Import direction: both files import `Amount`, `WidgetShell` and (`MetricWidget` only) `TrendIndicator` from `../widgets/shared/` by relative path, the way `collection` imports `action-bar`; the `stats` registry item ships those files with it. `widgets/` never imports this folder. Recharts is used only by `AreaMetricWidget`.
+Import direction: `metric-widget.tsx` imports `Amount`, `WidgetShell` and `TrendIndicator` from `../widgets/shared/` by relative path, the way `collection` imports `action-bar`; the `stats` registry item ships those files with it. `widgets/` never imports this folder. The pattern draws no chart: the consumer passes it in `aside` or `children`.
 
 ## Dependents
 
@@ -19,12 +20,14 @@ Import direction: both files import `Amount`, `WidgetShell` and (`MetricWidget` 
 
 ## Invariants
 
-- Both cards render `WidgetShell` with `aria-labelledby` pointing at a `useId()` title, so each is a `region` named by `label`; plays query `getByRole('region', { name })`.
+- The card renders `WidgetShell` with `aria-labelledby` pointing at a `useId()` title, so it is a `region` named by `label`; plays query `getByRole('region', { name })`. Without `label` it puts the value and `icon` on the first line and takes its name from the consumer's `aria-label`.
 - `MetricWidget` renders a number through `Amount` with `dimFraction` and any other `value` as given; the trend row renders only when `change` or `changeLabel` is set.
-- The `MetricWidget` panel is a grid with `content-start`: a card stretched to its row (`h-full`, as `StatsFinance` does) keeps label, value and trend packed at the top, so sibling cards line up even when one has an extra line. Without it the grid spreads the spare height across its rows.
-- `compact` puts the value and the label on one line, value first (`2 Prazos fatais`), with `icon` at the end of that line and the trend row below, in a `p-4 gap-3` panel. The label keeps the `titleId`, so the region name is still the label alone. It is independent of `size`: the value stays at the size the consumer passes. `data-compact` is absent, not `false`, when the card is not compact.
+- The `MetricWidget` panel is a grid with `content-start`: a card stretched to its row (`h-full`) keeps label, value and trend packed at the top, so sibling cards line up even when one has an extra line. Without it the grid spreads the spare height across its rows.
+- `compact` puts the value and the label on one line, value first (`2 Prazos fatais`), and drops the label below the value when less than 64px is left for it, with `icon` at the end of that line and the trend row below, in a `compact` density unless `density` says otherwise. The label keeps the `titleId`, so the region name is still the label alone. It is independent of `size`: the value stays at the size the consumer passes. `data-compact` is absent, not `false`, when the card is not compact.
+- `density` (`compact`, `medium`, `comfortable`) sets the inner space of the `Card` and the gap between the rows. It defaults to `medium`, and never changes the arrangement or the value size.
 - `tone="inverted"` on `MetricWidget` wraps the card in `<div className="dark contents" data-slot="metric-widget-scope">` and sets `data-tone` on the shell; the dark palette comes from the consumer's theme.
-- `AreaMetricWidget` draws its chart inside a `div aria-hidden="true"` with `data-slot="area-metric-chart"`, because the card already shows the value, and drops the chart below two points.
+- `aside` sits at the end of the row that holds the value and the trend (only the trend with `compact`) and takes up to half of the card, at most `max-w-40`. A decorative chart there is hidden by the consumer.
+- `lowerIsBetter` swaps the colors of the trend, never its icon or its text.
 
 ## Styling
 
@@ -33,20 +36,21 @@ Import direction: both files import `Amount`, `WidgetShell` and (`MetricWidget` 
 | `data-widget="metric"` | the `MetricWidget` shell |
 | `data-size="default\|sm"` | the `MetricWidget` shell; `sm` reads the value at `text-2xl` |
 | `data-tone="default\|inverted"` | the `MetricWidget` shell |
-| `data-compact` | the `MetricWidget` shell, set only when `compact`; value and label share one line and the panel reads `p-4 gap-3` instead of `p-5 gap-4` |
-| `data-slot="area-metric-chart"` | the `AreaMetricWidget` chart wrapper |
+| `data-compact` | the `MetricWidget` shell, set only when `compact`; value and label share one line |
+| `data-density="compact\|medium\|comfortable"` | the shell, from `Card` |
+| `data-slot="metric-widget-aside"` | the wrapper of `aside` |
 
-- The frame is the widgets' `WidgetShell`: border, shadow and radius belong to `Card` and the consumer theme.
+- The frame is the widgets' `WidgetShell`: border and radius belong to `Card` and the consumer theme. The card sets `shadow-xs` over the `--card-shadow` of the theme; a consumer `className` still wins.
 
 ## Verify
 
 ```bash
 bun fmt --check packages/patterns/src/stats apps/storybook/src/patterns/stats && bun lint --no-script packages/patterns/src/stats apps/storybook/src/patterns/stats
 bun run typecheck && bun run lint && bun run public-api:check
-cd apps/storybook && bunx vitest run --project=storybook src/patterns/stats
+cd apps/storybook && bunx vitest run --project=storybook src/patterns/stats/
 ```
 
-Interface tests are `play` functions in `apps/storybook/src/patterns/stats/` (`Patterns/Stats`). There are no bun tests in this folder. `Usages` shows one card per story with real content; compositions of several cards go to blocks.
+Interface tests are `play` functions in `apps/storybook/src/patterns/stats/behaviors.stories.tsx` (`Patterns/Stats`). There are no bun tests in this folder. Each story shows one arrangement of the card; the templates show rows of cards.
 
 ## Pointers
 

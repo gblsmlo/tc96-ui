@@ -1,10 +1,7 @@
 import {
-  ArrowDownIcon,
-  ArrowUpIcon,
   CalendarCheckIcon,
   GavelIcon,
   HourglassMediumIcon,
-  MinusIcon,
   NewspaperIcon,
   TrayIcon,
   UsersIcon,
@@ -17,10 +14,7 @@ import {
   type ShellNavGroup,
 } from '../../shell/app-shell-inset-sidebar'
 import { Inbox1, type Inbox1Props } from '@tc96/blocks/data/inbox/inbox-1'
-import { formatAmount } from '@tc96/core/helpers/format'
 import { MetricWidget, PageFrame } from '@tc96/patterns'
-import { trendDirection } from '@tc96/patterns/widgets/shared/trend-indicator'
-import { Badge } from '@tc96/primitives/badge'
 import { Grid } from '@tc96/primitives/grid'
 import { IconFrame } from '@tc96/primitives/icon-frame'
 import type { ReactNode } from 'react'
@@ -111,37 +105,11 @@ const countFormat = {
   style: 'decimal',
 } as const
 
-const trendIcons = { down: ArrowDownIcon, flat: MinusIcon, up: ArrowUpIcon }
-
-const trendLabels = { down: 'Queda de', flat: 'Sem variação', up: 'Alta de' }
-
-const trendVariants = {
-  down: 'success',
-  flat: 'secondary',
-  up: 'error',
+const trendFormat = {
+  locale: 'pt-BR',
+  maximumFractionDigits: 0,
+  style: 'percent',
 } as const
-
-function TrendBadge({ value }: Readonly<{ value: number }>) {
-  const direction = trendDirection(value)
-  const Icon = trendIcons[direction]
-
-  return (
-    <Badge
-      className="tabular-nums"
-      data-direction={direction}
-      size="large"
-      variant={trendVariants[direction]}
-    >
-      <Icon aria-hidden="true" />
-      <span className="sr-only">{trendLabels[direction]} </span>
-      {formatAmount(Math.abs(value), {
-        locale: 'pt-BR',
-        maximumFractionDigits: 0,
-        style: 'percent',
-      })}
-    </Badge>
-  )
-}
 
 export interface InboxTemplateProps {
   /** Props of the inbox list: entries, filters, pagination and handlers, all prepared by the app. */
@@ -192,14 +160,14 @@ export function InboxTemplate({
                     <MetricWidget
                       className="h-full"
                       compact
+                      change={change}
+                      changeFormat={trendFormat}
                       changeLabel={
-                        change === undefined ? undefined : (
-                          <>
-                            <TrendBadge value={change} />
-                            {previousPeriod ? `vs. ${previousPeriod}` : null}
-                          </>
-                        )
+                        change !== undefined && previousPeriod
+                          ? `vs. ${previousPeriod}`
+                          : undefined
                       }
+                      lowerIsBetter
                       format={countFormat}
                       icon={
                         <IconFrame shape="rounded">{indicator.icon}</IconFrame>
