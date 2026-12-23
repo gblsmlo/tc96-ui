@@ -14,7 +14,7 @@ const meta = {
   args: { ...activityArgs, onValueChange: fn() },
   component: ActivityFeed,
   decorators: [ActivityCanvas],
-  render: (args) => <FilterableFeed {...args} />,
+  render: (args) => <FilterableFeed locale="pt-BR" {...args} />,
   tags: ['!autodocs'],
   title: 'Patterns/Activity/Variants',
 } satisfies Meta<typeof ActivityFeed>
@@ -28,11 +28,13 @@ export const All: Story = {
   render: () => (
     <div className="grid grid-cols-2 items-start gap-10">
       <FilterableFeed
+        locale="pt-BR"
         entries={entries.slice(0, 5)}
         schema={titled('Atividade plain')}
         variant="plain"
       />
       <FilterableFeed
+        locale="pt-BR"
         entries={entries.slice(0, 5)}
         schema={titled('Atividade card')}
         variant="card"

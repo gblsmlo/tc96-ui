@@ -136,6 +136,7 @@ export const SettingsCatalog8: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
     <SettingsCatalog8Block
+      locale="pt-BR"
       accounts={settingsCatalog8Accounts}
       archivedAccounts={settingsCatalog8ArchivedAccounts}
       defaultAccountId={settingsCatalog8DefaultAccountId}

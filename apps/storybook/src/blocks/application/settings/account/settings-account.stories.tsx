@@ -50,6 +50,7 @@ export const SettingsAccount2: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
     <SettingsAccount2Block
+      locale="pt-BR"
       onChangePlan={() => undefined}
       plan={settingsAccount2Plan}
       usage={settingsAccount2Usage}
@@ -62,6 +63,7 @@ export const SettingsAccount3: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
     <SettingsAccount3Block
+      locale="pt-BR"
       invoices={settingsAccount3Invoices}
       onDownload={() => undefined}
     />

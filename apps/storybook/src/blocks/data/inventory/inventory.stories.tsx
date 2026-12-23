@@ -47,7 +47,7 @@ export function InventoryScreen({ products, drafts, errors, state, onStateChange
     },
     layout: 'padded',
   },
-  render: (args) => <Inventory1 {...args} />,
+  render: (args) => <Inventory1 locale="pt-BR" {...args} />,
   title: 'Blocks/Data/Inventory',
 } satisfies Meta<Inventory1Props>
 
@@ -274,6 +274,7 @@ function InventoryWithDrafts(props: Inventory1Props) {
   )
   return (
     <Inventory1
+      locale="pt-BR"
       {...props}
       onAction={(action) => {
         props.onAction?.(action)
@@ -315,6 +316,6 @@ export const DraftsKeptByTheConsumer: Story = {
       cellOf(boots.name, stockColumn).querySelector('[data-low-stock]'),
     ).toBeNull()
   },
-  render: (args) => <InventoryWithDrafts {...args} />,
+  render: (args) => <InventoryWithDrafts locale="pt-BR" {...args} />,
   tags: ['!dev', '!autodocs'],
 }

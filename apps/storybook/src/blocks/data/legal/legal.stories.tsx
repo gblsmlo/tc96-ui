@@ -72,6 +72,7 @@ const meta = {
   args: {
     catalogs: { clients, people: owners, phases, tags },
     counts: matterCounts,
+    locale: 'pt-BR',
     onAction: fn(),
     onStateChange: fn(),
     pageCount: 1,
@@ -98,7 +99,7 @@ type Story = StoryObj<typeof meta>
 
 export const Legal1: Story = {
   name: 'Legal1',
-  render: (args) => <Legal1Block {...args} />,
+  render: (args) => <Legal1Block locale="pt-BR" {...args} />,
 }
 
 export const Legal2: StoryObj<Legal2Props> = {
@@ -108,7 +109,7 @@ export const Legal2: StoryObj<Legal2Props> = {
     total: deadlines.length,
   },
   name: 'Legal2',
-  render: (args) => <Legal2Block {...args} />,
+  render: (args) => <Legal2Block locale="pt-BR" {...args} />,
 }
 
 export const Legal3: StoryObj<Legal3Props> = {
@@ -118,7 +119,7 @@ export const Legal3: StoryObj<Legal3Props> = {
     total: publications.length,
   },
   name: 'Legal3',
-  render: (args) => <Legal3Block {...args} />,
+  render: (args) => <Legal3Block locale="pt-BR" {...args} />,
 }
 
 export const Legal4: StoryObj<Legal4Props> = {
@@ -128,7 +129,7 @@ export const Legal4: StoryObj<Legal4Props> = {
     total: monitorings.length,
   },
   name: 'Legal4',
-  render: (args) => <Legal4Block {...args} />,
+  render: (args) => <Legal4Block locale="pt-BR" {...args} />,
 }
 
 export const Legal5: StoryObj<Legal5Props> = {
@@ -138,7 +139,7 @@ export const Legal5: StoryObj<Legal5Props> = {
     total: contracts.length,
   },
   name: 'Legal5',
-  render: (args) => <Legal5Block {...args} />,
+  render: (args) => <Legal5Block locale="pt-BR" {...args} />,
 }
 
 export const Legal6: StoryObj<Legal6Props> = {
@@ -148,7 +149,7 @@ export const Legal6: StoryObj<Legal6Props> = {
     total: fees.length,
   },
   name: 'Legal6',
-  render: (args) => <Legal6Block {...args} />,
+  render: (args) => <Legal6Block locale="pt-BR" {...args} />,
 }
 
 export const Legal7: StoryObj<Legal7Props> = {
@@ -158,7 +159,7 @@ export const Legal7: StoryObj<Legal7Props> = {
     total: firmClients.length,
   },
   name: 'Legal7',
-  render: (args) => <Legal7Block {...args} />,
+  render: (args) => <Legal7Block locale="pt-BR" {...args} />,
 }
 
 const [firstMatter] = matters
@@ -324,6 +325,7 @@ export const ExtendedDefinition: Story = {
     )
     return (
       <Legal1Block
+        locale="pt-BR"
         catalogs={{ clients, people: legalOwners, phases, tags }}
         counts={args.counts}
         definition={extendedMatters}
@@ -491,6 +493,7 @@ export const ExtendedInEveryBlock: Story = {
           catalogs={args.catalogs}
           counts={counts}
           definition={extendedBlocks[name]}
+          locale={args.locale}
           onAction={args.onAction}
           onStateChange={args.onStateChange}
           records={records}

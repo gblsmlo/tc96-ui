@@ -38,6 +38,7 @@ export function PageInbox() {
         records={inbox.page?.records ?? []}
         state={inbox.state}
         total={inbox.page?.total}
+        locale="pt-BR"
       />
     </PageFrame>
   )

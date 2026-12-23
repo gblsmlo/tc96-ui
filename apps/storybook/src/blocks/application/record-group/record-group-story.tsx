@@ -19,6 +19,7 @@ export const recordGroupArgs = {
   displayLabels: ptBRPropertyLabels,
   error: '',
   loading: false,
+  locale: 'pt-BR',
   onFilterValuesChange: fn(),
   onOpenChange: fn(),
   onSortChange: fn(),

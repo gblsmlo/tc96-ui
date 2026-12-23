@@ -54,6 +54,7 @@ export function PageDeals() {
           state={deals.state}
           tags={tags}
           total={deals.page?.total}
+          locale="pt-BR"
         />
       </PageFrame>
       <RecordPreview1
@@ -71,6 +72,7 @@ export function PageDeals() {
         timeZone="America/Sao_Paulo"
         title={previewed?.title}
         value={previewed ? previewValueOf(previewed) : null}
+        locale="pt-BR"
       />
       <RecordDialogLeads1
         defaultValues={{ stage: startStageId }}

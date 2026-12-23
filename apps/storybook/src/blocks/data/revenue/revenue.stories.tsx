@@ -17,6 +17,7 @@ const pageSize = 8
 
 const meta = {
   args: {
+    locale: 'pt-BR',
     onAction: fn(),
     onStateChange: fn(),
     pageCount: Math.ceil(renewals.length / pageSize),
@@ -56,7 +57,7 @@ type Story = StoryObj<typeof meta>
 
 export const Revenue1: Story = {
   name: 'Revenue1',
-  render: (args) => <Revenue1Block {...args} />,
+  render: (args) => <Revenue1Block locale="pt-BR" {...args} />,
 }
 
 type RegionsStory = StoryObj<Revenue2Props>
@@ -71,7 +72,7 @@ const byRegion = {
     search: '',
     total: undefined,
   },
-  render: (args) => <Revenue2Block {...args} />,
+  render: (args) => <Revenue2Block locale="pt-BR" {...args} />,
 } satisfies RegionsStory
 
 export const Revenue2: RegionsStory = { ...byRegion, name: 'Revenue2' }

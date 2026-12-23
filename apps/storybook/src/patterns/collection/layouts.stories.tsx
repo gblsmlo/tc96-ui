@@ -40,6 +40,7 @@ export const List: Story = {
 export const Gallery: Story = {
   render: () => (
     <Collection
+      locale="pt-BR"
       catalogs={entryCatalogs}
       defaultState={{ layout: 'gallery' }}
       definition={layoutsView}

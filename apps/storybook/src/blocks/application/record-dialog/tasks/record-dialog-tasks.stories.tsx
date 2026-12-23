@@ -36,5 +36,5 @@ export const RecordDialogTasks2: StoryObj<typeof RecordDialogTasks2Block> = {
     options: recordDialogTaskOptions,
   },
   name: 'RecordDialogTasks2',
-  render: (args) => <RecordDialogTasks2Block {...args} />,
+  render: (args) => <RecordDialogTasks2Block locale="pt-BR" {...args} />,
 }

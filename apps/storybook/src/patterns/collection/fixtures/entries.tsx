@@ -519,6 +519,7 @@ export function EntriesCollection({
   return (
     <div className="flex h-[48rem] flex-col">
       <Collection
+        locale="pt-BR"
         calendar={{
           anchor: calendarAnchor,
           getRecordSchedule: scheduleOf,

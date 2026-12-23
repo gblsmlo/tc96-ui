@@ -2137,6 +2137,7 @@ function ContextsLibrary(props: ContextsLibraryProps) {
     case 'authors':
       return (
         <Collection
+          locale="pt-BR"
           key="authors"
           {...props}
           definition={ContextsLibraryViews.authors}
@@ -2146,6 +2147,7 @@ function ContextsLibrary(props: ContextsLibraryProps) {
     case 'books':
       return (
         <Collection
+          locale="pt-BR"
           key="books"
           {...props}
           definition={ContextsLibraryViews.books}
@@ -2433,6 +2435,7 @@ function ReorderRules(
   const report = props.onAction
   return (
     <Collection
+      locale="pt-BR"
       {...props}
       definition={ReorderRulesView}
       onAction={
@@ -2687,6 +2690,7 @@ function KanbanSlotOwnerBoard(
   const [records, setRecords] = useState<Entry[]>(entries)
   return (
     <Collection
+      locale="pt-BR"
       catalogs={entryCatalogs}
       defaultState={{ layout: 'kanban' }}
       {...props}
@@ -3037,6 +3041,7 @@ function DataGridProducts(
   )
   return (
     <Collection
+      locale="pt-BR"
       defaultState={{ layout: 'datagrid' }}
       {...props}
       definition={DataGridProductsView}
@@ -3326,6 +3331,7 @@ function PageSizeMembers({
   )
   return (
     <Collection
+      locale="pt-BR"
       {...props}
       definition={PageSizeMembersView}
       onStateChange={(next, change) => {
@@ -3614,6 +3620,7 @@ function TableGroupAccounts(
 ) {
   return (
     <Collection
+      locale="pt-BR"
       {...props}
       catalogs={{ regions: TableGroupRegions }}
       definition={TableGroupAccountsView}
@@ -3745,7 +3752,7 @@ export const GroupRowShowsSubtotalsInTheDataGrid: Story = {
 type ScreenEntriesViewProps = CollectionProps<typeof entriesView>
 
 export const SavedViews: Story = {
-  render: (args) => <StoryCollection {...args} />,
+  render: (args) => <StoryCollection locale="pt-BR" {...args} />,
   args: {
     ...{
       catalogs: entryCatalogs,
@@ -3764,7 +3771,7 @@ export const SavedViews: Story = {
 }
 
 export const Grouped: Story = {
-  render: (args) => <StoryCollection {...args} />,
+  render: (args) => <StoryCollection locale="pt-BR" {...args} />,
   args: {
     ...{
       catalogs: entryCatalogs,
@@ -3794,6 +3801,7 @@ function ScreenMovingBoard(
   const [records, setRecords] = useState<Entry[]>(entries)
   return (
     <Collection
+      locale="pt-BR"
       catalogs={entryCatalogs}
       {...props}
       definition={boardView}
@@ -3825,6 +3833,7 @@ export const GroupedList: Story = {
   },
   render: () => (
     <Collection
+      locale="pt-BR"
       catalogs={entryCatalogs}
       defaultState={{ groupBy: 'area', layout: 'list' }}
       definition={boardView}
@@ -3867,6 +3876,7 @@ function ScreenReschedulingCalendar(
   return (
     <div className="flex h-[40rem] flex-col">
       <Collection
+        locale="pt-BR"
         catalogs={entryCatalogs}
         timeZone={ScreenScheduleTimeZone}
         {...props}
@@ -3909,7 +3919,10 @@ export const CalendarToolbarSlots: Story = {
     records: entries,
   },
   render: () => (
-    <ScreenReschedulingCalendar defaultState={{ layout: 'calendar' }} />
+    <ScreenReschedulingCalendar
+      locale="pt-BR"
+      defaultState={{ layout: 'calendar' }}
+    />
   ),
   play: async ({ canvasElement }) => {
     const groups = Array.from(
@@ -4061,6 +4074,7 @@ function ScreenSavedViewsHarness(props: ScreenEntriesViewProps) {
   )
   return (
     <Collection
+      locale="pt-BR"
       {...props}
       onAction={(action) => {
         props.onAction?.(action)
@@ -4112,7 +4126,7 @@ const ScreenTitledView = (title: string) =>
 const ScreenPagedArgs = { pageCount: 3, pageSize: 8, total: 24 }
 
 export const Sort: Story = {
-  render: (args) => <StoryCollection {...args} />,
+  render: (args) => <StoryCollection locale="pt-BR" {...args} />,
   args: {
     ...{
       catalogs: entryCatalogs,
@@ -4150,7 +4164,7 @@ export const Sort: Story = {
 }
 
 export const SortDirection: Story = {
-  render: (args) => <StoryCollection {...args} />,
+  render: (args) => <StoryCollection locale="pt-BR" {...args} />,
   args: {
     ...{
       catalogs: entryCatalogs,
@@ -4193,7 +4207,7 @@ export const DisplaySections: Story = {
     parts: entriesParts,
     records: entries,
   },
-  render: (args) => <StoryCollection {...args} />,
+  render: (args) => <StoryCollection locale="pt-BR" {...args} />,
   play: async ({ canvasElement }) => {
     const menu = await ScreenOpenDisplay(canvasElement)
     await expect(
@@ -4207,7 +4221,7 @@ export const DisplaySections: Story = {
 }
 
 export const Filter: Story = {
-  render: (args) => <StoryCollection {...args} />,
+  render: (args) => <StoryCollection locale="pt-BR" {...args} />,
   args: {
     ...{
       catalogs: entryCatalogs,
@@ -4264,7 +4278,7 @@ export const Filter: Story = {
 }
 
 export const ClearFilters: Story = {
-  render: (args) => <StoryCollection {...args} />,
+  render: (args) => <StoryCollection locale="pt-BR" {...args} />,
   args: {
     ...{
       catalogs: entryCatalogs,
@@ -4322,6 +4336,7 @@ export const ViewSwitch: Story = {
   },
   render: (args) => (
     <StoryCollection
+      locale="pt-BR"
       {...args}
       definition={ScreenScopedView}
       parts={ScreenScopedParts}
@@ -4355,7 +4370,7 @@ export const ViewSwitch: Story = {
 }
 
 export const SelectionAction: Story = {
-  render: (args) => <StoryCollection {...args} />,
+  render: (args) => <StoryCollection locale="pt-BR" {...args} />,
   args: {
     ...{
       catalogs: entryCatalogs,
@@ -4433,7 +4448,7 @@ export const SelectionAction: Story = {
 }
 
 export const PageChange: Story = {
-  render: (args) => <StoryCollection {...args} />,
+  render: (args) => <StoryCollection locale="pt-BR" {...args} />,
   args: {
     ...{
       catalogs: entryCatalogs,
@@ -4494,7 +4509,7 @@ export const PageChange: Story = {
 }
 
 export const OpenRecord: Story = {
-  render: (args) => <StoryCollection {...args} />,
+  render: (args) => <StoryCollection locale="pt-BR" {...args} />,
   args: {
     ...{
       catalogs: entryCatalogs,
@@ -4562,7 +4577,7 @@ const ScreenRunFromRowMenu = async (container: HTMLElement) => {
 }
 
 export const RowMenu: Story = {
-  render: (args) => <StoryCollection {...args} />,
+  render: (args) => <StoryCollection locale="pt-BR" {...args} />,
   args: {
     ...{
       catalogs: entryCatalogs,
@@ -4593,6 +4608,7 @@ export const GalleryRowMenu: Story = {
   },
   render: () => (
     <Collection
+      locale="pt-BR"
       {...ScreenLayoutsProps}
       defaultState={{ layout: 'gallery' }}
       definition={layoutsView}
@@ -4654,11 +4670,13 @@ export const Create: Story = {
   render: (args) => (
     <>
       <StoryCollection
+        locale="pt-BR"
         {...args}
         definition={ScreenPlainCreateView}
         parts={ScreenPlainCreateParts}
       />
       <StoryCollection
+        locale="pt-BR"
         {...args}
         definition={ScreenCreateMenuView}
         parts={ScreenCreateMenuParts}
@@ -4720,6 +4738,7 @@ export const GivenOrder: Story = {
   },
   render: (args) => (
     <StoryCollection
+      locale="pt-BR"
       {...args}
       definition={ScreenSortedView}
       parts={ScreenSortedParts}
@@ -4763,7 +4782,7 @@ const ScreenLabelledParts = defineCollectionParts(entriesView, {
 })
 
 export const PartsReadLabels: Story = {
-  render: (args) => <StoryCollection {...args} />,
+  render: (args) => <StoryCollection locale="pt-BR" {...args} />,
   args: {
     ...{
       catalogs: entryCatalogs,
@@ -4808,6 +4827,7 @@ export const RetryError: Story = {
     <>
       <section aria-label="With handler">
         <StoryCollection
+          locale="pt-BR"
           {...args}
           definition={ScreenTitledView('Com tratador')}
           error
@@ -4815,6 +4835,7 @@ export const RetryError: Story = {
       </section>
       <section aria-label="Without handler">
         <StoryCollection
+          locale="pt-BR"
           {...args}
           definition={ScreenTitledView('Sem tratador')}
           error
@@ -4869,6 +4890,7 @@ export const StatesRender: Story = {
     <>
       <section aria-label="Loading">
         <StoryCollection
+          locale="pt-BR"
           {...args}
           definition={ScreenTitledView('Carregando')}
           pending
@@ -4877,6 +4899,7 @@ export const StatesRender: Story = {
       </section>
       <section aria-label="Empty">
         <StoryCollection
+          locale="pt-BR"
           {...args}
           definition={ScreenTitledView('Vazia')}
           records={[]}
@@ -4884,6 +4907,7 @@ export const StatesRender: Story = {
       </section>
       <section aria-label="Filtered">
         <StoryCollection
+          locale="pt-BR"
           {...args}
           definition={ScreenTitledView('Filtrada')}
           filtered
@@ -4892,6 +4916,7 @@ export const StatesRender: Story = {
       </section>
       <section aria-label="Failed">
         <StoryCollection
+          locale="pt-BR"
           {...args}
           definition={ScreenTitledView('Falhou')}
           error
@@ -5037,7 +5062,7 @@ export const SavedViewTrip: Story = {
 }
 
 export const SavedViewMenu: Story = {
-  render: (args) => <StoryCollection {...args} />,
+  render: (args) => <StoryCollection locale="pt-BR" {...args} />,
   args: {
     ...{
       catalogs: entryCatalogs,
@@ -5143,7 +5168,7 @@ export const SavedViewMenu: Story = {
 }
 
 export const SavedViewsOffered: Story = {
-  render: (args) => <StoryCollection {...args} />,
+  render: (args) => <StoryCollection locale="pt-BR" {...args} />,
   args: {
     ...ScreenSavedViewArgs,
     catalogs: entryCatalogs,
@@ -5197,6 +5222,7 @@ export const NoSavedViews: Story = {
   },
   render: (args) => (
     <StoryCollection
+      locale="pt-BR"
       {...args}
       definition={ScreenScopedView}
       parts={ScreenScopedParts}
@@ -5233,7 +5259,7 @@ export const NoSavedViews: Story = {
 }
 
 export const Grouping: Story = {
-  render: (args) => <StoryCollection {...args} />,
+  render: (args) => <StoryCollection locale="pt-BR" {...args} />,
   args: {
     ...{
       catalogs: entryCatalogs,
@@ -5339,6 +5365,7 @@ function ScreenControlledHarness(props: ScreenEntriesViewProps) {
   })
   return (
     <Collection
+      locale="pt-BR"
       {...props}
       onStateChange={(next, change) => {
         props.onStateChange?.(next, change)
@@ -5472,7 +5499,11 @@ export const Rejected: Story = {
     onStateChange: ScreenOnStateChange,
   },
   render: (args) => (
-    <StoryCollection {...args} state={initialCollectionState(entriesView)} />
+    <StoryCollection
+      locale="pt-BR"
+      {...args}
+      state={initialCollectionState(entriesView)}
+    />
   ),
   play: async ({ canvasElement }) => {
     ScreenClearReports()
@@ -5516,7 +5547,7 @@ export const Rejected: Story = {
 }
 
 export const PageSelection: Story = {
-  render: (args) => <StoryCollection {...args} />,
+  render: (args) => <StoryCollection locale="pt-BR" {...args} />,
   args: {
     ...{
       catalogs: entryCatalogs,
@@ -5604,6 +5635,7 @@ export const ErrorPending: Story = {
     <>
       <section aria-label="Without records">
         <StoryCollection
+          locale="pt-BR"
           {...args}
           definition={ScreenTitledView('Sem registros')}
           error
@@ -5613,6 +5645,7 @@ export const ErrorPending: Story = {
       </section>
       <section aria-label="With records">
         <StoryCollection
+          locale="pt-BR"
           {...args}
           definition={ScreenTitledView('Com registros')}
           error
@@ -5662,12 +5695,14 @@ export const NoHandler: Story = {
     <>
       <section aria-label="With handler">
         <StoryCollection
+          locale="pt-BR"
           {...args}
           definition={ScreenTitledView('Com tratador')}
         />
       </section>
       <section aria-label="Without handler">
         <StoryCollection
+          locale="pt-BR"
           {...args}
           definition={ScreenTitledView('Sem tratador')}
           onAction={undefined}
@@ -5751,6 +5786,7 @@ export const LayoutSwitch: Story = {
   },
   render: () => (
     <Collection
+      locale="pt-BR"
       {...ScreenLayoutsProps}
       {...ScreenPagedArgs}
       defaultState={ScreenKeptState}
@@ -5874,6 +5910,7 @@ export const LayoutStatesRender: Story = {
     <>
       <section aria-label="List loading">
         <Collection
+          locale="pt-BR"
           catalogs={entryCatalogs}
           defaultState={{ layout: 'list' }}
           definition={ScreenTitledLayoutsView('Lista carregando')}
@@ -5884,6 +5921,7 @@ export const LayoutStatesRender: Story = {
       </section>
       <section aria-label="Gallery empty">
         <Collection
+          locale="pt-BR"
           catalogs={entryCatalogs}
           defaultState={{ layout: 'gallery' }}
           definition={ScreenTitledLayoutsView('Galeria vazia')}
@@ -5893,6 +5931,7 @@ export const LayoutStatesRender: Story = {
       </section>
       <section aria-label="List filtered">
         <Collection
+          locale="pt-BR"
           catalogs={entryCatalogs}
           defaultState={{ layout: 'list' }}
           definition={ScreenTitledLayoutsView('Lista filtrada')}
@@ -5903,6 +5942,7 @@ export const LayoutStatesRender: Story = {
       </section>
       <section aria-label="Gallery failed">
         <Collection
+          locale="pt-BR"
           catalogs={entryCatalogs}
           defaultState={{ layout: 'gallery' }}
           definition={ScreenTitledLayoutsView('Galeria com erro')}
@@ -5966,6 +6006,7 @@ export const KanbanMove: Story = {
   },
   render: () => (
     <ScreenMovingBoard
+      locale="pt-BR"
       defaultState={{ layout: 'list' }}
       onAction={ScreenOnAction}
       onStateChange={ScreenOnStateChange}
@@ -6028,6 +6069,7 @@ export const ListRowSelection: Story = {
   },
   render: () => (
     <Collection
+      locale="pt-BR"
       catalogs={entryCatalogs}
       defaultState={{ layout: 'list' }}
       definition={boardView}
@@ -6113,6 +6155,7 @@ export const GroupedListCollapse: Story = {
   },
   render: () => (
     <Collection
+      locale="pt-BR"
       catalogs={entryCatalogs}
       defaultState={{ groupBy: 'area', layout: 'list' }}
       definition={boardView}
@@ -6237,6 +6280,7 @@ export const CalendarReschedule: Story = {
   },
   render: () => (
     <ScreenReschedulingCalendar
+      locale="pt-BR"
       defaultState={{ layout: 'datatable' }}
       onAction={ScreenOnAction}
       onStateChange={ScreenOnStateChange}
@@ -6307,6 +6351,7 @@ export const CreatePending: Story = {
   },
   render: (args) => (
     <StoryCollection
+      locale="pt-BR"
       {...args}
       definition={ScreenPlainCreateView}
       parts={ScreenPendingCreateParts}
@@ -6324,7 +6369,7 @@ export const CreatePending: Story = {
 }
 
 export const CatalogLoading: Story = {
-  render: (args) => <StoryCollection {...args} />,
+  render: (args) => <StoryCollection locale="pt-BR" {...args} />,
   args: {
     ...{
       catalogs: entryCatalogs,
@@ -6359,7 +6404,7 @@ export const CatalogLoading: Story = {
 const ScreenBlockedReason = 'Sem permissão'
 
 export const ActionDisabledReason: Story = {
-  render: (args) => <StoryCollection {...args} />,
+  render: (args) => <StoryCollection locale="pt-BR" {...args} />,
   args: {
     ...{
       catalogs: entryCatalogs,
@@ -6509,6 +6554,7 @@ function PinnedPinnedDocuments(props: PinnedPinnedDocumentsProps) {
   return (
     <div className="flex h-80 flex-col">
       <Collection
+        locale="pt-BR"
         {...props}
         definition={PinnedDocumentsView}
         parts={PinnedDocumentsParts}
@@ -6657,6 +6703,7 @@ export const SingleLayoutOffersNoLayoutMode: Story = {
   args: { onAction: fn(), onStateChange: fn() },
   render: () => (
     <Collection
+      locale="pt-BR"
       definition={PinnedGalleryOnlyView}
       parts={PinnedGalleryOnlyParts}
       records={initialDocuments}
@@ -6887,6 +6934,7 @@ function SubRecordsTasks(
 ) {
   return (
     <Collection
+      locale="pt-BR"
       {...props}
       definition={SubRecordsTasksDefinition}
       parts={SubRecordsTasksParts}
@@ -7354,9 +7402,10 @@ export const KanbanSubRecordsChecklist: Story = {
     })
     await expect(screen.getByRole('dialog')).toBeVisible()
     await expect(SubRecordsOnStateChange).not.toHaveBeenCalled()
-    await userEvent.click(
-      dialog.getByRole('button', { name: SubRecordsLabels.collection.close }),
-    )
+    const [close] = dialog.getAllByRole('button', {
+      name: SubRecordsLabels.collection.close,
+    })
+    await userEvent.click(close)
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
   },
 }
@@ -7484,6 +7533,7 @@ function HeaderSortCampaigns(
   )
   return (
     <Collection
+      locale="pt-BR"
       {...props}
       definition={HeaderSortCampaignsView}
       onStateChange={(next, change) => {

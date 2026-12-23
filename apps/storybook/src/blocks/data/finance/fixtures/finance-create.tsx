@@ -72,6 +72,7 @@ function entryDialog(dataset: FinanceDataset) {
   ) {
     return (
       <RecordDialogFinance1
+        locale="pt-BR"
         accounts={dataset.accounts}
         categories={dataset.categories}
         category="lawtech"
@@ -128,6 +129,7 @@ export function createFinanceAdjustment(dataset: FinanceDataset) {
   return function AdjustmentDialog(dialog: FinanceCreateDialog) {
     return (
       <RecordDialogFinance6
+        locale="pt-BR"
         accounts={dataset.accounts}
         onCreate={(values) => {
           const amountCents =
@@ -175,6 +177,7 @@ export function createFinancePayment() {
   return function PaymentDialog(dialog: FinanceCreateDialog) {
     return (
       <RecordDialogFinance5
+        locale="pt-BR"
         category="fintech"
         onCreate={(values) => {
           const payment: FinancePayment = {
@@ -204,6 +207,7 @@ export function createFinanceClientMoney(dataset: FinanceDataset) {
   return function ClientMoneyDialog(dialog: FinanceCreateDialog) {
     return (
       <RecordDialogFinance4
+        locale="pt-BR"
         accounts={dataset.accounts}
         defaultValues={{ ownerId: dataset.owners[0]?.id ?? null }}
         kind="received"

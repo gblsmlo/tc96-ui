@@ -329,6 +329,7 @@ export const Default: Story = {
     const visible = applyValue(args.entries as readonly Entry[], value)
     return (
       <ActivityFeed
+        locale="pt-BR"
         {...args}
         composer={
           <ActivityComposer

@@ -52,7 +52,7 @@ export function InboxScreen({ records }) {
     },
     layout: 'padded',
   },
-  render: (args) => <Inbox1Block {...args} />,
+  render: (args) => <Inbox1Block locale="pt-BR" {...args} />,
   title: 'Blocks/Data/Inbox',
 } satisfies Meta<Inbox1Props>
 
@@ -299,6 +299,7 @@ const courtEntry = items.find(
 export const RenamedCategoryReachesTheRows: Story = {
   render: () => (
     <Inbox1Block
+      locale="pt-BR"
       definition={courtView}
       pageCount={meta.args.pageCount}
       records={items}

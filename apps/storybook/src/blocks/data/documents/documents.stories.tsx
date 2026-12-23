@@ -39,7 +39,7 @@ const meta = {
     ),
   ],
   parameters: { layout: 'padded' },
-  render: (args) => <Documents1Block {...args} />,
+  render: (args) => <Documents1Block locale="pt-BR" {...args} />,
   subcomponents: {
     Documents2: metaComponent<Documents2Props>(Documents2Block),
   },
@@ -54,5 +54,7 @@ export const Documents1: Story = { name: 'Documents1' }
 
 export const Documents2: Story = {
   name: 'Documents2',
-  render: (args) => <Documents2Block {...(args as Documents2Props)} />,
+  render: (args) => (
+    <Documents2Block locale="pt-BR" {...(args as Documents2Props)} />
+  ),
 }

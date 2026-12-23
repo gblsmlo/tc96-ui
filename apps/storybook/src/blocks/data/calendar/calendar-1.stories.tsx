@@ -101,6 +101,7 @@ export const Default: Story = {
     return (
       <ToastProvider position="bottom-center">
         <Calendar1
+          locale="pt-BR"
           {...args}
           anchor={view.anchor}
           onStateChange={(next, change) => {
@@ -186,6 +187,7 @@ export const Default: Story = {
           total={paged.total}
         />
         <RecordDialogCalendar1
+          locale="pt-BR"
           key={slot === null || slot === 'toolbar' ? String(slot) : slot.start}
           onCreate={async (values) => {
             await wait(calendarLatency.save)
@@ -209,6 +211,7 @@ export const Default: Story = {
           timeZone={calendarTimeZone}
         />
         <RecordDialogCalendar1
+          locale="pt-BR"
           draft={editing ? dialogDraftOf(editing) : undefined}
           key={editing?.id ?? 'closed'}
           onCreate={async (values) => {
@@ -248,6 +251,7 @@ export const PeriodNavigation: Story = {
     const range = calendarWindow(anchor, period, calendarTimeZone)
     return (
       <Calendar1
+        locale="pt-BR"
         {...args}
         anchor={anchor}
         onAnchorChange={setAnchor}

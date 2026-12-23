@@ -60,7 +60,7 @@ export const Card3: StoryObj<typeof Card3Block> = {
     profile,
   },
   name: 'Card3',
-  render: (args) => <Card3Block {...args} />,
+  render: (args) => <Card3Block locale="pt-BR" {...args} />,
 }
 
 export const Card4: StoryObj<typeof Card4Block> = {
@@ -89,7 +89,7 @@ export const Card6: StoryObj<typeof Card6Block> = {
     saved: ['data'],
   },
   name: 'Card6',
-  render: (args) => <Card6Block {...args} />,
+  render: (args) => <Card6Block locale="pt-BR" {...args} />,
 }
 
 export const Card7: StoryObj<typeof Card7Block> = {
@@ -101,7 +101,7 @@ export const Card7: StoryObj<typeof Card7Block> = {
     stats,
   },
   name: 'Card7',
-  render: (args) => <Card7Block {...args} />,
+  render: (args) => <Card7Block locale="pt-BR" {...args} />,
 }
 
 export const Card8: StoryObj<typeof Card8Block> = {
