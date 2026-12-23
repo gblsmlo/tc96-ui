@@ -643,12 +643,6 @@ const movements: Omit<FinanceStatementLine, 'balanceCents'>[] = [
 const statement = statementOf({
   account: 'Itaú PJ',
   movements,
-  otherBankAccounts: {
-    closingBalanceCents: 1275000,
-    inflowCents: 515000,
-    openingBalanceCents: 1090000,
-    outflowCents: 330000,
-  },
   previous: { inflowCents: 2410000, label: 'outubro', outflowCents: 1180000 },
   status: 'pending',
 })
@@ -765,7 +759,6 @@ export const lawtechDataset: FinanceDataset = {
   payments,
   periods,
   receivables,
-  statementAggregate: statement.aggregate,
   statementLines: statement.lines,
   statementSummary: statement.summary,
 }

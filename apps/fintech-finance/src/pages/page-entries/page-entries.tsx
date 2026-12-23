@@ -4,10 +4,6 @@ import {
   recordPreview1FinanceSchema,
 } from '@tc96/blocks/application/record-preview/record-preview-1'
 import {
-  Stats8,
-  type Stats8Summary,
-} from '@tc96/blocks/application/stats/stats-8'
-import {
   Finance1,
   type FinanceEntry,
 } from '@tc96/blocks/data/finance/finance-1'
@@ -15,21 +11,11 @@ import { PageFrame, ptBRPropertyLabels, Stack, Text } from '@tc96/ui/web'
 import { useState } from 'react'
 import { entryFrom } from './entry-dialog.ts'
 import { previewValueOf } from './entry-preview.ts'
+import { EntrySummaryCards } from './entry-summary.tsx'
 import { entriesDefinition, entriesParts, useEntries } from './use-entries.ts'
 
 const timeZone = 'America/Sao_Paulo'
 const today = '2026-12-01'
-
-/** `Stats8` asks for a summary also while it shows the loading or the error state. */
-const unreadSummary: Stats8Summary = {
-  closingBalanceCents: 0,
-  from: today,
-  inflowCents: 0,
-  openingBalanceCents: 0,
-  outflowCents: 0,
-  scope: 'all',
-  to: today,
-}
 
 const readOnly = (entry: FinanceEntry): FinanceEntry => ({
   ...entry,
@@ -57,11 +43,10 @@ export function PageEntries() {
                 Não foi possível salvar a mudança. Tente de novo.
               </Text>
             ) : null}
-            <Stats8
+            <EntrySummaryCards
               error={entries.summary.error}
               onRetry={entries.summary.retry}
-              pending={entries.summary.pending}
-              summary={entries.summary.data ?? unreadSummary}
+              summary={entries.summary.data}
             />
           </Stack>
         }

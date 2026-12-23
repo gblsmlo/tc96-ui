@@ -63,7 +63,6 @@ export function useEntries() {
     summary: {
       data: summary.data,
       error: summary.isError && !summary.isFetching,
-      pending: summary.isPending,
       retry: () => void summary.refetch(),
     },
     writeFailed: settle.isError,

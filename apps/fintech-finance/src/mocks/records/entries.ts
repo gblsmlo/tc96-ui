@@ -1,10 +1,9 @@
-import type { Stats8Summary } from '@tc96/blocks/application/stats/stats-8'
 import type {
   FinanceAccount,
   FinanceEntry,
   FinancePerson,
 } from '@tc96/blocks/data/finance/finance-1'
-import type { EntryCatalogs } from '../../api/entries.ts'
+import type { EntryCatalogs, EntrySummary } from '../../api/entries.ts'
 
 export const owners: FinancePerson[] = [
   { id: 'igor', label: 'Igor Tavares' },
@@ -56,7 +55,7 @@ export const entries: FinanceEntry[] = [
   },
 ]
 
-export const summary: Stats8Summary = {
+export const summary: EntrySummary = {
   account: 'Itaú PJ',
   closingBalanceCents: 2_330_990,
   from: '2026-11-01',
@@ -66,7 +65,6 @@ export const summary: Stats8Summary = {
   outflowCents: 4_190_810,
   outflowChange: 4_190_810 / 2_900_000 - 1,
   previousPeriod: 'outubro',
-  scope: 'account',
   status: 'divergent',
   to: '2026-11-30',
 }

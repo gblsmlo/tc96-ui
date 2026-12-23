@@ -46,8 +46,8 @@ The full gate was not run here. CI runs its parts.
 - With one workspace, `AppShellWorkspaceSwitcher` draws text outside every
   landmark. The app wraps the sidebar header in `header`. The pattern was not
   changed: its rail layout has two sidebar headers, which would be two banners.
-- `RecordDialogLeads1` takes no starting stage. `PageDeals` works around it in
-  `deal-dialog.ts`.
+- `RecordDialogLeads1` took no starting stage, and `PageDeals` worked around it.
+  It now takes `defaultValues`.
 - `RecordProperties` does not edit a text that already has a value.
 - `Crm3` said "lead" on a page named Negócios, `Crm1` "pessoa" on Contatos and
   `Inbox1` "Inbox" on Caixa de entrada. Each app now has its own words in

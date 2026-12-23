@@ -1336,9 +1336,10 @@ export const OutletListUsesPreparedGroups: Story = {
 export const OutletEmptyGroupsNeverFallBack: Story = {
   render: () => <PreparedOutlet groups={[]} layout="list" />,
   play: async ({ canvasElement }) => {
-    await expect(
-      within(canvasElement).queryByText('Ignored source item'),
-    ).toBeNull()
+    const canvas = within(canvasElement)
+
+    await expect(canvas.queryByText('Ignored source item')).toBeNull()
+    await expect(canvas.getByText('Nenhum registro para exibir.')).toBeVisible()
   },
 }
 

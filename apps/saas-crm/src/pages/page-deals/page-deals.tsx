@@ -73,10 +73,11 @@ export function PageDeals() {
         value={previewed ? previewValueOf(previewed) : null}
       />
       <RecordDialogLeads1
+        defaultValues={{ stage: startStageId }}
         labels={dealDialogVocabulary}
         onCreate={async (values) => {
           try {
-            await deals.create(dealFrom(values, startStageId))
+            await deals.create(dealFrom(values))
           } catch {
             throw new Error('Não foi possível criar o negócio. Tente de novo.')
           }
@@ -84,7 +85,7 @@ export function PageDeals() {
         onOpenChange={setCreating}
         open={creating}
         people={people}
-        stageOptions={stageOptionsFrom(stages, startStageId)}
+        stageOptions={stageOptionsFrom(stages)}
       />
     </>
   )
