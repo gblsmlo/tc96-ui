@@ -11,6 +11,7 @@ const guide = 'docs/TEMPLATES.md'
 
 const docs = {
   answers: `${guide} § 5`,
+  chain: `${guide} § 1`,
   graph: `${guide} § 4`,
   inside: `${guide} § 3`,
   name: `${guide} § What is it named?`,
@@ -231,7 +232,7 @@ function checkPage(
         dirname(local) !== folder
       )
         fail(file, {
-          doc: `${guide} § 1`,
+          doc: docs.chain,
           fix: 'Share the block, or move the common code out of both pages.',
           message: `a page imports another page, ${basename(dirname(local))}`,
         })
@@ -372,6 +373,45 @@ function checkTemplate(
   return folders.length
 }
 
+function storyTitles(file: string) {
+  const titles: string[] = []
+  const visit = (node: ts.Node) => {
+    if (
+      ts.isPropertyAssignment(node) &&
+      node.name.getText() === 'title' &&
+      ts.isStringLiteralLike(node.initializer)
+    )
+      titles.push(node.initializer.text)
+    ts.forEachChild(node, visit)
+  }
+  visit(parse(file))
+  return titles
+}
+
+function checkStorybook(
+  root: string,
+  fail: (file: string, failure: Omit<TemplateFailure, 'file'>) => void,
+) {
+  const stories = join(root, 'apps/storybook/src')
+  const folder = join(stories, 'templates')
+  if (existsSync(folder))
+    fail(folder, {
+      doc: docs.chain,
+      fix: 'Delete it: a whole screen belongs to a template app.',
+      message: 'Storybook holds templates',
+    })
+  for (const file of filesIn(stories)) {
+    if (!file.endsWith('.stories.tsx')) continue
+    for (const title of storyTitles(file))
+      if (title.startsWith('Templates/'))
+        fail(file, {
+          doc: docs.chain,
+          fix: 'Move the screen to a template app, or title the story by its layer.',
+          message: `the story is titled ${title}`,
+        })
+  }
+}
+
 export function checkTemplates({
   root,
   sources,
@@ -390,6 +430,8 @@ export function checkTemplates({
       fix: `Keep one ### heading for each of the ${questions} questions of #955.`,
       message: `the guide answers ${headings} questions`,
     })
+
+  checkStorybook(options.root, fail)
 
   const templates = readdirSync(join(options.root, 'apps'))
     .filter((app) => existsSync(join(options.root, 'apps', app, 'src/pages')))

@@ -7,7 +7,6 @@ import {
   type BlockName,
   blockNames,
   blockSources,
-  defaultConfig,
   type PatternName,
   type PromptProp,
   type PromptSource,
@@ -331,98 +330,13 @@ const isPattern = (item: string): item is PatternName =>
 const isBlock = (item: string): item is BlockName =>
   (blockNames as readonly string[]).includes(item)
 
-const templatePrefix = 'templates/'
-const templatesRoot = join(storiesRoot, 'templates')
-const isTemplate = (item: string) =>
-  item.startsWith(templatePrefix) &&
-  existsSync(
-    join(
-      templatesRoot,
-      item.slice(templatePrefix.length),
-      'composition.graph.json',
-    ),
-  )
-
-function templateNames(directory = templatesRoot): string[] {
-  if (!existsSync(directory)) return []
-  return readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
-    if (!entry.isDirectory()) return []
-    const path = join(directory, entry.name)
-    const nested = templateNames(path)
-    return existsSync(join(path, 'composition.graph.json'))
-      ? [`${templatePrefix}${path.slice(templatesRoot.length + 1)}`, ...nested]
-      : nested
-  })
-}
-
 function graphOf(path: string): Composition | undefined {
   return existsSync(path)
     ? (JSON.parse(readFileSync(path, 'utf8')) as Composition)
     : undefined
 }
 
-const patternGraphs = () =>
-  Object.values(patternSources).flatMap(
-    (folder) =>
-      graphOf(join(patternsSource, folder, 'composition.graph.json')) ?? [],
-  )
-
-function decomposition(composition: Composition) {
-  const patterns = patternGraphs()
-  const lines: string[] = []
-  for (const node of composition.nodes.slice(1)) {
-    const graph = node.from.startsWith('@tc96/blocks/')
-      ? graphOf(
-          join(
-            blocksSource,
-            node.from.slice('@tc96/blocks/'.length),
-            'composition.graph.json',
-          ),
-        )
-      : node.from === '@tc96/patterns'
-        ? (patterns.find((graph) => graph.nodes[0]?.id === node.id) ??
-          patterns.find((graph) =>
-            graph.nodes.some((part) => part.id === node.id),
-          ))
-        : undefined
-    if (!graph) continue
-    const kind = node.from.startsWith('@tc96/blocks/') ? 'block' : 'pattern'
-    lines.push(
-      '',
-      `### ${node.id} (${kind} ${(graph as { block?: string }).block ?? graph.pattern})`,
-      ...(() => {
-        const reachable = new Set([node.id])
-        let grew = true
-        while (grew) {
-          grew = false
-          for (const edge of graph.edges)
-            if (reachable.has(edge.parent) && !reachable.has(edge.child)) {
-              reachable.add(edge.child)
-              grew = true
-            }
-        }
-        const edges = graph.edges.filter((edge) => reachable.has(edge.parent))
-        return edges.length
-          ? edges.map(
-              (edge) =>
-                `- ${edge.parent} > ${edge.child} (${edge.slot}, ${edge.cardinality})`,
-            )
-          : ['- Mounted alone: its parts render inside it.']
-      })(),
-    )
-  }
-  return lines
-}
-
-function locate(item: PatternName | BlockName | string) {
-  if (isTemplate(item)) {
-    const folder = item.slice(templatePrefix.length)
-    return {
-      folder,
-      source: join(templatesRoot, folder),
-      stories: join(templatesRoot, folder),
-    }
-  }
+function locate(item: PatternName | BlockName) {
   const layer = isPattern(item) ? 'patterns' : 'blocks'
   const folder = isPattern(item)
     ? patternSources[item]
@@ -548,7 +462,7 @@ let uiIndex: Promise<Declarations> | undefined
 
 /** What the prompt of one item says, before it is written for a consumer. */
 export async function collectPrompt(
-  item: PatternName | BlockName | string,
+  item: PatternName | BlockName,
 ): Promise<PromptSource> {
   const { folder, source: patternDirectory, stories } = locate(item)
   const compositionPath = join(patternDirectory, 'composition.graph.json')
@@ -582,7 +496,6 @@ export async function collectPrompt(
     : ''
   if (!goal) throw new Error(`${root.id} has no JSDoc to build the Goal from`)
 
-  const template = isTemplate(item)
   const block = isBlock(item)
 
   const parts = composition.nodes.map((node) => {
@@ -598,21 +511,11 @@ export async function collectPrompt(
       `- ${edge.parent} > ${edge.child} (${edge.slot}, ${edge.cardinality})${edge.provider ? ' (requires parent as provider)' : ''}`,
   )
 
-  const rootFile =
-    template && root.from.startsWith('./')
-      ? ['.tsx', '.ts']
-          .map((extension) =>
-            join(stories, `${root.from.slice(2)}${extension}`),
-          )
-          .find((candidate) => existsSync(candidate))
-      : undefined
-  const story = rootFile
-    ? readFileSync(rootFile, 'utf8')
-    : storyReference(
-        stories,
-        composition.reference,
-        join(storiesRoot, isPattern(item) ? 'patterns' : 'blocks'),
-      )
+  const story = storyReference(
+    stories,
+    composition.reference,
+    join(storiesRoot, isPattern(item) ? 'patterns' : 'blocks'),
+  )
   if (story === undefined)
     throw new Error(
       `reference story ${composition.reference} not found under ${stories}`,
@@ -626,12 +529,11 @@ export async function collectPrompt(
         )
         .filter((directory) => existsSync(directory))
     : []
-  const code =
-    block && !template
-      ? ownBlockImports(story, folder, barrelExports(patternDirectory))
-      : story
+  const code = block
+    ? ownBlockImports(story, folder, barrelExports(patternDirectory))
+    : story
 
-  const installed = template ? undefined : registryItem(item)
+  const installed = registryItem(item)
   const isSharedPart = (node: CompositionNode) =>
     node.from.startsWith('@tc96/blocks/')
   const frameOf = (graph: Composition) => {
@@ -687,14 +589,13 @@ export async function collectPrompt(
 
   return {
     item,
-    kind: template ? 'template' : block ? 'block' : 'pattern',
+    kind: block ? 'block' : 'pattern',
     name: nameOf(item, composition),
     goal,
     folder,
     root: { id: root.id, from: root.from },
     parts,
     edges,
-    decomposition: template ? decomposition(composition) : [],
     rows,
     rendersPage,
     sharedParts,
@@ -710,22 +611,23 @@ export async function collectPrompt(
     siblings,
     ...(frame ? { frame: frame.id } : {}),
     code,
-    fixtures: template ? [] : referenceFixtures(code),
-    fixturePackages: template
-      ? []
-      : fixtureOnlyPackages(code, [patternDirectory, ...sharedDirectories]),
+    fixtures: referenceFixtures(code),
+    fixturePackages: fixtureOnlyPackages(code, [
+      patternDirectory,
+      ...sharedDirectories,
+    ]),
   }
 }
 
 export async function buildPrompt(
-  item: PatternName | BlockName | string,
+  item: PatternName | BlockName,
   options: PromptOptions = {},
 ) {
   const source = await collectPrompt(item)
-  const { config, source: aliasSource } =
-    source.kind === 'template'
-      ? { config: defaultConfig, source: 'tc96-mono defaults' }
-      : await promptConfig(options.consumer, source.kind === 'block')
+  const { config, source: aliasSource } = await promptConfig(
+    options.consumer,
+    source.kind === 'block',
+  )
   return {
     prompt: renderPrompt(source, config, aliasSource),
     localImports: localImports(source.code),
@@ -738,7 +640,7 @@ async function main(argv: string[]) {
     return
   }
   if (argv.includes('--all')) {
-    const items = [...patternNames, ...blockNames, ...templateNames()]
+    const items = [...patternNames, ...blockNames]
     let failed = 0
     for (const item of items)
       await buildPrompt(item).catch((error: unknown) => {
@@ -765,9 +667,9 @@ async function main(argv: string[]) {
     (arg, position) =>
       !arg.startsWith('-') && !(cwdIndex !== -1 && position === cwdIndex + 1),
   )
-  if (!item || (!isPattern(item) && !isBlock(item) && !isTemplate(item))) {
+  if (!item || (!isPattern(item) && !isBlock(item))) {
     console.error(
-      `unknown item: ${item ?? '(none)'}; use a name from patternNames or blockNames, or templates/<folder> for a template with a graph`,
+      `unknown item: ${item ?? '(none)'}; use a name from patternNames or blockNames`,
     )
     process.exit(1)
   }

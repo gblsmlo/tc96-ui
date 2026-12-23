@@ -1,6 +1,6 @@
 # Page pattern
 
-`PageFrame` is the main region of a page that sits inside an app shell: optional header and footer around the content, and an optional side panel beside it. It is not a shell: the shells are templates, which own the sidebar, the header bar, the collapse and the `main` landmark. The consumer passes the regions as nodes; the pattern lays them out and never fetches, routes, holds product content or ships CSS, and keeps no state. `SingleShell` is the page of one record, a centered container around `PageFrame`.
+`PageFrame` is the main region of a page that sits inside an app shell: optional header and footer around the content, and an optional side panel beside it. It is not the app shell: `AppShell` owns the sidebar, the header bar, the collapse and the `main` landmark. The consumer passes the regions as nodes; the pattern lays them out and never fetches, routes, holds product content or ships CSS, and keeps no state. `SingleShell` is the page of one record, a centered container around `PageFrame`.
 
 ## Map
 
@@ -16,8 +16,8 @@ Everything imported is a primitive (`scroll-area`) and `@tc96/utils`. No import 
 - `packages/patterns/src/index.ts` re-exports `page/index`.
 - `patternSources` in `packages/registry/src/manifest.ts` maps the item `page` to this folder.
 - Blocks import files of this pattern by path; which ones is in `packages/blocks/src/AGENTS.md`, Dependents.
-- `SingleShell` is mounted by `apps/storybook/src/patterns/page/single-shell.stories.tsx`.
-- Templates mount `PageFrame` as the child of the inset sidebar shell with `scrollArea={false}` (`apps/storybook/src/templates/{lawtech/inbox,lawtech/matters,saas/deals,fintech/entries}`). `PageWithSidebar` and `PageWithoutSidebar` were removed on 2026-12-04 (owner): a page shell with its own sidebar overlapped what the app shell does.
+- `SingleShell` is mounted by the pages of the template apps (`apps/saas-crm/src/pages/page-contact`) and by `apps/storybook/src/patterns/page/single-shell.stories.tsx`.
+- The pages of the template apps mount `PageFrame` ([docs/TEMPLATES.md](../../../../docs/TEMPLATES.md) § 2). `PageWithSidebar` and `PageWithoutSidebar` were removed on 2026-12-04 (owner): a page shell with its own sidebar overlapped what the app shell does.
 
 ## Invariants
 
