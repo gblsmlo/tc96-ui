@@ -14,7 +14,6 @@ import { type ReactElement, useState } from 'react'
 import type { HeaderLabels, HeaderNotification } from '../core'
 
 interface HeaderNotificationsProps {
-  closeOnSelect?: boolean
   labels: HeaderLabels
   notifications: HeaderNotification[]
   onMarkAllRead?: () => void
@@ -23,7 +22,6 @@ interface HeaderNotificationsProps {
 }
 
 export function HeaderNotifications({
-  closeOnSelect = false,
   labels,
   notifications,
   onMarkAllRead,
@@ -75,7 +73,7 @@ export function HeaderNotifications({
                   className="flex w-full gap-3 rounded-md px-2 py-2 text-start hover:bg-accent"
                   onClick={() => {
                     onNotificationSelect?.(notification.id)
-                    if (closeOnSelect) changeOpen(false)
+                    changeOpen(false)
                   }}
                   type="button"
                 >

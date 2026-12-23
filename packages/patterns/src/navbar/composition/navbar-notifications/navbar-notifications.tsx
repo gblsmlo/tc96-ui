@@ -29,7 +29,6 @@ export function NavbarNotifications({
 
   return (
     <HeaderNotifications
-      closeOnSelect
       labels={labels}
       notifications={notifications}
       onMarkAllRead={onMarkAllRead}
