@@ -30,7 +30,6 @@ The catalog has four layers, and each one only uses the ones below it:
 | **ui** | Single components built on [Base UI](https://base-ui.com), from [COSS](https://coss.com/ui): `Button`, `Menu`, `Dialog`, `Sidebar`, plus `Text` and `IconFrame` | `bun add @tc96/ui`, then import and configure by props |
 | **patterns** | Two or more components joined behind one API that serves more than one case: `collection`, `record-dialog`, `properties` | `bun add @tc96/ui`, then import and configure by props |
 | **blocks** | A part of a page, or a whole page, with realistic content: a task list, a login page, a finance table | Installed with `tc96 add`, then edited |
-| **templates** | A set of pages with their navigation, built from blocks: a CRM app ([docs/TEMPLATES.md](docs/TEMPLATES.md)) | `tc96 add templates/saas-crm` installs its blocks and prints a guide; you write the pages |
 
 ## Why
 
@@ -171,7 +170,6 @@ packages/
   registry/    the registry build and the CLI published as @tc96/cli
 apps/
   storybook/   stories and interaction tests of the components, patterns and blocks
-  <domain>-<template>/  the template apps, such as saas-crm: pages with navigation that mount the blocks
   example/     an example consumer, used by the install tests; owns the stylesheet
   docs/        documentation site
 docs/          architecture, accessibility and the public API baseline

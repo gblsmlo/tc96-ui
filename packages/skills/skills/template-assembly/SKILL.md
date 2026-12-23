@@ -1,6 +1,6 @@
 ---
 name: template-assembly
-description: Use when a whole screen built from tc96-ui blocks must be assembled in a consumer monorepo, with its data, states and layers — "assemble the CRM template", "build the clients screen from the data blocks", "wire this page to our API", "where do the fetch, the hook and the block mapping go", "the screen flashes empty while it reloads", "add loading and error to this screen". Reads the guide of a template or page and the prompt of each block (`tc96 add <item> --prompt`), maps each part to one layer and one file (layout route, route, feature api, hook, page, block component, schema-ui), installs missing blocks, writes the layers bottom-up, passes one `pending` state for every read, error with retry and empty to the block as props instead of building a loading or empty component, then proves each state with the consumer's own tests and gates. Not for installing or porting a single block (block-write), changing a block or the tc96-ui library, installing a theme, or designing a backend API. Ui components and patterns come from `@tc96/ui`; `tc96 add` refuses them.
+description: Use when a whole screen built from tc96-ui blocks must be assembled in a consumer monorepo, with its data, states and layers — "build the clients screen from the data blocks", "wire this page to our API", "where do the fetch, the hook and the block mapping go", "the screen flashes empty while it reloads", "add loading and error to this screen". Reads the prompt of each block (`tc96 add <item> --prompt`), maps each part to one layer and one file (layout route, route, feature api, hook, page, block component, schema-ui), installs missing blocks, writes the layers bottom-up, passes one `pending` state for every read, error with retry and empty to the block as props instead of building a loading or empty component, then proves each state with the consumer's own tests and gates. Not for installing or porting a single block (block-write), changing a block or the tc96-ui library, installing a theme, or designing a backend API. Ui components and patterns come from `@tc96/ui`; `tc96 add` refuses them.
 tags:
   - skill
   - tc96-ui
@@ -8,9 +8,9 @@ tags:
   - layers
 ---
 
-# Assemble a tc96-ui template in a consumer
+# Assemble a screen from tc96-ui blocks in a consumer
 
-A template holds pages, and a page mounts blocks: Template → Page → Blocks. The template is the frame, routes and navigation: `AppShell`, a pattern of `@tc96/ui`, is mounted once in a layout route around the pages. A page is one screen: its blocks and data, inside `SingleShell` or `PageFrame` when it needs one. A page does not know `AppShell`.
+A page mounts blocks, and the app holds the frame, routes and navigation: `AppShell`, a pattern of `@tc96/ui`, is mounted once in a layout route around the pages. A page is one screen: its blocks and data, inside `SingleShell` or `PageFrame` when it needs one. A page does not know `AppShell`.
 
 This skill decides where each part lives in the consumer, who owns each state, and proves every state. Installing a single block is [block-write](../block-write/SKILL.md); this skill uses it for every block the screen needs and adds what block-write does not cover: the layers around the blocks and the data states.
 
@@ -21,7 +21,7 @@ The layer table, folder tree and code examples are in [references/layers.md](ref
 | Input | Example |
 | --- | --- |
 | Consumer repo | a worktree of the consumer |
-| Template, page or blocks | `templates/saas-crm`, `templates/saas-crm/tasks`, or `crm-1` |
+| Blocks | `crm-1` |
 | Data source | the consumer's real API, client and data library |
 
 `tc96` means the `@tc96/cli` CLI run with the consumer's package runner, from the consumer's root or with `--cwd <consumer>`.
@@ -39,15 +39,14 @@ The layer table, folder tree and code examples are in [references/layers.md](ref
 
 ## Step 1: Read the contract
 
-1. For a template or a page, read its guide once: `tc96 add templates/<template>[/<page>] --prompt --cwd <consumer>`. It gives the pages, their routes and these relations:
+1. Write the relations between the blocks of the screen:
    - `contains`: a part is drawn inside another.
    - `opens`: a gesture in one block opens another. The page holds what is open, and for which record.
-   - `alternative`: a block that can take the place of another. It is not installed with the template; choose it only when its condition holds.
    - `navigates`: a gesture leads to another page. The consumer's router does it.
-2. Then read the prompt of each block: `tc96 add <blocks> --prompt --cwd <consumer>`. Read each one whole. Without a template item, this is the first step, and you write the relations yourself.
+2. Read the prompt of each block: `tc96 add <blocks> --prompt --cwd <consumer>`. Read each one whole.
 3. Survey the consumer: its aliases, its data library and client, its router and layout routes, the app shell it already has, how its screens are laid out (apps, features), its tests and gates. Follow the layout it already has; [references/layers.md](references/layers.md) is the default when it has none.
 
-## Step 2: Map the guide to layers
+## Step 2: Map the screen to layers
 
 Fill this table before writing code. Each row is one file.
 
@@ -61,11 +60,11 @@ Fill this table before writing code. Each row is one file.
 | One block | feature component | `features/<f>/components/<block>/<block>.tsx` |
 | The block's view settings schema | feature component | `.../<block>/schema-ui.ts` |
 
-A part or relation with no row is one you forgot; a row with none is code the screen does not need. A page the template frames goes under the layout route; a page with no frame does not.
+A part or relation with no row is one you forgot; a row with none is code the screen does not need. A page with the app frame goes under the layout route; a page with no frame does not.
 
 ## Step 3: Install the blocks
 
-For a template or a page, install its blocks with one command: `tc96 add templates/<template>[/<page>]`. It writes blocks only; the pages, routes and data are yours. Otherwise run block-write for the blocks that are not in the consumer yet, one family at a time, and stop at its Step 3 (install and typecheck). The wiring below replaces its Step 4 for blocks that sit inside this screen. `AppShell`, `SingleShell` and `PageFrame` are not installed: import them from `@tc96/ui/web`.
+Run block-write for the blocks that are not in the consumer yet, one family at a time, and stop at its Step 3 (install and typecheck). The wiring below replaces its Step 4 for blocks that sit inside this screen. `AppShell`, `SingleShell` and `PageFrame` are not installed: import them from `@tc96/ui/web`.
 
 ## Step 4: Write the layers, bottom-up
 

@@ -1,6 +1,6 @@
 # 0020. Um template é um app com pages, e o consumidor recebe os blocks e o roteiro
 
-- **Status:** Accepted (dono, na conversa de 2026-12-22)
+- **Status:** Superseded por [ADR 0021](0021-no-templates.md) em 2026-12-23. Era Accepted (dono, na conversa de 2026-12-22)
 - **Date:** 2026-12-22
 - **Origin:** pedido do dono em 2026-12-22: encaixar App Shell e Single Shell, e ter os templates como `apps/<domain><template>`. Responde à issue #955
 - **Supersedes:** [ADR 0004](0004-templates-only-in-storybook.md)

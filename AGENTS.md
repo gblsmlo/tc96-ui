@@ -48,7 +48,7 @@ This repo is cut by UI layer (primitives → patterns → blocks, `docs/architec
 - `docs/foundations/schema-first.md`: schemas of a capability (contract, table, request input); there are no capabilities or tables.
 - `docs/foundations/bdd.md`: feature files and acceptance examples; the project has no BDD.
 - `docs/stack/typescript/cucumber.md`: runs those feature files; not used.
-- `docs/stack/typescript/tanstack-router.md`: the library has no router; it applies only to the template apps ([decision 0004](docs/decisions/0004-tanstack-router-in-template-apps.md)).
+- `docs/stack/typescript/tanstack-router.md`: the library has no router; no workspace uses it.
 - `docs/capabilities/`: the capability catalog; there are no business capabilities.
 - `docs/foundations/feature-architecture.md`, `feature-architecture-example.md`, `feature-architecture-mental-model.md`: architecture cut by capability.
 
@@ -69,7 +69,6 @@ A skill whose rules differ from this project's foundation (another major version
 - Feature specs: `.specs/<feature>/`
 - Where new code goes (primitive, pattern or block): `docs/architecture/layer-decision-map.md`
 - Blocks (what one is, its name and number, contract): `docs/foundations/blocks.md`; prefixes and exceptions: `docs/BLOCKS.md`
-- Templates and pages (what each one is, who mounts a shell, the graph): `docs/TEMPLATES.md`
 - Using the packages: `docs/consumers.md` · The CLI: `docs/cli.md`
 - Architecture (layers, direction, boundaries): `ARCHITECTURE.md`
 - Frontend map (layers, placement, state): `docs/FRONTEND.md`

@@ -39,7 +39,6 @@ their versions: `foundations/README.md`.
 | the level of a test and where it lives | `TESTING.md` | `TESTING.md` | `TESTING.md` |
 | which stories a component has | `STORYBOOK.md` | `STORYBOOK.md` | `STORYBOOK.md` |
 | a block: name, number, contract, exception | `foundations/blocks.md`, `BLOCKS.md` | `foundations/blocks.md`, `BLOCKS.md` | `foundations/blocks.md`, `BLOCKS.md` |
-| a template or a page: what it is, who mounts a shell, its graph | `TEMPLATES.md` | `TEMPLATES.md` | `TEMPLATES.md` |
 | a design token: name, layer, Tailwind mapping | `TOKENS.md` | `TOKENS.md` | `TOKENS.md` |
 | a theme preset: values, fallback, CSS outputs, contrast | `THEMES.md` | `THEMES.md` | `THEMES.md` |
 | a security control | `SECURITY.md` | `SECURITY.md` | `SECURITY.md` |

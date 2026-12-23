@@ -53,13 +53,3 @@ ignorePatterns = [
   { target = "./packages/ui/src/core", from = ["./packages/core/src/helpers/clipboard.ts", "./packages/core/src/property-tone.ts"], message = "The core entry compiles without the DOM (INV-3)." },
   { target = ["./packages/patterns/src/*.{ts,tsx}", "./packages/patterns/src/flow/*.{ts,tsx}", "./packages/patterns/src/!(flow)/**", "./packages/patterns/src/flow/!(canvas)/**", "./packages/blocks/src"], from = "**/.bun/@xyflow+react*/**", message = "@xyflow/react stays inside patterns/flow/canvas." },
 ] }]
-
-# A template app is a consumer: it imports the published entries only (ADR 0020).
-[[lint.overrides]]
-files = ["apps/saas-*/**", "apps/fintech-*/**", "apps/lawtech-*/**"]
-
-[lint.overrides.rules]
-"no-restricted-imports" = ["error", { patterns = [
-  { regex = "^@tc96/(?!ui/web$|ui/styles|blocks/)", message = "A template app imports only @tc96/ui/web and @tc96/blocks." },
-  { regex = "^(\\.\\./)+(packages|apps)/", message = "A template app does not reach into another workspace." },
-] }]
