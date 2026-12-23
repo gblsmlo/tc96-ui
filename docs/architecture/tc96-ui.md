@@ -421,7 +421,7 @@ Decidido em 2026-10-23 ([ADR 0006](../../.specs/adr/0006-flow-family-on-react-fl
 
 - **Dock e `Sheet`:** a partir de `md` (800px, `useMediaQuery('md')` do COSS) o inspector é um `aside` nomeado "Detalhes do passo", com a largura na variável `--flow-inspector-width` (prop `width`, `24rem`), `data-docked="true"` aberto e largura zero com `inert` fechado; o conteúdo interno mantém a largura cheia, então a transição de 200 ms (`motion-reduce:transition-none`) só revela o painel, sem reflow. Abaixo de `md` renderiza um `Sheet` com o mesmo corpo, sem botão de fechar do COSS (o cabeçalho tem o seu) e `onClose` em Esc e no clique fora.
 - **Quadro:** `build`, `status` e `logs` são o conteúdo de cada aba, `children` é o rodapé, `headerActions` entra antes do botão "Fechar detalhes do passo", que o pattern sempre desenha. `disabledTabs` desabilita a aba (o Base UI usa `aria-disabled`, não `disabled`). `unconnected` mostra o `Alert` "Nada chega a este passo." só em Build.
-- **Controlado:** as entradas de log chegam já filtradas; `filter` e `onFilterChange` só guiam o `ToggleGroup`, que expõe `aria-pressed`, não `radio`. Os textos visíveis são `labels` em pt-BR, com padrão em `defaultFlowInspectorLabels`.
+- **Controlado:** as entradas de log chegam já filtradas; `filter` e `onFilterChange` só guiam o `ToggleGroup`, que expõe `aria-pressed`, não `radio`. Os textos visíveis são `labels`, em inglês por padrão, com padrão em `defaultFlowInspectorLabels`.
 - **Contraste:** em [Acessibilidade e usabilidade](../accessibility.md#flow-inspector-alert-e-toast-do-coss).
 
 ## Validação proposta

@@ -51,9 +51,7 @@ needed fails the check until it leaves the list.
 
 ### Checked in review
 
-| Blocks | Rule | Reason | Closed by |
-|---|---|---|---|
-| blocks with default texts in Brazilian Portuguese | `BLOCK-14` | written before the rule | issue #953 |
+None.
 
 `signup-6`, `reset-password-6`, `forgot-password-6` and `magic-link-6` are not
 exceptions: the gap before them stays, by `BLOCK-08`.

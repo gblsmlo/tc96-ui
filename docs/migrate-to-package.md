@@ -13,6 +13,7 @@ The ui components and the patterns are no longer copied into your repository. Th
 - [9. components.json](#9-componentsjson)
 - [10. Block names that changed](#10-block-names-that-changed)
 - [11. Default locale](#11-default-locale)
+- [12. Texts in English](#12-texts-in-english)
 - [Checklist](#checklist)
 
 For the package entries and the styles, see the [`@tc96/ui` README](../packages/ui/README.md).
@@ -212,7 +213,39 @@ Dates, numbers and money are now written in `en-US` when no `locale` is passed. 
 - `Collection` and the data blocks also take their built-in texts from `locale`: Portuguese when it starts with `pt`, English otherwise.
 - The calendar grid follows `locale` for Portuguese and English. For another language, pass `calendarLocale` too.
 - The default currency is still `BRL`.
+- An empty property of a `RecordDialogForm` shows "No status". Set `texts.emptyValue` in the schema (`'Sem {property}'`), or a `placeholder` in the property, and `texts.close` for the name of the close button.
+- A card in a `Collection` with `locale="pt-BR"` is dragged by "Mover {label}"; before, the name was "Mover card {label}". A test that finds it by name changes.
 - Installed copies of a block keep their own default, but the components they import from `@tc96/ui` change. Pass `locale` to them.
+
+## 12. Texts in English
+
+Every text a pattern or a block brings is now in English. Before, most were in Brazilian Portuguese. An app in Portuguese passes its own texts, and every text can be replaced:
+
+| Where the text is | What to pass |
+|---|---|
+| a component with `labels` (`AppShell`, `Navbar`, `Checklist`, `CalendarView`, `AssistantPanel`, the flow components, most blocks) | `labels`; the keys you leave out stay in English |
+| a component with one prop per text (`DataGrid`, `DataTable`, `KanbanView`, the widgets) | that prop, such as `emptyLabel` or `trendLabels` |
+| a data block built on `Collection` | `locale="pt-BR"` for the fixed texts, and `definition` for the columns, filters and actions |
+| a block built on a schema (`RecordGroup`, `RecordPreview`, `RecordProperties`, `RecordDialog`) | `schema`, and `labels` for the texts around it |
+
+```tsx
+<AppShell labels={shellLabels} />
+<Login1 labels={loginLabels} onSubmit={signIn} />
+<Tasks1 definition={tasksDefinition} locale="pt-BR" records={tasks} />
+```
+
+The Portuguese texts that were the defaults are in [`apps/storybook/src/vocabulary/pt-br`](https://github.com/gblsmlo/tc96-ui/tree/main/apps/storybook/src/vocabulary/pt-br), one file per component. Copy the ones you use. Statuses, priorities, properties and the other shared words come ready from `@tc96/ui`:
+
+```ts
+import { ptBRVocabularyLabels } from '@tc96/ui/core'
+
+export const { status: statusLabels, priority: priorityLabels } =
+  ptBRVocabularyLabels
+```
+
+- `statusLabels`, `priorityLabels`, `propertyLabels` and the other constants imported straight from the package are now in English.
+- Installed copies of a block keep the texts they were installed with. The components they import from `@tc96/ui` change, so pass the texts to them.
+- The constants of the blocks lost the suffix: `recordGroupLabelsPtBr` is `recordGroupLabels`, `recordPreviewLabelsPtBr` is `recordPreviewLabels`, `recordPropertiesLabelsPtBr` is `recordPropertiesLabels` and `recordPropertiesDisplayLabelsPtBr` is `recordPropertiesDisplayLabels`.
 
 ## Checklist
 
@@ -223,4 +256,5 @@ Dates, numbers and money are now written in `en-US` when no `locale` is passed. 
 - [ ] `components.json` points `ui`, `components` and `patterns` at `@tc96/ui/web`
 - [ ] no `xs` size is left on `Button`, `IconFrame` or `PersonProperty`, and no `Avatar` is sized by class
 - [ ] every component that writes a date, a number or money receives the `locale` of the app
+- [ ] an app that is not in English passes its texts to every component that brings one
 - [ ] the typecheck passes

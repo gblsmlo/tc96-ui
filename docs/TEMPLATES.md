@@ -73,9 +73,11 @@ repository [MSW](https://mswjs.io/docs/) answers the requests from records in
 memory. A template imports `@tc96/ui/web` and `@tc96/blocks`, as a consumer
 does.
 
-The words on the screen belong to the app. A block brings texts, and the app writes the words of its product over
-them in `src/vocabulary.ts`, with `extendCollection` or the `labels` of the
-block: `Crm3` says "lead", and `apps/saas-crm` says "negócio".
+The words on the screen belong to the app. A block brings its texts in English.
+The app passes them in Portuguese from `src/texts/`, one file per block, and
+writes the words of its product over them in `src/vocabulary.ts`, with
+`extendCollection` or the `labels` of the block: `Crm3` says "lead", and
+`apps/saas-crm` says "negócio".
 
 ## 4. The graph of a template
 
