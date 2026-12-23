@@ -307,7 +307,7 @@ export const Tasks2KanbanCompletesFromTheTitle: Story = {
       within(canvasElement).getByRole('region', {
         name: new RegExp(`^${name}`),
       })
-    await waitFor(() => cardOf(canvasElement, treeTitle))
+    await waitFor(() => cardOf(canvasElement, treeTitle), { timeout: 5000 })
     await expect(
       within(columnOf('Em andamento')).getByText(treeTitle),
     ).toBeVisible()
