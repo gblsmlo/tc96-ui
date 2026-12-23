@@ -6,8 +6,7 @@ import { flowStatusIcons } from '../lib/steps'
 export function FlowStatusIcon({
   status,
 }: Readonly<{ status: FlowRunStatus }>): ReactElement {
-  if (status === 'running')
-    return <Spinner aria-hidden="true" className="size-3.5" />
+  if (status === 'running') return <Spinner aria-hidden="true" size="sm" />
   const Icon = flowStatusIcons[status]
   return <Icon aria-hidden="true" className="size-3.5 shrink-0" />
 }
