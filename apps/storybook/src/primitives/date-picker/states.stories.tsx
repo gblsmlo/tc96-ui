@@ -4,7 +4,9 @@ import preview from '../../../.storybook/preview'
 import {
   ComposedDatePicker,
   datePickerArgs,
+  datePickerArgTypes,
   DatePickerCanvas,
+  datePickerControls,
   type DatePickerStoryArgs,
   sampleDate,
 } from './date-picker-fixtures.tsx'
@@ -14,7 +16,9 @@ const meta = preview.type<{ args: DatePickerStoryArgs }>().meta({
   component: Calendar,
   tags: ['!autodocs'],
   decorators: [DatePickerCanvas],
+  parameters: { controls: datePickerControls },
   args: { ...datePickerArgs, onOpenChange: fn(), onPick: fn() },
+  argTypes: datePickerArgTypes,
   render: (args) => <ComposedDatePicker {...args} />,
 })
 
@@ -27,4 +31,9 @@ export const Selected = meta.story({ args: { initialDate: sampleDate } })
 /** A start and an end are chosen; the user can pick new ones. */
 export const RangeSelected = meta.story({
   args: { defaultOpen: true, mode: 'range' },
+})
+
+/** Some days cannot be picked; the user still picks any other day. */
+export const DisabledDays = meta.story({
+  args: { defaultOpen: true, disabled: { before: sampleDate } },
 })

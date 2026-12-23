@@ -4,7 +4,9 @@ import preview from '../../../.storybook/preview'
 import {
   ComposedDatePicker,
   datePickerArgs,
+  datePickerArgTypes,
   DatePickerCanvas,
+  datePickerControls,
   type DatePickerStoryArgs,
   FieldDatePicker,
   InputDatePicker,
@@ -15,7 +17,9 @@ const meta = preview.type<{ args: DatePickerStoryArgs }>().meta({
   component: Calendar,
   tags: ['!autodocs'],
   decorators: [DatePickerCanvas],
+  parameters: { controls: datePickerControls },
   args: { ...datePickerArgs, onOpenChange: fn(), onPick: fn() },
+  argTypes: datePickerArgTypes,
   render: (args) => <ComposedDatePicker {...args} />,
 })
 
