@@ -8,7 +8,7 @@ import type {
   Card7Item,
   Card7Stat,
 } from '@tc96/blocks/application/card/card-7'
-import { avatarUrl } from './avatar.ts'
+import { avatarUrl } from '../../../../test-utils/avatar-url.ts'
 
 export const contact: Card7Contact = {
   avatarUrl: avatarUrl('Mara Alves'),
