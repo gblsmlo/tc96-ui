@@ -277,7 +277,7 @@ export function LegalRecordOab({
           <Empty className="py-8 md:py-8">
             <EmptyHeader>
               <EmptyMedia>
-                <Spinner aria-hidden className="size-5" />
+                <Spinner aria-hidden size="default" />
               </EmptyMedia>
               <EmptyDescription>
                 <output>{text.loading}</output>

@@ -53,7 +53,7 @@ export function LegalRecordSources({
                 className={recordDialogLegal1Variants({ part: 'sourceState' })}
               >
                 {source.state === 'searching' ? (
-                  <Spinner aria-hidden className="size-4" />
+                  <Spinner aria-hidden size="sm" />
                 ) : (
                   <CheckCircleIcon
                     aria-hidden
