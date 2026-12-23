@@ -1,0 +1,30 @@
+{
+  "page": "PageContacts",
+  "goal": "Find a contact and open its page.",
+  "nodes": [
+    {
+      "id": "PageContacts",
+      "from": "./page-contacts.tsx"
+    },
+    {
+      "id": "PageFrame",
+      "from": "@tc96/ui/web"
+    },
+    {
+      "id": "Crm1",
+      "from": "@tc96/blocks/data/crm/crm-1"
+    }
+  ],
+  "edges": [
+    {
+      "kind": "contains",
+      "parent": "PageContacts",
+      "child": "PageFrame"
+    },
+    {
+      "kind": "contains",
+      "parent": "PageFrame",
+      "child": "Crm1"
+    }
+  ]
+}
