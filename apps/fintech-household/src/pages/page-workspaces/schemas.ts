@@ -12,6 +12,8 @@ export const nameSchema = defineRecordDialog({
   properties: [],
   texts: {
     cancel: 'Cancelar',
+    close: 'Fechar',
+    emptyValue: 'Sem {property}',
     submit: 'Salvar',
     submitting: 'Salvando',
     title: 'Renomear',
@@ -59,6 +61,8 @@ export const splitSchema = (members: Members) => {
     properties,
     texts: {
       cancel: 'Cancelar',
+      close: 'Fechar',
+      emptyValue: 'Sem {property}',
       issues: { range: 'A renda não pode ser negativa.' },
       submit: 'Salvar divisão',
       submitting: 'Salvando',

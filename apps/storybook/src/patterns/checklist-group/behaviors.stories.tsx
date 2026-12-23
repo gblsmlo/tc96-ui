@@ -3,6 +3,7 @@ import { ChecklistGroup } from '@tc96/patterns'
 import { expect, fireEvent, fn, screen, waitFor, within } from 'storybook/test'
 import { bareItems, ChecklistCanvas } from '../checklist/checklist-fixtures.tsx'
 import { checklistGroupArgs, statusFilter } from './checklist-group-fixtures.ts'
+import { checklistGroupPtBr } from '../../vocabulary/pt-br/patterns/checklist.ts'
 
 const meta = {
   title: 'Patterns/ChecklistGroup/Behaviors',
@@ -10,6 +11,7 @@ const meta = {
   decorators: [ChecklistCanvas],
   tags: ['!autodocs'],
   args: {
+    ...checklistGroupPtBr,
     ...checklistGroupArgs,
     items: bareItems,
     onCreate: fn(),

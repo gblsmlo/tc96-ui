@@ -7,17 +7,17 @@ const plural = (value: number, one: string, many: string) =>
 
 export const defaultSettingsCatalog1Labels: SettingsCatalog1Labels = {
   ...defaultSettingsLoadLabels,
-  errorTitle: 'Não foi possível carregar as tags',
-  loading: 'Carregando tags',
-  actions: (name) => `Ações de ${name}`,
-  addSubtag: 'Adicionar subtag',
-  delete: 'Excluir',
-  description: 'Organize leads e tarefas com tags e subtags.',
-  edit: 'Editar',
-  emptyDescription: 'Crie uma tag para organizar leads e tarefas.',
-  emptyTitle: 'Nenhuma tag ainda',
-  newTag: 'Nova tag',
+  errorTitle: 'Could not load the tags',
+  loading: 'Loading tags',
+  actions: (name) => `Actions for ${name}`,
+  addSubtag: 'Add subtag',
+  delete: 'Delete',
+  description: 'Organize leads and tasks with tags and subtags.',
+  edit: 'Edit',
+  emptyDescription: 'Create a tag to organize leads and tasks.',
+  emptyTitle: 'No tags yet',
+  newTag: 'New tag',
   title: propertyLabels.tags,
   usage: (leads, tasks) =>
-    `${plural(leads, 'lead', 'leads')} · ${plural(tasks, 'tarefa', 'tarefas')}`,
+    `${plural(leads, 'lead', 'leads')} · ${plural(tasks, 'task', 'tasks')}`,
 }

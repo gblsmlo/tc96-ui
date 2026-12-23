@@ -203,7 +203,7 @@ export function ViewSwitcher<S extends AnyViewSwitcherSchema>({
         {rename ? (
           <MenuItem onClick={() => runAction(view, group.id, 'rename')}>
             <PencilSimpleIcon aria-hidden="true" />
-            {labels?.rename ?? 'Renomear'}
+            {labels?.rename ?? 'Rename'}
           </MenuItem>
         ) : null}
         {duplicate ? (
@@ -212,7 +212,7 @@ export function ViewSwitcher<S extends AnyViewSwitcherSchema>({
             onClick={() => runAction(view, group.id, 'duplicate')}
           >
             <CopyIcon aria-hidden="true" />
-            {labels?.duplicate ?? 'Duplicar'}
+            {labels?.duplicate ?? 'Duplicate'}
           </MenuItem>
         ) : null}
         {remove ? (
@@ -223,7 +223,7 @@ export function ViewSwitcher<S extends AnyViewSwitcherSchema>({
               variant="destructive"
             >
               <TrashIcon aria-hidden="true" />
-              {labels?.delete ?? 'Excluir'}
+              {labels?.delete ?? 'Delete'}
             </MenuItem>
           </>
         ) : null}
@@ -242,8 +242,8 @@ export function ViewSwitcher<S extends AnyViewSwitcherSchema>({
         modified ? (labels?.modified ?? '{label}') : '{label}',
         selected.label,
       )
-    : (labels?.trigger ?? 'Selecionar view')
-  const optionsTemplate = labels?.options ?? 'Opções de {label}'
+    : (labels?.trigger ?? 'Select view')
+  const optionsTemplate = labels?.options ?? 'Options for {label}'
 
   return (
     <ViewSwitcherMenu
@@ -304,7 +304,7 @@ export function ViewSwitcher<S extends AnyViewSwitcherSchema>({
           className="px-2 py-1.5 text-muted-foreground text-sm"
           data-slot="view-switcher-empty"
         >
-          {labels?.empty ?? 'Nenhuma view encontrada'}
+          {labels?.empty ?? 'No views found'}
         </p>
       ) : null}
       {showsUpdate || onCreate ? <Separator /> : null}
@@ -324,7 +324,7 @@ export function ViewSwitcher<S extends AnyViewSwitcherSchema>({
         >
           <ArrowsClockwiseIcon aria-hidden="true" />
           {formatViewSwitcherLabel(
-            labels?.update ?? 'Atualizar view',
+            labels?.update ?? 'Update view',
             selected.label,
           )}
         </PopoverClose>

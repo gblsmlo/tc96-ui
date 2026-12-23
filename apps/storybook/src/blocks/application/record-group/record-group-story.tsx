@@ -3,6 +3,7 @@ import type { RecordGroupFilterValues } from '@tc96/patterns'
 import { type ComponentType, type ReactElement, useState } from 'react'
 import { fn } from 'storybook/test'
 import { ptBRPropertyLabels } from '../../../patterns/properties/properties-labels.ts'
+import { recordGroupLabels } from '../../../vocabulary/pt-br/blocks/application/record-group/shared.ts'
 
 export const recordGroupDecorators: Decorator[] = [
   (Story) => (
@@ -18,6 +19,7 @@ export const recordGroupArgs = {
   defaultOpen: true,
   displayLabels: ptBRPropertyLabels,
   error: '',
+  labels: recordGroupLabels,
   loading: false,
   locale: 'pt-BR',
   onFilterValuesChange: fn(),

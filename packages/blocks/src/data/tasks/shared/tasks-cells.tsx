@@ -69,7 +69,7 @@ export const TasksStatusCell: TasksCell = ({ labels, record, report }) => (
   />
 )
 
-/** The circle before a task's title: empty until the task is done, then the Concluído icon. Pressing it reports an `edit` of `status`, `done` or back to `todo`. */
+/** The circle before a task's title: empty until the task is done, then the Completed icon. Pressing it reports an `edit` of `status`, `done` or back to `todo`. */
 export function TasksCompleteToggle({
   labels,
   record,

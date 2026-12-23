@@ -8,6 +8,10 @@ import { Timeline3 as Timeline3Block } from '@tc96/blocks/application/timeline/t
 import { approvalSteps, currentStepId } from './fixtures/timeline-3.ts'
 import { Timeline4 as Timeline4Block } from '@tc96/blocks/application/timeline/timeline-4'
 import { activityEntries } from './fixtures/timeline-4.ts'
+import { timeline1PtBr } from '../../../vocabulary/pt-br/blocks/application/timeline/timeline-1.ts'
+import { timeline2PtBr } from '../../../vocabulary/pt-br/blocks/application/timeline/timeline-2.ts'
+import { timeline3PtBr } from '../../../vocabulary/pt-br/blocks/application/timeline/timeline-3.ts'
+import { timeline4PtBr } from '../../../vocabulary/pt-br/blocks/application/timeline/timeline-4.ts'
 
 const meta = {
   component: Timeline1Block,
@@ -23,10 +27,7 @@ const meta = {
 export default meta
 
 export const Timeline1: StoryObj<typeof Timeline1Block> = {
-  args: {
-    events,
-    onRetry: fn(),
-  },
+  args: { ...timeline1PtBr, events, onRetry: fn() },
   name: 'Timeline1',
 }
 
@@ -36,7 +37,9 @@ export const Timeline2: StoryObj<typeof Timeline2Block> = {
     releases,
   },
   name: 'Timeline2',
-  render: (args) => <Timeline2Block locale="pt-BR" {...args} />,
+  render: (args) => (
+    <Timeline2Block {...timeline2PtBr} locale="pt-BR" {...args} />
+  ),
 }
 
 export const Timeline3: StoryObj<typeof Timeline3Block> = {
@@ -48,7 +51,7 @@ export const Timeline3: StoryObj<typeof Timeline3Block> = {
     steps: approvalSteps,
   },
   name: 'Timeline3',
-  render: (args) => <Timeline3Block {...args} />,
+  render: (args) => <Timeline3Block {...timeline3PtBr} {...args} />,
 }
 
 export const Timeline4: StoryObj<typeof Timeline4Block> = {
@@ -59,5 +62,5 @@ export const Timeline4: StoryObj<typeof Timeline4Block> = {
     open: true,
   },
   name: 'Timeline4',
-  render: (args) => <Timeline4Block {...args} />,
+  render: (args) => <Timeline4Block {...timeline4PtBr} {...args} />,
 }

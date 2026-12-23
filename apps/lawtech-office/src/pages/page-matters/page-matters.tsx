@@ -1,9 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 import { RecordDialogLegal1 } from '@tc96/blocks/application/record-dialog/legal/record-dialog-legal-1'
-import {
-  RecordPreview1,
-  recordPreview1MatterSchema,
-} from '@tc96/blocks/application/record-preview/record-preview-1'
+import { RecordPreview1 } from '@tc96/blocks/application/record-preview/record-preview-1'
 import {
   Legal1,
   type LegalMatterKind,
@@ -15,6 +12,9 @@ import { matterFilesQuery } from '../../api/matters.ts'
 import { matterFrom } from './matter-dialog.ts'
 import { previewValueOf } from './matter-preview.ts'
 import { mattersDefinition, mattersParts, useMatters } from './use-matters.ts'
+import { recordPreview1MatterSchemaPtBr } from '../../texts/record-preview-1-matter-schema-ui.ts'
+import { recordDialogLegal1PtBr } from '../../texts/record-dialog-legal-1.ts'
+import { recordPreview1PtBr } from '../../texts/record-preview-1.ts'
 
 const timeZone = 'America/Sao_Paulo'
 const currentUserId = 'beatriz'
@@ -86,6 +86,7 @@ export function PageMatters() {
         />
       </PageFrame>
       <RecordPreview1
+        {...recordPreview1PtBr}
         description={previewed?.number ?? undefined}
         displayLabels={ptBRPropertyLabels}
         groups={{
@@ -112,7 +113,7 @@ export function PageMatters() {
         }}
         onRetry={() => void files.refetch()}
         open={previewedId !== null}
-        schema={recordPreview1MatterSchema}
+        schema={recordPreview1MatterSchemaPtBr}
         status={filesStatus()}
         timeZone={timeZone}
         title={previewed?.title}
@@ -123,6 +124,7 @@ export function PageMatters() {
       />
       {catalogs ? (
         <RecordDialogLegal1
+          {...recordDialogLegal1PtBr}
           actions={catalogs.actions}
           clients={clients.map(({ id, label }) => ({
             fallback: initialsOf(label),

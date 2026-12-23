@@ -1,12 +1,26 @@
 export const recordDialogDocumentBody = {
-  label: 'Conteúdo do documento',
-  placeholder: 'Comece a escrever seu documento',
+  label: 'Document content',
+  placeholder: 'Start writing your document',
 } as const
 
-export const recordDialogDocumentUntitled = 'Sem título'
+export const recordDialogDocumentUntitled = 'Untitled'
 
 export const recordDialogDocumentEditTexts = {
-  copyLink: 'Copiar link',
-  submit: 'Salvar documento',
-  title: 'Editar documento',
+  copyLink: 'Copy link',
+  submit: 'Save document',
+  title: 'Edit document',
 } as const
+
+export const defaultRecordDialogDocumentLabels = {
+  bodyLabel: recordDialogDocumentBody.label,
+  bodyPlaceholder: recordDialogDocumentBody.placeholder,
+  copyLink: recordDialogDocumentEditTexts.copyLink,
+  editSubmit: recordDialogDocumentEditTexts.submit,
+  editTitle: recordDialogDocumentEditTexts.title,
+  untitled: recordDialogDocumentUntitled,
+}
+
+export type RecordDialogDocumentLabels = Record<
+  keyof typeof defaultRecordDialogDocumentLabels,
+  string
+>

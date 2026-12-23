@@ -1,8 +1,8 @@
 import type { ArgTypes } from '@storybook/react-vite'
 import type { PropertyVariant } from '@tc96/patterns'
-import { propertyLabels } from '@tc96/primitives/lib/vocabulary'
 import { ptBRPropertyLabels } from '../../properties-labels.ts'
 import { tagOptionLabels, tagOptions } from './tags-data.ts'
+import { propertyLabels } from '../../../../vocabulary/pt-br/vocabulary.ts'
 
 export const tagsDisplays = ['chips', 'count'] as const
 

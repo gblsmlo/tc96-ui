@@ -3,38 +3,38 @@ import type { RecordPropertiesLabels } from '@tc96/patterns/record-properties/co
 
 export const defaultRecordPropertiesLocale = 'en-US'
 
-export const recordPropertiesLabelsPtBr: RecordPropertiesLabels = {
-  loadingValue: (label) => `Carregando ${label}`,
+export const recordPropertiesLabels: RecordPropertiesLabels = {
+  loadingValue: (label) => `Loading ${label}`,
 }
 
-export const recordPropertiesDisplayLabelsPtBr = {
-  date: { clear: 'Limpar data', fallback: 'Sem data' },
+export const recordPropertiesDisplayLabels = {
+  date: { clear: 'Clear date', fallback: 'No date' },
   files: {
-    add: 'Anexar arquivo',
-    remove: (name: string) => `Remover ${name}`,
+    add: 'Attach file',
+    remove: (name: string) => `Remove ${name}`,
   },
   people: {
-    add: 'Adicionar pessoa',
-    count: (count: number) => `${count} ${count === 1 ? 'pessoa' : 'pessoas'}`,
-    empty: 'Nenhuma pessoa encontrada.',
-    loading: 'Carregando pessoas…',
-    remove: 'Remover',
+    add: 'Add person',
+    count: (count: number) => `${count} ${count === 1 ? 'person' : 'people'}`,
+    empty: 'No people found.',
+    loading: 'Loading people…',
+    remove: 'Remove',
   },
-  select: { emptyOption: 'Nenhum', fallback: '—' },
+  select: { emptyOption: 'None', fallback: '—' },
   tags: {
-    add: 'Adicionar tag',
+    add: 'Add tag',
     count: (count: number) => `${count} ${count === 1 ? 'tag' : 'tags'}`,
-    empty: 'Nenhuma tag encontrada.',
-    loading: 'Carregando tags…',
-    remove: 'Remover tag',
+    empty: 'No tags found.',
+    loading: 'Loading tags…',
+    remove: 'Remove tag',
   },
-  text: { copy: 'Copiar', fallback: 'Não informado' },
+  text: { copy: 'Copy', fallback: 'Not provided' },
 } satisfies Required<Omit<RecordPropertyDisplayLabels, 'schedule'>>
 
-export function resolveRecordPropertiesDisplayLabelsPtBr(
+export function resolveRecordPropertiesDisplayLabels(
   labels?: RecordPropertyDisplayLabels,
 ): RecordPropertyDisplayLabels {
-  const base = recordPropertiesDisplayLabelsPtBr
+  const base = recordPropertiesDisplayLabels
   return {
     date: { ...base.date, ...labels?.date },
     files: { ...base.files, ...labels?.files },

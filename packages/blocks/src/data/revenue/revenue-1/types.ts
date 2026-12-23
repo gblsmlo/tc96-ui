@@ -52,6 +52,6 @@ export interface RevenueRenewalsPartsOptions {
   readonly format: RevenueFormat
   /** The filter conditions the chips show; without it there are no chips. */
   readonly conditions?: readonly RevenueRenewalsCondition[]
-  /** The options of the Responsável condition. */
+  /** The options of the Owner condition. */
   readonly owners: readonly RevenueRenewalsPerson[]
 }

@@ -53,6 +53,11 @@ import {
   PRICE_NEGATIVE_MESSAGE,
   RenewalsGrid,
 } from './data-grid-table-blocks.tsx'
+import {
+  dataGridPaginationPtBr,
+  dataGridPtBr,
+  dataGridSelectColumnPtBr,
+} from '../../vocabulary/pt-br/patterns/data-grid.ts'
 
 const meta = {
   args: dataGridControlArgs,
@@ -380,6 +385,7 @@ function LedgerGrid({
 
   return (
     <DataGrid<Transaction>
+      {...dataGridPtBr}
       aria-label="Extrato"
       loadingMore={loadingMore || loading}
       maxHeight={320}
@@ -630,7 +636,9 @@ function QueueGrid({
     ...(onExpandedChange ? { onExpandedChange } : {}),
   })
 
-  return <DataGrid aria-label="Fila de tarefas" table={table} />
+  return (
+    <DataGrid {...dataGridPtBr} aria-label="Fila de tarefas" table={table} />
+  )
 }
 
 function ControlledQueueGrid({
@@ -730,7 +738,7 @@ function SwappableSubRowsGrid() {
       <Button onClick={() => setWithSubTasks(false)} type="button">
         Remover subtarefas
       </Button>
-      <DataGrid aria-label="Fila de tarefas" table={table} />
+      <DataGrid {...dataGridPtBr} aria-label="Fila de tarefas" table={table} />
     </>
   )
 }
@@ -918,7 +926,7 @@ const accounts: Account[] = [
 const regions = [...new Set(accounts.map((account) => account.region))]
 
 const groupCellsColumns: DataGridColumnDef<Account>[] = [
-  createSelectColumn<Account>(),
+  createSelectColumn<Account>(dataGridSelectColumnPtBr),
   {
     accessorKey: 'name',
     header: 'Conta',
@@ -978,6 +986,7 @@ function AccountsGrid({
 
   return (
     <DataGrid<Account>
+      {...dataGridPtBr}
       aria-label="Contas por região"
       getRowGroup={(account) => account.region}
       table={table}
@@ -1252,6 +1261,7 @@ function RulesGrid({
 
   return (
     <DataGrid<RoutingRule>
+      {...dataGridPtBr}
       aria-label="Regras de roteamento"
       rowDragAnnouncements={announcements}
       table={table}
@@ -1534,17 +1544,20 @@ export const PageSizeSelectorNeedsOptionsAndCallback: Story = {
   render: () => (
     <div className="flex flex-col gap-4">
       <DataGridPagination
+        {...dataGridPaginationPtBr}
         label="Só opções"
         pageSizeLabel="Linhas por página"
         pageSizeOptions={[5, 10]}
         table={pagedTable(false)}
       />
       <DataGridPagination
+        {...dataGridPaginationPtBr}
         label="Só retorno"
         pageSizeLabel="Linhas por página"
         table={pagedTable(true)}
       />
       <DataGridPagination
+        {...dataGridPaginationPtBr}
         label="Completa"
         pageSizeLabel="Linhas por página"
         pageSizeOptions={[5, 10]}
@@ -1576,6 +1589,7 @@ export const LoadingDisablesThePagination: Story = {
   tags: ['!dev', '!autodocs'],
   render: () => (
     <DataGridPagination
+      {...dataGridPaginationPtBr}
       label="Carregando"
       loading
       pageSizeLabel="Linhas por página"
@@ -2044,6 +2058,7 @@ function AnatomyGrid() {
 
   return (
     <DataGrid
+      {...dataGridPtBr}
       aria-label="Anatomy"
       getRowGroup={(record) => record.group}
       table={table}

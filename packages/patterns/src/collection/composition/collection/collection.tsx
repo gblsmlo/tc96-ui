@@ -55,6 +55,7 @@ import { resolveCollectionColumns } from '../../lib/resolve-collection-columns'
 import { resolveCollectionSettings } from '../../lib/resolve-collection-settings'
 import {
   formatCollectionText,
+  pluralCollectionText,
   resolveCollectionTexts,
 } from '../../lib/resolve-collection-texts'
 import { resolveCollectionToolbar } from '../../lib/resolve-collection-toolbar'
@@ -447,6 +448,9 @@ export function Collection<
     [definition, descriptions],
   )
   const completedField = definition.record.subRecords?.completed
+  const moveLabelOf = useLatestCallback((label: string) =>
+    formatCollectionText(resolved.moveRecord, { label }),
+  )
   const toggleLabelOf = useLatestCallback(
     (record: CollectionRow<D>, expanded: boolean) =>
       formatCollectionText(
@@ -752,7 +756,18 @@ export function Collection<
           }
           parentLabel={parentLabel}
           renderField={renderField}
-          texts={resolved}
+          texts={{
+            ...resolved,
+            draftCompleted: resolved.subRecordDraftCompleted,
+            draftTitle: resolved.subRecordDraft,
+            openRecord: (title) =>
+              formatCollectionText(resolved.openRecord, { label: title }),
+            progress: (completed, total) =>
+              formatCollectionText(
+                pluralCollectionText(resolved.checklistProgress, total, locale),
+                { completed, total },
+              ),
+          }}
         />
       )
     }
@@ -1155,6 +1170,24 @@ export function Collection<
                     calendar && renderers.calendar
                       ? {
                           ...calendar,
+                          labels: {
+                            allDay: resolved.allDay,
+                            moveRecord: moveLabelOf,
+                            showAll: (count, day) =>
+                              formatCollectionText(resolved.showAllRecords, {
+                                count,
+                                day,
+                              }),
+                            showMore: (count, day) =>
+                              formatCollectionText(
+                                pluralCollectionText(
+                                  resolved.showMoreRecords,
+                                  count,
+                                  locale,
+                                ),
+                                { count, day },
+                              ),
+                          },
                           loadingLabel: resolved.loading,
                           locale,
                           onRecordReschedule: reschedules
@@ -1175,6 +1208,8 @@ export function Collection<
                   emptyMessage={emptyMessage}
                   kanban={{
                     emptyGroupLabel: resolved.emptyColumn,
+                    getRecordMoveLabel: moveLabelOf,
+                    mobileColumnLabel: resolved.kanbanColumn,
                     ...moves,
                     ...(renderKanbanGroup === undefined
                       ? {}

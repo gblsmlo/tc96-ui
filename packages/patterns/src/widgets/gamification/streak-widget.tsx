@@ -15,7 +15,7 @@ export interface StreakWidgetProps extends Omit<
 > {
   /** Control shown at the end of the header, such as a link or a menu. */
   action?: ReactNode
-  /** Screen reader text of an active day. Defaults to `estudou`. */
+  /** Screen reader text of an active day. Defaults to `studied`. */
   activeLabel?: string
   /**
    * Color of the icon and of the active days. Defaults to `var(--warning-
@@ -25,38 +25,38 @@ export interface StreakWidgetProps extends Omit<
   /** Days in a row. */
   days: number
   /**
-   * Text after the streak; receives the days. Defaults to `dia seguido` or
-   * `dias seguidos`.
+   * Text after the streak; receives the days. Defaults to `day in a row` or
+   * `days in a row`.
    */
   daysLabel?: (days: number) => ReactNode
-  /** Screen reader text of an inactive day. Defaults to `sem estudo`. */
+  /** Screen reader text of an inactive day. Defaults to `no study`. */
   inactiveLabel?: string
-  /** Accessible name of the week list. Defaults to `Dias de estudo`. */
+  /** Accessible name of the week list. Defaults to `Study days`. */
   listLabel?: string
   /** Card heading; also names the card region. */
   title: ReactNode
-  /** Screen reader text of the current day. Defaults to `hoje`. */
+  /** Screen reader text of the current day. Defaults to `today`. */
   todayLabel?: string
   /** Days of the week in display order. */
   week: readonly StreakDay[]
-  /** Caption above the week. Defaults to `Últimos 7 dias`. */
+  /** Caption above the week. Defaults to `Last 7 days`. */
   weekLabel?: ReactNode
 }
 
 /** Card with the streak count and the days of the week. */
 export function StreakWidget({
   action,
-  activeLabel = 'estudou',
+  activeLabel = 'studied',
   className,
   color = 'var(--warning-foreground)',
   days,
-  daysLabel = (value) => (value === 1 ? 'dia seguido' : 'dias seguidos'),
-  inactiveLabel = 'sem estudo',
-  listLabel = 'Dias de estudo',
+  daysLabel = (value) => (value === 1 ? 'day in a row' : 'days in a row'),
+  inactiveLabel = 'no study',
+  listLabel = 'Study days',
   title,
-  todayLabel = 'hoje',
+  todayLabel = 'today',
   week,
-  weekLabel = 'Últimos 7 dias',
+  weekLabel = 'Last 7 days',
   ...props
 }: Readonly<StreakWidgetProps>): ReactElement {
   const titleId = useId()

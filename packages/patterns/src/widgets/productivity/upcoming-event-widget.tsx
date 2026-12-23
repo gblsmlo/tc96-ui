@@ -17,7 +17,7 @@ export interface UpcomingEventWidgetProps
   extends
     Omit<ComponentProps<'div'>, 'children' | 'onCopy' | 'title'>,
     DateFormatOptions {
-  /** Accessible name of the copy button. Defaults to `Copiar link`. */
+  /** Accessible name of the copy button. Defaults to `Copy link`. */
   copyLabel?: string
   /** End of the event. */
   end: Date
@@ -25,7 +25,7 @@ export interface UpcomingEventWidgetProps
   eyebrow?: ReactNode
   /** Meeting link; the join row is hidden when omitted. */
   joinHref?: string
-  /** Text of the join button. Defaults to `Entrar na reunião`. */
+  /** Text of the join button. Defaults to `Join meeting`. */
   joinLabel?: ReactNode
   /** Meeting link as shown to the reader, next to the copy button. */
   joinText?: ReactNode
@@ -60,12 +60,12 @@ function percent(value: number): string {
 /** Card with an event timeline and a button to join its meeting. */
 export function UpcomingEventWidget({
   className,
-  copyLabel = 'Copiar link',
+  copyLabel = 'Copy link',
   end,
   eyebrow,
   hourCycle,
   joinHref,
-  joinLabel = 'Entrar na reunião',
+  joinLabel = 'Join meeting',
   joinText,
   live = false,
   locale,

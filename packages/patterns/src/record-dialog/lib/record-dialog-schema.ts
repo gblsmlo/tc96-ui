@@ -57,6 +57,8 @@ export interface RecordDialogTexts {
   readonly submitting?: string
   readonly cancel?: string
   readonly close?: string
+  /** What an empty property without a `placeholder` shows, with `{property}` where its label goes. Defaults to "No {property}". */
+  readonly emptyValue?: string
   readonly createMore?: string
   readonly titleRequired?: string
   readonly saveFailed?: string

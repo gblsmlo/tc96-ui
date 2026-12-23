@@ -9,7 +9,6 @@ import {
   useDataTable,
 } from '@tc96/patterns'
 import { Checkbox } from '@tc96/primitives/checkbox'
-import { propertyLabels } from '@tc96/primitives/lib/vocabulary'
 import { type ReactElement, useCallback, useMemo } from 'react'
 import { DescriptionSegments } from '../collection/fixtures/description-segments'
 import {
@@ -23,6 +22,9 @@ import {
 import { useTasks } from '../collection/fixtures/task-renderers'
 import { initialTasks, type Task } from '../collection/fixtures/tasks'
 import type { DataTableControls } from './data-table-controls.ts'
+import { propertyLabels } from '../../vocabulary/pt-br/vocabulary.ts'
+import { dataGridPaginationPtBr } from '../../vocabulary/pt-br/patterns/data-grid.ts'
+import { dataTablePtBr } from '../../vocabulary/pt-br/patterns/data-table.ts'
 
 export const PLAYGROUND_PAGE_SIZE = 5
 
@@ -208,6 +210,7 @@ function PlaygroundTable({
   return (
     <div className="flex min-w-0 flex-col gap-2">
       <DataTable<Task>
+        {...dataTablePtBr}
         aria-label="Tarefas do lançamento"
         bordered={bordered}
         defaultAggregations={footer ? { estimate: 'sum', title: 'count' } : {}}
@@ -225,7 +228,9 @@ function PlaygroundTable({
             }
           : {})}
       />
-      {pagination && !loading ? <DataGridPagination table={table} /> : null}
+      {pagination && !loading ? (
+        <DataGridPagination {...dataGridPaginationPtBr} table={table} />
+      ) : null}
     </div>
   )
 }

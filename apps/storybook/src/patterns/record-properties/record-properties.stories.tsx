@@ -1,6 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { RecordProperties } from '@tc96/patterns'
-import { statusLabels } from '@tc96/primitives/lib/vocabulary'
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
 import {
   taskDisplayLabels,
@@ -9,6 +8,7 @@ import {
   taskPropertiesSchema,
   taskPropertiesValue,
 } from './fixtures/task-properties.tsx'
+import { statusLabels } from '../../vocabulary/pt-br/vocabulary.ts'
 
 const meta = {
   args: {

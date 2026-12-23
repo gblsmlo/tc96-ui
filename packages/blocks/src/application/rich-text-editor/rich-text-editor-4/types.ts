@@ -1,4 +1,7 @@
-import type { RichTextValue } from '@tc96/patterns/rich-text-editor'
+import type {
+  RichTextContentLabels,
+  RichTextValue,
+} from '@tc96/patterns/rich-text-editor'
 import type { Awareness } from 'y-protocols/awareness'
 import type * as Y from 'yjs'
 
@@ -39,6 +42,8 @@ export interface RichTextEditor4Thread {
 }
 
 export interface RichTextEditor4Labels {
+  /** Texts of the to-do checkbox and of the table resize handle; each one defaults to English. */
+  content?: Partial<RichTextContentLabels>
   blocks: { blockquote: string; h2: string; h3: string }
   comments: {
     cancel: string

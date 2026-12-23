@@ -44,13 +44,13 @@ import {
   toZonedDateTime,
 } from '@tc96/patterns'
 import { Badge } from '@tc96/primitives/badge'
-import {
-  emptyValueLabels,
-  propertyLabels,
-} from '@tc96/primitives/lib/vocabulary'
 import { Text } from '@tc96/primitives/text'
 import { ToggleGroup, ToggleGroupItem } from '@tc96/primitives/toggle-group'
 import { type ReactNode, useState } from 'react'
+import {
+  emptyValueLabels,
+  propertyLabels,
+} from '../../../vocabulary/pt-br/vocabulary.ts'
 
 type Area = 'finance' | 'legal' | 'sales'
 

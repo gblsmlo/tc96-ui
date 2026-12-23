@@ -32,7 +32,7 @@ export interface SettingsCatalog4Stage {
 /** Action ids that `onStageAction` reports. */
 export type SettingsCatalog4Action = 'edit' | 'move-up' | 'move-down' | 'delete'
 
-/** The texts of the block; every key has a pt-BR default. */
+/** The texts of the block; every key has an English default. */
 export interface SettingsCatalog4Labels extends SettingsLoadLabels {
   actions: (name: string) => string
   cancel: string
@@ -61,7 +61,7 @@ export interface SettingsCatalog4Labels extends SettingsLoadLabels {
 export interface SettingsCatalog4Props extends SettingsLoadProps {
   /** Merged into the root element's classes. */
   className?: string
-  /** Overrides the pt-BR texts of the block; keys left out keep their defaults. */
+  /** Overrides the English texts of the block; keys left out keep their defaults. */
   labels?: Partial<SettingsCatalog4Labels>
   /** Called with the id of the stage and the action picked in its row menu. */
   onStageAction?: (stageId: string, action: SettingsCatalog4Action) => void

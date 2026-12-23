@@ -95,9 +95,9 @@ export interface ViewSwitcherSearchProps {
 
 /** Search box that filters the views listed in the popup. */
 export function ViewSwitcherSearch({
-  label = 'Buscar views',
+  label = 'Search views',
   onValueChange,
-  placeholder = 'Buscar views...',
+  placeholder = 'Search views...',
   value,
 }: Readonly<ViewSwitcherSearchProps>): ReactElement {
   return (
@@ -184,7 +184,7 @@ export function ViewSwitcherItem({
   label,
   onSelect,
   options,
-  optionsLabel = `Opções de ${label}`,
+  optionsLabel = `Options for ${label}`,
   selected = false,
 }: Readonly<ViewSwitcherItemProps>): ReactElement {
   const close = useContext(ViewSwitcherCloseContext)
@@ -253,7 +253,7 @@ export interface ViewSwitcherCreateProps {
 
 /** Action at the end of the popup that creates a new view. */
 export function ViewSwitcherCreate({
-  label = 'Criar nova view',
+  label = 'Create view',
   onClick,
 }: Readonly<ViewSwitcherCreateProps>): ReactElement {
   return (

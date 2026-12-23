@@ -12,6 +12,12 @@ import { List5 as List5Block } from '@tc96/blocks/application/list/list-5'
 import { modules } from './fixtures/list-5.ts'
 import { List6 as List6Block } from '@tc96/blocks/application/list/list-6'
 import { movers } from './fixtures/list-6.ts'
+import { list1PtBr } from '../../../vocabulary/pt-br/blocks/application/list/list-1.ts'
+import { list2PtBr } from '../../../vocabulary/pt-br/blocks/application/list/list-2.ts'
+import { list3PtBr } from '../../../vocabulary/pt-br/blocks/application/list/list-3.ts'
+import { list4PtBr } from '../../../vocabulary/pt-br/blocks/application/list/list-4.ts'
+import { list5PtBr } from '../../../vocabulary/pt-br/blocks/application/list/list-5.ts'
+import { list6PtBr } from '../../../vocabulary/pt-br/blocks/application/list/list-6.ts'
 
 const meta = {
   component: List1Block,
@@ -29,36 +35,36 @@ const meta = {
 export default meta
 
 export const List1: StoryObj<typeof List1Block> = {
-  args: { metrics, onRetry: fn() },
+  args: { ...list1PtBr, metrics, onRetry: fn() },
   name: 'List1',
 }
 
 export const List2: StoryObj<typeof List2Block> = {
   args: { entries, onRangeChange: fn(), onRetry: fn(), range: '30d' },
   name: 'List2',
-  render: (args) => <List2Block locale="pt-BR" {...args} />,
+  render: (args) => <List2Block {...list2PtBr} locale="pt-BR" {...args} />,
 }
 
 export const List3: StoryObj<typeof List3Block> = {
   args: { onPeriodChange: fn(), onRetry: fn(), period: 'month', transactions },
   name: 'List3',
-  render: (args) => <List3Block locale="pt-BR" {...args} />,
+  render: (args) => <List3Block {...list3PtBr} locale="pt-BR" {...args} />,
 }
 
 export const List4: StoryObj<typeof List4Block> = {
   args: { integrations, onConnect: fn(), onRetry: fn() },
   name: 'List4',
-  render: (args) => <List4Block {...args} />,
+  render: (args) => <List4Block {...list4PtBr} {...args} />,
 }
 
 export const List5: StoryObj<typeof List5Block> = {
   args: { modules, onAdd: fn(), onBrowseMore: fn(), onRetry: fn() },
   name: 'List5',
-  render: (args) => <List5Block {...args} />,
+  render: (args) => <List5Block {...list5PtBr} {...args} />,
 }
 
 export const List6: StoryObj<typeof List6Block> = {
   args: { movers, onQueryChange: fn(), onRetry: fn(), query: '' },
   name: 'List6',
-  render: (args) => <List6Block locale="pt-BR" {...args} />,
+  render: (args) => <List6Block {...list6PtBr} locale="pt-BR" {...args} />,
 }

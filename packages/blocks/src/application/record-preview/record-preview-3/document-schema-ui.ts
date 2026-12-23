@@ -5,7 +5,7 @@ import { scheduleRecordGroupSchema } from '../shared/record-group/fields/schedul
 
 export const recordPreview3DocumentSchema = defineRecordPreview({
   display: 'groups',
-  labels: { fallbackTitle: 'Documento', loading: 'Carregando documento' },
+  labels: { fallbackTitle: 'Document', loading: 'Loading document' },
   sections: [
     { id: 'cover', kind: 'slot' },
     { group: propertiesRecordGroupSchema, id: 'properties', kind: 'group' },

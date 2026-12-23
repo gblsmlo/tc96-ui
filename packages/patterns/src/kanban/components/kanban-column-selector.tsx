@@ -25,7 +25,7 @@ export function KanbanColumnSelector({
   columns,
   hint,
   id,
-  label = 'Coluna',
+  label = 'Column',
   value,
   onValueChange,
 }: KanbanColumnSelectorProps) {

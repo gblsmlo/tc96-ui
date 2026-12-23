@@ -6,13 +6,13 @@ import type { Signup2Labels } from './types'
 
 export const defaultSignup2Labels: Signup2Labels = {
   ...defaultAuthNewPasswordLabels,
-  description: 'Preencha os dados para começar.',
+  description: 'Fill in your details to get started.',
   email: defaultAuthCommonLabels.email,
   errorTitle: defaultAuthCommonLabels.errorTitle,
   hidePassword: defaultAuthCommonLabels.hidePassword,
-  name: 'Nome',
+  name: 'Name',
   password: defaultAuthCommonLabels.password,
   showPassword: defaultAuthCommonLabels.showPassword,
-  submit: 'Criar conta',
-  title: 'Criar conta',
+  submit: 'Create account',
+  title: 'Create account',
 }

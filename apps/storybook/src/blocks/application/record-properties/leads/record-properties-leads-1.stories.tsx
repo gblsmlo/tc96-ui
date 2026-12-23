@@ -2,9 +2,15 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { RecordPropertiesLeads1 } from '@tc96/blocks/application/record-properties/leads/record-properties-leads-1/record-properties-leads-1'
 import { fn } from 'storybook/test'
 import { recordPropertiesLeads1 } from '../fixtures/domains.ts'
+import { recordPropertiesLeads1PtBr } from '../../../../vocabulary/pt-br/blocks/application/record-properties/leads/record-properties-leads-1.ts'
 
 const meta = {
-  args: { ...recordPropertiesLeads1, locale: 'pt-BR', onValueChange: fn() },
+  args: {
+    ...recordPropertiesLeads1PtBr,
+    ...recordPropertiesLeads1,
+    locale: 'pt-BR',
+    onValueChange: fn(),
+  },
   component: RecordPropertiesLeads1,
   decorators: [
     (Story) => (

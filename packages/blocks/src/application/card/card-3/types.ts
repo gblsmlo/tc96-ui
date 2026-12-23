@@ -19,7 +19,7 @@ export interface Card3Profile {
   stats: Card3Stat[]
 }
 
-/** Texts of `Card3`; every key has a pt-BR default. */
+/** Texts of `Card3`; every key has an English default. */
 export interface Card3Labels extends CardLoadLabels {
   follow: string
   message: string
@@ -31,7 +31,7 @@ export interface Card3Labels extends CardLoadLabels {
 export interface Card3Props extends CardLoadProps {
   /** Extra classes merged into the root element. */
   className?: string
-  /** Texts of the block; any key left out keeps its pt-BR default. */
+  /** Texts of the block; any key left out keeps its English default. */
   labels?: Partial<Card3Labels>
   /** Locale used to format the stat numbers. Defaults to `en-US`. */
   locale?: string

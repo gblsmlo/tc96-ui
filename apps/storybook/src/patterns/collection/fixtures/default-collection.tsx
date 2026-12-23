@@ -33,18 +33,20 @@ import {
   createPriorityOptions,
   createStatusOptions,
 } from '@tc96/primitives/lib/vocabulary'
+import {
+  priorityLabels,
+  statusLabels,
+} from '../../../vocabulary/pt-br/vocabulary.ts'
 
-export const itemStatusOptions = createStatusOptions([
-  'todo',
-  'in-progress',
-  'done',
-])
+export const itemStatusOptions = createStatusOptions(
+  ['todo', 'in-progress', 'done'],
+  statusLabels,
+)
 
-export const itemPriorityOptions = createPriorityOptions([
-  'high',
-  'medium',
-  'low',
-])
+export const itemPriorityOptions = createPriorityOptions(
+  ['high', 'medium', 'low'],
+  priorityLabels,
+)
 
 export type ItemStatus = (typeof itemStatusOptions)[number]['value']
 

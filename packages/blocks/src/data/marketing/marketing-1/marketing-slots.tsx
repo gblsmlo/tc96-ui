@@ -33,7 +33,7 @@ export function MarketingSearch({
   )
 }
 
-/** Exportar at the end of the toolbar: reports the `export` event. */
+/** Export at the end of the toolbar: reports the `export` event. */
 export function MarketingExportButton({ report, texts }: MarketingSlotProps) {
   return (
     <ToolbarButton

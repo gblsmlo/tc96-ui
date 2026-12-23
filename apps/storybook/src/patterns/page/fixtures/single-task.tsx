@@ -26,6 +26,7 @@ import {
   taskPropertiesSchema,
   useTaskProperties,
 } from '../../record-properties/fixtures/task-properties.tsx'
+import { checklistPtBr } from '../../../vocabulary/pt-br/patterns/checklist.ts'
 
 const documentLinks = [
   {
@@ -148,6 +149,7 @@ export function TaskDocumentsCard() {
 export function TaskChecklist() {
   return (
     <Checklist
+      {...checklistPtBr}
       {...useTaskSteps()}
       ariaLabel="Subtarefas"
       locale="pt-BR"

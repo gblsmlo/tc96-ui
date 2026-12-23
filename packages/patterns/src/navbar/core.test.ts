@@ -10,7 +10,7 @@ test('labels override only the texts that were passed', () => {
 
 test('the overflow text agrees with the number of people', () => {
   expect([1, 2].map(defaultNavbarLabels.peopleOverflow)).toEqual([
-    'Mais 1 pessoa',
-    'Mais 2 pessoas',
+    '1 more person',
+    '2 more people',
   ])
 })

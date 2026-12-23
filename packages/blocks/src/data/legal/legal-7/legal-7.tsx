@@ -11,7 +11,7 @@ export type Legal7Props<
   D extends CollectionDefinition = typeof legal7Definition,
 > = LegalBlockProps<D>
 
-/** Clientes: the clients of the office as a Tabela, or as a Kanban by Status or Responsável, with the contact, the active cases and the contracts. Controlled like `Collection`: it never fetches, filters, sorts, pages or edits records; every gesture reaches `onStateChange` or `onAction`. */
+/** Clients: the clients of the office as a Table, or as a Kanban by Status or Owner, with the contact, the active cases and the contracts. Controlled like `Collection`: it never fetches, filters, sorts, pages or edits records; every gesture reaches `onStateChange` or `onAction`. */
 export function Legal7<
   const D extends CollectionDefinition = typeof legal7Definition,
 >(props: Legal7Props<D>): ReactNode {

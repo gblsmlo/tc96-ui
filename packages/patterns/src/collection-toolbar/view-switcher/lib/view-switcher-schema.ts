@@ -39,11 +39,11 @@ export interface ViewSwitcherLabels {
   readonly empty?: string
   /** Trigger text while `modified`; `{label}` is the selected view. Defaults to `{label}`. */
   readonly modified?: string
-  /** Name of a view's options button; `{label}` is the view. Defaults to `Opções de {label}`. */
+  /** Name of a view's options button; `{label}` is the view. Defaults to `Options for {label}`. */
   readonly options?: string
   readonly rename?: string
   readonly trigger?: string
-  /** Text of the update item; `{label}` is the selected view. Defaults to `Atualizar view`. */
+  /** Text of the update item; `{label}` is the selected view. Defaults to `Update view`. */
   readonly update?: string
 }
 

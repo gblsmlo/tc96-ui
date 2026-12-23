@@ -32,7 +32,7 @@ export function InventorySearch({
   )
 }
 
-/** The save bar below the table, drawn only when `options.unsavedCount` is set: the unsaved count, Descartar and Salvar alterações, which report the `discard` and `save` events. */
+/** The save bar below the table, drawn only when `options.unsavedCount` is set: the unsaved count, Discard and Save changes, which report the `discard` and `save` events. */
 export function InventorySaveBar({
   options,
   report,

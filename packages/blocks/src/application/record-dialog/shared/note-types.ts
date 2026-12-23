@@ -1,8 +1,10 @@
 import type {
+  RecordDialogDefinition,
   RecordDialogFormProps,
   RecordDialogValue,
 } from '@tc96/patterns/record-dialog/core'
 import type { RichTextValue } from '@tc96/patterns/rich-text-editor/rich-text-editor'
+import type { RecordDialogNoteLabels } from './note-labels'
 import type { NoteRecordDialogSchema } from './note-schema-ui'
 
 export type RecordDialogNoteFormValues =
@@ -35,8 +37,12 @@ export interface RecordDialogNoteProps extends Omit<
 > {
   /** The note to edit; without it, the dialog creates one. */
   note?: RecordDialogNote | null
+  /** Overrides the texts of the body, of the copy link button and of the edit dialog. */
+  labels?: Partial<RecordDialogNoteLabels>
   /** Called with the note id by the copy link button, which shows only while editing and when this is passed. */
   onCopyLink?: (id: string) => void
+  /** The schema of the dialog with the app's own texts and choices, built with `extendRecordDialog(noteRecordDialogSchema, …)`; it keeps the property ids. Defaults to `noteRecordDialogSchema`. */
+  schema?: RecordDialogDefinition
   /** Called with the values when the user submits; the app creates or updates the note. A rejection shows its message in the dialog. */
   onSave: (values: RecordDialogNoteValues) => void | Promise<void>
 }

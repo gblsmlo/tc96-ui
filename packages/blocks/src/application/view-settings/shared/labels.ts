@@ -3,12 +3,12 @@ import type { ViewSettingsBlockLabels, ViewSettingsFilterValues } from './types'
 
 export const defaultViewSettingsLabels: ViewSettingsBlockLabels = {
   clear: viewSettingsLabels.clearFilters,
-  comfortable: 'Confortável',
-  compact: 'Compacta',
-  density: 'Densidade',
+  comfortable: 'Comfortable',
+  compact: 'Compact',
+  density: 'Density',
   display: viewSettingsLabels.display,
   filters: viewSettingsLabels.filters,
-  reset: 'Redefinir',
+  reset: 'Reset',
   save: viewSettingsLabels.savePreference,
   sort: viewSettingsLabels.sortBy,
   trigger: viewSettingsLabels.display,

@@ -44,7 +44,7 @@ type ProjectsContextProps<
   TOptions,
   TRecord,
 > = Omit<CollectionProps<D, TOptions>, 'definition' | 'parts' | 'records'> & {
-  /** The screen: `queue` is the task queue whose tasks expand into sub-tasks, `tasks` is the team's task collection as a Tabela or a Kanban. */
+  /** The screen: `queue` is the task queue whose tasks expand into sub-tasks, `tasks` is the team's task collection as a Table or a Kanban. */
   context: K
   /** Overrides the context's definition, typically produced with `extendCollection`. */
   definition?: D
@@ -64,7 +64,7 @@ export type ProjectsQueueProps<
 > & {
   /** The search text; when set, the toolbar shows the search field, which reports the `search` event on every keystroke. */
   search?: string
-  /** The selected tab; when set, the Todas, Ativas and Backlog tabs show under the toolbar and report the `view` event. */
+  /** The selected tab; when set, the All, Ativas and Backlog tabs show under the toolbar and report the `view` event. */
   view?: ProjectsQueueView
   /** The count badge of each tab. */
   viewCounts?: ProjectsQueueViewCounts
@@ -230,10 +230,10 @@ function ProjectsTasks({
 /**
  * The one projects block, built on `Collection` with one definition and
  * one parts map per `context`: `projectsViews` and `projectsParts`. `queue`
- * lists tasks that expand into their sub-tasks, with the Mostrar subtarefas
- * switch, the search and the Todas, Ativas and Backlog tabs, the last two
+ * lists tasks that expand into their sub-tasks, with the Show subtasks
+ * switch, the search and the All, Ativas and Backlog tabs, the last two
  * reported as an `event`; `tasks` is the team's tasks as a
- * Tabela or a Kanban, with sub-tasks, groupings, edits in place, saved views,
+ * Table or a Kanban, with sub-tasks, groupings, edits in place, saved views,
  * selection actions and pagination. Changing `context` mounts the screen
  * anew. Controlled: it never fetches, filters, sorts, pages or edits tasks;
  * every gesture reaches `onStateChange` or `onAction`.

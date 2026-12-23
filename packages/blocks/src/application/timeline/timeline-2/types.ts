@@ -23,7 +23,7 @@ export interface Timeline2Release {
   version: string
 }
 
-/** The texts of `Timeline2`, with pt-BR defaults. */
+/** The texts of `Timeline2`, with English defaults. */
 export interface Timeline2Labels {
   /** Description of the empty state. */
   emptyDescription: string

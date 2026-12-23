@@ -65,6 +65,7 @@ import {
   type RecordGroupStateArgs,
   recordGroupStates,
 } from './record-group-layouts.tsx'
+import { checklistPtBr } from '../../vocabulary/pt-br/patterns/checklist.ts'
 
 const excludedControls = [
   'actionsAlign',
@@ -834,6 +835,7 @@ export const PlainChecklistTakesTheRowHeight: ControlsStory = {
   render: () => (
     <RecordGroup title="Tarefas" variant="inset">
       <Checklist
+        {...checklistPtBr}
         ariaLabel="Lista de tarefas"
         items={[
           { completed: true, id: 'extracts', title: 'Baixar extratos de 2024' },

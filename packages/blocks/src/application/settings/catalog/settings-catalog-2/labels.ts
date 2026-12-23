@@ -3,10 +3,9 @@ import type { SettingsCatalog2Labels } from './types'
 
 export const defaultSettingsCatalog2Labels: SettingsCatalog2Labels = {
   ...defaultSettingsLoadLabels,
-  errorTitle: 'Não foi possível carregar os SLAs',
-  loading: 'Carregando SLAs',
-  description:
-    'Aplique prazos às issues que correspondem às regras de automação',
-  enable: 'Ativar SLAs',
+  errorTitle: 'Could not load the SLAs',
+  loading: 'Loading SLAs',
+  description: 'Apply deadlines to the issues that match the automation rules',
+  enable: 'Enable SLAs',
   title: 'SLAs',
 }

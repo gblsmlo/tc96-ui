@@ -3,10 +3,10 @@ import type { Card3Labels } from './types'
 
 export const defaultCard3Labels: Card3Labels = {
   ...defaultCardLoadLabels,
-  errorTitle: 'Não foi possível carregar o perfil',
-  loading: 'Carregando perfil',
-  title: 'Perfil',
-  follow: 'Seguir',
-  message: 'Mensagem',
-  stats: 'Números',
+  errorTitle: 'Could not load the profile',
+  loading: 'Loading profile',
+  title: 'Profile',
+  follow: 'Follow',
+  message: 'Message',
+  stats: 'Numbers',
 }

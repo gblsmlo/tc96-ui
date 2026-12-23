@@ -11,7 +11,7 @@ type TeamSlotProps = CollectionSlotProps<
   TeamPartsOptions
 >
 
-/** Mostrar membros pausados, drawn only when `options.showPaused` is set: a switch that reports the `showPaused` event with the next value. */
+/** Show paused members, drawn only when `options.showPaused` is set: a switch that reports the `showPaused` event with the next value. */
 export function TeamShowPaused({ options, report, texts }: TeamSlotProps) {
   const labelId = useId()
   if (options.showPaused === undefined) return null

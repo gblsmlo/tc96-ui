@@ -3,11 +3,9 @@ import {
   Tasks1,
   type Tasks1Props,
   type TasksTask,
-  tasks1Definition,
   tasks1Parts,
   tasksPriorities,
 } from '@tc96/blocks/data/tasks/tasks-1'
-import { tasks2Definition } from '@tc96/blocks/data/tasks/tasks-2'
 import { extendCollection } from '@tc96/patterns/collection/core'
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
 import { metaComponent } from '../../../test-utils/meta-component.ts'
@@ -33,6 +31,8 @@ import {
   tasks2People,
   tasks2Tags,
 } from './fixtures/tasks2.ts'
+import { tasks1DefinitionPtBr } from '../../../vocabulary/pt-br/blocks/data/tasks/tasks-1/tasks-1-definition.ts'
+import { tasks2DefinitionPtBr } from '../../../vocabulary/pt-br/blocks/data/tasks/tasks-2/tasks-2-definition.ts'
 
 const pageSize = 20
 
@@ -119,7 +119,9 @@ export function TasksScreen({ records, people, kinds, tags, state, onStateChange
     },
     layout: 'padded',
   },
-  render: (args) => <Tasks1 locale="pt-BR" {...args} />,
+  render: (args) => (
+    <Tasks1 definition={tasks1DefinitionPtBr} locale="pt-BR" {...args} />
+  ),
   title: 'Blocks/Data/Tasks',
 } satisfies Meta<Tasks1Props>
 
@@ -174,7 +176,7 @@ const cardOf = (canvasElement: HTMLElement, title: string) => {
 
 const subtasksCount = (canvasElement: HTMLElement) =>
   within(cardOf(canvasElement, treeTitle)).getByRole('button', {
-    name: tasks2Definition.texts.subRecordsOf.replace('{label}', treeTitle),
+    name: tasks2DefinitionPtBr.texts.subRecordsOf.replace('{label}', treeTitle),
   })
 
 const [firstSubtask] = firstTree?.subtasks ?? []
@@ -1002,6 +1004,7 @@ export const PendingShowsSkeleton: Story = {
 const pendingArgs = { pending: true, records: [], total: 0 }
 
 export const MountsOnceInTheList: Story = {
+  args: { definition: tasks1DefinitionPtBr, locale: 'pt-BR' },
   ...mountsOnce(pendingArgs, {
     footer: true,
     mode: 'list',
@@ -1011,7 +1014,7 @@ export const MountsOnceInTheList: Story = {
 }
 
 export const MountsOnceInTheTable: Story = {
-  args: tableArgs,
+  args: { definition: tasks1DefinitionPtBr, locale: 'pt-BR', ...tableArgs },
   ...mountsOnce(pendingArgs, {
     footer: true,
     mode: 'table',
@@ -1021,7 +1024,7 @@ export const MountsOnceInTheTable: Story = {
 }
 
 export const MountsOnceInTheKanban: Story = {
-  args: kanbanArgs,
+  args: { definition: tasks1DefinitionPtBr, locale: 'pt-BR', ...kanbanArgs },
   ...mountsOnce(pendingArgs, {
     footer: false,
     mode: 'kanban',
@@ -1030,7 +1033,7 @@ export const MountsOnceInTheKanban: Story = {
   tags: ['!dev', '!autodocs'],
 }
 
-const withUnknownColumn = extendCollection(tasks1Definition, {
+const withUnknownColumn = extendCollection(tasks1DefinitionPtBr, {
   add: { columns: [{ id: 'extra' }], labels: { columns: { extra: 'Extra' } } },
 })
 
@@ -1077,7 +1080,7 @@ const appListFields = [
   { id: 'assignees', width: 'w-40' },
 ] as const
 
-const appListOrder = extendCollection(tasks1Definition, {
+const appListOrder = extendCollection(tasks1DefinitionPtBr, {
   change: {
     defaults: {
       visibleColumns: ['title', 'priority', 'due', 'kind', 'assignees'],
@@ -1188,7 +1191,7 @@ export const ListRowMenuKeepsTheFieldsAligned: Story = {
   tags: ['!dev', '!autodocs'],
 }
 
-const withAddedColumn = extendCollection(tasks1Definition, {
+const withAddedColumn = extendCollection(tasks1DefinitionPtBr, {
   add: {
     columns: [{ after: 'title', hideable: true, id: 'situation', size: 120 }],
     labels: { columns: { situation: 'Situação' } },
@@ -1260,7 +1263,7 @@ const cardsOf = async (canvasElement: HTMLElement) => {
   ]
 }
 
-const appCardOrder = extendCollection(tasks1Definition, {
+const appCardOrder = extendCollection(tasks1DefinitionPtBr, {
   change: {
     defaults: {
       visibleColumns: ['title', 'priority', 'due', 'kind', 'assignees'],
@@ -1307,7 +1310,7 @@ export const KanbanCardOmitsTheGroupedField: Story = {
   tags: ['!dev', '!autodocs'],
 }
 
-const withAddedCardColumn = extendCollection(tasks1Definition, {
+const withAddedCardColumn = extendCollection(tasks1DefinitionPtBr, {
   add: {
     columns: [{ after: 'title', hideable: true, id: 'situation', size: 120 }],
     labels: { columns: { situation: 'Situação' } },

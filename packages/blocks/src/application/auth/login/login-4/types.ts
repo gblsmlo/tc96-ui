@@ -30,7 +30,7 @@ export interface Login4Labels extends Pick<
 
 export interface Login4Props extends AuthBaseProps<Login4Labels> {
   /**
-   * E-mail the link or code was sent to, named in the description; without it
+   * Email the link or code was sent to, named in the description; without it
    * the text is generic.
    */
   destination?: string

@@ -28,7 +28,7 @@ const createIcons = {
   page: FileTextIcon,
 } as const satisfies Record<DocumentsCreateOption, unknown>
 
-/** The Novo menu of `Documents1`, through the `toolbarEnd` slot: each create option reports `create` with it, and Enviar arquivo reports the picked files as the `upload` event. It never creates or uploads anything. */
+/** The Novo menu of `Documents1`, through the `toolbarEnd` slot: each create option reports `create` with it, and Upload file reports the picked files as the `upload` event. It never creates or uploads anything. */
 export function DocumentsCreateMenu({
   options,
   report,

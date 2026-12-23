@@ -38,7 +38,7 @@ export const recordPropertiesProjects1Schema = defineRecordProperties({
       icon: 'meeting',
       id: 'members',
       kind: 'people',
-      label: 'Membros',
+      label: 'Members',
     },
     { icon: 'due', id: 'dueDate', kind: 'date', label: propertyLabels.dueDate },
     {

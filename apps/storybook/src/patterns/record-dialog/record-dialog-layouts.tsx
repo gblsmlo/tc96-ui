@@ -15,6 +15,7 @@ import {
   projectRecordDialogSchema,
   renameDocumentRecordDialogSchema,
 } from './project-record'
+import { richTextEditorPtBr } from '../../vocabulary/pt-br/patterns/rich-text-editor.ts'
 
 export type SchemaRecordDialogProps<S extends RecordDialogDefinition> = Omit<
   RecordDialogFormProps<S>,
@@ -71,7 +72,11 @@ export const PropertyBarOverBodyDialog = () => (
     size="large"
     titleAncestor="Projects"
   >
-    <RichTextEditor aria-label="Project brief" placeholder="Write the brief" />
+    <RichTextEditor
+      {...richTextEditorPtBr}
+      aria-label="Project brief"
+      placeholder="Write the brief"
+    />
   </SchemaRecordDialog>
 )
 
@@ -83,7 +88,11 @@ export const ReadableDialog = () => (
     size="large"
     titleAncestor="Projects"
   >
-    <RichTextEditor aria-label="Project brief" placeholder="Write the brief" />
+    <RichTextEditor
+      {...richTextEditorPtBr}
+      aria-label="Project brief"
+      placeholder="Write the brief"
+    />
   </SchemaRecordDialog>
 )
 

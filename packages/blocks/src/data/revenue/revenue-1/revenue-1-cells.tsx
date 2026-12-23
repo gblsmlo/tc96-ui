@@ -255,7 +255,7 @@ export function RevenueRenewalsRiskCell({
   )
 }
 
-/** The condition chips above the table, drawn only when `options.conditions` is set: Filtros, one chip per condition and Limpar filtros, each change reporting the `conditions` event with the whole next list. */
+/** The condition chips above the table, drawn only when `options.conditions` is set: Filters, one chip per condition and Clear filters, each change reporting the `conditions` event with the whole next list. */
 export function RevenueRenewalsConditions({
   options,
   report,

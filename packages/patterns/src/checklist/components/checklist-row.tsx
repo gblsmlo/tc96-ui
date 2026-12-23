@@ -7,6 +7,7 @@ import { Checkbox } from '@tc96/primitives/checkbox'
 import { Tooltip, TooltipPopup, TooltipTrigger } from '@tc96/primitives/tooltip'
 import type { ReactElement } from 'react'
 import type { PersonPropertyOption } from '../../properties/display/person/person-property'
+import type { ChecklistLabels } from '../lib/labels'
 import {
   CHECKLIST_ITEM_TYPE,
   CHECKLIST_SENSORS,
@@ -31,6 +32,7 @@ export function ChecklistRow({
   item,
   itemCount,
   itemIndex,
+  labels,
   locale,
   onItemClick,
   onItemAuthorChange,
@@ -47,6 +49,7 @@ export function ChecklistRow({
   item: ChecklistItem
   itemCount: number
   itemIndex: number
+  labels: ChecklistLabels
   locale: string
   onItemClick?: ChecklistProps['onItemClick']
   onItemAuthorChange?: ChecklistProps['onItemAuthorChange']
@@ -75,7 +78,7 @@ export function ChecklistRow({
         render={
           <Button
             aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown"
-            aria-label={`Reordenar ${item.title}`}
+            aria-label={labels.reorderItem(item.title)}
             className={checklistDragHandleVariants({ variant })}
             data-slot="checklist-drag-handle"
             disabled={itemCount < 2}
@@ -91,7 +94,7 @@ export function ChecklistRow({
       >
         <DotsSixVerticalIcon aria-hidden="true" />
       </TooltipTrigger>
-      <TooltipPopup>Arraste para ordenar acima ou abaixo</TooltipPopup>
+      <TooltipPopup>{labels.reorderHint}</TooltipPopup>
     </Tooltip>
   )
 
@@ -110,6 +113,7 @@ export function ChecklistRow({
             <ChecklistMetadata
               authorOptions={authorOptions}
               item={item}
+              labels={labels}
               locale={locale}
               onItemAuthorChange={onItemAuthorChange}
               onItemDueDateChange={onItemDueDateChange}
@@ -117,7 +121,7 @@ export function ChecklistRow({
             />
             {onDelete ? (
               <ChecklistDeleteButton
-                itemTitle={item.title}
+                label={labels.deleteItem(item.title)}
                 onDelete={onDelete}
               />
             ) : null}
@@ -137,6 +141,7 @@ export function ChecklistRow({
           <ChecklistTitle
             density={density}
             item={item}
+            labels={labels}
             onItemClick={onItemClick}
             onRename={onRename}
           />
@@ -147,12 +152,12 @@ export function ChecklistRow({
 }
 
 function ChecklistDeleteButton({
-  itemTitle,
+  label,
   onDelete,
-}: Readonly<{ itemTitle: string; onDelete: () => void }>): ReactElement {
+}: Readonly<{ label: string; onDelete: () => void }>): ReactElement {
   return (
     <Button
-      aria-label={`Excluir ${itemTitle}`}
+      aria-label={label}
       className={CHECKLIST_DELETE_BUTTON_CLASSNAME}
       data-slot="checklist-delete"
       onClick={onDelete}

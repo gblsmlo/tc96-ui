@@ -16,39 +16,42 @@ import type { DataGridColumn, DataGridTable } from '../lib/data-grid-features'
 import { moveColumn } from '../lib/move-column'
 
 export interface DataGridColumnMenuLabels {
-  /** Row that sorts the column ascending. Defaults to `Ordem crescente`. */
+  /** Row that sorts the column ascending. Defaults to `Sort ascending`. */
   sortAscending?: string
-  /** Row that sorts the column descending. Defaults to `Ordem decrescente`. */
+  /** Row that sorts the column descending. Defaults to `Sort descending`. */
   sortDescending?: string
-  /** Row that clears the column sort. Defaults to `Limpar ordenação`. */
+  /** Row that clears the column sort. Defaults to `Clear sort`. */
   clearSorting?: string
-  /** Row that moves the column one place to the start. Defaults to `Mover para esquerda`. */
+  /** Row that moves the column one place to the start. Defaults to `Move left`. */
   moveStart?: string
-  /** Row that moves the column one place to the end. Defaults to `Mover para direita`. */
+  /** Row that moves the column one place to the end. Defaults to `Move right`. */
   moveEnd?: string
-  /** Row that pins the column to the start. Defaults to `Fixar à esquerda`. */
+  /** Row that pins the column to the start. Defaults to `Pin left`. */
   pinStart?: string
-  /** Row that pins the column to the end. Defaults to `Fixar à direita`. */
+  /** Row that pins the column to the end. Defaults to `Pin right`. */
   pinEnd?: string
-  /** Row that unpins a pinned column. Defaults to `Desafixar coluna`. */
+  /** Row that unpins a pinned column. Defaults to `Unpin column`. */
   unpin?: string
-  /** Row that hides the column. Defaults to `Ocultar coluna`. */
+  /** Row that hides the column. Defaults to `Hide column`. */
   hide?: string
-  /** Accessible name of the header button that opens the menu. Defaults to `Opções da coluna {column}`. */
+  /** Accessible name of the header button that opens the menu. Defaults to `Options for column {column}`. */
   getTriggerLabel?: (columnLabel: string) => string
+  /** Accessible name of the handle that resizes the column. Defaults to `Resize column {column}`. */
+  getResizeLabel?: (columnLabel: string) => string
 }
 
 export const defaultColumnMenuLabels = {
-  sortAscending: 'Ordem crescente',
-  sortDescending: 'Ordem decrescente',
-  clearSorting: 'Limpar ordenação',
-  moveStart: 'Mover para esquerda',
-  moveEnd: 'Mover para direita',
-  pinStart: 'Fixar à esquerda',
-  pinEnd: 'Fixar à direita',
-  unpin: 'Desafixar coluna',
-  hide: 'Ocultar coluna',
-  getTriggerLabel: (columnLabel: string) => `Opções da coluna ${columnLabel}`,
+  sortAscending: 'Sort ascending',
+  sortDescending: 'Sort descending',
+  clearSorting: 'Clear sort',
+  moveStart: 'Move left',
+  moveEnd: 'Move right',
+  pinStart: 'Pin left',
+  pinEnd: 'Pin right',
+  unpin: 'Unpin column',
+  hide: 'Hide column',
+  getTriggerLabel: (columnLabel: string) => `Options for column ${columnLabel}`,
+  getResizeLabel: (columnLabel: string) => `Resize column ${columnLabel}`,
 } satisfies Required<DataGridColumnMenuLabels>
 
 export interface DataGridColumnMenuProps<TData extends RowData> {

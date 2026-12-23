@@ -1,3 +1,4 @@
+import type { DataGridPaginationProps } from '@tc96/patterns/data-grid/components/data-grid-pagination'
 import type {
   SettingsAppLogoData,
   SettingsLoadLabels,
@@ -22,7 +23,7 @@ export interface SettingsIntegration8Item {
   name: string
 }
 
-/** The texts of the block; every key has a pt-BR default. */
+/** The texts of the block; every key has an English default. */
 export interface SettingsIntegration8Labels extends SettingsLoadLabels {
   callsColumn: string
   copyAction: (name: string) => string
@@ -33,6 +34,11 @@ export interface SettingsIntegration8Labels extends SettingsLoadLabels {
   enabledColumn: string
   integrationColumn: string
   keyColumn: string
+  /** Texts of the page buttons, the row range and the region; each one defaults to English. */
+  pagination?: Pick<
+    DataGridPaginationProps,
+    'buttonLabels' | 'formatRange' | 'label'
+  >
   pauseAll: string
   rowsPerPage: string
   title: string
@@ -49,7 +55,7 @@ export interface SettingsIntegration8Props extends SettingsLoadProps {
   className?: string
   /** The rows of the grid. An empty list shows the empty state. */
   integrations: SettingsIntegration8Item[]
-  /** Overrides the pt-BR texts of the block; keys left out keep their defaults. */
+  /** Overrides the English texts of the block; keys left out keep their defaults. */
   labels?: Partial<SettingsIntegration8Labels>
   /**
    * Called with the next value when the pause-all switch is toggled. Without it

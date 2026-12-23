@@ -66,7 +66,7 @@ export interface DashboardHeaderProps {
 
 /**
  * User-visible and screen-reader strings of DashboardHeader; pass a partial
- * object to override the pt-BR defaults.
+ * object to override the English defaults.
  */
 export interface DashboardHeaderLabels {
   description: string
@@ -77,7 +77,7 @@ export interface DashboardHeaderLabels {
 
 /**
  * User-visible and screen-reader strings of DashboardTable; pass a partial
- * object to override the pt-BR defaults.
+ * object to override the English defaults.
  */
 export interface DashboardTableLabels {
   nextPage: string

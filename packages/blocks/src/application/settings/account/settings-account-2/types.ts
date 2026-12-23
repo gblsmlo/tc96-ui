@@ -23,7 +23,7 @@ export interface SettingsAccount2Usage {
   used: number
 }
 
-/** The texts of the block; every key has a pt-BR default. */
+/** The texts of the block; every key has an English default. */
 export interface SettingsAccount2Labels extends SettingsLoadLabels {
   changePlan: string
   perMonth: string
@@ -40,7 +40,7 @@ export interface SettingsAccount2Props extends SettingsLoadProps {
   className?: string
   /** ISO 4217 currency code used to format amounts. Defaults to `BRL`. */
   currency?: string
-  /** Overrides the pt-BR texts of the block; keys left out keep their defaults. */
+  /** Overrides the English texts of the block; keys left out keep their defaults. */
   labels?: Partial<SettingsAccount2Labels>
   /** BCP 47 locale used to format amounts. Defaults to `en-US`. */
   locale?: string

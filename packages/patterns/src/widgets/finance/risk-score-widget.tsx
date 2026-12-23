@@ -18,15 +18,15 @@ export interface RiskScoreWidgetProps extends Omit<
 > {
   /** Action in the header, such as a COSS `Button`. */
   action?: ReactNode
-  /** Caption under the high end of the scale. Defaults to `Risco alto`. */
+  /** Caption under the high end of the scale. Defaults to `High risk`. */
   highLabel?: ReactNode
-  /** Caption under the low end of the scale. Defaults to `Risco baixo`. */
+  /** Caption under the low end of the scale. Defaults to `Low risk`. */
   lowLabel?: ReactNode
   /** Upper bound of the scale. Defaults to 100. */
   max?: number
   /**
    * Accessible name of the meter. Defaults to the title when it is a string,
-   * else `Pontuação`.
+   * else `Score`.
    */
   meterLabel?: string
   /** Lower bound of the scale. Defaults to 0. */
@@ -55,8 +55,8 @@ const indicatorTones: Record<WidgetTone, string> = {
 export function RiskScoreWidget({
   action,
   className,
-  highLabel = 'Risco alto',
-  lowLabel = 'Risco baixo',
+  highLabel = 'High risk',
+  lowLabel = 'Low risk',
   max = 100,
   meterLabel,
   min = 0,
@@ -68,7 +68,7 @@ export function RiskScoreWidget({
 }: Readonly<RiskScoreWidgetProps>): ReactElement {
   const titleId = useId()
   const accessibleMeterLabel =
-    meterLabel ?? (typeof title === 'string' ? title : 'Pontuação')
+    meterLabel ?? (typeof title === 'string' ? title : 'Score')
 
   return (
     <WidgetShell

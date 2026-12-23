@@ -6,7 +6,7 @@ export type TasksStatus = 'canceled' | 'done' | 'in-progress' | 'todo'
 
 export type TasksPriority = DataPriority
 
-/** A priority, or `none` for the tasks without one: the Prioridade filter and selection action offer it. */
+/** A priority, or `none` for the tasks without one: the Priority filter and selection action offer it. */
 export type TasksPriorityChoice = TasksPriority | 'none'
 
 export type TasksSort = 'due' | 'kind' | 'priority' | 'title' | 'updated'
@@ -40,14 +40,14 @@ export interface TasksTask {
   updatedAt: string
 }
 
-/** A task as `tasksDefinition` lists it: `completed` mirrors the Concluído status, so the sub-task count and checklist read it. `tasksRowOf` builds it. */
+/** A task as `tasksDefinition` lists it: `completed` mirrors the Completed status, so the sub-task count and checklist read it. `tasksRowOf` builds it. */
 export interface TasksRow extends TasksTask {
   readonly completed: boolean
   subtasks?: TasksRow[]
 }
 
 export interface TasksPartsOptions {
-  /** Draws a toggle before each title that marks the task Concluído, or A fazer again when it is done. */
+  /** Draws a toggle before each title that marks the task Completed, or To do again when it is done. */
   readonly completable?: boolean
   /** ISO instant Atualizada measures today against; without it, the time of the render. */
   readonly now?: string

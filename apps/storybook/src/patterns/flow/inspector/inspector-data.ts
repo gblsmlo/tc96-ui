@@ -3,7 +3,7 @@ import type {
   FlowLogEntry,
   FlowStepStats,
 } from '@tc96/patterns'
-import { propertyLabels } from '@tc96/primitives/lib/vocabulary'
+import { propertyLabels } from '../../../vocabulary/pt-br/vocabulary.ts'
 
 export const stepDetails: FlowInspectorDetail[] = [
   { id: 'type', label: propertyLabels.type, value: 'Enviar e-mail' },

@@ -1,8 +1,13 @@
 export const recordDialogWeblinkFields = {
-  name: 'Nome',
-  namePlaceholder: 'Nome do weblink',
-  previewLoading: 'Carregando a prévia da URL',
+  name: 'Name',
+  namePlaceholder: 'Weblink name',
+  previewLoading: 'Loading the URL preview',
   url: 'URL',
-  urlInvalid: 'Digite uma URL válida, como https://exemplo.com.br.',
+  urlInvalid: 'Enter a valid URL, such as https://example.com.',
   urlPlaceholder: 'https://',
 } as const
+
+export type RecordDialogWeblinkLabels = Record<
+  keyof typeof recordDialogWeblinkFields,
+  string
+>

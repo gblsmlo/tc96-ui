@@ -25,7 +25,7 @@ export interface SettingsPreference2Options {
   language: SettingsPreference2SettingOption[]
 }
 
-/** The texts of the block; every key has a pt-BR default. */
+/** The texts of the block; every key has an English default. */
 export interface SettingsPreference2Labels extends SettingsLoadLabels {
   emailNotifications: string
   emailNotificationsDescription: string
@@ -40,7 +40,7 @@ export interface SettingsPreference2Labels extends SettingsLoadLabels {
 export interface SettingsPreference2Props extends SettingsLoadProps {
   /** Merged into the root element's classes. */
   className?: string
-  /** Overrides the pt-BR texts of the block; keys left out keep their defaults. */
+  /** Overrides the English texts of the block; keys left out keep their defaults. */
   labels?: Partial<SettingsPreference2Labels>
   /**
    * Called with the preference key and its next value when a select or the

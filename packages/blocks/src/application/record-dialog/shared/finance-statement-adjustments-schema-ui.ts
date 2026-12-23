@@ -112,9 +112,9 @@ export const financeStatementAdjustmentRecordDialogSchema = defineRecordDialog({
   ],
   texts: {
     ...financeRecordDialogCommonTexts,
-    submit: 'Adicionar ajuste',
-    submitting: 'Salvando…',
-    title: 'Novo ajuste',
+    submit: 'Add adjustment',
+    submitting: 'Saving…',
+    title: 'New adjustment',
   },
 })
 

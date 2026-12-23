@@ -93,7 +93,7 @@ export interface ActionBarProps<TData = unknown> {
 }
 
 function selectionLabel(count: number) {
-  return `${count} selecionado${count === 1 ? '' : 's'}`
+  return `${count} selected`
 }
 
 function actionKey<TData>(action: ActionBarItem<TData>) {
@@ -243,11 +243,11 @@ function ActionItem<TData>({
 export function ActionBar<TData = unknown>({
   actions,
   className,
-  clearSelectionLabel = 'Limpar seleção',
+  clearSelectionLabel = 'Clear selection',
   formatSelection = selectionLabel,
-  label = 'Ações dos itens selecionados',
+  label = 'Actions for the selected items',
   movable = false,
-  moveLabel = 'Mover barra de ações',
+  moveLabel = 'Move action bar',
   notice,
   onClearSelection,
   selectedCount,

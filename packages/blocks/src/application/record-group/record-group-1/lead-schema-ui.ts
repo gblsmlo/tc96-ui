@@ -13,20 +13,20 @@ export const recordGroup1LeadSchema = defineRecordGroup({
       icon: 'category',
       id: 'interest',
       kind: 'select',
-      label: 'Interesse',
-      placeholder: empty('Interesse'),
+      label: 'Interest',
+      placeholder: empty('Interest'),
       options: [
-        { label: 'Revisional bancária', value: 'banking' },
-        { label: 'Família', value: 'family' },
-        { label: 'Trabalhista', value: 'labor' },
+        { label: 'Bank contract review', value: 'banking' },
+        { label: 'Family', value: 'family' },
+        { label: 'Labor', value: 'labor' },
       ],
     },
     {
       icon: 'priority',
       id: 'urgency',
       kind: 'select',
-      label: 'Urgência',
-      placeholder: empty('Urgência'),
+      label: 'Urgency',
+      placeholder: empty('Urgency'),
       options: [
         {
           appearance: { kind: 'priority', value: 'urgent' },
@@ -51,8 +51,8 @@ export const recordGroup1LeadSchema = defineRecordGroup({
       ],
     },
   ],
-  labels: { empty: 'Nenhum dado da etapa ainda', loading: 'Carregando etapa' },
-  title: 'Novo Lead',
+  labels: { empty: 'No stage data yet', loading: 'Loading stage' },
+  title: 'New Lead',
 })
 
 export type RecordGroup1LeadSchema = typeof recordGroup1LeadSchema

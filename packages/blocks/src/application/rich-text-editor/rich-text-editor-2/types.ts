@@ -1,4 +1,7 @@
-import type { RichTextValue } from '@tc96/patterns/rich-text-editor'
+import type {
+  RichTextContentLabels,
+  RichTextValue,
+} from '@tc96/patterns/rich-text-editor'
 
 export type RichTextEditor2BlockKind =
   'blockquote' | 'callout' | 'code' | 'h2' | 'h3' | 'ol' | 'p' | 'todo' | 'ul'
@@ -17,6 +20,8 @@ export interface RichTextEditor2Settings {
 }
 
 export interface RichTextEditor2Labels {
+  /** Texts of the to-do checkbox and of the table resize handle; each one defaults to English. */
+  content?: Partial<RichTextContentLabels>
   blockKinds: Record<RichTextEditor2BlockKind, string>
   editor: string
   fullWidth: string

@@ -23,24 +23,24 @@ export const crmContactsBase = {
 } as const
 
 export const crmContactsLabels = {
-  sorts: { name: 'Nome', created: 'Criação' },
-  filters: { archived: 'Arquivados', tags: 'Tags', lead: 'Leads' },
+  sorts: { name: 'Name', created: 'Creation' },
+  filters: { archived: 'Archived', tags: 'Tags', lead: 'Leads' },
   options: {
-    archived: { include: 'Incluir arquivados', only: 'Somente arquivados' },
-    lead: { open: 'Em aberto', won: 'Ganhos', lost: 'Perdidos' },
+    archived: { include: 'Include archived', only: 'Archived only' },
+    lead: { open: 'Open', won: 'Won', lost: 'Lost' },
   },
-  anyValue: { archived: 'Ocultar arquivados', lead: 'Todos os leads' },
-  views: { people: 'Pessoas', companies: 'Empresas' },
+  anyValue: { archived: 'Hide archived', lead: 'All leads' },
+  views: { people: 'People', companies: 'Companies' },
 } as const
 
 export const crmContactsTexts = {
-  archived: 'Arquivado',
-  errorDescription: 'Confira a busca e os filtros.',
-  noPhone: 'Sem telefone',
-  savedViews: { savedViews: 'Minhas visões' },
-  selectedCount: { one: '{count} selecionada', other: '{count} selecionadas' },
-  viewCount: { one: '{label}, {count} item', other: '{label}, {count} itens' },
-  viewList: 'Contatos',
+  archived: 'Archived',
+  errorDescription: 'Check the search and the filters.',
+  noPhone: 'No phone',
+  savedViews: { savedViews: 'My views' },
+  selectedCount: { one: '{count} selected', other: '{count} selected' },
+  viewCount: { one: '{label}, {count} item', other: '{label}, {count} items' },
+  viewList: 'Contacts',
 } as const
 
 export const crmContactsArchiveActions = {

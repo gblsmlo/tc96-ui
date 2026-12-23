@@ -31,19 +31,19 @@ export interface StepFormProps {
   labels: FlowPageLabels
   /** Called with the draft values when the form is valid. */
   onSubmit: (values: FlowStepValues) => void
-  /** Options of the Responsável select. */
+  /** Options of the Owner select. */
   owners?: readonly FlowOwner[]
   /** Options of the type select. */
   stepTypes: readonly FlowStepType[]
   /** Initial values of the draft. */
   values: FlowStepValues
-  /** `owner` shows the Responsável field, `path` shows the Caminho field. */
+  /** `owner` shows the Owner field, `path` shows the Path field. */
   variant: 'owner' | 'path'
 }
 
 const noOwner = '__none__'
 
-/** Form of a workflow step: name, type, description and either Responsável or Caminho. Validates only that the name is filled and never saves: the caller handles `onSubmit`. */
+/** Form of a workflow step: name, type, description and either Owner or Path. Validates only that the name is filled and never saves: the caller handles `onSubmit`. */
 export function StepForm({
   autoFocus = false,
   formId,

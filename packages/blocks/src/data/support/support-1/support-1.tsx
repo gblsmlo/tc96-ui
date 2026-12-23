@@ -31,11 +31,11 @@ export type Support1Props<
   records: readonly SupportTicket[]
   /** The search text; when set, the toolbar shows the search field, which reports the `search` event on every keystroke. */
   search?: string
-  /** The people Atribuir responsável offers on the selected tickets. */
+  /** The people Assign owner offers on the selected tickets. */
   owners?: readonly SupportPerson[]
 }
 
-/** Chamados: the ticket queue as a Tabela, with its SLA, the Fila and Status filters, the saved views, Atribuir responsável and Atualizar status on the selected tickets, and pagination. Controlled: it never fetches, filters, sorts or pages records; every gesture reaches `onStateChange` or `onAction`. */
+/** Chamados: the ticket queue as a Table, with its SLA, the Fila and Status filters, the saved views, Assign owner and Update status on the selected tickets, and pagination. Controlled: it never fetches, filters, sorts or pages records; every gesture reaches `onStateChange` or `onAction`. */
 export function Support1<
   const D extends CollectionDefinition = typeof support1Definition,
 >(props: Support1Props<D>): ReactNode {

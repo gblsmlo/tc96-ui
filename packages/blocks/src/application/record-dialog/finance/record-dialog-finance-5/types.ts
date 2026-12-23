@@ -10,7 +10,7 @@ import type {
 
 export type RecordDialogFinance5Props<
   S extends RecordDialogDefinition = FinancePaymentRecordDialogSchema,
-> = FinanceRecordDialogBaseProps<S> & {
+> = Omit<FinanceRecordDialogBaseProps<S>, 'labels'> & {
   /** The product: `fintech` types the client's name, `saas` picks the client from `options.clientId`; it picks the schema. */
   category: FinanceRecordDialogPaymentCategory
 }

@@ -3,12 +3,12 @@ import type { Card9Labels } from './types'
 
 export const defaultCard9Labels: Card9Labels = {
   ...defaultCardLoadLabels,
-  address: 'Endereço',
-  duration: 'Tempo de entrega',
-  errorTitle: 'Não foi possível carregar a entrega',
-  loading: 'Carregando entrega',
-  more: 'Mais ações da entrega',
-  notes: 'Observações da entrega',
-  title: 'Detalhes da entrega',
-  tracking: 'Rastreio',
+  address: 'Address',
+  duration: 'Delivery time',
+  errorTitle: 'Could not load the delivery',
+  loading: 'Loading delivery',
+  more: 'More delivery actions',
+  notes: 'Delivery notes',
+  title: 'Delivery details',
+  tracking: 'Tracking',
 }

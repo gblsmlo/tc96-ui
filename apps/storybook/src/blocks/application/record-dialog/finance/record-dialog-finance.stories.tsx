@@ -56,6 +56,13 @@ import {
   financeRecordDialogTimeZone,
   financeRecordDialogToday,
 } from './fixtures/shared.ts'
+import { recordDialogFinance2PtBr } from '../../../../vocabulary/pt-br/blocks/application/record-dialog/finance/record-dialog-finance-2.ts'
+import { recordDialogFinance3PtBr } from '../../../../vocabulary/pt-br/blocks/application/record-dialog/finance/record-dialog-finance-3.ts'
+import { recordDialogFinance6PtBr } from '../../../../vocabulary/pt-br/blocks/application/record-dialog/finance/record-dialog-finance-6.ts'
+import { recordDialogFinance7PtBr } from '../../../../vocabulary/pt-br/blocks/application/record-dialog/finance/record-dialog-finance-7.ts'
+import { recordDialogFinance1PtBr } from '../../../../vocabulary/pt-br/blocks/application/record-dialog/finance/record-dialog-finance-1.ts'
+import { recordDialogFinance4PtBr } from '../../../../vocabulary/pt-br/blocks/application/record-dialog/finance/record-dialog-finance-4.ts'
+import { recordDialogFinance5PtBr } from '../../../../vocabulary/pt-br/blocks/application/record-dialog/finance/record-dialog-finance-5.ts'
 
 type Args = Record<string, unknown>
 
@@ -95,6 +102,7 @@ export const RecordDialogFinance1: Story = {
   name: 'RecordDialogFinance1',
   render: (args) => (
     <RecordDialogFinance1Block
+      {...recordDialogFinance1PtBr('lawtech', 'income')}
       locale="pt-BR"
       {...(args as unknown as RecordDialogFinance1Props)}
     />
@@ -111,6 +119,7 @@ export const RecordDialogFinance2: Story = {
   name: 'RecordDialogFinance2',
   render: (args) => (
     <RecordDialogFinance2Block
+      {...recordDialogFinance2PtBr}
       locale="pt-BR"
       {...(args as unknown as RecordDialogFinance2Props)}
     />
@@ -133,6 +142,7 @@ export const RecordDialogFinance3: Story = {
     const [loading, setLoading] = useState(false)
     return (
       <RecordDialogFinance3Block
+        {...recordDialogFinance3PtBr}
         locale="pt-BR"
         {...props}
         division={division}
@@ -164,6 +174,7 @@ export const RecordDialogFinance4: Story = {
   name: 'RecordDialogFinance4',
   render: (args) => (
     <RecordDialogFinance4Block
+      {...recordDialogFinance4PtBr('received')}
       locale="pt-BR"
       {...(args as unknown as RecordDialogFinance4Props)}
     />
@@ -175,6 +186,7 @@ export const RecordDialogFinance5: Story = {
   name: 'RecordDialogFinance5',
   render: (args) => (
     <RecordDialogFinance5Block
+      {...recordDialogFinance5PtBr('fintech')}
       locale="pt-BR"
       {...(args as unknown as RecordDialogFinance5Props)}
     />
@@ -192,6 +204,7 @@ export const RecordDialogFinance6: Story = {
   name: 'RecordDialogFinance6',
   render: (args) => (
     <RecordDialogFinance6Block
+      {...recordDialogFinance6PtBr}
       locale="pt-BR"
       {...(args as unknown as RecordDialogFinance6Props)}
     />
@@ -203,6 +216,7 @@ export const RecordDialogFinance7: Story = {
   name: 'RecordDialogFinance7',
   render: (args) => (
     <RecordDialogFinance7Block
+      {...recordDialogFinance7PtBr}
       locale="pt-BR"
       {...(args as unknown as RecordDialogFinance7Props)}
     />

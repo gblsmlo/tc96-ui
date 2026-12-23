@@ -16,7 +16,7 @@ export type Legal4Props<
   D extends CollectionDefinition = typeof legal4Definition,
 > = LegalBlockProps<D>
 
-/** Monitoramento: the court monitoring of each Processo as a Tabela, or as a Kanban by Situação or Responsável. The Situação bulk action offers Falhou only when every selected record is in it. Controlled like `Collection`: it never fetches, filters, sorts, pages or edits records; every gesture reaches `onStateChange` or `onAction`. */
+/** Monitoramento: the court monitoring of each Lawsuit as a Table, or as a Kanban by Status or Owner. The Status bulk action offers Falhou only when every selected record is in it. Controlled like `Collection`: it never fetches, filters, sorts, pages or edits records; every gesture reaches `onStateChange` or `onAction`. */
 export function Legal4<
   const D extends CollectionDefinition = typeof legal4Definition,
 >(props: Legal4Props<D>): ReactNode {

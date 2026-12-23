@@ -6,9 +6,11 @@ import {
   settingsNotificationChannel1Channels,
   settingsNotificationChannel1Matrix,
 } from '../fixtures/settings-notification-channel-1.ts'
+import { settingsNotificationChannel1PtBr } from '../../../../vocabulary/pt-br/blocks/application/settings/notification-channel/settings-notification-channel-1.ts'
 
 const meta = {
   args: {
+    ...settingsNotificationChannel1PtBr,
     categories: settingsNotificationChannel1Categories,
     channels: settingsNotificationChannel1Channels,
     matrix: settingsNotificationChannel1Matrix,

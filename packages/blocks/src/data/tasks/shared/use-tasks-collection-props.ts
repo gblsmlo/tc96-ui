@@ -24,7 +24,7 @@ export type TasksBlockProps<D extends CollectionDefinition> = Omit<
   definition?: D
   /** Overrides the parts map of the block, typically produced with `defineCollectionParts`. */
   parts?: CollectionParts<NoInfer<D>, TasksPartsOptions>
-  /** The people and projects (`kinds`) the cells, filters and bulk actions offer. The Projeto and Responsáveis bulk actions also offer "Sem projeto" and "Sem responsável" first: a run reports `choice: 'none'`, which clears the field. */
+  /** The people and projects (`kinds`) the cells, filters and bulk actions offer. The Project and Assignees bulk actions also offer "No project" and "No owner" first: a run reports `choice: 'none'`, which clears the field. */
   catalogs?: CollectionProps<D, TasksPartsOptions>['catalogs']
   /** The tag catalog: the tags a task shows and the Tags picker offers. */
   tags?: readonly TasksTag[]

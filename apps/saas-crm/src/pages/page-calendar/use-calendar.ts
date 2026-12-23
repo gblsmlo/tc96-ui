@@ -2,7 +2,6 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import {
   type Calendar1Props,
   type CalendarPeriod,
-  calendar1Definition,
   calendarWindow,
 } from '@tc96/blocks/data/calendar/calendar-1'
 import { useState } from 'react'
@@ -12,6 +11,7 @@ import {
   calendarOwnersQuery,
   rescheduleEntry,
 } from '../../api/calendar.ts'
+import { calendar1DefinitionPtBr } from '../../texts/calendar-1-definition.ts'
 
 // The day of the example records, fixed so that the screen does not change with the clock.
 export const calendarNow = '2026-11-25T13:00:00.000Z'
@@ -38,7 +38,7 @@ const {
   selection: _selection,
   sorts: _sorts,
   ...definition
-} = calendar1Definition
+} = calendar1DefinitionPtBr
 
 export const calendarDefinition = {
   ...definition,

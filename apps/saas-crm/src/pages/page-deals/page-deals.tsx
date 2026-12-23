@@ -1,8 +1,5 @@
 import { RecordDialogLeads1 } from '@tc96/blocks/application/record-dialog/leads/record-dialog-leads-1'
-import {
-  RecordPreview1,
-  recordPreview1TaskSchema,
-} from '@tc96/blocks/application/record-preview/record-preview-1'
+import { RecordPreview1 } from '@tc96/blocks/application/record-preview/record-preview-1'
 import { Crm3 } from '@tc96/blocks/data/crm/crm-3'
 import { PageFrame, ptBRPropertyLabels, Text } from '@tc96/ui/web'
 import { useState } from 'react'
@@ -10,6 +7,9 @@ import { dealDialogVocabulary } from '../../vocabulary.ts'
 import { dealFrom, stageOptionsFrom } from './deal-dialog.ts'
 import { previewValueOf } from './deal-preview.ts'
 import { dealsDefinition, useDeals } from './use-deals.ts'
+import { recordPreview1TaskSchemaPtBr } from '../../texts/record-preview-1-task-schema-ui.ts'
+import { recordDialogLeads1PtBr } from '../../texts/record-dialog-leads-1.ts'
+import { recordPreview1PtBr } from '../../texts/record-preview-1.ts'
 
 const firstStageId = 'novo'
 
@@ -58,6 +58,7 @@ export function PageDeals() {
         />
       </PageFrame>
       <RecordPreview1
+        {...recordPreview1PtBr}
         description={previewed?.contact ?? undefined}
         displayLabels={ptBRPropertyLabels}
         groups={{
@@ -68,7 +69,7 @@ export function PageDeals() {
           if (!open) setPreviewedId(null)
         }}
         open={previewedId !== null}
-        schema={recordPreview1TaskSchema}
+        schema={recordPreview1TaskSchemaPtBr}
         timeZone="America/Sao_Paulo"
         title={previewed?.title}
         value={previewed ? previewValueOf(previewed) : null}
@@ -76,7 +77,7 @@ export function PageDeals() {
       />
       <RecordDialogLeads1
         defaultValues={{ stage: startStageId }}
-        labels={dealDialogVocabulary}
+        labels={{ ...recordDialogLeads1PtBr.labels, ...dealDialogVocabulary }}
         onCreate={async (values) => {
           try {
             await deals.create(dealFrom(values))

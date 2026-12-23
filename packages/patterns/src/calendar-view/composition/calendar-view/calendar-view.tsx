@@ -30,6 +30,10 @@ import type {
   TimeGridLane,
 } from '../../lib/calendar-layout'
 import { assignTimeGridLanes, segmentRecords } from '../../lib/calendar-layout'
+import {
+  type CalendarViewLabels,
+  defaultCalendarViewLabels,
+} from '../../lib/calendar-labels'
 import { DEFAULT_CALENDAR_LOADING_COUNT } from '../../lib/calendar-skeleton'
 import { createCalendarRecordDragId } from '../../lib/drag-and-drop'
 import {
@@ -56,10 +60,12 @@ export interface CalendarViewProps<
   canRescheduleRecord?: (record: TRecord) => boolean
   /** Só `getKey`, `getLabel` e `items` são lidos — data não é dimensão de agrupamento estática. */
   collection: CollectionRecords<TRecord>
-  /** Nome acessível do arraste ("Mover {label}"). Default: `collection.getLabel`. */
+  /** Nome acessível do registro no arraste (`labels.moveRecord`). Default: `collection.getLabel`. */
   getRecordLabel?: (record: TRecord) => string
   /** `null` = item sem lugar no calendário; a view não o renderiza. */
   getRecordSchedule: (record: TRecord) => CalendarRecordSchedule | null
+  /** Texts of the calendar. Each one defaults to English. */
+  labels?: Partial<CalendarViewLabels>
   /** Localidade dos rótulos de data e hora. */
   locale?: string
   /** Chips visíveis por célula do mês antes do "+N". */
@@ -96,6 +102,7 @@ export function CalendarView<TRecord>({
   collection,
   getRecordLabel,
   getRecordSchedule,
+  labels: labelsProp,
   loading = false,
   loadingCount = DEFAULT_CALENDAR_LOADING_COUNT,
   loadingLabel,
@@ -154,6 +161,7 @@ export function CalendarView<TRecord>({
       }),
     [collection.getKey, collection.records, range, resolveSchedule, timeZone],
   )
+  const texts = { ...defaultCalendarViewLabels, ...labelsProp }
   const labels = useMemo(
     () => createCalendarLabelFormatters(locale, timeZone),
     [locale, timeZone],
@@ -212,7 +220,7 @@ export function CalendarView<TRecord>({
       <DraggableCalendarItem
         className={placement === 'time-grid' ? 'h-full' : undefined}
         disabled={!reschedulable}
-        dragLabel={`Mover ${label}`}
+        dragLabel={texts.moveRecord(label)}
         dragType={segment.isAllDay ? 'calendar-item-all-day' : 'calendar-item'}
         id={createCalendarRecordDragId(segment.recordKey, dateKey)}
         recordData={{ dateKey, recordKey: segment.recordKey, type: 'item' }}
@@ -295,6 +303,7 @@ export function CalendarView<TRecord>({
             dayLabelOf={labels.fullDate}
             dropEnabled={dragEnabled && !loading}
             gridLabel={labels.monthTitle(anchorDate)}
+            labels={texts}
             loading={loading}
             loadingCount={loadingCount}
             maxVisibleRecords={maxVisibleMonthRecords}
@@ -308,6 +317,7 @@ export function CalendarView<TRecord>({
           />
         ) : timeGrid ? (
           <CalendarTimeGrid
+            allDayLabel={texts.allDay}
             allDaySegmentsByDay={timeGrid.allDaySegmentsByDay}
             columnHeadingOf={labels.fullDate}
             dayNumberLabels={calendarDayNumberLabels(range, labels)}

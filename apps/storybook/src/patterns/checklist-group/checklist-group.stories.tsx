@@ -3,6 +3,7 @@ import { ChecklistGroup } from '@tc96/patterns'
 import { fn } from 'storybook/test'
 import { ChecklistCanvas } from '../checklist/checklist-fixtures.tsx'
 import { checklistGroupArgs } from './checklist-group-fixtures.ts'
+import { checklistGroupPtBr } from '../../vocabulary/pt-br/patterns/checklist.ts'
 
 const meta = {
   title: 'Patterns/ChecklistGroup',
@@ -10,6 +11,7 @@ const meta = {
   decorators: [ChecklistCanvas],
   tags: ['autodocs'],
   args: {
+    ...checklistGroupPtBr,
     ...checklistGroupArgs,
     onCreate: fn(),
     onItemAuthorChange: fn(),

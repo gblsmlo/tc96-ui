@@ -16,7 +16,10 @@ import {
   YAxis,
 } from 'recharts'
 import { Amount } from '../shared/amount'
-import { TrendIndicator } from '../shared/trend-indicator'
+import {
+  TrendIndicator,
+  type TrendIndicatorLabels,
+} from '../shared/trend-indicator'
 import { WidgetHeader } from '../shared/widget-header'
 import { WidgetPeriodToggle } from '../shared/widget-period-toggle'
 import { WidgetShell } from '../shared/widget-shell'
@@ -41,11 +44,13 @@ export interface BalanceWidgetProps<
   change?: number
   /** Intl formatting options for the change. Defaults to a percentage. */
   changeFormat?: AmountFormatOptions
+  /** Words screen readers hear before the change. Defaults to `Up`, `No change` and `Down`. */
+  trendLabels?: TrendIndicatorLabels
   /** Caption next to the trend badge. */
   changeLabel?: ReactNode
   /**
    * Accessible name of the chart. Defaults to the title when it is a string,
-   * else `Gráfico`.
+   * else `Chart`.
    */
   chartLabel?: string
   /** Chart color. Defaults to `var(--chart-1)`. */
@@ -111,6 +116,7 @@ export function BalanceWidget<TPeriod extends string = string>({
   periods,
   title,
   value,
+  trendLabels,
   ...props
 }: Readonly<BalanceWidgetProps<TPeriod>>): ReactElement {
   const titleId = useId()
@@ -151,6 +157,7 @@ export function BalanceWidget<TPeriod extends string = string>({
               <TrendIndicator
                 value={change}
                 {...(changeFormat ? { format: changeFormat } : {})}
+                {...(trendLabels ? { labels: trendLabels } : {})}
               />
               {changeLabel}
             </div>
@@ -158,7 +165,7 @@ export function BalanceWidget<TPeriod extends string = string>({
         </div>
         <div
           aria-label={
-            chartLabel ?? (typeof title === 'string' ? title : 'Gráfico')
+            chartLabel ?? (typeof title === 'string' ? title : 'Chart')
           }
           className="-mx-1 min-w-0"
           data-slot="balance-widget-chart"

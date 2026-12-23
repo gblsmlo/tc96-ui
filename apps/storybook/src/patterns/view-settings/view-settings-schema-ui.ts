@@ -1,10 +1,11 @@
 import { defineViewSettings } from '@tc96/patterns'
+import { viewSettingsMenuLabelsPtBr } from '../../vocabulary/pt-br/patterns/collection.ts'
 import {
   priorityLabels,
   propertyLabels,
   statusLabels,
   viewSettingsLabels,
-} from '@tc96/primitives/lib/vocabulary'
+} from '../../vocabulary/pt-br/vocabulary.ts'
 
 const organizeSection = {
   id: 'organize',
@@ -223,6 +224,7 @@ const fieldsGroup = {
   ],
   id: 'columns',
   label: 'Exibir',
+  showAllLabel: 'Mostrar todos os campos',
 } as const
 
 const layoutDefaults = {
@@ -260,6 +262,7 @@ export const tasksViewSettingsSchema = defineViewSettings({
     { icon: 'list', label: 'Lista', value: 'list' },
     { icon: 'table', label: 'Tabela', value: 'datagrid' },
   ],
+  labels: viewSettingsMenuLabelsPtBr,
   sections: [organizeSection, filterSection],
   version: 1,
 })
@@ -280,6 +283,7 @@ export const spreadsheetViewSettingsSchema = defineViewSettings({
     { icon: 'kanban', label: 'Kanban', value: 'kanban' },
     { icon: 'table', label: 'Planilha', value: 'datagrid' },
   ],
+  labels: viewSettingsMenuLabelsPtBr,
   sections: [organizeSection, filterSection],
   version: 1,
 })
@@ -302,6 +306,7 @@ export const agendaViewSettingsSchema = defineViewSettings({
     { icon: 'table', label: 'Tabela', value: 'datagrid' },
     { icon: 'calendar', label: 'Agenda', value: 'calendar' },
   ],
+  labels: viewSettingsMenuLabelsPtBr,
   sections: [organizeSection, filterSection],
   version: 1,
 })
@@ -309,6 +314,7 @@ export const agendaViewSettingsSchema = defineViewSettings({
 export const plainViewSettingsSchema = defineViewSettings({
   defaults: layoutDefaults,
   fields: fieldsGroup,
+  labels: viewSettingsMenuLabelsPtBr,
   sections: [organizeSection, filterSection],
   version: 1,
 })

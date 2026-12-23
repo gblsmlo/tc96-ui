@@ -1,8 +1,9 @@
 import { useQuery } from '@tanstack/react-query'
-import { type Crm2Props, crm2Definition } from '@tc96/blocks/data/crm/crm-2'
+import { type Crm2Props } from '@tc96/blocks/data/crm/crm-2'
 import { initialCollectionState } from '@tc96/ui/web'
 import { useState } from 'react'
 import { companiesQuery, companyCatalogsQuery } from '../../api/companies.ts'
+import { crm2DefinitionPtBr } from '../../texts/crm-2-definition.ts'
 
 // This page only reads: no create, no archive, no sector change. Lead status has no data here.
 const {
@@ -14,7 +15,7 @@ const {
   selection: _selection,
   views: _views,
   ...definition
-} = crm2Definition
+} = crm2DefinitionPtBr
 
 export const companiesDefinition = {
   ...definition,

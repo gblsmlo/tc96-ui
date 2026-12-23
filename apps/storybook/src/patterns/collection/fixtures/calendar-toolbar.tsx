@@ -27,6 +27,10 @@ import {
 import { ToggleGroup, ToggleGroupItem } from '@tc96/primitives/toggle-group'
 import type { ReactNode } from 'react'
 import { TIME_ZONE } from './tasks'
+import {
+  collectionToolbarPtBr,
+  viewSettingsPtBr,
+} from '../../../vocabulary/pt-br/patterns/collection.ts'
 
 export const CALENDAR_LOCALE = 'pt-BR'
 export const CALENDAR_WEEK_STARTS_ON = 1
@@ -143,6 +147,7 @@ export function CalendarToolbar({
 }: Readonly<CalendarToolbarProps>) {
   return (
     <CollectionToolbar
+      {...collectionToolbarPtBr}
       aria-label={ariaLabel}
       center={
         <ToggleGroup
@@ -172,6 +177,7 @@ export function CalendarToolbar({
       right={
         <>
           <ViewSettings
+            {...viewSettingsPtBr}
             activeFilterCount={activeFilterCount}
             onClearFilters={onClearFilters}
           >

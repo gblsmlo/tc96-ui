@@ -78,8 +78,8 @@ export interface RecordPropertyValueProps {
   locale?: string
   options?: readonly PersonPropertyOption[]
   readOnly?: boolean
-  /** Names the empty value after the property, as the vocabulary's `emptyValueLabels` writes it ("Sem status"), when the property sets no `placeholder`. */
-  showEmptyLabel?: boolean
+  /** Names the empty value after the property, when the property sets no `placeholder`: `true` writes it in English ("No status"), a string is the template, with `{property}` where the label goes. */
+  showEmptyLabel?: boolean | string
   /** Draws the property's own `icon` inside the value of a select or date, for a layout with no icon beside the label. */
   showIcon?: boolean
   timeZone?: string
@@ -182,6 +182,16 @@ function asSchedule(value: RecordPropertyRawValue): ScheduleValue {
     : emptyScheduleValue
 }
 
+const emptyLabelOf = (
+  label: string,
+  shown: boolean | string,
+  locale: string | undefined,
+) => {
+  if (typeof shown === 'string')
+    return shown.replace('{property}', () => label.toLocaleLowerCase(locale))
+  return shown ? emptyValueLabels.display(label) : undefined
+}
+
 export function RecordPropertyValue({
   icons,
   labels,
@@ -202,8 +212,7 @@ export function RecordPropertyValue({
   const ariaLabel = property.label
   const icon = showIcon ? resolveIcon(property.icon, icons) : undefined
   const placeholder =
-    property.placeholder ??
-    (showEmptyLabel ? emptyValueLabels.display(property.label) : undefined)
+    property.placeholder ?? emptyLabelOf(property.label, showEmptyLabel, locale)
 
   if (property.kind === 'date') {
     const day = asString(value)

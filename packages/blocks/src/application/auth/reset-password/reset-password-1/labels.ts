@@ -6,12 +6,12 @@ import type { ResetPassword1Labels } from './types'
 
 export const defaultResetPassword1Labels: ResetPassword1Labels = {
   ...defaultAuthNewPasswordLabels,
-  backToLogin: 'Voltar para entrar',
-  description: 'Escolha uma nova senha para a sua conta.',
+  backToLogin: 'Back to sign in',
+  description: 'Choose a new password for your account.',
   errorTitle: defaultAuthCommonLabels.errorTitle,
   hidePassword: defaultAuthCommonLabels.hidePassword,
-  newPassword: 'Nova senha',
+  newPassword: 'New password',
   showPassword: defaultAuthCommonLabels.showPassword,
-  submit: 'Redefinir senha',
-  title: 'Redefinir senha',
+  submit: 'Reset password',
+  title: 'Reset password',
 }

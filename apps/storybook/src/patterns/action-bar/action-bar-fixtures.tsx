@@ -11,6 +11,7 @@ import {
   type ActionBarItem,
   type ActionBarProps,
 } from '@tc96/patterns'
+import { actionBarPtBr } from '../../vocabulary/pt-br/patterns/action-bar.ts'
 
 export interface DraftRow {
   id: string
@@ -322,6 +323,7 @@ export const ComposedActionBar = ({
 
   return (
     <ActionBar
+      {...actionBarPtBr}
       {...props}
       actions={
         onAction

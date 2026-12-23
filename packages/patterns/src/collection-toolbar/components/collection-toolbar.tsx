@@ -28,7 +28,7 @@ export type CollectionToolbarGroupProps = ComponentProps<typeof ToolbarGroup>
 
 /** The bar above a collection, with `left`, `center` and `right` slots and arrow-key focus between its controls. On a phone, without `center`, what does not fit goes to the next line. */
 export function CollectionToolbar({
-  'aria-label': ariaLabel = 'Controles da coleção',
+  'aria-label': ariaLabel = 'Collection controls',
   center,
   className,
   left,

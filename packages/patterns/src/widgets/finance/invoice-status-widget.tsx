@@ -51,7 +51,7 @@ export interface InvoiceStatusWidgetProps extends Omit<
   statuses: readonly InvoiceStatus[]
   /** Card heading; also names the card region. */
   title: ReactNode
-  /** Caption above the total. Defaults to `Total em aberto`. */
+  /** Caption above the total. Defaults to `Total outstanding`. */
   totalLabel?: ReactNode
 }
 
@@ -72,7 +72,7 @@ export function InvoiceStatusWidget({
   locale,
   statuses,
   title,
-  totalLabel = 'Total em aberto',
+  totalLabel = 'Total outstanding',
   ...props
 }: Readonly<InvoiceStatusWidgetProps>): ReactElement {
   const titleId = useId()

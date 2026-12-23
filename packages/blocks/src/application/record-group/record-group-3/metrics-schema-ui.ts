@@ -4,15 +4,15 @@ export const recordGroup3MetricsSchema = defineRecordGroup({
   display: 'metrics',
   metrics: [
     { icon: 'client', id: 'leads', label: 'Leads' },
-    { icon: 'phase', id: 'conversion', label: 'Conversão' },
-    { icon: 'status', id: 'success', label: 'Êxito' },
-    { icon: 'amount', id: 'revenue', label: 'Receita' },
+    { icon: 'phase', id: 'conversion', label: 'Conversion' },
+    { icon: 'status', id: 'success', label: 'Success' },
+    { icon: 'amount', id: 'revenue', label: 'Revenue' },
   ],
   labels: {
-    empty: 'Nenhum indicador ainda',
-    loading: 'Carregando indicadores',
+    empty: 'No indicators yet',
+    loading: 'Loading indicators',
   },
-  title: 'Indicadores',
+  title: 'Indicators',
 })
 
 export type RecordGroup3MetricsSchema = typeof recordGroup3MetricsSchema

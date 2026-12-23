@@ -28,7 +28,6 @@ import {
   FinanceStageField,
   FinanceTitleCell,
 } from '../shared/finance-fields'
-import { financeLabels } from '../shared/finance-labels'
 import {
   financeCategoryDirectionOf,
   financeEntryKinds,
@@ -40,24 +39,10 @@ import { FinanceExportButton } from '../shared/finance-slots'
 import type { FinancePartsOptions } from '../shared/types'
 import { finance1Definition } from './finance-1-definition'
 
-const { kinds, situations } = financeLabels
-
 type EntryCell = CollectionCellProps<
   typeof finance1Definition,
   FinancePartsOptions
 >
-
-const entryStageOptions = financeStageOptions(
-  financeSituations,
-  situations,
-  financeSituationAppearance,
-)
-
-const kindOptions = dataSelectOptions(
-  financeEntryKinds,
-  kinds,
-  financeKindAppearance,
-)
 
 function AccountCell(cell: EntryCell) {
   const { labels, options, record, report, texts } = cell
@@ -153,7 +138,11 @@ export const finance1Parts = defineCollectionParts<
     kind: ({ labels, record }) => (
       <DataSelect
         ariaLabel={labels.columns.kind}
-        options={kindOptions}
+        options={dataSelectOptions(
+          financeEntryKinds,
+          labels.options.kind,
+          financeKindAppearance,
+        )}
         value={record.kind}
         variant="plain"
       />
@@ -259,7 +248,11 @@ export const finance1Parts = defineCollectionParts<
               }
             : undefined
         }
-        options={entryStageOptions.filter(
+        options={financeStageOptions(
+          financeSituations,
+          labels.options.stage,
+          financeSituationAppearance,
+        ).filter(
           (stage) =>
             stage.id === record.situation ||
             (stage.id !== 'overdue' &&

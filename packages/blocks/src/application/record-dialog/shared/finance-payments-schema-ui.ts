@@ -69,18 +69,18 @@ const shared = [
 
 const headline = {
   title: {
-    label: 'Descrição',
-    placeholder: 'Descrição do pagamento',
+    label: 'Description',
+    placeholder: 'Payment description',
     required: true,
   },
 } as const
 
 const texts = {
   ...financeRecordDialogCommonTexts,
-  submit: 'Registrar pagamento',
-  submitting: 'Salvando…',
-  title: 'Novo pagamento',
-  titleRequired: 'Dê uma descrição ao pagamento.',
+  submit: 'Record payment',
+  submitting: 'Saving…',
+  title: 'New payment',
+  titleRequired: 'Give the payment a description.',
 } as const
 
 const groupsOf = <const C extends string>(client: C) =>

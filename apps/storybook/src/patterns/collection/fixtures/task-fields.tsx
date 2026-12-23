@@ -13,7 +13,6 @@ import {
   TextProperty,
 } from '@tc96/patterns'
 import { Checkbox } from '@tc96/primitives/checkbox'
-import { propertyLabels } from '@tc96/primitives/lib/vocabulary'
 import { ptBRPropertyLabels } from '../../properties/properties-labels.ts'
 import {
   isPriority,
@@ -25,6 +24,8 @@ import {
   type Task,
   TIME_ZONE,
 } from './tasks'
+import { propertyLabels } from '../../../vocabulary/pt-br/vocabulary.ts'
+import { dataGridSelectColumnPtBr } from '../../../vocabulary/pt-br/patterns/data-grid.ts'
 
 export type TaskChange = Partial<Omit<Task, 'id'>>
 export type UpdateTask = (id: string, change: TaskChange) => void
@@ -183,7 +184,7 @@ export function PriorityField({
 export const createDataGridColumns = (
   onChange: UpdateTask,
 ): DataGridColumnDef<Task>[] => [
-  createSelectColumn<Task>(),
+  createSelectColumn<Task>(dataGridSelectColumnPtBr),
   {
     accessorKey: 'title',
     enableHiding: false,

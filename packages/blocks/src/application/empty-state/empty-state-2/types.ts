@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 
-/** Texts of `EmptyState2`; every key has a pt-BR default, and `title` receives the searched query. */
+/** Texts of `EmptyState2`; every key has an English default, and `title` receives the searched query. */
 export interface EmptyState2Labels {
   clear: string
   description: string

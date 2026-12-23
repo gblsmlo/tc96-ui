@@ -35,7 +35,7 @@ export interface SettingsIntegration5App {
   name: string
 }
 
-/** The texts of the block; every key has a pt-BR default. */
+/** The texts of the block; every key has an English default. */
 export interface SettingsIntegration5Labels extends SettingsLoadLabels {
   channelAction: (appName: string, channelLabel: string) => string
   connect: string
@@ -54,7 +54,7 @@ export interface SettingsIntegration5Props extends SettingsLoadProps {
   apps: SettingsIntegration5App[]
   /** Merged into the root element's classes. */
   className?: string
-  /** Overrides the pt-BR texts of the block; keys left out keep their defaults. */
+  /** Overrides the English texts of the block; keys left out keep their defaults. */
   labels?: Partial<SettingsIntegration5Labels>
   /**
    * Called with the app id, the channel id and the next value when a channel

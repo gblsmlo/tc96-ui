@@ -282,7 +282,7 @@ export const PipelineSumsTheStages: Story = {
       name: 'Sales pipeline',
     })
     await expect(region).toHaveTextContent('$100,000.00')
-    await expect(region).toHaveTextContent('Total no funil')
+    await expect(region).toHaveTextContent('Pipeline total')
   },
 }
 
@@ -418,7 +418,7 @@ export const DealsNameTheOwner: Story = {
   render: () => <DealsWidget deals={twoDeals} title="Top deals" />,
   play: async ({ canvasElement }) => {
     await expect(
-      within(canvasElement).getByRole('list', { name: 'Responsável' }),
+      within(canvasElement).getByRole('list', { name: 'Owner' }),
     ).toHaveTextContent('AMAna Martins')
   },
 }
@@ -558,14 +558,14 @@ export const ContactLinksOnlyTheChannelsItReceives: Story = {
   ),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
-    await expect(canvas.getByRole('link', { name: 'E-mail' })).toHaveAttribute(
+    await expect(canvas.getByRole('link', { name: 'Email' })).toHaveAttribute(
       'href',
       'mailto:ana@acme.com',
     )
     await expect(
       canvas.getByRole('link', { name: 'WhatsApp' }),
     ).toHaveAttribute('href', 'https://wa.me/5511987654321')
-    await expect(canvas.queryByRole('link', { name: 'Ligar' })).toBeNull()
+    await expect(canvas.queryByRole('link', { name: 'Call' })).toBeNull()
   },
 }
 
@@ -580,7 +580,7 @@ export const ContactBuildsAPhoneLink: Story = {
   ),
   play: async ({ canvasElement }) => {
     await expect(
-      within(canvasElement).getByRole('link', { name: 'Ligar' }),
+      within(canvasElement).getByRole('link', { name: 'Call' }),
     ).toHaveAttribute('href', 'tel:+5511912345678')
   },
 }
@@ -601,7 +601,7 @@ export const ContactOpensWhatsAppInANewTab: Story = {
     await expect(whatsapp).toHaveAttribute('target', '_blank')
     await expect(whatsapp).toHaveAttribute('rel', 'noreferrer')
     await expect(
-      canvas.getByRole('link', { name: 'E-mail' }),
+      canvas.getByRole('link', { name: 'Email' }),
     ).not.toHaveAttribute('target')
   },
 }
@@ -627,7 +627,7 @@ export const ContactReusesTheActivityParts: Story = {
   ),
   play: async ({ canvasElement }) => {
     await expect(
-      within(canvasElement).getByRole('group', { name: 'Atividade recente' }),
+      within(canvasElement).getByRole('group', { name: 'Recent activity' }),
     ).toHaveTextContent('Ana Martins called about the renewal')
     await expect(
       canvasElement.querySelectorAll('[data-slot="activity-item"]'),
@@ -658,7 +658,7 @@ export const ContactHidesActivityWithoutAList: Story = {
   render: () => <ContactWidget person={{ id: 'joao', label: 'João Lima' }} />,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
-    await expect(canvas.queryByText('Atividade recente')).toBeNull()
+    await expect(canvas.queryByText('Recent activity')).toBeNull()
     await expect(
       canvasElement.querySelector('[data-slot="activity-feed-empty"]'),
     ).toBeNull()

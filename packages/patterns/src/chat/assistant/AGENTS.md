@@ -13,7 +13,7 @@ A controlled AI assistant card for an editor: `AssistantPanel` (a `section` name
 | `lib/` | `variants.ts`: the root `cva` (placement and expanded), header, footer and suggestion classes |
 | `store/` | `assistant-context.ts`: the merged `labels` the parts read |
 | `types/` | the three prop interfaces |
-| `core.ts` | React-free surface: message and suggestion types, `AssistantLabels`, the pt-BR defaults, `mergeAssistantLabels`, `assistantDraftText`, `assistantItemCount` |
+| `core.ts` | React-free surface: message and suggestion types, `AssistantLabels`, the English defaults, `mergeAssistantLabels`, `assistantDraftText`, `assistantItemCount` |
 
 Import direction: `composition/` → `components/`, `lib/`, `store/`, `types/`, `core.ts`; `components/` → `composition/assistant-suggestions/`, `lib/`, `store/`, `core.ts`. COSS comes from `@tc96/primitives/<component>`; the COSS chat parts come from the `chat/conversation` pattern by file path (`@tc96/patterns/chat/conversation/<part>`, plus `@tc96/patterns/chat/conversation/hooks/use-chat-scroll`). No import into another pattern or into `packages/patterns/src/shared`.
 
@@ -32,7 +32,7 @@ Import direction: `composition/` → `components/`, `lib/`, `store/`, `types/`, 
 - Sending sets `scroll.atBottomRef`, so the list follows the new message even if the user had scrolled up. `itemCount` counts the typing indicator.
 - `AssistantComposer` is a controlled `Composer` over a `textarea`: `Enter` sends, `Shift + Enter` breaks the line, `onSend` gets the trimmed text and the draft clears; a blank draft sends nothing. The attach button exists only with `onAttach`.
 - An assistant message with `error` shows its text in a `role="alert"` with a retry button when `onRetry` is passed; the pattern does not resend.
-- Default copy is pt-BR (`assistantDefaultLabels`, `assistantDefaultDisclaimer`, `assistantDefaultPlaceholder`); the consumer overrides through `labels`, `disclaimer` and `placeholder`.
+- Default copy is English (`assistantDefaultLabels`, `assistantDefaultDisclaimer`, `assistantDefaultPlaceholder`); the consumer overrides through `labels`, `disclaimer` and `placeholder`.
 
 ## Styling
 

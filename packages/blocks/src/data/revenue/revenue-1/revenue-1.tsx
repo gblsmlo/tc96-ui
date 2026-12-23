@@ -43,11 +43,11 @@ export type Revenue1Props<
   currency?: string
   /** The filter conditions; when set, the chips show above the table and each change reports the `conditions` event. */
   conditions?: readonly RevenueRenewalsCondition[]
-  /** The owners Atribuir responsável and the Responsável condition offer; by default the owners of `records`. */
+  /** The owners Assign owner and the Owner condition offer; by default the owners of `records`. */
   owners?: readonly RevenueRenewalsPerson[]
 }
 
-/** Renovações: the renewals review as a Tabela, with the condition chips, the saved views, the sorts, the density and the columns, and Atribuir responsável or Mover etapa on the selected renewals. Controlled: it never fetches, filters, sorts, pages or edits records; every gesture reaches `onStateChange` or `onAction`. */
+/** Renewals: the renewals review as a Table, with the condition chips, the saved views, the sorts, the density and the columns, and Assign owner or Move stage on the selected renewals. Controlled: it never fetches, filters, sorts, pages or edits records; every gesture reaches `onStateChange` or `onAction`. */
 export function Revenue1<
   const D extends CollectionDefinition = typeof revenue1Definition,
 >(props: Revenue1Props<D>): ReactNode {

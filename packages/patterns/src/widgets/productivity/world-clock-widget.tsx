@@ -26,7 +26,7 @@ export interface WorldClockWidgetProps
     Omit<TimeOfDayOptions, 'timeZone'> {
   /** Clocks in display order. */
   clocks: readonly WorldClock[]
-  /** Accessible name of the card. Defaults to `Relógios`. */
+  /** Accessible name of the card. Defaults to `Clocks`. */
   label?: string
   /** Instant every clock shows; the clocks update every second when omitted. */
   now?: Date
@@ -51,7 +51,7 @@ export function WorldClockWidget({
   className,
   clocks,
   hourCycle,
-  label = 'Relógios',
+  label = 'Clocks',
   locale,
   now,
   showSeconds = true,

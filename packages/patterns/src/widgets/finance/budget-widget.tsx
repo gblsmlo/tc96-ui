@@ -49,7 +49,7 @@ export interface BudgetWidgetProps<
   expand?: WidgetExpandProps
   /** Intl formatting options for the amounts. */
   format?: AmountFormatOptions
-  /** Caption before the total limit. Defaults to `Limite`. */
+  /** Caption before the total limit. Defaults to `Limit`. */
   limitLabel?: ReactNode
   /** Locale used for the share announced to screen readers. */
   locale?: string
@@ -61,7 +61,7 @@ export interface BudgetWidgetProps<
   periodLabel?: string
   /** Periods offered in the header toggle; no toggle when omitted. */
   periods?: readonly WidgetPeriodOption<TPeriod>[]
-  /** Caption above the total spent. Defaults to `Gasto`. */
+  /** Caption above the total spent. Defaults to `Spent`. */
   spentLabel?: ReactNode
   /** Card heading; also names the card region. */
   title: ReactNode
@@ -78,13 +78,13 @@ export function BudgetWidget<TPeriod extends string = string>({
   className,
   expand,
   format,
-  limitLabel = 'Limite',
+  limitLabel = 'Limit',
   locale,
   onPeriodChange,
   period,
   periodLabel,
   periods,
-  spentLabel = 'Gasto',
+  spentLabel = 'Spent',
   title,
   ...props
 }: Readonly<BudgetWidgetProps<TPeriod>>): ReactElement {

@@ -87,7 +87,7 @@ export function FinanceAmountField({
   direction?: FinanceDirection
   /** Accessible name of the element. */
   label: string
-  /** Names the amount with its direction (Entrada de, Saída de). */
+  /** Names the amount with its direction (Inflow de, Outflow de). */
   named?: boolean
   /** Called with the edited value when the user commits it. */
   onCommit?: (cents: number) => void

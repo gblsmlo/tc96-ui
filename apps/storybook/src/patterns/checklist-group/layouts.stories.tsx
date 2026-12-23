@@ -6,6 +6,7 @@ import {
   itemsWithoutMetadata,
 } from '../checklist/checklist-fixtures.tsx'
 import { checklistGroupArgs, statusFilter } from './checklist-group-fixtures.ts'
+import { checklistGroupPtBr } from '../../vocabulary/pt-br/patterns/checklist.ts'
 
 const meta = {
   title: 'Patterns/ChecklistGroup/Layouts',
@@ -13,6 +14,7 @@ const meta = {
   decorators: [ChecklistCanvas],
   tags: ['!autodocs'],
   args: {
+    ...checklistGroupPtBr,
     ...checklistGroupArgs,
     onCreate: fn(),
     onItemAuthorChange: fn(),

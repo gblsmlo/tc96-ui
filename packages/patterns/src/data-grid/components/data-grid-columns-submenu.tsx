@@ -14,7 +14,7 @@ import type { DataGridColumnMeta } from '../types'
 
 /** Props of `DataGridColumnsSubmenu`. */
 export interface DataGridColumnsSubmenuProps<TData extends RowData> {
-  /** Trigger label. Defaults to `Colunas`. */
+  /** Trigger label. Defaults to `Columns`. */
   label?: string
   /** Table whose hideable columns are listed. */
   table: DataGridTable<TData>
@@ -25,7 +25,7 @@ export interface DataGridColumnsSubmenuProps<TData extends RowData> {
  * Renders nothing when no column can be hidden.
  */
 export function DataGridColumnsSubmenu<TData extends RowData>({
-  label = 'Colunas',
+  label = 'Columns',
   table,
 }: DataGridColumnsSubmenuProps<TData>): React.ReactElement | null {
   const columns = table

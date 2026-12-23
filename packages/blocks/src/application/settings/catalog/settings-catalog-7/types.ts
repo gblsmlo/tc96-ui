@@ -9,7 +9,7 @@ export interface SettingsCatalog7Reason {
   name: string
 }
 
-/** The texts of the block; every key has a pt-BR default. */
+/** The texts of the block; every key has an English default. */
 export interface SettingsCatalog7Labels extends SettingsLoadLabels {
   actions: (name: string) => string
   allowCustomReason: string
@@ -45,7 +45,7 @@ export interface SettingsCatalog7Props extends SettingsLoadProps {
   archivedReasons?: SettingsCatalog7Reason[]
   /** Merged into the root element's classes. */
   className?: string
-  /** Overrides the pt-BR texts of the block; keys left out keep their defaults. */
+  /** Overrides the English texts of the block; keys left out keep their defaults. */
   labels?: Partial<SettingsCatalog7Labels>
   /** Called with the next value when the custom-reason switch is toggled. */
   onAllowCustomReasonChange?: (checked: boolean) => void

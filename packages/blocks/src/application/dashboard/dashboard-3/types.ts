@@ -44,7 +44,7 @@ export interface Dashboard3ForecastSummaryItem {
 
 /**
  * User-visible and screen-reader strings of Dashboard3; pass a partial object
- * to override the pt-BR defaults.
+ * to override the English defaults.
  */
 export interface Dashboard3Labels
   extends DashboardHeaderLabels, DashboardTableLabels {

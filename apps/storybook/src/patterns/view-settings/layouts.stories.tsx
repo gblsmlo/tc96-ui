@@ -13,6 +13,7 @@ import {
   SectionSubmenusLayout,
   StackedModeTabsLayout,
 } from './view-settings-layouts.tsx'
+import { collectionToolbarPtBr } from '../../vocabulary/pt-br/patterns/collection.ts'
 
 const meta = {
   args: viewSettingsControlArgs,
@@ -50,6 +51,7 @@ export const StackedModeTabs: Story = {
 export const ThreeModes: Story = {
   render: () => (
     <CollectionToolbar
+      {...collectionToolbarPtBr}
       right={
         <PropertySubmenusLayout
           {...viewSettingsControlArgs}
@@ -82,6 +84,7 @@ export const ThreeModes: Story = {
 export const FourModes: Story = {
   render: () => (
     <CollectionToolbar
+      {...collectionToolbarPtBr}
       right={<StackedModeTabsLayout {...viewSettingsControlArgs} />}
     />
   ),
@@ -103,6 +106,7 @@ export const FourModes: Story = {
 export const SectionSubmenus: Story = {
   render: () => (
     <CollectionToolbar
+      {...collectionToolbarPtBr}
       right={<SectionSubmenusLayout {...viewSettingsControlArgs} />}
     />
   ),
@@ -168,6 +172,7 @@ export const SectionSubmenus: Story = {
 export const WithoutTabs: Story = {
   render: () => (
     <CollectionToolbar
+      {...collectionToolbarPtBr}
       right={<PropertySubmenusLayout {...viewSettingsControlArgs} modes={[]} />}
     />
   ),

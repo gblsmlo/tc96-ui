@@ -140,6 +140,7 @@ type FallbackKanbanProps<TRecord> = Pick<
   | 'loadingCount'
   | 'loadingLabel'
   | 'mobileColumnHint'
+  | 'mobileColumnLabel'
   | 'onCollapsedGroupIdsChange'
   | 'renderGroupTitle'
   | 'renderHeaderActions'
@@ -148,6 +149,7 @@ type FallbackKanbanProps<TRecord> = Pick<
 type FallbackCalendarProps<TRecord> = Pick<
   CalendarViewProps<TRecord>,
   | 'anchor'
+  | 'labels'
   | 'loadingCount'
   | 'loadingLabel'
   | 'locale'
@@ -485,6 +487,9 @@ function KanbanFallback<TRecord>({
           {...(kanban?.mobileColumnHint
             ? { hint: kanban.mobileColumnHint }
             : {})}
+          {...(kanban?.mobileColumnLabel
+            ? { label: kanban.mobileColumnLabel }
+            : {})}
         />
         <div className={KANBAN_MOBILE_PANEL_CLASS}>
           {firstColumn ? renderColumn(firstColumn) : null}
@@ -568,6 +573,7 @@ function CalendarFallback<TRecord>({
       data-slot="collection-layout-fallback"
     >
       <CalendarTimeGridFrame
+        allDayLabel={calendar?.labels?.allDay}
         dayNumberLabels={calendarDayNumberLabels(range, labels)}
         gridLabel={labels.rangeTitle(range)}
         hourLabels={CALENDAR_HOUR_LABELS}

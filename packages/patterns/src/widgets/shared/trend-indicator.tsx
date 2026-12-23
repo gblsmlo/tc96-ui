@@ -29,7 +29,7 @@ export interface TrendIndicatorProps {
   format?: AmountFormatOptions
   /**
    * Prefix read by screen readers, since the direction is only visual.
-   * Defaults to `Alta de`, `Sem variação` and `Queda de`.
+   * Defaults to `Up`, `No change` and `Down`.
    */
   labels?: TrendIndicatorLabels
   /** Colors a rise as bad and a fall as good. Defaults to `false`. */
@@ -47,9 +47,9 @@ export interface TrendIndicatorProps {
 }
 
 const defaultLabels: TrendIndicatorLabels = {
-  down: 'Queda de',
-  flat: 'Sem variação',
-  up: 'Alta de',
+  down: 'Down',
+  flat: 'No change',
+  up: 'Up',
 }
 
 /**

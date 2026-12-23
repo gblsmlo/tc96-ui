@@ -3,19 +3,19 @@ import type { SettingsCatalog3Labels } from './types'
 
 export const defaultSettingsCatalog3Labels: SettingsCatalog3Labels = {
   ...defaultSettingsLoadLabels,
-  errorTitle: 'Não foi possível carregar as regras',
-  loading: 'Carregando regras',
-  actions: (field, operator, value) => `Ações de ${field} ${operator} ${value}`,
-  addRule: 'Adicionar regra',
-  condition: 'Condição',
-  delete: 'Excluir',
+  errorTitle: 'Could not load the rules',
+  loading: 'Loading rules',
+  actions: (field, operator, value) =>
+    `Actions for ${field} ${operator} ${value}`,
+  addRule: 'Add rule',
+  condition: 'Condition',
+  delete: 'Delete',
   description:
-    'Use regras de automação para adicionar ou remover SLAs automaticamente com base em filtros.',
-  edit: 'Editar',
-  emptyDescription:
-    'Adicione uma regra para aplicar ou remover SLAs automaticamente.',
-  emptyTitle: 'Nenhuma regra ainda',
-  thenLabel: 'Então',
-  title: 'Regras de automação',
-  whenLabel: 'Quando',
+    'Use automation rules to add or remove SLAs automatically based on filters.',
+  edit: 'Edit',
+  emptyDescription: 'Add a rule to apply or remove SLAs automatically.',
+  emptyTitle: 'No rules yet',
+  thenLabel: 'Then',
+  title: 'Automation rules',
+  whenLabel: 'When',
 }

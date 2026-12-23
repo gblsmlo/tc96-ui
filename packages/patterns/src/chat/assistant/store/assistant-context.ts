@@ -5,5 +5,8 @@ export const AssistantLabelsContext = createContext<AssistantLabels>(
   assistantDefaultLabels,
 )
 
-export const useAssistantLabels = (): AssistantLabels =>
-  useContext(AssistantLabelsContext)
+export function useAssistantLabels(
+  labels?: Partial<AssistantLabels>,
+): AssistantLabels {
+  return { ...useContext(AssistantLabelsContext), ...labels }
+}

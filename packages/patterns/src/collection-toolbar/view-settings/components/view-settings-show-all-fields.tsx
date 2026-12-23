@@ -16,7 +16,7 @@ export interface ViewSettingsShowAllFieldsProps {
 /** Item that makes every hidden field visible again. */
 export function ViewSettingsShowAllFields({
   hiddenCount,
-  label = 'Mostrar todos os campos',
+  label = 'Show all fields',
   onShowAll,
 }: Readonly<ViewSettingsShowAllFieldsProps>): ReactElement {
   return (

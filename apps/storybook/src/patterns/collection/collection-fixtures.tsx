@@ -44,14 +44,14 @@ import {
   CardHeader,
   CardTitle,
 } from '@tc96/primitives/card'
-import {
-  emptyValueLabels,
-  propertyLabels,
-} from '@tc96/primitives/lib/vocabulary'
 import { Text } from '@tc96/primitives/text'
 import { ToggleGroup, ToggleGroupItem } from '@tc96/primitives/toggle-group'
 
 import { EntriesCollection } from './fixtures/entries'
+import {
+  emptyValueLabels,
+  propertyLabels,
+} from '../../vocabulary/pt-br/vocabulary.ts'
 
 export const CollectionCanvas: Decorator = (Story) => (
   <div className="mx-auto w-full max-w-[1440px]">

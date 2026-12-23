@@ -14,10 +14,11 @@ import type { AssistantSuggestionsProps } from '../../types'
 /** The "try asking" list of suggested questions, one button each. */
 export function AssistantSuggestions({
   className,
+  labels: labelOverrides,
   onSuggestion,
   suggestions,
 }: Readonly<AssistantSuggestionsProps>): ReactElement | null {
-  const labels = useAssistantLabels()
+  const labels = useAssistantLabels(labelOverrides)
   const titleId = `assistant-suggestions-${useId()}`
 
   if (suggestions.length === 0) return null

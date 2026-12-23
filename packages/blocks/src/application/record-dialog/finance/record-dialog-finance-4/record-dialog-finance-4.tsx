@@ -14,6 +14,7 @@ import {
 import {
   financeRecordDialogEditTexts,
   resolveFinanceRecordDialogDisplayLabels,
+  resolveFinanceRecordDialogLabels,
 } from '../../shared/finance-labels'
 import {
   financeRecordDayOf,
@@ -21,7 +22,7 @@ import {
 } from '../../shared/finance-values'
 import type { RecordDialogFinance4Props } from './types'
 
-/** The create and edit dialog of client money, received from or transferred to a client, with one labeled row per property: `RecordDialogForm` in its row layout, drawn from the schema of `kind` (`shared/finance-client-money-schema-ui.ts`, the file to edit) in two steps, Valores (Valor, Recebido em or Repasse em, Conta) and Vínculos (Cliente, Caso ou processo, Responsável). The Descrição, Valor above zero, the date and Cliente are required. Passing `values` edits that record. It never saves and never fetches: `onCreate` receives the values of the schema; `clientMoneyKindOf(kind)` names the entry kind. An app adds, changes or removes properties with `extendRecordDialog` on the schema and passes the result to `schema`. */
+/** The create and edit dialog of client money, received from or transferred to a client, with one labeled row per property: `RecordDialogForm` in its row layout, drawn from the schema of `kind` (`shared/finance-client-money-schema-ui.ts`, the file to edit) in two steps, Valores (Amount, Received on or Payout on, Conta) and Links (Client, Case or lawsuit, Owner). The Description, Amount above zero, the date and Client are required. Passing `values` edits that record. It never saves and never fetches: `onCreate` receives the values of the schema; `clientMoneyKindOf(kind)` names the entry kind. An app adds, changes or removes properties with `extendRecordDialog` on the schema and passes the result to `schema`. */
 export function RecordDialogFinance4<
   S extends RecordDialogDefinition = FinanceClientMoneyRecordDialogSchema,
 >({
@@ -29,16 +30,18 @@ export function RecordDialogFinance4<
   defaultValues,
   displayLabels,
   kind,
+  labels,
   locale = 'en-US',
   options,
   schema,
   texts,
   timeZone,
-  titleAncestor = 'Dinheiro do cliente',
+  titleAncestor = 'Client money',
   today,
   values,
   ...props
 }: Readonly<RecordDialogFinance4Props<S>>) {
+  const resolved = resolveFinanceRecordDialogLabels(labels)
   const editing = values !== undefined
   const shown: RecordDialogDefinition =
     schema ?? financeClientMoneyRecordDialogSchemas[kind]
@@ -69,7 +72,7 @@ export function RecordDialogFinance4<
       options={
         {
           ...options,
-          accountId: accountOptions(accounts, 'income'),
+          accountId: accountOptions(accounts, 'income', resolved.accountTypes),
         } as RecordDialogFormProps<S>['options']
       }
       schema={shown as unknown as S}

@@ -5,7 +5,10 @@ import { Field, FieldLabel } from '@tc96/primitives/field'
 import { Input } from '@tc96/primitives/input'
 import { useEffect, useRef, useState } from 'react'
 import { recordDialogWeblinkFields } from '../../shared/weblink-labels'
-import { weblinkRecordDialogSchema } from '../../shared/weblink-schema-ui'
+import {
+  type WeblinkRecordDialogSchema,
+  weblinkRecordDialogSchema,
+} from '../../shared/weblink-schema-ui'
 import type {
   RecordDialogWeblinkPreviewState,
   RecordDialogWeblinkProps,
@@ -20,16 +23,19 @@ import { WeblinkPreview } from './weblink-preview'
 
 const idle: RecordDialogWeblinkPreviewState = { status: 'idle' }
 
-/** The create dialog of a weblink: `RecordDialogForm` with `weblinkRecordDialogSchema` (`shared/weblink-schema-ui.ts`), in the title and description layout of a small dialog, with the name field, the URL field and the preview under it. While the field holds a valid address it reports it through `onUrlChange` and draws `preview`; the name follows the preview title until the user types one. An invalid address keeps the dialog open with `recordDialogWeblinkFields.urlInvalid`. Texts are pt-BR. It never saves and never fetches. */
+/** The create dialog of a weblink: `RecordDialogForm` with `weblinkRecordDialogSchema` (`shared/weblink-schema-ui.ts`), in the title and description layout of a small dialog, with the name field, the URL field and the preview under it. While the field holds a valid address it reports it through `onUrlChange` and draws `preview`; the name follows the preview title until the user types one. An invalid address keeps the dialog open with `recordDialogWeblinkFields.urlInvalid`. Texts are English. It never saves and never fetches. */
 export function RecordDialogDocuments3({
   defaultUrl = '',
+  labels,
   onOpenChange,
   onSave,
   onUrlChange,
   preview = idle,
-  titleAncestor = 'Documentos',
+  schema,
+  titleAncestor = 'Documents',
   ...props
 }: Readonly<RecordDialogWeblinkProps>) {
+  const texts = { ...recordDialogWeblinkFields, ...labels }
   const [url, setUrl] = useState(defaultUrl)
   const [name, setName] = useState('')
   const [nameTouched, setNameTouched] = useState(false)
@@ -59,7 +65,7 @@ export function RecordDialogDocuments3({
       onCreate={() => {
         if (!valid) {
           setInvalid(true)
-          throw new Error(recordDialogWeblinkFields.urlInvalid)
+          throw new Error(texts.urlInvalid)
         }
         return onSave({
           name: weblinkNameOf(shownName, ready, address),
@@ -70,39 +76,44 @@ export function RecordDialogDocuments3({
         onOpenChange(open)
         if (!open) reset()
       }}
-      schema={weblinkRecordDialogSchema}
+      schema={
+        (schema as WeblinkRecordDialogSchema | undefined) ??
+        weblinkRecordDialogSchema
+      }
       size="small"
       titleAncestor={titleAncestor}
     >
       <div className="grid gap-4">
         <Field name="name">
-          <FieldLabel>{recordDialogWeblinkFields.name}</FieldLabel>
+          <FieldLabel>{texts.name}</FieldLabel>
           <Input
             onChange={(event) => {
               setName(event.target.value)
               setNameTouched(true)
             }}
-            placeholder={
-              valid
-                ? weblinkSiteOf(address)
-                : recordDialogWeblinkFields.namePlaceholder
-            }
+            placeholder={valid ? weblinkSiteOf(address) : texts.namePlaceholder}
             value={shownName}
           />
         </Field>
         <Field invalid={invalid} name="url">
-          <FieldLabel>{recordDialogWeblinkFields.url}</FieldLabel>
+          <FieldLabel>{texts.url}</FieldLabel>
           <Input
             inputMode="url"
             onChange={(event) => {
               setInvalid(false)
               setUrl(event.target.value)
             }}
-            placeholder={recordDialogWeblinkFields.urlPlaceholder}
+            placeholder={texts.urlPlaceholder}
             value={url}
           />
         </Field>
-        {valid ? <WeblinkPreview state={preview} url={address} /> : null}
+        {valid ? (
+          <WeblinkPreview
+            loadingLabel={texts.previewLoading}
+            state={preview}
+            url={address}
+          />
+        ) : null}
       </div>
     </RecordDialogForm>
   )

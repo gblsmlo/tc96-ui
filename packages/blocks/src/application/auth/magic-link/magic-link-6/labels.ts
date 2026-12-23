@@ -2,24 +2,24 @@ import { defaultAuthCommonLabels } from '../../shared/labels'
 import type { MagicLink6Labels } from './types'
 
 export const defaultMagicLink6Labels: MagicLink6Labels = {
-  description: 'Informe seu e-mail e enviaremos um link de acesso.',
-  didNotReceive: 'Não recebeu o e-mail?',
+  description: 'Enter your email and we will send you an access link.',
+  didNotReceive: 'Did not get the email?',
   email: defaultAuthCommonLabels.email,
   errorTitle: defaultAuthCommonLabels.errorTitle,
-  mediaLabel: 'Apresentação do produto',
-  noAccount: 'Não tem uma conta?',
+  mediaLabel: 'Product overview',
+  noAccount: 'Do not have an account?',
   providerContinue: defaultAuthCommonLabels.providerContinue,
   providersGroup: defaultAuthCommonLabels.providersGroup,
-  providersSeparator: 'ou continue com',
-  resend: 'Reenviar link',
-  resendIn: (seconds) => `Reenviar em ${seconds}s`,
+  providersSeparator: 'or continue with',
+  resend: 'Resend link',
+  resendIn: (seconds) => `Resend in ${seconds}s`,
   sentDescription: (destination) =>
     destination
-      ? `Enviamos um link de acesso para ${destination}.`
-      : 'Enviamos um link de acesso para o seu e-mail.',
-  sentTitle: 'Verifique seu e-mail',
-  signup: 'Criar conta',
-  submit: 'Enviar link de acesso',
-  title: 'Entrar com link',
-  useAnotherEmail: 'Usar outro e-mail',
+      ? `We sent an access link to ${destination}.`
+      : 'We sent an access link to your email.',
+  sentTitle: 'Check your email',
+  signup: 'Create account',
+  submit: 'Send access link',
+  title: 'Sign in with a link',
+  useAnotherEmail: 'Use another email',
 }

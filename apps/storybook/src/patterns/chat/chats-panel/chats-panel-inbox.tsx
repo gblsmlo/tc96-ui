@@ -31,6 +31,10 @@ import {
   chats as sampleChats,
   unreadLabel,
 } from './fixtures/chats'
+import {
+  collectionToolbarPtBr,
+  viewSettingsPtBr,
+} from '../../../vocabulary/pt-br/patterns/collection.ts'
 
 type ChatSort = 'name' | 'oldest' | 'recent'
 type ReadStatus = '' | 'read' | 'unread'
@@ -103,9 +107,11 @@ export function ChatInbox({
     <ChatsPanel
       actions={
         <CollectionToolbar
+          {...collectionToolbarPtBr}
           aria-label="Ajustes das conversas"
           right={
             <ViewSettings
+              {...viewSettingsPtBr}
               activeFilterCount={activeFilterCount}
               onClearFilters={clearFilters}
             >

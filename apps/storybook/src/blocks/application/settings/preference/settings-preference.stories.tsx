@@ -9,6 +9,9 @@ import {
 } from '../fixtures/settings-preference-1.ts'
 import { settingsPreference2Data } from '../fixtures/settings-preference-2.ts'
 import { settingsPreference3Data } from '../fixtures/settings-preference-3.ts'
+import { settingsPreference1PtBr } from '../../../../vocabulary/pt-br/blocks/application/settings/preference/settings-preference-1.ts'
+import { settingsPreference2PtBr } from '../../../../vocabulary/pt-br/blocks/application/settings/preference/settings-preference-2.ts'
+import { settingsPreference3PtBr } from '../../../../vocabulary/pt-br/blocks/application/settings/preference/settings-preference-3.ts'
 
 const meta = {
   args: {
@@ -29,13 +32,17 @@ export default meta
 
 type Story = StoryObj<typeof meta>
 
-export const SettingsPreference1: Story = { name: 'SettingsPreference1' }
+export const SettingsPreference1: Story = {
+  args: { ...settingsPreference1PtBr },
+  name: 'SettingsPreference1',
+}
 
 export const SettingsPreference2: Story = {
   name: 'SettingsPreference2',
   parameters: { controls: { disable: true } },
   render: () => (
     <SettingsPreference2Block
+      {...settingsPreference2PtBr}
       {...settingsPreference2Data}
       onValueChange={() => undefined}
     />
@@ -47,6 +54,7 @@ export const SettingsPreference3: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
     <SettingsPreference3Block
+      {...settingsPreference3PtBr}
       {...settingsPreference3Data}
       onColorThemeChange={() => undefined}
       onModeChange={() => undefined}

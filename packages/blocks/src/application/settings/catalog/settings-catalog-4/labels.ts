@@ -3,27 +3,27 @@ import type { SettingsCatalog4Labels } from './types'
 
 export const defaultSettingsCatalog4Labels: SettingsCatalog4Labels = {
   ...defaultSettingsLoadLabels,
-  errorTitle: 'Não foi possível carregar as etapas',
-  loading: 'Carregando etapas',
-  actions: (name) => `Ações de ${name}`,
-  cancel: 'Cancelar',
-  createStage: 'Criar etapa',
-  delete: 'Excluir',
-  description: 'Etapas são os passos que um lead percorre, agrupadas por fase',
-  dialogAncestor: 'Etapas do funil',
-  dialogTitle: 'Nova etapa',
-  edit: 'Editar',
-  moveDown: 'Mover para baixo',
-  moveUp: 'Mover para cima',
-  newStage: 'Nova etapa',
-  phase: 'Fase',
+  errorTitle: 'Could not load the stages',
+  loading: 'Loading stages',
+  actions: (name) => `Actions for ${name}`,
+  cancel: 'Cancel',
+  createStage: 'Create stage',
+  delete: 'Delete',
+  description: 'Stages are the steps a lead goes through, grouped by phase',
+  dialogAncestor: 'Funnel stages',
+  dialogTitle: 'New stage',
+  edit: 'Edit',
+  moveDown: 'Move down',
+  moveUp: 'Move up',
+  newStage: 'New stage',
+  phase: 'Phase',
   stageDescription: (leads, phaseLabel, closed) => {
     const count =
       leads === 0 ? undefined : `${leads} ${leads === 1 ? 'lead' : 'leads'}`
     if (!closed) return count
-    const closes = `Fecha como ${phaseLabel.toLowerCase()}`
+    const closes = `Closes as ${phaseLabel.toLowerCase()}`
     return count ? `${count} · ${closes}` : closes
   },
-  stageName: 'Nome da etapa',
-  title: 'Etapas do funil',
+  stageName: 'Stage name',
+  title: 'Funnel stages',
 }

@@ -2,14 +2,17 @@
 
 import { Text } from '@tc96/primitives/text'
 import type { ReactElement, ReactNode } from 'react'
+import type { ChecklistLabels } from '../lib/labels'
 import { ChecklistCount } from './checklist-count'
 
 export function ChecklistHeader({
   completed,
+  labels,
   title,
   total,
 }: Readonly<{
   completed: number
+  labels: ChecklistLabels
   title: ReactNode
   total: number
 }>): ReactElement | null {
@@ -21,7 +24,12 @@ export function ChecklistHeader({
         {title}
       </Text>
       {total > 0 ? (
-        <ChecklistCount completed={completed} meter total={total} />
+        <ChecklistCount
+          completed={completed}
+          label={labels.progress(completed, total)}
+          meter
+          total={total}
+        />
       ) : null}
     </div>
   )

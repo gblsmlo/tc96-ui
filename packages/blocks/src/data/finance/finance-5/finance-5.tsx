@@ -15,7 +15,7 @@ export type Finance5Props<
   D extends CollectionDefinition = typeof finance5Definition,
 > = FinanceBlockProps<D, FinanceClientBalance>
 
-/** Valores de clientes: the balance held for each client. Controlled like every finance block: the page arrives in `records`, every gesture reaches `onStateChange` or `onAction`, and amounts are integer cents. */
+/** Client money: the balance held for each client. Controlled like every finance block: the page arrives in `records`, every gesture reaches `onStateChange` or `onAction`, and amounts are integer cents. */
 export function Finance5<
   const D extends CollectionDefinition = typeof finance5Definition,
 >(props: Finance5Props<D>): ReactNode {

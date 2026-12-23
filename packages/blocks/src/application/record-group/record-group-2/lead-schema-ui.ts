@@ -5,7 +5,7 @@ export const recordGroup2LeadSchema = defineRecordGroup({
   display: 'list',
   filters: [
     {
-      allLabel: 'Todos os status',
+      allLabel: 'All statuses',
       id: 'status',
       label: propertyLabels.status,
       options: [
@@ -17,13 +17,13 @@ export const recordGroup2LeadSchema = defineRecordGroup({
   ],
   icon: 'client',
   labels: {
-    add: 'Novo lead',
-    empty: 'Nenhum lead ainda',
-    loading: 'Carregando leads',
+    add: 'New lead',
+    empty: 'No leads yet',
+    loading: 'Loading leads',
   },
   sortOptions: [
-    { label: 'Mais recentes', value: 'recent' },
-    { label: 'Nome', value: 'name' },
+    { label: 'Newest', value: 'recent' },
+    { label: 'Name', value: 'name' },
   ],
   title: 'Leads',
 })

@@ -3,7 +3,6 @@
 import type { CollectionCellProps } from '@tc96/patterns/collection/parts'
 import { ScheduleProperty } from '@tc96/patterns/properties/display/schedule/schedule-property'
 import { TextProperty } from '@tc96/patterns/properties/display/text/text-property'
-import { emptyValueLabels, statusLabels } from '@tc96/primitives/lib/vocabulary'
 import { DataCollectionTitleCell } from '../../../shared/collection/data-collection-record-parts'
 import { defaultDataCollectionTimeZone } from '../../../shared/collection/labels'
 import {
@@ -30,13 +29,13 @@ export type CalendarCellProps = CollectionCellProps<
   CalendarPartsOptions
 >
 
-/** The title with the entry's caption and, once done, Concluído under it. */
-export function CalendarTitleCell({ record }: CalendarCellProps) {
+/** The title with the entry's caption and, once done, Completed under it. */
+export function CalendarTitleCell({ record, texts }: CalendarCellProps) {
   return (
     <DataCollectionTitleCell
       caption={[
         ...(record.caption ? [record.caption] : []),
-        ...(record.completed ? [statusLabels.done] : []),
+        ...(record.completed ? [texts.completedCaption] : []),
       ]}
       title={record.title}
     />
@@ -101,12 +100,16 @@ export function CalendarModalityCell({
   )
 }
 
-/** Where the entry happens, as a read-only `TextProperty`; Sem local without one. */
-export function CalendarLocationCell({ labels, record }: CalendarCellProps) {
+/** Where the entry happens, as a read-only `TextProperty`; No location without one. */
+export function CalendarLocationCell({
+  labels,
+  record,
+  texts,
+}: CalendarCellProps) {
   return (
     <TextProperty
       ariaLabel={labels.columns.location}
-      labels={{ fallback: emptyValueLabels.display(labels.columns.location) }}
+      labels={{ fallback: texts.noLocation }}
       value={record.location ?? null}
       variant="plain"
     />

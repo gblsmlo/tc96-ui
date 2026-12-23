@@ -18,6 +18,7 @@ import {
 import type { ReactNode } from 'react'
 import type { Contact } from '../../api/contacts.ts'
 import { useContact } from './use-contact.ts'
+import { recordPropertiesContacts1PtBr } from '../../texts/record-properties-contacts-1.ts'
 
 const route = getRouteApi('/_app/contacts/$contactId')
 
@@ -129,6 +130,7 @@ export function PageContact() {
       }
     >
       <RecordPropertiesContacts1
+        {...recordPropertiesContacts1PtBr}
         ariaLabel="Propriedades do contato"
         loading={!record}
         onValueChange={(next, { id }) => {

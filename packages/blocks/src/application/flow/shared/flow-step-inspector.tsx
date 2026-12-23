@@ -36,7 +36,7 @@ export interface FlowStepInspectorProps {
   labels: FlowPageLabels
   /** Entries of the Logs tab. */
   logs?: readonly FlowLogEntry[]
-  /** Called with the step id when Excluir is pressed. */
+  /** Called with the step id when Delete is pressed. */
   onDelete: (stepId: string) => void
   /** Called with the id of a next step to select it. */
   onNext: (stepId: string) => void
@@ -44,7 +44,7 @@ export interface FlowStepInspectorProps {
   onRun?: () => void
   /** Called with the form values of the create and edit modes. */
   onSubmit: (values: FlowStepValues) => void
-  /** Options of the Responsável select. */
+  /** Options of the Owner select. */
   owners?: readonly FlowOwner[]
   /** Last run summary. */
   run?: FlowRunSummary
@@ -58,7 +58,7 @@ export interface FlowStepInspectorProps {
   stepTypes: readonly FlowStepType[]
   /** All steps, to name the neighbours of the selected one. */
   steps: readonly FlowStep[]
-  /** `owner` shows the Responsável field, `path` shows the Caminho field. */
+  /** `owner` shows the Owner field, `path` shows the Path field. */
   variant: 'owner' | 'path'
 }
 

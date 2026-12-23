@@ -6,6 +6,7 @@ import type {
 } from '../../domain/types.ts'
 import { useNotificationSettings } from './use-notification-settings.ts'
 import { categories, channels } from './vocabulary.ts'
+import { settingsNotificationChannel1PtBr } from '../../texts/settings-notification-channel-1.ts'
 
 export function PageNotificationSettings() {
   const { change, error, loading, preferences, retry } =
@@ -33,6 +34,7 @@ export function PageNotificationSettings() {
             channels={channels}
             error={!preferences && !loading}
             labels={{
+              ...settingsNotificationChannel1PtBr.labels,
               categories: 'Grupos de avisos',
               errorTitle: 'Não foi possível carregar os avisos',
               event: 'Aviso',

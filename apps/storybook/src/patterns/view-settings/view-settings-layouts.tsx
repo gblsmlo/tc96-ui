@@ -21,9 +21,7 @@ import {
 } from '@tc96/patterns'
 import {
   propertyIcons,
-  propertyLabels,
   viewSettingsIcons,
-  viewSettingsLabels,
 } from '@tc96/primitives/lib/vocabulary'
 import {
   MenuCheckboxItem,
@@ -46,6 +44,14 @@ import {
   spreadsheetViewSettingsSchema,
   tasksViewSettingsSchema,
 } from './view-settings-schema-ui.ts'
+import {
+  propertyLabels,
+  viewSettingsLabels,
+} from '../../vocabulary/pt-br/vocabulary.ts'
+import {
+  viewSettingsPtBr,
+  viewSettingsShowAllFieldsPtBr,
+} from '../../vocabulary/pt-br/patterns/collection.ts'
 
 const assigneeOptions: readonly ViewSettingsSchemaOption[] = [
   { icon: 'user', label: 'Sem responsável', value: 'unassigned' },
@@ -209,6 +215,7 @@ function TasksSettingsShell({
 
   return (
     <ViewSettings
+      {...viewSettingsPtBr}
       activeFilterCount={activeFilterCount}
       mode={mode}
       modes={viewModes}
@@ -282,6 +289,7 @@ function TasksDisplayFields({
         }}
       />
       <ViewSettingsShowAllFields
+        {...viewSettingsShowAllFieldsPtBr}
         hiddenCount={hiddenFieldIds.length}
         label={fields.showAllLabel}
         onShowAll={() =>

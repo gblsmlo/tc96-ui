@@ -15,7 +15,7 @@ export interface SettingsAccount3Invoice {
   status: SettingsAccount3InvoiceStatus
 }
 
-/** The texts of the block; every key has a pt-BR default. */
+/** The texts of the block; every key has an English default. */
 export interface SettingsAccount3Labels extends SettingsLoadLabels {
   columnActions: string
   columnAmount: string
@@ -37,7 +37,7 @@ export interface SettingsAccount3Props extends SettingsLoadProps {
   currency?: string
   /** The invoices table rows. An empty list shows the empty state. */
   invoices: SettingsAccount3Invoice[]
-  /** Overrides the pt-BR texts of the block; keys left out keep their defaults. */
+  /** Overrides the English texts of the block; keys left out keep their defaults. */
   labels?: Partial<SettingsAccount3Labels>
   /** BCP 47 locale used to format amounts. Defaults to `en-US`. */
   locale?: string

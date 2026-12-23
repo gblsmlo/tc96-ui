@@ -19,7 +19,7 @@ export interface SettingsRolePermission1Role {
   value: string
 }
 
-/** The texts of the block; every key has a pt-BR default. */
+/** The texts of the block; every key has an English default. */
 export interface SettingsRolePermission1Labels extends SettingsLoadLabels {
   description: string
   emptyDescription: string
@@ -34,7 +34,7 @@ export interface SettingsRolePermission1Props extends SettingsLoadProps {
   capabilities: SettingsRolePermission1Capability[]
   /** Merged into the root element's classes. */
   className?: string
-  /** Overrides the pt-BR texts of the block; keys left out keep their defaults. */
+  /** Overrides the English texts of the block; keys left out keep their defaults. */
   labels?: Partial<SettingsRolePermission1Labels>
   /**
    * Called with the capability id and the next value when its switch is

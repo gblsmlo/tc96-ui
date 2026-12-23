@@ -3,12 +3,12 @@ import type { Login6Labels } from './types'
 
 export const defaultLogin6Labels: Login6Labels = {
   ...defaultAuthCommonLabels,
-  description: 'Informe seu e-mail e sua senha para acessar a conta.',
-  forgotPassword: 'Esqueceu a senha?',
-  mediaLabel: 'Apresentação do produto',
-  noAccount: 'Não tem uma conta?',
-  providersSeparator: 'ou continue com',
-  signup: 'Criar conta',
-  submit: 'Entrar',
-  title: 'Entrar',
+  description: 'Enter your email and password to access your account.',
+  forgotPassword: 'Forgot your password?',
+  mediaLabel: 'Product overview',
+  noAccount: 'Do not have an account?',
+  providersSeparator: 'or continue with',
+  signup: 'Create account',
+  submit: 'Sign in',
+  title: 'Sign in',
 }

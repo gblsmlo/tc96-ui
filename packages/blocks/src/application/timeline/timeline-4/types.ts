@@ -22,7 +22,7 @@ export interface Timeline4Entry {
   title: string
 }
 
-/** The texts of `Timeline4`, with pt-BR defaults. */
+/** The texts of `Timeline4`, with English defaults. */
 export interface Timeline4Labels {
   /** Accessible name of the close button; without it the name is "Close". */
   close?: string

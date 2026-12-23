@@ -39,7 +39,7 @@ export interface CollectionPaginationProps {
   /** Disables every control and marks the bar busy. */
   busy?: boolean
   className?: string
-  /** Texts of the bar; omitted ones fall back to the pt-BR vocabulary. `pageRange` takes `{first}`, `{last}` and `{total}`. */
+  /** Texts of the bar; omitted ones fall back to the English vocabulary. `pageRange` takes `{first}`, `{last}` and `{total}`. */
   texts?: Partial<CollectionPaginationTexts>
   /** Called with the page the person moves to. */
   onPageChange: (page: number) => void

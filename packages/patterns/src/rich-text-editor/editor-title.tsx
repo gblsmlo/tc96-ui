@@ -23,7 +23,7 @@ export interface EditorTitleProps {
   defaultValue?: string
   /** Placeholder and screen reader text shown while the title is empty. */
   emptyLabel: string
-  /** Accessible name of the title field. Defaults to "Título". */
+  /** Accessible name of the title field. Defaults to "Title". */
   label?: string
   /** Maximum number of characters the title accepts. */
   max?: number
@@ -44,7 +44,7 @@ export function EditorTitle({
   counterFrom,
   defaultValue = '',
   emptyLabel,
-  label = 'Título',
+  label = 'Title',
   max,
   onArrowDownAtEnd,
   onChange,

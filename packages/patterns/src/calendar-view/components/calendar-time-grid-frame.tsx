@@ -8,6 +8,7 @@ import { ScrollArea } from '@tc96/primitives/scroll-area'
 import { cn } from '@tc96/utils'
 import type { HTMLAttributes, ReactNode, Ref } from 'react'
 import { useId, useLayoutEffect, useRef } from 'react'
+import { defaultCalendarViewLabels } from '../lib/calendar-labels'
 import { timeGridPosition } from '../lib/calendar-layout'
 import type { CalendarSkeletonBlock } from '../lib/calendar-skeleton'
 import type { CalendarDate } from '../types'
@@ -23,6 +24,7 @@ const INITIAL_SCROLL_HOUR = 7
  * geometry and opening scroll before the calendar's code loads.
  */
 export function CalendarTimeGridFrame({
+  allDayLabel = defaultCalendarViewLabels.allDay,
   dayNumberLabels,
   gridLabel,
   hourLabels,
@@ -32,6 +34,7 @@ export function CalendarTimeGridFrame({
   timeZoneLabel,
   today,
 }: Readonly<{
+  allDayLabel?: string | undefined
   dayNumberLabels: readonly { label: string; weekday: string }[]
   gridLabel: string
   hourLabels: readonly string[]
@@ -104,8 +107,7 @@ export function CalendarTimeGridFrame({
         style={{ gridTemplateColumns: columnsTemplate }}
       >
         <div className="px-2 py-1 text-end text-[0.625rem] text-muted-foreground">
-          <span className="sr-only">Dia inteiro</span>
-          <span aria-hidden="true">dia inteiro</span>
+          {allDayLabel}
         </div>
         {range.map(renderAllDayCell)}
       </div>

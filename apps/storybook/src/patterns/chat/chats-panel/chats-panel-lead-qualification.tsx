@@ -61,6 +61,10 @@ import {
   statusOptions,
   unreadLabel,
 } from './fixtures/leads'
+import {
+  collectionToolbarPtBr,
+  viewSettingsPtBr,
+} from '../../../vocabulary/pt-br/patterns/collection.ts'
 
 export interface LeadQualificationProps {
   chatsPanelWidth?: number
@@ -110,6 +114,7 @@ function LeadConversation({
       className="flex min-h-0 min-w-0 flex-col border-x bg-popover"
     >
       <CollectionToolbar
+        {...collectionToolbarPtBr}
         aria-label="Ações da conversa"
         className="min-h-14 shrink-0 border-b px-4 py-2"
         left={
@@ -369,9 +374,11 @@ export function LeadQualificationScreen({
       <ChatsPanel
         actions={
           <CollectionToolbar
+            {...collectionToolbarPtBr}
             aria-label="Ajustes das conversas"
             right={
               <ViewSettings
+                {...viewSettingsPtBr}
                 activeFilterCount={platform ? 1 : 0}
                 onClearFilters={() => setPlatform('')}
               >

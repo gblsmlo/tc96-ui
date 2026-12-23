@@ -23,6 +23,7 @@ import {
 import { useCanWrite } from '../../shell/session.tsx'
 import { defaultTagColor, tagSchema } from './schema.ts'
 import { useTags } from './use-tags.ts'
+import { settingsCatalog1PtBr } from '../../texts/settings-catalog-1.ts'
 
 type Editing = { tag: TagWithUsage | null }
 
@@ -56,6 +57,7 @@ export function PageTags() {
             canAddSubtag={false}
             error={!tags && !loading}
             labels={{
+              ...settingsCatalog1PtBr.labels,
               description: `Marcas livres que cruzam as categorias de ${workspace.name}.`,
               emptyDescription:
                 'Crie uma tag, como “Viagem”, para marcar transações.',

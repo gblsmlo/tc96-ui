@@ -4,11 +4,11 @@ import {
   AvatarFallback,
   type AvatarSize,
 } from '@tc96/primitives/avatar'
-import { propertyLabels } from '@tc96/primitives/lib/vocabulary'
 import type { IconModule } from '@thesvg/icons'
 import googleAds from '@thesvg/icons/google-ads'
 import meta from '@thesvg/icons/meta'
 import { type Channel, channels } from './chats'
+import { propertyLabels } from '../../../../vocabulary/pt-br/vocabulary.ts'
 
 export type LeadStatus = 'disqualified' | 'new' | 'qualified' | 'qualifying'
 export type AdPlatform = 'google-ads' | 'meta-ads'

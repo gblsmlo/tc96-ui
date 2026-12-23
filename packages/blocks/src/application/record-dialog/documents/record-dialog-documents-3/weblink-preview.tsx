@@ -1,9 +1,10 @@
 import { Skeleton } from '@tc96/primitives/skeleton'
-import { recordDialogWeblinkFields } from '../../shared/weblink-labels'
 import type { RecordDialogWeblinkPreviewState } from '../../shared/weblink-types'
 import { weblinkSiteOf } from '../../shared/weblink-url'
 
 export interface WeblinkPreviewProps {
+  /** Accessible name of the skeleton. */
+  loadingLabel: string
   /** The preview the app loaded; `idle` renders nothing. */
   state: RecordDialogWeblinkPreviewState
   /** The normalized address, whose site shows when the preview has no site name. */
@@ -11,13 +12,17 @@ export interface WeblinkPreviewProps {
 }
 
 /** The preview card of `RecordDialogDocuments3`, under the address field: a skeleton while `loading`, the image, title, description and site when `ready`, and the site alone when `failed`. */
-export function WeblinkPreview({ state, url }: Readonly<WeblinkPreviewProps>) {
+export function WeblinkPreview({
+  loadingLabel,
+  state,
+  url,
+}: Readonly<WeblinkPreviewProps>) {
   if (state.status === 'idle') return null
   if (state.status === 'loading') {
     return (
       <output
         aria-busy="true"
-        aria-label={recordDialogWeblinkFields.previewLoading}
+        aria-label={loadingLabel}
         className="flex gap-3 rounded-lg border p-3"
         data-slot="weblink-preview"
       >

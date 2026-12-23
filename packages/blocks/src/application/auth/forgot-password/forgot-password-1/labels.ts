@@ -2,19 +2,19 @@ import { defaultAuthCommonLabels } from '../../shared/labels'
 import type { ForgotPassword1Labels } from './types'
 
 export const defaultForgotPassword1Labels: ForgotPassword1Labels = {
-  backToLogin: 'Voltar para entrar',
+  backToLogin: 'Back to sign in',
   description:
-    'Informe seu e-mail e enviaremos um link para redefinir a senha.',
-  didNotReceive: 'Não recebeu o e-mail?',
+    'Enter your email and we will send you a link to reset your password.',
+  didNotReceive: 'Did not get the email?',
   email: defaultAuthCommonLabels.email,
   errorTitle: defaultAuthCommonLabels.errorTitle,
-  resend: 'Reenviar e-mail',
-  resendIn: (seconds) => `Reenviar em ${seconds}s`,
+  resend: 'Resend email',
+  resendIn: (seconds) => `Resend in ${seconds}s`,
   sentDescription: (destination) =>
     destination
-      ? `Enviamos um link para redefinir a senha para ${destination}.`
-      : 'Enviamos um link para redefinir a senha para o seu e-mail.',
-  sentTitle: 'Verifique seu e-mail',
-  submit: 'Enviar link',
-  title: 'Esqueceu a senha?',
+      ? `We sent a link to reset your password to ${destination}.`
+      : 'We sent a link to reset your password to your email.',
+  sentTitle: 'Check your email',
+  submit: 'Send link',
+  title: 'Forgot your password?',
 }

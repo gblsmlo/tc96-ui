@@ -180,7 +180,7 @@ export function SupportEnabledCell({
   )
 }
 
-/** Restaurar ordem at the end of the toolbar, drawn only when `options.orderChanged` is set and enabled only when it is `true`: reports the `resetOrder` event. */
+/** Restore order at the end of the toolbar, drawn only when `options.orderChanged` is set and enabled only when it is `true`: reports the `resetOrder` event. */
 export function SupportRulesResetOrder({
   options,
   report,

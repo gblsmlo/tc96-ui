@@ -88,9 +88,7 @@ import { Card, CardHeader, CardTitle } from '@tc96/primitives/card'
 import {
   enVocabularyLabels,
   propertyIcons,
-  propertyLabels,
   ptBRVocabularyLabels,
-  statusLabels,
 } from '@tc96/primitives/lib/vocabulary'
 import { MenuItem } from '@tc96/primitives/menu'
 import {
@@ -155,6 +153,22 @@ import {
 } from './fixtures/documents'
 import { EntriesCollection } from './fixtures/entries'
 import { RecordsPager } from './fixtures/records-pager'
+import {
+  propertyLabels,
+  statusLabels,
+} from '../../vocabulary/pt-br/vocabulary.ts'
+import {
+  collectionFilterSubmenuPtBr,
+  collectionSearchFieldPtBr,
+  collectionToolbarPtBr,
+  viewSettingsPtBr,
+} from '../../vocabulary/pt-br/patterns/collection.ts'
+import { dataTablePtBr } from '../../vocabulary/pt-br/patterns/data-table.ts'
+import {
+  kanbanColumnActionsPtBr,
+  kanbanViewPtBr,
+} from '../../vocabulary/pt-br/patterns/kanban.ts'
+import { dataGridPaginationPtBr } from '../../vocabulary/pt-br/patterns/data-grid.ts'
 
 interface Item {
   id: string
@@ -312,6 +326,7 @@ function ItemCollection({
           {toolbar ? (
             <CollectionFrameHeader>
               <CollectionToolbar
+                {...collectionToolbarPtBr}
                 aria-label="Controles da coleção"
                 left={
                   <ViewSwitcherMenu label={activeView.label}>
@@ -331,6 +346,7 @@ function ItemCollection({
                 right={
                   <>
                     <ViewSettings
+                      {...viewSettingsPtBr}
                       activeFilterCount={status ? 1 : 0}
                       mode={layout}
                       modes={layoutModes}
@@ -376,7 +392,7 @@ function ItemCollection({
           </CollectionFrameBody>
           {pagination && layout === 'datatable' ? (
             <CollectionFrameFooter>
-              <DataGridPagination table={table} />
+              <DataGridPagination {...dataGridPaginationPtBr} table={table} />
             </CollectionFrameFooter>
           ) : null}
           {pagesRecords ? (
@@ -489,9 +505,13 @@ export const Anatomy: Story = {
         <CollectionFrame height="fill">
           <CollectionFrameHeader>
             <CollectionToolbar
+              {...collectionToolbarPtBr}
               right={
                 <>
-                  <ViewSettings onClearFilters={() => undefined}>
+                  <ViewSettings
+                    {...viewSettingsPtBr}
+                    onClearFilters={() => undefined}
+                  >
                     <ViewSettingsSection label="ViewSettingsSection">
                       <FilterRadioSubmenu
                         icon={RadioButtonIcon}
@@ -506,6 +526,7 @@ export const Anatomy: Story = {
               }
               left={
                 <CollectionSearchField
+                  {...collectionSearchFieldPtBr}
                   label="CollectionSearchField"
                   onCommit={() => undefined}
                   placeholder="CollectionSearchField"
@@ -724,8 +745,10 @@ function LayoutTabs() {
 
   return (
     <CollectionToolbar
+      {...collectionToolbarPtBr}
       right={
         <ViewSettings
+          {...viewSettingsPtBr}
           mode={preferences.layout}
           modes={layoutModes}
           onClearFilters={() => undefined}
@@ -900,7 +923,12 @@ function Outlet({
     >
       <CollectionLayoutOutlet
         collection={flatCollection}
-        datatable={{ 'aria-label': 'Itens', onRowOpen, table }}
+        datatable={{
+          ...dataTablePtBr,
+          'aria-label': 'Itens',
+          onRowOpen,
+          table,
+        }}
         {...(withListRenderer ? { renderListRecord: renderTitle } : {})}
       />
     </CollectionProvider>
@@ -1060,7 +1088,10 @@ function Board({
       >
         <CollectionLayoutOutlet
           collection={boardCollection}
-          kanban={onRecordMove ? { onRecordMove } : undefined}
+          kanban={{
+            ...kanbanViewPtBr,
+            ...(onRecordMove ? { onRecordMove } : {}),
+          }}
           onRecordChange={onRecordChange}
           renderKanbanRecord={renderTitle}
         />
@@ -1098,7 +1129,8 @@ function BoardWithColumnSettings() {
           kanban={{
             collapsedGroupIds,
             getColumnState: (group) => states[group.id],
-            getGroupActions: () => ({
+            getGroupActions: (group) => ({
+              ...kanbanColumnActionsPtBr(group.title),
               colorOptions: swatches,
               onColorChange: (columnId, color) => update(columnId, { color }),
             }),
@@ -1300,6 +1332,7 @@ function PreparedOutlet({
     >
       <CollectionLayoutOutlet
         collection={preparedSource}
+        emptyMessage="Nenhum registro para exibir."
         groups={groups}
         renderKanbanRecord={renderItem}
         renderListRecord={renderItem}
@@ -1384,8 +1417,10 @@ export const SearchCommitsOnSubmit: Story = {
   args: { onCommit: fn() },
   render: ({ onCommit }) => (
     <CollectionToolbar
+      {...collectionToolbarPtBr}
       left={
         <CollectionSearchField
+          {...collectionSearchFieldPtBr}
           label="Buscar contatos"
           onCommit={onCommit}
           placeholder="Buscar contatos"
@@ -1407,8 +1442,10 @@ export const SearchCommitsWhenEmptied: Story = {
   args: { onCommit: fn() },
   render: ({ onCommit }) => (
     <CollectionToolbar
+      {...collectionToolbarPtBr}
       left={
         <CollectionSearchField
+          {...collectionSearchFieldPtBr}
           label="Buscar contatos"
           onCommit={onCommit}
           placeholder="Buscar contatos"
@@ -1433,8 +1470,10 @@ function ExternalSearchValue() {
         Voltar para a busca salva
       </Button>
       <CollectionToolbar
+        {...collectionToolbarPtBr}
         left={
           <CollectionSearchField
+            {...collectionSearchFieldPtBr}
             label="Buscar contatos"
             onCommit={setValue}
             value={value}
@@ -1482,11 +1521,13 @@ function FilterSubmenu({
 }>) {
   return (
     <CollectionToolbar
+      {...collectionToolbarPtBr}
       right={
-        <ViewSettings onClearFilters={() => undefined}>
+        <ViewSettings {...viewSettingsPtBr} onClearFilters={() => undefined}>
           <ViewSettingsSection label="Filtrado por">
             <FilterRadioSubmenu
               icon={RadioButtonIcon}
+              clearLabel={collectionFilterSubmenuPtBr.clearLabel}
               label="Tipo"
               loading={loading}
               onValueChange={onValueChange}
@@ -1617,8 +1658,9 @@ function PhaseFilterSubmenu({
   const [value, setValue] = useState(defaultValue)
   return (
     <CollectionToolbar
+      {...collectionToolbarPtBr}
       right={
-        <ViewSettings onClearFilters={() => undefined}>
+        <ViewSettings {...viewSettingsPtBr} onClearFilters={() => undefined}>
           <ViewSettingsSection label="Filtrado por">
             <FilterCheckboxSubmenu
               clearLabel={clearLabel}
@@ -1805,8 +1847,9 @@ function DeadlineSortSubmenu({
   const [sort, setSort] = useState<DeadlineSort>('fatal')
   return (
     <CollectionToolbar
+      {...collectionToolbarPtBr}
       right={
-        <ViewSettings>
+        <ViewSettings {...viewSettingsPtBr}>
           <ViewSettingsSection label="Ordenar">
             <SortRadioSubmenu
               icon={ArrowsDownUpIcon}
@@ -1880,8 +1923,10 @@ export const ModeTabCallsOnModeChange: Story = {
   args: { onModeChange: fn() },
   render: ({ onModeChange }) => (
     <CollectionToolbar
+      {...collectionToolbarPtBr}
       right={
         <ViewSettings
+          {...viewSettingsPtBr}
           mode="mode-1"
           modes={modesOf(2)}
           onClearFilters={() => undefined}
@@ -1911,8 +1956,10 @@ export const ModeTabCallsOnModeChange: Story = {
 export const PopupWidthFollowsTheModes: Story = {
   render: () => (
     <CollectionToolbar
+      {...collectionToolbarPtBr}
       right={popupWidths.map(([label, count]) => (
         <ViewSettings
+          {...viewSettingsPtBr}
           key={label}
           label={label}
           mode="mode-1"
@@ -1955,8 +2002,9 @@ function SettingsMenu(
 ) {
   return (
     <CollectionToolbar
+      {...collectionToolbarPtBr}
       right={
-        <ViewSettings {...props}>
+        <ViewSettings {...viewSettingsPtBr} {...props}>
           <ViewSettingsSection label="Seção">
             <MenuItem>Item</MenuItem>
           </ViewSettingsSection>
@@ -2730,7 +2778,7 @@ const KanbanSlotColumnOf = (container: HTMLElement, name: string) =>
   within(within(container).getByRole('region', { name }))
 
 const KanbanSlotDragHandleName = (id: string) =>
-  `Mover card ${KanbanSlotTitleOf(id)}`
+  `Mover ${KanbanSlotTitleOf(id)}`
 
 const KanbanSlotDragOverlay = () => document.querySelector('[data-dnd-overlay]')
 
@@ -2824,7 +2872,7 @@ export const NonMovableGrouping: Story = {
     )
     await expect(marina.getByText(KanbanSlotTitleOf('e1'))).toBeVisible()
     await expect(
-      within(canvasElement).queryAllByRole('button', { name: /^Mover card / }),
+      within(canvasElement).queryAllByRole('button', { name: /^Mover / }),
     ).toHaveLength(0)
     await expect(
       marina.getByRole('button', { name: 'Nova entrada em Marina Costa' }),
@@ -5990,7 +6038,7 @@ export const LayoutStatesRender: Story = {
 const ScreenRegionOf = (container: HTMLElement, name: string) =>
   within(within(container).getByRole('region', { name }))
 
-const ScreenDragHandleName = (id: string) => `Mover card ${ScreenTitleOf(id)}`
+const ScreenDragHandleName = (id: string) => `Mover ${ScreenTitleOf(id)}`
 
 const ScreenDragOverlay = () => document.querySelector('[data-dnd-overlay]')
 

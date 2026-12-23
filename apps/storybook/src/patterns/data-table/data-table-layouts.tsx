@@ -21,7 +21,6 @@ import {
   ViewSettingsSection,
 } from '@tc96/patterns'
 import { Checkbox } from '@tc96/primitives/checkbox'
-import { propertyLabels } from '@tc96/primitives/lib/vocabulary'
 import { type ReactElement, useCallback, useMemo } from 'react'
 import {
   type CollectionItem,
@@ -35,6 +34,16 @@ import {
 import { useTasks } from '../collection/fixtures/task-renderers'
 import { initialTasks, type Task } from '../collection/fixtures/tasks'
 import type { DataTableControls } from './data-table-controls.ts'
+import { propertyLabels } from '../../vocabulary/pt-br/vocabulary.ts'
+import {
+  collectionToolbarPtBr,
+  viewSettingsPtBr,
+} from '../../vocabulary/pt-br/patterns/collection.ts'
+import { dataGridPaginationPtBr } from '../../vocabulary/pt-br/patterns/data-grid.ts'
+import {
+  dataTableColumnsSubmenuPtBr,
+  dataTablePtBr,
+} from '../../vocabulary/pt-br/patterns/data-table.ts'
 
 export const TASK_PAGE_SIZE = 5
 
@@ -132,10 +141,14 @@ const ColumnsToolbar = <TData extends object>({
   table,
 }: Readonly<{ table: DataTableTable<TData> }>) => (
   <CollectionToolbar
+    {...collectionToolbarPtBr}
     right={
-      <ViewSettings onClearFilters={() => undefined}>
+      <ViewSettings {...viewSettingsPtBr} onClearFilters={() => undefined}>
         <ViewSettingsSection label="Organizado por">
-          <DataTableColumnsSubmenu table={table} />
+          <DataTableColumnsSubmenu
+            {...dataTableColumnsSubmenuPtBr}
+            table={table}
+          />
         </ViewSettingsSection>
       </ViewSettings>
     }
@@ -188,6 +201,7 @@ function ItemsTable({
   return (
     <div className="flex min-w-0 flex-col gap-2">
       <DataTable<CollectionItem>
+        {...dataTablePtBr}
         aria-label="Itens da coleção"
         bordered={bordered}
         defaultAggregations={footer ? { hours: 'sum', title: 'count' } : {}}
@@ -205,7 +219,9 @@ function ItemsTable({
             }
           : {})}
       />
-      {pagination && !loading ? <DataGridPagination table={table} /> : null}
+      {pagination && !loading ? (
+        <DataGridPagination {...dataGridPaginationPtBr} table={table} />
+      ) : null}
     </div>
   )
 }
@@ -255,6 +271,7 @@ export function TasksTable({
     <div className="flex min-w-0 flex-col gap-2">
       <ColumnsToolbar table={table} />
       <DataTable
+        {...dataTablePtBr}
         aria-label="Tarefas do lançamento"
         defaultAggregations={taskTableAggregations}
         emptyMessage="Nenhuma tarefa para exibir."
@@ -266,7 +283,9 @@ export function TasksTable({
         onRowOpen={onRowOpen}
         table={table}
       />
-      {loading ? null : <DataGridPagination table={table} />}
+      {loading ? null : (
+        <DataGridPagination {...dataGridPaginationPtBr} table={table} />
+      )}
     </div>
   )
 }
@@ -340,6 +359,7 @@ export function AccountsTable({
 
   return (
     <DataTable
+      {...dataTablePtBr}
       aria-label="Contas por região"
       getGroupLabel={regionLabel}
       {...(groupIcon ? { getGroupIcon: regionIcon } : {})}

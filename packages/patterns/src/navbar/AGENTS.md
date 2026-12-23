@@ -10,7 +10,7 @@ The bar at the top of a page, an app or a site ([ADR 0018](../../../../.specs/ad
 | `composition/navbar-<part>/` | one ready part each: brand, title, breadcrumb, search, notifications, user menu, people, switcher, menu, links |
 | `components/merged-link.tsx` | merges text, classes and `onClick` into the element of `renderLink` |
 | `store/` | the context the parts read; a part that needs it throws outside a `Navbar` |
-| `core.ts` | the `Navbar*` types and the pt-BR labels, with `core.test.ts` |
+| `core.ts` | the `Navbar*` types and the English labels, with `core.test.ts` |
 
 The breadcrumb, the search, the notifications and the account items come from `header-shared`, which `app-shell` uses too.
 

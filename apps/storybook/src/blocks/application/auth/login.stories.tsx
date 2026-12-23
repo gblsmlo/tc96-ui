@@ -26,6 +26,17 @@ import {
   login10Rating,
   login10Testimonials,
 } from './fixtures/login-10'
+import { login1PtBr } from '../../../vocabulary/pt-br/blocks/application/auth/login/login-1.ts'
+import { login10PtBr } from '../../../vocabulary/pt-br/blocks/application/auth/login/login-10.ts'
+import { login2PtBr } from '../../../vocabulary/pt-br/blocks/application/auth/login/login-2.ts'
+import { login3PtBr } from '../../../vocabulary/pt-br/blocks/application/auth/login/login-3.ts'
+import { login4PtBr } from '../../../vocabulary/pt-br/blocks/application/auth/login/login-4.ts'
+import { login5PtBr } from '../../../vocabulary/pt-br/blocks/application/auth/login/login-5.ts'
+import { login6PtBr } from '../../../vocabulary/pt-br/blocks/application/auth/login/login-6.ts'
+import { login7PtBr } from '../../../vocabulary/pt-br/blocks/application/auth/login/login-7.ts'
+import { login8PtBr } from '../../../vocabulary/pt-br/blocks/application/auth/login/login-8.ts'
+import { login9PtBr } from '../../../vocabulary/pt-br/blocks/application/auth/login/login-9.ts'
+import { magicLink6PtBr } from '../../../vocabulary/pt-br/blocks/application/auth/magic-link/magic-link-6.ts'
 
 const meta = {
   args: {
@@ -56,12 +67,15 @@ export default meta
 
 type Story = StoryObj<typeof meta>
 
-export const Login1: Story = { name: 'Login1' }
+export const Login1: Story = {
+  args: { ...login1PtBr },
+  name: 'Login1',
+}
 
 export const Login2: Story = {
   name: 'Login2',
   parameters: { controls: { disable: true } },
-  render: () => <Login2Block onSubmit={() => undefined} />,
+  render: () => <Login2Block {...login2PtBr} onSubmit={() => undefined} />,
 }
 
 export const Login3: Story = {
@@ -69,6 +83,7 @@ export const Login3: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
     <Login3Block
+      {...login3PtBr}
       aside={testimonial}
       forgotPasswordHref="/forgot-password"
       logo={authLogo}
@@ -85,6 +100,7 @@ export const Login4: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
     <Login4Block
+      {...login4PtBr}
       logo={authLogo}
       onProviderSelect={() => undefined}
       onResend={() => undefined}
@@ -100,6 +116,7 @@ export const Login5: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
     <Login5Block
+      {...login5PtBr}
       forgotPasswordHref="/forgot-password"
       logo={authLogo}
       methods={loginMethods}
@@ -116,6 +133,7 @@ export const Login6: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
     <Login6Block
+      {...login6PtBr}
       forgotPasswordHref="/forgot-password"
       logo={authLogo}
       media={gradientMedia}
@@ -133,6 +151,7 @@ export const Login7: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
     <Login7Block
+      {...login7PtBr}
       footerLinks={footerLinks}
       forgotPasswordHref="/forgot-password"
       logo={authLogo}
@@ -149,6 +168,7 @@ export const Login8: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
     <Login8Block
+      {...login8PtBr}
       logo={authLogo}
       media={login8Media}
       onProviderSelect={() => undefined}
@@ -163,6 +183,7 @@ export const Login9: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
     <Login9Block
+      {...login9PtBr}
       brands={login9Brands}
       brandsLabel={login9BrandsLabel}
       logo={authLogo}
@@ -179,6 +200,7 @@ export const Login10: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
     <Login10Block
+      {...login10PtBr}
       copyright="© 2026 Acme"
       footerLinks={login10FooterLinks}
       forgotPasswordHref="/forgot-password"
@@ -233,6 +255,7 @@ export const Playground: StoryObj<LoginPlaygroundArgs> = {
     if (signIn === 'magic-link' && frame === 'split') {
       return (
         <MagicLink6
+          {...magicLink6PtBr}
           destination="ana@acme.com"
           error={error}
           logo={authLogo}
@@ -250,6 +273,7 @@ export const Playground: StoryObj<LoginPlaygroundArgs> = {
     if (signIn === 'magic-link') {
       return (
         <Login4Block
+          {...login4PtBr}
           destination="ana@acme.com"
           error={error}
           logo={authLogo}
@@ -265,6 +289,7 @@ export const Playground: StoryObj<LoginPlaygroundArgs> = {
     if (frame === 'split') {
       return (
         <Login6Block
+          {...login6PtBr}
           error={error}
           forgotPasswordHref="/forgot-password"
           logo={authLogo}
@@ -279,6 +304,7 @@ export const Playground: StoryObj<LoginPlaygroundArgs> = {
     }
     return (
       <Login1Block
+        {...login1PtBr}
         error={error}
         forgotPasswordHref="/forgot-password"
         logo={authLogo}

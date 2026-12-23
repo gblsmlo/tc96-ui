@@ -118,7 +118,7 @@ export const financeIcons = {
   type: propertyIcons.type,
 } as const satisfies Record<string, CollectionIcon>
 
-/** The parts options before `Finance` lays its props over them: BRL in pt-BR, no catalog and no notice. */
+/** The parts options before `Finance` lays its props over them: BRL in en-US, no catalog and no notice. */
 export const financeDefaultOptions: FinancePartsOptions = {
   accounts: [],
   categories: [],

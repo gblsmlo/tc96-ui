@@ -56,7 +56,7 @@ export interface Dashboard2MixSummaryItem {
 
 /**
  * User-visible and screen-reader strings of Dashboard2; pass a partial object
- * to override the pt-BR defaults.
+ * to override the English defaults.
  */
 export interface Dashboard2Labels
   extends DashboardHeaderLabels, DashboardTableLabels {

@@ -18,6 +18,10 @@ import {
   type ComposedViewSwitcherProps,
 } from '../view-switcher/view-switcher-layouts.tsx'
 import type { CollectionToolbarControls } from './collection-toolbar-controls.ts'
+import {
+  collectionSearchFieldPtBr,
+  collectionToolbarPtBr,
+} from '../../vocabulary/pt-br/patterns/collection.ts'
 
 const ignore = () => undefined
 
@@ -42,6 +46,7 @@ export function ComposedToolbar({
 
   const searchField = (
     <CollectionSearchField
+      {...collectionSearchFieldPtBr}
       label="Buscar tarefas"
       onCommit={setSearchValue}
       placeholder="Buscar tarefas"
@@ -81,6 +86,7 @@ export function ComposedToolbar({
 
   return (
     <CollectionToolbar
+      {...collectionToolbarPtBr}
       aria-label={ariaLabel}
       center={center === 'search' ? searchField : undefined}
       className={left === 'heading' ? 'min-h-14' : undefined}
@@ -95,6 +101,7 @@ type SlotsProps = Readonly<Pick<CollectionToolbarProps, 'mode'>>
 
 export const DefaultSlots = ({ mode }: SlotsProps) => (
   <CollectionToolbar
+    {...collectionToolbarPtBr}
     left={<Slot name="left" />}
     mode={mode}
     right={<Slot name="right" />}
@@ -103,6 +110,7 @@ export const DefaultSlots = ({ mode }: SlotsProps) => (
 
 export const LeftCenterRightSlots = ({ mode }: SlotsProps) => (
   <CollectionToolbar
+    {...collectionToolbarPtBr}
     center={<Slot name="center" />}
     left={<Slot name="left" />}
     mode={mode}
@@ -112,6 +120,7 @@ export const LeftCenterRightSlots = ({ mode }: SlotsProps) => (
 
 export const CenterAndRightSlots = ({ mode }: SlotsProps) => (
   <CollectionToolbar
+    {...collectionToolbarPtBr}
     center={<Slot name="center" />}
     mode={mode}
     right={<Slot name="right" />}

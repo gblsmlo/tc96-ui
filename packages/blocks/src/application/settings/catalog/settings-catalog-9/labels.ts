@@ -2,27 +2,26 @@ import { defaultSettingsLoadLabels } from '../../shared/labels'
 import type { SettingsCatalog9Direction, SettingsCatalog9Labels } from './types'
 
 const directionLabels: Record<SettingsCatalog9Direction, string> = {
-  expense: 'Despesa',
-  income: 'Receita',
+  expense: 'Expense',
+  income: 'Revenue',
 }
 
 export const defaultSettingsCatalog9Labels: SettingsCatalog9Labels = {
   ...defaultSettingsLoadLabels,
-  errorTitle: 'Não foi possível carregar as categorias',
-  loading: 'Carregando categorias',
-  actions: (name) => `Ações de ${name}`,
-  addSubcategory: 'Adicionar subcategoria',
-  archive: 'Arquivar',
-  archived: 'Arquivadas',
-  description:
-    'Como os lançamentos são classificados: honorários, custas, despesas.',
+  errorTitle: 'Could not load the categories',
+  loading: 'Loading categories',
+  actions: (name) => `Actions for ${name}`,
+  addSubcategory: 'Add subcategory',
+  archive: 'Archive',
+  archived: 'Archived',
+  description: 'How entries are classified: fees, court costs, expenses.',
   direction: (direction) => directionLabels[direction],
-  edit: 'Editar',
-  emptyDescription: 'Crie uma categoria para classificar receitas e despesas.',
-  emptyTitle: 'Nenhuma categoria ainda',
-  entries: (count) => `${count} ${count === 1 ? 'lançamento' : 'lançamentos'}`,
-  newCategory: 'Nova categoria',
-  restore: 'Restaurar',
-  subcategoryOf: (parent) => `Subcategoria de ${parent}`,
-  title: 'Categorias',
+  edit: 'Edit',
+  emptyDescription: 'Create a category to classify revenue and expenses.',
+  emptyTitle: 'No categories yet',
+  entries: (count) => `${count} ${count === 1 ? 'entry' : 'entries'}`,
+  newCategory: 'New category',
+  restore: 'Restore',
+  subcategoryOf: (parent) => `Subcategory of ${parent}`,
+  title: 'Categories',
 }

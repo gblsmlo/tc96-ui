@@ -80,7 +80,11 @@ export function ChecklistRecordGroup({
         <span className="inline-flex items-center gap-2">
           {title}
           {total > 0 ? (
-            <ChecklistCount completed={completed} total={total} />
+            <ChecklistCount
+              completed={completed}
+              label={body.labels.progress(completed, total)}
+              total={total}
+            />
           ) : null}
         </span>
       }

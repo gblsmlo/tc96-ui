@@ -23,7 +23,7 @@ export type Inventory1Props<
   currency?: string
   /** Stock below this number shows the low stock warning; 10 by default. */
   lowStockThreshold?: number
-  /** A save is in flight: Salvar alterações shows its pending state and Descartar is disabled. */
+  /** A save is in flight: Save changes shows its pending state and Discard is disabled. */
   saving?: boolean
   /** The search text; when set, the toolbar shows the search field, which reports the `search` event on every keystroke. */
   search?: string
@@ -31,7 +31,7 @@ export type Inventory1Props<
   unsavedCount?: number
 }
 
-/** The product inventory as a Tabela built on `Collection` with `inventory1Definition` and `inventory1Parts` by default: price and stock edited in place with validation per cell, the low stock warning, status, the visibility switch, the row menu and the save bar. Controlled: it never fetches, filters, sorts, pages or saves; each confirmed cell reports `edit`, and the draft and the error come back as `price`, `stock`, `saved` and `errors` of the records. A row opens only when its record sets `openable`. */
+/** The product inventory as a Table built on `Collection` with `inventory1Definition` and `inventory1Parts` by default: price and stock edited in place with validation per cell, the low stock warning, status, the visibility switch, the row menu and the save bar. Controlled: it never fetches, filters, sorts, pages or saves; each confirmed cell reports `edit`, and the draft and the error come back as `price`, `stock`, `saved` and `errors` of the records. A row opens only when its record sets `openable`. */
 export function Inventory1<
   const D extends CollectionDefinition = typeof inventory1Definition,
 >(props: Inventory1Props<D>): ReactNode {

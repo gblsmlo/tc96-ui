@@ -5,6 +5,7 @@ import { cn } from '@tc96/utils'
 import type { ReactElement } from 'react'
 import { ChecklistBody } from '../../components/checklist-body'
 import { ChecklistHeader } from '../../components/checklist-header'
+import { defaultChecklistLabels } from '../../lib/labels'
 import { checklistVariants } from '../../lib/variants'
 import type { ChecklistProps } from '../../types/index'
 
@@ -17,6 +18,7 @@ export function Checklist({
   density = 'md',
   feedback,
   items,
+  labels: labelsProp,
   locale = 'en-US',
   newItemPlaceholder,
   newItemTitle,
@@ -35,6 +37,8 @@ export function Checklist({
   variant = 'card',
   ...props
 }: Readonly<ChecklistProps>): ReactElement {
+  const labels = { ...defaultChecklistLabels, ...labelsProp }
+
   return (
     <section
       aria-label={ariaLabel}
@@ -47,6 +51,7 @@ export function Checklist({
     >
       <ChecklistHeader
         completed={items.filter((item) => item.completed).length}
+        labels={labels}
         title={title}
         total={items.length}
       />
@@ -57,6 +62,7 @@ export function Checklist({
         density={density}
         frame={variant}
         items={items}
+        labels={labels}
         locale={locale}
         newItemPlaceholder={newItemPlaceholder}
         newItemTitle={newItemTitle}

@@ -12,11 +12,11 @@ export const recordGroup1InfoSchema = defineRecordGroup({
       readOnly: true,
     },
     { id: 'createdAt', kind: 'dateTime', label: propertyLabels.createdAt },
-    { id: 'updatedAt', kind: 'dateTime', label: 'Atualizado em' },
-    { id: 'createdBy', kind: 'person', label: 'Criado por', readOnly: true },
+    { id: 'updatedAt', kind: 'dateTime', label: 'Updated' },
+    { id: 'createdBy', kind: 'person', label: 'Created by', readOnly: true },
   ],
-  labels: { loading: 'Carregando registro' },
-  title: 'Registro',
+  labels: { loading: 'Loading record' },
+  title: 'Record',
 })
 
 export type RecordGroup1InfoSchema = typeof recordGroup1InfoSchema

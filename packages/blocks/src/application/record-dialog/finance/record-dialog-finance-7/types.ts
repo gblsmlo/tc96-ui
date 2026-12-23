@@ -14,7 +14,7 @@ export type RecordDialogFinance7Props<
 > = FinanceRecordDialogBaseProps<S> & {
   /** Accounts with their type and, optionally, a logo: a credit card is never an origin, and the default account starts as the origin. */
   accounts: readonly FinanceRecordDialogAccount[]
-  /** The Categoria choices, whatever their direction; a single one starts selected. */
+  /** The Category choices, whatever their direction; a single one starts selected. */
   categories?: readonly FinanceRecordDialogCategoryOption[]
 }
 

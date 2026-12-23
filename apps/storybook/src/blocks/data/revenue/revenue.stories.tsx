@@ -6,12 +6,13 @@ import {
 import {
   Revenue2 as Revenue2Block,
   type Revenue2Props,
-  revenue2Definition,
 } from '@tc96/blocks/data/revenue/revenue-2'
 import { initialCollectionState } from '@tc96/patterns/collection/core'
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
 import { metaComponent } from '../../../test-utils/meta-component.ts'
 import { accounts, regions, renewals, savedViews } from './fixtures/revenue.ts'
+import { revenue1DefinitionPtBr } from '../../../vocabulary/pt-br/blocks/data/revenue/revenue-1/revenue-1-definition.ts'
+import { revenue2DefinitionPtBr } from '../../../vocabulary/pt-br/blocks/data/revenue/revenue-2/revenue-2-definition.ts'
 
 const pageSize = 8
 
@@ -57,7 +58,13 @@ type Story = StoryObj<typeof meta>
 
 export const Revenue1: Story = {
   name: 'Revenue1',
-  render: (args) => <Revenue1Block locale="pt-BR" {...args} />,
+  render: (args) => (
+    <Revenue1Block
+      definition={revenue1DefinitionPtBr}
+      locale="pt-BR"
+      {...args}
+    />
+  ),
 }
 
 type RegionsStory = StoryObj<Revenue2Props>
@@ -72,7 +79,13 @@ const byRegion = {
     search: '',
     total: undefined,
   },
-  render: (args) => <Revenue2Block locale="pt-BR" {...args} />,
+  render: (args) => (
+    <Revenue2Block
+      definition={revenue2DefinitionPtBr}
+      locale="pt-BR"
+      {...args}
+    />
+  ),
 } satisfies RegionsStory
 
 export const Revenue2: RegionsStory = { ...byRegion, name: 'Revenue2' }
@@ -91,6 +104,7 @@ const closeMenus = async () => {
 }
 
 export const RenewalsSortReportsOnce: Story = {
+  args: { definition: revenue1DefinitionPtBr },
   play: async ({ args }) => {
     await expect(
       screen.queryByRole('button', { name: /^Renovação/ }),
@@ -111,6 +125,7 @@ export const RenewalsSortReportsOnce: Story = {
 }
 
 export const RenewalsDensityReportsOnce: Story = {
+  args: { definition: revenue1DefinitionPtBr },
   play: async ({ args }) => {
     await openMenuItem('Configurações', /^Altura das linhas/)
     await userEvent.click(
@@ -127,6 +142,7 @@ export const RenewalsDensityReportsOnce: Story = {
 }
 
 export const RenewalsSelectionAssignsAnOwner: Story = {
+  args: { definition: revenue1DefinitionPtBr },
   play: async ({ args, canvasElement }) => {
     const canvas = within(canvasElement)
     await expect(
@@ -157,6 +173,7 @@ export const RenewalsSelectionAssignsAnOwner: Story = {
 }
 
 export const RenewalsSelectionMovesTheStage: Story = {
+  args: { definition: revenue1DefinitionPtBr },
   play: async ({ args, canvasElement }) => {
     const canvas = within(canvasElement)
     await userEvent.click(
@@ -181,7 +198,7 @@ export const RenewalsSelectionMovesTheStage: Story = {
 }
 
 export const RenewalsConditionsReportTheEvent: Story = {
-  args: { conditions: [] },
+  args: { definition: revenue1DefinitionPtBr, conditions: [] },
   play: async ({ args, canvasElement }) => {
     const canvas = within(canvasElement)
     await userEvent.click(canvas.getByRole('button', { name: 'Filtros' }))
@@ -198,6 +215,7 @@ export const RenewalsConditionsReportTheEvent: Story = {
 }
 
 export const RenewalsNoChipsWithoutConditions: Story = {
+  args: { definition: revenue1DefinitionPtBr },
   play: async ({ canvasElement }) => {
     await expect(
       within(canvasElement).queryByRole('button', { name: 'Filtros' }),
@@ -207,6 +225,7 @@ export const RenewalsNoChipsWithoutConditions: Story = {
 }
 
 export const RenewalsCreateReports: Story = {
+  args: { definition: revenue1DefinitionPtBr },
   play: async ({ args, canvasElement }) => {
     await userEvent.click(
       within(canvasElement).getByRole('button', { name: 'Nova transação' }),
@@ -219,6 +238,7 @@ export const RenewalsCreateReports: Story = {
 }
 
 export const RenewalsSaveViewReportsTheState: Story = {
+  args: { definition: revenue1DefinitionPtBr },
   play: async ({ args }) => {
     await openMenuItem('Configurações', /^Altura das linhas/)
     await userEvent.click(
@@ -240,6 +260,7 @@ export const RenewalsSaveViewReportsTheState: Story = {
 }
 
 export const RenewalsPageReportsOnce: Story = {
+  args: { definition: revenue1DefinitionPtBr },
   play: async ({ args, canvasElement }) => {
     await userEvent.click(
       within(canvasElement).getByRole('button', { name: /Próxima página/ }),
@@ -305,7 +326,7 @@ export const RegionsCollapseAllReportsTheEvent: RegionsStory = {
   ...byRegion,
   args: {
     ...byRegion.args,
-    state: initialCollectionState(revenue2Definition),
+    state: initialCollectionState(revenue2DefinitionPtBr),
   },
   play: async ({ args, canvasElement }) => {
     await userEvent.click(

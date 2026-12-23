@@ -23,7 +23,7 @@ export interface SettingsIntegration7App {
   status: SettingsIntegration7Status
 }
 
-/** The texts of the block; every key has a pt-BR default. */
+/** The texts of the block; every key has an English default. */
 export interface SettingsIntegration7Labels extends SettingsLoadLabels {
   action: (name: string, actionLabel: string) => string
   available: string
@@ -42,7 +42,7 @@ export interface SettingsIntegration7Props extends SettingsLoadProps {
   apps: SettingsIntegration7App[]
   /** Merged into the root element's classes. */
   className?: string
-  /** Overrides the pt-BR texts of the block; keys left out keep their defaults. */
+  /** Overrides the English texts of the block; keys left out keep their defaults. */
   labels?: Partial<SettingsIntegration7Labels>
   /** Called with the connector id when its button is clicked. */
   onAction?: (appId: string) => void

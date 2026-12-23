@@ -19,7 +19,6 @@ import { cn } from '@tc96/utils'
 import {
   dataPriorities,
   dataPriorityAppearance,
-  defaultDataPriorityLabels,
 } from '../../shared/properties/data-priority'
 import {
   DataSelect,
@@ -70,12 +69,6 @@ const slaTones = {
   healthy: 'text-success-foreground in-data-[state=selected]:text-foreground',
   warning: 'text-warning-foreground in-data-[state=selected]:text-foreground',
 } as const satisfies Record<SupportSlaTone, string>
-
-const priorityOptions = dataSelectOptions(
-  dataPriorities,
-  defaultDataPriorityLabels,
-  dataPriorityAppearance,
-)
 
 /** The title, the code and the opening time of the ticket. */
 export function SupportTicketCell({ record }: SupportTicketCellProps) {
@@ -132,11 +125,16 @@ export function SupportQueueCell({ labels, record }: SupportTicketCellProps) {
 export function SupportPriorityCell({
   labels,
   record,
+  texts,
 }: SupportTicketCellProps) {
   return (
     <DataSelect
       ariaLabel={labels.columns.priority}
-      options={priorityOptions}
+      options={dataSelectOptions(
+        dataPriorities,
+        texts.priorities,
+        dataPriorityAppearance,
+      )}
       value={record.priority}
     />
   )
@@ -194,7 +192,7 @@ export function SupportTicketsSearch({
   )
 }
 
-/** Exportar CSV at the end of the toolbar: reports the `export` event. */
+/** Export CSV at the end of the toolbar: reports the `export` event. */
 export function SupportTicketsExport({
   report,
   texts,

@@ -47,7 +47,7 @@ export interface ViewSettingsFiltersProps {
   /** The selected options per filter id; drives the active filter count. */
   filterValues: ViewSettingsFilterValues
   /**
-   * Called when Limpar filtros is chosen; without it the item is not rendered.
+   * Called when Clear filters is chosen; without it the item is not rendered.
    */
   onClearFilters?: () => void
   /** Called with the full selection when any filter changes. */
@@ -57,12 +57,12 @@ export interface ViewSettingsFiltersProps {
 export interface ViewSettingsFooterProps {
   /** Called when Redefinir is chosen. */
   onReset?: () => void
-  /** Called when Salvar preferência is chosen. */
+  /** Called when Save preference is chosen. */
   onSavePreference?: () => void
   /** Disables Redefinir, usually while nothing differs from the defaults. */
   resetDisabled?: boolean
   /**
-   * Disables Salvar preferência, usually while nothing differs from the saved
+   * Disables Save preference, usually while nothing differs from the saved
    * one.
    */
   savePreferenceDisabled?: boolean
@@ -80,6 +80,6 @@ export interface ViewSettingsModesProps<TMode extends string = string> {
 export interface ViewSettingsBaseProps {
   /** Class names merged into the root element. */
   className?: string
-  /** Overrides for the block texts; keys left out keep the pt-BR defaults. */
+  /** Overrides for the block texts; keys left out keep the English defaults. */
   labels?: Partial<ViewSettingsBlockLabels>
 }

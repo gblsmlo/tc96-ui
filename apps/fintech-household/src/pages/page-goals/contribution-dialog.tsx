@@ -38,6 +38,8 @@ const contributionSchema = defineRecordDialog({
   ],
   texts: {
     cancel: 'Cancelar',
+    close: 'Fechar',
+    emptyValue: 'Sem {property}',
     description:
       'O valor é marcado para a meta e continua na conta: nada é transferido.',
     issues: {

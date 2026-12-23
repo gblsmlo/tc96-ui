@@ -18,7 +18,7 @@ export type Legal1Props<
   D extends CollectionDefinition = typeof legal1Definition,
 > = LegalBlockProps<D>
 
-/** Processos e casos: the matters of the office as a Tabela, or as a Kanban by Fase, Tipo or Responsável. The phases follow the view (Processos or Casos), and the Fase bulk action offers only the phases every selected matter takes. Controlled like `Collection`: it never fetches, filters, sorts, pages or edits records; every gesture reaches `onStateChange` or `onAction`. */
+/** Lawsuits e casos: the matters of the office as a Table, or as a Kanban by Fase, Tipo or Owner. The phases follow the view (Lawsuits or Matters), and the Fase bulk action offers only the phases every selected matter takes. Controlled like `Collection`: it never fetches, filters, sorts, pages or edits records; every gesture reaches `onStateChange` or `onAction`. */
 export function Legal1<
   const D extends CollectionDefinition = typeof legal1Definition,
 >(props: Legal1Props<D>): ReactNode {

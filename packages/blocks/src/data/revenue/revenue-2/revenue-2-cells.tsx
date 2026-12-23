@@ -191,7 +191,7 @@ export function RevenueRegionsRenewalCell({
   )
 }
 
-/** The region row cells: the region description under Responsável, and the ARR total, the ARR-weighted NRR and the next renewal of the region's accounts on the page. */
+/** The region row cells: the region description under Owner, and the ARR total, the ARR-weighted NRR and the next renewal of the region's accounts on the page. */
 export function RevenueRegionsGroupCell({
   column,
   group,
@@ -256,7 +256,7 @@ export function RevenueRegionsSearch({
   )
 }
 
-/** Expandir tudo or Recolher tudo, while the table is grouped and `options.collapsible` is set, reporting the `collapseGroups` event with the next collapsed region ids; Exportar, with `options.exportable`, reporting the `export` event. */
+/** Expand all or Collapse all, while the table is grouped and `options.collapsible` is set, reporting the `collapseGroups` event with the next collapsed region ids; Export, with `options.exportable`, reporting the `export` event. */
 export function RevenueRegionsToolbarActions({
   options,
   records,

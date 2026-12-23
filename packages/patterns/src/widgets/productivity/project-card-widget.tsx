@@ -66,13 +66,13 @@ export interface ProjectCardWidgetProps extends Omit<
    * Progress as a ratio from 0 to 1. Defaults to the share of done subtasks.
    */
   progress?: number
-  /** Caption of the progress meter. Defaults to `Progresso`. */
+  /** Caption of the progress meter. Defaults to `Progress`. */
   progressLabel?: ReactNode
   /** Caption under the start of the progress meter, such as the start date. */
   startLabel?: ReactNode
   /** Subtasks in display order. */
   subtasks?: readonly ProjectSubtask[]
-  /** Accessible name of the subtask list. Defaults to `Subtarefas`. */
+  /** Accessible name of the subtask list. Defaults to `Subtasks`. */
   subtasksLabel?: string
   /** Tags shown on the card. */
   tags?: readonly ProjectTag[]
@@ -94,10 +94,10 @@ export function ProjectCardWidget({
   people,
   peopleLabel,
   progress,
-  progressLabel = 'Progresso',
+  progressLabel = 'Progress',
   startLabel,
   subtasks,
-  subtasksLabel = 'Subtarefas',
+  subtasksLabel = 'Subtasks',
   tags,
   title,
   ...props

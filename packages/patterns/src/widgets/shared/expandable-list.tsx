@@ -10,7 +10,7 @@ import { useState } from 'react'
 export interface WidgetExpandProps {
   /**
    * Label of the button that collapses the list; no button when empty.
-   * Defaults to `Ver menos`.
+   * Defaults to `View less`.
    */
   collapseLabel?: ReactNode
   /** Initial state when the list is uncontrolled. Defaults to `false`. */
@@ -48,7 +48,7 @@ export const defaultVisibleCount = 5
 export const defaultExpandMaxHeight = 420
 
 function defaultExpandLabel(hidden: number): ReactNode {
-  return `Ver todas (+${hidden})`
+  return `View all (+${hidden})`
 }
 
 /**
@@ -58,7 +58,7 @@ function defaultExpandLabel(hidden: number): ReactNode {
 export function ExpandableList<TItem>({
   children,
   className,
-  collapseLabel = 'Ver menos',
+  collapseLabel = 'View less',
   defaultExpanded = false,
   expandLabel = defaultExpandLabel,
   expanded: controlledExpanded,

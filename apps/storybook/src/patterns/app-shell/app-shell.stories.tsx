@@ -24,9 +24,11 @@ import {
 import { fn } from 'storybook/test'
 import { breadcrumbs, navigation, user, workspaces } from './app-shell-fixtures'
 import preview from '../../../.storybook/preview'
+import { appShellPtBr } from '../../vocabulary/pt-br/patterns/app-shell.ts'
 
 const meta = preview.meta({
   args: {
+    ...appShellPtBr,
     children: (
       <>
         <AppShellSidebar>

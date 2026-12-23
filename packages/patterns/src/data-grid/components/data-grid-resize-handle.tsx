@@ -10,12 +10,12 @@ import type {
   DataGridTable,
 } from '../lib/data-grid-features'
 import { resolveColumnSizeBounds, resolveResizeKeySize } from '../lib/resize'
-import type { DataGridColumnMeta } from '../types'
 
 export interface DataGridResizeHandleProps<TData extends RowData> {
   column: DataGridColumn<TData>
   header: DataGridHeader<TData>
   isLastColumn: boolean
+  label: string
   table: DataGridTable<TData>
 }
 
@@ -23,14 +23,14 @@ export function DataGridResizeHandle<TData extends RowData>({
   column,
   header,
   isLastColumn,
+  label,
   table,
 }: DataGridResizeHandleProps<TData>) {
-  const meta = (column.columnDef.meta ?? {}) as DataGridColumnMeta
   const { max, min } = resolveColumnSizeBounds(column)
 
   return (
     <div
-      aria-label={`Redimensionar coluna ${meta.label ?? column.id}`}
+      aria-label={label}
       aria-orientation="vertical"
       aria-valuemax={max}
       aria-valuemin={min}

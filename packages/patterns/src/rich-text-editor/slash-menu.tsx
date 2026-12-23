@@ -63,15 +63,15 @@ const keywords = {
   callout: ['destaque', 'aviso', 'nota', 'callout'],
   code: ['codigo', 'code', 'bloco'],
   date: ['data', 'hoje', 'date'],
-  hr: ['divisor', 'linha', 'separador', 'divider'],
-  image: ['imagem', 'foto', 'figura', 'image'],
+  hr: ['divisor', 'linha', 'separador', 'divider', 'line'],
+  image: ['imagem', 'foto', 'figura', 'image', 'photo'],
   table: ['tabela', 'grade', 'table'],
   todo: ['tarefa', 'checklist', 'todo', 'checkbox'],
-  h2: ['titulo', 'secao', 'heading'],
-  h3: ['subtitulo', 'heading'],
-  ol: ['lista', 'numerada', 'ordenada', 'numeros'],
-  p: ['texto', 'paragrafo', 'normal'],
-  ul: ['lista', 'marcadores', 'topicos', 'bullet'],
+  h2: ['titulo', 'secao', 'heading', 'title'],
+  h3: ['subtitulo', 'heading', 'subtitle'],
+  ol: ['lista', 'numerada', 'ordenada', 'numeros', 'list', 'ordered'],
+  p: ['texto', 'paragrafo', 'normal', 'text', 'paragraph'],
+  ul: ['lista', 'marcadores', 'topicos', 'bullet', 'list'],
 } as const satisfies Record<SlashMenuBlock, readonly string[]>
 
 const optionIcon = {

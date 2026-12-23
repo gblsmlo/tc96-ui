@@ -14,8 +14,8 @@ export const matterRecordGroupSchema = defineRecordGroup({
       icon: 'case',
       id: 'number',
       kind: 'text',
-      label: 'Número',
-      placeholder: empty('Número'),
+      label: 'Number',
+      placeholder: empty('Number'),
     },
     {
       icon: 'phase',
@@ -28,15 +28,15 @@ export const matterRecordGroupSchema = defineRecordGroup({
       icon: 'category',
       id: 'area',
       kind: 'select',
-      label: 'Área',
+      label: 'Area',
       options: [
-        { label: 'Cível', value: 'civil' },
-        { label: 'Consumidor', value: 'consumer' },
-        { label: 'Societário', value: 'corporate' },
-        { label: 'Trabalhista', value: 'labor' },
-        { label: 'Tributário', value: 'tax' },
+        { label: 'Civil', value: 'civil' },
+        { label: 'Consumer', value: 'consumer' },
+        { label: 'Corporate', value: 'corporate' },
+        { label: 'Labor', value: 'labor' },
+        { label: 'Tax', value: 'tax' },
       ],
-      placeholder: empty('Área'),
+      placeholder: empty('Area'),
     },
     {
       icon: 'contract',
@@ -60,8 +60,8 @@ export const matterRecordGroupSchema = defineRecordGroup({
       placeholder: empty(propertyLabels.tags),
     },
   ],
-  labels: { loading: 'Carregando propriedades' },
-  title: 'Propriedades',
+  labels: { loading: 'Loading properties' },
+  title: 'Properties',
 })
 
 export type MatterRecordGroupSchema = typeof matterRecordGroupSchema

@@ -17,7 +17,7 @@ export type Crm2Props<D extends CollectionDefinition = typeof crm2Definition> =
     search?: string
   }
 
-/** Empresas: the companies of the CRM as Lista or Tabela, with the saved views, the Arquivados, Tags and Leads filters, Definir setor, Arquivar and Desarquivar. The Pessoas and Empresas items of its view switcher report a `view` change through `onStateChange`; the consumer answers `people` by mounting `Crm1`. Controlled: it never fetches, filters, sorts, pages or edits records; every gesture reaches `onStateChange` or `onAction`. */
+/** Companies: the companies of the CRM as List or Table, with the saved views, the Archived, Tags and Leads filters, Set industry, Archive and Unarchive. The People and Companies items of its view switcher report a `view` change through `onStateChange`; the consumer answers `people` by mounting `Crm1`. Controlled: it never fetches, filters, sorts, pages or edits records; every gesture reaches `onStateChange` or `onAction`. */
 export function Crm2<
   const D extends CollectionDefinition = typeof crm2Definition,
 >(props: Crm2Props<D>): ReactNode {

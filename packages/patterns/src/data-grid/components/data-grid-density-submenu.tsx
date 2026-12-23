@@ -24,9 +24,9 @@ interface DensityOption {
 }
 
 const DENSITIES: [DensityOption, ...DensityOption[]] = [
-  { icon: MinusIcon, label: 'Compacta', value: 'compact' },
-  { icon: EqualsIcon, label: 'Padrão', value: 'medium' },
-  { icon: ArrowsVerticalIcon, label: 'Confortável', value: 'comfortable' },
+  { icon: MinusIcon, label: 'Compact', value: 'compact' },
+  { icon: EqualsIcon, label: 'Default', value: 'medium' },
+  { icon: ArrowsVerticalIcon, label: 'Comfortable', value: 'comfortable' },
 ]
 
 /**
@@ -45,7 +45,7 @@ export interface DataGridDensityTable {
 
 /** Props of `DataGridDensitySubmenu`. */
 export interface DataGridDensitySubmenuProps<_TData extends RowData = RowData> {
-  /** Trigger label. Defaults to `Altura das linhas`. */
+  /** Trigger label. Defaults to `Row height`. */
   label?: string
   /** Overrides the label of each density option. */
   densityLabels?: Partial<Record<CollectionDensity, string>>
@@ -58,7 +58,7 @@ export interface DataGridDensitySubmenuProps<_TData extends RowData = RowData> {
  * `onDataGridDensityChange`.
  */
 export function DataGridDensitySubmenu<TData extends RowData>({
-  label = 'Altura das linhas',
+  label = 'Row height',
   densityLabels,
   table,
 }: DataGridDensitySubmenuProps<TData>): React.ReactElement {

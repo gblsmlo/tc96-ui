@@ -108,7 +108,10 @@ export function RichTextEditor1({
   }
 
   return (
-    <ToastProvider position="bottom-center">
+    <ToastProvider
+      position="bottom-center"
+      viewportProps={{ 'aria-label': labels.notifications }}
+    >
       <div
         className={cn('flex w-full flex-col bg-background', className)}
         data-slot="rich-text-editor-1"
@@ -116,6 +119,7 @@ export function RichTextEditor1({
         <RichTextEditor
           locale={locale}
           aria-label={labels.document}
+          contentLabels={labels.content}
           blockLabels={{
             blockquote: labels.quote,
             h2: labels.blocks.h2,

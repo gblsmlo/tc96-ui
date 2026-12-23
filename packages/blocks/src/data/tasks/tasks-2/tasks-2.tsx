@@ -14,7 +14,7 @@ export type Tasks2Props<
   D extends CollectionDefinition = typeof tasks2Definition,
 > = TasksBlockProps<D>
 
-/** Tasks with sub-tasks as Tabela, Lista or Kanban, on `Collection` with `tasks2Definition` and `tasks2Parts` by default. A task lists its own in `subtasks` and has a toggle before its title. The toggle and the sub-task checklist both report an `edit` of `status`, `done` or back to `todo`. Controlled: it never fetches, filters, sorts, pages or edits tasks. */
+/** Tasks with sub-tasks as Table, List or Kanban, on `Collection` with `tasks2Definition` and `tasks2Parts` by default. A task lists its own in `subtasks` and has a toggle before its title. The toggle and the sub-task checklist both report an `edit` of `status`, `done` or back to `todo`. Controlled: it never fetches, filters, sorts, pages or edits tasks. */
 export function Tasks2<
   const D extends CollectionDefinition = typeof tasks2Definition,
 >(props: Tasks2Props<D>): ReactNode {

@@ -25,7 +25,7 @@ export type Marketing1Props<
   search?: string
 }
 
-/** Campaign performance as a Tabela built on `Collection` with `marketing1Definition` and `marketing1Parts` by default: spend against budget, conversions with their change, an in-cell trend line, the CPA, the ROAS against its target and the share of new buyers, with the search, Exportar, Nova campanha and the row menu. Controlled: it never fetches, filters, sorts, pages or sums; numbers arrive raw and are formatted with `locale` and `currency`. A row opens only when its record sets `openable`. A section, not a page. */
+/** Campaign performance as a Table built on `Collection` with `marketing1Definition` and `marketing1Parts` by default: spend against budget, conversions with their change, an in-cell trend line, the CPA, the ROAS against its target and the share of new buyers, with the search, Export, New campaign and the row menu. Controlled: it never fetches, filters, sorts, pages or sums; numbers arrive raw and are formatted with `locale` and `currency`. A row opens only when its record sets `openable`. A section, not a page. */
 export function Marketing1<
   const D extends CollectionDefinition = typeof marketing1Definition,
 >(props: Marketing1Props<D>): ReactNode {

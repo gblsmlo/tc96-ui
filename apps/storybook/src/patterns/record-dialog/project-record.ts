@@ -3,11 +3,13 @@ import {
   createPriorityOptions,
   createStatusOptions,
   enVocabularyLabels,
+} from '@tc96/primitives/lib/vocabulary'
+import { z } from 'zod'
+import {
   priorityLabels,
   propertyLabels,
   statusLabels,
-} from '@tc96/primitives/lib/vocabulary'
-import { z } from 'zod'
+} from '../../vocabulary/pt-br/vocabulary.ts'
 
 export const statusOptions: PropertyOption[] = createStatusOptions(
   ['backlog', 'todo', 'in-progress', 'done', 'canceled'],

@@ -53,7 +53,10 @@ import { DataGridFooter } from './data-grid-footer'
 import { DataGridFrame } from './data-grid-frame'
 import type { DataGridGroupCellContext } from './data-grid-group-row'
 import { DataGridHeaderRows } from './data-grid-header-rows'
-import { DataGridPagination } from './data-grid-pagination'
+import {
+  DataGridPagination,
+  type DataGridPaginationProps,
+} from './data-grid-pagination'
 import { DataGridRowReorder } from './data-grid-row-reorder'
 import {
   DataGridSelectionActions,
@@ -77,6 +80,11 @@ export interface DataGridProps<TData extends RowData>
    * table paginates (`enablePagination`); `footer` replaces it.
    */
   showPagination?: boolean
+  /** Texts of the `DataGridPagination` in the footer; without it they are in English. */
+  paginationLabels?: Pick<
+    DataGridPaginationProps,
+    'buttonLabels' | 'formatRange' | 'label'
+  >
   /**
    * Id of the one column that absorbs spare width, ignoring `meta.grow`.
    * `false` keeps every declared width. Without it the columns with
@@ -121,7 +129,7 @@ export interface DataGridProps<TData extends RowData>
   getGroupToggleLabel?: (group: string, collapsed: boolean) => string
   /**
    * Texts of the column header menu and its trigger. Each one defaults to its
-   * pt-BR text.
+   * English text.
    */
   columnMenuLabels?: DataGridColumnMenuLabels
   /**
@@ -142,7 +150,7 @@ export interface DataGridProps<TData extends RowData>
   getRowSelected?: (row: TData) => boolean
   /** Renders a trailing add row; called when it is activated. */
   onRecordAdd?: () => void | Promise<void>
-  /** Label of the add row. Defaults to `Adicionar linha`. */
+  /** Label of the add row. Defaults to `Add row`. */
   addLabel?: string
   /**
    * Mounts only the visible rows. Ignored with `getRowGroup`, while `loading`
@@ -199,11 +207,12 @@ export function DataGrid<TData extends RowData>({
   rowDragAnnouncements,
   getRowSelected,
   onRecordAdd,
-  addLabel = 'Adicionar linha',
+  addLabel = 'Add row',
   virtualize = false,
   overscan = 8,
   className,
   selectionActions,
+  paginationLabels,
   'aria-label': ariaLabel,
 }: DataGridProps<TData>) {
   const gridRef = useRef<HTMLDivElement>(null)
@@ -212,7 +221,11 @@ export function DataGrid<TData extends RowData>({
   const footerContent =
     footer ??
     (showsPagination ? (
-      <DataGridPagination loading={loading} table={table} />
+      <DataGridPagination
+        {...paginationLabels}
+        loading={loading}
+        table={table}
+      />
     ) : null)
   const density = resolveDensity(table, densityProp)
   const leafColumns = table.getVisibleLeafColumns()

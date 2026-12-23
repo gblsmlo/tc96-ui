@@ -36,7 +36,7 @@ export interface Signup2Props {
    */
   fieldErrors?: AuthFieldErrors<Signup2Values>
   /**
-   * Overrides the default (Portuguese) labels; a key left out keeps its
+   * Overrides the default (English) labels; a key left out keeps its
    * default.
    */
   labels?: Partial<Signup2Labels>

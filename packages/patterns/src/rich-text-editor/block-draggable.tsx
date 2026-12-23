@@ -25,8 +25,8 @@ export interface BlockDragLabels {
 }
 
 export const defaultBlockDragLabels = {
-  handle: 'Mover bloco',
-  selection: 'Blocos selecionados',
+  handle: 'Move block',
+  selection: 'Selected blocks',
 } as const satisfies BlockDragLabels
 
 function DraggableBlock({

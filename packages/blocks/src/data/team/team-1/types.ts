@@ -42,6 +42,6 @@ export interface TeamMember {
 }
 
 export interface TeamPartsOptions {
-  /** The state of Mostrar membros pausados; without it the toolbar has no switch. */
+  /** The state of Show paused members; without it the toolbar has no switch. */
   readonly showPaused?: boolean
 }

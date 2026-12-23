@@ -98,16 +98,16 @@ export interface ShellUsage {
 
 export const defaultShellLabels: ShellLabels = {
   ...defaultHeaderLabels,
-  backToApp: 'Voltar ao app',
-  itemActions: (title) => `Ações de ${title}`,
-  navigation: 'Navegação principal',
-  projects: 'Projetos',
-  searchEmpty: 'Nenhuma página encontrada.',
-  searchPlaceholder: 'Buscar páginas…',
-  sections: 'Seções',
-  settingsNavigation: 'Navegação de configurações',
-  switchWorkspace: 'Trocar workspace',
-  toggleSidebar: 'Alternar barra lateral',
+  backToApp: 'Back to app',
+  itemActions: (title) => `Actions for ${title}`,
+  navigation: 'Main navigation',
+  projects: 'Projects',
+  searchEmpty: 'No pages found.',
+  searchPlaceholder: 'Search pages…',
+  sections: 'Sections',
+  settingsNavigation: 'Settings navigation',
+  switchWorkspace: 'Switch workspace',
+  toggleSidebar: 'Toggle sidebar',
   workspaces: 'Workspaces',
 }
 

@@ -20,24 +20,24 @@ export const partiesRecordGroupSchema = defineRecordGroup({
       icon: 'type',
       id: 'pole',
       kind: 'select',
-      label: 'Polo',
+      label: 'Side',
       options: [
-        { label: 'Polo ativo', value: 'plaintiff' },
-        { label: 'Polo passivo', value: 'defendant' },
-        { label: 'Terceiro', value: 'third_party' },
+        { label: 'Plaintiff side', value: 'plaintiff' },
+        { label: 'Defendant side', value: 'defendant' },
+        { label: 'Third party', value: 'third_party' },
       ],
-      placeholder: empty('Polo'),
+      placeholder: empty('Side'),
     },
     {
       icon: 'person',
       id: 'otherParty',
       kind: 'text',
-      label: 'Outra parte',
-      placeholder: empty('Outra parte'),
+      label: 'Other party',
+      placeholder: empty('Other party'),
     },
   ],
-  labels: { loading: 'Carregando partes' },
-  title: 'Partes',
+  labels: { loading: 'Loading parties' },
+  title: 'Parties',
 })
 
 export type PartiesRecordGroupSchema = typeof partiesRecordGroupSchema

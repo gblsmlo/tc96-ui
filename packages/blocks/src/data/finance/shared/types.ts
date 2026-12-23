@@ -153,7 +153,7 @@ export interface FinancePartsOptions {
   readonly categories: readonly FinanceCategory[]
   /** The last export failed: the statement shows the error notice. */
   readonly exportError: boolean
-  /** An export is running: Exportar is disabled. */
+  /** An export is running: Export is disabled. */
   readonly exporting: boolean
   /** Formats integer cents in the currency and locale of the screen. */
   readonly formatAmount: (cents: number, direction?: FinanceDirection) => string

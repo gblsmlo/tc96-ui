@@ -1,5 +1,5 @@
-import { propertyLabels } from '@tc96/primitives/lib/vocabulary'
 import ptBRCountryNames from 'react-phone-number-input/locale/pt-BR.json'
+import { propertyLabels } from '../../vocabulary/pt-br/vocabulary.ts'
 
 export const ptBRPhoneCountries = {
   countryNames: ptBRCountryNames,

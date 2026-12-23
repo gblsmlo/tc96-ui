@@ -21,9 +21,9 @@ import type {
 
 export type Crm3Props<D extends CollectionDefinition = typeof crm3Definition> =
   Omit<CrmBlockProps<D, CrmLeadsPartsOptions, CrmLead>, 'catalogs'> & {
-    /** Every stage of the pipeline: the board draws the active ones and the inactive ones that hold a lead, the filters and the Mover para etapa action offer the active ones. */
+    /** Every stage of the pipeline: the board draws the active ones and the inactive ones that hold a lead, the filters and the Move to stage action offer the active ones. */
     stages: readonly CrmLeadsStage[]
-    /** The owners the Responsável cell, filter and action offer; the board draws a column per owner that holds a lead. */
+    /** The owners the Owner cell, filter and action offer; the board draws a column per owner that holds a lead. */
     owners?: readonly CrmLeadsPerson[]
     /** The tag catalog of the Tags cell and filter. */
     tags?: readonly CrmLeadsOption[]
@@ -37,7 +37,7 @@ export type Crm3Props<D extends CollectionDefinition = typeof crm3Definition> =
 
 const noOptions: readonly CrmLeadsOption[] = []
 
-/** Leads: the pipeline as a board by Etapa, Responsável or Origem, or as Tabela. It builds the board catalogs from the leads on screen and drops a `move` to an inactive stage. Controlled: it never fetches, filters, sorts, pages or edits records; every gesture reaches `onStateChange` or `onAction`. */
+/** Leads: the pipeline as a board by Etapa, Owner or Origem, or as Table. It builds the board catalogs from the leads on screen and drops a `move` to an inactive stage. Controlled: it never fetches, filters, sorts, pages or edits records; every gesture reaches `onStateChange` or `onAction`. */
 export function Crm3<
   const D extends CollectionDefinition = typeof crm3Definition,
 >(props: Crm3Props<D>): ReactNode {

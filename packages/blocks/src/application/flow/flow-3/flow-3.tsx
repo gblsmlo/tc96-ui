@@ -88,6 +88,7 @@ export function Flow3({
   const summary = useMemo(() => flowRunSummary(flowSteps), [flowSteps])
   const canvasLabels = useMemo(
     () => ({
+      ...labels.canvasControls,
       canvas: labels.canvas,
       statuses: {
         failed: labels.statuses.failed,
@@ -100,7 +101,7 @@ export function Flow3({
       stepName: (name: string, _type: string, status: string) =>
         `${name}, ${status}`,
     }),
-    [labels.canvas, labels.statuses],
+    [labels.canvas, labels.canvasControls, labels.statuses],
   )
 
   if (pending) {

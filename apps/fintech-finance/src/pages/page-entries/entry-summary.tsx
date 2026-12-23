@@ -10,10 +10,10 @@ import {
   propertyToneClassName,
   Skeleton,
   Stack,
-  stateLabels,
   Text,
 } from '@tc96/ui/web'
 import type { EntrySummary, StatementStatus } from '../../api/entries.ts'
+import { stateLabels, trendLabels } from '../../texts/vocabulary.ts'
 
 const locale = 'pt-BR'
 
@@ -23,7 +23,7 @@ const changeFormat = {
   style: 'percent',
 } as const
 
-const card = { className: 'h-full', size: 'sm' } as const
+const card = { className: 'h-full', size: 'sm', trendLabels } as const
 
 const statusAppearance = defineStatusAppearance<StatementStatus>({
   divergent: 'divergent',

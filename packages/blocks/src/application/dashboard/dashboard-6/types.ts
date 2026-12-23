@@ -34,7 +34,7 @@ export interface Dashboard6CountSummaryItem {
 
 /**
  * User-visible and screen-reader strings of Dashboard6; pass a partial object
- * to override the pt-BR defaults.
+ * to override the English defaults.
  */
 export interface Dashboard6Labels {
   columnLeads: string

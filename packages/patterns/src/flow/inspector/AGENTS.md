@@ -10,7 +10,7 @@ The side panel of the details of a flow step: `FlowInspector` (the frame: header
 | `composition/flow-inspector-details/`, `-status/`, `-logs/` | the three renderers, each with its barrel |
 | `components/` | `inspector-header.tsx` (icon, title, badge, actions, close button), `stat-grid.tsx` (a titled `dl` of label and value), `log-entry.tsx`, `status-icon.tsx` |
 | `hooks/` | `use-inspector-dock.ts`: `useMediaQuery('md')` |
-| `lib/` | `labels.ts` (pt-BR defaults) and `variants.ts` (status to `Badge` variant and icon color) |
+| `lib/` | `labels.ts` (English defaults) and `variants.ts` (status to `Badge` variant and icon color) |
 | `store/` | `flow-inspector-context.ts`: the merged `labels` and `onClose` for the parts inside a `FlowInspector` |
 | `types/` | `FlowInspectorLabels` |
 | `core.ts` | React-free surface: `FlowInspectorTab`, `FlowLogEntry`, `FlowLogFilter`, `FlowStepStats`, `flowStepAbandonment`, `formatFlowDuration`, with `core.test.ts` |

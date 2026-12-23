@@ -34,6 +34,8 @@ const paymentSchema = defineRecordDialog({
   ],
   texts: {
     cancel: 'Cancelar',
+    close: 'Fechar',
+    emptyValue: 'Sem {property}',
     issues: {
       future: 'A data não pode ser no futuro.',
       invalid: 'Informe um valor válido.',

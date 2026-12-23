@@ -1,6 +1,6 @@
 export type ProjectsPriority = 'high' | 'low' | 'medium' | 'urgent'
 
-/** A priority, or `none` for the tasks without one: the Prioridade grouping and selection action offer it. */
+/** A priority, or `none` for the tasks without one: the Priority grouping and selection action offer it. */
 export type ProjectsPriorityChoice = ProjectsPriority | 'none'
 
 export interface ProjectsPerson {
@@ -40,7 +40,7 @@ export type ProjectsQueueViewCounts = Readonly<
 export interface ProjectsQueuePartsOptions {
   /** The search text the search field shows; without it the toolbar has no search field. */
   readonly search?: string
-  /** The selected tab; without it the Todas, Ativas and Backlog tabs are not drawn. */
+  /** The selected tab; without it the All, Ativas and Backlog tabs are not drawn. */
   readonly view?: ProjectsQueueView
   /** The count badge of each tab; without it the tabs show only their names. */
   readonly viewCounts?: ProjectsQueueViewCounts
@@ -69,7 +69,7 @@ export interface ProjectsTask {
   type: string
 }
 
-/** A task as `projectsTasksDefinition` lists it: the Prioridade and Responsável groupings read `priorityGroup` and `assigneeGroup`, which hold `none` for a task without one. `projectsTasksRowOf` builds it. */
+/** A task as `projectsTasksDefinition` lists it: the Priority and Owner groupings read `priorityGroup` and `assigneeGroup`, which hold `none` for a task without one. `projectsTasksRowOf` builds it. */
 export interface ProjectsTasksRow extends Omit<ProjectsTask, 'subtasks'> {
   readonly assigneeGroup: string
   readonly priorityGroup: ProjectsPriorityChoice

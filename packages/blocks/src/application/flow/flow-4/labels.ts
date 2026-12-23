@@ -2,19 +2,19 @@ import type { Flow4Labels } from './types'
 
 export const defaultFlow4Labels: Flow4Labels = {
   emptyDescription:
-    'Os nós aparecem aqui assim que houver iniciativas e métricas.',
-  emptyTitle: 'Nenhum nó no mapa',
-  errorDescription: 'Tente novamente em instantes.',
-  errorTitle: 'Não foi possível carregar o mapa de impacto',
+    'Nodes appear here as soon as there are initiatives and metrics.',
+  emptyTitle: 'No nodes on the map',
+  errorDescription: 'Try again in a moment.',
+  errorTitle: 'Could not load the impact map',
   kinds: {
-    initiative: 'Iniciativa',
-    metric: 'Métrica',
+    initiative: 'Initiative',
+    metric: 'Metric',
     'north-star': 'North star',
   },
-  loading: 'Carregando mapa de impacto',
-  map: 'Árvore de impacto',
-  owner: (name) => `Responsável: ${name}`,
-  progress: (title, value) => `Progresso de ${title}: ${value}%`,
-  retry: 'Tentar novamente',
-  title: 'Mapa de impacto de crescimento',
+  loading: 'Loading impact map',
+  map: 'Impact tree',
+  owner: (name) => `Owner: ${name}`,
+  progress: (title, value) => `Progress of ${title}: ${value}%`,
+  retry: 'Try again',
+  title: 'Growth impact map',
 }

@@ -60,9 +60,9 @@ export const financeTransferRecordDialogSchema = defineRecordDialog({
   defaults: ['dueOn', 'accountId', 'counterpartAccountId', 'categoryId'],
   texts: {
     ...financeRecordDialogCommonTexts,
-    submit: 'Transferir',
-    submitting: 'Transferindo…',
-    title: 'Nova transferência',
+    submit: 'Transfer',
+    submitting: 'Transferring…',
+    title: 'New transfer',
     titleRequired: financeRecordDialogMessages.amount,
   },
 })

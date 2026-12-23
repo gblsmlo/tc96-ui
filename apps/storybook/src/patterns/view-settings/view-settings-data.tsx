@@ -10,13 +10,15 @@ import type { ViewSettingsMode, ViewSettingsOption } from '@tc96/patterns'
 import {
   type PriorityLevel,
   priorityAppearance,
-  priorityLabels,
   type StatusCategory,
   statusAppearance,
   statusCategories,
-  statusLabels,
 } from '@tc96/primitives/lib/vocabulary'
 import { PropertyMetaIcon } from '@tc96/primitives/property-meta'
+import {
+  priorityLabels,
+  statusLabels,
+} from '../../vocabulary/pt-br/vocabulary.ts'
 
 export type ViewLayout = 'datagrid' | 'kanban' | 'list'
 

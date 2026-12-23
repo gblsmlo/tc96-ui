@@ -25,13 +25,13 @@ export type Documents1Props<
   parts?: CollectionParts<NoInfer<D>, DocumentsPartsOptions>
   /** The page to show, already filtered, sorted and paginated; the block adds the fields `documentsRowOf` derives before rendering. */
   records: readonly DocumentsRecord[]
-  /** The pinned records of the strip above the Galeria cards, whatever the page shows; the strip hides in the Tabela, while the first load runs and after an error. */
+  /** The pinned records of the strip above the Gallery cards, whatever the page shows; the strip hides in the Table, while the first load runs and after an error. */
   pinnedRecords?: readonly DocumentsRecord[]
 }
 
 const noRecords: readonly DocumentsRecord[] = []
 
-/** Notes, pages, weblinks and files built on `Collection`, using `documents1Definition` and `documents1Parts` by default. The Tabela selects rows, runs every action from the selection bar and keeps the pinned rows under its header; the Galeria shows the strip of `pinnedRecords` above the cards. Controlled: it never uploads, filters, sorts or pages records; every gesture reaches `onStateChange` or `onAction`. */
+/** Notes, pages, weblinks and files built on `Collection`, using `documents1Definition` and `documents1Parts` by default. The Table selects rows, runs every action from the selection bar and keeps the pinned rows under its header; the Gallery shows the strip of `pinnedRecords` above the cards. Controlled: it never uploads, filters, sorts or pages records; every gesture reaches `onStateChange` or `onAction`. */
 export function Documents1<
   const D extends CollectionDefinition = typeof documents1Definition,
 >(props: Documents1Props<D>): ReactNode {

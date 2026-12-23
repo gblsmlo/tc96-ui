@@ -48,14 +48,14 @@ export interface ViewSettings5Props<
    * `onGroupByChange`.
    */
   groupOptions?: readonly ViewSettingsOption<TGroup>[]
-  /** Overrides for the block texts; keys left out keep the pt-BR defaults. */
+  /** Overrides for the block texts; keys left out keep the English defaults. */
   labels?: Partial<ViewSettings5Labels>
   /** The selected layout. */
   mode: TMode
   /** The layouts offered, each with an icon and a label. */
   modes: readonly ViewSettingsMode<TMode>[]
   /**
-   * Called when Limpar filtros is chosen; without it the item is not rendered.
+   * Called when Clear filters is chosen; without it the item is not rendered.
    */
   onClearFilters?: () => void
   /** Called with the full selection when a filter changes. */

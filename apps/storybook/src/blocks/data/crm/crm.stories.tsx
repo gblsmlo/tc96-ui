@@ -25,6 +25,9 @@ import {
   stageValues,
   tags,
 } from './fixtures/crm.ts'
+import { crm1DefinitionPtBr } from '../../../vocabulary/pt-br/blocks/data/crm/crm-1/crm-1-definition.ts'
+import { crm2DefinitionPtBr } from '../../../vocabulary/pt-br/blocks/data/crm/crm-2/crm-2-definition.ts'
+import { crm3DefinitionPtBr } from '../../../vocabulary/pt-br/blocks/data/crm/crm-3/crm-3-definition.ts'
 
 const meta = {
   args: {
@@ -76,7 +79,9 @@ type Story = StoryObj<typeof meta>
 
 export const Crm1: Story = {
   name: 'Crm1',
-  render: (args) => <Crm1Block locale="pt-BR" {...args} />,
+  render: (args) => (
+    <Crm1Block definition={crm1DefinitionPtBr} locale="pt-BR" {...args} />
+  ),
 }
 
 export const Crm2: StoryObj<Crm2Props> = {
@@ -86,7 +91,9 @@ export const Crm2: StoryObj<Crm2Props> = {
     total: companies.length,
   },
   name: 'Crm2',
-  render: (args) => <Crm2Block locale="pt-BR" {...args} />,
+  render: (args) => (
+    <Crm2Block definition={crm2DefinitionPtBr} locale="pt-BR" {...args} />
+  ),
 }
 
 type LeadsStory = StoryObj<Crm3Props>
@@ -101,7 +108,9 @@ const leads = {
     stages,
     tags: leadTags,
   },
-  render: (args) => <Crm3Block locale="pt-BR" {...args} />,
+  render: (args) => (
+    <Crm3Block definition={crm3DefinitionPtBr} locale="pt-BR" {...args} />
+  ),
 } satisfies LeadsStory
 
 // The board's stage grouping would carry into the table; the consumer orders a grouped table by the grouping.
@@ -119,6 +128,7 @@ const [firstContact] = people
 const [firstLead] = boardLeads
 
 export const SearchReportsTheEvent: Story = {
+  args: { definition: crm1DefinitionPtBr },
   play: async ({ args, canvasElement }) => {
     const search = within(canvasElement).getByRole('searchbox', {
       name: 'Buscar pessoas',
@@ -157,6 +167,7 @@ export const LeadsColumnCreatesInStage: LeadsStory = {
 export const ContactsReloading: Story = {
   parameters: { a11y: reloadingA11y },
   args: {
+    definition: crm1DefinitionPtBr,
     defaultState: { layout: 'datatable', selectedIds: [firstContact.id] },
     pending: true,
   },
@@ -201,7 +212,10 @@ export const LeadsReloading: LeadsStory = {
 const pendingArgs = { pending: true, records: [], total: 0 }
 
 export const ContactsMountOnceInTheTable: Story = {
-  args: { defaultState: { layout: 'datatable' } },
+  args: {
+    definition: crm1DefinitionPtBr,
+    defaultState: { layout: 'datatable' },
+  },
   ...mountsOnce(pendingArgs, {
     footer: true,
     mode: 'table',
@@ -211,6 +225,7 @@ export const ContactsMountOnceInTheTable: Story = {
 }
 
 export const ContactsMountOnceInTheList: Story = {
+  args: { definition: crm1DefinitionPtBr },
   ...mountsOnce(pendingArgs, {
     footer: true,
     mode: 'list',
@@ -221,7 +236,11 @@ export const ContactsMountOnceInTheList: Story = {
 
 export const LeadsMountOnceInTheTable: LeadsStory = {
   ...leads,
-  args: { ...leads.args, defaultState: leadsTable },
+  args: {
+    ...leads.args,
+    definition: crm3DefinitionPtBr,
+    defaultState: leadsTable,
+  },
   ...mountsOnce(pendingArgs, {
     block: Crm3Block,
     footer: false,
@@ -233,6 +252,7 @@ export const LeadsMountOnceInTheTable: LeadsStory = {
 
 export const LeadsMountOnceInTheKanban: LeadsStory = {
   ...leads,
+  args: { ...leads.args, definition: crm3DefinitionPtBr },
   ...mountsOnce(pendingArgs, {
     block: Crm3Block,
     footer: false,

@@ -27,6 +27,6 @@ export interface SupportRuleRow extends SupportRule {
 }
 
 export interface SupportRulesPartsOptions {
-  /** Whether the order differs from the saved one: Restaurar ordem is enabled only then; without it the toolbar has no Restaurar ordem. */
+  /** Whether the order differs from the saved one: Restore order is enabled only then; without it the toolbar has no Restore order. */
   readonly orderChanged?: boolean
 }

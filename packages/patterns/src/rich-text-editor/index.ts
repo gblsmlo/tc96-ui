@@ -1,6 +1,10 @@
 export type { EditorTitleHandle, EditorTitleProps } from './editor-title'
 export { EditorTitle } from './editor-title'
-export type { RichTextExtraBlock, RichTextImage } from './extra-blocks'
+export type {
+  RichTextContentLabels,
+  RichTextExtraBlock,
+  RichTextImage,
+} from './extra-blocks'
 export {
   applyExtraBlock,
   insertImage,

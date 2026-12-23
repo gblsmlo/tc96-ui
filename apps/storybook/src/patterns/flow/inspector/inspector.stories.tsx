@@ -42,6 +42,7 @@ import {
   LogsPanel,
   StatefulInspector,
 } from './inspector-layouts.tsx'
+import { flowInspectorPtBr } from '../../../vocabulary/pt-br/patterns/flow.ts'
 
 interface BehaviorArgs {
   onClose: () => void
@@ -55,6 +56,7 @@ type InspectorStoryArgs = FlowInspectorProps &
 
 const meta = {
   args: {
+    ...flowInspectorPtBr,
     build: <p>Conteúdo do build</p>,
     children: <button type="button">Salvar passo</button>,
     logs: <p>Conteúdo dos logs</p>,
@@ -99,8 +101,11 @@ export const Default: Story = {
           </div>
         )}
         <FlowInspector
+          {...flowInspectorPtBr}
           badge="Visualizando"
-          build={<FlowInspectorDetails items={stepDetails} />}
+          build={
+            <FlowInspectorDetails {...flowInspectorPtBr} items={stepDetails} />
+          }
           headerActions={
             <Button aria-label="Excluir passo" size="icon-sm" variant="ghost">
               <TrashIcon aria-hidden="true" />
@@ -109,6 +114,7 @@ export const Default: Story = {
           icon={<EnvelopeSimpleIcon aria-hidden="true" />}
           logs={
             <FlowInspectorLogs
+              {...flowInspectorPtBr}
               emptyActionLabel="Executar uma vez"
               entries={
                 filter === 'all'
@@ -125,6 +131,7 @@ export const Default: Story = {
           open={open}
           status={
             <FlowInspectorStatus
+              {...flowInspectorPtBr}
               {...lastRun}
               stats={testRunStats}
               status="failed"
@@ -168,13 +175,20 @@ export const WithoutFooter: Story = {
 
 export const StandaloneDetails: Story = {
   decorators: [RendererFrame],
-  render: () => <FlowInspectorDetails items={stepDetails} />,
+  render: () => (
+    <FlowInspectorDetails {...flowInspectorPtBr} items={stepDetails} />
+  ),
 }
 
 export const StandaloneStatus: Story = {
   decorators: [RendererFrame],
   render: () => (
-    <FlowInspectorStatus {...lastRun} stats={testRunStats} status="failed" />
+    <FlowInspectorStatus
+      {...flowInspectorPtBr}
+      {...lastRun}
+      stats={testRunStats}
+      status="failed"
+    />
   ),
 }
 
@@ -203,6 +217,7 @@ const Frame = ({
   Partial<FlowInspectorProps> & Pick<BehaviorArgs, 'onClose' | 'onTabChange'>
 >) => (
   <FlowInspector
+    {...flowInspectorPtBr}
     {...frame}
     {...props}
     onClose={onClose}
@@ -510,6 +525,7 @@ export const DetailsListPairsInOrder: Story = {
   decorators: [RendererFrame],
   render: () => (
     <FlowInspectorDetails
+      {...flowInspectorPtBr}
       items={[
         { id: 'type', label: 'Tipo', value: 'Ação' },
         { id: 'name', label: 'Nome', value: 'Enviar mensagem' },
@@ -534,6 +550,7 @@ export const DetailsSkipItemsWithoutValue: Story = {
   decorators: [RendererFrame],
   render: () => (
     <FlowInspectorDetails
+      {...flowInspectorPtBr}
       items={[
         { id: 'type', label: 'Tipo', value: 'Ação' },
         { id: 'description', label: 'Descrição' },
@@ -554,6 +571,7 @@ export const DetailsOwnerWithInitials: Story = {
   decorators: [RendererFrame],
   render: () => (
     <FlowInspectorDetails
+      {...flowInspectorPtBr}
       items={[
         { id: 'owner', label: 'Responsável', owner: { name: 'Ana Souza' } },
       ]}
@@ -571,6 +589,7 @@ export const DetailsHeadingFromLabels: Story = {
   decorators: [RendererFrame],
   render: () => (
     <FlowInspectorDetails
+      {...flowInspectorPtBr}
       items={[{ id: 'type', label: 'Type', value: 'Action' }]}
       labels={{ details: 'Details' }}
     />
@@ -587,6 +606,7 @@ export const StatusLastRunAndTestRuns: Story = {
   decorators: [RendererFrame],
   render: () => (
     <FlowInspectorStatus
+      {...flowInspectorPtBr}
       durationMs={1500}
       runId="run_1"
       stats={{ completed: 6, entered: 8 }}
@@ -612,7 +632,7 @@ export const StatusLastRunAndTestRuns: Story = {
 
 export const StatusOnlyGroupsItReceives: Story = {
   decorators: [RendererFrame],
-  render: () => <FlowInspectorStatus status="success" />,
+  render: () => <FlowInspectorStatus {...flowInspectorPtBr} status="success" />,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     await expect(
@@ -630,6 +650,7 @@ export const StatusNoRunReachedStep: Story = {
   decorators: [RendererFrame],
   render: () => (
     <FlowInspectorStatus
+      {...flowInspectorPtBr}
       stats={{ completed: 0, entered: 0 }}
       status="not-run"
     />
@@ -648,6 +669,7 @@ export const LogsListEntries: Story = {
   decorators: [RendererFrame],
   render: ({ onFilterChange }) => (
     <FlowInspectorLogs
+      {...flowInspectorPtBr}
       entries={storyLogEntries}
       filter="all"
       onFilterChange={onFilterChange}
@@ -673,6 +695,7 @@ export const LogsCountOneInSingular: Story = {
   decorators: [RendererFrame],
   render: ({ onFilterChange }) => (
     <FlowInspectorLogs
+      {...flowInspectorPtBr}
       entries={storyLogEntries.slice(0, 1)}
       filter="step"
       onFilterChange={onFilterChange}
@@ -688,6 +711,7 @@ export const LogsFilterPressedAndReported: Story = {
   decorators: [RendererFrame],
   render: ({ onFilterChange }) => (
     <FlowInspectorLogs
+      {...flowInspectorPtBr}
       entries={storyLogEntries}
       filter="step"
       onFilterChange={onFilterChange}
@@ -712,6 +736,7 @@ export const LogsEmptyRunsAction: Story = {
   decorators: [RendererFrame],
   render: ({ onEmptyAction, onFilterChange }) => (
     <FlowInspectorLogs
+      {...flowInspectorPtBr}
       emptyActionLabel="Executar uma vez"
       entries={[]}
       filter="all"
@@ -736,6 +761,7 @@ export const LogsEmptyActionNeedsCallback: Story = {
   decorators: [RendererFrame],
   render: ({ onFilterChange }) => (
     <FlowInspectorLogs
+      {...flowInspectorPtBr}
       emptyActionLabel="Executar uma vez"
       entries={[]}
       filter="all"
@@ -816,11 +842,17 @@ function StepForm({
 }
 
 const status = (
-  <FlowInspectorStatus {...lastRun} stats={testRunStats} status="failed" />
+  <FlowInspectorStatus
+    {...flowInspectorPtBr}
+    {...lastRun}
+    stats={testRunStats}
+    status="failed"
+  />
 )
 
 const logs = (
   <FlowInspectorLogs
+    {...flowInspectorPtBr}
     entries={logEntries}
     filter="all"
     onFilterChange={() => {}}
@@ -838,7 +870,9 @@ export const ViewStep: Story = {
   render: () => (
     <StatefulInspector
       badge="Visualizando"
-      build={<FlowInspectorDetails items={stepDetails} />}
+      build={
+        <FlowInspectorDetails {...flowInspectorPtBr} items={stepDetails} />
+      }
       headerActions={<DeleteStepButton />}
       icon={<EnvelopeSimpleIcon aria-hidden="true" />}
       logs={logs}

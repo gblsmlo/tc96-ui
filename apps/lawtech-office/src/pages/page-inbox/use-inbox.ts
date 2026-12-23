@@ -1,8 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import {
-  type Inbox1Props,
-  inbox1Definition,
-} from '@tc96/blocks/data/inbox/inbox-1'
+import { type Inbox1Props } from '@tc96/blocks/data/inbox/inbox-1'
 import { extendCollection, initialCollectionState } from '@tc96/ui/web'
 import { useState } from 'react'
 import {
@@ -12,8 +9,9 @@ import {
   markEntries,
 } from '../../api/inbox.ts'
 import { inboxVocabulary } from '../../vocabulary.ts'
+import { inbox1DefinitionPtBr } from '../../texts/inbox-1-definition.ts'
 
-export const inboxDefinition = extendCollection(inbox1Definition, {
+export const inboxDefinition = extendCollection(inbox1DefinitionPtBr, {
   change: inboxVocabulary,
 })
 

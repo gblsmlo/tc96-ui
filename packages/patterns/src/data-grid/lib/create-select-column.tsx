@@ -25,7 +25,7 @@ export function createSelectColumn<TData extends RowData>(
     selectAllLabel?: string
     /**
      * Accessible name of a row checkbox, given the row data. Defaults to
-     * `Selecionar registro`.
+     * `Select record`.
      */
     getRowLabel?: (row: TData) => string
   } = {},
@@ -43,7 +43,7 @@ export function createSelectColumn<TData extends RowData>(
     header: ({ table }) => (
       <div className="flex items-center justify-center">
         <Checkbox
-          aria-label={options.selectAllLabel ?? 'Selecionar todos os registros'}
+          aria-label={options.selectAllLabel ?? 'Select all records'}
           checked={table.getIsAllPageRowsSelected()}
           indeterminate={
             table.getIsSomePageRowsSelected() &&
@@ -67,9 +67,7 @@ export function createSelectColumn<TData extends RowData>(
           </span>
         ) : null}
         <Checkbox
-          aria-label={
-            options.getRowLabel?.(row.original) ?? 'Selecionar registro'
-          }
+          aria-label={options.getRowLabel?.(row.original) ?? 'Select record'}
           checked={row.getIsSelected()}
           className={
             showRowNumbers

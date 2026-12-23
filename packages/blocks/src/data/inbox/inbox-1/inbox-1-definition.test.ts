@@ -27,9 +27,11 @@ describe('inbox1Definition', () => {
   })
 
   it('repeats the vocabulary due labels it cannot import', () => {
-    expect<string>(inbox1Definition.labels.columns.due).toBe(propertyLabels.due)
+    expect<string>(inbox1Definition.labels.columns.due).toBe(
+      propertyLabels.dueDate,
+    )
     expect<string>(inbox1Definition.texts.noDue).toBe(
-      emptyValueLabels.display(propertyLabels.due),
+      emptyValueLabels.display(propertyLabels.dueDate),
     )
   })
 
@@ -73,11 +75,11 @@ describe('inbox1Definition', () => {
     expect(baseEntry?.size).toBe(420)
 
     expect(String(extended.labels.views.court)).toBe('Tribunais')
-    expect(inbox1Definition.labels.views.court).toBe('Jurídico')
+    expect(inbox1Definition.labels.views.court).toBe('Legal')
 
     expect(String(extended.texts.markError)).toBe('Falha ao atualizar leitura.')
     expect(inbox1Definition.texts.markError).toBe(
-      'Não foi possível marcar a entrada. Tente de novo.',
+      'Could not mark the item. Try again.',
     )
     expect(String(extended.texts.title)).toBe('Caixa de entrada')
     expect(inbox1Definition.texts.title).toBe('Inbox')

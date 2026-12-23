@@ -24,6 +24,8 @@ const NO_BLOCKS: readonly CalendarSkeletonBlock[] = []
 
 /** Props of `CalendarTimeGrid`. */
 export interface CalendarTimeGridProps<TRecord> {
+  /** Name of the all-day strip. Defaults to `All day`. */
+  allDayLabel?: string
   /** All-day segments grouped by day key (`calendarDateKey`). */
   allDaySegmentsByDay: ReadonlyMap<string, CalendarItemSegment<TRecord>[]>
   /** Screen-reader heading of a day column. */
@@ -64,6 +66,7 @@ export interface CalendarTimeGridProps<TRecord> {
 
 /** Day or week time grid: day headers, an all-day strip and 24 hour rows. Opens scrolled to about 07:00. */
 export function CalendarTimeGrid<TRecord>({
+  allDayLabel,
   allDaySegmentsByDay,
   columnHeadingOf,
   dayNumberLabels,
@@ -94,6 +97,7 @@ export function CalendarTimeGrid<TRecord>({
 
   return (
     <CalendarTimeGridFrame
+      allDayLabel={allDayLabel}
       dayNumberLabels={dayNumberLabels}
       gridLabel={gridLabel}
       hourLabels={hourLabels}

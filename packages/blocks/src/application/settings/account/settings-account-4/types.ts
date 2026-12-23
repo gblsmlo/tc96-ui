@@ -1,6 +1,6 @@
 import type { SettingsLoadLabels, SettingsLoadProps } from '../../shared/types'
 
-/** The texts of the block; every key has a pt-BR default. */
+/** The texts of the block; every key has an English default. */
 export interface SettingsAccount4Labels extends SettingsLoadLabels {
   accountDescription: string
   accountTitle: string
@@ -26,7 +26,7 @@ export interface SettingsAccount4Props extends SettingsLoadProps {
    * that.
    */
   email: string
-  /** Overrides the pt-BR texts of the block; keys left out keep their defaults. */
+  /** Overrides the English texts of the block; keys left out keep their defaults. */
   labels?: Partial<SettingsAccount4Labels>
   /**
    * Called when the delete button is clicked. Without it the button is not

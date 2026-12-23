@@ -3,13 +3,13 @@ import type { SettingsAccount2Labels } from './types'
 
 export const defaultSettingsAccount2Labels: SettingsAccount2Labels = {
   ...defaultSettingsLoadLabels,
-  errorTitle: 'Não foi possível carregar a cobrança',
-  loading: 'Carregando cobrança',
-  changePlan: 'Alterar plano',
-  perMonth: 'por mês',
-  planTitle: 'Plano atual',
-  renewsOn: (date) => `Renova em ${date}`,
-  title: 'Cobrança',
-  usage: (used, limit, unit) => `${used} de ${limit}${unit ? ` ${unit}` : ''}`,
-  usageTitle: 'Uso do plano',
+  errorTitle: 'Could not load the billing',
+  loading: 'Loading billing',
+  changePlan: 'Change plan',
+  perMonth: 'per month',
+  planTitle: 'Current plan',
+  renewsOn: (date) => `Renews on ${date}`,
+  title: 'Billing',
+  usage: (used, limit, unit) => `${used} of ${limit}${unit ? ` ${unit}` : ''}`,
+  usageTitle: 'Plan usage',
 }

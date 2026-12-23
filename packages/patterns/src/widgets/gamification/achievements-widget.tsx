@@ -31,12 +31,12 @@ export interface AchievementsWidgetProps extends Omit<
   countLabel?: (unlocked: number, total: number) => ReactNode
   /** Collapse settings of the list. Shows 6 items before collapsing. */
   expand?: WidgetExpandProps
-  /** Screen reader text of a locked achievement. Defaults to `bloqueada`. */
+  /** Screen reader text of a locked achievement. Defaults to `locked`. */
   lockedLabel?: string
   /** Card heading; also names the card region. */
   title: ReactNode
   /**
-   * Screen reader text of an unlocked achievement. Defaults to `conquistada`.
+   * Screen reader text of an unlocked achievement. Defaults to `unlocked`.
    */
   unlockedLabel?: string
 }
@@ -47,11 +47,11 @@ export function AchievementsWidget({
   action,
   className,
   color = 'var(--warning-foreground)',
-  countLabel = (unlocked, total) => `${unlocked} de ${total}`,
+  countLabel = (unlocked, total) => `${unlocked} of ${total}`,
   expand,
-  lockedLabel = 'bloqueada',
+  lockedLabel = 'locked',
   title,
-  unlockedLabel = 'conquistada',
+  unlockedLabel = 'unlocked',
   ...props
 }: Readonly<AchievementsWidgetProps>): ReactElement {
   const titleId = useId()

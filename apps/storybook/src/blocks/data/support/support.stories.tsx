@@ -12,6 +12,8 @@ import { useState } from 'react'
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
 import { metaComponent } from '../../../test-utils/meta-component.ts'
 import { owners, rules, tickets } from './fixtures/support.ts'
+import { support1DefinitionPtBr } from '../../../vocabulary/pt-br/blocks/data/support/support-1/support-1-definition.ts'
+import { support2DefinitionPtBr } from '../../../vocabulary/pt-br/blocks/data/support/support-2/support-2-definition.ts'
 
 const pageSize = 10
 
@@ -58,7 +60,13 @@ type Story = StoryObj<typeof meta>
 
 export const Support1: Story = {
   name: 'Support1',
-  render: (args) => <Support1Block locale="pt-BR" {...args} />,
+  render: (args) => (
+    <Support1Block
+      definition={support1DefinitionPtBr}
+      locale="pt-BR"
+      {...args}
+    />
+  ),
 }
 
 function moved<T>(items: readonly T[], from: number, to: number): T[] {
@@ -72,6 +80,7 @@ function RoutingRules({ onAction, ...props }: Support2Props) {
   const [order, setOrder] = useState<readonly SupportRule[]>(rules)
   return (
     <Support2Block
+      definition={support2DefinitionPtBr}
       locale="pt-BR"
       {...props}
       onAction={(action) => {
@@ -90,7 +99,13 @@ type RulesStory = StoryObj<Support2Props>
 
 const routingRules = {
   args: { records: rules },
-  render: (args) => <Support2Block locale="pt-BR" {...args} />,
+  render: (args) => (
+    <Support2Block
+      definition={support2DefinitionPtBr}
+      locale="pt-BR"
+      {...args}
+    />
+  ),
 } satisfies RulesStory
 
 export const Support2: RulesStory = {
@@ -208,6 +223,7 @@ export const RulesResetOrderReportsTheEvent: RulesStory = {
 }
 
 export const SearchReportsTheEvent: Story = {
+  args: { definition: support1DefinitionPtBr },
   play: async ({ args, canvasElement }) => {
     await userEvent.type(
       within(canvasElement).getByRole('searchbox', { name: 'Buscar chamados' }),
@@ -224,6 +240,7 @@ export const SearchReportsTheEvent: Story = {
 }
 
 export const PaginationReportsThePage: Story = {
+  args: { definition: support1DefinitionPtBr },
   play: async ({ args, canvasElement }) => {
     const canvas = within(canvasElement)
     await expect(canvas.getByText('1–10 de 11')).toBeVisible()
@@ -241,6 +258,7 @@ export const PaginationReportsThePage: Story = {
 }
 
 export const PageSizeReportsOneChange: Story = {
+  args: { definition: support1DefinitionPtBr },
   play: async ({ args, canvasElement }) => {
     await userEvent.click(
       within(canvasElement).getByRole('combobox', {
@@ -259,6 +277,7 @@ export const PageSizeReportsOneChange: Story = {
 }
 
 export const SelectionUpdatesTheStatus: Story = {
+  args: { definition: support1DefinitionPtBr },
   play: async ({ args, canvasElement }) => {
     await userEvent.click(
       within(canvasElement).getByRole('checkbox', {
@@ -287,6 +306,7 @@ export const SelectionUpdatesTheStatus: Story = {
 }
 
 export const ExportReportsTheEvent: Story = {
+  args: { definition: support1DefinitionPtBr },
   play: async ({ args, canvasElement }) => {
     await userEvent.click(
       within(canvasElement).getByRole('button', { name: 'Exportar CSV' }),

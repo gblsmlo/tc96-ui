@@ -26,12 +26,12 @@ export interface RevenueRegionsAccount {
 export interface RevenueRegionsPartsOptions {
   /** Number and date formats of the cells; `Revenue2` builds them from `currency` and `locale`. */
   readonly format: RevenueFormat
-  /** The regions, whose description the group row shows under Responsável. */
+  /** The regions, whose description the group row shows under Owner. */
   readonly regions: readonly RevenueRegion[]
   /** The search text; without it the toolbar has no search field. */
   readonly search?: string
-  /** Draws Exportar, which reports the `export` event. */
+  /** Draws Export, which reports the `export` event. */
   readonly exportable: boolean
-  /** Draws Expandir tudo or Recolher tudo, which reports the `collapseGroups` event. */
+  /** Draws Expand all or Collapse all, which reports the `collapseGroups` event. */
   readonly collapsible: boolean
 }

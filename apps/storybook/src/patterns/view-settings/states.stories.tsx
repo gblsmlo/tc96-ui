@@ -8,6 +8,7 @@ import {
   viewSettingsControlArgs,
 } from './view-settings-controls.ts'
 import { PropertySubmenusLayout } from './view-settings-layouts.tsx'
+import { collectionToolbarPtBr } from '../../vocabulary/pt-br/patterns/collection.ts'
 
 const meta = {
   args: viewSettingsControlArgs,
@@ -35,6 +36,7 @@ const closeMenu = async () => {
 export const LoadingOptions: Story = {
   render: () => (
     <CollectionToolbar
+      {...collectionToolbarPtBr}
       right={
         <PropertySubmenusLayout {...viewSettingsControlArgs} loadingOptions />
       }

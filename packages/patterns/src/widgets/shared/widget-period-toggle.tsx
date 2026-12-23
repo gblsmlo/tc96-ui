@@ -6,7 +6,7 @@ import type { WidgetPeriodOption } from '../types'
 
 /** Props of `WidgetPeriodToggle`. */
 export interface WidgetPeriodToggleProps<TPeriod extends string = string> {
-  /** Accessible name of the group. Defaults to `Período`. */
+  /** Accessible name of the group. Defaults to `Period`. */
   'aria-label'?: string
   /** Extra classes for the group. */
   className?: string
@@ -23,7 +23,7 @@ export interface WidgetPeriodToggleProps<TPeriod extends string = string> {
 
 /** Toggle group that picks one period for a widget. */
 export function WidgetPeriodToggle<TPeriod extends string = string>({
-  'aria-label': ariaLabel = 'Período',
+  'aria-label': ariaLabel = 'Period',
   className,
   onValueChange,
   options,

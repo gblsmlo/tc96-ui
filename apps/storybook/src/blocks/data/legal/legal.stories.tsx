@@ -3,37 +3,30 @@ import {
   type LegalMatter,
   Legal1 as Legal1Block,
   type Legal1Props,
-  legal1Definition,
 } from '@tc96/blocks/data/legal/legal-1'
 import {
   Legal2 as Legal2Block,
   type Legal2Props,
-  legal2Definition,
 } from '@tc96/blocks/data/legal/legal-2'
 import {
   Legal3 as Legal3Block,
   type Legal3Props,
-  legal3Definition,
 } from '@tc96/blocks/data/legal/legal-3'
 import {
   Legal4 as Legal4Block,
   type Legal4Props,
-  legal4Definition,
 } from '@tc96/blocks/data/legal/legal-4'
 import {
   Legal5 as Legal5Block,
   type Legal5Props,
-  legal5Definition,
 } from '@tc96/blocks/data/legal/legal-5'
 import {
   Legal6 as Legal6Block,
   type Legal6Props,
-  legal6Definition,
 } from '@tc96/blocks/data/legal/legal-6'
 import {
   Legal7 as Legal7Block,
   type Legal7Props,
-  legal7Definition,
 } from '@tc96/blocks/data/legal/legal-7'
 import {
   type CollectionDefinition,
@@ -67,6 +60,13 @@ import {
   tags,
 } from './fixtures/legal.ts'
 import { legalOwners } from './fixtures/owners.ts'
+import { legal1DefinitionPtBr } from '../../../vocabulary/pt-br/blocks/data/legal/legal-1/legal-1-definition.ts'
+import { legal2DefinitionPtBr } from '../../../vocabulary/pt-br/blocks/data/legal/legal-2/legal-2-definition.ts'
+import { legal3DefinitionPtBr } from '../../../vocabulary/pt-br/blocks/data/legal/legal-3/legal-3-definition.ts'
+import { legal4DefinitionPtBr } from '../../../vocabulary/pt-br/blocks/data/legal/legal-4/legal-4-definition.ts'
+import { legal5DefinitionPtBr } from '../../../vocabulary/pt-br/blocks/data/legal/legal-5/legal-5-definition.ts'
+import { legal6DefinitionPtBr } from '../../../vocabulary/pt-br/blocks/data/legal/legal-6/legal-6-definition.ts'
+import { legal7DefinitionPtBr } from '../../../vocabulary/pt-br/blocks/data/legal/legal-7/legal-7-definition.ts'
 
 const meta = {
   args: {
@@ -99,7 +99,9 @@ type Story = StoryObj<typeof meta>
 
 export const Legal1: Story = {
   name: 'Legal1',
-  render: (args) => <Legal1Block locale="pt-BR" {...args} />,
+  render: (args) => (
+    <Legal1Block definition={legal1DefinitionPtBr} locale="pt-BR" {...args} />
+  ),
 }
 
 export const Legal2: StoryObj<Legal2Props> = {
@@ -109,7 +111,9 @@ export const Legal2: StoryObj<Legal2Props> = {
     total: deadlines.length,
   },
   name: 'Legal2',
-  render: (args) => <Legal2Block locale="pt-BR" {...args} />,
+  render: (args) => (
+    <Legal2Block definition={legal2DefinitionPtBr} locale="pt-BR" {...args} />
+  ),
 }
 
 export const Legal3: StoryObj<Legal3Props> = {
@@ -119,7 +123,9 @@ export const Legal3: StoryObj<Legal3Props> = {
     total: publications.length,
   },
   name: 'Legal3',
-  render: (args) => <Legal3Block locale="pt-BR" {...args} />,
+  render: (args) => (
+    <Legal3Block definition={legal3DefinitionPtBr} locale="pt-BR" {...args} />
+  ),
 }
 
 export const Legal4: StoryObj<Legal4Props> = {
@@ -129,7 +135,9 @@ export const Legal4: StoryObj<Legal4Props> = {
     total: monitorings.length,
   },
   name: 'Legal4',
-  render: (args) => <Legal4Block locale="pt-BR" {...args} />,
+  render: (args) => (
+    <Legal4Block definition={legal4DefinitionPtBr} locale="pt-BR" {...args} />
+  ),
 }
 
 export const Legal5: StoryObj<Legal5Props> = {
@@ -139,7 +147,9 @@ export const Legal5: StoryObj<Legal5Props> = {
     total: contracts.length,
   },
   name: 'Legal5',
-  render: (args) => <Legal5Block locale="pt-BR" {...args} />,
+  render: (args) => (
+    <Legal5Block definition={legal5DefinitionPtBr} locale="pt-BR" {...args} />
+  ),
 }
 
 export const Legal6: StoryObj<Legal6Props> = {
@@ -149,7 +159,9 @@ export const Legal6: StoryObj<Legal6Props> = {
     total: fees.length,
   },
   name: 'Legal6',
-  render: (args) => <Legal6Block locale="pt-BR" {...args} />,
+  render: (args) => (
+    <Legal6Block definition={legal6DefinitionPtBr} locale="pt-BR" {...args} />
+  ),
 }
 
 export const Legal7: StoryObj<Legal7Props> = {
@@ -159,7 +171,9 @@ export const Legal7: StoryObj<Legal7Props> = {
     total: firmClients.length,
   },
   name: 'Legal7',
-  render: (args) => <Legal7Block locale="pt-BR" {...args} />,
+  render: (args) => (
+    <Legal7Block definition={legal7DefinitionPtBr} locale="pt-BR" {...args} />
+  ),
 }
 
 const [firstMatter] = matters
@@ -167,6 +181,7 @@ const [firstMatter] = matters
 export const Reloading: Story = {
   parameters: { a11y: reloadingA11y },
   args: {
+    definition: legal1DefinitionPtBr,
     defaultState: { selectedIds: [firstMatter.id] },
     pending: true,
   },
@@ -186,6 +201,7 @@ export const Reloading: Story = {
 }
 
 export const CreatesTheKindOfTheView: Story = {
+  args: { definition: legal1DefinitionPtBr },
   play: async ({ args, canvasElement }) => {
     const canvas = within(canvasElement)
     await userEvent.click(
@@ -205,6 +221,7 @@ export const CreatesTheKindOfTheView: Story = {
 const pendingArgs = { pending: true, records: [], total: 0 }
 
 export const MountsOnceInTheTable: Story = {
+  args: { definition: legal1DefinitionPtBr },
   ...mountsOnce(pendingArgs, {
     footer: true,
     mode: 'table',
@@ -214,7 +231,10 @@ export const MountsOnceInTheTable: Story = {
 }
 
 export const MountsOnceInTheKanban: Story = {
-  args: { defaultState: { layout: 'kanban' } },
+  args: {
+    definition: legal1DefinitionPtBr,
+    defaultState: { layout: 'kanban' },
+  },
   ...mountsOnce(pendingArgs, {
     footer: false,
     mode: 'kanban',
@@ -223,7 +243,7 @@ export const MountsOnceInTheKanban: Story = {
   tags: ['!dev', '!autodocs'],
 }
 
-const extendedMatters = extendCollection(legal1Definition, {
+const extendedMatters = extendCollection(legal1DefinitionPtBr, {
   remove: { columns: ['number'] },
   change: { defaults: { sort: { id: 'title', direction: 'desc' } } },
   add: {
@@ -235,7 +255,7 @@ const extendedMatters = extendCollection(legal1Definition, {
     },
     labels: {
       filters: { area: 'Área' },
-      options: { area: legal1Definition.texts.areas },
+      options: { area: legal1DefinitionPtBr.texts.areas },
       anyValue: { area: 'Todas' },
     },
   },
@@ -379,7 +399,7 @@ const legalBlocks = {
     block: Legal1Block,
     column: 'number',
     counts: matterCounts,
-    definition: legal1Definition,
+    definition: legal1DefinitionPtBr,
     records: matters,
     sort: 'title',
   },
@@ -387,7 +407,7 @@ const legalBlocks = {
     block: Legal2Block,
     column: 'lawsuit',
     counts: deadlineCounts,
-    definition: legal2Definition,
+    definition: legal2DefinitionPtBr,
     records: deadlines,
     sort: 'fatalDate',
   },
@@ -395,7 +415,7 @@ const legalBlocks = {
     block: Legal3Block,
     column: 'number',
     counts: undefined,
-    definition: legal3Definition,
+    definition: legal3DefinitionPtBr,
     records: publications,
     sort: 'availableOn',
   },
@@ -403,7 +423,7 @@ const legalBlocks = {
     block: Legal4Block,
     column: 'number',
     counts: monitoringCounts,
-    definition: legal4Definition,
+    definition: legal4DefinitionPtBr,
     records: monitorings,
     sort: 'lastChecked',
   },
@@ -411,7 +431,7 @@ const legalBlocks = {
     block: Legal5Block,
     column: 'code',
     counts: undefined,
-    definition: legal5Definition,
+    definition: legal5DefinitionPtBr,
     records: contracts,
     sort: 'endsOn',
   },
@@ -419,7 +439,7 @@ const legalBlocks = {
     block: Legal6Block,
     column: 'clients',
     counts: undefined,
-    definition: legal6Definition,
+    definition: legal6DefinitionPtBr,
     records: fees,
     sort: 'amount',
   },
@@ -427,7 +447,7 @@ const legalBlocks = {
     block: Legal7Block,
     column: 'owner',
     counts: undefined,
-    definition: legal7Definition,
+    definition: legal7DefinitionPtBr,
     records: firmClients,
     sort: 'since',
   },
@@ -535,7 +555,7 @@ export const ExtendedInEveryBlock: Story = {
   tags: ['!dev', '!autodocs'],
 }
 
-const renamedKinds = extendCollection(legal1Definition, {
+const renamedKinds = extendCollection(legal1DefinitionPtBr, {
   change: {
     texts: { kinds: { lawsuit: 'Ação judicial', matter: 'Consultivo' } },
   },
@@ -564,7 +584,7 @@ export const ExtendedKindNames: Story = {
   tags: ['!dev', '!autodocs'],
 }
 
-const withUnknownColumn = extendCollection(legal1Definition, {
+const withUnknownColumn = extendCollection(legal1DefinitionPtBr, {
   add: { columns: [{ id: 'extra' }], labels: { columns: { extra: 'Extra' } } },
 })
 
@@ -582,7 +602,10 @@ const cellsUnder = (canvasElement: HTMLElement, header: string) => {
 export const UnknownColumnDrawsNothing: Story = {
   args: {
     defaultState: {
-      visibleColumns: [...legal1Definition.defaults.visibleColumns, 'extra'],
+      visibleColumns: [
+        ...legal1DefinitionPtBr.defaults.visibleColumns,
+        'extra',
+      ],
     },
     definition: withUnknownColumn,
   } as never,

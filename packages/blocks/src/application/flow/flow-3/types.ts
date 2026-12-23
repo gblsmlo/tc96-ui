@@ -1,3 +1,6 @@
+import type { FlowCanvas } from '@tc96/patterns/flow/canvas/composition/flow-canvas/flow-canvas'
+import type { ComponentProps } from 'react'
+
 export type Flow3Status =
   'failed' | 'pending' | 'running' | 'succeeded' | 'waiting-approval'
 
@@ -22,6 +25,11 @@ export interface Flow3Labels {
   approve: string
   approveStep: (name: string) => string
   canvas: string
+  /** Texts of the canvas the block has no key for, such as the zoom controls; each one defaults to English. */
+  canvasControls?: Omit<
+    NonNullable<ComponentProps<typeof FlowCanvas>['labels']>,
+    'canvas' | 'statuses' | 'stepName'
+  >
   emptyDescription: string
   emptyTitle: string
   errorDescription: string

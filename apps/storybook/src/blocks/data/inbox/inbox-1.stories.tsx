@@ -2,7 +2,6 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import {
   Inbox1 as Inbox1Block,
   type Inbox1Props,
-  inbox1Definition,
 } from '@tc96/blocks/data/inbox/inbox-1'
 import { defineCollection } from '@tc96/patterns/collection/core'
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
@@ -13,6 +12,7 @@ import {
   reloadingA11y,
 } from '../../../test-utils/reloading.ts'
 import { entries, pageSize, readInbox } from './fixtures/inbox.ts'
+import { inbox1DefinitionPtBr } from '../../../vocabulary/pt-br/blocks/data/inbox/inbox-1/inbox-1-definition.ts'
 
 const { items, total } = readInbox(entries)
 
@@ -52,7 +52,9 @@ export function InboxScreen({ records }) {
     },
     layout: 'padded',
   },
-  render: (args) => <Inbox1Block locale="pt-BR" {...args} />,
+  render: (args) => (
+    <Inbox1Block definition={inbox1DefinitionPtBr} locale="pt-BR" {...args} />
+  ),
   title: 'Blocks/Data/Inbox',
 } satisfies Meta<Inbox1Props>
 
@@ -286,10 +288,10 @@ export const CategorySwitcherReportsCategory: Story = {
 }
 
 const courtView = defineCollection({
-  ...inbox1Definition,
+  ...inbox1DefinitionPtBr,
   labels: {
-    ...inbox1Definition.labels,
-    views: { ...inbox1Definition.labels.views, court: 'Tribunais' },
+    ...inbox1DefinitionPtBr.labels,
+    views: { ...inbox1DefinitionPtBr.labels.views, court: 'Tribunais' },
   },
 })
 const courtEntry = items.find(

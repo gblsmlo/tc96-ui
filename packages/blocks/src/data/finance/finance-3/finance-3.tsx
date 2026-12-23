@@ -29,7 +29,7 @@ export type Finance3Props<
   exportError?: boolean
 }
 
-/** Extrato bancário: the lines of an account by day, with the category editable on a line whose record allows `canEdit`; a line opens only with an `entryId`, and `open` reports that `entryId`. Controlled like every finance block: the page arrives in `records`, every gesture reaches `onStateChange` or `onAction`, and amounts are integer cents. */
+/** Bank statement: the lines of an account by day, with the category editable on a line whose record allows `canEdit`; a line opens only with an `entryId`, and `open` reports that `entryId`. Controlled like every finance block: the page arrives in `records`, every gesture reaches `onStateChange` or `onAction`, and amounts are integer cents. */
 export function Finance3<
   const D extends CollectionDefinition = typeof finance3Definition,
 >(props: Finance3Props<D>): ReactNode {

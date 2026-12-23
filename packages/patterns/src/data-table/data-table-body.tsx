@@ -47,7 +47,7 @@ export interface DataTableBodyProps<TData extends RowData> {
   visibleColumns: ReturnType<DataTableTable<TData>['getVisibleLeafColumns']>
 }
 
-const defaultRowOpenLabel = 'Abrir registro'
+const defaultRowOpenLabel = 'Open record'
 const STICKY_BODY_CLASS =
   'sticky top-(--scrollbar-inset-start) z-[9] bg-background [&_tr:last-child]:border-b'
 

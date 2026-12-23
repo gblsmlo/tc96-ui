@@ -6,6 +6,7 @@ import {
   checklistArgs,
   itemsWithoutMetadata,
 } from './checklist-fixtures.tsx'
+import { checklistPtBr } from '../../vocabulary/pt-br/patterns/checklist.ts'
 
 const meta = {
   title: 'Patterns/Checklist/Layouts',
@@ -13,6 +14,7 @@ const meta = {
   decorators: [ChecklistCanvas],
   tags: ['!autodocs'],
   args: {
+    ...checklistPtBr,
     ...checklistArgs,
     onCreate: fn(),
     onItemAuthorChange: fn(),

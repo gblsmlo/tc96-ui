@@ -14,7 +14,7 @@ import type { CalendarPartsOptions, CalendarPeriod } from '../types'
 const isPeriod = (value: string): value is CalendarPeriod =>
   calendarPeriods.some((item) => item === value)
 
-/** Hoje, the previous and next period and the title of the period on screen; reports through `options`, never as a state change. */
+/** Today, the previous and next period and the title of the period on screen; reports through `options`, never as a state change. */
 export function CalendarNavigation({
   options,
   texts,
@@ -56,7 +56,7 @@ export function CalendarNavigation({
   )
 }
 
-/** Dia, Semana or Mês; reports through `options`, never as a state change. */
+/** Day, Week or Month; reports through `options`, never as a state change. */
 export function CalendarPeriodSwitch({
   options,
   texts,

@@ -58,6 +58,8 @@ export interface KanbanViewProps<TCard = unknown>
   getKey: (card: TCard) => string | number
   /** Accessible name of a card, used by its drag handle. */
   getRecordLabel?: (card: TCard) => string
+  /** Accessible name of a card that can be dragged, given its label. Defaults to `Move {label}`. */
+  getRecordMoveLabel?: (label: string) => string
   /** Whether a card can be dragged while `onRecordMove` is set; a card it refuses has no drag handle. Defaults to every card. */
   getRecordCanMove?: (card: TCard) => boolean
   /** Header actions of a column; `undefined` shows none. */
@@ -66,6 +68,8 @@ export interface KanbanViewProps<TCard = unknown>
   ) => KanbanColumnActions | undefined
   /** Text shown in a column with no cards. */
   emptyGroupLabel?: ReactNode
+  /** Label of the column selector shown below `md`. Defaults to `Column`. */
+  mobileColumnLabel?: string
   /** Hint of the column selector shown below `md`. */
   mobileColumnHint?: string
   /**
@@ -91,6 +95,7 @@ export function KanbanView<TCard>({
   renderRecord,
   getKey,
   getRecordLabel,
+  getRecordMoveLabel,
   getRecordCanMove,
   getGroupActions,
   emptyGroupLabel,
@@ -99,6 +104,7 @@ export function KanbanView<TCard>({
   loadingCount = DEFAULT_KANBAN_LOADING_COUNT,
   loadingLabel,
   mobileColumnHint,
+  mobileColumnLabel,
   onRecordMove,
   renderGroupTitle,
   renderHeaderActions,
@@ -155,6 +161,7 @@ export function KanbanView<TCard>({
     sortableCards: cardDragEnabled,
     ...(emptyGroupLabel ? { emptyGroupLabel } : {}),
     ...(getRecordLabel ? { getRecordLabel } : {}),
+    ...(getRecordMoveLabel ? { getRecordMoveLabel } : {}),
     ...(getRecordCanMove ? { getRecordCanMove } : {}),
   }
   const showHorizontalScrollbar = cardDragEnabled && isBoardDragging
@@ -247,6 +254,7 @@ export function KanbanView<TCard>({
             onValueChange={setActiveColumnId}
             value={activeColumnId}
             {...(mobileColumnHint ? { hint: mobileColumnHint } : {})}
+            {...(mobileColumnLabel ? { label: mobileColumnLabel } : {})}
           />
 
           <div className={KANBAN_MOBILE_PANEL_CLASS}>

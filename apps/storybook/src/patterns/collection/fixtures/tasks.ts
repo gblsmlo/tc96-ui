@@ -4,9 +4,13 @@ import {
   createPriorityOptions,
   createStatusOptions,
   type PriorityLevel,
-  propertyLabels,
   type StatusCategory,
 } from '@tc96/primitives/lib/vocabulary'
+import {
+  priorityLabels,
+  statusLabels,
+} from '../../../vocabulary/pt-br/vocabulary.ts'
+import { propertyLabels } from '../../../vocabulary/pt-br/vocabulary.ts'
 
 export type TaskStatus = Extract<
   StatusCategory,
@@ -46,20 +50,15 @@ export const people: readonly Person[] = [
 
 export const peopleById = new Map(people.map((person) => [person.id, person]))
 
-export const statusOptions = createStatusOptions<TaskStatus>([
-  'backlog',
-  'todo',
-  'in-progress',
-  'in-review',
-  'done',
-])
+export const statusOptions = createStatusOptions<TaskStatus>(
+  ['backlog', 'todo', 'in-progress', 'in-review', 'done'],
+  statusLabels,
+)
 
-export const priorityOptions = createPriorityOptions<TaskPriority>([
-  'urgent',
-  'high',
-  'medium',
-  'low',
-])
+export const priorityOptions = createPriorityOptions<TaskPriority>(
+  ['urgent', 'high', 'medium', 'low'],
+  priorityLabels,
+)
 
 export const isStatus = (value: string): value is TaskStatus =>
   statusOptions.some((option) => option.value === value)

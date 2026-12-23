@@ -21,7 +21,7 @@ export type Finance2Props<
   truncated?: boolean
 }
 
-/** Cobrança: the installments to collect, with the service, the installment as `1 de 3` and the charge of each one. Controlled like every finance block: the page arrives in `records`, every gesture reaches `onStateChange` or `onAction`, and amounts are integer cents. */
+/** Charge: the installments to collect, with the service, the installment as `1 of 3` and the charge of each one. Controlled like every finance block: the page arrives in `records`, every gesture reaches `onStateChange` or `onAction`, and amounts are integer cents. */
 export function Finance2<
   const D extends CollectionDefinition = typeof finance2Definition,
 >(props: Finance2Props<D>): ReactNode {

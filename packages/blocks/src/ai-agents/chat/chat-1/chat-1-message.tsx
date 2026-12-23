@@ -63,7 +63,7 @@ export function Chat1UserTurn({
   labels,
   message,
 }: Readonly<{
-  /** Texts the component shows; any key left out keeps its pt-BR default. */
+  /** Texts the component shows; any key left out keeps its English default. */
   labels: Chat1Labels
   /** The message to render. */
   message: Chat1UserMessage
@@ -93,7 +93,7 @@ export function Chat1UserTurn({
 export interface Chat1AnswerProps {
   /** Name shown as the author of the answer. */
   author: string
-  /** Texts the component shows; any key left out keeps its pt-BR default. */
+  /** Texts the component shows; any key left out keeps its English default. */
   labels: Chat1Labels
   /** The message to render. */
   message: Chat1AssistantMessage

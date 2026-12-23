@@ -1,14 +1,11 @@
 import type { ArgTypes } from '@storybook/react-vite'
-import {
-  type AssistantPlacement,
-  assistantDefaultDisclaimer,
-  assistantDefaultPlaceholder,
-} from '@tc96/patterns'
+import { type AssistantPlacement } from '@tc96/patterns'
 import {
   type AssistantMessageSetName,
   assistantMessageSetNames,
   assistantPlacementNames,
 } from './assistant-variants.ts'
+import { assistantPanelPtBr } from '../../../vocabulary/pt-br/patterns/assistant.ts'
 
 export interface AssistantControls {
   attach: boolean
@@ -34,7 +31,7 @@ export const assistantControlArgs: AssistantControls = {
   attach: true,
   badge: true,
   description: 'Li o fluxo, a última execução e o que você anexar.',
-  disclaimer: assistantDefaultDisclaimer,
+  disclaimer: assistantPanelPtBr.disclaimer,
   end: true,
   expandToggle: true,
   expanded: false,
@@ -42,7 +39,7 @@ export const assistantControlArgs: AssistantControls = {
   history: true,
   messages: 'empty',
   newChat: true,
-  placeholder: assistantDefaultPlaceholder,
+  placeholder: assistantPanelPtBr.placeholder,
   placement: 'floating',
   retry: true,
   suggestions: true,

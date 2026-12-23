@@ -30,7 +30,7 @@ export interface AvatarStackProps extends Omit<
   ComponentProps<'ul'>,
   'children'
 > {
-  /** Accessible name of the list. Defaults to `Pessoas`. */
+  /** Accessible name of the list. Defaults to `People`. */
   'aria-label'?: string
   /** How many avatars are shown before the `+N` chip. Defaults to 3. */
   max?: number
@@ -42,7 +42,7 @@ export interface AvatarStackProps extends Omit<
 
 /** Overlapping avatars with a `+N` chip for the people that do not fit. */
 export function AvatarStack({
-  'aria-label': ariaLabel = 'Pessoas',
+  'aria-label': ariaLabel = 'People',
   className,
   max = 3,
   people,

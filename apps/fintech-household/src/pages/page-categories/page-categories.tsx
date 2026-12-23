@@ -23,6 +23,7 @@ import { useCanWrite } from '../../shell/session.tsx'
 import { catalogOf } from './records.ts'
 import { categoryNameSchema, newCategorySchema } from './schemas.ts'
 import { useCategories } from './use-categories.ts'
+import { settingsCatalog9PtBr } from '../../texts/settings-catalog-9.ts'
 
 type Editing =
   | { type: 'new' }
@@ -61,6 +62,7 @@ export function PageCategories() {
             categories={catalog.active}
             error={!categories && !loading}
             labels={{
+              ...settingsCatalog9PtBr.labels,
               description: `Para que serve cada receita e despesa de ${workspace.name}.`,
               emptyDescription:
                 'Crie uma categoria para classificar receitas e despesas.',

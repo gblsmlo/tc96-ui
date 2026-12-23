@@ -9,7 +9,7 @@ interface FinanceExportSlotProps {
   report: (action: { type: 'event'; event: 'export'; payload: null }) => void
 }
 
-/** Exportar at the end of the toolbar (`slots.toolbarEnd`): reports the `export` event and is disabled while `exporting`. */
+/** Export at the end of the toolbar (`slots.toolbarEnd`): reports the `export` event and is disabled while `exporting`. */
 export function FinanceExportButton({
   options,
   report,

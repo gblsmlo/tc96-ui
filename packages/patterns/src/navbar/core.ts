@@ -69,14 +69,14 @@ export interface NavbarLabels extends HeaderLabels {
 
 export const defaultNavbarLabels: NavbarLabels = {
   ...defaultHeaderLabels,
-  actions: 'Mais ações',
-  closeMenu: 'Fechar menu',
+  actions: 'More actions',
+  closeMenu: 'Close menu',
   menuTitle: 'Menu',
-  navigation: 'Navegação principal',
-  openMenu: 'Abrir menu de navegação',
-  people: 'Pessoas nesta página',
+  navigation: 'Main navigation',
+  openMenu: 'Open navigation menu',
+  people: 'People on this page',
   peopleOverflow: (count) =>
-    count === 1 ? 'Mais 1 pessoa' : `Mais ${count} pessoas`,
+    count === 1 ? '1 more person' : `${count} more people`,
 }
 
 export function resolveNavbarLabels(

@@ -22,19 +22,19 @@ export interface LevelWidgetProps extends Omit<
   format?: AmountFormatOptions
   /** Current level. */
   level: number
-  /** Text for the current level; receives the level. Defaults to `Nível N`. */
+  /** Text for the current level; receives the level. Defaults to `Level N`. */
   levelLabel?: (level: number) => ReactNode
   /**
    * Accessible name of the XP meter; receives the next level. Defaults to
-   * `Progresso para o nível N`.
+   * `Progress to level N`.
    */
   meterLabel?: (nextLevel: number) => string
   /**
    * Text for the XP left; receives the formatted XP and the next level.
-   * Defaults to `Faltam N XP para o nível M.`
+   * Defaults to `N XP to level M.`
    */
   remainingLabel?: (remaining: string, nextLevel: number) => ReactNode
-  /** Caption inside the ring. Defaults to `Nível`. */
+  /** Caption inside the ring. Defaults to `Level`. */
   ringLabel?: ReactNode
   /** Card heading; also names the card region. */
   title: ReactNode
@@ -61,17 +61,17 @@ export function LevelWidget({
   className,
   format = defaultFormat,
   level,
-  levelLabel = (value) => `Nível ${value}`,
-  meterLabel = (next) => `Progresso para o nível ${next}`,
+  levelLabel = (value) => `Level ${value}`,
+  meterLabel = (next) => `Progress to level ${next}`,
   remainingLabel = (remaining, next) => (
     <>
-      Faltam <span className="font-medium text-foreground">{remaining} XP</span>{' '}
-      para o nível {next}.
+      <span className="font-medium text-foreground">{remaining} XP</span> to
+      level {next}.
     </>
   ),
-  ringLabel = 'Nível',
+  ringLabel = 'Level',
   title,
-  totalLabel = (total) => `${total} XP no total`,
+  totalLabel = (total) => `${total} XP in total`,
   xp,
   ...props
 }: Readonly<LevelWidgetProps>): ReactElement {

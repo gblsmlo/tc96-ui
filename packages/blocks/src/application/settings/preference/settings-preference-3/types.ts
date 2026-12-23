@@ -17,7 +17,7 @@ export interface SettingsPreference3ThemeGroup {
   options: SettingsPreference3Option[]
 }
 
-/** The texts of the block; every key has a pt-BR default. */
+/** The texts of the block; every key has an English default. */
 export interface SettingsPreference3Labels extends SettingsLoadLabels {
   mode: string
   modeDescription: string
@@ -32,7 +32,7 @@ export interface SettingsPreference3Props extends SettingsLoadProps {
   className?: string
   /** Value of the selected color theme. */
   colorTheme: string
-  /** Overrides the pt-BR texts of the block; keys left out keep their defaults. */
+  /** Overrides the English texts of the block; keys left out keep their defaults. */
   labels?: Partial<SettingsPreference3Labels>
   /** Value of the selected mode. */
   mode: string

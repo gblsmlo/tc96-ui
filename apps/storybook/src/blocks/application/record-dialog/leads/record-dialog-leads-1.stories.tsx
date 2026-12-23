@@ -2,10 +2,12 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { RecordDialogLeads1 as RecordDialogLeads1Block } from '@tc96/blocks/application/record-dialog/leads/record-dialog-leads-1'
 import { fn } from 'storybook/test'
 import { recordDialogLeads1People } from '../fixtures/record-dialog-leads-1.ts'
+import { recordDialogLeads1PtBr } from '../../../../vocabulary/pt-br/blocks/application/record-dialog/leads/record-dialog-leads-1.ts'
 
 const meta = {
   args: {
-    labels: { titleAncestor: 'Leads' },
+    ...recordDialogLeads1PtBr,
+    labels: { ...recordDialogLeads1PtBr.labels, titleAncestor: 'Leads' },
     onCreate: fn(),
     onOpenChange: fn(),
     open: true,

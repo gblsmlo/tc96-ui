@@ -41,9 +41,9 @@ export function createRecordDialogContacts1DocumentTypeOptions(
 
 export const defaultRecordDialogContacts1TagOptions: readonly PropertyOption<RecordDialogContacts1Tag>[] =
   [
-    { label: 'Decisor', value: 'decision-maker' },
-    { label: 'Indicação', value: 'referral' },
-    { label: 'Evento', value: 'event' },
+    { label: 'Decision maker', value: 'decision-maker' },
+    { label: 'Referral', value: 'referral' },
+    { label: 'Event', value: 'event' },
     { label: 'Newsletter', value: 'newsletter' },
     { label: 'VIP', value: 'vip' },
   ]

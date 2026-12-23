@@ -16,9 +16,11 @@ import {
   recordDialogLegal1Subjects,
   recordDialogLegal1Venues,
 } from '../fixtures/record-dialog-legal.ts'
+import { recordDialogLegal1PtBr } from '../../../../vocabulary/pt-br/blocks/application/record-dialog/legal/record-dialog-legal-1.ts'
 
 const meta = {
   args: {
+    ...recordDialogLegal1PtBr,
     actions: recordDialogLegal1Actions,
     clients: recordDialogLegal1Clients,
     contracts: recordDialogLegal1Contracts,

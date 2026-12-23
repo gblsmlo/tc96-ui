@@ -49,10 +49,10 @@ export interface DataTableColumnMeta<TData>
 }
 
 export const defaultAggregationLabels: DataTableAggregationLabels = {
-  count: 'Contagem',
-  none: 'Nenhum',
-  sum: 'Soma',
-  trigger: 'Calcular',
+  count: 'Count',
+  none: 'None',
+  sum: 'Sum',
+  trigger: 'Calculate',
 }
 
 export function aggregate<TRow>(

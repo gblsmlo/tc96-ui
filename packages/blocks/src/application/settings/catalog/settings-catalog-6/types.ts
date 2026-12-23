@@ -25,7 +25,7 @@ export interface SettingsCatalog6Stage {
   name: string
 }
 
-/** The texts of the block; every key has a pt-BR default. */
+/** The texts of the block; every key has an English default. */
 export interface SettingsCatalog6Labels extends SettingsLoadLabels {
   actionType: (type: SettingsCatalog6ActionType) => string
   actions: (title: string) => string
@@ -56,7 +56,7 @@ export interface SettingsCatalog6Props extends SettingsLoadProps {
   blockStageChanges?: boolean
   /** Merged into the root element's classes. */
   className?: string
-  /** Overrides the pt-BR texts of the block; keys left out keep their defaults. */
+  /** Overrides the English texts of the block; keys left out keep their defaults. */
   labels?: Partial<SettingsCatalog6Labels>
   /** Called with the next value when the gate switch is toggled. */
   onBlockStageChangesChange?: (checked: boolean) => void

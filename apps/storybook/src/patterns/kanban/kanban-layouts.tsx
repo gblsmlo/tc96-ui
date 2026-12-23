@@ -27,6 +27,10 @@ import {
   dealCardAnatomy,
   taskCardAnatomy,
 } from './kanban-data.ts'
+import {
+  kanbanColumnActionsPtBr,
+  kanbanViewPtBr,
+} from '../../vocabulary/pt-br/patterns/kanban.ts'
 
 export function useSimulatedLoading(delay: number | undefined) {
   const [loading, setLoading] = useState(delay !== undefined)
@@ -106,6 +110,7 @@ export function ComposedKanban({
 
   return (
     <KanbanView<CollectionItem>
+      {...kanbanViewPtBr}
       collapsedGroupIds={collapsedGroupIds}
       columns={shownColumns}
       {...(settingsAction
@@ -118,8 +123,10 @@ export function ComposedKanban({
         : {})}
       emptyGroupLabel={emptyGroupLabel}
       getRecordLabel={(card) => card.title}
-      getGroupActions={() =>
-        addAction || settingsAction ? actions : undefined
+      getGroupActions={(column) =>
+        addAction || settingsAction
+          ? { ...actions, ...kanbanColumnActionsPtBr(column.title) }
+          : undefined
       }
       getKey={(card) => card.id}
       loading={loading}
@@ -166,8 +173,12 @@ export function DataMovedBoard({
 
   return (
     <KanbanView<CollectionItem>
+      {...kanbanViewPtBr}
       columns={columns}
-      getGroupActions={() => ({ onRecordAdd: ignore })}
+      getGroupActions={(column) => ({
+        ...kanbanColumnActionsPtBr(column.title),
+        onRecordAdd: ignore,
+      })}
       getKey={(card) => card.id}
       getRecordLabel={(card) => card.title}
       onRecordMove={(move) => {
@@ -214,9 +225,13 @@ export function TaskBoard({
 
   return (
     <KanbanView
+      {...kanbanViewPtBr}
       columns={projectTaskColumns(tasks)}
       getRecordLabel={(task) => task.title}
-      getGroupActions={() => ({ onRecordAdd })}
+      getGroupActions={(column) => ({
+        ...kanbanColumnActionsPtBr(column.title),
+        onRecordAdd,
+      })}
       getKey={(task) => task.id}
       loading={loading}
       loadingAnatomy={taskCardAnatomy}
@@ -240,6 +255,7 @@ export function DealColumn({
 
   return (
     <KanbanView<Deal>
+      {...kanbanViewPtBr}
       columns={[{ cards: [deal], count: 1, id: 'deals', title: 'Negócios' }]}
       getKey={(current) => current.id}
       loading={loading}

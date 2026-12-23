@@ -329,7 +329,7 @@ export function RecordDialogForm<S extends RecordDialogDefinition>({
       onValueChange={(value) => update({ [property.id]: value })}
       options={(options as RuntimeOptions | undefined)?.[property.id]}
       property={property}
-      showEmptyLabel
+      showEmptyLabel={texts.emptyValue ?? true}
       showIcon
       timeZone={timeZone}
       value={draft[property.id] ?? null}

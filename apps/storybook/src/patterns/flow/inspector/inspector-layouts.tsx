@@ -18,6 +18,7 @@ import {
   stepDetails,
   testRunStats,
 } from './inspector-data.ts'
+import { flowInspectorPtBr } from '../../../vocabulary/pt-br/patterns/flow.ts'
 
 type ConsumerHandledProps = 'onClose' | 'onTabChange' | 'open' | 'tab'
 
@@ -50,6 +51,7 @@ export const StatefulInspector = ({
         </div>
       )}
       <FlowInspector
+        {...flowInspectorPtBr}
         {...props}
         onClose={() => {
           onClose?.()
@@ -82,6 +84,7 @@ export const LogsPanel = ({
   const [filter, setFilter] = useState<FlowLogFilter>('all')
   return (
     <FlowInspectorLogs
+      {...flowInspectorPtBr}
       emptyActionLabel="Executar uma vez"
       entries={
         filter === 'all'
@@ -120,7 +123,7 @@ export const ComposedInspector = ({
 }: Readonly<InspectorControls>) => (
   <StatefulInspector
     badge={badge || undefined}
-    build={<FlowInspectorDetails items={stepDetails} />}
+    build={<FlowInspectorDetails {...flowInspectorPtBr} items={stepDetails} />}
     disabledTabs={disabledTabs ? ['status', 'logs'] : undefined}
     headerActions={headerActions ? <DeleteStepButton /> : undefined}
     icon={icon ? <EnvelopeSimpleIcon aria-hidden="true" /> : undefined}
@@ -135,6 +138,7 @@ export const ComposedInspector = ({
     }
     status={
       <FlowInspectorStatus
+        {...flowInspectorPtBr}
         {...lastRun}
         stats={testRunStats}
         status={runStatus}

@@ -1,5 +1,4 @@
 import type { ReactElement } from 'react'
-import { checklistProgressLabel } from '../lib/progress-label'
 import { CHECKLIST_COUNT_CLASSNAME } from '../lib/variants'
 
 const ringRadius = 5
@@ -7,15 +6,15 @@ const ringCircumference = 2 * Math.PI * ringRadius
 
 export function ChecklistCount({
   completed,
+  label,
   meter = false,
   total,
 }: Readonly<{
   completed: number
+  label: string
   meter?: boolean
   total: number
 }>): ReactElement {
-  const label = checklistProgressLabel(completed, total)
-
   const ring = (
     <>
       <svg

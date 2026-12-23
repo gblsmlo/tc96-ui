@@ -143,7 +143,7 @@ export function ProjectsQueueSearch({
 const pickView = (value: unknown) =>
   projectsQueueViews.find((view) => view === value)
 
-/** The Todas, Ativas and Backlog tabs under the toolbar, drawn only when `options.view` is set: a tab reports the `view` event and the consumer passes the tasks of that view. */
+/** The All, Ativas and Backlog tabs under the toolbar, drawn only when `options.view` is set: a tab reports the `view` event and the consumer passes the tasks of that view. */
 export function ProjectsQueueTabs({
   options,
   report,

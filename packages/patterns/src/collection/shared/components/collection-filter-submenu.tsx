@@ -37,7 +37,7 @@ function LoadingOptionRows({
 }
 
 export interface FilterRadioSubmenuProps {
-  /** Label of the item that clears the filter. Defaults to `Todos`. */
+  /** Label of the item that clears the filter. Defaults to `All`. */
   clearLabel?: string
   /** Icon of the submenu trigger. */
   icon: PhosphorIcon
@@ -61,7 +61,7 @@ export interface FilterRadioSubmenuProps {
  * "todos"; quais opções existem e o que cada uma significa é da vitrine.
  */
 export function FilterRadioSubmenu({
-  clearLabel = 'Todos',
+  clearLabel = 'All',
   icon: Icon,
   label,
   loading = false,

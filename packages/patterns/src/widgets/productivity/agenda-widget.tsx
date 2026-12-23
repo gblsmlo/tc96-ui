@@ -46,7 +46,7 @@ export interface AgendaWidgetProps extends Omit<
   /** Initial day when the selection is uncontrolled. Defaults to today. */
   defaultSelected?: Date
   /**
-   * Text shown when the selected day has no events. Defaults to `Sem eventos`.
+   * Text shown when the selected day has no events. Defaults to `No events`.
    */
   emptyLabel?: ReactNode
   /** Collapse settings of the event list. */
@@ -56,7 +56,7 @@ export interface AgendaWidgetProps extends Omit<
    * marks the days that have events.
    */
   events: readonly AgendaEvent[]
-  /** Accessible name of the event list. Defaults to `Eventos do dia`. */
+  /** Accessible name of the event list. Defaults to `Events of the day`. */
   listLabel?: string
   /** Called with the day the user picks in the calendar. */
   onSelect?: (date: Date) => void
@@ -85,10 +85,10 @@ export function AgendaWidget({
   calendarProps,
   className,
   defaultSelected = new Date(),
-  emptyLabel = 'Sem eventos',
+  emptyLabel = 'No events',
   expand,
   events,
-  listLabel = 'Eventos do dia',
+  listLabel = 'Events of the day',
   onSelect,
   selected,
   title,

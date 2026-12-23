@@ -12,7 +12,6 @@ import {
   FinanceTitleCell,
   FinanceToneTextField,
 } from '../shared/finance-fields'
-import { financeLabels } from '../shared/finance-labels'
 import {
   financeChargeStatuses,
   formatFinanceDay,
@@ -24,18 +23,10 @@ import {
 import type { FinanceChargeStatus, FinancePartsOptions } from '../shared/types'
 import { finance2Definition } from './finance-2-definition'
 
-const { chargeStatuses } = financeLabels
-
 const providerCharges: readonly FinanceChargeStatus[] = [
   'amount_mismatch',
   'paid_after_cancel',
 ]
-
-const chargeStageOptions = financeStageOptions(
-  financeChargeStatuses,
-  chargeStatuses,
-  financeChargeAppearance,
-)
 
 export const finance2Parts = defineCollectionParts<
   typeof finance2Definition,
@@ -88,7 +79,11 @@ export const finance2Parts = defineCollectionParts<
                   }
                 : undefined
             }
-            options={chargeStageOptions.filter(
+            options={financeStageOptions(
+              financeChargeStatuses,
+              labels.options.stage,
+              financeChargeAppearance,
+            ).filter(
               (stage) =>
                 !providerCharges.some((charge) => charge === stage.id) ||
                 stage.id === record.charge,

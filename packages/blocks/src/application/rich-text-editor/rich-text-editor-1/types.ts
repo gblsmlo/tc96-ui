@@ -1,4 +1,7 @@
-import type { RichTextValue } from '@tc96/patterns/rich-text-editor'
+import type {
+  RichTextContentLabels,
+  RichTextValue,
+} from '@tc96/patterns/rich-text-editor'
 
 export type RichTextEditor1CopyFormat = 'html' | 'text'
 
@@ -17,6 +20,10 @@ export interface RichTextEditor1MarkdownRule {
 }
 
 export interface RichTextEditor1Labels {
+  /** Texts of the to-do checkbox and of the table resize handle; each one defaults to English. */
+  content?: Partial<RichTextContentLabels>
+  /** Accessible name of the region that announces the toasts. */
+  notifications: string
   align: {
     center: string
     justify: string
@@ -71,6 +78,7 @@ export interface RichTextEditor1Labels {
     markdownRules: RichTextEditor1MarkdownRule[]
     shortcutsTitle: string
     shortcutList: RichTextEditor1Shortcut[]
+    spaceKey: string
     title: string
     trigger: string
   }

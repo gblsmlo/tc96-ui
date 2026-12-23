@@ -3,6 +3,7 @@
 import { Checkbox } from '@tc96/primitives/checkbox'
 import type { ReactElement } from 'react'
 import type { PersonPropertyOption } from '../../properties/display/person/person-property'
+import type { ChecklistLabels } from '../lib/labels'
 import {
   type ChecklistDensity,
   type ChecklistFrame,
@@ -18,6 +19,7 @@ export function ChecklistReadOnlyRow({
   density,
   variant,
   item,
+  labels,
   locale,
   onItemClick,
   timeZone,
@@ -26,6 +28,7 @@ export function ChecklistReadOnlyRow({
   density: ChecklistDensity
   variant: ChecklistFrame
   item: ChecklistItem
+  labels: ChecklistLabels
   locale: string
   onItemClick?: ChecklistProps['onItemClick']
   timeZone: string
@@ -41,6 +44,7 @@ export function ChecklistReadOnlyRow({
           <ChecklistMetadata
             authorOptions={authorOptions}
             item={item}
+            labels={labels}
             locale={locale}
             readOnly
             timeZone={timeZone}
@@ -60,6 +64,7 @@ export function ChecklistReadOnlyRow({
           <ChecklistTitle
             density={density}
             item={item}
+            labels={labels}
             onItemClick={onItemClick}
           />
         }

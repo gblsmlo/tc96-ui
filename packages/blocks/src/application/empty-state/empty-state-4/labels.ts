@@ -1,10 +1,10 @@
 import type { EmptyState4Labels } from './types'
 
 export const defaultEmptyState4Labels: EmptyState4Labels = {
-  copied: 'Link copiado',
-  copyLink: 'Copiar link',
+  copied: 'Link copied',
+  copyLink: 'Copy link',
   description:
-    'Convide colegas para planejar, comentar e acompanhar o trabalho junto com você.',
-  invite: 'Convidar',
-  title: 'Você ainda está sozinho por aqui',
+    'Invite colleagues to plan, comment and follow the work with you.',
+  invite: 'Invite',
+  title: 'You are still alone here',
 }

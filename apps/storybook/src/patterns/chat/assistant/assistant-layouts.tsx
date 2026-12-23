@@ -2,6 +2,7 @@ import { AssistantPanel, type AssistantSuggestion } from '@tc96/patterns'
 import type { AssistantControls } from './assistant-controls.ts'
 import { assistantMessageSets } from './assistant-variants.ts'
 import { suggestions as sampleSuggestions } from './fixtures/assistant'
+import { assistantPanelPtBr } from '../../../vocabulary/pt-br/patterns/assistant.ts'
 
 interface AssistantCallbacks {
   onAttach?: () => void
@@ -49,7 +50,10 @@ export const ComposedAssistant = ({
     disclaimer={disclaimer}
     expanded={expanded}
     greeting={greeting || undefined}
-    labels={title ? { title } : undefined}
+    labels={{
+      ...assistantPanelPtBr.labels,
+      ...(title ? { title } : undefined),
+    }}
     messages={assistantMessageSets[messages]}
     onAttach={attach ? onAttach : undefined}
     onEnd={end ? onEnd : undefined}
