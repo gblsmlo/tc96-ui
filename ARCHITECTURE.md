@@ -47,6 +47,7 @@ Consumers sit above the layers and are never imported by them:
 - `apps/storybook` imports the layers from source to develop and test them.
 - `apps/example` imports `@tc96/ui`. The consumer tests copy it, install the packed `@tc96/ui` and the packed `@tc96/cli`, and run `tc96 add` in the copy (`apps/example/README.md`).
 - `apps/docs` is the docs site and imports no workspace package.
+- A template app (`apps/saas-crm`) imports `@tc96/ui/web` and `@tc96/blocks`, as a consumer does ([docs/TEMPLATES.md](docs/TEMPLATES.md)).
 
 `packages/registry` builds the CLI. It reads the sources of primitives, patterns and blocks by path and writes the registry and `cli.js` into `dist/cli` (`packages/registry/src/build-registry.ts`). The CLI installs blocks and themes; primitives and patterns reach a consumer only through `@tc96/ui` ([docs/architecture/installation-contract.md](docs/architecture/installation-contract.md)).
 
@@ -56,6 +57,8 @@ Consumers sit above the layers and are never imported by them:
 |---|---|---|
 | Layer import direction, React-free layers, `@xyflow/react` only in `patterns/flow/canvas`, no import of `@tc96/ui`, no DOM module in the `core` entry of `@tc96/ui`, no cycle, no `@/` alias | `bun lint`, `bunfig.toml` | `bun run lint:ci` |
 | `core` compiles without DOM types | `packages/core/tsconfig.core.json` | `bun run core:check` |
+| A template app imports no layer below `@tc96/blocks` and no other workspace by path | `bun lint`, `bunfig.toml` `[[lint.overrides]]` | `bun run lint:ci` |
+| Types, build and browser tests of the template apps | Vite, Vitest browser mode | `bun run templates:typecheck`, `templates:build`, `templates:test` |
 | Types of the packages and scripts | `tsc --noEmit` on `tsconfig.json` | `bun run typecheck` |
 | The primitives folder and `ui.manifest.json` list the same files | `scripts/check-coss.ts` | `bun run ui-registry:check` |
 | Status, priority, property labels and icons come from the vocabulary | `scripts/check-vocabulary.ts`, `scripts/vocabulary-exceptions.json` | `bun run vocabulary:check` |
@@ -71,7 +74,7 @@ Consumers sit above the layers and are never imported by them:
 | The packed CLI installs every block in the example consumer and refuses primitives and patterns | `scripts/test-consumer-registry.ts` | `bun run test:consumer:registry` |
 | Unit tests of each layer | `bun test --isolate` | `bun run test` |
 | Formatting | `bun fmt`, `bunfig.toml` | `bun run format:check` |
-| Lint: `scripts`, `packages/*/src`, `packages/themes/scripts` | `bun lint`, `bunfig.toml` | `bun run lint:ci` |
+| Lint: `scripts`, `packages/*/src`, `packages/themes/scripts`, the template apps | `bun lint`, `bunfig.toml` | `bun run lint:ci` |
 
 Where each runs:
 
@@ -80,6 +83,7 @@ Where each runs:
 - `.github/workflows/tooling.yml`, job `static`, on every pull request: `ui-registry:check`, `core:check`, `typecheck`, `format:check`, `lint:ci`, `storybook:typecheck`, `storybook:lint`, `build`, `ui:build` and `public-api:check`. Job `package`: `test:consumer:package` and `ui:pack:check`.
 - `.github/workflows/tooling.yml`, job `release`, on a `chore/release-*` branch or by hand: `build`, `test:consumer:registry`, `test:consumer:ssr`, `bench:views` and `pack:check`.
 - `.github/workflows/unit.yml`, every pull request: `test:helpers`, `test:primitives`, `test:patterns`, `test:blocks` and `test:registry`. `test:themes` is not in it.
+- `.github/workflows/templates.yml`, every pull request, one job per template app: typecheck, build and browser tests.
 - `.github/workflows/storybook.yml`: the story tests and the Storybook and docs builds, only on a `chore/release-*` branch or by hand.
 - `.github/workflows/publish-ui.yml` and `publish.yml`: the publish gates (`test:consumer:package`, `ui:pack:check`, `public-api:check`; `typecheck`, `test`, `pack:check`).
 - `vocabulary:check`, `dates:check`, `domains:check`, `blocks:check`, `skills:check` and `themes:check` run in the pre-push hook and in `bun run check`, and in no workflow.
