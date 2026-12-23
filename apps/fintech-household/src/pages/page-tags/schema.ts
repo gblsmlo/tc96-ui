@@ -27,6 +27,8 @@ export const tagSchema = defineRecordDialog({
   ],
   texts: {
     cancel: 'Cancelar',
+    close: 'Fechar',
+    emptyValue: 'Sem {property}',
     submit: 'Salvar',
     submitting: 'Salvando',
     title: 'Editar tag',

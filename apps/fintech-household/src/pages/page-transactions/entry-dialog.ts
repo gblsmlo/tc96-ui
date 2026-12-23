@@ -219,9 +219,11 @@ export function entrySchema({
     properties,
     texts: {
       cancel: 'Cancelar',
+      close: 'Fechar',
       discardCancel: 'Continuar editando',
       discardConfirm: 'Descartar',
       discardTitle: 'Descartar o que você preencheu?',
+      emptyValue: 'Sem {property}',
       issues: {
         invalid: 'Informe um número inteiro.',
         range: 'Use um número de 2 a 48.',

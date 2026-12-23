@@ -20,6 +20,8 @@ const headline = {
 
 const texts = {
   cancel: 'Cancelar',
+  close: 'Fechar',
+  emptyValue: 'Sem {property}',
   issues: {
     invalid: 'Informe um valor válido.',
     range: 'Informe um valor de zero ou mais.',

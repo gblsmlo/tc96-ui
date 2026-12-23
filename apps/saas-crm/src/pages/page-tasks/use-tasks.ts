@@ -1,8 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import {
-  type Tasks1Props,
-  tasks1Definition,
-} from '@tc96/blocks/data/tasks/tasks-1'
+import { type Tasks1Props } from '@tc96/blocks/data/tasks/tasks-1'
 import { initialCollectionState } from '@tc96/ui/web'
 import { useState } from 'react'
 import {
@@ -13,8 +10,9 @@ import {
   tasksKey,
   tasksQuery,
 } from '../../api/tasks.ts'
+import { tasks1DefinitionPtBr } from '../../texts/tasks-1-definition.ts'
 
-export const initialTasksState = initialCollectionState(tasks1Definition)
+export const initialTasksState = initialCollectionState(tasks1DefinitionPtBr)
 
 type TasksAction = Parameters<NonNullable<Tasks1Props['onAction']>>[0]
 

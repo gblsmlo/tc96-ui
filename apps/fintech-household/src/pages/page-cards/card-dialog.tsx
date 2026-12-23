@@ -75,6 +75,8 @@ const cardSchema = defineRecordDialog({
   ],
   texts: {
     cancel: 'Cancelar',
+    close: 'Fechar',
+    emptyValue: 'Sem {property}',
     issues: {
       invalid: 'Informe um número válido.',
       pattern: 'Informe 4 dígitos.',

@@ -187,7 +187,7 @@ describe('PageMatters', () => {
     const cardIn = (phase: string) =>
       page
         .getByRole('region', { name: phase })
-        .getByRole('button', { name: `Mover card ${lawsuit}` })
+        .getByRole('button', { name: `Mover ${lawsuit}` })
     const move = async (key: 'ArrowLeft' | 'ArrowRight', over: string) => {
       const handle = cardIn('Petição inicial')
       await expect.element(handle).toBeInTheDocument()

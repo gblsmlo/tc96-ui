@@ -1,9 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import {
-  type CrmLead,
-  type Crm3Props,
-  crm3Definition,
-} from '@tc96/blocks/data/crm/crm-3'
+import { type CrmLead, type Crm3Props } from '@tc96/blocks/data/crm/crm-3'
 import { extendCollection, initialCollectionState } from '@tc96/ui/web'
 import { useState } from 'react'
 import {
@@ -14,9 +10,10 @@ import {
   dealsQuery,
 } from '../../api/deals.ts'
 import { dealsVocabulary } from '../../vocabulary.ts'
+import { crm3DefinitionPtBr } from '../../texts/crm-3-definition.ts'
 
 const { selection: _selection, ...definition } = extendCollection(
-  crm3Definition,
+  crm3DefinitionPtBr,
   { change: dealsVocabulary },
 )
 

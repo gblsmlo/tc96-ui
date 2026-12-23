@@ -1,9 +1,10 @@
 import { useQuery } from '@tanstack/react-query'
-import { type Crm1Props, crm1Definition } from '@tc96/blocks/data/crm/crm-1'
+import { type Crm1Props } from '@tc96/blocks/data/crm/crm-1'
 import { extendCollection, initialCollectionState } from '@tc96/ui/web'
 import { useState } from 'react'
 import { contactCatalogsQuery, contactsQuery } from '../../api/contacts.ts'
 import { contactsVocabulary } from '../../vocabulary.ts'
+import { crm1DefinitionPtBr } from '../../texts/crm-1-definition.ts'
 
 // This page only reads: no create, no archive. Companies and lead status have no data here.
 const {
@@ -15,7 +16,7 @@ const {
   selection: _selection,
   views: _views,
   ...definition
-} = extendCollection(crm1Definition, { change: contactsVocabulary })
+} = extendCollection(crm1DefinitionPtBr, { change: contactsVocabulary })
 
 export const contactsDefinition = {
   ...definition,

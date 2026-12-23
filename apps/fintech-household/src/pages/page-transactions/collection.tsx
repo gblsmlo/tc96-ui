@@ -1,6 +1,5 @@
 import { TagIcon } from '@phosphor-icons/react'
 import {
-  finance1Definition,
   finance1Parts,
   type FinancePartsOptions,
 } from '@tc96/blocks/data/finance/finance-1'
@@ -22,8 +21,9 @@ import {
   searchLabel,
   situationLabels,
 } from './vocabulary.ts'
+import { finance1DefinitionPtBr } from '../../texts/finance-1-definition.ts'
 
-const extended = extendCollection(finance1Definition, {
+const extended = extendCollection(finance1DefinitionPtBr, {
   remove: {
     actions: ['settle', 'owner', 'exportSelected', 'delete'],
     columns: ['feeType', 'client', 'case'],

@@ -7,6 +7,8 @@ import { PageFrame, Text } from '@tc96/ui/web'
 import { useState } from 'react'
 import type { NewTask } from '../../api/tasks.ts'
 import { useTasks } from './use-tasks.ts'
+import { recordDialogTasks1PtBr } from '../../texts/record-dialog-tasks-1.ts'
+import { tasks1DefinitionPtBr } from '../../texts/tasks-1-definition.ts'
 
 const toOption = ({ id, label }: { id: string; label: string }) => ({
   label,
@@ -40,6 +42,7 @@ export function PageTasks() {
         }
       >
         <Tasks1
+          definition={tasks1DefinitionPtBr}
           catalogs={{ kinds, people }}
           error={tasks.error}
           filtered={Object.keys(tasks.state.filters).length > 0}
@@ -55,6 +58,7 @@ export function PageTasks() {
         />
       </PageFrame>
       <RecordDialogTasks1
+        {...recordDialogTasks1PtBr}
         defaultValues={{ status: 'todo', visibility: 'workspace' }}
         onCreate={async (values) => {
           try {

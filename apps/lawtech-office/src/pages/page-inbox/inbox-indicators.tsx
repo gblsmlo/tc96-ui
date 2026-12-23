@@ -7,6 +7,7 @@ import {
 import { Grid, IconFrame, MetricWidget, Skeleton } from '@tc96/ui/web'
 import type { ReactNode } from 'react'
 import type { InboxSummary } from '../../api/inbox.ts'
+import { trendLabels } from '../../texts/vocabulary.ts'
 
 const indicators: {
   icon: ReactNode
@@ -75,6 +76,7 @@ export function InboxIndicators({
               label={label}
               lowerIsBetter
               size="sm"
+              trendLabels={trendLabels}
               value={value}
             />
           </li>

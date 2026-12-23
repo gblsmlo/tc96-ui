@@ -1,7 +1,6 @@
-import type { RecordDialogFinance1Values } from '@tc96/blocks/application/record-dialog/finance/record-dialog-finance-1'
 import type { NewEntry } from '../../api/entries.ts'
 
-export const entryFrom = (values: RecordDialogFinance1Values): NewEntry => {
+export const entryFrom = (values: object): NewEntry => {
   const chosen = values as Partial<NewEntry>
   return {
     accountId: chosen.accountId ?? null,

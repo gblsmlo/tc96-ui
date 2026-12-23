@@ -1,5 +1,4 @@
 import {
-  finance3Definition,
   finance3Parts,
   type FinancePartsOptions,
 } from '@tc96/blocks/data/finance/finance-3'
@@ -10,8 +9,9 @@ import {
 } from '@tc96/ui/web'
 import type { ReactNode } from 'react'
 import { collectionLabels, collectionTexts } from './vocabulary.ts'
+import { finance3DefinitionPtBr } from '../../texts/finance-3-definition.ts'
 
-const extended = extendCollection(finance3Definition, {
+const extended = extendCollection(finance3DefinitionPtBr, {
   remove: {
     columns: ['reason'],
     create: true,

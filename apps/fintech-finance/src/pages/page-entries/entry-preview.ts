@@ -1,10 +1,7 @@
 import type { RecordPreview1FinanceSchema } from '@tc96/blocks/application/record-preview/record-preview-1'
 import type { FinanceEntry } from '@tc96/blocks/data/finance/finance-1'
-import {
-  type RecordPreviewValue,
-  stateLabels,
-  statusLabels,
-} from '@tc96/ui/web'
+import { type RecordPreviewValue } from '@tc96/ui/web'
+import { stateLabels, statusLabels } from '../../texts/vocabulary.ts'
 
 const badgeOfSituation = {
   canceled: { label: statusLabels.canceled },

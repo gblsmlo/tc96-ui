@@ -1,12 +1,14 @@
 import type { Signup6Labels } from '@tc96/blocks/application/auth/signup/signup-6'
 import type { InviteView } from '../../api/auth.ts'
 import { roleLabels } from '../../vocabulary.ts'
+import { signup6PtBr } from '../../texts/signup-6.ts'
 
 export const signupLabels = ({
   invitedByName,
   organizationName,
   role,
 }: InviteView): Partial<Signup6Labels> => ({
+  ...signup6PtBr.labels,
   description: `${invitedByName} convidou você para ${organizationName} com o papel ${roleLabels[role]}. Crie sua conta para entrar.`,
   email: 'E-mail do convite',
   submit: 'Aceitar convite',

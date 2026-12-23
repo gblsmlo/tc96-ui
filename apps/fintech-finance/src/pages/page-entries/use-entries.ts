@@ -1,6 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import {
-  finance1Definition,
   finance1Parts,
   type FinancePartsOptions,
 } from '@tc96/blocks/data/finance/finance-1'
@@ -20,13 +19,14 @@ import {
   settleEntry,
 } from '../../api/entries.ts'
 import { entriesVocabulary } from '../../vocabulary.ts'
+import { finance1DefinitionPtBr } from '../../texts/finance-1-definition.ts'
 
 // The app has no selection, export or saved preference.
 export const entriesDefinition = defineCollection({
-  ...extendCollection(finance1Definition, { change: entriesVocabulary }),
+  ...extendCollection(finance1DefinitionPtBr, { change: entriesVocabulary }),
   savePreference: false,
   selection: false,
-  views: { ...finance1Definition.views, saved: false },
+  views: { ...finance1DefinitionPtBr.views, saved: false },
 })
 
 export const entriesParts = defineCollectionParts<

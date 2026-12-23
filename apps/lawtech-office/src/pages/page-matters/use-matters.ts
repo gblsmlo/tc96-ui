@@ -2,7 +2,6 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import {
   type Legal1Props,
   type LegalMatterKind,
-  legal1Definition,
   legal1Parts,
   legalMatterTakesPhase,
 } from '@tc96/blocks/data/legal/legal-1'
@@ -16,6 +15,7 @@ import {
   mattersKey,
   mattersQuery,
 } from '../../api/matters.ts'
+import { legal1DefinitionPtBr } from '../../texts/legal-1-definition.ts'
 
 // The app stores no saved view. No matter has a closed situation.
 const {
@@ -23,7 +23,7 @@ const {
   savePreference: _savePreference,
   views,
   ...definition
-} = legal1Definition
+} = legal1DefinitionPtBr
 
 export const mattersDefinition = {
   ...definition,

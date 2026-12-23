@@ -43,8 +43,9 @@ import { accountOptionsOf, categoryOptionsOf, rowOf } from './rows.ts'
 import { TransactionSheet } from './transaction-sheet.tsx'
 import { useTransactions } from './use-transactions.ts'
 import { jointMoneyOption } from './vocabulary.ts'
+import { recordDialogFinance7PtBr } from '../../texts/record-dialog-finance-7.ts'
 
-const transferSchema = extendRecordDialog(recordDialogFinance7Schema, {
+const transferSchema = extendRecordDialog(recordDialogFinance7PtBr.schema, {
   remove: { properties: ['categoryId'] },
 })
 
@@ -169,6 +170,7 @@ function Transactions() {
       ) : null}
       {catalogs && dialog === 'transfer' ? (
         <RecordDialogFinance7
+          {...recordDialogFinance7PtBr}
           accounts={catalogs.accounts
             .filter(({ archived }) => !archived)
             .map(({ id, name, type }, index) => ({

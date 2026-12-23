@@ -25,6 +25,7 @@ import { navigation, navigationAt, settingsNavigation } from './navigation.tsx'
 import { useNotifications } from './notifications.ts'
 import { useChangeWorkspace, useSession, useSignOut } from './session.tsx'
 import { useTheme } from './theme.tsx'
+import { shellLabels } from '../texts/shell.ts'
 
 const searchable = [...navigation, ...settingsNavigation]
 
@@ -47,7 +48,7 @@ export function AppFrame({ children, parent, title }: Readonly<AppFrameProps>) {
     : null
 
   return (
-    <AppShell renderLink={(href) => <Link to={href} />}>
+    <AppShell labels={shellLabels} renderLink={(href) => <Link to={href} />}>
       <AppShellSidebar variant="inset">
         <AppShellSidebarHeader>
           <header className="flex flex-col gap-2">

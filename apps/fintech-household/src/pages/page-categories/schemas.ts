@@ -7,6 +7,8 @@ const headline = {
 
 const texts = {
   cancel: 'Cancelar',
+  close: 'Fechar',
+  emptyValue: 'Sem {property}',
   submit: 'Salvar',
   submitting: 'Salvando',
   titleRequired: 'Informe um nome.',

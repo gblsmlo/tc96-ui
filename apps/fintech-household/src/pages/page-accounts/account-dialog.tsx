@@ -50,6 +50,8 @@ const accountSchema = defineRecordDialog({
   ],
   texts: {
     cancel: 'Cancelar',
+    close: 'Fechar',
+    emptyValue: 'Sem {property}',
     issues: {
       invalid: 'Informe um número válido.',
       required: 'Preencha este campo.',

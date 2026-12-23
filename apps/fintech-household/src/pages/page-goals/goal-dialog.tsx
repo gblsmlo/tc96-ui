@@ -36,6 +36,8 @@ const goalSchema = defineRecordDialog({
   ],
   texts: {
     cancel: 'Cancelar',
+    close: 'Fechar',
+    emptyValue: 'Sem {property}',
     issues: {
       invalid: 'Informe um valor válido.',
       range: 'Informe um valor maior que zero.',

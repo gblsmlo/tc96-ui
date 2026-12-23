@@ -24,6 +24,8 @@ export const inviteSchema = defineRecordDialog({
   ],
   texts: {
     cancel: 'Cancelar',
+    close: 'Fechar',
+    emptyValue: 'Sem {property}',
     description: 'O convite vale por 7 dias.',
     submit: 'Criar convite',
     submitting: 'Criando',

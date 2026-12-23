@@ -1,8 +1,5 @@
 import { RecordDialogFinance1 } from '@tc96/blocks/application/record-dialog/finance/record-dialog-finance-1'
-import {
-  RecordPreview1,
-  recordPreview1FinanceSchema,
-} from '@tc96/blocks/application/record-preview/record-preview-1'
+import { RecordPreview1 } from '@tc96/blocks/application/record-preview/record-preview-1'
 import {
   Finance1,
   type FinanceEntry,
@@ -13,6 +10,9 @@ import { entryFrom } from './entry-dialog.ts'
 import { previewValueOf } from './entry-preview.ts'
 import { EntrySummaryCards } from './entry-summary.tsx'
 import { entriesDefinition, entriesParts, useEntries } from './use-entries.ts'
+import { recordPreview1FinanceSchemaPtBr } from '../../texts/record-preview-1-finance-schema-ui.ts'
+import { recordDialogFinance1PtBr } from '../../texts/record-dialog-finance-1.ts'
+import { recordPreview1PtBr } from '../../texts/record-preview-1.ts'
 
 const timeZone = 'America/Sao_Paulo'
 const today = '2026-12-01'
@@ -74,6 +74,7 @@ export function PageEntries() {
         />
       </PageFrame>
       <RecordPreview1
+        {...recordPreview1PtBr}
         displayLabels={ptBRPropertyLabels}
         groups={{
           info: {
@@ -92,7 +93,7 @@ export function PageEntries() {
           if (!open) setPreviewedId(null)
         }}
         open={previewedId !== null}
-        schema={recordPreview1FinanceSchema}
+        schema={recordPreview1FinanceSchemaPtBr}
         timeZone={timeZone}
         title={previewed?.title}
         value={previewed ? previewValueOf(previewed) : null}
@@ -100,6 +101,7 @@ export function PageEntries() {
       />
       {dialog ? (
         <RecordDialogFinance1
+          {...recordDialogFinance1PtBr('saas', 'income')}
           accounts={dialog.accounts}
           categories={dialog.categories}
           category="saas"
