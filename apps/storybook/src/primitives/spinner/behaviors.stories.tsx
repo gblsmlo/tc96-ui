@@ -1,7 +1,11 @@
 import { Spinner } from '@tc96/primitives/spinner'
 import { expect, within } from 'storybook/test'
 import preview from '../../../.storybook/preview'
-import { LoadingButtonBesideIconButton } from './spinner-fixtures.tsx'
+import {
+  LoadingButtonBesideIconButton,
+  SpinnerSizeRow,
+  spinnerSizeRows,
+} from './spinner-fixtures.tsx'
 
 const meta = preview.meta({
   title: 'Primitives/Spinner/Behaviors',
@@ -50,12 +54,18 @@ export const IsTwentyFourPixelsByDefault = meta.story({
   },
 })
 
-export const KeepsSpinningWithASizeClass = meta.story({
-  args: { className: 'size-5' },
+export const KeepsSpinningAtEachSize = meta.story({
+  render: () => <SpinnerSizeRow />,
   play: async ({ canvas }) => {
-    const spinner = canvas.getByRole('status')
-    await expect(turns(spinner)).toEqual([Infinity])
-    await expect(boxAtRest(spinner).width).toBe(20)
+    const spinners = spinnerSizeRows.map(({ size }) =>
+      canvas.getByRole('status', { name: size }),
+    )
+    await expect(spinners.map(turns)).toEqual(
+      spinnerSizeRows.map(() => [Infinity]),
+    )
+    await expect(spinners.map((spinner) => boxAtRest(spinner).width)).toEqual(
+      spinnerSizeRows.map(({ pixels }) => pixels),
+    )
   },
 })
 
