@@ -51,14 +51,17 @@ export function MeterLabel({
   )
 }
 
-/** The full-range bar, 8px high with `bg-input`; holds the `MeterIndicator`. */
+/** The full-range bar, 8px high and fully rounded with `bg-input`; holds the `MeterIndicator`. */
 export function MeterTrack({
   className,
   ...props
 }: MeterPrimitive.Track.Props): React.ReactElement {
   return (
     <MeterPrimitive.Track
-      className={cn('block h-2 w-full overflow-hidden bg-input', className)}
+      className={cn(
+        'block h-2 w-full overflow-hidden rounded-full bg-input',
+        className,
+      )}
       data-slot="meter-track"
       {...props}
     />
@@ -72,7 +75,10 @@ export function MeterIndicator({
 }: MeterPrimitive.Indicator.Props): React.ReactElement {
   return (
     <MeterPrimitive.Indicator
-      className={cn('bg-primary transition-[width] duration-slow', className)}
+      className={cn(
+        'rounded-full bg-primary transition-[width] duration-slow',
+        className,
+      )}
       data-slot="meter-indicator"
       {...props}
     />
