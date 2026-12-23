@@ -78,7 +78,6 @@ export const vocabularyIconConcepts = new Map<string, string>(
 
 const vocabularyIconRoots = [
   'packages/blocks/src/application/record-group/',
-  'packages/blocks/src/application/stats/stats-8/',
   'packages/blocks/src/data/finance/',
   'packages/blocks/src/data/legal/',
   'packages/blocks/src/data/shared/',
@@ -186,10 +185,7 @@ const strictScope: Scope = {
 
 const strictRoots = [
   'packages/blocks/src/application/record-group/',
-  'packages/blocks/src/application/stats/stats-8/',
   'packages/blocks/src/data/',
-  'apps/storybook/src/blocks/application/stats/stats-8/',
-  'apps/storybook/src/blocks/application/stats/fixtures/stats-8',
   'apps/storybook/src/blocks/data/finance/',
   'apps/storybook/src/blocks/data/legal/',
 ]

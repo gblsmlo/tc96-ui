@@ -10,7 +10,7 @@ The frame of the app is not a block. Build the bar, the sidebar and the page pat
 
 Blocks live in categories, by what the screen is for: **Application** (settings, cards, dashboards, records), **Auth** (access), **Data**, **Charts**, **Solutions**, **AI & Agents**, **eCommerce** and **Marketing**. Each entity is one page, `Blocks/<Category>/<Entity>`, with one story per block, named after the block: `Card1` to `Card9` are on `Blocks/Application/Card`. A group with several entities, such as Auth, Settings and Record Dialog, has one page per entity under it: `Blocks/Application/Auth/Login`.
 
-Screens that only live in Storybook, with example data and no install, are under `Templates` (`Templates/Contacts`, `Templates/Workspace Settings`). Each one renders inside an app shell. Copy the page from the Code panel of the story, which shows only the page, and render it in the `children` of your shell (the `<Outlet />` of the layout route).
+Whole screens live in the template apps, such as `apps/saas-crm`, not in Storybook. `npx @tc96/cli add templates/<template>` installs the blocks of the template's pages and prints a guide to how they work together. You write the pages, routes and data access.
 
 ## Install
 

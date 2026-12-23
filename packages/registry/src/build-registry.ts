@@ -1,6 +1,6 @@
-import { existsSync, readFileSync } from 'node:fs'
+import { existsSync, globSync, readFileSync } from 'node:fs'
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises'
-import { join, relative, resolve } from 'node:path'
+import { dirname, join, relative, resolve } from 'node:path'
 import { defaultPreset, presets, themeRegistryItem } from '@tc96/themes'
 import { build } from 'esbuild'
 import ts from 'typescript'
@@ -26,6 +26,7 @@ import {
   uiPackage,
   webEntry,
 } from './manifest'
+import type { PageGraph, TemplateGraph, TemplateItem } from './template-graph'
 
 const root = resolve('.')
 const output = join(root, 'dist/registry')
@@ -342,6 +343,30 @@ for (const name of [...blockNames, 'published'])
     join(cliOutput, `registry/${name}.json`),
     await readFile(join(output, `${name}.json`)),
   )
+const templates = globSync('apps/*/template.graph.json').map(
+  (path): TemplateItem => {
+    const graph = JSON.parse(readFileSync(path, 'utf8')) as TemplateGraph
+    return {
+      graph,
+      name: `templates/${graph.template}`,
+      pages: Object.fromEntries(
+        graph.pages.map((page) => [
+          page.name,
+          JSON.parse(
+            readFileSync(join(dirname(path), page.graph), 'utf8'),
+          ) as PageGraph,
+        ]),
+      ),
+      type: 'tc96:template',
+    }
+  },
+)
+await mkdir(join(cliOutput, 'registry/templates'), { recursive: true })
+for (const item of templates)
+  await writeFile(
+    join(cliOutput, `registry/${item.name}.json`),
+    `${JSON.stringify(item, null, 2)}\n`,
+  )
 await rm(join(cliOutput, 'registry/themes'), { recursive: true, force: true })
 await mkdir(join(cliOutput, 'registry/themes'), { recursive: true })
 for (const preset of presets)
@@ -398,5 +423,5 @@ await writeFile(
   `${readme.slice(0, publicEnd).trimEnd()}\n`,
 )
 console.log(
-  `Generated ${entries.length} block registry items, ${published.items.length} items published in ${uiPackage} and the Node CLI artifact.`,
+  `Generated ${entries.length} block registry items, ${templates.length} templates, ${published.items.length} items published in ${uiPackage} and the Node CLI artifact.`,
 )

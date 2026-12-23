@@ -70,7 +70,6 @@ export default defineMain({
         'Primitives',
         'Patterns',
         'Blocks',
-        'Templates',
       ]
       const rootA = a.title.split('/')[0] ?? ''
       const rootB = b.title.split('/')[0] ?? ''

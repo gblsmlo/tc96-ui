@@ -1,0 +1,73 @@
+{
+  "template": "saas-crm",
+  "goal": "Sell and follow up: tasks, deals, contacts, companies and schedule of a sales team.",
+  "pages": [
+    {
+      "name": "login",
+      "route": "/login",
+      "graph": "src/pages/page-login/page.graph.json"
+    },
+    {
+      "name": "tasks",
+      "route": "/tasks",
+      "frame": "AppShell",
+      "graph": "src/pages/page-tasks/page.graph.json"
+    },
+    {
+      "name": "deals",
+      "route": "/deals",
+      "frame": "AppShell",
+      "graph": "src/pages/page-deals/page.graph.json"
+    },
+    {
+      "name": "contacts",
+      "route": "/contacts",
+      "frame": "AppShell",
+      "graph": "src/pages/page-contacts/page.graph.json"
+    },
+    {
+      "name": "contact",
+      "route": "/contacts/$contactId",
+      "frame": "AppShell",
+      "graph": "src/pages/page-contact/page.graph.json"
+    },
+    {
+      "name": "companies",
+      "route": "/companies",
+      "frame": "AppShell",
+      "graph": "src/pages/page-companies/page.graph.json"
+    },
+    {
+      "name": "calendar",
+      "route": "/calendar",
+      "frame": "AppShell",
+      "graph": "src/pages/page-calendar/page.graph.json"
+    },
+    {
+      "name": "settings",
+      "route": "/settings",
+      "frame": "AppShell",
+      "graph": "src/pages/page-settings/page.graph.json"
+    }
+  ],
+  "edges": [
+    {
+      "kind": "navigates",
+      "from": "login",
+      "to": "tasks",
+      "on": "onSubmit"
+    },
+    {
+      "kind": "navigates",
+      "from": "contacts",
+      "to": "contact",
+      "on": "onAction:open"
+    },
+    {
+      "kind": "navigates",
+      "from": "contact",
+      "to": "contacts",
+      "on": "the back button"
+    }
+  ]
+}

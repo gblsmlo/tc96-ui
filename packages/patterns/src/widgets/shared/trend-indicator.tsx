@@ -32,6 +32,8 @@ export interface TrendIndicatorProps {
    * Defaults to `Alta de`, `Sem variação` and `Queda de`.
    */
   labels?: TrendIndicatorLabels
+  /** Colors a rise as bad and a fall as good. Defaults to `false`. */
+  lowerIsBetter?: boolean
   /**
    * `badge` uses the COSS Badge; `plain` is colored text, for charts. Defaults
    * to `badge`.
@@ -83,10 +85,12 @@ export function TrendIndicator({
   className,
   format = { style: 'percent' },
   labels = defaultLabels,
+  lowerIsBetter = false,
   variant = 'badge',
   value,
 }: Readonly<TrendIndicatorProps>): ReactElement {
   const direction = trendDirection(value)
+  const toneDirection = trendDirection(lowerIsBetter ? -value : value)
   const Icon = icons[direction]
   const content = (
     <>
@@ -101,7 +105,7 @@ export function TrendIndicator({
       <span
         className={cn(
           'inline-flex items-center gap-1 font-medium text-sm tabular-nums [&_svg]:size-3.5 [&_svg]:shrink-0',
-          plainTones[direction],
+          plainTones[toneDirection],
           className,
         )}
         data-direction={direction}
@@ -118,7 +122,7 @@ export function TrendIndicator({
       data-direction={direction}
       data-slot="trend-indicator"
       size="large"
-      variant={badgeVariants[direction]}
+      variant={badgeVariants[toneDirection]}
     >
       {content}
     </Badge>

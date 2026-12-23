@@ -22,8 +22,8 @@ COSS has `Meter` and `Progress` but no segmented bar, stacked bar or ring; each 
 - `packages/patterns/src/widgets/shared/progress-ring.tsx`: `ProgressRing` renders `GaugeRing` with `data-slot="progress-ring"`, so its public name, DOM hooks, text content and plays stay as they were.
 - `packages/patterns/src`: the meters of `widgets` (`BudgetWidget` with `color` per category and `tone="destructive"` over the limit, `QuestsWidget`, `XpMeter`, `ProjectCardWidget`) and `record-group` (`RecordGroupMetric`).
 - Blocks use this component; which ones is in `packages/blocks/src/AGENTS.md`, Dependents.
-- `apps/storybook/src/patterns/stats/stats-layouts.tsx` (`LeadsOverviewCard`).
-- Not migrated, on purpose: `Progress` stays where a task runs (`flow-run-card`, `flow-3`, `flow-4`, `dashboard-3`, `stats-4`, `onboarding-2`), since that is a `progressbar`, not a `meter`; `RiskScoreWidget` (a striped scale) and `ShareBar` (a trend column per segment) are not plain bars; `stats-2` has no bar.
+- `apps/storybook/src/patterns/stats/stats-fixtures.tsx` (`GoalMeter`).
+- Not migrated, on purpose: `Progress` stays where a task runs (`flow-run-card`, `flow-3`, `flow-4`, `dashboard-3`, `onboarding-2`), since that is a `progressbar`, not a `meter`; `RiskScoreWidget` (a striped scale) and `ShareBar` (a trend column per segment) are not plain bars.
 
 ## Invariants
 

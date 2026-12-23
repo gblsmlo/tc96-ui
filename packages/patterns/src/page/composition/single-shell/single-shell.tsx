@@ -1,5 +1,6 @@
 import { cn } from '@tc96/utils'
 import type { ReactElement, ReactNode } from 'react'
+import { PageScrollArea } from '../../components/page-scroll-area'
 import { PageFrame } from '../page-frame/page-frame'
 
 export interface SingleShellProps {
@@ -22,7 +23,7 @@ export interface SingleShellProps {
 /**
  * The page of one record: a header, the body and an optional sidebar, inside a centered container.
  * The container takes 80% of its parent, between 72rem and 90rem, and the body stays at most `max-w-2xl` wide so its lines stay readable.
- * The page scrolls in the app shell, which runs with `padded={false}` and its default scroll area.
+ * Mount it in the app shell with `padded={false}`. With `scrollArea={false}` the body and the sidebar scroll and the header stays; with the default scroll area the whole page scrolls.
  */
 export function SingleShell({
   children,
@@ -50,7 +51,9 @@ export function SingleShell({
         }
         sidebarSide={sidebarSide}
       >
-        <div className="flex max-w-2xl flex-col gap-4">{children}</div>
+        <PageScrollArea>
+          <div className="flex max-w-2xl flex-col gap-4">{children}</div>
+        </PageScrollArea>
       </PageFrame>
     </div>
   )
