@@ -980,7 +980,7 @@
   ],
   "list": ["List", "ListProps", "ListVariant", "listVariants"],
   "charts": ["RadiusRange", "ScatterChart", "ScatterChartProps"],
-  "page": ["PageFrame", "PageFrameProps"],
+  "page": ["PageFrame", "PageFrameProps", "SingleShell", "SingleShellProps"],
   "app-shell": [
     "AppShell",
     "AppShellBackButton",
@@ -2200,6 +2200,8 @@
     "ShellUsage",
     "ShellUser",
     "ShellWorkspace",
+    "SingleShell",
+    "SingleShellProps",
     "SlashMenuBlock",
     "SlashMenuOption",
     "SortRadioSubmenu",
