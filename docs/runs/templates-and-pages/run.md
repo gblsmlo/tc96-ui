@@ -14,6 +14,8 @@ Contract: e83fadee. Plan accepted at stop 1 (A-7).
 |---|---|---|
 | [#979](https://github.com/gblsmlo/tc96-ui/pull/979) | T-1 to T-5 | draft |
 | [#980](https://github.com/gblsmlo/tc96-ui/pull/980) | T-6 to T-9 | draft |
+| [#981](https://github.com/gblsmlo/tc96-ui/pull/981) | T-10 to T-12 | draft |
+| [#982](https://github.com/gblsmlo/tc96-ui/pull/982) | T-13 to T-17 | draft |
 
 ## Tasks
 
@@ -29,6 +31,13 @@ Contract: e83fadee. Plan accepted at stop 1 (A-7).
 | T-10 | opus | `bun test --isolate scripts/check-templates.test.ts` | 14 passed, 12 broken graphs refused |
 | T-11 | opus | `bun run test:registry`; `bun run test:consumer:registry` | 98 passed; the packed CLI brought `tasks-1` and `record-dialog-tasks-1` only |
 | T-12 | sonnet, review by opus | `bun run skills:check` | ok |
+| T-13 | sonnet, review by opus | `bun run --cwd apps/saas-crm test` | 67 passed |
+| T-14 | sonnet, review by opus | `bun run test` in each app | 22 passed (lawtech-office); 13 passed (fintech-finance) |
+| T-15 | opus | flow stories, both themes | 12 passed |
+| T-16 | sonnet, removal by opus | `bun run ci:static`; `bun run test:registry`; `bun run build`; kanban, kanban-card and collection stories | ok; 98 passed; 168 blocks and 3 templates; 356 passed |
+| T-17 | opus | `bun run templates:screens` | 11 pages, light and dark |
+
+The full gate was not run here. CI runs its parts.
 
 ## What the work found
 
@@ -41,6 +50,22 @@ Contract: e83fadee. Plan accepted at stop 1 (A-7).
   `deal-dialog.ts`.
 - `RecordProperties` does not edit a text that already has a value.
 - `Crm3` says "lead" on a page named Negócios.
+- The kanban move test of `lawtech-office` failed in two of eight runs: it
+  dropped the card before the board had taken the new column. It now waits for
+  the column, and ten runs passed.
+- When the board refuses a move by keyboard, the focus goes to the `body`. The
+  library was not changed.
+- A grouped list with no records shows no empty message
+  (`packages/patterns/src/list-view/components/list-view.tsx`).
+- `Stats8` shows a rise of the outflow in green, and asks for a `summary` also
+  while it loads or fails.
+- The read column of `Inbox1` shows cut dots beside the mark.
+- The close button of `RecordDialogFinance1` is named "Close", in English.
+- `Crm2` and `Calendar1` report `open` even when the page has no destination.
+- `PageCompanies` has no open pipeline, contacts or "Nova empresa", which the
+  old Storybook screen had. The stories of `Layout1` to `Layout5` are gone.
+- `calendar-view-harness.tsx` and `calendar-workspace.tsx`, in the collection
+  fixtures of Storybook, have no reader. They had none before this delivery.
 
 ## Screens
 
@@ -53,3 +78,19 @@ Contract: e83fadee. Plan accepted at stop 1 (A-7).
 | `PageDeals` | ![](screens/saas-crm/deals-light.png) | ![](screens/saas-crm/deals-dark.png) |
 | `PageContacts` | ![](screens/saas-crm/contacts-light.png) | ![](screens/saas-crm/contacts-dark.png) |
 | `PageContact` | ![](screens/saas-crm/contact-light.png) | ![](screens/saas-crm/contact-dark.png) |
+| `PageCompanies` | ![](screens/saas-crm/companies-light.png) | ![](screens/saas-crm/companies-dark.png) |
+| `PageCalendar` | ![](screens/saas-crm/calendar-light.png) | ![](screens/saas-crm/calendar-dark.png) |
+| `PageSettings` | ![](screens/saas-crm/settings-light.png) | ![](screens/saas-crm/settings-dark.png) |
+
+### lawtech-office
+
+| Page | Light | Dark |
+|---|---|---|
+| `PageInbox` | ![](screens/lawtech-office/inbox-light.png) | ![](screens/lawtech-office/inbox-dark.png) |
+| `PageMatters` | ![](screens/lawtech-office/matters-light.png) | ![](screens/lawtech-office/matters-dark.png) |
+
+### fintech-finance
+
+| Page | Light | Dark |
+|---|---|---|
+| `PageEntries` | ![](screens/fintech-finance/entries-light.png) | ![](screens/fintech-finance/entries-dark.png) |
