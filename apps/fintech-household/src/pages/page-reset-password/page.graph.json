@@ -1,0 +1,11 @@
+{
+  "page": "PageResetPassword",
+  "goal": "Choose a new password.",
+  "nodes": [
+    {
+      "id": "PageResetPassword",
+      "from": "./page-reset-password.tsx"
+    }
+  ],
+  "edges": []
+}

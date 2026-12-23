@@ -1,0 +1,11 @@
+{
+  "page": "PageWelcome",
+  "goal": "Create the organization: only me or a family.",
+  "nodes": [
+    {
+      "id": "PageWelcome",
+      "from": "./page-welcome.tsx"
+    }
+  ],
+  "edges": []
+}

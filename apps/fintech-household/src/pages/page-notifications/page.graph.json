@@ -1,0 +1,11 @@
+{
+  "page": "PageNotifications",
+  "goal": "Read what happened and open its page.",
+  "nodes": [
+    {
+      "id": "PageNotifications",
+      "from": "./page-notifications.tsx"
+    }
+  ],
+  "edges": []
+}

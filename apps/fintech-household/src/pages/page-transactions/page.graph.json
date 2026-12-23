@@ -1,0 +1,11 @@
+{
+  "page": "PageTransactions",
+  "goal": "Read, record, settle and correct the movements of the month.",
+  "nodes": [
+    {
+      "id": "PageTransactions",
+      "from": "./page-transactions.tsx"
+    }
+  ],
+  "edges": []
+}

@@ -115,7 +115,10 @@ export type TransactionKind =
 export type TransactionStatus = 'expected' | 'settled'
 
 export interface Transaction {
-  /** The account that receives or pays; null for a purchase on a card. */
+  /**
+   * The account that receives or pays; null for a purchase on a card, and for
+   * an expense a person paid with their own money.
+   */
   accountId: string | null
   /** Always positive; `kind` gives the direction. */
   amountCents: Cents
@@ -288,8 +291,12 @@ export interface Closing {
   closedById: string
   closedOn: Day
   destination: SurplusDestination
+  /** The last day it locks. Stored, so a new start day never moves what is locked. */
+  end: Day
   month: Month
   settlement: Settlement | null
+  /** The first day it locks. */
+  start: Day
   summary: MonthSummary
   workspaceId: string
 }

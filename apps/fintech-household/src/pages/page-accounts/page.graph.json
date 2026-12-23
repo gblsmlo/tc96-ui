@@ -1,0 +1,11 @@
+{
+  "page": "PageAccounts",
+  "goal": "See the balance of each account and the total, create and edit one.",
+  "nodes": [
+    {
+      "id": "PageAccounts",
+      "from": "./page-accounts.tsx"
+    }
+  ],
+  "edges": []
+}

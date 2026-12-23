@@ -10,6 +10,9 @@
   subagents.
 - **A-5.** Scroll is never in `AppShell` or `PageFrame`, and a page shows no title.
 - **A-6.** Each app writes its own words over the texts of the blocks.
+- **A-7.** The main agent works alone to the end, picks the conservative and
+  recommended option, and merges to `main`. A defect found on the way is fixed
+  in the pattern or in the setup, not worked around in the app.
 
 ## Shared by the tasks
 
@@ -32,7 +35,8 @@
   cents that do not divide go to the first one.
 - **D-9.** `paidById` null means joint money: it stays out of the settlement.
 - **D-10.** What the library lacks (invoice, budget, goals, closing) is composed
-  in the page from patterns. No new block, no change in `packages/`.
+  in the page from patterns. No new block. A change in `packages/` is only the
+  fix of a defect (A-7).
 - **D-11.** The mock signs in by e-mail: a known address opens the session of
   that person, an unknown one answers 401. The app opens signed in as Helena.
 - **D-12.** The chosen month is the search param `month` of the page, `YYYY-MM`;

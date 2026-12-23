@@ -47,7 +47,7 @@ Consumers sit above the layers and are never imported by them:
 - `apps/storybook` imports the layers from source to develop and test them.
 - `apps/example` imports `@tc96/ui`. The consumer tests copy it, install the packed `@tc96/ui` and the packed `@tc96/cli`, and run `tc96 add` in the copy (`apps/example/README.md`).
 - `apps/docs` is the docs site and imports no workspace package.
-- A template app (`apps/saas-crm`, `apps/lawtech-office`, `apps/fintech-finance`) imports `@tc96/ui/web` and `@tc96/blocks`, as a consumer does ([docs/TEMPLATES.md](docs/TEMPLATES.md)).
+- A template app (`apps/saas-crm`, `apps/lawtech-office`, `apps/fintech-finance`, `apps/fintech-household`) imports `@tc96/ui/web` and `@tc96/blocks`, as a consumer does ([docs/TEMPLATES.md](docs/TEMPLATES.md)).
 
 `packages/registry` builds the CLI. It reads the sources of primitives, patterns and blocks by path and writes the registry and `cli.js` into `dist/cli` (`packages/registry/src/build-registry.ts`). The CLI installs blocks and themes; primitives and patterns reach a consumer only through `@tc96/ui` ([docs/architecture/installation-contract.md](docs/architecture/installation-contract.md)).
 

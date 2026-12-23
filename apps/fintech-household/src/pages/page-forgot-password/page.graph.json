@@ -1,0 +1,11 @@
+{
+  "page": "PageForgotPassword",
+  "goal": "Ask for the link that resets the password.",
+  "nodes": [
+    {
+      "id": "PageForgotPassword",
+      "from": "./page-forgot-password.tsx"
+    }
+  ],
+  "edges": []
+}

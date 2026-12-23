@@ -1,0 +1,11 @@
+{
+  "page": "PageCategories",
+  "goal": "Organize the categories of the workspace.",
+  "nodes": [
+    {
+      "id": "PageCategories",
+      "from": "./page-categories.tsx"
+    }
+  ],
+  "edges": []
+}

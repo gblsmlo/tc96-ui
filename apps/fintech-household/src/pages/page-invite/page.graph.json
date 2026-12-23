@@ -1,0 +1,11 @@
+{
+  "page": "PageInvite",
+  "goal": "Accept an invite, or read why it is no longer valid.",
+  "nodes": [
+    {
+      "id": "PageInvite",
+      "from": "./page-invite.tsx"
+    }
+  ],
+  "edges": []
+}

@@ -1,0 +1,11 @@
+{
+  "page": "PageClosing",
+  "goal": "Review the month, settle the home, decide where the surplus goes and lock it.",
+  "nodes": [
+    {
+      "id": "PageClosing",
+      "from": "./page-closing.tsx"
+    }
+  ],
+  "edges": []
+}

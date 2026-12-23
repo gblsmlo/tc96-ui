@@ -1,0 +1,206 @@
+{
+  "template": "fintech-household",
+  "goal": "Share the money of a home and keep a separate one: accounts, cards, budget, goals and the closing of each month.",
+  "pages": [
+    {
+      "name": "login",
+      "route": "/login",
+      "graph": "src/pages/page-login/page.graph.json"
+    },
+    {
+      "name": "forgot-password",
+      "route": "/forgot-password",
+      "graph": "src/pages/page-forgot-password/page.graph.json"
+    },
+    {
+      "name": "reset-password",
+      "route": "/reset-password",
+      "graph": "src/pages/page-reset-password/page.graph.json"
+    },
+    {
+      "name": "signup",
+      "route": "/signup",
+      "graph": "src/pages/page-signup/page.graph.json"
+    },
+    {
+      "name": "welcome",
+      "route": "/welcome",
+      "graph": "src/pages/page-welcome/page.graph.json"
+    },
+    {
+      "name": "invite",
+      "route": "/invite/$inviteId",
+      "graph": "src/pages/page-invite/page.graph.json"
+    },
+    {
+      "name": "overview",
+      "route": "/overview",
+      "frame": "AppShell",
+      "graph": "src/pages/page-overview/page.graph.json"
+    },
+    {
+      "name": "transactions",
+      "route": "/transactions",
+      "frame": "AppShell",
+      "graph": "src/pages/page-transactions/page.graph.json"
+    },
+    {
+      "name": "accounts",
+      "route": "/accounts",
+      "frame": "AppShell",
+      "graph": "src/pages/page-accounts/page.graph.json"
+    },
+    {
+      "name": "account",
+      "route": "/accounts/$accountId",
+      "frame": "AppShell",
+      "graph": "src/pages/page-account/page.graph.json"
+    },
+    {
+      "name": "cards",
+      "route": "/cards",
+      "frame": "AppShell",
+      "graph": "src/pages/page-cards/page.graph.json"
+    },
+    {
+      "name": "card",
+      "route": "/cards/$cardId",
+      "frame": "AppShell",
+      "graph": "src/pages/page-card/page.graph.json"
+    },
+    {
+      "name": "budget",
+      "route": "/budget",
+      "frame": "AppShell",
+      "graph": "src/pages/page-budget/page.graph.json"
+    },
+    {
+      "name": "goals",
+      "route": "/goals",
+      "frame": "AppShell",
+      "graph": "src/pages/page-goals/page.graph.json"
+    },
+    {
+      "name": "closing",
+      "route": "/closing",
+      "frame": "AppShell",
+      "graph": "src/pages/page-closing/page.graph.json"
+    },
+    {
+      "name": "notifications",
+      "route": "/notifications",
+      "frame": "AppShell",
+      "graph": "src/pages/page-notifications/page.graph.json"
+    },
+    {
+      "name": "profile",
+      "route": "/settings/profile",
+      "frame": "AppShell",
+      "graph": "src/pages/page-profile/page.graph.json"
+    },
+    {
+      "name": "workspaces",
+      "route": "/settings/workspaces",
+      "frame": "AppShell",
+      "graph": "src/pages/page-workspaces/page.graph.json"
+    },
+    {
+      "name": "members",
+      "route": "/settings/members",
+      "frame": "AppShell",
+      "graph": "src/pages/page-members/page.graph.json"
+    },
+    {
+      "name": "categories",
+      "route": "/settings/categories",
+      "frame": "AppShell",
+      "graph": "src/pages/page-categories/page.graph.json"
+    },
+    {
+      "name": "tags",
+      "route": "/settings/tags",
+      "frame": "AppShell",
+      "graph": "src/pages/page-tags/page.graph.json"
+    },
+    {
+      "name": "notification-settings",
+      "route": "/settings/notifications",
+      "frame": "AppShell",
+      "graph": "src/pages/page-notification-settings/page.graph.json"
+    }
+  ],
+  "edges": [
+    {
+      "kind": "navigates",
+      "from": "login",
+      "to": "overview",
+      "on": "onSubmit"
+    },
+    {
+      "kind": "navigates",
+      "from": "login",
+      "to": "forgot-password",
+      "on": "the link Esqueceu a senha?"
+    },
+    {
+      "kind": "navigates",
+      "from": "login",
+      "to": "signup",
+      "on": "the link Criar conta"
+    },
+    {
+      "kind": "navigates",
+      "from": "signup",
+      "to": "welcome",
+      "on": "onSubmit"
+    },
+    {
+      "kind": "navigates",
+      "from": "welcome",
+      "to": "overview",
+      "on": "onSubmit"
+    },
+    {
+      "kind": "navigates",
+      "from": "invite",
+      "to": "overview",
+      "on": "onSubmit"
+    },
+    {
+      "kind": "navigates",
+      "from": "accounts",
+      "to": "account",
+      "on": "the name of an account"
+    },
+    {
+      "kind": "navigates",
+      "from": "cards",
+      "to": "card",
+      "on": "the name of a card"
+    },
+    {
+      "kind": "navigates",
+      "from": "closing",
+      "to": "transactions",
+      "on": "a pending item with no category or still expected"
+    },
+    {
+      "kind": "navigates",
+      "from": "closing",
+      "to": "card",
+      "on": "an unpaid invoice"
+    },
+    {
+      "kind": "navigates",
+      "from": "notifications",
+      "to": "card",
+      "on": "a notification of an invoice"
+    },
+    {
+      "kind": "navigates",
+      "from": "notifications",
+      "to": "budget",
+      "on": "a notification of the budget"
+    }
+  ]
+}

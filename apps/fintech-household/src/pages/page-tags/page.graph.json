@@ -1,0 +1,11 @@
+{
+  "page": "PageTags",
+  "goal": "Organize the tags of the workspace.",
+  "nodes": [
+    {
+      "id": "PageTags",
+      "from": "./page-tags.tsx"
+    }
+  ],
+  "edges": []
+}

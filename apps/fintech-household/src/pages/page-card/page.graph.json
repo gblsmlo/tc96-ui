@@ -1,0 +1,11 @@
+{
+  "page": "PageCard",
+  "goal": "Read the invoices of one card and pay them.",
+  "nodes": [
+    {
+      "id": "PageCard",
+      "from": "./page-card.tsx"
+    }
+  ],
+  "edges": []
+}

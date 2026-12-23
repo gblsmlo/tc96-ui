@@ -1,0 +1,11 @@
+{
+  "page": "PageWorkspaces",
+  "goal": "See the organization and its workspaces, and set the month and the split of the home.",
+  "nodes": [
+    {
+      "id": "PageWorkspaces",
+      "from": "./page-workspaces.tsx"
+    }
+  ],
+  "edges": []
+}

@@ -1,0 +1,11 @@
+{
+  "page": "PageOverview",
+  "goal": "See the month at a glance: balances, invoice, spending, budget, next dues and goals.",
+  "nodes": [
+    {
+      "id": "PageOverview",
+      "from": "./page-overview.tsx"
+    }
+  ],
+  "edges": []
+}

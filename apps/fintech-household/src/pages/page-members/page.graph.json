@@ -1,0 +1,11 @@
+{
+  "page": "PageMembers",
+  "goal": "Invite people, change a role and remove a member.",
+  "nodes": [
+    {
+      "id": "PageMembers",
+      "from": "./page-members.tsx"
+    }
+  ],
+  "edges": []
+}

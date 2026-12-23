@@ -42,6 +42,7 @@ Each folder under `apps/` consumes the packages. None is published.
 | `apps/saas-crm` | `@tc96/saas-crm` | a template: the CRM app whose pages show the blocks working together ([TEMPLATES.md](TEMPLATES.md)). MSW answers its requests. Port 6110 (`bun run --cwd apps/saas-crm dev`) | `@tc96/blocks`, `@tc96/ui` |
 | `apps/lawtech-office` | `@tc96/lawtech-office` | a template: the law office app, with its inbox and its matters. Port 6111 | `@tc96/blocks`, `@tc96/ui` |
 | `apps/fintech-finance` | `@tc96/fintech-finance` | a template: the finance app, with the entries of the accounts. Port 6112 | `@tc96/blocks`, `@tc96/ui` |
+| `apps/fintech-household` | `@tc96/fintech-household` | a template: the money of a home, with its accounts, cards, budget, goals and the closing of each month. Port 6113 | `@tc96/blocks`, `@tc96/ui` |
 
 ### Packages
 

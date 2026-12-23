@@ -1,0 +1,11 @@
+{
+  "page": "PageBudget",
+  "goal": "Plan the month by category and compare it with what was spent.",
+  "nodes": [
+    {
+      "id": "PageBudget",
+      "from": "./page-budget.tsx"
+    }
+  ],
+  "edges": []
+}

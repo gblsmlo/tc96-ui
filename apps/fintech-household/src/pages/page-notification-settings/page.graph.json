@@ -1,0 +1,11 @@
+{
+  "page": "PageNotificationSettings",
+  "goal": "Choose which events notify the person, and where.",
+  "nodes": [
+    {
+      "id": "PageNotificationSettings",
+      "from": "./page-notification-settings.tsx"
+    }
+  ],
+  "edges": []
+}

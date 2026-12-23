@@ -1,0 +1,11 @@
+{
+  "page": "PageGoals",
+  "goal": "Follow each goal and set money aside for it.",
+  "nodes": [
+    {
+      "id": "PageGoals",
+      "from": "./page-goals.tsx"
+    }
+  ],
+  "edges": []
+}
