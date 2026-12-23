@@ -10,7 +10,7 @@ This repository is a UI library. It is cut by UI layer (primitives, patterns, bl
 
 | Folder | Holds |
 |---|---|
-| `apps/` | consumers of the packages: Storybook, the docs site, the example consumer and the template apps |
+| `apps/` | consumers of the packages: Storybook, the docs site, and the example consumer |
 | `packages/` | the library workspaces, one per layer, plus the registry, the themes and the agent skills |
 | `scripts/` | the static checks (`check-*.ts`), the build of `@tc96/ui` (`build-ui.ts`), the consumer tests, the public API check and the benchmarks, run by the root `package.json` scripts |
 | `docs/` | maps, the architecture baselines (`docs/architecture/`), harness adoption records (`docs/decisions/`), foundations and stack guides |
@@ -39,10 +39,6 @@ Each folder under `apps/` consumes the packages. None is published.
 | `apps/storybook` | `@tc96/storybook` | the Storybook catalog and its browser tests (`storybook:test`); it imports the packages from source to develop and test them | `@tc96/blocks`, `@tc96/core`, `@tc96/patterns`, `@tc96/primitives`, `@tc96/themes`, `@tc96/tokens`, `@tc96/utils` |
 | `apps/docs` | `@tc96/docs` | the Fumadocs site (`docs:dev`, `docs:build`), content in `content/` | none |
 | `apps/example` | `@tc96/example` | a consumer fixture: a project as `tc96` expects to find it. It is never installed in place and stays outside the root typecheck; the consumer tests copy it to a temporary folder (`apps/example/README.md`) | `@tc96/ui` |
-| `apps/saas-crm` | `@tc96/saas-crm` | a template: the CRM app whose pages show the blocks working together ([TEMPLATES.md](TEMPLATES.md)). MSW answers its requests. Port 6110 (`bun run --cwd apps/saas-crm dev`) | `@tc96/blocks`, `@tc96/ui` |
-| `apps/lawtech-office` | `@tc96/lawtech-office` | a template: the law office app, with its inbox and its matters. Port 6111 | `@tc96/blocks`, `@tc96/ui` |
-| `apps/fintech-finance` | `@tc96/fintech-finance` | a template: the finance app, with the entries of the accounts. Port 6112 | `@tc96/blocks`, `@tc96/ui` |
-| `apps/fintech-household` | `@tc96/fintech-household` | a template: the money of a home, with its accounts, cards, budget, goals and the closing of each month. Port 6113 | `@tc96/blocks`, `@tc96/ui` |
 
 ### Packages
 

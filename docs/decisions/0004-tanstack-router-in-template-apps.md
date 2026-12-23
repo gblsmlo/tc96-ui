@@ -1,6 +1,6 @@
 # 0004. The template apps use TanStack Router, TanStack Query and MSW
 
-Status: accepted · Date: 2026-12-22 · Supersedes: — · Superseded by: —
+Status: superseded · Date: 2026-12-22 · Supersedes: — · Superseded by: [ADR 0021](../../.specs/adr/0021-no-templates.md)
 
 ## Context
 

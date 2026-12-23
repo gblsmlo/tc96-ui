@@ -51,7 +51,7 @@ does this piece work", and has no entity.
   accepted.
 - **`BLOCK-23` No part of the frame inside a block.** A block brings no navbar,
   sidebar, breadcrumb or other part of an app shell, and has no slot for one.
-  They belong to the template that holds the page. A control that acts on the
+  They belong to the layout of the app that holds the page. A control that acts on the
   content of the block stays in it, in a toolbar beside that content.
 
 ## 2. Name
@@ -154,7 +154,7 @@ is how a fix reaches every app.
 
 ### 1.2.0
 
-`BLOCK-23` says the template, not the page, owns the frame.
+`BLOCK-23` says the app layout, not the page, owns the frame.
 
 ### 1.1.0
 

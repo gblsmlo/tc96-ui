@@ -11,7 +11,7 @@ Este arquivo responde a uma pergunta: **onde vive um pedaço de UI novo?** Prime
 ## Camadas
 
 ```text
-templates  →  pages  →  blocks  →  patterns  →  ui  →  utils          helpers: sem React; patterns e blocks podem importar
+pages  →  blocks  →  patterns  →  ui  →  utils          helpers: sem React; patterns e blocks podem importar
 ```
 
 | Camada | Pacote | Alias no consumidor | Item do registry | Raiz do Storybook |
@@ -20,8 +20,7 @@ templates  →  pages  →  blocks  →  patterns  →  ui  →  utils          
 | `primitives` | `@tc96/primitives` | `ui` | `registry:ui` | `Primitives` |
 | `patterns` | `@tc96/patterns` | `patterns` | `registry:block` (só transporte) | `Patterns` |
 | `blocks` | `@tc96/blocks` | `blocks` | `registry:block` | `Blocks` |
-| `pages` | `src/pages/` do template | nenhum | nenhum | nenhum |
-| `templates` | `apps/<domain>-<template>` ([`TEMPLATES.md`](../TEMPLATES.md), [ADR 0020](../../.specs/adr/0020-templates-hold-pages.md)) | nenhum | blocks e roteiro | nenhum |
+| `pages` | no app do consumidor | nenhum | nenhum | nenhum |
 
 ## Barra lateral do Storybook
 
@@ -81,10 +80,6 @@ mindmap
         AI & Agents
         eCommerce
         Marketing
-    templates
-      App com rotas e várias pages
-      A page escolhe blocks e dados
-      O consumidor recebe blocks e roteiro
 ```
 
 ## Árvore de decisão
@@ -99,7 +94,7 @@ flowchart TD
   Q3 -->|não, cada forma é outra estrutura| BLK
   Q2 -->|não, ele define a página ou a seção| Q4{"É para o consumidor instalar e editar?"}
   Q4 -->|sim, com conteúdo real| BLK["block"]
-  Q4 -->|não, junta blocks em uma rota, com dados| TPL["page de um template"]
+  Q4 -->|não, junta blocks em uma rota, com dados| TPL["page do app consumidor"]
   BLK --> CAT{"Categoria: ver a tabela de categorias"}
 ```
 

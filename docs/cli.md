@@ -1,6 +1,6 @@
 # CLI
 
-`@tc96/cli` installs the tc96 blocks and themes as source into your monorepo. A template item installs the blocks of its pages. The command is `tc96`. The ui components and the patterns are not installed by the CLI: they are the npm package `@tc96/ui` (`bun add @tc96/ui`). Coming from copies installed by an older version? See [Migrate to the package](./migrate-to-package.md).
+`@tc96/cli` installs the tc96 blocks and themes as source into your monorepo. The command is `tc96`. The ui components and the patterns are not installed by the CLI: they are the npm package `@tc96/ui` (`bun add @tc96/ui`). Coming from copies installed by an older version? See [Migrate to the package](./migrate-to-package.md).
 
 The examples use `npx`. If the repository blocks it, `bunx @tc96/cli ...` and `pnpm dlx @tc96/cli ...` work the same way. The CLI needs Node 22 or newer; Bun is not required.
 
@@ -20,7 +20,7 @@ tc96 add [options] [items...]
 tc96 add --theme <name> [options] [items...]
 ```
 
-`tc96 --help` lists every block, template and theme of the version you run.
+`tc96 --help` lists every block and theme of the version you run.
 
 ### init
 
@@ -64,25 +64,6 @@ tasks was replaced by tasks-1, tasks-2. Install with: tc96 add <name>
 
 Every old name is in [Block names that changed](./migrate-to-package.md#10-block-names-that-changed).
 
-### add templates/<template>[/<page>]
-
-Installs the blocks of every page of a template, or of one page. A template is a set of pages with their navigation ([Templates and pages](./TEMPLATES.md)).
-
-```bash
-npx @tc96/cli add templates/saas-crm
-npx @tc96/cli add templates/saas-crm/tasks
-```
-
-- **Written:** the blocks, as `add` writes any block. It never writes a page, a route or a mock. A block offered as an alternative is not installed.
-- **Printed:** after installing, a guide. It names the pages and their routes, where to mount `AppShell`, how the blocks relate, the navigation and what you write.
-- **`--prompt`:** prints the guide only and writes nothing.
-
-```bash
-npx @tc96/cli add templates/saas-crm/tasks --prompt
-```
-
-An unknown template or page is refused with the list of names, and nothing is written.
-
 ### add --theme
 
 Installs one theme preset as the only theme of the project, alone or together with items. See [Themes](#themes).
@@ -102,9 +83,9 @@ npx @tc96/cli add --theme claude
 | `--yes` | `add` | Keeps your files that differ, without asking. With `--theme`, changes your CSS without asking |
 | `--overwrite` | `add` | Replaces your files that differ, without asking. Cannot be combined with `--yes` |
 | `--force` | `add` | Installs even when the blocks do not type-check |
-| `--prompt` | `add` | Prints the assembly prompt of a block, or the guide of a template, and writes nothing |
+| `--prompt` | `add` | Prints the assembly prompt of a block and writes nothing |
 | `--theme <name>` | `add` | Installs a theme |
-| `-h`, `--help` | all | Shows the usage and the lists of blocks, templates and themes |
+| `-h`, `--help` | all | Shows the usage and the lists of blocks and themes |
 
 ## What the CLI does to your repository
 

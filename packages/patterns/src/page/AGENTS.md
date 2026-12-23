@@ -17,8 +17,8 @@ Everything imported is a primitive (`scroll-area`) and `@tc96/utils`. No import 
 - `packages/patterns/src/index.ts` re-exports `page/index`.
 - `patternSources` in `packages/registry/src/manifest.ts` maps the item `page` to this folder.
 - Blocks import files of this pattern by path; which ones is in `packages/blocks/src/AGENTS.md`, Dependents.
-- `SingleShell` is mounted by the pages of the template apps (`apps/saas-crm/src/pages/page-contact`) and by `apps/storybook/src/patterns/page/single-shell.stories.tsx`.
-- The pages of the template apps mount `PageFrame` ([docs/TEMPLATES.md](../../../../docs/TEMPLATES.md) § 2). `PageWithSidebar` and `PageWithoutSidebar` were removed on 2026-12-04 (owner): a page shell with its own sidebar overlapped what the app shell does.
+- `SingleShell` is mounted by `apps/storybook/src/patterns/page/single-shell.stories.tsx`.
+- `PageWithSidebar` and `PageWithoutSidebar` were removed on 2026-12-04 (owner): a page shell with its own sidebar overlapped what the app shell does.
 
 ## Invariants
 

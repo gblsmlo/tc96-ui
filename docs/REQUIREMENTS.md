@@ -7,10 +7,9 @@ through a decision record in [decisions/](decisions/).
 
 Every version below is pinned exactly in the root `devDependencies`. The repo
 has no root catalog and no `.bun-version`: Bun is pinned by `packageManager`
-in the root `package.json` and by `bun-version` in `.github/workflows/`. Two
-exceptions: `apps/storybook` pins Storybook, Vitest and Playwright with caret
-ranges in its own `package.json`, and each template app pins its own libraries
-exactly (§ Template apps).
+in the root `package.json` and by `bun-version` in `.github/workflows/`. One
+exception: `apps/storybook` pins Storybook, Vitest and Playwright with caret
+ranges in its own `package.json`.
 
 ## Core
 
@@ -120,21 +119,6 @@ use; its guide says when to reach for it. `es-toolkit`, `ts-pattern` and
 | `@phosphor-icons/react` | 2.1.10 | root `devDependencies` | — |
 | `@thesvg/icons` | 3.4.1 | root `devDependencies`; peer of `@tc96/ui` | — |
 | zod | 4.4.3 | root `devDependencies` | — |
-
-## Template apps
-
-The libraries only `apps/<domain>-<template>` uses, pinned in the manifest of
-each app ([decision 0004](decisions/0004-tanstack-router-in-template-apps.md)).
-No package depends on them.
-
-| Library | Version | Guide |
-|---|---|---|
-| `@tanstack/react-router` | 1.171.0 | [stack/typescript/tanstack-router.md](stack/typescript/tanstack-router.md) |
-| `@tanstack/router-plugin` | 1.170.1 | [stack/typescript/tanstack-router.md](stack/typescript/tanstack-router.md) |
-| `@tanstack/react-query` | 5.108.4 | — |
-| msw | 3.0.7 | — |
-| axe-core | 4.13.0 | — |
-| vitest, `@vitest/browser-playwright` | 4.1.11 | — |
 
 ## Consumers
 
