@@ -1,13 +1,19 @@
 import { Switch } from '@tc96/primitives/switch'
 import { fn } from 'storybook/test'
 import preview from '../../../.storybook/preview'
-import { LabeledSwitch } from './switch-fixtures.tsx'
+import {
+  LabeledSwitch,
+  switchArgTypes,
+  switchControls,
+} from './switch-fixtures.tsx'
 
 const meta = preview.meta({
   title: 'Primitives/Switch/States',
   component: Switch,
   tags: ['!autodocs'],
+  parameters: { controls: switchControls },
   args: { onCheckedChange: fn() },
+  argTypes: switchArgTypes,
   render: (args) => <LabeledSwitch {...args} />,
 })
 

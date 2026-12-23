@@ -1,12 +1,14 @@
 import { Stack } from '@tc96/primitives/stack'
 import preview from '../../../.storybook/preview'
-import { stackArgs } from './stack-fixtures.tsx'
+import { stackArgs, stackArgTypes, stackControls } from './stack-fixtures.tsx'
 
 const meta = preview.meta({
   title: 'Primitives/Stack/Sizes',
   component: Stack,
   tags: ['!autodocs'],
+  parameters: { controls: stackControls },
   args: stackArgs,
+  argTypes: stackArgTypes,
 })
 
 export const Gap0 = meta.story({ args: { gap: '0' } })

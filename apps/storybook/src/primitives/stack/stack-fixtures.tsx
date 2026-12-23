@@ -1,3 +1,4 @@
+import type { ArgTypes } from '@storybook/react-vite'
 import { Stack, type StackProps } from '@tc96/primitives/stack'
 import type { ComponentType, ReactNode } from 'react'
 
@@ -121,3 +122,16 @@ export const StackJustifyList = (props: StackProps) => (
     ))}
   </div>
 )
+
+export const stackControls = {
+  include: ['direction', 'gap', 'align', 'justify', 'wrap'],
+}
+
+export const stackArgTypes = {
+  align: { control: 'inline-radio', options: aligns },
+  direction: { control: 'inline-radio', options: ['column', 'row'] },
+  gap: { control: 'inline-radio', options: gaps },
+  justify: { control: 'inline-radio', options: justifies },
+  render: { control: false },
+  wrap: { control: 'boolean' },
+} satisfies Partial<ArgTypes<StackProps>>
