@@ -1,4 +1,6 @@
+import { cn } from '@tc96/utils'
 import type { ReactElement, ReactNode } from 'react'
+import { PageFrame } from '../page-frame/page-frame'
 
 export interface SingleShellProps {
   /** Body of the record; each child is stacked, in a column with a readable line length. */
@@ -17,7 +19,39 @@ export interface SingleShellProps {
   sidebarSide?: 'left' | 'right'
 }
 
-/** The page of one record: a header, the body and an optional sidebar, inside a centered container. */
-export function SingleShell(_props: Readonly<SingleShellProps>): ReactElement {
-  throw new Error('not implemented')
+/**
+ * The page of one record: a header, the body and an optional sidebar, inside a centered container.
+ * The container takes 80% of its parent, between 72rem and 90rem, and the body stays at most `max-w-2xl` wide so its lines stay readable.
+ * The page scrolls in the app shell, which runs with `padded={false}` and its default scroll area.
+ */
+export function SingleShell({
+  children,
+  className,
+  footer,
+  header,
+  headerSpan = 'content',
+  sidebar,
+  sidebarSide,
+}: Readonly<SingleShellProps>): ReactElement {
+  return (
+    <div
+      className={cn(
+        'mx-auto flex min-h-0 w-full max-w-[clamp(72rem,80%,90rem)] flex-1 flex-col px-4 py-4 md:px-6 lg:px-10',
+        className,
+      )}
+      data-slot="single-shell"
+    >
+      <PageFrame
+        footer={footer}
+        header={<div className="flex flex-col gap-4">{header}</div>}
+        headerSpan={headerSpan}
+        sidebar={
+          sidebar ? <div className="flex flex-col gap-4">{sidebar}</div> : null
+        }
+        sidebarSide={sidebarSide}
+      >
+        <div className="flex max-w-2xl flex-col gap-4">{children}</div>
+      </PageFrame>
+    </div>
+  )
 }

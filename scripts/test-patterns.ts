@@ -25,6 +25,7 @@ for (const path of [
   'list',
   'navbar',
   'list-view',
+  'page',
   'properties',
   'record-dialog',
   'record-group',
