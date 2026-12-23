@@ -27,9 +27,7 @@ function UserAvatar({ user }: Readonly<UserAvatarProps>): ReactElement {
   return (
     <Avatar>
       {user.avatarUrl ? <AvatarImage alt="" src={user.avatarUrl} /> : null}
-      <AvatarFallback className="text-foreground">
-        {getInitials(user.name)}
-      </AvatarFallback>
+      <AvatarFallback>{getInitials(user.name)}</AvatarFallback>
     </Avatar>
   )
 }

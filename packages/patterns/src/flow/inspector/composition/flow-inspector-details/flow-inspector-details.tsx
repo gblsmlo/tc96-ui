@@ -70,7 +70,7 @@ export function FlowInspectorDetails({
                     {item.owner.avatarUrl ? (
                       <AvatarImage alt="" src={item.owner.avatarUrl} />
                     ) : null}
-                    <AvatarFallback className="text-foreground">
+                    <AvatarFallback>
                       {initialsOf(item.owner.name)}
                     </AvatarFallback>
                   </Avatar>
