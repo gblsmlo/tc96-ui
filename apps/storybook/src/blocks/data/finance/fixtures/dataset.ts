@@ -1,9 +1,4 @@
 import type {
-  Stats8AccountStatus,
-  Stats8AllAccountsSummary,
-  Stats8OneAccountSummary,
-} from '@tc96/blocks/application/stats/stats-8'
-import type {
   FinanceAccount,
   FinanceCategory,
   FinanceClientBalance,
@@ -23,6 +18,22 @@ export interface FinanceEntriesSavedViewConfig {
   view: FinanceEntryView
 }
 
+export type StatementStatus = 'divergent' | 'pending' | 'reconciled'
+
+export interface StatementSummary {
+  account: string
+  closingBalanceCents: number
+  from: string
+  inflowCents: number
+  inflowChange: number
+  openingBalanceCents: number
+  outflowCents: number
+  outflowChange: number
+  previousPeriod: string
+  status: StatementStatus
+  to: string
+}
+
 export interface FinanceDataset {
   accounts: FinanceAccount[]
   cases: FinanceOption[]
@@ -37,8 +48,7 @@ export interface FinanceDataset {
   periods: FinanceOption[]
   receivables: FinanceReceivable[]
   statementLines: FinanceStatementLine[]
-  statementAggregate: Stats8AllAccountsSummary
-  statementSummary: Stats8OneAccountSummary
+  statementSummary: StatementSummary
 }
 
 export const periods: FinanceOption[] = [
@@ -67,25 +77,16 @@ export const entryCountsOf = (
   receivable: entries.filter((item) => entryInView(item, 'receivable')).length,
 })
 
-export interface BankAccountTotals {
-  closingBalanceCents: number
-  inflowCents: number
-  openingBalanceCents: number
-  outflowCents: number
-}
-
 export interface StatementSource {
   account: string
   movements: Omit<FinanceStatementLine, 'balanceCents'>[]
-  otherBankAccounts: BankAccountTotals
   previous: { inflowCents: number; label: string; outflowCents: number }
-  status: Stats8AccountStatus
+  status: StatementStatus
 }
 
 export function statementOf({
   account,
   movements,
-  otherBankAccounts,
   previous,
   status,
 }: StatementSource) {
@@ -110,7 +111,7 @@ export function statementOf({
   )
   const openingBalanceCents = opening?.amountCents ?? 0
   const closingBalanceCents = lines.at(-1)?.balanceCents ?? 0
-  const summary: Stats8OneAccountSummary = {
+  const summary: StatementSummary = {
     account,
     closingBalanceCents,
     from: opening?.day ?? lines[0]?.day ?? '',
@@ -120,20 +121,8 @@ export function statementOf({
     outflowCents,
     outflowChange: outflowCents / previous.outflowCents - 1,
     previousPeriod: previous.label,
-    scope: 'account',
     status,
     to: '2026-11-30',
   }
-  const aggregate: Stats8AllAccountsSummary = {
-    closingBalanceCents:
-      closingBalanceCents + otherBankAccounts.closingBalanceCents,
-    from: summary.from,
-    inflowCents: inflowCents + otherBankAccounts.inflowCents,
-    openingBalanceCents:
-      openingBalanceCents + otherBankAccounts.openingBalanceCents,
-    outflowCents: outflowCents + otherBankAccounts.outflowCents,
-    scope: 'all',
-    to: summary.to,
-  }
-  return { aggregate, lines, summary }
+  return { lines, summary }
 }

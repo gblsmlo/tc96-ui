@@ -9,5 +9,5 @@ export const Route = createFileRoute('/_app/deals')({
     void queryClient.prefetchQuery(dealsQuery(initialDealsState))
     void queryClient.prefetchQuery(dealCatalogsQuery)
   },
-  staticData: { body: 'fill', title: 'Negócios' },
+  staticData: { title: 'Negócios' },
 })

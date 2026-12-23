@@ -20,6 +20,13 @@ export interface RecordDialogLeads1Values {
   title: string
 }
 
+export type RecordDialogLeads1DefaultValues = Partial<
+  Omit<RecordDialogLeads1Values, 'description' | 'stage'> & {
+    /** The value of one of the `stageOptions`. */
+    stage: string
+  }
+>
+
 export interface RecordDialogLeads1Labels {
   addNextAction: string
   addSource: string
@@ -57,6 +64,8 @@ export interface RecordDialogLeads1Labels {
 export interface RecordDialogLeads1Props {
   /** Class names merged into the dialog popup. */
   className?: string
+  /** The values each opening starts with, and returns to after a create with create-more on. Without `stage`, it starts on `new`. */
+  defaultValues?: RecordDialogLeads1DefaultValues
   /** Overrides for the visible texts, merged over the defaults. */
   labels?: Partial<RecordDialogLeads1Labels>
   /** Options of the next action picker. */

@@ -1,0 +1,37 @@
+{
+  "page": "PageEntries",
+  "goal": "Follow the balance of the account, read its entries, pay one and create one.",
+  "nodes": [
+    { "id": "PageEntries", "from": "./page-entries.tsx" },
+    { "id": "PageFrame", "from": "@tc96/ui/web" },
+    { "id": "Grid", "from": "@tc96/ui/web" },
+    { "id": "MetricWidget", "from": "@tc96/ui/web" },
+    { "id": "Finance1", "from": "@tc96/blocks/data/finance/finance-1" },
+    {
+      "id": "RecordPreview1",
+      "from": "@tc96/blocks/application/record-preview/record-preview-1"
+    },
+    {
+      "id": "RecordDialogFinance1",
+      "from": "@tc96/blocks/application/record-dialog/finance/record-dialog-finance-1"
+    }
+  ],
+  "edges": [
+    { "kind": "contains", "parent": "PageEntries", "child": "PageFrame" },
+    { "kind": "contains", "parent": "PageFrame", "child": "Grid" },
+    { "kind": "contains", "parent": "Grid", "child": "MetricWidget" },
+    { "kind": "contains", "parent": "PageFrame", "child": "Finance1" },
+    {
+      "kind": "opens",
+      "from": "Finance1",
+      "to": "RecordPreview1",
+      "on": "onAction:open"
+    },
+    {
+      "kind": "opens",
+      "from": "PageEntries",
+      "to": "RecordDialogFinance1",
+      "on": "the button Novo lançamento"
+    }
+  ]
+}

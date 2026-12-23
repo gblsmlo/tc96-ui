@@ -132,25 +132,18 @@ export function renderPrompt(
   config: InstallConfig,
   aliasSource: string,
 ): string {
-  const template = source.kind === 'template'
   const block = source.kind === 'block'
   const { item, folder, root, rows, edges } = source
   const consumerImport = (specifier: string) =>
-    template ? specifier : rewriteRepoSpecifier(specifier, config)
-  const code = template
-    ? source.code
-    : rewriteRepoImports('reference.tsx', source.code, config)
+    rewriteRepoSpecifier(specifier, config)
+  const code = rewriteRepoImports('reference.tsx', source.code, config)
   const category = block ? (folder.split('/')[0] ?? '') : ''
   const blocksPath = config.paths.blocks ?? defaultConfig.paths.blocks
 
-  const targetLines = template
-    ? [
-        'Layout tc96-mono. Imports: @tc96/ui/<component>, @tc96/ui/patterns, @tc96/utils (cn).',
-      ]
-    : [
-        `Aliases from ${aliasSource}: blocks \`${config.aliases.blocks}\`, helpers \`${config.aliases.helpers}\`, utils \`${config.aliases.utils}\` (cn). ui components and patterns come from \`${webEntry}\` of the \`${uiPackage}\` package.`,
-        'Every import below is already written as `tc96 add` rewrites the installed files.',
-      ]
+  const targetLines = [
+    `Aliases from ${aliasSource}: blocks \`${config.aliases.blocks}\`, helpers \`${config.aliases.helpers}\`, utils \`${config.aliases.utils}\` (cn). ui components and patterns come from \`${webEntry}\` of the \`${uiPackage}\` package.`,
+    'Every import below is already written as `tc96 add` rewrites the installed files.',
+  ]
 
   const landing = `\`${blocksPath}/${folder.split('/').slice(1).join('/')}/\`${source.hasShared ? ` and its group's \`shared/\`` : ''}`
   const { installed, siblings, frame } = source
@@ -221,25 +214,15 @@ export function renderPrompt(
         '## Composition',
         ...edges,
         '',
-        ...(template ? ['## Decomposition', ...source.decomposition, ''] : []),
       ]
 
-  const referenceLines = template
-    ? []
-    : [
-        `Shape only: every value below is a fixture. Replace every handler, route, slot and list with the consumer's own, or leave the prop out.${source.fixtures.length ? ` Fixtures defined here: ${source.fixtures.map((name) => `\`${name}\``).join(', ')}.` : ''}${source.fixturePackages.length ? ` Packages only the fixtures import, not installed by \`tc96 add\`: ${source.fixturePackages.map((name) => `\`${name}\``).join(', ')}.` : ''}`,
-        '',
-      ]
-
-  const acceptance = template
-    ? [
-        'bun run typecheck',
-        'bun run ui-registry:check && bun run lint && bun run vocabulary:check && bun run dates:check',
-      ]
-    : assemblyAcceptance.map((line) => `- ${line}`)
+  const referenceLines = [
+    `Shape only: every value below is a fixture. Replace every handler, route, slot and list with the consumer's own, or leave the prop out.${source.fixtures.length ? ` Fixtures defined here: ${source.fixtures.map((name) => `\`${name}\``).join(', ')}.` : ''}${source.fixturePackages.length ? ` Packages only the fixtures import, not installed by \`tc96 add\`: ${source.fixturePackages.map((name) => `\`${name}\``).join(', ')}.` : ''}`,
+    '',
+  ]
 
   return [
-    `# ${template ? 'Assemble' : 'Install and assemble'} ${source.name}`,
+    `# Install and assemble ${source.name}`,
     '',
     '## Goal',
     source.goal,
@@ -259,6 +242,6 @@ export function renderPrompt(
     '```',
     '',
     '## Acceptance',
-    ...acceptance,
+    ...assemblyAcceptance.map((line) => `- ${line}`),
   ].join('\n')
 }

@@ -272,6 +272,23 @@ describe('pages', () => {
   })
 })
 
+describe('Storybook', () => {
+  test('refuses the templates folder', async () => {
+    expect(
+      await messages({ 'apps/storybook/src/templates/AGENTS.md': '' }),
+    ).toEqual(['Storybook holds templates'])
+  })
+
+  test('refuses a story titled under Templates', async () => {
+    expect(
+      await messages({
+        'apps/storybook/src/blocks/notes.stories.tsx':
+          "export default { title: 'Templates/Notes' }",
+      }),
+    ).toEqual(['the story is titled Templates/Notes'])
+  })
+})
+
 test('refuses a guide that leaves one of the eight questions out', async () => {
   expect(
     await messages({ 'docs/TEMPLATES.md': '### Question\n'.repeat(7) }),

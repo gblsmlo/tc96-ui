@@ -9,5 +9,5 @@ export const Route = createFileRoute('/_app/contacts/')({
     void queryClient.prefetchQuery(contactsQuery(initialContactsState, ''))
     void queryClient.prefetchQuery(contactCatalogsQuery)
   },
-  staticData: { body: 'fill', title: 'Contatos' },
+  staticData: { title: 'Contatos' },
 })

@@ -20,7 +20,7 @@ test('a block in its entity folder keeps the shared folder and the family of its
 })
 
 test('a consumer prompt never names the Storybook or its stories', async () => {
-  for (const item of ['login-6', 'checklist'])
+  for (const item of ['login-6', 'checklist'] as const)
     expect((await buildPrompt(item)).prompt).not.toMatch(
       /\bstor(?:y|ies)\b|storybook/i,
     )

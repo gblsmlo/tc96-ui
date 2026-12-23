@@ -17,13 +17,14 @@ It imports `widgets/shared/progress-ring` (projects) by file path, and takes the
 
 ## Dependents
 
-- The four shells in `apps/storybook/src/templates/shell/` import the parts by file path and the types from `core`; renaming a file breaks them.
+- The layout route of each template app mounts `AppShell` and its parts ([docs/TEMPLATES.md](../../../../docs/TEMPLATES.md) § 2), imported from `@tc96/ui/web`.
 - `patternNames` and `patternSources` in `packages/registry/src/manifest.ts`, and the folder list of `scripts/test-patterns.ts`.
-- The stories are in `apps/storybook/src/patterns/app-shell/`; the shells have their own in `apps/storybook/src/templates/shell/`.
+- The stories are in `apps/storybook/src/patterns/app-shell/`.
 
 ## Invariants
 
 - No part takes `className` or `style` (ADR 0017, D3). A new look is a named option.
+- The sidebar headers set no landmark, because `layout="rail"` has two of them and each would be a banner. The app wraps their content in a `header` ([docs/TEMPLATES.md](../../../../docs/TEMPLATES.md) § 2).
 - `AppShellMain` renders the `main` landmark with `min-w-0`, so a wide page scrolls inside its own container instead of widening the main area.
 - `AppShellSidebarContent` places its direct children: `align="between"` needs two of them, such as two `AppShellNav`. Two navigations need different `label`s.
 - `layout="rail"` widens the sidebar to the icon width plus `16rem` and lays its two columns in a row; collapsing clips the panel, and picking a section opens the sidebar again. On a phone the two columns stay side by side in the sheet, and each one scrolls on its own.
@@ -35,5 +36,5 @@ It imports `widgets/shared/progress-ring` (projects) by file path, and takes the
 
 ```bash
 bun run test:scope app-shell
-cd apps/storybook && bunx vitest run --project=storybook --project=storybook-dark src/patterns/app-shell/ src/templates/shell/shell.stories.tsx
+cd apps/storybook && bunx vitest run --project=storybook --project=storybook-dark src/patterns/app-shell/
 ```

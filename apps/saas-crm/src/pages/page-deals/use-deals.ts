@@ -4,7 +4,7 @@ import {
   type Crm3Props,
   crm3Definition,
 } from '@tc96/blocks/data/crm/crm-3'
-import { initialCollectionState } from '@tc96/ui/web'
+import { extendCollection, initialCollectionState } from '@tc96/ui/web'
 import { useState } from 'react'
 import {
   changeDeal,
@@ -13,8 +13,12 @@ import {
   dealsKey,
   dealsQuery,
 } from '../../api/deals.ts'
+import { dealsVocabulary } from '../../vocabulary.ts'
 
-const { create: _create, selection: _selection, ...definition } = crm3Definition
+const { selection: _selection, ...definition } = extendCollection(
+  crm3Definition,
+  { change: dealsVocabulary },
+)
 
 export const dealsDefinition = definition
 
@@ -27,10 +31,10 @@ type DealsAction = Parameters<
 const fieldOfGroup = { owner: 'ownerId', stage: 'stageId' } as const
 
 export function useDeals({
-  onCreateInStage,
+  onCreate,
   onOpen,
 }: {
-  onCreateInStage: (stageId: string) => void
+  onCreate: (stageId?: string) => void
   onOpen: (dealId: string) => void
 }) {
   const queryClient = useQueryClient()
@@ -47,12 +51,14 @@ export function useDeals({
 
   const onAction = (action: DealsAction) => {
     switch (action.type) {
+      case 'create':
+        return onCreate()
       case 'open':
         return onOpen(action.id)
       case 'retry':
         return void deals.refetch()
       case 'event':
-        if (action.event === 'createInStage') onCreateInStage(action.payload)
+        if (action.event === 'createInStage') onCreate(action.payload)
         return
       case 'edit':
         return change.mutate({

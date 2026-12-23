@@ -87,6 +87,60 @@
         "typescript": "6.0.3",
       },
     },
+    "apps/fintech-finance": {
+      "name": "@tc96/fintech-finance",
+      "dependencies": {
+        "@phosphor-icons/react": "2.1.10",
+        "@tanstack/react-query": "5.108.4",
+        "@tanstack/react-router": "1.171.0",
+        "@tc96/blocks": "workspace:*",
+        "@tc96/ui": "workspace:*",
+        "msw": "3.0.7",
+        "react": "19.1.1",
+        "react-dom": "19.1.1",
+      },
+      "devDependencies": {
+        "@tailwindcss/vite": "4.3.3",
+        "@tanstack/router-plugin": "1.170.1",
+        "@types/react": "19.1.11",
+        "@types/react-dom": "19.1.7",
+        "@vitejs/plugin-react": "6.0.5",
+        "@vitest/browser-playwright": "4.1.11",
+        "axe-core": "4.13.0",
+        "playwright": "1.63.0",
+        "tailwindcss": "4.3.3",
+        "typescript": "6.0.3",
+        "vite": "8.2.1",
+        "vitest": "4.1.11",
+      },
+    },
+    "apps/lawtech-office": {
+      "name": "@tc96/lawtech-office",
+      "dependencies": {
+        "@phosphor-icons/react": "2.1.10",
+        "@tanstack/react-query": "5.108.4",
+        "@tanstack/react-router": "1.171.0",
+        "@tc96/blocks": "workspace:*",
+        "@tc96/ui": "workspace:*",
+        "msw": "3.0.7",
+        "react": "19.1.1",
+        "react-dom": "19.1.1",
+      },
+      "devDependencies": {
+        "@tailwindcss/vite": "4.3.3",
+        "@tanstack/router-plugin": "1.170.1",
+        "@types/react": "19.1.11",
+        "@types/react-dom": "19.1.7",
+        "@vitejs/plugin-react": "6.0.5",
+        "@vitest/browser-playwright": "4.1.11",
+        "axe-core": "4.13.0",
+        "playwright": "1.63.0",
+        "tailwindcss": "4.3.3",
+        "typescript": "6.0.3",
+        "vite": "8.2.1",
+        "vitest": "4.1.11",
+      },
+    },
     "apps/saas-crm": {
       "name": "@tc96/saas-crm",
       "dependencies": {
@@ -914,6 +968,10 @@
     "@tc96/docs": ["@tc96/docs@workspace:apps/docs"],
 
     "@tc96/example": ["@tc96/example@workspace:apps/example"],
+
+    "@tc96/fintech-finance": ["@tc96/fintech-finance@workspace:apps/fintech-finance"],
+
+    "@tc96/lawtech-office": ["@tc96/lawtech-office@workspace:apps/lawtech-office"],
 
     "@tc96/patterns": ["@tc96/patterns@workspace:packages/patterns"],
 

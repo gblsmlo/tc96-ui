@@ -40,7 +40,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        app: [saas-crm]
+        app: [saas-crm, lawtech-office, fintech-finance]
     steps:
       - uses: actions/checkout@v4
 

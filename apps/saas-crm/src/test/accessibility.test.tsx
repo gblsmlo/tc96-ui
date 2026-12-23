@@ -55,6 +55,21 @@ const pages = [
     '/contacts/person-101',
     () => page.getByText('helena.prado@gmail.com'),
   ],
+  [
+    'PageCompanies',
+    '/companies',
+    () => page.getByText('Moinho Santa Clara Ltda.'),
+  ],
+  [
+    'PageCalendar',
+    '/calendar',
+    () => page.getByText('Ligação com o contador').first(),
+  ],
+  [
+    'PageSettings',
+    '/settings',
+    () => page.getByRole('textbox', { name: 'Nome do workspace' }),
+  ],
 ] as const
 
 afterEach(() => {

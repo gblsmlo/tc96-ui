@@ -428,7 +428,6 @@ const promptSource: PromptSource = {
   },
   parts: [],
   edges: [],
-  decomposition: [],
   rows: [
     {
       name: 'onSubmit',

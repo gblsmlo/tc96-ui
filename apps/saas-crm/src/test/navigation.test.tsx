@@ -47,6 +47,9 @@ test.each([
   ['Negócios', '/deals'],
   ['Contatos', '/contacts'],
   ['Tarefas', '/tasks'],
+  ['Empresas', '/companies'],
+  ['Agenda', '/calendar'],
+  ['Configurações', '/settings'],
 ])('the menu item %s leads to its page', async (name, path) => {
   const { router } = renderApp(path === '/tasks' ? '/deals' : '/tasks')
   await menu().getByRole('link', { name }).click()
