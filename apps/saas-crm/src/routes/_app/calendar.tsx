@@ -12,5 +12,5 @@ export const Route = createFileRoute('/_app/calendar')({
     void queryClient.prefetchQuery(calendarEntriesQuery(initialCalendarWindow))
     void queryClient.prefetchQuery(calendarOwnersQuery)
   },
-  staticData: { body: 'fill', title: 'Agenda' },
+  staticData: { title: 'Agenda' },
 })

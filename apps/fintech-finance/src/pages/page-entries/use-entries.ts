@@ -21,10 +21,9 @@ import {
 } from '../../api/entries.ts'
 import { entriesVocabulary } from '../../vocabulary.ts'
 
-// The page creates from its header: the list offers no create, selection or saved preference.
+// The app has no selection, export or saved preference.
 export const entriesDefinition = defineCollection({
   ...extendCollection(finance1Definition, { change: entriesVocabulary }),
-  create: undefined,
   savePreference: false,
   selection: false,
   views: { ...finance1Definition.views, saved: false },

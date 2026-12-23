@@ -1,5 +1,5 @@
 import { Crm2 } from '@tc96/blocks/data/crm/crm-2'
-import { PageFrame, Text } from '@tc96/ui/web'
+import { PageFrame } from '@tc96/ui/web'
 import { companiesDefinition, useCompanies } from './use-companies.ts'
 
 export function PageCompanies() {
@@ -10,14 +10,9 @@ export function PageCompanies() {
   const catalogs = { sectors, tags }
 
   return (
-    <PageFrame
-      header={
-        <Text render={<h1 />} size="lg" weight="semibold">
-          Empresas
-        </Text>
-      }
-    >
+    <PageFrame>
       <Crm2
+        className="**:data-[slot=collection-toolbar-title]:sr-only"
         catalogs={catalogs}
         definition={companiesDefinition}
         error={companies.error}

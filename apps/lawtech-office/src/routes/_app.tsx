@@ -7,7 +7,7 @@ function AppLayout() {
   const page = useMatches({ select: (matches) => matches.at(-1)?.staticData })
 
   return (
-    <AppFrame body={page?.body} parent={page?.parent} title={page?.title}>
+    <AppFrame parent={page?.parent} title={page?.title}>
       <Outlet />
     </AppFrame>
   )

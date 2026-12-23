@@ -32,16 +32,11 @@ export function PageTasks() {
     <>
       <PageFrame
         header={
-          <>
-            <Text render={<h1 />} size="lg" weight="semibold">
-              Tarefas
+          tasks.writeFailed ? (
+            <Text foreground="destructive" role="alert" size="sm">
+              Não foi possível salvar a mudança. Tente de novo.
             </Text>
-            {tasks.writeFailed ? (
-              <Text foreground="destructive" role="alert" size="sm">
-                Não foi possível salvar a mudança. Tente de novo.
-              </Text>
-            ) : null}
-          </>
+          ) : null
         }
       >
         <Tasks1

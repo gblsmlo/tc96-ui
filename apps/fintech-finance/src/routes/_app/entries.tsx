@@ -14,5 +14,5 @@ export const Route = createFileRoute('/_app/entries')({
     void queryClient.prefetchQuery(entrySummaryQuery)
     void queryClient.prefetchQuery(entryCatalogsQuery)
   },
-  staticData: { body: 'fill', title: 'Lançamentos' },
+  staticData: { title: 'Lançamentos' },
 })

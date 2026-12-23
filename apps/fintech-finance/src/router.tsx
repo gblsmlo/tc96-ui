@@ -28,7 +28,5 @@ declare module '@tanstack/react-router' {
     title?: string
     /** The page above this one in the breadcrumb. */
     parent?: { href: string; label: string }
-    /** `fill` for a page that scrolls inside itself; `scroll` when the shell scrolls the page. */
-    body?: 'fill' | 'scroll'
   }
 }

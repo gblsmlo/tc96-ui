@@ -1,6 +1,6 @@
 import { useNavigate } from '@tanstack/react-router'
 import { Crm1 } from '@tc96/blocks/data/crm/crm-1'
-import { PageFrame, Text } from '@tc96/ui/web'
+import { PageFrame } from '@tc96/ui/web'
 import { contactsDefinition, useContacts } from './use-contacts.ts'
 
 export function PageContacts() {
@@ -11,14 +11,9 @@ export function PageContacts() {
   })
 
   return (
-    <PageFrame
-      header={
-        <Text render={<h1 />} size="lg" weight="semibold">
-          Contatos
-        </Text>
-      }
-    >
+    <PageFrame>
       <Crm1
+        className="**:data-[slot=collection-toolbar-title]:sr-only"
         catalogs={{ tags: contacts.catalogs?.tags ?? [] }}
         definition={contactsDefinition}
         error={contacts.error}
