@@ -163,8 +163,10 @@ describe('the accounts', () => {
   })
 
   test('offers a retry when they cannot be read', async () => {
-    worker.use(http.get(listPath, failure, { once: true }))
+    worker.use(http.get(listPath, failure))
     renderApp('/accounts')
+    await expect.element(button('Tentar novamente')).toBeVisible()
+    worker.resetHandlers()
     await button('Tentar novamente').click()
     await expect.element(tile('Conta conjunta')).toBeVisible()
   })
@@ -408,8 +410,10 @@ describe('the statement', () => {
   })
 
   test('offers a retry when it cannot be read', async () => {
-    worker.use(http.get(statementPath, failure, { once: true }))
+    worker.use(http.get(statementPath, failure))
     renderApp('/accounts/acc-joint')
+    await expect.element(button('Tentar novamente')).toBeVisible()
+    worker.resetHandlers()
     await button('Tentar novamente').click()
     await expect.element(page.getByText('Saldo em 30/11/2026')).toBeVisible()
   })

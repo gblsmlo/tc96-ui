@@ -89,12 +89,12 @@ describe('the overview', () => {
   })
 
   test('offers a retry when it cannot be read', async () => {
-    worker.use(
-      http.get(path, () => HttpResponse.json(null, { status: 500 }), {
-        once: true,
-      }),
-    )
+    worker.use(http.get(path, () => HttpResponse.json(null, { status: 500 })))
     renderApp('/overview')
+    await expect
+      .element(page.getByRole('button', { name: 'Tentar novamente' }))
+      .toBeVisible()
+    worker.resetHandlers()
     await page.getByRole('button', { name: 'Tentar novamente' }).click()
     await expect.element(region('Saldo total')).toBeVisible()
   })

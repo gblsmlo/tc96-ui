@@ -71,11 +71,11 @@ describe('reading the budget', () => {
 
   test('AC-18: offers a retry when it cannot be read', async () => {
     worker.use(
-      http.get(budgetPath, () => HttpResponse.json(null, { status: 500 }), {
-        once: true,
-      }),
+      http.get(budgetPath, () => HttpResponse.json(null, { status: 500 })),
     )
     renderApp('/budget')
+    await expect.element(button('Tentar novamente')).toBeVisible()
+    worker.resetHandlers()
     await button('Tentar novamente').click()
     await expect.element(line('Mercado')).toBeVisible()
   })

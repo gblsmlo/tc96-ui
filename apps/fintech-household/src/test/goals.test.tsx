@@ -38,11 +38,11 @@ describe('reading the goals', () => {
 
   test('AC-18: offers a retry when they cannot be read', async () => {
     worker.use(
-      http.get(goalsPath, () => HttpResponse.json(null, { status: 500 }), {
-        once: true,
-      }),
+      http.get(goalsPath, () => HttpResponse.json(null, { status: 500 })),
     )
     renderApp('/goals')
+    await expect.element(button('Tentar novamente')).toBeVisible()
+    worker.resetHandlers()
     await button('Tentar novamente').click()
     await expect.element(goal('Reserva de emergência')).toBeVisible()
   })

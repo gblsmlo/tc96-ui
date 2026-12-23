@@ -543,8 +543,14 @@ describe('PageInvite', () => {
   })
 
   test('when the invite cannot be read, the retry shows it', async () => {
-    failOnce('get', '/api/invites/:id')
+    worker.use(
+      http.get('/api/invites/:id', () =>
+        HttpResponse.json(null, { status: 500 }),
+      ),
+    )
     renderApp('/invite/invite-teresa', { session: null })
+    await expect.element(button('Tentar novamente')).toBeVisible()
+    worker.resetHandlers()
     await button('Tentar novamente').click()
     await expect.element(button('Aceitar convite')).toBeVisible()
   })

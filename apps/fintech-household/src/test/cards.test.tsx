@@ -103,8 +103,10 @@ describe('the list of cards', () => {
   })
 
   test('offers a retry when it cannot be read', async () => {
-    worker.use(http.get(listPath, failure, { once: true }))
+    worker.use(http.get(listPath, failure))
     renderApp('/cards')
+    await expect.element(button('Tentar novamente')).toBeVisible()
+    worker.resetHandlers()
     await button('Tentar novamente').click()
     await expect.element(tile('Nubank da casa')).toBeVisible()
   })
@@ -380,8 +382,10 @@ describe('the page of a card', () => {
   })
 
   test('offers a retry when it cannot be read', async () => {
-    worker.use(http.get(cardPath, failure, { once: true }))
+    worker.use(http.get(cardPath, failure))
     renderApp('/cards/card-nubank')
+    await expect.element(button('Tentar novamente')).toBeVisible()
+    worker.resetHandlers()
     await button('Tentar novamente').click()
     await expect.element(invoice('dezembro')).toBeVisible()
   })

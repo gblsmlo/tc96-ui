@@ -118,14 +118,16 @@ describe('the list of the month', () => {
 
   test('AC-18: offers to try again after an error', async () => {
     worker.use(
-      http.get(listUrl, () => HttpResponse.json(null, { status: 500 }), {
-        once: true,
-      }),
+      http.get(listUrl, () => HttpResponse.json(null, { status: 500 })),
     )
     renderApp('/transactions')
     await expect
       .element(page.getByText('Não foi possível listar as transações'))
       .toBeVisible()
+    await expect
+      .element(page.getByRole('button', { name: /Tentar/ }))
+      .toBeVisible()
+    worker.resetHandlers()
     await page.getByRole('button', { name: /Tentar/ }).click()
     await expect.element(open('Conta de luz')).toBeInTheDocument()
   })
