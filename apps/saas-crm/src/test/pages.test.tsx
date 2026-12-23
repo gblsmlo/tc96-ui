@@ -54,6 +54,18 @@ describe('PageTasks', () => {
       .toBeInTheDocument()
   })
 
+  test('keeps the dialog open and says that the task was not created', async () => {
+    worker.use(http.post('/api/tasks', failure))
+    renderApp('/tasks')
+    await page.getByRole('button', { name: 'Nova tarefa' }).click()
+    const dialog = page.getByRole('dialog')
+    await dialog.getByLabelText('Título da tarefa').fill('Ligar para a Dana')
+    await dialog.getByRole('button', { name: 'Criar tarefa' }).click()
+    await expect
+      .element(dialog)
+      .toHaveTextContent('Não foi possível criar a tarefa. Tente de novo.')
+  })
+
   test('says that a change was not saved', async () => {
     worker.use(http.patch('/api/tasks', failure))
     renderApp('/tasks')

@@ -1,0 +1,82 @@
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import {
+  type CrmLead,
+  type Crm3Props,
+  crm3Definition,
+} from '@tc96/blocks/data/crm/crm-3'
+import { initialCollectionState } from '@tc96/ui/web'
+import { useState } from 'react'
+import {
+  changeDeal,
+  createDeal,
+  dealCatalogsQuery,
+  dealsKey,
+  dealsQuery,
+} from '../../api/deals.ts'
+
+const { create: _create, selection: _selection, ...definition } = crm3Definition
+
+export const dealsDefinition = definition
+
+export const initialDealsState = initialCollectionState(dealsDefinition)
+
+type DealsAction = Parameters<
+  NonNullable<Crm3Props<typeof dealsDefinition>['onAction']>
+>[0]
+
+const fieldOfGroup = { owner: 'ownerId', stage: 'stageId' } as const
+
+export function useDeals({
+  onCreateInStage,
+  onOpen,
+}: {
+  onCreateInStage: (stageId: string) => void
+  onOpen: (dealId: string) => void
+}) {
+  const queryClient = useQueryClient()
+  const [state, setState] = useState(initialDealsState)
+  const deals = useQuery(dealsQuery(state))
+  const catalogs = useQuery(dealCatalogsQuery)
+
+  const write = {
+    onSettled: () =>
+      queryClient.invalidateQueries({ queryKey: [...dealsKey, 'list'] }),
+  }
+  const create = useMutation({ ...write, mutationFn: createDeal })
+  const change = useMutation({ ...write, mutationFn: changeDeal })
+
+  const onAction = (action: DealsAction) => {
+    switch (action.type) {
+      case 'open':
+        return onOpen(action.id)
+      case 'retry':
+        return void deals.refetch()
+      case 'event':
+        if (action.event === 'createInStage') onCreateInStage(action.payload)
+        return
+      case 'edit':
+        return change.mutate({
+          id: action.id,
+          values: { [action.field]: action.value as CrmLead['stageId'] },
+        })
+      case 'move':
+        if (action.groupBy === 'origin') return
+        return change.mutate({
+          id: action.id,
+          values: { [fieldOfGroup[action.groupBy]]: action.to },
+        })
+    }
+  }
+
+  return {
+    catalogs: catalogs.data,
+    create: create.mutateAsync,
+    error: deals.isError && !deals.isFetching,
+    onAction,
+    onStateChange: setState,
+    page: deals.data,
+    pending: deals.isPending || deals.isPlaceholderData,
+    state,
+    writeFailed: change.isError,
+  }
+}

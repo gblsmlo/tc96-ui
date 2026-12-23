@@ -61,7 +61,11 @@ export function PageTasks() {
       <RecordDialogTasks1
         defaultValues={{ status: 'todo', visibility: 'workspace' }}
         onCreate={async (values) => {
-          await tasks.create(toTask(values))
+          try {
+            await tasks.create(toTask(values))
+          } catch {
+            throw new Error('Não foi possível criar a tarefa. Tente de novo.')
+          }
         }}
         onOpenChange={setCreating}
         open={creating}

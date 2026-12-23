@@ -1,7 +1,18 @@
-import { CheckSquareIcon } from '@phosphor-icons/react'
+import {
+  AddressBookIcon,
+  CheckSquareIcon,
+  HandshakeIcon,
+} from '@phosphor-icons/react'
 import type { ShellNavGroup } from '@tc96/ui/web'
 
 export const navigation: ShellNavGroup[] = [
+  {
+    items: [
+      { href: '/deals', icon: <HandshakeIcon />, title: 'Negócios' },
+      { href: '/contacts', icon: <AddressBookIcon />, title: 'Contatos' },
+    ],
+    label: 'CRM',
+  },
   {
     items: [{ href: '/tasks', icon: <CheckSquareIcon />, title: 'Tarefas' }],
     label: 'Trabalho',

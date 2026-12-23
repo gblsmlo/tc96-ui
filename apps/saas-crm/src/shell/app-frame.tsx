@@ -50,14 +50,16 @@ export function AppFrame({
     <AppShell renderLink={(href) => <Link to={href} />}>
       <AppShellSidebar variant="inset">
         <AppShellSidebarHeader>
-          <AppShellWorkspaceSwitcher
-            workspaceId="sales"
-            workspaces={workspaces}
-          />
-          <AppShellSearch
-            groups={navigation}
-            onNavigate={(href) => void navigate({ to: href })}
-          />
+          <header className="flex flex-col gap-2">
+            <AppShellWorkspaceSwitcher
+              workspaceId="sales"
+              workspaces={workspaces}
+            />
+            <AppShellSearch
+              groups={navigation}
+              onNavigate={(href) => void navigate({ to: href })}
+            />
+          </header>
         </AppShellSidebarHeader>
         <AppShellSidebarContent>
           <AppShellNav groups={navigationAt(path)} />

@@ -5,6 +5,8 @@ import viteConfig from './vite.config.ts'
 export default mergeConfig(
   viteConfig,
   defineConfig({
+    // Found in the middle of a run, a new dependency reloads the page and breaks the test.
+    optimizeDeps: { include: ['axe-core'] },
     test: {
       browser: {
         enabled: true,

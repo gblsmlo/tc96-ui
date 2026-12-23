@@ -39,3 +39,13 @@ export function listPage<T>(
     total: kept.length,
   }
 }
+
+/** Archived records are left out unless the `archived` param asks for them. */
+export function byArchived<T extends { archived: boolean }>(
+  records: readonly T[],
+  request: Request,
+): readonly T[] {
+  const archived = new URL(request.url).searchParams.get('archived')
+  if (archived === 'include') return records
+  return records.filter((record) => record.archived === (archived === 'only'))
+}

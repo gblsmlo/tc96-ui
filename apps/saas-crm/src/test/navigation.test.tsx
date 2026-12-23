@@ -42,3 +42,30 @@ test('the theme chosen in the app shell stays after the sign out', async () => {
   await expect.element(page.getByLabelText('E-mail')).toBeVisible()
   expect(document.documentElement.classList.contains('dark')).toBe(true)
 })
+
+test.each([
+  ['Negócios', '/deals'],
+  ['Contatos', '/contacts'],
+  ['Tarefas', '/tasks'],
+])('the menu item %s leads to its page', async (name, path) => {
+  const { router } = renderApp(path === '/tasks' ? '/deals' : '/tasks')
+  await menu().getByRole('link', { name }).click()
+  await expect
+    .element(page.getByRole('heading', { level: 1, name }))
+    .toBeVisible()
+  await expect
+    .element(menu().getByRole('link', { name }))
+    .toHaveAttribute('aria-current', 'page')
+  expect(router.state.location.pathname).toBe(path)
+})
+
+test('a reload at the page of a contact opens it, under Contatos', async () => {
+  renderApp('/contacts/person-101')
+  await expect
+    .element(page.getByRole('heading', { level: 1, name: 'Helena Prado' }))
+    .toBeVisible()
+  await expect
+    .element(menu().getByRole('link', { name: 'Contatos' }))
+    .toHaveAttribute('aria-current', 'page')
+  await expect.element(breadcrumb()).toHaveTextContent('Contato')
+})
