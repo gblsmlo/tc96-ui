@@ -49,7 +49,7 @@ Header and labels:
 
 - The ancestor of the trail is outside `DialogTitle`, so the accessible name is the title only, and the trail is not a `nav`.
 - `actions` are consumer-owned shortcuts left of the close button, such as opening the full record; navigation stays with the consumer.
-- Labels have no defaults; a missing `cancelLabel` means no cancel button.
+- Labels have no defaults; a missing `cancelLabel` means no cancel button. The close button is the exception: without `closeLabel` (`texts.close` in a schema) it keeps the "Close" of `DialogPopup`.
 - `submitOnModEnter` is ignored while pending or with `submitDisabled`. The key hint shows `⌘` on Apple platforms and `Ctrl` elsewhere, decided after mount so the server render matches; it is `aria-hidden` and the button carries `aria-keyshortcuts="Meta+Enter Control+Enter"`.
 
 Parts:

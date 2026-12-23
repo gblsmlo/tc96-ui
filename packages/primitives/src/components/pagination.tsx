@@ -93,8 +93,9 @@ export function PaginationLink({
   })
 }
 
-/** The link to the previous page. Below the `sm` breakpoint it shows only the icon; its accessible name stays "Go to previous page". */
+/** The link to the previous page. Below the `sm` breakpoint it shows only the icon; its accessible name stays "Go to previous page" unless `aria-label` says otherwise. `children` replaces the visible "Previous". */
 export function PaginationPrevious({
+  children = 'Previous',
   className,
   ...props
 }: React.ComponentProps<typeof PaginationLink>): React.ReactElement {
@@ -106,13 +107,14 @@ export function PaginationPrevious({
       {...props}
     >
       <CaretLeftIcon aria-hidden="true" className="sm:-ms-1" />
-      <span className="max-sm:hidden">Previous</span>
+      <span className="max-sm:hidden">{children}</span>
     </PaginationLink>
   )
 }
 
-/** The link to the next page. Below the `sm` breakpoint it shows only the icon; its accessible name stays "Go to next page". */
+/** The link to the next page. Below the `sm` breakpoint it shows only the icon; its accessible name stays "Go to next page" unless `aria-label` says otherwise. `children` replaces the visible "Next". */
 export function PaginationNext({
+  children = 'Next',
   className,
   ...props
 }: React.ComponentProps<typeof PaginationLink>): React.ReactElement {
@@ -123,7 +125,7 @@ export function PaginationNext({
       size="default"
       {...props}
     >
-      <span className="max-sm:hidden">Next</span>
+      <span className="max-sm:hidden">{children}</span>
       <CaretRightIcon aria-hidden="true" className="sm:-me-1" />
     </PaginationLink>
   )

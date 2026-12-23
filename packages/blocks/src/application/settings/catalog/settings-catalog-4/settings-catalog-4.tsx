@@ -134,6 +134,7 @@ function NewStageDialog({
   return (
     <RecordDialog
       cancelLabel={labels.cancel}
+      closeLabel={labels.close}
       onOpenChange={(next) => {
         onOpenChange(next)
         if (!next) reset()

@@ -22,7 +22,7 @@ import type { RecordDialogLegal1Labels } from './types'
 const MAX_LENGTH = 120
 
 const isSameItem = (a: string, b: string) =>
-  a.localeCompare(b, 'pt-BR', { sensitivity: 'base' }) === 0
+  a.localeCompare(b, 'en-US', { sensitivity: 'base' }) === 0
 
 interface LegalRecordCreatableProps {
   ariaLabel: string

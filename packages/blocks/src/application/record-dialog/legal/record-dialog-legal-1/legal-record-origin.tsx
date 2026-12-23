@@ -76,6 +76,7 @@ export function LegalRecordOrigin({
   return (
     <RecordDialog
       cancelLabel={labels.cancel}
+      closeLabel={labels.close}
       className={className}
       errorMessage={errorMessage}
       onOpenChange={(next) => {

@@ -134,6 +134,7 @@ export function LegalRecordOab({
     return (
       <RecordDialog
         cancelLabel={text.close}
+        closeLabel={labels.close}
         className={cn(
           className,
           recordDialogLegal1Variants({ part: 'backAtStart' }),
@@ -198,6 +199,7 @@ export function LegalRecordOab({
   return (
     <RecordDialog
       cancelLabel={text.close}
+      closeLabel={labels.close}
       className={cn(
         className,
         recordDialogLegal1Variants({ part: 'backAtStart' }),

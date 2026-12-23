@@ -79,6 +79,7 @@ export function RecordDialogLeads1({
   return (
     <RecordDialog
       cancelLabel={labels.cancel}
+      closeLabel={labels.close}
       className={className}
       errorMessage={errorMessage}
       footerStart={

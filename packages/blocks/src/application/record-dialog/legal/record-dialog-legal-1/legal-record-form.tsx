@@ -113,6 +113,7 @@ export function LegalRecordForm({
   return (
     <RecordDialog
       cancelLabel={labels.cancel}
+      closeLabel={labels.close}
       className={cn(
         className,
         recordDialogLegal1Variants({ part: 'backAtStart' }),

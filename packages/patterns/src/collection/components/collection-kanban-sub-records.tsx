@@ -20,7 +20,6 @@ import {
 
 export interface CollectionKanbanSubRecordsTexts extends CollectionSubRecordCreateTexts {
   readonly addSubRecord: string
-  readonly close: string
   readonly viewSubRecords: string
 }
 
@@ -79,6 +78,7 @@ export function CollectionKanbanSubRecords({
         </MenuPopup>
       </Menu>
       <RecordDialog
+        closeLabel={texts.close}
         onOpenChange={(open) => {
           if (!open) close()
         }}

@@ -106,6 +106,7 @@ export function RecordDialogProjects1({
         ) : undefined
       }
       cancelLabel={labels.cancel}
+      closeLabel={labels.close}
       className={className}
       errorMessage={errorMessage}
       footerStart={

@@ -69,6 +69,7 @@ export type DrawerStoryArgs = DrawerProps &
     panelSelection?: DrawerPanelProps['allowSelection']
     scrollFade?: DrawerPanelProps['scrollFade']
     scrollable?: DrawerPanelProps['scrollable']
+    closeProps?: DrawerPopupProps['closeProps']
     showCloseButton?: DrawerPopupProps['showCloseButton']
     variant?: DrawerPopupProps['variant']
     checkboxVariant?: DrawerMenuCheckboxItemProps['variant']
@@ -83,6 +84,7 @@ const splitArgs = ({
   body,
   cancelLabel,
   checkboxVariant,
+  closeProps,
   deleteVariant,
   description,
   disabledRow,
@@ -105,6 +107,7 @@ const splitArgs = ({
     actionLabel,
     body,
     cancelLabel,
+    closeProps,
     description,
     footer,
     footerVariant,
@@ -138,6 +141,7 @@ const ComposedDrawerPopup = ({
   actionLabel,
   body,
   cancelLabel,
+  closeProps,
   description,
   extraAction,
   footer,
@@ -152,6 +156,7 @@ const ComposedDrawerPopup = ({
   variant,
 }: Readonly<DrawerContentProps>) => (
   <DrawerPopup
+    closeProps={closeProps}
     showBar={showBar}
     showCloseButton={showCloseButton}
     variant={variant}

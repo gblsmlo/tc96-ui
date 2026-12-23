@@ -24,6 +24,8 @@ export interface Timeline4Entry {
 
 /** The texts of `Timeline4`, with pt-BR defaults. */
 export interface Timeline4Labels {
+  /** Accessible name of the close button; without it the name is "Close". */
+  close?: string
   /** Description under the sheet title. */
   description: string
   /** Description of the empty state. */

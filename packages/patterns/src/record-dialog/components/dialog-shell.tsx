@@ -36,6 +36,7 @@ interface DialogShellProps {
   bodyWidth?: RecordDialogBodyWidth
   children?: ReactNode
   className?: string
+  closeLabel?: string
   description?: ReactNode
   dismissible?: boolean
   errorMessage?: ReactNode
@@ -79,6 +80,7 @@ export function DialogShell({
   bodyWidth = 'fill',
   children,
   className,
+  closeLabel,
   description,
   dismissible = true,
   errorMessage,
@@ -151,7 +153,10 @@ export function DialogShell({
           stretchBody && STRETCH_MIN_HEIGHT[size],
           className,
         )}
-        closeProps={{ disabled: !dismissible }}
+        closeProps={{
+          disabled: !dismissible,
+          ...(closeLabel ? { 'aria-label': closeLabel } : {}),
+        }}
         data-size={size}
         finalFocus={() => (opener.current?.isConnected ? opener.current : true)}
         data-pending={pending ? '' : undefined}

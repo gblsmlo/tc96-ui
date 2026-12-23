@@ -20,6 +20,8 @@ const TOAST_ICONS = {
   warning: WarningIcon,
 } as const
 
+type ToastViewportProps = Omit<Toast.Viewport.Props, 'children' | 'className'>
+
 type SwipeDirection = 'up' | 'down' | 'left' | 'right'
 
 type ToastData = {
@@ -66,9 +68,11 @@ function upsertReplayClassName(toast: {
 function Toasts({
   position,
   portalProps,
+  viewportProps,
 }: {
   position: ToastPosition
   portalProps?: React.ComponentProps<typeof Toast.Portal>
+  viewportProps?: ToastViewportProps
 }): React.ReactElement {
   const { toasts } = Toast.useToastManager()
   const swipeDirection = getSwipeDirection(position)
@@ -86,6 +90,7 @@ function Toasts({
         )}
         data-position={position}
         data-slot="toast-viewport"
+        {...viewportProps}
       >
         {toasts.map((toast) => {
           const Icon = toast.type
@@ -179,8 +184,10 @@ function Toasts({
 
 function AnchoredToasts({
   portalProps,
+  viewportProps,
 }: {
   portalProps?: React.ComponentProps<typeof Toast.Portal>
+  viewportProps?: ToastViewportProps
 }): React.ReactElement {
   const { toasts } = Toast.useToastManager()
 
@@ -190,6 +197,7 @@ function AnchoredToasts({
         aria-label="Anchored notifications"
         className="outline-none"
         data-slot="toast-viewport-anchored"
+        {...viewportProps}
       >
         {toasts.map((toast) => {
           const Icon = toast.type
@@ -294,23 +302,30 @@ export interface ToastProviderProps extends Toast.Provider.Props {
   position?: ToastPosition
   /** Props for the portal the viewport renders into. */
   portalProps?: React.ComponentProps<typeof Toast.Portal>
+  /** Props for the viewport, such as a different `aria-label`. */
+  viewportProps?: ToastViewportProps
 }
 
 /**
  * Mounts the stacked toasts for `toastManager` in a viewport fixed to `position`.
- * A toast shows an icon for its `type`, a title, a description and an optional action button. The viewport is a polite live region labelled "Notifications"; a toast announces itself without taking focus. Several toasts stack and expand on hover or focus.
+ * A toast shows an icon for its `type`, a title, a description and an optional action button. The viewport is a polite live region labelled "Notifications" unless `viewportProps` says otherwise; a toast announces itself without taking focus. Several toasts stack and expand on hover or focus.
  * Adding a toast with an `id` already on screen updates it in place and replays a short animation.
  */
 export function ToastProvider({
   children,
   position = 'bottom-right',
   portalProps,
+  viewportProps,
   ...props
 }: ToastProviderProps): React.ReactElement {
   return (
     <Toast.Provider toastManager={toastManager} {...props}>
       {children}
-      <Toasts portalProps={portalProps} position={position} />
+      <Toasts
+        portalProps={portalProps}
+        position={position}
+        viewportProps={viewportProps}
+      />
     </Toast.Provider>
   )
 }
@@ -318,18 +333,21 @@ export function ToastProvider({
 export interface AnchoredToastProviderProps extends Toast.Provider.Props {
   /** Props for the portal the viewport renders into. */
   portalProps?: React.ComponentProps<typeof Toast.Portal>
+  /** Props for the viewport, such as a different `aria-label`. */
+  viewportProps?: ToastViewportProps
 }
 
-/** Mounts the toasts for `anchoredToastManager`, each placed next to its `positionerProps.anchor`. The viewport is labelled "Anchored notifications". A toast whose anchor is missing renders nothing. */
+/** Mounts the toasts for `anchoredToastManager`, each placed next to its `positionerProps.anchor`. The viewport is labelled "Anchored notifications" unless `viewportProps` says otherwise. A toast whose anchor is missing renders nothing. */
 export function AnchoredToastProvider({
   children,
   portalProps,
+  viewportProps,
   ...props
 }: AnchoredToastProviderProps): React.ReactElement {
   return (
     <Toast.Provider toastManager={anchoredToastManager} {...props}>
       {children}
-      <AnchoredToasts portalProps={portalProps} />
+      <AnchoredToasts portalProps={portalProps} viewportProps={viewportProps} />
     </Toast.Provider>
   )
 }

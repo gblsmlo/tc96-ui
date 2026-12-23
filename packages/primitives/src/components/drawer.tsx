@@ -159,8 +159,10 @@ export function DrawerViewport({
 }
 
 export interface DrawerPopupProps extends DrawerPrimitive.Popup.Props {
-  /** Shows the close button at the top end, labelled "Close". Off by default, since the drawer is dismissed by swiping. */
+  /** Shows the close button at the top end, labelled "Close" unless `closeProps` says otherwise. Off by default, since the drawer is dismissed by swiping. */
   showCloseButton?: boolean
+  /** Props for the close button, such as a different `aria-label`. */
+  closeProps?: DrawerPrimitive.Close.Props
   /** The edge the popup sits on. Defaults to the `position` of `Drawer`. */
   position?: DrawerPosition
   /** `"default"` and `"inset"` round the corners that face the page; `"straight"` keeps them square and turns off the stacking scale of nested drawers. `"inset"` floats the popup 16px from the edges from 640px up. */
@@ -180,6 +182,7 @@ export function DrawerPopup({
   className,
   children,
   showCloseButton = false,
+  closeProps,
   position: positionProp,
   variant = 'default',
   showBar = false,
@@ -250,6 +253,7 @@ export function DrawerPopup({
               aria-label="Close"
               className="absolute end-2 top-2 z-1"
               render={<Button size="icon" variant="ghost" />}
+              {...closeProps}
             >
               <XIcon aria-hidden="true" />
             </DrawerPrimitive.Close>
