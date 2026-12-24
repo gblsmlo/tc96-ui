@@ -1,6 +1,11 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
-import { CalendarItemSkeleton, CalendarView } from '@tc96/patterns'
-import type { ComponentType } from 'react'
+import {
+  CalendarItemSkeleton,
+  CalendarView,
+  EventChip,
+  EventChipOpenTrigger,
+  EventChipTime,
+  EventChipTitle,
+} from '@tc96/patterns'
 import { fn } from 'storybook/test'
 import {
   CalendarCanvas,
@@ -8,8 +13,10 @@ import {
   ComposedCalendar,
   calendarArgs,
 } from './calendar-view-fixtures'
+import preview from '../../../.storybook/preview'
+import { metaComponent } from '../../test-utils/meta-component'
 
-const meta = {
+const meta = preview.type<{ args: CalendarStoryArgs }>().meta({
   args: {
     ...calendarArgs,
     onDaySelect: fn(),
@@ -17,18 +24,18 @@ const meta = {
     onRecordReschedule: fn(),
     onSlotSelect: fn(),
   },
-  component: CalendarView as ComponentType<CalendarStoryArgs>,
+  component: metaComponent<CalendarStoryArgs>(CalendarView),
   decorators: [CalendarCanvas],
   render: (args) => <ComposedCalendar {...args} />,
   subcomponents: {
     CalendarItemSkeleton,
+    EventChip,
+    EventChipOpenTrigger,
+    EventChipTime,
+    EventChipTitle,
   },
   tags: ['autodocs'],
   title: 'Patterns/CalendarView',
-} satisfies Meta<CalendarStoryArgs>
+})
 
-export default meta
-
-type Story = StoryObj<typeof meta>
-
-export const Default: Story = {}
+export const Default = meta.story()

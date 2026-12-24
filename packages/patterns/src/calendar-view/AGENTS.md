@@ -11,6 +11,7 @@ A day, week or month calendar of one collection, usable alone or mounted by `Col
 | `components/` | the time grid, day column, month grid and cells, all-day cell, resize handle, item skeleton and draggable item; their drag-free frames (`calendar-time-grid-frame.tsx`: grid, all-day cell, day column, skeleton cards, now line; `calendar-month-grid-frame.tsx`: grid and day cell) |
 | `hooks/` | drag and drop, the clock |
 | `lib/` | layout, slot, drag and resize math and the seeded skeleton arrangement (`calendar-skeleton.ts`), each with its test; the labels, hour labels, defaults and root class shared with the fallback (`calendar-frame.ts`) |
+| `test/` | the jsdom setup the component test imports |
 | `types.ts` | the schedule, slot, placement and reschedule contracts |
 
 Import direction: `composition/` → `components/`, `hooks/`, `lib/`, `types.ts` and `layout-shared/types/`; the date helpers come from `@tc96/core/helpers`. It never imports another layout.
@@ -23,7 +24,7 @@ Import direction: `composition/` → `components/`, `hooks/`, `lib/`, `types.ts`
 
 ## Invariants
 
-- Calendar drops on a day or all-day cell keep the wall-clock time and the absolute duration (DST-safe); time-column drops snap the block's top edge to `snapMinutes`. The override lives until `getRecordSchedule` matches it, and a drop resolving to the same window is ignored. Without `onRecordReschedule` no handle or draggable marker exists (tested). A record `canRescheduleRecord` rejects gets neither, nor resize edges, so a consumer whose items are not all movable (a deadline next to a meeting) does not offer a drag it would refuse (`RejectedRecordHasNoHandle`).
+- Calendar drops on a day or all-day cell keep the wall-clock time and the absolute duration (DST-safe); time-column drops snap the block's top edge to `snapMinutes`. The override lives until `getRecordSchedule` matches it, and a drop resolving to the same window is ignored. Without `onRecordReschedule` no handle or draggable marker exists (tested). A record `canRescheduleRecord` rejects gets neither, nor resize edges, so a consumer whose items are not all movable (a deadline next to a meeting) does not offer a drag it would refuse (tested).
 - A calendar item drags from its whole body like a kanban card, except interactive descendants; `EventChipOpenTrigger` drags only past 5px (touch: 250ms delay, 5px tolerance). The grip handle, visible only on keyboard focus, is the keyboard and assistive-technology activator.
 - `EventChipOpenTrigger` sits at `z-[1]` inside the `isolate` chip: in `block` the time has `opacity-70` and `order-last`, so without it the time paints over the trigger and swallows the click (#327). `data-calendar-item-action` stays above it with `z-10`; `BlockTimeOpensTheItem` in `Patterns/CalendarView/Behaviors` clicks the block time.
 - `onSlotSelect` fires only for a click that both starts and ends on the bare time-grid column (not on an item, resize edge or the end of a drag), and is ignored while `loading`. The slot is the pointer position floored to `snapMinutes`, one `snapMinutes` long, clamped to the day. Without the prop the column has no handler, no cursor class and no tab stop: the time grid is pointer-only for creation, and the consumer's toolbar action is the keyboard path.
@@ -65,7 +66,7 @@ bun scripts/bench/calendar.bench.ts --compare scripts/bench/results/calendar.bas
 
 Run the bench when rendering changed: `--gate` exits 1 when a render counter rose or a scenario disappeared; timing only warns. Regenerate the baseline with `--json` on an idle machine and update `README.md` in the same change.
 
-The `Patterns/CalendarView` stories read the collection items through `collection/fixtures/default-collection.tsx`. `Patterns/EventChip` holds the chip's own stories.
+The `Patterns/CalendarView` stories read the collection items through `collection/fixtures/default-collection.tsx`. `EventChip` is a part of the calendar: its tones and its completed look are in `Patterns/CalendarView/Variants`, with no title of its own.
 
 ## Pointers
 

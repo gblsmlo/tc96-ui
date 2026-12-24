@@ -1,6 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
 import { CalendarView } from '@tc96/patterns'
-import type { ComponentType } from 'react'
 import { expect, fn, screen, waitFor, within } from 'storybook/test'
 import {
   blockSample,
@@ -12,11 +10,12 @@ import {
   overflowDayLabel,
   RefusedMoveCalendar,
   releaseRefusedMove,
-  secondSample,
   sundayColumnLabel,
 } from './calendar-view-fixtures'
+import preview from '../../../.storybook/preview'
+import { metaComponent } from '../../test-utils/meta-component'
 
-const meta = {
+const meta = preview.type<{ args: CalendarStoryArgs }>().meta({
   args: {
     ...calendarArgs,
     onDaySelect: fn(),
@@ -24,16 +23,12 @@ const meta = {
     onRecordReschedule: fn(),
     onSlotSelect: fn(),
   },
-  component: CalendarView as ComponentType<CalendarStoryArgs>,
+  component: metaComponent<CalendarStoryArgs>(CalendarView),
   decorators: [CalendarCanvas],
   render: (args) => <ComposedCalendar {...args} />,
   tags: ['!autodocs'],
   title: 'Patterns/CalendarView/Behaviors',
-} satisfies Meta<CalendarStoryArgs>
-
-export default meta
-
-type Story = StoryObj<typeof meta>
+})
 
 const itemOf = (trigger: HTMLElement) => {
   const item = trigger.closest('article')
@@ -49,7 +44,7 @@ const centerOf = (element: Element) => {
   )
 }
 
-export const OpensTheItemFromTheTitle: Story = {
+export const OpensTheItemFromTheTitle = meta.story({
   play: async ({ args, canvas, userEvent }) => {
     const open = canvas.getByRole('button', {
       name: `Abrir ${firstSample.title}`,
@@ -63,9 +58,9 @@ export const OpensTheItemFromTheTitle: Story = {
       expect.objectContaining({ id: firstSample.id }),
     )
   },
-}
+})
 
-export const OpenTriggerTakesFocus: Story = {
+export const TabMovesFromTheHandleToTheOpenTrigger = meta.story({
   play: async ({ canvas, userEvent }) => {
     const open = canvas.getByRole('button', {
       name: `Abrir ${firstSample.title}`,
@@ -74,9 +69,9 @@ export const OpenTriggerTakesFocus: Story = {
     await userEvent.tab()
     await expect(open).toHaveFocus()
   },
-}
+})
 
-export const OpensTheItemOnEnter: Story = {
+export const OpensTheItemOnEnter = meta.story({
   play: async ({ args, canvas, userEvent }) => {
     const open = canvas.getByRole('button', {
       name: `Abrir ${firstSample.title}`,
@@ -89,9 +84,9 @@ export const OpensTheItemOnEnter: Story = {
       expect.objectContaining({ id: firstSample.id }),
     )
   },
-}
+})
 
-export const BlockTimeOpensTheItem: Story = {
+export const BlockTimeOpensTheItem = meta.story({
   play: async ({ args, canvas, userEvent }) => {
     const open = canvas.getByRole('button', {
       name: `Abrir ${blockSample.title}`,
@@ -106,9 +101,9 @@ export const BlockTimeOpensTheItem: Story = {
       expect.objectContaining({ id: blockSample.id }),
     )
   },
-}
+})
 
-export const SelectsTheClickedSlot: Story = {
+export const SelectsTheClickedSlot = meta.story({
   play: async ({ args, canvas, userEvent }) => {
     const column = canvas.getByRole('region', { name: sundayColumnLabel })
     const surface = column.querySelector('[data-calendar-date]')
@@ -132,9 +127,9 @@ export const SelectsTheClickedSlot: Story = {
       startMinutes: 10 * 60 + 30,
     })
   },
-}
+})
 
-export const LoadingIgnoresSlotClicks: Story = {
+export const LoadingIgnoresSlotClicks = meta.story({
   args: { loading: true },
   play: async ({ args, canvas, userEvent }) => {
     const column = canvas.getByRole('region', { name: sundayColumnLabel })
@@ -163,9 +158,9 @@ export const LoadingIgnoresSlotClicks: Story = {
     ])
     await expect(args.onSlotSelect).not.toHaveBeenCalled()
   },
-}
+})
 
-export const ResizeEndMovesLater: Story = {
+export const ResizeEndMovesLater = meta.story({
   play: async ({ args, canvas, userEvent }) => {
     const handle = canvas.getByRole('button', {
       name: `Mover ${firstSample.title}`,
@@ -182,9 +177,9 @@ export const ResizeEndMovesLater: Story = {
       }),
     )
   },
-}
+})
 
-export const ResizeStartMovesEarlier: Story = {
+export const ResizeStartMovesEarlier = meta.story({
   play: async ({ args, canvas, userEvent }) => {
     const handle = canvas.getByRole('button', {
       name: `Mover ${firstSample.title}`,
@@ -201,9 +196,9 @@ export const ResizeStartMovesEarlier: Story = {
       }),
     )
   },
-}
+})
 
-export const RefusedMoveReturnsTheItem: Story = {
+export const RefusedMoveReturnsTheItem = meta.story({
   render: (args) => (
     <RefusedMoveCalendar onRecordReschedule={args.onRecordReschedule} />
   ),
@@ -222,38 +217,9 @@ export const RefusedMoveReturnsTheItem: Story = {
     await waitFor(() => expect(itemText()).toBe(before))
     await expect(itemText()).toBe(before)
   },
-}
+})
 
-export const RejectedRecordHasNoMoveHandle: Story = {
-  args: {
-    canRescheduleRecord: (record) => record.id !== firstSample.id,
-  },
-  play: async ({ canvas }) => {
-    await expect(
-      canvas.queryByRole('button', { name: `Mover ${firstSample.title}` }),
-    ).toBeNull()
-    await expect(
-      canvas.getByRole('button', { name: `Abrir ${firstSample.title}` }),
-    ).toBeVisible()
-    await expect(
-      canvas.getByRole('button', { name: `Mover ${secondSample.title}` }),
-    ).toBeInTheDocument()
-  },
-}
-
-export const WithoutRescheduleHasNoMoveHandle: Story = {
-  args: { movable: false },
-  play: async ({ canvas }) => {
-    await expect(
-      canvas.queryByRole('button', { name: `Mover ${firstSample.title}` }),
-    ).toBeNull()
-    await expect(
-      canvas.getByRole('button', { name: `Abrir ${firstSample.title}` }),
-    ).toBeVisible()
-  },
-}
-
-export const MonthOverflowListsHiddenItems: Story = {
+export const MonthOverflowListsHiddenItems = meta.story({
   args: { mode: 'month' },
   play: async ({ canvas, userEvent }) => {
     await userEvent.click(
@@ -270,9 +236,9 @@ export const MonthOverflowListsHiddenItems: Story = {
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
     await expect(screen.queryByRole('dialog')).toBeNull()
   },
-}
+})
 
-export const MonthOverflowTitleSelectsTheDay: Story = {
+export const MonthOverflowTitleSelectsTheDay = meta.story({
   args: { mode: 'month' },
   play: async ({ args, canvas, userEvent }) => {
     await userEvent.click(
@@ -296,4 +262,4 @@ export const MonthOverflowTitleSelectsTheDay: Story = {
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
     await expect(screen.queryByRole('dialog')).toBeNull()
   },
-}
+})

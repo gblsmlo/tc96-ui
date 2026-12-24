@@ -10,6 +10,7 @@ import {
   EventChipOpenTrigger,
   EventChipTime,
   EventChipTitle,
+  type EventChipTone,
 } from '@tc96/patterns'
 import { type ReactNode, useCallback, useMemo, useState } from 'react'
 import {
@@ -30,8 +31,6 @@ export const CALENDAR_TIME_ZONE = 'UTC'
 export const calendarSamples: readonly CalendarSample[] = collectionItems
 
 export const firstSample = calendarSamples[0] as CalendarSample
-
-export const secondSample = calendarSamples[1] as CalendarSample
 
 export const blockSample = calendarSamples[7] as CalendarSample
 
@@ -63,11 +62,13 @@ type ConsumerHandledProps =
   | 'timeZone'
 
 export interface CalendarItemOptions {
+  completed?: boolean
   empty?: boolean
   movable?: boolean
   onOpen?: (record: CalendarSample) => void
   openTrigger?: boolean
   time?: boolean
+  tone?: EventChipTone
 }
 
 export interface StatefulCalendarProps
@@ -95,6 +96,7 @@ const timeLabelOf = (
     : minutesLabel(context.startMinutes)
 
 export const StatefulCalendar = ({
+  completed = false,
   empty = false,
   initialRecords,
   movable = true,
@@ -102,6 +104,7 @@ export const StatefulCalendar = ({
   onRecordReschedule,
   openTrigger = true,
   time = true,
+  tone = 'primary',
   ...props
 }: Readonly<StatefulCalendarProps>) => {
   const [records, setRecords] = useState(empty ? [] : initialRecords)
@@ -138,7 +141,11 @@ export const StatefulCalendar = ({
 
   const renderRecord = useCallback(
     (record: CalendarSample, context: CalendarRecordRenderContext) => (
-      <EventChip display={context.placement === 'time-grid' ? 'block' : 'chip'}>
+      <EventChip
+        completed={completed}
+        display={context.placement === 'time-grid' ? 'block' : 'chip'}
+        tone={tone}
+      >
         {time && !record.isAllDay ? (
           <EventChipTime>{timeLabelOf(record, context)}</EventChipTime>
         ) : null}
@@ -151,7 +158,7 @@ export const StatefulCalendar = ({
         ) : null}
       </EventChip>
     ),
-    [onOpen, openTrigger, time],
+    [completed, onOpen, openTrigger, time, tone],
   )
 
   return (

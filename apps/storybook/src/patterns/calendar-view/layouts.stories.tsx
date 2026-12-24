@@ -1,6 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
 import { CalendarView } from '@tc96/patterns'
-import type { ComponentType } from 'react'
 import { fn } from 'storybook/test'
 import {
   CalendarCanvas,
@@ -8,8 +6,10 @@ import {
   ComposedCalendar,
   calendarArgs,
 } from './calendar-view-fixtures'
+import preview from '../../../.storybook/preview'
+import { metaComponent } from '../../test-utils/meta-component'
 
-const meta = {
+const meta = preview.type<{ args: CalendarStoryArgs }>().meta({
   args: {
     ...calendarArgs,
     onDaySelect: fn(),
@@ -17,38 +17,24 @@ const meta = {
     onRecordReschedule: fn(),
     onSlotSelect: fn(),
   },
-  component: CalendarView as ComponentType<CalendarStoryArgs>,
+  component: metaComponent<CalendarStoryArgs>(CalendarView),
   decorators: [CalendarCanvas],
   render: (args) => <ComposedCalendar {...args} />,
   tags: ['!autodocs'],
   title: 'Patterns/CalendarView/Layouts',
-} satisfies Meta<CalendarStoryArgs>
+})
 
-export default meta
-
-type Story = StoryObj<typeof meta>
-
-/** Shows one day column and its all-day strip. */
-export const Day: Story = {
+/** For the hours of one day, in a single column. */
+export const Day = meta.story({
   args: { mode: 'day' },
-}
+})
 
-/** Shows the weeks of the month, with chips in each day cell. */
-export const Month: Story = {
+/** For the whole month, with the items as chips in each day. */
+export const Month = meta.story({
   args: { mode: 'month' },
-}
+})
 
-/** Starts the week on Monday instead of Sunday. */
-export const WeekStartingMonday: Story = {
+/** Places Monday first and Sunday last. */
+export const WeekFromMonday = meta.story({
   args: { weekStartsOn: 1 },
-}
-
-/** Leaves the start time off every timed item. */
-export const WithoutTime: Story = {
-  args: { time: false },
-}
-
-/** Leaves the open control off every item, so a click does not open it. */
-export const WithoutOpenTrigger: Story = {
-  args: { openTrigger: false },
-}
+})
