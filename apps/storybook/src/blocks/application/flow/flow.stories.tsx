@@ -88,12 +88,6 @@ export const Flow1: Flow1Story = {
   name: 'Flow1',
 }
 
-export const Flow1Mobile: Flow1Story = {
-  ...flow1Story,
-  globals: { viewport: { isRotated: false, value: 'mobile2' } },
-  tags: ['!dev'],
-}
-
 type Flow2Story = StoryObj<typeof Flow2Block>
 
 const flow2Story = {
@@ -137,12 +131,6 @@ const flow2Story = {
 export const Flow2: Flow2Story = {
   ...flow2Story,
   name: 'Flow2',
-}
-
-export const Flow2Mobile: Flow2Story = {
-  ...flow2Story,
-  globals: { viewport: { isRotated: false, value: 'mobile2' } },
-  tags: ['!dev'],
 }
 
 export const Flow3: StoryObj<typeof Flow3Block> = {
