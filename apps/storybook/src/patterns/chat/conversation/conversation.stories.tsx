@@ -1,10 +1,33 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
+import { ChatConversation } from '@tc96/patterns/chat/conversation/chat-conversation'
+import { ChatCollapsibleMessage } from '@tc96/patterns/chat/conversation/chat-collapsible-message'
+import { ChatDatePill } from '@tc96/patterns/chat/conversation/chat-date-pill'
 import { ChatDeliveryIndicator } from '@tc96/patterns/chat/conversation/chat-delivery-indicator'
+import { ChatMemberSection } from '@tc96/patterns/chat/conversation/chat-members'
 import { ChatMessage } from '@tc96/patterns/chat/conversation/chat-message'
+import { ChatMessageActionToolbar } from '@tc96/patterns/chat/conversation/chat-message-actions'
+import { ChatMessageInfo } from '@tc96/patterns/chat/conversation/chat-message-info'
 import { ChatMessageText } from '@tc96/patterns/chat/conversation/chat-message-text'
-import { Avatar, AvatarFallback } from '@tc96/primitives/avatar'
-import { expect } from 'storybook/test'
+import { ChatReactionChip } from '@tc96/patterns/chat/conversation/chat-reaction-chip'
+import { ChatReactionPicker } from '@tc96/patterns/chat/conversation/chat-reaction-picker'
+import { ChatReplyPreview } from '@tc96/patterns/chat/conversation/chat-reply-preview'
+import { ChatReplyReference } from '@tc96/patterns/chat/conversation/chat-reply-reference'
+import {
+  ChatEmptyState,
+  ChatLoadingState,
+  ChatStatusBar,
+} from '@tc96/patterns/chat/conversation/chat-states'
+import { ChatTypingIndicator } from '@tc96/patterns/chat/conversation/chat-typing-indicator'
+import { ChatUnreadDivider } from '@tc96/patterns/chat/conversation/chat-unread-divider'
 import type { UsageDocsParameters } from '../../../../.storybook/docs-page.tsx'
+import preview from '../../../../.storybook/preview'
+import { metaComponent } from '../../../test-utils/meta-component'
+import {
+  ComposedConversation,
+  conversationArgs,
+  conversationArgTypes,
+  ConversationFrame,
+  type ConversationStoryArgs,
+} from './conversation-fixtures'
 
 const usage = `
 import { ChatConversation, ChatMessage, useChatScroll } from '@acme/patterns'
@@ -120,133 +143,34 @@ const docs = {
   usage,
 } satisfies UsageDocsParameters & Record<string, unknown>
 
-const avatars = {
-  Casey: (
-    <Avatar aria-hidden="true">
-      <AvatarFallback>C</AvatarFallback>
-    </Avatar>
-  ),
-  None: undefined,
-}
-
-const footers = {
-  None: undefined,
-  'Read at 09:42': (
-    <>
-      <span>09:42</span>
-      <ChatDeliveryIndicator label="Read" status="read" />
-    </>
-  ),
-}
-
-const meta = {
-  args: {
-    author: 'Casey',
-    avatar: 'Casey',
-    children: 'Can you review the onboarding copy before Friday?',
-    side: 'incoming',
-  },
-  argTypes: {
-    avatar: {
-      control: 'select',
-      mapping: avatars,
-      options: Object.keys(avatars),
-    },
-    footer: {
-      control: 'select',
-      mapping: footers,
-      options: Object.keys(footers),
-    },
-  },
-  component: ChatMessage,
-  decorators: [
-    (Story) => (
-      <div className="w-96">
-        <Story />
-      </div>
-    ),
-  ],
+const meta = preview.type<{ args: ConversationStoryArgs }>().meta({
+  args: conversationArgs,
+  argTypes: conversationArgTypes,
+  component: metaComponent<ConversationStoryArgs>(ChatConversation),
+  decorators: [ConversationFrame],
   parameters: { docs },
+  render: (args) => <ComposedConversation {...args} />,
+  subcomponents: {
+    ChatCollapsibleMessage,
+    ChatDatePill,
+    ChatDeliveryIndicator,
+    ChatEmptyState,
+    ChatLoadingState,
+    ChatMemberSection,
+    ChatMessage,
+    ChatMessageActionToolbar,
+    ChatMessageInfo,
+    ChatMessageText,
+    ChatReactionChip,
+    ChatReactionPicker,
+    ChatReplyPreview,
+    ChatReplyReference,
+    ChatStatusBar,
+    ChatTypingIndicator,
+    ChatUnreadDivider,
+  },
+  tags: ['autodocs'],
   title: 'Patterns/Chat/Conversation',
-} satisfies Meta<typeof ChatMessage>
+})
 
-export default meta
-type Story = StoryObj<typeof meta>
-
-export const Incoming: Story = {
-  play: async ({ canvas, canvasElement }) => {
-    const message = canvasElement.querySelector('[data-slot="chat-message"]')
-    await expect(message).toHaveAttribute('data-align', 'start')
-    await expect(canvas.getByText('Casey')).toBeVisible()
-  },
-}
-
-export const Outgoing: Story = {
-  args: {
-    children: 'Sure, I will send notes tomorrow morning.',
-    footer: 'Read at 09:42',
-    side: 'outgoing',
-  },
-  play: async ({ canvas, canvasElement }) => {
-    const message = canvasElement.querySelector('[data-slot="chat-message"]')
-    await expect(message).toHaveAttribute('data-align', 'end')
-    await expect(canvas.queryByText('Casey')).toBeNull()
-    await expect(canvas.getByRole('img', { name: 'Read' })).toBeVisible()
-  },
-}
-
-export const Grouped: Story = {
-  args: {
-    children: 'Second pass is on the pricing section.',
-    grouped: true,
-  },
-  play: async ({ canvas, canvasElement }) => {
-    await expect(canvas.queryByText('Casey')).toBeNull()
-    await expect(
-      canvasElement.querySelector('[data-slot="chat-message-avatar"]'),
-    ).toBeEmptyDOMElement()
-    await expect(
-      canvasElement.querySelector('[data-slot="chat-message-bubble"]'),
-    ).toHaveAttribute('data-grouped')
-  },
-}
-
-export const WithMentions: Story = {
-  args: {
-    children: (
-      <ChatMessageText
-        mentions={['Jordan']}
-        text="@Jordan can you take the pricing section? @someone is not a member."
-      />
-    ),
-  },
-  play: async ({ canvas }) => {
-    await expect(canvas.getByText('@Jordan')).toHaveClass('font-medium')
-    await expect(canvas.queryByText('@someone')).toBeNull()
-  },
-}
-
-export const Highlighted: Story = {
-  args: { highlighted: true },
-  play: async ({ canvasElement }) => {
-    await expect(
-      canvasElement.querySelector('[data-slot="chat-message-bubble"]'),
-    ).toHaveClass('origin-center')
-  },
-}
-
-export const Deleted: Story = {
-  args: {
-    bubble: false,
-    children: (
-      <p className="m-0 text-muted-foreground text-sm italic">
-        This message was deleted.
-      </p>
-    ),
-  },
-  play: async ({ canvasElement }) => {
-    await expect(
-      canvasElement.querySelector('[data-slot="chat-message-bubble"]'),
-    ).toBeNull()
-  },
-}
+export const Default = meta.story()

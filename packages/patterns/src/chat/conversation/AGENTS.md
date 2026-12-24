@@ -26,7 +26,8 @@ Import direction: the parts import each other by relative path and the COSS prim
 ```bash
 bun run typecheck && bun run lint && bun run public-api:check
 bun test --isolate packages/registry/src
+bun test --isolate packages/patterns/src/chat/conversation/
 cd apps/storybook && bunx vitest run --project=storybook src/patterns/chat/conversation
 ```
 
-The stories are in `apps/storybook/src/patterns/chat/conversation/`, under `Patterns/Chat/Conversation`; the registry reference is `Patterns/Chat/Conversation/Usages/Conversation`, story `Default`.
+The stories are in `apps/storybook/src/patterns/chat/conversation/`, one title for every part (`Patterns/Chat/Conversation`, one file per group); the registry reference is its `Default`. What renders with no event is in `conversation.test.tsx`.

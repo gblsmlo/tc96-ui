@@ -15,5 +15,5 @@
       "cardinality": "many"
     }
   ],
-  "reference": "patterns-chat-conversation-usages-conversation--default"
+  "reference": "patterns-chat-conversation--default"
 }

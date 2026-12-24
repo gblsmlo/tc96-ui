@@ -69,10 +69,11 @@ Loading:
 bun fmt --check packages/patterns/src/chat && bun lint --no-script packages/patterns/src/chat
 bun run typecheck && bun run lint && bun run public-api:check
 bun test packages/registry
+bun test --isolate packages/patterns/src/chat/chats-panel/
 cd apps/storybook && bunx vitest run --project=storybook src/patterns/chat/chats-panel
 ```
 
-The stories are in `apps/storybook/src/patterns/chat/chats-panel/`, on the six component pages under `Patterns/Chat/Chats Panel` (`API Reference`, `Playground`, `Stories`, `Behavior`, `Usages`, `Layouts`). `Usages` holds the inbox (`chats-panel-inbox.tsx`, which owns the sort, filters and selection with the `ViewSettings` in `actions`) and the lead qualification page (`chats-panel-lead-qualification.tsx`, formerly `Patterns/Chat/Usages/Lead Qualification`). They read `fixtures/chats.tsx` (conversations, the `instagram`, `messenger` and `whatsapp` modules of `@thesvg/icons` and the avatar) and `fixtures/leads.tsx`. Interface tests are the `play` functions of `Patterns/Chat/Chats Panel/Behavior` (root, list name, variants, actions, avatar size, item name, avatar slot, channel mark, unread, selection, `render`, skeleton status, rows, widths and row box); the pattern has no bun test left. Both theme projects run axe with `test: 'error'`.
+The stories are in `apps/storybook/src/patterns/chat/chats-panel/` (`Patterns/Chat/Chats Panel`, one file per group); the conversations and the `instagram`, `messenger` and `whatsapp` modules of `@thesvg/icons` are in `chats-panel-fixtures.tsx`. The `play` of `Behaviors` proves the click on an item, and those of `Measures` the row and skeleton sizes. What renders with no event (names, variants, channel mark, unread, selection, `render`, loading status) is in `composition/chats-panel/chats-panel.test.tsx`. Both theme projects run axe with `test: 'error'`.
 
 ## Pointers
 
