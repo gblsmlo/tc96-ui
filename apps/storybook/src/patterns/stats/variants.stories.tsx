@@ -1,18 +1,17 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
 import { MetricWidget } from '@tc96/patterns'
+import preview from '../../../.storybook/preview'
 import { StatsCanvas, statsArgs } from './stats-fixtures.tsx'
 
-const meta = {
-  title: 'Patterns/Stats/Variants',
+const meta = preview.meta({
+  args: statsArgs,
   component: MetricWidget,
   decorators: [StatsCanvas],
   tags: ['!autodocs'],
-  args: statsArgs,
-} satisfies Meta<typeof MetricWidget>
-
-export default meta
-
-type Story = StoryObj<typeof meta>
+  title: 'Patterns/Stats/Variants',
+})
 
 /** For the one card of a row that has to stand out. */
-export const Inverted: Story = { args: { tone: 'inverted' } }
+export const Inverted = meta.story({ args: { tone: 'inverted' } })
+
+/** For a number that should go down, such as a cost: its rise reads as bad. */
+export const LowerIsBetter = meta.story({ args: { lowerIsBetter: true } })
