@@ -15,7 +15,7 @@ The side panel of the details of a flow step: `FlowInspector` (the frame: header
 | `types/` | `FlowInspectorLabels` |
 | `core.ts` | React-free surface: `FlowInspectorTab`, `FlowLogEntry`, `FlowLogFilter`, `FlowStepStats`, `flowStepAbandonment`, `formatFlowDuration`, with `core.test.ts` |
 
-Import direction: `composition/` → `components/`, `hooks/`, `lib/`, `store/`, `types/`, `core.ts`; `components/` → `lib/`, `store/`, `core.ts`; `store/` → `lib/`, `types/`. From other patterns it imports `../canvas/core` (`FlowRunStatus`, `flowStatusTypes`) and, by file path, `RecordGroup` and `RecordGroupRow` of `patterns/record-group`, so details, status and logs look like a record preview; it never imports `@xyflow/react`.
+Import direction: `composition/` → `components/`, `hooks/`, `lib/`, `store/`, `types/`, `core.ts`; `components/` → `lib/`, `store/`, `core.ts`; `store/` → `lib/`, `types/`. From other patterns it imports `../canvas/core` (`FlowRunStatus`, `flowStatusTypes`) and, by file path, `RecordGroup` and `RecordGroupRow` of `patterns/record-group`, so details, status and logs look like a record preview, with `collapsible={false}` on every group; it never imports `@xyflow/react`.
 
 ## Dependents
 

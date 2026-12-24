@@ -49,7 +49,7 @@ export function FlowInspectorStatus({
       data-slot="flow-inspector-status"
     >
       {status || duration || runId ? (
-        <RecordGroup title={labels.lastRun} variant="card">
+        <RecordGroup collapsible={false} title={labels.lastRun} variant="card">
           {status ? (
             <RecordGroupRow label={labels.state}>
               <StatusBadge status={flowStatusTypes[status]}>
@@ -66,7 +66,7 @@ export function FlowInspectorStatus({
         </RecordGroup>
       ) : null}
       {stats ? (
-        <RecordGroup title={labels.testRuns} variant="card">
+        <RecordGroup collapsible={false} title={labels.testRuns} variant="card">
           <RecordGroupRow label={labels.entered}>
             {stats.entered}
           </RecordGroupRow>
