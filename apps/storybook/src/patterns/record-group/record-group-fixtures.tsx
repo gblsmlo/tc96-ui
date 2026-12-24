@@ -16,6 +16,8 @@ import {
   type RecordGroupFilterValues,
   RecordGroupItem,
   RecordGroupLink,
+  RecordGroupMetric,
+  RecordGroupMetrics,
   type RecordGroupProps,
   RecordGroupRow,
   type RecordGroupRowAlign,
@@ -73,6 +75,66 @@ export function ContractRows({
         <DateProperty readOnly value="2026-10-21" variant="plain" />
       </RecordGroupRow>
     </>
+  )
+}
+
+export function ContractInstallments() {
+  return (
+    <>
+      <RecordGroupLink
+        href="#/installments/first"
+        leading={<ReceiptIcon aria-hidden />}
+        meta={
+          <RecordStatusBadge color="var(--success-foreground)">
+            Paid
+          </RecordStatusBadge>
+        }
+      >
+        Installment 1
+      </RecordGroupLink>
+      <RecordGroupLink
+        href="#/installments/second"
+        leading={<ReceiptIcon aria-hidden />}
+        meta={<RecordStatusBadge>Scheduled</RecordStatusBadge>}
+      >
+        Installment 2
+      </RecordGroupLink>
+      <RecordGroupLink
+        href="#/installments/third"
+        leading={<ReceiptIcon aria-hidden />}
+        meta={<RecordStatusBadge>Scheduled</RecordStatusBadge>}
+      >
+        Installment 3
+      </RecordGroupLink>
+    </>
+  )
+}
+
+export function ContractMetrics() {
+  return (
+    <RecordGroupMetrics>
+      <RecordGroupMetric
+        icon={<CurrencyDollarIcon aria-hidden />}
+        label="Amount"
+        value="$ 42,000"
+      />
+      <RecordGroupMetric
+        icon={<PercentIcon aria-hidden />}
+        label="Paid"
+        progress={0.7}
+        value="70%"
+      />
+      <RecordGroupMetric
+        icon={<HashIcon aria-hidden />}
+        label="Installments"
+        value={12}
+      />
+      <RecordGroupMetric
+        icon={<CalendarDotsIcon aria-hidden />}
+        label="Next due"
+        value="Oct 21"
+      />
+    </RecordGroupMetrics>
   )
 }
 
