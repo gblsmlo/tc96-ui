@@ -109,7 +109,7 @@ export function SettingsWorkspace1({
           <>
             <SettingsRow
               description={labels.logoDescription}
-              endSlot={
+              trailing={
                 <AvatarUploadTrigger
                   initials={initials}
                   label={labels.uploadLogo}
@@ -119,7 +119,7 @@ export function SettingsWorkspace1({
               title={labels.logoTitle}
             />
             <SettingsRow
-              endSlot={
+              trailing={
                 <Input
                   aria-label={labels.nameLabel}
                   className="w-64"
@@ -131,7 +131,7 @@ export function SettingsWorkspace1({
             />
             <SettingsRow
               description={labels.urlDescription}
-              endSlot={
+              trailing={
                 <InputGroup className="w-64">
                   <InputGroupAddon>
                     <InputGroupText>{labels.urlPrefix}</InputGroupText>
@@ -149,7 +149,7 @@ export function SettingsWorkspace1({
             />
             <SettingsRow
               description={labels.timeZoneDescription}
-              endSlot={
+              trailing={
                 <Select
                   items={timeZones}
                   onValueChange={(next) => {
@@ -191,7 +191,7 @@ export function SettingsWorkspace1({
         >
           <SettingsRow
             description={labels.deleteDescription}
-            endSlot={
+            trailing={
               <Button
                 onClick={onDeleteWorkspace}
                 size="sm"

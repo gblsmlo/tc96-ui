@@ -137,7 +137,7 @@ export function SettingsAccount4({
           <>
             <SettingsRow
               description={labels.emailDescription}
-              endSlot={
+              trailing={
                 <EmailForm
                   defaultEmail={email}
                   labels={labels}
@@ -148,7 +148,7 @@ export function SettingsAccount4({
             />
             <SettingsRow
               description={labels.sessionsDescription(sessionCount)}
-              endSlot={
+              trailing={
                 onSignOutEverywhere ? (
                   <Button
                     onClick={onSignOutEverywhere}
@@ -163,7 +163,7 @@ export function SettingsAccount4({
             />
             <SettingsRow
               description={labels.deleteAccountDescription}
-              endSlot={
+              trailing={
                 onDeleteAccount ? (
                   <Button
                     onClick={onDeleteAccount}

@@ -39,13 +39,13 @@
     {
       "parent": "SettingsRow",
       "child": "Avatar",
-      "slot": "startSlot",
+      "slot": "leading",
       "cardinality": "one"
     },
     {
       "parent": "SettingsRow",
       "child": "Badge",
-      "slot": "endSlot",
+      "slot": "trailing",
       "cardinality": "many"
     },
     {
@@ -75,7 +75,7 @@
     {
       "parent": "SettingsRow",
       "child": "Select",
-      "slot": "endSlot",
+      "slot": "trailing",
       "cardinality": "one"
     }
   ],

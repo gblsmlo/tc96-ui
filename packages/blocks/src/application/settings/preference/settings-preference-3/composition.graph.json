@@ -49,7 +49,7 @@
     {
       "parent": "SettingsRow",
       "child": "Select",
-      "slot": "endSlot",
+      "slot": "trailing",
       "cardinality": "one"
     },
     {

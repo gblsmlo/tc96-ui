@@ -745,14 +745,7 @@
     "toggleTableHeaderRow",
     "useRichTextEditor"
   ],
-  "state-surface": [
-    "StateGuard",
-    "StateGuardProps",
-    "StateGuardState",
-    "StateSurface",
-    "StateSurfaceKind",
-    "StateSurfaceProps"
-  ],
+  "state-surface": ["StateSurface", "StateSurfaceKind", "StateSurfaceProps"],
   "settings": [
     "AnySettingsSchema",
     "SettingsChangeDetails",
@@ -2230,9 +2223,6 @@
     "SparklineProps",
     "StatList",
     "StatListProps",
-    "StateGuard",
-    "StateGuardProps",
-    "StateGuardState",
     "StateSurface",
     "StateSurfaceKind",
     "StateSurfaceProps",

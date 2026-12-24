@@ -96,7 +96,7 @@ export function SettingsPreference3({
         <>
           <SettingsRow
             description={labels.modeDescription}
-            endSlot={
+            trailing={
               <Select
                 items={modeOptions}
                 onValueChange={(next) => {
@@ -116,12 +116,12 @@ export function SettingsPreference3({
                 </SelectPopup>
               </Select>
             }
-            startSlot={<CircleHalfIcon aria-hidden="true" />}
+            leading={<CircleHalfIcon aria-hidden="true" />}
             title={labels.mode}
           />
           <SettingsRow
             description={labels.themeDescription}
-            endSlot={
+            trailing={
               <Select
                 items={themeOptions}
                 onValueChange={(next) => {
@@ -160,7 +160,7 @@ export function SettingsPreference3({
                 </SelectPopup>
               </Select>
             }
-            startSlot={<PaletteIcon aria-hidden="true" />}
+            leading={<PaletteIcon aria-hidden="true" />}
             title={labels.theme}
           />
         </>

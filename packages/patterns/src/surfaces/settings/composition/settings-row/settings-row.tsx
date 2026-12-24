@@ -9,8 +9,8 @@ import type { SettingsRowProps } from '../../core'
 export function SettingsRow({
   className,
   description,
-  endSlot,
-  startSlot,
+  trailing,
+  leading,
   title,
 }: Readonly<SettingsRowProps>): ReactElement {
   return (
@@ -18,12 +18,12 @@ export function SettingsRow({
       className={cn('flex items-center gap-3 py-3', className)}
       data-slot="settings-row"
     >
-      {startSlot ? (
+      {leading ? (
         <div
           className="flex shrink-0 items-center [&>svg]:size-4"
           data-slot="settings-row-start"
         >
-          {startSlot}
+          {leading}
         </div>
       ) : null}
       <div className="min-w-0 flex-1" data-slot="settings-row-heading">
@@ -40,12 +40,12 @@ export function SettingsRow({
           />
         ) : null}
       </div>
-      {endSlot ? (
+      {trailing ? (
         <div
           className="ms-3 flex shrink-0 items-center gap-2"
           data-slot="settings-row-end"
         >
-          {endSlot}
+          {trailing}
         </div>
       ) : null}
     </div>
