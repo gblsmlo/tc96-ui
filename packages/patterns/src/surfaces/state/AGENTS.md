@@ -1,16 +1,15 @@
 # State surface pattern
 
-Controlled surfaces for the state of a region: `StateSurface` shows one of five kinds (empty, no result, error, permission, not found) in place of data, and `StateGuard` mounts its children only when the state is `data`. The consumer passes the state and the copy; the pattern never fetches, maps API error codes to kinds or ships CSS.
+The surface shown in place of the data of a region: `StateSurface` shows one of five kinds (empty, no result, error, permission, not found). The consumer passes the kind and the copy; the pattern never fetches, maps API error codes to kinds or ships CSS.
 
 ## Map
 
 | Folder | Holds |
 | --- | --- |
-| `core.ts` | React-free surface: kinds tuple, kind to role map, prop types, with `core.test.ts` |
-| `composition/state-surface/` | `StateSurface` on the COSS `Empty` |
-| `composition/state-guard/` | `StateGuard` and its loading block |
+| `core.ts` | React-free surface: kinds tuple, kind to role map, prop types |
+| `composition/state-surface/` | `StateSurface` on the COSS `Empty`, with its contract tests |
 
-Import direction: `composition/state-guard/` → `composition/state-surface/` → `core.ts`. Composition imports COSS (`empty`, `spinner`), `IconFrame` from `@tc96/primitives/icon-frame` and `@phosphor-icons/react`; `core.ts` imports only React types.
+Import direction: `composition/state-surface/` → `core.ts`. Composition imports COSS (`empty`), `IconFrame` from `@tc96/primitives/icon-frame` and `@phosphor-icons/react`; `core.ts` imports only React types.
 
 ## Dependents
 
@@ -22,15 +21,13 @@ Import direction: `composition/state-guard/` → `composition/state-surface/` �
 - The role is fixed by kind and no `aria-live` is set: `error` and `permission` are `alert`, the others `status`. There is no override prop.
 - `icon` replaces the default icon inside the `IconFrame` (`shape="rounded"`, `variant="color"`, `size="xl"`); `null` removes the frame entirely. The frame is decorative and `aria-hidden`.
 - `actions` is a slot; the pattern forces no button variant.
-- Loading is not a kind: the `StateGuard` loading block is an `output` (implicit `status`) with `data-slot="state-guard-loading"` and no `data-kind`, and its `Spinner` is `aria-hidden`. The `output` is used because `jsx-a11y/prefer-tag-over-role` rejects `role="status"` on a `div`.
-- `surface` is required whenever `state` is not `data`; the loading `surface` accepts an optional description.
+- Loading is not a kind: the region draws its own skeleton, which keeps the size of the content. `StateGuard`, which switched between the data, a spinner and the surface, was removed on 2026-12-24: nothing mounted it.
 
 ## Styling
 
 | Attribute | Where |
 | --- | --- |
 | `data-kind` | the `Empty` root of `StateSurface`, one of the five kinds |
-| `data-slot="state-guard-loading"` | the loading block of `StateGuard` |
 
 - `error` and `permission` pass `color` from `STATE_SURFACE_ICON_COLORS` (`var(--destructive)`), so `IconFrame` sets the icon color and a 6% tint inline and no bg class is added. The other kinds pass no `color` and use `bg-muted/60` through `className` with the default `text-foreground`. Do not add a bg class to the colored kinds: the inline background wins.
 
@@ -40,10 +37,10 @@ Import direction: `composition/state-guard/` → `composition/state-surface/` �
 bun test --isolate packages/patterns/src/surfaces/state
 bun fmt --check packages/patterns/src/surfaces/state && bun lint --no-script packages/patterns/src/surfaces/state
 bun run typecheck && bun run lint && bun run public-api:check
-cd apps/storybook && bunx vitest run --project=storybook src/patterns/surfaces/state
+cd apps/storybook && bunx vitest run --project=storybook --project=storybook-dark src/patterns/surfaces/state
 ```
 
-Interface tests are `play` functions in `apps/storybook/src/patterns/surfaces/state/state.stories.tsx` (`Patterns/Surfaces/State`, surface and guard), and they run axe with `test: 'error'`. The bun test left is `core.test.ts`: the kinds tuple and the `@ts-expect-error` cases that require `surface` outside `data`, which only `bun run typecheck` enforces.
+The stories are in `apps/storybook/src/patterns/surfaces/state/`: `Default` is `empty` and `States` has the other four kinds. The role, the icon and the row of actions are contract tests, in `state-surface.test.tsx`.
 
 ## Pointers
 

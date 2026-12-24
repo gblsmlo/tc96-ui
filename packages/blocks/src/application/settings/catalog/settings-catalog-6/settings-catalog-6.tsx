@@ -162,7 +162,7 @@ export function SettingsCatalog6({
                             return (
                               <SettingsRow
                                 description={labels.actionType(action.type)}
-                                endSlot={
+                                trailing={
                                   <>
                                     <Switch
                                       aria-label={labels.required(action.title)}
@@ -186,7 +186,7 @@ export function SettingsCatalog6({
                                   </>
                                 }
                                 key={action.id}
-                                startSlot={
+                                leading={
                                   <IconFrame shape="rounded">
                                     <ActionIcon
                                       aria-hidden="true"

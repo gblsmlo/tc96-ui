@@ -45,7 +45,7 @@
     {
       "parent": "SettingsRow",
       "child": "IconFrame",
-      "slot": "startSlot",
+      "slot": "leading",
       "cardinality": "many"
     },
     {

@@ -106,7 +106,7 @@ export function SettingsAccount1({
               avatar: (
                 <SettingsRow
                   description={labels.avatarDescription}
-                  endSlot={
+                  trailing={
                     <AvatarUploadTrigger
                       initials={avatarInitials}
                       label={labels.uploadAvatar}

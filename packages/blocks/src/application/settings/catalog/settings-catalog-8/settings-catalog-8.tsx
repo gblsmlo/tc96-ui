@@ -73,7 +73,7 @@ function AccountRow({
           timeZone: 'UTC',
         }),
       )}
-      endSlot={
+      trailing={
         <div className="flex items-center gap-3">
           <FlagProperty
             active={Boolean(isDefault)}
@@ -91,7 +91,7 @@ function AccountRow({
           ) : null}
         </div>
       }
-      startSlot={
+      leading={
         <IconFrame shape="rounded">
           <AccountIcon aria-hidden="true" className="size-4" />
         </IconFrame>

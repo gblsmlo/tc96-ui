@@ -39,7 +39,7 @@ function EndpointRow({
   return (
     <SettingsRow
       description={`${labels.eventCount(endpoint.events)} · ${labels.lastDelivery(endpoint.lastDelivery)}`}
-      endSlot={
+      trailing={
         <div className="flex items-center gap-3">
           {endpoint.failing ? (
             <Badge variant="error">{labels.failing}</Badge>

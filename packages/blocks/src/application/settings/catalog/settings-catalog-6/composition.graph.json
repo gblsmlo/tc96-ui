@@ -83,13 +83,13 @@
     {
       "parent": "SettingsRow",
       "child": "Switch",
-      "slot": "endSlot",
+      "slot": "trailing",
       "cardinality": "many"
     },
     {
       "parent": "SettingsRow",
       "child": "IconFrame",
-      "slot": "startSlot",
+      "slot": "leading",
       "cardinality": "many"
     },
     {

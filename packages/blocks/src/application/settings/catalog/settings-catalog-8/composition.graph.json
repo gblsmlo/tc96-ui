@@ -49,13 +49,13 @@
     {
       "parent": "SettingsRow",
       "child": "IconFrame",
-      "slot": "startSlot",
+      "slot": "leading",
       "cardinality": "one"
     },
     {
       "parent": "SettingsRow",
       "child": "FlagProperty",
-      "slot": "endSlot",
+      "slot": "trailing",
       "cardinality": "one"
     },
     {
