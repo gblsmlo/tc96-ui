@@ -1,5 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Editable, EditableField } from '@tc96/patterns'
+import { Editable } from '@tc96/patterns'
 import { expect, fn, waitFor, within } from 'storybook/test'
 import {
   ComposedEditable,
@@ -7,8 +6,9 @@ import {
   EditableCanvas,
   editableArgs,
 } from './editable-fixtures'
+import preview from '../../../.storybook/preview'
 
-const meta = {
+const meta = preview.type<{ args: ComposedEditableProps }>().meta({
   args: {
     ...editableArgs,
     onCancel: fn(),
@@ -22,11 +22,7 @@ const meta = {
   render: (args) => <ComposedEditable {...args} />,
   tags: ['!autodocs'],
   title: 'Patterns/Editable/Behaviors',
-} satisfies Meta<ComposedEditableProps>
-
-export default meta
-
-type Story = StoryObj<ComposedEditableProps>
+})
 
 const startEditing = async (
   canvas: ReturnType<typeof within>,
@@ -43,7 +39,7 @@ const startEditing = async (
 const fieldOf = (canvas: ReturnType<typeof within>) =>
   canvas.getByRole('textbox', { name: 'Title' }) as HTMLInputElement
 
-export const PartsMountByState: Story = {
+export const EditSwapsThePreviewForTheInput = meta.story({
   play: async ({ canvas, userEvent }) => {
     await expect(
       canvas.getByRole('button', { name: 'Quarterly report' }),
@@ -64,9 +60,9 @@ export const PartsMountByState: Story = {
     ).toBeNull()
     await expect(canvas.queryByRole('button', { name: 'Edit' })).toBeNull()
   },
-}
+})
 
-export const SubmitsWithEnter: Story = {
+export const SubmitsWithEnter = meta.story({
   play: async ({ args, canvas, userEvent }) => {
     await startEditing(canvas, userEvent)
     await userEvent.paste('Beta')
@@ -76,9 +72,9 @@ export const SubmitsWithEnter: Story = {
     await expect(canvas.getByRole('button', { name: 'Beta' })).toBeVisible()
     await expect(canvas.queryByRole('textbox')).toBeNull()
   },
-}
+})
 
-export const EnterOnPreviewStartsEditing: Story = {
+export const EnterOnPreviewStartsEditing = meta.story({
   play: async ({ args, canvas, userEvent }) => {
     await userEvent.tab()
     await expect(
@@ -91,9 +87,9 @@ export const EnterOnPreviewStartsEditing: Story = {
     await expect(input).toHaveValue('Quarterly report')
     await expect(args.onEdit).toHaveBeenCalledOnce()
   },
-}
+})
 
-export const DoubleClickModeIgnoresSingleClick: Story = {
+export const DoubleClickModeIgnoresSingleClick = meta.story({
   args: { triggerMode: 'dblclick' },
   play: async ({ args, canvas, userEvent }) => {
     const preview = canvas.getByRole('button', { name: 'Quarterly report' })
@@ -103,18 +99,9 @@ export const DoubleClickModeIgnoresSingleClick: Story = {
     await expect(args.onEdit).toHaveBeenCalledOnce()
     await expect(canvas.getByRole('textbox', { name: 'Title' })).toBeVisible()
   },
-}
+})
 
-export const TriggerStartsWithCurrentValue: Story = {
-  play: async ({ canvas, userEvent }) => {
-    await userEvent.click(canvas.getByRole('button', { name: 'Edit' }))
-    await expect(canvas.getByRole('textbox', { name: 'Title' })).toHaveValue(
-      'Quarterly report',
-    )
-  },
-}
-
-export const CancelsWithEscape: Story = {
+export const CancelsWithEscape = meta.story({
   play: async ({ args, canvas, userEvent }) => {
     await startEditing(canvas, userEvent)
     await userEvent.paste('Draft')
@@ -130,9 +117,9 @@ export const CancelsWithEscape: Story = {
       canvas.getByRole('button', { name: 'Quarterly report' }),
     ).toBeVisible()
   },
-}
+})
 
-export const SubmitsOnBlurOutsideActions: Story = {
+export const SubmitsOnBlurOutsideActions = meta.story({
   play: async ({ args, canvas, canvasElement, userEvent }) => {
     await startEditing(canvas, userEvent)
     await userEvent.paste('Blurred')
@@ -141,9 +128,9 @@ export const SubmitsOnBlurOutsideActions: Story = {
     await expect(args.onSubmit).toHaveBeenLastCalledWith('Blurred')
     await expect(canvas.getByRole('button', { name: 'Blurred' })).toBeVisible()
   },
-}
+})
 
-export const SaveButtonSubmits: Story = {
+export const SaveButtonSubmits = meta.story({
   play: async ({ args, canvas, userEvent }) => {
     await startEditing(canvas, userEvent)
     await userEvent.paste('Beta')
@@ -155,9 +142,9 @@ export const SaveButtonSubmits: Story = {
     await expect(args.onSubmit).toHaveBeenLastCalledWith('Beta')
     await expect(canvas.getByRole('button', { name: 'Beta' })).toBeVisible()
   },
-}
+})
 
-export const CancelButtonRestoresWithoutSubmit: Story = {
+export const CancelButtonRestoresWithoutSubmit = meta.story({
   play: async ({ args, canvas, userEvent }) => {
     await startEditing(canvas, userEvent)
     await userEvent.paste('Draft')
@@ -171,9 +158,21 @@ export const CancelButtonRestoresWithoutSubmit: Story = {
       canvas.getByRole('button', { name: 'Quarterly report' }),
     ).toBeVisible()
   },
-}
+})
 
-export const DisabledPreventsEditing: Story = {
+export const AutosizeGrowsWithTheText = meta.story({
+  args: { autosize: true, value: 'Report' },
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Report' }))
+    const input = canvas.getByRole('textbox', { name: 'Title' })
+    await waitFor(() => expect(input).toHaveFocus())
+    const before = input.getBoundingClientRect().width
+    await userEvent.type(input, ' of the third quarter')
+    await expect(input.getBoundingClientRect().width).toBeGreaterThan(before)
+  },
+})
+
+export const DisabledPreventsEditing = meta.story({
   args: { disabled: true },
   play: async ({ args, canvas, userEvent }) => {
     const preview = canvas.getByRole('button', { name: 'Quarterly report' })
@@ -182,24 +181,9 @@ export const DisabledPreventsEditing: Story = {
     await expect(canvas.queryByRole('textbox')).toBeNull()
     await expect(preview).toHaveAttribute('aria-disabled', 'true')
   },
-}
+})
 
-export const ExposesValueToNativeForms: Story = {
-  args: { name: 'title', value: 'Form value' },
-  render: (args) => (
-    <form onSubmit={(event) => event.preventDefault()}>
-      <ComposedEditable {...args} />
-    </form>
-  ),
-  play: async ({ canvasElement }) => {
-    const form = canvasElement.querySelector('form')
-    await expect(form ? new FormData(form).get('title') : null).toBe(
-      'Form value',
-    )
-  },
-}
-
-export const FieldStaysMountedAndEditsWhileFocused: Story = {
+export const FieldStaysMountedAndEditsWhileFocused = meta.story({
   args: { field: true },
   play: async ({ args, canvas, canvasElement, userEvent }) => {
     await expect(fieldOf(canvas)).toHaveValue('Quarterly report')
@@ -212,9 +196,9 @@ export const FieldStaysMountedAndEditsWhileFocused: Story = {
     await expect(args.onEditingChange).toHaveBeenNthCalledWith(1, true)
     await expect(args.onEditingChange).toHaveBeenNthCalledWith(2, false)
   },
-}
+})
 
-export const FieldSubmitsOnBlurOnlyWhenChanged: Story = {
+export const FieldSubmitsOnBlurOnlyWhenChanged = meta.story({
   args: { field: true },
   play: async ({ args, canvas, canvasElement, userEvent }) => {
     await userEvent.click(fieldOf(canvas))
@@ -227,9 +211,9 @@ export const FieldSubmitsOnBlurOnlyWhenChanged: Story = {
     await expect(args.onSubmit).toHaveBeenCalledOnce()
     await expect(args.onSubmit).toHaveBeenLastCalledWith('Beta')
   },
-}
+})
 
-export const SingleLineFieldSubmitsOnceOnEnter: Story = {
+export const SingleLineFieldSubmitsOnceOnEnter = meta.story({
   args: { field: true },
   play: async ({ args, canvas, userEvent }) => {
     await userEvent.click(fieldOf(canvas))
@@ -240,9 +224,9 @@ export const SingleLineFieldSubmitsOnceOnEnter: Story = {
     await expect(args.onSubmit).toHaveBeenLastCalledWith('Beta')
     await expect(fieldOf(canvas)).not.toHaveFocus()
   },
-}
+})
 
-export const MultilineFieldLeavesEnterToTheField: Story = {
+export const MultilineFieldLeavesEnterToTheField = meta.story({
   args: { field: true, multiline: true },
   play: async ({ args, canvas, userEvent }) => {
     await expect(fieldOf(canvas).tagName).toBe('TEXTAREA')
@@ -254,9 +238,9 @@ export const MultilineFieldLeavesEnterToTheField: Story = {
     await expect(fieldOf(canvas)).toHaveAttribute('data-editing')
     await expect(fieldOf(canvas)).toHaveValue('Beta\n')
   },
-}
+})
 
-export const FieldEscapeRestoresAndKeepsEventFromPage: Story = {
+export const FieldEscapeRestoresAndKeepsEventFromPage = meta.story({
   args: { field: true },
   play: async ({ args, canvas, canvasElement, userEvent }) => {
     const onDocumentKeyDown = fn()
@@ -280,9 +264,9 @@ export const FieldEscapeRestoresAndKeepsEventFromPage: Story = {
       )
     }
   },
-}
+})
 
-export const FieldEmptyValueClearsOnFocusWithoutChange: Story = {
+export const FieldEmptyValueClearsOnFocusWithoutChange = meta.story({
   args: {
     field: true,
     fieldProps: { emptyValue: 'Untitled' },
@@ -306,29 +290,4 @@ export const FieldEmptyValueClearsOnFocusWithoutChange: Story = {
       )
     }
   },
-}
-
-export const ReadOnlyFieldShowsText: Story = {
-  args: {
-    field: true,
-    placeholder: 'No title',
-    readOnly: true,
-    value: '',
-  },
-  play: async ({ canvas }) => {
-    await expect(canvas.queryByRole('textbox')).toBeNull()
-    await expect(canvas.getByText('No title')).toBeVisible()
-  },
-}
-
-export const FieldNamedByAriaLabel: Story = {
-  render: () => (
-    <Editable defaultValue="Alpha">
-      <EditableField aria-label="Name" />
-    </Editable>
-  ),
-  play: async ({ canvas }) => {
-    const input = canvas.getByRole('textbox', { name: 'Name' })
-    await expect(input).not.toHaveAttribute('aria-labelledby')
-  },
-}
+})

@@ -1,4 +1,3 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
 import {
   Editable,
   EditableArea,
@@ -12,39 +11,26 @@ import {
   EditableTrigger,
 } from '@tc96/patterns'
 import { fn } from 'storybook/test'
+import preview from '../../../.storybook/preview'
+import {
+  ComposedEditable,
+  type ComposedEditableProps,
+  EditableCanvas,
+  editableArgs,
+} from './editable-fixtures'
 
-const meta = {
+const meta = preview.type<{ args: ComposedEditableProps }>().meta({
   args: {
-    defaultValue: 'Quarterly report',
+    ...editableArgs,
     onCancel: fn(),
     onEdit: fn(),
     onEditingChange: fn(),
     onSubmit: fn(),
     onValueChange: fn(),
-    placeholder: 'Add a title',
   },
   component: Editable,
-  decorators: [
-    (Story) => (
-      <div className="w-sm max-w-full">
-        <Story />
-      </div>
-    ),
-  ],
-  render: (args) => (
-    <Editable {...args}>
-      <EditableLabel>Title</EditableLabel>
-      <EditableArea>
-        <EditablePreview />
-        <EditableInput />
-      </EditableArea>
-      <EditableTrigger>Edit</EditableTrigger>
-      <EditableToolbar>
-        <EditableSubmit>Save</EditableSubmit>
-        <EditableCancel>Cancel</EditableCancel>
-      </EditableToolbar>
-    </Editable>
-  ),
+  decorators: [EditableCanvas],
+  render: (args) => <ComposedEditable {...args} />,
   subcomponents: {
     EditableArea,
     EditableCancel,
@@ -58,10 +44,6 @@ const meta = {
   },
   tags: ['autodocs'],
   title: 'Patterns/Editable',
-} satisfies Meta<typeof Editable>
+})
 
-export default meta
-
-type Story = StoryObj<typeof meta>
-
-export const Default: Story = {}
+export const Default = meta.story()
