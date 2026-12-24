@@ -6,7 +6,7 @@ The frame of an application ([ADR 0017](../../../../.specs/adr/0017-app-shell-pa
 
 | Folder | Holds |
 | --- | --- |
-| `composition/app-shell/` | `AppShell`: the provider of the open state, the labels, the link renderer and the `layout` |
+| `composition/app-shell/` | `AppShell`: the provider of the open state, the labels, the link renderer and the `layout`, with the contract tests of the parts |
 | `composition/app-shell-sidebar/` | `AppShellSidebar`, its header, title, content and footer, and the `rail` and `panel` columns |
 | `composition/app-shell-main/` | `AppShellMain`, its header with the breadcrumb, body and footer |
 | `composition/app-shell-<part>/` | one ready part each: navigation, search, workspace switcher, user menu, back button, notifications, projects, usage, sections |

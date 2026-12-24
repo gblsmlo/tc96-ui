@@ -49,6 +49,6 @@ Vamos criar o pattern `app-shell` (`packages/patterns/src/app-shell`, `@tc96/ui/
 
 | Invariante | Tipo | Como verificar |
 | --- | --- | --- |
-| Um menu maior que a sidebar alcança o começo e o fim em `center` e `bottom` | component | stories `LongCenteredMenuReachesBothEnds` e `LongBottomMenuReachesBothEnds` de `Patterns/AppShell/Behaviors` |
+| Um menu maior que a sidebar alcança o começo e o fim em `center` e `bottom` | component | stories `LongCenteredMenuReachesBothEnds` e `LongBottomMenuReachesBothEnds` de `Patterns/AppShell/Measures` |
 | As peças não aceitam `className` | static | `rg 'className\??:' packages/patterns/src/app-shell` volta vazio |
 | Uma peça fora do `AppShell` lança erro | unit | `bun run test:scope app-shell` |
