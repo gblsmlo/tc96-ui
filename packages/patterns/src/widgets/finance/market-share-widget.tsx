@@ -13,9 +13,7 @@ import {
   type TrendIndicatorLabels,
 } from '../shared/trend-indicator'
 import { WidgetHeader } from '../shared/widget-header'
-import { WidgetPeriodToggle } from '../shared/widget-period-toggle'
 import { WidgetShell } from '../shared/widget-shell'
-import type { WidgetPeriodOption } from '../types'
 
 /** One segment of a `ShareBar`. */
 export interface MarketShareSegment {
@@ -74,7 +72,7 @@ export function ShareBar({
       {segments.map((segment, index) => {
         const share = total ? Math.max(0, segment.value) / total : 0
         return (
-          // Sem min-w-0: um segmento estreito cresce até caber a variação.
+          // No min-w-0: a narrow segment grows until its change fits.
           <li
             className="flex flex-col"
             data-slot="share-bar-segment"
@@ -112,9 +110,12 @@ export function ShareBar({
 }
 
 /** Props of `MarketShareWidget`. */
-export interface MarketShareWidgetProps<
-  TPeriod extends string = string,
-> extends Omit<ComponentProps<'div'>, 'title' | 'children'> {
+export interface MarketShareWidgetProps extends Omit<
+  ComponentProps<'div'>,
+  'children' | 'title'
+> {
+  /** Control shown at the end of the header, such as a `WidgetPeriodToggle`, a link or a menu. */
+  action?: ReactNode
   /** Content below the bar, usually an `AssetList`. */
   children?: ReactNode
   /**
@@ -127,14 +128,6 @@ export interface MarketShareWidgetProps<
   endLabel?: ReactNode
   /** Locale used for the share announced to screen readers. */
   locale?: string
-  /** Called with the chosen period. */
-  onPeriodChange?: (period: TPeriod) => void
-  /** Active period. */
-  period?: TPeriod
-  /** Accessible name of the period toggle. */
-  periodLabel?: string
-  /** Periods offered in the header toggle; no toggle when omitted. */
-  periods?: readonly WidgetPeriodOption<TPeriod>[]
   /** Segments in display order. */
   segments: readonly MarketShareSegment[]
   /** Caption under the start of the bar. */
@@ -144,22 +137,19 @@ export interface MarketShareWidgetProps<
 }
 
 /** Card with a share bar by segment and room for a list below it. */
-export function MarketShareWidget<TPeriod extends string = string>({
+export function MarketShareWidget({
+  action,
   changeFormat,
   children,
   className,
   endLabel,
   locale,
-  onPeriodChange,
-  period,
-  periodLabel,
-  periods,
   segments,
   startLabel,
   title,
   trendLabels,
   ...props
-}: Readonly<MarketShareWidgetProps<TPeriod>>): ReactElement {
+}: Readonly<MarketShareWidgetProps>): ReactElement {
   const titleId = useId()
 
   return (
@@ -170,20 +160,7 @@ export function MarketShareWidget<TPeriod extends string = string>({
       data-widget="market-share"
       {...props}
     >
-      <WidgetHeader
-        action={
-          periods?.length ? (
-            <WidgetPeriodToggle
-              options={periods}
-              {...(period === undefined ? {} : { value: period })}
-              {...(onPeriodChange ? { onValueChange: onPeriodChange } : {})}
-              {...(periodLabel ? { 'aria-label': periodLabel } : {})}
-            />
-          ) : null
-        }
-        title={title}
-        titleId={titleId}
-      />
+      <WidgetHeader action={action} title={title} titleId={titleId} />
       <CardPanel className="grid gap-5">
         <div className="grid gap-2">
           <ShareBar

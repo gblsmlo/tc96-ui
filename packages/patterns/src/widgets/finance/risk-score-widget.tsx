@@ -8,9 +8,6 @@ import { WidgetHeader } from '../shared/widget-header'
 import { WidgetShell } from '../shared/widget-shell'
 import type { WidgetTone } from '../types'
 
-/** A label and value pair shown above the meter. */
-export type RiskScoreStat = WidgetStat
-
 /** Props of `RiskScoreWidget`. */
 export interface RiskScoreWidgetProps extends Omit<
   ComponentProps<'div'>,
@@ -34,12 +31,12 @@ export interface RiskScoreWidgetProps extends Omit<
   /** Current score, drawn on the scale. */
   score: number
   /** Figures shown above the meter. */
-  stats?: readonly RiskScoreStat[]
+  stats?: readonly WidgetStat[]
   /** Card heading; also names the card region. */
   title: ReactNode
   /**
-   * Cor do trecho preenchido. O widget não interpreta a pontuação: qual faixa
-   * é boa ou ruim é regra do consumidor.
+   * Color of the filled part. The widget does not judge the score: which range
+   * is good or bad is the caller's rule. Defaults to `success`.
    */
   tone?: WidgetTone
 }

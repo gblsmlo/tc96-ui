@@ -41,8 +41,8 @@ export const riskScoreWidgetPtBr = {
 }
 
 export const transactionsWidgetPtBr = {
-  collapseLabel: 'Ver menos',
   emptyLabel: 'Sem transações',
+  expand: { collapseLabel: 'Ver menos' },
 }
 
 export const achievementsWidgetPtBr = {

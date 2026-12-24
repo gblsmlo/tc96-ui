@@ -5,7 +5,7 @@ export type TrendDirection = 'down' | 'flat' | 'up'
 export interface WidgetPeriodOption<TPeriod extends string = string> {
   /** Text shown on the toggle item. */
   label: string
-  /** Identifier passed to `onPeriodChange` when the item is selected. */
+  /** Identifier passed to `onValueChange` when the item is selected. */
   value: TPeriod
 }
 

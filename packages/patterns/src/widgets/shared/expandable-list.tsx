@@ -17,7 +17,7 @@ export interface WidgetExpandProps {
   defaultExpanded?: boolean
   /**
    * Label of the expand button; receives the number of hidden rows. Defaults
-   * to `Ver todas (+N)`.
+   * to `View all (+N)`.
    */
   expandLabel?: (hidden: number) => ReactNode
   /** Controls the expanded state. */
@@ -43,9 +43,9 @@ export interface ExpandableListProps<TItem> extends WidgetExpandProps {
 }
 
 /** Rows shown by default while an expandable list is collapsed. */
-export const defaultVisibleCount = 5
+const defaultVisibleCount = 5
 /** Default height in pixels of an expanded list before it scrolls. */
-export const defaultExpandMaxHeight = 420
+const defaultExpandMaxHeight = 420
 
 function defaultExpandLabel(hidden: number): ReactNode {
   return `View all (+${hidden})`

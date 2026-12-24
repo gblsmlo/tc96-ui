@@ -14,9 +14,7 @@ import {
   type TrendIndicatorLabels,
 } from '../shared/trend-indicator'
 import { WidgetHeader } from '../shared/widget-header'
-import { WidgetPeriodToggle } from '../shared/widget-period-toggle'
 import { WidgetShell } from '../shared/widget-shell'
-import type { WidgetPeriodOption } from '../types'
 
 /** One point of the balance chart. */
 export interface BalancePoint {
@@ -27,9 +25,12 @@ export interface BalancePoint {
 }
 
 /** Props of `BalanceWidget`. */
-export interface BalanceWidgetProps<
-  TPeriod extends string = string,
-> extends Omit<ComponentProps<'div'>, 'children' | 'title'> {
+export interface BalanceWidgetProps extends Omit<
+  ComponentProps<'div'>,
+  'children' | 'title'
+> {
+  /** Control shown at the end of the header, such as a `WidgetPeriodToggle`, a link or a menu. */
+  action?: ReactNode
   /**
    * Change of the balance as a ratio (`0.0044`); the trend badge is hidden
    * when omitted.
@@ -54,14 +55,6 @@ export interface BalanceWidgetProps<
   format?: AmountFormatOptions
   /** Chart height in pixels. Defaults to 160. */
   height?: number
-  /** Called with the chosen period. */
-  onPeriodChange?: (period: TPeriod) => void
-  /** Active period. */
-  period?: TPeriod
-  /** Accessible name of the period toggle. */
-  periodLabel?: string
-  /** Periods offered in the header toggle; no toggle when omitted. */
-  periods?: readonly WidgetPeriodOption<TPeriod>[]
   /** Card heading; also names the card region. */
   title: ReactNode
   /** Current balance shown above the chart. */
@@ -74,7 +67,8 @@ const pointValue = (point: BalancePoint) => point.value
 /**
  * Card with the current balance, its change and an area chart of its history.
  */
-export function BalanceWidget<TPeriod extends string = string>({
+export function BalanceWidget({
+  action,
   change,
   changeFormat,
   changeLabel,
@@ -84,15 +78,11 @@ export function BalanceWidget<TPeriod extends string = string>({
   data,
   format,
   height = 160,
-  onPeriodChange,
-  period,
-  periodLabel,
-  periods,
   title,
   value,
   trendLabels,
   ...props
-}: Readonly<BalanceWidgetProps<TPeriod>>): ReactElement {
+}: Readonly<BalanceWidgetProps>): ReactElement {
   const titleId = useId()
   const chartName = chartLabel ?? (typeof title === 'string' ? title : 'Chart')
 
@@ -104,20 +94,7 @@ export function BalanceWidget<TPeriod extends string = string>({
       data-widget="balance"
       {...props}
     >
-      <WidgetHeader
-        action={
-          periods?.length ? (
-            <WidgetPeriodToggle
-              options={periods}
-              {...(period === undefined ? {} : { value: period })}
-              {...(onPeriodChange ? { onValueChange: onPeriodChange } : {})}
-              {...(periodLabel ? { 'aria-label': periodLabel } : {})}
-            />
-          ) : null
-        }
-        title={title}
-        titleId={titleId}
-      />
+      <WidgetHeader action={action} title={title} titleId={titleId} />
       <CardPanel className="grid gap-5">
         <div className="grid gap-2">
           <Amount

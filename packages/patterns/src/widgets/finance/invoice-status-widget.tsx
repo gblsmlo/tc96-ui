@@ -43,10 +43,8 @@ export interface InvoiceStatusWidgetProps extends Omit<
   countLabel?: (count: number) => ReactNode
   /** Collapse settings of the status list. */
   expand?: WidgetExpandProps
-  /** Intl formatting options for the amounts. */
+  /** Intl formatting options for the amounts; its `locale` also writes the shares read by screen readers. */
   format?: AmountFormatOptions
-  /** Locale used for the share announced to screen readers. */
-  locale?: string
   /** Statuses in display order. */
   statuses: readonly InvoiceStatus[]
   /** Card heading; also names the card region. */
@@ -69,7 +67,6 @@ export function InvoiceStatusWidget({
   countLabel,
   expand,
   format,
-  locale,
   statuses,
   title,
   totalLabel = 'Total outstanding',
@@ -104,7 +101,7 @@ export function InvoiceStatusWidget({
             label: status.label,
             value: status.value,
           }))}
-          {...(locale ? { locale } : {})}
+          {...(format?.locale ? { locale: format.locale } : {})}
         />
         <ExpandableList items={statuses} {...expand}>
           {(shown) => (
