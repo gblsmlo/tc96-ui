@@ -1,43 +1,36 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Collection } from '@tc96/patterns'
+import preview from '../../../.storybook/preview'
 import { metaComponent } from '../../test-utils/meta-component'
 import {
   CollectionCanvas,
-  EntriesCollection,
   entries,
   entryCatalogs,
   layoutsParts,
   layoutsView,
 } from './collection-fixtures'
+import { EntriesCollection } from './fixtures/entries'
+import { SubRecordTasks } from './fixtures/sub-record-tasks'
 
-const meta = {
-  component: metaComponent(Collection),
+const meta = preview.meta({
+  component: metaComponent<object>(Collection),
   decorators: [CollectionCanvas],
-  parameters: {
-    controls: { disable: true },
-    docs: { source: { inlineLimit: 700 } },
-    layout: 'padded',
-  },
+  parameters: { controls: { disable: true }, layout: 'padded' },
   tags: ['!autodocs'],
   title: 'Patterns/Collection/Layouts',
-} satisfies Meta<typeof EntriesCollection>
-
-export default meta
-
-type Story = StoryObj<typeof meta>
+})
 
 /** The same records as a spreadsheet, with in-place editing. */
-export const DataGrid: Story = {
+export const DataGrid = meta.story({
   render: () => <EntriesCollection layout="datagrid" />,
-}
+})
 
 /** Records as rows, with the list header and the fields of the visible columns. */
-export const List: Story = {
+export const List = meta.story({
   render: () => <EntriesCollection layout="list" />,
-}
+})
 
-/** When each record is a card in a grid rather than a table row. */
-export const Gallery: Story = {
+/** Records as cards in a grid. */
+export const Gallery = meta.story({
   render: () => (
     <Collection
       locale="pt-BR"
@@ -48,14 +41,19 @@ export const Gallery: Story = {
       records={entries}
     />
   ),
-}
+})
 
 /** Records as cards in columns of the active grouping. */
-export const Kanban: Story = {
+export const Kanban = meta.story({
   render: () => <EntriesCollection layout="kanban" />,
-}
+})
 
 /** Records placed by their due date on the calendar. */
-export const Calendar: Story = {
+export const Calendar = meta.story({
   render: () => <EntriesCollection layout="calendar" />,
-}
+})
+
+/** Records with their sub-records in rows under them, for a definition with `subRecords`. */
+export const Tree = meta.story({
+  render: () => <SubRecordTasks defaultState={{ expandedIds: ['t1'] }} />,
+})

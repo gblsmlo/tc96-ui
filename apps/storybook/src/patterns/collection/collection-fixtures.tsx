@@ -4,10 +4,9 @@ import {
   EnvelopeSimpleIcon,
   TrayIcon,
 } from '@phosphor-icons/react'
-import type { ArgTypes, Decorator } from '@storybook/react-vite'
+import type { Decorator } from '@storybook/react-vite'
 import type { CalendarDate } from '@tc96/core/helpers/calendar-date'
 import { formatDate } from '@tc96/core/helpers/date'
-import type { CollectionLayout } from '@tc96/patterns'
 import {
   type CalendarRecordReschedule,
   type CalendarViewMode,
@@ -35,7 +34,6 @@ import {
   ListRowTitle,
   ListRowTrailing,
 } from '@tc96/patterns'
-import type { CollectionFrameHeight } from '@tc96/patterns/collection/composition/collection-frame'
 import { Badge } from '@tc96/primitives/badge'
 import {
   Card,
@@ -47,7 +45,6 @@ import {
 import { Text } from '@tc96/primitives/text'
 import { ToggleGroup, ToggleGroupItem } from '@tc96/primitives/toggle-group'
 
-import { EntriesCollection } from './fixtures/entries'
 import {
   emptyValueLabels,
   propertyLabels,
@@ -58,82 +55,6 @@ export const CollectionCanvas: Decorator = (Story) => (
     <Story />
   </div>
 )
-
-export { EntriesCollection }
-
-export const collectionLayouts = [
-  'datatable',
-  'list',
-  'datagrid',
-  'gallery',
-  'kanban',
-  'calendar',
-] as const satisfies readonly CollectionLayout[]
-
-export const collectionFrameHeights = [
-  'fill',
-  'content',
-] as const satisfies readonly CollectionFrameHeight[]
-
-export interface CollectionControls {
-  action: boolean
-  actionLabel: string
-  empty: boolean
-  emptyMessage: string
-  height: CollectionFrameHeight
-  layout: CollectionLayout
-  loading: boolean
-  pagination: boolean
-  toolbar: boolean
-}
-
-export const collectionControlArgTypes: Partial<ArgTypes<CollectionControls>> =
-  {
-    action: {
-      control: 'boolean',
-      description: 'Adds an `Action` at the end of the toolbar.',
-    },
-    actionLabel: {
-      control: 'text',
-      description: 'The `label` of `Action`.',
-    },
-    empty: {
-      control: 'boolean',
-      description:
-        'Passes a collection with no records; each layout shows its empty state.',
-    },
-    emptyMessage: {
-      control: 'text',
-      description: 'The `emptyMessage` of `CollectionLayoutOutlet`.',
-    },
-    height: {
-      control: 'inline-radio',
-      description:
-        'The `height` of `CollectionFrame`. `fill` takes the free height and scrolls the body; `content` grows with the records and keeps the footer in view, so the page grows past the viewport.',
-      options: collectionFrameHeights,
-    },
-    layout: {
-      control: 'select',
-      description:
-        'The `layout` of the `CollectionProvider` preferences: the layout `CollectionLayoutOutlet` mounts. The modes of `ViewSettings` switch it too.',
-      options: collectionLayouts,
-    },
-    loading: {
-      control: 'boolean',
-      description:
-        'The `loading` of `CollectionLayoutOutlet`, which the active layout takes.',
-    },
-    pagination: {
-      control: 'boolean',
-      description:
-        'Adds a `CollectionFrameFooter` with the pagination of the Data Table, Data Grid, List and Gallery. Without it every record renders.',
-    },
-    toolbar: {
-      control: 'boolean',
-      description:
-        'Adds the `CollectionFrameHeader` with the toolbar: `ViewSwitcher`, `ViewSettings` and the action.',
-    },
-  }
 
 export interface Entry {
   archived?: boolean
