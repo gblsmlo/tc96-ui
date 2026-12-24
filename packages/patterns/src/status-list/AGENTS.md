@@ -35,12 +35,13 @@ Import direction: `composition/` → `store/`, `lib/`, `core.ts`. No import into
 ## Verify
 
 ```bash
+bun test --isolate packages/patterns/src/status-list
 bun run typecheck && bun run storybook:typecheck
 bun run ui-registry:check && bun run lint && bun run public-api:check
 cd apps/storybook && bunx vitest run --project=storybook src/patterns/status-list
 ```
 
-The stories are in `apps/storybook/src/patterns/status-list/`, on `Patterns/StatusList`: API Reference, Playground, Behavior (the announcement rule, the named list with hidden icons, each status on its row, the action) and Usages (`NextSteps`, `ImportProgress`). The pattern has no bun tests.
+The stories are in `apps/storybook/src/patterns/status-list/`, on `Patterns/StatusList`: Default, Variants (the statuses Default does not show) and Behaviors (the announcement rule). `record-status-list.test.tsx` covers what needs no event: the named list, the status of each row, the hidden icons and the item outside a list.
 
 ## Pointers
 
