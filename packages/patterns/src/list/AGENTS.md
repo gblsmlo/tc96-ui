@@ -41,12 +41,13 @@ Import direction: `composition/` → `lib/`, `core.ts`. No import into another p
 bun fmt --check packages/patterns/src/list apps/storybook/src/patterns/list && bun lint --no-script packages/patterns/src/list apps/storybook/src/patterns/list
 bun run typecheck && bun run storybook:typecheck
 bun run ui-registry:check && bun run lint && bun run public-api:check
-cd apps/storybook && bunx vitest run src/patterns/list
+bun test --isolate packages/patterns/src/list/
+cd apps/storybook && bunx vitest run src/patterns/list/
 ```
 
-The stories are in `apps/storybook/src/patterns/list/`, on the five pages of `Patterns/List`; the plays run in the light and dark projects with axe. The pattern has no bun tests.
+The stories are in `apps/storybook/src/patterns/list/`, one file per story group of `Patterns/List`; the plays run in the light and dark projects with axe. `composition/list/list.test.tsx` covers the parts and the element the row renders from its props.
 
 ## Pointers
 
 - Public API: `index.ts` and the `list` entry of `docs/architecture/public-api-exports.json`.
-- `Patterns/List` (`apps/storybook/src/patterns/list/list.stories.tsx`), with the generated `Doc` page: the consumer contract of the three uses.
+- `Patterns/List` (`apps/storybook/src/patterns/list/list.stories.tsx`), with the generated `Doc` page: the consumer contract. The rows in use are the blocks of `packages/blocks/src/application/list/`.
