@@ -6,13 +6,14 @@ import {
 } from '@tc96/patterns'
 import { Button } from '@tc96/primitives/button'
 import { expect, fn, screen, waitFor } from 'storybook/test'
-import preview from '../../../../.storybook/preview'
+import preview from '../../../.storybook/preview'
 import {
   generalHeader,
   generalSettings,
   settingsIcons,
+  SettingSurfaceCanvas,
   settingsParameters,
-} from './settings-fixtures.tsx'
+} from './setting-surface-fixtures.tsx'
 
 type BehaviorsArgs = {
   onAction: () => void
@@ -21,6 +22,7 @@ type BehaviorsArgs = {
 
 const meta = preview.type<{ args: BehaviorsArgs }>().meta({
   args: { onAction: fn(), onValueChange: fn() },
+  decorators: [SettingSurfaceCanvas],
   parameters: settingsParameters,
   render: ({ onValueChange }) => (
     <SettingsSection header={generalHeader}>
@@ -32,7 +34,7 @@ const meta = preview.type<{ args: BehaviorsArgs }>().meta({
     </SettingsSection>
   ),
   tags: ['!autodocs'],
-  title: 'Patterns/Surfaces/Settings/Behaviors',
+  title: 'Patterns/SettingSurface/Behaviors',
 })
 
 const saved = (next: Readonly<Record<string, unknown>>) => ({
