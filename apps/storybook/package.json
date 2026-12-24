@@ -8,7 +8,7 @@
     "lint:ci": "bun lint --no-script .storybook src vite.config.ts vitest.config.ts",
     "pr-ops:format": "bun fmt .storybook src vite.config.ts vitest.config.ts && bun lint --no-script --fix .storybook src vite.config.ts vitest.config.ts",
     "test": "vitest run",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "NODE_OPTIONS=--max-old-space-size=5120 tsc --noEmit"
   },
   "dependencies": {
     "@base-ui/react": "1.8.0",

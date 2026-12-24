@@ -18,7 +18,7 @@
     "sync:coss": "bun scripts/sync-coss.ts",
     "themes:build": "bun packages/themes/scripts/build-themes.ts",
     "themes:check": "bun packages/themes/scripts/build-themes.ts --check",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "NODE_OPTIONS=--max-old-space-size=5120 tsc --noEmit",
     "core:check": "tsc --noEmit -p packages/core/tsconfig.core.json",
     "test:helpers": "bun test --isolate packages/core/src/helpers",
     "test:primitives": "bun test --isolate packages/primitives/src",
