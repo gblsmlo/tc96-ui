@@ -112,23 +112,19 @@ export function ContractMetrics() {
   return (
     <RecordGroupMetrics>
       <RecordGroupMetric
-        icon={<CurrencyDollarIcon aria-hidden />}
+        icon={CurrencyDollarIcon}
         label="Amount"
         value="$ 42,000"
       />
       <RecordGroupMetric
-        icon={<PercentIcon aria-hidden />}
+        icon={PercentIcon}
         label="Paid"
         progress={0.7}
         value="70%"
       />
+      <RecordGroupMetric icon={HashIcon} label="Installments" value={12} />
       <RecordGroupMetric
-        icon={<HashIcon aria-hidden />}
-        label="Installments"
-        value={12}
-      />
-      <RecordGroupMetric
-        icon={<CalendarDotsIcon aria-hidden />}
+        icon={CalendarDotsIcon}
         label="Next due"
         value="Oct 21"
       />

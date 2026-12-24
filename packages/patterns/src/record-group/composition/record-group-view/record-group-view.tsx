@@ -1,353 +1,54 @@
 'use client'
 
-import { formatDate, parseIsoDate } from '@tc96/core/helpers/date'
-import { PlusIcon } from '@phosphor-icons/react'
-import type { ReactElement, ReactNode } from 'react'
+import type { ReactElement } from 'react'
 import {
-  type RecordPropertyRawValue,
-  RecordPropertyValue,
-} from '../../../properties/composition/record-property-value/record-property-value'
-import { DateProperty } from '../../../properties/display/date/date-property'
-import { TextProperty } from '../../../properties/display/text/text-property'
-import type { RecordProperty } from '../../../properties/lib/record-properties-schema'
-import type { PropertyIcon } from '../../../properties/shared/property-catalog'
-import { RecordGroupMutedText } from '../../components/record-group-muted-text'
-import { RecordGroupTimeSlot } from '../../components/record-group-time-slot'
+  hasRecordGroupViewActions,
+  RecordGroupViewActions,
+} from '../../components/record-group-view-actions'
+import { RecordGroupViewFields } from '../../components/record-group-view-fields'
 import { RecordGroupViewItem } from '../../components/record-group-view-item'
+import { RecordGroupViewMetrics } from '../../components/record-group-view-metrics'
 import {
   countActiveRecordGroupFilters,
-  type RecordGroupFilterProps,
   type RecordGroupViewLabels,
   type RecordGroupViewProps,
 } from '../../core'
 import {
   countRecordGroupValue,
-  type RecordGroupBadgeValue,
   type RecordGroupDefinition,
-  type RecordGroupField,
-  type RecordGroupFieldsDefinition,
   type RecordGroupListItem,
-  type RecordGroupMetricsDefinition,
   type RecordGroupMetricValue,
   type RecordGroupRawFieldValue,
-  type RecordGroupScheduleValue,
-  type RecordGroupTone,
 } from '../../lib/record-group-schema'
-import {
-  defaultRecordGroupViewLabels,
-  recordGroupToneColor,
-  resolveRecordGroupIcon,
-} from '../../lib/view'
+import { defaultRecordGroupViewLabels } from '../../lib/view'
 import { RecordGroup } from '../record-group/record-group'
-import { RecordGroupAction } from '../record-group-action/record-group-action'
-import { RecordGroupActionMenu } from '../record-group-action-menu/record-group-action-menu'
-import { RecordGroupFilter } from '../record-group-filter/record-group-filter'
-import { RecordGroupMetric } from '../record-group-metric/record-group-metric'
-import { RecordGroupMetrics } from '../record-group-metrics/record-group-metrics'
-import { RecordGroupRow } from '../record-group-row/record-group-row'
-import { RecordStatusBadge } from '../record-status-badge/record-status-badge'
 
-type IconMap = RecordGroupViewProps['icons']
+type ById<T> = Readonly<Record<string, T | undefined>>
 
-function iconElement(Icon: PropertyIcon | undefined) {
-  return Icon ? <Icon aria-hidden="true" /> : undefined
-}
-
-function Badge({
-  label,
-  tone,
-}: Readonly<{ label: string; tone?: RecordGroupTone }>) {
-  return (
-    <RecordStatusBadge color={recordGroupToneColor(tone)}>
-      {label}
-    </RecordStatusBadge>
-  )
-}
-
-function BadgeAndText({ label, text, tone }: Readonly<RecordGroupBadgeValue>) {
-  return (
-    <span className="flex min-w-0 items-center gap-2">
-      <Badge label={label} tone={tone} />
-      {text ? <RecordGroupMutedText text={text} /> : null}
-    </span>
-  )
-}
-
-interface FieldsProps {
-  icons: IconMap
-  loading: boolean
-  props: RecordGroupViewProps
-  schema: RecordGroupFieldsDefinition
-  value: Readonly<Record<string, RecordGroupRawFieldValue | undefined>>
-}
-
-function FieldValue({
-  field,
-  icons,
+function Entries({
+  labels,
   props,
-  value,
-  onChange,
-}: Readonly<{
-  field: RecordGroupField
-  icons: IconMap
-  props: RecordGroupViewProps
-  value: RecordGroupRawFieldValue | undefined
-  onChange?: (next: RecordGroupRawFieldValue) => void
-}>) {
-  if (field.kind === 'badge') {
-    const badge = value as RecordGroupBadgeValue | null | undefined
-    return badge ? <BadgeAndText {...badge} /> : null
-  }
-
-  if (field.kind === 'date') {
+}: Readonly<{ labels: RecordGroupViewLabels; props: RecordGroupViewProps }>) {
+  const { icons, loading = false, schema, value } = props
+  if (schema.display === 'fields')
     return (
-      <DateProperty
-        allowClear={field.allowClear}
-        ariaLabel={field.label}
-        calendarLocale={props.calendarLocale}
-        labels={{
-          ...props.displayLabels?.date,
-          ...(field.placeholder ? { fallback: field.placeholder } : {}),
-        }}
-        locale={props.locale}
-        onValueChange={onChange}
-        readOnly={!onChange}
-        timeZone={props.timeZone}
-        value={typeof value === 'string' ? value : null}
-        variant="plain"
-      />
-    )
-  }
-
-  if (field.kind === 'dateTime') {
-    const instant = parseIsoDate(typeof value === 'string' ? value : null)
-    return (
-      <TextProperty
-        ariaLabel={field.label}
-        labels={{
-          ...props.displayLabels?.text,
-          ...(field.placeholder ? { fallback: field.placeholder } : {}),
-        }}
-        value={
-          instant
-            ? formatDate(instant, 'dateTimeNumeric', {
-                locale: props.locale,
-                timeZone: props.timeZone,
-              })
-            : null
-        }
-        variant="plain"
-      />
-    )
-  }
-
-  if (field.kind === 'schedule') {
-    return (
-      <RecordGroupTimeSlot
-        ariaLabel={field.label}
-        calendarLocale={props.calendarLocale}
-        labels={props.displayLabels?.schedule}
-        locale={props.locale}
-        onValueChange={onChange}
-        value={(value ?? null) as RecordGroupScheduleValue | null}
-      />
-    )
-  }
-
-  const countLabel = field.kind === 'tags' ? field.countLabel : undefined
-  const labels = countLabel
-    ? {
-        ...props.displayLabels,
-        tags: {
-          ...props.displayLabels?.tags,
-          count: (count: number) =>
-            (count === 1 ? countLabel.one : countLabel.other).replace(
-              '{count}',
-              String(count),
-            ),
-        },
-      }
-    : props.displayLabels
-
-  return (
-    <RecordPropertyValue
-      icons={icons}
-      labels={labels}
-      locale={props.locale}
-      onValueChange={
-        onChange as ((value: RecordPropertyRawValue) => void) | undefined
-      }
-      options={
-        (props.options as Readonly<Record<string, never>> | undefined)?.[
-          field.id
-        ]
-      }
-      property={field as RecordProperty}
-      timeZone={props.timeZone}
-      value={(value ?? null) as RecordPropertyRawValue}
-      variant="plain"
-    />
-  )
-}
-
-function Fields({ icons, loading, props, schema, value }: FieldsProps) {
-  const fields = loading
-    ? schema.fields
-    : schema.fields.filter((field) => value[field.id] !== undefined)
-  const change = props.onValueChange as
-    ((next: unknown, details: { id: string }) => void) | undefined
-
-  return fields.map((field) => (
-    <RecordGroupRow
-      align={schema.align}
-      key={field.id}
-      label={field.label}
-      leading={iconElement(resolveRecordGroupIcon(field.icon, icons))}
-    >
-      <FieldValue
-        field={field}
-        icons={icons}
-        onChange={
-          change && !field.readOnly
-            ? (next) => change({ ...value, [field.id]: next }, { id: field.id })
-            : undefined
-        }
-        props={props}
-        value={value[field.id]}
-      />
-    </RecordGroupRow>
-  ))
-}
-
-function Metrics({
-  icons,
-  schema,
-  value,
-}: Readonly<{
-  icons: IconMap
-  schema: RecordGroupMetricsDefinition
-  value: Readonly<Record<string, RecordGroupMetricValue | undefined>>
-}>) {
-  const metrics = schema.metrics.flatMap((metric) => {
-    const entry = value[metric.id]
-    return entry ? [{ entry, metric }] : []
-  })
-  if (metrics.length === 0) return null
-
-  return (
-    <RecordGroupMetrics>
-      {metrics.map(({ entry, metric }) => (
-        <RecordGroupMetric
-          icon={iconElement(resolveRecordGroupIcon(metric.icon, icons))}
-          key={metric.id}
-          label={metric.label}
-          progress={entry.progress}
-          target={entry.target}
-          value={entry.value}
-        />
-      ))}
-    </RecordGroupMetrics>
-  )
-}
-
-function filterOf(
-  schema: RecordGroupDefinition,
-  labels: RecordGroupViewLabels,
-  icons: IconMap,
-  props: RecordGroupViewProps,
-): RecordGroupFilterProps | undefined {
-  if (!schema.filters?.length && !schema.sortOptions?.length) return undefined
-  const option = (entry: { icon?: string; label: string; value: string }) => ({
-    icon: iconElement(resolveRecordGroupIcon(entry.icon, icons)),
-    label: entry.label,
-    value: entry.value,
-  })
-
-  return {
-    clearLabel: labels.clearFilters,
-    filterLabel: labels.filters,
-    filters: schema.filters?.map((filter) => ({
-      allLabel: filter.allLabel ?? filter.label,
-      id: filter.id,
-      label: filter.label,
-      options: filter.options.map(option),
-    })),
-    filterValues: props.filterValues ?? {},
-    label: labels.filter,
-    onFilterValuesChange: props.onFilterValuesChange,
-    onSortChange: props.onSortChange,
-    sortLabel: labels.sort,
-    sortOptions: schema.sortOptions?.map(option),
-    sortValue: props.sortValue,
-  }
-}
-
-function AddAction({
-  icons,
-  label,
-  onAdd,
-  schema,
-}: Readonly<{
-  icons: IconMap
-  label: string
-  onAdd: (itemId?: string) => void
-  schema: RecordGroupDefinition
-}>) {
-  const items = schema.add?.items
-  if (!items)
-    return (
-      <RecordGroupAction
-        icon={PlusIcon}
-        label={label}
-        onClick={() => onAdd()}
-      />
-    )
-
-  return (
-    <RecordGroupActionMenu
-      icon={PlusIcon}
-      items={items.map((item) =>
-        'type' in item
-          ? item
-          : { ...item, icon: resolveRecordGroupIcon(item.icon, icons) },
-      )}
-      label={label}
-      onSelect={onAdd}
-    />
-  )
-}
-
-function body(
-  props: RecordGroupViewProps,
-  icons: IconMap,
-  loading: boolean,
-  labels: RecordGroupViewLabels,
-): ReactNode {
-  const { schema, value } = props
-  if (schema.display === 'fields') {
-    return (
-      <Fields
+      <RecordGroupViewFields
         icons={icons}
         loading={loading}
         props={props}
         schema={schema}
-        value={(value ?? {}) as FieldsProps['value']}
+        value={(value ?? {}) as ById<RecordGroupRawFieldValue>}
       />
     )
-  }
-  if (schema.display === 'metrics') {
+  if (schema.display === 'metrics')
     return (
-      <Metrics
+      <RecordGroupViewMetrics
         icons={icons}
         schema={schema}
-        value={
-          (value ?? {}) as Readonly<
-            Record<string, RecordGroupMetricValue | undefined>
-          >
-        }
+        value={(value ?? {}) as ById<RecordGroupMetricValue>}
       />
     )
-  }
+
   return ((value ?? []) as readonly RecordGroupListItem[]).map((item) => (
     <RecordGroupViewItem
       actionsLabel={labels.itemActions}
@@ -362,74 +63,59 @@ function body(
   ))
 }
 
-/** A `RecordGroup` built from a schema made with `defineRecordGroup` and a value: `fields` renders one `RecordGroupRow` per field with the property display of its `kind` (or a `RecordStatusBadge` for `badge`), `list` one link, button or item per entry with an icon, a title, a text and a badge, and `metrics` one `RecordGroupMetric` per metric. The count, the empty and no matches texts, the filter and the header actions come from the schema and the handlers passed. */
+/** A `RecordGroup` built from a schema made with `defineRecordGroup` and a value: `fields` renders one `RecordGroupRow` per field with the property display of its `kind` (or a `RecordStatusBadge` for `badge`), `list` one `RecordGroupItem` per entry with an icon, a title, a text and a badge, and `metrics` one `RecordGroupMetric` per metric. The count, the empty and no matches texts, the filter and the header actions come from the schema and the handlers passed. */
 export function RecordGroupView<S extends RecordGroupDefinition>(
   props: Readonly<RecordGroupViewProps<S>>,
 ): ReactElement {
-  const {
-    actionsAlign,
-    className,
-    collapsible,
-    defaultOpen,
-    error,
-    filterValues,
-    icons,
-    labels: labelsProp,
-    loading = false,
-    onAdd,
-    onOpenChange,
-    onViewAll,
-    open,
-    schema,
-    value,
-    variant,
-  } = props
+  const { filterValues, icons, loading = false, onAdd, onViewAll } = props
+  const { schema, value } = props
   const labels: RecordGroupViewLabels = {
     ...defaultRecordGroupViewLabels,
-    ...labelsProp,
+    ...props.labels,
     ...schema.labels,
   }
   const size = countRecordGroupValue(schema, value)
+  const hasEntries = size > 0 || (loading && schema.display === 'fields')
   const filtered = countActiveRecordGroupFilters(filterValues) > 0
-  const general = props as unknown as RecordGroupViewProps
-  const filter = filterOf(schema, labels, icons, general)
 
   return (
     <RecordGroup
       actions={
-        onViewAll || filter || onAdd ? (
-          <>
-            {onViewAll ? (
-              <RecordGroupAction label={labels.viewAll} onClick={onViewAll} />
-            ) : null}
-            {filter ? <RecordGroupFilter {...filter} /> : null}
-            {onAdd ? (
-              <AddAction
-                icons={icons}
-                label={labels.add}
-                onAdd={onAdd}
-                schema={schema}
-              />
-            ) : null}
-          </>
+        hasRecordGroupViewActions({ onAdd, onViewAll, schema }) ? (
+          <RecordGroupViewActions
+            filterValues={filterValues}
+            icons={icons}
+            labels={labels}
+            onAdd={onAdd}
+            onFilterValuesChange={props.onFilterValuesChange}
+            onSortChange={props.onSortChange}
+            onViewAll={onViewAll}
+            schema={schema}
+            sortValue={props.sortValue}
+          />
         ) : undefined
       }
-      actionsAlign={actionsAlign}
-      className={className}
-      collapsible={collapsible}
+      actionsAlign={props.actionsAlign}
+      className={props.className}
+      collapsible={props.collapsible}
       count={schema.display === 'list' ? size : undefined}
-      defaultOpen={defaultOpen}
+      defaultOpen={props.defaultOpen}
       empty={!loading && size === 0}
       emptyLabel={filtered ? labels.noMatches : labels.empty}
-      error={error}
+      error={props.error}
       loading={loading}
       loadingLabel={labels.loading}
-      onOpenChange={onOpenChange}
-      open={open}
+      onOpenChange={props.onOpenChange}
+      open={props.open}
       title={schema.title}
-      variant={variant}
+      variant={props.variant}
     >
-      {body(general, icons, loading, labels)}
+      {hasEntries ? (
+        <Entries
+          labels={labels}
+          props={props as unknown as RecordGroupViewProps}
+        />
+      ) : null}
     </RecordGroup>
   )
 }

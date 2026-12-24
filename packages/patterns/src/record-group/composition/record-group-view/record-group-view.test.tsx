@@ -202,6 +202,27 @@ describe('list items', () => {
   })
 })
 
+test.each([
+  ['list', listSchema],
+  [
+    'metrics',
+    defineRecordGroup({
+      display: 'metrics',
+      metrics: [{ id: 'paid', label: 'Paid' }],
+      title: 'Indicators',
+    }),
+  ],
+] as const)(
+  'a %s with no value yet loads with placeholder rows',
+  (_, schema) => {
+    const { container } = render(<RecordGroupView loading schema={schema} />)
+
+    expect(
+      container.querySelectorAll('[data-slot="record-group-loading-row"]'),
+    ).toHaveLength(3)
+  },
+)
+
 test('fields show the schedule, the read-only date time and the count label', () => {
   const schema = defineRecordGroup({
     display: 'fields',
