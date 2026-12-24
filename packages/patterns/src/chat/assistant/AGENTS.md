@@ -50,14 +50,14 @@ Import direction: `composition/` → `components/`, `lib/`, `store/`, `types/`, 
 ## Verify
 
 ```bash
-bun test --isolate packages/patterns/src/chat/assistant/core.test.ts
+bun test --isolate packages/patterns/src/chat/assistant/
 bun fmt --check packages/patterns/src/chat && bun lint --no-script packages/patterns/src/chat
 bun run typecheck && bun run lint && bun run public-api:check
 bun test packages/registry
 cd apps/storybook && bunx vitest run --project=storybook src/patterns/chat/assistant
 ```
 
-The stories are in `apps/storybook/src/patterns/chat/assistant/`, on the six component pages under `Patterns/Chat/Assistant` (`API Reference`, `Playground`, `Stories`, `Behavior`, `Usages`, `Layouts`). Interface tests are the `play` functions of `Patterns/Chat/Assistant/Behavior` (placement, empty state, log, typing, retry, header actions, badge, labels and the composer). The only bun test left is `core.test.ts`. The stories run axe with `test: 'error'`.
+The stories are in `apps/storybook/src/patterns/chat/assistant/` (`Patterns/Chat/Assistant`, one file per group). The `play` functions of `Behaviors` prove what needs a user event (send, suggestions, retry, header actions, composer), and `Measures` the floating position. What renders with no event (names, labels, badge, placeholder, log, typing) is in `composition/assistant-panel/assistant-panel.test.tsx`, and the pure logic in `core.test.ts`. The stories run axe with `test: 'error'`.
 
 ## Pointers
 
