@@ -1,9 +1,6 @@
 {
   "pattern": "surfaces/state",
-  "nodes": [
-    { "id": "StateGuard", "from": "@tc96/patterns" },
-    { "id": "StateSurface", "from": "@tc96/patterns" }
-  ],
+  "nodes": [{ "id": "StateSurface", "from": "@tc96/patterns" }],
   "edges": [],
   "reference": "patterns-surfaces-state--default"
 }

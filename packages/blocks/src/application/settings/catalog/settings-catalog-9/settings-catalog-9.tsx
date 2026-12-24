@@ -100,7 +100,7 @@ function CategoryRow(props: Readonly<CategoryItemProps>) {
       description={
         archived && parent ? labels.subcategoryOf(parent) : undefined
       }
-      endSlot={<CategoryActions {...props} />}
+      trailing={<CategoryActions {...props} />}
       title={category.name}
     />
   )

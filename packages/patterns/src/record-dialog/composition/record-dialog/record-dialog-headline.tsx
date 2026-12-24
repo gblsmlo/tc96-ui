@@ -11,7 +11,6 @@ export function RecordDialogHeadline({
   description,
   descriptionLabel,
   descriptionMinHeight,
-  descriptionName = 'description',
   descriptionPlaceholder,
   onDescriptionChange,
   onTitleBlur,
@@ -19,12 +18,11 @@ export function RecordDialogHeadline({
   title,
   titleInputMode,
   titleLabel,
-  titleName = 'title',
   titlePlaceholder,
 }: RecordDialogHeadlineProps) {
   return (
     <div className="grid gap-1" data-slot="record-dialog-headline">
-      <Field name={titleName}>
+      <Field name="title">
         <FieldLabel className="sr-only">{titleLabel}</FieldLabel>
         <Input
           autoFocus
@@ -38,7 +36,7 @@ export function RecordDialogHeadline({
         />
       </Field>
       {descriptionLabel === undefined ? null : (
-        <Field name={descriptionName}>
+        <Field name="description">
           <FieldLabel className="sr-only">{descriptionLabel}</FieldLabel>
           <Textarea
             className={recordDialogDescriptionVariants({

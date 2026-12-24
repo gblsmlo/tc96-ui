@@ -5,18 +5,14 @@ import {
   CollectionToolbarHeading,
   type CollectionToolbarProps,
   CollectionToolbarTitle,
+  ViewSettingsMenu,
+  ViewSwitcher,
 } from '@tc96/patterns'
 import { Action } from '@tc96/patterns/collection/shared/components/collection-action'
 import { useState } from 'react'
 import { Slot } from '../../test-utils/anatomy-slot'
-import { viewSettingsControlArgs } from '../view-settings/view-settings-controls.ts'
-import { viewModes } from '../view-settings/view-settings-data.tsx'
-import { PropertySubmenusLayout } from '../view-settings/view-settings-layouts.tsx'
-import { viewSwitcherControlArgs } from '../view-switcher/view-switcher-controls.ts'
-import {
-  ComposedViewSwitcher,
-  type ComposedViewSwitcherProps,
-} from '../view-switcher/view-switcher-layouts.tsx'
+import { viewSettingsArgs } from '../view-settings/view-settings-fixtures.tsx'
+import { viewSwitcherArgs } from '../view-switcher/view-switcher-fixtures.tsx'
 import type { CollectionToolbarControls } from './collection-toolbar-controls.ts'
 import {
   collectionSearchFieldPtBr,
@@ -25,24 +21,17 @@ import {
 
 const ignore = () => undefined
 
-export interface ComposedToolbarProps extends CollectionToolbarControls {
-  switcher?: Partial<ComposedViewSwitcherProps>
-}
-
 export function ComposedToolbar({
   ariaLabel,
   center,
   description,
   left,
   right,
-  switcher,
   mode,
   title,
-}: Readonly<ComposedToolbarProps>) {
+}: Readonly<CollectionToolbarControls>) {
   const [searchValue, setSearchValue] = useState('')
-  const settingsMenu = (
-    <PropertySubmenusLayout {...viewSettingsControlArgs} modes={viewModes} />
-  )
+  const settingsMenu = <ViewSettingsMenu {...viewSettingsArgs} />
 
   const searchField = (
     <CollectionSearchField
@@ -65,9 +54,7 @@ export function ComposedToolbar({
     heading,
     none: undefined,
     search: center === 'search' ? undefined : searchField,
-    switcher: (
-      <ComposedViewSwitcher {...viewSwitcherControlArgs} {...switcher} />
-    ),
+    switcher: <ViewSwitcher {...viewSwitcherArgs} />,
   }[left]
 
   const action = <Action label="Nova tarefa" onClick={ignore} />

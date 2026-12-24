@@ -93,7 +93,11 @@ Decidido em 2026-11-02 (issue #261; substituído em 2026-11-23, ver a decisão s
 
 Decidido em 2026-11-23 (issue #455): o `RecordConfirmDialog` foi removido de `record-dialog` e a decisão de 2026-11-02 (issue #261) deixou de valer. Ele repetia o `AlertDialog` do COSS (`Primitives/AlertDialog`), então confirmar excluir, arquivar e cancelar fica no `AlertDialog`, e o `RecordDialog` documenta só o passo de criar um registro. O item `record-dialog` instala apenas o `RecordDialog`; as stories `Patterns/Records/Dialog/Confirm` e os testes de `Composition/Confirm` saíram junto (commit `17179a9b`).
 
+Em 2026-12-24, na revisão da API (aguarda a revisão do dono): saiu a barra `properties` do cabeçalho do `RecordDialog`, sem consumidor e segunda forma do que `layout="bar"` e `RecordDialogBarShell` já fazem. Saíram também `title` do `RecordDialogForm` (é `texts.title`), `titleName` e `descriptionName` do `RecordDialogHeadline`, e as oito funções do schema que só o formulário usa deixaram de ser públicas.
+
 `state-surface/` foi acrescentado em 2026-10-04, portado do Lemind sem regra de negócio, como pattern próprio para ser instalável sozinho. `StateSurface` mostra no lugar dos dados um de cinco kinds (`empty`, `no-result`, `error`, `permission`, `not-found`) sobre o `Empty` do COSS; a raiz carrega `data-kind` e o papel é fixo por kind (`alert` em `error` e `permission`, `status` nos demais), sem `aria-live` explícito e sem prop de override. `title` e `description` são obrigatórios e não há texto padrão. O ícone padrão de cada kind passa pelo `IconFrame` (`shape="rounded"`, variante `color`, tamanho `xl`, decorativo e `aria-hidden`): `error` e `permission` passam `color="var(--destructive)"` (o `IconFrame` aplica a cor do ícone e um fundo de 6%), os demais não passam `color` e usam `bg-muted/60` por `className` com o tom padrão `text-foreground`; `icon` o substitui e `null` o oculta. `actions` é um `ReactNode` dentro de `EmptyContent`: o consumidor escolhe a variante do `Button`. `StateGuard` aceita `data`, `loading` ou um kind; os filhos só montam em `data`; `loading` é um bloco leve `output[data-slot="state-guard-loading"]` com `Spinner` `aria-hidden`, sem `data-kind`, porque `data-kind` é o contrato dos cinco kinds e loading não é um kind; `surface` é obrigatório fora de `data`. `sync-pending` ficou de fora por ser loading e `integration-disconnected` porque o consumidor o expressa como `error` com ícone próprio. `errorCodeToSurfaceKind` e `RecordStateSurface` não foram portados: nomear erros de API é do consumidor. A adoção em `collection` e `record-dialog` é unidade posterior. Decidido em 2026-10-04 (D16): ícone via `IconFrame`, shape rounded, variante color; `color` destrutivo em `error` e `permission`, fundo muted/60 nos demais.
+
+Em 2026-12-24, na revisão da API (aguarda a revisão do dono): `StateGuard` saiu, porque nenhum bloco, app ou pattern o montava e as telas trocam o `spinner` por um esqueleto próprio. `StateSurface` não mudou.
 
 Contraste de `state-surface`: ver [Acessibilidade e usabilidade](../accessibility.md#state-surface).
 
@@ -164,6 +168,8 @@ Contraste da vitrine de Project Statuses em [Acessibilidade e usabilidade](../ac
 Na vitrine de Tags (`Usages/Tags`), refeita em 2026-10-11 a pedido do dono a partir da tela de tags do produto dele, a lista é plana num único `SettingsSection`: cada tag é um `SettingsRow` com a bolinha, o nome e, no `endSlot`, a contagem de leads e tarefas e o menu; a subtag vem logo abaixo do pai, com a seta `CornerDownRight` antes da bolinha e a descrição "Subtag of <pai>", e só o pai tem "Add subtag" no menu. O título, a descrição e o botão "New tag" ficam acima do card, como em `Usages/Automation`, e o vazio usa o `StateSurface` `kind="empty"`. As bolinhas de cor e o contraste estão em [Acessibilidade e usabilidade](../accessibility.md#settings).
 
 A pedido do dono, a story `Usages/Project Statuses` acrescenta 8px de respiro dentro do frame, acima do primeiro grupo e abaixo do último (`first:pt-2 last:pb-2` nos grupos). A distância visual até a borda é 9px quando se inclui a borda de 1px. Os grupos ficam dentro de um único filho do `SettingsSection`: a moldura continua a mesma de Input e Select, mas o `divide-y` deixa de traçar bordas abaixo de cada status. As linhas de `ProjectStatusItem` não aplicam padding lateral próprio; o `px-4` do frame define o recuo horizontal dos itens.
+
+Em 2026-12-24, na revisão da API (aguarda a revisão do dono): os slots do `SettingsRow` passaram de `startSlot` e `endSlot` para `leading` e `trailing`, os nomes usados nas linhas do `record-group`. O `CollectionToolbar`, de onde vinham os nomes antigos, já os trocou em 2026-11-24.
 
 Contraste de `settings` em [Acessibilidade e usabilidade](../accessibility.md#settings). Decisão de escala: linha `py-3` com `gap-3` entre os slots e `ms-3` no `endSlot` (24px entre o texto e o controle, o `gap-6` do Lemind) e `gap-2` entre o título da seção e o card.
 
@@ -601,6 +607,10 @@ Decisão de 2026-12-11, do dono, que substitui a parte da decisão de 2026-11-24
 - Na barra lateral, `Patterns/ViewSwitcher` e `Patterns/ViewSettings` viraram `Patterns/CollectionToolbar/ViewSwitcher` e `Patterns/CollectionToolbar/ViewSettings`, sem página `Doc` própria. As partes dos dois aparecem como `subcomponents` na `Doc` de `Patterns/CollectionToolbar`. A outra opção, manter uma `Doc` para cada um como exceção à regra de que a `Doc` só existe na raiz do componente, foi descartada.
 - Quem já instalou continua com `patterns/toolbar/`, `patterns/view-switcher/` e `patterns/view-settings/`. Ao reinstalar, recebe `patterns/collection-toolbar/`, e os imports por caminho precisam mudar.
 
+Em 2026-12-24, na revisão da API (aguarda a revisão do dono): `ViewSwitcher`, montado por schema, é o único seletor público. As partes (`ViewSwitcherMenu`, `ViewSwitcherSearch`, `ViewSwitcherItems`, `ViewSwitcherItem` e `ViewSwitcherCreate`) passaram a ser internas, porque só uma story e a documentação as usavam. Saíram também `variant`, o hook `useViewSwitcherState` e o campo `reason` da mudança. A busca recomeça vazia a cada abertura.
+
+Em 2026-12-24, na revisão da API (aguarda a revisão do dono): `ViewSettingsFieldSection` e `ViewSettingsShowAllFields` passaram a ser internas, porque o schema do `ViewSettingsMenu` já as monta por `fields` e nenhum bloco as usava. Saiu o hook `useViewSettingsState`. O menu sem item de rodapé deixou de terminar num separador.
+
 ## Itens de menu do COSS ficam em `packages/ui`
 
 Decisão de 2026-11-19, do dono. Todo componente de menu instalado do COSS mora em `packages/ui` e é editado lá; nenhum pattern recria ou embrulha um deles para mudar a aparência.
@@ -712,6 +722,8 @@ Em 2026-12-23, a pedido do dono, as stories passaram a mostrar um arranjo do car
 
 No mesmo dia, o dono tirou Stats do catálogo de blocks: `stats-1` a `stats-8` saíram sem nome novo, e Stats fica só em patterns. Uma linha de cards é um `Grid` de `MetricWidget`, como nos templates `Layout2`, `Layout3`, `Inbox` e `Entries`.
 
+Em 2026-12-24, na rodada de refactor pedida pelo dono, duas props do `MetricWidget` mudaram de nome e aguardam revisão dele: `compact` virou `layout="row"`, porque `density` também aceita `compact`; `icon` virou `trailing`, porque o lugar recebe um ícone, um menu ou um seletor. As stories com conteúdo de outro componente (gráfico, medidor, lista, selo) saíram, e o que não tem evento virou teste de contrato.
+
 ## UI: Gauge
 
 Decidido em 2026-11-24, a pedido do dono: barra, barra segmentada, barra empilhada e anel passam a ter um componente próprio em `packages/ui/src/gauge/` (item `gauge` do `ui.manifest.json`, `origin: "own"`, ADR 0008), e não um pattern, porque o [mapa de decisão das camadas](layer-decision-map.md) põe em `ui` a peça sem domínio que varia por `variant` e `size`. O COSS tem `Meter` e `Progress`, mas não tem segmentos, pilha nem anel; até então cada widget e cada bloco montava o seu.
@@ -735,7 +747,9 @@ Decidido em 2026-11-24: o pattern `rich-text-editor` continua no lugar, com as p
 
 Decidido em 2026-12-02, a pedido do dono: a família `records/` foi desfeita. `record-dialog`, `record-group` e `record-preview` são patterns independentes no topo de `packages/patterns/src/`, com pasta igual ao nome do item do registry, e nas stories viram `Patterns/RecordDialog`, `Patterns/RecordGroup` e `Patterns/RecordPreview`.
 
-Decidido em 2026-12-06, a pedido do dono: o chevron do `RecordGroup` e do `RecordGroupSubgroup` fica sempre logo depois do título (no subgrupo, no fim do gatilho, depois de `count` e `meta`). A prop `chevron` e a posição `start` saíram, então deixa de valer o que a entrada de 2026-10-14 diz sobre o chevron encostar na borda esquerda do grupo: no `plain`, o título e os rótulos das linhas é que partilham essa borda. A story `ChevronFollowsTheTitle` mede a posição.
+Decidido em 2026-12-06, a pedido do dono: o chevron do `RecordGroup` e do `RecordGroupSubgroup` fica sempre logo depois do título (no subgrupo, no fim do gatilho, depois de `count` e `meta`). A prop `chevron` e a posição `start` saíram, então deixa de valer o que a entrada de 2026-10-14 diz sobre o chevron encostar na borda esquerda do grupo: no `plain`, o título e os rótulos das linhas é que partilham essa borda. A story `ChevronSitsAfterTheTitle` mede a posição.
+
+Em 2026-12-24 a API do `RecordGroup` foi revista para ter um caminho só para cada coisa. O dono autorizou os descartes (`RecordGroupDivider`, o `loading` de `RecordGroupRow`, o `collapsible` de `RecordGroupSubgroup`, as colunas das métricas e o `count` do `RecordGroupView`) e a unificação das linhas: `RecordGroupItem` abre por `href`, `onClick` ou `render`, com `meta` para o texto e `trailing` para os controles, no lugar de `RecordGroupLink` e de `interactive`. Aguarda revisão do dono: os comandos do cabeçalho viraram partes no slot `actions` (`RecordGroupAction`, `RecordGroupActionMenu` e `RecordGroupFilter`), no lugar das props `viewAll`, `filter` e `add` de 2026-11-29. O motivo é uma medida: com as props, todo grupo carregava os menus, 69 KB com gzip contra 19 KB. A ordem dos comandos segue a de 2026-11-29. As regras estão em `packages/patterns/src/record-group/AGENTS.md`.
 
 ## Domínio de dados: definição sobre a collection view
 

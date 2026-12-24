@@ -10,8 +10,6 @@ export const STATE_SURFACE_KINDS = [
 
 export type StateSurfaceKind = (typeof STATE_SURFACE_KINDS)[number]
 
-export type StateGuardState = 'data' | 'loading' | StateSurfaceKind
-
 export type StateSurfaceRole = 'alert' | 'status'
 
 export const STATE_SURFACE_ROLES = {
@@ -43,29 +41,3 @@ export interface StateSurfaceProps {
   /** Title of the surface; there is no default text. */
   title: ReactNode
 }
-
-export type StateGuardProps = {
-  /** Content that mounts only when `state` is `"data"`. */
-  children: ReactNode
-} & (
-  | {
-      /** `"data"` renders the children as they are. */
-      state: 'data'
-      /** Optional and ignored in `"data"`. */
-      surface?: Omit<StateSurfaceProps, 'kind'>
-    }
-  | {
-      /** `"loading"` renders the loading block and hides the children. */
-      state: 'loading'
-      /** Loading block texts; `title` is required and `icon` and `actions` are not accepted. */
-      surface: Pick<StateSurfaceProps, 'className' | 'title'> & {
-        description?: ReactNode
-      }
-    }
-  | {
-      /** One of the five kinds renders a `StateSurface` of that kind. */
-      state: StateSurfaceKind
-      /** Props of the `StateSurface`, without its `kind`. */
-      surface: Omit<StateSurfaceProps, 'kind'>
-    }
-)

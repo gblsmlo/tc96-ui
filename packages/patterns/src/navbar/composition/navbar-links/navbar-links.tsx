@@ -73,14 +73,11 @@ function LinkGroup({
 export interface NavbarLinksProps {
   /** The links; an item with `groups` opens a panel with more links. */
   items: NavbarLinksItem[]
-  /** Opens the panels on hover too. Defaults to `false`. */
-  openOnHover?: boolean
 }
 
 /** The links of a site, for `NavbarCenter`. Below `md` they leave the bar and `NavbarLinksMenu` holds them. */
 export function NavbarLinks({
   items,
-  openOnHover = false,
 }: Readonly<NavbarLinksProps>): ReactElement {
   const { labels, renderLink } = useNavbarContext('NavbarLinks')
   const [openPanel, setOpenPanel] = useState<string | null>(null)
@@ -97,9 +94,6 @@ export function NavbarLinks({
               >
                 <PopoverTrigger
                   className="group"
-                  closeDelay={120}
-                  delay={80}
-                  openOnHover={openOnHover}
                   render={<Button size="sm" variant="ghost" />}
                 >
                   {item.label}

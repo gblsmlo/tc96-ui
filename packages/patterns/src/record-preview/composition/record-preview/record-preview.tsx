@@ -24,7 +24,7 @@ function RecordPreviewStatusBody({
   onRetry,
   status,
 }: Readonly<{
-  labels: Omit<RecordPreviewStatusLabels, 'loading'>
+  labels: RecordPreviewStatusLabels
   onRetry?: () => void
   status: 'error' | 'not-found'
 }>): React.ReactElement {

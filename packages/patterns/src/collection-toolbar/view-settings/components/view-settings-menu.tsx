@@ -2,7 +2,7 @@
 
 import { RowsIcon } from '@phosphor-icons/react'
 import { MenuCheckboxItem, MenuSeparator } from '@tc96/primitives/menu'
-import { Fragment, type ReactElement, useRef, useState } from 'react'
+import { Fragment, type ReactElement, useEffect, useRef, useState } from 'react'
 import {
   type AnyViewSettingsSchema,
   clearViewSettingsFilters,
@@ -113,7 +113,7 @@ function insertInOrder(
 /**
  * The whole display menu from a schema and one value: layout tabs, sections of
  * submenus and switches, the fields group and the footer. The package counts
- * the active filters and decides what "Limpar filtros", "Reset" and
+ * the active filters and decides what "Clear filters", "Reset" and
  * "Save preference" do; the consumer stores the value and handles
  * `onValueChange`. Compose `ViewSettings` by hand only for a menu that does
  * not follow this shape.
@@ -137,7 +137,9 @@ export function ViewSettingsMenu<S extends AnyViewSettingsSchema>({
   >(() => defaultValue ?? defaultViewSettingsValue(schema))
   const current = isControlled ? controlledValue : uncontrolledValue
   const latest = useRef(current)
-  latest.current = current
+  useEffect(() => {
+    latest.current = current
+  })
 
   const emit = (next: ValueRecord, details: ViewSettingsChangeDetails) => {
     const nextValue = fromValueRecord(schema, next)

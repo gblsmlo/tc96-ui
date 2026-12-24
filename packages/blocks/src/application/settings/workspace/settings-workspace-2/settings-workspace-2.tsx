@@ -67,7 +67,7 @@ function MemberRow({
   return (
     <SettingsRow
       description={member.email}
-      endSlot={
+      trailing={
         owner || !onRoleChange ? (
           <div className="flex items-center gap-3">
             <Text
@@ -107,7 +107,7 @@ function MemberRow({
           </div>
         )
       }
-      startSlot={
+      leading={
         <Avatar>
           <AvatarFallback>{member.initials}</AvatarFallback>
         </Avatar>
@@ -203,7 +203,7 @@ export function SettingsWorkspace2({
                 roleLabel(invitation.role),
                 invitation.sent,
               )}
-              endSlot={
+              trailing={
                 <div className="flex items-center gap-3">
                   <Badge variant="outline">
                     {invitation.status ?? labels.pending}

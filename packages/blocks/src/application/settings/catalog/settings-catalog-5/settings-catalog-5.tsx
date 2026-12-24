@@ -93,7 +93,7 @@ export function SettingsCatalog5({
                               ? undefined
                               : labels.projects(projects)
                           }
-                          endSlot={
+                          trailing={
                             onStatusAction ? (
                               <SettingsRowActions
                                 actions={actions}
@@ -108,7 +108,7 @@ export function SettingsCatalog5({
                             ) : undefined
                           }
                           key={id}
-                          startSlot={
+                          leading={
                             <IconFrame
                               className={toneClassName}
                               shape="rounded"

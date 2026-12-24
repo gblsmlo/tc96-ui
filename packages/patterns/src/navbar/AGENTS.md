@@ -17,7 +17,7 @@ The breadcrumb, the search, the notifications and the account items come from `h
 ## Dependents
 
 - `patternNames` and `patternSources` in `packages/registry/src/manifest.ts`, and the folder list of `scripts/test-patterns.ts`.
-- The stories are in `apps/storybook/src/patterns/navbar/`. `layouts.stories.tsx` holds the examples of construction: a story that shows a whole bar writes its parts inline, so its code is ready to copy.
+- The stories are in `apps/storybook/src/patterns/navbar/`. `compositions.stories.tsx` holds the examples of construction (ADR 0019, D1): each shows a whole bar and writes its parts inline, so its code is ready to copy. `layouts.stories.tsx` holds only the `align` of `NavbarCenter`, `measures.stories.tsx` the positions, hidden from the sidebar. What a prop gives with no event is a test in `composition/navbar/navbar.test.tsx`.
 
 ## Invariants
 
@@ -26,6 +26,7 @@ The breadcrumb, the search, the notifications and the account items come from `h
 - `NavbarStart` shrinks first and truncates; `NavbarEnd` keeps its width.
 - `NavbarLinks` hides below `md` and `NavbarLinksMenu` shows only there: a site mounts both with the same `items`.
 - `NavbarSearch` listens to ⌘K / Ctrl+K on `document`: a page mounts one search, counting the one of an `AppShell`.
+- The items an app adds to a menu are `MenuItem`s in `children`, in `NavbarMenu` and in `NavbarUserMenu`. There is no list of actions beside it.
 - `NavbarSwitcher` takes the whole accessible name in `label`, because the current option belongs in it.
 
 ## Verify

@@ -92,9 +92,9 @@ export interface SettingsRowProps {
   /** Muted text under the title; the line renders only when passed. */
   description?: ReactNode
   /** The control or value at the end of the row, such as a switch, a select or read-only text; the cell renders only when passed. */
-  endSlot?: ReactNode
+  trailing?: ReactNode
   /** A leading icon, sized to 16px when it is a direct `svg`; the cell renders only when passed. */
-  startSlot?: ReactNode
+  leading?: ReactNode
   /** The row title. */
   title: ReactNode
 }

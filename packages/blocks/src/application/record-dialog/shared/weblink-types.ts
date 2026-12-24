@@ -42,7 +42,6 @@ export interface RecordDialogWeblinkProps extends Omit<
   | 'size'
   | 'texts'
   | 'timeZone'
-  | 'title'
   | 'variant'
 > {
   /** The address the field starts with, such as a URL the user pasted on the page. */

@@ -131,7 +131,7 @@ export const collectionControlArgTypes: Partial<ArgTypes<CollectionControls>> =
     toolbar: {
       control: 'boolean',
       description:
-        'Adds the `CollectionFrameHeader` with the toolbar: `ViewSwitcherMenu`, `ViewSettings` and the action.',
+        'Adds the `CollectionFrameHeader` with the toolbar: `ViewSwitcher`, `ViewSettings` and the action.',
     },
   }
 

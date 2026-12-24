@@ -15,7 +15,6 @@ import {
 } from '@tc96/primitives/menu'
 import type { ReactElement, ReactNode } from 'react'
 import type { NavbarOptionGroup } from '../../core'
-import { useNavbarContext } from '../../store/navbar-context'
 
 export interface NavbarSwitcherProps {
   /** The options, in groups; a single group takes a `label` as the heading of the menu. */
@@ -41,7 +40,6 @@ export function NavbarSwitcher({
   value,
   variant = 'ghost',
 }: Readonly<NavbarSwitcherProps>): ReactElement {
-  useNavbarContext('NavbarSwitcher')
   const current = groups
     .flatMap((group) => group.options)
     .find((option) => option.id === value)

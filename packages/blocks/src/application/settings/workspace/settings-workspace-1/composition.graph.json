@@ -61,19 +61,19 @@
     {
       "parent": "SettingsRow",
       "child": "Button",
-      "slot": "endSlot",
+      "slot": "trailing",
       "cardinality": "one"
     },
     {
       "parent": "SettingsRow",
       "child": "Input",
-      "slot": "endSlot",
+      "slot": "trailing",
       "cardinality": "one"
     },
     {
       "parent": "SettingsRow",
       "child": "InputGroup",
-      "slot": "endSlot",
+      "slot": "trailing",
       "cardinality": "one"
     },
     {
@@ -115,7 +115,7 @@
     {
       "parent": "SettingsRow",
       "child": "Select",
-      "slot": "endSlot",
+      "slot": "trailing",
       "cardinality": "one"
     }
   ],

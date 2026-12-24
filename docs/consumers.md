@@ -130,7 +130,7 @@ import { Card1 } from '@tc96/blocks/card/card-1'
 
 The numbers are those of the current version; `tc96 --help` lists the items of the one you run. Looking for an older name? See [Block names that changed](./migrate-to-package.md#10-block-names-that-changed).
 
-The frame of the app is not a block: build it with the `app-shell` and `navbar` patterns of `@tc96/ui`, as in the `Patterns/App Shell` and `Patterns/Navbar/Layouts` stories.
+The frame of the app is not a block: build it with the `app-shell` and `navbar` patterns of `@tc96/ui`, as in the `Patterns/App Shell` and `Patterns/Navbar/Compositions` stories.
 
 A number with its trend is not a block either: use `MetricWidget` of `@tc96/ui`, as in the `Patterns/Stats` stories.
 
