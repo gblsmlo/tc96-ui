@@ -28,9 +28,8 @@ import {
   useComposerContext,
 } from '@tc96/patterns'
 import { Button } from '@tc96/primitives/button'
-import { useState } from 'react'
 
-export const people: ComposerTrigger = {
+const people: ComposerTrigger = {
   character: '@',
   items: [
     { id: 'sam', kind: 'person', label: 'Sam Rivera' },
@@ -39,7 +38,7 @@ export const people: ComposerTrigger = {
   ],
 }
 
-export const actions: ComposerTrigger = {
+const actions: ComposerTrigger = {
   character: '/',
   items: [
     { id: 'summarize', label: 'Summarize', type: 'action' },
@@ -54,7 +53,7 @@ export const loadingPeople: ComposerTrigger = {
   status: 'loading',
 }
 
-export const sampleTriggers: readonly ComposerTrigger[] = [people, actions]
+const sampleTriggers: readonly ComposerTrigger[] = [people, actions]
 
 export const textDraft = (text: string): ComposerValue => [
   { text, type: 'text' },
@@ -76,7 +75,7 @@ export const longDraft = Array.from(
   (_, index) => `Line ${index + 1} of a draft that outgrows the input.`,
 ).join('\n')
 
-export type ComposerInputName = 'contenteditable' | 'textarea'
+type ComposerInputName = 'contenteditable' | 'textarea'
 
 export interface ComposerStoryArgs {
   allowEmpty?: boolean
@@ -122,7 +121,7 @@ export const SuggestionsCanvas: Decorator = (Story) => (
   </div>
 )
 
-export const SendButton = () => (
+const SendButton = () => (
   <ComposerSubmit
     render={
       <Button aria-label="Send message" size="icon">
@@ -132,13 +131,13 @@ export const SendButton = () => (
   />
 )
 
-export const AttachButton = () => (
+const AttachButton = () => (
   <Button aria-label="Attach file" size="icon-sm" variant="ghost">
     <PaperclipIcon aria-hidden="true" />
   </Button>
 )
 
-export const MentionButton = () => {
+const MentionButton = () => {
   const { insertTrigger } = useComposerContext()
   return (
     <Button
@@ -152,7 +151,7 @@ export const MentionButton = () => {
   )
 }
 
-export const ResetButton = () => {
+const ResetButton = () => {
   const { isEmpty, reset } = useComposerContext()
   return (
     <Button disabled={isEmpty} onClick={reset} size="sm" variant="ghost">
@@ -167,7 +166,7 @@ const SuggestionStatus = () => {
   return <ComposerStatus>Searching people…</ComposerStatus>
 }
 
-export const SuggestionsPopup = () => (
+const SuggestionsPopup = () => (
   <ComposerPopup>
     <SuggestionStatus />
     <ComposerList>
@@ -180,7 +179,7 @@ export const SuggestionsPopup = () => (
   </ComposerPopup>
 )
 
-export const renderChipToken = (token: ComposerTokenPart) => (
+const renderChipToken = (token: ComposerTokenPart) => (
   <ComposerToken
     icon={
       token.kind === 'team' ? (
@@ -267,34 +266,9 @@ export const CustomControlComposer = () => (
   </Composer>
 )
 
-export const ControlledComposer = () => {
-  const [value, setValue] = useState<ComposerValue>([])
-  return (
-    <div className="flex flex-col gap-2">
-      <Composer
-        onSubmit={() => setValue([])}
-        onValueChange={setValue}
-        value={value}
-      >
-        <ComposerInput aria-label="Message" placeholder="Write a message…" />
-        <ComposerActions>
-          <ComposerActionGroup>
-            <AttachButton />
-          </ComposerActionGroup>
-          <ComposerActionGroup align="end">
-            <SendButton />
-          </ComposerActionGroup>
-        </ComposerActions>
-      </Composer>
-      <output className="text-muted-foreground text-xs">
-        {value.reduce(
-          (count, part) =>
-            count +
-            (part.type === 'text' ? part.text.length : part.label.length),
-          0,
-        )}{' '}
-        characters
-      </output>
-    </div>
-  )
-}
+export const ComposerBeforeButton = (args: Readonly<ComposerStoryArgs>) => (
+  <div className="flex flex-col items-start gap-3">
+    <ComposedComposer {...args} />
+    <Button variant="outline">Archive</Button>
+  </div>
+)
