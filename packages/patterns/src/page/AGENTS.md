@@ -17,7 +17,7 @@ Everything imported is a primitive (`scroll-area`) and `@tc96/utils`. No import 
 - `packages/patterns/src/index.ts` re-exports `page/index`.
 - `patternSources` in `packages/registry/src/manifest.ts` maps the item `page` to this folder.
 - Blocks import files of this pattern by path; which ones is in `packages/blocks/src/AGENTS.md`, Dependents.
-- `SingleShell` is mounted by `apps/storybook/src/patterns/page/single-shell.stories.tsx`.
+- `SingleShell` is mounted by `apps/storybook/src/patterns/page/single-shell/`.
 - `PageWithSidebar` and `PageWithoutSidebar` were removed on 2026-12-04 (owner): a page shell with its own sidebar overlapped what the app shell does.
 
 ## Invariants
@@ -46,7 +46,7 @@ bun test --isolate packages/patterns/src/page
 cd apps/storybook && bunx vitest run --project=storybook --project=storybook-dark src/patterns/page
 ```
 
-The stories are in `apps/storybook/src/patterns/page/`, one file per component, titled `Patterns/PageFrame` and `Patterns/SingleShell`. Their plays prove the layout through bounding boxes and run axe in both themes. The bun tests in `test/` cover what `SingleShell` renders from its props.
+The stories are in `apps/storybook/src/patterns/page/`, one folder per component, titled `Patterns/Page/PageFrame` and `Patterns/Page/SingleShell`, with one file per story group. The plays are in the hidden `measures.stories.tsx` of each folder: they prove the layout through bounding boxes and run axe in both themes. The bun tests in `test/` cover the regions `PageFrame` and `SingleShell` render from their props.
 
 ## Pointers
 

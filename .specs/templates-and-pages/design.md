@@ -34,7 +34,7 @@ holds several pages. The roles are the same: structure and content
 | ID | Rule | Level | Proof |
 |---|---|---|---|
 | AC-1 | One doc defines template and page and answers the eight questions of #955 | static | `scripts/check-templates.test.ts`, which looks for the eight headings of `docs/TEMPLATES.md` |
-| AC-2 | `SingleShell` keeps the body, the sidebar and the footer in place in each combination of its props, in both themes, with no axe violation | component | `apps/storybook/src/patterns/page/single-shell.stories.tsx` |
+| AC-2 | `SingleShell` keeps the body, the sidebar and the footer in place in each combination of its props, in both themes, with no axe violation | component | `apps/storybook/src/patterns/page/single-shell/measures.stories.tsx` |
 | AC-3 | A person moves between the pages of `saas-crm` by the menu and by the browser history, and the active item and the breadcrumb follow the route | component | `apps/saas-crm/src/test/navigation.test.tsx` |
 | AC-4 | `PageLogin` renders with no `AppShell`; every other page renders inside one | component | `apps/saas-crm/src/test/navigation.test.tsx` |
 | AC-5 | No file under `src/pages` imports `AppShell`, and no page imports another page | static | `scripts/check-templates.test.ts` |

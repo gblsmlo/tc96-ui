@@ -1,4 +1,5 @@
 import { FileTextIcon, PaperclipIcon } from '@phosphor-icons/react'
+import type { Decorator } from '@storybook/react-vite'
 import {
   type ActivityCommentEntry,
   ActivityComposer,
@@ -7,6 +8,7 @@ import {
   ActivityFeed,
   type ActivityValue,
   Checklist,
+  ChecklistGroup,
   type ChecklistItem,
   defaultActivityValue,
   defineActivity,
@@ -16,6 +18,8 @@ import {
 } from '@tc96/patterns'
 import { Avatar, AvatarFallback } from '@tc96/primitives/avatar'
 import { Button } from '@tc96/primitives/button'
+import { ScrollArea } from '@tc96/primitives/scroll-area'
+import { Separator } from '@tc96/primitives/separator'
 import { Text } from '@tc96/primitives/text'
 import { Textarea } from '@tc96/primitives/textarea'
 import { useRef, useState } from 'react'
@@ -26,7 +30,10 @@ import {
   taskPropertiesSchema,
   useTaskProperties,
 } from '../../record-properties/fixtures/task-properties.tsx'
-import { checklistPtBr } from '../../../vocabulary/pt-br/patterns/checklist.ts'
+import {
+  checklistGroupPtBr,
+  checklistPtBr,
+} from '../../../vocabulary/pt-br/patterns/checklist.ts'
 
 const documentLinks = [
   {
@@ -47,7 +54,7 @@ const paragraphs = [
   'Depois da revisão, protocolar pelo PJe e registrar o protocolo nesta tarefa. O prazo interno é 09/12, para deixar três dias de folga.',
 ]
 
-export function TaskHeader() {
+function TaskHeader() {
   return (
     <div className="flex flex-col gap-1">
       <Text
@@ -76,7 +83,7 @@ export function TaskBody() {
   )
 }
 
-export function TaskProperties() {
+function TaskProperties() {
   return (
     <RecordProperties
       {...useTaskProperties()}
@@ -90,8 +97,8 @@ export function TaskProperties() {
   )
 }
 
-function useTaskSteps() {
-  const [items, setItems] = useState<readonly ChecklistItem[]>([])
+function useTaskSteps(initialItems: readonly ChecklistItem[] = []) {
+  const [items, setItems] = useState(initialItems)
   const [newItemTitle, setNewItemTitle] = useState('')
 
   return {
@@ -129,7 +136,7 @@ function useTaskSteps() {
   }
 }
 
-export function TaskDocumentsCard() {
+function TaskDocumentsCard() {
   return (
     <RecordGroup title="Documento" variant="card">
       {documentLinks.map(({ href, id, label, meta }) => (
@@ -145,7 +152,7 @@ export function TaskDocumentsCard() {
   )
 }
 
-export function TaskChecklist() {
+function TaskChecklist() {
   return (
     <Checklist
       {...checklistPtBr}
@@ -245,7 +252,7 @@ function applyTaskActivityValue(
   return value.sort === 'oldest' ? [...filtered].reverse() : filtered
 }
 
-export function TaskActivity() {
+function TaskActivity() {
   const [value, setValue] = useState(defaultActivityValue(taskActivitySchema))
   const [quoted, setQuoted] = useState<ActivityCommentEntry>()
   const field = useRef<HTMLTextAreaElement>(null)
@@ -326,3 +333,62 @@ export function TaskActivity() {
     />
   )
 }
+
+const pendingSteps: readonly ChecklistItem[] = [
+  { completed: false, id: 'item-1', title: 'Reunir os extratos' },
+  { completed: true, id: 'item-2', title: 'Redigir a peça de defesa' },
+]
+
+export function TaskChecklistGroup() {
+  return (
+    <ChecklistGroup
+      {...checklistGroupPtBr}
+      {...useTaskSteps(pendingSteps)}
+      ariaLabel="Subtarefas"
+      locale="pt-BR"
+      title="Subtarefas"
+    />
+  )
+}
+
+export function TaskFooter() {
+  return (
+    <Text foreground="muted" render={<p />} size="sm">
+      Atualizado em 06/12 por Marina Alves.
+    </Text>
+  )
+}
+
+export const singleShellArgs = {
+  children: (
+    <>
+      <TaskBody />
+      <div className="pt-4">
+        <TaskChecklist />
+      </div>
+      <Separator />
+      <TaskActivity />
+    </>
+  ),
+  header: (
+    <>
+      <TaskHeader />
+      <TaskProperties />
+    </>
+  ),
+  sidebar: <TaskDocumentsCard />,
+}
+
+export const singleShellParameters = {
+  controls: { include: ['headerSpan', 'sidebarSide'] },
+  docs: { story: { height: '36rem', inline: false } },
+  layout: 'fullscreen' as const,
+}
+
+export const SingleShellCanvas: Decorator = (Story) => (
+  <main className="flex h-dvh flex-col">
+    <ScrollArea className="min-h-0 flex-1">
+      <Story />
+    </ScrollArea>
+  </main>
+)

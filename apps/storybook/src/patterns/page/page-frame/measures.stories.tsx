@@ -1,0 +1,132 @@
+import { PageFrame } from '@tc96/patterns'
+import { expect } from 'storybook/test'
+import preview from '../../../../.storybook/preview'
+import {
+  LongContent,
+  PageFrameCanvas,
+  pageFrameArgs,
+  pageFrameParameters,
+} from './page-frame-fixtures.tsx'
+
+const meta = preview.meta({
+  args: pageFrameArgs,
+  component: PageFrame,
+  decorators: [PageFrameCanvas],
+  parameters: pageFrameParameters,
+  tags: ['!autodocs', '!dev', '!manifest'],
+  title: 'Patterns/Page/PageFrame/Measures',
+})
+
+const slot = (root: HTMLElement, name: string) => {
+  const element = root.querySelector<HTMLElement>(`[data-slot="${name}"]`)
+  if (!element) throw new Error(`The frame did not render ${name}.`)
+  return element
+}
+
+const box = (root: HTMLElement, name: string) =>
+  slot(root, name).getBoundingClientRect()
+
+export const ContentAloneTakesTheWholeFrame = meta.story({
+  args: { footer: undefined, header: undefined, sidebar: undefined },
+  play: async ({ canvasElement }) => {
+    const frame = box(canvasElement, 'page-frame')
+    const content = box(canvasElement, 'page-frame-content')
+
+    await expect(content.width).toBe(frame.width)
+    await expect(content.height).toBe(frame.height)
+  },
+})
+
+export const RegionsStackFromHeaderToFooter = meta.story({
+  play: async ({ canvasElement }) => {
+    const header = box(canvasElement, 'page-frame-header')
+    const content = box(canvasElement, 'page-frame-content')
+    const footer = box(canvasElement, 'page-frame-footer')
+
+    await expect(header.bottom).toBeLessThanOrEqual(content.top)
+    await expect(content.bottom).toBeLessThanOrEqual(footer.top)
+  },
+})
+
+export const FooterReachesTheEndOfTheParent = meta.story({
+  decorators: [
+    (Story) => (
+      <div className="h-80">
+        <Story />
+      </div>
+    ),
+  ],
+  play: async ({ canvasElement }) => {
+    const parent = slot(canvasElement, 'page-frame').parentElement
+    const footer = box(canvasElement, 'page-frame-footer')
+
+    await expect(footer.bottom).toBe(parent?.getBoundingClientRect().bottom)
+  },
+})
+
+export const SidebarTakes384PixelsAfterTheContent = meta.story({
+  play: async ({ canvasElement }) => {
+    const content = box(canvasElement, 'page-frame-content')
+    const sidebar = box(canvasElement, 'page-frame-sidebar')
+
+    await expect(content.right).toBeLessThanOrEqual(sidebar.left)
+    await expect(sidebar.width).toBe(384)
+  },
+})
+
+export const LeftSidebarSitsBeforeTheContent = meta.story({
+  args: { sidebarSide: 'left' },
+  play: async ({ canvasElement }) => {
+    await expect(
+      box(canvasElement, 'page-frame-sidebar').right,
+    ).toBeLessThanOrEqual(box(canvasElement, 'page-frame-content').left)
+  },
+})
+
+export const ContentHeaderLeavesTheTopToTheSidebar = meta.story({
+  args: { headerSpan: 'content' },
+  play: async ({ canvasElement }) => {
+    const frame = box(canvasElement, 'page-frame')
+    const header = box(canvasElement, 'page-frame-header')
+    const content = box(canvasElement, 'page-frame-content')
+    const sidebar = box(canvasElement, 'page-frame-sidebar')
+    const footer = box(canvasElement, 'page-frame-footer')
+
+    await expect(sidebar.top).toBe(header.top)
+    await expect(header.right).toBeLessThanOrEqual(sidebar.left)
+    await expect(header.left).toBe(content.left)
+    await expect(header.right).toBe(content.right)
+    await expect(sidebar.bottom).toBeLessThanOrEqual(footer.top)
+    await expect(footer.width).toBe(frame.width)
+  },
+})
+
+export const LongContentScrollsInsideItself = meta.story({
+  args: { children: <LongContent /> },
+  play: async ({ canvasElement }) => {
+    const frame = slot(canvasElement, 'page-frame')
+    const content = slot(canvasElement, 'page-frame-content')
+    const viewport = slot(content, 'scroll-area-viewport')
+
+    await expect(viewport.scrollHeight).toBeGreaterThan(viewport.clientHeight)
+    await expect(content.scrollHeight).toBe(content.clientHeight)
+    await expect(frame.scrollHeight).toBe(frame.clientHeight)
+  },
+})
+
+export const ContainerIsCenteredAtItsMaximumWidth = meta.story({
+  args: { container: 'md' },
+  globals: { viewport: { isRotated: false, value: 'desktop' } },
+  play: async ({ canvasElement }) => {
+    const frame = slot(canvasElement, 'page-frame')
+    const inner = frame.getBoundingClientRect()
+    const outer = (frame.parentElement as HTMLElement).getBoundingClientRect()
+
+    await expect(inner.width).toBe(768)
+    await expect(inner.left - outer.left).toBeGreaterThan(0)
+    await expect(inner.left - outer.left).toBeCloseTo(
+      outer.right - inner.right,
+      0,
+    )
+  },
+})
