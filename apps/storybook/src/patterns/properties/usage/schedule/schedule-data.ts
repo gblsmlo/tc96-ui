@@ -12,7 +12,7 @@ export const timedWeeklySchedule: ScheduleValue = {
   until: '2026-12-18T12:00:00.000Z',
 }
 
-export const allDaySchedule: ScheduleValue = {
+const allDaySchedule: ScheduleValue = {
   ...emptyScheduleValue,
   from: new Date(2026, 9, 28),
 }

@@ -122,5 +122,5 @@
       "cardinality": "many"
     }
   ],
-  "reference": "patterns-properties--default"
+  "reference": "patterns-properties-propertycollection--default"
 }
