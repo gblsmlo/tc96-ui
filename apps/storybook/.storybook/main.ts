@@ -92,7 +92,16 @@ export default defineMain({
       if (a.title.startsWith(`${b.title}/`)) return 1
       const sections =
         rootA === 'Patterns'
-          ? ['Default', 'States', 'Variants', 'Sizes', 'Layouts', 'Behavior']
+          ? [
+              'Default',
+              'Compositions',
+              'States',
+              'Variants',
+              'Sizes',
+              'Layouts',
+              'Behaviors',
+              'Behavior',
+            ]
           : [
               'API Reference',
               'Playground',
