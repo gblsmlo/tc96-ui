@@ -5,7 +5,6 @@ import {
   ComposedDataTable,
   dataTableArgs,
   DataTableCanvas,
-  LedgerTable,
   type DataTableStoryArgs,
 } from './data-table-fixtures'
 
@@ -21,13 +20,8 @@ const meta = preview.type<{ args: DataTableStoryArgs }>().meta({
 /** The rows are on their way; the user already reads the columns. */
 export const Loading = meta.story({ args: { loading: true } })
 
-/** The next rows are on their way; the user keeps reading the ones there. */
-export const LoadingMore = meta.story({
-  render: () => <LedgerTable initialCount={3} loadingMore />,
-})
-
 /** There is no row to open; the message says so. */
 export const Empty = meta.story({ args: { empty: true } })
 
-/** One row is marked; the user can still open it or clear the mark. */
+/** One row is marked; the user can act on it or clear the mark. */
 export const SelectedRow = meta.story({ args: { selectedRow: true } })

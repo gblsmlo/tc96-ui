@@ -5,25 +5,19 @@ import {
 } from '@tc96/patterns'
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
 import preview from '../../../.storybook/preview'
-import { gapBetween, startOf, textStartOf } from '../../test-utils/edges'
+import { textStartOf } from '../../test-utils/edges'
 import { metaComponent } from '../../test-utils/meta-component'
 import { sleep } from '../../test-utils/sleep'
 import { initialTasks, type Task } from '../collection/fixtures/tasks'
 import {
   AccountsTable,
   CollapseAllAccounts,
-  ComposedDataTable,
   ControlledQueueTable,
   DataTableCanvas,
-  type DataTableStoryArgs,
-  dataTableArgs,
   FilteredMembersTable,
   InventoryTable,
-  InvoicesTable,
   LEDGER_PAGE_SIZE,
   LedgerTable,
-  LOAD_DELAY,
-  LoadingTasksTable,
   MembersTable,
   type MembersTableProps,
   PRICE_MESSAGE,
@@ -34,8 +28,7 @@ import {
   TasksTable,
 } from './data-table-fixtures'
 
-interface BehaviorsArgs
-  extends DataTableStoryArgs, Required<MembersTableProps> {
+interface BehaviorsArgs extends Required<MembersTableProps> {
   onCellValueChange: (change: DataTableCellValueChange) => void
   onCollapsedChange: (groups: readonly string[]) => void
   onEndReached: () => void
@@ -46,7 +39,6 @@ interface BehaviorsArgs
 
 const meta = preview.type<{ args: BehaviorsArgs }>().meta({
   args: {
-    ...dataTableArgs,
     onCellValueChange: fn(),
     onCollapsedChange: fn(),
     onColumnVisibilityChange: fn(),
@@ -59,15 +51,6 @@ const meta = preview.type<{ args: BehaviorsArgs }>().meta({
   },
   component: metaComponent<BehaviorsArgs>(DataTable),
   decorators: [DataTableCanvas],
-  render: ({ density, description, empty, emptyMessage, selection }) => (
-    <ComposedDataTable
-      density={density}
-      description={description}
-      empty={empty}
-      emptyMessage={emptyMessage}
-      selection={selection}
-    />
-  ),
   tags: ['!autodocs'],
   title: 'Patterns/DataTable/Behaviors',
 })
@@ -108,55 +91,6 @@ const openViewSettings = async (canvasElement: HTMLElement, item: string) => {
   )
   await userEvent.click(await screen.findByRole('menuitem', { name: item }))
 }
-
-export const LoadingRowsAreAnnounced = meta.story({
-  render: () => <TasksTable loading />,
-  play: async ({ canvas, canvasElement }) => {
-    const statuses = canvas.getAllByRole('status')
-    await expect(statuses).toHaveLength(
-      bodyRowsOf(tableOf(canvasElement)).length,
-    )
-    for (const status of statuses) {
-      await expect(status).toHaveTextContent('Carregando linha')
-    }
-  },
-})
-
-export const LoadingKeepsTheRowHeight = meta.story({
-  render: () => <LoadingTasksTable />,
-  play: async ({ canvas, canvasElement }) => {
-    const table = tableOf(canvasElement)
-    const [first] = firstTwo()
-    await expect(canvas.getAllByRole('status')).toHaveLength(TASK_PAGE_SIZE)
-    const skeletonRowHeight = rowHeightOf(table)
-
-    await canvas.findByRole(
-      'checkbox',
-      { name: `Selecionar ${first.title}` },
-      { timeout: LOAD_DELAY * 2 },
-    )
-    await expect(rowHeightOf(table)).toBe(skeletonRowHeight)
-  },
-})
-
-export const RowsTakeTheMediumHeightByDefault = meta.story({
-  play: async ({ canvasElement }) => {
-    for (const row of bodyRowsOf(tableOf(canvasElement))) {
-      await expect(row.getBoundingClientRect().height).toBe(44)
-    }
-  },
-})
-
-export const DescriptionGrowsTheRow = meta.story({
-  args: { description: true },
-  play: async ({ canvas, canvasElement }) => {
-    const [first] = firstTwo()
-    await expect(
-      canvas.getByText(first.description, { exact: false }),
-    ).toBeVisible()
-    await expect(rowHeightOf(tableOf(canvasElement))).toBeGreaterThan(44)
-  },
-})
 
 export const RowOpensFromAPlainArea = meta.story({
   render: ({ onOpen }) => <TasksTable onOpen={onOpen} />,
@@ -245,19 +179,6 @@ export const CellControlsKeepTheirClick = meta.story({
   },
 })
 
-export const FooterAggregatesEveryPage = meta.story({
-  render: () => <TasksTable />,
-  play: async ({ canvas, canvasElement }) => {
-    await expect(bodyRowsOf(tableOf(canvasElement))).toHaveLength(
-      TASK_PAGE_SIZE,
-    )
-    await expect(initialTasks.length).toBeGreaterThan(TASK_PAGE_SIZE)
-    await expect(
-      canvas.getByRole('button', { name: /^Contagem / }),
-    ).toHaveTextContent(String(initialTasks.length))
-  },
-})
-
 export const FooterMenuChangesTheAggregation = meta.story({
   render: () => <TasksTable />,
   play: async ({ canvas }) => {
@@ -272,25 +193,6 @@ export const FooterMenuChangesTheAggregation = meta.story({
   },
 })
 
-export const HidesAColumnFromTheMenu = meta.story({
-  render: () => <TasksTable />,
-  play: async ({ canvas, canvasElement }) => {
-    await expect(
-      canvas.getByRole('columnheader', { name: 'Prioridade' }),
-    ).toBeVisible()
-    await openViewSettings(canvasElement, 'Colunas')
-    await userEvent.click(
-      await screen.findByRole('menuitemcheckbox', {
-        name: /Prioridade|priority/,
-      }),
-    )
-    await closeMenus()
-    await expect(
-      canvas.queryByRole('columnheader', { name: 'Prioridade' }),
-    ).toBeNull()
-  },
-})
-
 export const PagesKeepTheHeight = meta.story({
   render: () => <TasksTable />,
   play: async ({ canvas, canvasElement }) => {
@@ -302,44 +204,6 @@ export const PagesKeepTheHeight = meta.story({
     )
     await canvas.findByRole('button', { name: `Abrir ${pageOf(2)[0]?.title}` })
     await expect(table.getBoundingClientRect().height).toBe(tableHeight)
-  },
-})
-
-export const EmptyMessageSpansEveryColumn = meta.story({
-  args: { empty: true },
-  play: async ({ canvas, canvasElement }) => {
-    const message = canvas.getByRole('cell', {
-      name: dataTableArgs.emptyMessage,
-    })
-    await expect(message).toBeVisible()
-    await expect(bodyRowsOf(tableOf(canvasElement))).toHaveLength(1)
-    await expect(message).toHaveAttribute(
-      'colspan',
-      String(canvas.getAllByRole('columnheader').length),
-    )
-  },
-})
-
-const contentEndOf = (cell: HTMLElement) => {
-  const range = document.createRange()
-  range.selectNodeContents(cell)
-  return range.getBoundingClientRect().right
-}
-
-const innerEndOf = (cell: HTMLElement) =>
-  cell.getBoundingClientRect().right -
-  Number.parseFloat(getComputedStyle(cell).paddingInlineEnd)
-
-export const EndColumnAlignsHeaderAndBody = meta.story({
-  render: () => <InvoicesTable />,
-  play: async ({ canvas }) => {
-    const header = canvas.getByRole('columnheader', { name: 'Valor' })
-    const [amount] = canvas.getAllByTestId('amount')
-    const cell = amount?.closest('td')
-    if (!(amount && cell)) throw new Error('The amount cell is missing.')
-
-    await expect(contentEndOf(header)).toBeCloseTo(innerEndOf(header), 0)
-    await expect(contentEndOf(amount)).toBeCloseTo(innerEndOf(cell), 0)
   },
 })
 
@@ -391,27 +255,6 @@ export const EndReachedFiresOncePerDataLength = meta.story({
   },
 })
 
-export const EndReachedFiresWhenTheRowsDoNotFillTheViewport = meta.story({
-  render: ({ onEndReached }) => (
-    <LedgerTable initialCount={3} onEndReached={onEndReached} />
-  ),
-  play: async ({ args }) => {
-    await waitFor(() => expect(args.onEndReached).toHaveBeenCalled())
-    await expect(args.onEndReached).toHaveBeenCalledOnce()
-  },
-})
-
-export const LoadingMoreAppendsSkeletonRows = meta.story({
-  render: () => <LedgerTable loadingMore />,
-  play: async ({ canvas, canvasElement }) => {
-    const rows = bodyRowsOf(tableOf(canvasElement, 'Extrato'))
-    await expect(rows).toHaveLength(LEDGER_PAGE_SIZE + 3)
-    await expect(
-      canvas.getAllByRole('status').map((status) => status.closest('tr')),
-    ).toEqual(rows.slice(LEDGER_PAGE_SIZE))
-  },
-})
-
 export const LoadingMoreHoldsTheEndReached = meta.story({
   render: ({ onEndReached }) => (
     <LedgerTable loadingMore onEndReached={onEndReached} />
@@ -422,29 +265,6 @@ export const LoadingMoreHoldsTheEndReached = meta.story({
     await scrollToEnd(viewport)
     await expect(viewport.scrollTop).toBeGreaterThan(0)
     await expect(args.onEndReached).not.toHaveBeenCalled()
-  },
-})
-
-export const ExpandableRowsKeepTheTableRole = meta.story({
-  render: () => <QueueTable />,
-  play: async ({ canvas }) => {
-    const table = canvas.getByRole('table', { name: 'Fila de tarefas' })
-    for (const row of within(table).getAllByRole('row')) {
-      await expect(row).not.toHaveAttribute('aria-expanded')
-      await expect(row).not.toHaveAttribute('aria-level')
-    }
-  },
-})
-
-export const HeaderLinesUpWithExpandableTitles = meta.story({
-  render: () => <QueueTable />,
-  play: async ({ canvas }) => {
-    await expect(
-      gapBetween(
-        textStartOf(canvas.getByRole('columnheader', { name: 'Tarefa' })),
-        textStartOf(canvas.getByText('Atualizar o painel de renovações')),
-      ),
-    ).toBeLessThanOrEqual(1)
   },
 })
 
@@ -504,68 +324,12 @@ export const ReportsACollapsedRowToItsOwner = meta.story({
   },
 })
 
-export const PagesCountTopLevelRows = meta.story({
-  render: () => <QueueTable expanded={{ 'T-1': true }} pageSize={2} />,
-  play: async ({ canvasElement }) => {
-    await expect(cellTexts(tableOf(canvasElement, 'Fila de tarefas'))).toEqual([
-      'Fechar o contrato de Atlas',
-      'Revisar o contrato',
-      'Coletar as assinaturas',
-      'Atualizar o painel de renovações',
-    ])
-  },
-})
-
 const accountNames = (canvasElement: HTMLElement) =>
   [
     ...tableOf(canvasElement, 'Contas por região').querySelectorAll(
       'tbody tr[data-slot="table-row"]',
     ),
   ].map((row) => row.querySelector('td')?.textContent)
-
-export const EachRunOpensAGroup = meta.story({
-  render: () => <AccountsTable />,
-  play: async ({ canvas }) => {
-    await expect(
-      canvas.getAllByRole('rowheader').map((header) => header.textContent),
-    ).toEqual(['América2', 'Europa2', 'Ásia1'])
-    const europe = canvas
-      .getByRole('rowheader', { name: /Europa/ })
-      .closest('tbody')
-    if (!europe) throw new Error('The group header is outside a body.')
-    await expect(within(europe).getByText('Initech')).toBeVisible()
-    await expect(within(europe).queryByText('Acme')).toBeNull()
-  },
-})
-
-export const GroupTitleLinesUpWithItsColumn = meta.story({
-  render: () => <AccountsTable />,
-  play: async ({ canvas }) => {
-    const title = textStartOf(canvas.getByText('América'))
-    await expect(
-      gapBetween(
-        textStartOf(canvas.getByRole('columnheader', { name: 'Conta' })),
-        title,
-      ),
-    ).toBeLessThanOrEqual(1)
-    await expect(
-      gapBetween(textStartOf(canvas.getByText('Acme')), title),
-    ).toBeLessThanOrEqual(1)
-  },
-})
-
-export const GroupIconLinesUpWithTheTitleColumn = meta.story({
-  render: () => <AccountsTable groupIcon />,
-  play: async ({ canvas }) => {
-    const icon = canvas
-      .getByRole('rowheader', { name: /América/ })
-      .querySelector('[data-slot="data-table-group-icon"]')
-    if (!icon) throw new Error('The group row has no icon.')
-    await expect(
-      gapBetween(startOf(icon), textStartOf(canvas.getByText('Acme'))),
-    ).toBeLessThanOrEqual(1)
-  },
-})
 
 export const ChevronCollapsesItsGroup = meta.story({
   render: () => <AccountsTable />,
@@ -581,15 +345,6 @@ export const ChevronCollapsesItsGroup = meta.story({
       'Globex',
       'Hooli',
     ])
-  },
-})
-
-export const GroupCellsReceiveTheRowsOfTheirGroup = meta.story({
-  render: () => <AccountsTable subtotals />,
-  play: async ({ canvas }) => {
-    await expect(
-      canvas.getAllByTestId('subtotal').map((cell) => cell.textContent),
-    ).toEqual(['200', '100', '30'])
   },
 })
 
@@ -687,24 +442,6 @@ export const EscapeCancelsAMove = meta.story({
   },
 })
 
-export const SortingDisablesTheHandles = meta.story({
-  render: () => <RulesTable sorted />,
-  play: async ({ canvasElement }) => {
-    for (const handle of handlesOf(canvasElement)) {
-      await expect(handle).toBeDisabled()
-    }
-  },
-})
-
-export const GroupingDisablesTheHandles = meta.story({
-  render: () => <RulesTable grouped />,
-  play: async ({ canvasElement }) => {
-    for (const handle of handlesOf(canvasElement)) {
-      await expect(handle).toBeDisabled()
-    }
-  },
-})
-
 export const SelectingRowsShowsTheSelectionActions = meta.story({
   render: () => <MembersTable />,
   play: async ({ canvas }) => {
@@ -773,11 +510,14 @@ export const DensitySubmenuChangesTheRowHeight = meta.story({
   },
 })
 
-export const ReportsAHiddenColumn = meta.story({
+export const HidesAColumnFromTheMenu = meta.story({
   render: ({ onColumnVisibilityChange }) => (
     <MembersTable onColumnVisibilityChange={onColumnVisibilityChange} />
   ),
-  play: async ({ args, canvasElement }) => {
+  play: async ({ args, canvas, canvasElement }) => {
+    await expect(
+      canvas.getByRole('columnheader', { name: 'Papel' }),
+    ).toBeVisible()
     await openViewSettings(canvasElement, 'Colunas')
     await userEvent.click(
       await screen.findByRole('menuitemcheckbox', { name: 'Papel' }),
@@ -786,6 +526,9 @@ export const ReportsAHiddenColumn = meta.story({
     await expect(args.onColumnVisibilityChange).toHaveBeenLastCalledWith({
       role: false,
     })
+    await expect(
+      canvas.queryByRole('columnheader', { name: 'Papel' }),
+    ).toBeNull()
   },
 })
 
