@@ -7,7 +7,7 @@
 | Folder | Holds |
 | --- | --- |
 | `components/` | `PageScrollArea`, the scroll of the side panel and of the `SingleShell` body |
-| `composition/page-frame/` | `PageFrame`: a CSS grid with optional header and footer around the content, optional side panel |
+| `composition/page-frame/` | `PageFrame`: a CSS grid with optional header and footer around the content, optional side panel; a column when narrow |
 | `composition/single-shell/` | `SingleShell` on `PageFrame`: header, body and optional sidebar of one record, centered |
 
 Everything imported is a primitive (`scroll-area`) and `@tc96/utils`. No import into another pattern or a block.
@@ -23,11 +23,13 @@ Everything imported is a primitive (`scroll-area`) and `@tc96/utils`. No import 
 ## Invariants
 
 - `PageFrame` renders a `div`, never a `main`: the app shell's `SidebarInset` is already the page's `main`, and a second one would break the one-`main` rule. The content region does not scroll (owner, 2026-12-23): it takes the remaining height and passes it on, so a `Collection` inside it scrolls in its own body and its toolbar and pagination stay on screen. A `ScrollArea` around the content would give the collection its full height and move the scroll to the page. Content with no scroll of its own, such as a form, brings a `ScrollArea`. The side panel scrolls through `PageScrollArea` (axe fails a bare `overflow-y-auto` with `scrollable-region-focusable`). The side panel is a `div`, not an `aside`, because a complementary landmark inside `main` is not top-level. Header and footer render only when passed; with only `children` it is the bare content region. The root is at least as tall as its parent (`min-h-full`), so the footer sits at the bottom of the screen when the content is short; mount it in a shell with `padded={false}`.
-- The root is a grid, not nested flex rows, so the header can choose its columns: with `headerSpan="content"` it sits above the content column only and the side panel spans the header and content rows from the top. The footer always spans every column. The side panel is 24rem (`w-96`) wide, raised from 18rem by the owner on 2026-12-06 for every consumer, templates included. Row templates list only the regions present, so an absent header or footer leaves no empty gap.
+- The layout follows the space for the frame, not the viewport: an outer `div` is the `@container/page-frame`, and from `@4xl/page-frame` (56rem) the panel sits beside the content. 56rem leaves the content at least 31rem beside the 24rem panel. The outer `div` measures the space available, so a small `container` on a wide screen keeps the panel beside the content.
+- Below 56rem the regions are one column and `sidebarWhenNarrow` places the panel: `bottom` (default), `top` or `hidden`. In a parent with a fixed height the panel takes at most 40% of the frame and scrolls inside itself, so a long panel never takes the height of a `Collection`; when the whole page scrolls it takes its full height. `hidden` is CSS only: the panel stays mounted and comes back when the frame is wide. `top` moves the panel with `order`, so the keyboard still reaches the content first.
+- From 56rem the frame is a grid, not nested flex rows, so the header can choose its columns: with `headerSpan="content"` it sits above the content column only and the side panel spans the header and content rows from the top. The footer always spans every column. The side panel is 24rem (`w-96`) wide, raised from 18rem by the owner on 2026-12-06 for every consumer, templates included. Row templates list only the regions present, so an absent header or footer leaves no empty gap.
 
 - `PageScrollArea` takes `-mx-2` and its content wrapper `px-2`: the visible content box does not move, and the 8px hover offset of `RecordGroupLink` and `Checklist` rows (`--record-group-hover-offset`, see `record-group/AGENTS.md`) paints inside the viewport. Without it the right 8px overflows the viewport and a horizontal scrollbar appears. The play `Complete Checklist Without Horizontal Scroll` guards it.
 - `SingleShell` holds one record and no collection, so its body scrolls through `PageScrollArea`: with `scrollArea={false}` in the shell the header stays on screen, with the shell's default scroll area the whole page scrolls.
-- `SingleShell` defaults `headerSpan` to `content`, unlike `PageFrame`, so the sidebar of a record starts at the top.
+- `SingleShell` defaults `headerSpan` to `content`, unlike `PageFrame`, so the sidebar of a record starts at the top. It passes `sidebarWhenNarrow` on to `PageFrame`, which owns the default.
 - The `SingleShell` container is between 72rem and 90rem because 72rem holds the 42rem body, the 24rem sidebar, the gap and the padding.
 
 ## Styling
