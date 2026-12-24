@@ -6,6 +6,7 @@
     ".": "./src/index.ts",
     "./*/core": "./src/*/core.ts",
     "./*/parts": "./src/*/parts.ts",
+    "./charts/lib/*": "./src/charts/lib/*.ts",
     "./chat/conversation/hooks/*": "./src/chat/conversation/hooks/*.ts",
     "./chat/conversation/lib/*": "./src/chat/conversation/lib/*.ts",
     "./data-grid/hooks/*": "./src/data-grid/hooks/*.ts",

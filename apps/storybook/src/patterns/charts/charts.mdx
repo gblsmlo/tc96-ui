@@ -1,0 +1,62 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Patterns/Charts" name="Doc" />
+
+# Charts
+
+The charts of `@tc96/ui`, one component per question the reader asks. You pass your own rows, functions that read each row, the names and the formats. The chart never fetches, adds up or translates anything.
+
+## Which one to use
+
+| To | Use | In a card |
+| --- | --- | --- |
+| Follow a trend over time | [LineChart](?path=/docs/patterns-charts-linechart--doc) | [Open](?path=/story/patterns-charts-layouts--line-in-card) |
+| Show volume, or parts that add up to a total | [AreaChart](?path=/docs/patterns-charts-areachart--doc) | [Open](?path=/story/patterns-charts-layouts--area-in-card) |
+| Compare periods, with forecast ones if needed | [BarChart](?path=/docs/patterns-charts-barchart--doc) | [Open](?path=/story/patterns-charts-layouts--bar-in-card) |
+| Hold a result against a plan, on one scale | [ComboChart](?path=/docs/patterns-charts-combochart--doc) | [Open](?path=/story/patterns-charts-layouts--combo-in-card) |
+| Rank named categories | [CategoryBarChart](?path=/docs/patterns-charts-categorybarchart--doc) | [Open](?path=/story/patterns-charts-layouts--category-bar-in-card) |
+| Show the share of each part of a whole | [DonutChart](?path=/docs/patterns-charts-donutchart--doc) | [Open](?path=/story/patterns-charts-layouts--donut-in-card) |
+| Find how two measures relate | [ScatterChart](?path=/docs/patterns-charts-scatterchart--doc) | [Open](?path=/story/patterns-charts-layouts--scatter-in-card) |
+| Give a number its trend, in a card or a cell | [Sparkline](?path=/docs/patterns-charts-sparkline--doc) | [Open](?path=/story/patterns-charts-layouts--sparkline-in-card) |
+
+[ChartLegend](?path=/docs/patterns-charts-chartlegend--doc) names the series, beside the chart. Use it from two series up, except where the chart already writes the names.
+
+## Use
+
+```tsx
+import { BarChart, ChartLegend, chartColor } from '@tc96/ui/web'
+
+const series = [
+  { id: 'online', label: 'Online', value: (month) => month.online },
+  { id: 'store', label: 'Store', value: (month) => month.store },
+]
+
+export function RevenueChart({ months }) {
+  return (
+    <>
+      <BarChart
+        ariaLabel="Revenue by month and channel"
+        data={months}
+        formatValue={(value) => currency.format(value)}
+        series={series}
+        x={(month) => month.label}
+      />
+      <ChartLegend
+        items={series.map(({ id, label }, index) => ({
+          color: chartColor(index),
+          id,
+          label,
+        }))}
+      />
+    </>
+  )
+}
+```
+
+## What every chart does
+
+- **Name:** `ariaLabel` is required in every chart except `Sparkline`, which is hidden from screen readers without one.
+- **Keyboard:** Tab reaches the chart and the arrow keys read its values. A sparkline takes no focus.
+- **Missing values:** `null` is a gap, never zero.
+- **Colors:** the series take `--chart-1` to `--chart-5` in order, and `color` replaces one.
+- **Scale:** one value axis per chart. Two measures of different scales are two charts.

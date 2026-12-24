@@ -1,0 +1,15 @@
+import { ScatterChart, type ScatterChartProps } from '@tc96/patterns'
+import type { ComponentType } from 'react'
+import preview from '../../../../.storybook/preview'
+import type { Account } from '../fixtures/accounts'
+import { accountsArgs } from './scatter-chart-fixtures'
+
+const meta = preview.meta({
+  title: 'Patterns/Charts/ScatterChart',
+  component: ScatterChart as ComponentType<ScatterChartProps<Account>>,
+  parameters: { layout: 'padded' },
+  tags: ['autodocs'],
+  args: accountsArgs,
+})
+
+export const Default = meta.story()
