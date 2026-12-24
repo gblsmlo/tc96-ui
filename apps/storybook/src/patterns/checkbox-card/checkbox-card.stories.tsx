@@ -1,27 +1,14 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
 import { CheckboxCard } from '@tc96/patterns'
 import { fn } from 'storybook/test'
+import preview from '../../../.storybook/preview'
+import { CheckboxCardCanvas, checkboxCardArgs } from './checkbox-card-fixtures'
 
-const meta = {
-  args: {
-    description: 'Describe what checking the box does.',
-    onCheckedChange: fn(),
-    title: 'Label text',
-  },
+const meta = preview.meta({
+  args: { ...checkboxCardArgs, onCheckedChange: fn() },
   component: CheckboxCard,
-  decorators: [
-    (Story) => (
-      <div className="w-96 max-w-full">
-        <Story />
-      </div>
-    ),
-  ],
+  decorators: [CheckboxCardCanvas],
   tags: ['autodocs'],
   title: 'Patterns/CheckboxCard',
-} satisfies Meta<typeof CheckboxCard>
+})
 
-export default meta
-
-type Story = StoryObj<typeof meta>
-
-export const Default: Story = {}
+export const Default = meta.story()
