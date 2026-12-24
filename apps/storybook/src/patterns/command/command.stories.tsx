@@ -1,10 +1,4 @@
 import {
-  ArrowDownIcon,
-  ArrowElbowDownLeftIcon,
-  ArrowUpIcon,
-} from '@phosphor-icons/react'
-import type { Meta, StoryObj } from '@storybook/react-vite'
-import {
   Command,
   CommandCollection,
   CommandDialog,
@@ -24,35 +18,19 @@ import {
   CommandSeparator,
   CommandShortcut,
 } from '@tc96/patterns'
-import { Button } from '@tc96/primitives/button'
-import { Kbd, KbdGroup } from '@tc96/primitives/kbd'
-import { Fragment } from 'react'
+import { fn } from 'storybook/test'
+import preview from '../../../.storybook/preview'
+import {
+  type CommandStoryArgs,
+  ComposedCommand,
+  commandArgs,
+} from './command-fixtures'
 
-const commandGroups: {
-  items: { label: string; shortcut?: string; value: string }[]
-  value: string
-}[] = [
-  {
-    items: [
-      { label: 'Calendar', value: 'calendar' },
-      { label: 'Search emoji', value: 'search-emoji' },
-      { label: 'Calculator', value: 'calculator' },
-    ],
-    value: 'Suggestions',
-  },
-  {
-    items: [
-      { label: 'Profile', shortcut: '⌘P', value: 'profile' },
-      { label: 'Billing', shortcut: '⌘B', value: 'billing' },
-      { label: 'Keyboard shortcuts', shortcut: '⌘/', value: 'shortcuts' },
-    ],
-    value: 'Settings',
-  },
-]
-
-const meta = {
+const meta = preview.type<{ args: CommandStoryArgs }>().meta({
+  args: { ...commandArgs, onOpenChange: fn(), onRun: fn() },
   component: Command,
   parameters: { docs: { story: { height: '480px', inline: false } } },
+  render: (args) => <ComposedCommand {...args} />,
   subcomponents: {
     CommandCollection,
     CommandDialog,
@@ -74,76 +52,6 @@ const meta = {
   },
   tags: ['autodocs'],
   title: 'Patterns/Command',
-} satisfies Meta<typeof Command>
+})
 
-export default meta
-
-type Story = StoryObj<typeof meta>
-
-export const Default: Story = {
-  render: () => (
-    <CommandDialog defaultOpen>
-      <CommandDialogTrigger render={<Button variant="outline" />}>
-        Open command palette
-      </CommandDialogTrigger>
-      <CommandDialogPopup aria-label="Command palette">
-        <Command items={commandGroups}>
-          <CommandInput
-            aria-label="Command palette"
-            placeholder="Search for apps and commands…"
-          />
-          <CommandPanel>
-            <CommandEmpty>No results found.</CommandEmpty>
-            <CommandList>
-              {(group: (typeof commandGroups)[number]) => (
-                <Fragment key={group.value}>
-                  <CommandGroup items={group.items}>
-                    <CommandGroupLabel>{group.value}</CommandGroupLabel>
-                    <CommandCollection>
-                      {(
-                        item: (typeof commandGroups)[number]['items'][number],
-                      ) => (
-                        <CommandItem key={item.value} value={item}>
-                          {item.label}
-                          {item.shortcut ? (
-                            <CommandShortcut>{item.shortcut}</CommandShortcut>
-                          ) : null}
-                        </CommandItem>
-                      )}
-                    </CommandCollection>
-                  </CommandGroup>
-                  <CommandSeparator />
-                </Fragment>
-              )}
-            </CommandList>
-          </CommandPanel>
-          <CommandFooter>
-            <div className="flex items-center gap-4">
-              <span className="flex items-center gap-2">
-                <KbdGroup>
-                  <Kbd>
-                    <ArrowUpIcon aria-hidden="true" />
-                  </Kbd>
-                  <Kbd>
-                    <ArrowDownIcon aria-hidden="true" />
-                  </Kbd>
-                </KbdGroup>
-                Navigate
-              </span>
-              <span className="flex items-center gap-2">
-                <Kbd>
-                  <ArrowElbowDownLeftIcon aria-hidden="true" />
-                </Kbd>
-                Open
-              </span>
-            </div>
-            <span className="flex items-center gap-2">
-              <Kbd>Esc</Kbd>
-              Close
-            </span>
-          </CommandFooter>
-        </Command>
-      </CommandDialogPopup>
-    </CommandDialog>
-  ),
-}
+export const Default = meta.story()

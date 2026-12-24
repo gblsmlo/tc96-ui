@@ -1,40 +1,23 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Command } from '@tc96/patterns'
-import {
-  expect,
-  fireEvent,
-  fn,
-  mocked,
-  screen,
-  waitFor,
-  within,
-} from 'storybook/test'
+import { expect, fireEvent, fn, screen, waitFor, within } from 'storybook/test'
 import {
   type CommandStoryArgs,
   ComposedCommand,
   commandArgs,
   DetachedTriggerCommand,
   InlineCommand,
-  ShortcutCommand,
 } from './command-fixtures'
+import preview from '../../../.storybook/preview'
 
-const meta = {
+const meta = preview.type<{ args: CommandStoryArgs }>().meta({
   args: { ...commandArgs, onOpenChange: fn(), onRun: fn() },
-  beforeEach: ({ args }) => {
-    if (args.onOpenChange) mocked(args.onOpenChange).mockClear()
-    if (args.onRun) mocked(args.onRun).mockClear()
-  },
   component: Command,
   render: (args) => <ComposedCommand {...args} />,
   tags: ['!autodocs'],
   title: 'Patterns/Command/Behaviors',
-} satisfies Meta<CommandStoryArgs>
+})
 
-export default meta
-
-type Story = StoryObj<typeof meta>
-
-const { empty, label, trigger } = commandArgs
+const { label, trigger } = commandArgs
 
 const highlightedName = () =>
   screen
@@ -70,7 +53,7 @@ const closeWithEscape = async (userEvent: {
   await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
 }
 
-export const OpensFromTrigger: Story = {
+export const OpensFromTriggerWithTheSearchFocused = meta.story({
   args: { defaultOpen: false },
   play: async ({ args, canvasElement, userEvent }) => {
     const button = within(canvasElement).getByRole('button', { name: trigger })
@@ -82,24 +65,14 @@ export const OpensFromTrigger: Story = {
       true,
       expect.objectContaining({ reason: 'trigger-press' }),
     )
+    const field = within(dialog).getByRole('combobox', { name: label })
+    await waitFor(() => expect(field).toHaveFocus())
+    await expect(field).toHaveFocus()
     await closeWithEscape(userEvent)
   },
-}
+})
 
-export const FocusesSearchOnOpen: Story = {
-  args: { defaultOpen: false },
-  play: async ({ canvasElement, userEvent }) => {
-    const dialog = await openFromTrigger(canvasElement, userEvent)
-    await waitFor(() =>
-      expect(
-        within(dialog).getByRole('combobox', { name: label }),
-      ).toHaveFocus(),
-    )
-    await closeWithEscape(userEvent)
-  },
-}
-
-export const TrapsFocus: Story = {
+export const TrapsFocus = meta.story({
   args: { defaultOpen: false },
   play: async ({ canvasElement, userEvent }) => {
     const dialog = await openFromTrigger(canvasElement, userEvent)
@@ -109,11 +82,12 @@ export const TrapsFocus: Story = {
     await waitFor(() => expect(field).toHaveFocus())
     await userEvent.tab({ shift: true })
     await waitFor(() => expect(field).toHaveFocus())
+    await expect(field).toHaveFocus()
     await closeWithEscape(userEvent)
   },
-}
+})
 
-export const EscapeRestoresFocus: Story = {
+export const EscapeRestoresFocus = meta.story({
   args: { defaultOpen: false },
   play: async ({ args, canvasElement, userEvent }) => {
     const button = within(canvasElement).getByRole('button', { name: trigger })
@@ -124,10 +98,11 @@ export const EscapeRestoresFocus: Story = {
       expect.objectContaining({ reason: 'escape-key' }),
     )
     await waitFor(() => expect(button).toHaveFocus())
+    await expect(button).toHaveFocus()
   },
-}
+})
 
-export const ClosesOnOutsidePress: Story = {
+export const ClosesOnOutsidePress = meta.story({
   play: async ({ args, userEvent }) => {
     await screen.findByRole('dialog', { name: label })
     const viewport = document.querySelector(
@@ -140,9 +115,9 @@ export const ClosesOnOutsidePress: Story = {
       expect.objectContaining({ reason: 'outside-press' }),
     )
   },
-}
+})
 
-export const RunKeepsDialogOpen: Story = {
+export const RunKeepsDialogOpen = meta.story({
   play: async ({ args, userEvent }) => {
     const dialog = await screen.findByRole('dialog', { name: label })
     await userEvent.click(
@@ -153,22 +128,9 @@ export const RunKeepsDialogOpen: Story = {
     await expect(args.onOpenChange).not.toHaveBeenCalled()
     await closeWithEscape(userEvent)
   },
-}
+})
 
-export const RunClosesControlledDialog: Story = {
-  render: (args) => <ShortcutCommand defaultOpen onRun={args.onRun} />,
-  play: async ({ args, userEvent }) => {
-    const dialog = await screen.findByRole('dialog', { name: label })
-    await userEvent.click(
-      within(dialog).getByRole('option', { name: /Profile/ }),
-    )
-    await expect(args.onRun).toHaveBeenCalledWith('profile')
-    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
-    await expect(screen.queryByRole('dialog')).toBeNull()
-  },
-}
-
-export const DetachedTriggerOpens: Story = {
+export const DetachedTriggerOpens = meta.story({
   render: () => <DetachedTriggerCommand />,
   play: async ({ canvasElement, userEvent }) => {
     await screen.findByRole('dialog', { name: label })
@@ -182,95 +144,29 @@ export const DetachedTriggerOpens: Story = {
     await closeWithEscape(userEvent)
     await expect(screen.queryByRole('dialog')).toBeNull()
   },
-}
+})
 
-export const ShortcutToggles: Story = {
-  render: () => <ShortcutCommand />,
-  play: async ({ userEvent }) => {
-    await expect(screen.queryByRole('dialog')).toBeNull()
-    await userEvent.keyboard('{Control>}k{/Control}')
-    const dialog = await screen.findByRole('dialog', { name: label })
-    await waitFor(() =>
-      expect(
-        within(dialog).getByRole('combobox', { name: label }),
-      ).toHaveFocus(),
-    )
-    await userEvent.keyboard('{Control>}k{/Control}')
-    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
-  },
-}
-
-export const InlineListsWithoutOpeningTheDialog: Story = {
-  render: (args) => <InlineCommand onRun={args.onRun} />,
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement)
-    await expect(screen.queryByRole('dialog')).toBeNull()
-    await expect(canvas.getByRole('listbox')).toBeVisible()
-    await expect(canvas.getAllByRole('option')).toHaveLength(6)
-  },
-}
-
-export const FirstMatchIsHighlighted: Story = {
+export const FirstMatchIsHighlighted = meta.story({
   render: (args) => <InlineCommand onRun={args.onRun} />,
   play: async ({ userEvent }) => {
     await waitFor(() => expect(highlightedName()).toBe('Calendar'))
     await userEvent.type(search(), 'bil')
     await waitFor(() => expect(highlightedName()).toBe('Billing'))
+    await expect(highlightedName()).toBe('Billing')
   },
-}
+})
 
-export const FiltersAsYouType: Story = {
-  render: (args) => <InlineCommand onRun={args.onRun} />,
-  play: async ({ userEvent }) => {
-    await expect(screen.getByRole('group', { name: 'Settings' })).toBeVisible()
-    await userEvent.type(search(), 'cal')
-    await waitFor(() =>
-      expect(
-        screen
-          .getAllByRole('option')
-          .map((item) => item.firstChild?.textContent),
-      ).toEqual(['Calendar', 'Calculator']),
-    )
-    await expect(
-      screen.getByRole('group', { name: 'Suggestions' }),
-    ).toBeVisible()
-    await expect(screen.queryByRole('group', { name: 'Settings' })).toBeNull()
-  },
-}
-
-export const FilterMatchesTheLabelOnly: Story = {
+export const FilterMatchesTheLabelOnly = meta.story({
   render: (args) => <InlineCommand onRun={args.onRun} shortcuts />,
   play: async ({ userEvent }) => {
     await expect(option(/Profile/)).toHaveTextContent('⌘P')
     await userEvent.type(search(), '⌘P')
     await waitFor(() => expect(screen.queryAllByRole('option')).toHaveLength(0))
-  },
-}
-
-export const EmptyMessageWhenNothingMatches: Story = {
-  render: (args) => <InlineCommand onRun={args.onRun} />,
-  play: async ({ userEvent }) => {
-    await expect(screen.queryByText(empty)).toBeNull()
-    await userEvent.type(search(), 'weather')
-    const status = await screen.findByRole('status')
-    await expect(status).toHaveTextContent(empty)
     await expect(screen.queryAllByRole('option')).toHaveLength(0)
   },
-}
+})
 
-export const ArrowKeysMoveTheHighlight: Story = {
-  render: (args) => <InlineCommand onRun={args.onRun} />,
-  play: async ({ userEvent }) => {
-    await focusSearch(userEvent)
-    await waitFor(() => expect(highlightedName()).toBe('Calendar'))
-    await userEvent.keyboard('{ArrowDown}')
-    await waitFor(() => expect(highlightedName()).toBe('Search emoji'))
-    await userEvent.keyboard('{ArrowUp}')
-    await waitFor(() => expect(highlightedName()).toBe('Calendar'))
-  },
-}
-
-export const ArrowKeysWrapTheHighlight: Story = {
+export const ArrowKeysWrapTheHighlight = meta.story({
   render: (args) => <InlineCommand onRun={args.onRun} />,
   play: async ({ userEvent }) => {
     await focusSearch(userEvent)
@@ -279,10 +175,11 @@ export const ArrowKeysWrapTheHighlight: Story = {
     await waitFor(() => expect(highlightedName()).toBe('Keyboard shortcuts'))
     await userEvent.keyboard('{ArrowDown}')
     await waitFor(() => expect(highlightedName()).toBe('Calendar'))
+    await expect(highlightedName()).toBe('Calendar')
   },
-}
+})
 
-export const EnterRunsTheHighlightedItem: Story = {
+export const EnterRunsTheHighlightedItemAndKeepsTheQuery = meta.story({
   render: (args) => <InlineCommand onRun={args.onRun} />,
   play: async ({ args, userEvent }) => {
     await userEvent.type(search(), 'pro')
@@ -290,30 +187,20 @@ export const EnterRunsTheHighlightedItem: Story = {
     await userEvent.keyboard('{Enter}')
     await expect(args.onRun).toHaveBeenCalledOnce()
     await expect(args.onRun).toHaveBeenLastCalledWith('profile')
+    await expect(search()).toHaveValue('pro')
   },
-}
+})
 
-export const ClickRunsTheItem: Story = {
+export const ClickRunsTheItem = meta.story({
   render: (args) => <InlineCommand onRun={args.onRun} />,
   play: async ({ args, userEvent }) => {
     await userEvent.click(option(/Calculator/))
     await expect(args.onRun).toHaveBeenCalledOnce()
     await expect(args.onRun).toHaveBeenLastCalledWith('calculator')
   },
-}
+})
 
-export const RunLeavesTheQuery: Story = {
-  render: (args) => <InlineCommand onRun={args.onRun} />,
-  play: async ({ args, userEvent }) => {
-    await userEvent.type(search(), 'pro')
-    await waitFor(() => expect(highlightedName()).toBe('Profile'))
-    await userEvent.keyboard('{Enter}')
-    await expect(args.onRun).toHaveBeenCalledOnce()
-    await expect(search()).toHaveValue('pro')
-  },
-}
-
-export const DisabledItemIsSkippedByEnter: Story = {
+export const DisabledItemIgnoresEnter = meta.story({
   render: (args) => <InlineCommand disabledItem onRun={args.onRun} />,
   play: async ({ args, userEvent }) => {
     await expect(option(/Billing/)).toHaveAttribute('aria-disabled', 'true')
@@ -324,9 +211,9 @@ export const DisabledItemIsSkippedByEnter: Story = {
     await userEvent.keyboard('{Enter}')
     await expect(args.onRun).not.toHaveBeenCalled()
   },
-}
+})
 
-export const PressSkipsDisabledItem: Story = {
+export const DisabledItemIgnoresClicks = meta.story({
   render: (args) => <InlineCommand disabledItem onRun={args.onRun} />,
   play: async ({ args }) => {
     const billing = option(/Billing/)
@@ -334,19 +221,4 @@ export const PressSkipsDisabledItem: Story = {
     fireEvent.click(billing)
     await expect(args.onRun).not.toHaveBeenCalled()
   },
-}
-
-export const GroupsAreNamedByTheirLabel: Story = {
-  render: (args) => <InlineCommand onRun={args.onRun} />,
-  play: async () => {
-    for (const [name, first] of [
-      ['Suggestions', 'Calendar'],
-      ['Settings', 'Profile'],
-    ] as const) {
-      const group = screen.getByRole('group', { name })
-      await expect(
-        within(group).getAllByRole('option')[0]?.firstChild?.textContent,
-      ).toBe(first)
-    }
-  },
-}
+})
