@@ -1,0 +1,23 @@
+import { DateProperty, DatePropertyBadge } from '@tc96/patterns'
+import preview from '../../../../../.storybook/preview'
+import { metaComponent } from '../../../../test-utils/meta-component'
+import {
+  dateArgs,
+  dateArgTypes,
+  DateCanvas,
+  type DateControls,
+  ComposedDate,
+} from './date-fixtures'
+
+const meta = preview.type<{ args: DateControls }>().meta({
+  args: dateArgs,
+  argTypes: dateArgTypes,
+  component: metaComponent<DateControls>(DateProperty),
+  decorators: [DateCanvas],
+  render: (args) => <ComposedDate {...args} />,
+  subcomponents: { DatePropertyBadge },
+  tags: ['autodocs'],
+  title: 'Patterns/Properties/DateProperty',
+})
+
+export const Default = meta.story()

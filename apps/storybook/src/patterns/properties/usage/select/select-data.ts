@@ -1,7 +1,5 @@
 import {
-  BriefcaseIcon,
   EnvelopeSimpleIcon,
-  GavelIcon,
   PhoneIcon,
   RadioButtonIcon,
   UsersIcon,
@@ -36,26 +34,3 @@ export const groupActivities = (
     { label: 'Outros', options: pick('other') },
   ]
 }
-
-export const meetingTemplateGroups: SelectPropertyGroup[] = [
-  {
-    label: 'Reuniões',
-    options: [
-      { icon: UsersIcon, label: 'Primeira reunião', value: 'meeting_first' },
-      { icon: UsersIcon, label: 'Reunião de retorno', value: 'meeting_return' },
-    ],
-  },
-  {
-    label: 'Audiências',
-    options: [
-      { icon: GavelIcon, label: 'Audiência de conciliação', value: 'hearing' },
-      { icon: BriefcaseIcon, label: 'Despacho com juiz', value: 'dispatch' },
-    ],
-  },
-]
-
-export const frequencyOptions: PropertyOption[] = [
-  { label: 'Diariamente', value: 'daily' },
-  { label: 'Semanalmente', value: 'weekly' },
-  { label: 'Mensalmente', value: 'monthly' },
-]

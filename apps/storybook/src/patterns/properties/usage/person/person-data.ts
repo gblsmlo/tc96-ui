@@ -1,7 +1,6 @@
 import type { PersonPropertyOption } from '@tc96/patterns'
-import { avatarUrl } from '../../../../test-utils/avatar-url.ts'
 
-export type ExamplePerson = 'ana' | 'gabriel' | 'marina'
+type ExamplePerson = 'ana' | 'gabriel' | 'marina'
 
 export const personOptions: PersonPropertyOption<ExamplePerson>[] = [
   {
@@ -22,20 +21,4 @@ export const personOptions: PersonPropertyOption<ExamplePerson>[] = [
     supportingLabel: 'Vendas',
     value: 'marina',
   },
-]
-
-export const lawFirmOptions: PersonPropertyOption[] = [
-  {
-    imageUrl: avatarUrl('Marina Rocha'),
-    label: 'Marina Rocha',
-    supportingLabel: 'Advogada',
-    value: 'marina',
-  },
-  {
-    imageUrl: avatarUrl('Tiago Fernandes'),
-    label: 'Tiago Fernandes',
-    supportingLabel: 'Estagiário',
-    value: 'tiago',
-  },
-  { label: 'Paula Nunes', supportingLabel: 'Sócia', value: 'paula' },
 ]
