@@ -1,7 +1,7 @@
 import { cn } from '@tc96/utils'
 import type { ReactElement, ReactNode } from 'react'
 import { PageScrollArea } from '../../components/page-scroll-area'
-import { PageFrame } from '../page-frame/page-frame'
+import { PageFrame, type PageFrameProps } from '../page-frame/page-frame'
 
 export interface SingleShellProps {
   /** Body of the record; each child is stacked, in a column with a readable line length. */
@@ -18,6 +18,10 @@ export interface SingleShellProps {
   sidebar?: ReactNode
   /** The side the sidebar sits on. Defaults to `right`. */
   sidebarSide?: 'left' | 'right'
+  /**
+   * Where the sidebar goes when the space for the page is narrower than 56rem, as on a phone or a tablet. `top` puts it between the header and the body, `bottom` between the body and the footer, and `hidden` removes it from view. Defaults to `bottom`.
+   */
+  sidebarWhenNarrow?: PageFrameProps['sidebarWhenNarrow']
 }
 
 /**
@@ -33,6 +37,7 @@ export function SingleShell({
   headerSpan = 'content',
   sidebar,
   sidebarSide,
+  sidebarWhenNarrow,
 }: Readonly<SingleShellProps>): ReactElement {
   return (
     <div
@@ -50,6 +55,7 @@ export function SingleShell({
           sidebar ? <div className="flex flex-col gap-4">{sidebar}</div> : null
         }
         sidebarSide={sidebarSide}
+        sidebarWhenNarrow={sidebarWhenNarrow}
       >
         <PageScrollArea>
           <div className="flex max-w-2xl flex-col gap-4">{children}</div>

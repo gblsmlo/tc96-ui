@@ -3,9 +3,12 @@ import { expect } from 'storybook/test'
 import preview from '../../../../.storybook/preview'
 import {
   LongContent,
+  LongPanel,
+  mobile,
   PageFrameCanvas,
   pageFrameArgs,
   pageFrameParameters,
+  tablet,
 } from './page-frame-fixtures.tsx'
 
 const meta = preview.meta({
@@ -128,5 +131,76 @@ export const ContainerIsCenteredAtItsMaximumWidth = meta.story({
       outer.right - inner.right,
       0,
     )
+  },
+})
+
+export const TabletSidebarTakesTheWidthBelowTheContent = meta.story({
+  globals: tablet,
+  play: async ({ canvasElement }) => {
+    const frame = box(canvasElement, 'page-frame')
+    const content = box(canvasElement, 'page-frame-content')
+    const sidebar = box(canvasElement, 'page-frame-sidebar')
+    const footer = box(canvasElement, 'page-frame-footer')
+
+    await expect(content.width).toBe(frame.width)
+    await expect(sidebar.width).toBe(frame.width)
+    await expect(content.bottom).toBeLessThanOrEqual(sidebar.top)
+    await expect(sidebar.bottom).toBeLessThanOrEqual(footer.top)
+  },
+})
+
+export const MobileSidebarOnTopSitsBetweenTheHeaderAndTheContent = meta.story({
+  args: { headerSpan: 'content', sidebarWhenNarrow: 'top' },
+  globals: mobile,
+  play: async ({ canvasElement }) => {
+    const header = box(canvasElement, 'page-frame-header')
+    const content = box(canvasElement, 'page-frame-content')
+    const sidebar = box(canvasElement, 'page-frame-sidebar')
+    const footer = box(canvasElement, 'page-frame-footer')
+
+    await expect(header.bottom).toBeLessThanOrEqual(sidebar.top)
+    await expect(sidebar.bottom).toBeLessThanOrEqual(content.top)
+    await expect(content.bottom).toBeLessThanOrEqual(footer.top)
+  },
+})
+
+export const MobileHiddenSidebarLeavesItsSpaceToTheContent = meta.story({
+  args: { sidebarWhenNarrow: 'hidden' },
+  globals: mobile,
+  play: async ({ canvasElement }) => {
+    const content = box(canvasElement, 'page-frame-content')
+    const footer = box(canvasElement, 'page-frame-footer')
+
+    await expect(slot(canvasElement, 'page-frame-sidebar')).not.toBeVisible()
+    await expect(footer.top - content.bottom).toBe(16)
+  },
+})
+
+export const HiddenSidebarShowsBesideTheContentWhenItFits = meta.story({
+  args: { sidebarWhenNarrow: 'hidden' },
+  play: async ({ canvasElement }) => {
+    await expect(slot(canvasElement, 'page-frame-sidebar')).toBeVisible()
+    await expect(
+      box(canvasElement, 'page-frame-content').right,
+    ).toBeLessThanOrEqual(box(canvasElement, 'page-frame-sidebar').left)
+  },
+})
+
+export const MobileLongSidebarScrollsAndLeavesRoomForTheContent = meta.story({
+  args: { children: <LongContent />, sidebar: <LongPanel /> },
+  globals: mobile,
+  play: async ({ canvasElement }) => {
+    const frame = slot(canvasElement, 'page-frame')
+    const sidebar = slot(canvasElement, 'page-frame-sidebar')
+    const viewport = slot(sidebar, 'scroll-area-viewport')
+
+    await expect(viewport.scrollHeight).toBeGreaterThan(viewport.clientHeight)
+    await expect(viewport.getBoundingClientRect().bottom).toBeLessThanOrEqual(
+      sidebar.getBoundingClientRect().bottom,
+    )
+    await expect(
+      box(canvasElement, 'page-frame-content').height,
+    ).toBeGreaterThan(sidebar.getBoundingClientRect().height)
+    await expect(frame.scrollHeight).toBe(frame.clientHeight)
   },
 })

@@ -1,6 +1,7 @@
 import { SingleShell } from '@tc96/patterns'
 import { expect } from 'storybook/test'
 import preview from '../../../../.storybook/preview'
+import { mobile, tablet } from '../page-frame/page-frame-fixtures.tsx'
 import {
   SingleShellCanvas,
   singleShellArgs,
@@ -124,5 +125,41 @@ export const ChecklistFitsTheBodyWithoutSidewaysScroll = meta.story({
           title.getBoundingClientRect().left,
       ),
     ).toBeLessThan(1)
+  },
+})
+
+export const TabletSidebarTakesTheWidthBelowTheBody = meta.story({
+  globals: tablet,
+  play: async ({ canvasElement }) => {
+    const frame = box(canvasElement, 'page-frame')
+    const body = box(canvasElement, 'page-frame-content')
+    const sidebar = box(canvasElement, 'page-frame-sidebar')
+
+    await expect(sidebar.width).toBe(frame.width)
+    await expect(body.bottom).toBeLessThanOrEqual(sidebar.top)
+  },
+})
+
+export const MobileSidebarOnTopSitsBetweenTheHeaderAndTheBody = meta.story({
+  args: { sidebarWhenNarrow: 'top' },
+  globals: mobile,
+  play: async ({ canvasElement }) => {
+    const sidebar = box(canvasElement, 'page-frame-sidebar')
+
+    await expect(
+      box(canvasElement, 'page-frame-header').bottom,
+    ).toBeLessThanOrEqual(sidebar.top)
+    await expect(sidebar.bottom).toBeLessThanOrEqual(
+      box(canvasElement, 'page-frame-content').top,
+    )
+  },
+})
+
+export const MobileHiddenSidebarIsOutOfView = meta.story({
+  args: { sidebarWhenNarrow: 'hidden' },
+  globals: mobile,
+  play: async ({ canvasElement }) => {
+    await expect(slot(canvasElement, 'page-frame-content')).toBeVisible()
+    await expect(slot(canvasElement, 'page-frame-sidebar')).not.toBeVisible()
   },
 })

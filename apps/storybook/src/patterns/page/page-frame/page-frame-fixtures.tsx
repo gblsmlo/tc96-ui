@@ -1,9 +1,17 @@
 import type { Decorator } from '@storybook/react-vite'
 import { ScrollArea } from '@tc96/primitives/scroll-area'
 import { Stack } from '@tc96/primitives/stack'
+import type { PageFrameProps } from '@tc96/patterns'
 import type { ReactNode } from 'react'
 
-const containers = ['sm', 'md', 'lg', 'xl', 'full'] as const
+const containers = [
+  'sm',
+  'md',
+  'lg',
+  'xl',
+  '2xl',
+  'full',
+] as const satisfies ReadonlyArray<NonNullable<PageFrameProps['container']>>
 
 function Placeholder({
   children,
@@ -39,16 +47,22 @@ function MainContent() {
 
 const rows = Array.from({ length: 40 }, (_, index) => index + 1)
 
+export function LongPanel() {
+  return (
+    <Stack align="start">
+      {rows.map((row) => (
+        <Placeholder className="w-full" key={row}>
+          Row {row}
+        </Placeholder>
+      ))}
+    </Stack>
+  )
+}
+
 export function LongContent() {
   return (
     <ScrollArea className="min-h-0 flex-1">
-      <Stack align="start">
-        {rows.map((row) => (
-          <Placeholder className="w-full" key={row}>
-            Row {row}
-          </Placeholder>
-        ))}
-      </Stack>
+      <LongPanel />
     </ScrollArea>
   )
 }
@@ -63,6 +77,7 @@ const regionOutlines = [
 export const pageFrameArgs = {
   children: <MainContent />,
   className: regionOutlines,
+  container: 'xl' as const,
   footer: <Placeholder>Page footer</Placeholder>,
   header: (
     <Placeholder>
@@ -82,10 +97,16 @@ export const pageFrameArgTypes = {
 } as const
 
 export const pageFrameParameters = {
-  controls: { include: ['container', 'headerSpan', 'sidebarSide'] },
+  controls: {
+    include: ['container', 'headerSpan', 'sidebarSide', 'sidebarWhenNarrow'],
+  },
   docs: { story: { height: '24rem', inline: false } },
   layout: 'fullscreen' as const,
 }
+
+export const mobile = { viewport: { isRotated: false, value: 'mobile2' } }
+
+export const tablet = { viewport: { isRotated: false, value: 'tablet' } }
 
 export const PageFrameCanvas: Decorator = (Story) => (
   <main className="flex h-dvh flex-col p-4">

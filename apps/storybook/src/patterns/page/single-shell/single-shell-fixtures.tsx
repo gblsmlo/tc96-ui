@@ -380,7 +380,7 @@ export const singleShellArgs = {
 }
 
 export const singleShellParameters = {
-  controls: { include: ['headerSpan', 'sidebarSide'] },
+  controls: { include: ['headerSpan', 'sidebarSide', 'sidebarWhenNarrow'] },
   docs: { story: { height: '36rem', inline: false } },
   layout: 'fullscreen' as const,
 }
