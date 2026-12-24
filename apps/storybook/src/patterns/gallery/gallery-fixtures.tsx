@@ -69,6 +69,14 @@ export const FixedGalleryCanvas: Decorator = (Story) => (
   </div>
 )
 
+export const galleryIn = (canvasElement: HTMLElement) => {
+  const gallery = canvasElement.querySelector<HTMLElement>(
+    '[data-slot="gallery-view"]',
+  )
+  if (!gallery) throw new Error('The story did not render the gallery.')
+  return gallery
+}
+
 function useSimulatedLoading(delay: number | undefined) {
   const [loading, setLoading] = useState(delay !== undefined)
 
@@ -232,9 +240,8 @@ const noActions: DocumentActions = {
 }
 
 export function DocumentsGallery({
-  actions = noActions,
   loadingFor,
-}: Readonly<{ actions?: DocumentActions; loadingFor?: number }>) {
+}: Readonly<{ loadingFor?: number }>) {
   const loading = useSimulatedLoading(loadingFor)
   const [page, setPage] = useState(1)
   const pageCount = Math.ceil(initialDocuments.length / DOCUMENTS_PAGE_SIZE)
@@ -256,7 +263,7 @@ export function DocumentsGallery({
         }}
         loadingLabel="Carregando documento"
         pageSize={DOCUMENTS_PAGE_SIZE}
-        renderRecord={renderDocumentCard(actions)}
+        renderRecord={renderDocumentCard(noActions)}
       />
       {loading ? null : (
         <RecordsPager
