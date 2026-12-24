@@ -43,11 +43,11 @@ Import direction: `components/` → `layout-shared/lib/project-collection.ts`, `
 | `data-slot="list-row-select\|list-row-select-media"`, `data-reveal` | `ListRowSelect`, its media and the wrapper that swaps the media for the checkbox | consumers and tests; the swap reads `group/list-row` and `group/list-row-select` |
 | `data-collection-grouping`, `data-interactive` | `ListView`, `ListRow` | consumers |
 | `data-depth` | `ListRow` inside a list with `getSubRecords`, and the `list-row-expand` wrapper | consumers and tests |
-| `data-slot="list-row-expand\|list-row-expand-toggle"` | `ListRowExpandToggle` and its caret button | consumers and tests; the expand contract in `Patterns/ListView/Behavior` (`SubRowsExpandAndCollapse`) |
+| `data-slot="list-row-expand\|list-row-expand-toggle"` | `ListRowExpandToggle` and its caret button | consumers and tests; the expand contract in `Patterns/ListView/Behaviors` (`SubRowsExpandAndCollapse`) |
 | `data-state="selected"`, `data-density` | `ListRow` | consumers |
 | `data-media="avatar\|icon\|none"`, `data-lines`, `data-pills` | the `output` of `ListRowSkeleton`, from `loadingAnatomy` | tests, to check the loading row follows the row anatomy; not styled |
 | `data-slot="list-view-header\|list-view-header-row\|list-view-header-cell\|list-view-header-select"` | the sticky header wrapper, `ListViewHeader`, `ListViewHeaderCell` and the cell of `ListViewHeaderSelect` | consumers and tests |
-| `data-slot="list-row"`, `list-row-leading\|body\|title\|title-trigger\|description\|header\|content\|footer\|trailing\|field\|action` | the `ListRow` root and slots | consumers and tests; the slot order is checked in the `RowAnatomy` story of `Patterns/ListView/API Reference`, the click contract in `Patterns/ListView/Behavior` |
+| `data-slot="list-row"`, `list-row-leading\|body\|title\|title-trigger\|description\|header\|content\|footer\|trailing\|field\|action` | the `ListRow` root and slots | consumers and tests; the click contract is in `Patterns/ListView/Behaviors` |
 
 - Hover-only affordances pair `group-hover` with `group-focus-within` and `pointer-coarse:opacity-100`, because `hover:` does not fire on touch in v4.
 - Both `Separator`s take `bg-border/40` (`components/list-group.tsx` and `components/list-view.tsx`).
@@ -55,6 +55,7 @@ Import direction: `components/` → `layout-shared/lib/project-collection.ts`, `
 ## Verify
 
 ```bash
+bun test --isolate packages/patterns/src/list-view
 bun fmt --check packages/patterns/src/list-view && bun lint --no-script packages/patterns/src/list-view
 bun run typecheck && bun run lint && bun run public-api:check
 cd apps/storybook && bunx vitest run --project=storybook src/patterns/list-view
@@ -63,7 +64,7 @@ bun scripts/bench/list.bench.ts --compare scripts/bench/results/list.base.json -
 
 Run the bench when rendering changed: `--gate` exits 1 when a render counter rose or a scenario disappeared; timing only warns. Regenerate the baseline with `--json` on an idle machine and update `README.md` in the same change.
 
-`Patterns/ListView` (`apps/storybook/src/patterns/list-view/`) is documented in the six component pages; its `Behavior` reads `collection/fixtures/tasks.ts`.
+The stories are in `apps/storybook/src/patterns/list-view/`, on `Patterns/ListView`: Default, Compositions, Layouts, Variants, Sizes, States and Behaviors, over the tasks of `collection/fixtures/tasks.ts`; Measures holds the geometry and is hidden from the sidebar. `components/list-view.test.tsx` covers what needs no event: the heading levels, the empty and the loading list.
 
 ## Pointers
 

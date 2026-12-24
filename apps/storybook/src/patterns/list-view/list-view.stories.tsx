@@ -1,4 +1,3 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
 import {
   ListGroup,
   ListRow,
@@ -20,23 +19,22 @@ import {
   ListViewHeaderCell,
   ListViewHeaderSelect,
 } from '@tc96/patterns'
+import preview from '../../../.storybook/preview'
 import { metaComponent } from '../../test-utils/meta-component'
-import { ListCanvas } from './list-view-canvas.tsx'
-import { type ListControls, listControlArgs } from './list-view-controls.ts'
-import { PlaygroundList } from './list-view-playground.tsx'
+import {
+  type ListControls,
+  listViewArgs,
+  listViewArgTypes,
+  ListViewCanvas,
+  PlaygroundList,
+} from './list-view-fixtures'
 
-const meta = {
-  args: {
-    ...listControlArgs,
-    description: false,
-    leading: false,
-    selection: 'checkbox',
-    emptyGroupLabel: 'Nenhuma tarefa neste grupo.',
-    emptyMessage: 'Nenhuma tarefa para exibir.',
-  },
-  component: metaComponent(ListView),
-  decorators: [ListCanvas],
-  render: (args) => <PlaygroundList {...args} />,
+const meta = preview.type<{ args: ListControls }>().meta({
+  args: listViewArgs,
+  argTypes: listViewArgTypes,
+  component: metaComponent<ListControls>(ListView),
+  decorators: [ListViewCanvas],
+  render: (args) => <PlaygroundList key={`${args.selectedRow}`} {...args} />,
   subcomponents: {
     ListGroup,
     ListRow,
@@ -57,13 +55,8 @@ const meta = {
     ListViewHeaderCell,
     ListViewHeaderSelect,
   },
+  tags: ['autodocs'],
   title: 'Patterns/ListView',
-} satisfies Meta<ListControls>
+})
 
-export default meta
-
-type Story = StoryObj<ListControls>
-
-export const Default: Story = {
-  tags: ['!dev', '!test'],
-}
+export const Default = meta.story()

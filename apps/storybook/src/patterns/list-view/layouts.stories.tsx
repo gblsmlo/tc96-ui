@@ -1,115 +1,26 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
-import { ListCanvas } from './list-view-canvas.tsx'
-import { type ListControls, listControlArgs } from './list-view-controls.ts'
+import { ListView } from '@tc96/patterns'
+import preview from '../../../.storybook/preview'
+import { metaComponent } from '../../test-utils/meta-component'
 import {
-  ComposedList,
-  HeaderList,
-  SingleLineList,
+  type ListControls,
+  listViewArgs,
+  listViewArgTypes,
+  ListViewCanvas,
+  PlaygroundList,
   SubTaskList,
-} from './list-view-layouts.tsx'
-import { PlaygroundList } from './list-view-playground.tsx'
+} from './list-view-fixtures'
 
-const meta = {
-  decorators: [ListCanvas],
-  parameters: { controls: { disable: true } },
+const meta = preview.type<{ args: ListControls }>().meta({
+  args: listViewArgs,
+  argTypes: listViewArgTypes,
+  component: metaComponent<ListControls>(ListView),
+  decorators: [ListViewCanvas],
+  render: (args) => <PlaygroundList key={`${args.selectedRow}`} {...args} />,
   tags: ['!autodocs'],
   title: 'Patterns/ListView/Layouts',
-} satisfies Meta
+})
 
-export default meta
-
-type Story = StoryObj<typeof meta>
-
-export const Separated: Story = {
-  render: () => <ComposedList {...listControlArgs} separated />,
-}
-
-export const TitleOnlyRows: Story = {
-  render: () => (
-    <ComposedList
-      {...listControlArgs}
-      action={false}
-      description={false}
-      field={false}
-      leading={false}
-    />
-  ),
-}
-
-export const WithoutLeading: Story = {
-  render: () => <ComposedList {...listControlArgs} leading={false} />,
-}
-
-export const WithoutTrailing: Story = {
-  render: () => (
-    <ComposedList {...listControlArgs} action={false} field={false} />
-  ),
-}
-
-export const WithoutTitleTrigger: Story = {
-  render: () => <ComposedList {...listControlArgs} trigger={false} />,
-}
-
-export const WithAddAction: Story = {
-  render: () => <ComposedList {...listControlArgs} addAction />,
-}
-
-export const SingleLineRows: Story = {
-  render: () => <SingleLineList />,
-}
-
-export const WithHeader: Story = {
-  render: () => <HeaderList />,
-}
-
-export const WithSubRows: Story = {
+/** For records that hold records of their own. */
+export const Tree = meta.story({
   render: () => <SubTaskList defaultExpandedIds={['t1']} />,
-}
-
-export const GroupedBy: Story = {
-  render: () => <ComposedList {...listControlArgs} grouped />,
-}
-
-export const CheckboxBeforeIcon: Story = {
-  render: () => <ComposedList {...listControlArgs} selection="checkbox" />,
-}
-
-export const CheckboxOverIcon: Story = {
-  render: () => <ComposedList {...listControlArgs} selection="icon" />,
-}
-
-export const GroupIcon: StoryObj<ListControls> = {
-  args: listControlArgs,
-  parameters: { controls: { disable: false, include: ['groupIcon'] } },
-  render: (args) => <PlaygroundList {...args} />,
-}
-
-export const WithIconButton: StoryObj<ListControls> = {
-  args: {
-    ...listControlArgs,
-    description: false,
-    header: true,
-    iconButton: true,
-    leading: false,
-    selection: 'checkbox',
-  },
-  render: (args) => <PlaygroundList {...args} />,
-}
-
-export const CheckboxOverIconWithHeader: StoryObj<ListControls> = {
-  args: {
-    ...listControlArgs,
-    header: true,
-    selection: 'icon',
-  },
-  render: (args) => <PlaygroundList {...args} />,
-}
-
-export const BeforeIconWithHeader: StoryObj<ListControls> = {
-  args: {
-    ...listControlArgs,
-    header: true,
-    selection: 'icon',
-  },
-  render: (args) => <PlaygroundList {...args} />,
-}
+})
