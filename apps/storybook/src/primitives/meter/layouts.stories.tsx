@@ -29,3 +29,23 @@ export const WithoutTrack = meta.story({
 export const ValueBesideTrack = meta.story({
   render: (args) => <MeterWithValueBesideTrack {...args} />,
 })
+
+/** When the bar alone must say the share, with no line of text around it. */
+export const PercentInside = meta.story({
+  args: {
+    'aria-label': 'Storage used',
+    percent: 'inside',
+    value: 85,
+    variant: 'motion',
+  },
+})
+
+/** When the bar stays thin and the share rides where the fill ends. */
+export const PercentAtTip = meta.story({
+  args: {
+    'aria-label': 'Storage used',
+    percent: 'tip',
+    value: 85,
+    variant: 'motion',
+  },
+})

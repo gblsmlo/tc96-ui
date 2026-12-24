@@ -8,7 +8,7 @@ import {
   MeterTrack,
   MeterValue,
 } from '@tc96/primitives/meter'
-import { useState } from 'react'
+import { type ComponentProps, useState } from 'react'
 
 export const meterArgs = { value: 60 }
 
@@ -19,9 +19,11 @@ export const MeterCanvas: Decorator = (Story) => (
 )
 
 export const LabeledMeter = ({
+  motionType,
   valueText,
+  variant,
   ...props
-}: MeterPrimitive.Root.Props & {
+}: ComponentProps<typeof Meter> & {
   valueText?: MeterPrimitive.Value.Props['children']
 }) => (
   <Meter {...props}>
@@ -30,7 +32,7 @@ export const LabeledMeter = ({
       <MeterValue className="ms-auto">{valueText}</MeterValue>
     </div>
     <MeterTrack>
-      <MeterIndicator />
+      <MeterIndicator motionType={motionType} variant={variant} />
     </MeterTrack>
   </Meter>
 )
