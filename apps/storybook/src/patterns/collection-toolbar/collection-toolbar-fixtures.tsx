@@ -3,21 +3,75 @@ import {
   CollectionToolbar,
   CollectionToolbarDescription,
   CollectionToolbarHeading,
-  type CollectionToolbarProps,
+  type CollectionToolbarMode,
   CollectionToolbarTitle,
   ViewSettingsMenu,
   ViewSwitcher,
 } from '@tc96/patterns'
 import { Action } from '@tc96/patterns/collection/shared/components/collection-action'
+import type { ArgTypes, Decorator } from '@storybook/react-vite'
 import { useState } from 'react'
-import { Slot } from '../../test-utils/anatomy-slot'
 import { viewSettingsArgs } from '../view-settings/view-settings-fixtures.tsx'
 import { viewSwitcherArgs } from '../view-switcher/view-switcher-fixtures.tsx'
-import type { CollectionToolbarControls } from './collection-toolbar-controls.ts'
 import {
   collectionSearchFieldPtBr,
   collectionToolbarPtBr,
 } from '../../vocabulary/pt-br/patterns/collection.ts'
+
+const toolbarModeNames = [
+  'default',
+  'plain',
+] as const satisfies readonly CollectionToolbarMode[]
+
+const leftContents = ['switcher', 'heading', 'search', 'none'] as const
+
+const centerContents = ['none', 'search'] as const
+
+const rightContents = [
+  'settings-and-action',
+  'settings',
+  'action',
+  'none',
+] as const
+
+export interface CollectionToolbarControls {
+  ariaLabel: string
+  center: (typeof centerContents)[number]
+  description: string
+  left: (typeof leftContents)[number]
+  mode?: CollectionToolbarMode
+  right: (typeof rightContents)[number]
+  title: string
+}
+
+export const collectionToolbarControlArgs: CollectionToolbarControls = {
+  ariaLabel: 'Controles da coleção',
+  center: 'none',
+  description: 'Acompanhe e organize o trabalho da equipe.',
+  left: 'switcher',
+  right: 'settings-and-action',
+  title: 'Tarefas',
+}
+
+const whenHeading = { arg: 'left', eq: 'heading' } as const
+
+export const collectionToolbarControlArgTypes: Partial<
+  ArgTypes<CollectionToolbarControls>
+> = {
+  ariaLabel: { control: 'text' },
+  center: { control: 'inline-radio', options: centerContents },
+  description: { control: 'text', if: whenHeading },
+  left: { control: 'select', options: leftContents },
+  mode: { control: 'inline-radio', options: toolbarModeNames },
+  right: { control: 'select', options: rightContents },
+  title: { control: 'text', if: whenHeading },
+}
+
+export const CollectionToolbarCanvas: Decorator = (Story) => (
+  <div className="mx-auto w-full max-w-6xl p-6">
+    <Story />
+  </div>
+)
 
 const ignore = () => undefined
 
@@ -83,33 +137,3 @@ export function ComposedToolbar({
     />
   )
 }
-
-type SlotsProps = Readonly<Pick<CollectionToolbarProps, 'mode'>>
-
-export const DefaultSlots = ({ mode }: SlotsProps) => (
-  <CollectionToolbar
-    {...collectionToolbarPtBr}
-    left={<Slot name="left" />}
-    mode={mode}
-    right={<Slot name="right" />}
-  />
-)
-
-export const LeftCenterRightSlots = ({ mode }: SlotsProps) => (
-  <CollectionToolbar
-    {...collectionToolbarPtBr}
-    center={<Slot name="center" />}
-    left={<Slot name="left" />}
-    mode={mode}
-    right={<Slot name="right" />}
-  />
-)
-
-export const CenterAndRightSlots = ({ mode }: SlotsProps) => (
-  <CollectionToolbar
-    {...collectionToolbarPtBr}
-    center={<Slot name="center" />}
-    mode={mode}
-    right={<Slot name="right" />}
-  />
-)

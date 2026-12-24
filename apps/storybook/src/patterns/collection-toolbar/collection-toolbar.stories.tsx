@@ -1,4 +1,3 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
 import {
   CollectionToolbar,
   CollectionToolbarDescription,
@@ -7,15 +6,16 @@ import {
   CollectionToolbarTitle,
 } from '@tc96/patterns'
 import type { ComponentType } from 'react'
-import { CollectionToolbarCanvas } from './collection-toolbar-canvas.tsx'
 import {
+  CollectionToolbarCanvas,
   type CollectionToolbarControls,
+  ComposedToolbar,
   collectionToolbarControlArgs,
   collectionToolbarControlArgTypes,
-} from './collection-toolbar-controls.ts'
-import { ComposedToolbar } from './collection-toolbar-layouts.tsx'
+} from './collection-toolbar-fixtures.tsx'
+import preview from '../../../.storybook/preview'
 
-const meta = {
+const meta = preview.type<{ args: CollectionToolbarControls }>().meta({
   args: collectionToolbarControlArgs,
   argTypes: collectionToolbarControlArgTypes,
   component: CollectionToolbar as ComponentType<CollectionToolbarControls>,
@@ -30,10 +30,6 @@ const meta = {
   },
   tags: ['autodocs'],
   title: 'Patterns/CollectionToolbar',
-} satisfies Meta<CollectionToolbarControls>
+})
 
-export default meta
-
-type Story = StoryObj<typeof meta>
-
-export const Default: Story = {}
+export const Default = meta.story()

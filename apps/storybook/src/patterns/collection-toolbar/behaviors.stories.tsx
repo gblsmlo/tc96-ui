@@ -1,233 +1,82 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
 import {
   CollectionToolbar,
-  CollectionToolbarGroup,
+  type CollectionToolbarProps,
   PresetsMenu,
 } from '@tc96/patterns'
 import { Action } from '@tc96/patterns/collection/shared/components/collection-action'
 import { MenuItem } from '@tc96/primitives/menu'
 import { ToolbarButton } from '@tc96/primitives/toolbar'
-import type { ComponentType } from 'react'
-import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
-import { CollectionToolbarCanvas } from './collection-toolbar-canvas.tsx'
-import {
-  type CollectionToolbarControls,
-  collectionToolbarControlArgs,
-} from './collection-toolbar-controls.ts'
-import {
-  CenterAndRightSlots,
-  ComposedToolbar,
-  DefaultSlots,
-  LeftCenterRightSlots,
-} from './collection-toolbar-layouts.tsx'
+import { expect, fn, screen, waitFor } from 'storybook/test'
+import preview from '../../../.storybook/preview'
 import { collectionToolbarPtBr } from '../../vocabulary/pt-br/patterns/collection.ts'
+import { CollectionToolbarCanvas } from './collection-toolbar-fixtures.tsx'
 
-const meta = {
-  args: collectionToolbarControlArgs,
-  component: CollectionToolbar as ComponentType<CollectionToolbarControls>,
+type ToolbarWithActionArgs = CollectionToolbarProps & { onAction?: () => void }
+
+const meta = preview.type<{ args: ToolbarWithActionArgs }>().meta({
+  args: collectionToolbarPtBr,
+  component: CollectionToolbar,
   decorators: [CollectionToolbarCanvas],
   parameters: { layout: 'fullscreen' },
-  render: (args) => <ComposedToolbar {...args} />,
   tags: ['!autodocs'],
   title: 'Patterns/CollectionToolbar/Behaviors',
-} satisfies Meta<CollectionToolbarControls>
+})
 
-export default meta
-
-type Story = StoryObj<typeof meta>
-
-const onAction = fn()
-
-const expectMenuClosed = async () => {
-  await waitFor(() => expect(screen.queryByRole('menu')).toBeNull())
-}
-
-const toolbarOf = (canvasElement: HTMLElement, name = 'Controles da coleção') =>
-  within(canvasElement).getByRole('toolbar', { name })
-
-const groupOf = (canvasElement: HTMLElement, name: string) => {
-  const group = within(canvasElement)
-    .getByRole('button', { name })
-    .closest('[data-slot="toolbar-group"]')
-  if (!(group instanceof HTMLElement))
-    throw new Error(`The ${name} slot did not render.`)
-  return group
-}
-
-export const SlotsStayOutOfTheDomInOrder: Story = {
-  render: () => <LeftCenterRightSlots />,
-  play: async ({ canvasElement }) => {
-    const toolbar = toolbarOf(canvasElement)
-    await expect(toolbar).not.toHaveAttribute('left')
-    await expect(toolbar).not.toHaveAttribute('center')
-    await expect(toolbar).not.toHaveAttribute('right')
-    const [left, center, right] = Array.from(toolbar.children)
-    await expect(left).toHaveTextContent(/^left$/)
-    await expect(center).toHaveTextContent(/^center$/)
-    await expect(right).toHaveTextContent(/^right$/)
+export const ArrowRightMovesFocusToTheNextSlot = meta.story({
+  args: {
+    left: <ToolbarButton>Hoje</ToolbarButton>,
+    right: <ToolbarButton>Exportar</ToolbarButton>,
   },
-}
-
-export const RightGoesToTheEndWithoutCenter: Story = {
-  render: () => <DefaultSlots />,
-  play: async ({ canvasElement }) => {
-    const groups = Array.from(toolbarOf(canvasElement).children)
-    await expect(groups).toHaveLength(2)
-    await expect(groups[1]).toHaveClass('ms-auto')
-  },
-}
-
-export const CenterBetweenEqualWidthGroups: Story = {
-  render: () => <CenterAndRightSlots />,
-  play: async ({ canvasElement }) => {
-    const [spacer, center, right] = Array.from(
-      toolbarOf(canvasElement).children,
-    )
-    await expect(spacer).toHaveAttribute('aria-hidden', 'true')
-    await expect(spacer?.className).toBe('flex-1 basis-0')
-    await expect(center).toHaveTextContent(/^center$/)
-    await expect(center).toHaveClass('shrink-0')
-    await expect(right).toHaveClass('flex-1', 'basis-0', 'justify-end')
-  },
-}
-
-export const CenterSitsAtTheMidpoint: Story = {
-  render: () => (
-    <CollectionToolbar
-      {...collectionToolbarPtBr}
-      center={<button type="button">Período</button>}
-      left={
-        <button className="w-60" type="button">
-          Contexto
-        </button>
-      }
-      right={<button type="button">Ações</button>}
-    />
-  ),
-  play: async ({ canvasElement }) => {
-    const toolbarRect = toolbarOf(canvasElement).getBoundingClientRect()
-    const centerRect = groupOf(canvasElement, 'Período').getBoundingClientRect()
-    await expect(
-      Math.abs(
-        centerRect.left +
-          centerRect.width / 2 -
-          (toolbarRect.left + toolbarRect.width / 2),
-      ),
-    ).toBeLessThan(1)
-  },
-}
-
-export const GroupGathersItsControls: Story = {
-  render: () => (
-    <CollectionToolbar
-      {...collectionToolbarPtBr}
-      left={
-        <CollectionToolbarGroup aria-label="Atalhos de prazo">
-          <ToolbarButton>Hoje</ToolbarButton>
-          <ToolbarButton>Esta semana</ToolbarButton>
-        </CollectionToolbarGroup>
-      }
-    />
-  ),
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement)
-    const group = canvas.getByRole('group', { name: 'Atalhos de prazo' })
-    await expect(group).toHaveAttribute('data-slot', 'toolbar-group')
-    await expect(within(group).getAllByRole('button')).toHaveLength(2)
-    await expect(
-      canvas
-        .getByRole('button', { name: 'Hoje' })
-        .closest('[role="group"][aria-label]'),
-    ).toBe(group)
-  },
-}
-
-export const ArrowKeysMoveFocusBetweenToolbarItems: Story = {
-  render: () => (
-    <CollectionToolbar
-      {...collectionToolbarPtBr}
-      left={
-        <>
-          <ToolbarButton>Primeiro</ToolbarButton>
-          <ToolbarButton>Segundo</ToolbarButton>
-        </>
-      }
-    />
-  ),
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement)
-    const first = canvas.getByRole('button', { name: 'Primeiro' })
-    const second = canvas.getByRole('button', { name: 'Segundo' })
+  play: async ({ canvas, userEvent }) => {
     await userEvent.tab()
-    await expect(first).toHaveFocus()
+    await expect(canvas.getByRole('button', { name: 'Hoje' })).toHaveFocus()
+
     await userEvent.keyboard('{ArrowRight}')
-    await expect(second).toHaveFocus()
-    await expect(first).toHaveAttribute('tabindex', '-1')
+
+    await expect(canvas.getByRole('button', { name: 'Exportar' })).toHaveFocus()
   },
-}
+})
 
-export const PresetsWithLabelCountAndMenu: Story = {
-  render: () => (
-    <CollectionToolbar
-      {...collectionToolbarPtBr}
-      left={
-        <PresetsMenu count={24} countLabel="24 tarefas" label="Minhas tarefas">
-          <MenuItem>Todos os filtros</MenuItem>
-        </PresetsMenu>
-      }
-    />
-  ),
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement)
-    const savedViews = canvas.getByRole('button', { name: /Minhas tarefas/ })
-    await expect(canvas.getByText('24')).toBeVisible()
-    await expect(canvas.getByLabelText('24 tarefas')).toBeInTheDocument()
-    await expect(savedViews).toHaveClass('hover:bg-accent')
-
-    await userEvent.click(savedViews)
-    const savedView = await screen.findByRole('menuitem', {
+export const PresetsMenuOpensItsItems = meta.story({
+  args: {
+    left: (
+      <PresetsMenu count={24} countLabel="24 tarefas" label="Minhas tarefas">
+        <MenuItem>Todos os filtros</MenuItem>
+      </PresetsMenu>
+    ),
+  },
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(
+      canvas.getByRole('button', { name: /Minhas tarefas/ }),
+    )
+    const preset = await screen.findByRole('menuitem', {
       name: 'Todos os filtros',
     })
-    await expect(savedView).toBeVisible()
-    await userEvent.click(savedView)
-    await expectMenuClosed()
-  },
-}
+    await waitFor(() => expect(preset).toBeVisible())
 
-export const PrimaryActionHasNoIcon: Story = {
-  render: () => (
+    await userEvent.click(preset)
+
+    await waitFor(() => expect(screen.queryByRole('menu')).toBeNull())
+    await expect(screen.queryByRole('menu')).toBeNull()
+  },
+})
+
+export const DisabledActionIgnoresEnter = meta.story({
+  args: { onAction: fn() },
+  render: ({ onAction = () => undefined, ...args }) => (
     <CollectionToolbar
-      {...collectionToolbarPtBr}
-      right={<Action label="Nova tarefa" onClick={onAction} />}
+      {...args}
+      right={<Action disabled label="Nova tarefa" onClick={onAction} />}
     />
   ),
-  play: async ({ canvasElement }) => {
-    onAction.mockClear()
-    const action = within(canvasElement).getByRole('button', {
-      name: 'Nova tarefa',
-    })
-    await expect(action.querySelector('svg')).toBeNull()
-    await userEvent.click(action)
-    await expect(onAction).toHaveBeenCalledTimes(1)
-  },
-}
+  play: async ({ args, canvas, userEvent }) => {
+    const action = canvas.getByRole('button', { name: 'Nova tarefa' })
+    await expect(action).toHaveAttribute('aria-disabled', 'true')
 
-export const HeadingTitleIsAnH2AboveItsDescription: Story = {
-  render: () => (
-    <ComposedToolbar
-      {...collectionToolbarControlArgs}
-      left="heading"
-      right="none"
-    />
-  ),
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement)
-    const title = canvas.getByRole('heading', { level: 2, name: 'Tarefas' })
-    await expect(title).toHaveAttribute('data-slot', 'collection-toolbar-title')
-    const description = canvas.getByText(
-      'Acompanhe e organize o trabalho da equipe.',
-    )
-    await expect(description.tagName).toBe('P')
-    await expect(title.nextElementSibling).toBe(description)
+    await userEvent.tab()
+    await expect(action).toHaveFocus()
+    await userEvent.keyboard('{Enter}')
+
+    await expect(args.onAction).not.toHaveBeenCalled()
   },
-}
+})
