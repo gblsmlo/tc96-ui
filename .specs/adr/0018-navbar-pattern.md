@@ -44,6 +44,6 @@ Vamos criar o pattern `navbar` (`packages/patterns/src/navbar`, `@tc96/ui/web/pa
 
 | Invariante | Tipo | Como verificar |
 | --- | --- | --- |
-| O centro fica no meio da barra, seja qual for a largura dos lados | component | story `CenterIsTheMiddleOfTheBar` de `Patterns/Navbar/Behaviors` |
+| O centro fica no meio da barra, seja qual for a largura dos lados | component | story `CenterIsTheMiddleOfTheBar` de `Patterns/Navbar/Measures` |
 | As peças não aceitam `className` | static | `rg 'className\??:' packages/patterns/src/navbar/composition` volta vazio |
 | Uma peça que usa o contexto fora do `Navbar` lança erro | unit | `bun run test:scope navbar` |
