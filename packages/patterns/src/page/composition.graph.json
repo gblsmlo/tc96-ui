@@ -28,5 +28,5 @@
       "cardinality": "one"
     }
   ],
-  "reference": "patterns-pageframe--header-content-footer"
+  "reference": "patterns-page-pageframe--default"
 }
