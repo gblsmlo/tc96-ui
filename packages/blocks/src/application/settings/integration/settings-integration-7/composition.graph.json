@@ -35,13 +35,13 @@
     {
       "parent": "SettingsRow",
       "child": "Badge",
-      "slot": "endSlot",
+      "slot": "trailing",
       "cardinality": "one"
     },
     {
       "parent": "SettingsRow",
       "child": "Button",
-      "slot": "endSlot",
+      "slot": "trailing",
       "cardinality": "one"
     },
     {

@@ -41,7 +41,6 @@ import {
   ViewSwitcherItem,
   ViewSwitcherItems,
   ViewSwitcherMenu,
-  type ViewSwitcherMenuVariant,
   ViewSwitcherSearch,
 } from './view-switcher-menu'
 
@@ -56,7 +55,6 @@ export type ViewSwitcherIconMap = Readonly<
 export interface ViewSwitcherChangeDetails {
   /** Id of the group the chosen view sits in. */
   group: string
-  reason: 'select'
 }
 
 export interface ViewSwitcherActionDetails {
@@ -94,7 +92,6 @@ export interface ViewSwitcherProps<S extends AnyViewSwitcherSchema> {
   schema: S
   /** The selected view id, `null` for none; makes the switcher controlled. */
   value?: ViewSwitcherValue<S>
-  variant?: ViewSwitcherMenuVariant
   /** By id of a group without views in the schema: the views that come from the server. */
   views?: ViewSwitcherRuntimeViews<S>
 }
@@ -117,67 +114,55 @@ function resolveIcon(
   return Icon ? <Icon aria-hidden="true" /> : null
 }
 
-/**
- * The whole view switcher from a static schema and the selected view id:
- * search, groups of views with their options menus, the empty text, the
- * update item and the create item. The schema holds the texts and decides
- * which actions each group shows; `onAction` receives them all. The package
- * filters the views by the search, disables duplicate and update while
- * `pending` and closes the popover on every choice. Compose `ViewSwitcherMenu` by hand only for a switcher that
- * does not follow this shape.
- */
-export function ViewSwitcher<S extends AnyViewSwitcherSchema>({
-  className,
+interface ViewSwitcherContentProps<
+  S extends AnyViewSwitcherSchema,
+> extends Pick<
+  ViewSwitcherProps<S>,
+  | 'counts'
+  | 'formatCountLabel'
+  | 'icons'
+  | 'loading'
+  | 'locale'
+  | 'onAction'
+  | 'onCreate'
+  | 'schema'
+  | 'views'
+> {
+  current: ViewSwitcherValue<S>
+  modified: boolean
+  onSelect: (view: ViewSwitcherSchemaView, group: string) => void
+  pending: boolean
+  selected: ViewSwitcherSchemaView | undefined
+  selectedGroup: ResolvedViewSwitcherGroup | undefined
+}
+
+function ViewSwitcherContent<S extends AnyViewSwitcherSchema>({
   counts,
-  defaultValue,
+  current,
   formatCountLabel,
   icons,
   loading,
   locale,
-  modified = false,
+  modified,
   onAction,
   onCreate,
-  onValueChange,
-  pending = false,
+  onSelect,
+  pending,
   schema,
-  value: controlledValue,
-  variant,
+  selected,
+  selectedGroup,
   views,
-}: Readonly<ViewSwitcherProps<S>>): ReactElement {
-  const isControlled = controlledValue !== undefined
-  const [uncontrolledValue, setUncontrolledValue] = useState<
-    ViewSwitcherValue<S>
-  >(() =>
-    defaultValue === undefined
-      ? defaultViewSwitcherValue(schema)
-      : defaultValue,
-  )
+}: Readonly<ViewSwitcherContentProps<S>>): ReactElement {
   const [query, setQuery] = useState('')
-  const current = isControlled ? controlledValue : uncontrolledValue
-  const labels = schema.labels
-
+  const { labels, search } = schema
   const groups = resolveViewSwitcherGroups(schema, {
     loading,
     locale,
     query,
     views,
   })
-  const selectedGroup =
-    current === null
-      ? undefined
-      : resolveViewSwitcherGroups(schema, { views }).find((group) =>
-          group.views.some((view) => view.id === current),
-        )
-  const selected = selectedGroup?.views.find((view) => view.id === current)
-  const search = schema.search
   const countOf = counts as
     Readonly<Record<string, number | string | undefined>> | undefined
-
-  const select = (view: ViewSwitcherSchemaView, group: string) => {
-    const next = view.id as ViewIdOf<S>
-    if (!isControlled) setUncontrolledValue(next)
-    onValueChange?.(next, { group, reason: 'select' })
-  }
 
   const allows = (
     group: ResolvedViewSwitcherGroup,
@@ -237,21 +222,10 @@ export function ViewSwitcher<S extends AnyViewSwitcherSchema>({
     selectedGroup !== undefined &&
     allows(selectedGroup, 'update')
 
-  const triggerLabel = selected
-    ? formatViewSwitcherLabel(
-        modified ? (labels?.modified ?? '{label}') : '{label}',
-        selected.label,
-      )
-    : (labels?.trigger ?? 'Select view')
   const optionsTemplate = labels?.options ?? 'Options for {label}'
 
   return (
-    <ViewSwitcherMenu
-      className={className}
-      icon={selected ? resolveIcon(selected.icon, icons) : undefined}
-      label={triggerLabel}
-      variant={variant}
-    >
+    <>
       {search && showsViewSwitcherSearch(schema, views) ? (
         <ViewSwitcherSearch
           label={search.label}
@@ -286,7 +260,7 @@ export function ViewSwitcher<S extends AnyViewSwitcherSchema>({
                   icon={resolveIcon(view.icon, icons)}
                   key={view.id}
                   label={view.label}
-                  onSelect={() => select(view, group.id)}
+                  onSelect={() => onSelect(view, group.id)}
                   options={renderActions(group, view)}
                   optionsLabel={formatViewSwitcherLabel(
                     optionsTemplate,
@@ -332,6 +306,78 @@ export function ViewSwitcher<S extends AnyViewSwitcherSchema>({
       {onCreate ? (
         <ViewSwitcherCreate label={labels?.create} onClick={onCreate} />
       ) : null}
+    </>
+  )
+}
+
+/**
+ * The view switcher from a static schema and the selected view id: search,
+ * groups of views with their options menus, the empty text, the update item
+ * and the create item. The schema holds the texts and decides which actions
+ * each group shows; `onAction` receives them all. Every choice closes the
+ * popover, and the search starts empty each time it opens. It sits inside a
+ * `CollectionToolbar`.
+ */
+export function ViewSwitcher<S extends AnyViewSwitcherSchema>({
+  className,
+  defaultValue,
+  icons,
+  modified = false,
+  onValueChange,
+  pending = false,
+  schema,
+  value: controlledValue,
+  views,
+  ...content
+}: Readonly<ViewSwitcherProps<S>>): ReactElement {
+  const isControlled = controlledValue !== undefined
+  const [uncontrolledValue, setUncontrolledValue] = useState<
+    ViewSwitcherValue<S>
+  >(() =>
+    defaultValue === undefined
+      ? defaultViewSwitcherValue(schema)
+      : defaultValue,
+  )
+  const current = isControlled ? controlledValue : uncontrolledValue
+  const { labels } = schema
+  const selectedGroup =
+    current === null
+      ? undefined
+      : resolveViewSwitcherGroups(schema, { views }).find((group) =>
+          group.views.some((view) => view.id === current),
+        )
+  const selected = selectedGroup?.views.find((view) => view.id === current)
+
+  const select = (view: ViewSwitcherSchemaView, group: string) => {
+    const next = view.id as ViewIdOf<S>
+    if (!isControlled) setUncontrolledValue(next)
+    onValueChange?.(next, { group })
+  }
+
+  const triggerLabel = selected
+    ? formatViewSwitcherLabel(
+        modified ? (labels?.modified ?? '{label}') : '{label}',
+        selected.label,
+      )
+    : (labels?.trigger ?? 'Select view')
+  return (
+    <ViewSwitcherMenu
+      className={className}
+      icon={selected ? resolveIcon(selected.icon, icons) : undefined}
+      label={triggerLabel}
+    >
+      <ViewSwitcherContent
+        {...content}
+        current={current}
+        icons={icons}
+        modified={modified}
+        onSelect={select}
+        pending={pending}
+        schema={schema}
+        selected={selected}
+        selectedGroup={selectedGroup}
+        views={views}
+      />
     </ViewSwitcherMenu>
   )
 }

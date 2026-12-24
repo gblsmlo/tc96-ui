@@ -43,7 +43,7 @@ function AppRow({
   return (
     <SettingsRow
       description={app.description}
-      endSlot={
+      trailing={
         <div className="flex items-center gap-3">
           <Badge variant={badge.variant}>{labels[badge.key]}</Badge>
           {app.status === 'connected' ? (
@@ -73,7 +73,7 @@ function AppRow({
           ) : null}
         </div>
       }
-      startSlot={<SettingsAppLogo logo={app.logo} name={app.name} />}
+      leading={<SettingsAppLogo logo={app.logo} name={app.name} />}
       title={app.name}
     />
   )

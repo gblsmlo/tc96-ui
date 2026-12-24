@@ -83,7 +83,7 @@ function TagGroup(props: Readonly<TagRowProps>) {
     >
       {(tag.subtags ?? []).map((subtag) => (
         <SettingsRow
-          endSlot={
+          trailing={
             <TagActions
               canAddSubtag={false}
               labels={labels}
@@ -92,7 +92,7 @@ function TagGroup(props: Readonly<TagRowProps>) {
             />
           }
           key={subtag.id}
-          startSlot={<SettingsSwatch className={subtag.colorClassName} />}
+          leading={<SettingsSwatch className={subtag.colorClassName} />}
           title={subtag.name}
         />
       ))}

@@ -125,7 +125,7 @@ export function Kpis(): ReactElement {
         change={0.12}
         changeLabel="vs. last month"
         format={{ style: 'decimal' }}
-        icon={
+        trailing={
           <IconFrame>
             <UsersIcon aria-hidden="true" />
           </IconFrame>
@@ -137,7 +137,7 @@ export function Kpis(): ReactElement {
         change={0.031}
         changeLabel="vs. last month"
         format={{ maximumFractionDigits: 0, style: 'percent' }}
-        icon={
+        trailing={
           <IconFrame>
             <TargetIcon aria-hidden="true" />
           </IconFrame>

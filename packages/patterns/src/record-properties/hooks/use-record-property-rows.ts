@@ -11,7 +11,6 @@ import {
   type RecordPropertiesValue,
   type RecordProperty,
   type RecordPropertyIdOf,
-  selectRecordProperties,
 } from '../../properties/core'
 import type { PersonPropertyOption } from '../../properties/display/person/person-property'
 import type {
@@ -53,7 +52,6 @@ export function useRecordPropertyRows<S extends RecordPropertiesDefinition>({
   render,
   schema,
   value,
-  visible,
 }: Readonly<RecordPropertiesProps<S>>): {
   labels: RecordPropertiesLabels
   rows: readonly RecordPropertyRow[]
@@ -72,7 +70,7 @@ export function useRecordPropertyRows<S extends RecordPropertiesDefinition>({
     (context: RecordPropertiesRenderContext) => ReactNode
   >
 
-  const rows = selectRecordProperties(schema, visible).map((property) => ({
+  const rows = schema.properties.map((property) => ({
     custom: renderById[property.id],
     icon: resolveIcon(property.icon, icons),
     onValueChange: onValueChange

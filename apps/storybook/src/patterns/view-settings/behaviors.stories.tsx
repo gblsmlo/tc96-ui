@@ -87,6 +87,9 @@ export const CheckingTwoTagsCountsOneFilter = meta.story({
     await openSubmenu(userEvent, 'Tags')
     const lease = await screen.findByRole('menuitemcheckbox', { name: 'Lease' })
     await waitFor(() => expect(lease).toBeVisible())
+    await expect(
+      screen.getByRole('menuitemcheckbox', { name: 'Any tag' }),
+    ).toBeChecked()
     const supplier = screen.getByRole('menuitemcheckbox', { name: 'Supplier' })
     await userEvent.click(lease)
     await userEvent.click(supplier)

@@ -1,3 +1,4 @@
+import type { Decorator } from '@storybook/react-vite'
 import {
   defineRecordProperties,
   type RecordPropertiesValue,
@@ -124,6 +125,21 @@ export const taskPropertiesValue: TaskPropertiesValue = {
   status: 'in-progress',
   tags: ['client'],
   type: 'analysis',
+}
+
+export const RecordPropertiesCanvas: Decorator = (Story) => (
+  <div className="w-150 max-w-full">
+    <Story />
+  </div>
+)
+
+export const recordPropertiesArgs = {
+  ariaLabel: 'Propriedades da tarefa',
+  displayLabels: taskDisplayLabels,
+  labels: taskPropertiesLabels,
+  options: taskPropertiesOptions,
+  schema: taskPropertiesSchema,
+  value: taskPropertiesValue,
 }
 
 const TASK_RESPONSE_MS = 800

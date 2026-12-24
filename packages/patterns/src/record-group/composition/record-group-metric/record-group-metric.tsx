@@ -3,13 +3,12 @@ import { Gauge } from '@tc96/primitives/gauge'
 import { cn } from '@tc96/utils'
 import { type ReactElement, useId } from 'react'
 import type { RecordGroupMetricProps } from '../../core'
-import { clampMetricProgress } from '../../lib/metric-progress'
 import { recordGroupMetricShellClassName } from '../../lib/variants'
 
 /** An indicator tile: a label, a value and, with `progress`, a gauge. `target` shows after the value. */
 export function RecordGroupMetric({
   className,
-  icon,
+  icon: Icon,
   label,
   progress,
   target,
@@ -24,13 +23,8 @@ export function RecordGroupMetric({
           <span className="min-w-0 truncate" id={labelId}>
             {label}
           </span>
-          {icon ? (
-            <span
-              aria-hidden="true"
-              className="flex shrink-0 items-center [&_svg]:size-4"
-            >
-              {icon}
-            </span>
+          {Icon ? (
+            <Icon aria-hidden="true" className="size-4 shrink-0" />
           ) : null}
         </dt>
         <dd
@@ -51,7 +45,7 @@ export function RecordGroupMetric({
           <dd data-slot="record-group-metric-progress">
             <Gauge
               aria-labelledby={labelId}
-              value={clampMetricProgress(progress) * 100}
+              value={Number.isFinite(progress) ? progress * 100 : 0}
             />
           </dd>
         )}

@@ -1,53 +1,118 @@
+'use client'
+
+import { useRender } from '@base-ui/react/use-render'
 import { cn } from '@tc96/utils'
-import type { ReactElement } from 'react'
+import { type ReactElement, useId } from 'react'
 import type { RecordGroupItemProps } from '../../core'
+import { isShown } from '../../lib/is-shown'
 import {
-  recordGroupLinkOffsetClassName,
+  recordGroupItemOffsetClassName,
   recordGroupRowHeightClassName,
   recordGroupRowPaddingClassName,
 } from '../../lib/variants'
 
-/** A list row: an icon, a title and a trailing control. It is a `div`, never a link; use `RecordGroupLink` when the whole row opens another record. */
-export function RecordGroupItem({
-  children,
-  className,
-  interactive = false,
-  leading,
+const titleClassName = 'min-w-0 flex-1 truncate'
+
+function ItemControl({
+  href,
+  metaId,
+  onClick,
+  render,
   title,
+}: Readonly<
+  Pick<RecordGroupItemProps, 'href' | 'onClick' | 'render' | 'title'> & {
+    metaId?: string
+  }
+>) {
+  const isButton = href === undefined && render === undefined
+
+  return useRender({
+    defaultTagName: isButton ? 'button' : 'a',
+    props: {
+      'aria-describedby': metaId,
+      children: title,
+      className: cn(
+        titleClassName,
+        "text-start outline-none after:absolute after:inset-0 after:rounded-md after:content-[''] focus-visible:after:ring-2 focus-visible:after:ring-ring",
+      ),
+      'data-slot': 'record-group-item-title',
+      onClick,
+      ...(isButton ? { type: 'button' } : {}),
+      ...(render ? {} : { href }),
+    },
+    render,
+  })
+}
+
+/** A list row: an icon, a title, a text and controls at the end. With `href`, `onClick` or `render` the title is a link or a button that covers the row, and the controls of `trailing` stay usable above it. */
+export function RecordGroupItem({
+  className,
+  href,
+  leading,
+  meta,
+  onClick,
+  render,
+  title,
+  trailing,
 }: Readonly<RecordGroupItemProps>): ReactElement {
+  const metaId = `record-group-item-meta-${useId()}`
+  const hasMeta = isShown(meta)
+  const hasTrailing = isShown(trailing)
+  const opens =
+    href !== undefined || onClick !== undefined || render !== undefined
+
   return (
     <div
       className={cn(
-        'flex min-w-0 items-center gap-2 text-sm',
+        'relative flex min-w-0 items-center gap-2 text-sm',
         recordGroupRowHeightClassName,
-        interactive
+        opens
           ? cn(
               'rounded-md transition-colors hover:bg-accent',
-              recordGroupLinkOffsetClassName,
+              recordGroupItemOffsetClassName,
             )
           : recordGroupRowPaddingClassName,
         className,
       )}
-      data-interactive={interactive ? 'true' : undefined}
       data-slot="record-group-item"
     >
-      {leading ? (
+      {isShown(leading) ? (
         <span className="flex shrink-0 items-center text-muted-foreground [&>svg]:size-4">
           {leading}
         </span>
       ) : null}
-      <span
-        className="min-w-0 flex-1 truncate"
-        data-slot="record-group-item-title"
-      >
-        {title}
-      </span>
-      {children ? (
-        <div
-          className="flex min-w-0 max-w-1/2 shrink-0 items-center justify-end gap-1"
-          data-slot="record-group-item-trailing"
-        >
-          {children}
+      {opens ? (
+        <ItemControl
+          href={href}
+          metaId={hasMeta ? metaId : undefined}
+          onClick={onClick}
+          render={render}
+          title={title}
+        />
+      ) : (
+        <span className={titleClassName} data-slot="record-group-item-title">
+          {title}
+        </span>
+      )}
+      {hasMeta || hasTrailing ? (
+        <div className="flex min-w-0 max-w-1/2 shrink-0 items-center justify-end gap-1">
+          {hasMeta ? (
+            <span
+              className="min-w-0 truncate text-muted-foreground"
+              data-slot="record-group-item-meta"
+              id={metaId}
+            >
+              {meta}
+            </span>
+          ) : null}
+          {hasTrailing ? (
+            <div
+              className="relative flex min-w-0 items-center justify-end gap-1"
+              data-slot="record-group-item-trailing"
+            >
+              {trailing}
+            </div>
+          ) : null}
         </div>
       ) : null}
     </div>

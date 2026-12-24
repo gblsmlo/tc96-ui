@@ -58,15 +58,12 @@ export interface RecordPropertiesProps<
   /** Renders every value read-only; a missing `onValueChange` does the same. */
   readOnly?: boolean
   /** Replaces the display of a property, by id. */
-  render?: Readonly<
-    Partial<
-      Record<
-        RecordPropertyIdOf<S>,
-        (context: RecordPropertiesRenderContext) => ReactNode
-      >
-    >
-  >
-  /** The properties to list, built with `defineRecordProperties`. */
+  render?: {
+    readonly [Id in S['properties'][number]['id']]?: (
+      context: RecordPropertiesRenderContext,
+    ) => ReactNode
+  }
+  /** The properties to list, in order, built with `defineRecordProperties`. */
   schema: S
   /** IANA time zone of the dates; the viewer's zone by default. */
   timeZone?: string
@@ -74,8 +71,6 @@ export interface RecordPropertiesProps<
   value?: RecordPropertiesValue<S>
   /** How the values render. Defaults to `plain`. */
   variant?: RecordPropertiesVariant
-  /** Ids of the rows to show, in order; defaults to every property of the schema. */
-  visible?: readonly RecordPropertyIdOf<S>[]
   /** Called with the whole value, the changed property replaced, and its id. */
   onValueChange?: (
     next: RecordPropertiesValue<S>,
