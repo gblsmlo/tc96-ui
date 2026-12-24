@@ -1,5 +1,7 @@
 import { DotsThreeIcon, FileTextIcon } from '@phosphor-icons/react'
+import type { Decorator } from '@storybook/react-vite'
 import {
+  type CollectionDensity,
   type CollectionRecords,
   DateProperty,
   ListRow,
@@ -17,6 +19,7 @@ import {
   ListRowTitle,
   ListRowTrailing,
   ListView,
+  type ListViewColumn,
   ListViewHeader,
   ListViewHeaderCell,
   type ListViewSortDirection,
@@ -25,10 +28,17 @@ import { Button } from '@tc96/primitives/button'
 import { IconFrame } from '@tc96/primitives/icon-frame'
 import { Text } from '@tc96/primitives/text'
 import { useState } from 'react'
+import { propertyLabels } from '../../vocabulary/pt-br/vocabulary.ts'
+import { DescriptionSegments } from '../collection/fixtures/description-segments'
 import {
-  type CollectionItem,
-  collectionItems,
-} from '../collection/fixtures/default-collection'
+  AssigneeField,
+  dayKey,
+  DueField,
+  dueOf,
+  PriorityField,
+  StatusField,
+  type UpdateTask,
+} from '../collection/fixtures/task-fields'
 import {
   renderTaskListRow,
   useTasks,
@@ -36,15 +46,155 @@ import {
 import {
   createCollection,
   initialTasks,
+  statusOptions,
   type Task,
 } from '../collection/fixtures/tasks'
 import { ptBRPropertyLabels } from '../properties/properties-labels.ts'
-import type { ListControls, ListSelection } from './list-view-controls.ts'
-import { createItemListCollection } from './list-view-data.tsx'
+
+type ListSelection = 'none' | 'checkbox' | 'icon'
+
+export interface ListControls {
+  action: boolean
+  addAction: boolean
+  collapseEmptyGroups: boolean
+  density: CollectionDensity
+  description: boolean
+  empty: boolean
+  emptyGroupLabel: string
+  emptyMessage: string
+  field: boolean
+  groupIcon: boolean
+  grouped: boolean
+  header: boolean
+  interactive: boolean
+  leading: boolean
+  loading: boolean
+  selectedRow: boolean
+  selection: ListSelection
+  separated: boolean
+  trigger: boolean
+}
+
+export const listViewArgs: ListControls = {
+  action: true,
+  addAction: false,
+  collapseEmptyGroups: false,
+  density: 'medium',
+  description: false,
+  empty: false,
+  emptyGroupLabel: 'Nenhuma tarefa neste grupo.',
+  emptyMessage: 'Nenhuma tarefa para exibir.',
+  field: true,
+  groupIcon: true,
+  grouped: false,
+  header: false,
+  interactive: true,
+  leading: false,
+  loading: false,
+  selectedRow: false,
+  selection: 'none',
+  separated: false,
+  trigger: true,
+}
+
+export const groupedListArgs: ListControls = {
+  ...listViewArgs,
+  description: true,
+  grouped: true,
+  leading: true,
+}
+
+export const listViewArgTypes = {
+  density: {
+    control: 'inline-radio',
+    options: ['compact', 'medium', 'comfortable'],
+  },
+  selection: {
+    control: 'inline-radio',
+    description: 'Draws `ListRowSelect` alone or over the icon of the row.',
+    options: ['none', 'checkbox', 'icon'],
+  },
+} as const
+
+export const ListViewCanvas: Decorator = (Story) => (
+  <div className="w-5xl max-w-full min-w-0 p-4">
+    <Story />
+  </div>
+)
+
+export const tasksWithoutInProgress = initialTasks.filter(
+  (task) => task.status !== 'in-progress',
+)
+
+const createTaskCollection = (records: readonly Task[], groupIcon: boolean) => {
+  const collection = createCollection(records)
+  if (!groupIcon) return collection
+  return {
+    ...collection,
+    groupings: collection.groupings.map((grouping) => {
+      if (grouping.id !== 'status') return grouping
+      return {
+        ...grouping,
+        options: grouping.options.map((option) => {
+          const Icon = statusOptions.find(
+            (status) => status.value === option.id,
+          )?.icon
+          return Icon
+            ? { ...option, icon: <Icon aria-hidden="true" /> }
+            : option
+        }),
+      }
+    }),
+  }
+}
 
 const ignore = () => undefined
 
-const listItems = collectionItems.slice(0, 6)
+const SELECT_INSET = 10
+
+const fieldWidths = {
+  due: 'w-[100px]',
+  priority: 'w-[90px]',
+  status: 'w-[130px]',
+} as const
+
+const headerColumnsOf = ({
+  action,
+  field,
+}: Readonly<{
+  action: boolean
+  field: boolean
+}>): readonly ListViewColumn[] => [
+  { always: true, id: 'title', label: 'Tarefa' },
+  ...(field
+    ? [
+        {
+          always: true,
+          className: fieldWidths.status,
+          id: 'status',
+          label: propertyLabels.status,
+        },
+        {
+          always: true,
+          className: fieldWidths.priority,
+          id: 'priority',
+          label: propertyLabels.priority,
+        },
+        {
+          always: true,
+          className: fieldWidths.due,
+          id: 'due',
+          label: propertyLabels.dueDate,
+        },
+        {
+          always: true,
+          className: action ? 'w-[52px]' : 'w-6',
+          id: 'trailing',
+          label: '',
+        },
+      ]
+    : []),
+]
 
 type RowControls = Pick<
   ListControls,
@@ -54,41 +204,59 @@ type RowControls = Pick<
   | 'field'
   | 'interactive'
   | 'leading'
+  | 'selection'
   | 'trigger'
 >
 
-interface RowSelection {
-  onSelectedChange?: (selected: boolean) => void
-  selected?: boolean
-  selection?: ListSelection
-}
-
-export function SampleListRow({
+function TaskListRow({
   action,
   density,
   description,
   field,
+  fieldColumns,
   interactive,
   leading,
-  onSelectedChange = ignore,
-  record,
-  selected = false,
-  selection = 'none',
+  onChange,
+  onSelectedChange,
+  selected,
+  selection,
+  task,
   trigger,
-}: Readonly<RowControls & RowSelection & { record: CollectionItem }>) {
-  const icon = leading ? (
-    <IconFrame shape="rounded">
-      <FileTextIcon aria-hidden="true" />
-    </IconFrame>
-  ) : null
+}: Readonly<
+  RowControls & {
+    fieldColumns: boolean
+    onChange: UpdateTask
+    onSelectedChange: (selected: boolean) => void
+    selected: boolean
+    task: Task
+  }
+>) {
+  const StatusIcon = statusOptions.find(
+    (option) => option.value === task.status,
+  )?.icon
+  const icon =
+    leading && StatusIcon ? (
+      <IconFrame shape="rounded">
+        <StatusIcon aria-hidden="true" />
+      </IconFrame>
+    ) : null
   const selectProps = {
-    'aria-label': `Selecionar ${record.title}`,
+    'aria-label': `Selecionar ${task.title}`,
     checked: selected,
     onCheckedChange: onSelectedChange,
   }
 
   return (
-    <ListRow density={density} interactive={interactive} selected={selected}>
+    <ListRow
+      className={
+        fieldColumns && selection !== 'none' && !(selection === 'icon' && icon)
+          ? 'ps-4'
+          : undefined
+      }
+      density={density}
+      interactive={interactive}
+      selected={selected}
+    >
       {selection === 'icon' && icon ? (
         <ListRowLeading>
           <ListRowSelect {...selectProps}>{icon}</ListRowSelect>
@@ -103,29 +271,47 @@ export function SampleListRow({
         <ListRowTitle>
           {trigger ? (
             <ListRowOpenTrigger onClick={ignore}>
-              {record.title}
+              {task.title}
             </ListRowOpenTrigger>
           ) : (
-            record.title
+            task.title
           )}
         </ListRowTitle>
         {description ? (
-          <ListRowDescription>Descrição curta do registro.</ListRowDescription>
+          <ListRowDescription>
+            <DescriptionSegments segments={[task.id, task.description]} />
+          </ListRowDescription>
         ) : null}
       </ListRowBody>
       {field || action ? (
         <ListRowTrailing>
           {field ? (
-            <ListRowField always>
-              <Text foreground="muted" size="sm">
-                20 nov.
-              </Text>
+            <ListRowField always className={fieldColumns ? 'gap-3' : undefined}>
+              <div className={fieldColumns ? fieldWidths.status : undefined}>
+                <StatusField onChange={onChange} task={task} variant="plain" />
+              </div>
+              <div className={fieldColumns ? fieldWidths.priority : undefined}>
+                <PriorityField
+                  onChange={onChange}
+                  task={task}
+                  variant="plain"
+                />
+              </div>
+              <div className={fieldColumns ? fieldWidths.due : undefined}>
+                <DueField onChange={onChange} task={task} variant="plain" />
+              </div>
+              <AssigneeField
+                display="avatar"
+                onChange={onChange}
+                task={task}
+                variant="plain"
+              />
             </ListRowField>
           ) : null}
           {action ? (
             <ListRowAction>
               <Button
-                aria-label={`Mais ações de ${record.title}`}
+                aria-label={`Mais ações de ${task.title}`}
                 size="icon-sm"
                 variant="ghost"
               >
@@ -139,11 +325,11 @@ export function SampleListRow({
   )
 }
 
-export interface ComposedListProps extends ListControls {
+export interface PlaygroundListProps extends ListControls {
   onRecordAdd?: (groupId: string) => void
 }
 
-export const ComposedList = ({
+export const PlaygroundList = ({
   action,
   addAction,
   collapseEmptyGroups,
@@ -155,16 +341,20 @@ export const ComposedList = ({
   field,
   groupIcon,
   grouped,
+  header,
   interactive,
   leading,
   loading,
   onRecordAdd = ignore,
+  selectedRow,
   selection,
   separated,
   trigger,
-}: Readonly<ComposedListProps>) => {
+}: Readonly<PlaygroundListProps>) => {
+  const { tasks, updateTask } = useTasks(initialTasks)
   const [selectedIds, setSelectedIds] = useState<ReadonlySet<string>>(
-    () => new Set(),
+    () =>
+      new Set(selectedRow ? initialTasks.slice(0, 1).map(({ id }) => id) : []),
   )
   const toggle = (id: string, next: boolean) =>
     setSelectedIds((current) => {
@@ -174,10 +364,37 @@ export const ComposedList = ({
       return updated
     })
 
+  const records = empty ? [] : tasks
+  const allSelected =
+    records.length > 0 && records.every((task) => selectedIds.has(task.id))
+
   return (
-    <ListView<CollectionItem>
+    <ListView<Task>
       collapseEmptyGroups={collapseEmptyGroups}
-      collection={createItemListCollection(empty ? [] : listItems, groupIcon)}
+      columns={header ? headerColumnsOf({ action, field }) : undefined}
+      selection={
+        header && selection !== 'none'
+          ? {
+              ...(selection === 'icon' && leading
+                ? {}
+                : { inset: SELECT_INSET }),
+              ...(leading
+                ? {
+                    mediaSize: 36,
+                    overlay: selection === 'icon',
+                  }
+                : {}),
+              'aria-label': 'Selecionar todas as tarefas',
+              checked: allSelected,
+              indeterminate: selectedIds.size > 0 && !allSelected,
+              onCheckedChange: (checked) =>
+                setSelectedIds(
+                  new Set(checked ? records.map((task) => task.id) : []),
+                ),
+            }
+          : undefined
+      }
+      collection={createTaskCollection(records, groupIcon)}
       emptyGroupLabel={emptyGroupLabel}
       emptyMessage={emptyMessage}
       getGroupActions={() => (addAction ? { onRecordAdd } : undefined)}
@@ -187,21 +404,23 @@ export const ComposedList = ({
         action,
         lines: description ? 2 : 1,
         media: leading ? 'icon' : 'none',
-        pills: field ? 1 : 0,
+        pills: field ? 3 : 0,
       }}
-      loadingLabel="Carregando registro"
-      renderRecord={(record) => (
-        <SampleListRow
+      loadingLabel="Carregando tarefa"
+      renderRecord={(task) => (
+        <TaskListRow
           action={action}
           density={density}
           description={description}
           field={field}
+          fieldColumns={header}
           interactive={interactive}
           leading={leading}
-          onSelectedChange={(next) => toggle(record.id, next)}
-          record={record}
-          selected={selectedIds.has(record.id)}
+          onChange={updateTask}
+          onSelectedChange={(next) => toggle(task.id, next)}
+          selected={selectedIds.has(task.id)}
           selection={selection}
+          task={task}
           trigger={trigger}
         />
       )}
@@ -211,61 +430,20 @@ export const ComposedList = ({
 }
 
 export const SingleLineList = () => (
-  <ListView<CollectionItem>
-    collection={createItemListCollection(listItems)}
-    grouping="status"
-    renderRecord={(record) => (
+  <ListView<Task>
+    collection={createTaskCollection(initialTasks, false)}
+    grouping={null}
+    renderRecord={(task) => (
       <ListRow>
         <ListRowHeader>
           <ListRowTitle>
             <ListRowOpenTrigger onClick={ignore}>
-              {record.title}
+              {task.title}
             </ListRowOpenTrigger>
           </ListRowTitle>
-          <ListRowContent>Descrição curta do registro.</ListRowContent>
+          <ListRowContent>{task.description}</ListRowContent>
         </ListRowHeader>
-        <ListRowFooter>20 nov.</ListRowFooter>
-      </ListRow>
-    )}
-  />
-)
-
-export const HeaderList = () => (
-  <ListView<CollectionItem>
-    collection={createItemListCollection(listItems)}
-    grouping="status"
-    header={
-      <ListViewHeader>
-        <ListViewHeaderCell always className="min-w-80 flex-1">
-          Registro
-        </ListViewHeaderCell>
-        <ListViewHeaderCell always className="w-24">
-          Criado em
-        </ListViewHeaderCell>
-        <ListViewHeaderCell className="w-32">Responsável</ListViewHeaderCell>
-      </ListViewHeader>
-    }
-    renderRecord={(record) => (
-      <ListRow>
-        <ListRowBody>
-          <ListRowTitle>
-            <ListRowOpenTrigger onClick={ignore}>
-              {record.title}
-            </ListRowOpenTrigger>
-          </ListRowTitle>
-        </ListRowBody>
-        <ListRowTrailing className="gap-3">
-          <ListRowField always className="w-24">
-            <Text foreground="muted" size="sm">
-              20 nov.
-            </Text>
-          </ListRowField>
-          <ListRowField className="w-32">
-            <Text foreground="muted" size="sm">
-              Mariana Souza
-            </Text>
-          </ListRowField>
-        </ListRowTrailing>
+        <ListRowFooter>{dayKey(dueOf(task))}</ListRowFooter>
       </ListRow>
     )}
   />
@@ -418,8 +596,8 @@ export const SortableHeaderList = ({
   }
 
   return (
-    <ListView<CollectionItem>
-      collection={createItemListCollection(listItems)}
+    <ListView<Task>
+      collection={createTaskCollection(initialTasks, false)}
       grouping={null}
       header={
         <ListViewHeader>

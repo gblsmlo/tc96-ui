@@ -1,33 +1,24 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
-import { ListCanvas } from './list-view-canvas.tsx'
-import { type ListControls, listControlArgs } from './list-view-controls.ts'
-import { PlaygroundList } from './list-view-playground.tsx'
+import { ListView } from '@tc96/patterns'
+import preview from '../../../.storybook/preview'
+import { metaComponent } from '../../test-utils/meta-component'
+import {
+  type ListControls,
+  listViewArgs,
+  listViewArgTypes,
+  ListViewCanvas,
+  PlaygroundList,
+} from './list-view-fixtures'
 
-const taskArgs: ListControls = {
-  ...listControlArgs,
-  emptyGroupLabel: 'Nenhuma tarefa neste grupo.',
-  emptyMessage: 'Nenhuma tarefa para exibir.',
-}
-
-const meta = {
-  decorators: [ListCanvas],
-  parameters: { controls: { disable: true } },
+const meta = preview.type<{ args: ListControls }>().meta({
+  args: listViewArgs,
+  argTypes: listViewArgTypes,
+  component: metaComponent<ListControls>(ListView),
+  decorators: [ListViewCanvas],
+  render: (args) => <PlaygroundList key={`${args.selectedRow}`} {...args} />,
   tags: ['!autodocs'],
   title: 'Patterns/ListView/Sizes',
-} satisfies Meta
+})
 
-export default meta
+export const Compact = meta.story({ args: { density: 'compact' } })
 
-type Story = StoryObj<typeof meta>
-
-export const Medium: Story = {
-  render: () => <PlaygroundList {...taskArgs} density="medium" />,
-}
-
-export const Compact: Story = {
-  render: () => <PlaygroundList {...taskArgs} density="compact" />,
-}
-
-export const Comfortable: Story = {
-  render: () => <PlaygroundList {...taskArgs} density="comfortable" />,
-}
+export const Comfortable = meta.story({ args: { density: 'comfortable' } })
