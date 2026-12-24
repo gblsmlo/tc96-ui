@@ -50,8 +50,6 @@ export interface RecordDialogProps {
   onSubmit: (event: FormEvent<HTMLFormElement>) => RecordDialogSettlement
   /** Controls whether the dialog is open. */
   open: boolean
-  /** Renders a bar of property chips in the header, under the description, or under the title without one. */
-  properties?: ReactNode
   /** Controls the width of the popup: 448px, 672px or 896px, with a 544px minimum height for `"large"`. */
   size?: RecordDialogSize
   /** When true, the panel and the form become a flex column that fills the popup. */
@@ -73,11 +71,10 @@ export interface RecordDialogProps {
 export interface RecordDialogHeadlineProps {
   /** Sets the value of the description, which makes it controlled. */
   description?: string
-  /** Sets the hidden label of the description field; without it there is no description field. */
+  /** Sets the hidden label of the description field, whose `name` is `description`; without it there is no description field. */
   descriptionLabel?: string
+  /** When true, the description starts at 88px in place of one line. */
   descriptionMinHeight?: boolean
-  /** Sets the `name` of the description field. */
-  descriptionName?: string
   /** Sets the placeholder of the description. */
   descriptionPlaceholder?: string
   /** Called on every change of the description. */
@@ -88,36 +85,34 @@ export interface RecordDialogHeadlineProps {
   onTitleChange: (title: string) => void
   /** Sets the value of the title field. */
   title: string
-  /** Sets the hidden label of the title field. */
+  /** Sets the hidden label of the title field, whose `name` is `title`. */
   titleLabel: string
   /** Sets the on-screen keyboard of the title field; `decimal` for an amount. */
   titleInputMode?: 'decimal' | 'text'
-  /** Sets the `name` of the title field. */
-  titleName?: string
   /** Sets the placeholder of the title field. */
   titlePlaceholder?: string
 }
 
 export interface RecordDialogInlineShellProps {
-  /** The chips (inline), the `RecordGroupRow` list (row) or the body under the bar (bar), which grows to fill the popup. */
+  /** The values, side by side at the foot of the body. */
   children?: ReactNode
-  /** Rendered first, usually a `RecordDialogHeadline`. Without it the inline and row shells add top padding. */
+  /** Rendered first, usually a `RecordDialogHeadline`; without it the shell adds top padding. */
   headline?: ReactNode
 }
 
 export interface RecordDialogRowShellProps {
-  /** The chips (inline), the `RecordGroupRow` list (row) or the body under the bar (bar), which grows to fill the popup. */
+  /** The `RecordGroupRow`s, at the foot of the body. */
   children?: ReactNode
-  /** Rendered first, usually a `RecordDialogHeadline`. Without it the inline and row shells add top padding. */
+  /** Rendered first, usually a `RecordDialogHeadline`; without it the shell adds top padding. */
   headline?: ReactNode
 }
 
 export interface RecordDialogBarShellProps {
-  /** Bar shell only: the chips under the headline. */
+  /** The values, in a bar under the headline. */
   bar?: ReactNode
-  /** The chips (inline), the `RecordGroupRow` list (row) or the body under the bar (bar), which grows to fill the popup. */
+  /** The body under the bar, which grows to fill the popup. */
   children?: ReactNode
-  /** Rendered first, usually a `RecordDialogHeadline`. Without it the inline and row shells add top padding. */
+  /** Rendered first, usually a `RecordDialogHeadline`. */
   headline?: ReactNode
 }
 
@@ -183,7 +178,7 @@ export interface RecordDialogFormProps<
   submitOnModEnter?: boolean
   /** Sets the IANA time zone of the dates. */
   timeZone?: string
-  /** Replaces texts of the schema from runtime data, such as the title and submit label of an edit; the rest stay the schema's. */
+  /** Replaces texts of the schema from runtime data, such as the title and submit label of an edit, or the name of the record as the title; the rest stay the schema's. */
   texts?: Partial<RecordDialogTexts>
   /** The calendar day (`2026-06-19`) that a `notAfterToday` date property stops at, and that its issue compares with. */
   today?: string
@@ -191,8 +186,6 @@ export interface RecordDialogFormProps<
   validate?: (
     values: RecordDialogValue<S>,
   ) => Readonly<Partial<Record<RecordPropertyIdOf<S>, string>>> | null
-  /** Sets the title from runtime data, such as the current name of the record being renamed; without it, the schema's `texts.title`. */
-  title?: string
   /** Sets a muted ancestor before the title, as `ancestor › title`. */
   titleAncestor?: string
   /** Sets the look of the property values; without it, the schema's `variant`, else `badge`. */
@@ -206,9 +199,7 @@ export {
   type RecordDialogPropertyPatch,
 } from './lib/extend-record-dialog'
 export {
-  defaultRecordDialogValue,
   defineRecordDialog,
-  formatRecordDialogStepCount,
   type RecordDialogDefinition,
   type RecordDialogGroup,
   type RecordDialogHeadlineFields,
@@ -220,10 +211,4 @@ export {
   type RecordDialogTexts,
   type RecordDialogTitleField,
   type RecordDialogValue,
-  recordDialogMenuProperties,
-  recordDialogStepProperties,
-  recordDialogSteps,
-  recordDialogTitleProperty,
-  toggleRecordDialogProperty,
-  visibleRecordDialogProperties,
 } from './lib/record-dialog-schema'

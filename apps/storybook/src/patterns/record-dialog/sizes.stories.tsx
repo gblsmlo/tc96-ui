@@ -2,16 +2,17 @@ import { RecordDialog } from '@tc96/patterns'
 import preview from '../../../.storybook/preview'
 import { metaComponent } from '../../test-utils/meta-component'
 import {
-  ComposedRecordDialog,
+  DocumentDialog,
+  type DocumentDialogArgs,
   recordDialogArgs,
-  type RecordDialogStoryArgs,
-} from './record-dialog-fixtures'
+  recordDialogParameters,
+} from './record-dialog-fixtures.tsx'
 
-const meta = preview.type<{ args: RecordDialogStoryArgs }>().meta({
+const meta = preview.type<{ args: DocumentDialogArgs }>().meta({
   args: recordDialogArgs,
-  component: metaComponent<RecordDialogStoryArgs>(RecordDialog),
-  parameters: { docs: { story: { height: '640px', inline: false } } },
-  render: (args) => <ComposedRecordDialog {...args} />,
+  component: metaComponent<DocumentDialogArgs>(RecordDialog),
+  parameters: recordDialogParameters,
+  render: (args) => <DocumentDialog {...args} />,
   tags: ['!autodocs'],
   title: 'Patterns/RecordDialog/Sizes',
 })

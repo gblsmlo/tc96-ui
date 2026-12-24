@@ -51,7 +51,6 @@ export function RecordDialog({
   onOpenChange,
   onSubmit,
   open,
-  properties,
   size,
   stretchBody,
   submitDisabled = false,
@@ -157,7 +156,6 @@ export function RecordDialog({
       onOpenChange={onOpenChange}
       open={open}
       pending={pending}
-      properties={properties}
       size={size}
       stretchBody={stretchBody}
       title={title}

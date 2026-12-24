@@ -32,7 +32,6 @@ export interface RecordDialogNoteProps extends Omit<
   | 'onCreate'
   | 'schema'
   | 'texts'
-  | 'title'
   | 'variant'
 > {
   /** The note to edit; without it, the dialog creates one. */

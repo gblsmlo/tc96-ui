@@ -1,16 +1,17 @@
 # Record dialog pattern
 
-A dialog for creating or editing one record. `RecordDialog` puts the consumer's fields in a COSS `Form` inside an internal shell on the COSS `Dialog` (header with a breadcrumb-style trail `ancestor › title`, optional actions row and property bar, panel, error line, footer with an optional cancel and the submit) and settles itself from what `onSubmit` returns. Fields, validation, the save and the error text stay with the consumer; there is no form library in the pattern. `RecordDialogHeadline` (borderless title and description), `RecordDialogCreateMore` (the switch for `footerStart` with `keepOpenOnSuccess`), the body shells `RecordDialogInlineShell`, `RecordDialogRowShell` and `RecordDialogBarShell`, and `useRecordDraft` ship with it. A confirmation before an action that is hard to undo is the COSS `AlertDialog` (`UI/AlertDialog`): `RecordConfirmDialog` duplicated it and was removed on 2026-11-23.
+A dialog for creating or editing one record. `RecordDialog` puts the consumer's fields in a COSS `Form` inside an internal shell on the COSS `Dialog` (header with a breadcrumb-style trail `ancestor › title`, optional actions row, panel, error line, footer with an optional cancel and the submit) and settles itself from what `onSubmit` returns. Fields, validation, the save and the error text stay with the consumer; there is no form library in the pattern. `RecordDialogHeadline` (borderless title and description), `RecordDialogCreateMore` (the switch for `footerStart` with `keepOpenOnSuccess`), the body shells `RecordDialogInlineShell`, `RecordDialogRowShell` and `RecordDialogBarShell`, and `useRecordDraft` ship with it. A confirmation before an action that is hard to undo is the COSS `AlertDialog` (`UI/AlertDialog`): `RecordConfirmDialog` duplicated it and was removed on 2026-11-23.
 
 ## Map
 
 | Folder | Holds |
 | --- | --- |
 | `composition/record-dialog/` | the public compounds: the dialog, the headline, the create-more switch and the three body shells |
-| `components/` | the internal dialog shell on the COSS `Dialog` and the `role="alert"` error line; never public |
+| `components/` | the internal dialog shell on the COSS `Dialog`, the `role="alert"` error line, the menu of more properties and the discard question; never public |
 | `hooks/` | the settled-action hook (pending, re-entry guard, settle rule, focus return), internal; `useRecordDraft`, public |
 | `lib/variants.ts` | the class variants of the headline description and the three shells, so a block never writes those classes |
 | `core.ts` | every prop type of the pattern, React-free |
+| `test/` | the jsdom globals of the contract tests |
 
 Import direction: `composition/` → `components/`, `hooks/`, `lib/` → `core.ts`.
 
@@ -36,9 +37,9 @@ Layout:
 
 - The submit sits outside the panel and points at the form with `form={id}`. Without `children` there is no panel, and an empty form still hosts the submit.
 - `stretchBody` replaces the COSS `DialogPanel`, which has no stretch support, with a shell-owned `div[data-slot=dialog-panel][data-stretch]`; the COSS scroll fade does not apply there. The default size then gets `sm:min-h-96` and `large` gets `sm:min-h-136`, so there is height to stretch. Without `stretchBody` every size follows its content, so a short body in a `large` popup leaves no empty band above the footer.
-- `bodyWidth="readable"` centers the form in a 672px column, not the panel, so the panel keeps scrolling at the popup's width. It is a prop, not a wrapper of one body, so every body in a `large` popup reuses it. The header's title group and property bar take the same column, so the trail and the form start at one left edge.
-- The `properties` bar is in the header, not in `children`, so it stays in view while the panel scrolls; it is outside the form, so its values live in consumer state (or `useRecordDraft`) and are read in `onSubmit`. It sits 8px under the heading (the header's own gap), the same distance as the bar of `RecordDialogBarShell` under the headline. Use it when the title is the dialog title. With an editable `RecordDialogHeadline` the bar goes in `RecordDialogBarShell` instead; `Inline` pins chips and `Row` pins one row per property to the bottom of a stretched body.
-- The shells put `headline` first and pin the properties, rows or bar after it; without `headline` (the `Layouts` formations, where `ComposedRecordDialog` renders it) the inline and row shells add `pt-3`.
+- `bodyWidth="readable"` centers the form in a 672px column, not the panel, so the panel keeps scrolling at the popup's width. It is a prop, not a wrapper of one body, so every body in a `large` popup reuses it. The header's title group takes the same column, so the trail and the form start at one left edge.
+- Property values have one place, the body: `RecordDialogBarShell` puts them in a bar over the content, `RecordDialogInlineShell` pins them side by side to the bottom of a stretched body, and `RecordDialogRowShell` pins one row per property there.
+- The shells put `headline` first and pin the properties, rows or bar after it; without `headline` the inline and row shells add `pt-3`.
 - Without `groups` the row layout still puts its rows in a `RecordGroup` with no title, so a dialog without steps has the same 4px gap between rows (36px from row to row) as one with steps.
 - A schema with a headline and no properties still renders `RecordDialogInlineShell`, so the gap under the title is the one a dialog with values has; the inline shell drops its values row when it has no `children`.
 - The footer is `sm:items-center` so `footerStart` content lines up with the buttons. Below `sm` the footer stacks in reverse and `footerStart` takes `order-last`, so the create-more switch sits above the submit it changes.
@@ -54,7 +55,7 @@ Header and labels:
 
 Parts:
 
-- `RecordDialogHeadline` always autofocuses the title, with no prop to turn it off, because the Base UI `Dialog` focuses the first tabbable field on open anyway. `DialogShell` records the focused element before the dialog opens and passes it as `finalFocus`, so focus returns to the opener on close even though the title takes focus first. The title is controlled so the consumer can drive `submitDisabled`; an uncontrolled description is cleared by `form.reset()`.
+- `RecordDialogHeadline` always autofocuses the title, with no prop to turn it off, because the Base UI `Dialog` focuses the first tabbable field on open anyway. `DialogShell` keeps the focused element in state while it renders the opening, before the title mounts, and passes it as `finalFocus`, so focus returns to the opener on close even though the title takes focus first. The title is controlled so the consumer can drive `submitDisabled`; an uncontrolled description is cleared by `form.reset()`.
 - `RecordDialogCreateMore` only renders the switch; the consumer passes its state to `keepOpenOnSuccess` and resets its fields after a save.
 - `useRecordDraft` writes `latest` inside `update`, so a Mod+Enter submit in the same event as a blur commit reads the committed value. `reset()` puts back the first draft; `reset(next)` puts back `next`, which a block uses to return to the values of the record being edited, recomputed from its props.
 
@@ -92,7 +93,6 @@ Scope:
 | `data-slot=dialog-actions` | the actions row | only with `actions` |
 | `data-slot=dialog-heading` | the title and description group | always |
 | `data-slot=dialog-title-trail` | the ancestor and title | only with `titleAncestor` |
-| `data-slot=dialog-properties` | the header property bar | only with `properties` |
 | `data-slot=dialog-footer-status` | the `footerStatus` wrapper, pushed to the start of the footer | only with `footerStatus` |
 | `data-slot=dialog-footer-start` | the `footerStart` wrapper | only with `footerStart` |
 | `data-slot=dialog-error` | the error line | only with `errorMessage` |
@@ -119,10 +119,10 @@ cd apps/storybook && bunx vitest run --project=storybook src/patterns/record-dia
 cd apps/storybook && bunx vitest run --project=storybook-dark src/patterns/record-dialog
 ```
 
-Run both theme projects, one at a time: contrast differs per theme, and the key hint failed only in `storybook-dark`. The bun tests cover the schema (`lib/record-dialog-schema.test.ts`); the interface tests are the `play` functions of `Patterns/RecordDialog/Behaviors`, hand-composed or drawn from a schema in `record-dialog-fixtures.tsx`, and every story runs axe with `test: 'error'`. A change to a file a block imports by path also needs the stories of those blocks (`packages/blocks/src/AGENTS.md`, Dependents).
+Run both theme projects, one at a time: contrast differs per theme, and the key hint failed only in `storybook-dark`. The bun tests cover the schema, the settling rules, the names and what each prop renders; `Behaviors` holds what needs a real browser (focus, keys, menus), `Measures` the positions and widths, and every story runs axe with `test: 'error'`. A change to a file a block imports by path also needs the stories of those blocks (`packages/blocks/src/AGENTS.md`, Dependents).
 
 ## Pointers
 
 - Public API: `index.ts` and the `record-dialog` entry of `docs/architecture/public-api-exports.json`; props and defaults are in `core.ts`.
-- Stories: the `Default` and the property and body layouts of `Patterns/RecordDialog` are drawn by `RecordDialogForm` from a `defineRecordDialog` schema; the layouts that add or drop one part compose `RecordDialog`.
+- Stories: every group renders `RecordDialogForm` from a `defineRecordDialog` schema; `States` and part of `Measures` compose `RecordDialog` by hand.
 - Accessibility: `docs/accessibility.md`, Registros de contraste (`RecordDialog`).
