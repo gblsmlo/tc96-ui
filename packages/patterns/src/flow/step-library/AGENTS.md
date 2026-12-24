@@ -9,13 +9,13 @@ The panel on the left of the flow editors: step types grouped by `group`, each o
 | `composition/step-library/` | `FlowStepLibrary`: title, hint, `ScrollArea` of groups, the `Empty` and the skeletons, `children` in the footer |
 | `composition/step-library-group/` | `FlowStepLibraryGroup`: a `fieldset` whose `legend` is the group label |
 | `composition/step-library-item/` | `FlowStepLibraryItem`: the draggable `button`, the drag payload, the click |
-| `composition/flow-run-card/` | `FlowRunCard`: the COSS `Card` region with the status `Badge` and the `Progress` |
+| `composition/flow-run-card/` | `FlowRunCard`: a `FlowCard` region with the status `Badge` and the `Progress` |
 | `components/` | `step-library-skeleton.tsx`, the loading placeholder |
 | `lib/` | `variants.ts`: the class strings and the item `cva` (`collapsed`) |
 | `types/` | the props of the components |
 | `core.ts` | React-free surface: `FlowStepGroup`, `groupStepTypes`, the label types and their English defaults, with `core.test.ts` |
 
-Import direction: `composition/` → `components/`, `lib/`, `types/`, `core.ts`; `components/` → `lib/`, `core.ts`, `@tc96/ui`, `@tc96/primitives/icon-frame`. Imports into the canvas go only to `../../../canvas/core` (or `../canvas/core` from `core.ts`) and only for types, `FLOW_STEP_TRANSFER_TYPE` and `serializeStepTransfer`; nothing else from `flow/canvas` and never `@xyflow/react`.
+Import direction: `composition/` → `components/`, `lib/`, `types/`, `core.ts`; `components/` → `lib/`, `core.ts`, `@tc96/ui`, `@tc96/primitives/icon-frame`; the run card also imports `patterns/flow-card` by file path. Imports into the canvas go only to `../../../canvas/core` (or `../canvas/core` from `core.ts`) and only for types, `FLOW_STEP_TRANSFER_TYPE`, `serializeStepTransfer` and `flowStatusTypes`; nothing else from `flow/canvas` and never `@xyflow/react`.
 
 ## Dependents
 
@@ -43,7 +43,7 @@ Import direction: `composition/` → `components/`, `lib/`, `types/`, `core.ts`;
 | `data-kind="trigger\|action\|condition"` | each item; the icon is `IconFrame` with the `icons` entry for the type id or the Lucide icon of its `kind` |
 | `data-slot="flow-run-card"`, `data-status` | the run card, with the run status |
 
-- The run card uses the COSS `Card` with its default border and shadow; the pattern does not restate them. The `Badge` variant maps the status: `destructive` for failed, `outline` for the rest; success and running carry no status color, as in the canvas.
+- The run card is a `FlowCard` with its default surface inside the `flow-run-card` wrapper, so the card keeps the theme radius. The status is a `StatusBadge` typed by `flowStatusTypes` of `flow/canvas/core.ts`, as in the canvas.
 - Spacing is on a 12px scale, chosen by the owner on 2026-10-24: the panel is `w-80` (`w-17` collapsed) with `border-e`; the header and footer take `p-3` (the footer with `border-t` in place of a `Separator`), the groups `px-1 pb-3` with `gap-3` between groups and `gap-0.5` between items, so the item pill (`p-2`) sits 4px in and the title, hint, group label, item icon and run card all start 12px from the panel edge.
 
 ## Verify

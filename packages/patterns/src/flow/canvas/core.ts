@@ -1,4 +1,5 @@
 import { hierarchy, tree } from 'd3-hierarchy'
+import type { StatusType } from '../../status-badge/core'
 
 export type FlowDirection = 'horizontal' | 'vertical'
 export type FlowRunStatus =
@@ -56,6 +57,15 @@ export interface TidyTreeOptions {
   nodeSize: readonly [number, number]
   gap: readonly [number, number]
 }
+
+export const flowStatusTypes = {
+  failed: 'error',
+  idle: 'plan',
+  'not-run': 'plan',
+  running: 'run',
+  skipped: 'default',
+  success: 'success',
+} as const satisfies Record<FlowRunStatus, StatusType>
 
 export const flowStepNodeSize = [256, 100] as const
 

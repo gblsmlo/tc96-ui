@@ -1,6 +1,7 @@
 'use client'
 
 import { Button } from '@tc96/primitives/button'
+import { RecordGroup } from '@tc96/patterns/record-group/composition/record-group/record-group'
 import {
   Empty,
   EmptyContent,
@@ -69,18 +70,20 @@ export function FlowInspectorLogs({
         </p>
       </div>
       {entries.length ? (
-        <ul
-          className="-mx-4 flex flex-col divide-y border-y"
-          data-slot="flow-inspector-log-list"
-        >
-          {entries.map((entry) => (
-            <LogEntry
-              entry={entry}
-              key={entry.id}
-              statusLabel={labels.statuses[entry.status]}
-            />
-          ))}
-        </ul>
+        <RecordGroup collapsible={false} variant="card">
+          <ul
+            className="flex flex-col divide-y"
+            data-slot="flow-inspector-log-list"
+          >
+            {entries.map((entry) => (
+              <LogEntry
+                entry={entry}
+                key={entry.id}
+                statusLabel={labels.statuses[entry.status]}
+              />
+            ))}
+          </ul>
+        </RecordGroup>
       ) : (
         <Empty className="py-8 md:py-10" data-slot="flow-inspector-logs-empty">
           <EmptyHeader>

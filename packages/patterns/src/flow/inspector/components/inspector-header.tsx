@@ -22,16 +22,14 @@ export function InspectorHeader({
       className="flex items-start gap-3 p-4"
       data-slot="flow-inspector-header"
     >
-      {icon ? (
-        <IconFrame className="mt-0.5" shape="rounded">
-          {icon}
-        </IconFrame>
-      ) : null}
+      {icon ? <IconFrame shape="rounded">{icon}</IconFrame> : null}
       <div className="flex min-w-0 flex-1 flex-col items-start gap-1">
-        <h2 className="max-w-full truncate font-semibold text-base">{title}</h2>
-        {badge ? <Badge variant="outline">{badge}</Badge> : null}
+        <h2 className="max-w-full break-words font-semibold text-base leading-snug">
+          {title}
+        </h2>
+        {badge ? <Badge variant="secondary">{badge}</Badge> : null}
       </div>
-      <div className="flex shrink-0 items-center gap-1">
+      <div className="flex shrink-0 items-center gap-0.5">
         {actions}
         <Button
           aria-label={labels.close}

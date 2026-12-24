@@ -43,7 +43,9 @@ const slot = (body: HTMLElement, name: string) =>
   body.querySelector(`[data-slot="${name}"]`)
 
 const region = (body: HTMLElement, name: string) =>
-  body.querySelector(`section[aria-label="${name}"]`)
+  [...body.querySelectorAll('[data-slot="record-group"]')].find(
+    (group) => group.querySelector('h2')?.textContent === name,
+  ) ?? null
 
 beforeEach(() => {
   const host = document.createElement('div')

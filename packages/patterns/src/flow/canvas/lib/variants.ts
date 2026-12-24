@@ -1,5 +1,4 @@
 import { cva } from 'class-variance-authority'
-import type { FlowRunStatus } from '../core'
 
 export const flowCanvasClassName =
   'relative isolate flex size-full min-h-80 min-w-0 flex-col overflow-hidden bg-background outline-none'
@@ -11,30 +10,8 @@ export const flowCanvasFlowClassName =
 export const flowCanvasEmptyClassName =
   'pointer-events-none absolute inset-0 z-10 flex items-center justify-center'
 
-export const flowStepNodeVariants = cva(
-  'gap-0 transition-shadow group-focus-visible/step:ring-2 group-focus-visible/step:ring-ring',
-  {
-    defaultVariants: { selected: false },
-    variants: {
-      selected: {
-        false: '',
-        true: 'ring-2 ring-primary',
-      },
-    },
-  },
-)
-
-export const flowStepNodeHeaderClassName = 'flex min-w-0 items-center gap-3 p-3'
-
-export const flowStepNodeTextClassName = 'flex min-w-0 flex-1 flex-col'
-
-export const flowStepNodeTitleClassName = 'truncate font-medium text-sm'
-
-export const flowStepNodeDescriptionClassName =
-  'truncate text-muted-foreground text-xs'
-
-export const flowStepNodeFooterClassName =
-  'flex min-w-0 items-center gap-2 border-t px-3 py-2 text-muted-foreground text-xs'
+export const flowStepNodeClassName =
+  'transition-shadow group-focus-visible/step:ring-2 group-focus-visible/step:ring-ring'
 
 export const flowStepNodeIconVariants = cva('', {
   defaultVariants: { kind: 'action' },
@@ -44,20 +21,6 @@ export const flowStepNodeIconVariants = cva('', {
       condition: 'border border-border bg-transparent text-foreground',
       trigger: 'bg-primary text-primary-foreground',
     },
-  },
-})
-
-export const flowStatusTextVariants = cva('flex min-w-0 items-center gap-1', {
-  defaultVariants: { status: 'not-run' },
-  variants: {
-    status: {
-      failed: 'text-destructive-foreground',
-      idle: 'text-muted-foreground',
-      'not-run': 'text-muted-foreground',
-      running: 'text-muted-foreground',
-      skipped: 'text-muted-foreground',
-      success: 'text-muted-foreground',
-    } satisfies Record<FlowRunStatus, string>,
   },
 })
 

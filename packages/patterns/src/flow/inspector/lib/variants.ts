@@ -1,14 +1,5 @@
 import type { FlowRunStatus } from '../../canvas/core'
 
-export const flowStatusBadgeVariant = {
-  failed: 'destructive',
-  idle: 'outline',
-  'not-run': 'outline',
-  running: 'outline',
-  skipped: 'secondary',
-  success: 'outline',
-} as const satisfies Record<FlowRunStatus, string>
-
 export const flowStatusIconClassName = {
   failed: 'text-destructive-foreground',
   idle: 'text-muted-foreground',

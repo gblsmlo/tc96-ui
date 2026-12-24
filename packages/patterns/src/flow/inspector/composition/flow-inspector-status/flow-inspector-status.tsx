@@ -1,16 +1,15 @@
 'use client'
 
-import { Badge } from '@tc96/primitives/badge'
+import { StatusBadge } from '@tc96/patterns/status-badge/components/status-badge'
+import { RecordGroup } from '@tc96/patterns/record-group/composition/record-group/record-group'
+import { RecordGroupRow } from '@tc96/patterns/record-group/composition/record-group-row/record-group-row'
 import { cn } from '@tc96/utils'
-import type { FlowRunStatus } from '../../../canvas/core'
-import { StatGrid, type StatGridItem } from '../../components/stat-grid'
-import { StatusIcon } from '../../components/status-icon'
+import { type FlowRunStatus, flowStatusTypes } from '../../../canvas/core'
 import {
   type FlowStepStats,
   flowStepAbandonment,
   formatFlowDuration,
 } from '../../core'
-import { flowStatusBadgeVariant } from '../../lib/variants'
 import { useFlowInspectorLabels } from '../../store/flow-inspector-context'
 import type { FlowInspectorLabels } from '../../types'
 
@@ -44,42 +43,40 @@ export function FlowInspectorStatus({
   const abandonment = stats ? flowStepAbandonment(stats) : null
   const reached = Boolean(status && status !== 'not-run' && status !== 'idle')
 
-  const lastRun: StatGridItem[] = []
-  if (status)
-    lastRun.push({
-      label: labels.state,
-      value: (
-        <Badge variant={flowStatusBadgeVariant[status]}>
-          <StatusIcon status={status} />
-          {labels.statuses[status]}
-        </Badge>
-      ),
-    })
-  if (duration) lastRun.push({ label: labels.duration, value: duration })
-  if (runId) lastRun.push({ label: labels.run, value: runId })
-
-  const testRuns: StatGridItem[] = []
-  if (stats) {
-    testRuns.push(
-      { label: labels.entered, value: stats.entered },
-      { label: labels.completed, value: stats.completed },
-      {
-        label: labels.abandonment,
-        value: abandonment === null ? labels.empty : `${abandonment}%`,
-      },
-    )
-  }
-
   return (
     <div
-      className={cn('flex flex-col gap-6', className)}
+      className={cn('flex flex-col gap-4', className)}
       data-slot="flow-inspector-status"
     >
-      {lastRun.length ? (
-        <StatGrid items={lastRun} label={labels.lastRun} />
+      {status || duration || runId ? (
+        <RecordGroup title={labels.lastRun} variant="card">
+          {status ? (
+            <RecordGroupRow label={labels.state}>
+              <StatusBadge status={flowStatusTypes[status]}>
+                {labels.statuses[status]}
+              </StatusBadge>
+            </RecordGroupRow>
+          ) : null}
+          {duration ? (
+            <RecordGroupRow label={labels.duration}>{duration}</RecordGroupRow>
+          ) : null}
+          {runId ? (
+            <RecordGroupRow label={labels.run}>{runId}</RecordGroupRow>
+          ) : null}
+        </RecordGroup>
       ) : null}
-      {testRuns.length ? (
-        <StatGrid items={testRuns} label={labels.testRuns} />
+      {stats ? (
+        <RecordGroup title={labels.testRuns} variant="card">
+          <RecordGroupRow label={labels.entered}>
+            {stats.entered}
+          </RecordGroupRow>
+          <RecordGroupRow label={labels.completed}>
+            {stats.completed}
+          </RecordGroupRow>
+          <RecordGroupRow label={labels.abandonment}>
+            {abandonment === null ? labels.empty : `${abandonment}%`}
+          </RecordGroupRow>
+        </RecordGroup>
       ) : null}
       {!reached && !stats?.entered ? (
         <p
