@@ -1,5 +1,3 @@
-import { EnvelopeSimpleIcon, TrashIcon } from '@phosphor-icons/react'
-import type { Decorator } from '@storybook/react-vite'
 import {
   FlowInspector,
   type FlowInspectorDetail,
@@ -21,8 +19,6 @@ import { propertyLabels } from '../../../vocabulary/pt-br/vocabulary.ts'
 export interface FlowInspectorStoryArgs {
   badge: string
   footer: boolean
-  headerActions: boolean
-  icon: boolean
   logsEmpty: boolean
   open: boolean
   runStatus: FlowRunStatus
@@ -30,14 +26,11 @@ export interface FlowInspectorStoryArgs {
   tabsDisabled: boolean
   title: string
   unconnected: boolean
-  width: string
 }
 
 export const flowInspectorArgs: FlowInspectorStoryArgs = {
   badge: 'Visualizando',
   footer: true,
-  headerActions: true,
-  icon: true,
   logsEmpty: false,
   open: true,
   runStatus: 'failed',
@@ -45,7 +38,6 @@ export const flowInspectorArgs: FlowInspectorStoryArgs = {
   tabsDisabled: false,
   title: 'Enviar cobrança',
   unconnected: false,
-  width: '24rem',
 }
 
 export const flowInspectorArgTypes = {
@@ -56,15 +48,6 @@ export const flowInspectorArgTypes = {
   tab: { control: 'inline-radio', options: ['build', 'status', 'logs'] },
 } as const
 
-export const InspectorFrame: Decorator = (Story) => (
-  <div className="flex h-160 justify-end overflow-hidden rounded-lg border">
-    <Story />
-  </div>
-)
-
-export const desktop = { viewport: { isRotated: false, value: 'desktop' } }
-
-export const mobile = { viewport: { isRotated: false, value: 'mobile2' } }
 const stepDetails: FlowInspectorDetail[] = [
   { id: 'type', label: propertyLabels.type, value: 'Enviar e-mail' },
   { id: 'name', label: 'Nome', value: 'Enviar cobrança' },
@@ -137,7 +120,7 @@ export const StatefulInspector = ({
   return (
     <>
       {open ? null : (
-        <div className="flex flex-1 items-center justify-center">
+        <div className="flex items-center justify-center">
           <Button onClick={() => setOpen(true)} variant="outline">
             Ver passo
           </Button>
@@ -180,17 +163,9 @@ const LogsPanel = ({ empty }: Readonly<{ empty: boolean }>) => {
   )
 }
 
-const DeleteStepButton = () => (
-  <Button aria-label="Excluir passo" size="icon-sm" variant="ghost">
-    <TrashIcon aria-hidden="true" />
-  </Button>
-)
-
 export const ComposedInspector = ({
   badge,
   footer,
-  headerActions,
-  icon,
   logsEmpty,
   open,
   runStatus,
@@ -198,14 +173,11 @@ export const ComposedInspector = ({
   tabsDisabled,
   title,
   unconnected,
-  width,
 }: Readonly<FlowInspectorStoryArgs>) => (
   <StatefulInspector
     badge={badge || undefined}
     build={<FlowInspectorDetails {...flowInspectorPtBr} items={stepDetails} />}
     disabledTabs={tabsDisabled ? ['status', 'logs'] : undefined}
-    headerActions={headerActions ? <DeleteStepButton /> : undefined}
-    icon={icon ? <EnvelopeSimpleIcon aria-hidden="true" /> : undefined}
     initialOpen={open}
     initialTab={tab}
     key={[open, tab].join()}
@@ -220,7 +192,6 @@ export const ComposedInspector = ({
     }
     title={title}
     unconnected={unconnected}
-    width={width || undefined}
   >
     {footer ? (
       <>

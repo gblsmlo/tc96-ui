@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, test } from 'bun:test'
 import type { ReactElement } from 'react'
 import type { Root } from 'react-dom/client'
 
-const { setDocked } = await import('../../test/dom')
+await import('../../test/dom')
 
 const { act } = await import('react')
 const { createRoot } = await import('react-dom/client')
@@ -56,29 +56,22 @@ beforeEach(() => {
 afterEach(async () => {
   await act(async () => root.unmount())
   document.body.replaceChildren()
-  setDocked(true)
 })
 
 describe('FlowInspector', () => {
-  test('docks as a named aside with the title, the badge and the current tab', async () => {
+  test('is a dialog named by the title, with the badge and the current tab', async () => {
     const body = await draw(inspector({ badge: 'Action', tab: 'logs' }))
-    const aside = body.querySelector('aside[aria-label="Step details"]')
+    const dialog = body.querySelector('[role="dialog"]')
 
-    expect(aside?.getAttribute('data-docked')).toBe('true')
-    expect(aside?.hasAttribute('inert')).toBe(false)
-    expect(aside?.querySelector('h2')?.textContent).toBe('Send message')
-    expect(aside?.textContent).toContain('Action')
-    expect(aside?.textContent).toContain('Logs content')
-    expect(aside?.textContent).not.toContain('Build content')
+    expect(dialog?.querySelector('h2')?.textContent).toBe('Send message')
+    expect(dialog?.textContent).toContain('Action')
+    expect(dialog?.textContent).toContain('Logs content')
+    expect(dialog?.textContent).not.toContain('Build content')
   })
 
-  test('closed it is inert, and below md it draws nothing', async () => {
-    const docked = await draw(inspector({ open: false }))
-    expect(docked.querySelector('aside')?.hasAttribute('inert')).toBe(true)
-
-    setDocked(false)
-    const small = await draw(inspector({ open: false }))
-    expect(small.querySelector('aside, [role="dialog"]')).toBeNull()
+  test('closed it draws nothing', async () => {
+    const body = await draw(inspector({ open: false }))
+    expect(body.querySelector('[role="dialog"]')).toBeNull()
   })
 
   test('says that nothing reaches the step in the build tab only', async () => {
@@ -91,13 +84,13 @@ describe('FlowInspector', () => {
 
   test('draws the footer only with children', async () => {
     const without = await draw(inspector())
-    expect(slot(without, 'flow-inspector-footer')).toBeNull()
+    expect(slot(without, 'sheet-footer')).toBeNull()
 
     const body = await draw(inspector({ children: 'Save step' }))
-    expect(slot(body, 'flow-inspector-footer')?.textContent).toBe('Save step')
+    expect(slot(body, 'sheet-footer')?.textContent).toBe('Save step')
   })
 
-  test('its labels name the panel, the close button and the parts inside', async () => {
+  test('its labels name the close button and the parts inside', async () => {
     const body = await draw(
       inspector({
         build: (
@@ -105,13 +98,10 @@ describe('FlowInspector', () => {
             items={[{ id: 'type', label: 'Tipo', value: 'Ação' }]}
           />
         ),
-        labels: { close: 'Fechar', details: 'Detalhes', title: 'Passo' },
+        labels: { close: 'Fechar', details: 'Detalhes' },
       }),
     )
 
-    expect(body.querySelector('aside')?.getAttribute('aria-label')).toBe(
-      'Passo',
-    )
     expect(body.querySelector('button[aria-label="Fechar"]')).not.toBeNull()
     expect(region(body, 'Detalhes')).not.toBeNull()
   })
@@ -203,17 +193,17 @@ describe('FlowInspectorLogs', () => {
     />
   )
 
-  test('lists each entry with its step, its order and the name of its status', async () => {
+  test('lists each entry with its step, its order, its text and its status', async () => {
     const body = await draw(logs())
-    const items = [...body.querySelectorAll('li')]
+    const items = [
+      ...body.querySelectorAll('[data-slot="record-group-item"]'),
+    ].map((item) => item.textContent)
 
     expect(items).toHaveLength(2)
-    expect(items[0]?.textContent).toContain('Claude')
-    expect(items[0]?.textContent).toContain('#1')
-    expect(items[0]?.textContent).toContain('1,842 tokens')
-    expect(
-      items[1]?.querySelector('[role="img"]')?.getAttribute('aria-label'),
-    ).toBe('Failed')
+    expect(items[0]).toContain('Claude #1')
+    expect(items[0]).toContain('1,842 tokens')
+    expect(items[0]).toContain('Success')
+    expect(items[1]).toContain('Failed')
   })
 
   test('the action of the empty list needs its callback', async () => {
