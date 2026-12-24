@@ -1,8 +1,6 @@
 'use client'
 
-import { useRender } from '@base-ui/react/use-render'
 import { formatDate, parseIsoDate } from '@tc96/core/helpers/date'
-import { IconFrame } from '@tc96/primitives/icon-frame'
 import { PlusIcon } from '@phosphor-icons/react'
 import type { ReactElement, ReactNode } from 'react'
 import {
@@ -13,11 +11,9 @@ import { DateProperty } from '../../../properties/display/date/date-property'
 import { TextProperty } from '../../../properties/display/text/text-property'
 import type { RecordProperty } from '../../../properties/lib/record-properties-schema'
 import type { PropertyIcon } from '../../../properties/shared/property-catalog'
-import {
-  type RecordGroupItemActionEntry,
-  RecordGroupItemActions,
-} from '../../components/record-group-item-actions'
+import { RecordGroupMutedText } from '../../components/record-group-muted-text'
 import { RecordGroupTimeSlot } from '../../components/record-group-time-slot'
+import { RecordGroupViewItem } from '../../components/record-group-view-item'
 import {
   countActiveRecordGroupFilters,
   type RecordGroupFilterProps,
@@ -30,7 +26,6 @@ import {
   type RecordGroupDefinition,
   type RecordGroupField,
   type RecordGroupFieldsDefinition,
-  type RecordGroupListDefinition,
   type RecordGroupListItem,
   type RecordGroupMetricsDefinition,
   type RecordGroupMetricValue,
@@ -47,8 +42,6 @@ import { RecordGroup } from '../record-group/record-group'
 import { RecordGroupAction } from '../record-group-action/record-group-action'
 import { RecordGroupActionMenu } from '../record-group-action-menu/record-group-action-menu'
 import { RecordGroupFilter } from '../record-group-filter/record-group-filter'
-import { RecordGroupItem } from '../record-group-item/record-group-item'
-import { RecordGroupLink } from '../record-group-link/record-group-link'
 import { RecordGroupMetric } from '../record-group-metric/record-group-metric'
 import { RecordGroupMetrics } from '../record-group-metrics/record-group-metrics'
 import { RecordGroupRow } from '../record-group-row/record-group-row'
@@ -71,39 +64,11 @@ function Badge({
   )
 }
 
-function MutedText({ text }: Readonly<{ text: string }>) {
-  return (
-    <span
-      className="truncate text-muted-foreground tabular-nums"
-      data-slot="record-group-view-text"
-    >
-      {text}
-    </span>
-  )
-}
-
-function TextAndBadge({
-  badge,
-  text,
-}: Readonly<{
-  badge?: { label: string; tone?: RecordGroupTone }
-  text?: string
-}>) {
-  if (!text && !badge) return null
-
-  return (
-    <span className="flex min-w-0 items-center justify-end gap-2">
-      {text ? <MutedText text={text} /> : null}
-      {badge ? <Badge {...badge} /> : null}
-    </span>
-  )
-}
-
 function BadgeAndText({ label, text, tone }: Readonly<RecordGroupBadgeValue>) {
   return (
     <span className="flex min-w-0 items-center gap-2">
       <Badge label={label} tone={tone} />
-      {text ? <MutedText text={text} /> : null}
+      {text ? <RecordGroupMutedText text={text} /> : null}
     </span>
   )
 }
@@ -254,150 +219,6 @@ function Fields({ icons, loading, props, schema, value }: FieldsProps) {
   ))
 }
 
-const stretchedTitleClassName =
-  "rounded-md outline-none after:absolute after:inset-0 after:rounded-md after:content-[''] focus-visible:after:ring-2 focus-visible:after:ring-ring"
-
-function ItemTitleLink({
-  href,
-  renderLink,
-  title,
-}: Readonly<{
-  href: string
-  renderLink?: (href: string) => ReactElement
-  title: string
-}>) {
-  return useRender({
-    defaultTagName: 'a',
-    props: {
-      children: title,
-      className: stretchedTitleClassName,
-      'data-slot': 'record-group-view-item-title',
-      href: renderLink ? undefined : href,
-    },
-    render: renderLink?.(href),
-  })
-}
-
-function itemActionsOf(
-  schema: RecordGroupListDefinition,
-  item: RecordGroupListItem,
-  icons: IconMap,
-): RecordGroupItemActionEntry[] {
-  return (schema.actions ?? [])
-    .filter((action) => item.actions?.includes(action.id) ?? true)
-    .map((action) => ({
-      destructive: action.destructive,
-      icon: iconElement(resolveRecordGroupIcon(action.icon, icons)),
-      id: action.id,
-      label: action.label,
-    }))
-}
-
-function ListItem({
-  actionsLabel,
-  icons,
-  item,
-  onItemAction,
-  onItemOpen,
-  renderLink,
-  schema,
-}: Readonly<{
-  actionsLabel: string
-  icons: IconMap
-  item: RecordGroupListItem
-  onItemAction?: (itemId: string, actionId: string) => void
-  onItemOpen?: (itemId: string) => void
-  renderLink?: (href: string) => ReactElement
-  schema: RecordGroupListDefinition
-}>) {
-  const Icon = resolveRecordGroupIcon(item.icon ?? schema.icon, icons)
-  const leading = Icon ? (
-    <IconFrame
-      color={recordGroupToneColor(item.tone)}
-      shape="rounded"
-      size="sm"
-    >
-      <Icon aria-hidden="true" />
-    </IconFrame>
-  ) : undefined
-  const meta = <TextAndBadge badge={item.badge} text={item.text} />
-  const hasMeta = item.text !== undefined || item.badge !== undefined
-  const actions = onItemAction ? itemActionsOf(schema, item, icons) : []
-
-  if (onItemAction && actions.length > 0) {
-    let title: ReactNode = item.title
-    if (item.href !== undefined) {
-      title = (
-        <ItemTitleLink
-          href={item.href}
-          renderLink={renderLink}
-          title={item.title}
-        />
-      )
-    } else if (onItemOpen) {
-      title = (
-        <button
-          className={stretchedTitleClassName}
-          data-slot="record-group-view-item-title"
-          onClick={() => onItemOpen(item.id)}
-          type="button"
-        >
-          {item.title}
-        </button>
-      )
-    }
-
-    return (
-      <RecordGroupItem
-        className="relative"
-        interactive={item.href !== undefined || onItemOpen !== undefined}
-        leading={leading}
-        title={title}
-      >
-        {hasMeta ? meta : null}
-        <RecordGroupItemActions
-          actions={actions}
-          itemTitle={item.title}
-          menuLabel={actionsLabel}
-          onAction={(actionId) => onItemAction(item.id, actionId)}
-        />
-      </RecordGroupItem>
-    )
-  }
-
-  if (item.href !== undefined) {
-    return (
-      <RecordGroupLink
-        href={renderLink ? undefined : item.href}
-        leading={leading}
-        meta={hasMeta ? meta : undefined}
-        render={renderLink?.(item.href)}
-      >
-        {item.title}
-      </RecordGroupLink>
-    )
-  }
-
-  if (onItemOpen) {
-    return (
-      <RecordGroupLink
-        leading={leading}
-        meta={hasMeta ? meta : undefined}
-        onClick={() => onItemOpen(item.id)}
-        render={<button type="button" />}
-      >
-        {item.title}
-      </RecordGroupLink>
-    )
-  }
-
-  return (
-    <RecordGroupItem leading={leading} title={item.title}>
-      {hasMeta ? meta : null}
-    </RecordGroupItem>
-  )
-}
-
 function Metrics({
   icons,
   schema,
@@ -528,7 +349,7 @@ function body(
     )
   }
   return ((value ?? []) as readonly RecordGroupListItem[]).map((item) => (
-    <ListItem
+    <RecordGroupViewItem
       actionsLabel={labels.itemActions}
       icons={icons}
       item={item}

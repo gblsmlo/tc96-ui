@@ -344,15 +344,19 @@ export const NextSteps: StoryObj<NextStepsArgs> = {
             </RecordStatusList>
             <div>
               {tasks.map((task) => (
-                <RecordGroupItem key={task.id} title={task.title}>
-                  <Button
-                    onClick={() => onOpen(task.id)}
-                    size="sm"
-                    variant="outline"
-                  >
-                    {task.action}
-                  </Button>
-                </RecordGroupItem>
+                <RecordGroupItem
+                  key={task.id}
+                  title={task.title}
+                  trailing={
+                    <Button
+                      onClick={() => onOpen(task.id)}
+                      size="sm"
+                      variant="outline"
+                    >
+                      {task.action}
+                    </Button>
+                  }
+                />
               ))}
             </div>
           </div>

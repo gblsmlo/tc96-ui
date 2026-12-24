@@ -1,7 +1,9 @@
+import { BellIcon, ReceiptIcon } from '@phosphor-icons/react'
 import {
   Checklist,
   RecordGroup,
-  RecordGroupLink,
+  RecordGroupAction,
+  RecordGroupItem,
   RecordGroupRow,
   RecordGroupSubgroup,
   RecordGroupView,
@@ -284,12 +286,14 @@ export const LongItemTitleIsCutBesideItsControl = meta.story({
   },
 })
 
-export const LongLinkNameIsCutBeforeItsMeta = meta.story({
+export const LongItemLinkIsCutBeforeItsMeta = meta.story({
   args: {
     children: (
-      <RecordGroupLink href="#/installments/third" meta="Scheduled">
-        {longInstallmentTitle}
-      </RecordGroupLink>
+      <RecordGroupItem
+        href="#/installments/third"
+        meta="Scheduled"
+        title={longInstallmentTitle}
+      />
     ),
   },
   play: async ({ canvas }) => {
@@ -362,29 +366,27 @@ export const ChecklistItemsTakeTheRowHeight = meta.story({
   },
 })
 
-export const ButtonLinkIsAsWideAsALink = meta.story({
+export const LinkCoversTheRowButNotItsControls = meta.story({
   args: {
     children: (
-      <ul>
-        <li>
-          <RecordGroupLink href="#/documents/draft">draft.pdf</RecordGroupLink>
-        </li>
-        <li>
-          <RecordGroupLink render={<button type="button" />}>
-            signed-agreement.pdf
-          </RecordGroupLink>
-        </li>
-      </ul>
+      <RecordGroupItem
+        href="#/installments/first"
+        leading={<ReceiptIcon aria-hidden />}
+        meta="Paid"
+        title="Installment 1"
+        trailing={<RecordGroupAction icon={BellIcon} label="Remind" />}
+      />
     ),
-    variant: 'card',
   },
   play: async ({ canvas }) => {
-    const link = box(canvas.getByRole('link', { name: 'draft.pdf' }))
-    const button = box(
-      canvas.getByRole('button', { name: 'signed-agreement.pdf' }),
-    )
+    const link = canvas.getByRole('link', { name: 'Installment 1' })
+    const remind = canvas.getByRole('button', { name: 'Remind' })
+    const hit = (element: Element) => {
+      const { height, left, top, width } = box(element)
+      return document.elementFromPoint(left + width / 2, top + height / 2)
+    }
 
-    await expect(button.left).toBeCloseTo(link.left, 0)
-    await expect(button.right).toBeCloseTo(link.right, 0)
+    await expect(hit(canvas.getByText('Paid'))).toBe(link)
+    await expect(remind.contains(hit(remind))).toBe(true)
   },
 })

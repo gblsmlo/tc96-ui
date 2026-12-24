@@ -11,7 +11,6 @@ export type {
   RecordGroupFilterProps,
   RecordGroupFilterValues,
   RecordGroupItemProps,
-  RecordGroupLinkProps,
   RecordGroupMetricProps,
   RecordGroupMetricsProps,
   RecordGroupProps,

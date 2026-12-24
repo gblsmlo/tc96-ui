@@ -17,7 +17,6 @@ import {
   RecordGroupFilter,
   type RecordGroupFilterValues,
   RecordGroupItem,
-  RecordGroupLink,
   RecordGroupMetric,
   RecordGroupMetrics,
   type RecordGroupProps,
@@ -83,7 +82,7 @@ export function ContractRows({
 export function ContractInstallments() {
   return (
     <>
-      <RecordGroupLink
+      <RecordGroupItem
         href="#/installments/first"
         leading={<ReceiptIcon aria-hidden />}
         meta={
@@ -91,23 +90,20 @@ export function ContractInstallments() {
             Paid
           </RecordStatusBadge>
         }
-      >
-        Installment 1
-      </RecordGroupLink>
-      <RecordGroupLink
+        title="Installment 1"
+      />
+      <RecordGroupItem
         href="#/installments/second"
         leading={<ReceiptIcon aria-hidden />}
         meta={<RecordStatusBadge>Scheduled</RecordStatusBadge>}
-      >
-        Installment 2
-      </RecordGroupLink>
-      <RecordGroupLink
+        title="Installment 2"
+      />
+      <RecordGroupItem
         href="#/installments/third"
         leading={<ReceiptIcon aria-hidden />}
         meta={<RecordStatusBadge>Scheduled</RecordStatusBadge>}
-      >
-        Installment 3
-      </RecordGroupLink>
+        title="Installment 3"
+      />
     </>
   )
 }
@@ -373,17 +369,18 @@ export function SelectItemsGroup() {
           key={id}
           leading={<ReceiptIcon aria-hidden />}
           title={title}
-        >
-          <SelectProperty
-            ariaLabel={`Status of ${title}`}
-            onValueChange={(next) =>
-              setStatus((current) => ({ ...current, [id]: next }))
-            }
-            options={installmentStatusOptions}
-            value={status[id] ?? null}
-            variant="plain"
-          />
-        </RecordGroupItem>
+          trailing={
+            <SelectProperty
+              ariaLabel={`Status of ${title}`}
+              onValueChange={(next) =>
+                setStatus((current) => ({ ...current, [id]: next }))
+              }
+              options={installmentStatusOptions}
+              value={status[id] ?? null}
+              variant="plain"
+            />
+          }
+        />
       ))}
     </RecordGroup>
   )
@@ -394,7 +391,7 @@ export function StatusBadgesGroup({
 }: Readonly<{ variant?: RecordGroupVariant }>) {
   return (
     <RecordGroup title={`Installments ${variant ?? ''}`} variant={variant}>
-      <RecordGroupLink
+      <RecordGroupItem
         href="#/installments/first"
         leading={<ReceiptIcon aria-hidden />}
         meta={
@@ -402,15 +399,13 @@ export function StatusBadgesGroup({
             Paid
           </RecordStatusBadge>
         }
-      >
-        Installment 1
-      </RecordGroupLink>
+        title="Installment 1"
+      />
       <RecordGroupItem
         leading={<ReceiptIcon aria-hidden />}
+        meta={<RecordStatusBadge>Scheduled</RecordStatusBadge>}
         title="Installment 2"
-      >
-        <RecordStatusBadge>Scheduled</RecordStatusBadge>
-      </RecordGroupItem>
+      />
     </RecordGroup>
   )
 }

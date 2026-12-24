@@ -18,10 +18,6 @@
       "from": "@tc96/patterns"
     },
     {
-      "id": "RecordGroupLink",
-      "from": "@tc96/patterns"
-    },
-    {
       "id": "RecordGroupSubgroup",
       "from": "@tc96/patterns"
     },
@@ -65,12 +61,6 @@
     },
     {
       "parent": "RecordGroup",
-      "child": "RecordGroupLink",
-      "slot": "children",
-      "cardinality": "many"
-    },
-    {
-      "parent": "RecordGroup",
       "child": "RecordGroupSubgroup",
       "slot": "children",
       "cardinality": "many"
@@ -95,12 +85,6 @@
     },
     {
       "parent": "RecordGroupItem",
-      "child": "RecordStatusBadge",
-      "slot": "children",
-      "cardinality": "many"
-    },
-    {
-      "parent": "RecordGroupLink",
       "child": "RecordStatusBadge",
       "slot": "meta",
       "cardinality": "one"
