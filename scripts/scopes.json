@@ -37,7 +37,7 @@
       "apps/storybook/src/patterns/properties/usage/date"
     ],
     "watch": {
-      "story": "apps/storybook/src/patterns/properties/usage/date/tests.stories.tsx",
+      "story": "apps/storybook/src/patterns/properties/usage/date/date.stories.tsx",
       "source": "packages/patterns/src/properties/display/date/date-property.tsx",
       "lib": "packages/patterns/src/properties/display/date/date-value.ts"
     }
