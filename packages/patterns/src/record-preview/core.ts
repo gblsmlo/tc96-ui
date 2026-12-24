@@ -256,7 +256,6 @@ export type RecordPreviewGroupProps<
 > = Pick<
   RecordGroupViewProps<G>,
   | 'actionsAlign'
-  | 'count'
   | 'error'
   | 'filterValues'
   | 'onAdd'

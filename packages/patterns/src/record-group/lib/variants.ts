@@ -130,10 +130,5 @@ export const recordGroupRowValueVariants = cva(
   },
 )
 
-export const recordGroupMetricsVariants = cva('grid gap-2', {
-  defaultVariants: { columns: 2 },
-  variants: { columns: { 1: 'grid-cols-1', 2: 'grid-cols-2' } },
-})
-
 export const recordGroupMetricShellClassName =
   'h-full gap-2 border-0 p-3 shadow-none before:hidden'
