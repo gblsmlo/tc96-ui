@@ -1,35 +1,33 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
-import { DataTableCanvas } from './data-table-canvas.tsx'
+import { DataTable } from '@tc96/patterns'
+import preview from '../../../.storybook/preview'
+import { metaComponent } from '../../test-utils/meta-component'
 import {
-  type DataTableControls,
-  dataTableControlArgs,
-} from './data-table-controls.ts'
-import { PlaygroundDataTable } from './data-table-playground.tsx'
+  ComposedDataTable,
+  dataTableArgs,
+  DataTableCanvas,
+  LedgerTable,
+  type DataTableStoryArgs,
+} from './data-table-fixtures'
 
-const taskArgs: DataTableControls = {
-  ...dataTableControlArgs,
-  emptyMessage: 'Nenhuma tarefa para exibir.',
-}
-
-const meta = {
+const meta = preview.type<{ args: DataTableStoryArgs }>().meta({
+  args: dataTableArgs,
+  component: metaComponent<DataTableStoryArgs>(DataTable),
   decorators: [DataTableCanvas],
-  parameters: { controls: { disable: true } },
+  render: (args) => <ComposedDataTable {...args} />,
   tags: ['!autodocs'],
   title: 'Patterns/DataTable/States',
-} satisfies Meta
+})
 
-export default meta
+/** The rows are on their way; the user already reads the columns. */
+export const Loading = meta.story({ args: { loading: true } })
 
-type Story = StoryObj<typeof meta>
+/** The next rows are on their way; the user keeps reading the ones there. */
+export const LoadingMore = meta.story({
+  render: () => <LedgerTable initialCount={3} loadingMore />,
+})
 
-export const Loading: Story = {
-  render: () => <PlaygroundDataTable {...taskArgs} loading />,
-}
+/** There is no row to open; the message says so. */
+export const Empty = meta.story({ args: { empty: true } })
 
-export const Empty: Story = {
-  render: () => <PlaygroundDataTable {...taskArgs} empty />,
-}
-
-export const SelectedRow: Story = {
-  render: () => <PlaygroundDataTable {...taskArgs} selectedRow />,
-}
+/** One row is marked; the user can still open it or clear the mark. */
+export const SelectedRow = meta.story({ args: { selectedRow: true } })

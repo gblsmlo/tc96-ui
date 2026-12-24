@@ -1,21 +1,21 @@
-import type { StoryObj } from '@storybook/react-vite'
+import { GalleryRowSkeleton, GalleryView } from '@tc96/patterns'
+import preview from '../../../.storybook/preview'
+import { metaComponent } from '../../test-utils/meta-component'
 import {
+  ComposedGallery,
+  GalleryCanvas,
   type GalleryStoryArgs,
-  type GalleryStoryMeta,
-  galleryMeta,
-  gallerySubcomponents,
-} from './gallery-meta.tsx'
+  galleryArgs,
+} from './gallery-fixtures'
 
-const meta = {
-  ...galleryMeta,
-  subcomponents: gallerySubcomponents,
+const meta = preview.type<{ args: GalleryStoryArgs }>().meta({
+  args: galleryArgs,
+  component: metaComponent<GalleryStoryArgs>(GalleryView),
+  decorators: [GalleryCanvas],
+  render: (args) => <ComposedGallery {...args} />,
+  subcomponents: { GalleryRowSkeleton },
+  tags: ['autodocs'],
   title: 'Patterns/Gallery',
-} satisfies GalleryStoryMeta
+})
 
-export default meta
-
-type Story = StoryObj<GalleryStoryArgs>
-
-export const Default: Story = {
-  tags: ['!dev', '!test'],
-}
+export const Default = meta.story()

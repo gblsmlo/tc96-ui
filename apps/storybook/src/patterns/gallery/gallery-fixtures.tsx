@@ -1,5 +1,10 @@
 import { DotsThreeIcon } from '@phosphor-icons/react'
-import { GalleryView } from '@tc96/patterns'
+import type { Decorator } from '@storybook/react-vite'
+import {
+  type CollectionDensity,
+  type GalleryPageSize,
+  GalleryView,
+} from '@tc96/patterns'
 import { Button } from '@tc96/primitives/button'
 import {
   Card,
@@ -26,10 +31,45 @@ import {
   initialDocuments,
 } from '../collection/fixtures/documents'
 import { RecordsPager } from '../collection/fixtures/records-pager'
-import type { GalleryControls } from './gallery-controls.ts'
-import { documentCardAnatomy } from './gallery-data.ts'
 
-export function useSimulatedLoading(delay: number | undefined) {
+export interface GalleryStoryArgs {
+  action: boolean
+  density: CollectionDensity
+  descriptionLines: number
+  empty?: boolean
+  emptyMessage: string
+  eyebrow: boolean
+  footer: boolean
+  loading?: boolean
+  pageSize?: GalleryPageSize
+  titleLines: 1 | 2
+}
+
+export const galleryArgs: GalleryStoryArgs = {
+  action: true,
+  density: 'medium',
+  descriptionLines: 2,
+  emptyMessage: 'Nenhum registro para exibir.',
+  eyebrow: true,
+  footer: true,
+  titleLines: 1,
+}
+
+export const LOAD_DELAY = 2000
+
+export const GalleryCanvas: Decorator = (Story) => (
+  <div className="w-full max-w-5xl min-w-0 p-4">
+    <Story />
+  </div>
+)
+
+export const FixedGalleryCanvas: Decorator = (Story) => (
+  <div className="h-160 w-full max-w-5xl min-w-0 overflow-auto p-4">
+    <Story />
+  </div>
+)
+
+function useSimulatedLoading(delay: number | undefined) {
   const [loading, setLoading] = useState(delay !== undefined)
 
   useEffect(() => {
@@ -47,7 +87,7 @@ export function useSimulatedLoading(delay: number | undefined) {
 }
 
 type CardControls = Pick<
-  GalleryControls,
+  GalleryStoryArgs,
   | 'action'
   | 'density'
   | 'descriptionLines'
@@ -64,7 +104,7 @@ const descriptionClamp = [
   'line-clamp-4',
 ] as const
 
-export function SampleCard({
+function SampleCard({
   action,
   density,
   descriptionLines,
@@ -150,12 +190,10 @@ export const ComposedGallery = ({
   loading,
   pageSize,
   titleLines,
-}: Readonly<GalleryControls>) => (
+}: Readonly<GalleryStoryArgs>) => (
   <GalleryView<CollectionItem>
     collection={createItemCollection(
-      empty
-        ? []
-        : collectionItems.slice(0, pageSize === 'none' ? undefined : pageSize),
+      empty ? [] : collectionItems.slice(0, pageSize),
     )}
     emptyMessage={emptyMessage}
     loading={loading}
@@ -168,7 +206,7 @@ export const ComposedGallery = ({
       titleLines,
     }}
     loadingLabel="Carregando registro"
-    {...(pageSize === 'none' ? {} : { pageSize })}
+    pageSize={pageSize}
     renderRecord={(record) => (
       <SampleCard
         action={action}
@@ -183,7 +221,7 @@ export const ComposedGallery = ({
   />
 )
 
-const DOCUMENTS_PAGE_SIZE = 9
+export const DOCUMENTS_PAGE_SIZE = 9
 
 const ignore = () => undefined
 
@@ -211,7 +249,11 @@ export function DocumentsGallery({
         collection={createDocumentCollection(pageOfDocuments)}
         emptyMessage="Nenhum documento para exibir."
         loading={loading}
-        loadingAnatomy={documentCardAnatomy}
+        loadingAnatomy={{
+          action: true,
+          density: 'compact',
+          descriptionLines: 3,
+        }}
         loadingLabel="Carregando documento"
         pageSize={DOCUMENTS_PAGE_SIZE}
         renderRecord={renderDocumentCard(actions)}
@@ -227,3 +269,21 @@ export function DocumentsGallery({
     </div>
   )
 }
+
+export const BoundedGallery = () => (
+  <div className="flex h-96 flex-col gap-3">
+    <GalleryView
+      collection={createDocumentCollection(
+        initialDocuments.slice(0, DOCUMENTS_PAGE_SIZE),
+      )}
+      pageSize={DOCUMENTS_PAGE_SIZE}
+      renderRecord={renderDocumentCard(noActions)}
+    />
+    <RecordsPager
+      label="Paginação de documentos"
+      onPageChange={ignore}
+      page={1}
+      pageCount={2}
+    />
+  </div>
+)

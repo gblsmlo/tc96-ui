@@ -1,4 +1,3 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
 import {
   defineRecordDialog,
   RecordDialog,
@@ -10,6 +9,8 @@ import {
 } from '@tc96/patterns'
 import { Button } from '@tc96/primitives/button'
 import { useState } from 'react'
+import preview from '../../../.storybook/preview'
+import { metaComponent } from '../../test-utils/meta-component'
 
 const projectSchema = defineRecordDialog({
   key: 'project-headline',
@@ -35,41 +36,27 @@ const projectSchema = defineRecordDialog({
 })
 
 interface DefaultArgs {
-  bodyWidth: RecordDialogBodyWidth
-  size: RecordDialogSize
-  submitOnModEnter: boolean
-  titleAncestor: string
+  bodyWidth?: RecordDialogBodyWidth
+  size?: RecordDialogSize
+  submitOnModEnter?: boolean
+  titleAncestor?: string
 }
 
-const meta = {
-  args: {
-    bodyWidth: 'fill',
-    size: 'default',
-    submitOnModEnter: true,
-    titleAncestor: 'Projects',
-  },
-  argTypes: {
-    bodyWidth: { control: 'inline-radio', options: ['fill', 'readable'] },
-    size: { control: 'inline-radio', options: ['small', 'default', 'large'] },
-  },
-  component: RecordDialog,
+const meta = preview.type<{ args: DefaultArgs }>().meta({
+  args: { titleAncestor: 'Projects' },
+  component: metaComponent<DefaultArgs>(RecordDialog),
   parameters: { docs: { story: { height: '640px', inline: false } } },
   subcomponents: {
     RecordDialogCreateMore,
     RecordDialogForm,
     RecordDialogHeadline,
   },
+  tags: ['autodocs'],
   title: 'Patterns/RecordDialog',
-} satisfies Omit<Meta<DefaultArgs>, 'component'> & {
-  component: typeof RecordDialog
-}
+})
 
-export default meta
-
-type Story = StoryObj<DefaultArgs>
-
-export const Default: Story = {
-  render: function Default({ titleAncestor, ...args }) {
+export const Default = meta.story({
+  render: function Default(args) {
     const [open, setOpen] = useState(true)
 
     return (
@@ -83,10 +70,8 @@ export const Default: Story = {
           onOpenChange={setOpen}
           open={open}
           schema={projectSchema}
-          titleAncestor={titleAncestor || undefined}
         />
       </>
     )
   },
-  tags: ['!dev', '!test'],
-}
+})

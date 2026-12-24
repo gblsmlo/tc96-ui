@@ -119,10 +119,10 @@ cd apps/storybook && bunx vitest run --project=storybook src/patterns/record-dia
 cd apps/storybook && bunx vitest run --project=storybook-dark src/patterns/record-dialog
 ```
 
-Run both theme projects, one at a time: contrast differs per theme, and the key hint failed only in `storybook-dark`. The bun tests cover the schema (`lib/record-dialog-schema.test.ts`); the interface tests are the `play` functions of `Patterns/RecordDialog/Behavior`, hand-composed in `record-dialog-playground.tsx` or drawn from a schema in `record-dialog-layouts.tsx`, and every story runs axe with `test: 'error'`. A change to a file a block imports by path also needs the stories of those blocks (`packages/blocks/src/AGENTS.md`, Dependents).
+Run both theme projects, one at a time: contrast differs per theme, and the key hint failed only in `storybook-dark`. The bun tests cover the schema (`lib/record-dialog-schema.test.ts`); the interface tests are the `play` functions of `Patterns/RecordDialog/Behaviors`, hand-composed or drawn from a schema in `record-dialog-fixtures.tsx`, and every story runs axe with `test: 'error'`. A change to a file a block imports by path also needs the stories of those blocks (`packages/blocks/src/AGENTS.md`, Dependents).
 
 ## Pointers
 
 - Public API: `index.ts` and the `record-dialog` entry of `docs/architecture/public-api-exports.json`; props and defaults are in `core.ts`.
-- Stories: every layout of `Patterns/RecordDialog` is drawn by `RecordDialogForm` from a `defineRecordDialog` schema.
+- Stories: the `Default` and the property and body layouts of `Patterns/RecordDialog` are drawn by `RecordDialogForm` from a `defineRecordDialog` schema; the layouts that add or drop one part compose `RecordDialog`.
 - Accessibility: `docs/accessibility.md`, Registros de contraste (`RecordDialog`).
