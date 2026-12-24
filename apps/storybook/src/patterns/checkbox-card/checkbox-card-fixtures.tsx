@@ -7,7 +7,7 @@ export const checkboxCardArgs = {
   title: 'Label text',
 } satisfies Pick<CheckboxCardProps, 'description' | 'title'>
 
-export const sampleChannels = [
+const channels = [
   { description: 'A message to your inbox', id: 'email', title: 'Email' },
   { description: 'A text message to your phone', id: 'sms', title: 'SMS' },
   {
@@ -34,20 +34,13 @@ export const StackedCards = ({
     defaultValue={['email']}
     onValueChange={onValueChange}
   >
-    <CheckboxCard
-      description="A message to your inbox"
-      title="Email"
-      value="email"
-    />
-    <CheckboxCard
-      description="A text message to your phone"
-      title="SMS"
-      value="sms"
-    />
-    <CheckboxCard
-      description="A notification on the mobile app"
-      title="Push"
-      value="push"
-    />
+    {channels.map(({ description, id, title }) => (
+      <CheckboxCard
+        description={description}
+        key={id}
+        title={title}
+        value={id}
+      />
+    ))}
   </CheckboxGroup>
 )
