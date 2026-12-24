@@ -23,20 +23,20 @@ import {
 } from '@tc96/patterns'
 import { Button } from '@tc96/primitives/button'
 import { Kbd, KbdGroup } from '@tc96/primitives/kbd'
-import { Fragment, type ReactNode, useEffect, useState } from 'react'
+import { Fragment, useState } from 'react'
 
-export interface CommandEntry {
+interface CommandEntry {
   label: string
   shortcut?: string
   value: string
 }
 
-export interface CommandEntryGroup {
+interface CommandEntryGroup {
   items: CommandEntry[]
   value: string
 }
 
-export const commandGroups: CommandEntryGroup[] = [
+const commandGroups: CommandEntryGroup[] = [
   {
     items: [
       { label: 'Calendar', value: 'calendar' },
@@ -55,11 +55,11 @@ export const commandGroups: CommandEntryGroup[] = [
   },
 ]
 
-export const commandEntries: CommandEntry[] = commandGroups.flatMap(
+const commandEntries: CommandEntry[] = commandGroups.flatMap(
   (group) => group.items,
 )
 
-export const disabledCommandValue = 'billing'
+const disabledCommandValue = 'billing'
 
 export interface CommandStoryArgs {
   defaultOpen: boolean
@@ -100,7 +100,7 @@ type CommandContentProps = Omit<
   'defaultOpen' | 'dialog' | 'onOpenChange' | 'trigger'
 >
 
-export const CommandFooterHints = () => (
+const CommandFooterHints = () => (
   <CommandFooter>
     <div className="flex items-center gap-4">
       <span className="flex items-center gap-2">
@@ -250,88 +250,5 @@ export const DetachedTriggerCommand = () => {
         </CommandDialogPopup>
       </CommandDialog>
     </div>
-  )
-}
-
-interface ShortcutCommandProps {
-  defaultOpen?: boolean
-  empty?: string
-  groups?: CommandEntryGroup[]
-  label?: string
-  onRun?: (value: string) => void
-  placeholder?: string
-  trigger?: ReactNode
-}
-
-export const ShortcutCommand = ({
-  defaultOpen = false,
-  empty = commandArgs.empty,
-  groups = commandGroups,
-  label = commandArgs.label,
-  onRun,
-  placeholder = commandArgs.placeholder,
-  trigger = 'Search',
-}: Readonly<ShortcutCommandProps>) => {
-  const [open, setOpen] = useState(defaultOpen)
-
-  useEffect(() => {
-    const toggle = (event: KeyboardEvent) => {
-      if (event.key.toLowerCase() === 'k' && (event.metaKey || event.ctrlKey)) {
-        event.preventDefault()
-        setOpen((current) => !current)
-      }
-    }
-    document.addEventListener('keydown', toggle)
-    return () => document.removeEventListener('keydown', toggle)
-  }, [])
-
-  const run = (value: string) => {
-    setOpen(false)
-    onRun?.(value)
-  }
-
-  return (
-    <CommandDialog onOpenChange={setOpen} open={open}>
-      <CommandDialogTrigger render={<Button variant="outline" />}>
-        {trigger}
-        <KbdGroup>
-          <Kbd>⌘</Kbd>
-          <Kbd>K</Kbd>
-        </KbdGroup>
-      </CommandDialogTrigger>
-      <CommandDialogPopup aria-label={label}>
-        <Command items={groups}>
-          <CommandInput aria-label={label} placeholder={placeholder} />
-          <CommandPanel>
-            <CommandEmpty>{empty}</CommandEmpty>
-            <CommandList>
-              {(group: CommandEntryGroup) => (
-                <Fragment key={group.value}>
-                  <CommandGroup items={group.items}>
-                    <CommandGroupLabel>{group.value}</CommandGroupLabel>
-                    <CommandCollection>
-                      {(item: CommandEntry) => (
-                        <CommandItem
-                          key={item.value}
-                          onClick={() => run(item.value)}
-                          value={item}
-                        >
-                          {item.label}
-                          {item.shortcut ? (
-                            <CommandShortcut>{item.shortcut}</CommandShortcut>
-                          ) : null}
-                        </CommandItem>
-                      )}
-                    </CommandCollection>
-                  </CommandGroup>
-                  <CommandSeparator />
-                </Fragment>
-              )}
-            </CommandList>
-          </CommandPanel>
-          <CommandFooterHints />
-        </Command>
-      </CommandDialogPopup>
-    </CommandDialog>
   )
 }
