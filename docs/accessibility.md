@@ -168,7 +168,7 @@ O rótulo do botão mede 14,52:1 no claro e 13,90:1 no escuro, 10,75:1 e 11,48:1
 
 ### `RichTextEditor`
 
-O Slate aplica `opacity: 0.333` inline no `span[data-slate-placeholder]`; o `renderPlaceholder` sobrescreve só a opacidade (`opacity: 1`), e o placeholder fica no `muted-foreground`. As stories `Default` de `Patterns/Rich Text Editor/Stories` e `Placeholder Keeps Full Opacity` de `Patterns/Rich Text Editor/Behavior` deixam o editor vazio para o axe checar o par.
+O Slate aplica `opacity: 0.333` inline no `span[data-slate-placeholder]`; o `renderPlaceholder` sobrescreve só a opacidade (`opacity: 1`), e o placeholder fica no `muted-foreground`. A story `Default` de `Patterns/Rich Text Editor` deixa o editor vazio para o axe checar o par.
 
 | Par | Com a opacidade do Slate | Atual |
 | --- | --- | --- |
@@ -240,11 +240,11 @@ Prazo dos itens: o prazo de cada item usa os tokens de texto do tema, `text-dest
 
 ### `ScheduleProperty`
 
-As stories de `Patterns/Properties/Display/Schedule` passam no axe nos dois temas sem exceção, inclusive com o popup e o calendário abertos (`Stories/Open`, `Layouts/Date Only`, `Layouts/Drill In`, `API Reference/Popup Anatomy` e as plays de `Behavior`).
+As stories de `Patterns/Properties/ScheduleProperty` passam no axe nos dois temas sem exceção.
 
 ### `PeopleProperty` e `TagsProperty`
 
-O `supportingLabel` de uma pessoa dentro do chip de `PeopleProperty` media 4,47:1 no escuro em `text-muted-foreground` sobre o `accent` do chip (`#938d89` sobre `#2b2826`, axe em `Patterns/Properties/Display/People/Stories/Badge`). `text-foreground/64` foi testado e reprovou no claro (4,43:1, `#716e6d` sobre `#f0f0ef`); a correção, escolhida pelo dono, é `in-data-[slot=combobox-chip]:text-foreground/72` em `person-option-content.tsx`, só dentro do chip: 5,65:1 no claro e 7,68:1 no escuro. Fora do chip o rótulo segue em `muted-foreground`.
+O `supportingLabel` de uma pessoa dentro do chip de `PeopleProperty` media 4,47:1 no escuro em `text-muted-foreground` sobre o `accent` do chip (`#938d89` sobre `#2b2826`, axe na story `Badge` de `PeopleProperty`). `text-foreground/64` foi testado e reprovou no claro (4,43:1, `#716e6d` sobre `#f0f0ef`); a correção, escolhida pelo dono, é `in-data-[slot=combobox-chip]:text-foreground/72` em `person-option-content.tsx`, só dentro do chip: 5,65:1 no claro e 7,68:1 no escuro. Fora do chip o rótulo segue em `muted-foreground`.
 
 O placeholder de um `TagsProperty` somente leitura e vazio, em `muted-foreground` sobre o badge `secondary`, mede 5,03:1 no claro e 4,83:1 no escuro.
 
@@ -258,7 +258,7 @@ As abas do `RecordPreviewView` passaram a ser um `SegmentedControl` (dono, 2026-
 
 ### `PropertySurface` `plain` interativa
 
-O gatilho `plain` (um `button` ou `a`) pinta a caixa `secondary` no hover, no foco por teclado e com o popup aberto, com o texto em `secondary-foreground` (issue #424). Medido em 2026-11-21 em `Patterns/Properties/Layouts/Plain Column`, tema `Twincan`, com o `secondary` (4% de preto no claro, 4% de branco no escuro) composto sobre o `background`: 13,30:1 no claro e 14,49:1 no escuro. O axe passa nos dois temas sem exceção, inclusive com o foco no gatilho (`Patterns/Properties/Behavior/Surface Plain Keyboard Focus Shows Secondary`). A caixa em si mede 1,09:1 (claro) e 1,11:1 (escuro) contra o fundo, como o `Badge` `secondary`; o indicador de foco continua sendo o anel `ring` de 2px.
+O gatilho `plain` (um `button` ou `a`) pinta a caixa `secondary` no hover, no foco por teclado e com o popup aberto, com o texto em `secondary-foreground` (issue #424). Medido em 2026-11-21 numa coluna de propriedades `plain`, tema `Twincan`, com o `secondary` (4% de preto no claro, 4% de branco no escuro) composto sobre o `background`: 13,30:1 no claro e 14,49:1 no escuro. Na mesma medição o axe passou nos dois temas sem exceção, inclusive com o foco no gatilho. A caixa em si mede 1,09:1 (claro) e 1,11:1 (escuro) contra o fundo, como o `Badge` `secondary`; o indicador de foco continua sendo o anel `ring` de 2px.
 
 ### `widgets`
 
@@ -365,7 +365,7 @@ Contraste do `Toast` em `Primitives/Toast`, medido em 2026-11-02 nas cores compu
 
 ### Flow Canvas
 
-Contraste (medido em 2026-10-23, nos grafos de `Patterns/Flow/Canvas/Usages`, `Lead Routing Workflow` e `Collections Agent Run`, tema `Default`; texto 4,5:1, gráfico 3:1):
+Contraste (medido em 2026-10-23, nos grafos `Lead Routing Workflow` e `Collections Agent Run`, que saíram do Storybook em 2026-12-24, tema `Default`; texto 4,5:1, gráfico 3:1):
 
 | Par | Claro | Escuro |
 | --- | --- | --- |
@@ -388,7 +388,7 @@ A borda do cartão do nó (`border`) mede 1,19:1 e 1,17:1: é moldura, a leitura
 
 ### Flow Step Library
 
-Contraste medido no Storybook (`Patterns/Flow/Step Library/Stories`, `Default` com o cartão `Failed`), pelo texto do elemento contra o fundo efetivo do ancestral:
+Contraste medido no Storybook (`Patterns/Flow/Step Library`, `Default`, com o cartão de execução em `failed`), pelo texto do elemento contra o fundo efetivo do ancestral:
 
 | Elemento | Claro | Escuro | Limite |
 | --- | --- | --- | --- |
