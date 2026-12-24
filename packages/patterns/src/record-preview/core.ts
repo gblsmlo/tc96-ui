@@ -1,6 +1,5 @@
 import type { DayPickerLocale } from '@daypicker/react'
 import type { ComponentPropsWithoutRef, ReactNode } from 'react'
-import type { PersonPropertyOption } from '../properties/display/person/person-option-content'
 import type { PropertyIcon } from '../properties/shared/property-catalog'
 import type {
   RecordGroupDisplayLabels,
@@ -21,16 +20,14 @@ import type {
   RecordPreviewValue,
 } from './lib/record-preview-schema'
 
-/** Lookup state of the record: `"loading"` is only handled by `RecordPreviewFrame`. */
-export type RecordPreviewStatus = 'error' | 'loading' | 'not-found' | 'ready'
+/** Lookup state of the record. While it loads, compose a loading `RecordGroup` as the content, or use `RecordPreviewView`. */
+export type RecordPreviewStatus = 'error' | 'not-found' | 'ready'
 
 export interface RecordPreviewStatusLabels {
   /** Sets the text under the error title. */
   errorDescription?: string
   /** Sets the title of the error state. */
   errorTitle: string
-  /** Names the loading state of `RecordPreviewFrame`. */
-  loading: string
   /** Sets the text under the not found title. */
   notFoundDescription?: string
   /** Sets the title of the not found state. */
@@ -99,13 +96,13 @@ export type RecordPreviewProps = RecordPreviewBaseProps &
         /** Sets the lookup state; anything but `"ready"` replaces the content with the state and hides more, open and the footer. */
         status?: 'ready'
         /** Sets the copy of the error and not found states; required when `status` is not `"ready"`. */
-        statusLabels?: Omit<RecordPreviewStatusLabels, 'loading'>
+        statusLabels?: RecordPreviewStatusLabels
       }
     | {
         /** Sets the lookup state; anything but `"ready"` replaces the content with the state and hides more, open and the footer. */
         status: 'error' | 'not-found'
         /** Sets the copy of the error and not found states; required when `status` is not `"ready"`. */
-        statusLabels: Omit<RecordPreviewStatusLabels, 'loading'>
+        statusLabels: RecordPreviewStatusLabels
       }
   )
 
@@ -115,55 +112,6 @@ export interface RecordPreviewBodyProps {
   /** Adds classes after the column classes. */
   className?: string
 }
-
-interface RecordPreviewFrameBaseProps {
-  /** Sets the content of the panel, which scrolls between the header and the footer. */
-  children?: ReactNode
-  /** Adds classes to the popup. */
-  className?: string
-  /** Sets the accessible name of the close button, which always renders. */
-  closeLabel: string
-  /** Sets the text under the title, which describes the sheet. */
-  description?: ReactNode
-  /** Renders the open button before the close button; without it no open button renders. */
-  expand?: RecordPreviewExpand
-  /** Sets the title when `title` is not passed, as while the record is not found. */
-  fallbackTitle?: ReactNode
-  /** Returns the element that takes focus when the sheet closes; a `null` return keeps the Base UI default. Use it when the trigger unmounts while the sheet is open. */
-  finalFocus?: () => HTMLElement | null
-  /** Renders content in a footer below the scrolling panel, for actions that stay in view. */
-  footer?: ReactNode
-  /** Renders the more menu, the first header action; without actions no menu renders. */
-  more?: RecordPreviewMore
-  /** Called with `false` when Escape, an outside press or the close button asks to close. */
-  onOpenChange: (open: boolean) => void
-  /** Called by the retry button of the error state; without it the error state has no retry button. */
-  onRetry?: () => void
-  /** Controls whether the sheet is open. */
-  open: boolean
-  /** Sets the title of the record; `fallbackTitle` is used without it. */
-  title?: ReactNode
-}
-
-export type RecordPreviewFrameProps = RecordPreviewFrameBaseProps &
-  (
-    | {
-        /** When false with `status` `"ready"`, the frame shows the not found state. */
-        hasRecord?: true
-        /** Sets the lookup state; anything but `"ready"` replaces the content with the state and hides more, open and the footer. */
-        status?: 'ready'
-        /** Sets the copy of the error and not found states; required when `status` is not `"ready"`. */
-        statusLabels?: RecordPreviewStatusLabels
-      }
-    | {
-        /** When false with `status` `"ready"`, the frame shows the not found state. */
-        hasRecord: boolean
-        /** Sets the lookup state; anything but `"ready"` replaces the content with the state and hides more, open and the footer. */
-        status: RecordPreviewStatus
-        /** Sets the copy of the error and not found states; required when `status` is not `"ready"`. */
-        statusLabels: RecordPreviewStatusLabels
-      }
-  )
 
 export interface RecordPreviewCoverProps extends Omit<
   ComponentPropsWithoutRef<'div'>,
@@ -177,55 +125,6 @@ export interface RecordPreviewCoverProps extends Omit<
   src?: string | null
 }
 
-export interface RecordPreviewDecisionsProps extends Omit<
-  ComponentPropsWithoutRef<'fieldset'>,
-  'aria-label'
-> {
-  /** Names the group of decisions. */
-  label: string
-}
-
-export interface RecordPreviewRegisterField {
-  /** Sets the label of the row. */
-  label: string
-  /** Sets the read-only value. */
-  value: string
-}
-
-export interface RecordPreviewRegisterAuthor {
-  /** Sets the label of the author row. */
-  label: string
-  /** Lists the people the author can be. */
-  options: readonly PersonPropertyOption[]
-  /** Sets the text shown without an author. */
-  placeholder: string
-  /** Sets the id of the author, or `null` without one. */
-  value: string | null
-}
-
-export interface RecordPreviewRegisterProps {
-  /** Renders the author row, last. */
-  author?: RecordPreviewRegisterAuthor
-  /** When false, the group stays open with no trigger. */
-  collapsible?: boolean
-  /** Names the button that copies the ID. */
-  copyLabel: string
-  /** Renders the created row, after the ID. */
-  createdAt?: RecordPreviewRegisterField
-  /** Sets whether the group starts open. */
-  defaultOpen?: boolean
-  /** Sets the ID row, always first. */
-  id: RecordPreviewRegisterField
-  /** Sets the locale of the timestamps, `pt-BR` or `en`. */
-  locale: string
-  /** Sets the time zone of the timestamps; without it they show in the viewer's zone. */
-  timeZone?: string
-  /** Sets the title of the group. */
-  title: ReactNode
-  /** Renders the updated row, after the created one. */
-  updatedAt?: RecordPreviewRegisterField
-}
-
 export interface RecordPreviewViewLabels {
   /** Names the close button. */
   close: string
@@ -237,8 +136,6 @@ export interface RecordPreviewViewLabels {
   expand: string
   /** Sets the title while the record has none, as while it loads or is not found. */
   fallbackTitle: string
-  /** Names the status announced while the record loads. */
-  loading: string
   /** Names the more button. */
   more: string
   /** Sets the text under the not found title. */
@@ -333,7 +230,7 @@ export interface RecordPreviewViewProps<
   /** Renders the content of each `slot` section, by section id; a slot without content renders nothing. */
   slots?: Readonly<Partial<Record<RecordPreviewSlotIdOf<S>, ReactNode>>>
   /** Sets the lookup state: `"loading"` keeps the group labels and swaps every value for a skeleton; `"error"` and `"not-found"` replace the content. Defaults to `"ready"`. */
-  status?: RecordPreviewStatus
+  status?: RecordPreviewStatus | 'loading'
   /** Controls the active tab of a `tabs` schema. */
   tab?: RecordPreviewTabIdOf<S>
   /** IANA time zone of the dates; the viewer's zone by default. */

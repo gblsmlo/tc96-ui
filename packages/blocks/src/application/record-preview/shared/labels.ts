@@ -5,7 +5,6 @@ export const recordPreviewLabels: RecordPreviewViewLabels = {
   errorTitle: 'Could not load the record',
   expand: 'Enlarge',
   fallbackTitle: 'Record',
-  loading: 'Loading record',
   more: 'More actions',
   notFoundTitle: 'Record not found',
   retry: 'Try again',

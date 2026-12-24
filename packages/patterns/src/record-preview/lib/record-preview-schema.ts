@@ -35,7 +35,6 @@ export interface RecordPreviewSchemaLabels {
   readonly errorTitle?: string
   readonly expand?: string
   readonly fallbackTitle?: string
-  readonly loading?: string
   readonly more?: string
   readonly notFoundDescription?: string
   readonly notFoundTitle?: string

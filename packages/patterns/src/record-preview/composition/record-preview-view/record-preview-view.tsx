@@ -20,6 +20,7 @@ import type {
   RecordPreviewTabIdOf,
   RecordPreviewValue,
 } from '../../lib/record-preview-schema'
+import { resolveRecordGroupIcon } from '../../../record-group/lib/view'
 import { defaultRecordPreviewViewLabels } from '../../lib/view'
 import { RecordPreview } from '../record-preview/record-preview'
 
@@ -126,7 +127,7 @@ export function RecordPreviewView<S extends RecordPreviewDefinition>(
             render={<SegmentedControl className="w-full" />}
           >
             {schema.tabs.map((entry) => {
-              const Icon = entry.icon ? props.icons?.[entry.icon] : undefined
+              const Icon = resolveRecordGroupIcon(entry.icon, props.icons)
               return (
                 <TabsPrimitive.Tab
                   key={entry.id}
