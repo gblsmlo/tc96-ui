@@ -1,7 +1,6 @@
-import type { useRender } from '@base-ui/react/use-render'
 import type { DayPickerLocale } from '@daypicker/react'
 import type { ButtonProps } from '@tc96/primitives/button'
-import type { ReactElement, ReactNode } from 'react'
+import type { MouseEvent, ReactElement, ReactNode } from 'react'
 import type {
   ViewSettingsFilter,
   ViewSettingsFilterValues,
@@ -143,23 +142,22 @@ export interface RecordGroupFilterProps {
 }
 
 export interface RecordGroupItemProps {
-  /** Sets the trailing control, which takes at most half the row and carries its own accessible name. */
-  children?: ReactNode
   /** Adds classes to the row. */
   className?: string
-  /** Gives the row the hover of a link, for a title that is a link or a button. */
-  interactive?: boolean
+  /** Makes the title a link that covers the row. */
+  href?: string
   /** Renders an icon before the title. */
   leading?: ReactNode
+  /** Renders text at the end of the row that describes it, such as a date, an amount or a `RecordStatusBadge`; it opens the row like the title does. */
+  meta?: ReactNode
+  /** Called when the row opens; without `href` or `render` the title is a button that covers the row. */
+  onClick?: (event: MouseEvent<HTMLElement>) => void
+  /** Replaces the element of the title, such as a router link or an `a` with `download`; it carries its own target. */
+  render?: ReactElement
   /** Sets the subject of the row; it truncates first. */
   title: ReactNode
-}
-
-export interface RecordGroupLinkProps extends useRender.ComponentProps<'a'> {
-  /** Renders an icon before the name. */
-  leading?: ReactNode
-  /** Sets plain text at the end of the row; it takes at most half the row. */
-  meta?: ReactNode
+  /** Renders controls after `meta`, above the link of the row; each carries its own accessible name. */
+  trailing?: ReactNode
 }
 
 export interface RecordStatusBadgeProps {
