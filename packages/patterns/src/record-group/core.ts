@@ -199,7 +199,7 @@ export interface RecordGroupMetricProps {
   /** Adds classes to the tile. */
   className?: string
   /** Renders a decorative icon at the end of the label. */
-  icon?: ReactNode
+  icon?: PropertyIcon
   /** Sets the label of the tile. */
   label: ReactNode
   /** Sets the gauge fill, from 0 to 1; without it no gauge renders. */
@@ -264,7 +264,7 @@ export interface RecordGroupViewProps<
   filterValues?: RecordGroupFilterValues
   /** Adds names to the icon names the vocabulary resolves; a name without a match renders no icon. */
   icons?: Readonly<Record<RecordGroupIconName, PropertyIcon>>
-  /** Overrides the default English texts; the schema's `labels` win over these defaults and lose to this prop. */
+  /** Overrides the default English texts; the `labels` of the schema win over this prop. */
   labels?: Partial<RecordGroupViewLabels>
   /** Keeps the labels and swaps every value for a skeleton. */
   loading?: boolean
