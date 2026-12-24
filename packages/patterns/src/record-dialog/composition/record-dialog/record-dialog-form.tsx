@@ -1,23 +1,7 @@
 'use client'
 
-import { DotsThreeIcon } from '@phosphor-icons/react'
 import { formatAmount } from '@tc96/core/helpers/format'
-import {
-  AlertDialog,
-  AlertDialogClose,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogPopup,
-  AlertDialogTitle,
-} from '@tc96/primitives/alert-dialog'
 import { Button } from '@tc96/primitives/button'
-import {
-  Menu,
-  MenuCheckboxItem,
-  MenuPopup,
-  MenuTrigger,
-} from '@tc96/primitives/menu'
 import { useEffect, useRef, useState } from 'react'
 import {
   type RecordPropertyRawValue,
@@ -35,9 +19,10 @@ import {
   recordPropertyIssue,
   recordPropertyLabel,
 } from '../../../properties/lib/record-property-rules'
-import { PropertySurface } from '../../../properties/shared/property-surface'
 import { RecordGroup } from '../../../record-group/composition/record-group/record-group'
 import { RecordGroupRow } from '../../../record-group/composition/record-group-row/record-group-row'
+import { DiscardConfirmation } from '../../components/discard-confirmation'
+import { MorePropertiesMenu } from '../../components/more-properties-menu'
 import type { RecordDialogFormProps } from '../../core'
 import { useRecordDraft } from '../../hooks/use-record-draft'
 import {
@@ -121,7 +106,6 @@ export function RecordDialogForm<S extends RecordDialogDefinition>({
   submitOnModEnter = true,
   texts: textsProp,
   timeZone,
-  title,
   titleAncestor,
   today,
   validate,
@@ -144,9 +128,7 @@ export function RecordDialogForm<S extends RecordDialogDefinition>({
     update,
   } = useRecordDraft<Draft>(() => draftOf(schema, defaultValues))
   const seed = useRef({ defaultValues, schema })
-  seed.current = { defaultValues, schema }
   const seedKey = JSON.stringify(defaultValues ?? null)
-  const seededKey = useRef(seedKey)
   const [visible, setVisible] = useState<readonly string[]>(() =>
     visibleRecordDialogProperties(schema, defaultVisible).map(
       (property) => property.id,
@@ -169,7 +151,10 @@ export function RecordDialogForm<S extends RecordDialogDefinition>({
   const saved = useRef(false)
 
   useEffect(() => {
-    seededKey.current = seedKey
+    seed.current = { defaultValues, schema }
+  })
+
+  useEffect(() => {
     if (!open) return
     saved.current = false
     setStep(0)
@@ -341,31 +326,12 @@ export function RecordDialogForm<S extends RecordDialogDefinition>({
     texts.moreProperties &&
     !grouped &&
     schema.properties.length > schema.defaults.length ? (
-      <Menu>
-        <MenuTrigger
-          render={
-            <PropertySurface
-              aria-label={texts.moreProperties}
-              muted
-              render={<button type="button" />}
-            />
-          }
-        >
-          <DotsThreeIcon aria-hidden />
-        </MenuTrigger>
-        <MenuPopup align="start">
-          {recordDialogMenuProperties(schema, visible).map((property) => (
-            <MenuCheckboxItem
-              checked={visible.includes(property.id)}
-              closeOnClick={false}
-              key={property.id}
-              onCheckedChange={(checked) => toggle(property.id, checked)}
-            >
-              {property.label}
-            </MenuCheckboxItem>
-          ))}
-        </MenuPopup>
-      </Menu>
+      <MorePropertiesMenu
+        label={texts.moreProperties}
+        onToggle={toggle}
+        properties={recordDialogMenuProperties(schema, visible)}
+        visible={visible}
+      />
     ) : null
 
   const extra =
@@ -581,38 +547,18 @@ export function RecordDialogForm<S extends RecordDialogDefinition>({
         submitLabel={lastStep ? texts.submit : (texts.next ?? texts.submit)}
         submitOnModEnter={submitOnModEnter}
         submittingLabel={texts.submitting}
-        title={title ?? texts.title}
+        title={texts.title}
         titleAncestor={titleAncestor}
       >
         {body}
       </RecordDialog>
       {texts.discardTitle ? (
-        <AlertDialog
+        <DiscardConfirmation
+          onDiscard={close}
           onOpenChange={setConfirmingDiscard}
           open={confirmingDiscard}
-        >
-          <AlertDialogPopup>
-            <AlertDialogHeader>
-              <AlertDialogTitle>{texts.discardTitle}</AlertDialogTitle>
-              {texts.discardDescription ? (
-                <AlertDialogDescription>
-                  {texts.discardDescription}
-                </AlertDialogDescription>
-              ) : null}
-            </AlertDialogHeader>
-            <AlertDialogFooter>
-              <AlertDialogClose render={<Button size="sm" variant="ghost" />}>
-                {texts.discardCancel}
-              </AlertDialogClose>
-              <AlertDialogClose
-                onClick={close}
-                render={<Button size="sm" variant="destructive" />}
-              >
-                {texts.discardConfirm}
-              </AlertDialogClose>
-            </AlertDialogFooter>
-          </AlertDialogPopup>
-        </AlertDialog>
+          texts={texts}
+        />
       ) : null}
     </>
   )

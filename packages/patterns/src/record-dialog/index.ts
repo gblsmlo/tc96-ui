@@ -13,10 +13,8 @@ export type {
   RecordDialogSize,
 } from './core'
 export {
-  defaultRecordDialogValue,
   defineRecordDialog,
   extendRecordDialog,
-  formatRecordDialogStepCount,
   type RecordDialogDefinition,
   type RecordDialogExtended,
   type RecordDialogExtension,
@@ -31,11 +29,5 @@ export {
   type RecordDialogTexts,
   type RecordDialogTitleField,
   type RecordDialogValue,
-  recordDialogMenuProperties,
-  recordDialogStepProperties,
-  recordDialogSteps,
-  recordDialogTitleProperty,
-  toggleRecordDialogProperty,
-  visibleRecordDialogProperties,
 } from './core'
 export { type RecordDraft, useRecordDraft } from './hooks/use-record-draft'

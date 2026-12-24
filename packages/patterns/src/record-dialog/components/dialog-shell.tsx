@@ -11,7 +11,7 @@ import {
   DialogTitle,
 } from '@tc96/primitives/dialog'
 import { cn } from '@tc96/utils'
-import { type ReactNode, useRef } from 'react'
+import { type ReactNode, useState } from 'react'
 import type { RecordDialogBodyWidth, RecordDialogSize } from '../core'
 import { recordDialogReadableColumn } from '../lib/variants'
 import { DialogError } from './dialog-error'
@@ -47,7 +47,6 @@ interface DialogShellProps {
   onOpenChange: (open: boolean) => void
   open: boolean
   pending?: boolean
-  properties?: ReactNode
   size?: RecordDialogSize
   stretchBody?: boolean
   title: ReactNode
@@ -91,23 +90,23 @@ export function DialogShell({
   onOpenChange,
   open,
   pending,
-  properties,
   size = 'default',
   stretchBody = false,
   title,
   titleAncestor,
 }: DialogShellProps) {
   const readable = bodyWidth === 'readable'
-  const opener = useRef<HTMLElement | null>(null)
-  const wasOpen = useRef(false)
+  const [opener, setOpener] = useState<Element | null>(null)
+  const [wasOpen, setWasOpen] = useState(false)
 
-  if (open && !wasOpen.current && typeof document !== 'undefined') {
-    opener.current =
-      document.activeElement instanceof HTMLElement
-        ? document.activeElement
-        : null
+  // The title field takes the focus on mount, before any effect could read
+  // which element opened the dialog.
+  if (open !== wasOpen) {
+    setWasOpen(open)
+    if (open && typeof document !== 'undefined') {
+      setOpener(document.activeElement)
+    }
   }
-  wasOpen.current = open
 
   const handleOpenChange = (next: boolean) => {
     if (!next && !dismissible) return
@@ -158,7 +157,9 @@ export function DialogShell({
           ...(closeLabel ? { 'aria-label': closeLabel } : {}),
         }}
         data-size={size}
-        finalFocus={() => (opener.current?.isConnected ? opener.current : true)}
+        finalFocus={() =>
+          opener instanceof HTMLElement && opener.isConnected ? opener : true
+        }
         data-pending={pending ? '' : undefined}
       >
         {actionsRow}
@@ -177,17 +178,6 @@ export function DialogShell({
               <DialogDescription>{description}</DialogDescription>
             ) : null}
           </div>
-          {properties ? (
-            <div
-              className={cn(
-                'flex flex-wrap items-center gap-2',
-                readable && recordDialogReadableColumn,
-              )}
-              data-slot="dialog-properties"
-            >
-              {properties}
-            </div>
-          ) : null}
         </DialogHeader>
         {formHost}
         {children ? (

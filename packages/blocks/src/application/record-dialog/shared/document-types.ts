@@ -32,7 +32,6 @@ export interface RecordDialogDocumentProps extends Omit<
   | 'size'
   | 'texts'
   | 'timeZone'
-  | 'title'
   | 'variant'
 > {
   /** The document to edit; without it, the dialog creates one. */
