@@ -57,19 +57,19 @@ Drop:
 ## Verify
 
 ```bash
-bun test --isolate packages/patterns/src/flow/canvas/core.test.ts packages/patterns/src/flow/canvas/lib
+bun test --isolate packages/patterns/src/flow/canvas/
 bun run typecheck && bun run storybook:typecheck
 bun run ui-registry:check && bun run lint
 cd apps/storybook && bunx vitest run --project=storybook src/patterns/flow/canvas
 bun run build:registry
 ```
 
-Interface tests are the `play` functions of `apps/storybook/src/patterns/flow/canvas/canvas.stories.tsx` (`Patterns/Flow/Canvas`): states (loading, empty, node names), selection, toolbar and menus, edge controls, drop (a `DragEvent` with a real `DataTransfer` on the pane), keyboard (Backspace, V and H, keys from the portaled shortcuts popover) and lock (disabled controls, mode forced to `select`), mostly over `fixtures/two-steps.ts`. The bun tests left in this folder are pure logic: `core.test.ts` and `lib/to-react-flow.test.ts`.
+The `play` functions of `apps/storybook/src/patterns/flow/canvas/behaviors.stories.tsx` (`Patterns/Flow/Canvas/Behaviors`) prove what needs a user event: selection, toolbar and menus, edge controls, drop (a `DragEvent` with a real `DataTransfer` on the pane), dragging, keyboard and lock. What renders with no event (states, names, `aria-busy`, disabled controls) is in `composition/flow-canvas/flow-canvas.test.tsx`; the pure logic is in `core.test.ts` and `lib/to-react-flow.test.ts`.
 
 Never run the bare `bun test packages/patterns/src`; use `bun run test:patterns`.
 
 ## Pointers
 
 - `.specs/adr/0006-flow-family-on-react-flow.md`, `.specs/flow-editors/user-experience.md` (§2 Canvas, §4) and `.specs/flow-editors/tasks/0001-flow-editors.md` (T1, "Registro da execução").
-- Stories: `apps/storybook/src/patterns/flow/canvas/` (`Patterns/Flow/Canvas`, on the six pages API Reference, Playground, Stories, Behavior, Usages and Layouts; fixtures `lead-routing.ts` and `collections-agent.ts`).
+- Stories: `apps/storybook/src/patterns/flow/canvas/` (`Patterns/Flow/Canvas`, one file per group; the graph is in `canvas-data.ts`).
 - `docs/architecture/tc96-ui.md`, "Patterns: Flow Canvas".

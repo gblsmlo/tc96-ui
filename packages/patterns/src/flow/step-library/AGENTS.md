@@ -49,13 +49,13 @@ Import direction: `composition/` → `components/`, `lib/`, `types/`, `core.ts`;
 ## Verify
 
 ```bash
-bun test --isolate packages/patterns/src/flow/step-library/core.test.ts
+bun test --isolate packages/patterns/src/flow/step-library/
 bun fmt --check packages/patterns/src/flow/step-library apps/storybook/src/patterns/flow/step-library && bun lint --no-script packages/patterns/src/flow/step-library apps/storybook/src/patterns/flow/step-library
 cd apps/storybook && bunx vitest run --project=storybook src/patterns/flow/step-library
 bun run build:registry
 ```
 
-Interface tests are the `play` functions of `apps/storybook/src/patterns/flow/step-library/step-library.stories.tsx` (`Patterns/Flow/Step Library`): the panel (groups, click, drag payload, loading, empty, labels, footer, collapsed names), the item (description, collapsed, disabled) and the run card (status, progress, zero steps). The drag payload story dispatches a `dragstart` with a constructed `DataTransfer`; Chromium keeps `effectAllowed` at `none` on a constructed one, so the story spies the setter. The only bun test left is `core.test.ts`. The stories are the six pages of `Patterns/Flow/Step Library` in the same folder.
+The stories are in `apps/storybook/src/patterns/flow/step-library/` (`Patterns/Flow/Step Library`, one file per group). The `play` functions of `Behaviors` prove the click, the drag payload and the collapsed names. The drag payload story dispatches a `dragstart` with a constructed `DataTransfer`; Chromium keeps `effectAllowed` at `none` on a constructed one, so the story spies the setter. What renders with no event (groups, loading, empty, labels, footer, run card) is in `composition/step-library/step-library.test.tsx`, and the pure logic in `core.test.ts`.
 
 ## Pointers
 
