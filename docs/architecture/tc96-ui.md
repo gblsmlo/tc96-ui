@@ -699,6 +699,8 @@ Em 2026-12-23, a pedido do dono, as stories passaram a mostrar um arranjo do car
 
 No mesmo dia, o dono tirou Stats do catálogo de blocks: `stats-1` a `stats-8` saíram sem nome novo, e Stats fica só em patterns. Uma linha de cards é um `Grid` de `MetricWidget`, como nos templates `Layout2`, `Layout3`, `Inbox` e `Entries`.
 
+Em 2026-12-24, na rodada de refactor pedida pelo dono, duas props do `MetricWidget` mudaram de nome e aguardam revisão dele: `compact` virou `layout="row"`, porque `density` também aceita `compact`; `icon` virou `trailing`, porque o lugar recebe um ícone, um menu ou um seletor. As stories com conteúdo de outro componente (gráfico, medidor, lista, selo) saíram, e o que não tem evento virou teste de contrato.
+
 ## UI: Gauge
 
 Decidido em 2026-11-24, a pedido do dono: barra, barra segmentada, barra empilhada e anel passam a ter um componente próprio em `packages/ui/src/gauge/` (item `gauge` do `ui.manifest.json`, `origin: "own"`, ADR 0008), e não um pattern, porque o [mapa de decisão das camadas](layer-decision-map.md) põe em `ui` a peça sem domínio que varia por `variant` e `size`. O COSS tem `Meter` e `Progress`, mas não tem segmentos, pilha nem anel; até então cada widget e cada bloco montava o seu.
