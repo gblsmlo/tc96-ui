@@ -26,7 +26,7 @@ export interface AchievementsWidgetProps extends Omit<
   color?: string
   /**
    * Formats the count shown in the header; receives the unlocked and total
-   * counts. Defaults to `N de M`.
+   * counts. Defaults to `N of M`.
    */
   countLabel?: (unlocked: number, total: number) => ReactNode
   /** Collapse settings of the list. Shows 6 items before collapsing. */

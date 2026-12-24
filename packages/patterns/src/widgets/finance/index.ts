@@ -19,7 +19,7 @@ export type {
   ShareBarProps,
 } from './market-share-widget'
 export { MarketShareWidget, ShareBar } from './market-share-widget'
-export type { RiskScoreStat, RiskScoreWidgetProps } from './risk-score-widget'
+export type { RiskScoreWidgetProps } from './risk-score-widget'
 export { RiskScoreWidget } from './risk-score-widget'
 export type {
   Transaction,
@@ -32,5 +32,4 @@ export {
   TransactionList,
   TransactionListItem,
   TransactionsWidget,
-  transactionKind,
 } from './transactions-widget'

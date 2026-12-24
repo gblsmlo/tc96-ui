@@ -5,7 +5,7 @@ export type {
   ContactTag,
   ContactWidgetProps,
 } from './contact-widget'
-export { ContactWidget, whatsappHref } from './contact-widget'
+export { ContactWidget } from './contact-widget'
 export type {
   Deal,
   DealListItemProps,

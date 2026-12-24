@@ -13,9 +13,7 @@ import {
   type WidgetExpandProps,
 } from '../shared/expandable-list'
 import { WidgetHeader } from '../shared/widget-header'
-import { WidgetPeriodToggle } from '../shared/widget-period-toggle'
 import { WidgetShell } from '../shared/widget-shell'
-import type { WidgetPeriodOption } from '../types'
 
 /** One stage of the sales funnel. */
 export interface PipelineStage {
@@ -32,13 +30,11 @@ export interface PipelineStage {
 }
 
 /** Props of `PipelineWidget`. */
-export interface PipelineWidgetProps<
-  TPeriod extends string = string,
-> extends Omit<ComponentProps<'div'>, 'children' | 'title'> {
-  /**
-   * Control shown at the end of the header; replaced by the period toggle when
-   * `periods` has items.
-   */
+export interface PipelineWidgetProps extends Omit<
+  ComponentProps<'div'>,
+  'children' | 'title'
+> {
+  /** Control shown at the end of the header, such as a `WidgetPeriodToggle`, a link or a menu. */
   action?: ReactNode
   /**
    * Formats the deal count of a stage; receives the count. Defaults to the
@@ -54,14 +50,6 @@ export interface PipelineWidgetProps<
    * else `Stages`.
    */
   listLabel?: string
-  /** Called with the chosen period. */
-  onPeriodChange?: (period: TPeriod) => void
-  /** Active period. */
-  period?: TPeriod
-  /** Accessible name of the period toggle. */
-  periodLabel?: string
-  /** Periods offered in the header toggle. */
-  periods?: readonly WidgetPeriodOption<TPeriod>[]
   /** Stages in funnel order. */
   stages: readonly PipelineStage[]
   /** Card heading; also names the card region. */
@@ -75,35 +63,21 @@ function stageColor(stage: PipelineStage, index: number) {
 }
 
 /** Card with the funnel total and one bar per stage. */
-export function PipelineWidget<TPeriod extends string = string>({
+export function PipelineWidget({
   action,
   className,
   countLabel = (count) => `${count}`,
   expand,
   format,
   listLabel,
-  onPeriodChange,
-  period,
-  periodLabel,
-  periods,
   stages,
   title,
   totalLabel = 'Pipeline total',
   ...props
-}: Readonly<PipelineWidgetProps<TPeriod>>): ReactElement {
+}: Readonly<PipelineWidgetProps>): ReactElement {
   const titleId = useId()
   const total = stages.reduce((sum, stage) => sum + Math.max(0, stage.value), 0)
   const peak = stages.reduce((max, stage) => Math.max(max, stage.value), 0)
-  const headerAction = periods?.length ? (
-    <WidgetPeriodToggle
-      options={periods}
-      {...(period === undefined ? {} : { value: period })}
-      {...(onPeriodChange ? { onValueChange: onPeriodChange } : {})}
-      {...(periodLabel ? { 'aria-label': periodLabel } : {})}
-    />
-  ) : (
-    action
-  )
 
   return (
     <WidgetShell
@@ -113,7 +87,7 @@ export function PipelineWidget<TPeriod extends string = string>({
       data-widget="pipeline"
       {...props}
     >
-      <WidgetHeader action={headerAction} title={title} titleId={titleId} />
+      <WidgetHeader action={action} title={title} titleId={titleId} />
       <CardPanel className="grid gap-5">
         <div className="grid gap-1">
           <Amount

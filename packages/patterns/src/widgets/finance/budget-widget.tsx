@@ -14,9 +14,7 @@ import {
   type WidgetExpandProps,
 } from '../shared/expandable-list'
 import { WidgetHeader } from '../shared/widget-header'
-import { WidgetPeriodToggle } from '../shared/widget-period-toggle'
 import { WidgetShell } from '../shared/widget-shell'
-import type { WidgetPeriodOption } from '../types'
 
 /** A spending category with its limit. */
 export interface BudgetCategory {
@@ -35,32 +33,20 @@ export interface BudgetCategory {
 }
 
 /** Props of `BudgetWidget`. */
-export interface BudgetWidgetProps<
-  TPeriod extends string = string,
-> extends Omit<ComponentProps<'div'>, 'children' | 'title'> {
-  /**
-   * Control shown at the end of the header; replaced by the period toggle when
-   * `periods` has items.
-   */
+export interface BudgetWidgetProps extends Omit<
+  ComponentProps<'div'>,
+  'children' | 'title'
+> {
+  /** Control shown at the end of the header, such as a `WidgetPeriodToggle`, a link or a menu. */
   action?: ReactNode
   /** Categories in display order. */
   categories: readonly BudgetCategory[]
   /** Collapse settings of the category list. */
   expand?: WidgetExpandProps
-  /** Intl formatting options for the amounts. */
+  /** Intl formatting options for the amounts; its `locale` also writes the shares read by screen readers. */
   format?: AmountFormatOptions
   /** Caption before the total limit. Defaults to `Limit`. */
   limitLabel?: ReactNode
-  /** Locale used for the share announced to screen readers. */
-  locale?: string
-  /** Called with the chosen period. */
-  onPeriodChange?: (period: TPeriod) => void
-  /** Active period. */
-  period?: TPeriod
-  /** Accessible name of the period toggle. */
-  periodLabel?: string
-  /** Periods offered in the header toggle; no toggle when omitted. */
-  periods?: readonly WidgetPeriodOption<TPeriod>[]
   /** Caption above the total spent. Defaults to `Spent`. */
   spentLabel?: ReactNode
   /** Card heading; also names the card region. */
@@ -72,35 +58,20 @@ function categoryColor(category: BudgetCategory, index: number) {
 }
 
 /** Card with the total spent against the limit and one meter per category. */
-export function BudgetWidget<TPeriod extends string = string>({
+export function BudgetWidget({
   action,
   categories,
   className,
   expand,
   format,
   limitLabel = 'Limit',
-  locale,
-  onPeriodChange,
-  period,
-  periodLabel,
-  periods,
   spentLabel = 'Spent',
   title,
   ...props
-}: Readonly<BudgetWidgetProps<TPeriod>>): ReactElement {
+}: Readonly<BudgetWidgetProps>): ReactElement {
   const titleId = useId()
   const totalSpent = categories.reduce((sum, item) => sum + item.spent, 0)
   const totalLimit = categories.reduce((sum, item) => sum + item.limit, 0)
-  const headerAction = periods?.length ? (
-    <WidgetPeriodToggle
-      options={periods}
-      {...(period === undefined ? {} : { value: period })}
-      {...(onPeriodChange ? { onValueChange: onPeriodChange } : {})}
-      {...(periodLabel ? { 'aria-label': periodLabel } : {})}
-    />
-  ) : (
-    action
-  )
 
   return (
     <WidgetShell
@@ -110,7 +81,7 @@ export function BudgetWidget<TPeriod extends string = string>({
       data-widget="budget"
       {...props}
     >
-      <WidgetHeader action={headerAction} title={title} titleId={titleId} />
+      <WidgetHeader action={action} title={title} titleId={titleId} />
       <CardPanel className="grid gap-5">
         <div className="grid gap-1">
           <p className="text-muted-foreground text-sm">{spentLabel}</p>
@@ -176,7 +147,7 @@ export function BudgetWidget<TPeriod extends string = string>({
                     <span className="sr-only">
                       {formatAmount(share, {
                         style: 'percent',
-                        ...(locale ? { locale } : {}),
+                        ...(format?.locale ? { locale: format.locale } : {}),
                       })}
                     </span>
                   </li>

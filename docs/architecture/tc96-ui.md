@@ -689,6 +689,19 @@ Leitura visual (1280 por 800, claro e escuro, sem screenshot anexado): `Flow1` `
 
 Desvios do plano, decididos na T5: `flowStepNodeSize` passou de `lib/steps.ts` para `flow/canvas/core.ts` (o `exports` de `@tc96/patterns` só resolve `.tsx` e `./*/core`, então o template não alcançaria o arquivo antigo; o barrel do canvas continua exportando o nome); os tipos de rótulos do canvas e do inspector vêm de `ComponentProps<typeof ...>` porque `types/index.ts` dos patterns também não é alcançável por esse `exports`; ficaram de fora "Selecionar todos os passos" do menu (o canvas não tem seleção múltipla), as dicas em tooltip dos rótulos do formulário e o avatar no select de Responsável.
 
+## Patterns: API dos Widgets
+
+Em 2026-12-24, na revisão da API (aguarda a revisão do dono), cada coisa passou a ter um jeito só nos widgets:
+
+- `periods`, `period`, `onPeriodChange` e `periodLabel` saíram de seis widgets. O período é do consumidor, e o `WidgetPeriodToggle` vai em `action`, que agora existe nos seis. Antes, `periods` apagava o `action` sem avisar em `PipelineWidget` e `BudgetWidget`.
+- `TransactionsWidget` recolhe pela `ExpandableList`, com a prop `expand`, como os outros; a cópia própria da lógica saiu.
+- `locale` saiu de `BudgetWidget` e `InvoiceStatusWidget`: vale o `locale` de `format`.
+- `closeLabel` de `Deal` e `DealListItem` virou `meta`, o nome que `Transaction` e `AssetListItem` já usam.
+- `onCopy` do `UpcomingEventWidget` só é chamado depois que o link foi copiado.
+- As funções auxiliares sem uso fora do pattern ficaram internas, e `RiskScoreStat` saiu em favor de `WidgetStat`.
+
+As stories passaram a ter uma página por componente, dentro do domínio, porque cada widget se desenha sozinho e tem props próprias. O que só mudava dado, texto ou parte omitida virou teste de contrato. Os painéis com vários widgets saíram: conjunto de cards é bloco.
+
 ## Patterns: Stats na raiz
 
 Decidido em 2026-11-24, a pedido do dono: `Patterns/Widgets/Stats` voltou a ser `Patterns/Stats`, e o código foi junto. `MetricWidget` (antes em `widgets/shared/`) e `AreaMetricWidget` (antes em `widgets/analytics/`) vivem em `packages/patterns/src/stats/`, item `stats` do registry, e importam `Amount`, `TrendIndicator` e `WidgetShell` de `widgets/shared/` por caminho relativo, como `collection` importa `action-bar`. O barrel de `widgets` deixou de exportar os dois, e os blocos `stats-7` e `dashboard-4` importam `@tc96/patterns/stats/area-metric-widget`. Os arquivos das stories estão em `apps/storybook/src/patterns/stats/`.

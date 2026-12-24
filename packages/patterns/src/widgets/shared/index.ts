@@ -12,11 +12,7 @@ export { Amount } from './amount'
 export type { AvatarStackPerson, AvatarStackProps } from './avatar-stack'
 export { AvatarStack } from './avatar-stack'
 export type { ExpandableListProps, WidgetExpandProps } from './expandable-list'
-export {
-  defaultExpandMaxHeight,
-  defaultVisibleCount,
-  ExpandableList,
-} from './expandable-list'
+export { ExpandableList } from './expandable-list'
 export type { MetricPillProps, MetricPillTone } from './metric-pill'
 export { MetricPill } from './metric-pill'
 export type { ProgressRingProps } from './progress-ring'
@@ -27,7 +23,7 @@ export type {
   TrendIndicatorLabels,
   TrendIndicatorProps,
 } from './trend-indicator'
-export { TrendIndicator, trendDirection } from './trend-indicator'
+export { TrendIndicator } from './trend-indicator'
 export type { WidgetPeriodToggleProps } from './widget-period-toggle'
 export { WidgetPeriodToggle } from './widget-period-toggle'
 export type { WidgetShellProps } from './widget-shell'

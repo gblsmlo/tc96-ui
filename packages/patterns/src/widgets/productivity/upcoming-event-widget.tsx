@@ -192,8 +192,10 @@ export function UpcomingEventWidget({
                   <Button
                     aria-label={copyLabel}
                     onClick={() => {
-                      void copyToClipboard(joinHref)?.catch(() => undefined)
-                      onCopy?.(joinHref)
+                      void copyToClipboard(joinHref)?.then(
+                        () => onCopy?.(joinHref),
+                        () => undefined,
+                      )
                     }}
                     size="icon-sm"
                     type="button"

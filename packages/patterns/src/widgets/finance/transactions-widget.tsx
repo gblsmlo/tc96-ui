@@ -1,15 +1,15 @@
-'use client'
-
-import { Button } from '@tc96/primitives/button'
 import { CardPanel } from '@tc96/primitives/card'
 import {
   type AmountFormatOptions,
   formatAmount,
 } from '@tc96/core/helpers/format'
-import { ScrollAreaPrimitive, ScrollBar } from '@tc96/primitives/scroll-area'
 import { cn } from '@tc96/utils'
 import type { ComponentProps, ReactElement, ReactNode } from 'react'
-import { useId, useState } from 'react'
+import { useId } from 'react'
+import {
+  ExpandableList,
+  type WidgetExpandProps,
+} from '../shared/expandable-list'
 import { WidgetHeader } from '../shared/widget-header'
 import { WidgetShell } from '../shared/widget-shell'
 
@@ -138,156 +138,70 @@ export interface TransactionsWidgetProps extends Omit<
   /** Control shown at the end of the header, such as a link or a menu. */
   action?: ReactNode
   /**
-   * Label of the button that collapses the list; no button when empty.
-   * Defaults to `View less`.
-   */
-  collapseLabel?: ReactNode
-  /** Initial state when the list is uncontrolled. Defaults to `false`. */
-  defaultExpanded?: boolean
-  /**
    * Text shown when there are no transactions. Defaults to `No transactions`.
    */
   emptyLabel?: ReactNode
-  /**
-   * Label of the expand button; receives the number of hidden rows. Defaults
-   * to `Ver todas (+N)`.
-   */
-  expandLabel?: (hidden: number) => ReactNode
-  /** Controls the expanded state. */
-  expanded?: boolean
+  /** Collapse settings of the list. */
+  expand?: WidgetExpandProps
   /** Intl formatting options for the amounts. */
   format?: AmountFormatOptions
   /** Accessible name of the list. Defaults to the title when it is a string. */
   listLabel?: string
-  /** Height in pixels of the scrollable area when expanded. Defaults to 420. */
-  maxHeight?: number
-  /** Called with the next state when the user expands or collapses. */
-  onExpandedChange?: (expanded: boolean) => void
   /** Card heading; also names the card region. */
   title: ReactNode
   /** Transactions in display order. */
   transactions: readonly Transaction[]
-  /** Rows shown while collapsed. Defaults to 5. */
-  visibleCount?: number
-}
-
-function defaultExpandLabel(hidden: number): ReactNode {
-  return `View all (+${hidden})`
 }
 
 /** Card with a list of transactions that collapses past a number of rows. */
 export function TransactionsWidget({
   action,
   className,
-  collapseLabel = 'View less',
-  defaultExpanded = false,
   emptyLabel = 'No transactions',
-  expandLabel = defaultExpandLabel,
-  expanded: controlledExpanded,
+  expand,
   format,
   listLabel,
-  maxHeight = 420,
-  onExpandedChange,
   title,
   transactions,
-  visibleCount = 5,
   ...props
 }: Readonly<TransactionsWidgetProps>): ReactElement {
   const titleId = useId()
-  const [uncontrolledExpanded, setUncontrolledExpanded] =
-    useState(defaultExpanded)
-  const expanded = controlledExpanded ?? uncontrolledExpanded
-  const hidden = Math.max(0, transactions.length - visibleCount)
-  const collapsed = hidden > 0 && !expanded
-  const shown = collapsed ? transactions.slice(0, visibleCount) : transactions
-
-  function setExpanded(next: boolean) {
-    if (controlledExpanded === undefined) setUncontrolledExpanded(next)
-    onExpandedChange?.(next)
-  }
-
-  const list = (
-    <TransactionList
-      aria-label={listLabel ?? (typeof title === 'string' ? title : undefined)}
-    >
-      {shown.map(({ id, ...transaction }) => (
-        <TransactionListItem
-          key={id}
-          {...transaction}
-          {...(format ? { format } : {})}
-        />
-      ))}
-    </TransactionList>
-  )
 
   return (
     <WidgetShell
       density="medium"
       aria-labelledby={titleId}
       className={className}
-      data-expanded={hidden > 0 ? String(expanded) : undefined}
       data-widget="transactions"
       {...props}
     >
       <WidgetHeader action={action} title={title} titleId={titleId} />
       <CardPanel>
-        {transactions.length === 0 ? (
+        {transactions.length ? (
+          <ExpandableList items={transactions} {...expand}>
+            {(shown) => (
+              <TransactionList
+                aria-label={
+                  listLabel ?? (typeof title === 'string' ? title : undefined)
+                }
+              >
+                {shown.map(({ id, ...transaction }) => (
+                  <TransactionListItem
+                    key={id}
+                    {...transaction}
+                    {...(format ? { format } : {})}
+                  />
+                ))}
+              </TransactionList>
+            )}
+          </ExpandableList>
+        ) : (
           <p
             className="py-6 text-center text-muted-foreground text-sm"
             data-slot="transactions-empty"
           >
             {emptyLabel}
           </p>
-        ) : collapsed ? (
-          <div className="relative" data-slot="transactions-collapsed">
-            {list}
-            <div className="pointer-events-none absolute inset-x-0 bottom-0 flex h-24 items-end justify-center bg-linear-to-t from-card from-35% to-transparent">
-              <Button
-                className="pointer-events-auto"
-                onClick={() => setExpanded(true)}
-                size="sm"
-                type="button"
-                variant="outline"
-              >
-                {expandLabel(hidden)}
-              </Button>
-            </div>
-          </div>
-        ) : hidden > 0 ? (
-          <div className="grid gap-3">
-            <ScrollAreaPrimitive.Root
-              className="relative"
-              data-slot="transactions-scroll"
-            >
-              <ScrollAreaPrimitive.Viewport
-                className="rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                data-slot="scroll-area-viewport"
-                style={{ maxHeight }}
-              >
-                <ScrollAreaPrimitive.Content
-                  className="pe-3"
-                  data-slot="scroll-area-content"
-                  style={{ minWidth: 0 }}
-                >
-                  {list}
-                </ScrollAreaPrimitive.Content>
-              </ScrollAreaPrimitive.Viewport>
-              <ScrollBar orientation="vertical" />
-            </ScrollAreaPrimitive.Root>
-            {collapseLabel ? (
-              <Button
-                className="justify-self-center"
-                onClick={() => setExpanded(false)}
-                size="sm"
-                type="button"
-                variant="ghost"
-              >
-                {collapseLabel}
-              </Button>
-            ) : null}
-          </div>
-        ) : (
-          list
         )}
       </CardPanel>
     </WidgetShell>

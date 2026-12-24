@@ -12,9 +12,7 @@ import { ChartLegend } from '../../charts/chart-legend'
 import { Amount } from '../shared/amount'
 import { StatList } from '../shared/stat-list'
 import { WidgetHeader } from '../shared/widget-header'
-import { WidgetPeriodToggle } from '../shared/widget-period-toggle'
 import { WidgetShell } from '../shared/widget-shell'
-import type { WidgetPeriodOption } from '../types'
 
 /** One period of the cash flow chart. */
 export interface CashFlowPoint {
@@ -27,9 +25,12 @@ export interface CashFlowPoint {
 }
 
 /** Props of `CashFlowWidget`. */
-export interface CashFlowWidgetProps<
-  TPeriod extends string = string,
-> extends Omit<ComponentProps<'div'>, 'children' | 'title'> {
+export interface CashFlowWidgetProps extends Omit<
+  ComponentProps<'div'>,
+  'children' | 'title'
+> {
+  /** Control shown at the end of the header, such as a `WidgetPeriodToggle`, a link or a menu. */
+  action?: ReactNode
   /**
    * Accessible name of the chart. Defaults to the title when it is a string,
    * else `Chart`.
@@ -51,14 +52,6 @@ export interface CashFlowWidgetProps<
   incomeLabel?: ReactNode
   /** Name of the net result. Defaults to `Net`. */
   netLabel?: ReactNode
-  /** Called with the chosen period. */
-  onPeriodChange?: (period: TPeriod) => void
-  /** Active period. */
-  period?: TPeriod
-  /** Accessible name of the period toggle. */
-  periodLabel?: string
-  /** Periods offered in the header toggle; no toggle when omitted. */
-  periods?: readonly WidgetPeriodOption<TPeriod>[]
   /** Card heading; also names the card region. */
   title: ReactNode
 }
@@ -71,7 +64,8 @@ const seriesName = (label: ReactNode, fallback: string) =>
   typeof label === 'string' ? label : fallback
 
 /** Card with income, expenses and net totals and a bar chart by period. */
-export function CashFlowWidget<TPeriod extends string = string>({
+export function CashFlowWidget({
+  action,
   chartLabel,
   className,
   data,
@@ -82,13 +76,9 @@ export function CashFlowWidget<TPeriod extends string = string>({
   incomeColor = 'var(--chart-1)',
   incomeLabel = 'Inflow',
   netLabel = 'Net',
-  onPeriodChange,
-  period,
-  periodLabel,
-  periods,
   title,
   ...props
-}: Readonly<CashFlowWidgetProps<TPeriod>>): ReactElement {
+}: Readonly<CashFlowWidgetProps>): ReactElement {
   const titleId = useId()
   const income = data.reduce((sum, point) => sum + point.income, 0)
   const expenses = data.reduce((sum, point) => sum + point.expenses, 0)
@@ -105,20 +95,7 @@ export function CashFlowWidget<TPeriod extends string = string>({
       data-widget="cash-flow"
       {...props}
     >
-      <WidgetHeader
-        action={
-          periods?.length ? (
-            <WidgetPeriodToggle
-              options={periods}
-              {...(period === undefined ? {} : { value: period })}
-              {...(onPeriodChange ? { onValueChange: onPeriodChange } : {})}
-              {...(periodLabel ? { 'aria-label': periodLabel } : {})}
-            />
-          ) : null
-        }
-        title={title}
-        titleId={titleId}
-      />
+      <WidgetHeader action={action} title={title} titleId={titleId} />
       <CardPanel className="grid gap-5">
         <StatList
           className="justify-center text-center"

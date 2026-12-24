@@ -26,8 +26,8 @@ export interface DealStage {
 
 /** A sales deal listed in `DealsWidget`. */
 export interface Deal {
-  /** Expected close date or similar note, already formatted. */
-  closeLabel?: ReactNode
+  /** Secondary information, such as the expected close date. */
+  meta?: ReactNode
   /** Company the deal is with. */
   company?: ReactNode
   /** Leading icon or logo. */
@@ -76,8 +76,8 @@ export interface DealListItemProps extends Omit<
   ComponentProps<'li'>,
   'children' | 'title'
 > {
-  /** Expected close date or similar note, already formatted. */
-  closeLabel?: ReactNode
+  /** Secondary information, such as the expected close date. */
+  meta?: ReactNode
   /** Company the deal is with. */
   company?: ReactNode
   /** Intl formatting options for the value. */
@@ -99,7 +99,7 @@ export interface DealListItemProps extends Omit<
 /** Row with the name, stage, company, value and owner of one deal. */
 export function DealListItem({
   className,
-  closeLabel,
+  meta,
   company,
   format,
   icon,
@@ -133,13 +133,11 @@ export function DealListItem({
             </Badge>
           ) : null}
         </div>
-        {company || closeLabel ? (
+        {company || meta ? (
           <span className="flex min-w-0 items-center gap-1.5 text-muted-foreground text-xs">
             {company ? <span className="truncate">{company}</span> : null}
-            {company && closeLabel ? <span aria-hidden="true">·</span> : null}
-            {closeLabel ? (
-              <span className="shrink-0 truncate">{closeLabel}</span>
-            ) : null}
+            {company && meta ? <span aria-hidden="true">·</span> : null}
+            {meta ? <span className="shrink-0 truncate">{meta}</span> : null}
           </span>
         ) : null}
       </div>

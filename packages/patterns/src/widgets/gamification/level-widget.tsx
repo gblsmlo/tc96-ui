@@ -39,7 +39,7 @@ export interface LevelWidgetProps extends Omit<
   /** Card heading; also names the card region. */
   title: ReactNode
   /**
-   * Text for the total XP; receives the formatted total. Defaults to `N XP no
+   * Text for the total XP; receives the formatted total. Defaults to `N XP in
    * total`.
    */
   totalLabel?: (total: string) => ReactNode
