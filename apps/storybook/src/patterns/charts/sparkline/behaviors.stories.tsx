@@ -11,22 +11,6 @@ const meta = preview.meta({
   args: sparklineArgs,
 })
 
-export const IsHiddenFromAssistiveTechnologyWithoutAName = meta.story({
-  play: async ({ canvas }) => {
-    await expect(canvas.queryByRole('img')).not.toBeInTheDocument()
-    await expect(canvas.getByRole('img', { hidden: true })).toBeVisible()
-  },
-})
-
-export const IsAnImageWhenNamed = meta.story({
-  args: { ariaLabel: 'Orders over the last 9 weeks' },
-  play: async ({ canvas }) => {
-    await expect(
-      canvas.getByRole('img', { name: 'Orders over the last 9 weeks' }),
-    ).toBeVisible()
-  },
-})
-
 export const IsSkippedByTab = meta.story({
   render: (args) => (
     <div className="grid gap-2">

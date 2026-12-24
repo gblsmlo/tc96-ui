@@ -25,7 +25,7 @@ const meta = preview.meta({
 })
 
 /** To read the total of the channels against its plan. */
-export const StackedAreasAgainstAPlan = meta.story({
+export const Stacked = meta.story({
   args: {
     series: [
       { ...onlineSeries, mark: 'area' },

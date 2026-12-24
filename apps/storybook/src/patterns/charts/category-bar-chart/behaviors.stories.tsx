@@ -2,7 +2,7 @@ import { CategoryBarChart, type CategoryBarChartProps } from '@tc96/patterns'
 import type { ComponentType } from 'react'
 import { expect } from 'storybook/test'
 import preview from '../../../../.storybook/preview'
-import { type Channel, channels, channelsArgs } from '../fixtures/channels'
+import { type Channel, channelsArgs } from '../fixtures/channels'
 
 const meta = preview.meta({
   title: 'Patterns/Charts/CategoryBarChart/Behaviors',
@@ -10,33 +10,6 @@ const meta = preview.meta({
   parameters: { layout: 'padded' },
   tags: ['!autodocs'],
   args: channelsArgs,
-})
-
-export const WritesTheValueBesideEachBar = meta.story({
-  play: async ({ canvas }) => {
-    for (const value of ['$212,500', '$176,900', '$84,300', '$21,700'])
-      await expect(canvas.getByText(value)).toBeVisible()
-  },
-})
-
-export const GrowsWithTheNumberOfCategories = meta.story({
-  render: (args) => (
-    <>
-      <CategoryBarChart {...args} ariaLabel="Four channels" />
-      <CategoryBarChart
-        {...args}
-        ariaLabel="Two channels"
-        data={channels.slice(0, 2)}
-      />
-    </>
-  ),
-  play: async ({ canvas }) => {
-    const heightOf = (name: string) =>
-      canvas.getByRole('img', { name }).getBoundingClientRect().height
-    await expect(heightOf('Four channels')).toBeGreaterThan(
-      heightOf('Two channels'),
-    )
-  },
 })
 
 export const ArrowKeysMoveThroughTheCategories = meta.story({

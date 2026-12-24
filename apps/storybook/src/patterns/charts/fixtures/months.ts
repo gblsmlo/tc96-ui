@@ -1,4 +1,4 @@
-import { chartColor, type ChartSeries } from '@tc96/patterns'
+import type { ChartSeries } from '@tc96/patterns'
 
 export interface Month {
   closed: boolean
@@ -71,17 +71,3 @@ export const revenueArgs = {
 }
 
 export const singleSeries = [onlineSeries]
-
-export const revenueLegend = [onlineSeries, storeSeries].map(
-  ({ id, label }, index) => ({ color: chartColor(index), id, label }),
-)
-
-export const planLegend = [
-  { color: chartColor(0), id: 'online', label: 'Online' },
-  {
-    color: 'var(--muted-foreground)',
-    id: 'plan',
-    label: 'Plan',
-    marker: 'line' as const,
-  },
-]

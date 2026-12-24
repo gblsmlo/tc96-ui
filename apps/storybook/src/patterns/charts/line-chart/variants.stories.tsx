@@ -17,6 +17,6 @@ const meta = preview.meta({
 })
 
 /** For a plan or a forecast beside what happened. */
-export const DashedPlan = meta.story({
+export const Dashed = meta.story({
   args: { series: [onlineSeries, { ...planSeries, dashed: true }] },
 })
