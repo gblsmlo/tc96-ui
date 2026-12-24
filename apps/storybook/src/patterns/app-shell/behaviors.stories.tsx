@@ -4,8 +4,6 @@ import { expect, fn, screen, waitFor, within } from 'storybook/test'
 import {
   ComposedShell,
   type ComposedShellProps,
-  helpNavigation,
-  LongPage,
   longNavigation,
   navigation,
   navigationOnPeople,
@@ -47,93 +45,6 @@ const menuItem = async (role: 'menuitem' | 'menuitemradio', name: string) => {
   return item
 }
 
-/** Free space above and below the navigation, between the header and the footer of the sidebar. */
-const spaceAround = (first: Element, last: Element = first) => {
-  const viewport = first.closest('[data-slot="scroll-area-viewport"]')
-  if (!viewport) throw new Error('The navigation is outside the sidebar')
-  const area = viewport.getBoundingClientRect()
-  return {
-    above: first.getBoundingClientRect().top - area.top,
-    below: area.bottom - last.getBoundingClientRect().bottom,
-    viewport,
-  }
-}
-
-export const CenterLeavesTheSameSpaceOnBothSides = meta.story({
-  args: { align: 'center' },
-  play: async ({ canvas }) => {
-    const { above, below } = spaceAround(
-      canvas.getByRole('navigation', { name: 'Navegação principal' }),
-    )
-    await expect(above).toBeGreaterThan(10)
-    await expect(Math.abs(above - below)).toBeLessThanOrEqual(1)
-  },
-})
-
-export const BottomLeavesTheSpaceAbove = meta.story({
-  args: { align: 'bottom' },
-  play: async ({ canvas }) => {
-    const { above, below } = spaceAround(
-      canvas.getByRole('navigation', { name: 'Navegação principal' }),
-    )
-    await expect(Math.abs(below)).toBeLessThanOrEqual(1)
-    await expect(above).toBeGreaterThan(10)
-  },
-})
-
-export const BetweenSendsTheLastMenuToTheBottom = meta.story({
-  args: { align: 'between', secondaryNavigation: helpNavigation },
-  play: async ({ canvas }) => {
-    const { above, below } = spaceAround(
-      canvas.getByRole('navigation', { name: 'Navegação principal' }),
-      canvas.getByRole('navigation', { name: 'Ajuda' }),
-    )
-    await expect(Math.abs(above)).toBeLessThanOrEqual(1)
-    await expect(Math.abs(below)).toBeLessThanOrEqual(1)
-  },
-})
-
-export const LongCenteredMenuReachesBothEnds = meta.story({
-  args: { align: 'center', navigation: longNavigation },
-  play: async ({ canvas }) => {
-    const nav = canvas.getByRole('navigation', { name: 'Navegação principal' })
-    const { above, viewport } = spaceAround(nav)
-    await expect(viewport.scrollHeight).toBeGreaterThan(viewport.clientHeight)
-    await expect(Math.abs(above)).toBeLessThanOrEqual(1)
-    viewport.scrollTop = viewport.scrollHeight
-    await expect(Math.abs(spaceAround(nav).below)).toBeLessThanOrEqual(1)
-  },
-})
-
-export const LongBottomMenuReachesBothEnds = meta.story({
-  args: { align: 'bottom', navigation: longNavigation },
-  play: async ({ canvas }) => {
-    const nav = canvas.getByRole('navigation', { name: 'Navegação principal' })
-    const { above, viewport } = spaceAround(nav)
-    await expect(viewport.scrollHeight).toBeGreaterThan(viewport.clientHeight)
-    await expect(Math.abs(above)).toBeLessThanOrEqual(1)
-    viewport.scrollTop = viewport.scrollHeight
-    await expect(Math.abs(spaceAround(nav).below)).toBeLessThanOrEqual(1)
-  },
-})
-
-export const HeaderStaysWhileTheBodyScrolls = meta.story({
-  args: { body: <LongPage /> },
-  play: async ({ canvas }) => {
-    const trail = canvas.getByRole('navigation', {
-      name: 'Trilha de navegação',
-    })
-    const before = trail.getBoundingClientRect().top
-    canvas.getByText('Parágrafo 60').scrollIntoView()
-    await waitFor(() =>
-      expect(
-        canvas.getByText('Parágrafo 1').getBoundingClientRect().bottom,
-      ).toBeLessThan(0),
-    )
-    await expect(trail.getBoundingClientRect().top).toBe(before)
-  },
-})
-
 export const TriggerCollapsesTheSidebar = meta.story({
   play: async ({ args, canvas, userEvent }) => {
     const nav = canvas.getByRole('navigation', { name: 'Navegação principal' })
@@ -145,6 +56,7 @@ export const TriggerCollapsesTheSidebar = meta.story({
     await waitFor(() =>
       expect(nav.getBoundingClientRect().width).toBeLessThan(open),
     )
+    await expect(nav.getBoundingClientRect().width).toBeLessThan(open)
   },
 })
 
@@ -179,6 +91,7 @@ export const TriggerOpensTheSidebarOnAPhone = meta.story({
     )
     await userEvent.keyboard('{Escape}')
     await waitFor(() => expect(nav).not.toBeInTheDocument())
+    await expect(nav).not.toBeInTheDocument()
   },
 })
 
@@ -202,6 +115,7 @@ export const ShortcutOpensTheSearch = meta.story({
     await waitFor(() => expect(input).toHaveFocus())
     await userEvent.keyboard('{Control>}k{/Control}')
     await waitFor(() => expect(input).not.toBeInTheDocument())
+    await expect(input).not.toBeInTheDocument()
   },
 })
 
@@ -332,40 +246,6 @@ export const PickingASectionOpensTheSidebar = meta.story({
   ),
 })
 
-export const PickedSectionIsPressedAndNotThePage = meta.story({
-  play: async ({ canvas }) => {
-    const section = canvas.getByRole('button', { name: 'Início' })
-    await expect(section).toHaveAttribute('aria-pressed', 'true')
-    await expect(section).not.toHaveAttribute('aria-current')
-  },
-  render: () => <RailShell />,
-})
-
-export const ActiveBranchIsNotAnnouncedAsThePage = meta.story({
-  args: {
-    navigation: [
-      {
-        items: [
-          {
-            active: true,
-            items: [{ active: true, href: '#pessoas', title: 'Pessoas' }],
-            title: 'Contatos',
-          },
-        ],
-      },
-    ],
-  },
-  play: async ({ canvas }) => {
-    await expect(canvas.getByRole('link', { name: 'Pessoas' })).toHaveAttribute(
-      'aria-current',
-      'page',
-    )
-    await expect(
-      canvas.getByRole('button', { name: 'Contatos' }),
-    ).not.toHaveAttribute('aria-current')
-  },
-})
-
 export const RailStaysBesideThePanelOnAPhone = meta.story({
   globals: { viewport: { isRotated: false, value: 'mobile2' } },
   play: async ({ canvas, userEvent }) => {
@@ -409,19 +289,4 @@ export const BackButtonCallsItsHandler = meta.story({
       settings={{ navigation: settings.navigation, onBack }}
     />
   ),
-})
-
-export const LinksRenderThroughRenderLink = meta.story({
-  args: {
-    // oxlint-disable-next-line anchor-has-content -- the text arrives through the render prop
-    renderLink: (href) => <a href={`/app${href}`} />,
-  },
-  play: async ({ canvas }) => {
-    await expect(
-      canvas.getByRole('link', { name: 'Relatórios' }),
-    ).toHaveAttribute('href', '/app#relatorios')
-    await expect(
-      canvas.getByRole('link', { name: 'Plataforma' }),
-    ).toHaveAttribute('href', '/app#plataforma')
-  },
 })

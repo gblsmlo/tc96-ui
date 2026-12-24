@@ -9,13 +9,10 @@ import {
   AppShellBackButton,
   AppShellMain,
   AppShellMainBody,
-  type AppShellMainBodyProps,
-  AppShellMainFooter,
   AppShellMainHeader,
   AppShellNav,
   AppShellNotifications,
   type AppShellNotificationsProps,
-  AppShellProjects,
   type AppShellProps,
   AppShellSearch,
   type AppShellSearchProps,
@@ -30,7 +27,6 @@ import {
   type AppShellSidebarProps,
   AppShellSidebarRail,
   AppShellSidebarTitle,
-  AppShellUsage,
   AppShellUserMenu,
   type AppShellUserMenuProps,
   AppShellWorkspaceSwitcher,
@@ -38,10 +34,8 @@ import {
   type ShellBreadcrumbItem,
   type ShellNavGroup,
   type ShellNotification,
-  type ShellProject,
   type ShellSection,
   type ShellSettings,
-  type ShellUsage,
   type ShellUser,
   type ShellWorkspace,
 } from '@tc96/patterns'
@@ -75,7 +69,6 @@ export const navigation: ShellNavGroup[] = [
   },
 ]
 
-/** The same navigation, on a page inside the "Contatos" branch. */
 export const navigationOnPeople: ShellNavGroup[] = navigation.map((group) => ({
   ...group,
   items: group.items.map((item) => ({
@@ -165,19 +158,6 @@ export const notifications: ShellNotification[] = [
   { id: 'invite', time: 'ontem', title: 'Convite aceito' },
 ]
 
-export const projects: ShellProject[] = [
-  { href: '#site', progress: 0.6, title: 'Novo site' },
-  { href: '#app', progress: 0.25, title: 'Aplicativo' },
-]
-
-export const usage: ShellUsage = {
-  description: 'O plano renova em 12 dias.',
-  label: 'Armazenamento',
-  max: 100,
-  value: 72,
-  valueLabel: '72 de 100 GB',
-}
-
 export interface ComposedShellProps
   extends
     Omit<AppShellProps, 'children' | 'layout'>,
@@ -186,29 +166,20 @@ export interface ComposedShellProps
     Pick<AppShellSearchProps, 'onNavigate'>,
     Pick<AppShellUserMenuProps, 'onSignOut' | 'onThemeChange' | 'theme'>,
     Pick<AppShellWorkspaceSwitcherProps, 'onWorkspaceChange'>,
-    Pick<AppShellNotificationsProps, 'onMarkAllRead' | 'onNotificationSelect'>,
-    Pick<AppShellMainBodyProps, 'padded' | 'scrollArea'> {
+    Pick<AppShellNotificationsProps, 'onMarkAllRead' | 'onNotificationSelect'> {
   body?: ReactNode
-  breadcrumbs?: ShellBreadcrumbItem[]
-  footer?: ReactNode
   navigation?: ShellNavGroup[]
   notifications?: ShellNotification[]
-  projects?: ShellProject[]
   searchPlacement?: AppShellSearchProps['placement']
   secondaryNavigation?: ShellNavGroup[]
   settings?: ShellSettings
   sidebarVariant?: AppShellSidebarProps['variant']
-  usage?: ShellUsage
-  workspaces?: ShellWorkspace[]
 }
 
-/** The shell of `Default`, with one arg for each slot or option a story changes. */
 export function ComposedShell({
   align,
   body = <p>Conteúdo da página</p>,
-  breadcrumbs: breadcrumbItems = breadcrumbs,
   edgeToggle,
-  footer,
   navigation: groups = navigation,
   notifications: notificationItems,
   onMarkAllRead,
@@ -217,16 +188,11 @@ export function ComposedShell({
   onSignOut,
   onThemeChange,
   onWorkspaceChange,
-  padded,
-  projects: projectItems,
-  scrollArea,
   searchPlacement,
   secondaryNavigation,
   settings: settingsLevel,
   sidebarVariant,
   theme,
-  usage: usageCard,
-  workspaces: workspaceItems = workspaces,
   ...shell
 }: Readonly<ComposedShellProps>) {
   const search = (
@@ -248,7 +214,7 @@ export function ComposedShell({
               <AppShellWorkspaceSwitcher
                 onWorkspaceChange={onWorkspaceChange}
                 workspaceId="north"
-                workspaces={workspaceItems}
+                workspaces={workspaces}
               />
               {searchPlacement === 'header' ? null : search}
             </>
@@ -260,14 +226,12 @@ export function ComposedShell({
           ) : (
             <AppShellNav groups={groups} />
           )}
-          {projectItems ? <AppShellProjects projects={projectItems} /> : null}
           {secondaryNavigation ? (
             <AppShellNav groups={secondaryNavigation} label="Ajuda" />
           ) : null}
         </AppShellSidebarContent>
         {settingsLevel ? null : (
           <AppShellSidebarFooter>
-            {usageCard ? <AppShellUsage usage={usageCard} /> : null}
             <AppShellUserMenu
               onSignOut={onSignOut}
               onThemeChange={onThemeChange}
@@ -278,7 +242,7 @@ export function ComposedShell({
         )}
       </AppShellSidebar>
       <AppShellMain>
-        <AppShellMainHeader breadcrumbs={breadcrumbItems}>
+        <AppShellMainHeader breadcrumbs={breadcrumbs}>
           {searchPlacement === 'header' ? search : null}
           {notificationItems ? (
             <AppShellNotifications
@@ -288,10 +252,7 @@ export function ComposedShell({
             />
           ) : null}
         </AppShellMainHeader>
-        <AppShellMainBody padded={padded} scrollArea={scrollArea}>
-          {body}
-        </AppShellMainBody>
-        {footer ? <AppShellMainFooter>{footer}</AppShellMainFooter> : null}
+        <AppShellMainBody>{body}</AppShellMainBody>
       </AppShellMain>
     </AppShell>
   )
@@ -305,7 +266,6 @@ export type RailShellProps = Pick<
     groups?: ShellNavGroup[]
   }
 
-/** The shell with an icon column of sections beside the navigation of the current one. */
 export function RailShell({
   groups = navigation,
   onSectionChange,
