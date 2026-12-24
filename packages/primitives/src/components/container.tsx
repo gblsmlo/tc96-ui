@@ -17,6 +17,7 @@ export const containerVariants = cva('mx-auto w-full', {
       true: 'px-4 sm:px-6',
     },
     size: {
+      '2xl': 'max-w-screen-2xl',
       full: 'max-w-full',
       lg: 'max-w-screen-lg',
       md: 'max-w-screen-md',
@@ -31,7 +32,7 @@ type ContainerVariantProps = VariantProps<typeof containerVariants>
 export interface ContainerProps extends useRender.ComponentProps<'div'> {
   /** Adds horizontal padding (`px-4`, `px-6` from `sm`). Defaults to `true`. */
   padded?: ContainerVariantProps['padded']
-  /** Maximum width: `sm`, `md`, `lg` and `xl` map to the Tailwind `screen` widths, `full` removes the limit. Defaults to `lg`. */
+  /** Maximum width: `sm`, `md`, `lg`, `xl` and `2xl` map to the Tailwind `screen` widths, `full` removes the limit. Defaults to `lg`. */
   size?: ContainerVariantProps['size']
 }
 

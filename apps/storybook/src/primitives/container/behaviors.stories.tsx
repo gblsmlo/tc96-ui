@@ -44,6 +44,7 @@ export const GrowsWiderWithEachSize = meta.story({
       'Medium',
       'Default',
       'Extra large',
+      'Double extra large',
       'Full',
     ].map(
       (name) =>

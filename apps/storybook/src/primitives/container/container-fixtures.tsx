@@ -20,6 +20,7 @@ const widths = [
   { name: 'Medium', size: 'md' },
   { name: 'Default', size: undefined },
   { name: 'Extra large', size: 'xl' },
+  { name: 'Double extra large', size: '2xl' },
   { name: 'Full', size: 'full' },
 ] as const satisfies ReadonlyArray<{
   name: string

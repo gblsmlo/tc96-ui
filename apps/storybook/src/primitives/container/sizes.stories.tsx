@@ -26,4 +26,6 @@ export const Medium = meta.story({ args: { size: 'md' } })
 
 export const ExtraLarge = meta.story({ args: { size: 'xl' } })
 
+export const DoubleExtraLarge = meta.story({ args: { size: '2xl' } })
+
 export const Full = meta.story({ args: { size: 'full' } })
