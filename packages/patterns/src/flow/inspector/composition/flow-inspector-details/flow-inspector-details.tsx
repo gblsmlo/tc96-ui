@@ -50,7 +50,12 @@ export function FlowInspectorDetails({
   )
 
   return (
-    <RecordGroup className={className} title={labels.details} variant="card">
+    <RecordGroup
+      className={className}
+      collapsible={false}
+      title={labels.details}
+      variant="card"
+    >
       {visible.map((item) => (
         <RecordGroupRow key={item.id} label={item.label}>
           {item.owner ? (
