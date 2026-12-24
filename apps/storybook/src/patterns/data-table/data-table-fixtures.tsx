@@ -25,7 +25,6 @@ import {
   DataTableDescription,
   DataTableExpandToggle,
   type DataTableFeatures,
-  type DataTableGroupCellContext,
   type DataTableProps,
   type DataTableRowDragAnnouncements,
   type DataTableRowMove,
@@ -95,9 +94,21 @@ export interface DataTableStoryArgs {
 }
 
 export const dataTableArgs: DataTableStoryArgs = {
+  bordered: true,
+  description: false,
   emptyMessage: 'Nenhuma tarefa para exibir.',
+  footer: false,
+  pagination: false,
+  resizable: false,
   selection: true,
 }
+
+export const dataTableArgTypes = {
+  density: {
+    control: 'inline-radio',
+    options: ['compact', 'medium', 'comfortable'],
+  },
+} as const
 
 export const DataTableCanvas: Decorator = (Story) => (
   <div className="w-[calc(100vw-2rem)] max-w-[1280px] p-4">
@@ -304,24 +315,6 @@ export const ComposedDataTable = (props: Readonly<DataTableStoryArgs>) => (
   />
 )
 
-const ColumnsToolbar = <TData extends object>({
-  table,
-}: Readonly<{ table: DataTableTable<TData> }>) => (
-  <CollectionToolbar
-    {...collectionToolbarPtBr}
-    right={
-      <ViewSettings {...viewSettingsPtBr} onClearFilters={() => undefined}>
-        <ViewSettingsSection label="Organizado por">
-          <DataTableColumnsSubmenu
-            {...dataTableColumnsSubmenuPtBr}
-            table={table}
-          />
-        </ViewSettingsSection>
-      </ViewSettings>
-    }
-  />
-)
-
 const taskRowAnatomy: DataTableRowSkeletonAnatomy = {
   cell: 'control',
   lines: 2,
@@ -356,7 +349,6 @@ export function TasksTable({
 
   return (
     <div className="flex min-w-0 flex-col gap-2">
-      <ColumnsToolbar table={table} />
       <DataTable
         {...dataTablePtBr}
         aria-label="Tarefas do lançamento"
@@ -413,16 +405,6 @@ const regionOf = (account: Account) => account.region
 
 const regionLabel = (region: string) => regionLabels[region] ?? region
 
-const renderSubtotal = ({
-  column,
-  rows,
-}: DataTableGroupCellContext<Account>) =>
-  column.id === 'arr' ? (
-    <span data-testid="subtotal">
-      {rows.reduce((total, row) => total + row.original.arr, 0)}
-    </span>
-  ) : null
-
 const groupToggleLabel = (group: string, collapsed: boolean) =>
   collapsed ? `Mostrar ${group}` : `Ocultar ${group}`
 
@@ -436,8 +418,7 @@ const regionIcon = (region: string) => regionIcons[region]
 
 export function AccountsTable({
   groupIcon = false,
-  subtotals = false,
-}: Readonly<{ groupIcon?: boolean; subtotals?: boolean }>) {
+}: Readonly<{ groupIcon?: boolean }>) {
   const { table } = useDataTable<Account>({
     columns: groupsColumns,
     data: accounts,
@@ -453,7 +434,6 @@ export function AccountsTable({
       getGroupToggleLabel={groupToggleLabel}
       getRowGroup={regionOf}
       table={table}
-      {...(subtotals ? { renderGroupCell: renderSubtotal } : {})}
     />
   )
 }
@@ -625,20 +605,16 @@ const subtasksOf = (task: QueueTask) => task.subtasks
 export function QueueTable({
   expanded,
   onExpandedChange,
-  pageSize,
 }: Readonly<{
   expanded?: Record<string, boolean>
   onExpandedChange?: (expanded: unknown) => void
-  pageSize?: number
 }>) {
   const { table } = useDataTable<QueueTask>({
     columns: expandingColumns,
     data: queue,
     enableExpanding: true,
-    enablePagination: pageSize !== undefined,
     getRowId: (task) => task.id,
     getSubRows: subtasksOf,
-    pageSize,
     ...(expanded ? { expanded } : {}),
     ...(onExpandedChange ? { onExpandedChange } : {}),
   })
@@ -773,26 +749,13 @@ const arrayMove = <T,>(items: T[], from: number, to: number) => {
 }
 
 export function RulesTable({
-  grouped = false,
   onMove,
-  sorted = false,
-}: Readonly<{
-  grouped?: boolean
-  onMove?: (move: DataTableRowMove) => void
-  sorted?: boolean
-}>) {
+}: Readonly<{ onMove: (move: DataTableRowMove) => void }>) {
   const [rules, setRules] = useState(initialRules)
   const { table } = useDataTable<RoutingRule>({
     columns: rowReorderColumns,
     data: rules,
     getRowId: (rule) => rule.id,
-    ...(sorted
-      ? {
-          tableOptions: {
-            initialState: { sorting: [{ desc: false, id: 'name' }] },
-          },
-        }
-      : {}),
   })
 
   return (
@@ -800,12 +763,11 @@ export function RulesTable({
       {...dataTablePtBr}
       aria-label="Regras de roteamento"
       onRowMove={(move) => {
-        onMove?.(move)
+        onMove(move)
         setRules((current) => arrayMove(current, move.fromIndex, move.toIndex))
       }}
       rowDragAnnouncements={announcements}
       table={table}
-      {...(grouped ? { getRowGroup: (rule: RoutingRule) => rule.team } : {})}
     />
   )
 }
