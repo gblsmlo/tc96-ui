@@ -6,7 +6,7 @@ export const authorOptions = [
   { fallback: 'AS', label: 'Ana Souza', value: 'ana' },
 ]
 
-export const dueDateFromToday = (dayOffset: number) => {
+const dueDateFromToday = (dayOffset: number) => {
   const now = new Date()
   return new Date(
     Date.UTC(
@@ -40,12 +40,6 @@ export const checklistItems: ChecklistItem[] = [
     id: 'third',
     title: 'Terceira etapa',
   },
-]
-
-export const itemsWithoutMetadata: ChecklistItem[] = [
-  { completed: false, id: 'first', title: 'Primeira etapa' },
-  { completed: true, id: 'second', title: 'Segunda etapa' },
-  { completed: false, id: 'third', title: 'Terceira etapa' },
 ]
 
 export const bareItems: ChecklistItem[] = [

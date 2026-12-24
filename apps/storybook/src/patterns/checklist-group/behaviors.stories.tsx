@@ -1,11 +1,15 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
 import { ChecklistGroup } from '@tc96/patterns'
 import { expect, fireEvent, fn, screen, waitFor, within } from 'storybook/test'
 import { bareItems, ChecklistCanvas } from '../checklist/checklist-fixtures.tsx'
-import { checklistGroupArgs, statusFilter } from './checklist-group-fixtures.ts'
+import {
+  ChecklistGroupBeforeButton,
+  checklistGroupArgs,
+  statusFilter,
+} from './checklist-group-fixtures.tsx'
 import { checklistGroupPtBr } from '../../vocabulary/pt-br/patterns/checklist.ts'
+import preview from '../../../.storybook/preview'
 
-const meta = {
+const meta = preview.meta({
   title: 'Patterns/ChecklistGroup/Behaviors',
   component: ChecklistGroup,
   decorators: [ChecklistCanvas],
@@ -23,13 +27,9 @@ const meta = {
     onItemRename: fn(),
     onNewItemTitleChange: fn(),
   },
-} satisfies Meta<typeof ChecklistGroup>
+})
 
-export default meta
-
-type Story = StoryObj<typeof meta>
-
-export const AddButtonOpensFocusedDraft: Story = {
+export const AddButtonOpensFocusedDraft = meta.story({
   args: { emptyState: 'add-button', items: [] },
   play: async ({ canvas, userEvent }) => {
     await userEvent.click(
@@ -41,9 +41,9 @@ export const AddButtonOpensFocusedDraft: Story = {
       expect(canvas.getByRole('textbox', { name: 'Novo item' })).toHaveFocus(),
     )
   },
-}
+})
 
-export const EscapeOnEmptyDraftRestoresAddButton: Story = {
+export const EscapeOnEmptyDraftRestoresAddButton = meta.story({
   args: { emptyState: 'add-button', items: [] },
   play: async ({ canvas, userEvent }) => {
     await userEvent.click(
@@ -62,18 +62,9 @@ export const EscapeOnEmptyDraftRestoresAddButton: Story = {
       ).toHaveFocus(),
     )
   },
-}
+})
 
-export const HeaderCountsCompleted: Story = {
-  play: async ({ canvas }) => {
-    const heading = within(canvas.getByRole('heading', { level: 2 }))
-
-    await expect(heading.getByText('1/2')).toBeVisible()
-    await expect(heading.getByText('1 de 2 concluídos')).toBeInTheDocument()
-  },
-}
-
-export const AddActionExpandsAndFocusesDraft: Story = {
+export const AddActionExpandsAndFocusesDraft = meta.story({
   play: async ({ canvas, userEvent }) => {
     const toggle = within(canvas.getByRole('heading', { level: 2 })).getByRole(
       'button',
@@ -93,9 +84,9 @@ export const AddActionExpandsAndFocusesDraft: Story = {
     await waitFor(() => expect(input).toHaveFocus())
     await expect(toggle).toHaveAttribute('aria-expanded', 'true')
   },
-}
+})
 
-export const DraftStillCreatesWithoutAddAction: Story = {
+export const DraftStillCreatesWithoutAddAction = meta.story({
   args: { newItemTitle: 'Nova etapa', showAddAction: false },
   play: async ({ args, canvas, userEvent }) => {
     await expect(
@@ -110,9 +101,9 @@ export const DraftStillCreatesWithoutAddAction: Story = {
     await expect(args.onCreate).toHaveBeenCalledOnce()
     await expect(args.onCreate).toHaveBeenLastCalledWith('Nova etapa', false)
   },
-}
+})
 
-export const FilterReportsSelectedValues: Story = {
+export const FilterReportsSelectedValues = meta.story({
   args: { filter: { ...statusFilter, onFilterValuesChange: fn() } },
   play: async ({ args, canvas, userEvent }) => {
     await userEvent.click(
@@ -136,39 +127,23 @@ export const FilterReportsSelectedValues: Story = {
     await userEvent.keyboard('{Escape}{Escape}')
     await waitFor(() => expect(screen.queryByRole('menu')).toBeNull())
   },
-}
+})
 
-export const NarrowingFilterKeepsTheGroup: Story = {
-  args: {
-    emptyState: 'add-button',
-    filter: {
-      ...statusFilter,
-      filterValues: { status: ['open'] },
-      onFilterValuesChange: fn(),
-    },
-    items: [],
-  },
-  play: async ({ canvas }) => {
-    await expect(canvas.getByRole('region', { name: 'Etapas' })).toBeVisible()
-    await expect(
-      canvas.getByRole('button', { name: 'Filtrar etapas (1)' }),
-    ).toBeVisible()
-  },
-}
-
-export const ReadOnlyAddButtonIsSkippedByTab: Story = {
+export const ReadOnlyAddButtonIsSkippedByTab = meta.story({
   args: { emptyState: 'add-button', items: [], readOnly: true },
-  play: async ({ canvas, canvasElement, userEvent }) => {
-    const trigger = canvas.getByRole('button', { name: 'Adicionar etapas' })
+  render: (args) => <ChecklistGroupBeforeButton {...args} />,
+  play: async ({ canvas, userEvent }) => {
+    await expect(
+      canvas.getByRole('button', { name: 'Adicionar etapas' }),
+    ).toBeVisible()
 
-    ;(canvasElement.ownerDocument.activeElement as HTMLElement | null)?.blur()
     await userEvent.tab()
 
-    await expect(trigger).not.toHaveFocus()
+    await expect(canvas.getByRole('button', { name: 'Salvar' })).toHaveFocus()
   },
-}
+})
 
-export const ReadOnlyStillOpensTheFilter: Story = {
+export const ReadOnlyStillOpensTheFilter = meta.story({
   args: {
     filter: { ...statusFilter, onFilterValuesChange: fn() },
     readOnly: true,
@@ -185,4 +160,4 @@ export const ReadOnlyStillOpensTheFilter: Story = {
     await userEvent.keyboard('{Escape}')
     await waitFor(() => expect(screen.queryByRole('menu')).toBeNull())
   },
-}
+})

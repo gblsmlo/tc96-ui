@@ -10,6 +10,7 @@ A controlled checklist in two public components: `Checklist`, a `section` with a
 | `composition/checklist-group/` | `ChecklistGroup`: the `div` root, the `composing` state of `emptyState="add-button"` with its focus restore, and the choice between the group and the add button; its barrel |
 | `components/` | the header, body (read-only or sortable list plus draft row), list (`ol`, wrapped in `Card` in `card`), sortable row, read-only row, draft row, item card with `ChecklistTitle`, metadata, `ChecklistRecordGroup` (the `RecordGroup` with count, `actions`, filter and `+` around the body) and the add button (`ChecklistTrigger`); never public |
 | `lib/` | due-date functions, the progress label, `checklistFilterNarrows` (with `filter.test.ts`), dnd-kit sensors and drag handlers, every class string and `cva` variant |
+| `test/` | `dom.ts`, the document the bun tests of the components draw into |
 | `types/` | `ChecklistItem`, `ChecklistBaseProps` (the props both components share), `ChecklistProps`, `ChecklistGroupProps` and the `ChecklistDensity` and `ChecklistVariant` re-exports |
 | `core.ts` | React-free surface: the types, `ChecklistDueStatus` and the due-date functions; workspace only, not reached from the barrel |
 
@@ -98,11 +99,11 @@ State lives in `data-*` attributes and is styled by their variants, never by a p
 ```bash
 bun fmt --check packages/patterns/src/checklist && bun lint --no-script packages/patterns/src/checklist
 bun run typecheck && bun run lint && bun run public-api:check
-bun test packages/patterns/src/checklist
+bun test --isolate packages/patterns/src/checklist/
 cd apps/storybook && bunx vitest run --project=storybook --project=storybook-dark src/patterns/checklist/ src/patterns/checklist-group/
 ```
 
-Each component has its own story folder: `apps/storybook/src/patterns/checklist/` (`Patterns/Checklist`) and `apps/storybook/src/patterns/checklist-group/` (`Patterns/ChecklistGroup`). The root file of each holds `Default` and the `Doc` page; `layouts`, `variants`, `sizes`, `states` and `behaviors` are `!autodocs` group files, and the shared data is in `checklist/checklist-fixtures.tsx`. Interface tests are the `play` functions of the `Behaviors` stories. All run axe with `test: 'error'`. The only bun test is `lib/filter.test.ts`, for `checklistFilterNarrows`.
+Each component has its own story folder: `apps/storybook/src/patterns/checklist/` (`Patterns/Checklist`) and `apps/storybook/src/patterns/checklist-group/` (`Patterns/ChecklistGroup`). The root file of each holds `Default` and the `Doc` page; `variants` (only in `checklist/`), `sizes`, `states` and `behaviors` are `!autodocs` group files, and the shared data is in `checklist/checklist-fixtures.tsx`. Interface tests are the `play` functions of the `Behaviors` stories; the hidden `checklist/measures.stories.tsx` checks where the drag handle sits. All run axe with `test: 'error'`. The bun tests are `lib/filter.test.ts`, for `checklistFilterNarrows`, and one file beside each component, for what a prop gives with no event: the count, the empty list, the metadata, the due dates and the disabled handle.
 
 ## Pointers
 

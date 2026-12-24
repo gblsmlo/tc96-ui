@@ -1,11 +1,11 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
 import { ChecklistGroup } from '@tc96/patterns'
 import { fn } from 'storybook/test'
 import { ChecklistCanvas } from '../checklist/checklist-fixtures.tsx'
-import { checklistGroupArgs } from './checklist-group-fixtures.ts'
+import { checklistGroupArgs } from './checklist-group-fixtures.tsx'
 import { checklistGroupPtBr } from '../../vocabulary/pt-br/patterns/checklist.ts'
+import preview from '../../../.storybook/preview'
 
-const meta = {
+const meta = preview.meta({
   title: 'Patterns/ChecklistGroup/Sizes',
   component: ChecklistGroup,
   decorators: [ChecklistCanvas],
@@ -22,10 +22,6 @@ const meta = {
     onItemRename: fn(),
     onNewItemTitleChange: fn(),
   },
-} satisfies Meta<typeof ChecklistGroup>
+})
 
-export default meta
-
-type Story = StoryObj<typeof meta>
-
-export const Small: Story = { args: { density: 'sm' } }
+export const Small = meta.story({ args: { density: 'sm' } })
