@@ -1,0 +1,82 @@
+import { describe, expect, test } from 'bun:test'
+import { JSDOM } from 'jsdom'
+import { renderToString } from 'react-dom/server'
+import { GalleryView, type GalleryViewProps } from './gallery-view'
+
+interface Film {
+  id: string
+  title: string
+}
+
+const films: Film[] = [
+  { id: 'f2', title: 'Stalker' },
+  { id: 'f1', title: 'Alien' },
+]
+
+const drawGallery = (
+  records: Film[],
+  props?: Partial<GalleryViewProps<Film>>,
+): HTMLElement => {
+  const { document } = new JSDOM(
+    renderToString(
+      <GalleryView<Film>
+        collection={{
+          getKey: (film) => film.id,
+          getLabel: (film) => film.title,
+          groupings: [],
+          records,
+        }}
+        renderRecord={(film) => <h2>{film.title}</h2>}
+        {...props}
+      />,
+    ),
+  ).window
+  const gallery: HTMLElement | null = document.querySelector(
+    '[data-slot="gallery-view"]',
+  )
+  if (!gallery) throw new Error('The gallery was not drawn.')
+  return gallery
+}
+
+const statusNames = (gallery: HTMLElement) =>
+  [...gallery.querySelectorAll('output')].map((status) =>
+    status.getAttribute('aria-label'),
+  )
+
+describe('GalleryView', () => {
+  test('draws the records in the order of the collection', () => {
+    const gallery = drawGallery(films)
+
+    expect(
+      [...gallery.querySelectorAll('h2')].map((title) => title.textContent),
+    ).toEqual(['Stalker', 'Alien'])
+    expect(gallery.hasAttribute('aria-busy')).toBe(false)
+  })
+
+  test('while loading it is busy and draws four named skeletons, no record', () => {
+    const gallery = drawGallery(films, {
+      loading: true,
+      loadingLabel: 'Loading film',
+    })
+
+    expect(gallery.getAttribute('aria-busy')).toBe('true')
+    expect(statusNames(gallery)).toEqual(Array(4).fill('Loading film'))
+    expect(gallery.querySelectorAll('h2')).toHaveLength(0)
+  })
+
+  test('pageSize wins over loadingCount for the number of skeletons', () => {
+    const gallery = drawGallery([], {
+      loading: true,
+      loadingCount: 2,
+      pageSize: 6,
+    })
+
+    expect(statusNames(gallery)).toHaveLength(6)
+  })
+
+  test('an empty collection draws only the message', () => {
+    const gallery = drawGallery([], { emptyMessage: 'No film yet.' })
+
+    expect(gallery.textContent).toBe('No film yet.')
+  })
+})
