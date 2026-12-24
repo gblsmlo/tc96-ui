@@ -54,7 +54,9 @@ export function FlowStepLibraryItem({
       }}
       type="button"
     >
-      <IconFrame>{icon ?? <KindIcon aria-hidden="true" />}</IconFrame>
+      <IconFrame shape="rounded">
+        {icon ?? <KindIcon aria-hidden="true" />}
+      </IconFrame>
       {collapsed ? null : (
         <span className={flowStepLibraryItemTextClassName}>
           <span className="truncate font-medium">{type.label}</span>

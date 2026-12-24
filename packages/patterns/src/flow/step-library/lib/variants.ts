@@ -34,10 +34,3 @@ export const flowStepLibraryItemTextClassName = 'flex min-w-0 flex-col'
 
 export const flowStepLibraryItemDescriptionClassName =
   'truncate text-muted-foreground text-xs'
-
-export const flowRunCardBodyClassName = 'flex flex-col gap-3 p-3'
-
-export const flowRunCardTextClassName = 'flex min-w-0 flex-1 flex-col gap-0.5'
-
-export const flowRunCardDescriptionClassName =
-  'truncate text-muted-foreground text-xs'

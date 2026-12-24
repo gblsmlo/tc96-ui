@@ -7,7 +7,7 @@ export function LogEntry({
 }: Readonly<{ entry: FlowLogEntry; statusLabel: string }>) {
   return (
     <li
-      className="flex gap-2.5 px-4 py-3"
+      className="flex gap-2.5 px-1 py-2"
       data-slot="flow-inspector-log-entry"
       data-status={entry.status}
     >

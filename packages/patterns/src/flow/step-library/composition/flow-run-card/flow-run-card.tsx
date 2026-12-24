@@ -1,29 +1,23 @@
 'use client'
 
 import { ClockCounterClockwiseIcon } from '@phosphor-icons/react'
-import { Badge, type BadgeProps } from '@tc96/primitives/badge'
-import { Card, CardPanel } from '@tc96/primitives/card'
-import { IconFrame } from '@tc96/primitives/icon-frame'
+import { StatusBadge } from '@tc96/patterns/status-badge/components/status-badge'
+import {
+  FlowCard,
+  FlowCardAction,
+  FlowCardBody,
+  FlowCardDescription,
+  FlowCardHeader,
+  FlowCardHeading,
+  FlowCardMedia,
+  FlowCardTitle,
+} from '@tc96/patterns/flow-card/components/flow-card'
 import { Progress } from '@tc96/primitives/progress'
 import { cn } from '@tc96/utils'
 import { type ReactElement, useId } from 'react'
-import type { FlowRunStatus } from '../../../canvas/core'
+import { flowStatusTypes } from '../../../canvas/core'
 import { defaultFlowRunCardLabels } from '../../core'
-import {
-  flowRunCardBodyClassName,
-  flowRunCardDescriptionClassName,
-  flowRunCardTextClassName,
-} from '../../lib/variants'
 import type { FlowRunCardProps } from '../../types'
-
-const statusBadges: Record<FlowRunStatus, BadgeProps['variant']> = {
-  failed: 'destructive',
-  idle: 'outline',
-  'not-run': 'outline',
-  running: 'outline',
-  skipped: 'outline',
-  success: 'outline',
-}
 
 /** Card with the status and progress of the last run. */
 export function FlowRunCard({
@@ -44,32 +38,36 @@ export function FlowRunCard({
     .replace('{total}', String(run.total))
 
   return (
-    <Card
-      aria-labelledby={titleId}
+    <div
       className={cn('shrink-0', className)}
       data-slot="flow-run-card"
       data-status={run.status}
-      role="region"
     >
-      <CardPanel className={flowRunCardBodyClassName}>
-        <div className="flex items-start gap-3">
-          <IconFrame>
+      <FlowCard
+        aria-labelledby={titleId}
+        data-status={run.status}
+        role="region"
+      >
+        <FlowCardHeader>
+          <FlowCardMedia>
             {icon ?? <ClockCounterClockwiseIcon aria-hidden="true" />}
-          </IconFrame>
-          <div className={flowRunCardTextClassName}>
-            <h3 className="font-medium text-sm" id={titleId}>
+          </FlowCardMedia>
+          <FlowCardHeading>
+            <FlowCardTitle id={titleId} render={<h3 />}>
               {text.title}
-            </h3>
-            <p className={flowRunCardDescriptionClassName}>
-              {run.note ?? summary}
-            </p>
-          </div>
-          <Badge variant={statusBadges[run.status]}>
-            {text.statuses[run.status]}
-          </Badge>
-        </div>
-        <Progress aria-label={`${text.title}: ${percent}%`} value={percent} />
-      </CardPanel>
-    </Card>
+            </FlowCardTitle>
+            <FlowCardDescription>{run.note ?? summary}</FlowCardDescription>
+          </FlowCardHeading>
+          <FlowCardAction>
+            <StatusBadge status={flowStatusTypes[run.status]}>
+              {text.statuses[run.status]}
+            </StatusBadge>
+          </FlowCardAction>
+        </FlowCardHeader>
+        <FlowCardBody>
+          <Progress aria-label={`${text.title}: ${percent}%`} value={percent} />
+        </FlowCardBody>
+      </FlowCard>
+    </div>
   )
 }

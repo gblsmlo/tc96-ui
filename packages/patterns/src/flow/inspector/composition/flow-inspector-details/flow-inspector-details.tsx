@@ -1,7 +1,8 @@
 'use client'
 
 import { Avatar, AvatarFallback, AvatarImage } from '@tc96/primitives/avatar'
-import { cn } from '@tc96/utils'
+import { RecordGroup } from '@tc96/patterns/record-group/composition/record-group/record-group'
+import { RecordGroupRow } from '@tc96/patterns/record-group/composition/record-group-row/record-group-row'
 import type { ReactNode } from 'react'
 import { useFlowInspectorLabels } from '../../store/flow-inspector-context'
 import type { FlowInspectorLabels } from '../../types'
@@ -49,40 +50,24 @@ export function FlowInspectorDetails({
   )
 
   return (
-    <section
-      aria-label={labels.details}
-      className={cn('flex flex-col gap-3', className)}
-      data-slot="flow-inspector-details"
-    >
-      <h3 className="font-medium text-sm">{labels.details}</h3>
-      <dl className="flex flex-col gap-3">
-        {visible.map((item) => (
-          <div
-            className="grid grid-cols-[6.5rem_1fr] items-start gap-3 text-sm"
-            data-slot="flow-inspector-detail"
-            key={item.id}
-          >
-            <dt className="text-muted-foreground">{item.label}</dt>
-            <dd className="min-w-0 break-words">
-              {item.owner ? (
-                <span className="flex items-center gap-2">
-                  <Avatar size="sm">
-                    {item.owner.avatarUrl ? (
-                      <AvatarImage alt="" src={item.owner.avatarUrl} />
-                    ) : null}
-                    <AvatarFallback>
-                      {initialsOf(item.owner.name)}
-                    </AvatarFallback>
-                  </Avatar>
-                  <span className="min-w-0 truncate">{item.owner.name}</span>
-                </span>
-              ) : (
-                item.value
-              )}
-            </dd>
-          </div>
-        ))}
-      </dl>
-    </section>
+    <RecordGroup className={className} title={labels.details} variant="card">
+      {visible.map((item) => (
+        <RecordGroupRow key={item.id} label={item.label}>
+          {item.owner ? (
+            <span className="flex min-w-0 items-center gap-2">
+              <Avatar size="sm">
+                {item.owner.avatarUrl ? (
+                  <AvatarImage alt="" src={item.owner.avatarUrl} />
+                ) : null}
+                <AvatarFallback>{initialsOf(item.owner.name)}</AvatarFallback>
+              </Avatar>
+              <span className="min-w-0 truncate">{item.owner.name}</span>
+            </span>
+          ) : (
+            <span className="min-w-0 break-words">{item.value}</span>
+          )}
+        </RecordGroupRow>
+      ))}
+    </RecordGroup>
   )
 }

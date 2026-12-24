@@ -4,7 +4,11 @@ import { WarningIcon } from '@phosphor-icons/react'
 import { Alert, AlertDescription, AlertTitle } from '@tc96/primitives/alert'
 import { ScrollArea } from '@tc96/primitives/scroll-area'
 import { Sheet, SheetPopup } from '@tc96/primitives/sheet'
-import { Tabs, TabsList, TabsPanel, TabsTab } from '@tc96/primitives/tabs'
+import {
+  SegmentedControl,
+  SegmentedControlItem,
+} from '@tc96/primitives/segmented-control'
+import { Tabs, TabsPanel, TabsPrimitive } from '@tc96/primitives/tabs'
 import { cn } from '@tc96/utils'
 import { type CSSProperties, type ReactNode, useMemo } from 'react'
 import { InspectorHeader } from '../../components/inspector-header'
@@ -102,23 +106,28 @@ export function FlowInspector({
         }}
         value={tab}
       >
-        <div className="border-b px-4">
-          <TabsList
+        <div className="px-4">
+          <TabsPrimitive.List
             aria-label={labels.tabsLabel}
-            className="w-full justify-start py-0"
-            variant="underline"
+            render={<SegmentedControl className="w-full" />}
           >
             {flowInspectorTabs.map((item) => (
-              <TabsTab
-                className="grow-0"
+              <TabsPrimitive.Tab
                 disabled={disabledTabs.includes(item)}
                 key={item}
+                render={(tabProps, state) => (
+                  <SegmentedControlItem
+                    {...tabProps}
+                    className="flex-1 text-foreground"
+                    data-checked={state.active ? '' : undefined}
+                  />
+                )}
                 value={item}
               >
                 {labels.tabs[item]}
-              </TabsTab>
+              </TabsPrimitive.Tab>
             ))}
-          </TabsList>
+          </TabsPrimitive.List>
         </div>
         <ScrollArea className="flex-1" scrollFade>
           {flowInspectorTabs.map((item) => (
@@ -146,7 +155,7 @@ export function FlowInspector({
       </Tabs>
       {children ? (
         <footer
-          className="flex shrink-0 flex-wrap items-center justify-end gap-2 border-t p-4"
+          className="flex shrink-0 flex-wrap items-center justify-end gap-2 border-t bg-muted/72 p-4"
           data-slot="flow-inspector-footer"
         >
           {children}

@@ -1,41 +1,32 @@
 import { PlusIcon } from '@phosphor-icons/react'
 import { Avatar, AvatarFallback, AvatarImage } from '@tc96/primitives/avatar'
-import { Badge, type BadgeProps } from '@tc96/primitives/badge'
-import { Card } from '@tc96/primitives/card'
-import { cn } from '@tc96/utils'
+import {
+  FlowCard,
+  FlowCardAction,
+  FlowCardDescription,
+  FlowCardFooter,
+  FlowCardHeader,
+  FlowCardHeading,
+  FlowCardTitle,
+} from '@tc96/patterns/flow-card/components/flow-card'
 import { Handle, type NodeProps } from '@xyflow/react'
 import { memo, type ReactElement } from 'react'
-import type { FlowRunStatus } from '../core'
+import { StatusBadge } from '@tc96/patterns/status-badge/components/status-badge'
+import { type FlowRunStatus, flowStatusTypes } from '../core'
 import { formatStepDuration, resolveStepKind } from '../lib/steps'
 import { handlePositions } from '../lib/to-react-flow'
 import {
   flowHandleClassName,
   flowNodeAddLeafClassName,
-  flowStatusTextVariants,
-  flowStepNodeDescriptionClassName,
-  flowStepNodeFooterClassName,
-  flowStepNodeHeaderClassName,
-  flowStepNodeTextClassName,
-  flowStepNodeTitleClassName,
-  flowStepNodeVariants,
+  flowStepNodeClassName,
 } from '../lib/variants'
 import { useFlowCanvasContext } from '../store/flow-canvas-context'
 import type { FlowNodeType } from '../types'
 import { FlowControlButton } from './flow-control-button'
-import { FlowStatusIcon } from './flow-status-icon'
 import { FlowStepContextMenu } from './flow-step-context-menu'
 import { FlowStepIcon } from './flow-step-icon'
 import { FlowStepMenu } from './flow-step-menu'
 import { FlowStepToolbar } from './flow-step-toolbar'
-
-const statusBadgeVariants: Record<FlowRunStatus, BadgeProps['variant']> = {
-  failed: 'destructive',
-  idle: 'outline',
-  'not-run': 'outline',
-  running: 'outline',
-  skipped: 'secondary',
-  success: 'outline',
-}
 
 function initials(name: string): string {
   return name
@@ -56,14 +47,13 @@ function FlowStepNodeView({
   const status: FlowRunStatus = step.run?.status ?? 'not-run'
   const positions = handlePositions(direction)
   const vertical = direction === 'vertical'
-  const metrics = step.run?.metrics?.join(' · ')
   const duration =
     step.run?.durationMs === undefined
       ? undefined
       : formatStepDuration(step.run.durationMs)
-  const showFooter = vertical
-    ? Boolean(step.run)
-    : Boolean(step.owner) || duration !== undefined
+  const measure = vertical
+    ? (step.run?.metrics?.join(' · ') ?? duration)
+    : duration
 
   return (
     <>
@@ -75,62 +65,40 @@ function FlowStepNodeView({
         data-status={status}
         step={step}
       >
-        <Card className={cn(flowStepNodeVariants({ selected }))}>
-          <div className={flowStepNodeHeaderClassName}>
+        <FlowCard className={flowStepNodeClassName} selected={selected}>
+          <FlowCardHeader>
             <FlowStepIcon aria-hidden="true" kind={kind} step={step} />
-            <div className={flowStepNodeTextClassName}>
-              <span className={flowStepNodeTitleClassName}>{step.name}</span>
+            <FlowCardHeading>
+              <FlowCardTitle>{step.name}</FlowCardTitle>
               {step.description ? (
-                <span className={flowStepNodeDescriptionClassName}>
-                  {step.description}
-                </span>
+                <FlowCardDescription>{step.description}</FlowCardDescription>
               ) : null}
-            </div>
+            </FlowCardHeading>
             {stepMenu ? (
-              <FlowStepMenu step={step} />
-            ) : (
-              <Badge variant={statusBadgeVariants[status]}>
-                {labels.statuses[status]}
-              </Badge>
-            )}
-          </div>
-          {showFooter ? (
-            <div className={flowStepNodeFooterClassName}>
-              {vertical ? (
-                <>
-                  <span className={flowStatusTextVariants({ status })}>
-                    <FlowStatusIcon aria-hidden="true" status={status} />
-                    <span className="truncate">
-                      {metrics ?? labels.statuses[status]}
-                    </span>
-                  </span>
-                  <Badge
-                    className="ms-auto"
-                    variant={statusBadgeVariants[status]}
-                  >
-                    {labels.statuses[status]}
-                  </Badge>
-                </>
-              ) : (
-                <>
-                  {step.owner ? (
-                    <Avatar size="sm">
-                      {step.owner.avatarUrl ? (
-                        <AvatarImage alt="" src={step.owner.avatarUrl} />
-                      ) : null}
-                      <AvatarFallback>
-                        {initials(step.owner.name)}
-                      </AvatarFallback>
-                    </Avatar>
-                  ) : null}
-                  {duration ? (
-                    <span className="ms-auto tabular-nums">{duration}</span>
-                  ) : null}
-                </>
-              )}
-            </div>
-          ) : null}
-        </Card>
+              <FlowCardAction>
+                <FlowStepMenu step={step} />
+              </FlowCardAction>
+            ) : null}
+          </FlowCardHeader>
+          <FlowCardFooter>
+            <StatusBadge status={flowStatusTypes[status]}>
+              {labels.statuses[status]}
+            </StatusBadge>
+            {measure ? (
+              <span className="min-w-0 truncate text-muted-foreground tabular-nums">
+                {measure}
+              </span>
+            ) : null}
+            {step.owner ? (
+              <Avatar className="ms-auto" size="sm">
+                {step.owner.avatarUrl ? (
+                  <AvatarImage alt="" src={step.owner.avatarUrl} />
+                ) : null}
+                <AvatarFallback>{initials(step.owner.name)}</AvatarFallback>
+              </Avatar>
+            ) : null}
+          </FlowCardFooter>
+        </FlowCard>
       </FlowStepContextMenu>
       {kind === 'trigger' ? null : (
         <Handle

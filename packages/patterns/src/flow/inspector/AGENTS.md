@@ -8,14 +8,14 @@ The side panel of the details of a flow step: `FlowInspector` (the frame: header
 | --- | --- |
 | `composition/flow-inspector/` | `FlowInspector` and its barrel |
 | `composition/flow-inspector-details/`, `-status/`, `-logs/` | the three renderers, each with its barrel |
-| `components/` | `inspector-header.tsx` (icon, title, badge, actions, close button), `stat-grid.tsx` (a titled `dl` of label and value), `log-entry.tsx`, `status-icon.tsx` |
+| `components/` | `inspector-header.tsx` (icon, title, badge, actions, close button), `log-entry.tsx`, `status-icon.tsx` |
 | `hooks/` | `use-inspector-dock.ts`: `useMediaQuery('md')` |
-| `lib/` | `labels.ts` (English defaults) and `variants.ts` (status to `Badge` variant and icon color) |
+| `lib/` | `labels.ts` (English defaults) and `variants.ts` (status icon color) |
 | `store/` | `flow-inspector-context.ts`: the merged `labels` and `onClose` for the parts inside a `FlowInspector` |
 | `types/` | `FlowInspectorLabels` |
 | `core.ts` | React-free surface: `FlowInspectorTab`, `FlowLogEntry`, `FlowLogFilter`, `FlowStepStats`, `flowStepAbandonment`, `formatFlowDuration`, with `core.test.ts` |
 
-Import direction: `composition/` → `components/`, `hooks/`, `lib/`, `store/`, `types/`, `core.ts`; `components/` → `lib/`, `store/`, `core.ts`; `store/` → `lib/`, `types/`. The only import from another pattern is `../canvas/core`, as types (`FlowRunStatus`), so the registry item ships that file and never `@xyflow/react`.
+Import direction: `composition/` → `components/`, `hooks/`, `lib/`, `store/`, `types/`, `core.ts`; `components/` → `lib/`, `store/`, `core.ts`; `store/` → `lib/`, `types/`. From other patterns it imports `../canvas/core` (`FlowRunStatus`, `flowStatusTypes`) and, by file path, `RecordGroup` and `RecordGroupRow` of `patterns/record-group`, so details, status and logs look like a record preview; it never imports `@xyflow/react`.
 
 ## Dependents
 
@@ -45,11 +45,11 @@ Renderers:
 | `data-slot="flow-inspector"`, `data-docked` | the `aside`, or the `SheetPopup` (no `data-docked`) |
 | `data-slot="flow-inspector-body"`, `flow-inspector-header`, `flow-inspector-footer` | the frame parts |
 | `data-slot="flow-inspector-details"`, `flow-inspector-detail` | the list and each pair |
-| `data-slot="flow-inspector-status"`, `flow-inspector-stat-grid`, `flow-inspector-status-note` | the status renderer, each group and the note |
+| `data-slot="flow-inspector-status"`, `flow-inspector-status-note` | the status renderer and the note; each group is a `record-group` |
 | `data-slot="flow-inspector-logs"`, `flow-inspector-log-list`, `flow-inspector-log-entry` (`data-status`), `flow-inspector-logs-empty` | the logs renderer |
 | `data-slot="flow-status-icon"`, `data-status` | the state icon |
 
-- The tab list sits in a `div` with the `border-b`, because a border class on `TabsList` is a COSS override. Colors are theme tokens only: status icons use `--*-foreground` (4.5:1 or more on `background`), never a palette class.
+- The tabs are the COSS `SegmentedControl` over the Base UI `Tabs`, as in `RecordPreviewView`. The details, the status groups and the log list are `card` record groups. Colors are theme tokens only: status icons use `--*-foreground` (4.5:1 or more on `background`), never a palette class.
 - The `Alert` icon takes `[&>svg]:text-warning-foreground` because COSS `--warning` is 1.99:1 on the light background. The ratios are in `docs/architecture/tc96-ui.md`, section "Patterns: Flow Inspector".
 - The owner initials of `AvatarFallback` in `flow-inspector-details` use `text-foreground`, the same fix as the canvas node (`muted-foreground` on `bg-border` is 4,25:1 in the dark theme).
 

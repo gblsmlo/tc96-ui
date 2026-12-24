@@ -1,4 +1,4 @@
-import { IconFrame } from '@tc96/primitives/icon-frame'
+import { FlowCardMedia } from '@tc96/patterns/flow-card/components/flow-card'
 import { cn } from '@tc96/utils'
 import type { ReactElement } from 'react'
 import type { FlowStep, FlowStepKind } from '../core'
@@ -13,13 +13,12 @@ export function FlowStepIcon({
   const { icons } = useFlowCanvasContext('FlowStepIcon')
   const Fallback = flowKindIcons[kind] ?? flowFallbackIcon
   return (
-    <IconFrame
+    <FlowCardMedia
       className={cn(flowStepNodeIconVariants({ kind }))}
       data-kind={kind}
-      shape="rounded"
       variant="plain"
     >
       {icons[step.type] ?? <Fallback />}
-    </IconFrame>
+    </FlowCardMedia>
   )
 }
