@@ -1,29 +1,25 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
-import { recordDialogControlArgs } from './record-dialog-controls.ts'
-import { ComposedRecordDialog } from './record-dialog-playground.tsx'
+import { RecordDialog } from '@tc96/patterns'
+import preview from '../../../.storybook/preview'
+import { metaComponent } from '../../test-utils/meta-component'
+import {
+  ComposedRecordDialog,
+  recordDialogArgs,
+  type RecordDialogStoryArgs,
+} from './record-dialog-fixtures'
 
-const meta = {
-  parameters: { controls: { disable: true } },
+const meta = preview.type<{ args: RecordDialogStoryArgs }>().meta({
+  args: recordDialogArgs,
+  component: metaComponent<RecordDialogStoryArgs>(RecordDialog),
+  parameters: { docs: { story: { height: '640px', inline: false } } },
+  render: (args) => <ComposedRecordDialog {...args} />,
   tags: ['!autodocs'],
   title: 'Patterns/RecordDialog/States',
-} satisfies Meta
+})
 
-export default meta
+/** The record cannot be saved yet; the user can still fill it in or cancel. */
+export const SubmitDisabled = meta.story({ args: { submitDisabled: true } })
 
-type Story = StoryObj<typeof meta>
-
-export const Disabled: Story = {
-  render: () => (
-    <ComposedRecordDialog {...recordDialogControlArgs} submitDisabled />
-  ),
-}
-
-export const ErrorMessage: Story = {
-  name: 'Error',
-  render: () => (
-    <ComposedRecordDialog
-      {...recordDialogControlArgs}
-      errorMessage="Could not create the project."
-    />
-  ),
-}
+/** The save failed; the user reads why and can try again. */
+export const ErrorMessage = meta.story({
+  args: { errorMessage: 'Could not create the project.' },
+})

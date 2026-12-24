@@ -45,7 +45,7 @@ bun scripts/bench/gallery.bench.ts --compare scripts/bench/results/gallery.base.
 
 Run the bench when rendering changed: `--gate` exits 1 when a render counter rose or a scenario disappeared; timing only warns. Regenerate the baseline with `--json` on an idle machine and update `README.md` in the same change.
 
-The `Patterns/Gallery/Behavior` plays read `collection/fixtures/documents.ts`.
+The `Patterns/Gallery/Behaviors` plays read `collection/fixtures/documents.ts`.
 
 ## Pointers
 

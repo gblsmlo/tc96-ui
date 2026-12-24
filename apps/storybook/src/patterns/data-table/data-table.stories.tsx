@@ -1,4 +1,3 @@
-import type { StoryObj } from '@storybook/react-vite'
 import {
   DataTable,
   DataTableCell,
@@ -8,36 +7,20 @@ import {
   DataTableTitle,
   DataTableTitleCell,
 } from '@tc96/patterns'
-import { DataTableCanvas } from './data-table-canvas.tsx'
+import preview from '../../../.storybook/preview'
+import { metaComponent } from '../../test-utils/meta-component'
 import {
-  type DataTableControls,
-  type DataTableStoryMeta,
-  dataTableControlArgs,
-  dataTableControlArgTypes,
-} from './data-table-controls.ts'
-import { PlaygroundDataTable } from './data-table-playground.tsx'
+  ComposedDataTable,
+  dataTableArgs,
+  DataTableCanvas,
+  type DataTableStoryArgs,
+} from './data-table-fixtures'
 
-const meta = {
-  args: {
-    ...dataTableControlArgs,
-    emptyMessage: 'Nenhuma tarefa para exibir.',
-  },
-  argTypes: {
-    ...dataTableControlArgTypes,
-    footer: {
-      control: 'boolean',
-      description:
-        'Gives Tarefa and Estimativa `meta.aggregations`, which adds the footer with a count and a sum.',
-    },
-  },
-  component: DataTable,
+const meta = preview.type<{ args: DataTableStoryArgs }>().meta({
+  args: dataTableArgs,
+  component: metaComponent<DataTableStoryArgs>(DataTable),
   decorators: [DataTableCanvas],
-  parameters: {
-    controls: {
-      exclude: ['empty', 'loading', 'resizable', 'selectedRow'],
-    },
-  },
-  render: (args: DataTableControls) => <PlaygroundDataTable {...args} />,
+  render: (args) => <ComposedDataTable {...args} />,
   subcomponents: {
     DataTableCell,
     DataTableColumnsSubmenu,
@@ -46,13 +29,8 @@ const meta = {
     DataTableTitle,
     DataTableTitleCell,
   },
+  tags: ['autodocs'],
   title: 'Patterns/DataTable',
-} satisfies DataTableStoryMeta<DataTableControls>
+})
 
-export default meta
-
-type Story = StoryObj<DataTableControls>
-
-export const Default: Story = {
-  tags: ['!dev', '!test'],
-}
+export const Default = meta.story()

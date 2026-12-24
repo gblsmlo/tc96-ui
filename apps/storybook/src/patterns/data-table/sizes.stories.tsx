@@ -1,35 +1,22 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
-import { DataTableCanvas } from './data-table-canvas.tsx'
+import { DataTable } from '@tc96/patterns'
+import preview from '../../../.storybook/preview'
+import { metaComponent } from '../../test-utils/meta-component'
 import {
-  type DataTableControls,
-  dataTableControlArgs,
-} from './data-table-controls.ts'
-import { PlaygroundDataTable } from './data-table-playground.tsx'
+  ComposedDataTable,
+  dataTableArgs,
+  DataTableCanvas,
+  type DataTableStoryArgs,
+} from './data-table-fixtures'
 
-const taskArgs: DataTableControls = {
-  ...dataTableControlArgs,
-  emptyMessage: 'Nenhuma tarefa para exibir.',
-}
-
-const meta = {
+const meta = preview.type<{ args: DataTableStoryArgs }>().meta({
+  args: dataTableArgs,
+  component: metaComponent<DataTableStoryArgs>(DataTable),
   decorators: [DataTableCanvas],
-  parameters: { controls: { disable: true } },
+  render: (args) => <ComposedDataTable {...args} />,
   tags: ['!autodocs'],
   title: 'Patterns/DataTable/Sizes',
-} satisfies Meta
+})
 
-export default meta
+export const Compact = meta.story({ args: { density: 'compact' } })
 
-type Story = StoryObj<typeof meta>
-
-export const Medium: Story = {
-  render: () => <PlaygroundDataTable {...taskArgs} density="medium" />,
-}
-
-export const Compact: Story = {
-  render: () => <PlaygroundDataTable {...taskArgs} density="compact" />,
-}
-
-export const Comfortable: Story = {
-  render: () => <PlaygroundDataTable {...taskArgs} density="comfortable" />,
-}
+export const Comfortable = meta.story({ args: { density: 'comfortable' } })
