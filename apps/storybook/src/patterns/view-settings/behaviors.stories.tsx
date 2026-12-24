@@ -514,6 +514,8 @@ export const MultiChoiceChecksEachOptionAndKeepsTheMenuOpen: Story = {
       name: 'Frontend',
     })
     const backend = screen.getByRole('menuitemcheckbox', { name: 'Backend' })
+    const all = screen.getByRole('menuitemcheckbox', { name: 'Qualquer' })
+    await expect(all).toHaveAttribute('aria-checked', 'true')
     await expect(frontend).toHaveAttribute('aria-checked', 'false')
     await userEvent.click(frontend)
     await userEvent.click(backend)
@@ -521,6 +523,7 @@ export const MultiChoiceChecksEachOptionAndKeepsTheMenuOpen: Story = {
       expect(frontend).toHaveAttribute('aria-checked', 'true')
       expect(backend).toHaveAttribute('aria-checked', 'true')
     })
+    await expect(all).toHaveAttribute('aria-checked', 'false')
     await expect(frontend).toBeVisible()
     await userEvent.click(frontend)
     await waitFor(() =>

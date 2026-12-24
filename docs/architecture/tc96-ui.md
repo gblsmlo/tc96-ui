@@ -722,7 +722,7 @@ Decidido em 2026-11-24: o pattern `rich-text-editor` continua no lugar, com as p
 
 Decidido em 2026-12-02, a pedido do dono: a família `records/` foi desfeita. `record-dialog`, `record-group` e `record-preview` são patterns independentes no topo de `packages/patterns/src/`, com pasta igual ao nome do item do registry, e nas stories viram `Patterns/RecordDialog`, `Patterns/RecordGroup` e `Patterns/RecordPreview`.
 
-Decidido em 2026-12-06, a pedido do dono: o chevron do `RecordGroup` e do `RecordGroupSubgroup` fica sempre logo depois do título (no subgrupo, no fim do gatilho, depois de `count` e `meta`). A prop `chevron` e a posição `start` saíram, então deixa de valer o que a entrada de 2026-10-14 diz sobre o chevron encostar na borda esquerda do grupo: no `plain`, o título e os rótulos das linhas é que partilham essa borda. A story `ChevronFollowsTheTitle` mede a posição.
+Decidido em 2026-12-06, a pedido do dono: o chevron do `RecordGroup` e do `RecordGroupSubgroup` fica sempre logo depois do título (no subgrupo, no fim do gatilho, depois de `count` e `meta`). A prop `chevron` e a posição `start` saíram, então deixa de valer o que a entrada de 2026-10-14 diz sobre o chevron encostar na borda esquerda do grupo: no `plain`, o título e os rótulos das linhas é que partilham essa borda. A story `ChevronSitsAfterTheTitle` mede a posição.
 
 ## Domínio de dados: definição sobre a collection view
 

@@ -104,5 +104,5 @@
       "cardinality": "one"
     }
   ],
-  "reference": "patterns-recordgroup--list"
+  "reference": "patterns-recordgroup--default"
 }
