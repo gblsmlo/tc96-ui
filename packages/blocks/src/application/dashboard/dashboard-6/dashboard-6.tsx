@@ -1,5 +1,5 @@
 import { CategoryBarChart } from '@tc96/patterns/charts/category-bar-chart'
-import { StateSurface } from '@tc96/patterns/surfaces/state/composition/state-surface/state-surface'
+import { StateSurface } from '@tc96/patterns/state-surface/composition/state-surface/state-surface'
 import { renderAnchor } from '@tc96/primitives/render-anchor'
 import {
   Table,

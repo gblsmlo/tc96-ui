@@ -1,13 +1,13 @@
 import { CameraIcon } from '@phosphor-icons/react'
 import { Avatar, AvatarFallback } from '@tc96/primitives/avatar'
-import { SettingsFields } from '@tc96/patterns/surfaces/settings/composition/settings-fields/settings-fields'
-import { SettingsRow } from '@tc96/patterns/surfaces/settings/composition/settings-row/settings-row'
-import { SettingsSection } from '@tc96/patterns/surfaces/settings/composition/settings-section/settings-section'
+import { SettingsFields } from '@tc96/patterns/setting-surface/composition/settings-fields/settings-fields'
+import { SettingsRow } from '@tc96/patterns/setting-surface/composition/settings-row/settings-row'
+import { SettingsSection } from '@tc96/patterns/setting-surface/composition/settings-section/settings-section'
 import {
   SettingsSectionDescription,
   SettingsSectionHeader,
   SettingsSectionTitle,
-} from '@tc96/patterns/surfaces/settings/composition/settings-section/settings-section-header'
+} from '@tc96/patterns/setting-surface/composition/settings-section/settings-section-header'
 import { cn } from '@tc96/utils'
 import { settingsLoadState } from '../../shared/settings-load-state'
 import { defaultSettingsAccount1Labels } from './labels'

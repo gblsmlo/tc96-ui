@@ -6,15 +6,15 @@ import { SelectProperty } from '@tc96/patterns/properties/display/select/select-
 import { RecordDialog } from '@tc96/patterns/record-dialog/composition/record-dialog/record-dialog'
 import { RecordDialogHeadline } from '@tc96/patterns/record-dialog/composition/record-dialog/record-dialog-headline'
 import { RecordGroupRow } from '@tc96/patterns/record-group/composition/record-group-row/record-group-row'
-import { SettingsCollapsed } from '@tc96/patterns/surfaces/settings/composition/settings-collapsed/settings-collapsed'
-import { SettingsFields } from '@tc96/patterns/surfaces/settings/composition/settings-fields/settings-fields'
-import { SettingsRow } from '@tc96/patterns/surfaces/settings/composition/settings-row/settings-row'
-import { SettingsSection } from '@tc96/patterns/surfaces/settings/composition/settings-section/settings-section'
+import { SettingsCollapsed } from '@tc96/patterns/setting-surface/composition/settings-collapsed/settings-collapsed'
+import { SettingsFields } from '@tc96/patterns/setting-surface/composition/settings-fields/settings-fields'
+import { SettingsRow } from '@tc96/patterns/setting-surface/composition/settings-row/settings-row'
+import { SettingsSection } from '@tc96/patterns/setting-surface/composition/settings-section/settings-section'
 import {
   SettingsSectionDescription,
   SettingsSectionHeader,
   SettingsSectionTitle,
-} from '@tc96/patterns/surfaces/settings/composition/settings-section/settings-section-header'
+} from '@tc96/patterns/setting-surface/composition/settings-section/settings-section-header'
 import { cn } from '@tc96/utils'
 import { useState } from 'react'
 import { settingsLoadState } from '../../shared/settings-load-state'

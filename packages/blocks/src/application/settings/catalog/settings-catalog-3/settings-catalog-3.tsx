@@ -1,13 +1,13 @@
 import { Badge } from '@tc96/primitives/badge'
 import { Button } from '@tc96/primitives/button'
 import { Group, GroupSeparator } from '@tc96/primitives/group'
-import { SettingsSection } from '@tc96/patterns/surfaces/settings/composition/settings-section/settings-section'
+import { SettingsSection } from '@tc96/patterns/setting-surface/composition/settings-section/settings-section'
 import {
   SettingsSectionDescription,
   SettingsSectionHeader,
   SettingsSectionTitle,
-} from '@tc96/patterns/surfaces/settings/composition/settings-section/settings-section-header'
-import { StateSurface } from '@tc96/patterns/surfaces/state/composition/state-surface/state-surface'
+} from '@tc96/patterns/setting-surface/composition/settings-section/settings-section-header'
+import { StateSurface } from '@tc96/patterns/state-surface/composition/state-surface/state-surface'
 import { Text } from '@tc96/primitives/text'
 import { cn } from '@tc96/utils'
 import { settingsLoadState } from '../../shared/settings-load-state'

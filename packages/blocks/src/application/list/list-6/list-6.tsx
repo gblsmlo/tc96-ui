@@ -8,7 +8,7 @@ import {
   InputGroupAddon,
   InputGroupInput,
 } from '@tc96/primitives/input-group'
-import { StateSurface } from '@tc96/patterns/surfaces/state/composition/state-surface/state-surface'
+import { StateSurface } from '@tc96/patterns/state-surface/composition/state-surface/state-surface'
 import {
   Table,
   TableBody,

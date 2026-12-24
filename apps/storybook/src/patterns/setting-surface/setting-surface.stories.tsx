@@ -7,21 +7,27 @@ import {
   SettingsSectionHeader,
   SettingsSectionTitle,
 } from '@tc96/patterns'
-import preview from '../../../../.storybook/preview'
+import preview from '../../../.storybook/preview'
 import {
+  GeneralRows,
   generalHeader,
-  generalSettings,
-  settingsIcons,
+  type LeadingArgs,
+  leadingArgTypes,
+  SettingSurfaceCanvas,
   settingsParameters,
-} from './settings-fixtures.tsx'
+} from './setting-surface-fixtures.tsx'
 
-const meta = preview.meta({
-  args: {
-    children: <SettingsFields icons={settingsIcons} schema={generalSettings} />,
-    header: generalHeader,
-  },
+const meta = preview.type<{ args: LeadingArgs }>().meta({
+  args: { header: generalHeader, leading: 'icon' },
+  argTypes: leadingArgTypes,
   component: SettingsSection,
+  decorators: [SettingSurfaceCanvas],
   parameters: settingsParameters,
+  render: ({ leading, ...args }) => (
+    <SettingsSection {...args}>
+      <GeneralRows leading={leading} />
+    </SettingsSection>
+  ),
   subcomponents: {
     SettingsCollapsed,
     SettingsFields,
@@ -31,7 +37,7 @@ const meta = preview.meta({
     SettingsSectionTitle,
   },
   tags: ['autodocs'],
-  title: 'Patterns/Surfaces/Settings',
+  title: 'Patterns/SettingSurface',
 })
 
 export const Default = meta.story()

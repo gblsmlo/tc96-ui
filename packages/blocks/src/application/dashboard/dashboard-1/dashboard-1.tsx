@@ -3,7 +3,7 @@ import { BarChart } from '@tc96/patterns/charts/bar-chart'
 import { ChartLegend } from '@tc96/patterns/charts/chart-legend'
 import { DonutChart } from '@tc96/patterns/charts/donut-chart'
 import { chartColor } from '@tc96/patterns/charts/lib/chart-theme'
-import { StateSurface } from '@tc96/patterns/surfaces/state/composition/state-surface/state-surface'
+import { StateSurface } from '@tc96/patterns/state-surface/composition/state-surface/state-surface'
 import {
   Table,
   TableBody,

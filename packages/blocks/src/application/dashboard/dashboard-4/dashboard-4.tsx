@@ -12,7 +12,7 @@ import type { AmountFormatOptions } from '@tc96/core/helpers/format'
 import { resolveInitials } from '@tc96/core/helpers/initials'
 import { Sparkline } from '@tc96/patterns/charts/sparkline'
 import { MetricWidget } from '@tc96/patterns/stats/metric-widget'
-import { StateSurface } from '@tc96/patterns/surfaces/state/composition/state-surface/state-surface'
+import { StateSurface } from '@tc96/patterns/state-surface/composition/state-surface/state-surface'
 import {
   clampRatio,
   ProgressRing,

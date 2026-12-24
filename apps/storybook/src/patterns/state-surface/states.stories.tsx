@@ -1,14 +1,14 @@
 import { StateSurface } from '@tc96/patterns'
 import { Button } from '@tc96/primitives/button'
-import preview from '../../../../.storybook/preview'
-import { stateSurfaceArgs } from './state-fixtures.tsx'
+import preview from '../../../.storybook/preview'
+import { stateSurfaceArgs } from './state-surface-fixtures.tsx'
 
 const meta = preview.meta({
   args: stateSurfaceArgs,
   component: StateSurface,
   parameters: { layout: 'padded' },
   tags: ['!autodocs'],
-  title: 'Patterns/Surfaces/State/States',
+  title: 'Patterns/StateSurface/States',
 })
 
 /** There are records, and the search or the filters match none. */

@@ -1,6 +1,0 @@
-{
-  "pattern": "surfaces/settings",
-  "nodes": [{ "id": "SettingsFields", "from": "@tc96/patterns" }],
-  "edges": [],
-  "reference": "patterns-surfaces-settings--default"
-}

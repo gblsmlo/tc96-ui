@@ -1,10 +1,10 @@
 import { BellIcon, TextTIcon, TranslateIcon } from '@phosphor-icons/react'
-import { SettingsFields } from '@tc96/patterns/surfaces/settings/composition/settings-fields/settings-fields'
-import { SettingsSection } from '@tc96/patterns/surfaces/settings/composition/settings-section/settings-section'
+import { SettingsFields } from '@tc96/patterns/setting-surface/composition/settings-fields/settings-fields'
+import { SettingsSection } from '@tc96/patterns/setting-surface/composition/settings-section/settings-section'
 import {
   SettingsSectionHeader,
   SettingsSectionTitle,
-} from '@tc96/patterns/surfaces/settings/composition/settings-section/settings-section-header'
+} from '@tc96/patterns/setting-surface/composition/settings-section/settings-section-header'
 import { cn } from '@tc96/utils'
 import { settingsLoadState } from '../../shared/settings-load-state'
 import { defaultSettingsPreference2Labels } from './labels'

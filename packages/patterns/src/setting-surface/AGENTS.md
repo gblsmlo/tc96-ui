@@ -17,8 +17,8 @@ Import direction: `composition/` → `core.ts` → `lib/`; `composition/settings
 
 ## Dependents
 
-- `packages/patterns/src/index.ts` re-exports `surfaces/settings/index`.
-- `packages/registry/src/manifest.ts` (`patternSources`) and `scripts/test-patterns.ts` list the folder `surfaces/settings` for the registry item `settings`; `packages/registry/src/manifest.test.ts` builds the item and asserts it ships `elements/src/text.tsx`. Renaming the folder breaks the registry and the pattern test run.
+- `packages/patterns/src/index.ts` re-exports `setting-surface/index`.
+- `packages/registry/src/manifest.ts` (`patternSources`) and `scripts/test-patterns.ts` list the folder `setting-surface` for the registry item `settings`; `packages/registry/src/manifest.test.ts` builds the item and asserts it ships `elements/src/text.tsx`. Renaming the folder breaks the registry and the pattern test run.
 
 ## Invariants
 
@@ -67,13 +67,13 @@ Import direction: `composition/` → `core.ts` → `lib/`; `composition/settings
 ## Verify
 
 ```bash
-bun fmt --check packages/patterns/src/surfaces/settings && bun lint --no-script packages/patterns/src/surfaces/settings
+bun fmt --check packages/patterns/src/setting-surface && bun lint --no-script packages/patterns/src/setting-surface
 bun run typecheck && bun run lint && bun run public-api:check
-bun test --isolate packages/patterns/src/surfaces/settings packages/registry
-cd apps/storybook && bunx vitest run --project=storybook --project=storybook-dark src/patterns/surfaces/settings
+bun test --isolate packages/patterns/src/setting-surface packages/registry
+cd apps/storybook && bunx vitest run --project=storybook --project=storybook-dark src/patterns/setting-surface
 ```
 
-The schema functions are tested by `lib/settings-schema.test.ts`, and what a prop gives with no event (names, landmarks, slots, icons) by `settings.test.tsx`. The stories are in `apps/storybook/src/patterns/surfaces/settings/`: `Default` is a section over `SettingsFields`, `Groups` a body of `SettingsCollapsed`, and `Behaviors` proves that each control reports only a real change.
+The schema functions are tested by `lib/settings-schema.test.ts`, and what a prop gives with no event (names, landmarks, slots, icons) by `settings.test.tsx`. The stories are in `apps/storybook/src/patterns/setting-surface/`: `Default` is a section over `SettingsRow`s, `Groups` a body of `SettingsCollapsed`, both with a `leading` control (none, an icon or an `IconFrame`), and `Behaviors` renders `SettingsFields` and proves that each control reports only a real change.
 
 ## Pointers
 

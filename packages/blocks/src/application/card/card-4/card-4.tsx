@@ -1,7 +1,7 @@
 import { Badge } from '@tc96/primitives/badge'
 import { Button } from '@tc96/primitives/button'
 import { CardPanel } from '@tc96/primitives/card'
-import { StateSurface } from '@tc96/patterns/surfaces/state/composition/state-surface/state-surface'
+import { StateSurface } from '@tc96/patterns/state-surface/composition/state-surface/state-surface'
 import { AvatarStack } from '@tc96/patterns/widgets/shared/avatar-stack'
 import { WidgetShell } from '@tc96/patterns/widgets/shared/widget-shell'
 import { useId } from 'react'

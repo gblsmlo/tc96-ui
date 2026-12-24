@@ -1,5 +1,5 @@
 import { Button } from '@tc96/primitives/button'
-import { StateSurface } from '@tc96/patterns/surfaces/state/composition/state-surface/state-surface'
+import { StateSurface } from '@tc96/patterns/state-surface/composition/state-surface/state-surface'
 import type { ReactNode } from 'react'
 import { SettingsSkeleton } from './settings-skeleton'
 import type { SettingsLoadLabels, SettingsLoadProps } from './types'

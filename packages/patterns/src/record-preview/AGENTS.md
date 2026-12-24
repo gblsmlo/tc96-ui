@@ -14,7 +14,7 @@ A controlled, modal right-side sheet that previews a record (`RecordPreview`) wi
 | `composition/record-preview-cover/` | `RecordPreviewCover` and its barrel |
 | `components/` | `RecordPreviewAction` (the open button, on the COSS `Button` and `Tooltip`), `RecordPreviewMoreMenu` (the more button, on the COSS `Menu`) and `RecordPreviewSections` (the sections of one column: a `RecordGroupView` per `group`, the `slots` node per `slot`, inside `RecordPreviewBody`); not exported |
 
-Import direction: `composition/` → `components/`, `lib/` and `core.ts`; `components/record-preview-sections.tsx` → `composition/record-preview-body/`; `RecordPreview` → `components/`. The pattern imports COSS (`button`, `menu`, `sheet`, `tooltip`), `StateSurface` from `patterns/surfaces/state`, `RecordGroupView` from `patterns/record-group/composition/record-group-view` (in `components/record-preview-sections.tsx`) with its props, schema types and `resolveRecordGroupIcon`, all by file path, `@tc96/utils` (`cn`) and `@phosphor-icons/react`.
+Import direction: `composition/` → `components/`, `lib/` and `core.ts`; `components/record-preview-sections.tsx` → `composition/record-preview-body/`; `RecordPreview` → `components/`. The pattern imports COSS (`button`, `menu`, `sheet`, `tooltip`), `StateSurface` from `patterns/state-surface`, `RecordGroupView` from `patterns/record-group/composition/record-group-view` (in `components/record-preview-sections.tsx`) with its props, schema types and `resolveRecordGroupIcon`, all by file path, `@tc96/utils` (`cn`) and `@phosphor-icons/react`.
 
 ## Dependents
 

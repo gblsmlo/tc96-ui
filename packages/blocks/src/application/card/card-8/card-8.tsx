@@ -10,7 +10,7 @@ import {
   CardFrameTitle,
   CardPanel,
 } from '@tc96/primitives/card'
-import { StateSurface } from '@tc96/patterns/surfaces/state/composition/state-surface/state-surface'
+import { StateSurface } from '@tc96/patterns/state-surface/composition/state-surface/state-surface'
 import { AvatarStack } from '@tc96/patterns/widgets/shared/avatar-stack'
 import { Separator } from '@tc96/primitives/separator'
 import { useId } from 'react'

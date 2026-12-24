@@ -1,7 +1,7 @@
 import { ArrowDownLeftIcon, ArrowUpRightIcon } from '@phosphor-icons/react'
 import { formatDate, parseIsoDate } from '@tc96/core/helpers/date'
 import { List } from '@tc96/patterns/list/composition/list/list'
-import { StateSurface } from '@tc96/patterns/surfaces/state/composition/state-surface/state-surface'
+import { StateSurface } from '@tc96/patterns/state-surface/composition/state-surface/state-surface'
 import { Amount } from '@tc96/patterns/widgets/shared/amount'
 import { Tabs, TabsList, TabsTab } from '@tc96/primitives/tabs'
 import { cn } from '@tc96/utils'

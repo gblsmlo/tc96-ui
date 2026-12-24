@@ -1,6 +1,6 @@
 import { Badge } from '@tc96/primitives/badge'
 import { formatDate, parseIsoDate } from '@tc96/core/helpers/date'
-import { StateSurface } from '@tc96/patterns/surfaces/state/composition/state-surface/state-surface'
+import { StateSurface } from '@tc96/patterns/state-surface/composition/state-surface/state-surface'
 import { cn } from '@tc96/utils'
 import { TimelineError } from '../shared/timeline-error'
 import { TimelineItem } from '../shared/timeline-item'

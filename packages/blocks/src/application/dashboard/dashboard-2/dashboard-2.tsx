@@ -8,7 +8,7 @@ import {
   type ComboChartSeries,
 } from '@tc96/patterns/charts/combo-chart'
 import { chartColor } from '@tc96/patterns/charts/lib/chart-theme'
-import { StateSurface } from '@tc96/patterns/surfaces/state/composition/state-surface/state-surface'
+import { StateSurface } from '@tc96/patterns/state-surface/composition/state-surface/state-surface'
 import {
   Table,
   TableBody,
