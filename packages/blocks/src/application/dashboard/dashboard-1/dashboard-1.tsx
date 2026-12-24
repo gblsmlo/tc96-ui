@@ -1,4 +1,8 @@
 import { Badge } from '@tc96/primitives/badge'
+import { BarChart } from '@tc96/patterns/charts/bar-chart'
+import { ChartLegend } from '@tc96/patterns/charts/chart-legend'
+import { DonutChart } from '@tc96/patterns/charts/donut-chart'
+import { chartColor } from '@tc96/patterns/charts/lib/chart-theme'
 import { StateSurface } from '@tc96/patterns/surfaces/state/composition/state-surface/state-surface'
 import {
   Table,
@@ -9,19 +13,6 @@ import {
   TableRow,
 } from '@tc96/primitives/table'
 import { cn } from '@tc96/utils'
-import {
-  Bar,
-  BarChart,
-  CartesianGrid,
-  Cell,
-  Pie,
-  PieChart,
-  Tooltip,
-  XAxis,
-  YAxis,
-} from 'recharts'
-import { ChartFrame } from '../shared/chart-frame'
-import { ChartLegend, ChartTooltip, chartColor } from '../shared/chart-tooltip'
 import { DashboardError } from '../shared/dashboard-error'
 import { DashboardFilter } from '../shared/dashboard-filter'
 import { DashboardHeader } from '../shared/dashboard-header'
@@ -33,10 +24,16 @@ import { DashboardSearch } from '../shared/dashboard-search'
 import { createDashboardFormatter } from '../shared/format'
 import { Dashboard1Skeleton } from './dashboard-1-skeleton'
 import { defaultDashboard1Labels } from './labels'
-import type { Dashboard1Props } from './types'
+import type {
+  Dashboard1CapacityPoint,
+  Dashboard1Props,
+  Dashboard1ReasonSlice,
+} from './types'
 
-const usedColor = 'var(--chart-1)'
-const totalColor = 'var(--chart-2)'
+const pointLabel = (point: Dashboard1CapacityPoint) => point.label
+const sliceKey = (slice: Dashboard1ReasonSlice) => slice.id
+const sliceLabel = (slice: Dashboard1ReasonSlice) => slice.label
+const sliceValue = (slice: Dashboard1ReasonSlice) => slice.value
 
 /**
  * Fulfillment exceptions dashboard: a header with period select and export,
@@ -84,6 +81,19 @@ export function Dashboard1({
   }
 
   const formatter = createDashboardFormatter({ currency, locale })
+  const formatNumber = (value: number) => formatter.value(value)
+  const capacitySeries = [
+    {
+      id: 'used',
+      label: labels.capacityUsed,
+      value: (point: Dashboard1CapacityPoint) => point.used,
+    },
+    {
+      id: 'capacity',
+      label: labels.capacityTotal,
+      value: (point: Dashboard1CapacityPoint) => point.capacity,
+    },
+  ]
   const isEmpty =
     kpis.length === 0 &&
     capacity.length === 0 &&
@@ -138,113 +148,52 @@ export function Dashboard1({
             )}
           >
             <DashboardPanel title={labels.capacityTitle}>
-              <ChartFrame
-                label={labels.capacityLabel}
-                summary={labels.capacitySummary(
+              <BarChart
+                ariaDescription={labels.capacitySummary(
                   capacity.map((point) => ({
                     capacity: formatter.value(point.capacity),
                     label: point.label,
                     used: formatter.value(point.used),
                   })),
                 )}
-              >
-                <BarChart
-                  accessibilityLayer={false}
-                  barGap={4}
-                  data={capacity}
-                  margin={{ bottom: 0, left: 4, right: 4, top: 4 }}
-                >
-                  <CartesianGrid
-                    stroke="var(--border)"
-                    strokeDasharray="3 3"
-                    vertical={false}
-                  />
-                  <XAxis
-                    axisLine={false}
-                    dataKey="label"
-                    tick={{ fill: 'var(--muted-foreground)', fontSize: 12 }}
-                    tickLine={false}
-                    tickMargin={8}
-                  />
-                  <YAxis
-                    axisLine={false}
-                    tick={{ fill: 'var(--muted-foreground)', fontSize: 12 }}
-                    tickFormatter={(value) => formatter.value(Number(value))}
-                    tickLine={false}
-                    width={48}
-                  />
-                  <Tooltip
-                    content={(tooltip) => (
-                      <ChartTooltip
-                        {...tooltip}
-                        formatValue={(value) => formatter.value(value)}
-                      />
-                    )}
-                    cursor={{ fill: 'var(--muted)' }}
-                  />
-                  <Bar
-                    dataKey="used"
-                    fill={usedColor}
-                    isAnimationActive={false}
-                    name={labels.capacityUsed}
-                    radius={[4, 4, 0, 0]}
-                  />
-                  <Bar
-                    dataKey="capacity"
-                    fill={totalColor}
-                    isAnimationActive={false}
-                    name={labels.capacityTotal}
-                    radius={[4, 4, 0, 0]}
-                  />
-                </BarChart>
-              </ChartFrame>
+                ariaLabel={labels.capacityLabel}
+                data={capacity}
+                formatValue={formatNumber}
+                height={220}
+                series={capacitySeries}
+                x={pointLabel}
+              />
               <ChartLegend
-                items={[
-                  { color: usedColor, label: labels.capacityUsed },
-                  { color: totalColor, label: labels.capacityTotal },
-                ]}
+                className="justify-center"
+                items={capacitySeries.map(({ id, label }, index) => ({
+                  color: chartColor(index),
+                  id,
+                  label,
+                }))}
               />
             </DashboardPanel>
             {reasons.length > 0 ? (
               <DashboardPanel title={labels.reasonsTitle}>
-                <ChartFrame
-                  label={labels.reasonsLabel}
-                  summary={labels.reasonsSummary(
+                <DonutChart
+                  ariaDescription={labels.reasonsSummary(
                     reasons.map((slice) => ({
                       label: slice.label,
                       value: formatter.value(slice.value),
                     })),
                   )}
-                >
-                  <PieChart accessibilityLayer={false}>
-                    <Tooltip
-                      content={(tooltip) => (
-                        <ChartTooltip
-                          {...tooltip}
-                          formatValue={(value) => formatter.value(value)}
-                        />
-                      )}
-                    />
-                    <Pie
-                      data={reasons}
-                      dataKey="value"
-                      innerRadius="60%"
-                      isAnimationActive={false}
-                      nameKey="label"
-                      outerRadius="90%"
-                      paddingAngle={2}
-                      stroke="var(--card)"
-                    >
-                      {reasons.map((slice, index) => (
-                        <Cell fill={chartColor(index)} key={slice.id} />
-                      ))}
-                    </Pie>
-                  </PieChart>
-                </ChartFrame>
+                  ariaLabel={labels.reasonsLabel}
+                  data={reasons}
+                  formatValue={formatNumber}
+                  getKey={sliceKey}
+                  label={sliceLabel}
+                  value={sliceValue}
+                />
                 <ChartLegend
-                  items={reasons.map((slice, index) => ({
+                  className="justify-center"
+                  items={reasons.map(({ id, label }, index) => ({
                     color: chartColor(index),
-                    label: slice.label,
+                    id,
+                    label,
                   }))}
                 />
               </DashboardPanel>

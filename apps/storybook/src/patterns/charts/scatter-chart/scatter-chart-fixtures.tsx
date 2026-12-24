@@ -1,6 +1,6 @@
-import { ScatterChart, type ScatterChartProps } from '@tc96/patterns'
+import { ScatterChart } from '@tc96/patterns'
 import { useState } from 'react'
-import { type Account, accounts } from './fixtures/accounts'
+import { type Account, accounts } from '../fixtures/accounts'
 
 const currency = new Intl.NumberFormat('en-US', {
   currency: 'USD',
@@ -10,33 +10,22 @@ const currency = new Intl.NumberFormat('en-US', {
 
 const percent = new Intl.NumberFormat('en-US', { style: 'percent' })
 
-export const accountKey = (account: Account) => account.id
-export const monthlyRevenue = (account: Account) => account.monthlyRevenue
-export const retention = (account: Account) => account.retention
-export const seats = (account: Account) => account.seats
-export const segment = (account: Account) => account.segment
-
-export const formatAccount = (account: Account) =>
+const formatAccount = (account: Account) =>
   `${account.name} (${account.segment}): ${currency.format(account.monthlyRevenue)}, ${percent.format(account.retention)} retention, ${account.seats} seats`
 
-export type AccountScatterProps = Partial<ScatterChartProps<Account>>
-
-export function AccountScatter(props: AccountScatterProps) {
-  return (
-    <ScatterChart
-      ariaLabel="Account retention by monthly revenue"
-      color={segment}
-      colorLabel="Segment"
-      data={accounts}
-      getKey={accountKey}
-      size={seats}
-      x={monthlyRevenue}
-      xLabel="Monthly revenue"
-      y={retention}
-      yLabel="Retention"
-      {...props}
-    />
-  )
+export const accountsArgs = {
+  ariaLabel: 'Account retention by monthly revenue',
+  color: (account: Account) => account.segment,
+  colorLabel: 'Segment',
+  data: accounts,
+  formatTooltip: formatAccount,
+  getKey: (account: Account) => account.id,
+  height: 360,
+  size: (account: Account) => account.seats,
+  x: (account: Account) => account.monthlyRevenue,
+  xLabel: 'Monthly revenue',
+  y: (account: Account) => account.retention,
+  yLabel: 'Retention',
 }
 
 export function AccountScatterWithDetail() {
@@ -44,7 +33,7 @@ export function AccountScatterWithDetail() {
 
   return (
     <div className="grid gap-4 md:grid-cols-[1fr_16rem]">
-      <AccountScatter formatTooltip={formatAccount} onSelect={setSelected} />
+      <ScatterChart {...accountsArgs} onSelect={setSelected} />
       {selected ? (
         <dl className="grid content-start gap-2 text-sm">
           <dt className="text-muted-foreground">Account</dt>

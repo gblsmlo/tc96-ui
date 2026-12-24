@@ -1,8 +1,9 @@
 import { Badge } from '@tc96/primitives/badge'
+import { BarChart } from '@tc96/patterns/charts/bar-chart'
+import { CategoryBarChart } from '@tc96/patterns/charts/category-bar-chart'
 import { StateSurface } from '@tc96/patterns/surfaces/state/composition/state-surface/state-surface'
 import { renderAnchor } from '@tc96/primitives/render-anchor'
 import { cn } from '@tc96/utils'
-import { CategoryBarChart } from '../shared/category-bar-chart'
 import { DashboardError } from '../shared/dashboard-error'
 import { DashboardHeader } from '../shared/dashboard-header'
 import { DashboardLink } from '../shared/dashboard-link'
@@ -15,10 +16,13 @@ import { DashboardPanel } from '../shared/dashboard-panel'
 import { DashboardPanelLink } from '../shared/dashboard-panel-link'
 import { createDateFormatter } from '../shared/format-date'
 import { createMoneyFormatter } from '../shared/format-money'
-import { PeriodColumnChart } from '../shared/period-column-chart'
 import { Dashboard5Skeleton } from './dashboard-5-skeleton'
 import { defaultDashboard5Labels } from './labels'
-import type { Dashboard5Props, Dashboard5Urgency } from './types'
+import type {
+  Dashboard5DueDay,
+  Dashboard5Props,
+  Dashboard5Urgency,
+} from './types'
 
 const urgencyVariants: Record<
   Dashboard5Urgency,
@@ -35,8 +39,6 @@ const captureTones = {
   simulated: 'neutral',
   stopped: 'negative',
 } as const
-
-const dueDaySeries = [{ color: 'var(--chart-1)', id: 'due' }]
 
 /**
  * Legal workload dashboard: a header, metric cards, a queue bar chart, a due-
@@ -66,11 +68,7 @@ export function Dashboard5({
   const numbers = createMoneyFormatter({ currency, locale })
   const dates = createDateFormatter({ locale, timeZone })
   const formatCount = numbers.count
-  const dueDayData = dueDays.map((day) => ({
-    period: dates.dayMonth(day.date),
-    series: 'due',
-    value: day.count,
-  }))
+  const dueDayLabel = (day: Dashboard5DueDay) => dates.dayMonth(day.date)
 
   if (pending) {
     return (
@@ -230,25 +228,31 @@ export function Dashboard5({
             ) : null}
             {dueDays.length > 0 ? (
               <DashboardPanel title={labels.dueDaysTitle}>
-                <PeriodColumnChart
-                  columnTooltip={(datum) =>
-                    labels.dueDaysTooltip(
-                      datum.period,
-                      formatCount(datum.value),
-                    )
-                  }
-                  data={dueDayData}
-                  formatAxis={formatCount}
-                  height={200}
-                  label={labels.dueDaysLabel}
-                  periods={dueDayData.map((datum) => datum.period)}
-                  series={dueDaySeries}
-                  summary={labels.dueDaysSummary(
-                    dueDayData.map((datum) => ({
-                      count: formatCount(datum.value),
-                      label: datum.period,
+                <BarChart
+                  ariaDescription={labels.dueDaysSummary(
+                    dueDays.map((day) => ({
+                      count: formatCount(day.count),
+                      label: dueDayLabel(day),
                     })),
                   )}
+                  ariaLabel={labels.dueDaysLabel}
+                  data={dueDays}
+                  formatTooltip={(day) =>
+                    labels.dueDaysTooltip(
+                      dueDayLabel(day),
+                      formatCount(day.count),
+                    )
+                  }
+                  formatValue={formatCount}
+                  height={200}
+                  series={[
+                    {
+                      id: 'due',
+                      label: labels.dueDaysTitle,
+                      value: (day) => day.count,
+                    },
+                  ]}
+                  x={dueDayLabel}
                 />
               </DashboardPanel>
             ) : null}
@@ -260,23 +264,22 @@ export function Dashboard5({
               ) : (
                 <>
                   <CategoryBarChart
-                    data={queues.map((queue) => ({
-                      id: queue.id,
-                      label: queue.label,
-                      value: queue.count,
-                    }))}
+                    data={queues}
                     formatValue={formatCount}
-                    label={labels.queuesLabel}
-                    summary={labels.queuesSummary(
+                    ariaLabel={labels.queuesLabel}
+                    ariaDescription={labels.queuesSummary(
                       queues.map((queue) => ({
                         count: formatCount(queue.count),
                         label: queue.label,
                       })),
                     )}
-                    tooltipText={(datum) =>
+                    getKey={(queue) => queue.id}
+                    label={(queue) => queue.label}
+                    value={(queue) => queue.count}
+                    formatTooltip={(queue) =>
                       labels.queuesTooltip(
-                        datum.label,
-                        formatCount(datum.value),
+                        queue.label,
+                        formatCount(queue.count),
                       )
                     }
                   />

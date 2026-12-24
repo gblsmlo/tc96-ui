@@ -13,7 +13,6 @@
     "@platejs/slash-command": "53.0.0",
     "@platejs/suggestion": "53.2.3",
     "@platejs/yjs": "53.5.6",
-    "@tanstack/charts": "1.5.0",
     "@tanstack/react-form": "1.33.5",
     "@tanstack/react-table": "9.2.4",
     "@tc96/core": "workspace:*",
@@ -22,7 +21,6 @@
     "@tc96/utils": "workspace:*",
     "class-variance-authority": "0.7.1",
     "platejs": "53.3.14",
-    "recharts": "3.10.1",
     "y-protocols": "1.0.7",
     "yjs": "13.6.33"
   },

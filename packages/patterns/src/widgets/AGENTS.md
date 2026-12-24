@@ -10,7 +10,7 @@ Dashboard cards that show prepared numbers, lists, charts and progress, grouped 
 | `crm/`, `finance/`, `gamification/`, `productivity/` | one domain each, with its own `index.ts` barrel |
 | `types/` | `TrendDirection`, `WidgetPeriodOption`, `WidgetTone`, shared by `shared/` and the domains |
 
-Import direction: `<domain>/` → `shared/`, `types/`, and files of the same domain only (`ShareBar` from `finance/market-share-widget.tsx`, `crm/widget-activity-entries.tsx`, `XpMeter`); `shared/` → `types/`, never a domain; no domain imports another. `crm/` also imports the `activity` pattern by file path (`../../activity/components/activity-entry-item.tsx`, `composition/activity-group/`, `hooks/use-activity-now.ts`, `lib/activity-schema.ts` and the types of `core.ts`); the registry ships those files with the `widgets` item. Recharts is used only by the three chart widgets.
+Import direction: `<domain>/` → `shared/`, `types/`, and files of the same domain only (`ShareBar` from `finance/market-share-widget.tsx`, `crm/widget-activity-entries.tsx`, `XpMeter`); `shared/` → `types/`, never a domain; no domain imports another. `crm/` also imports the `activity` pattern by file path (`../../activity/components/activity-entry-item.tsx`, `composition/activity-group/`, `hooks/use-activity-now.ts`, `lib/activity-schema.ts` and the types of `core.ts`); the registry ships those files with the `widgets` item. `finance/` and `productivity/` import the `charts` pattern by file path (`../../charts/bar-chart` and others).
 
 The pattern has no bun tests and no `test/dom.ts`; its interface tests are Storybook plays (see Verify). The folder is not split into `composition/` and `components/`; grouping by domain is the layout.
 
@@ -45,7 +45,7 @@ Periods and expansion:
 
 Charts, time and markup:
 
-- `BalanceWidget`, `CashFlowWidget` and `TaskProgressWidget` render recharts with `accessibilityLayer={false}` and `isAnimationActive={false}` inside a `div role="img"` named by `chartLabel`, the string title or `Gráfico`. The plays run in Chromium, whose `ResizeObserver` feeds `ResponsiveContainer`; no stub is needed.
+- `BalanceWidget`, `CashFlowWidget` and `TaskProgressWidget` draw with the `charts` pattern. The chart is the focusable `svg role="img"`, named by `chartLabel`, the string title or `Chart`; the `div` around it only carries the `data-slot`.
 - `WorldClockWidget` renders every clock from one instant; without `now` it ticks every second, with `now` it never ticks. `AgendaWidget` keys events by `calendarDateKey` and `calendarProps` cannot override `mode`, `modifiers`, `onSelect` or `selected`.
 - `UpcomingEventWidget` defaults the window to 30 minutes on each side and calls `copyToClipboard(joinHref)` before `onCopy(joinHref)`.
 - `ContactWidget` builds a channel link only for a value it receives and renders it as a COSS `Button` through `render={<a />}`; WhatsApp opens with `target="_blank" rel="noreferrer"`.
@@ -82,5 +82,5 @@ Interface tests are `play` functions in `apps/storybook/src/patterns/widgets/`: 
 
 ## Pointers
 
-- Public API: `index.ts` and the `widgets` entry of `docs/architecture/public-api-exports.json`. Props and defaults are in each file. The registry ships every file the barrel reaches, so a new file must be imported from a domain barrel or `shared/index.ts`; `WidgetHeader`, `XpMeter` and the recharts tooltips stay internal until a reason is recorded in the architecture doc. `trendDirection` is public because the `stats-5` block imports it and the CLI rewrites block imports to `@tc96/ui/web` (ADR 0016, D15).
+- Public API: `index.ts` and the `widgets` entry of `docs/architecture/public-api-exports.json`. Props and defaults are in each file. The registry ships every file the barrel reaches, so a new file must be imported from a domain barrel or `shared/index.ts`; `WidgetHeader` and `XpMeter` stay internal until a reason is recorded in the architecture doc. `trendDirection` is public because the `stats-5` block imports it and the CLI rewrites block imports to `@tc96/ui/web` (ADR 0016, D15).
 - Decisions: `docs/architecture/tc96-ui.md`, sections "Estrutura interna dos patterns" (the `widgets/` paragraph: type scale, shell, `ExpandableList` rule, `IconFrame` sizes; record new scale decisions there); accessibility: `docs/accessibility.md`, sections "Boas práticas" (the `text-[0.625rem]` rule), "Exceções" (the `color-contrast` exceptions) and "Registros de contraste" (`widgets`: avatar wrapper and measured ratios).

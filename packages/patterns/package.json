@@ -6,6 +6,7 @@
     ".": "./src/index.ts",
     "./*/core": "./src/*/core.ts",
     "./*/parts": "./src/*/parts.ts",
+    "./charts/lib/*": "./src/charts/lib/*.ts",
     "./chat/conversation/hooks/*": "./src/chat/conversation/hooks/*.ts",
     "./chat/conversation/lib/*": "./src/chat/conversation/lib/*.ts",
     "./data-grid/hooks/*": "./src/data-grid/hooks/*.ts",
@@ -59,7 +60,6 @@
     "react-dnd": "^16.0.1",
     "react-dnd-html5-backend": "^16.0.1",
     "react-phone-number-input": "3.4.18",
-    "recharts": "3.10.1",
     "y-protocols": "1.0.7",
     "yjs": "13.6.33",
     "zod": "4.4.3"

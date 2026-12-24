@@ -7,7 +7,7 @@ import {
 } from '@tc96/core/helpers/format'
 import type { ComponentProps, ReactElement, ReactNode } from 'react'
 import { useId } from 'react'
-import { Bar, BarChart, ResponsiveContainer, Tooltip, XAxis } from 'recharts'
+import { BarChart } from '../../charts/bar-chart'
 import { StatList, type WidgetStat } from '../shared/stat-list'
 import {
   TrendIndicator,
@@ -73,27 +73,8 @@ export interface TaskProgressWidgetProps<
   tone?: 'default' | 'inverted'
 }
 
-function TaskProgressTooltip({
-  active,
-  format,
-  payload,
-}: {
-  active?: boolean
-  format?: AmountFormatOptions
-  payload?: readonly { payload?: unknown }[]
-}): ReactElement | null {
-  const point = payload?.[0]?.payload as TaskProgressPoint | undefined
-  if (!active || !point) return null
-
-  return (
-    <div className="grid gap-0.5 rounded-lg border bg-popover px-2.5 py-1.5 text-popover-foreground text-xs shadow-(shadow:--chart-shadow)">
-      <span className="text-muted-foreground">{point.label}</span>
-      <span className="font-medium tabular-nums">
-        {formatAmount(point.value, format ?? { style: 'decimal' })}
-      </span>
-    </div>
-  )
-}
+const pointLabel = (point: TaskProgressPoint) => point.label
+const pointValue = (point: TaskProgressPoint) => point.value
 
 /** Card with a bar chart of task progress and an optional change badge. */
 export function TaskProgressWidget<TPeriod extends string = string>({
@@ -117,6 +98,7 @@ export function TaskProgressWidget<TPeriod extends string = string>({
   ...props
 }: Readonly<TaskProgressWidgetProps<TPeriod>>): ReactElement {
   const titleId = useId()
+  const chartName = chartLabel ?? (typeof title === 'string' ? title : 'Chart')
   const card = (
     <WidgetShell
       density="medium"
@@ -160,51 +142,20 @@ export function TaskProgressWidget<TPeriod extends string = string>({
             {changeLabel}
           </div>
         ) : null}
-        <div
-          aria-label={
-            chartLabel ?? (typeof title === 'string' ? title : 'Chart')
-          }
-          className="-mx-1 min-w-0"
-          data-slot="task-progress-chart"
-          role="img"
-          style={{ height }}
-        >
-          <ResponsiveContainer
-            height="100%"
-            initialDimension={{ height, width: 320 }}
-            width="100%"
-          >
-            <BarChart
-              accessibilityLayer={false}
-              barCategoryGap="28%"
-              data={[...data]}
-              margin={{ bottom: 0, left: 4, right: 4, top: 4 }}
-            >
-              <XAxis
-                axisLine={false}
-                dataKey="label"
-                interval="preserveStartEnd"
-                tick={{ fill: 'var(--muted-foreground)', fontSize: 12 }}
-                tickLine={false}
-                tickMargin={8}
-              />
-              <Tooltip
-                content={(tooltip) => (
-                  <TaskProgressTooltip
-                    {...tooltip}
-                    {...(format ? { format } : {})}
-                  />
-                )}
-                cursor={{ fill: 'var(--muted)' }}
-              />
-              <Bar
-                dataKey="value"
-                fill={color}
-                isAnimationActive={false}
-                radius={[6, 6, 6, 6]}
-              />
-            </BarChart>
-          </ResponsiveContainer>
+        <div className="min-w-0" data-slot="task-progress-chart">
+          <BarChart
+            ariaLabel={chartName}
+            data={data}
+            formatValue={(value) =>
+              formatAmount(value, format ?? { style: 'decimal' })
+            }
+            height={height}
+            series={[
+              { color, id: 'tasks', label: chartName, value: pointValue },
+            ]}
+            showValueAxis={false}
+            x={pointLabel}
+          />
         </div>
         {stats?.length ? <StatList stats={stats} /> : null}
       </CardPanel>

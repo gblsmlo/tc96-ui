@@ -1,4 +1,7 @@
 import { Badge } from '@tc96/primitives/badge'
+import { BarChart } from '@tc96/patterns/charts/bar-chart'
+import { CategoryBarChart } from '@tc96/patterns/charts/category-bar-chart'
+import { ChartLegend } from '@tc96/patterns/charts/chart-legend'
 import { StateSurface } from '@tc96/patterns/surfaces/state/composition/state-surface/state-surface'
 import { renderAnchor } from '@tc96/primitives/render-anchor'
 import {
@@ -10,8 +13,6 @@ import {
   TableRow,
 } from '@tc96/primitives/table'
 import { cn } from '@tc96/utils'
-import { CategoryBarChart } from '../shared/category-bar-chart'
-import { ChartSeriesLegend } from '../shared/chart-series-legend'
 import { DashboardError } from '../shared/dashboard-error'
 import { DashboardFilter } from '../shared/dashboard-filter'
 import { DashboardHeader } from '../shared/dashboard-header'
@@ -25,18 +26,17 @@ import { DashboardPagination } from '../shared/dashboard-pagination'
 import { DashboardPanel } from '../shared/dashboard-panel'
 import { createDateFormatter } from '../shared/format-date'
 import { createMoneyFormatter } from '../shared/format-money'
-import { PeriodColumnChart } from '../shared/period-column-chart'
 import { Dashboard7CashFlowGrid } from './dashboard-7-cash-flow-grid'
 import { Dashboard7Skeleton } from './dashboard-7-skeleton'
 import { defaultDashboard7Labels } from './labels'
-import type { Dashboard7CategoryKind, Dashboard7Props } from './types'
+import type {
+  Dashboard7CashFlowMonth,
+  Dashboard7CategoryKind,
+  Dashboard7Props,
+} from './types'
 
 const inflowColor = 'var(--chart-1)'
 const outflowColor = 'var(--chart-2)'
-const flowSeries = [
-  { color: inflowColor, id: 'inflow' },
-  { color: outflowColor, id: 'outflow' },
-]
 const categoryKinds: Dashboard7CategoryKind[] = ['income', 'expense']
 
 /**
@@ -163,16 +163,20 @@ export function Dashboard7({
     })
   }
 
-  const flowData = cashFlow.flatMap((month) => {
-    const period = dates.month(month.month)
-    const forecast = month.column === 'forecast'
-    return [
-      { forecast, period, series: 'inflow', value: month.inflowCents },
-      { forecast, period, series: 'outflow', value: month.outflowCents },
-    ]
-  })
-  const seriesLabel = (series: string) =>
-    series === 'inflow' ? labels.inflowSeries : labels.outflowSeries
+  const flowSeries = [
+    {
+      color: inflowColor,
+      id: 'inflow',
+      label: labels.inflowSeries,
+      value: (month: Dashboard7CashFlowMonth) => month.inflowCents,
+    },
+    {
+      color: outflowColor,
+      id: 'outflow',
+      label: labels.outflowSeries,
+      value: (month: Dashboard7CashFlowMonth) => month.outflowCents,
+    },
+  ]
 
   const isEmpty =
     balances === undefined &&
@@ -287,21 +291,8 @@ export function Dashboard7({
                       </div>
                     </dl>
                   ) : null}
-                  <PeriodColumnChart
-                    columnTooltip={(datum) =>
-                      labels.cashFlowTooltip(
-                        datum.period,
-                        seriesLabel(datum.series),
-                        numbers.cents(datum.value),
-                        datum.forecast === true,
-                      )
-                    }
-                    data={flowData}
-                    formatAxis={(value) => numbers.compactCents(value)}
-                    label={labels.cashFlowLabel}
-                    periods={cashFlow.map((month) => dates.month(month.month))}
-                    series={flowSeries}
-                    summary={labels.cashFlowSummary(
+                  <BarChart
+                    ariaDescription={labels.cashFlowSummary(
                       cashFlow.map((month) => ({
                         forecast: month.column === 'forecast',
                         inflow: numbers.cents(month.inflowCents),
@@ -309,19 +300,31 @@ export function Dashboard7({
                         outflow: numbers.cents(month.outflowCents),
                       })),
                     )}
+                    ariaLabel={labels.cashFlowLabel}
+                    data={cashFlow}
+                    formatAxisValue={numbers.compactCents}
+                    formatTooltip={(month, series) =>
+                      labels.cashFlowTooltip(
+                        dates.month(month.month),
+                        series.label,
+                        numbers.cents(series.value(month) ?? 0),
+                        month.column === 'forecast',
+                      )
+                    }
+                    formatValue={numbers.cents}
+                    height={260}
+                    isProjected={(month) => month.column === 'forecast'}
+                    series={flowSeries}
+                    x={(month) => dates.month(month.month)}
                   />
-                  <ChartSeriesLegend
+                  <ChartLegend
+                    aria-label={labels.seriesLegend}
                     items={[
-                      {
-                        color: inflowColor,
-                        id: 'inflow',
-                        label: labels.inflowSeries,
-                      },
-                      {
-                        color: outflowColor,
-                        id: 'outflow',
-                        label: labels.outflowSeries,
-                      },
+                      ...flowSeries.map(({ color, id, label }) => ({
+                        color,
+                        id,
+                        label,
+                      })),
                       {
                         color: 'var(--muted-foreground)',
                         id: 'forecast',
@@ -329,7 +332,6 @@ export function Dashboard7({
                         marker: 'dashed',
                       },
                     ]}
-                    label={labels.seriesLegend}
                   />
                 </>
               )}
@@ -367,8 +369,8 @@ export function Dashboard7({
                     },
                   ]}
                   formatValue={numbers.compactCents}
-                  label={labels.receivablesLabel}
-                  summary={labels.receivablesSummary([
+                  ariaLabel={labels.receivablesLabel}
+                  ariaDescription={labels.receivablesSummary([
                     {
                       label: labels.receivablesStates.open,
                       value: numbers.cents(receivables.openCents),
@@ -382,10 +384,13 @@ export function Dashboard7({
                       value: numbers.cents(receivables.receivedCents),
                     },
                   ])}
-                  tooltipText={(datum) =>
+                  getKey={(state) => state.id}
+                  label={(state) => state.label}
+                  value={(state) => state.value}
+                  formatTooltip={(state) =>
                     labels.receivablesTooltip(
-                      datum.label,
-                      numbers.cents(datum.value),
+                      state.label,
+                      numbers.cents(state.value),
                     )
                   }
                 />
@@ -419,27 +424,23 @@ export function Dashboard7({
               ) : (
                 <CategoryBarChart
                   color={categoryKind === 'income' ? inflowColor : outflowColor}
-                  data={categories.map((category) => ({
-                    id: category.id,
-                    label: category.name,
-                    value: category.cents,
-                  }))}
+                  data={categories}
                   formatValue={numbers.compactCents}
-                  label={labels.categoriesLabel[categoryKind]}
-                  summary={labels.categoriesSummary(
+                  ariaLabel={labels.categoriesLabel[categoryKind]}
+                  ariaDescription={labels.categoriesSummary(
                     categories.map((category) => ({
                       label: category.name,
                       value: numbers.cents(category.cents),
                     })),
                   )}
-                  tooltipText={(datum) =>
+                  getKey={(category) => category.id}
+                  label={(category) => category.name}
+                  value={(category) => category.cents}
+                  formatTooltip={(category) =>
                     labels.categoryTooltip(
-                      datum.label,
-                      numbers.cents(datum.value),
-                      numbers.percent(
-                        categories.find((category) => category.id === datum.id)
-                          ?.share ?? 0,
-                      ),
+                      category.name,
+                      numbers.cents(category.cents),
+                      numbers.percent(category.share),
                     )
                   }
                 />

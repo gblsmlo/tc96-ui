@@ -1,6 +1,13 @@
 import { ArrowDownIcon, ArrowUpIcon } from '@phosphor-icons/react'
 import { Badge } from '@tc96/primitives/badge'
 import { Button } from '@tc96/primitives/button'
+import { CategoryBarChart } from '@tc96/patterns/charts/category-bar-chart'
+import { ChartLegend } from '@tc96/patterns/charts/chart-legend'
+import {
+  ComboChart,
+  type ComboChartSeries,
+} from '@tc96/patterns/charts/combo-chart'
+import { chartColor } from '@tc96/patterns/charts/lib/chart-theme'
 import { StateSurface } from '@tc96/patterns/surfaces/state/composition/state-surface/state-surface'
 import {
   Table,
@@ -11,20 +18,6 @@ import {
   TableRow,
 } from '@tc96/primitives/table'
 import { cn } from '@tc96/utils'
-import {
-  Area,
-  Bar,
-  BarChart,
-  CartesianGrid,
-  Cell,
-  ComposedChart,
-  Line,
-  Tooltip,
-  XAxis,
-  YAxis,
-} from 'recharts'
-import { ChartFrame } from '../shared/chart-frame'
-import { ChartLegend, ChartTooltip, chartColor } from '../shared/chart-tooltip'
 import { DashboardError } from '../shared/dashboard-error'
 import { DashboardHeader } from '../shared/dashboard-header'
 import { DashboardKpiCard } from '../shared/dashboard-kpi-card'
@@ -87,11 +80,29 @@ export function Dashboard2({
   const hasPlan = sales.some((point) => point.plan !== undefined)
   const hasRowActions = Boolean(onRowAction && rowActions?.length)
   const columnCount = hasRowActions ? 6 : 5
-  const chartData = sales.map((point) => ({
-    label: point.label,
-    plan: point.plan,
-    ...point.values,
-  }))
+  const formatCurrency = (value: number) => formatter.value(value, 'currency')
+  const salesSeries: ComboChartSeries<Dashboard2Props['sales'][number]>[] = [
+    ...channels.map((channel, index) => ({
+      color: chartColor(index),
+      id: channel.id,
+      label: channel.label,
+      mark: 'area' as const,
+      value: (point: Dashboard2Props['sales'][number]) =>
+        point.values[channel.id],
+    })),
+    ...(hasPlan
+      ? [
+          {
+            color: planColor,
+            dashed: true,
+            id: 'plan',
+            label: labels.planSeries,
+            mark: 'line' as const,
+            value: (point: Dashboard2Props['sales'][number]) => point.plan,
+          },
+        ]
+      : []),
+  ]
   const mix = channels.map((channel) => ({
     id: channel.id,
     label: channel.label,
@@ -168,145 +179,54 @@ export function Dashboard2({
           </ul>
           <div className="grid items-start gap-4 xl:grid-cols-[2fr_1fr]">
             <DashboardPanel title={labels.salesTitle}>
-              <ChartFrame
-                label={labels.salesLabel}
-                summary={labels.salesSummary(
+              <ComboChart
+                ariaDescription={labels.salesSummary(
                   sales.map((point) => ({
                     label: point.label,
-                    total: formatter.value(
+                    total: formatCurrency(
                       channels.reduce(
                         (sum, channel) => sum + (point.values[channel.id] ?? 0),
                         0,
                       ),
-                      'currency',
                     ),
                   })),
                 )}
-              >
-                <ComposedChart
-                  accessibilityLayer={false}
-                  data={chartData}
-                  margin={{ bottom: 0, left: 4, right: 4, top: 4 }}
-                >
-                  <CartesianGrid
-                    stroke="var(--border)"
-                    strokeDasharray="3 3"
-                    vertical={false}
-                  />
-                  <XAxis
-                    axisLine={false}
-                    dataKey="label"
-                    tick={{ fill: 'var(--muted-foreground)', fontSize: 12 }}
-                    tickLine={false}
-                    tickMargin={8}
-                  />
-                  <YAxis
-                    axisLine={false}
-                    tick={{ fill: 'var(--muted-foreground)', fontSize: 12 }}
-                    tickFormatter={(value) =>
-                      formatter.value(Number(value), 'currency')
-                    }
-                    tickLine={false}
-                    width={72}
-                  />
-                  <Tooltip
-                    content={(tooltip) => (
-                      <ChartTooltip
-                        {...tooltip}
-                        formatValue={(value) =>
-                          formatter.value(value, 'currency')
-                        }
-                      />
-                    )}
-                  />
-                  {channels.map((channel, index) => (
-                    <Area
-                      dataKey={channel.id}
-                      fill={chartColor(index)}
-                      fillOpacity={0.35}
-                      isAnimationActive={false}
-                      key={channel.id}
-                      name={channel.label}
-                      stackId="sales"
-                      stroke={chartColor(index)}
-                      strokeWidth={1.5}
-                      type="monotone"
-                    />
-                  ))}
-                  {hasPlan ? (
-                    <Line
-                      dataKey="plan"
-                      dot={false}
-                      isAnimationActive={false}
-                      name={labels.planSeries}
-                      stroke={planColor}
-                      strokeDasharray="5 4"
-                      strokeWidth={1.5}
-                      type="monotone"
-                    />
-                  ) : null}
-                </ComposedChart>
-              </ChartFrame>
+                ariaLabel={labels.salesLabel}
+                data={sales}
+                formatValue={formatCurrency}
+                height={220}
+                series={salesSeries}
+                stacked
+                x={(point) => point.label}
+              />
               <ChartLegend
-                items={[
-                  ...channels.map((channel, index) => ({
-                    color: chartColor(index),
-                    label: channel.label,
-                  })),
-                  ...(hasPlan
-                    ? [{ color: planColor, label: labels.planSeries }]
-                    : []),
-                ]}
+                className="justify-center"
+                items={salesSeries.map(
+                  ({ color = planColor, id, label, mark }) => ({
+                    color,
+                    id,
+                    label,
+                    marker: mark === 'line' ? 'line' : 'solid',
+                  }),
+                )}
               />
             </DashboardPanel>
             <DashboardPanel title={labels.mixTitle}>
-              <ChartFrame
-                label={labels.mixLabel}
-                summary={labels.mixSummary(
+              <CategoryBarChart
+                ariaDescription={labels.mixSummary(
                   mix.map((item) => ({
                     label: item.label,
-                    total: formatter.value(item.total, 'currency'),
+                    total: formatCurrency(item.total),
                   })),
                 )}
-              >
-                <BarChart
-                  accessibilityLayer={false}
-                  data={mix}
-                  layout="vertical"
-                  margin={{ bottom: 0, left: 4, right: 12, top: 4 }}
-                >
-                  <XAxis hide type="number" />
-                  <YAxis
-                    axisLine={false}
-                    dataKey="label"
-                    tick={{ fill: 'var(--muted-foreground)', fontSize: 12 }}
-                    tickLine={false}
-                    type="category"
-                    width={88}
-                  />
-                  <Tooltip
-                    content={(tooltip) => (
-                      <ChartTooltip
-                        {...tooltip}
-                        formatValue={(value) =>
-                          formatter.value(value, 'currency')
-                        }
-                      />
-                    )}
-                    cursor={{ fill: 'var(--muted)' }}
-                  />
-                  <Bar
-                    dataKey="total"
-                    isAnimationActive={false}
-                    name={labels.mixTitle}
-                    radius={[0, 4, 4, 0]}
-                  >
-                    {mix.map((item, index) => (
-                      <Cell fill={chartColor(index)} key={item.id} />
-                    ))}
-                  </Bar>
-                </BarChart>
-              </ChartFrame>
+                ariaLabel={labels.mixLabel}
+                color={(_, index) => chartColor(index)}
+                data={mix}
+                formatValue={formatCurrency}
+                getKey={(item) => item.id}
+                label={(item) => item.label}
+                value={(item) => item.total}
+              />
             </DashboardPanel>
           </div>
           <DashboardPanel

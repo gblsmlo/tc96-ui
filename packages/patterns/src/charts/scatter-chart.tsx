@@ -5,20 +5,13 @@ import {
   defineChart,
   dot,
 } from '@tanstack/charts'
-import { Chart } from '@tanstack/charts/react'
 import { scaleLinear } from '@tanstack/charts/scales/linear'
 import { scaleOrdinal } from '@tanstack/charts/scales/ordinal'
 import { tooltip } from '@tanstack/charts/tooltip'
 import { useMemo } from 'react'
+import { ChartHost } from './chart-host'
+import { chartColors, chartTheme } from './lib/chart-theme'
 import { type RadiusRange, sqrtRadiusScale } from './lib/sqrt-radius'
-
-const defaultColors = [
-  'var(--chart-1)',
-  'var(--chart-2)',
-  'var(--chart-3)',
-  'var(--chart-4)',
-  'var(--chart-5)',
-]
 
 const defaultRadiusRange: RadiusRange = [4, 22]
 
@@ -75,7 +68,7 @@ export function ScatterChart<TDatum>({
   xLabel,
   yLabel,
   colorLabel,
-  colors = defaultColors,
+  colors = chartColors,
   radiusRange = defaultRadiusRange,
   height = 360,
   className,
@@ -115,6 +108,7 @@ export function ScatterChart<TDatum>({
           scale: scaleLinear,
         },
       },
+      theme: chartTheme,
       tooltip: formatTooltip
         ? {
             format: ({ datum }: ChartPoint<TDatum, number, number>) =>
@@ -139,17 +133,17 @@ export function ScatterChart<TDatum>({
   ])
 
   return (
-    <div className={className} data-slot="scatter-chart">
-      <Chart<TDatum, number, number>
-        ariaDescription={ariaDescription}
-        ariaLabel={ariaLabel}
-        definition={definition}
-        height={height}
-        onFocusChange={
-          onFocusChange && ((point) => onFocusChange(point?.datum ?? null))
-        }
-        onSelect={onSelect && ((point) => onSelect(point?.datum ?? null))}
-      />
-    </div>
+    <ChartHost<TDatum, number, number>
+      ariaDescription={ariaDescription}
+      ariaLabel={ariaLabel}
+      className={className}
+      definition={definition}
+      height={height}
+      onFocusChange={
+        onFocusChange && ((point) => onFocusChange(point?.datum ?? null))
+      }
+      onSelect={onSelect && ((point) => onSelect(point?.datum ?? null))}
+      slot="scatter-chart"
+    />
   )
 }

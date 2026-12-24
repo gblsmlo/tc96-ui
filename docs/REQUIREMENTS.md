@@ -112,7 +112,7 @@ use; its guide says when to reach for it. `es-toolkit`, `ts-pattern` and
 | `@platejs/combobox` | 53.0.0 | root `devDependencies` | — |
 | `@platejs/list-classic` | 53.0.0 | root `devDependencies` | — |
 | `@platejs/slash-command` | 53.0.0 | root `devDependencies` | — |
-| recharts | 3.10.1 | root `devDependencies` | — |
+| `@tanstack/charts` | 1.5.0 | `packages/patterns` | — |
 | `@xyflow/react` | 12.12.0 | root `devDependencies` | — |
 | d3-hierarchy | 3.1.2 | root `devDependencies` | — |
 | `@types/d3-hierarchy` | 3.1.7 | root `devDependencies` | — |

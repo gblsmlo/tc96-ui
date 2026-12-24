@@ -1,6 +1,43 @@
 {
   "pattern": "charts",
-  "nodes": [{ "id": "ScatterChart", "from": "@tc96/patterns" }],
+  "nodes": [
+    {
+      "id": "LineChart",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "AreaChart",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "BarChart",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "ComboChart",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "CategoryBarChart",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "DonutChart",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "ScatterChart",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "Sparkline",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "ChartLegend",
+      "from": "@tc96/patterns"
+    }
+  ],
   "edges": [],
-  "reference": "patterns-charts--default"
+  "reference": "patterns-charts--doc"
 }
