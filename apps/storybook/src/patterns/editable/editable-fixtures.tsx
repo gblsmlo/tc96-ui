@@ -14,12 +14,7 @@ import {
   EditableTrigger,
 } from '@tc96/patterns'
 
-export const editableToolbarOrientations = ['horizontal', 'vertical'] as const
-
-export type EditableToolbarOrientation =
-  (typeof editableToolbarOrientations)[number]
-
-export interface EditableControls {
+interface EditableControls {
   autosize: boolean
   disabled: boolean
   editing: boolean
@@ -27,7 +22,7 @@ export interface EditableControls {
   invalid: boolean
   label: string
   multiline: boolean
-  orientation: EditableToolbarOrientation
+  orientation: 'horizontal' | 'vertical'
   placeholder: string
   readOnly: boolean
   required: boolean
