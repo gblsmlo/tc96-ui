@@ -8,20 +8,16 @@ import preview from '../../../../.storybook/preview'
 import { metaComponent } from '../../../test-utils/meta-component'
 import {
   ComposedInspector,
-  desktop,
   flowInspectorArgs,
   flowInspectorArgTypes,
   type FlowInspectorStoryArgs,
-  InspectorFrame,
 } from './inspector-fixtures'
 
 const meta = preview.type<{ args: FlowInspectorStoryArgs }>().meta({
   args: flowInspectorArgs,
   argTypes: flowInspectorArgTypes,
   component: metaComponent<FlowInspectorStoryArgs>(FlowInspector),
-  decorators: [InspectorFrame],
-  globals: desktop,
-  parameters: { layout: 'padded' },
+  parameters: { docs: { story: { height: '640px', inline: false } } },
   render: (args) => <ComposedInspector {...args} />,
   subcomponents: {
     FlowInspectorDetails,

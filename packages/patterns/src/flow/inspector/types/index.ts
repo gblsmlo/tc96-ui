@@ -3,7 +3,6 @@ import type { FlowInspectorTab } from '../core'
 
 /** Texts of the inspector parts, in English by default. */
 export interface FlowInspectorLabels {
-  title: string
   close: string
   tabsLabel: string
   tabs: Record<FlowInspectorTab, string>
@@ -21,7 +20,6 @@ export interface FlowInspectorLabels {
   logFilter: string
   logThisStep: string
   logAllSteps: string
-  logCount: (count: number) => string
   logsEmptyTitle: string
   logsEmptyDescription: string
   unconnectedTitle: string

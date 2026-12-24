@@ -62,7 +62,7 @@ export interface FlowStepInspectorProps {
   variant: 'owner' | 'path'
 }
 
-/** Docked inspector of a flow page with the view, edit and create modes of a step and the Build, Status and Logs tabs. Composes `FlowInspector` and `StepForm`. It never saves anything: the caller handles `onSubmit` and `onDelete`. */
+/** Inspector sheet of a flow page with the view, edit and create modes of a step and the Build, Status and Logs tabs. Composes `FlowInspector` and `StepForm`. It never saves anything: the caller handles `onSubmit` and `onDelete`. */
 export function FlowStepInspector({
   connections,
   icons,
@@ -222,20 +222,6 @@ export function FlowStepInspector({
       badge={badge}
       build={build}
       disabledTabs={creating ? ['status', 'logs'] : []}
-      headerActions={
-        step && !creating && kind !== 'trigger' ? (
-          <Button
-            aria-label={labels.delete}
-            disabled={state.locked}
-            onClick={() => onDelete(step.id)}
-            size="icon-sm"
-            variant="ghost"
-          >
-            <TrashIcon aria-hidden="true" />
-          </Button>
-        ) : undefined
-      }
-      icon={step && !creating ? icons?.[step.type] : undefined}
       labels={labels.inspector}
       logs={
         <FlowInspectorLogs
@@ -266,6 +252,18 @@ export function FlowStepInspector({
         incoming.length === 0
       }
     >
+      {step && !creating && kind !== 'trigger' ? (
+        <Button
+          aria-label={labels.delete}
+          className="me-auto"
+          disabled={state.locked}
+          onClick={() => onDelete(step.id)}
+          size="icon"
+          variant="ghost"
+        >
+          <TrashIcon aria-hidden="true" />
+        </Button>
+      ) : null}
       {footer}
     </FlowInspector>
   )

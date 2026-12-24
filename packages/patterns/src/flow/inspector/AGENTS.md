@@ -1,6 +1,6 @@
 # Flow inspector pattern
 
-The side panel of the details of a flow step: `FlowInspector` (the frame: header, tabs, scrollable content, footer) and three read renderers for its tabs, `FlowInspectorDetails`, `FlowInspectorStatus` and `FlowInspectorLogs`. The consumer owns `open`, `tab`, the log `filter`, the edit form (passed as `build`) and every action; the pattern never fetches, filters, persists or ships CSS. Its only state is the dock media query. Decided in [ADR 0006](../../../../../../.specs/adr/0006-flow-family-on-react-flow.md) (D8).
+A `RecordPreview` (`patterns/record-preview`, used as it is) of a flow step: `FlowInspector` (tabs and footer) and three read renderers for its tabs, `FlowInspectorDetails`, `FlowInspectorStatus` and `FlowInspectorLogs`, all built with the `patterns/record-group` API. The consumer owns `open`, `tab`, the log `filter`, the edit form (passed as `build`) and every action; the pattern never fetches, filters, persists or ships CSS. Decided in [ADR 0006](../../../../../../.specs/adr/0006-flow-family-on-react-flow.md) (D8).
 
 ## Map
 
@@ -8,14 +8,12 @@ The side panel of the details of a flow step: `FlowInspector` (the frame: header
 | --- | --- |
 | `composition/flow-inspector/` | `FlowInspector` and its barrel |
 | `composition/flow-inspector-details/`, `-status/`, `-logs/` | the three renderers, each with its barrel |
-| `components/` | `inspector-header.tsx` (icon, title, badge, actions, close button), `log-entry.tsx`, `status-icon.tsx` |
-| `hooks/` | `use-inspector-dock.ts`: `useMediaQuery('md')` |
-| `lib/` | `labels.ts` (English defaults) and `variants.ts` (status icon color) |
-| `store/` | `flow-inspector-context.ts`: the merged `labels` and `onClose` for the parts inside a `FlowInspector` |
+| `lib/` | `labels.ts` (English defaults) |
+| `store/` | `flow-inspector-context.ts`: the merged `labels` for the parts inside a `FlowInspector` |
 | `types/` | `FlowInspectorLabels` |
 | `core.ts` | React-free surface: `FlowInspectorTab`, `FlowLogEntry`, `FlowLogFilter`, `FlowStepStats`, `flowStepAbandonment`, `formatFlowDuration`, with `core.test.ts` |
 
-Import direction: `composition/` → `components/`, `hooks/`, `lib/`, `store/`, `types/`, `core.ts`; `components/` → `lib/`, `store/`, `core.ts`; `store/` → `lib/`, `types/`. From other patterns it imports `../canvas/core` (`FlowRunStatus`, `flowStatusTypes`) and, by file path, `RecordGroup` and `RecordGroupRow` of `patterns/record-group`, so details, status and logs look like a record preview, with `collapsible={false}` on every group; it never imports `@xyflow/react`.
+Import direction: `composition/` → `lib/`, `store/`, `types/`, `core.ts`; `store/` → `lib/`, `types/`. From other patterns it imports `../canvas/core` (`FlowRunStatus`, `flowStatusTypes`) and, by file path, `RecordPreview`, `RecordGroup`, `RecordGroupRow`, `RecordGroupView` and `patterns/status-badge`; it never imports `@xyflow/react`. Every group has `collapsible={false}`.
 
 ## Dependents
 
@@ -26,10 +24,7 @@ Import direction: `composition/` → `components/`, `hooks/`, `lib/`, `store/`, 
 
 Frame:
 
-- From `md` the inspector is an `aside` with `aria-label` from `labels.title` ("Detalhes do passo"). `data-docked` is `"true"` open and `"false"` closed; closed it is `inert` with width zero. The inner `div` keeps `--flow-inspector-width`, so the transition reveals the panel without reflowing it. Below `md` it renders a COSS `Sheet` with the same body and no `aside`, and nothing while closed.
-- `onClose` runs from the close button and from the Sheet's own dismissal (Esc, outside press). The close button is always drawn by the pattern after `headerActions`.
-- `build`, `status` and `logs` fill the tab panels and only the active panel is mounted; `children` is the footer and the footer is omitted without it. `unconnected` adds the `Alert` to Build only.
-- `disabledTabs` disables a tab. Base UI marks it `aria-disabled="true"` with `pointer-events: none`, not the `disabled` attribute.
+- The frame is `RecordPreview`: a modal sheet on the right at every width, closed by its close button, Escape or an outside press, all through `onClose`. `badge` is its description and `children` its footer. A change of the header belongs to `RecordPreview`, not here.
 
 Renderers:
 
@@ -47,7 +42,6 @@ Renderers:
 | `data-slot="flow-inspector-details"`, `flow-inspector-detail` | the list and each pair |
 | `data-slot="flow-inspector-status"`, `flow-inspector-status-note` | the status renderer and the note; each group is a `record-group` |
 | `data-slot="flow-inspector-logs"`, `flow-inspector-log-list`, `flow-inspector-log-entry` (`data-status`), `flow-inspector-logs-empty` | the logs renderer |
-| `data-slot="flow-status-icon"`, `data-status` | the state icon |
 
 - The tabs are the COSS `SegmentedControl` over the Base UI `Tabs`, as in `RecordPreviewView`. The details, the status groups and the log list are `card` record groups. Colors are theme tokens only: status icons use `--*-foreground` (4.5:1 or more on `background`), never a palette class.
 - The `Alert` icon takes `[&>svg]:text-warning-foreground` because COSS `--warning` is 1.99:1 on the light background. The ratios are in `docs/architecture/tc96-ui.md`, section "Patterns: Flow Inspector".

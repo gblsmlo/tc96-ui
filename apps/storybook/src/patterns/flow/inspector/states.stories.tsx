@@ -3,20 +3,16 @@ import preview from '../../../../.storybook/preview'
 import { metaComponent } from '../../../test-utils/meta-component'
 import {
   ComposedInspector,
-  desktop,
   flowInspectorArgs,
   flowInspectorArgTypes,
   type FlowInspectorStoryArgs,
-  InspectorFrame,
 } from './inspector-fixtures'
 
 const meta = preview.type<{ args: FlowInspectorStoryArgs }>().meta({
   args: flowInspectorArgs,
   argTypes: flowInspectorArgTypes,
   component: metaComponent<FlowInspectorStoryArgs>(FlowInspector),
-  decorators: [InspectorFrame],
-  globals: desktop,
-  parameters: { layout: 'padded' },
+  parameters: { docs: { story: { height: '640px', inline: false } } },
   render: (args) => <ComposedInspector {...args} />,
   tags: ['!autodocs'],
   title: 'Patterns/Flow/Inspector/States',
@@ -25,5 +21,5 @@ const meta = preview.type<{ args: FlowInspectorStoryArgs }>().meta({
 /** For a step that never ran, with nothing to show in the other tabs. */
 export const DisabledTabs = meta.story({ args: { tabsDisabled: true } })
 
-/** The panel is out of the way; the canvas takes its width. */
+/** The sheet is closed and a button opens it again. */
 export const Closed = meta.story({ args: { open: false } })

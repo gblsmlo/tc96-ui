@@ -1,20 +1,40 @@
 'use client'
 
-import { Button } from '@tc96/primitives/button'
-import { RecordGroup } from '@tc96/patterns/record-group/composition/record-group/record-group'
 import {
-  Empty,
-  EmptyContent,
-  EmptyDescription,
-  EmptyHeader,
-  EmptyTitle,
-} from '@tc96/primitives/empty'
-import { ToggleGroup, ToggleGroupItem } from '@tc96/primitives/toggle-group'
+  CircleNotchIcon,
+  SkipForwardIcon,
+  XCircleIcon,
+} from '@phosphor-icons/react'
+import { RecordGroupView } from '@tc96/patterns/record-group/composition/record-group-view/record-group-view'
+import {
+  defineRecordGroup,
+  type RecordGroupTone,
+} from '@tc96/patterns/record-group/core'
+import { Button } from '@tc96/primitives/button'
+import { statusAppearance } from '@tc96/primitives/lib/vocabulary'
 import { cn } from '@tc96/utils'
-import { LogEntry } from '../../components/log-entry'
+import type { FlowRunStatus } from '../../../canvas/core'
 import type { FlowLogEntry, FlowLogFilter } from '../../core'
 import { useFlowInspectorLabels } from '../../store/flow-inspector-context'
 import type { FlowInspectorLabels } from '../../types'
+
+const statusIcons = {
+  failed: XCircleIcon,
+  idle: statusAppearance.backlog.icon,
+  'not-run': statusAppearance.backlog.icon,
+  running: CircleNotchIcon,
+  skipped: SkipForwardIcon,
+  success: statusAppearance.done.icon,
+} as const
+
+const statusTones: Record<FlowRunStatus, RecordGroupTone> = {
+  failed: 'danger',
+  idle: 'neutral',
+  'not-run': 'neutral',
+  running: 'info',
+  skipped: 'neutral',
+  success: 'success',
+}
 
 /** Props of `FlowInspectorLogs`. */
 export interface FlowInspectorLogsProps {
@@ -34,7 +54,7 @@ export interface FlowInspectorLogsProps {
   onFilterChange: (filter: FlowLogFilter) => void
 }
 
-/** Read-only list of run log entries with a step or all filter. */
+/** The run log entries as a `RecordGroupView` list, with the step or all steps choice in its filter. */
 export function FlowInspectorLogs({
   className,
   emptyActionLabel,
@@ -45,61 +65,66 @@ export function FlowInspectorLogs({
   onFilterChange,
 }: FlowInspectorLogsProps) {
   const labels = useFlowInspectorLabels(labelOverrides)
+  const schema = defineRecordGroup({
+    display: 'list',
+    filters: [
+      {
+        allLabel: labels.logAllSteps,
+        id: 'scope',
+        label: labels.logFilter,
+        options: [{ label: labels.logThisStep, value: 'step' }],
+      },
+    ],
+    title: labels.tabs.logs,
+  })
 
   return (
     <div
       className={cn('flex flex-col gap-3', className)}
       data-slot="flow-inspector-logs"
     >
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <ToggleGroup
-          aria-label={labels.logFilter}
-          onValueChange={(value) => {
-            const next = value[0]
-            if (next === 'step' || next === 'all') onFilterChange(next)
-          }}
-          size="sm"
-          value={[filter]}
-          variant="outline"
+      <RecordGroupView
+        collapsible={false}
+        filterValues={{ scope: filter === 'step' ? ['step'] : [] }}
+        icons={statusIcons}
+        labels={{
+          clearFilters: labels.logAllSteps,
+          empty: labels.logsEmptyTitle,
+          filter: labels.logFilter,
+          filters: labels.logFilter,
+          noMatches: labels.logsEmptyTitle,
+        }}
+        onFilterValuesChange={(values) =>
+          onFilterChange(values.scope?.includes('step') ? 'step' : 'all')
+        }
+        schema={schema}
+        value={entries.map((entry) => ({
+          badge: {
+            label: labels.statuses[entry.status],
+            tone: statusTones[entry.status],
+          },
+          icon: entry.status,
+          id: entry.id,
+          text: entry.description,
+          title: `${entry.stepName} #${entry.sequence}`,
+          tone: statusTones[entry.status],
+        }))}
+        variant="card"
+      />
+      {entries.length ? null : (
+        <div
+          className="flex flex-col items-center gap-3 text-center"
+          data-slot="flow-inspector-logs-empty"
         >
-          <ToggleGroupItem value="step">{labels.logThisStep}</ToggleGroupItem>
-          <ToggleGroupItem value="all">{labels.logAllSteps}</ToggleGroupItem>
-        </ToggleGroup>
-        <p className="text-muted-foreground text-xs">
-          {labels.logCount(entries.length)}
-        </p>
-      </div>
-      {entries.length ? (
-        <RecordGroup collapsible={false} variant="card">
-          <ul
-            className="flex flex-col divide-y"
-            data-slot="flow-inspector-log-list"
-          >
-            {entries.map((entry) => (
-              <LogEntry
-                entry={entry}
-                key={entry.id}
-                statusLabel={labels.statuses[entry.status]}
-              />
-            ))}
-          </ul>
-        </RecordGroup>
-      ) : (
-        <Empty className="py-8 md:py-10" data-slot="flow-inspector-logs-empty">
-          <EmptyHeader>
-            <EmptyTitle className="text-base">
-              {labels.logsEmptyTitle}
-            </EmptyTitle>
-            <EmptyDescription>{labels.logsEmptyDescription}</EmptyDescription>
-          </EmptyHeader>
+          <p className="text-muted-foreground text-sm">
+            {labels.logsEmptyDescription}
+          </p>
           {onEmptyAction && emptyActionLabel ? (
-            <EmptyContent>
-              <Button onClick={onEmptyAction} size="sm" variant="outline">
-                {emptyActionLabel}
-              </Button>
-            </EmptyContent>
+            <Button onClick={onEmptyAction} size="sm" variant="outline">
+              {emptyActionLabel}
+            </Button>
           ) : null}
-        </Empty>
+        </div>
       )}
     </div>
   )

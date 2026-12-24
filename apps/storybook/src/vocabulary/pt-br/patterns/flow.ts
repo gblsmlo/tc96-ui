@@ -81,7 +81,6 @@ export const flowInspectorLabels: FlowInspectorLabels = {
   entered: 'Entradas',
   lastRun: 'Última execução',
   logAllSteps: 'Todos os passos',
-  logCount: (count) => (count === 1 ? '1 entrada' : `${count} entradas`),
   logFilter: 'Filtrar logs',
   logThisStep: 'Este passo',
   logsEmptyDescription: 'Execute o fluxo para ver o que cada passo registra.',
@@ -100,7 +99,6 @@ export const flowInspectorLabels: FlowInspectorLabels = {
   tabs: { build: 'Build', logs: 'Logs', status: propertyLabels.status },
   tabsLabel: 'Seções do passo',
   testRuns: 'Execuções de teste',
-  title: 'Detalhes do passo',
   unconnectedDescription: 'Conecte um passo a este.',
   unconnectedTitle: 'Nada chega a este passo.',
 }
