@@ -89,6 +89,7 @@ export const RunCard = (props: Readonly<FlowCardProps>) => (
       />
     </FlowCardBody>
     <FlowCardFooter>
+      <StatusBadge status="run">Executando</StatusBadge>
       <span className="text-muted-foreground tabular-nums">800ms</span>
       <Avatar className="ms-auto" size="sm">
         <AvatarFallback className="text-foreground">AS</AvatarFallback>
