@@ -4,6 +4,7 @@ import {
   ArrowSquareOutIcon,
   DotsThreeIcon,
   FileTextIcon,
+  PaperclipIcon,
 } from '@phosphor-icons/react'
 import type { Decorator } from '@storybook/react-vite'
 import {
@@ -24,7 +25,7 @@ import { Checkbox } from '@tc96/primitives/checkbox'
 import { Textarea } from '@tc96/primitives/textarea'
 import { type ReactNode, useRef, useState } from 'react'
 
-export const schema = defineActivity({
+const schema = defineActivity({
   version: 1,
   labels: {
     title: 'Atividade',
@@ -66,37 +67,37 @@ export const schema = defineActivity({
   comment: { variant: 'plain' },
 })
 
-export type ActivitySchema = Omit<typeof schema, 'labels'> & {
+type ActivitySchema = Omit<typeof schema, 'labels'> & {
   labels: Omit<(typeof schema)['labels'], 'title'> & { title: string }
 }
 
-export type ActivityStoryEntry = ActivityEntry<ActivitySchema>
+type ActivityStoryEntry = ActivityEntry<ActivitySchema>
 
-export const people = [
+const people = [
   { id: 'marina', label: 'Marina Alves' },
   { id: 'rafael', label: 'Rafael Souza' },
 ] as const
 
-export const marina = {
+const marina = {
   id: 'marina',
   kind: 'person',
   label: 'Marina Alves',
 } as const
 
-export const rafael = {
+const rafael = {
   id: 'rafael',
   kind: 'person',
   label: 'Rafael Souza',
 } as const
 
-export const now = new Date('2026-12-06T18:00:00.000Z')
+const now = new Date('2026-12-06T18:00:00.000Z')
 
-export const timeZone = 'America/Sao_Paulo'
+const timeZone = 'America/Sao_Paulo'
 
 export const longDetail =
   'Assunto: Atualização do processo 0012345-67.2026.8.26.0100'
 
-export const failureDetail =
+const failureDetail =
   'A autorização da conta expirou. Reconecte o Google Agenda.'
 
 export const entries: readonly ActivityStoryEntry[] = [
@@ -181,7 +182,7 @@ const actorIdOf = (entry: ActivityStoryEntry) =>
       ? entry.actor.connector
       : entry.actor.id
 
-export function applyValue(
+function applyValue(
   items: readonly ActivityStoryEntry[],
   value: ActivityValue<ActivitySchema>,
 ): readonly ActivityStoryEntry[] {
@@ -208,9 +209,7 @@ export function applyValue(
 
 const attachment = { name: 'procuracao-assinada.pdf', size: '248 KB' }
 
-export function CommentBody({
-  entry,
-}: Readonly<{ entry: ActivityCommentEntry }>) {
+function CommentBody({ entry }: Readonly<{ entry: ActivityCommentEntry }>) {
   const [before, mention, after] = entry.body.split(/(@[\p{L} ]+?)(?=,)/u)
   return (
     <>
@@ -235,13 +234,13 @@ export function CommentBody({
   )
 }
 
-export const iconButton = (label: string, icon: ReactNode) => (
+const iconButton = (label: string, icon: ReactNode) => (
   <Button aria-label={label} size="icon-sm" variant="ghost">
     {icon}
   </Button>
 )
 
-export function trailingOf(entry: ActivityStoryEntry): ReactNode {
+function trailingOf(entry: ActivityStoryEntry): ReactNode {
   switch (entry.id) {
     case 'comment':
       return (
@@ -279,7 +278,7 @@ export function trailingOf(entry: ActivityStoryEntry): ReactNode {
   }
 }
 
-export function leadingOf(entry: ActivityStoryEntry): ReactNode {
+function leadingOf(entry: ActivityStoryEntry): ReactNode {
   return entry.id === 'task' ? (
     <Checkbox aria-label="Revisar petição inicial" defaultChecked />
   ) : undefined
@@ -333,47 +332,47 @@ export function FilterableFeed({
   )
 }
 
-export const titled = (title: string): ActivitySchema => ({
-  ...schema,
-  labels: { ...schema.labels, title },
-})
+const threadEntries: readonly ActivityStoryEntry[] = entries.map((entry) =>
+  entry.id === 'comment' && entry.kind === 'comment'
+    ? {
+        ...entry,
+        replies: [
+          {
+            actor: rafael,
+            at: '2026-12-06T17:55:00.000Z',
+            body: 'Revisado. Pode protocolar.',
+            id: 'comment-reply',
+            kind: 'comment',
+            verb: 'respondeu',
+          },
+        ],
+      }
+    : entry,
+)
 
-export const connectorStateEntries: readonly ActivityStoryEntry[] = (
-  [
-    ['running', 'gmail', 'sincronizou a caixa de'],
-    ['scheduled', 'whatsapp', 'agendou mensagem para'],
-    ['sent', 'gmail', 'enviou e-mail para'],
-    ['received', 'gmail', 'recebeu resposta de'],
-    ['failed', 'google-calendar', 'não criou'],
-    ['canceled', 'webhook', 'cancelou o envio para'],
-  ] as const
-).map(([state, connector, verb], index) => ({
-  at: `2026-12-06T1${index}:00:00.000Z`,
-  connector,
-  id: state,
-  kind: 'connector',
-  object: 'Carlos Menezes',
-  state,
-  verb,
-}))
+const ComposerAvatar = () => (
+  <Avatar aria-hidden="true">
+    <AvatarFallback>RS</AvatarFallback>
+  </Avatar>
+)
 
-export const threadEntries: readonly ActivityStoryEntry[] = entries.map(
-  (entry) =>
-    entry.id === 'comment' && entry.kind === 'comment'
-      ? {
-          ...entry,
-          replies: [
-            {
-              actor: rafael,
-              at: '2026-12-06T17:55:00.000Z',
-              body: 'Revisado. Pode protocolar.',
-              id: 'comment-reply',
-              kind: 'comment',
-              verb: 'respondeu',
-            },
-          ],
-        }
-      : entry,
+export const commentComposer = (
+  <ActivityComposer
+    leading={<ComposerAvatar />}
+    render={<form onSubmit={(event) => event.preventDefault()} />}
+  >
+    <Textarea
+      aria-label="Comentário"
+      placeholder="Escreva um comentário. Use @ para mencionar."
+      rows={2}
+    />
+    <div className="mt-2 flex items-center gap-1">
+      {iconButton('Anexar arquivo', <PaperclipIcon aria-hidden="true" />)}
+      <Button className="ms-auto" size="sm" type="submit">
+        Comentar
+      </Button>
+    </div>
+  </ActivityComposer>
 )
 
 export function ThreadFeed() {
@@ -388,11 +387,7 @@ export function ThreadFeed() {
       locale="pt-BR"
       composer={
         <ActivityComposer
-          leading={
-            <Avatar aria-hidden="true">
-              <AvatarFallback>RS</AvatarFallback>
-            </Avatar>
-          }
+          leading={<ComposerAvatar />}
           render={
             <form
               onSubmit={(event) => {
@@ -447,12 +442,6 @@ export function ThreadFeed() {
 
 export const ActivityCanvas: Decorator = (Story) => (
   <div className="w-140 max-w-full">
-    <Story />
-  </div>
-)
-
-export const WideActivityCanvas: Decorator = (Story) => (
-  <div className="w-5xl max-w-full">
     <Story />
   </div>
 )

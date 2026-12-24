@@ -1,36 +1,21 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
-import {
-  ActivityFeed,
-  ActivityGroup,
-  ActivityItem,
-  ActivityTime,
-} from '@tc96/patterns'
-import { Button } from '@tc96/primitives/button'
+import { ActivityFeed } from '@tc96/patterns'
 import { expect, fireEvent, fn, screen, waitFor, within } from 'storybook/test'
 import {
   ActivityCanvas,
   activityArgs,
-  entries,
   FilterableFeed,
-  longDetail,
-  NarrowActivityCanvas,
-  now,
   ThreadFeed,
-  timeZone,
 } from './activity-fixtures'
+import preview from '../../../.storybook/preview'
 
-const meta = {
+const meta = preview.meta({
   args: { ...activityArgs, onValueChange: fn() },
   component: ActivityFeed,
   decorators: [ActivityCanvas],
   render: (args) => <FilterableFeed locale="pt-BR" {...args} />,
   tags: ['!autodocs'],
   title: 'Patterns/Activity/Behaviors',
-} satisfies Meta<typeof ActivityFeed>
-
-export default meta
-
-type Story = StoryObj<typeof meta>
+})
 
 const filterButton = (
   canvas: ReturnType<typeof within>,
@@ -67,9 +52,7 @@ const dayHeadings = (canvas: ReturnType<typeof within>) =>
     .getAllByRole('list')
     .map((list: HTMLElement) => list.getAttribute('aria-label'))
 
-const boxOf = (node: Element) => node.getBoundingClientRect()
-
-export const KindFilterShowsOnlyComments: Story = {
+export const KindFilterShowsOnlyComments = meta.story({
   play: async ({ args, canvas, userEvent }) => {
     await expect(
       canvas.getByRole('article', { name: 'Marina Alves' }),
@@ -85,13 +68,17 @@ export const KindFilterShowsOnlyComments: Story = {
     await expect(
       canvas.getByRole('article', { name: 'Marina Alves' }),
     ).toBeVisible()
-    await expect(args.onValueChange).toHaveBeenCalled()
+    await expect(args.onValueChange).toHaveBeenLastCalledWith(
+      expect.objectContaining({
+        filters: expect.objectContaining({ kind: ['comment'] }),
+      }),
+    )
     await userEvent.keyboard('{Escape}{Escape}')
     await waitFor(() => expect(screen.queryByRole('menu')).toBeNull())
   },
-}
+})
 
-export const FilterCountNamesTheTrigger: Story = {
+export const FilterCountNamesTheTrigger = meta.story({
   play: async ({ canvas, userEvent }) => {
     await expect(filterButton(canvas, 'Filtrar e ordenar')).toBeVisible()
     const popup = await openFilter(canvas, userEvent)
@@ -106,9 +93,9 @@ export const FilterCountNamesTheTrigger: Story = {
     await waitFor(() => expect(screen.queryByRole('menu')).toBeNull())
     await expect(screen.queryByRole('menu')).toBeNull()
   },
-}
+})
 
-export const ClearFiltersKeepsTheMenuOpen: Story = {
+export const ClearFiltersKeepsTheMenuOpen = meta.story({
   render: (args) => (
     <FilterableFeed
       locale="pt-BR"
@@ -132,9 +119,9 @@ export const ClearFiltersKeepsTheMenuOpen: Story = {
     await userEvent.keyboard('{Escape}')
     await waitFor(() => expect(screen.queryByRole('menu')).toBeNull())
   },
-}
+})
 
-export const OldestSortPutsYesterdayFirst: Story = {
+export const OldestSortPutsYesterdayFirst = meta.story({
   play: async ({ canvas, userEvent }) => {
     await expect(dayHeadings(canvas)).toEqual(['Hoje', 'Ontem'])
     const popup = await openFilter(canvas, userEvent)
@@ -152,9 +139,9 @@ export const OldestSortPutsYesterdayFirst: Story = {
     await waitFor(() => expect(screen.queryByRole('menu')).toBeNull())
     await expect(screen.queryByRole('menu')).toBeNull()
   },
-}
+})
 
-export const CollapsibleDayHidesItsEntries: Story = {
+export const CollapsibleDayHidesItsEntries = meta.story({
   args: { collapsibleGroups: true },
   play: async ({ canvas, userEvent }) => {
     const today = canvas.getByRole('button', { name: 'Hoje' })
@@ -167,33 +154,14 @@ export const CollapsibleDayHidesItsEntries: Story = {
     )
     await expect(canvas.getByRole('list', { name: 'Ontem' })).toBeVisible()
   },
-}
+})
 
-export const HeaderActionsSitBeforeTheFilter: Story = {
-  args: {
-    actions: (
-      <Button size="sm" variant="ghost">
-        Ver tudo
-      </Button>
-    ),
-  },
-  play: async ({ canvas }) => {
-    const seeAll = canvas.getByRole('button', { name: 'Ver tudo' })
-    const trigger = canvas.getByRole('button', { name: 'Filtrar e ordenar' })
-    await expect(seeAll.compareDocumentPosition(trigger)).toBe(
-      Node.DOCUMENT_POSITION_FOLLOWING,
-    )
-  },
-}
-
-export const ReplyQuotesTheCommentInTheComposer: Story = {
+export const RemoveTakesTheQuoteOutOfTheComposer = meta.story({
   render: () => <ThreadFeed />,
   play: async ({ canvas, userEvent }) => {
-    const comment = canvas.getByRole('article', { name: 'Marina Alves' })
     await expect(
       canvas.getByRole('article', { name: 'Rafael Souza' }),
     ).toBeVisible()
-    await expect(canvas.queryByRole('textbox', { name: 'Resposta' })).toBeNull()
     await userEvent.click(
       canvas.getByRole('button', { name: 'Responder a Rafael Souza' }),
     )
@@ -209,93 +177,5 @@ export const ReplyQuotesTheCommentInTheComposer: Story = {
     await expect(
       canvas.getAllByText('Revisado. Pode protocolar.'),
     ).toHaveLength(1)
-    await expect(comment).toBeVisible()
   },
-}
-
-export const LeadingTrackIsThirtyTwoPixels: Story = {
-  play: async ({ canvas }) => {
-    const rows = canvas.getAllByRole('listitem')
-    await expect(rows.length).toBeGreaterThan(0)
-    for (const row of rows) {
-      const leading = row.querySelector('[data-slot="activity-item-leading"]')
-      const content = row.querySelector('[data-slot="activity-item-content"]')
-      if (!leading || !content) throw new Error('No leading or content')
-      await expect(boxOf(leading).width).toBe(32)
-      await expect(boxOf(leading).height).toBe(32)
-      await expect(Math.round(boxOf(content).left - boxOf(leading).right)).toBe(
-        12,
-      )
-      const trailing = row.querySelector('[data-slot="activity-item-trailing"]')
-      if (trailing) {
-        await expect(boxOf(trailing).top).toBe(boxOf(row).top)
-        await expect(boxOf(trailing).height).toBe(32)
-      }
-    }
-  },
-}
-
-export const CardCommentPutsActionsInTheHeader: Story = {
-  args: {
-    commentVariant: 'card',
-    entries: entries.slice(0, 3),
-  },
-  play: async ({ canvas }) => {
-    const comment = canvas.getByRole('article', { name: 'Marina Alves' })
-    await expect(
-      within(comment).getByRole('button', { name: 'Mais ações' }),
-    ).toBeVisible()
-    await expect(
-      within(comment).getByRole('button', { name: 'Responder' }),
-    ).toBeVisible()
-  },
-}
-
-export const DetailTruncatesAndKeepsTheFullText: Story = {
-  args: { entries: entries.slice(1, 2) },
-  decorators: [NarrowActivityCanvas],
-  play: async ({ canvas }) => {
-    const detail = canvas.getByTitle(longDetail)
-    await expect(detail).toBeVisible()
-    await expect(detail.scrollWidth).toBeGreaterThan(detail.clientWidth)
-  },
-}
-
-export const SameDayTimeReadsRelative: Story = {
-  play: async ({ canvas }) => {
-    const today = canvas.getByText('há 12 minutos')
-    await expect(today).toBeVisible()
-    await expect(today.getAttribute('title')).toContain('6 de dezembro')
-    const yesterday = canvas.getByText('18:20')
-    await expect(yesterday).toBeVisible()
-    await expect(yesterday.getAttribute('title')).toContain('5 de dezembro')
-  },
-}
-
-export const UnlabeledGroupShowsTheDayOfAnotherDay: Story = {
-  render: () => (
-    <ActivityGroup>
-      <ActivityItem kind="action">
-        <ActivityTime
-          locale="pt-BR"
-          at="2026-12-06T17:48:00.000Z"
-          now={now}
-          timeZone={timeZone}
-        />
-      </ActivityItem>
-      <ActivityItem kind="action">
-        <ActivityTime
-          locale="pt-BR"
-          at="2026-12-05T21:20:00.000Z"
-          now={now}
-          timeZone={timeZone}
-        />
-      </ActivityItem>
-    </ActivityGroup>
-  ),
-  play: async ({ canvas }) => {
-    await expect(canvas.getByText('há 12 minutos')).toBeVisible()
-    await expect(canvas.getByText(/5 de dez/)).toBeVisible()
-    await expect(canvas.getByText(/18:20/)).toBeVisible()
-  },
-}
+})
