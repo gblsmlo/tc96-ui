@@ -78,7 +78,7 @@ import { initialTasks, type Task } from '../collection/fixtures/tasks'
 import {
   conditionLabels,
   operatorLabels,
-} from '../data-grid/data-grid-table-blocks.tsx'
+} from '../data-grid/data-grid-fixtures.tsx'
 
 export interface DataTableStoryArgs {
   bordered?: boolean
