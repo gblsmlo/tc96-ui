@@ -21,7 +21,7 @@ Import direction: `rich-text-editor.tsx` → every other file except `editor-tit
 
 ## Dependents
 
-- `packages/patterns/src/index.ts` re-exports `rich-text-editor/index`. Storybook, including `apps/storybook/src/test-utils/usage-kit.tsx`, imports through `@tc96/patterns`; no code outside the folder imports one of its files by path.
+- `packages/patterns/src/index.ts` re-exports `rich-text-editor/index`. Storybook imports through `@tc96/patterns`; no code outside the folder imports one of its files by path.
 - The folder name is listed in `packages/registry/src/manifest.ts` (`patternSources`) and `scripts/test-patterns.ts`. Renaming it needs both updated.
 - `packages/registry/src/build-registry.ts` turns every external import into a registry dependency versioned from the `package.json` of `packages/primitives`, `packages/patterns` and `packages/blocks`, and throws `Missing dependency version` when the entry is absent. A new `@platejs/*` or `react-dnd` import needs its entry there.
 - The registry pins `platejs`, but its `@platejs/core` range floats, so npm in a consumer resolves a newer core and `slate-react` than `bun.lock` (53.3.18 and 0.145.1 against 53.3.14 and 0.126.4 on 2026-10-21). Type Plate callbacks from the prop that receives them (`renderPlaceholder` takes `PlateContentProps['renderPlaceholder']`), not from the `slate-react` type Plate re-exports: `RenderPlaceholderProps` gained a required `'aria-hidden'` that Plate's own type for the `PlateContent` prop does not declare, and `bun run test:consumer:registry` is the only check that sees the newer types.
@@ -40,7 +40,7 @@ Block base (blocks compose this pattern):
 
 Document:
 
-- The emitted document never carries node ids or a trigger input. The editor runs with `nodeId: { initialValueIds: 'always' }` because block selection and drag need ids; `withoutSlashInput` skips any value containing `slash_input` or `mention_input` (`hasTriggerInput`) and passes the rest through `stripRichTextNodeIds`. `plugins.test.ts` and `slash-menu.test.ts` cover the document side, and the `Patterns/Rich Text Editor/Behavior` plays `ValueChangeSkipsOpenMenu` and `CaretLeavingDropsTheMenuToLiteral` cover what `onValueChange` receives.
+- The emitted document never carries node ids or a trigger input. The editor runs with `nodeId: { initialValueIds: 'always' }` because block selection and drag need ids; `withoutSlashInput` skips any value containing `slash_input` or `mention_input` (`hasTriggerInput`) and passes the rest through `stripRichTextNodeIds`. `plugins.test.ts` and `slash-menu.test.ts` cover the document side, and the `Patterns/Rich Text Editor/Behaviors` plays `ValueChangeSkipsOpenMenu` and `CaretLeavingDropsTheMenuToLiteral` cover what `onValueChange` receives.
 - `richTextEditorOptions` throws `RangeError` unless `maxListDepth` is an integer of at least 1. Lists deeper than the cap are flattened on normalize; Tab without room and Shift+Tab at depth 1 return `false`, so focus leaves the editor by keyboard.
 - Lists are Plate's classic model (`ul`, `ol`, `li`, `lic`) with `TaskListPlugin` disabled. A blockquote flattens blocks pasted inside it, with a line break between them.
 - There is no free text color: highlight is the boolean `highlight` leaf, because a fixed color stored in the document would not follow the consumer's dark theme.
@@ -84,7 +84,7 @@ Copy: default labels are English props; the date block writes the `date` format 
 - No `cva`: every class is a literal string. Dragging is `isDragging && 'opacity-50'` through `cn`, not a `data-*` attribute.
 - Colors only from theme tokens with opacity modifiers; highlight is `bg-warning/30 text-foreground dark:bg-warning/25`, not a palette yellow.
 - The drag handle wrapper is `opacity-0` and shows with `group-hover/block:opacity-100`, `focus-within:opacity-100` and `pointer-coarse:opacity-100`, because `hover:` does not fire on touch.
-- `renderPlaceholder` overrides Slate's inline `opacity: 0.333` with `opacity: 1`, so the placeholder renders at `text-muted-foreground`: composited, it measured 1.60:1 (light) and 1.69:1 (dark) on the dialog popup, and 5.73:1 and 5.07:1 after. The ratios are in `docs/accessibility.md`, under Registros de contraste (`RichTextEditor`); the `Default` story of `Stories` and `PlaceholderKeepsFullOpacity` of `Behavior` leave the editor empty so axe checks the pair.
+- `renderPlaceholder` overrides Slate's inline `opacity: 0.333` with `opacity: 1`, so the placeholder renders at `text-muted-foreground`: composited, it measured 1.60:1 (light) and 1.69:1 (dark) on the dialog popup, and 5.73:1 and 5.07:1 after. The ratios are in `docs/accessibility.md`, under Registros de contraste (`RichTextEditor`); the `Default` story leaves the editor empty so axe checks the pair.
 - The caret is the focus indicator: the editable and the title field carry `outline-none`, and the title's `h1` draws no focus background, removed by the owner on 2026-10-09.
 
 ## Verify
@@ -96,7 +96,7 @@ bun run typecheck && bun run lint && bun run public-api:check
 cd apps/storybook && bunx vitest run --project=storybook src/patterns/rich-text-editor
 ```
 
-Interface tests are `play` functions in `apps/storybook/src/patterns/rich-text-editor/`, on the six pages of `Patterns/Rich Text Editor`: `behavior.stories.tsx` and `behavior/` (one file per area: formatting, toolbar, menus, blocks, focus, title) all share the title `Patterns/Rich Text Editor/Behavior`, and `usages/` shares `Patterns/Rich Text Editor/Usages`; `fixtures/campaign-brief.tsx` is the only fixture, imported by the Campaign Brief usage. The bun tests left in this folder are the pure document and transform checks in `plugins.test.ts` and `slash-menu.test.ts`, which run on `createPlateEditor` without mounting and need no DOM. Stories run axe with `test: 'error'`. The Base UI focus guards are excluded from axe for every story in `apps/storybook/.storybook/preview.ts`.
+Interface tests are the `play` functions of `behaviors.stories.tsx` in `apps/storybook/src/patterns/rich-text-editor/` (`Patterns/Rich Text Editor`), beside Default, whose controls cover the optional parts, and States. In this folder, `rich-text-editor.test.tsx` covers what needs no event (the element of each block and mark, `readOnly`, the names of `EditorTitle`) on the server render, and `plugins.test.ts`, `slash-menu.test.ts` and `extensions.test.ts` the document and its transforms on `createPlateEditor`, without mounting. Stories run axe with `test: 'error'`. The Base UI focus guards are excluded from axe for every story in `apps/storybook/.storybook/preview.ts`.
 
 ## Pointers
 
