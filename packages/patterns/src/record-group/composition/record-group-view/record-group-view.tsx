@@ -410,7 +410,7 @@ function Metrics({
   if (metrics.length === 0) return null
 
   return (
-    <RecordGroupMetrics columns={schema.columns ?? 2}>
+    <RecordGroupMetrics>
       {metrics.map(({ entry, metric }) => (
         <RecordGroupMetric
           icon={iconElement(resolveRecordGroupIcon(metric.icon, icons))}
@@ -510,7 +510,6 @@ export function RecordGroupView<S extends RecordGroupDefinition>(
     actionsAlign,
     className,
     collapsible,
-    count: showCount,
     defaultOpen,
     error,
     filterValues,
@@ -531,7 +530,6 @@ export function RecordGroupView<S extends RecordGroupDefinition>(
     ...schema.labels,
   }
   const size = countRecordGroupValue(schema, value)
-  const counted = showCount ?? schema.display === 'list'
   const filtered = countActiveRecordGroupFilters(filterValues) > 0
   const general = props as unknown as RecordGroupViewProps
 
@@ -560,7 +558,7 @@ export function RecordGroupView<S extends RecordGroupDefinition>(
       }
       className={className}
       collapsible={collapsible}
-      count={counted && !loading ? size : undefined}
+      count={schema.display === 'list' ? size : undefined}
       defaultOpen={defaultOpen}
       empty={!loading && size === 0}
       emptyLabel={filtered ? labels.noMatches : labels.empty}

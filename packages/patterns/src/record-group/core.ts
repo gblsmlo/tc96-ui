@@ -113,8 +113,6 @@ export interface RecordGroupRowProps {
   label: ReactNode
   /** Renders an icon before the label. */
   leading?: ReactNode
-  /** Overrides the loading state of the group for this row. */
-  loading?: boolean
 }
 
 export interface RecordGroupActionProps {
@@ -126,11 +124,6 @@ export interface RecordGroupActionProps {
   label: string
   /** Called when the button is pressed. */
   onClick?: () => void
-}
-
-export interface RecordGroupDividerProps {
-  /** Adds classes to the line. */
-  className?: string
 }
 
 export type RecordGroupFilterOption = ViewSettingsOption
@@ -196,8 +189,6 @@ export interface RecordGroupSubgroupProps {
   children?: ReactNode
   /** Adds classes to the subgroup. */
   className?: string
-  /** When false, the subgroup has no trigger and stays open. */
-  collapsible?: boolean
   /** Renders a count after the title. */
   count?: ReactNode
   /** Sets whether an uncontrolled subgroup starts open; it starts closed by default. */
@@ -212,15 +203,11 @@ export interface RecordGroupSubgroupProps {
   title: ReactNode
 }
 
-export type RecordGroupMetricsColumns = 1 | 2
-
 export interface RecordGroupMetricsProps {
   /** Sets the `RecordGroupMetric` tiles. */
   children?: ReactNode
   /** Adds classes to the grid. */
   className?: string
-  /** Sets the number of columns, 1 or 2. */
-  columns?: RecordGroupMetricsColumns
 }
 
 export interface RecordGroupMetricProps {
@@ -282,8 +269,6 @@ export interface RecordGroupViewProps<
   className?: string
   /** When false, the group has no trigger and stays open. */
   collapsible?: boolean
-  /** Shows the number of entries after the title. Defaults to `true` for a `list` and `false` otherwise. */
-  count?: boolean
   /** Sets whether an uncontrolled group starts open. */
   defaultOpen?: boolean
   /** Texts of the property displays of a `fields` schema, by display. */

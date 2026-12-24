@@ -36,14 +36,3 @@ test('follows open when controlled', () => {
 
   expect(screen.queryByText('Amount')).not.toBeNull()
 })
-
-test('not collapsible: the rows show and there is no trigger', () => {
-  render(
-    <RecordGroupSubgroup collapsible={false} title="Fees">
-      Amount
-    </RecordGroupSubgroup>,
-  )
-
-  expect(screen.queryByRole('button')).toBeNull()
-  expect(screen.queryByText('Amount')).not.toBeNull()
-})

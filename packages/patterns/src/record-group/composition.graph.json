@@ -34,10 +34,6 @@
       "from": "@tc96/patterns"
     },
     {
-      "id": "RecordGroupDivider",
-      "from": "@tc96/patterns"
-    },
-    {
       "id": "RecordStatusBadge",
       "from": "@tc96/patterns"
     }
@@ -72,12 +68,6 @@
       "child": "RecordGroupMetrics",
       "slot": "children",
       "cardinality": "one"
-    },
-    {
-      "parent": "RecordGroup",
-      "child": "RecordGroupDivider",
-      "slot": "children",
-      "cardinality": "many"
     },
     {
       "parent": "RecordGroupSubgroup",

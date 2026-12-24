@@ -1,6 +1,5 @@
 export * from './record-group/index'
 export * from './record-group-action/index'
-export * from './record-group-divider/index'
 export * from './record-group-filter/index'
 export * from './record-group-item/index'
 export * from './record-group-link/index'

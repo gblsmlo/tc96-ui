@@ -22,3 +22,11 @@ test('progress adds a meter named by the label', () => {
     screen.getByRole('meter', { name: 'Paid' }).getAttribute('aria-valuenow'),
   ).toBe('70')
 })
+
+test('a progress over a zero goal reads as zero', () => {
+  render(<RecordGroupMetric label="Paid" progress={0 / 0} value="0%" />)
+
+  expect(
+    screen.getByRole('meter', { name: 'Paid' }).getAttribute('aria-valuenow'),
+  ).toBe('0')
+})

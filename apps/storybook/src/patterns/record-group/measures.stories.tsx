@@ -1,7 +1,6 @@
 import {
   Checklist,
   RecordGroup,
-  RecordGroupDivider,
   RecordGroupLink,
   RecordGroupRow,
   RecordGroupSubgroup,
@@ -167,28 +166,6 @@ export const StatusBadgeKeepsOneHeightInEveryVariant = meta.story({
   },
 })
 
-export const DividerSitsBetweenTheSubgroups = meta.story({
-  args: {
-    children: (
-      <>
-        <RecordGroupSubgroup title="Fees" />
-        <RecordGroupDivider />
-        <RecordGroupSubgroup title="Expenses" />
-      </>
-    ),
-  },
-  play: async ({ canvas }) => {
-    const divider = box(canvas.getByRole('separator'))
-
-    await expect(divider.top).toBeGreaterThanOrEqual(
-      box(canvas.getByRole('button', { name: 'Fees' })).bottom,
-    )
-    await expect(divider.bottom).toBeLessThanOrEqual(
-      box(canvas.getByRole('button', { name: 'Expenses' })).top,
-    )
-  },
-})
-
 export const SubgroupCountSitsBesideItsTitle = meta.story({
   render: () => <RecordGroupSubgroup count={4} meta="Draft" title="Fees" />,
   play: async ({ canvas }) => {
@@ -210,22 +187,6 @@ export const SubgroupChevronSitsAtTheEnd = meta.story({
       box(canvas.getByText('Draft')).right,
     )
     await expect(chevron.right).toBeCloseTo(box(trigger).right, 0)
-  },
-})
-
-export const NotCollapsibleSubgroupRowsStartUnderItsTitle = meta.story({
-  render: () => (
-    <RecordGroupSubgroup collapsible={false} title="Fees">
-      <ContractRows />
-    </RecordGroupSubgroup>
-  ),
-  play: async ({ canvas }) => {
-    const [firstLabel] = canvas.getAllByRole('term') as [HTMLElement]
-
-    await expect(box(firstLabel).left).toBeCloseTo(
-      box(canvas.getByText('Fees')).left,
-      0,
-    )
   },
 })
 

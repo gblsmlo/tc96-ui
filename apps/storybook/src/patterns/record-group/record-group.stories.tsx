@@ -1,7 +1,6 @@
 import {
   RecordGroup,
   RecordGroupAction,
-  RecordGroupDivider,
   RecordGroupFilter,
   RecordGroupItem,
   RecordGroupLink,
@@ -25,7 +24,6 @@ const meta = preview.meta({
   decorators: [RecordGroupCanvas],
   subcomponents: {
     RecordGroupAction,
-    RecordGroupDivider,
     RecordGroupFilter,
     RecordGroupItem,
     RecordGroupLink,
