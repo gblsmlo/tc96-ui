@@ -37,12 +37,13 @@ Imported by path, not through `index.ts`, so moving `components/kanban-card.tsx`
 ## Verify
 
 ```bash
+bun test --isolate packages/patterns/src/kanban-card/
 bun fmt --check packages/patterns/src/kanban-card && bun lint --no-script packages/patterns/src/kanban-card
 bun run typecheck && bun run lint && bun run public-api:check
-cd apps/storybook && bunx vitest run --project=storybook src/patterns/kanban-card src/patterns/kanban
+cd apps/storybook && bunx vitest run --project=storybook src/patterns/kanban/
 ```
 
-`Patterns/KanbanCard` (`apps/storybook/src/patterns/kanban-card/`) is documented in the six component pages: the interaction tests are the `play` functions of `Patterns/KanbanCard/Behavior`, every story runs axe with `test: 'error'`, and `api-reference.mdx` is its API Reference.
+The card has no story title of its own (owner, 2026-12-24): its stories are in `apps/storybook/src/patterns/kanban/`. The bodies are in `Patterns/Kanban/Compositions`, `dimmed` and `selected` in `Patterns/Kanban/Variants`, and the plays of the open trigger, the fields and the menus in `Patterns/Kanban/Behaviors`. `components/kanban-card.test.tsx` covers the element and what `minimal` hides.
 
 ## Pointers
 
