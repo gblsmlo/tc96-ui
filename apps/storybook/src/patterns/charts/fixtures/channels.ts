@@ -1,4 +1,3 @@
-import { chartColor } from '@tc96/patterns'
 import { formatRevenue } from './months'
 
 export interface Channel {
@@ -22,9 +21,3 @@ export const channelsArgs = {
   label: (channel: Channel) => channel.name,
   value: (channel: Channel) => channel.revenue,
 }
-
-export const channelLegend = channels.map((channel, index) => ({
-  color: chartColor(index),
-  id: channel.id,
-  label: channel.name,
-}))

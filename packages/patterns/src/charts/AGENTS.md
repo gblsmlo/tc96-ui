@@ -61,7 +61,7 @@ bun run typecheck && bun run lint && bun run public-api:check
 cd apps/storybook && bunx vitest run --project=storybook src/patterns/charts
 ```
 
-Interface tests are `play` functions in `apps/storybook/src/patterns/charts/` (`Patterns/Charts`).
+Interface tests are `play` functions in `apps/storybook/src/patterns/charts/` (`Patterns/Charts`), one folder per chart; the names, written values and heights that need no browser are in `charts.test.tsx`.
 
 ## Pointers
 
