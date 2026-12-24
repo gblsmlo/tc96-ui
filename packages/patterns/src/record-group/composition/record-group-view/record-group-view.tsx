@@ -3,6 +3,7 @@
 import { useRender } from '@base-ui/react/use-render'
 import { formatDate, parseIsoDate } from '@tc96/core/helpers/date'
 import { IconFrame } from '@tc96/primitives/icon-frame'
+import { PlusIcon } from '@phosphor-icons/react'
 import type { ReactElement, ReactNode } from 'react'
 import {
   type RecordPropertyRawValue,
@@ -43,6 +44,9 @@ import {
   resolveRecordGroupIcon,
 } from '../../lib/view'
 import { RecordGroup } from '../record-group/record-group'
+import { RecordGroupAction } from '../record-group-action/record-group-action'
+import { RecordGroupActionMenu } from '../record-group-action-menu/record-group-action-menu'
+import { RecordGroupFilter } from '../record-group-filter/record-group-filter'
 import { RecordGroupItem } from '../record-group-item/record-group-item'
 import { RecordGroupLink } from '../record-group-link/record-group-link'
 import { RecordGroupMetric } from '../record-group-metric/record-group-metric'
@@ -457,6 +461,41 @@ function filterOf(
   }
 }
 
+function AddAction({
+  icons,
+  label,
+  onAdd,
+  schema,
+}: Readonly<{
+  icons: IconMap
+  label: string
+  onAdd: (itemId?: string) => void
+  schema: RecordGroupDefinition
+}>) {
+  const items = schema.add?.items
+  if (!items)
+    return (
+      <RecordGroupAction
+        icon={PlusIcon}
+        label={label}
+        onClick={() => onAdd()}
+      />
+    )
+
+  return (
+    <RecordGroupActionMenu
+      icon={PlusIcon}
+      items={items.map((item) =>
+        'type' in item
+          ? item
+          : { ...item, icon: resolveRecordGroupIcon(item.icon, icons) },
+      )}
+      label={label}
+      onSelect={onAdd}
+    />
+  )
+}
+
 function body(
   props: RecordGroupViewProps,
   icons: IconMap,
@@ -532,30 +571,29 @@ export function RecordGroupView<S extends RecordGroupDefinition>(
   const size = countRecordGroupValue(schema, value)
   const filtered = countActiveRecordGroupFilters(filterValues) > 0
   const general = props as unknown as RecordGroupViewProps
+  const filter = filterOf(schema, labels, icons, general)
 
   return (
     <RecordGroup
-      actionsAlign={actionsAlign}
-      add={
-        onAdd
-          ? {
-              items: schema.add?.items?.map((item) =>
-                'type' in item
-                  ? item
-                  : {
-                      icon: iconElement(
-                        resolveRecordGroupIcon(item.icon, icons),
-                      ),
-                      id: item.id,
-                      label: item.label,
-                    },
-              ),
-              label: labels.add,
-              onClick: () => onAdd(),
-              onSelect: onAdd,
-            }
-          : undefined
+      actions={
+        onViewAll || filter || onAdd ? (
+          <>
+            {onViewAll ? (
+              <RecordGroupAction label={labels.viewAll} onClick={onViewAll} />
+            ) : null}
+            {filter ? <RecordGroupFilter {...filter} /> : null}
+            {onAdd ? (
+              <AddAction
+                icons={icons}
+                label={labels.add}
+                onAdd={onAdd}
+                schema={schema}
+              />
+            ) : null}
+          </>
+        ) : undefined
       }
+      actionsAlign={actionsAlign}
       className={className}
       collapsible={collapsible}
       count={schema.display === 'list' ? size : undefined}
@@ -563,16 +601,12 @@ export function RecordGroupView<S extends RecordGroupDefinition>(
       empty={!loading && size === 0}
       emptyLabel={filtered ? labels.noMatches : labels.empty}
       error={error}
-      filter={filterOf(schema, labels, icons, general)}
       loading={loading}
       loadingLabel={labels.loading}
       onOpenChange={onOpenChange}
       open={open}
       title={schema.title}
       variant={variant}
-      viewAll={
-        onViewAll ? { label: labels.viewAll, onClick: onViewAll } : undefined
-      }
     >
       {body(general, icons, loading, labels)}
     </RecordGroup>

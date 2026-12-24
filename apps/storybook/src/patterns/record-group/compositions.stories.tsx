@@ -1,5 +1,4 @@
 import { RecordGroup } from '@tc96/patterns'
-import { fn } from 'storybook/test'
 import preview from '../../../.storybook/preview'
 import {
   ContractInstallments,
@@ -9,10 +8,7 @@ import {
 } from './record-group-fixtures'
 
 const meta = preview.meta({
-  args: {
-    ...recordGroupArgs,
-    add: { ...recordGroupArgs.add, onClick: fn() },
-  },
+  args: recordGroupArgs,
   component: RecordGroup,
   decorators: [RecordGroupCanvas],
   tags: ['!autodocs'],

@@ -3,6 +3,7 @@ import {
   CurrencyDollarIcon,
   HashIcon,
   PercentIcon,
+  PlusIcon,
   ReceiptIcon,
   ShapesIcon,
 } from '@phosphor-icons/react'
@@ -12,6 +13,7 @@ import {
   defineRecordGroup,
   type PropertyOption,
   RecordGroup,
+  RecordGroupAction,
   RecordGroupFilter,
   type RecordGroupFilterValues,
   RecordGroupItem,
@@ -139,7 +141,7 @@ export function ContractMetrics() {
 }
 
 export const recordGroupArgs = {
-  add: { label: 'Add property' },
+  actions: <RecordGroupAction icon={PlusIcon} label="Add property" />,
   children: <ContractRows />,
   footer: <Button variant="ghost">View history</Button>,
   title: 'Contract',

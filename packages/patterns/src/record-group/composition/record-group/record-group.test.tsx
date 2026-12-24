@@ -19,8 +19,6 @@ const group = (props: RecordGroupProps = {}) => (
 const footer = <button type="button">View history</button>
 const trigger = () => screen.getByRole('button', { name: 'Contract' })
 const isOpen = () => trigger().getAttribute('aria-expanded') === 'true'
-const nameOf = (element: HTMLElement) =>
-  element.getAttribute('aria-label') ?? element.textContent
 
 describe('name and role', () => {
   test('the title is a heading and names the region', () => {
@@ -54,61 +52,14 @@ describe('name and role', () => {
   })
 })
 
-describe('header actions', () => {
-  test('keep their order after the title', () => {
-    render(
-      group({
-        actions: <button type="button">Export</button>,
-        add: { label: 'Add' },
-        filter: { label: 'Filter' },
-        viewAll: { label: 'View all', onClick: () => undefined },
-      }),
-    )
-
-    expect(screen.getAllByRole('button').map(nameOf)).toEqual([
-      'Contract',
-      'Export',
-      'View all',
-      'Filter',
-      'Add',
-    ])
-  })
-
-  test('a disabled add reaches the button', () => {
-    render(group({ add: { disabled: true, label: 'Add' } }))
+describe('actions', () => {
+  test('stay outside the title and its name', () => {
+    render(group({ actions: <button type="button">Export</button> }))
 
     expect(
-      screen.getByRole('button', { name: 'Add' }).hasAttribute('disabled'),
-    ).toBe(true)
-  })
-
-  test('add without types has no button', () => {
-    render(group({ add: { items: [], label: 'Add' } }))
-
-    expect(screen.queryByRole('button', { name: 'Add' })).toBeNull()
-  })
-
-  test('the add menu divides its types', async () => {
-    render(
-      group({
-        add: {
-          items: [
-            { id: 'document', label: 'Document' },
-            { type: 'separator' },
-            { id: 'upload', label: 'Upload a file' },
-          ],
-          label: 'Add',
-        },
-      }),
-    )
-    fireEvent.click(screen.getByRole('button', { name: 'Add' }))
-    const menu = await screen.findByRole('menu')
-
-    expect(
-      [...menu.querySelectorAll('[role="menuitem"], [role="separator"]')].map(
-        (entry) => entry.textContent || 'separator',
-      ),
-    ).toEqual(['Document', 'separator', 'Upload a file'])
+      trigger().contains(screen.getByRole('button', { name: 'Export' })),
+    ).toBe(false)
+    expect(screen.queryByRole('region', { name: 'Contract' })).not.toBeNull()
   })
 })
 
@@ -150,6 +101,21 @@ describe('loading, empty and error', () => {
       'The contract could not be loaded.',
     )
     expect(screen.queryByText('No properties yet')).toBeNull()
+  })
+
+  test('a slot left false by a condition draws nothing', () => {
+    render(
+      group({
+        actions: false,
+        empty: true,
+        emptyLabel: 'No properties yet',
+        error: false,
+        open: true,
+      }),
+    )
+
+    expect(screen.queryByRole('alert')).toBeNull()
+    expect(screen.queryByText('No properties yet')).not.toBeNull()
   })
 
   test('empty starts closed and shows its text and footer once opened', () => {

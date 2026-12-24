@@ -1,6 +1,6 @@
 # Record group pattern
 
-A controlled, collapsible group of rows for record surfaces: `RecordGroup` (the shell: a titled `section` with a `count`, the three standard header actions `viewAll`, `filter` and `add`, an extra `actions` slot, the `loading`, `empty` and `error` states and a `footer`), `RecordGroupRow` (a label, an optional leading icon and a value), `RecordGroupItem` (an icon, a title and a trailing control), `RecordGroupLink` (a row that is a link to another record or a document), `RecordGroupSubgroup` (a collapsible subitem inside a group), `RecordGroupMetrics` and `RecordGroupMetric` (a grid of indicator tiles) `RecordGroupAction` (an icon button for the `actions` slot), `RecordGroupFilter` (the filter and sort popover, built from the `ViewSettings` parts), `RecordStatusBadge` (the status badge every row uses) and `RecordGroupView`, which builds a whole group from a schema made with `defineRecordGroup` and a value (decided by the owner on 2026-12-06, after the view settings schema). The consumer passes the rows, the copy, the link targets and the collapse state when it wants to control it. The pattern never fetches, navigates, edits a value or ships CSS; its only state is the uncontrolled collapse.
+A controlled, collapsible group of rows for record surfaces: `RecordGroup` (the shell: a titled `section` with a `count`, an `actions` slot for its commands, the `loading`, `empty` and `error` states and a `footer`), `RecordGroupRow` (a label, an optional leading icon and a value), `RecordGroupItem` (an icon, a title and a trailing control), `RecordGroupLink` (a row that is a link to another record or a document), `RecordGroupSubgroup` (a collapsible subitem inside a group), `RecordGroupMetrics` and `RecordGroupMetric` (a grid of indicator tiles) `RecordGroupAction` (a command: an icon button, or a text button without `icon`), `RecordGroupActionMenu` (the same button opening a menu), `RecordGroupFilter` (the filter and sort popover, built from the `ViewSettings` parts), `RecordStatusBadge` (the status badge every row uses) and `RecordGroupView`, which builds a whole group from a schema made with `defineRecordGroup` and a value (decided by the owner on 2026-12-06, after the view settings schema). The consumer passes the rows, the copy, the link targets and the collapse state when it wants to control it. The pattern never fetches, navigates, edits a value or ships CSS; its only state is the uncontrolled collapse.
 
 ## Map
 
@@ -9,6 +9,7 @@ A controlled, collapsible group of rows for record surfaces: `RecordGroup` (the 
 | `composition/record-group/` | `RecordGroup` on the COSS `Collapsible` and its barrel |
 | `composition/record-group-row/` | `RecordGroupRow` and its barrel |
 | `composition/record-group-action/` | `RecordGroupAction` on the COSS `Button` and its barrel |
+| `composition/record-group-action-menu/` | `RecordGroupActionMenu` on the COSS `Menu`, opened by a `RecordGroupAction`, and its barrel |
 | `composition/record-group-item/` | `RecordGroupItem` and its barrel |
 | `composition/record-group-link/` | `RecordGroupLink` on Base UI `useRender` and its barrel |
 | `composition/record-group-metrics/` | `RecordGroupMetrics`, the tile grid, and its barrel |
@@ -17,12 +18,13 @@ A controlled, collapsible group of rows for record surfaces: `RecordGroup` (the 
 | `composition/record-group-filter/` | `RecordGroupFilter` on the COSS `Menu` and `Button`, and its barrel |
 | `composition/record-status-badge/` | `RecordStatusBadge` on the COSS `Badge` and its barrel |
 | `composition/record-group-view/` | `RecordGroupView`, the schema renderer over the parts above, and its barrel |
-| `components/` | internal parts: `record-group-actions.tsx` (the header actions wrapper in the fixed order), `record-group-add.tsx` (the `+`, or a menu of types with `items`), `record-group-item-actions.tsx` (the trailing button or menu of a list item) and `record-group-time-slot.tsx` (the day and time picker of a `schedule` field) |
+| `components/` | internal parts: `record-group-header.tsx` (the title, the count and the `actions` wrapper), `record-group-body.tsx` (the `loading`, `empty` and `error` states, the content and the footer), `record-group-item-actions.tsx` (the trailing button or menu of a list item) and `record-group-time-slot.tsx` (the day and time picker of a `schedule` field) |
+| `hooks/` | `use-record-group-open.ts`: the collapse state, controlled or not, and its opening when an empty group gets rows; internal |
 | `store/` | `record-group-loading.ts`: the context through which `RecordGroup` hands its `loading` to every `RecordGroupRow` inside it; internal |
 | `lib/` | `variants.ts`: the group class helper (`cn`), the panel overflow (`recordGroupPanelClassName`), the `cva` variants of the content, of the row, label and value; `record-group-schema.ts`: the React-free schema contract (`defineRecordGroup`, the value types, `countRecordGroupValue`) with its bun test; `view.ts`: the default English texts of `RecordGroupView`, the tone colors and the icon name resolution; `schedule.ts`: the `schedule` field value converters, with their bun test |
 | `core.ts` | React-free surface: the prop types, the schema contract re-exported from `lib/record-group-schema.ts` and `countActiveRecordGroupFilters` (the number of selected filter values, read by the filter trigger, the checklist and the blocks' shell helper); not reached from the barrel except as types |
 
-Import direction: `composition/` → `components/`, `store/`, `lib/`, `core.ts`; `components/` → `composition/record-group-action/`, `composition/record-group-filter/`, `lib/`, `core.ts`. `RecordGroupLink` imports `@base-ui/react/use-render` and `merge-props` directly, as `KanbanCard` does, and `core.ts` takes its props type from there. Outgoing: `@tc96/primitives/card` for the card and the metric tile, `@tc96/primitives/meter` for the metric progress. Outgoing, by file path into `properties`: `shared/property-catalog.ts` (`PropertyIcon`), imported by `core.ts` as a type, and `composition/record-property-value/record-property-value.tsx`, `display/date/date-property.tsx`, `display/text/text-property.tsx`, `display/schedule/schedule-time-section.tsx`, `display/schedule/schedule-value.ts`, `shared/property-calendar-popover.tsx`, `shared/property-surface.tsx`, `shared/property-labels.ts`, `lib/record-properties-schema.ts` and `display/person/person-option-content.tsx`, which `RecordGroupView` renders and types a field value with. It does not use the `record-properties` pattern. Outgoing, by file path into `view-settings`: `components/view-settings-filter-section.tsx` and `components/view-settings-submenu.tsx`, rendered by `RecordGroupFilter` and typed in `core.ts`. The registry ships those files with the `record-group` item.
+Import direction: `composition/` → `components/`, `hooks/`, `store/`, `lib/`, `core.ts`; `components/` → `store/`, `lib/`, `core.ts`; `hooks/` → `core.ts`. `composition/record-group/` never imports a menu, a filter or a field: a caller that shows rows only does not load them. `RecordGroupLink` imports `@base-ui/react/use-render` and `merge-props` directly, as `KanbanCard` does, and `core.ts` takes its props type from there. Outgoing: `@tc96/primitives/card` for the card and the metric tile, `@tc96/primitives/meter` for the metric progress. Outgoing, by file path into `properties`: `shared/property-catalog.ts` (`PropertyIcon`), imported by `core.ts` as a type, and `composition/record-property-value/record-property-value.tsx`, `display/date/date-property.tsx`, `display/text/text-property.tsx`, `display/schedule/schedule-time-section.tsx`, `display/schedule/schedule-value.ts`, `shared/property-calendar-popover.tsx`, `shared/property-surface.tsx`, `shared/property-labels.ts`, `lib/record-properties-schema.ts` and `display/person/person-option-content.tsx`, which `RecordGroupView` renders and types a field value with. It does not use the `record-properties` pattern. Outgoing, by file path into `view-settings`: `components/view-settings-filter-section.tsx` and `components/view-settings-submenu.tsx`, rendered by `RecordGroupFilter` and typed in `core.ts`. The registry ships those files with the `record-group` item.
 
 ## Dependents
 
@@ -49,11 +51,12 @@ Collapse:
 
 Shell:
 
-- The pattern is the shell of every record group: `count`, `error`, `emptyLabel`, `loading` and the three header actions live here, so a block or a consumer passes data and callbacks and never rebuilds them (decided by the owner on 2026-11-29).
+- The pattern is the shell of every record group: `count`, `error`, `emptyLabel` and `loading` live here, and its commands are parts of the pattern, so a block or a consumer passes data and callbacks and never rebuilds them.
 - `count` sits after the title inside the trigger (or the `h2` when not collapsible), muted and `tabular-nums` like the subgroup count, so the region is named `Notas 3`; it hides while `loading`.
 - `error` renders a `p` with `role="alert"` (`data-slot="record-group-error"`) at the top of the body and wins over `empty`: the group is not empty for the collapse rule, `data-empty` drops and `emptyLabel` does not render.
 - `emptyLabel` renders as muted text (`data-slot="record-group-empty"`) while `empty`, not `loading` and no `error`; children still render after it.
-- The header actions keep one order (decided by the owner on 2026-11-29): `actions` (a block's own command), then `viewAll` (a ghost `sm` button, `data-slot="record-group-view-all"`), then `filter` (`RecordGroupFilter`), then `add`. Each renders only with its prop. `add` is a `RecordGroupAction` (`PlusIcon` unless `icon`) calling `onClick`; with `items` it is a `Menu` named by `label` that lists the types and reports the id through `onSelect`, the same popover as the filter, and an empty `items` renders nothing.
+- `actions` takes the commands, composed by the caller: `RecordGroupAction`, `RecordGroupActionMenu` and `RecordGroupFilter`. On 2026-11-29 the owner had set view all, the filter and add as props of the shell; they became parts on 2026-12-24 after a measure, a change the owner has not reviewed yet: as props they made every group load the menu and the filter, 69 KB gzipped against 19 KB, whatever it showed. The order of 2026-11-29 stays: a command of the group's own, view all, the filter, add. `RecordGroupView` and `ChecklistGroup` keep it, and a caller that composes by hand follows it.
+- A slot that a condition leaves at `false`, `null` or `''` draws nothing, wrapper included (`lib/is-shown.ts`).
 
 Footer and actions:
 
@@ -111,8 +114,9 @@ Markup:
 - The body (`record-group-content`) is a `div`, empty or not, because it also holds links, items, subgroups and a `Checklist`, which a `dl` does not accept. A row is valid anywhere: in the body, in a subgroup or in a preview.
 - The root is a `section` made by the COSS `Collapsible` through `render`; `aria-labelledby` points at the `h2` that wraps the trigger, so the region is named by the title.
 - Editability belongs to the value: a `properties` component in a row is read-only or editable through its own props, and `RecordGroupRow` stays presentation.
-- `RecordGroupAction` has no tooltip: `label` is its only accessible name and the icon is `aria-hidden`.
-- In the layout stories every add action uses `PlusIcon` (set by the owner on 2026-11-19), whether it is a `RecordGroupAction` or a `+` that opens a menu of types; `label` says what it adds.
+- `RecordGroupAction` has no tooltip: with `icon`, `label` is its only accessible name and the icon is `aria-hidden`. It passes the props of `Button` on, so a `MenuTrigger` or a `DialogTrigger` renders it.
+- `RecordGroupActionMenu` renders nothing without `items`, so a group with no type to add has no button.
+- Every add command uses `PlusIcon` (set by the owner on 2026-11-19), whether it is a `RecordGroupAction` or a `RecordGroupActionMenu` of types; `label` says what it adds.
 
 Filter:
 
@@ -144,7 +148,7 @@ The pattern sets these attributes and styles none of them through a variant:
 | `data-slot="record-group-link"`, `record-group-link-name`, `record-group-link-meta` | the link row and its two text cells |
 | `data-slot="record-group-metrics"`, `record-group-metric`, `record-group-metric-value`, `record-group-metric-target`, `record-group-metric-progress` | the grid, the tile `dl`, the value `dd`, the target inside it and the meter `dd` |
 | `data-slot="record-group-filter"`, `record-group-filter-trigger`, `data-active="true"` | the `MenuPopup` of `RecordGroupFilter` (replacing `menu-popup`), its trigger, and the trigger while a filter is selected; the plays select them |
-| `data-slot="record-group-count"`, `record-group-error`, `record-group-empty`, `record-group-view-all`, `record-group-add` | the count after the title, the error alert, the empty text, the View all button and the `MenuPopup` of the add menu |
+| `data-slot="record-group-count"`, `record-group-error`, `record-group-empty`, `record-group-action-menu` | the count after the title, the error alert, the empty text and the `MenuPopup` of `RecordGroupActionMenu` |
 | `data-color="custom\|neutral"` | the `Badge` of `RecordStatusBadge`, `custom` when `color` is passed; the `Badge` keeps `data-slot="badge"` |
 | `data-slot="record-group-subgroup"`, `record-group-subgroup-count`, `record-group-subgroup-meta`, `record-group-subgroup-content` | the subgroup, the meta inside its trigger and its rows wrapper |
 

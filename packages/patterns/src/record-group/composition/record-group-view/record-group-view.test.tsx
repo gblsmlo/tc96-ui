@@ -51,6 +51,28 @@ describe('header', () => {
     expect(onViewAll).toHaveBeenCalledTimes(1)
   })
 
+  test('view all, the filter and add keep their order after the title', () => {
+    render(
+      <RecordGroupView
+        onAdd={() => undefined}
+        onViewAll={() => undefined}
+        schema={{
+          ...listSchema,
+          sortOptions: [{ label: 'Closest', value: 'closest' }],
+        }}
+        value={[invoice]}
+      />,
+    )
+
+    expect(
+      screen
+        .getAllByRole('button')
+        .map(
+          (button) => button.getAttribute('aria-label') ?? button.textContent,
+        ),
+    ).toEqual(['Records1', 'View all', 'Filter', 'Add'])
+  })
+
   test('without handlers there is no add or view all', () => {
     render(<RecordGroupView schema={listSchema} value={[invoice]} />)
 

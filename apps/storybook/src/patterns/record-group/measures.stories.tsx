@@ -7,7 +7,7 @@ import {
   RecordGroupView,
   SelectProperty,
 } from '@tc96/patterns'
-import { expect, fn } from 'storybook/test'
+import { expect } from 'storybook/test'
 import preview from '../../../.storybook/preview'
 import { checklistPtBr } from '../../vocabulary/pt-br/patterns/checklist.ts'
 import {
@@ -26,10 +26,7 @@ import {
 } from './record-group-fixtures'
 
 const meta = preview.meta({
-  args: {
-    ...recordGroupArgs,
-    add: { ...recordGroupArgs.add, onClick: fn() },
-  },
+  args: recordGroupArgs,
   component: RecordGroup,
   decorators: [RecordGroupCanvas],
   tags: ['!autodocs', '!dev', '!manifest'],

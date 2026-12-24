@@ -1,58 +1,34 @@
 'use client'
 
-import { CaretDownIcon } from '@phosphor-icons/react'
 import { Card } from '@tc96/primitives/card'
-import {
-  Collapsible,
-  CollapsiblePanel,
-  CollapsibleTrigger,
-} from '@tc96/primitives/collapsible'
-import { Skeleton } from '@tc96/primitives/skeleton'
-import { cn } from '@tc96/utils'
-import {
-  Children,
-  type ReactElement,
-  type ReactNode,
-  useId,
-  useState,
-} from 'react'
-import {
-  hasRecordGroupActions,
-  RecordGroupActions,
-} from '../../components/record-group-actions'
-import type { RecordGroupProps } from '../../core'
+import { Collapsible, CollapsiblePanel } from '@tc96/primitives/collapsible'
+import { type ReactElement, type ReactNode, useId } from 'react'
+import { RecordGroupBody } from '../../components/record-group-body'
+import { RecordGroupHeader } from '../../components/record-group-header'
+import type { RecordGroupProps, RecordGroupVariant } from '../../core'
+import { useRecordGroupOpen } from '../../hooks/use-record-group-open'
+import { isShown } from '../../lib/is-shown'
 import {
   recordGroupClassName,
-  recordGroupContentVariants,
-  recordGroupHeaderClassName,
   recordGroupPanelClassName,
-  recordGroupRowLabelVariants,
-  recordGroupRowValueVariants,
-  recordGroupRowVariants,
   recordGroupShellClassName,
-  recordGroupTitleVariants,
-  recordGroupTriggerVariants,
 } from '../../lib/variants'
-import { RecordGroupLoadingContext } from '../../store/record-group-loading'
 
-const loadingRows = [
-  { id: 'first', value: 'w-full' },
-  { id: 'second', value: 'w-full' },
-  { id: 'third', value: 'w-2/3' },
-] as const
+function Surface({
+  children,
+  variant,
+}: Readonly<{ children: ReactNode; variant: RecordGroupVariant }>) {
+  return variant === 'card' ? (
+    <Card className={recordGroupShellClassName}>{children}</Card>
+  ) : (
+    children
+  )
+}
 
-const chevronIcon = (
-  <CaretDownIcon
-    aria-hidden="true"
-    className="size-4 shrink-0 -rotate-90 transition-transform group-data-panel-open/trigger:rotate-0"
-  />
-)
-
-/** A titled, collapsible `section` of rows for a record surface. It holds the count, the `viewAll`, `filter` and `add` header actions, the `loading`, `empty` and `error` states and the footer. Collapse is controlled with `open` or uncontrolled from `defaultOpen`. It sits inside a `RecordPreviewBody` or any column of groups. */
+/** A titled, collapsible `section` for one part of a record. It draws the header, the `loading`, `empty` and `error` states and the footer; the rows, items or metrics are its `children`, and the commands of the header its `actions`. Collapse is controlled with `open` or uncontrolled from `defaultOpen`. It sits inside a `RecordPreviewBody` or any column of groups. */
 export function RecordGroup({
   actions,
   actionsAlign = 'between',
-  add,
   children,
   className,
   collapsible = true,
@@ -61,213 +37,84 @@ export function RecordGroup({
   empty: emptyProp = false,
   emptyLabel,
   error,
-  filter,
   footer,
   loading = false,
   loadingLabel,
   onOpenChange,
-  open,
+  open: openProp,
   title,
   variant = 'plain',
-  viewAll,
 }: Readonly<RecordGroupProps>): ReactElement {
-  const hasError = error !== undefined && error !== null && error !== ''
-  const empty = emptyProp && !hasError
-  const controlled = open !== undefined
+  const empty = emptyProp && !isShown(error)
   const titleId = `record-group-title-${useId()}`
-  const [internalOpen, setInternalOpen] = useState(defaultOpen && !empty)
-  const [wasEmpty, setWasEmpty] = useState(empty)
-  if (wasEmpty !== empty) {
-    setWasEmpty(empty)
-    if (wasEmpty && !controlled) setInternalOpen(true)
+  const [open, setOpen] = useRecordGroupOpen({
+    defaultOpen,
+    empty,
+    onOpenChange,
+    open: openProp,
+  })
+
+  const section = {
+    'aria-busy': loading ? ('true' as const) : undefined,
+    'aria-labelledby': isShown(title) ? titleId : undefined,
+    className: recordGroupClassName(variant, className),
+    'data-empty': empty ? 'true' : undefined,
+    'data-slot': 'record-group',
+    'data-variant': variant,
   }
 
-  const isOpen = controlled ? open : internalOpen
-  const hasChildren = Children.toArray(children).length > 0
-
-  const content = (
-    <div
-      className={recordGroupContentVariants({
-        empty: empty && !loading,
-        variant,
-      })}
-      data-slot="record-group-content"
-    >
-      {loading ? (
-        <output
-          aria-busy="true"
-          aria-label={loadingLabel}
-          className="sr-only"
-          data-slot="record-group-loading"
-        />
-      ) : null}
-      {hasError ? (
-        <p
-          className="text-destructive-foreground text-sm"
-          data-slot="record-group-error"
-          role="alert"
-        >
-          {error}
-        </p>
-      ) : null}
-      {empty && !loading && emptyLabel ? (
-        <p
-          className="text-muted-foreground text-sm"
-          data-slot="record-group-empty"
-        >
-          {emptyLabel}
-        </p>
-      ) : null}
-      {loading && !hasChildren ? (
-        loadingRows.map((row) => (
-          <div
-            className={recordGroupRowVariants()}
-            data-slot="record-group-loading-row"
-            key={row.id}
-          >
-            <span className={recordGroupRowLabelVariants()}>
-              <Skeleton aria-hidden className="h-4 w-20" />
-            </span>
-            <span className={recordGroupRowValueVariants()}>
-              <Skeleton aria-hidden className={cn('h-4', row.value)} />
-            </span>
-          </div>
-        ))
-      ) : (
-        <RecordGroupLoadingContext.Provider value={loading}>
-          {children}
-        </RecordGroupLoadingContext.Provider>
-      )}
-    </div>
+  const header = (
+    <RecordGroupHeader
+      actions={actions}
+      actionsAlign={actionsAlign}
+      collapsible={collapsible}
+      count={loading ? undefined : count}
+      title={title}
+      titleId={titleId}
+      variant={variant}
+    />
   )
-
-  const titleText = (
-    <>
-      <span className="min-w-0 break-words text-start">{title}</span>
-      {count !== undefined && count !== null && !loading ? (
-        <span
-          className="shrink-0 font-normal text-muted-foreground tabular-nums"
-          data-slot="record-group-count"
-        >
-          {count}
-        </span>
-      ) : null}
-    </>
-  )
-
-  const hasTitle = title !== undefined && title !== null && title !== ''
-  const labelledBy = hasTitle ? titleId : undefined
-  const hasActions = hasRecordGroupActions({ actions, add, filter, viewAll })
-
-  const header =
-    hasTitle || hasActions ? (
-      <div
-        className={recordGroupHeaderClassName(variant, actionsAlign)}
-        data-actions-align={actionsAlign}
-        data-slot="record-group-header"
-      >
-        {hasTitle ? (
-          <h2
-            className={
-              collapsible
-                ? 'min-w-0 font-medium text-sm'
-                : cn(
-                    'font-medium text-sm',
-                    recordGroupTitleVariants({ variant }),
-                  )
-            }
-            id={titleId}
-          >
-            {collapsible ? (
-              <CollapsibleTrigger
-                className={recordGroupTriggerVariants({ variant })}
-              >
-                {titleText}
-                {chevronIcon}
-              </CollapsibleTrigger>
-            ) : (
-              titleText
-            )}
-          </h2>
-        ) : null}
-        {hasActions ? (
-          <RecordGroupActions
-            actions={actions}
-            add={add}
-            filter={filter}
-            viewAll={viewAll}
-          />
-        ) : null}
-      </div>
-    ) : null
 
   const body = (
-    <>
-      {variant === 'inset' ? (
-        <Card className={recordGroupShellClassName}>{content}</Card>
-      ) : (
-        content
-      )}
-      {footer && !loading ? (
-        <div className="py-2" data-slot="record-group-footer">
-          {footer}
-        </div>
-      ) : null}
-    </>
+    <RecordGroupBody
+      empty={empty}
+      emptyLabel={emptyLabel}
+      error={error}
+      footer={footer}
+      loading={loading}
+      loadingLabel={loadingLabel}
+      variant={variant}
+    >
+      {children}
+    </RecordGroupBody>
   )
-
-  const shell = (parts: ReactNode) =>
-    variant === 'card' ? (
-      <Card className={recordGroupShellClassName}>{parts}</Card>
-    ) : (
-      parts
-    )
 
   if (!collapsible)
     return (
-      <section
-        aria-busy={loading ? 'true' : undefined}
-        aria-labelledby={labelledBy}
-        className={recordGroupClassName(variant, className)}
-        data-empty={empty ? 'true' : undefined}
-        data-slot="record-group"
-        data-variant={variant}
-      >
-        {shell(
-          <>
-            {header}
-            <div className={recordGroupPanelClassName(variant)}>{body}</div>
-          </>,
-        )}
+      <section {...section}>
+        <Surface variant={variant}>
+          {header}
+          <div className={recordGroupPanelClassName(variant)}>{body}</div>
+        </Surface>
       </section>
     )
 
   return (
     <Collapsible
-      aria-busy={loading ? 'true' : undefined}
-      aria-labelledby={labelledBy}
-      className={recordGroupClassName(variant, className)}
-      data-empty={empty ? 'true' : undefined}
-      data-slot="record-group"
-      data-variant={variant}
-      onOpenChange={(next) => {
-        if (!controlled) setInternalOpen(next)
-        onOpenChange?.(next)
-      }}
-      open={isOpen}
+      {...section}
+      onOpenChange={setOpen}
+      open={open}
       render={<section />}
     >
-      {shell(
-        <>
-          {header}
-          <CollapsiblePanel
-            className={recordGroupPanelClassName(variant)}
-            inert={!isOpen}
-          >
-            {body}
-          </CollapsiblePanel>
-        </>,
-      )}
+      <Surface variant={variant}>
+        {header}
+        <CollapsiblePanel
+          className={recordGroupPanelClassName(variant)}
+          inert={!open}
+        >
+          {body}
+        </CollapsiblePanel>
+      </Surface>
     </Collapsible>
   )
 }
