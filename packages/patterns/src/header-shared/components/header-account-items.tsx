@@ -12,6 +12,7 @@ import type { HeaderAction, HeaderLabels, HeaderTheme } from '../core'
 
 interface HeaderAccountItemsProps {
   actions?: HeaderAction[]
+  children?: ReactNode
   heading: ReactNode
   labels: HeaderLabels
   onSignOut?: () => void
@@ -21,6 +22,7 @@ interface HeaderAccountItemsProps {
 
 export function HeaderAccountItems({
   actions,
+  children,
   heading,
   labels,
   onSignOut,
@@ -47,6 +49,7 @@ export function HeaderAccountItems({
             {action.label}
           </MenuItem>
         ))}
+        {children}
       </MenuGroup>
       {theme && onThemeChange ? (
         <>
