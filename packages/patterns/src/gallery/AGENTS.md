@@ -6,7 +6,7 @@ A grid of cards for one collection, usable alone or mounted by `CollectionLayout
 
 | Folder | Holds |
 | --- | --- |
-| `components/` | `GalleryView`, the memoized item and the card skeleton |
+| `components/` | `GalleryView`, the memoized item and the card skeleton, with `gallery-view.test.tsx` |
 | `index.ts` | the barrel |
 
 Import direction: `components/` → `layout-shared/lib/skeleton-keys.ts` and `layout-shared/types/`. It never imports another layout.
@@ -39,13 +39,14 @@ Import direction: `components/` → `layout-shared/lib/skeleton-keys.ts` and `la
 ```bash
 bun fmt --check packages/patterns/src/gallery && bun lint --no-script packages/patterns/src/gallery
 bun run typecheck && bun run lint && bun run public-api:check
+bun run test:scope gallery
 cd apps/storybook && bunx vitest run --project=storybook src/patterns/gallery
 bun scripts/bench/gallery.bench.ts --compare scripts/bench/results/gallery.base.json --gate
 ```
 
 Run the bench when rendering changed: `--gate` exits 1 when a render counter rose or a scenario disappeared; timing only warns. Regenerate the baseline with `--json` on an idle machine and update `README.md` in the same change.
 
-The `Patterns/Gallery/Behaviors` plays read `collection/fixtures/documents.ts`.
+The `Patterns/Gallery` plays (`Behaviors` and `Measures`) read `collection/fixtures/documents.ts`.
 
 ## Pointers
 
