@@ -1,10 +1,10 @@
 export * from './composition/index'
 export type {
+  RecordGroupActionMenuItem,
+  RecordGroupActionMenuProps,
+  RecordGroupActionMenuSeparator,
   RecordGroupActionProps,
   RecordGroupActionsAlign,
-  RecordGroupAdd,
-  RecordGroupAddItem,
-  RecordGroupAddSeparator,
   RecordGroupDisplayLabels,
   RecordGroupFilterField,
   RecordGroupFilterOption,
@@ -19,7 +19,6 @@ export type {
   RecordGroupRowProps,
   RecordGroupSubgroupProps,
   RecordGroupVariant,
-  RecordGroupViewAll,
   RecordGroupViewLabels,
   RecordGroupViewProps,
   RecordStatusBadgeProps,

@@ -1,6 +1,9 @@
+import { PlusIcon } from '@phosphor-icons/react'
 import {
   type RecordGroupProps,
   RecordGroup,
+  RecordGroupAction,
+  RecordGroupActionMenu,
   type RecordGroupFilterValues,
   RecordGroupSubgroup,
   RecordGroupView,
@@ -23,6 +26,7 @@ import {
 } from './record-group-fixtures'
 
 type BehaviorsArgs = RecordGroupProps & {
+  onAdd?: (id?: string) => void
   onFilterValuesChange?: (values: RecordGroupFilterValues) => void
   onItemAction?: (itemId: string, actionId: string) => void
   onSortChange?: (value: string) => void
@@ -30,10 +34,7 @@ type BehaviorsArgs = RecordGroupProps & {
 }
 
 const meta = preview.type<{ args: BehaviorsArgs }>().meta({
-  args: {
-    ...recordGroupArgs,
-    add: { ...recordGroupArgs.add, onClick: fn() },
-  },
+  args: recordGroupArgs,
   component: metaComponent<BehaviorsArgs>(RecordGroup),
   decorators: [RecordGroupCanvas],
   tags: ['!autodocs'],
@@ -119,34 +120,41 @@ export const ControlledGroupOnlyReportsTheToggle = meta.story({
   },
 })
 
-export const AddStaysUsableWhenClosed = meta.story({
+export const ActionsStayUsableWhenClosed = meta.story({
+  args: { onAdd: fn() },
+  render: ({ onAdd, ...args }) => (
+    <RecordGroup
+      {...args}
+      actions={
+        <RecordGroupAction
+          icon={PlusIcon}
+          label="Add property"
+          onClick={() => onAdd?.()}
+        />
+      }
+    />
+  ),
   play: async ({ args, canvas, userEvent }) => {
     await closeGroup(canvas, userEvent)
     await userEvent.click(canvas.getByRole('button', { name: 'Add property' }))
     await expect(titleOf(canvas)).toHaveAttribute('aria-expanded', 'false')
-    await expect(args.add?.onClick).toHaveBeenCalledOnce()
+    await expect(args.onAdd).toHaveBeenCalledOnce()
   },
 })
 
-export const ViewAllCallsItsHandler = meta.story({
-  args: { viewAll: { label: 'View all', onClick: fn() } },
-  play: async ({ args, canvas, userEvent }) => {
-    await userEvent.click(canvas.getByRole('button', { name: 'View all' }))
-    await expect(args.viewAll?.onClick).toHaveBeenCalledOnce()
-  },
-})
-
-export const AddMenuReportsTheChosenType = meta.story({
-  args: {
-    add: {
-      items: [
+export const ActionMenuReportsTheChosenItem = meta.story({
+  args: { onAdd: fn() },
+  render: ({ onAdd }) => (
+    <RecordGroupActionMenu
+      icon={PlusIcon}
+      items={[
         { id: 'invoice', label: 'Invoice' },
         { id: 'document', label: 'Document' },
-      ],
-      label: 'Add record',
-      onSelect: fn(),
-    },
-  },
+      ]}
+      label="Add record"
+      onSelect={(id) => onAdd?.(id)}
+    />
+  ),
   play: async ({ args, canvas, userEvent }) => {
     const menu = await openMenu(
       userEvent,
@@ -154,7 +162,7 @@ export const AddMenuReportsTheChosenType = meta.story({
     )
     await userEvent.click(menu.getByRole('menuitem', { name: 'Document' }))
     await waitFor(() => expect(screen.queryByRole('menu')).toBeNull())
-    await expect(args.add?.onSelect).toHaveBeenCalledWith('document')
+    await expect(args.onAdd).toHaveBeenCalledWith('document')
   },
 })
 

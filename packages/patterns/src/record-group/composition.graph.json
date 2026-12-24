@@ -36,6 +36,18 @@
     {
       "id": "RecordStatusBadge",
       "from": "@tc96/patterns"
+    },
+    {
+      "id": "RecordGroupAction",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "RecordGroupActionMenu",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "RecordGroupFilter",
+      "from": "@tc96/patterns"
     }
   ],
   "edges": [
@@ -91,6 +103,24 @@
       "parent": "RecordGroupLink",
       "child": "RecordStatusBadge",
       "slot": "meta",
+      "cardinality": "one"
+    },
+    {
+      "parent": "RecordGroup",
+      "child": "RecordGroupAction",
+      "slot": "actions",
+      "cardinality": "many"
+    },
+    {
+      "parent": "RecordGroup",
+      "child": "RecordGroupActionMenu",
+      "slot": "actions",
+      "cardinality": "many"
+    },
+    {
+      "parent": "RecordGroup",
+      "child": "RecordGroupFilter",
+      "slot": "actions",
       "cardinality": "one"
     }
   ],

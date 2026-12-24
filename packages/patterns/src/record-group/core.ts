@@ -1,5 +1,6 @@
 import type { useRender } from '@base-ui/react/use-render'
 import type { DayPickerLocale } from '@daypicker/react'
+import type { ButtonProps } from '@tc96/primitives/button'
 import type { ReactElement, ReactNode } from 'react'
 import type {
   ViewSettingsFilter,
@@ -23,49 +24,11 @@ export type RecordGroupRowAlign = 'between' | 'start'
 
 export type RecordGroupActionsAlign = 'between' | 'start'
 
-export interface RecordGroupViewAll {
-  /** Sets the text of the view all button. */
-  label: string
-  /** Called when the button is pressed. */
-  onClick: () => void
-}
-
-export interface RecordGroupAddItem {
-  /** Renders an icon before the label. */
-  icon?: ReactNode
-  /** Identifies the type in `onSelect`. */
-  id: string
-  /** Sets the text of the menu row. */
-  label: string
-}
-
-export interface RecordGroupAddSeparator {
-  /** Draws a divider between the rows before and after it. */
-  type: 'separator'
-}
-
-export interface RecordGroupAdd {
-  /** Disables the add button. */
-  disabled?: boolean
-  /** Replaces the default plus icon. */
-  icon?: PropertyIcon
-  /** Turns the button into a menu of types, with `{ type: 'separator' }` between groups; an empty list renders nothing. */
-  items?: readonly (RecordGroupAddItem | RecordGroupAddSeparator)[]
-  /** Names the add button, or the menu with `items`. */
-  label: string
-  /** Called when the button is pressed, without `items`. */
-  onClick?: () => void
-  /** Called with the `id` of the chosen type, with `items`. */
-  onSelect?: (id: string) => void
-}
-
 export interface RecordGroupProps {
-  /** Renders the group's own commands in the header, outside the trigger, first of the header actions. */
+  /** Renders commands in the header, outside the trigger, so they stay when the group closes: `RecordGroupAction`, `RecordGroupActionMenu` and `RecordGroupFilter`. */
   actions?: ReactNode
   /** Places `actions` at the end of the header (`"between"`) or right after the title (`"start"`). */
   actionsAlign?: RecordGroupActionsAlign
-  /** Renders the add button, the last header action; with `items` it is a menu of types. */
-  add?: RecordGroupAdd
   /** Sets the rows of the group, rendered inside the collapsible body. */
   children?: ReactNode
   /** Adds classes to the section. */
@@ -82,8 +45,6 @@ export interface RecordGroupProps {
   emptyLabel?: ReactNode
   /** Renders an alert at the top of the body; it wins over `empty`. */
   error?: ReactNode
-  /** Renders the filter and sort popover in the header. */
-  filter?: RecordGroupFilterProps
   /** Renders content at the end of the body; it hides with the body and while `loading`. */
   footer?: ReactNode
   /** Marks the group busy: rows show a skeleton in place of their values, labels stay, and the footer hides. */
@@ -98,8 +59,6 @@ export interface RecordGroupProps {
   title?: ReactNode
   /** Sets the surface of the group: `"plain"`, `"card"` or `"inset"`. */
   variant?: RecordGroupVariant
-  /** Renders the view all button, after `actions` and before the filter. */
-  viewAll?: RecordGroupViewAll
 }
 
 export interface RecordGroupRowProps {
@@ -115,15 +74,43 @@ export interface RecordGroupRowProps {
   leading?: ReactNode
 }
 
-export interface RecordGroupActionProps {
-  /** Disables the button. */
+export interface RecordGroupActionProps extends Omit<
+  ButtonProps,
+  'aria-label' | 'children' | 'size' | 'variant'
+> {
+  /** Renders an icon in place of the text; `label` stays as the name. */
+  icon?: PropertyIcon
+  /** Sets the text of the button, or its name with `icon`. */
+  label: string
+}
+
+export interface RecordGroupActionMenuItem {
+  /** Marks a command that deletes or cannot be undone. */
+  destructive?: boolean
+  /** Renders an icon before the label. */
+  icon?: PropertyIcon
+  /** Identifies the item in `onSelect`. */
+  id: string
+  /** Sets the text of the item. */
+  label: string
+}
+
+export interface RecordGroupActionMenuSeparator {
+  /** Draws a line between the items before and after it. */
+  type: 'separator'
+}
+
+export interface RecordGroupActionMenuProps {
+  /** Disables the button that opens the menu. */
   disabled?: boolean
   /** Sets the icon of the button. */
   icon: PropertyIcon
-  /** Names the button. */
+  /** Lists the commands, with `{ type: 'separator' }` between groups. */
+  items: readonly (RecordGroupActionMenuItem | RecordGroupActionMenuSeparator)[]
+  /** Names the button and the menu. */
   label: string
-  /** Called when the button is pressed. */
-  onClick?: () => void
+  /** Called with the `id` of the chosen item. */
+  onSelect: (id: string) => void
 }
 
 export type RecordGroupFilterOption = ViewSettingsOption
