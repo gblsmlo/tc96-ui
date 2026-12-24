@@ -19,7 +19,7 @@ Import direction: the files import each other and `layout-shared/` (`use-scrollb
 - `packages/patterns/src/index.ts` re-exports `index.ts`; `collection/composition/collection-layout-outlet.tsx` imports the view by file path and mounts it, so the `collection` registry item ships this folder.
 - `scripts/bench/data-table.bench.ts` imports `index.ts`.
 - Blocks import files of this pattern by path; which ones is in `packages/blocks/src/AGENTS.md`, Dependents.
-- `apps/storybook/src/patterns/data-table/behaviors.stories.tsx` holds the plays, titled `Patterns/DataTable/Behaviors`; `data-table-fixtures.tsx` beside it imports `conditionLabels` and `operatorLabels` from `apps/storybook/src/patterns/data-grid/data-grid-table-blocks.tsx`.
+- `apps/storybook/src/patterns/data-table/behaviors.stories.tsx` holds the plays, titled `Patterns/DataTable/Behaviors`; `data-table-fixtures.tsx` beside it imports `conditionLabels` and `operatorLabels` from `apps/storybook/src/patterns/data-grid/data-grid-fixtures.tsx`.
 
 ## Invariants
 
