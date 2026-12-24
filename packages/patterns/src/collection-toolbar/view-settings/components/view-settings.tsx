@@ -34,7 +34,7 @@ export interface ViewSettingsMode<TMode extends string = string> {
 export type ViewSettingsModeLayout = 'inline' | 'stacked'
 
 export interface ViewSettingsProps<TMode extends string = string> {
-  /** Some no rótulo do gatilho quando zero, na mesma gramática do `FilterMenu`. */
+  /** Count written beside the trigger label; zero writes nothing. */
   activeFilterCount?: number
   /** The sections of the menu. */
   children: ReactNode
@@ -50,7 +50,7 @@ export interface ViewSettingsProps<TMode extends string = string> {
   mode?: TMode
   /** Arrangement of the layout tabs. Defaults to `inline` under four modes and `stacked` from four. */
   modeLayout?: ViewSettingsModeLayout
-  /** Na ordem da coleção; com menos de dois modos, as tabs não aparecem. */
+  /** Layouts, in the order of the tabs; under two of them no tab shows. */
   modes?: readonly ViewSettingsMode<TMode>[]
   /** Called by the clear item, which only shows with a handler and is disabled without active filters. */
   onClearFilters?: () => void
@@ -58,7 +58,7 @@ export interface ViewSettingsProps<TMode extends string = string> {
   onModeChange?: (mode: TMode) => void
   /** Called by the reset item, which only shows with a handler. */
   onReset?: () => void
-  /** Sem handler o rodapé não compõe o item: guardar preferência é opcional. */
+  /** Called by the save item, which only shows with a handler. */
   onSavePreference?: () => void
   /** Disables the reset item. */
   resetDisabled?: boolean
@@ -86,11 +86,10 @@ const popupWidth = (modeCount: number) => {
 }
 
 /**
- * Superfície única de ajustes da view: filtro avançado e configuração deixam de
- * ser dois gatilhos vizinhos e passam a ser seções de um só menu.
- *
- * O pacote não decide quais modos ou seções existem — só a moldura, as tabs de
- * modo, a contagem no rótulo e o rodapé. A coleção fornece as opções.
+ * The frame of a display menu: the trigger with the count of active filters,
+ * the layout tabs and the footer. The sections come as `children`, made of
+ * `ViewSettingsSection`, `ViewSettingsSubmenu` and `ViewSettingsFilterSection`.
+ * For a menu described as data, use `ViewSettingsMenu`.
  */
 export function ViewSettings<TMode extends string = string>({
   activeFilterCount = 0,
@@ -116,6 +115,7 @@ export function ViewSettings<TMode extends string = string>({
     ? formatTriggerLabel(label, normalizedActiveCount)
     : label
   const hasModeTabs = modes.length > 1
+  const hasFooter = Boolean(onClearFilters || onReset || onSavePreference)
 
   return (
     <MenuRoot>
@@ -133,7 +133,7 @@ export function ViewSettings<TMode extends string = string>({
           />
         ) : null}
         {children}
-        <MenuSeparator />
+        {hasFooter ? <MenuSeparator /> : null}
         {onClearFilters ? (
           <MenuItem
             closeOnClick={false}
@@ -210,7 +210,7 @@ function ViewSettingsModeTabs<TMode extends string>({
   )
 }
 
-/** Divisão nomeada dentro do `ViewSettings`. */
+/** A named group of rows inside `ViewSettings`. */
 export function ViewSettingsSection({
   children,
   label,

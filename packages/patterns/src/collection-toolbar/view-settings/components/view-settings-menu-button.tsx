@@ -7,17 +7,17 @@ import { ToolbarButton } from '@tc96/primitives/toolbar'
 import type { ReactNode } from 'react'
 
 export interface ViewSettingsMenuButtonProps {
-  /** Content of the submenu. */
+  /** Content of the menu. */
   children: ReactNode
-  /** Icon of the row. */
+  /** Icon of the button. */
   icon: PhosphorIcon
-  /** Text of the row. */
+  /** Accessible name of the button. */
   label: string
-  /** Content at the end of the row, such as the current value. */
+  /** Content after the icon, such as the current value. */
   trailing?: ReactNode
 }
 
-/** Row of the settings menu that opens a submenu. */
+/** Toolbar button, beside `ViewSettings`, that opens a menu of its own. */
 export function ViewSettingsMenuButton({
   children,
   icon: Icon,

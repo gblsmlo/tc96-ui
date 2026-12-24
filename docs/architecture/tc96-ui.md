@@ -607,6 +607,8 @@ Decisão de 2026-12-11, do dono, que substitui a parte da decisão de 2026-11-24
 
 Em 2026-12-24, na revisão da API (aguarda a revisão do dono): `ViewSwitcher`, montado por schema, é o único seletor público. As partes (`ViewSwitcherMenu`, `ViewSwitcherSearch`, `ViewSwitcherItems`, `ViewSwitcherItem` e `ViewSwitcherCreate`) passaram a ser internas, porque só uma story e a documentação as usavam. Saíram também `variant`, o hook `useViewSwitcherState` e o campo `reason` da mudança. A busca recomeça vazia a cada abertura.
 
+Em 2026-12-24, na revisão da API (aguarda a revisão do dono): `ViewSettingsFieldSection` e `ViewSettingsShowAllFields` passaram a ser internas, porque o schema do `ViewSettingsMenu` já as monta por `fields` e nenhum bloco as usava. Saiu o hook `useViewSettingsState`. O menu sem item de rodapé deixou de terminar num separador.
+
 ## Itens de menu do COSS ficam em `packages/ui`
 
 Decisão de 2026-11-19, do dono. Todo componente de menu instalado do COSS mora em `packages/ui` e é editado lá; nenhum pattern recria ou embrulha um deles para mudar a aparência.

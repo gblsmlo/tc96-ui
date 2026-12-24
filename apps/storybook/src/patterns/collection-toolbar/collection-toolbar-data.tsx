@@ -1,12 +1,5 @@
-import {
-  CalendarDotsIcon,
-  GridFourIcon,
-  RowsIcon,
-  TableIcon,
-  UserCircleIcon,
-  UserIcon,
-} from '@phosphor-icons/react'
-import type { ViewSettingsMode, ViewSettingsOption } from '@tc96/patterns'
+import { UserCircleIcon, UserIcon } from '@phosphor-icons/react'
+import type { ViewSettingsOption } from '@tc96/patterns'
 import {
   type PriorityLevel,
   priorityAppearance,
@@ -19,32 +12,6 @@ import {
   priorityLabels,
   statusLabels,
 } from '../../vocabulary/pt-br/vocabulary.ts'
-
-export type ViewLayout = 'datagrid' | 'kanban' | 'list'
-
-export const viewModes: readonly ViewSettingsMode<ViewLayout>[] = [
-  { icon: GridFourIcon, label: 'Kanban', value: 'kanban' },
-  { icon: RowsIcon, label: 'Lista', value: 'list' },
-  { icon: TableIcon, label: 'Tabela', value: 'datagrid' },
-]
-
-export type SpreadsheetLayout = 'datagrid' | 'datatable' | 'kanban'
-
-export const spreadsheetModes: readonly ViewSettingsMode<SpreadsheetLayout>[] =
-  [
-    { icon: TableIcon, label: 'Tabela', value: 'datatable' },
-    { icon: GridFourIcon, label: 'Kanban', value: 'kanban' },
-    { icon: TableIcon, label: 'Planilha', value: 'datagrid' },
-  ]
-
-export type AgendaLayout = 'calendar' | 'datagrid' | 'kanban' | 'list'
-
-export const agendaModes: readonly ViewSettingsMode<AgendaLayout>[] = [
-  { icon: GridFourIcon, label: 'Kanban', value: 'kanban' },
-  { icon: RowsIcon, label: 'Lista', value: 'list' },
-  { icon: TableIcon, label: 'Tabela', value: 'datagrid' },
-  { icon: CalendarDotsIcon, label: 'Agenda', value: 'calendar' },
-]
 
 export type TaskStatus = Exclude<StatusCategory, 'canceled'>
 
