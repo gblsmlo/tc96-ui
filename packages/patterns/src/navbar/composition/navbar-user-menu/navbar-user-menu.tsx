@@ -3,19 +3,14 @@
 import { getInitials } from '@tc96/core/helpers/initials'
 import { Avatar, AvatarFallback, AvatarImage } from '@tc96/primitives/avatar'
 import { Button } from '@tc96/primitives/button'
-import {
-  Menu,
-  MenuPopup,
-  MenuSeparator,
-  MenuTrigger,
-} from '@tc96/primitives/menu'
+import { Menu, MenuPopup, MenuTrigger } from '@tc96/primitives/menu'
 import type { ReactElement, ReactNode } from 'react'
 import { HeaderAccountItems } from '../../../header-shared/components/header-account-items'
-import type { NavbarAction, NavbarTheme, NavbarUser } from '../../core'
+import type { NavbarTheme, NavbarUser } from '../../core'
 import { useNavbarContext } from '../../store/navbar-context'
 
 export interface NavbarUserMenuProps {
-  /** `MenuItem`s at the end of the menu, for what `userActions` cannot hold. */
+  /** The `MenuItem`s of the app, under the name of the person. */
   children?: ReactNode
   /** Called by the sign out action; without it the action is not rendered. */
   onSignOut?: () => void
@@ -27,18 +22,15 @@ export interface NavbarUserMenuProps {
   theme?: NavbarTheme
   /** The signed-in person. */
   user: NavbarUser
-  /** Extra items of the account menu. */
-  userActions?: NavbarAction[]
 }
 
-/** The account menu behind the avatar: the person, extra actions, the theme choice and sign out. */
+/** The account menu behind the avatar: the person, the items of the app, the theme choice and sign out. */
 export function NavbarUserMenu({
   children,
   onSignOut,
   onThemeChange,
   theme,
   user,
-  userActions,
 }: Readonly<NavbarUserMenuProps>): ReactElement {
   const { labels } = useNavbarContext('NavbarUserMenu')
 
@@ -56,7 +48,6 @@ export function NavbarUserMenu({
       </MenuTrigger>
       <MenuPopup align="end" className="min-w-56">
         <HeaderAccountItems
-          actions={userActions}
           heading={
             <>
               <span className="block font-medium text-foreground">
@@ -71,13 +62,9 @@ export function NavbarUserMenu({
           onSignOut={onSignOut}
           onThemeChange={onThemeChange}
           theme={theme}
-        />
-        {children ? (
-          <>
-            <MenuSeparator />
-            {children}
-          </>
-        ) : null}
+        >
+          {children}
+        </HeaderAccountItems>
       </MenuPopup>
     </Menu>
   )

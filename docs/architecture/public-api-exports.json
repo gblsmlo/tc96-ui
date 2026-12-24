@@ -1068,7 +1068,6 @@
   ],
   "navbar": [
     "Navbar",
-    "NavbarAction",
     "NavbarBrand",
     "NavbarBrandProps",
     "NavbarBreadcrumb",
@@ -1878,7 +1877,6 @@
     "MetricWidgetProps",
     "ModeValueOf",
     "Navbar",
-    "NavbarAction",
     "NavbarBrand",
     "NavbarBrandProps",
     "NavbarBreadcrumb",
