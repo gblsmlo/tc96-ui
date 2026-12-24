@@ -20,7 +20,7 @@ Calendar, Gallery, Spreadsheet ou Table.
 | Registro | Um item com propriedades: uma pessoa, uma tarefa, uma campanha | cada card, linha ou célula |
 | Coleção | O conjunto de registros e como identificá-los, rotulá-los e agrupá-los | `CollectionDefinition`, `CollectionProvider` |
 | Layout | O renderizador que mostra os registros | `CollectionLayoutOutlet` e os componentes `*View` |
-| Visão | Uma configuração salva e nomeada: layout, agrupamento e filtros | `ViewSwitcherMenu`, `PresetsMenu` |
+| Visão | Uma configuração salva e nomeada: layout, agrupamento e filtros | `ViewSwitcher`, `PresetsMenu` |
 
 ## Instalação
 
@@ -53,7 +53,7 @@ import {
   onPreferencesChange={setPreferences}
 >
   <CollectionToolbar
-    left={<ViewSwitcherMenu />}
+    left={<ViewSwitcher schema={viewsSchema} />}
     right={
       <>
         <CollectionSearchField />
@@ -188,11 +188,12 @@ Organiza os controles acima do layout em três slots, `left`, `center` e `right`
 com `mode` `plain` (padrão) ou `default`. Tudo dentro dele lê e escreve no seu
 estado.
 
-### ViewSwitcherMenu
+### ViewSwitcher
 
-Alterna entre visões salvas. A lista, o id ativo e os favoritos ficam no seu
-estado. `ViewSwitcherItems`, `ViewSwitcherItem`, `ViewSwitcherSearch` e
-`ViewSwitcherCreate` compõem o popover.
+Alterna entre visões salvas. `defineViewSwitcher` descreve os grupos, as ações
+de cada um e os textos; as visões que vêm do servidor entram por `views`, pelo
+id do grupo. O id ativo fica no seu estado (`value` e `onValueChange`) ou no do
+componente (`defaultValue`).
 
 ### CollectionSearchField
 
@@ -225,9 +226,9 @@ como padrão da sua própria prop. Um valor no bloco de props do layout
 A toolbar tem leituras próprias: as opções dos filtros e as visões salvas.
 Enquanto carregam, passe `loading` ao `FilterRadioSubmenu` (linhas de skeleton
 no lugar das opções, `loadingOptionCount`, 3 por padrão; "todos" continua
-selecionável) e ao `ViewSwitcherItems` (linhas de skeleton depois das visões já
-passadas como filhos, `loadingItemCount`, 3 por padrão, então a visão padrão
-continua selecionável). Os dois marcam a lista com `aria-busy`.
+selecionável) e ao `ViewSwitcher`, pelo id do grupo que ainda carrega (linhas
+de skeleton depois das visões já conhecidas, que continuam selecionáveis). Os
+dois marcam a lista com `aria-busy`.
 
 ## Exemplos
 

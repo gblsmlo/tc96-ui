@@ -601,6 +601,8 @@ Decisão de 2026-12-11, do dono, que substitui a parte da decisão de 2026-11-24
 - Na barra lateral, `Patterns/ViewSwitcher` e `Patterns/ViewSettings` viraram `Patterns/CollectionToolbar/ViewSwitcher` e `Patterns/CollectionToolbar/ViewSettings`, sem página `Doc` própria. As partes dos dois aparecem como `subcomponents` na `Doc` de `Patterns/CollectionToolbar`. A outra opção, manter uma `Doc` para cada um como exceção à regra de que a `Doc` só existe na raiz do componente, foi descartada.
 - Quem já instalou continua com `patterns/toolbar/`, `patterns/view-switcher/` e `patterns/view-settings/`. Ao reinstalar, recebe `patterns/collection-toolbar/`, e os imports por caminho precisam mudar.
 
+Em 2026-12-24, na revisão da API (aguarda a revisão do dono): `ViewSwitcher`, montado por schema, é o único seletor público. As partes (`ViewSwitcherMenu`, `ViewSwitcherSearch`, `ViewSwitcherItems`, `ViewSwitcherItem` e `ViewSwitcherCreate`) passaram a ser internas, porque só uma story e a documentação as usavam. Saíram também `variant`, o hook `useViewSwitcherState` e o campo `reason` da mudança. A busca recomeça vazia a cada abertura.
+
 ## Itens de menu do COSS ficam em `packages/ui`
 
 Decisão de 2026-11-19, do dono. Todo componente de menu instalado do COSS mora em `packages/ui` e é editado lá; nenhum pattern recria ou embrulha um deles para mudar a aparência.

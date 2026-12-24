@@ -39,7 +39,7 @@ Interação:
 
 Semântica:
 
-- **Popover em vez de menu.** `ViewSwitcherMenu` é um popover (`role="dialog"`), porque reúne um campo de busca e, em cada view, um botão de opções, e um `role="menu"` não pode conter nenhum dos dois. Rótulo de grupo, separador e estado vazio são elementos comuns; entre as views o teclado usa Tab, e as opções de cada view ficam num menu próprio. Escolher, criar ou usar uma opção fecha o popover.
+- **Popover em vez de menu.** `ViewSwitcher` abre um popover (`role="dialog"`), porque reúne um campo de busca e, em cada view, um botão de opções, e um `role="menu"` não pode conter nenhum dos dois. Rótulo de grupo, separador e estado vazio são elementos comuns; entre as views o teclado usa Tab, e as opções de cada view ficam num menu próprio. Escolher, criar ou usar uma opção fecha o popover.
 - **Par rótulo e valor.** Cada `RecordGroupRow` é um `dl` com um `dt` (rótulo) e um `dd` (valor), e o corpo do grupo é um `div`, porque o corpo também recebe links, itens, subgrupos e o `Checklist`, que um `dl` não aceita como filhos. O leitor de tela anuncia cada linha como uma lista de um item. O `dd` hospeda o editor de `properties`, que mantém o nome do seu `ariaLabel`. Não usar `role="group"` por linha (ARIA para refazer o que o HTML já tem) nem tabela (promete cabeçalhos de coluna que o par não tem).
 
 Foco:
