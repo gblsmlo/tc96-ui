@@ -1,3 +1,4 @@
+import { CategoryBarChart } from '@tc96/patterns/charts/category-bar-chart'
 import { StateSurface } from '@tc96/patterns/surfaces/state/composition/state-surface/state-surface'
 import { renderAnchor } from '@tc96/primitives/render-anchor'
 import {
@@ -9,7 +10,6 @@ import {
   TableRow,
 } from '@tc96/primitives/table'
 import { cn } from '@tc96/utils'
-import { CategoryBarChart } from '../shared/category-bar-chart'
 import { DashboardError } from '../shared/dashboard-error'
 import { DashboardHeader } from '../shared/dashboard-header'
 import { DashboardLink } from '../shared/dashboard-link'
@@ -147,21 +147,20 @@ export function Dashboard6({
               {stages.length > 0 ? (
                 <>
                   <CategoryBarChart
-                    data={stages.map((stage) => ({
-                      id: stage.id,
-                      label: stage.name,
-                      value: stage.count,
-                    }))}
+                    data={stages}
                     formatValue={leads}
-                    label={labels.funnelLabel}
-                    summary={labels.funnelSummary(
+                    ariaLabel={labels.funnelLabel}
+                    ariaDescription={labels.funnelSummary(
                       stages.map((stage) => ({
                         count: leads(stage.count),
                         label: stage.name,
                       })),
                     )}
-                    tooltipText={(datum) =>
-                      labels.tooltip(datum.label, leads(datum.value))
+                    getKey={(stage) => stage.id}
+                    label={(stage) => stage.name}
+                    value={(stage) => stage.count}
+                    formatTooltip={(stage) =>
+                      labels.tooltip(stage.name, leads(stage.count))
                     }
                   />
                   <Table aria-label={labels.funnelLabel}>
@@ -213,21 +212,20 @@ export function Dashboard6({
               ) : (
                 <CategoryBarChart
                   color="var(--chart-2)"
-                  data={lossReasons.map((reason) => ({
-                    id: reason.id,
-                    label: reason.name,
-                    value: reason.count,
-                  }))}
+                  data={lossReasons}
                   formatValue={leads}
-                  label={labels.lossesLabel}
-                  summary={labels.lossesSummary(
+                  ariaLabel={labels.lossesLabel}
+                  ariaDescription={labels.lossesSummary(
                     lossReasons.map((reason) => ({
                       count: leads(reason.count),
                       label: reason.name,
                     })),
                   )}
-                  tooltipText={(datum) =>
-                    labels.tooltip(datum.label, leads(datum.value))
+                  getKey={(reason) => reason.id}
+                  label={(reason) => reason.name}
+                  value={(reason) => reason.count}
+                  formatTooltip={(reason) =>
+                    labels.tooltip(reason.name, leads(reason.count))
                   }
                 />
               )}

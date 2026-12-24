@@ -1,7 +1,7 @@
 import { CardPanel } from '@tc96/primitives/card'
+import { Sparkline } from '@tc96/patterns/charts/sparkline'
 import { WidgetShell } from '@tc96/patterns/widgets/shared/widget-shell'
 import { cn } from '@tc96/utils'
-import { Line, LineChart, YAxis } from 'recharts'
 import type { DashboardFormatter } from './format'
 import type { DashboardKpi, DashboardTrend } from './types'
 
@@ -23,8 +23,6 @@ export function DashboardKpiCard({
   formatter,
   kpi,
 }: Readonly<DashboardKpiCardProps>) {
-  const points = kpi.sparkline?.map((value, index) => ({ index, value }))
-
   return (
     <WidgetShell density="medium" data-kpi={kpi.id}>
       <CardPanel className="grid gap-2">
@@ -46,26 +44,8 @@ export function DashboardKpiCard({
               </p>
             )}
           </div>
-          {points?.length ? (
-            <div aria-hidden="true" className="h-10 w-24 shrink-0">
-              <LineChart
-                accessibilityLayer={false}
-                data={points}
-                height={40}
-                margin={{ bottom: 2, left: 2, right: 2, top: 2 }}
-                width={96}
-              >
-                <YAxis domain={['dataMin', 'dataMax']} hide />
-                <Line
-                  dataKey="value"
-                  dot={false}
-                  isAnimationActive={false}
-                  stroke="var(--chart-1)"
-                  strokeWidth={2}
-                  type="monotone"
-                />
-              </LineChart>
-            </div>
+          {kpi.sparkline ? (
+            <Sparkline className="w-24 shrink-0" points={kpi.sparkline} />
           ) : null}
         </div>
       </CardPanel>

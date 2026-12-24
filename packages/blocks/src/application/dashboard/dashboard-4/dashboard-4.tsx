@@ -10,6 +10,7 @@ import { Badge } from '@tc96/primitives/badge'
 import { Button } from '@tc96/primitives/button'
 import type { AmountFormatOptions } from '@tc96/core/helpers/format'
 import { resolveInitials } from '@tc96/core/helpers/initials'
+import { Sparkline } from '@tc96/patterns/charts/sparkline'
 import { MetricWidget } from '@tc96/patterns/stats/metric-widget'
 import { StateSurface } from '@tc96/patterns/surfaces/state/composition/state-surface/state-surface'
 import {
@@ -40,7 +41,6 @@ import {
 import type { DashboardValueFormat } from '../shared/types'
 import { Dashboard4Skeleton } from './dashboard-4-skeleton'
 import { defaultDashboard4Labels } from './labels'
-import { MetricAreaChart } from './metric-area-chart'
 import type { Dashboard4Props, Dashboard4SortKey } from './types'
 
 const metricFormat = (
@@ -176,8 +176,11 @@ export function Dashboard4({
                 <li className="min-w-0" key={metric.id}>
                   <MetricWidget
                     aside={
-                      <MetricAreaChart
+                      <Sparkline
+                        className="w-full"
                         color={`var(--chart-${(index % 5) + 1})`}
+                        filled
+                        height={48}
                         points={metric.points}
                       />
                     }

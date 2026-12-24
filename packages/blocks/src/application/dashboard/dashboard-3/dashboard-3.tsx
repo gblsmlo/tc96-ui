@@ -2,6 +2,11 @@ import { Avatar, AvatarFallback, AvatarImage } from '@tc96/primitives/avatar'
 import { Badge } from '@tc96/primitives/badge'
 import { Button } from '@tc96/primitives/button'
 import { getInitials } from '@tc96/core/helpers/initials'
+import { ChartLegend } from '@tc96/patterns/charts/chart-legend'
+import {
+  ComboChart,
+  type ComboChartSeries,
+} from '@tc96/patterns/charts/combo-chart'
 import { StateSurface } from '@tc96/patterns/surfaces/state/composition/state-surface/state-surface'
 import { Progress } from '@tc96/primitives/progress'
 import {
@@ -13,17 +18,6 @@ import {
   TableRow,
 } from '@tc96/primitives/table'
 import { cn } from '@tc96/utils'
-import {
-  Area,
-  CartesianGrid,
-  ComposedChart,
-  Line,
-  Tooltip,
-  XAxis,
-  YAxis,
-} from 'recharts'
-import { ChartFrame } from '../shared/chart-frame'
-import { ChartLegend, ChartTooltip } from '../shared/chart-tooltip'
 import { DashboardError } from '../shared/dashboard-error'
 import { DashboardHeader } from '../shared/dashboard-header'
 import { DashboardKpiCard } from '../shared/dashboard-kpi-card'
@@ -33,7 +27,7 @@ import { DashboardSearch } from '../shared/dashboard-search'
 import { createDashboardFormatter } from '../shared/format'
 import { Dashboard3Skeleton } from './dashboard-3-skeleton'
 import { defaultDashboard3Labels } from './labels'
-import type { Dashboard3Props } from './types'
+import type { Dashboard3ForecastPoint, Dashboard3Props } from './types'
 
 const supplyColor = 'var(--chart-1)'
 const forecastColor = 'var(--chart-2)'
@@ -79,6 +73,23 @@ export function Dashboard3({
   }
 
   const formatter = createDashboardFormatter({ currency, locale })
+  const forecastSeries: ComboChartSeries<Dashboard3ForecastPoint>[] = [
+    {
+      color: supplyColor,
+      id: 'supply',
+      label: labels.supplySeries,
+      mark: 'area',
+      value: (point) => point.supply,
+    },
+    {
+      color: forecastColor,
+      dashed: true,
+      id: 'forecast',
+      label: labels.forecastSeries,
+      mark: 'line',
+      value: (point) => point.forecast,
+    },
+  ]
   const isEmpty =
     kpis.length === 0 &&
     crew.length === 0 &&
@@ -128,74 +139,35 @@ export function Dashboard3({
           ) : null}
           <div className="grid items-start gap-4 xl:grid-cols-[2fr_1fr]">
             <DashboardPanel title={labels.forecastTitle}>
-              <ChartFrame
-                label={labels.forecastLabel}
-                summary={labels.forecastSummary(
+              <ComboChart
+                ariaDescription={labels.forecastSummary(
                   forecast.map((point) => ({
                     forecast: formatter.value(point.forecast),
                     label: point.label,
                     supply: formatter.value(point.supply),
                   })),
                 )}
-              >
-                <ComposedChart
-                  accessibilityLayer={false}
-                  data={forecast}
-                  margin={{ bottom: 0, left: 4, right: 8, top: 4 }}
-                >
-                  <CartesianGrid
-                    stroke="var(--border)"
-                    strokeDasharray="3 3"
-                    vertical={false}
-                  />
-                  <XAxis
-                    axisLine={false}
-                    dataKey="label"
-                    tick={{ fill: 'var(--muted-foreground)', fontSize: 12 }}
-                    tickLine={false}
-                    tickMargin={8}
-                  />
-                  <YAxis
-                    axisLine={false}
-                    tick={{ fill: 'var(--muted-foreground)', fontSize: 12 }}
-                    tickFormatter={(value) => formatter.value(Number(value))}
-                    tickLine={false}
-                    width={40}
-                  />
-                  <Tooltip
-                    content={(tooltip) => (
-                      <ChartTooltip
-                        {...tooltip}
-                        formatValue={(value) => formatter.value(value)}
-                      />
-                    )}
-                  />
-                  <Area
-                    dataKey="supply"
-                    fill={supplyColor}
-                    fillOpacity={0.25}
-                    isAnimationActive={false}
-                    name={labels.supplySeries}
-                    stroke={supplyColor}
-                    strokeWidth={2}
-                    type="monotone"
-                  />
-                  <Line
-                    dataKey="forecast"
-                    dot={false}
-                    isAnimationActive={false}
-                    name={labels.forecastSeries}
-                    stroke={forecastColor}
-                    strokeDasharray="5 4"
-                    strokeWidth={2}
-                    type="monotone"
-                  />
-                </ComposedChart>
-              </ChartFrame>
+                ariaLabel={labels.forecastLabel}
+                data={forecast}
+                formatValue={(value) => formatter.value(value)}
+                height={220}
+                series={forecastSeries}
+                x={(point) => point.label}
+              />
               <ChartLegend
+                className="justify-center"
                 items={[
-                  { color: supplyColor, label: labels.supplySeries },
-                  { color: forecastColor, label: labels.forecastSeries },
+                  {
+                    color: supplyColor,
+                    id: 'supply',
+                    label: labels.supplySeries,
+                  },
+                  {
+                    color: forecastColor,
+                    id: 'forecast',
+                    label: labels.forecastSeries,
+                    marker: 'line',
+                  },
                 ]}
               />
             </DashboardPanel>
