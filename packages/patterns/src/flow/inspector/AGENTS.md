@@ -56,13 +56,13 @@ Renderers:
 ## Verify
 
 ```bash
-bun test --isolate packages/patterns/src/flow/inspector/core.test.ts
+bun test --isolate packages/patterns/src/flow/inspector/
 bun fmt --check packages/patterns/src/flow/inspector && bun lint --no-script packages/patterns/src/flow/inspector
 bun run typecheck && bun run lint && bun run public-api:check
 cd apps/storybook && bunx vitest run --project=storybook src/patterns/flow/inspector
 ```
 
-Interface tests are the `play` functions of `apps/storybook/src/patterns/flow/inspector/inspector.stories.tsx` (`Patterns/Flow/Inspector`): the frame (dock, tabs, footer, labels, and the Sheet below `md` through the `mobile2` viewport global) and the three renderers. The only bun test left is `core.test.ts`. The stories are the six pages of `Patterns/Flow/Inspector` in the same folder. Each meta fixes the `desktop` viewport as environment so the dock renders; the Sheet stories set `mobile2` through `globals`, not `args`. `Usages/Edit Step` carries an example form (`Field`, `Input`, `Textarea`, `Select`) whose first field takes `autoFocus`: the pattern does not move focus on open in the dock.
+The stories are in `apps/storybook/src/patterns/flow/inspector/` (`Patterns/Flow/Inspector`, one file per group). The `play` functions of `Behaviors` prove the tabs, the close button, Escape and the log filter; `Measures` proves the width. What renders with no event is in `composition/flow-inspector/flow-inspector.test.tsx`, and the pure logic in `core.test.ts`. Each meta fixes the `desktop` viewport as environment so the dock renders; the Sheet stories set `mobile2` through `globals`, not `args`.
 
 ## Pointers
 
