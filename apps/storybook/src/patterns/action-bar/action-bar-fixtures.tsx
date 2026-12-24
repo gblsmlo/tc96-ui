@@ -27,7 +27,7 @@ export type ActionBarStoryArgs = ActionBarProps<DraftRow> & {
   onAction?: ActionHandler
 }
 
-export const draftRows = (count: number): DraftRow[] =>
+const draftRows = (count: number): DraftRow[] =>
   Array.from({ length: Math.max(count, 0) }, (_, index) => ({
     id: `draft-${index + 1}`,
   }))
@@ -87,77 +87,6 @@ export const actionBarActions: ActionBarGroup<DraftRow>[] = [
 
 export const actionsWithoutSubmenu: ActionBarGroup<DraftRow>[] = [
   { id: 'main', items: [sendAction, archiveAction] },
-]
-
-export const actionsWithoutIcons: ActionBarGroup<DraftRow>[] = [
-  {
-    id: 'main',
-    items: [
-      { id: 'send', label: 'Enviar' },
-      { id: 'archive', label: 'Arquivar' },
-    ],
-  },
-  {
-    id: 'more',
-    items: [
-      {
-        id: 'more',
-        label: 'Mais opções',
-        submenu: [
-          {
-            id: 'organize',
-            items: [
-              { id: 'duplicate', label: 'Duplicar' },
-              { id: 'move', label: 'Mover para…' },
-            ],
-          },
-          {
-            id: 'danger',
-            items: [{ id: 'delete', label: 'Excluir', variant: 'destructive' }],
-          },
-        ],
-      },
-    ],
-  },
-]
-
-export const actionsWithShortcuts: ActionBarGroup<DraftRow>[] = [
-  {
-    id: 'main',
-    items: [
-      { ...sendAction, shortcut: 'S' },
-      { ...archiveAction, shortcut: 'E' },
-    ],
-  },
-  {
-    id: 'more',
-    items: [
-      {
-        ...moreAction,
-        submenu: [
-          {
-            id: 'organize',
-            items: [
-              { id: 'duplicate', label: 'Duplicar', shortcut: 'D' },
-              { id: 'move', label: 'Mover para…', shortcut: 'V' },
-            ],
-          },
-          {
-            id: 'danger',
-            items: [
-              {
-                icon: <TrashIcon aria-hidden="true" />,
-                id: 'delete',
-                label: 'Excluir',
-                shortcut: '#',
-                variant: 'destructive',
-              },
-            ],
-          },
-        ],
-      },
-    ],
-  },
 ]
 
 export const actionsWithGroupLabels: ActionBarGroup<DraftRow>[] = [

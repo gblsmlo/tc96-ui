@@ -1,4 +1,3 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
 import { ActionBar } from '@tc96/patterns'
 import type { ComponentType } from 'react'
 import { fn } from 'storybook/test'
@@ -8,8 +7,9 @@ import {
   actionBarArgs,
   ComposedActionBar,
 } from './action-bar-fixtures'
+import preview from '../../../.storybook/preview'
 
-const meta = {
+const meta = preview.type<{ args: ActionBarStoryArgs }>().meta({
   args: {
     ...actionBarArgs,
     onAction: fn(),
@@ -20,18 +20,14 @@ const meta = {
   render: (args) => <ComposedActionBar {...args} />,
   tags: ['!autodocs'],
   title: 'Patterns/ActionBar/Variants',
-} satisfies Meta<ActionBarStoryArgs>
-
-export default meta
-
-type Story = StoryObj<typeof meta>
+})
 
 /** For the main action of the selection. */
-export const Primary: Story = {
+export const ActionPrimary = meta.story({
   args: { firstActionVariant: 'primary' },
-}
+})
 
 /** For an action that deletes or cannot be undone. */
-export const Destructive: Story = {
+export const ActionDestructive = meta.story({
   args: { firstActionVariant: 'destructive' },
-}
+})

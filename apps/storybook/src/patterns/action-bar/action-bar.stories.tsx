@@ -1,4 +1,3 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
 import { ActionBar } from '@tc96/patterns'
 import type { ComponentType } from 'react'
 import { fn } from 'storybook/test'
@@ -8,11 +7,11 @@ import {
   actionBarArgs,
   ComposedActionBar,
 } from './action-bar-fixtures'
+import preview from '../../../.storybook/preview'
 
-const meta = {
+const meta = preview.type<{ args: ActionBarStoryArgs }>().meta({
   args: {
     ...actionBarArgs,
-    movable: false,
     onAction: fn(),
     onClearSelection: fn(),
   },
@@ -21,10 +20,6 @@ const meta = {
   render: (args) => <ComposedActionBar {...args} />,
   tags: ['autodocs'],
   title: 'Patterns/ActionBar',
-} satisfies Meta<ActionBarStoryArgs>
+})
 
-export default meta
-
-type Story = StoryObj<typeof meta>
-
-export const Default: Story = {}
+export const Default = meta.story()
