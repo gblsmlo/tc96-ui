@@ -11,7 +11,7 @@ import {
   defaultActivityValue,
   defineActivity,
   RecordGroup,
-  RecordGroupLink,
+  RecordGroupItem,
   RecordProperties,
 } from '@tc96/patterns'
 import { Avatar, AvatarFallback } from '@tc96/primitives/avatar'
@@ -133,14 +133,13 @@ export function TaskDocumentsCard() {
   return (
     <RecordGroup title="Documento" variant="card">
       {documentLinks.map(({ href, id, label, meta }) => (
-        <RecordGroupLink
+        <RecordGroupItem
           href={href}
           key={id}
           leading={<FileTextIcon aria-hidden />}
           meta={meta}
-        >
-          {label}
-        </RecordGroupLink>
+          title={label}
+        />
       ))}
     </RecordGroup>
   )

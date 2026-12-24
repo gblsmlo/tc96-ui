@@ -1,20 +1,6 @@
-import {
-  CheckCircleIcon,
-  CurrencyDollarIcon,
-  DotsThreeIcon,
-} from '@phosphor-icons/react'
 import type { Decorator } from '@storybook/react-vite'
-import {
-  formatAmount,
-  IconFrame,
-  MetricWidget,
-  type MetricWidgetProps,
-} from '@tc96/patterns'
-import { Badge } from '@tc96/primitives/badge'
-import { Button } from '@tc96/primitives/button'
+import { MetricWidget, type MetricWidgetProps } from '@tc96/patterns'
 import { type CardDensity, cardDensities } from '@tc96/primitives/card'
-import { Gauge } from '@tc96/primitives/gauge'
-import { Menu, MenuItem, MenuPopup, MenuTrigger } from '@tc96/primitives/menu'
 import type { ReactElement } from 'react'
 
 export const statsArgs = {
@@ -28,34 +14,6 @@ export const StatsCanvas: Decorator = (Story) => (
   <div className="mx-auto w-full max-w-sm p-6">
     <Story />
   </div>
-)
-
-export const RevenueIcon = (): ReactElement => (
-  <IconFrame shape="rounded">
-    <CurrencyDollarIcon aria-hidden="true" />
-  </IconFrame>
-)
-
-export const RevenueActions = (): ReactElement => (
-  <Menu>
-    <MenuTrigger
-      aria-label="Total revenue actions"
-      render={<Button size="icon-sm" variant="ghost" />}
-    >
-      <DotsThreeIcon aria-hidden="true" />
-    </MenuTrigger>
-    <MenuPopup align="end">
-      <MenuItem>View report</MenuItem>
-      <MenuItem>Export CSV</MenuItem>
-    </MenuPopup>
-  </Menu>
-)
-
-export const OnTargetBadge = (): ReactElement => (
-  <Badge size="large" variant="success">
-    <CheckCircleIcon aria-hidden="true" />
-    On target
-  </Badge>
 )
 
 const weeklyRevenue = [
@@ -90,46 +48,6 @@ export const RevenueChart = (): ReactElement => {
     </svg>
   )
 }
-
-const revenueGoal = 60000
-const wholeCurrency = { maximumFractionDigits: 0 }
-
-export const GoalMeter = (): ReactElement => (
-  <div className="grid gap-2">
-    <Gauge
-      aria-label="Monthly goal"
-      max={revenueGoal}
-      value={statsArgs.value}
-    />
-    <p className="text-muted-foreground text-sm tabular-nums">
-      Goal: {formatAmount(revenueGoal, wholeCurrency)}
-    </p>
-  </div>
-)
-
-const revenueByDevice = [
-  { id: 'desktop', label: 'Desktop', value: 29401 },
-  { id: 'mobile', label: 'Mobile', value: 11308 },
-  { id: 'tablet', label: 'Tablet', value: 4522.89 },
-]
-
-export const DeviceBreakdown = (): ReactElement => (
-  <ul aria-label="Revenue by device" className="grid gap-2.5 text-sm">
-    {revenueByDevice.map((device, index) => (
-      <li className="flex items-center gap-2" key={device.id}>
-        <span
-          aria-hidden="true"
-          className="size-2 shrink-0 rounded-full"
-          style={{ backgroundColor: `var(--chart-${index + 1})` }}
-        />
-        <span className="flex-1 truncate">{device.label}</span>
-        <span className="font-medium tabular-nums">
-          {formatAmount(device.value, wholeCurrency)}
-        </span>
-      </li>
-    ))}
-  </ul>
-)
 
 export const SizeComparison = (
   props: Readonly<MetricWidgetProps>,

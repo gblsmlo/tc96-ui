@@ -160,7 +160,6 @@ export interface RecordGroupListDefinition extends RecordGroupDefinitionBase {
 
 export interface RecordGroupMetricsDefinition extends RecordGroupDefinitionBase {
   readonly display: 'metrics'
-  readonly columns?: 1 | 2
   readonly metrics: readonly RecordGroupMetricDefinition[]
 }
 

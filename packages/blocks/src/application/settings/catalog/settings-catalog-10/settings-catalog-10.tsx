@@ -43,7 +43,7 @@ function CostCenterRow({
 
   return (
     <SettingsRow
-      endSlot={
+      trailing={
         <div className="flex items-center gap-3">
           <Text
             foreground="muted"

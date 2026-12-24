@@ -18,10 +18,6 @@
       "from": "@tc96/patterns"
     },
     {
-      "id": "RecordGroupLink",
-      "from": "@tc96/patterns"
-    },
-    {
       "id": "RecordGroupSubgroup",
       "from": "@tc96/patterns"
     },
@@ -34,11 +30,19 @@
       "from": "@tc96/patterns"
     },
     {
-      "id": "RecordGroupDivider",
+      "id": "RecordStatusBadge",
       "from": "@tc96/patterns"
     },
     {
-      "id": "RecordStatusBadge",
+      "id": "RecordGroupAction",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "RecordGroupActionMenu",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "RecordGroupFilter",
       "from": "@tc96/patterns"
     }
   ],
@@ -57,12 +61,6 @@
     },
     {
       "parent": "RecordGroup",
-      "child": "RecordGroupLink",
-      "slot": "children",
-      "cardinality": "many"
-    },
-    {
-      "parent": "RecordGroup",
       "child": "RecordGroupSubgroup",
       "slot": "children",
       "cardinality": "many"
@@ -72,12 +70,6 @@
       "child": "RecordGroupMetrics",
       "slot": "children",
       "cardinality": "one"
-    },
-    {
-      "parent": "RecordGroup",
-      "child": "RecordGroupDivider",
-      "slot": "children",
-      "cardinality": "many"
     },
     {
       "parent": "RecordGroupSubgroup",
@@ -94,15 +86,27 @@
     {
       "parent": "RecordGroupItem",
       "child": "RecordStatusBadge",
-      "slot": "children",
+      "slot": "meta",
+      "cardinality": "one"
+    },
+    {
+      "parent": "RecordGroup",
+      "child": "RecordGroupAction",
+      "slot": "actions",
       "cardinality": "many"
     },
     {
-      "parent": "RecordGroupLink",
-      "child": "RecordStatusBadge",
-      "slot": "meta",
+      "parent": "RecordGroup",
+      "child": "RecordGroupActionMenu",
+      "slot": "actions",
+      "cardinality": "many"
+    },
+    {
+      "parent": "RecordGroup",
+      "child": "RecordGroupFilter",
+      "slot": "actions",
       "cardinality": "one"
     }
   ],
-  "reference": "patterns-recordgroup--list"
+  "reference": "patterns-recordgroup--default"
 }

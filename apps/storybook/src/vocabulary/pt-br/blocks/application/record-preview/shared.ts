@@ -5,7 +5,6 @@ export const recordPreviewLabels: RecordPreviewViewLabels = {
   errorTitle: 'Não foi possível carregar o registro',
   expand: 'Ampliar',
   fallbackTitle: 'Registro',
-  loading: 'Carregando registro',
   more: 'Mais ações',
   notFoundTitle: 'Registro não encontrado',
   retry: 'Tentar novamente',

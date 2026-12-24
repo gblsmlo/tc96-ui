@@ -3,7 +3,6 @@ import type { RenderLink } from '@tc96/primitives/render-anchor'
 import type { ReactNode } from 'react'
 import {
   defaultHeaderLabels,
-  type HeaderAction,
   type HeaderBreadcrumbItem,
   type HeaderLabels,
   type HeaderNotification,
@@ -14,7 +13,6 @@ import {
 } from '../header-shared/core'
 
 export type NavbarRenderLink = RenderLink
-export type NavbarAction = HeaderAction
 export type NavbarBreadcrumbItem = HeaderBreadcrumbItem
 export type NavbarNotification = HeaderNotification
 export type NavbarSearchGroup = HeaderSearchGroup

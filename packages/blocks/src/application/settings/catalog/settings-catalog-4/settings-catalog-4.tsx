@@ -62,7 +62,7 @@ function StageItem({
   return (
     <SettingsRow
       description={description}
-      endSlot={
+      trailing={
         onStageAction ? (
           <Menu>
             <MenuTrigger
@@ -90,7 +90,7 @@ function StageItem({
           </Menu>
         ) : undefined
       }
-      startSlot={
+      leading={
         <IconFrame className={tone} shape="rounded">
           <Icon aria-hidden="true" className="size-4" />
         </IconFrame>

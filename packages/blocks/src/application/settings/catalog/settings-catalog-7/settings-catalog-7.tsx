@@ -48,7 +48,7 @@ function ReasonRow({
   return (
     <SettingsRow
       description={labels.leadsLost(reason.leads)}
-      endSlot={
+      trailing={
         onReasonAction ? (
           <SettingsRowActions
             actions={actions}

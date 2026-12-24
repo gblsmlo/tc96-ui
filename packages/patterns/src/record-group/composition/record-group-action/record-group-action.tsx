@@ -1,25 +1,23 @@
 'use client'
 
 import { Button } from '@tc96/primitives/button'
-import type * as React from 'react'
+import type { ReactElement } from 'react'
 import type { RecordGroupActionProps } from '../../core'
 
-/** An icon button for the `actions` slot of a `RecordGroup`. */
+/** A command of a `RecordGroup`, for its `actions` slot or the end of a row: an icon button named by `label`, or a text button without `icon`. It takes the props of a `Button`, so it can be the trigger of a menu or a dialog. */
 export function RecordGroupAction({
-  disabled,
   icon: Icon,
   label,
-  onClick,
-}: Readonly<RecordGroupActionProps>): React.ReactElement {
+  ...props
+}: Readonly<RecordGroupActionProps>): ReactElement {
   return (
     <Button
-      aria-label={label}
-      disabled={disabled}
-      onClick={onClick}
-      size="icon-sm"
+      {...props}
+      aria-label={Icon ? label : undefined}
+      size={Icon ? 'icon-sm' : 'sm'}
       variant="ghost"
     >
-      <Icon aria-hidden="true" />
+      {Icon ? <Icon aria-hidden="true" /> : label}
     </Button>
   )
 }

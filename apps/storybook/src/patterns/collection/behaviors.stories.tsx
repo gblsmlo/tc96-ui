@@ -30,6 +30,7 @@ import {
   DataGridPagination,
   defineCollection,
   defineCollectionParts,
+  defineViewSwitcher,
   FilterCheckboxSubmenu,
   type FilterCheckboxSubmenuProps,
   FilterRadioSubmenu,
@@ -55,9 +56,8 @@ import {
   type ViewSettingsMode,
   type ViewSettingsProps,
   ViewSettingsSection,
-  ViewSwitcherItem,
-  ViewSwitcherItems,
-  ViewSwitcherMenu,
+  ViewSwitcher,
+  type ViewSwitcherDefinition,
 } from '@tc96/patterns'
 import {
   CollectionFrame,
@@ -256,7 +256,20 @@ const StoryCollection = metaComponent<CollectionStoryArgs>(Collection)
 
 const PAGE_SIZE = 5
 
-const allItemsView = { label: 'Todos os itens', value: '' }
+const ALL_ITEMS = 'all'
+
+const statusViewsSchema: ViewSwitcherDefinition = defineViewSwitcher({
+  groups: [
+    {
+      id: 'status',
+      label: 'Views',
+      views: [
+        { id: ALL_ITEMS, label: 'Todos os itens' },
+        ...itemStatusOptions.map(({ label, value }) => ({ id: value, label })),
+      ],
+    },
+  ],
+})
 
 const statusFilterOptions = itemStatusOptions.map(
   ({ label, value }) => [value, label] as const,
@@ -305,8 +318,6 @@ function ItemCollection({
     columns: itemGridColumns,
   })
 
-  const views = [allItemsView, ...itemStatusOptions]
-  const activeView = views.find((view) => view.value === status) ?? views[0]
   const filterBy = (next: string) => {
     setStatus(next)
     setPage(1)
@@ -329,18 +340,13 @@ function ItemCollection({
                 {...collectionToolbarPtBr}
                 aria-label="Controles da coleção"
                 left={
-                  <ViewSwitcherMenu label={activeView.label}>
-                    <ViewSwitcherItems>
-                      {views.map((view) => (
-                        <ViewSwitcherItem
-                          key={view.value}
-                          label={view.label}
-                          onSelect={() => filterBy(view.value)}
-                          selected={view === activeView}
-                        />
-                      ))}
-                    </ViewSwitcherItems>
-                  </ViewSwitcherMenu>
+                  <ViewSwitcher
+                    onValueChange={(next) =>
+                      filterBy(next === ALL_ITEMS ? '' : next)
+                    }
+                    schema={statusViewsSchema}
+                    value={status || ALL_ITEMS}
+                  />
                 }
                 mode="plain"
                 right={

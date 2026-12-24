@@ -71,7 +71,7 @@
     {
       "parent": "SettingsRow",
       "child": "Menu",
-      "slot": "endSlot",
+      "slot": "trailing",
       "cardinality": "one"
     },
     {
@@ -125,7 +125,7 @@
     {
       "parent": "SettingsRow",
       "child": "IconFrame",
-      "slot": "startSlot",
+      "slot": "leading",
       "cardinality": "many"
     },
     {

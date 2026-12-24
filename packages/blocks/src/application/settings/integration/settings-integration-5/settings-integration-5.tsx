@@ -40,7 +40,7 @@ function AppBlock({
     <div data-slot="settings-integration-app">
       <SettingsRow
         description={app.description}
-        endSlot={
+        trailing={
           action ? (
             <Button
               aria-label={
@@ -56,7 +56,7 @@ function AppBlock({
             </Button>
           ) : null
         }
-        startSlot={<SettingsAppLogo logo={app.logo} name={app.name} />}
+        leading={<SettingsAppLogo logo={app.logo} name={app.name} />}
         title={app.name}
       />
       {app.connected && app.channels?.length ? (
@@ -64,7 +64,7 @@ function AppBlock({
           {app.channels.map((channel) => (
             <SettingsRow
               description={channel.description}
-              endSlot={
+              trailing={
                 <Switch
                   aria-label={labels.channelAction(app.name, channel.label)}
                   checked={channel.enabled}

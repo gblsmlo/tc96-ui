@@ -37,7 +37,7 @@ function ConnectorRow({ app, labels, onAction }: Readonly<ConnectorRowProps>) {
   return (
     <SettingsRow
       description={app.description}
-      endSlot={
+      trailing={
         <div className="flex items-center gap-3">
           <Badge variant={badge.variant}>{labels[badge.key]}</Badge>
           {onAction ? (
@@ -52,7 +52,7 @@ function ConnectorRow({ app, labels, onAction }: Readonly<ConnectorRowProps>) {
           ) : null}
         </div>
       }
-      startSlot={<SettingsAppLogo logo={app.logo} name={app.name} />}
+      leading={<SettingsAppLogo logo={app.logo} name={app.name} />}
       title={app.name}
     />
   )

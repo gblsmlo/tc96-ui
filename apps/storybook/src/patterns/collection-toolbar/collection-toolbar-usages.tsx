@@ -57,7 +57,7 @@ import {
   type TaskAssignee,
   type TaskPriority,
   type TaskStatus,
-} from '../view-settings/view-settings-data.tsx'
+} from './collection-toolbar-data.tsx'
 import { propertyLabels } from '../../vocabulary/pt-br/vocabulary.ts'
 import {
   collectionSearchFieldPtBr,

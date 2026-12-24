@@ -34,24 +34,42 @@ export interface MetricWidgetProps extends Omit<
   changeLabel?: ReactNode
   /** Content below the value, such as a sparkline, a meter or a breakdown. */
   children?: ReactNode
-  /** Dense layout for rows of cards: the value and the label share the first line (`2 Prazos fatais`; the label drops below in a narrow card), with the icon at its end and the trend below, in a tighter panel. It does not change the value size; use `size` for that. */
-  compact?: boolean
-  /** Inner space of the card and the gap between its rows. Defaults to `medium`, or to `compact` when `compact` is set. */
+  /** Inner space of the card and the gap between its rows. Defaults to `medium`, or to `compact` when `layout` is `row`. */
   density?: CardDensity
   /** How a numeric `value` reads. Defaults to US dollars; ignored when `value` is a node. */
   format?: AmountFormatOptions
-  /** Rendered at the end of the header, such as an `IconFrame` or a period toggle. */
-  icon?: ReactNode
   /** Title of the card; it names the region. Without it the value takes the first line, and the card needs an `aria-label`. */
   label?: ReactNode
+  /** `column` puts the label over the value; `row` puts both on the first line, the value first (`2 Overdue tasks`), and the label drops below in a narrow card. Defaults to `column`. */
+  layout?: 'column' | 'row'
   /** Colors a rise as bad and a fall as good, for a number that should go down. */
   lowerIsBetter?: boolean
   /** Size of the value: `sm` reads it at `text-2xl` instead of `text-4xl`. */
   size?: 'default' | 'sm'
   /** `inverted` renders the card in the dark palette of the theme. */
   tone?: 'default' | 'inverted'
+  /** Rendered at the end of the first line, such as an `IconFrame`, a menu or a period toggle. */
+  trailing?: ReactNode
   /** The main value. A number is formatted with `format`; any other node renders as it is. */
   value: number | ReactNode
+}
+
+function BesideAside({
+  aside,
+  children,
+}: Readonly<Pick<MetricWidgetProps, 'aside' | 'children'>>): ReactNode {
+  if (!aside) return children
+  return (
+    <div className="flex items-end justify-between gap-4">
+      <div className="flex-1">{children}</div>
+      <div
+        className="flex w-1/2 min-w-0 max-w-40 justify-end"
+        data-slot="metric-widget-aside"
+      >
+        {aside}
+      </div>
+    </div>
+  )
 }
 
 /**
@@ -64,16 +82,16 @@ export function MetricWidget({
   changeLabel,
   children,
   className,
-  compact = false,
-  density = compact ? 'compact' : 'medium',
   format,
-  icon,
   label,
+  layout = 'column',
+  density = layout === 'row' ? 'compact' : 'medium',
   lowerIsBetter = false,
   size = 'default',
   tone = 'default',
-  value,
+  trailing,
   trendLabels,
+  value,
   ...props
 }: Readonly<MetricWidgetProps>): ReactElement {
   const titleId = useId()
@@ -106,91 +124,63 @@ export function MetricWidget({
         {changeLabel}
       </div>
     )
-  const besideAside = (content: ReactNode) =>
-    aside ? (
-      <div className="flex items-end justify-between gap-4">
-        <div className="flex-1">{content}</div>
-        <div
-          className="flex w-1/2 min-w-0 max-w-40 justify-end"
-          data-slot="metric-widget-aside"
-        >
-          {aside}
-        </div>
-      </div>
-    ) : (
-      content
-    )
+  const labelNode = label ? (
+    <p
+      className={cn(
+        'truncate text-muted-foreground text-sm',
+        layout === 'row' && 'flex-1 basis-16',
+      )}
+      id={titleId}
+    >
+      {label}
+    </p>
+  ) : null
+  const line = (content: ReactNode) => (
+    <div className="flex items-center justify-between gap-3">
+      {content}
+      {trailing}
+    </div>
+  )
   const card = (
     <WidgetShell
-      density={density}
       aria-labelledby={label ? titleId : undefined}
       className={cn('shadow-xs', className)}
-      data-compact={compact ? '' : undefined}
+      data-layout={layout}
       data-size={size}
       data-tone={tone}
       data-widget="metric"
+      density={density}
       {...props}
     >
-      {compact ? (
-        <CardPanel
-          className={cn(
-            'grid grid-cols-1 content-start',
-            densityGapClassName[density],
-          )}
-        >
+      <CardPanel
+        className={cn(
+          'grid grid-cols-1 content-start',
+          densityGapClassName[density],
+        )}
+      >
+        {layout === 'row' ? (
           <div className="grid grid-cols-1 gap-3">
-            <div className="flex items-center justify-between gap-3">
+            {line(
               <div className="flex min-w-0 flex-1 flex-wrap items-baseline gap-x-2">
                 {valueNode}
-                {label ? (
-                  <p
-                    className="flex-1 basis-16 truncate text-muted-foreground text-sm"
-                    id={titleId}
-                  >
-                    {label}
-                  </p>
-                ) : null}
-              </div>
-              {icon}
-            </div>
-            {besideAside(trendRow)}
+                {labelNode}
+              </div>,
+            )}
+            <BesideAside aside={aside}>{trendRow}</BesideAside>
           </div>
-          {children}
-        </CardPanel>
-      ) : (
-        <CardPanel
-          className={cn(
-            'grid grid-cols-1 content-start',
-            densityGapClassName[density],
-          )}
-        >
-          {label ? (
-            <div className="flex items-center justify-between gap-3">
-              <p
-                className="truncate text-muted-foreground text-sm"
-                id={titleId}
-              >
-                {label}
-              </p>
-              {icon}
-            </div>
-          ) : null}
-          {besideAside(
-            <div className="grid grid-cols-1 gap-2">
-              {label ? (
-                valueNode
-              ) : (
-                <div className="flex items-center justify-between gap-3">
-                  {valueNode}
-                  {icon}
-                </div>
-              )}
-              {trendRow}
-            </div>,
-          )}
-          {children}
-        </CardPanel>
-      )}
+        ) : (
+          <>
+            {labelNode ? line(labelNode) : null}
+            <BesideAside aside={aside}>
+              <div className="grid grid-cols-1 gap-2">
+                {labelNode ? valueNode : line(valueNode)}
+                {trendRow}
+              </div>
+            </BesideAside>
+          </>
+        )}
+        {children}
+      </CardPanel>
     </WidgetShell>
   )
 

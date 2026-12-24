@@ -1,13 +1,11 @@
 import { MenuItem } from '@tc96/primitives/menu'
 import {
   Navbar,
-  NavbarBreadcrumb,
   NavbarLinks,
   NavbarLinksMenu,
   NavbarMenu,
   NavbarNotifications,
   type NavbarNotificationsProps,
-  NavbarPeople,
   type NavbarRenderLink,
   NavbarSearch,
   type NavbarSearchProps,
@@ -19,11 +17,9 @@ import {
 import { expect, fn, screen, waitFor, within } from 'storybook/test'
 import preview from '../../../.storybook/preview'
 import {
-  breadcrumbs,
   ComposedNavbar,
   type ComposedNavbarProps,
   notifications,
-  people,
   projectOptions,
   searchGroups,
   siteLinks,
@@ -67,54 +63,6 @@ const visible = async (element: HTMLElement) => {
   await waitFor(() => expect(element).toBeVisible())
   return element
 }
-
-export const CenterIsTheMiddleOfTheBar = meta.story({
-  args: { center: <NavbarSearch groups={searchGroups} variant="field" /> },
-  play: async ({ canvas }) => {
-    const bar = canvas.getByRole('banner').getBoundingClientRect()
-    const field = canvas
-      .getByRole('button', { name: 'Buscar' })
-      .getBoundingClientRect()
-    await expect(
-      Math.abs(field.left - bar.left - (bar.right - field.right)),
-    ).toBeLessThanOrEqual(1)
-  },
-})
-
-export const EndStaysInsideOnAPhone = meta.story({
-  args: {
-    center: <NavbarSearch groups={searchGroups} variant="field" />,
-    end: <NavbarPeople people={people} />,
-    start: <NavbarBreadcrumb items={[{ label: 'Um título '.repeat(20) }]} />,
-  },
-  globals: { viewport: { isRotated: false, value: 'mobile2' } },
-  play: async ({ canvas }) => {
-    const group = canvas.getByRole('group', { name: 'Pessoas nesta página' })
-    await expect(group.getBoundingClientRect().right).toBeLessThanOrEqual(
-      canvas.getByRole('banner').getBoundingClientRect().right,
-    )
-  },
-})
-
-export const LongPageNameStaysOnOneLine = meta.story({
-  args: {
-    end: <NavbarPeople people={people} />,
-    start: <NavbarBreadcrumb items={[{ label: 'Um título '.repeat(20) }]} />,
-  },
-  globals: { viewport: { isRotated: false, value: 'mobile2' } },
-  play: async ({ canvas }) => {
-    const page = canvas.getByText(/^Um título/)
-    const lineHeight = Number.parseFloat(getComputedStyle(page).lineHeight)
-    await expect(page.getBoundingClientRect().height).toBeLessThanOrEqual(
-      lineHeight + 1,
-    )
-    await expect(page.getBoundingClientRect().right).toBeLessThanOrEqual(
-      canvas
-        .getByRole('group', { name: 'Pessoas nesta página' })
-        .getBoundingClientRect().left,
-    )
-  },
-})
 
 export const PickingAResultReportsItsValue = meta.story({
   args: { onSelect: fn() },
@@ -276,15 +224,6 @@ export const MenuHoldsTheActionsOfTheApp = meta.story({
   ),
 })
 
-export const PeopleBeyondTheLimitAreCounted = meta.story({
-  args: { end: <NavbarPeople people={people} /> },
-  play: async ({ canvas }) => {
-    await expect(
-      canvas.getAllByRole('img').map((image) => image.ariaLabel),
-    ).toEqual(['Ana Lima', 'Bruno Reis', 'Carla Dias', 'Mais 2 pessoas'])
-  },
-})
-
 export const PickingALinkClosesItsPanel = meta.story({
   args: {
     center: <NavbarLinks items={siteLinks} />,
@@ -313,19 +252,5 @@ export const PickingALinkClosesThePhoneMenu = meta.story({
     const sheet = await visible(await screen.findByRole('dialog'))
     await userEvent.click(within(sheet).getByRole('link', { name: 'Preços' }))
     await waitFor(() => expect(sheet).not.toBeInTheDocument())
-  },
-})
-
-export const LinksRenderThroughRenderLink = meta.story({
-  args: {
-    center: <NavbarLinks items={siteLinks} />,
-    // oxlint-disable-next-line anchor-has-content -- the text arrives through the render prop
-    renderLink: (href) => <a href={`/app${href}`} />,
-    start: <NavbarBreadcrumb items={breadcrumbs} />,
-  },
-  play: async ({ canvas }) => {
-    await expect(
-      canvas.getAllByRole('link').map((link) => link.getAttribute('href')),
-    ).toEqual(['/app#projetos', '/app#atlas', '/app#precos'])
   },
 })

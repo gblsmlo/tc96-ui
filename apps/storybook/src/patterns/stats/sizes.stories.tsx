@@ -1,21 +1,19 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
 import { MetricWidget } from '@tc96/patterns'
+import preview from '../../../.storybook/preview'
 import { StatsCanvas, statsArgs } from './stats-fixtures.tsx'
 
-const meta = {
-  title: 'Patterns/Stats/Sizes',
+const meta = preview.meta({
+  args: statsArgs,
   component: MetricWidget,
   decorators: [StatsCanvas],
   tags: ['!autodocs'],
-  args: statsArgs,
-} satisfies Meta<typeof MetricWidget>
+  title: 'Patterns/Stats/Sizes',
+})
 
-export default meta
+export const Small = meta.story({ args: { size: 'sm' } })
 
-type Story = StoryObj<typeof meta>
+export const DensityCompact = meta.story({ args: { density: 'compact' } })
 
-export const Small: Story = { args: { size: 'sm' } }
-
-export const DensityCompact: Story = { args: { density: 'compact' } }
-
-export const DensityComfortable: Story = { args: { density: 'comfortable' } }
+export const DensityComfortable = meta.story({
+  args: { density: 'comfortable' },
+})

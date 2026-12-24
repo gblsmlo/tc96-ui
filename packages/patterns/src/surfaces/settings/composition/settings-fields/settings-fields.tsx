@@ -12,7 +12,13 @@ import {
 } from '@tc96/primitives/select'
 import { Switch } from '@tc96/primitives/switch'
 import { cn } from '@tc96/utils'
-import { type ReactElement, type ReactNode, useRef, useState } from 'react'
+import {
+  type ReactElement,
+  type ReactNode,
+  useEffect,
+  useRef,
+  useState,
+} from 'react'
 import type { SettingsFieldsProps, SettingsIconMap } from '../../core'
 import {
   type AnySettingsSchema,
@@ -161,7 +167,9 @@ export function SettingsFields<S extends AnySettingsSchema>({
   )
   const current = isControlled ? controlledValue : uncontrolledValue
   const latest = useRef(current)
-  latest.current = current
+  useEffect(() => {
+    latest.current = current
+  })
 
   const commit = (id: SettingsFieldIdOf<S>, next: boolean | string) => {
     const previous = (latest.current as Readonly<Record<string, unknown>>)[id]
@@ -200,11 +208,11 @@ export function SettingsFields<S extends AnySettingsSchema>({
         return (
           <SettingsRow
             description={field.description}
-            endSlot={renderControl(field, values[field.id], (next) =>
+            trailing={renderControl(field, values[field.id], (next) =>
               commit(field.id as SettingsFieldIdOf<S>, next),
             )}
             key={field.id}
-            startSlot={Icon ? <Icon aria-hidden="true" /> : undefined}
+            leading={Icon ? <Icon aria-hidden="true" /> : undefined}
             title={field.title}
           />
         )

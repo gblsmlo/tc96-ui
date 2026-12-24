@@ -1,6 +1,6 @@
-import type { useRender } from '@base-ui/react/use-render'
 import type { DayPickerLocale } from '@daypicker/react'
-import type { ReactElement, ReactNode } from 'react'
+import type { ButtonProps } from '@tc96/primitives/button'
+import type { MouseEvent, ReactElement, ReactNode } from 'react'
 import type {
   ViewSettingsFilter,
   ViewSettingsFilterValues,
@@ -23,49 +23,11 @@ export type RecordGroupRowAlign = 'between' | 'start'
 
 export type RecordGroupActionsAlign = 'between' | 'start'
 
-export interface RecordGroupViewAll {
-  /** Sets the text of the view all button. */
-  label: string
-  /** Called when the button is pressed. */
-  onClick: () => void
-}
-
-export interface RecordGroupAddItem {
-  /** Renders an icon before the label. */
-  icon?: ReactNode
-  /** Identifies the type in `onSelect`. */
-  id: string
-  /** Sets the text of the menu row. */
-  label: string
-}
-
-export interface RecordGroupAddSeparator {
-  /** Draws a divider between the rows before and after it. */
-  type: 'separator'
-}
-
-export interface RecordGroupAdd {
-  /** Disables the add button. */
-  disabled?: boolean
-  /** Replaces the default plus icon. */
-  icon?: PropertyIcon
-  /** Turns the button into a menu of types, with `{ type: 'separator' }` between groups; an empty list renders nothing. */
-  items?: readonly (RecordGroupAddItem | RecordGroupAddSeparator)[]
-  /** Names the add button, or the menu with `items`. */
-  label: string
-  /** Called when the button is pressed, without `items`. */
-  onClick?: () => void
-  /** Called with the `id` of the chosen type, with `items`. */
-  onSelect?: (id: string) => void
-}
-
 export interface RecordGroupProps {
-  /** Renders the group's own commands in the header, outside the trigger, first of the header actions. */
+  /** Renders commands in the header, outside the trigger, so they stay when the group closes: `RecordGroupAction`, `RecordGroupActionMenu` and `RecordGroupFilter`. */
   actions?: ReactNode
   /** Places `actions` at the end of the header (`"between"`) or right after the title (`"start"`). */
   actionsAlign?: RecordGroupActionsAlign
-  /** Renders the add button, the last header action; with `items` it is a menu of types. */
-  add?: RecordGroupAdd
   /** Sets the rows of the group, rendered inside the collapsible body. */
   children?: ReactNode
   /** Adds classes to the section. */
@@ -82,8 +44,6 @@ export interface RecordGroupProps {
   emptyLabel?: ReactNode
   /** Renders an alert at the top of the body; it wins over `empty`. */
   error?: ReactNode
-  /** Renders the filter and sort popover in the header. */
-  filter?: RecordGroupFilterProps
   /** Renders content at the end of the body; it hides with the body and while `loading`. */
   footer?: ReactNode
   /** Marks the group busy: rows show a skeleton in place of their values, labels stay, and the footer hides. */
@@ -98,8 +58,6 @@ export interface RecordGroupProps {
   title?: ReactNode
   /** Sets the surface of the group: `"plain"`, `"card"` or `"inset"`. */
   variant?: RecordGroupVariant
-  /** Renders the view all button, after `actions` and before the filter. */
-  viewAll?: RecordGroupViewAll
 }
 
 export interface RecordGroupRowProps {
@@ -113,24 +71,45 @@ export interface RecordGroupRowProps {
   label: ReactNode
   /** Renders an icon before the label. */
   leading?: ReactNode
-  /** Overrides the loading state of the group for this row. */
-  loading?: boolean
 }
 
-export interface RecordGroupActionProps {
-  /** Disables the button. */
+export interface RecordGroupActionProps extends Omit<
+  ButtonProps,
+  'aria-label' | 'children' | 'size' | 'variant'
+> {
+  /** Renders an icon in place of the text; `label` stays as the name. */
+  icon?: PropertyIcon
+  /** Sets the text of the button, or its name with `icon`. */
+  label: string
+}
+
+export interface RecordGroupActionMenuItem {
+  /** Marks a command that deletes or cannot be undone. */
+  destructive?: boolean
+  /** Renders an icon before the label. */
+  icon?: PropertyIcon
+  /** Identifies the item in `onSelect`. */
+  id: string
+  /** Sets the text of the item. */
+  label: string
+}
+
+export interface RecordGroupActionMenuSeparator {
+  /** Draws a line between the items before and after it. */
+  type: 'separator'
+}
+
+export interface RecordGroupActionMenuProps {
+  /** Disables the button that opens the menu. */
   disabled?: boolean
   /** Sets the icon of the button. */
   icon: PropertyIcon
-  /** Names the button. */
+  /** Lists the commands, with `{ type: 'separator' }` between groups. */
+  items: readonly (RecordGroupActionMenuItem | RecordGroupActionMenuSeparator)[]
+  /** Names the button and the menu. */
   label: string
-  /** Called when the button is pressed. */
-  onClick?: () => void
-}
-
-export interface RecordGroupDividerProps {
-  /** Adds classes to the line. */
-  className?: string
+  /** Called with the `id` of the chosen item. */
+  onSelect: (id: string) => void
 }
 
 export type RecordGroupFilterOption = ViewSettingsOption
@@ -163,23 +142,22 @@ export interface RecordGroupFilterProps {
 }
 
 export interface RecordGroupItemProps {
-  /** Sets the trailing control, which takes at most half the row and carries its own accessible name. */
-  children?: ReactNode
   /** Adds classes to the row. */
   className?: string
-  /** Gives the row the hover of a link, for a title that is a link or a button. */
-  interactive?: boolean
+  /** Makes the title a link that covers the row. */
+  href?: string
   /** Renders an icon before the title. */
   leading?: ReactNode
+  /** Renders text at the end of the row that describes it, such as a date, an amount or a `RecordStatusBadge`; it opens the row like the title does. */
+  meta?: ReactNode
+  /** Called when the row opens; without `href` or `render` the title is a button that covers the row. */
+  onClick?: (event: MouseEvent<HTMLElement>) => void
+  /** Replaces the element of the title, such as a router link or an `a` with `download`; it carries its own target. */
+  render?: ReactElement
   /** Sets the subject of the row; it truncates first. */
   title: ReactNode
-}
-
-export interface RecordGroupLinkProps extends useRender.ComponentProps<'a'> {
-  /** Renders an icon before the name. */
-  leading?: ReactNode
-  /** Sets plain text at the end of the row; it takes at most half the row. */
-  meta?: ReactNode
+  /** Renders controls after `meta`, above the link of the row; each carries its own accessible name. */
+  trailing?: ReactNode
 }
 
 export interface RecordStatusBadgeProps {
@@ -196,8 +174,6 @@ export interface RecordGroupSubgroupProps {
   children?: ReactNode
   /** Adds classes to the subgroup. */
   className?: string
-  /** When false, the subgroup has no trigger and stays open. */
-  collapsible?: boolean
   /** Renders a count after the title. */
   count?: ReactNode
   /** Sets whether an uncontrolled subgroup starts open; it starts closed by default. */
@@ -212,22 +188,18 @@ export interface RecordGroupSubgroupProps {
   title: ReactNode
 }
 
-export type RecordGroupMetricsColumns = 1 | 2
-
 export interface RecordGroupMetricsProps {
   /** Sets the `RecordGroupMetric` tiles. */
   children?: ReactNode
   /** Adds classes to the grid. */
   className?: string
-  /** Sets the number of columns, 1 or 2. */
-  columns?: RecordGroupMetricsColumns
 }
 
 export interface RecordGroupMetricProps {
   /** Adds classes to the tile. */
   className?: string
   /** Renders a decorative icon at the end of the label. */
-  icon?: ReactNode
+  icon?: PropertyIcon
   /** Sets the label of the tile. */
   label: ReactNode
   /** Sets the gauge fill, from 0 to 1; without it no gauge renders. */
@@ -282,8 +254,6 @@ export interface RecordGroupViewProps<
   className?: string
   /** When false, the group has no trigger and stays open. */
   collapsible?: boolean
-  /** Shows the number of entries after the title. Defaults to `true` for a `list` and `false` otherwise. */
-  count?: boolean
   /** Sets whether an uncontrolled group starts open. */
   defaultOpen?: boolean
   /** Texts of the property displays of a `fields` schema, by display. */
@@ -294,7 +264,7 @@ export interface RecordGroupViewProps<
   filterValues?: RecordGroupFilterValues
   /** Adds names to the icon names the vocabulary resolves; a name without a match renders no icon. */
   icons?: Readonly<Record<RecordGroupIconName, PropertyIcon>>
-  /** Overrides the default English texts; the schema's `labels` win over these defaults and lose to this prop. */
+  /** Overrides the default English texts; the `labels` of the schema win over this prop. */
   labels?: Partial<RecordGroupViewLabels>
   /** Keeps the labels and swaps every value for a skeleton. */
   loading?: boolean

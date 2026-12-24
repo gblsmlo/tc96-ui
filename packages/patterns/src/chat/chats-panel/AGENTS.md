@@ -14,7 +14,7 @@ A controlled list of conversations for an inbox: `ChatsPanel` (a titled `section
 | `store/` | `chats-panel-context.ts`: the title id that names the list |
 | `core.ts` | React-free surface: the prop types and `chatsPanelSkeletonWidths`; `channel` is typed from the `IconModule` of `@thesvg/icons` |
 
-Import direction: `composition/` → `lib/`, `store/`, `core.ts`; `ChatsPanelList` reads the context that `ChatsPanel` provides. `ChatsPanelItem` imports `@base-ui/react/use-render` and `merge-props` directly, as `RecordGroupLink` does. `core.ts` imports the `IconModule` type from `@thesvg/icons`, the pattern's only reference to it; nothing imports an icon. No import into another pattern or into `packages/patterns/src/shared`.
+Import direction: `composition/` → `lib/`, `store/`, `core.ts`; `ChatsPanelList` reads the context that `ChatsPanel` provides. `ChatsPanelItem` imports `@base-ui/react/use-render` and `merge-props` directly, as `KanbanCard` does. `core.ts` imports the `IconModule` type from `@thesvg/icons`, the pattern's only reference to it; nothing imports an icon. No import into another pattern or into `packages/patterns/src/shared`.
 
 ## Dependents
 

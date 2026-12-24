@@ -37,7 +37,7 @@ function ControlRow({
   return (
     <SettingsRow
       description={control.description}
-      endSlot={
+      trailing={
         <div className="flex items-center gap-3">
           {control.plan ? (
             <Badge variant={control.plan === 'pro' ? 'info' : 'warning'}>
