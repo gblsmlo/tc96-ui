@@ -8,27 +8,8 @@ import {
 import {
   type CollectionLayout,
   type CollectionRecords,
-  type DataGridColumnDef,
-  type DataTableColumnDef,
-  EventChip,
-  EventChipTitle,
-  KanbanCard,
-  KanbanCardDescription,
-  KanbanCardHeader,
-  KanbanCardTitle,
-  ListRow,
-  ListRowBody,
-  ListRowDescription,
-  ListRowTitle,
   type ViewSettingsMode,
 } from '@tc96/patterns'
-import type { CollectionCalendarViewProps } from '@tc96/patterns/collection/composition/collection-layout-outlet'
-import {
-  Card,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from '@tc96/primitives/card'
 import {
   createPriorityOptions,
   createStatusOptions,
@@ -145,22 +126,6 @@ export const createItemCollection = (
   records,
 })
 
-const columns = [
-  { accessorKey: 'title', header: 'Item' },
-  {
-    accessorFn: (item: CollectionItem) => statusLabelOf(item.status),
-    header: 'Status',
-    id: 'status',
-  },
-  { accessorKey: 'owner', header: 'Responsável' },
-] as const
-
-export const itemTableColumns: DataTableColumnDef<CollectionItem>[] = [
-  ...columns,
-]
-
-export const itemGridColumns: DataGridColumnDef<CollectionItem>[] = [...columns]
-
 export const layoutModes: readonly ViewSettingsMode<CollectionLayout>[] = [
   { icon: TableIcon, label: 'Tabela', value: 'datatable' },
   { icon: RowsIcon, label: 'Lista', value: 'list' },
@@ -170,47 +135,8 @@ export const layoutModes: readonly ViewSettingsMode<CollectionLayout>[] = [
   { icon: CalendarDotsIcon, label: 'Calendário', value: 'calendar' },
 ]
 
-export const renderItemRow = (item: CollectionItem) => (
-  <ListRow>
-    <ListRowBody>
-      <ListRowTitle>{item.title}</ListRowTitle>
-      <ListRowDescription>{item.owner}</ListRowDescription>
-    </ListRowBody>
-  </ListRow>
-)
-
-export const renderItemCard = (item: CollectionItem) => (
-  <Card>
-    <CardHeader>
-      <CardTitle>{item.title}</CardTitle>
-      <CardDescription>{item.owner}</CardDescription>
-    </CardHeader>
-  </Card>
-)
-
-export const renderItemKanbanCard = (item: CollectionItem) => (
-  <KanbanCard>
-    <KanbanCardHeader>
-      <KanbanCardTitle>{item.title}</KanbanCardTitle>
-      <KanbanCardDescription>{item.owner}</KanbanCardDescription>
-    </KanbanCardHeader>
-  </KanbanCard>
-)
-
 export const itemSchedule = (item: CollectionItem) => ({
   end: item.end ? new Date(item.end) : null,
   isAllDay: item.isAllDay,
   start: new Date(item.start),
 })
-
-export const itemCalendar: CollectionCalendarViewProps<CollectionItem> = {
-  anchor: new Date('2026-10-14T12:00:00.000Z'),
-  getRecordSchedule: itemSchedule,
-  mode: 'month',
-  renderRecord: (item) => (
-    <EventChip>
-      <EventChipTitle>{item.title}</EventChipTitle>
-    </EventChip>
-  ),
-  timeZone: 'UTC',
-}
