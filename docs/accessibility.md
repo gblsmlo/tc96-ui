@@ -220,7 +220,7 @@ Invólucro de `card` e `inset`: contraste medido nas cores computadas da story `
 
 Métricas (`RecordGroupMetrics`): contraste medido na story `Usages/Indicators` (hoje o bloco `Blocks/Application/Record Group/Metrics/RecordGroupMetrics1`, com o mesmo conteúdo) sobre o `card` do tema do exemplo: rótulo e `target` (`muted-foreground`) 5,73:1 no claro e 5,07:1 no escuro; indicador do `Meter` (`primary`) 15,17:1 e 11,00:1 contra o card.
 
-`RecordStatusBadge`: o texto é `color` misturado a 90% com `--foreground` sobre o fundo de `color` a 8%, sem mudar token. Com `--warning-foreground` no claro, calculado sobre o `background` do tema: 4,95:1 (4,31:1 com a cor pura, medido pelo axe na usage `Versions`, hoje o bloco `RecordGroupDocuments2`). As stories `Finance …` de `Patterns/RecordGroup/Layouts`, o bloco `RecordGroupDocuments2` e as stories `Status Badge …` de `Patterns/RecordGroup/Behavior` passam no axe no claro e no escuro; as demais razões não foram medidas.
+`RecordStatusBadge`: o texto é `color` misturado a 90% com `--foreground` sobre o fundo de `color` a 8%, sem mudar token. Com `--warning-foreground` no claro, calculado sobre o `background` do tema: 4,95:1 (4,31:1 com a cor pura, medido pelo axe na usage `Versions`, hoje o bloco `RecordGroupDocuments2`). As stories `Finance …` de `Patterns/RecordGroup/Layouts`, o bloco `RecordGroupDocuments2` e a story `StatusBadgeKeepsOneHeightInEveryVariant` de `Patterns/RecordGroup/Measures` passam no axe no claro e no escuro; as demais razões não foram medidas.
 
 `actionsAlign`: contraste medido no botão `ghost` da versão apagada: texto 14,52:1 no claro e 16,03:1 no escuro; no hover (`bg-accent` sobre o fundo) 13,30:1 e 14,49:1; anel de foco 4,54:1 e 3,69:1.
 
