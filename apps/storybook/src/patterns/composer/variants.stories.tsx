@@ -1,4 +1,3 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Composer } from '@tc96/patterns'
 import { fn } from 'storybook/test'
 import {
@@ -8,21 +7,23 @@ import {
   composerArgs,
   mentionDraft,
 } from './composer-fixtures'
+import preview from '../../../.storybook/preview'
 
-const meta = {
-  args: { ...composerArgs, onAction: fn(), onSubmit: fn() },
+const meta = preview.type<{ args: ComposerStoryArgs }>().meta({
+  args: {
+    ...composerArgs,
+    defaultValue: mentionDraft,
+    onAction: fn(),
+    onSubmit: fn(),
+  },
   component: Composer,
   decorators: [ComposerCanvas],
   render: (args) => <ComposedComposer {...args} />,
   tags: ['!autodocs'],
   title: 'Patterns/Composer/Variants',
-} satisfies Meta<ComposerStoryArgs>
-
-export default meta
-
-type Story = StoryObj<typeof meta>
+})
 
 /** Shows each mention as a tinted chip with an icon. */
-export const ChipToken: Story = {
-  args: { defaultValue: mentionDraft, tokenVariant: 'chip' },
-}
+export const TokenChip = meta.story({
+  args: { tokenVariant: 'chip' },
+})
