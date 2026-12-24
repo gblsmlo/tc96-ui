@@ -1,13 +1,13 @@
 import { Avatar, AvatarFallback } from '@tc96/primitives/avatar'
 import { Badge } from '@tc96/primitives/badge'
 import { Button } from '@tc96/primitives/button'
-import { SettingsRow } from '@tc96/patterns/surfaces/settings/composition/settings-row/settings-row'
-import { SettingsSection } from '@tc96/patterns/surfaces/settings/composition/settings-section/settings-section'
+import { SettingsRow } from '@tc96/patterns/setting-surface/composition/settings-row/settings-row'
+import { SettingsSection } from '@tc96/patterns/setting-surface/composition/settings-section/settings-section'
 import {
   SettingsSectionDescription,
   SettingsSectionHeader,
   SettingsSectionTitle,
-} from '@tc96/patterns/surfaces/settings/composition/settings-section/settings-section-header'
+} from '@tc96/patterns/setting-surface/composition/settings-section/settings-section-header'
 import {
   Select,
   SelectItem,

@@ -1,6 +1,6 @@
 import { getInitials } from '@tc96/core/helpers/initials'
 import { List } from '@tc96/patterns/list/composition/list/list'
-import { StateSurface } from '@tc96/patterns/surfaces/state/composition/state-surface/state-surface'
+import { StateSurface } from '@tc96/patterns/state-surface/composition/state-surface/state-surface'
 import { Amount } from '@tc96/patterns/widgets/shared/amount'
 import { TrendIndicator } from '@tc96/patterns/widgets/shared/trend-indicator'
 import { cn } from '@tc96/utils'

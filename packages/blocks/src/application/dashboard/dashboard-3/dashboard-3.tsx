@@ -7,7 +7,7 @@ import {
   ComboChart,
   type ComboChartSeries,
 } from '@tc96/patterns/charts/combo-chart'
-import { StateSurface } from '@tc96/patterns/surfaces/state/composition/state-surface/state-surface'
+import { StateSurface } from '@tc96/patterns/state-surface/composition/state-surface/state-surface'
 import { Progress } from '@tc96/primitives/progress'
 import {
   Table,

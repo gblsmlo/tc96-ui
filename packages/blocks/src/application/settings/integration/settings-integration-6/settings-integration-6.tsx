@@ -1,6 +1,6 @@
 import { Button } from '@tc96/primitives/button'
 import { Card, CardFooter, CardHeader } from '@tc96/primitives/card'
-import { StateSurface } from '@tc96/patterns/surfaces/state/composition/state-surface/state-surface'
+import { StateSurface } from '@tc96/patterns/state-surface/composition/state-surface/state-surface'
 import { Switch } from '@tc96/primitives/switch'
 import { Text } from '@tc96/primitives/text'
 import { cn } from '@tc96/utils'

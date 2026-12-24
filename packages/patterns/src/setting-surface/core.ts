@@ -93,7 +93,7 @@ export interface SettingsRowProps {
   description?: ReactNode
   /** The control or value at the end of the row, such as a switch, a select or read-only text; the cell renders only when passed. */
   trailing?: ReactNode
-  /** A leading icon, sized to 16px when it is a direct `svg`; the cell renders only when passed. */
+  /** An icon, sized to 16px when it is a direct `svg`, or an `IconFrame`, which keeps its own size; the cell renders only when passed. */
   leading?: ReactNode
   /** The row title. */
   title: ReactNode

@@ -13,7 +13,7 @@ Import direction: `composition/state-surface/` → `core.ts`. Composition import
 
 ## Dependents
 
-- `packages/patterns/src/index.ts` re-exports `surfaces/state/index`.
+- `packages/patterns/src/index.ts` re-exports `state-surface/index`.
 - `record-preview/composition/record-preview/record-preview.tsx` imports `StateSurface` by file path for the error and not found states; renaming `composition/state-surface/state-surface.tsx` breaks it. Adoption in `collection` and `record-dialog` is a later unit. A pattern that imports it by file path receives the files without the barrel.
 
 ## Invariants
@@ -34,13 +34,13 @@ Import direction: `composition/state-surface/` → `core.ts`. Composition import
 ## Verify
 
 ```bash
-bun test --isolate packages/patterns/src/surfaces/state
-bun fmt --check packages/patterns/src/surfaces/state && bun lint --no-script packages/patterns/src/surfaces/state
+bun test --isolate packages/patterns/src/state-surface
+bun fmt --check packages/patterns/src/state-surface && bun lint --no-script packages/patterns/src/state-surface
 bun run typecheck && bun run lint && bun run public-api:check
-cd apps/storybook && bunx vitest run --project=storybook --project=storybook-dark src/patterns/surfaces/state
+cd apps/storybook && bunx vitest run --project=storybook --project=storybook-dark src/patterns/state-surface
 ```
 
-The stories are in `apps/storybook/src/patterns/surfaces/state/`: `Default` is `empty` and `States` has the other four kinds. The role, the icon and the row of actions are contract tests, in `state-surface.test.tsx`.
+The stories are in `apps/storybook/src/patterns/state-surface/`: `Default` is `empty` and `States` has the other four kinds. The role, the icon and the row of actions are contract tests, in `state-surface.test.tsx`.
 
 ## Pointers
 

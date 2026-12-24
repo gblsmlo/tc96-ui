@@ -1,6 +1,6 @@
 {
-  "pattern": "surfaces/state",
+  "pattern": "state-surface",
   "nodes": [{ "id": "StateSurface", "from": "@tc96/patterns" }],
   "edges": [],
-  "reference": "patterns-surfaces-state--default"
+  "reference": "patterns-statesurface--default"
 }

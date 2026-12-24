@@ -3,7 +3,7 @@
 import { ChatConversation } from '@tc96/patterns/chat/conversation/chat-conversation'
 import { ChatTypingIndicator } from '@tc96/patterns/chat/conversation/chat-typing-indicator'
 import { useChatScroll } from '@tc96/patterns/chat/conversation/hooks/use-chat-scroll'
-import { StateSurface } from '@tc96/patterns/surfaces/state/composition/state-surface/state-surface'
+import { StateSurface } from '@tc96/patterns/state-surface/composition/state-surface/state-surface'
 import { Button } from '@tc96/primitives/button'
 import { cn } from '@tc96/utils'
 import { type ReactElement, useId } from 'react'

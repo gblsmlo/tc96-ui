@@ -13,7 +13,7 @@ import {
   flowStepNodeSize,
   tidyTree,
 } from '@tc96/patterns/flow/canvas/core'
-import { StateSurface } from '@tc96/patterns/surfaces/state/composition/state-surface/state-surface'
+import { StateSurface } from '@tc96/patterns/state-surface/composition/state-surface/state-surface'
 import { Progress } from '@tc96/primitives/progress'
 import { cn } from '@tc96/utils'
 import { type ReactElement, useMemo } from 'react'

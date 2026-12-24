@@ -1,7 +1,7 @@
 import { Badge } from '@tc96/primitives/badge'
 import { BarChart } from '@tc96/patterns/charts/bar-chart'
 import { CategoryBarChart } from '@tc96/patterns/charts/category-bar-chart'
-import { StateSurface } from '@tc96/patterns/surfaces/state/composition/state-surface/state-surface'
+import { StateSurface } from '@tc96/patterns/state-surface/composition/state-surface/state-surface'
 import { renderAnchor } from '@tc96/primitives/render-anchor'
 import { cn } from '@tc96/utils'
 import { DashboardError } from '../shared/dashboard-error'

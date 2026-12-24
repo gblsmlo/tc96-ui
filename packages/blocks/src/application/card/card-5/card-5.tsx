@@ -1,5 +1,5 @@
 import { IconFrame } from '@tc96/primitives/icon-frame'
-import { StateSurface } from '@tc96/patterns/surfaces/state/composition/state-surface/state-surface'
+import { StateSurface } from '@tc96/patterns/state-surface/composition/state-surface/state-surface'
 import { WidgetShell } from '@tc96/patterns/widgets/shared/widget-shell'
 import { renderAnchor } from '@tc96/primitives/render-anchor'
 import { cloneElement, type ReactElement } from 'react'

@@ -32,10 +32,10 @@ for (const path of [
   'record-preview',
   'record-properties',
   'rich-text-editor',
+  'setting-surface',
+  'state-surface',
   'stats',
   'status-list',
-  'surfaces/settings',
-  'surfaces/state',
   'widgets',
   'wizard',
 ]) {

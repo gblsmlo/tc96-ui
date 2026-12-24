@@ -2,7 +2,7 @@
 
 import { Button } from '@tc96/primitives/button'
 import type { ReactNode } from 'react'
-import { StateSurface } from '../../surfaces/state/composition/state-surface/state-surface'
+import { StateSurface } from '../../state-surface/composition/state-surface/state-surface'
 import type { CollectionTexts } from '../types/definition'
 
 export interface CollectionErrorProps {
