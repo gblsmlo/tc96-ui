@@ -14,7 +14,7 @@ import { Skeleton } from '@tc96/primitives/skeleton'
 import { ToolbarButton } from '@tc96/primitives/toolbar'
 import { cn } from '@tc96/utils'
 import type { ReactElement, ReactNode } from 'react'
-import { createContext, useContext, useState } from 'react'
+import { createContext, useCallback, useContext, useState } from 'react'
 
 /*
  * O seletor é um popover, não um menu: ele reúne um campo de busca e, em cada
@@ -23,15 +23,7 @@ import { createContext, useContext, useState } from 'react'
  */
 const ViewSwitcherCloseContext = createContext<() => void>(() => undefined)
 
-const triggerVariants = {
-  default: 'secondary',
-  ghost: 'ghost',
-} as const
-
-/** Button variant of the trigger. */
-export type ViewSwitcherMenuVariant = keyof typeof triggerVariants
-
-export interface ViewSwitcherMenuProps {
+interface ViewSwitcherMenuProps {
   /** Popup content: search, items and the create action. */
   children: ReactNode
   /** Extra classes for the trigger. */
@@ -40,8 +32,6 @@ export interface ViewSwitcherMenuProps {
   icon?: ReactNode
   /** Name of the active view, shown on the trigger and used as the name of the popup. */
   label: string
-  /** Button variant of the trigger. Defaults to `default`. */
-  variant?: ViewSwitcherMenuVariant
 }
 
 /** Gatilho com a view ativa e popup alinhado ao início da toolbar. */
@@ -50,9 +40,9 @@ export function ViewSwitcherMenu({
   className,
   icon,
   label,
-  variant = 'default',
 }: Readonly<ViewSwitcherMenuProps>): ReactElement {
   const [open, setOpen] = useState(false)
+  const close = useCallback(() => setOpen(false), [])
 
   return (
     <Popover onOpenChange={setOpen} open={open}>
@@ -61,9 +51,9 @@ export function ViewSwitcherMenu({
           <ToolbarButton
             render={
               <Button
-                className={className}
+                className={cn('min-w-0 shrink', className)}
                 type="button"
-                variant={triggerVariants[variant]}
+                variant="secondary"
               />
             }
           />
@@ -74,7 +64,7 @@ export function ViewSwitcherMenu({
         <CaretDownIcon aria-hidden="true" className="shrink-0" />
       </PopoverTrigger>
       <PopoverPopup align="start" aria-label={label} className="w-72">
-        <ViewSwitcherCloseContext.Provider value={() => setOpen(false)}>
+        <ViewSwitcherCloseContext.Provider value={close}>
           <div className="flex flex-col gap-1">{children}</div>
         </ViewSwitcherCloseContext.Provider>
       </PopoverPopup>
@@ -82,7 +72,7 @@ export function ViewSwitcherMenu({
   )
 }
 
-export interface ViewSwitcherSearchProps {
+interface ViewSwitcherSearchProps {
   /** Accessible name of the search box. */
   label?: string
   /** Called with the text as it changes. */
@@ -113,23 +103,22 @@ export function ViewSwitcherSearch({
   )
 }
 
-export interface ViewSwitcherItemsProps {
+interface ViewSwitcherItemsProps {
   /** The `ViewSwitcherItem` rows of the group. */
   children?: ReactNode
   /** Label of the group. */
-  label?: string
+  label: string
   /** Shows skeleton rows instead of the children. */
-  loading?: boolean
-  /** Number of skeleton rows while loading. */
-  loadingItemCount?: number
+  loading: boolean
 }
+
+const loadingRowKeys = ['first', 'second', 'third']
 
 /** A labeled group of views inside the popup. */
 export function ViewSwitcherItems({
   children,
-  label = 'Views',
-  loading = false,
-  loadingItemCount = 3,
+  label,
+  loading,
 }: Readonly<ViewSwitcherItemsProps>): ReactElement {
   return (
     <fieldset
@@ -140,10 +129,7 @@ export function ViewSwitcherItems({
     >
       {children}
       {loading
-        ? Array.from(
-            { length: loadingItemCount },
-            (_, position) => `loading-${position + 1}`,
-          ).map((key) => (
+        ? loadingRowKeys.map((key) => (
             <div
               aria-hidden="true"
               className="flex h-8 items-center gap-2 px-2.5 sm:h-7"
@@ -158,7 +144,7 @@ export function ViewSwitcherItems({
   )
 }
 
-export interface ViewSwitcherItemProps {
+interface ViewSwitcherItemProps {
   'aria-label'?: string
   /** Number shown at the end of the row. */
   count?: number | string
@@ -171,9 +157,9 @@ export interface ViewSwitcherItemProps {
   /** Content of the options menu of the row, such as favorite, duplicate and delete. */
   options?: ReactNode
   /** Accessible name of the options menu. */
-  optionsLabel?: string
+  optionsLabel: string
   /** Marks the row as the active view. */
-  selected?: boolean
+  selected: boolean
 }
 
 /** One saved view in the popup, with an optional count and options menu. */
@@ -184,8 +170,8 @@ export function ViewSwitcherItem({
   label,
   onSelect,
   options,
-  optionsLabel = `Options for ${label}`,
-  selected = false,
+  optionsLabel,
+  selected,
 }: Readonly<ViewSwitcherItemProps>): ReactElement {
   const close = useContext(ViewSwitcherCloseContext)
 
@@ -244,7 +230,7 @@ export function ViewSwitcherItem({
   )
 }
 
-export interface ViewSwitcherCreateProps {
+interface ViewSwitcherCreateProps {
   /** Text of the create action. */
   label?: string
   /** Called when the action is pressed. */
