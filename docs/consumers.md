@@ -108,11 +108,10 @@ import { Login1 } from '@tc96/blocks/auth/login/login-1'
 import { Jobs1 } from '@tc96/blocks/application/jobs/jobs-1'
 ```
 
-### Application (21)
+### Application (14)
 
 - `approval-1` Approval Flow
 - `changelog-1` Version History
-- `dashboard-1` Fulfillment Exceptions Dashboard · `dashboard-2` Retail Revenue Dashboard · `dashboard-3` Crew Coverage Dashboard · `dashboard-4` Module Tracker Dashboard · `dashboard-5` Legal Workload Dashboard · `dashboard-6` CRM Summary Dashboard · `dashboard-7` Finance Dashboard
 - `flow-1` Automation Workflow Editor · `flow-2` AI Agent Tree Builder
 - `jobs-1` Recommended Jobs
 - `onboarding-1` Account Setup
@@ -164,6 +163,15 @@ import { Jobs1 } from '@tc96/blocks/application/jobs/jobs-1'
 - `record-properties-projects-1` Project Properties
 - `record-summary-1` Record Summary
 
+### Dashboards (6)
+
+- `crm-dashboard-1` CRM Summary Dashboard
+- `finance-dashboard-1` Finance Dashboard
+- `fulfillment-dashboard-1` Fulfillment Exceptions Dashboard
+- `legal-dashboard-1` Legal Workload Dashboard
+- `revenue-dashboard-1` Retail Revenue Dashboard
+- `team-dashboard-1` Crew Coverage Dashboard
+
 ### Widgets (28)
 
 - `crm-widget-1` Recent Activity Widget · `crm-widget-2` Contact Widget · `crm-widget-3` Deals Widget · `crm-widget-4` Pipeline Widget · `crm-widget-5` Contact Deals Widget
@@ -175,7 +183,7 @@ import { Jobs1 } from '@tc96/blocks/application/jobs/jobs-1'
 - `revenue-widget-1` Sales Ranking Widget
 - `team-widget-1` Profile Widget
 
-### Data (29)
+### Data (30)
 
 - `calendar-1` Calendar
 - `crm-1` People · `crm-2` Companies · `crm-3` Leads
@@ -186,6 +194,7 @@ import { Jobs1 } from '@tc96/blocks/application/jobs/jobs-1'
 - `legal-1` Lawsuits And Cases · `legal-2` Legal Deadlines · `legal-3` Court Publications · `legal-4` Court Monitoring · `legal-5` Legal Contracts · `legal-6` Legal Fees · `legal-7` Legal Clients
 - `campaigns-1` Campaign Performance
 - `projects` Project Tasks
+- `modules-1` Module Tracker
 - `revenue-1` Renewals · `revenue-2` Revenue By Region
 - `support-1` Support Tickets · `support-2` Routing Rules
 - `tasks-1` Task List · `tasks-2` Tasks With Subtasks

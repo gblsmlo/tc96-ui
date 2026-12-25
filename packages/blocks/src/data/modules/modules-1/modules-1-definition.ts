@@ -1,0 +1,81 @@
+import {
+  collectionType,
+  defineCollection,
+} from '@tc96/patterns/collection/core'
+import { moduleStatuses } from './modules-options'
+import type { Module } from './types'
+
+const columnLabels = {
+  module: 'Module',
+  progress: 'Progress',
+  window: 'Window',
+  status: 'Status',
+}
+
+export const modules1Definition = defineCollection({
+  key: 'modules',
+  record: {
+    type: collectionType<Module>(),
+    key: 'id',
+    label: 'name',
+    openWhen: { openable: true },
+  },
+  layouts: { datatable: true },
+  columns: [
+    { id: 'module', size: 360, loading: 'title' },
+    { id: 'progress', size: 180, hideable: true, loading: 'text' },
+    { id: 'window', size: 180, hideable: true, loading: 'text' },
+    { id: 'status', size: 150, hideable: true, loading: 'badge' },
+  ],
+  sorts: ['module', 'progress', 'window', 'status'],
+  filters: { status: { options: moduleStatuses, icon: 'status' } },
+  actions: {
+    open: { on: 'row', when: { openable: true } },
+    favorite: { on: 'row', when: { favorite: false } },
+    unfavorite: { on: 'row', when: { favorite: true } },
+    duplicate: { on: 'row' },
+    archive: { on: 'row', tone: 'destructive' },
+  },
+  events: { search: collectionType<string>() },
+  create: {},
+  pagination: true,
+  pageSizes: [10, 20, 50],
+  density: true,
+  labels: {
+    columns: columnLabels,
+    sorts: columnLabels,
+    filters: { status: columnLabels.status },
+    options: {
+      status: {
+        'in-progress': 'In progress',
+        planned: 'Planned',
+        backlog: 'Backlog',
+        done: 'Done',
+      },
+    },
+    anyValue: { status: 'All' },
+    actions: {
+      open: 'Open module',
+      favorite: 'Add to favorites',
+      unfavorite: 'Remove from favorites',
+      duplicate: 'Duplicate',
+      archive: 'Archive',
+    },
+  },
+  texts: {
+    create: 'Add module',
+    empty: 'No modules to show.',
+    emptyFiltered: 'No modules match these filters.',
+    errorTitle: 'Could not load the modules',
+    favorite: 'Favorite',
+    loading: 'Loading modules',
+    owner: 'Owner: {name}',
+    pagination: 'Table pagination',
+    ready: '{percent} ready',
+    search: 'Search modules',
+    tasks: '{done}/{total} tasks',
+    title: 'Modules',
+    toolbar: 'Module controls',
+    windowDays: '{days}-day window',
+  },
+})

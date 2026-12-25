@@ -81,29 +81,40 @@ test('a block that follows the foundation passes', async () => {
   expect((await check({})).failures).toEqual([])
 })
 
-test.each<[string, BlockRule[]]>([
-  ['Notes', []],
-  ['Record Dialog Notes', ['group']],
-])('the page of a record dialog is its subject: %s', async (page, rules) => {
-  const path = 'records/record-dialog-notes/record-dialog-notes-1'
-  const report = await check(
-    {
-      [`blocks/${path}/index.ts`]: "export * from './record-dialog-notes-1'\n",
-      [`blocks/${path}/record-dialog-notes-1.tsx`]:
-        'export type RecordDialogNotes1Props = object\nexport const RecordDialogNotes1 = () => null\n',
-      [`blocks/${path}/composition.graph.json`]: graph(
-        path,
-        'RecordDialogNotes1',
-        `blocks-records-${page.toLowerCase().replaceAll(' ', '-')}--default`,
-      ),
-      'stories/records/record-dialog-notes/record-dialog-notes.stories.tsx':
-        story(`Blocks/Records/${page}`, 'RecordDialogNotes1'),
-    },
-    { 'record-dialog-notes-1': path },
-    { 'record-dialog-notes-1': entry({ category: 'records' }) },
-  )
-  expect(rulesOf(report)).toEqual(rules)
-})
+test.each<[string, string, string, BlockRule[]]>([
+  ['records', 'record-dialog-notes', 'Records/Notes', []],
+  ['records', 'record-dialog-notes', 'Records/Record Dialog Notes', ['group']],
+  ['dashboards', 'notes-dashboard', 'Dashboards/Notes', []],
+  ['dashboards', 'notes-dashboard', 'Dashboards/Notes Dashboard', ['group']],
+])(
+  'the page of a %s block shows only its subject: %s on %s',
+  async (category, group, page, rules) => {
+    const item = `${group}-1`
+    const path = `${category}/${group}/${item}`
+    const component = item
+      .split('-')
+      .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+      .join('')
+    const report = await check(
+      {
+        [`blocks/${path}/index.ts`]: `export * from './${item}'\n`,
+        [`blocks/${path}/${item}.tsx`]: `export type ${component}Props = object\nexport const ${component} = () => null\n`,
+        [`blocks/${path}/composition.graph.json`]: graph(
+          path,
+          component,
+          `blocks-${page.toLowerCase().replaceAll(/[ /]/g, '-')}--default`,
+        ),
+        [`stories/${category}/${group}/${group}.stories.tsx`]: story(
+          `Blocks/${page}`,
+          component,
+        ),
+      },
+      { [item]: path },
+      { [item]: entry({ category: category as BlockEntry['category'] }) },
+    )
+    expect(rulesOf(report)).toEqual(rules)
+  },
+)
 
 test('a block without a number fails', async () => {
   const report = await check({}, { notes })
@@ -125,7 +136,7 @@ test.each([
   expect(rulesOf(report)).toContain('title')
 })
 
-test.each(['board', 'card', 'grid', 'list', 'table', 'timeline'])(
+test.each(['board', 'card', 'grid', 'list', 'table', 'timeline', 'dashboard'])(
   'a group named after the layout %s fails',
   async (group) => {
     const report = await check(

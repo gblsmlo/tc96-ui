@@ -1,0 +1,135 @@
+{
+  "block": "dashboards/revenue-dashboard/revenue-dashboard-1",
+  "domains": ["fintech"],
+  "nodes": [
+    {
+      "id": "RevenueDashboard1",
+      "from": "@tc96/blocks/dashboards/revenue-dashboard/revenue-dashboard-1"
+    },
+    {
+      "id": "TableHead",
+      "from": "@tc96/primitives/table"
+    },
+    {
+      "id": "StateSurface",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "Table",
+      "from": "@tc96/primitives/table"
+    },
+    {
+      "id": "TableHeader",
+      "from": "@tc96/primitives/table"
+    },
+    {
+      "id": "TableRow",
+      "from": "@tc96/primitives/table"
+    },
+    {
+      "id": "TableBody",
+      "from": "@tc96/primitives/table"
+    },
+    {
+      "id": "TableCell",
+      "from": "@tc96/primitives/table"
+    },
+    {
+      "id": "Badge",
+      "from": "@tc96/primitives/badge"
+    },
+    {
+      "id": "Button",
+      "from": "@tc96/primitives/button"
+    },
+    {
+      "id": "CollectionPagination",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "MetricWidget",
+      "from": "@tc96/patterns"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "RevenueDashboard1",
+      "child": "TableHead",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "RevenueDashboard1",
+      "child": "StateSurface",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "RevenueDashboard1",
+      "child": "Table",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Table",
+      "child": "TableHeader",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "TableHeader",
+      "child": "TableRow",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "TableRow",
+      "child": "TableHead",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Table",
+      "child": "TableBody",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "TableBody",
+      "child": "TableRow",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "TableRow",
+      "child": "TableCell",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "TableCell",
+      "child": "Badge",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "RevenueDashboard1",
+      "child": "Button",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "RevenueDashboard1",
+      "child": "CollectionPagination",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "RevenueDashboard1",
+      "child": "MetricWidget",
+      "slot": "children",
+      "cardinality": "many"
+    }
+  ],
+  "reference": "blocks-dashboards-revenue--revenue-dashboard-1"
+}

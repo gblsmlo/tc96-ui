@@ -63,7 +63,15 @@ export interface BlockReport {
   failures: BlockFailure[]
 }
 
-const layouts = new Set(['board', 'card', 'grid', 'list', 'table', 'timeline'])
+const layouts = new Set([
+  'board',
+  'card',
+  'grid',
+  'list',
+  'table',
+  'timeline',
+  'dashboard',
+])
 const states = new Set(['empty', 'empty-state', 'error', 'loading', 'skeleton'])
 
 const exceptionsPath = 'scripts/block-exceptions.json'
@@ -80,8 +88,9 @@ const kebab = (text: string) =>
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, '-')
 
-/** The page of a group in the sidebar: a record dialog shows only its subject. */
-const pageOf = (group: string) => group.replace(/^record-dialog-/, '')
+/** The page of a group in the sidebar: a record dialog and a dashboard show only their subject. */
+const pageOf = (group: string) =>
+  group.replace(/^record-dialog-|-dashboard$/, '')
 
 const parsed = new Map<string, ts.SourceFile>()
 

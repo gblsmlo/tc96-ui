@@ -1,0 +1,175 @@
+{
+  "block": "dashboards/team-dashboard/team-dashboard-1",
+  "domains": ["shared"],
+  "nodes": [
+    {
+      "id": "TeamDashboard1",
+      "from": "@tc96/blocks/dashboards/team-dashboard/team-dashboard-1"
+    },
+    {
+      "id": "StateSurface",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "Badge",
+      "from": "@tc96/primitives/badge"
+    },
+    {
+      "id": "Button",
+      "from": "@tc96/primitives/button"
+    },
+    {
+      "id": "Table",
+      "from": "@tc96/primitives/table"
+    },
+    {
+      "id": "TableHeader",
+      "from": "@tc96/primitives/table"
+    },
+    {
+      "id": "TableRow",
+      "from": "@tc96/primitives/table"
+    },
+    {
+      "id": "TableHead",
+      "from": "@tc96/primitives/table"
+    },
+    {
+      "id": "TableBody",
+      "from": "@tc96/primitives/table"
+    },
+    {
+      "id": "TableCell",
+      "from": "@tc96/primitives/table"
+    },
+    {
+      "id": "Avatar",
+      "from": "@tc96/primitives/avatar"
+    },
+    {
+      "id": "AvatarImage",
+      "from": "@tc96/primitives/avatar"
+    },
+    {
+      "id": "AvatarFallback",
+      "from": "@tc96/primitives/avatar"
+    },
+    {
+      "id": "Progress",
+      "from": "@tc96/primitives/progress"
+    },
+    {
+      "id": "CollectionPagination",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "MetricWidget",
+      "from": "@tc96/patterns"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "TeamDashboard1",
+      "child": "StateSurface",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "TeamDashboard1",
+      "child": "Badge",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "TeamDashboard1",
+      "child": "Button",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "TeamDashboard1",
+      "child": "Table",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Table",
+      "child": "TableHeader",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "TableHeader",
+      "child": "TableRow",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "TableRow",
+      "child": "TableHead",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Table",
+      "child": "TableBody",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "TableBody",
+      "child": "TableRow",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "TableRow",
+      "child": "TableCell",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "TableCell",
+      "child": "Avatar",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Avatar",
+      "child": "AvatarImage",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Avatar",
+      "child": "AvatarFallback",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "TableCell",
+      "child": "Progress",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "TableCell",
+      "child": "Badge",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "TeamDashboard1",
+      "child": "CollectionPagination",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "TeamDashboard1",
+      "child": "MetricWidget",
+      "slot": "children",
+      "cardinality": "many"
+    }
+  ],
+  "reference": "blocks-dashboards-team--team-dashboard-1"
+}

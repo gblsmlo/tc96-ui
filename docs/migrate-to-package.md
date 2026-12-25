@@ -182,6 +182,13 @@ A block you already installed keeps working: nothing in your repository changes.
 | `finance` | `finance-1`, `finance-2`, `finance-3`, `finance-4`, `finance-5` |
 | `inventory` | `inventory-1` |
 | `legal` | `legal-1`, `legal-2`, `legal-3`, `legal-4`, `legal-5`, `legal-6`, `legal-7` |
+| `dashboard-1` | `fulfillment-dashboard-1` |
+| `dashboard-2` | `revenue-dashboard-1` |
+| `dashboard-3` | `team-dashboard-1` |
+| `dashboard-4` | `modules-1` |
+| `dashboard-5` | `legal-dashboard-1` |
+| `dashboard-6` | `crm-dashboard-1` |
+| `dashboard-7` | `finance-dashboard-1` |
 | `empty-state-3` | `project-start-1` |
 | `empty-state-4` | `team-invite-1` |
 | `empty-state-5` | `settings-integration-6` |
@@ -226,6 +233,8 @@ A block you already installed keeps working: nothing in your repository changes.
 
 - `card-*` and `list-*` were named after a layout. Four of them repeated another block and point to it: `card-2`, `card-4`, `list-3` and `list-4`. The texts and props of the new block are its own.
 - `timeline-4` was the activity of `timeline-1` in a side panel: put `record-activity-1` in a `Sheet`. `onboarding-2` and `onboarding-3` were the steps of `onboarding-1` in a card and in a dialog.
+- The dashboards take `lowerIsBetter` in each item of `kpis`, not `trend`, and their labels have `firstPage`, `lastPage` and `trend`, not `pageOf`.
+- `modules-1` is `dashboard-4` on `Collection`, without the metric cards: put `MetricWidget`s above it. A module has `startsOn`, `endsOn` and a fixed list of `status`, and its search, filter, order and page follow the contract of the other data blocks.
 - `document-editor-4` has no replay button: `replay` left its labels and the `room` it takes. The room of `createLocalRoom` still has `replay()`.
 - An item with several new names was one block with several screens. Install the ones you use.
 - The component, its props type, the definition and the parts follow the new name: `Inventory`, `inventoryDefinition` and `inventoryParts` are `Inventory1`, `inventory1Definition` and `inventory1Parts` in `inventory-1`.
