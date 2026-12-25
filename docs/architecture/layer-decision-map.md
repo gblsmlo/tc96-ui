@@ -136,7 +136,7 @@ Caminho: `packages/blocks/src/<categoria>/<entidade>/<block>/`, com a pasta do g
 | Solutions | `solutions/` | uma vertical sem categoria própria (CRM, helpdesk) | `crm` | vários |
 | AI & Agents | `ai-agents/` | conversar com IA ou acompanhar agentes | `chat` (`chat-1`) | `chat/*` |
 | eCommerce | `ecommerce/` | catálogo, carrinho, checkout, pedidos | nenhum ainda | `collection`, `widgets` |
-| Marketing | `marketing/` | páginas públicas e suas seções (hero, pricing, CTA) | nenhum ainda | poucos; quase sempre só `ui` |
+| Marketing | `marketing/` | páginas públicas e suas seções (hero, pricing, CTA) | `hero` (`hero-1`, `hero-2`), `blog` (por entidade: `blog-section-1`, `blog-section-2`) | poucos; quase sempre só `ui` |
 
 **Um domínio de dados é uma definição, não um block montado à mão** ([ADR 0013](../../.specs/adr/0013-data-domain-as-collection-view-definition.md)). A pergunta de D1, "variação estrutural ou configuração por props?", tem aqui a segunda resposta: o domínio configura o pattern `collection` (`packages/patterns/src/collection`; era `collection-view` até o [ADR 0014](../../.specs/adr/0014-collection-as-single-source.md), 2026-12-12) e não monta toolbar, colunas, ações de seleção nem view settings. Em `packages/ui/src/blocks/data/<domínio>/` moram:
 

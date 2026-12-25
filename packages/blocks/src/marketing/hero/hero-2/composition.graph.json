@@ -1,0 +1,43 @@
+{
+  "block": "marketing/hero/hero-2",
+  "domains": ["shared"],
+  "nodes": [
+    {
+      "id": "Hero2",
+      "from": "@tc96/blocks/marketing/hero/hero-2"
+    },
+    {
+      "id": "Badge",
+      "from": "@tc96/primitives/badge"
+    },
+    {
+      "id": "Button",
+      "from": "@tc96/primitives/button"
+    },
+    {
+      "id": "Separator",
+      "from": "@tc96/primitives/separator"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "Hero2",
+      "child": "Badge",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Hero2",
+      "child": "Button",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Hero2",
+      "child": "Separator",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-marketing-hero--hero-2"
+}
