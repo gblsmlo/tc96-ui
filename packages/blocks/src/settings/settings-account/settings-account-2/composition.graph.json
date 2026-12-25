@@ -1,0 +1,43 @@
+{
+  "block": "settings/settings-account/settings-account-2",
+  "domains": ["fintech"],
+  "nodes": [
+    {
+      "id": "SettingsAccount2",
+      "from": "@tc96/blocks/settings/settings-account/settings-account-2"
+    },
+    {
+      "id": "Button",
+      "from": "@tc96/primitives/button"
+    },
+    {
+      "id": "Card",
+      "from": "@tc96/primitives/card"
+    },
+    {
+      "id": "Gauge",
+      "from": "@tc96/primitives/gauge"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "Card",
+      "child": "Button",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "SettingsAccount2",
+      "child": "Card",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Card",
+      "child": "Gauge",
+      "slot": "children",
+      "cardinality": "many"
+    }
+  ],
+  "reference": "blocks-settings-settings-account--settings-account-2"
+}

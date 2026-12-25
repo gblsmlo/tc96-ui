@@ -1,0 +1,53 @@
+{
+  "block": "data/campaigns/campaigns-1",
+  "domains": ["saas"],
+  "nodes": [
+    {
+      "id": "Campaigns1",
+      "from": "@tc96/blocks/data/campaigns/campaigns-1"
+    },
+    {
+      "id": "Collection",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "IconFrame",
+      "from": "@tc96/primitives/icon-frame"
+    },
+    {
+      "id": "Input",
+      "from": "@tc96/primitives/input"
+    },
+    {
+      "id": "ToolbarButton",
+      "from": "@tc96/primitives/toolbar"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "Campaigns1",
+      "child": "Collection",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Campaigns1",
+      "child": "IconFrame",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Campaigns1",
+      "child": "Input",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Campaigns1",
+      "child": "ToolbarButton",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-data-campaigns--default"
+}

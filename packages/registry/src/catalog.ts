@@ -1081,7 +1081,7 @@ export const blockCatalog = {
       'The clients of an office, with contact, active cases and contracts.',
     domain: 'legal',
   },
-  'marketing-1': {
+  'campaigns-1': {
     category: 'data',
     title: 'Campaign Performance',
     description:
@@ -1182,4 +1182,11 @@ export function blockEntry(name: BlockName): BlockEntry {
 /** The name without its number. */
 export function blockGroup(name: string) {
   return name.replace(/-\d+$/, '')
+}
+
+/** Every folder is <category>/<group>/<block>, but the one of `projects`, which leaves with #845. */
+export function blockFolder(name: BlockName) {
+  const { category } = blockEntry(name)
+  const group = blockGroup(name)
+  return group === name ? `${category}/${name}` : `${category}/${group}/${name}`
 }

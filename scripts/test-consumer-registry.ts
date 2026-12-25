@@ -26,11 +26,7 @@ for (const name of refused) {
 }
 
 const folderOf = (name: BlockName) =>
-  join(
-    consumer.root,
-    consumer.blocks,
-    blockSources[name].replace(/^[^/]+\//, ''),
-  )
+  join(consumer.root, consumer.blocks, blockSources[name])
 
 const installed = await installBlocks(consumer, [...blockNames])
 for (const name of blockNames)

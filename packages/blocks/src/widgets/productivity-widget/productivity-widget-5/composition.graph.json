@@ -1,0 +1,23 @@
+{
+  "block": "widgets/productivity-widget/productivity-widget-5",
+  "domains": ["saas"],
+  "nodes": [
+    {
+      "id": "ProductivityWidget5",
+      "from": "@tc96/blocks/widgets/productivity-widget/productivity-widget-5"
+    },
+    {
+      "id": "WidgetFrame",
+      "from": "@tc96/patterns"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "ProductivityWidget5",
+      "child": "WidgetFrame",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-widgets-productivity-widget--productivity-widget-5"
+}

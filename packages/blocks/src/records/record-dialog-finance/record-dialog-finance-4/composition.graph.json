@@ -1,0 +1,23 @@
+{
+  "block": "records/record-dialog-finance/record-dialog-finance-4",
+  "domains": ["lawtech"],
+  "nodes": [
+    {
+      "id": "RecordDialogFinance4",
+      "from": "@tc96/blocks/records/record-dialog-finance/record-dialog-finance-4"
+    },
+    {
+      "id": "RecordDialogForm",
+      "from": "@tc96/patterns"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "RecordDialogFinance4",
+      "child": "RecordDialogForm",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-records-record-dialog-finance--record-dialog-finance-4"
+}

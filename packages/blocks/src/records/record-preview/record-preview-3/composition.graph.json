@@ -1,0 +1,33 @@
+{
+  "block": "records/record-preview/record-preview-3",
+  "domains": ["shared"],
+  "nodes": [
+    {
+      "id": "RecordPreview3",
+      "from": "@tc96/blocks/records/record-preview/record-preview-3"
+    },
+    {
+      "id": "RecordPreviewView",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "RecordPreviewCover",
+      "from": "@tc96/patterns"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "RecordPreview3",
+      "child": "RecordPreviewView",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "RecordPreview3",
+      "child": "RecordPreviewCover",
+      "slot": "slots",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-records-record-preview--record-preview-3"
+}

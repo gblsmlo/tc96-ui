@@ -1,0 +1,123 @@
+{
+  "block": "settings/settings-workspace/settings-workspace-1",
+  "domains": ["shared"],
+  "nodes": [
+    {
+      "id": "SettingsWorkspace1",
+      "from": "@tc96/blocks/settings/settings-workspace/settings-workspace-1"
+    },
+    {
+      "id": "Avatar",
+      "from": "@tc96/primitives/avatar"
+    },
+    {
+      "id": "Button",
+      "from": "@tc96/primitives/button"
+    },
+    {
+      "id": "Input",
+      "from": "@tc96/primitives/input"
+    },
+    {
+      "id": "InputGroup",
+      "from": "@tc96/primitives/input-group"
+    },
+    {
+      "id": "InputGroupAddon",
+      "from": "@tc96/primitives/input-group"
+    },
+    {
+      "id": "InputGroupInput",
+      "from": "@tc96/primitives/input-group"
+    },
+    {
+      "id": "InputGroupText",
+      "from": "@tc96/primitives/input-group"
+    },
+    {
+      "id": "SettingsRow",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "SettingsSection",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "SettingsSectionHeader",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "Select",
+      "from": "@tc96/primitives/select"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "SettingsWorkspace1",
+      "child": "Avatar",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SettingsRow",
+      "child": "Button",
+      "slot": "trailing",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SettingsRow",
+      "child": "Input",
+      "slot": "trailing",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SettingsRow",
+      "child": "InputGroup",
+      "slot": "trailing",
+      "cardinality": "one"
+    },
+    {
+      "parent": "InputGroup",
+      "child": "InputGroupAddon",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "InputGroup",
+      "child": "InputGroupInput",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "InputGroupAddon",
+      "child": "InputGroupText",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SettingsSection",
+      "child": "SettingsRow",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SettingsWorkspace1",
+      "child": "SettingsSection",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SettingsSection",
+      "child": "SettingsSectionHeader",
+      "slot": "header",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SettingsRow",
+      "child": "Select",
+      "slot": "trailing",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-settings-settings-workspace--settings-workspace-1"
+}

@@ -1,0 +1,139 @@
+{
+  "block": "settings/settings-catalog/settings-catalog-4",
+  "domains": ["saas"],
+  "nodes": [
+    {
+      "id": "SettingsCatalog4",
+      "from": "@tc96/blocks/settings/settings-catalog/settings-catalog-4"
+    },
+    {
+      "id": "Button",
+      "from": "@tc96/primitives/button"
+    },
+    {
+      "id": "IconFrame",
+      "from": "@tc96/primitives/icon-frame"
+    },
+    {
+      "id": "Menu",
+      "from": "@tc96/primitives/menu"
+    },
+    {
+      "id": "SelectProperty",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "RecordDialog",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "RecordDialogHeadline",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "SettingsCollapsed",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "SettingsRow",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "RecordGroupRow",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "SettingsSection",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "SettingsSectionHeader",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "SettingsFields",
+      "from": "@tc96/patterns"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "Menu",
+      "child": "Button",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SettingsSectionHeader",
+      "child": "Button",
+      "slot": "actions",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SettingsRow",
+      "child": "Menu",
+      "slot": "trailing",
+      "cardinality": "one"
+    },
+    {
+      "parent": "RecordGroupRow",
+      "child": "SelectProperty",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SettingsCatalog4",
+      "child": "RecordDialog",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "RecordDialog",
+      "child": "RecordDialogHeadline",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SettingsSection",
+      "child": "SettingsCollapsed",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "SettingsCatalog4",
+      "child": "SettingsRow",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "RecordDialog",
+      "child": "RecordGroupRow",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SettingsCatalog4",
+      "child": "SettingsSection",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SettingsSection",
+      "child": "SettingsSectionHeader",
+      "slot": "header",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SettingsRow",
+      "child": "IconFrame",
+      "slot": "leading",
+      "cardinality": "many"
+    },
+    {
+      "parent": "SettingsSection",
+      "child": "SettingsFields",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-settings-settings-catalog--settings-catalog-4"
+}

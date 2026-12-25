@@ -1,0 +1,23 @@
+{
+  "block": "records/record-properties-calendar/record-properties-calendar-1",
+  "domains": ["shared"],
+  "nodes": [
+    {
+      "id": "RecordPropertiesCalendar1",
+      "from": "@tc96/blocks/records/record-properties-calendar/record-properties-calendar-1"
+    },
+    {
+      "id": "RecordProperties",
+      "from": "@tc96/patterns"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "RecordPropertiesCalendar1",
+      "child": "RecordProperties",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-records-record-properties-calendar--default"
+}

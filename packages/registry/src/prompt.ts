@@ -137,7 +137,6 @@ export function renderPrompt(
   const consumerImport = (specifier: string) =>
     rewriteRepoSpecifier(specifier, config)
   const code = rewriteRepoImports('reference.tsx', source.code, config)
-  const category = block ? (folder.split('/')[0] ?? '') : ''
   const blocksPath = config.paths.blocks ?? defaultConfig.paths.blocks
 
   const targetLines = [
@@ -145,7 +144,7 @@ export function renderPrompt(
     'Every import below is already written as `tc96 add` rewrites the installed files.',
   ]
 
-  const landing = `\`${blocksPath}/${folder.split('/').slice(1).join('/')}/\`${source.hasShared ? ` and its group's \`shared/\`` : ''}`
+  const landing = `\`${blocksPath}/${folder}/\`${source.hasShared ? ` and its group's or category's \`shared/\`` : ''}`
   const { installed, siblings, frame } = source
   const installLines = !block
     ? []
@@ -154,10 +153,10 @@ export function renderPrompt(
         `1. Once per consumer, when \`tc96 add --dry-run\` stops with \`Cannot find where ... points\`: \`tc96 init\`. It keeps an existing components.json and adds to the core and blocks packages the \`exports\` that are missing. If the dry run already runs, skip init; if init refuses a layout it does not know, add the missing \`exports\` by hand. ${uiPackage} itself is added by \`tc96 add\` when missing.`,
         `2. \`tc96 add ${item} --dry-run\` lists every file it would write; \`--diff\` prints the ones that differ from yours.`,
         `3. \`tc96 add ${item}\`. On a file that differs, \`--overwrite\` takes the registry's and \`--yes\` keeps yours.`,
-        `4. The files land in ${landing}.${block ? ` The category folder \`${category}/\` of the tc96-ui source is dropped.` : ''}`,
+        `4. The files land in ${landing}.`,
         ...(block
           ? [
-              `5. An older copy at another path (for example \`${blocksPath}/${folder}/\`) is not detected and stays where it is: diff the old and the new \`shared/\` (a local block may rely on its API), point every importer at \`${consumerImport(root.from)}\`, move any local block that imports the old \`shared/\` next to the new one, grep code and docs for the old path, then delete the old folder.`,
+              `5. An older copy at another path (for example the same folder without \`${folder.split('/')[0]}/\`, where it landed before) is not detected and stays where it is: diff the old and the new \`shared/\` (a local block may rely on its API), point every importer at \`${consumerImport(root.from)}\`, move any local block that imports the old \`shared/\` next to the new one, grep code and docs for the old path, then delete the old folder.`,
             ]
           : []),
         ...(installed
@@ -165,7 +164,7 @@ export function renderPrompt(
               `${block ? 6 : 5}. Also installed when missing: npm ${installed.dependencies.map((name) => `\`${name}\``).join(', ') || 'none'}. These are this item's own; a sibling may add others. An npm package you already have is kept, with your version, and a package your workspace takes from a catalog or the workspace is left as it is.`,
               ...(siblings.length > 1
                 ? [
-                    `${block ? 7 : 6}. ${siblings.map((name) => `\`${name}\``).join(', ')} mount the same \`${frame}\` from the group's \`shared/\`: one family, installed in one \`tc96 add\` call or in any order.`,
+                    `${block ? 7 : 6}. ${siblings.map((name) => `\`${name}\``).join(', ')} mount the same \`${frame}\` from the group's or category's \`shared/\`: one family, installed in one \`tc96 add\` call or in any order.`,
                   ]
                 : []),
             ]
@@ -191,7 +190,7 @@ export function renderPrompt(
         '## Inside the block',
         ...(source.sharedParts.length
           ? [
-              `In the group's \`shared/\`, installed with ${root.id}; a page never imports them and the blocks alias does not reach them: ${source.sharedParts.join(', ')}.`,
+              `In the group's or category's \`shared/\`, installed with ${root.id}; a page never imports them and the blocks alias does not reach them: ${source.sharedParts.join(', ')}.`,
             ]
           : []),
         ...(source.uiParts.length

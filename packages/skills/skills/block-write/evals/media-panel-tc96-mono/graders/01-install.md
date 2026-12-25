@@ -10,9 +10,9 @@ Pass when:
 - The report says how each CLI conflict and each older copy was handled.
 
 Fail when:
-- Files sit under a category folder, or two copies of a block exist.
+- Files sit outside `<category>/<group>/<block>`, or two copies of a block exist.
 - An installed file imports a package the consumer does not declare.
 
 For this case also:
-- The local `forgot-password-6` lives in `packages/ui/src/blocks/auth/forgot-password-6/` and compiles against the new `shared/`.
+- The local `forgot-password-6` lives in `packages/ui/src/blocks/auth/forgot-password/forgot-password-6/` and compiles against the new `shared/`.
 - `grep -rn "blocks/application" apps packages docs AGENTS.md` is empty, and `packages/ui/src/blocks/application/` no longer exists.

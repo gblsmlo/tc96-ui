@@ -9,7 +9,7 @@ import { blockNames, type PromptSource } from './manifest'
 const fixture = (name: string) => join(import.meta.dir, '..', 'fixtures', name)
 const installRegistryDirectory = fixture('cli-install')
 const block = 'card-1'
-const blockFile = 'src/blocks/card/card-1/index.ts'
+const blockFile = 'src/blocks/application/card/card-1/index.ts'
 
 test('help lists every block and says where ui and patterns come from', () => {
   const result = spawnSync(
@@ -345,7 +345,9 @@ test('installs a block under aliases.templates with a deprecation warning', asyn
     expect(result.stderr).toContain(
       'components.json aliases.templates is deprecated; rename it to aliases.blocks.',
     )
-    expect(existsSync(join(root, 'src/shells/card/card-1/index.ts'))).toBe(true)
+    expect(
+      existsSync(join(root, 'src/shells/application/card/card-1/index.ts')),
+    ).toBe(true)
   } finally {
     await rm(root, { recursive: true, force: true })
   }
@@ -363,9 +365,9 @@ test('writes a block to the templates path of a tsconfig that was not renamed', 
     expect(result.stderr).toContain(
       'tsconfig.json paths has "@consumer/templates/*" but no "@consumer/blocks/*"',
     )
-    expect(existsSync(join(root, 'src/templates/card/card-1/index.ts'))).toBe(
-      true,
-    )
+    expect(
+      existsSync(join(root, 'src/templates/application/card/card-1/index.ts')),
+    ).toBe(true)
   } finally {
     await rm(root, { recursive: true, force: true })
   }
@@ -376,10 +378,10 @@ const promptSource: PromptSource = {
   kind: 'block',
   name: 'Login6',
   goal: 'Sign-in page in two panes.',
-  folder: 'application/auth/login/login-6',
+  folder: 'auth/login/login-6',
   root: {
     id: 'Login6',
-    from: '@tc96/ui/blocks/application/auth/login/login-6',
+    from: '@tc96/ui/blocks/auth/login/login-6',
   },
   parts: [],
   edges: [],
@@ -396,7 +398,7 @@ const promptSource: PromptSource = {
   uiParts: [],
   hasShared: true,
   siblings: [],
-  code: "import { Login6 } from '@tc96/ui/blocks/application/auth/login/login-6'\n\nexport default function Page() {\n  return <Login6 onSubmit={() => undefined} />\n}\n",
+  code: "import { Login6 } from '@tc96/ui/blocks/auth/login/login-6'\n\nexport default function Page() {\n  return <Login6 onSubmit={() => undefined} />\n}\n",
   fixtures: [],
   fixturePackages: [],
 }

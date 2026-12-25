@@ -10,5 +10,5 @@ Pass when:
 - The report says how each CLI conflict and each older copy was handled.
 
 Fail when:
-- Files sit under a category folder, or two copies of a block exist.
+- Files sit outside `<category>/<group>/<block>`, or two copies of a block exist.
 - An installed file imports a package the consumer does not declare.

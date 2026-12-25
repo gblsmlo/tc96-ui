@@ -1,6 +1,6 @@
 import { isAbsolute, normalize } from 'node:path'
 import ts from 'typescript'
-import { blockNames, type BlockName } from './catalog'
+import { blockFolder, blockNames, type BlockName } from './catalog'
 
 export { blockNames, type BlockName }
 
@@ -72,239 +72,10 @@ export const patternSources: Record<PatternName, string> = {
   'app-shell': 'app-shell',
   navbar: 'navbar',
 }
-/** Folder under packages/blocks/src; the consumer receives it without the category. */
-export const blockSources: Record<BlockName, string> = {
-  'login-1': 'application/auth/login/login-1',
-  'login-2': 'application/auth/login/login-2',
-  'otp-1': 'application/auth/otp/otp-1',
-  'signup-1': 'application/auth/signup/signup-1',
-  'signup-2': 'application/auth/signup/signup-2',
-  'reset-password-1': 'application/auth/reset-password/reset-password-1',
-  'reset-password-2': 'application/auth/reset-password/reset-password-2',
-  'forgot-password-1': 'application/auth/forgot-password/forgot-password-1',
-  'forgot-password-2': 'application/auth/forgot-password/forgot-password-2',
-  'flow-1': 'application/flow/flow-1',
-  'flow-2': 'application/flow/flow-2',
-  'settings-account-1': 'application/settings/account/settings-account-1',
-  'settings-preference-1':
-    'application/settings/preference/settings-preference-1',
-  'settings-preference-2':
-    'application/settings/preference/settings-preference-2',
-  'settings-preference-3':
-    'application/settings/preference/settings-preference-3',
-  'settings-workspace-1': 'application/settings/workspace/settings-workspace-1',
-  'settings-workspace-2': 'application/settings/workspace/settings-workspace-2',
-  'settings-catalog-1': 'application/settings/catalog/settings-catalog-1',
-  'settings-catalog-2': 'application/settings/catalog/settings-catalog-2',
-  'settings-catalog-3': 'application/settings/catalog/settings-catalog-3',
-  'settings-catalog-4': 'application/settings/catalog/settings-catalog-4',
-  'settings-catalog-5': 'application/settings/catalog/settings-catalog-5',
-  'settings-catalog-6': 'application/settings/catalog/settings-catalog-6',
-  'settings-catalog-7': 'application/settings/catalog/settings-catalog-7',
-  'settings-catalog-8': 'application/settings/catalog/settings-catalog-8',
-  'settings-catalog-9': 'application/settings/catalog/settings-catalog-9',
-  'settings-catalog-10': 'application/settings/catalog/settings-catalog-10',
-  'settings-security-1': 'application/settings/security/settings-security-1',
-  'settings-role-permission-1':
-    'application/settings/role-permission/settings-role-permission-1',
-  'settings-integration-1':
-    'application/settings/integration/settings-integration-1',
-  'settings-notification-channel-1':
-    'application/settings/notification-channel/settings-notification-channel-1',
-  'settings-integration-2':
-    'application/settings/integration/settings-integration-2',
-  'settings-integration-3':
-    'application/settings/integration/settings-integration-3',
-  'settings-integration-4':
-    'application/settings/integration/settings-integration-4',
-  'settings-integration-5':
-    'application/settings/integration/settings-integration-5',
-  'settings-integration-6':
-    'application/settings/integration/settings-integration-6',
-  'settings-integration-7':
-    'application/settings/integration/settings-integration-7',
-  'settings-integration-8':
-    'application/settings/integration/settings-integration-8',
-  'settings-account-2': 'application/settings/account/settings-account-2',
-  'settings-account-3': 'application/settings/account/settings-account-3',
-  'settings-account-4': 'application/settings/account/settings-account-4',
-  'card-1': 'application/card/card-1',
-  'card-2': 'application/card/card-2',
-  'card-3': 'application/card/card-3',
-  'card-4': 'application/card/card-4',
-  'card-5': 'application/card/card-5',
-  'card-6': 'application/card/card-6',
-  'card-7': 'application/card/card-7',
-  'card-8': 'application/card/card-8',
-  'card-9': 'application/card/card-9',
-  'list-1': 'application/list/list-1',
-  'list-2': 'application/list/list-2',
-  'list-3': 'application/list/list-3',
-  'list-4': 'application/list/list-4',
-  'list-5': 'application/list/list-5',
-  'list-6': 'application/list/list-6',
-  'empty-state-1': 'application/empty-state/empty-state-1',
-  'empty-state-2': 'application/empty-state/empty-state-2',
-  'empty-state-3': 'application/empty-state/empty-state-3',
-  'empty-state-4': 'application/empty-state/empty-state-4',
-  'empty-state-5': 'application/empty-state/empty-state-5',
-  'empty-state-6': 'application/empty-state/empty-state-6',
-  'timeline-1': 'application/timeline/timeline-1',
-  'timeline-2': 'application/timeline/timeline-2',
-  'timeline-3': 'application/timeline/timeline-3',
-  'timeline-4': 'application/timeline/timeline-4',
-  'rich-text-editor-1': 'application/rich-text-editor/rich-text-editor-1',
-  'rich-text-editor-2': 'application/rich-text-editor/rich-text-editor-2',
-  'rich-text-editor-3': 'application/rich-text-editor/rich-text-editor-3',
-  'rich-text-editor-4': 'application/rich-text-editor/rich-text-editor-4',
-  'rich-text-editor-5': 'application/rich-text-editor/rich-text-editor-5',
-  'onboarding-1': 'application/onboarding/onboarding-1',
-  'onboarding-2': 'application/onboarding/onboarding-2',
-  'onboarding-3': 'application/onboarding/onboarding-3',
-  'dashboard-1': 'application/dashboard/dashboard-1',
-  'dashboard-2': 'application/dashboard/dashboard-2',
-  'dashboard-3': 'application/dashboard/dashboard-3',
-  'dashboard-4': 'application/dashboard/dashboard-4',
-  'login-3': 'application/auth/login/login-3',
-  'login-4': 'application/auth/login/login-4',
-  'login-5': 'application/auth/login/login-5',
-  'login-6': 'application/auth/login/login-6',
-  'login-7': 'application/auth/login/login-7',
-  'login-8': 'application/auth/login/login-8',
-  'login-9': 'application/auth/login/login-9',
-  'login-10': 'application/auth/login/login-10',
-  'signup-3': 'application/auth/signup/signup-3',
-  'signup-6': 'application/auth/signup/signup-6',
-  'reset-password-6': 'application/auth/reset-password/reset-password-6',
-  'forgot-password-6': 'application/auth/forgot-password/forgot-password-6',
-  'magic-link-6': 'application/auth/magic-link/magic-link-6',
-  'crm-widget-1': 'application/crm/widget/crm-widget-1',
-  'crm-widget-2': 'application/crm/widget/crm-widget-2',
-  'crm-widget-3': 'application/crm/widget/crm-widget-3',
-  'crm-widget-4': 'application/crm/widget/crm-widget-4',
-  'finance-widget-1': 'application/finance/widget/finance-widget-1',
-  'finance-widget-2': 'application/finance/widget/finance-widget-2',
-  'finance-widget-3': 'application/finance/widget/finance-widget-3',
-  'finance-widget-4': 'application/finance/widget/finance-widget-4',
-  'finance-widget-5': 'application/finance/widget/finance-widget-5',
-  'finance-widget-6': 'application/finance/widget/finance-widget-6',
-  'gamification-widget-1':
-    'application/gamification/widget/gamification-widget-1',
-  'gamification-widget-2':
-    'application/gamification/widget/gamification-widget-2',
-  'gamification-widget-3':
-    'application/gamification/widget/gamification-widget-3',
-  'gamification-widget-4':
-    'application/gamification/widget/gamification-widget-4',
-  'gamification-widget-5':
-    'application/gamification/widget/gamification-widget-5',
-  'gamification-widget-6':
-    'application/gamification/widget/gamification-widget-6',
-  'productivity-widget-1':
-    'application/productivity/widget/productivity-widget-1',
-  'productivity-widget-2':
-    'application/productivity/widget/productivity-widget-2',
-  'productivity-widget-3':
-    'application/productivity/widget/productivity-widget-3',
-  'productivity-widget-4':
-    'application/productivity/widget/productivity-widget-4',
-  'productivity-widget-5':
-    'application/productivity/widget/productivity-widget-5',
-  'chat-1': 'ai-agents/chat/chat-1',
-  'hero-1': 'marketing/hero/hero-1',
-  'hero-2': 'marketing/hero/hero-2',
-  'blog-section-1': 'marketing/blog/section/blog-section-1',
-  'blog-section-2': 'marketing/blog/section/blog-section-2',
-  'support-1': 'data/support/support-1',
-  'support-2': 'data/support/support-2',
-  'team-1': 'data/team/team-1',
-  'revenue-1': 'data/revenue/revenue-1',
-  'revenue-2': 'data/revenue/revenue-2',
-  'inventory-1': 'data/inventory/inventory-1',
-  projects: 'data/projects',
-  'tasks-1': 'data/tasks/tasks-1',
-  'tasks-2': 'data/tasks/tasks-2',
-  'marketing-1': 'data/marketing/marketing-1',
-  'finance-1': 'data/finance/finance-1',
-  'finance-2': 'data/finance/finance-2',
-  'finance-3': 'data/finance/finance-3',
-  'finance-4': 'data/finance/finance-4',
-  'finance-5': 'data/finance/finance-5',
-  'legal-1': 'data/legal/legal-1',
-  'legal-2': 'data/legal/legal-2',
-  'legal-3': 'data/legal/legal-3',
-  'legal-4': 'data/legal/legal-4',
-  'legal-5': 'data/legal/legal-5',
-  'legal-6': 'data/legal/legal-6',
-  'legal-7': 'data/legal/legal-7',
-  'inbox-1': 'data/inbox/inbox-1',
-  'crm-1': 'data/crm/crm-1',
-  'crm-2': 'data/crm/crm-2',
-  'crm-3': 'data/crm/crm-3',
-  'dashboard-7': 'application/dashboard/dashboard-7',
-  'dashboard-6': 'application/dashboard/dashboard-6',
-  'dashboard-5': 'application/dashboard/dashboard-5',
-  'documents-1': 'data/documents/documents-1',
-  'documents-2': 'data/documents/documents-2',
-  'calendar-1': 'data/calendar/calendar-1',
-  'record-dialog-calendar-1':
-    'application/record-dialog/calendar/record-dialog-calendar-1',
-  'record-dialog-leads-1':
-    'application/record-dialog/leads/record-dialog-leads-1',
-  'record-dialog-contacts-1':
-    'application/record-dialog/contacts/record-dialog-contacts-1',
-  'record-dialog-documents-1':
-    'application/record-dialog/documents/record-dialog-documents-1',
-  'record-dialog-documents-2':
-    'application/record-dialog/documents/record-dialog-documents-2',
-  'record-dialog-documents-3':
-    'application/record-dialog/documents/record-dialog-documents-3',
-  'record-dialog-legal-1':
-    'application/record-dialog/legal/record-dialog-legal-1',
-  'record-dialog-finance-1':
-    'application/record-dialog/finance/record-dialog-finance-1',
-  'record-dialog-finance-2':
-    'application/record-dialog/finance/record-dialog-finance-2',
-  'record-dialog-finance-3':
-    'application/record-dialog/finance/record-dialog-finance-3',
-  'record-dialog-finance-4':
-    'application/record-dialog/finance/record-dialog-finance-4',
-  'record-dialog-finance-5':
-    'application/record-dialog/finance/record-dialog-finance-5',
-  'record-dialog-finance-6':
-    'application/record-dialog/finance/record-dialog-finance-6',
-  'record-dialog-finance-7':
-    'application/record-dialog/finance/record-dialog-finance-7',
-  'record-dialog-projects-1':
-    'application/record-dialog/projects/record-dialog-projects-1',
-  'record-dialog-tasks-1':
-    'application/record-dialog/tasks/record-dialog-tasks-1',
-  'record-dialog-tasks-2':
-    'application/record-dialog/tasks/record-dialog-tasks-2',
-  'record-group-1': 'application/record-group/record-group-1',
-  'record-group-2': 'application/record-group/record-group-2',
-  'record-group-3': 'application/record-group/record-group-3',
-  'record-preview-1': 'application/record-preview/record-preview-1',
-  'record-preview-2': 'application/record-preview/record-preview-2',
-  'record-preview-3': 'application/record-preview/record-preview-3',
-  'record-properties-calendar-1':
-    'application/record-properties/calendar/record-properties-calendar-1',
-  'record-properties-contacts-1':
-    'application/record-properties/contacts/record-properties-contacts-1',
-  'record-properties-leads-1':
-    'application/record-properties/leads/record-properties-leads-1',
-  'record-properties-legal-1':
-    'application/record-properties/legal/record-properties-legal-1',
-  'record-properties-notes-1':
-    'application/record-properties/notes/record-properties-notes-1',
-  'record-properties-projects-1':
-    'application/record-properties/projects/record-properties-projects-1',
-  'view-settings-1': 'application/view-settings/view-settings-1',
-  'view-settings-2': 'application/view-settings/view-settings-2',
-  'view-settings-3': 'application/view-settings/view-settings-3',
-  'view-settings-4': 'application/view-settings/view-settings-4',
-  'view-settings-5': 'application/view-settings/view-settings-5',
-}
+/** Folder under packages/blocks/src, kept as the path in the consumer. */
+export const blockSources = Object.fromEntries(
+  blockNames.map((name) => [name, blockFolder(name)]),
+) as Record<BlockName, string>
 export type ItemName = PatternName | BlockName
 /** Items installed together with an item, because a block may not import another block. */
 export const itemCompanions: Partial<Record<ItemName, ItemName[]>> = {
@@ -340,7 +111,8 @@ export const replacedItems: Record<string, BlockName[]> = {
   crm: ['crm-1', 'crm-2', 'crm-3'],
   finance: ['finance-1', 'finance-2', 'finance-3', 'finance-4', 'finance-5'],
   inventory: ['inventory-1'],
-  marketing: ['marketing-1'],
+  marketing: ['campaigns-1'],
+  'marketing-1': ['campaigns-1'],
   team: ['team-1'],
   'document-1': ['documents-1'],
   'document-2': ['documents-2'],
@@ -627,8 +399,6 @@ export function assertDistributable(item: RegistryItem) {
       )
   }
 }
-// The block category organizes the repo and Storybook; the consumer gets <group>/<block>.
-const withoutBlockCategory = (rest: string) => rest.replace(/^\/[^/]+/, '')
 export function prepareItem(
   item: RegistryItem,
   configuration: InstallConfig,
@@ -654,7 +424,7 @@ export function prepareItem(
         ...file,
         content: rewriteRepoImports(file.path, file.content, config),
         type: 'registry:file',
-        target: `~/${destination}/${(layer === 'blocks' ? suffix.slice(1) : suffix).join('/')}`,
+        target: `~/${destination}/${suffix.join('/')}`,
       }
     }),
   }
@@ -670,10 +440,7 @@ export function rewriteRepoSpecifier(
   const match = repoImportAlias(specifier)
   if (!match) return specifier
   if (isPackageLayer(match.alias)) return webEntry
-  return (
-    config.aliases[match.alias] +
-    (match.alias === 'blocks' ? withoutBlockCategory(match.rest) : match.rest)
-  )
+  return config.aliases[match.alias] + match.rest
 }
 function isRepoSpecifier(specifier: string) {
   if (repoImportAlias(specifier)) return true

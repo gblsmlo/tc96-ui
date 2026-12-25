@@ -4,31 +4,38 @@
 - Applies to: `packages/blocks`, its items in `packages/registry` and its stories in `apps/storybook/src/blocks`
 
 The rules are in [foundations/blocks.md](foundations/blocks.md) (`BLOCK-*`),
-decided in [ADR 0019](../.specs/adr/0019-blocks-foundation.md). This map holds
-what belongs to this project: the prefix of each group and the open exceptions.
+decided in [ADR 0019](../.specs/adr/0019-blocks-foundation.md) and
+[ADR 0023](../.specs/adr/0023-blocks-catalog-structure.md). This map holds what
+belongs to this project: the categories and the open exceptions.
 Whether a new piece is a block at all:
 [architecture/layer-decision-map.md](architecture/layer-decision-map.md).
 
 The old and new name of each item:
 [migrate-to-package.md](migrate-to-package.md#10-block-names-that-changed).
 
-## Prefix of each group
+## Categories
 
-`BLOCK-06`. The group is the one of the Storybook sidebar.
+`BLOCK-25`. The list, its folders and its labels are `blockCategories` in
+`packages/registry/src/catalog.ts`. To choose one, take the first row that is
+true:
 
-| Group | Prefix | Example |
+| Category | Folder | The block is for |
 |---|---|---|
-| Data | none | `Tasks1` |
-| Auth | none: no other group has these entities | `Login1` |
-| CRM | `Crm` | `CrmWidget1` |
-| Finance | `Finance` | `FinanceWidget1` |
-| Gamification | `Gamification` | `GamificationWidget1` |
-| Productivity | `Productivity` | `ProductivityWidget1` |
-| Settings | `Settings` | `SettingsAccount1` |
-| Record Dialog | `RecordDialog` | `RecordDialogTasks1` |
-| Record Properties | `RecordProperties` | `RecordPropertiesLeads1` |
-| Blog | `Blog` | `BlogSection1` |
-| Card, Chat, Dashboard, Empty State, Flow, List, Onboarding, Record Group, Record Preview, Rich Text Editor, Timeline, View Settings, Hero | none: the group is the entity | `Card1`, `Chat1` |
+| Marketing | `marketing` | a public page: hero, pricing, blog |
+| Auth | `auth` | getting into the app |
+| Settings | `settings` | changing how the app or the account works |
+| AI & Agents | `ai-agents` | talking to an AI or following an agent |
+| Widgets | `widgets` | reading one subject at a glance, as a card of a dashboard |
+| Records | `records` | creating, editing or reading one record |
+| Data | `data` | working on a collection of records, on `Collection` |
+| Application | `application` | any other part of a page of the app |
+
+Charts, Solutions and eCommerce are planned and enter with their first block.
+
+## Domains
+
+`BLOCK-25`. The label of the business subject, `domain` in the catalog entry. It
+is optional: a block that serves any subject has none.
 
 ## Exceptions
 
@@ -44,12 +51,14 @@ needed fails the check until it leaves the list.
 | Rule | What the script compares |
 |---|---|
 | `BLOCK-03` | no import of another block |
-| `BLOCK-05`, `BLOCK-06` | the entity is the word of the sidebar, after the prefix of the group |
+| `BLOCK-05` | the group in words is the page of the sidebar |
 | `BLOCK-07` | the name ends with a number |
-| `BLOCK-09` | component, props type, definition and parts, folder, main file and story |
+| `BLOCK-09` | component, props type, definition and parts, main file and story |
+| `BLOCK-24`, `BLOCK-25` | the folder, the story file and the page of the sidebar |
 | `BLOCK-11` | no `context` in the props |
-| `BLOCK-19` | a `shared` folder serves one group |
-| `BLOCK-20` | no page for a single block |
+| `BLOCK-19` | a `shared` folder serves its own group or category |
+| `BLOCK-20` | no page below the one of the group |
+| `BLOCK-26` | a title no other block has, and a description |
 | `BLOCK-23` | no import of a navbar, app shell, sidebar or breadcrumb, and no `navbar` or `breadcrumbs` prop |
 | `BLOCK-21` | the composition graph names the block and a story that exists |
 
@@ -67,6 +76,9 @@ Some numbers published before the foundation differ only in layout:
 follows `BLOCK-10`.
 
 ## Skills
+
+To write or audit a block in this repository, use the `block-catalog` skill
+(`.claude/skills/block-catalog/SKILL.md`).
 
 The skills `block-write` and `template-assembly` in `packages/skills` were
 written before the foundation and say that a consumer does not edit a block.

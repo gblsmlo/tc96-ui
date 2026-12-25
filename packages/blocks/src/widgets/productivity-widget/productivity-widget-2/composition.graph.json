@@ -1,0 +1,73 @@
+{
+  "block": "widgets/productivity-widget/productivity-widget-2",
+  "domains": ["saas"],
+  "nodes": [
+    {
+      "id": "ProductivityWidget2",
+      "from": "@tc96/blocks/widgets/productivity-widget/productivity-widget-2"
+    },
+    {
+      "id": "WidgetFrame",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "ExpandableList",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "AvatarStack",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "Gauge",
+      "from": "@tc96/primitives/gauge"
+    },
+    {
+      "id": "Checkbox",
+      "from": "@tc96/primitives/checkbox"
+    },
+    {
+      "id": "Badge",
+      "from": "@tc96/primitives/badge"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "ProductivityWidget2",
+      "child": "WidgetFrame",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "WidgetFrame",
+      "child": "ExpandableList",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "WidgetFrame",
+      "child": "AvatarStack",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "WidgetFrame",
+      "child": "Gauge",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "WidgetFrame",
+      "child": "Checkbox",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "WidgetFrame",
+      "child": "Badge",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-widgets-productivity-widget--productivity-widget-2"
+}

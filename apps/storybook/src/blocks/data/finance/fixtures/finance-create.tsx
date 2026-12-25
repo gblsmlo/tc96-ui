@@ -1,7 +1,7 @@
-import { RecordDialogFinance1 } from '@tc96/blocks/application/record-dialog/finance/record-dialog-finance-1'
-import { RecordDialogFinance4 } from '@tc96/blocks/application/record-dialog/finance/record-dialog-finance-4'
-import { RecordDialogFinance5 } from '@tc96/blocks/application/record-dialog/finance/record-dialog-finance-5'
-import { RecordDialogFinance6 } from '@tc96/blocks/application/record-dialog/finance/record-dialog-finance-6'
+import { RecordDialogFinance1 } from '@tc96/blocks/records/record-dialog-finance/record-dialog-finance-1'
+import { RecordDialogFinance4 } from '@tc96/blocks/records/record-dialog-finance/record-dialog-finance-4'
+import { RecordDialogFinance5 } from '@tc96/blocks/records/record-dialog-finance/record-dialog-finance-5'
+import { RecordDialogFinance6 } from '@tc96/blocks/records/record-dialog-finance/record-dialog-finance-6'
 import type {
   FinanceClientBalance,
   FinanceEntry,
@@ -13,11 +13,11 @@ import type {
 } from '@tc96/blocks/data/finance/finance-1'
 import type { FinanceDataset } from './dataset.ts'
 import type { FinanceCreateDialog } from './finance-screen.tsx'
-import { recordDialogFinance6PtBr } from '../../../../vocabulary/pt-br/blocks/application/record-dialog/finance/record-dialog-finance-6.ts'
-import { recordDialogFinance1PtBr } from '../../../../vocabulary/pt-br/blocks/application/record-dialog/finance/record-dialog-finance-1.ts'
-import { recordDialogFinance4PtBr } from '../../../../vocabulary/pt-br/blocks/application/record-dialog/finance/record-dialog-finance-4.ts'
-import { recordDialogFinance5PtBr } from '../../../../vocabulary/pt-br/blocks/application/record-dialog/finance/record-dialog-finance-5.ts'
-import { financeRecordDialogAdjustmentReasonLabels } from '../../../../vocabulary/pt-br/blocks/application/record-dialog/shared/finance-labels.ts'
+import { recordDialogFinance6PtBr } from '../../../../vocabulary/pt-br/blocks/records/record-dialog-finance/record-dialog-finance-6.ts'
+import { recordDialogFinance1PtBr } from '../../../../vocabulary/pt-br/blocks/records/record-dialog-finance/record-dialog-finance-1.ts'
+import { recordDialogFinance4PtBr } from '../../../../vocabulary/pt-br/blocks/records/record-dialog-finance/record-dialog-finance-4.ts'
+import { recordDialogFinance5PtBr } from '../../../../vocabulary/pt-br/blocks/records/record-dialog-finance/record-dialog-finance-5.ts'
+import { financeRecordDialogAdjustmentReasonLabels } from '../../../../vocabulary/pt-br/blocks/records/shared/record-dialog/finance-labels.ts'
 
 const today = '2026-11-30'
 

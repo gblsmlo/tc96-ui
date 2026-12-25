@@ -1,20 +1,28 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { dirname, join, relative, resolve, sep } from 'node:path'
 import ts from 'typescript'
+import {
+  blockCatalog,
+  blockCategories,
+  type BlockEntry,
+  blockGroup,
+} from '../packages/registry/src/catalog'
 import { blockSources } from '../packages/registry/src/manifest'
 import { isDirectoryEntry } from './files'
 import { storyIndex } from './story-reference'
 
 export const blockRules = {
   number: 'BLOCK-07',
-  entity: 'BLOCK-05',
-  prefix: 'BLOCK-06',
+  group: 'BLOCK-05',
   component: 'BLOCK-09',
   props: 'BLOCK-09',
   definition: 'BLOCK-09',
-  folder: 'BLOCK-09',
+  folder: 'BLOCK-24',
   'main-file': 'BLOCK-09',
   story: 'BLOCK-09',
+  'story-file': 'BLOCK-24',
+  category: 'BLOCK-25',
+  title: 'BLOCK-26',
   graph: 'BLOCK-21',
   page: 'BLOCK-20',
   'use-case-prop': 'BLOCK-11',
@@ -24,26 +32,6 @@ export const blockRules = {
 } as const
 
 export type BlockRule = keyof typeof blockRules
-
-/** The group folders whose name opens the name of their blocks. */
-export const prefixedGroups = [
-  'blog',
-  'crm',
-  'finance',
-  'gamification',
-  'productivity',
-  'record-dialog',
-  'record-properties',
-  'settings',
-]
-
-/** Categories that are a single group, so their own `shared/` serves one group. */
-const groupCategories = new Set(['data'])
-
-function groupOf(path: string) {
-  const [category = '', group] = path.split('/')
-  return groupCategories.has(category) ? category : group
-}
 
 export interface BlockFailure {
   block: string
@@ -64,6 +52,8 @@ export interface BlockCheckOptions {
   storiesRoot: string
   /** The folder of each registry item, relative to `blocksRoot`. */
   sources: Record<string, string>
+  /** The catalog entry of each registry item. */
+  catalog: Record<string, BlockEntry>
 }
 
 export interface BlockReport {
@@ -227,12 +217,14 @@ interface Graph {
 
 export function checkBlocks({
   blocksRoot,
+  catalog,
   sources,
   storiesRoot,
 }: BlockCheckOptions): BlockReport {
   const failures: BlockFailure[] = []
   const stories = storyIndex(storiesRoot)
   const items = Object.entries(sources)
+  const titles = new Map<string, string>()
   const inside = (path: string, folder: string) =>
     path === folder || path.startsWith(`${folder}/`)
   const ownerOf = (path: string) =>
@@ -244,17 +236,20 @@ export function checkBlocks({
     const fail = (rule: BlockRule, message: string, file = folder) =>
       failures.push({ block: item, rule, file, message })
 
-    const prefix = prefixedGroups.find((group) => group === groupOf(path))
+    const entry = catalog[item]
+    const category = entry?.category ?? ''
+    const group = blockGroup(item)
     if (!/-[1-9]\d*$/.test(item)) fail('number', 'the name has no number')
-    if (prefix && !item.startsWith(`${prefix}-`))
-      fail('prefix', `the name does not start with ${prefix}`)
-    const entity = item
-      .replace(/-?\d+$/, '')
-      .replace(prefix ? new RegExp(`^${prefix}-?`) : /^$/, '')
+    if (path !== `${category}/${group}/${item}`)
+      fail('folder', `the folder is not ${category}/${group}/${item}`)
+    if (!entry?.title.trim() || !entry.description.trim())
+      fail('title', 'the catalog entry has no title or no description')
+    else {
+      const twin = titles.get(entry.title.toLowerCase())
+      if (twin) fail('title', `"${entry.title}" is also the title of ${twin}`)
+      else titles.set(entry.title.toLowerCase(), item)
+    }
 
-    const parents = [...(prefix ? [prefix] : []), entity, item]
-    if (!`/${path}`.endsWith(`/${parents.join('/')}`))
-      fail('folder', `the folder does not end with ${parents.join('/')}`)
     if (!existsSync(join(folder, `${item}.tsx`)))
       fail('main-file', `there is no ${item}.tsx in the folder`)
 
@@ -291,16 +286,20 @@ export function checkBlocks({
     else {
       if (story.name !== component)
         fail('story', `the story shows "${story.name}"`, story.file)
-      const titles = story.title.split('/')
-      const ownPage = /\d$/.test(titles.at(-1) ?? '')
-      if (ownPage) fail('page', `the page is only this block`, story.file)
-      const word = titles.at(ownPage ? -2 : -1) ?? ''
-      if (kebab(word) !== entity)
+      const [, label = '', word = '', page] = story.title.split('/')
+      if (page !== undefined)
+        fail('page', `the page "${story.title}" has a level more`, story.file)
+      if (label !== Reflect.get(blockCategories, category))
+        fail('category', `the sidebar says "${label}"`, story.file)
+      if (kebab(word) !== group)
         fail(
-          'entity',
-          `the name says "${entity}", the sidebar "${word}"`,
+          'group',
+          `the group is "${group}", the sidebar "${word}"`,
           story.file,
         )
+      const file = `${category}/${group}/${group}.stories.tsx`
+      if (relative(storiesRoot, story.file).split(sep).join('/') !== file)
+        fail('story-file', `the story file is not ${file}`, story.file)
     }
 
     for (const file of existsSync(folder) ? sourceFiles(folder) : [])
@@ -338,13 +337,12 @@ export function checkBlocks({
         })
       const shared = /^(.*?)\/shared(?:\/|$)/.exec(to)?.[1]
       if (target || shared === undefined) continue
-      const oneGroup = shared.includes('/') || groupCategories.has(shared)
-      if (!oneGroup || !inside(from, shared))
+      if (!inside(from, shared))
         failures.push({
           block,
           rule: 'shared',
           file,
-          message: `imports ${shared}/shared, which is not of its own group`,
+          message: `imports ${shared}/shared, which is not of its own group or category`,
         })
     }
   }
@@ -437,6 +435,7 @@ export function formatReport(
 if (import.meta.main) {
   const report = checkBlocks({
     blocksRoot: 'packages/blocks/src',
+    catalog: blockCatalog,
     sources: blockSources,
     storiesRoot: 'apps/storybook/src/blocks',
   })

@@ -16,7 +16,7 @@ Import direction: `finance/` → `shared/`, `types/` and files of its own; `shar
 
 ## Dependents
 
-- The widget blocks (`packages/blocks/src/application/{crm,finance,gamification,productivity}/widget/`) mount `WidgetFrame` and import the shared parts by file path (`@tc96/patterns/widgets/shared/<file>`): moving or renaming a file, or a prop of `WidgetFrame`, breaks them and the copies already installed.
+- The widget blocks (`packages/blocks/src/widgets/`) mount `WidgetFrame` and import the shared parts by file path (`@tc96/patterns/widgets/shared/<file>`): moving or renaming a file, or a prop of `WidgetFrame`, breaks them and the copies already installed.
 - `shared/widget-activity-entries.tsx` draws its rows with `ActivityEntryItem` of `activity/`: renaming or moving `activity/components/activity-entry-item.tsx`, `activity/hooks/use-activity-now.ts` or `ActivityGroup` breaks it.
 - `packages/patterns/src/index.ts` re-exports `widgets/index`; the stories import from `@tc96/patterns`, not by path.
 - `stats/metric-widget.tsx` imports `shared/amount`, `shared/trend-indicator` and `shared/widget-shell` by relative path; moving or renaming those files breaks the `stats` pattern.

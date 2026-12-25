@@ -1,0 +1,43 @@
+{
+  "block": "widgets/productivity-widget/productivity-widget-1",
+  "domains": ["saas"],
+  "nodes": [
+    {
+      "id": "ProductivityWidget1",
+      "from": "@tc96/blocks/widgets/productivity-widget/productivity-widget-1"
+    },
+    {
+      "id": "WidgetFrame",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "Calendar",
+      "from": "@tc96/primitives/calendar"
+    },
+    {
+      "id": "ExpandableList",
+      "from": "@tc96/patterns"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "ProductivityWidget1",
+      "child": "WidgetFrame",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "WidgetFrame",
+      "child": "Calendar",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "WidgetFrame",
+      "child": "ExpandableList",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-widgets-productivity-widget--productivity-widget-1"
+}
