@@ -1,20 +1,20 @@
 # Wizard pattern
 
-A controlled multi-step flow after the Multi Step 2 block of shadcn studio: `Wizard` (two layers of COSS `Card`: the steps in a `nav` on a recessed outer card, and the current step in a `section` on the default card raised over it), `WizardFooter` (the row of actions) and `WizardPrevious` and `WizardNext` (COSS `Button`s that move to the adjacent step). The consumer passes the steps, the current `value` and every label, renders the content of the current step, and owns the step data, the validation, the submission and which steps the nav can reach (`disabled`). The pattern never validates, submits, persists or ships CSS; its only state is the step it should focus after a move.
+A controlled multi-step flow after the Multi Step 2 block of shadcn studio: `Wizard` (two layers: the steps in a `nav` on a recessed shell, and the current step in a `section` on a default COSS `Card` raised over it), `WizardFooter` (the row of actions) and `WizardPrevious` and `WizardNext` (COSS `Button`s that move to the adjacent step). The consumer passes the steps, the current `value` and every label, renders the content of the current step, and owns the step data, the validation, the submission and which steps the nav can reach (`disabled`). The pattern never validates, submits, persists or ships CSS; its only state is the step it should focus after a move.
 
 ## Map
 
 | Folder | Holds |
 | --- | --- |
-| `composition/wizard/` | `Wizard` on two COSS `Card`s and its barrel |
+| `composition/wizard/` | `Wizard`, its shell and the COSS `Card` of the panel, and its barrel |
 | `composition/wizard-footer/` | `WizardFooter`, `WizardPrevious` and `WizardNext` on the COSS `Button`, their barrel and the bun test of the throw outside a `Wizard` |
-| `components/` | `wizard-step-item.tsx`: one step of the nav, its `IconFrame` indicator, title and description |
-| `lib/` | `variants.ts`: the root, shell, nav, panel card, step, indicator `cva`, panel and footer classes |
+| `components/` | `wizard-step-item.tsx`: one step of the nav, its indicator, title and description |
+| `lib/` | `variants.ts`: the root, shell, nav, step, indicator `cva`, panel and footer classes |
 | `store/` | `wizard-context.ts`: the adjacent steps and `move`, which `WizardPrevious` and `WizardNext` read |
 | `test/dom.ts` | the JSDOM setup `wizard-footer.test.tsx` imports; this pattern's own copy |
 | `core.ts` | React-free surface: the prop types, `wizardStepStatuses`, `wizardStepStatus` and `adjacentWizardStep`, with `core.test.ts` |
 
-Import direction: `composition/` → `components/`, `lib/`, `store/`, `core.ts`; `components/` → `lib/`, `core.ts` and `@tc96/primitives/icon-frame`. The step helpers live in `core.ts`, not `lib/`, because `lib/steps.ts` importing the types from `core.ts` while `core.ts` re-exported it was a cycle. No import into another pattern or into `packages/patterns/src/shared`.
+Import direction: `composition/` → `components/`, `lib/`, `store/`, `core.ts`; `components/` → `lib/` and `core.ts`. The step helpers live in `core.ts`, not `lib/`, because `lib/steps.ts` importing the types from `core.ts` while `core.ts` re-exported it was a cycle. No import into another pattern or into `packages/patterns/src/shared`.
 
 ## Dependents
 
@@ -26,7 +26,7 @@ Import direction: `composition/` → `components/`, `lib/`, `store/`, `core.ts`;
 Steps:
 
 - The status of a step comes from its position against `value`: before it `complete`, at it `current`, after it `upcoming`. A `value` that is not a step makes every step `upcoming`, leaves the panel unnamed and disables both moves.
-- The indicator shows the step `icon`; without one, a check once `complete` and the step number otherwise. It is the `IconFrame` element, `aria-hidden`, so a step button is named by its title and description. The current step button has `aria-current="step"`.
+- The indicator shows the step `icon`; without one, a check once `complete` and the step number otherwise. It is a `span`, `aria-hidden`, so a step button is named by its title and description. The current step button has `aria-current="step"`.
 - A click on another step calls `onValueChange`; a click on the current step does not. A `disabled` step is a disabled button, so the nav cannot reach it, but `WizardPrevious` and `WizardNext` still move onto it: `disabled` limits jumps, not the order.
 
 Moves:
@@ -41,16 +41,17 @@ Moves:
 | Attribute | Where |
 | --- | --- |
 | `data-slot="wizard"` | the root `div`, an `@container/wizard` |
-| `data-slot="card"` | the outer COSS `Card` (the shell, only child of the root, holding the `nav`) and the inner one (holding the `section`) |
+| `data-slot="wizard-shell"` | the recessed surface, only child of the root, holding the `nav` and the card |
+| `data-slot="card"` | the COSS `Card` holding the `section` |
 | `data-slot="wizard-nav"`, `wizard-panel`, `wizard-footer` | the `nav`, the `section` and the footer `div` |
 | `data-slot="wizard-step"`, `data-status="complete\|current\|upcoming"` | each `li` of the nav |
-| `data-slot="wizard-step-trigger"`, `wizard-step-indicator`, `wizard-step-title`, `wizard-step-description` | the step button and its parts; the indicator keeps the `data-shape`, `data-size` and `data-variant` of `IconFrame` |
+| `data-slot="wizard-step-trigger"`, `wizard-step-indicator`, `wizard-step-title`, `wizard-step-description` | the step button and its parts |
 | `data-slot="wizard-previous"`, `wizard-next` | the COSS `Button`s, in place of `button` |
 
-- Two planes give the contrast, not borders: the outer `Card` is the background, `bg-muted shadow-none before:hidden` with `p-1` and `gap-1` (`dark:bg-sidebar`), and the `nav` sits on it with no fill or border; the inner `Card` keeps the COSS default (`bg-card`, border, shadow) and holds the panel, so it reads in front. In dark, `bg-muted` (white at 4%) is lighter than `bg-card` and the inner card looked sunk, so the shell takes the theme `sidebar` token there. The owner asked for the `bg-muted` side on 2026-10-20 and for the layered look the same day, after removing the border between the nav and the panel.
-- The inner radius is concentric: the shell copies its radius to `--wizard-shell-radius` (from the theme's `--card-surface-radius`, `--radius-2xl` without it) and the inner `Card` sets `--card-radius` to that minus `--spacing`, the `p-1` gap. The theme rule on `[data-slot="card"]` reads `--card-radius`, so the inner card is 6px under the 10px of the example theme; a theme without that rule leaves both at the COSS `rounded-2xl`. Renaming either variable breaks the radius without a type error.
+- Two planes give the contrast, not borders: the shell `div` is the background, `border bg-muted` with `p-1` and `gap-1` (`dark:bg-sidebar`), and the `nav` sits on it with no fill or border; the `Card` takes no `className` and keeps the COSS default (`bg-card`, border, shadow) and holds the panel, so it reads in front. In dark, `bg-muted` (white at 4%) is lighter than `bg-card` and the inner card looked sunk, so the shell takes the theme `sidebar` token there. The owner asked for the `bg-muted` side on 2026-10-20 and for the layered look the same day, after removing the border between the nav and the panel.
+- The inner radius is concentric: the shell sets `--wizard-shell-radius` (`--radius-lg`, the card radius of the example theme) and passes `--card-radius`, that value minus `--spacing` (the `p-1` gap), down to the `Card`. The theme rule on `[data-slot="card"]` reads `--card-radius`, so the card is 6px under the 10px of the example theme; a theme without that rule leaves the card at the COSS `rounded-2xl`. Renaming either variable breaks the radius without a type error.
 - The layout follows the container, not the viewport: from `@2xl/wizard` (42rem) the shell is a grid of a 16rem nav and the inner card; below it the nav stacks above the card.
-- The indicator is the `IconFrame` default (`size-9`, `bg-muted`) when `upcoming`; `complete` adds `bg-primary text-primary-foreground` and `current` also `ring-4 ring-primary/16`. `IconFrame` is an element, not a COSS component, so these classes are not overrides.
+- The indicator is the wizard's own `span` (`size-9`, `bg-muted` when `upcoming`); `complete` adds `bg-primary text-primary-foreground` and `current` also `ring-4 ring-primary/16`. It is not an `IconFrame`: that one only tints at 6%, too faint with a neutral `primary` to tell the statuses apart, and filling it would be a class override.
 - `WizardPrevious` defaults to the `secondary` variant and `WizardNext` to the `Button` default; both take any `Button` prop.
 
 ## Verify

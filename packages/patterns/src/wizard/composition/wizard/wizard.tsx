@@ -12,7 +12,6 @@ import {
 import {
   wizardClassName,
   wizardNavClassName,
-  wizardPanelCardClassName,
   wizardPanelClassName,
   wizardShellClassName,
   wizardStepListClassName,
@@ -22,7 +21,7 @@ import {
   type WizardContextValue,
 } from '../../store/wizard-context'
 
-/** A controlled multi-step flow: the steps in a nav on a recessed card and the current step in a panel on a raised card. The consumer owns the current `value`, renders the content of the current step and decides which steps the nav can reach. The panel takes focus after a move. */
+/** A controlled multi-step flow: the steps in a nav on a recessed surface and the current step in a panel on a raised card. The consumer owns the current `value`, renders the content of the current step and decides which steps the nav can reach. The panel takes focus after a move. */
 export function Wizard({
   children,
   className,
@@ -71,7 +70,7 @@ export function Wizard({
   return (
     <WizardContext.Provider value={context}>
       <div className={cn(wizardClassName, className)} data-slot="wizard">
-        <Card className={wizardShellClassName}>
+        <div className={wizardShellClassName} data-slot="wizard-shell">
           <nav
             aria-label={label}
             className={wizardNavClassName}
@@ -90,7 +89,7 @@ export function Wizard({
               ))}
             </ol>
           </nav>
-          <Card className={wizardPanelCardClassName}>
+          <Card>
             <section
               aria-labelledby={
                 currentIndex >= 0 ? titleId(currentIndex) : undefined
@@ -103,7 +102,7 @@ export function Wizard({
               {children}
             </section>
           </Card>
-        </Card>
+        </div>
       </div>
     </WizardContext.Provider>
   )

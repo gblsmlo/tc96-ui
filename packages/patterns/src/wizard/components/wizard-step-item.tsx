@@ -1,7 +1,6 @@
 'use client'
 
 import { CheckIcon } from '@phosphor-icons/react'
-import { IconFrame } from '@tc96/primitives/icon-frame'
 import type { ReactElement } from 'react'
 import type { WizardStep, WizardStepStatus } from '../core'
 import {
@@ -37,12 +36,13 @@ export function WizardStepItem({
         onClick={() => onSelect(step.value)}
         type="button"
       >
-        <IconFrame
+        <span
+          aria-hidden="true"
           className={wizardStepIndicatorVariants({ status })}
           data-slot="wizard-step-indicator"
         >
           {step.icon ?? fallbackIcon}
-        </IconFrame>
+        </span>
         <span className="flex min-w-0 flex-col gap-0.5">
           <span
             className="font-medium text-sm"
