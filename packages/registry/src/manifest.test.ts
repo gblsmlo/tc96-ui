@@ -2,6 +2,7 @@ import { beforeAll, expect, test } from 'bun:test'
 import { type SpawnSyncReturns, spawnSync } from 'node:child_process'
 import { existsSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
+import { blockEntry } from './catalog'
 import {
   assertDistributable,
   blockNames,
@@ -294,6 +295,9 @@ test('builds every block importing ui and patterns from @tc96/ui/web, with the p
     )
     expect(block.dependencies.includes('@tc96/ui')).toBe(usesPackage)
     expect(block).not.toHaveProperty('registryDependencies')
+    const { category, description, domain, title } = blockEntry(name)
+    expect(block).toMatchObject({ title, description })
+    expect(block.categories).toEqual(domain ? [category, domain] : [category])
   }
 })
 

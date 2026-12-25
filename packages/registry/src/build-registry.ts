@@ -10,6 +10,7 @@ import {
   primitiveEntries,
   webBarrelPath,
 } from '../../../scripts/ui-package'
+import { blockEntry } from './catalog'
 import {
   blockNames,
   blockSources,
@@ -129,9 +130,13 @@ for (const { name, entry } of entries) {
       }
     }
   }
+  const { category, description, domain, title } = blockEntry(name)
   items.set(name, {
     name,
     type: 'registry:block',
+    title,
+    description,
+    categories: domain ? [category, domain] : [category],
     files: sources.sort((a, b) => a.path.localeCompare(b.path)),
     // @tc96/ui goes unpinned: the consumer takes the version it already has,
     // or the latest, and the blocks follow the package's semver.
