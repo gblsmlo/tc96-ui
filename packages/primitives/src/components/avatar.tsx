@@ -35,7 +35,7 @@ export function Avatar({
   return (
     <AvatarPrimitive.Root
       className={cn(
-        'relative isolate inline-flex size-(--avatar-size,--spacing(8)) shrink-0 select-none items-center justify-center overflow-hidden rounded-full align-middle font-medium text-[max(0.625rem,calc(var(--avatar-size,--spacing(8))*0.375))]/none',
+        '@container relative isolate inline-flex size-(--avatar-size,--spacing(8)) shrink-0 select-none items-center justify-center overflow-hidden rounded-full align-middle font-medium text-[max(0.625rem,calc(var(--avatar-size,--spacing(8))*0.375))]/none',
         size && avatarSizeClassNames[size],
         className,
       )}
@@ -66,8 +66,23 @@ export function AvatarImage({
   )
 }
 
-/** What the avatar shows without a loaded image, usually the initials, in the `foreground` color on the `border` one. */
+// `::first-letter` keeps the initials in one text node, so text queries and screen readers still get all of them.
+const oneLetterClassName =
+  '@max-[25px]:text-[0px] @max-[25px]:first-letter:text-[max(0.625rem,calc(var(--avatar-size,--spacing(8))*0.375))]/none'
+
+function renderInitials(children: React.ReactNode): React.ReactNode {
+  if (typeof children !== 'string' || !/^\p{L}{2,}$/u.test(children)) {
+    return children
+  }
+  return <span className={oneLetterClassName}>{children}</span>
+}
+
+/**
+ * What the avatar shows without a loaded image, usually the initials, in the `foreground` color on the `border` one.
+ * In an avatar of 24px or less, initials passed as a string show only the first letter.
+ */
 export function AvatarFallback({
+  children,
   className,
   ...props
 }: AvatarPrimitive.Fallback.Props): React.ReactElement {
@@ -79,7 +94,9 @@ export function AvatarFallback({
       )}
       data-slot="avatar-fallback"
       {...props}
-    />
+    >
+      {renderInitials(children)}
+    </AvatarPrimitive.Fallback>
   )
 }
 

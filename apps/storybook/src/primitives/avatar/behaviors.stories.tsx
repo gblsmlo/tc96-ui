@@ -4,7 +4,7 @@ import {
   AvatarImage,
   type AvatarPrimitive,
 } from '@tc96/primitives/avatar'
-import { expect, fn, isInaccessible, waitFor } from 'storybook/test'
+import { expect, fn, isInaccessible, waitFor, within } from 'storybook/test'
 import preview from '../../../.storybook/preview'
 import {
   AvatarSizeRow,
@@ -73,10 +73,14 @@ export const MeasuresThirtyTwoPixelsByDefault = meta.story({
 })
 
 export const FallbackFillsTheAvatar = meta.story({
-  args: { children: initialsOnly },
+  args: {
+    children: (
+      <AvatarFallback data-testid="fallback">{ana.initials}</AvatarFallback>
+    ),
+  },
   play: async ({ canvas }) => {
     const avatar = canvas.getByTestId('avatar').getBoundingClientRect()
-    const fallback = canvas.getByText(ana.initials).getBoundingClientRect()
+    const fallback = canvas.getByTestId('fallback').getBoundingClientRect()
     await expect(fallback.height).toBe(avatar.height)
     await expect(fallback.width).toBe(avatar.width)
   },
@@ -91,6 +95,22 @@ export const EachSizeMeasuresItsPixels = meta.story({
     })
     await expect(boxes).toEqual(
       avatarSizeRows.map(({ pixels }) => [pixels, pixels]),
+    )
+  },
+})
+
+export const ShowsOneLetterUpToTheSmallSize = meta.story({
+  render: () => <AvatarSizeRow />,
+  play: async ({ canvas }) => {
+    const secondLetterShows = avatarSizeRows.map(({ size }) => {
+      const initials = within(canvas.getByTestId(size)).getByText(ana.initials)
+      const range = document.createRange()
+      range.setStart(initials.firstChild as Text, 1)
+      range.setEnd(initials.firstChild as Text, 2)
+      return range.getBoundingClientRect().width > 0
+    })
+    await expect(secondLetterShows).toEqual(
+      avatarSizeRows.map(({ pixels }) => pixels > 24),
     )
   },
 })
