@@ -721,6 +721,15 @@ Em 2026-12-24, na revisão da API (aguarda a revisão do dono), cada coisa passo
 
 As stories passaram a ter uma página por componente, dentro do domínio, porque cada widget se desenha sozinho e tem props próprias. O que só mudava dado, texto ou parte omitida virou teste de contrato. Os painéis com vários widgets saíram: conjunto de cards é bloco.
 
+### Widgets viram blocks
+
+Decidido pelo dono em 2026-12-25: os widgets de CRM, Finance, Gamification e Productivity saíram do pattern e são 21 blocks em `packages/blocks/src/application/<grupo>/widget/` (`crm-widget-1..4`, `finance-widget-1..6`, `gamification-widget-1..6`, `productivity-widget-1..5`). `AssetStatWidget`, `BalanceWidget` e `AssetList` ficam no pattern, com as peças de `shared/`. O que este documento diz antes sobre cada widget migrado vale para o block de mesmo papel; a tabela de nomes está em [migrate-to-package.md](../migrate-to-package.md#13-widgets-are-blocks).
+
+- O nome leva o prefixo do grupo (`BLOCK-06`), porque o nome no registry é único e quatro grupos têm a entidade `widget`.
+- `WidgetFrame`, novo em `shared/`, é a moldura dos blocks: cabeçalho, estados de carregamento, erro e vazio (`BLOCK-13`) e largura mínima de 320px, no passo `min-w-80` da escala. O mínimo não está no `WidgetShell` porque Card, Dashboard e Stats o usam em colunas mais estreitas.
+- `gamification-widget-3` e `-4` são linhas fora do card: não montam o `WidgetFrame` e repetem o `min-w-80`.
+- Os textos de cada widget foram para `labels` (`BLOCK-14`).
+
 ## Patterns: Stats na raiz
 
 Decidido em 2026-11-24, a pedido do dono: `Patterns/Widgets/Stats` voltou a ser `Patterns/Stats`, e o código foi junto. `MetricWidget` (antes em `widgets/shared/`) e `AreaMetricWidget` (antes em `widgets/analytics/`) vivem em `packages/patterns/src/stats/`, item `stats` do registry, e importam `Amount`, `TrendIndicator` e `WidgetShell` de `widgets/shared/` por caminho relativo, como `collection` importa `action-bar`. O barrel de `widgets` deixou de exportar os dois, e os blocos `stats-7` e `dashboard-4` importam `@tc96/patterns/stats/area-metric-widget`. Os arquivos das stories estão em `apps/storybook/src/patterns/stats/`.

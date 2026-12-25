@@ -1,0 +1,77 @@
+import type { Meta, StoryObj } from '@storybook/react-vite'
+import { FinanceWidget1 as FinanceWidget1Block } from '@tc96/blocks/application/finance/widget/finance-widget-1'
+import { FinanceWidget2 as FinanceWidget2Block } from '@tc96/blocks/application/finance/widget/finance-widget-2'
+import { FinanceWidget3 as FinanceWidget3Block } from '@tc96/blocks/application/finance/widget/finance-widget-3'
+import { FinanceWidget4 as FinanceWidget4Block } from '@tc96/blocks/application/finance/widget/finance-widget-4'
+import { FinanceWidget5 as FinanceWidget5Block } from '@tc96/blocks/application/finance/widget/finance-widget-5'
+import { FinanceWidget6 as FinanceWidget6Block } from '@tc96/blocks/application/finance/widget/finance-widget-6'
+import { financeWidget1PtBr } from '../../../../vocabulary/pt-br/blocks/application/finance/widget/finance-widget-1.ts'
+import { financeWidget2PtBr } from '../../../../vocabulary/pt-br/blocks/application/finance/widget/finance-widget-2.ts'
+import { financeWidget3PtBr } from '../../../../vocabulary/pt-br/blocks/application/finance/widget/finance-widget-3.ts'
+import { financeWidget4PtBr } from '../../../../vocabulary/pt-br/blocks/application/finance/widget/finance-widget-4.ts'
+import { financeWidget5PtBr } from '../../../../vocabulary/pt-br/blocks/application/finance/widget/finance-widget-5.ts'
+import { financeWidget6PtBr } from '../../../../vocabulary/pt-br/blocks/application/finance/widget/finance-widget-6.ts'
+import { financeWidget1Args } from './fixtures/finance-widget-1.tsx'
+import { financeWidget2Args } from './fixtures/finance-widget-2.tsx'
+import { financeWidget3Args } from './fixtures/finance-widget-3.tsx'
+import { financeWidget4Args } from './fixtures/finance-widget-4.tsx'
+import { financeWidget5Args } from './fixtures/finance-widget-5.tsx'
+import { financeWidget6Args } from './fixtures/finance-widget-6.tsx'
+
+const meta = {
+  component: FinanceWidget1Block,
+  decorators: [
+    (Story) => (
+      <div className="mx-auto w-full max-w-md">
+        <Story />
+      </div>
+    ),
+  ],
+  parameters: { layout: 'padded' },
+  subcomponents: {
+    FinanceWidget2: FinanceWidget2Block,
+    FinanceWidget3: FinanceWidget3Block,
+    FinanceWidget4: FinanceWidget4Block,
+    FinanceWidget5: FinanceWidget5Block,
+    FinanceWidget6: FinanceWidget6Block,
+  },
+  title: 'Blocks/Application/Finance/Widget',
+} satisfies Meta<typeof FinanceWidget1Block>
+
+export default meta
+
+export const FinanceWidget1: StoryObj<typeof FinanceWidget1Block> = {
+  args: financeWidget1Args,
+  name: 'FinanceWidget1',
+  render: (args) => <FinanceWidget1Block {...financeWidget1PtBr} {...args} />,
+}
+
+export const FinanceWidget2: StoryObj<typeof FinanceWidget2Block> = {
+  args: financeWidget2Args,
+  name: 'FinanceWidget2',
+  render: (args) => <FinanceWidget2Block {...financeWidget2PtBr} {...args} />,
+}
+
+export const FinanceWidget3: StoryObj<typeof FinanceWidget3Block> = {
+  args: financeWidget3Args,
+  name: 'FinanceWidget3',
+  render: (args) => <FinanceWidget3Block {...financeWidget3PtBr} {...args} />,
+}
+
+export const FinanceWidget4: StoryObj<typeof FinanceWidget4Block> = {
+  args: financeWidget4Args,
+  name: 'FinanceWidget4',
+  render: (args) => <FinanceWidget4Block {...financeWidget4PtBr} {...args} />,
+}
+
+export const FinanceWidget5: StoryObj<typeof FinanceWidget5Block> = {
+  args: financeWidget5Args,
+  name: 'FinanceWidget5',
+  render: (args) => <FinanceWidget5Block {...financeWidget5PtBr} {...args} />,
+}
+
+export const FinanceWidget6: StoryObj<typeof FinanceWidget6Block> = {
+  args: financeWidget6Args,
+  name: 'FinanceWidget6',
+  render: (args) => <FinanceWidget6Block {...financeWidget6PtBr} {...args} />,
+}

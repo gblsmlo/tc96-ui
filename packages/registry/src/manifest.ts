@@ -161,6 +161,27 @@ export const blockNames = [
   'reset-password-6',
   'forgot-password-6',
   'magic-link-6',
+  'crm-widget-1',
+  'crm-widget-2',
+  'crm-widget-3',
+  'crm-widget-4',
+  'finance-widget-1',
+  'finance-widget-2',
+  'finance-widget-3',
+  'finance-widget-4',
+  'finance-widget-5',
+  'finance-widget-6',
+  'gamification-widget-1',
+  'gamification-widget-2',
+  'gamification-widget-3',
+  'gamification-widget-4',
+  'gamification-widget-5',
+  'gamification-widget-6',
+  'productivity-widget-1',
+  'productivity-widget-2',
+  'productivity-widget-3',
+  'productivity-widget-4',
+  'productivity-widget-5',
   'chat-1',
   'hero-1',
   'hero-2',
@@ -340,6 +361,38 @@ export const blockSources: Record<BlockName, string> = {
   'reset-password-6': 'application/auth/reset-password/reset-password-6',
   'forgot-password-6': 'application/auth/forgot-password/forgot-password-6',
   'magic-link-6': 'application/auth/magic-link/magic-link-6',
+  'crm-widget-1': 'application/crm/widget/crm-widget-1',
+  'crm-widget-2': 'application/crm/widget/crm-widget-2',
+  'crm-widget-3': 'application/crm/widget/crm-widget-3',
+  'crm-widget-4': 'application/crm/widget/crm-widget-4',
+  'finance-widget-1': 'application/finance/widget/finance-widget-1',
+  'finance-widget-2': 'application/finance/widget/finance-widget-2',
+  'finance-widget-3': 'application/finance/widget/finance-widget-3',
+  'finance-widget-4': 'application/finance/widget/finance-widget-4',
+  'finance-widget-5': 'application/finance/widget/finance-widget-5',
+  'finance-widget-6': 'application/finance/widget/finance-widget-6',
+  'gamification-widget-1':
+    'application/gamification/widget/gamification-widget-1',
+  'gamification-widget-2':
+    'application/gamification/widget/gamification-widget-2',
+  'gamification-widget-3':
+    'application/gamification/widget/gamification-widget-3',
+  'gamification-widget-4':
+    'application/gamification/widget/gamification-widget-4',
+  'gamification-widget-5':
+    'application/gamification/widget/gamification-widget-5',
+  'gamification-widget-6':
+    'application/gamification/widget/gamification-widget-6',
+  'productivity-widget-1':
+    'application/productivity/widget/productivity-widget-1',
+  'productivity-widget-2':
+    'application/productivity/widget/productivity-widget-2',
+  'productivity-widget-3':
+    'application/productivity/widget/productivity-widget-3',
+  'productivity-widget-4':
+    'application/productivity/widget/productivity-widget-4',
+  'productivity-widget-5':
+    'application/productivity/widget/productivity-widget-5',
   'chat-1': 'ai-agents/chat/chat-1',
   'hero-1': 'marketing/hero/hero-1',
   'hero-2': 'marketing/hero/hero-2',

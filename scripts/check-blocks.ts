@@ -27,14 +27,23 @@ export type BlockRule = keyof typeof blockRules
 
 /** The group folders whose name opens the name of their blocks. */
 export const prefixedGroups = [
-  'settings',
+  'blog',
+  'crm',
+  'finance',
+  'gamification',
+  'productivity',
   'record-dialog',
   'record-properties',
-  'blog',
+  'settings',
 ]
 
 /** Categories that are a single group, so their own `shared/` serves one group. */
 const groupCategories = new Set(['data'])
+
+function groupOf(path: string) {
+  const [category = '', group] = path.split('/')
+  return groupCategories.has(category) ? category : group
+}
 
 export interface BlockFailure {
   block: string
@@ -235,8 +244,7 @@ export function checkBlocks({
     const fail = (rule: BlockRule, message: string, file = folder) =>
       failures.push({ block: item, rule, file, message })
 
-    const segments = path.split('/')
-    const prefix = prefixedGroups.find((group) => segments.includes(group))
+    const prefix = prefixedGroups.find((group) => group === groupOf(path))
     if (!/-[1-9]\d*$/.test(item)) fail('number', 'the name has no number')
     if (prefix && !item.startsWith(`${prefix}-`))
       fail('prefix', `the name does not start with ${prefix}`)

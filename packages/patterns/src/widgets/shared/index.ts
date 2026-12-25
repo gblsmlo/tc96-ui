@@ -24,6 +24,14 @@ export type {
   TrendIndicatorProps,
 } from './trend-indicator'
 export { TrendIndicator } from './trend-indicator'
+export type { WidgetActivityEntriesProps } from './widget-activity-entries'
+export { WidgetActivityEntries } from './widget-activity-entries'
+export type {
+  WidgetFrameProps,
+  WidgetLoadLabels,
+  WidgetLoadProps,
+} from './widget-frame'
+export { WidgetFrame } from './widget-frame'
 export type { WidgetPeriodToggleProps } from './widget-period-toggle'
 export { WidgetPeriodToggle } from './widget-period-toggle'
 export type { WidgetShellProps } from './widget-shell'

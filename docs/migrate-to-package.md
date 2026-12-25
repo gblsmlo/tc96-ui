@@ -247,6 +247,47 @@ export const { status: statusLabels, priority: priorityLabels } =
 - Installed copies of a block keep the texts they were installed with. The components they import from `@tc96/ui` change, so pass the texts to them.
 - The constants of the blocks lost the suffix: `recordGroupLabelsPtBr` is `recordGroupLabels`, `recordPreviewLabelsPtBr` is `recordPreviewLabels`, `recordPropertiesLabelsPtBr` is `recordPropertiesLabels` and `recordPropertiesDisplayLabelsPtBr` is `recordPropertiesDisplayLabels`.
 
+## 13. Widgets are blocks
+
+The CRM, Finance, Gamification and Productivity widgets left `@tc96/ui`. Each one is now a block: install it, and import it from its own folder. `AssetStatWidget`, `BalanceWidget`, `AssetList` and the shared pieces (`WidgetShell`, `Amount`, `StatList`, `ExpandableList` and the others) stay in the package.
+
+```bash
+npx @tc96/cli add finance-widget-1
+```
+
+```tsx
+import { FinanceWidget1 } from '@tc96/blocks/finance/widget/finance-widget-1'
+```
+
+| Before, from `@tc96/ui` | Now | Texts moved to `labels` |
+| --- | --- | --- |
+| `ActivityFeedWidget` | `crm-widget-1` | `emptyLabel` → `empty`, `listLabel` → `list` |
+| `ContactWidget` | `crm-widget-2` | `activitiesLabel` → `activities`, `emptyLabel` → `empty`, `channelLabels` → `email`, `phone`, `whatsapp` |
+| `DealsWidget` | `crm-widget-3` | `emptyLabel` → `empty`, `listLabel` → `list`, `ownerLabel` → `owner` |
+| `PipelineWidget` | `crm-widget-4` | `countLabel` → `count`, `listLabel` → `list`, `totalLabel` → `total` |
+| `BudgetWidget` | `finance-widget-1` | `limitLabel` → `limit`, `spentLabel` → `spent` |
+| `CashFlowWidget` | `finance-widget-2` | `chartLabel` → `chart`, `expensesLabel` → `expenses`, `incomeLabel` → `income`, `netLabel` → `net` |
+| `InvoiceStatusWidget` | `finance-widget-3` | `countLabel` → `count`, `totalLabel` → `total` |
+| `MarketShareWidget` | `finance-widget-4` | `trendLabels` → `trend` |
+| `RiskScoreWidget` | `finance-widget-5` | `highLabel` → `high`, `lowLabel` → `low`, `meterLabel` → `meter` |
+| `TransactionsWidget` | `finance-widget-6` | `emptyLabel` → `empty`, `listLabel` → `list` |
+| `AchievementsWidget` | `gamification-widget-1` | `countLabel` → `count`, `lockedLabel` → `locked`, `unlockedLabel` → `unlocked` |
+| `LevelWidget` | `gamification-widget-2` | `levelLabel` → `level`, `meterLabel` → `meter`, `remainingLabel` → `remaining`, `ringLabel` → `ring`, `totalLabel` → `total` |
+| `ProgressFooter` | `gamification-widget-3` | none |
+| `ProgressHud` | `gamification-widget-4` | `aria-label` → `title`, `achievementsLabel` → `achievements`, `levelLabel` → `level`, `meterLabel` → `meter`, `streakLabel` → `streak` |
+| `QuestsWidget` | `gamification-widget-5` | `doneLabel` → `done`, now "Done" |
+| `StreakWidget` | `gamification-widget-6` | `activeLabel` → `active`, `daysLabel` → `days`, `inactiveLabel` → `inactive`, `listLabel` → `list`, `todayLabel` → `today`, `weekLabel` → `week` |
+| `AgendaWidget` | `productivity-widget-1` | `emptyLabel` → `empty`, `listLabel` → `list` |
+| `ProjectCardWidget` | `productivity-widget-2` | `peopleLabel` → `people`, `progressLabel` → `progress`, `subtasksLabel` → `subtasks` |
+| `TaskProgressWidget` | `productivity-widget-3` | `chartLabel` → `chart`, `trendLabels` → `trend` |
+| `UpcomingEventWidget` | `productivity-widget-4` | `copyLabel` → `copy`, `joinLabel` → `join`, `timelineLabel` → `timeline` |
+| `WorldClockWidget` | `productivity-widget-5` | `label` → `title` |
+
+- Props with data keep their names. Texts are keys of `labels`; the keys you leave out stay in English.
+- Every widget takes `pending`, `error` and `onRetry`. A widget with one record (`crm-widget-2`, `finance-widget-5`, `gamification-widget-2` to `-4`, `productivity-widget-4`) also shows its skeleton until the record arrives.
+- Every widget is at least 320px wide (`min-w-80`). Give the column that much room, or let it scroll.
+- `ShareBar` and `XpMeter` ship with the blocks that draw them and are no longer exported by the package.
+
 ## Checklist
 
 - [ ] `@tc96/ui` is a dependency of every package that imports it
@@ -257,4 +298,5 @@ export const { status: statusLabels, priority: priorityLabels } =
 - [ ] no `xs` size is left on `Button`, `IconFrame` or `PersonProperty`, and no `Avatar` is sized by class
 - [ ] every component that writes a date, a number or money receives the `locale` of the app
 - [ ] an app that is not in English passes its texts to every component that brings one
+- [ ] no widget listed in [Widgets are blocks](#13-widgets-are-blocks) is imported from `@tc96/ui`
 - [ ] the typecheck passes

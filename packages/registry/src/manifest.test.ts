@@ -104,7 +104,8 @@ test('lists every replaced name in the migration guide', () => {
     resolve(import.meta.dir, '../../../docs/migrate-to-package.md'),
     'utf8',
   )
-  const section = guide.split('## 10. Block names that changed')[1] ?? ''
+  const section =
+    guide.split('## 10. Block names that changed')[1]?.split('\n## ')[0] ?? ''
   const rows = [...section.matchAll(/^\| `([^`]+)` \| (.+) \|$/gm)].map(
     ([, name = '', blocks = '']) => [
       name,
@@ -263,7 +264,7 @@ test('names the import that replaces a published item', () => {
 test('lists every block folder in blockSources', () => {
   const folders = [
     '*/*/*/index.ts',
-    'application/{auth,record-dialog,record-properties,settings}/*/*/index.ts',
+    'application/{auth,crm,finance,gamification,productivity,record-dialog,record-properties,settings}/*/*/index.ts',
     'marketing/blog/*/*/index.ts',
     '*/*/index.ts',
   ]
