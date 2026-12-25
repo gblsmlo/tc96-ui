@@ -4,9 +4,15 @@ import {
   type FlowStepAction,
   type FlowStepType,
   flowStepNodeSize,
+  outgoingOf,
   tidyTree,
 } from '@tc96/patterns/flow/canvas/core'
-import type { FlowEditorProps, FlowPosition, FlowStepValues } from './types'
+import type {
+  FlowEditorProps,
+  FlowPosition,
+  FlowStepInsertion,
+  FlowStepValues,
+} from './types'
 import type { FlowPageState } from './use-flow-page-state'
 
 const tidyGap: Record<FlowDirection, readonly [number, number]> = {
@@ -31,6 +37,25 @@ export function createFlowEditorHandlers(
   state: FlowPageState,
 ) {
   const selectedStep = steps.find((step) => step.id === selectedStepId)
+
+  const insertStep = (
+    type: FlowStepType,
+    { branch, connection, position, stepId }: Omit<FlowStepInsertion, 'anchor'>,
+  ) => {
+    if (state.locked) return
+    if (stepId === undefined || type.kind === 'trigger') {
+      if (position) onStepAdd?.(type, { position })
+      else onStepAdd?.(type)
+      return
+    }
+    const outgoing = branch ? [] : outgoingOf(stepId, connections)
+    onStepAdd?.(type, {
+      after: stepId,
+      connection:
+        connection ?? (outgoing.length === 1 ? outgoing[0] : undefined),
+      position,
+    })
+  }
 
   const deleteStep = (stepId: string) => {
     if (stepId === selectedStepId) state.closeInspector()
@@ -94,13 +119,15 @@ export function createFlowEditorHandlers(
 
   return {
     deleteStep,
-    onLibraryAdd: (type: FlowStepType) => {
-      if (!state.locked) onStepAdd?.(type)
-    },
+    insertStep,
+    onLibraryAdd: (type: FlowStepType) =>
+      insertStep(type, { stepId: selectedStep?.id }),
     onStepAction,
-    onStepDrop: (type: FlowStepType, position: FlowPosition) => {
-      if (!state.locked) onStepAdd?.(type, { position })
-    },
+    onStepDrop: (
+      type: FlowStepType,
+      position: FlowPosition,
+      connection?: FlowConnection,
+    ) => insertStep(type, { connection, position, stepId: connection?.source }),
     onSubmit,
     pendingDeleteName:
       steps.find((step) => step.id === state.pendingDelete)?.name ?? '',

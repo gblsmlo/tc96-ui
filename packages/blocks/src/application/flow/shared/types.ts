@@ -19,7 +19,9 @@ import type {
 import type {
   FlowRunCardLabels,
   FlowStepLibraryLabels,
+  FlowStepPickerLabels,
 } from '@tc96/patterns/flow/step-library/core'
+import type { FlowStepPicker } from '@tc96/patterns/flow/step-library/composition/step-picker/step-picker'
 import type { ComponentProps, ReactNode } from 'react'
 
 export type {
@@ -72,7 +74,7 @@ export interface FlowStepValues {
 }
 
 export interface FlowStepAddOptions {
-  /** Id of the parent step when the new step comes from a branch, the edge "+" or the create form. */
+  /** Id of the step the new one comes after: the selected step on a library click, or the source of the branch, the edge or the create form. */
   after?: string
   /** Connection to split when the step is inserted on an edge. */
   connection?: FlowConnection
@@ -80,6 +82,22 @@ export interface FlowStepAddOptions {
   position?: FlowPosition
   /** Values submitted by the create form. */
   values?: FlowStepValues
+}
+
+/** A request for a new step: the place on the screen and in the flow. */
+export interface FlowStepInsertion {
+  /** Element or point the step picker opens beside. */
+  anchor: ComponentProps<typeof FlowStepPicker>['anchor']
+  /** Starts a new path instead of splitting the only one that leaves the step. */
+  branch?: boolean
+  /** Connection to split. */
+  connection?: FlowConnection
+  /** The request came from the canvas controls. */
+  fromControls?: boolean
+  /** Position of a step with no connection. */
+  position?: FlowPosition
+  /** Id of the step the new one comes after. */
+  stepId?: string
 }
 
 export interface FlowAssistantConfig {
@@ -95,8 +113,12 @@ export interface FlowAssistantConfig {
   onRetry?: (messageId: string) => void
   /** Called with the text the user sends. */
   onSend: (text: string) => void
+  /** Called with `false` when the user closes the assistant. */
+  onOpenChange: (open: boolean) => void
   /** Called when a suggestion chip is chosen. */
   onSuggestion?: (suggestion: AssistantSuggestion) => void
+  /** Whether the assistant is open; the app opens it from its own button. */
+  open: boolean
   /** Suggestion chips shown before the first message. */
   suggestions?: readonly AssistantSuggestion[]
   /** Shows the typing indicator. */
@@ -104,17 +126,10 @@ export interface FlowAssistantConfig {
 }
 
 export interface FlowPageLabels {
-  actions: string
   add: string
   addStep: string
-  askAi: string
   assistantPlaceholder: string
   cancel: string
-  canvasGroup: string
-  clearDialogDescription: string
-  clearDialogTitle: string
-  clearResults: string
-  copyJson: string
   delete: string
   deleteConfirm: string
   deleteDialogDescription: (name: string, connections: number) => string
@@ -137,14 +152,16 @@ export interface FlowPageLabels {
   formOwnerNone: string
   formPath: string
   formType: string
+  /** Where the step picker adds, after a step and on one of its paths. */
+  insertAfter: (name: string, path?: string) => string
+  /** Where the step picker adds when the step has no connection. */
+  insertFree: string
   lock: string
   newStep: string
   next: string
   notAdded: string
   organizeTree: string
   redo: string
-  restoreExample: string
-  run: string
   runEmptyAction: string
   save: string
   snapToGrid: string
@@ -160,6 +177,8 @@ export interface FlowPageLabels {
   inspector?: ComponentProps<typeof FlowInspector>['labels']
   /** Partial labels passed to `FlowStepLibrary`. */
   library?: Partial<FlowStepLibraryLabels>
+  /** Partial labels passed to `FlowStepPicker`. */
+  picker?: Partial<FlowStepPickerLabels>
   /** Partial labels passed to `FlowRunCard`. */
   runCard?: Partial<FlowRunCardLabels>
   /** Partial labels passed to the shortcuts popover. */
@@ -167,7 +186,7 @@ export interface FlowPageLabels {
 }
 
 export interface FlowEditorProps {
-  /** Mounts the AI assistant card; without it the Ask AI button is not drawn. */
+  /** The AI assistant card over the canvas. */
   assistant?: FlowAssistantConfig
   /** Extra classes merged into the page root. */
   className?: string
@@ -181,15 +200,11 @@ export interface FlowEditorProps {
   loading?: boolean
   /** Entries of the inspector Logs tab. */
   logs?: readonly FlowLogEntry[]
-  /** Name of the workflow or agent, shown in the header. */
-  name: string
   /** Called when the user connects two steps on the canvas. */
   onConnect?: (connection: FlowConnectInput) => void
   /** Called with the whole list when connections change. */
   onConnectionsChange?: (connections: FlowConnection[]) => void
-  /** Called by Copy as JSON; without it the menu item is not rendered. */
-  onCopyJson?: () => void
-  /** Called by the run action. */
+  /** Called by the run action of the empty Logs tab. */
   onRun?: () => void
   /** Called with the step id when a step is selected, or `null` when the selection clears. */
   onSelectedStepChange?: (stepId: string | null) => void
@@ -209,8 +224,6 @@ export interface FlowEditorProps {
   owners?: readonly FlowOwner[]
   /** Last run summary shown in the library card; computed from `steps` when omitted. */
   run?: FlowRunSummary
-  /** Disables the run action and shows a spinner. */
-  running?: boolean
   /** Id of the selected step; the app owns the selection. */
   selectedStepId?: string | null
   /** Per-step counters of the inspector Status tab, keyed by step id. */

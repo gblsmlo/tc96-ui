@@ -10,7 +10,7 @@ export interface FlowToolButtonProps extends Omit<
   label: string
 }
 
-/** Outline icon button with a tooltip, used in the canvas controls and the page header. */
+/** Outline icon button with a tooltip, used in the canvas controls. */
 export function FlowToolButton({
   children,
   label,

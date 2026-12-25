@@ -18,12 +18,10 @@ export function useFlowPageState() {
   const [tab, setTab] = useState<FlowInspectorTab>('build')
   const [logFilter, setLogFilter] = useState<FlowLogFilter>('step')
   const [creation, setCreation] = useState<FlowCreation>({})
-  const [assistantOpen, setAssistantOpen] = useState(false)
   const [assistantExpanded, setAssistantExpanded] = useState(false)
   const [snapToGrid, setSnapToGrid] = useState(false)
   const [locked, setLocked] = useState(false)
   const [pendingDelete, setPendingDelete] = useState<string | null>(null)
-  const [confirmingClear, setConfirmingClear] = useState(false)
 
   const openInspector = useCallback(
     (next: FlowInspectorMode, context: FlowCreation = {}) => {
@@ -41,9 +39,7 @@ export function useFlowPageState() {
 
   return {
     assistantExpanded,
-    assistantOpen,
     closeInspector,
-    confirmingClear,
     creation,
     inspectorOpen,
     locked,
@@ -52,8 +48,6 @@ export function useFlowPageState() {
     openInspector,
     pendingDelete,
     setAssistantExpanded,
-    setAssistantOpen,
-    setConfirmingClear,
     setLocked,
     setLogFilter,
     setMode,
