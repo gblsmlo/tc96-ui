@@ -1,0 +1,63 @@
+{
+  "block": "records/document-editor/document-editor-1",
+  "domains": ["shared"],
+  "nodes": [
+    {
+      "id": "DocumentEditor1",
+      "from": "@tc96/blocks/records/document-editor/document-editor-1"
+    },
+    {
+      "id": "RichTextEditor",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "EditorTitle",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "ToastProvider",
+      "from": "@tc96/primitives/toast"
+    },
+    {
+      "id": "AlertDialog",
+      "from": "@tc96/primitives/alert-dialog"
+    },
+    {
+      "id": "AlertDialogPopup",
+      "from": "@tc96/primitives/alert-dialog"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "DocumentEditor1",
+      "child": "RichTextEditor",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "RichTextEditor",
+      "child": "EditorTitle",
+      "slot": "toolbar",
+      "cardinality": "one"
+    },
+    {
+      "parent": "DocumentEditor1",
+      "child": "ToastProvider",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "ToastProvider",
+      "child": "AlertDialog",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "AlertDialog",
+      "child": "AlertDialogPopup",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-records-document-editor--document-editor-1"
+}

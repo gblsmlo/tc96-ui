@@ -156,36 +156,6 @@ export const blockCatalog = {
     title: 'Dialog Onboarding',
     description: 'The steps inside a dialog, over the page the user is on.',
   },
-  'rich-text-editor-1': {
-    category: 'application',
-    title: 'Document Editor',
-    description:
-      'A plain document page with a fixed toolbar, counts, shortcuts and a view-only mode.',
-  },
-  'rich-text-editor-2': {
-    category: 'application',
-    title: 'Wiki Page Editor',
-    description:
-      'A page with a slash menu, mentions, tables, a heading outline and page settings.',
-  },
-  'rich-text-editor-3': {
-    category: 'application',
-    title: 'Contract Review Editor',
-    description:
-      'Tracks changes as suggestions, with a panel to accept, reject and export them.',
-  },
-  'rich-text-editor-4': {
-    category: 'application',
-    title: 'Collaborative Editor',
-    description:
-      'A shared page with presence, remote carets, comment threads and an offline queue.',
-  },
-  'rich-text-editor-5': {
-    category: 'application',
-    title: 'AI Writing Assistant Editor',
-    description:
-      'A page with an assistant card that runs tasks and proposes edits as suggestions.',
-  },
   'shortcuts-1': {
     category: 'application',
     title: 'Shortcut Launcher',
@@ -552,6 +522,41 @@ export const blockCatalog = {
     description:
       'Members with their role, pending invitations and the seats in use.',
     domain: 'team',
+  },
+  'document-editor-1': {
+    category: 'records',
+    title: 'Document Editor',
+    description:
+      'A plain document page with a fixed toolbar, counts, shortcuts and a view-only mode.',
+    domain: 'documents',
+  },
+  'document-editor-2': {
+    category: 'records',
+    title: 'Wiki Page Editor',
+    description:
+      'A page with a slash menu, mentions, tables, a heading outline and page settings.',
+    domain: 'documents',
+  },
+  'document-editor-3': {
+    category: 'records',
+    title: 'Contract Review Editor',
+    description:
+      'Tracks changes as suggestions, with a panel to accept, reject and export them.',
+    domain: 'legal',
+  },
+  'document-editor-4': {
+    category: 'records',
+    title: 'Collaborative Editor',
+    description:
+      'A shared page with presence, remote carets, comment threads and an offline queue.',
+    domain: 'documents',
+  },
+  'document-editor-5': {
+    category: 'records',
+    title: 'AI Writing Assistant Editor',
+    description:
+      'A page with an assistant card that runs tasks and proposes edits as suggestions.',
+    domain: 'documents',
   },
   'record-dialog-calendar-1': {
     category: 'records',

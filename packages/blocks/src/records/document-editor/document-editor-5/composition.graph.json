@@ -1,0 +1,43 @@
+{
+  "block": "records/document-editor/document-editor-5",
+  "domains": ["saas"],
+  "nodes": [
+    {
+      "id": "DocumentEditor5",
+      "from": "@tc96/blocks/records/document-editor/document-editor-5"
+    },
+    {
+      "id": "RichTextEditor",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "Button",
+      "from": "@tc96/primitives/button"
+    },
+    {
+      "id": "Badge",
+      "from": "@tc96/primitives/badge"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "DocumentEditor5",
+      "child": "RichTextEditor",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "DocumentEditor5",
+      "child": "Button",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "DocumentEditor5",
+      "child": "Badge",
+      "slot": "children",
+      "cardinality": "many"
+    }
+  ],
+  "reference": "blocks-records-document-editor--document-editor-5"
+}

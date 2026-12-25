@@ -206,11 +206,17 @@ A block you already installed keeps working: nothing in your repository changes.
 | `record-properties-notes` | `record-properties-notes-1` |
 | `record-properties-projects` | `record-properties-projects-1` |
 | `revenue` | `revenue-1`, `revenue-2` |
+| `rich-text-editor-1` | `document-editor-1` |
+| `rich-text-editor-2` | `document-editor-2` |
+| `rich-text-editor-3` | `document-editor-3` |
+| `rich-text-editor-4` | `document-editor-4` |
+| `rich-text-editor-5` | `document-editor-5` |
 | `support` | `support-1`, `support-2` |
 | `tasks` | `tasks-1`, `tasks-2` |
 | `team` | `team-1` |
 
 - `card-*` and `list-*` were named after a layout. Four of them repeated another block and point to it: `card-2`, `card-4`, `list-3` and `list-4`. The texts and props of the new block are its own.
+- `document-editor-4` has no replay button: `replay` left its labels and the `room` it takes. The room of `createLocalRoom` still has `replay()`.
 - An item with several new names was one block with several screens. Install the ones you use.
 - The component, its props type, the definition and the parts follow the new name: `Inventory`, `inventoryDefinition` and `inventoryParts` are `Inventory1`, `inventory1Definition` and `inventory1Parts` in `inventory-1`.
 - The Auth blocks keep their names and move into the folder of their group: `auth/login-1` is `auth/login/login-1`.
