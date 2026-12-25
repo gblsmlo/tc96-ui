@@ -122,7 +122,7 @@ test.each([
   expect(rulesOf(report)).toContain('title')
 })
 
-test.each(['board', 'card', 'grid', 'list', 'table'])(
+test.each(['board', 'card', 'grid', 'list', 'table', 'timeline'])(
   'a group named after the layout %s fails',
   async (group) => {
     const report = await check(

@@ -1,0 +1,73 @@
+{
+  "block": "records/record-activity/record-activity-1",
+  "domains": ["saas"],
+  "nodes": [
+    {
+      "id": "RecordActivity1",
+      "from": "@tc96/blocks/records/record-activity/record-activity-1"
+    },
+    {
+      "id": "ActivityGroup",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "ActivityItem",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "StateSurface",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "Avatar",
+      "from": "@tc96/primitives/avatar"
+    },
+    {
+      "id": "Badge",
+      "from": "@tc96/primitives/badge"
+    },
+    {
+      "id": "Button",
+      "from": "@tc96/primitives/button"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "RecordActivity1",
+      "child": "StateSurface",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "StateSurface",
+      "child": "Button",
+      "slot": "actions",
+      "cardinality": "one"
+    },
+    {
+      "parent": "RecordActivity1",
+      "child": "ActivityGroup",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "ActivityGroup",
+      "child": "ActivityItem",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "ActivityItem",
+      "child": "Avatar",
+      "slot": "leading",
+      "cardinality": "one"
+    },
+    {
+      "parent": "ActivityItem",
+      "child": "Badge",
+      "slot": "children",
+      "cardinality": "many"
+    }
+  ],
+  "reference": "blocks-records-record-activity--record-activity-1"
+}

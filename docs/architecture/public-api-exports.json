@@ -2375,6 +2375,22 @@
     "wizardStepStatus",
     "wizardStepStatuses"
   ],
+  "block:approval-1": [
+    "Approval1",
+    "Approval1Labels",
+    "Approval1Owner",
+    "Approval1Props",
+    "Approval1Status",
+    "Approval1Step"
+  ],
+  "block:changelog-1": [
+    "Changelog1",
+    "Changelog1ChangeType",
+    "Changelog1Entry",
+    "Changelog1Labels",
+    "Changelog1Props",
+    "Changelog1Release"
+  ],
   "block:dashboard-1": [
     "Dashboard1",
     "Dashboard1CapacityPoint",
@@ -2537,18 +2553,6 @@
     "Onboarding1Props",
     "OnboardingStep"
   ],
-  "block:onboarding-2": [
-    "Onboarding2",
-    "Onboarding2Labels",
-    "Onboarding2Props",
-    "OnboardingStep"
-  ],
-  "block:onboarding-3": [
-    "Onboarding3",
-    "Onboarding3Labels",
-    "Onboarding3Props",
-    "OnboardingStep"
-  ],
   "block:project-start-1": [
     "ProjectStart1",
     "ProjectStart1Labels",
@@ -2565,36 +2569,6 @@
     "TeamInvite1",
     "TeamInvite1Labels",
     "TeamInvite1Props"
-  ],
-  "block:timeline-1": [
-    "Timeline1",
-    "Timeline1Attachment",
-    "Timeline1Event",
-    "Timeline1Labels",
-    "Timeline1Props"
-  ],
-  "block:timeline-2": [
-    "Timeline2",
-    "Timeline2ChangeType",
-    "Timeline2Entry",
-    "Timeline2Labels",
-    "Timeline2Props",
-    "Timeline2Release"
-  ],
-  "block:timeline-3": [
-    "Timeline3",
-    "Timeline3Labels",
-    "Timeline3Owner",
-    "Timeline3Props",
-    "Timeline3Status",
-    "Timeline3Step"
-  ],
-  "block:timeline-4": [
-    "Timeline4",
-    "Timeline4Actor",
-    "Timeline4Entry",
-    "Timeline4Labels",
-    "Timeline4Props"
   ],
   "block:view-settings-1": [
     "ViewSettings1",
@@ -3170,6 +3144,14 @@
     "DocumentEditor5StepKind",
     "DocumentEditor5Task",
     "planAction"
+  ],
+  "block:record-activity-1": [
+    "RecordActivity1",
+    "RecordActivity1Attachment",
+    "RecordActivity1Event",
+    "RecordActivity1Labels",
+    "RecordActivity1Props",
+    "RecordActivity1Status"
   ],
   "block:record-dialog-calendar-1": [
     "RECORD_DIALOG_CALENDAR_TIME_ZONE",

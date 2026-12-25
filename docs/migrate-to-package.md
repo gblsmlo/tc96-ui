@@ -200,6 +200,8 @@ A block you already installed keeps working: nothing in your repository changes.
 | `record-dialog-document-2` | `record-dialog-documents-2` |
 | `record-dialog-document-3` | `record-dialog-documents-3` |
 | `record-dialog-legal` | `record-dialog-legal-1` |
+| `onboarding-2` | `onboarding-1` |
+| `onboarding-3` | `onboarding-1` |
 | `record-dialog-task-1` | `record-dialog-tasks-1` |
 | `record-dialog-task-2` | `record-dialog-tasks-2` |
 | `record-properties-calendar` | `record-properties-calendar-1` |
@@ -217,13 +219,18 @@ A block you already installed keeps working: nothing in your repository changes.
 | `support` | `support-1`, `support-2` |
 | `tasks` | `tasks-1`, `tasks-2` |
 | `team` | `team-1` |
+| `timeline-1` | `record-activity-1` |
+| `timeline-2` | `changelog-1` |
+| `timeline-3` | `approval-1` |
+| `timeline-4` | `record-activity-1` |
 
 - `card-*` and `list-*` were named after a layout. Four of them repeated another block and point to it: `card-2`, `card-4`, `list-3` and `list-4`. The texts and props of the new block are its own.
+- `timeline-4` was the activity of `timeline-1` in a side panel: put `record-activity-1` in a `Sheet`. `onboarding-2` and `onboarding-3` were the steps of `onboarding-1` in a card and in a dialog.
 - `document-editor-4` has no replay button: `replay` left its labels and the `room` it takes. The room of `createLocalRoom` still has `replay()`.
 - An item with several new names was one block with several screens. Install the ones you use.
 - The component, its props type, the definition and the parts follow the new name: `Inventory`, `inventoryDefinition` and `inventoryParts` are `Inventory1`, `inventory1Definition` and `inventory1Parts` in `inventory-1`.
 - The Auth blocks keep their names and move into the folder of their group: `auth/login-1` is `auth/login/login-1`.
-- Every block is now installed at `<category>/<group>/<block>`: `timeline/timeline-1` is `application/timeline/timeline-1`, `settings/account/settings-account-1` is `settings/settings-account/settings-account-1` and `tasks/tasks-1` is `data/tasks/tasks-1`. The CLI does not move a copy you already have: install the block again, carry your edits over and delete the old folder.
+- Every block is now installed at `<category>/<group>/<block>`: `flow/flow-1` is `application/flow/flow-1`, `settings/account/settings-account-1` is `settings/settings-account/settings-account-1` and `tasks/tasks-1` is `data/tasks/tasks-1`. The CLI does not move a copy you already have: install the block again, carry your edits over and delete the old folder.
 - `app-shell-*`, `navbar-*`, `layout-*` and `single-shell-1` left the catalog with no new name. Build the frame of the app with the `app-shell` and `navbar` patterns.
 - `empty-state-1`, `empty-state-2` and `empty-state-6` left the catalog with no new name. Build them with `StateSurface`: kind `empty` for the first and `no-result` for the second, with the buttons, links or suggested searches in `actions`, and one `StateSurface` per tab for the last. `empty-state-5` repeated `settings-integration-6`. Installed copies do not change.
 - `stats-1` to `stats-8` (`stats-finance` before) left the catalog with no new name. Build the row of numbers with `MetricWidget` in a `Grid`. Installed copies do not change.

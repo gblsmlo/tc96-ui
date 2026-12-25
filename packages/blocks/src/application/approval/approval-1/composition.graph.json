@@ -1,0 +1,63 @@
+{
+  "block": "application/approval/approval-1",
+  "domains": ["saas"],
+  "nodes": [
+    {
+      "id": "Approval1",
+      "from": "@tc96/blocks/application/approval/approval-1"
+    },
+    {
+      "id": "StateSurface",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "ScrollArea",
+      "from": "@tc96/primitives/scroll-area"
+    },
+    {
+      "id": "Avatar",
+      "from": "@tc96/primitives/avatar"
+    },
+    {
+      "id": "Badge",
+      "from": "@tc96/primitives/badge"
+    },
+    {
+      "id": "Button",
+      "from": "@tc96/primitives/button"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "Approval1",
+      "child": "StateSurface",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Approval1",
+      "child": "ScrollArea",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Approval1",
+      "child": "Avatar",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Approval1",
+      "child": "Badge",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Approval1",
+      "child": "Button",
+      "slot": "children",
+      "cardinality": "many"
+    }
+  ],
+  "reference": "blocks-application-approval--approval-1"
+}

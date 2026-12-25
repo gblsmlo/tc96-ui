@@ -63,7 +63,7 @@ export interface BlockReport {
   failures: BlockFailure[]
 }
 
-const layouts = new Set(['board', 'card', 'grid', 'list', 'table'])
+const layouts = new Set(['board', 'card', 'grid', 'list', 'table', 'timeline'])
 const states = new Set(['empty', 'empty-state', 'error', 'loading', 'skeleton'])
 
 const exceptionsPath = 'scripts/block-exceptions.json'
