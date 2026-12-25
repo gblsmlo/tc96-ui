@@ -80,6 +80,9 @@ const kebab = (text: string) =>
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, '-')
 
+/** The page of a group in the sidebar: a record dialog shows only its subject. */
+const pageOf = (group: string) => group.replace(/^record-dialog-/, '')
+
 const parsed = new Map<string, ts.SourceFile>()
 
 function parse(file: string) {
@@ -299,10 +302,10 @@ export function checkBlocks({
         fail('page', `the page "${story.title}" has a level more`, story.file)
       if (label !== Reflect.get(blockCategories, category))
         fail('category', `the sidebar says "${label}"`, story.file)
-      if (kebab(word) !== group)
+      if (kebab(word) !== pageOf(group))
         fail(
           'group',
-          `the group is "${group}", the sidebar "${word}"`,
+          `the page is "${pageOf(group)}", the sidebar "${word}"`,
           story.file,
         )
       const file = `${category}/${group}/${group}.stories.tsx`

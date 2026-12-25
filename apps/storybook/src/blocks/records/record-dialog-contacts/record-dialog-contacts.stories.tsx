@@ -19,7 +19,7 @@ const meta = {
   },
   component: RecordDialogContacts1Block,
   parameters: { layout: 'padded' },
-  title: 'Blocks/Records/Record Dialog Contacts',
+  title: 'Blocks/Records/Contacts',
 } satisfies Meta<typeof RecordDialogContacts1Block>
 
 export default meta
