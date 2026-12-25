@@ -12,6 +12,7 @@ import {
   wizardArgs,
   wizardArgTypes,
   WizardCanvas,
+  wizardParameters,
   type WizardStoryArgs,
 } from './wizard-fixtures'
 
@@ -20,7 +21,10 @@ const meta = preview.type<{ args: WizardStoryArgs }>().meta({
   argTypes: wizardArgTypes,
   component: metaComponent<WizardStoryArgs>(Wizard),
   decorators: [WizardCanvas],
-  parameters: { controls: { exclude: ['onNext', 'onValueChange'] } },
+  parameters: {
+    ...wizardParameters,
+    controls: { exclude: ['onNext', 'onValueChange'] },
+  },
   render: (args) => <ComposedWizard key={args.value} {...args} />,
   subcomponents: { WizardFooter, WizardNext, WizardPrevious },
   tags: ['autodocs'],

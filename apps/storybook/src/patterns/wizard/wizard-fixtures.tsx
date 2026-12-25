@@ -74,10 +74,12 @@ export const wizardArgTypes = {
 } as const
 
 export const WizardCanvas: Decorator = (Story) => (
-  <div className="mx-auto w-full max-w-4xl p-8">
+  <div className="mx-auto w-full max-w-[800px]">
     <Story />
   </div>
 )
+
+export const wizardParameters = { layout: 'padded' } as const
 
 export function ComposedWizard({
   descriptions,
@@ -139,9 +141,11 @@ export function ReviewWithEditButton() {
       value={value}
     >
       {value === 'review' ? (
-        <Button onClick={() => setValue('type')} variant="outline">
-          Editar tipo
-        </Button>
+        <WizardFooter>
+          <Button onClick={() => setValue('type')} variant="outline">
+            Editar tipo
+          </Button>
+        </WizardFooter>
       ) : (
         <p>Conteúdo</p>
       )}

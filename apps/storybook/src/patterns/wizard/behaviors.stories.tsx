@@ -7,6 +7,7 @@ import {
   ReviewWithEditButton,
   wizardArgs,
   WizardCanvas,
+  wizardParameters,
   type WizardStoryArgs,
 } from './wizard-fixtures'
 
@@ -14,6 +15,7 @@ const meta = preview.type<{ args: WizardStoryArgs }>().meta({
   args: { ...wizardArgs, onValueChange: fn() },
   component: metaComponent<WizardStoryArgs>(Wizard),
   decorators: [WizardCanvas],
+  parameters: wizardParameters,
   render: (args) => <ComposedWizard {...args} />,
   tags: ['!autodocs'],
   title: 'Patterns/Wizard/Behaviors',
