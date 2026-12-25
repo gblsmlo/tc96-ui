@@ -34,6 +34,10 @@ export const prefixedGroups = [
   'record-dialog',
   'record-properties',
   'settings',
+  'settings',
+  'record-dialog',
+  'record-properties',
+  'blog',
 ]
 
 /** Categories that are a single group, so their own `shared/` serves one group. */

@@ -265,6 +265,8 @@ test('lists every block folder in blockSources', () => {
   const folders = [
     '*/*/*/index.ts',
     'application/{auth,crm,finance,gamification,productivity,record-dialog,record-properties,settings}/*/*/index.ts',
+    'application/{auth,record-dialog,record-properties,settings}/*/*/index.ts',
+    'marketing/blog/*/*/index.ts',
     '*/*/index.ts',
   ]
     .flatMap((pattern) => [

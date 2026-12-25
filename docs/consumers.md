@@ -98,6 +98,7 @@ The `blocks` alias only needs to resolve when you install a block. When `helpers
 ## Blocks
 
 179 blocks. A block is installed and then edited. It lands in `blocks/<group>/<block>`, or `blocks/<group>/<entity>/<block>` when the group holds several entities (Auth, Settings, CRM), and is imported from its own folder:
+162 blocks. A block is installed and then edited. It lands in `blocks/<group>/<block>`, or `blocks/<group>/<entity>/<block>` when the group holds several entities (Auth, Settings), and is imported from its own folder:
 
 ```bash
 npx @tc96/cli add login-1 card-1
@@ -127,6 +128,8 @@ import { Card1 } from '@tc96/blocks/card/card-1'
 | Record preview | `record-preview-1` (groups), `record-preview-2` (tabs), `record-preview-3` (documents, with a cover), each with one schema per variation | 3 |
 | Record properties | One block per entity: `record-properties-calendar-1`, `record-properties-contacts-1`, `record-properties-leads-1`, `record-properties-legal-1`, `record-properties-notes-1`, `record-properties-projects-1` | 6 |
 | Chat | `chat-1` | 1 |
+| Hero | `hero-1` (product pitch beside the product art), `hero-2` (integrations over an isometric grid) | 2 |
+| Blog | `blog-section-1` (post index grid), `blog-section-2` (cover story cards) | 2 |
 | Data | One block per domain: `calendar-1`, `documents-1`, `documents-2`, `inbox-1`, `inventory-1`, `marketing-1`, `projects`, `team-1`. One block per kind of record: `crm-1` (people), `crm-2` (companies), `crm-3` (leads); `finance-1` (entries), `finance-2` (receivables), `finance-3` (statement), `finance-4` (payments), `finance-5` (client money); `legal-1` (matters), `legal-2` (deadlines), `legal-3` (publications), `legal-4` (court monitoring), `legal-5` (contracts), `legal-6` (fees), `legal-7` (clients); `revenue-1` (renewals), `revenue-2` (regions); `support-1` (tickets), `support-2` (routing rules); `tasks-1` (flat list), `tasks-2` (with sub-tasks) | 29 |
 
 The numbers are those of the current version; `tc96 --help` lists the items of the one you run. Looking for an older name? See [Block names that changed](./migrate-to-package.md#10-block-names-that-changed).

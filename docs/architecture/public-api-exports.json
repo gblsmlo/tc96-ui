@@ -3297,6 +3297,36 @@
     "Chat1Starter",
     "Chat1UserMessage"
   ],
+  "block:hero-1": [
+    "Hero1",
+    "Hero1Action",
+    "Hero1Announcement",
+    "Hero1Highlight",
+    "Hero1Props"
+  ],
+  "block:hero-2": [
+    "Hero2",
+    "Hero2Action",
+    "Hero2Feature",
+    "Hero2Integration",
+    "Hero2Labels",
+    "Hero2Props"
+  ],
+  "block:blog-section-1": [
+    "BlogSection1",
+    "BlogSection1Author",
+    "BlogSection1Cover",
+    "BlogSection1Labels",
+    "BlogSection1Post",
+    "BlogSection1Props"
+  ],
+  "block:blog-section-2": [
+    "BlogSection2",
+    "BlogSection2Cover",
+    "BlogSection2Labels",
+    "BlogSection2Props",
+    "BlogSection2Story"
+  ],
   "block:support-1": [
     "Support1",
     "Support1Props",
