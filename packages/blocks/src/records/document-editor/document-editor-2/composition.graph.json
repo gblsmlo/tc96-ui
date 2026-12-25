@@ -1,0 +1,43 @@
+{
+  "block": "records/document-editor/document-editor-2",
+  "domains": ["saas"],
+  "nodes": [
+    {
+      "id": "DocumentEditor2",
+      "from": "@tc96/blocks/records/document-editor/document-editor-2"
+    },
+    {
+      "id": "RichTextEditor",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "AlertDialog",
+      "from": "@tc96/primitives/alert-dialog"
+    },
+    {
+      "id": "AlertDialogPopup",
+      "from": "@tc96/primitives/alert-dialog"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "DocumentEditor2",
+      "child": "RichTextEditor",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "DocumentEditor2",
+      "child": "AlertDialog",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "AlertDialog",
+      "child": "AlertDialogPopup",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-records-document-editor--document-editor-2"
+}

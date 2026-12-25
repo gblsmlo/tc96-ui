@@ -108,14 +108,13 @@ import { Login1 } from '@tc96/blocks/auth/login/login-1'
 import { Jobs1 } from '@tc96/blocks/application/jobs/jobs-1'
 ```
 
-### Application (34)
+### Application (29)
 
 - `dashboard-1` Fulfillment Exceptions Dashboard · `dashboard-2` Retail Revenue Dashboard · `dashboard-3` Crew Coverage Dashboard · `dashboard-4` Module Tracker Dashboard · `dashboard-5` Legal Workload Dashboard · `dashboard-6` CRM Summary Dashboard · `dashboard-7` Finance Dashboard
 - `empty-state-1` Data Import Empty State · `empty-state-2` No Results Empty State · `empty-state-3` First Project Empty State · `empty-state-4` Invite Teammate Empty State · `empty-state-5` Connect Services Empty State · `empty-state-6` Setup Tabs Empty State
 - `flow-1` Automation Workflow Editor · `flow-2` AI Agent Tree Builder
 - `jobs-1` Recommended Jobs
 - `onboarding-1` Sidebar Stepper Onboarding · `onboarding-2` Centered Card Onboarding · `onboarding-3` Dialog Onboarding
-- `rich-text-editor-1` Document Editor · `rich-text-editor-2` Wiki Page Editor · `rich-text-editor-3` Contract Review Editor · `rich-text-editor-4` Collaborative Editor · `rich-text-editor-5` AI Writing Assistant Editor
 - `shortcuts-1` Shortcut Launcher
 - `timeline-1` Activity Timeline · `timeline-2` Changelog Timeline · `timeline-3` Approval Track · `timeline-4` Activity Sheet
 - `view-settings-1` View Settings Without Layouts · `view-settings-2` View Settings With Layout Tabs · `view-settings-3` View Settings With Stacked Tabs · `view-settings-4` View Settings With Option Icons · `view-settings-5` View Settings As Separate Menus
@@ -141,8 +140,9 @@ import { Jobs1 } from '@tc96/blocks/application/jobs/jobs-1'
 - `settings-security-1` Privacy Settings
 - `settings-workspace-1` Workspace Settings · `settings-workspace-2` Member Settings
 
-### Records (30)
+### Records (35)
 
+- `document-editor-1` Document Editor · `document-editor-2` Wiki Page Editor · `document-editor-3` Contract Review Editor · `document-editor-4` Collaborative Editor · `document-editor-5` AI Writing Assistant Editor
 - `record-dialog-calendar-1` Calendar Event Dialog
 - `record-dialog-contacts-1` Contact Dialog
 - `record-dialog-documents-1` Note Dialog · `record-dialog-documents-2` Page Dialog · `record-dialog-documents-3` Weblink Dialog

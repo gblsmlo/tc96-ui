@@ -1,0 +1,53 @@
+{
+  "block": "records/document-editor/document-editor-4",
+  "domains": ["saas"],
+  "nodes": [
+    {
+      "id": "DocumentEditor4",
+      "from": "@tc96/blocks/records/document-editor/document-editor-4"
+    },
+    {
+      "id": "RichTextEditor",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "Popover",
+      "from": "@tc96/primitives/popover"
+    },
+    {
+      "id": "PopoverPopup",
+      "from": "@tc96/primitives/popover"
+    },
+    {
+      "id": "Avatar",
+      "from": "@tc96/primitives/avatar"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "DocumentEditor4",
+      "child": "RichTextEditor",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "DocumentEditor4",
+      "child": "Popover",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Popover",
+      "child": "PopoverPopup",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "DocumentEditor4",
+      "child": "Avatar",
+      "slot": "children",
+      "cardinality": "many"
+    }
+  ],
+  "reference": "blocks-records-document-editor--document-editor-4"
+}

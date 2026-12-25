@@ -755,7 +755,7 @@ Decidido em 2026-11-24, a pedido do dono: barra, barra segmentada, barra empilha
 
 ## Rich Text Editor: base dos blocos de editor
 
-Decidido em 2026-11-24: o pattern `rich-text-editor` continua no lugar, com as páginas `Patterns/Rich Text Editor/*`, e passa a ser a base de cinco blocos em `Blocks/Application/Rich Text Editor` (documento, wiki, revisão de contrato, edição colaborativa e assistente de escrita). Os blocos importam o pattern por caminho de arquivo; o pattern nunca importa um bloco.
+Decidido em 2026-11-24: o pattern `rich-text-editor` continua no lugar, com as páginas `Patterns/Rich Text Editor/*`, e passa a ser a base de cinco blocos em `Blocks/Application/Rich Text Editor`, desde 2026-12-25 `Blocks/Records/Document Editor` ([ADR 0025](../../.specs/adr/0025-document-editors-in-records.md)) (documento, wiki, revisão de contrato, edição colaborativa e assistente de escrita). Os blocos importam o pattern por caminho de arquivo; o pattern nunca importa um bloco.
 
 - **Extensão, sem quebra:** `useRichTextEditor` cria o editor fora do componente e `RichTextEditor` aceita `editor`, `readOnly`, `floatingToolbar`, `toolbar` e `children` (os dois últimos montam dentro do `Plate`, para usar hooks do editor), além de `features` (`h1`, `align`, `plugins`, `skipInitialization`) no editor interno. Sem essas props o comportamento é o anterior. `h1` e `align` são opt-in: o vocabulário padrão segue sem `h1`, que continua reservado ao `EditorTitle`.
 - **Barra fixa:** as peças da barra (`RichTextToolbar`, `RichTextMarkButton`, `RichTextBlockButton`, `RichTextBlockSelect`, `RichTextAlignButton`, `RichTextExtraBlockButton`, `RichTextHistoryButton`, `RichTextLinkButton`) saem do pattern; a barra flutuante usa as mesmas.
