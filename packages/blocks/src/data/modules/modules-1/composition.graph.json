@@ -1,0 +1,43 @@
+{
+  "block": "data/modules/modules-1",
+  "domains": ["saas"],
+  "nodes": [
+    {
+      "id": "Modules1",
+      "from": "@tc96/blocks/data/modules/modules-1"
+    },
+    {
+      "id": "Collection",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "Avatar",
+      "from": "@tc96/primitives/avatar"
+    },
+    {
+      "id": "Input",
+      "from": "@tc96/primitives/input"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "Modules1",
+      "child": "Collection",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Modules1",
+      "child": "Avatar",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Modules1",
+      "child": "Input",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-data-modules--modules-1"
+}

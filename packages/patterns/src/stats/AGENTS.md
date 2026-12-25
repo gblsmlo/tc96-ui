@@ -51,7 +51,7 @@ bun run typecheck && bun run lint && bun run public-api:check
 cd apps/storybook && bunx vitest run --project=storybook --project=storybook-dark src/patterns/stats/
 ```
 
-The card has no event of its own, so there is no Behaviors story. What a prop gives is a test in `metric-widget.test.tsx`; the positions are in `measures.stories.tsx`, hidden from the sidebar. What the consumer puts in `aside`, `children`, `trailing` or `changeLabel` is another component and gets no story here; the templates and `dashboard-4` show it.
+The card has no event of its own, so there is no Behaviors story. What a prop gives is a test in `metric-widget.test.tsx`; the positions are in `measures.stories.tsx`, hidden from the sidebar. What the consumer puts in `aside`, `children`, `trailing` or `changeLabel` is another component and gets no story here; the templates and `revenue-dashboard-1` show it.
 
 ## Pointers
 

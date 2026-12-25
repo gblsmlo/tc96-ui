@@ -4,6 +4,7 @@ export const blockCategories = {
   auth: 'Auth',
   settings: 'Settings',
   records: 'Records',
+  dashboards: 'Dashboards',
   widgets: 'Widgets',
   data: 'Data',
   'ai-agents': 'AI & Agents',
@@ -51,52 +52,6 @@ export const blockCatalog = {
     title: 'Version History',
     description:
       'One row per release, with its date and a badge per kind of change.',
-  },
-  'dashboard-1': {
-    category: 'application',
-    title: 'Fulfillment Exceptions Dashboard',
-    description:
-      'KPIs, warehouse capacity, exception reasons and a filterable table of exceptions.',
-  },
-  'dashboard-2': {
-    category: 'application',
-    title: 'Retail Revenue Dashboard',
-    description:
-      'KPIs with sparklines, sales against plan, channel mix and a sortable table of orders.',
-  },
-  'dashboard-3': {
-    category: 'application',
-    title: 'Crew Coverage Dashboard',
-    description:
-      'KPIs, a supply forecast, a queue of actions and a crew table with coverage progress.',
-    domain: 'team',
-  },
-  'dashboard-4': {
-    category: 'application',
-    title: 'Module Tracker Dashboard',
-    description:
-      'Metric cards and a filterable, sortable table of modules with progress and favorites.',
-  },
-  'dashboard-5': {
-    category: 'application',
-    title: 'Legal Workload Dashboard',
-    description:
-      'The queue by bucket, the due days and lists of appointments, deadlines and publications.',
-    domain: 'legal',
-  },
-  'dashboard-6': {
-    category: 'application',
-    title: 'CRM Summary Dashboard',
-    description:
-      'Summary metrics, the pipeline funnel, the loss reasons and a table of stages.',
-    domain: 'crm',
-  },
-  'dashboard-7': {
-    category: 'application',
-    title: 'Finance Dashboard',
-    description:
-      'Balance, cash flow by month, income and expense by category, receivables and client money.',
-    domain: 'finance',
   },
   'flow-1': {
     category: 'application',
@@ -715,6 +670,47 @@ export const blockCatalog = {
     description:
       'The main facts of a record as a grid of tiles, each with an optional badge, avatar stack or icon.',
   },
+  'crm-dashboard-1': {
+    category: 'dashboards',
+    title: 'CRM Summary Dashboard',
+    description:
+      'Summary metrics, the pipeline funnel, the loss reasons and a table of stages.',
+    domain: 'crm',
+  },
+  'finance-dashboard-1': {
+    category: 'dashboards',
+    title: 'Finance Dashboard',
+    description:
+      'Balance, cash flow by month, income and expense by category, receivables and client money.',
+    domain: 'finance',
+  },
+  'fulfillment-dashboard-1': {
+    category: 'dashboards',
+    title: 'Fulfillment Exceptions Dashboard',
+    description:
+      'KPIs, warehouse capacity, exception reasons and a filterable table of exceptions.',
+  },
+  'legal-dashboard-1': {
+    category: 'dashboards',
+    title: 'Legal Workload Dashboard',
+    description:
+      'The queue by bucket, the due days and lists of appointments, deadlines and publications.',
+    domain: 'legal',
+  },
+  'revenue-dashboard-1': {
+    category: 'dashboards',
+    title: 'Retail Revenue Dashboard',
+    description:
+      'KPIs with sparklines, sales against plan, channel mix and a sortable table of orders.',
+    domain: 'revenue',
+  },
+  'team-dashboard-1': {
+    category: 'dashboards',
+    title: 'Crew Coverage Dashboard',
+    description:
+      'KPIs, a supply forecast, a queue of actions and a crew table with coverage progress.',
+    domain: 'team',
+  },
   'crm-widget-1': {
     category: 'widgets',
     title: 'Recent Activity Widget',
@@ -1043,6 +1039,13 @@ export const blockCatalog = {
     title: 'Project Tasks',
     description:
       'The tasks of the projects, as a delivery queue or as the board of the team.',
+    domain: 'projects',
+  },
+  'modules-1': {
+    category: 'data',
+    title: 'Module Tracker',
+    description:
+      'The modules of a product in a table, with progress, owner, delivery window and favorites.',
     domain: 'projects',
   },
   'revenue-1': {

@@ -1,0 +1,33 @@
+{
+  "block": "dashboards/legal-dashboard/legal-dashboard-1",
+  "domains": ["lawtech"],
+  "nodes": [
+    {
+      "id": "LegalDashboard1",
+      "from": "@tc96/blocks/dashboards/legal-dashboard/legal-dashboard-1"
+    },
+    {
+      "id": "StateSurface",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "Badge",
+      "from": "@tc96/primitives/badge"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "LegalDashboard1",
+      "child": "StateSurface",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "LegalDashboard1",
+      "child": "Badge",
+      "slot": "children",
+      "cardinality": "many"
+    }
+  ],
+  "reference": "blocks-dashboards-legal--legal-dashboard-1"
+}

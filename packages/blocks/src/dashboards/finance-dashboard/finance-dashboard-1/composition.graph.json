@@ -1,0 +1,125 @@
+{
+  "block": "dashboards/finance-dashboard/finance-dashboard-1",
+  "domains": ["fintech"],
+  "nodes": [
+    {
+      "id": "FinanceDashboard1",
+      "from": "@tc96/blocks/dashboards/finance-dashboard/finance-dashboard-1"
+    },
+    {
+      "id": "Table",
+      "from": "@tc96/primitives/table"
+    },
+    {
+      "id": "TableHeader",
+      "from": "@tc96/primitives/table"
+    },
+    {
+      "id": "TableRow",
+      "from": "@tc96/primitives/table"
+    },
+    {
+      "id": "TableHead",
+      "from": "@tc96/primitives/table"
+    },
+    {
+      "id": "Badge",
+      "from": "@tc96/primitives/badge"
+    },
+    {
+      "id": "TableBody",
+      "from": "@tc96/primitives/table"
+    },
+    {
+      "id": "TableCell",
+      "from": "@tc96/primitives/table"
+    },
+    {
+      "id": "Button",
+      "from": "@tc96/primitives/button"
+    },
+    {
+      "id": "StateSurface",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "CollectionPagination",
+      "from": "@tc96/patterns"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "FinanceDashboard1",
+      "child": "Table",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Table",
+      "child": "TableHeader",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "TableHeader",
+      "child": "TableRow",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "TableRow",
+      "child": "TableHead",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "TableHead",
+      "child": "Badge",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Table",
+      "child": "TableBody",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "TableBody",
+      "child": "TableRow",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "TableRow",
+      "child": "TableCell",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "TableCell",
+      "child": "Button",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "FinanceDashboard1",
+      "child": "StateSurface",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "FinanceDashboard1",
+      "child": "Badge",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "FinanceDashboard1",
+      "child": "CollectionPagination",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-dashboards-finance--finance-dashboard-1"
+}

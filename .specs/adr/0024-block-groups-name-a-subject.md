@@ -4,7 +4,7 @@
 - **Date:** 2026-12-25
 - **Origin:** pedido do dono em 2026-12-25: auditar se `card` e `list` deviam continuar em Application
 - **Amends:** [ADR 0023](0023-blocks-catalog-structure.md), em D4 (os nomes atuais ficam) e na tabela de grupos, só para `card` e `list`
-- **Amended by:** [ADR 0026](0026-a-state-is-not-a-block-group.md): um estado também não é grupo; [ADR 0027](0027-timeline-and-onboarding.md): `timeline` é um layout
+- **Amended by:** [ADR 0026](0026-a-state-is-not-a-block-group.md): um estado também não é grupo; [ADR 0027](0027-timeline-and-onboarding.md): `timeline` é um layout; [ADR 0029](0029-dashboards-category.md): `dashboard` também
 
 ## Context
 

@@ -10,14 +10,9 @@
     "reason": "Free badge content of RecordSummary1Accent: the tone is a Badge variant, not a status property."
   },
   {
-    "file": "apps/storybook/src/blocks/application/dashboard/fixtures/dashboard-3.ts",
+    "file": "apps/storybook/src/blocks/dashboards/team-dashboard/fixtures/team-dashboard-1.ts",
     "match": "the tone of",
     "reason": "Free badge content of DashboardBadgeData: the tone is a Badge variant, not a priority property."
-  },
-  {
-    "file": "apps/storybook/src/blocks/application/dashboard/fixtures/dashboard-4.ts",
-    "match": "the tone of",
-    "reason": "Free badge content of DashboardBadgeData: the tone is a Badge variant, not a status property."
   },
   {
     "file": "apps/storybook/src/blocks/records/record-activity/fixtures/record-activity-1.ts",
@@ -43,6 +38,11 @@
     "file": "packages/blocks/src/data/finance/shared/finance-labels.ts",
     "match": "from the vocabulary",
     "reason": "finance-labels.ts feeds the React-free finance definitions and @tc96/ui/lib/vocabulary imports Phosphor, so the property, empty and state labels are repeated; finance-definitions.test.ts fails when they differ from the vocabulary."
+  },
+  {
+    "file": "packages/blocks/src/data/modules/modules-1/modules-1-definition.ts",
+    "match": "from the vocabulary",
+    "reason": "modules1Definition is the React-free definition and @tc96/ui/lib/vocabulary imports Phosphor, so the property and status labels are repeated; modules.test.tsx fails when they differ from the vocabulary."
   },
   {
     "file": "packages/blocks/src/data/tasks/shared/tasks-definition.ts",

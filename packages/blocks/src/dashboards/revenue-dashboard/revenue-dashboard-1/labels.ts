@@ -1,0 +1,42 @@
+import { propertyLabels } from '@tc96/primitives/lib/vocabulary'
+import type { RevenueDashboard1Labels } from './types'
+
+export const defaultRevenueDashboard1Labels: RevenueDashboard1Labels = {
+  columnActions: 'Actions',
+  columnCustomer: 'Customer',
+  columnOrder: 'Order',
+  columnPlacedAt: 'Date',
+  columnStatus: propertyLabels.status,
+  columnTotal: 'Total',
+  description: 'Revenue by channel against the plan for the period.',
+  emptyDescription: 'Sales appear here as soon as they are recorded.',
+  emptyTitle: 'No sales recorded',
+  errorDescription: 'Try again in a moment.',
+  errorTitle: 'Could not load the sales',
+  export: 'Export',
+  indicators: 'Indicators',
+  loading: 'Loading retail revenue',
+  mixLabel: 'Share of each channel in the revenue of the period',
+  mixSummary: (items) =>
+    items.map((item) => `${item.label}: ${item.total}`).join('; '),
+  mixTitle: 'Channel mix',
+  firstPage: 'First page',
+  lastPage: 'Last page',
+  nextPage: 'Next page',
+  noOrders: 'No orders in the period',
+  ordersTitle: 'Recent orders',
+  pagination: 'Orders pagination',
+  period: 'Period',
+  planSeries: 'Plan',
+  previousPage: 'Previous page',
+  retry: 'Try again',
+  rowActionsFor: (order) => `Actions for ${order}`,
+  salesLabel: 'Sales by channel over the period',
+  salesSummary: (items) =>
+    items.map((item) => `${item.label}: ${item.total}`).join('; '),
+  salesTitle: 'Sales by channel',
+  search: 'Search order or customer',
+  sortBy: (column) => `Sort by ${column}`,
+  title: 'Retail revenue',
+  trend: { down: 'Down', flat: 'No change', up: 'Up' },
+}

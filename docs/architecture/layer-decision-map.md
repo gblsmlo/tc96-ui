@@ -127,7 +127,7 @@ Regras de desempate, na ordem:
 
 ## Categorias de block
 
-Caminho: `packages/blocks/src/<categoria>/<grupo>/<block>/` (`BLOCK-24`), onde o grupo é o nome do block sem o número (`BLOCK-05`). A sidebar repete: `Blocks/<Categoria>/<Grupo>`, uma página por grupo, com uma story por block (`BLOCK-20`); o grupo `record-dialog-<assunto>` mostra só o assunto (`BLOCK-05`). O nome no registry não leva a categoria e é único (`BLOCK-06`).
+Caminho: `packages/blocks/src/<categoria>/<grupo>/<block>/` (`BLOCK-24`), onde o grupo é o nome do block sem o número (`BLOCK-05`). A sidebar repete: `Blocks/<Categoria>/<Grupo>`, uma página por grupo, com uma story por block (`BLOCK-20`); os grupos `record-dialog-<assunto>` e `<assunto>-dashboard` mostram só o assunto (`BLOCK-05`). O nome no registry não leva a categoria e é único (`BLOCK-06`).
 
 As categorias, e como escolher uma, estão em [`docs/BLOCKS.md`](../BLOCKS.md#categories). Os blocks de cada uma, com título e descrição, estão em `packages/registry/src/catalog.ts`. Decisão: [ADR 0023](../../.specs/adr/0023-blocks-catalog-structure.md).
 

@@ -1,0 +1,119 @@
+{
+  "block": "dashboards/fulfillment-dashboard/fulfillment-dashboard-1",
+  "domains": ["shared"],
+  "nodes": [
+    {
+      "id": "FulfillmentDashboard1",
+      "from": "@tc96/blocks/dashboards/fulfillment-dashboard/fulfillment-dashboard-1"
+    },
+    {
+      "id": "StateSurface",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "Table",
+      "from": "@tc96/primitives/table"
+    },
+    {
+      "id": "TableHeader",
+      "from": "@tc96/primitives/table"
+    },
+    {
+      "id": "TableRow",
+      "from": "@tc96/primitives/table"
+    },
+    {
+      "id": "TableHead",
+      "from": "@tc96/primitives/table"
+    },
+    {
+      "id": "TableBody",
+      "from": "@tc96/primitives/table"
+    },
+    {
+      "id": "TableCell",
+      "from": "@tc96/primitives/table"
+    },
+    {
+      "id": "Badge",
+      "from": "@tc96/primitives/badge"
+    },
+    {
+      "id": "CollectionPagination",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "MetricWidget",
+      "from": "@tc96/patterns"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "FulfillmentDashboard1",
+      "child": "StateSurface",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "FulfillmentDashboard1",
+      "child": "Table",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Table",
+      "child": "TableHeader",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "TableHeader",
+      "child": "TableRow",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "TableRow",
+      "child": "TableHead",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Table",
+      "child": "TableBody",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "TableBody",
+      "child": "TableRow",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "TableRow",
+      "child": "TableCell",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "TableCell",
+      "child": "Badge",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "FulfillmentDashboard1",
+      "child": "CollectionPagination",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "FulfillmentDashboard1",
+      "child": "MetricWidget",
+      "slot": "children",
+      "cardinality": "many"
+    }
+  ],
+  "reference": "blocks-dashboards-fulfillment--fulfillment-dashboard-1"
+}
