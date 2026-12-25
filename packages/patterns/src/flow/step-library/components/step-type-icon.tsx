@@ -9,14 +9,23 @@ const kindIcons = {
   trigger: LightningIcon,
 } as const
 
-export function StepTypeIcon({
+interface StepTypeIconProps {
+  icon?: ReactNode
+  type?: FlowStepType
+}
+
+export function StepTypeGlyph({
   icon,
   type,
-}: Readonly<{ icon?: ReactNode; type: FlowStepType }>): ReactElement {
-  const KindIcon = kindIcons[type.kind ?? 'action']
+}: Readonly<StepTypeIconProps>): ReactNode {
+  const KindIcon = kindIcons[type?.kind ?? 'action']
+  return icon ?? <KindIcon aria-hidden="true" />
+}
+
+export function StepTypeIcon(props: Readonly<StepTypeIconProps>): ReactElement {
   return (
     <IconFrame shape="rounded" size="sm">
-      {icon ?? <KindIcon aria-hidden="true" />}
+      <StepTypeGlyph {...props} />
     </IconFrame>
   )
 }

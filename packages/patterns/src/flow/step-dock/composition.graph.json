@@ -1,0 +1,16 @@
+{
+  "pattern": "flow/step-dock",
+  "nodes": [
+    { "id": "FlowCanvas", "from": "@tc96/patterns" },
+    { "id": "FlowStepDock", "from": "@tc96/patterns" }
+  ],
+  "edges": [
+    {
+      "parent": "FlowCanvas",
+      "child": "FlowStepDock",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "patterns-flow-step-dock--default"
+}

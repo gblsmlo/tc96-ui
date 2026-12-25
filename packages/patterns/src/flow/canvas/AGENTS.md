@@ -1,6 +1,6 @@
 # Flow Canvas pattern
 
-A controlled graph editor on `@xyflow/react`: `FlowCanvas` (its own `ReactFlowProvider`, dotted background, one node type and one edge type), `FlowCanvasControls` (cursor mode, zoom and a slot for the consumer's buttons), `FlowCanvasMinimap` and `FlowShortcutsPopover`. The consumer passes the steps, connections, selection, labels and icons and owns the history, the execution, the persistence and every id; the canvas emits `onStepsChange`, `onConnect`, `onConnectionsChange`, `onSelect`, `onStepDrop`, `onPaneDoubleClick` and `onStepAction` (plus `onStepsChangeEnd`). The pattern never fetches, persists, orders or computes a run, and ships no CSS; its only state is the cursor mode, the measured node sizes and the step being dragged.
+A controlled graph editor on `@xyflow/react`: `FlowCanvas` (its own `ReactFlowProvider`, dotted background, one node type and one edge type), `FlowCanvasControls` (cursor mode, zoom and a slot for the consumer's buttons), `FlowCanvasMinimap` and `FlowShortcutsPopover`. The consumer passes the steps, connections, selection, labels and icons and owns the history, the execution, the persistence and every id; the canvas emits `onStepsChange`, `onConnect`, `onConnectionsChange`, `onSelect`, `onStepDrop`, `onPlacingChange`, `onPaneDoubleClick` and `onStepAction` (plus `onStepsChangeEnd`). The pattern never fetches, persists, orders or computes a run, and ships no CSS; its only state is the cursor mode, the measured node sizes and the step being dragged.
 
 ## Map
 
@@ -9,8 +9,8 @@ A controlled graph editor on `@xyflow/react`: `FlowCanvas` (its own `ReactFlowPr
 | `composition/flow-canvas/` | `FlowCanvas`, the single place that imports `ReactFlow`, `Background` and the provider |
 | `composition/flow-canvas-controls/` | `FlowCanvasControls`: the `Panel` with the cursor `ToggleGroup`, zoom and `children` |
 | `composition/flow-canvas-minimap/` | `FlowCanvasMinimap` |
-| `components/` | the node (`flow-step-node.tsx`), the edge with its controls and insert point, the card that follows a dragged step (`flow-drag-preview.tsx`), the node toolbar, context menu and actions menu, the shortcuts popover, the empty state and small helpers; never public except `FlowShortcutsPopover` |
-| `hooks/` | `useFlowShortcuts` (key handler for the canvas wrapper; it ignores events whose target is outside the wrapper) , `useFlowDrop` (the drag from the piece to the drop) and `useRevealAddedStep` (fits the view when one added step lands outside it) |
+| `components/` | the node (`flow-step-node.tsx`), the edge with its controls and insert point, the card that follows a dragged or picked step (`flow-drag-preview.tsx`), the bar shown while a picked step waits for its place (`flow-placing-bar.tsx`), the node toolbar, context menu and actions menu, the shortcuts popover, the empty state and small helpers; never public except `FlowShortcutsPopover` |
+| `hooks/` | `useFlowShortcuts` (key handler for the canvas wrapper; it ignores events whose target is outside the wrapper) , `useStepPointer` (the preview, the connection under the pointer and the drop, shared by the next two), `useFlowDrop` (the drag from the piece to the drop), `useFlowPlacing` (the picked step, from the pointer to the click) and `useRevealAddedStep` (fits the view when one added step lands outside it) |
 | `lib/` | `to-react-flow.ts` (steps and connections to nodes and edges, move, drag-end, selection and measured-size helpers), `drop-target.ts` (the connection near a point and the position of a centered step), `steps.ts` (kind, icons, action lists), `labels.ts` (English defaults), `variants.ts` (every class) |
 | `store/` | `flow-canvas-context.ts`: mode, labels, icons, connections and callbacks for the node, edge and controls |
 | `types/` | the props, labels and the React Flow node and edge types |
@@ -49,13 +49,21 @@ Drop:
 - `dropEffect` is `copy`, the only effect the library allows; any other cancels the drop.
 - The payload is readable only on `dragstart` and `drop`, so the hook listens for `dragstart` on `document` and keeps the type until `dragend` or `drop`. The browser's drag image is replaced by `FlowDragPreview`, at the zoom of the canvas, moved by `ref` with no render per pointer move.
 - While a step is dragged every connection shows an insert point. The one within 80 flow units of the pointer is active, and a drop there passes the connection as the third argument of `onStepDrop`. A trigger has no input, so it shows no insert point and never lands on a connection.
+- A drop whose target is outside the DOM of the canvas is ignored: a popup rendered by a child of the canvas reaches `onDrop` through the React tree.
+
+Placing:
+
+- `placing` is a step type the user picked, held by the consumer, `null` for none. It follows the pointer like a dragged step, and a click on the canvas, a step or a connection calls `onStepDrop` with the same arguments as a drop, then `onPlacingChange(null)`; with Shift it stays. Escape, Cancel and the start of a drag give it up.
+- The click and the primary press are stopped in the capture phase while placing, so they do not select, drag or pan; the other buttons still pan.
+- "Place in the center" takes the focus when the bar opens, so the keyboard can place; when the bar closes with the focus inside, the focus goes to the canvas.
+- `locked` and `loading` ignore `placing`.
 - `onPaneDoubleClick(position, pointer)` fires on the empty pane only, not while `locked` or `loading`.
 
 ## Styling
 
 - The consumer imports `@xyflow/react/dist/base.css`; the pattern ships no CSS. `lib/variants.ts` redefines the `--xy-*` variables on the `.react-flow` root with arbitrary-property classes over tokens, and uses `!` where `base.css` writes the property directly (edge `stroke`, handle `background-color`, attribution link color). The attribution stays visible. A `__` inside an arbitrary variant must be escaped (`react-flow\_\_attribution`), and the class is a `String.raw` template so the Tailwind scan and the runtime string agree.
 - The node is a `FlowCard` (`patterns/flow-card`) inside the context menu trigger (`div[data-slot="flow-step-node"] > article[data-slot="card"]`), so border, radius, background and shadow are the theme's card; the trigger keeps the `flow-step-node` slot because a `data-slot` on the card itself would replace `card` and lose the theme radius. The header holds the icon, the name, the description and the actions menu; the footer holds the `StatusBadge`, the metrics or duration and the owner. The card takes only rings: the `FlowCard` selection ring and `group-focus-visible/step:ring-2 ring-ring` for the keyboard focus on the wrapper. The status is a `StatusBadge` (`patterns/status-badge`) and `flowStatusTypes` of `core.ts` maps each `FlowRunStatus` to its type, shared with the run card and the inspector. The controls panel uses the surface of the COSS `Toolbar` (`bg-card`, `border`, `rounded-xl`, the card shadow `--card-shadow`). The initials of `AvatarFallback` use `text-foreground` (4,25:1 with the COSS `muted-foreground` on `bg-border` in the dark theme).
-- `data-slot` and `data-*` contract: `flow-canvas` (`data-direction`, `data-mode`, `data-locked`), `flow-canvas-controls`, `flow-canvas-empty`, `flow-step-node` (`data-kind`, `data-status`), `flow-step-toolbar`, `flow-step-edge-label` (`data-connection`), `flow-edge-controls`, `flow-insert-point` (`data-active`), `flow-drag-preview`.
+- `data-slot` and `data-*` contract: `flow-canvas` (`data-direction`, `data-mode`, `data-locked`), `flow-canvas-controls`, `flow-canvas-empty`, `flow-step-node` (`data-kind`, `data-status`), `flow-step-toolbar`, `flow-step-edge-label` (`data-connection`), `flow-edge-controls`, `flow-insert-point` (`data-active`), `flow-drag-preview`, `flow-placing-bar`; `flow-canvas` has `data-placing` while a picked step waits.
 - Ratios and decisions of scale are in `docs/architecture/tc96-ui.md`, "Patterns: Flow Canvas".
 
 ## Verify

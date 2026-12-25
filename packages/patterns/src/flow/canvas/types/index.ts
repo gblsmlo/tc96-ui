@@ -48,6 +48,10 @@ export interface FlowCanvasLabels {
   zoomIn: string
   zoomLevel: (percent: number) => string
   minimap: string
+  place: (name: string) => string
+  placeCancel: string
+  placeCenter: string
+  placeRepeat: string
   emptyTitle: string
   emptyDescription: string
 }
@@ -94,7 +98,11 @@ export interface FlowCanvasProps {
   onSelect?: (stepId: string | null) => void
   /** Called on a double click on the empty canvas, with the position of a step centered there and the pointer in the window. */
   onPaneDoubleClick?: (position: FlowPosition, pointer: FlowPosition) => void
-  /** Called when a step type is dropped, with the position of a step centered on the pointer and, when it lands on a connection, that connection. */
+  /** Step type the user picked and has not placed yet: it follows the pointer, and a click on the canvas or on a connection places it through `onStepDrop`. */
+  placing?: FlowStepType | null
+  /** Called with `null` when the picked step is placed or given up, by Escape or by the bar. A click with Shift places it and keeps it. */
+  onPlacingChange?: (type: FlowStepType | null) => void
+  /** Called when a step type is dropped or placed, with the position of a step centered on the pointer and, when it lands on a connection, that connection. */
   onStepDrop?: (
     type: FlowStepType,
     position: FlowPosition,

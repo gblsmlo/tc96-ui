@@ -31,6 +31,10 @@ export const defaultFlowCanvasLabels: FlowCanvasLabels = {
   minimap: 'Minimap',
   mode: 'Cursor mode',
   pan: 'Pan',
+  place: (name) => `Click where ${name} goes`,
+  placeCancel: 'Cancel',
+  placeCenter: 'Place in the center',
+  placeRepeat: 'places another',
   select: 'Select',
   sourceHandle: (name) => `Connect from ${name}`,
   statuses: {

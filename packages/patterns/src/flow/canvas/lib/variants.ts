@@ -1,7 +1,8 @@
 import { cva } from 'class-variance-authority'
 
 export const flowCanvasClassName =
-  'relative isolate flex size-full min-h-80 min-w-0 flex-col overflow-hidden bg-background outline-none'
+  'relative isolate flex size-full min-h-80 min-w-0 flex-col overflow-hidden bg-background outline-none' +
+  String.raw` data-[placing]:[&_.react-flow\_\_renderer_*]:cursor-crosshair!`
 
 export const flowCanvasFlowClassName =
   '[--xy-attribution-background-color:transparent] [--xy-background-pattern-dots-color:var(--color-border)] [--xy-connectionline-stroke:var(--color-primary)] [--xy-edge-stroke:var(--color-muted-foreground)] [--xy-minimap-background-color:var(--color-card)] [--xy-minimap-mask-background-color:color-mix(in_oklab,var(--color-background)_72%,transparent)] [--xy-minimap-node-background-color:var(--color-muted-foreground)]' +
@@ -80,6 +81,9 @@ export const flowDragPreviewClassName =
 
 export const flowControlsPanelClassName =
   'm-4 flex flex-wrap items-center gap-2 rounded-xl border bg-card p-1 text-card-foreground shadow-(shadow:--card-shadow)'
+
+export const flowPlacingBarClassName =
+  'm-4 flex max-w-[calc(100%-2rem)] flex-wrap items-center justify-center gap-x-3 gap-y-1 rounded-xl border bg-card py-1 ps-4 pe-1 text-card-foreground text-sm shadow-(shadow:--card-shadow)'
 
 export const flowMinimapClassName =
   'm-4 hidden overflow-hidden rounded-xl border! shadow-(shadow:--card-shadow) md:block'

@@ -5,7 +5,7 @@ import type {
   FlowStepAction,
   FlowStepType,
 } from '../core'
-import type { DraggedStep } from '../hooks/use-flow-drop'
+import type { DraggedStep } from '../hooks/use-step-pointer'
 import type { FlowCanvasLabels, FlowCanvasMode } from '../types'
 
 export interface FlowCanvasContextValue {

@@ -19,6 +19,7 @@ for (const path of [
   'flow/canvas',
   'flow/inspector',
   'flow/step-library',
+  'flow/step-dock',
   'gallery',
   'header-shared',
   'kanban',
