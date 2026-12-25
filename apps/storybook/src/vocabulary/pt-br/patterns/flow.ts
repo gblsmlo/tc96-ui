@@ -1,5 +1,6 @@
 import type { FlowCanvasLabels, FlowShortcutsLabels } from '@tc96/patterns'
 import type { FlowInspectorLabels } from '@tc96/patterns'
+import type { FlowStepDockLabels } from '@tc96/patterns/flow/step-dock/core'
 import type {
   FlowRunCardLabels,
   FlowStepLibraryLabels,
@@ -39,6 +40,10 @@ export const flowCanvasLabels: FlowCanvasLabels = {
   minimap: 'Minimapa',
   mode: 'Modo do cursor',
   pan: 'Mover',
+  place: (name) => `Clique onde ${name} deve ficar`,
+  placeCancel: 'Cancelar',
+  placeCenter: 'Pôr no centro',
+  placeRepeat: 'repete',
   select: 'Selecionar',
   sourceHandle: (name) => `Conectar a partir de ${name}`,
   statuses: {
@@ -115,6 +120,10 @@ export const flowStepLibraryLabels: FlowStepLibraryLabels = {
   title: 'Passos',
 }
 
+export const flowStepDockLabels: FlowStepDockLabels = {
+  title: 'Passos',
+}
+
 export const flowStepPickerLabels: FlowStepPickerLabels = {
   empty: 'Nenhum passo com esse nome',
   search: 'Buscar passo',
@@ -137,6 +146,7 @@ export const flowRunCardLabels: FlowRunCardLabels = {
 export const flowCanvasPtBr = { labels: flowCanvasLabels }
 export const flowInspectorPtBr = { labels: flowInspectorLabels }
 export const flowStepLibraryPtBr = { labels: flowStepLibraryLabels }
+export const flowStepDockPtBr = { labels: flowStepDockLabels }
 export const flowStepPickerPtBr = { labels: flowStepPickerLabels }
 export const flowRunCardPtBr = { labels: flowRunCardLabels }
 export const flowShortcutsPopoverPtBr = { labels: flowShortcutsLabels }

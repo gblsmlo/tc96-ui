@@ -26,6 +26,7 @@
   "./web/patterns/flow-card",
   "./web/patterns/flow/canvas",
   "./web/patterns/flow/inspector",
+  "./web/patterns/flow/step-dock",
   "./web/patterns/flow/step-library",
   "./web/patterns/gallery",
   "./web/patterns/kanban",

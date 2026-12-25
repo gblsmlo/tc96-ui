@@ -11,7 +11,7 @@ Two ways to choose a step, for the flow editors. `FlowStepLibrary` is a panel of
 | `composition/step-library-item/` | `FlowStepLibraryItem`: the draggable `button`, the drag payload, the click |
 | `composition/step-picker/` | `FlowStepPicker`: `Popover` with the `Command` pattern, controlled by `open`, `anchor` and `onPick` |
 | `composition/flow-run-card/` | `FlowRunCard`: a `FlowCard` region with the status `Badge` and the `Progress` |
-| `components/` | `step-library-skeleton.tsx`, the loading placeholder, and `step-type-icon.tsx`, the icon the piece and the picker share |
+| `components/` | `step-library-skeleton.tsx`, the loading placeholder, and `step-type-icon.tsx`, the icon the piece, the picker and the dock share |
 | `lib/` | `variants.ts`: the class strings and the item `cva` (`collapsed`) |
 | `types/` | the props of the components |
 | `core.ts` | React-free surface: `FlowStepGroup`, `groupStepTypes`, `matchesStepType`, the label types and their English defaults, with `core.test.ts` |
@@ -20,6 +20,7 @@ Import direction: `composition/` → `components/`, `lib/`, `types/`, `core.ts`;
 
 ## Dependents
 
+- `flow/step-dock` imports `FlowStepLibraryItem`, `StepTypeGlyph`, `flowStepLibraryItemsVariants` and the type `FlowStepGroup` by file path.
 - `packages/registry/src/manifest.ts` lists the folder for the item `flow-step-library`. The item ships `flow/canvas/core.ts` by import, so `d3-hierarchy` comes with it, but no React Flow.
 - `packages/patterns/src/index.ts` re-exports `flow/step-library/index`.
 - `flow/canvas/core.ts` is the contract of the family. A change there (a new step field, a new transfer shape) changes this pattern and the templates; `parseStepTransfer` is what the canvas drop reads, so keep the two in step.

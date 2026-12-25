@@ -852,6 +852,12 @@
     "defaultFlowStepPickerLabels",
     "groupStepTypes"
   ],
+  "flow-step-dock": [
+    "FlowStepDock",
+    "FlowStepDockLabels",
+    "FlowStepDockProps",
+    "defaultFlowStepDockLabels"
+  ],
   "flow-inspector": [
     "FlowInspector",
     "FlowInspectorDetail",
@@ -1723,6 +1729,9 @@
     "FlowShortcutsPopoverProps",
     "FlowStep",
     "FlowStepAction",
+    "FlowStepDock",
+    "FlowStepDockLabels",
+    "FlowStepDockProps",
     "FlowStepGroup",
     "FlowStepKind",
     "FlowStepLibrary",
@@ -2385,6 +2394,7 @@
     "defaultCalendarViewLabels",
     "defaultFlowInspectorLabels",
     "defaultFlowRunCardLabels",
+    "defaultFlowStepDockLabels",
     "defaultFlowStepLibraryLabels",
     "defaultFlowStepPickerLabels",
     "defaultMaxListDepth",
