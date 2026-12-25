@@ -4,7 +4,7 @@
 - **Date:** 2026-12-25
 - **Origin:** pedido do dono em 2026-12-25: definir como organizar os blocks (sidebar do Storybook, path, registro e nome), tendo ReUI e shadcn como referência, com um padrão que ajude no catálogo e na instalação
 - **Amends:** [ADR 0019](0019-blocks-foundation.md), em D2 (prefixo por grupo) e D6 (as categorias, a pasta `<categoria>/<grupo>/` com entidade opcional e a cópia instalada sem a categoria); [ADR 0013](0013-data-domain-as-collection-view-definition.md), só nos caminhos de instalação e de import
-- **Amended by:** [ADR 0024](0024-block-groups-name-a-subject.md): `card` e `list` deixam de ser grupos; [ADR 0025](0025-document-editors-in-records.md): `rich-text-editor` vira `document-editor`, em Records; [ADR 0028](0028-short-record-dialog-pages.md): a página de um `record-dialog` mostra só o assunto; [ADR 0029](0029-dashboards-category.md): nasce a categoria Dashboards
+- **Amended by:** [ADR 0024](0024-block-groups-name-a-subject.md): `card` e `list` deixam de ser grupos; [ADR 0025](0025-document-editors-in-records.md): `rich-text-editor` vira `document-editor`, em Records; [ADR 0028](0028-short-record-dialog-pages.md): a página de um `record-dialog` mostra só o assunto; [ADR 0029](0029-dashboards-category.md): nasce a categoria Dashboards; [ADR 0030](0030-one-records-page-per-subject.md): grupos do mesmo assunto dividem a página, em Records
 
 ## Context
 

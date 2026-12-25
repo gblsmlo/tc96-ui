@@ -19,6 +19,7 @@ const meta = {
   },
   component: RecordDialogContacts1Block,
   parameters: { layout: 'padded' },
+  tags: ['!autodocs'],
   title: 'Blocks/Records/Contacts',
 } satisfies Meta<typeof RecordDialogContacts1Block>
 

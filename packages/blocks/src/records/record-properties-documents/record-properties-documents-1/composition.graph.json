@@ -1,0 +1,23 @@
+{
+  "block": "records/record-properties-documents/record-properties-documents-1",
+  "domains": ["shared"],
+  "nodes": [
+    {
+      "id": "RecordPropertiesDocuments1",
+      "from": "@tc96/blocks/records/record-properties-documents/record-properties-documents-1"
+    },
+    {
+      "id": "RecordProperties",
+      "from": "@tc96/patterns"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "RecordPropertiesDocuments1",
+      "child": "RecordProperties",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-records-documents--record-properties-documents-1"
+}

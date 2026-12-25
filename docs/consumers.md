@@ -157,9 +157,9 @@ import { Jobs1 } from '@tc96/blocks/application/jobs/jobs-1'
 - `record-preview-1` Stacked Record Preview · `record-preview-2` Tabbed Record Preview · `record-preview-3` Document Preview
 - `record-properties-calendar-1` Calendar Event Properties
 - `record-properties-contacts-1` Contact Properties
+- `record-properties-documents-1` Note Properties
 - `record-properties-leads-1` Lead Properties
 - `record-properties-legal-1` Legal Case Properties
-- `record-properties-notes-1` Note Properties
 - `record-properties-projects-1` Project Properties
 - `record-summary-1` Record Summary
 

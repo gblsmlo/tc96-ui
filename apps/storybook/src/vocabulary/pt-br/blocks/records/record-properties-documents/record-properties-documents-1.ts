@@ -1,13 +1,13 @@
-import { recordPropertiesNotes1Schema } from '@tc96/blocks/records/record-properties-notes/record-properties-notes-1/schema-ui'
+import { recordPropertiesDocuments1Schema } from '@tc96/blocks/records/record-properties-documents/record-properties-documents-1/schema-ui'
 import {
   recordPropertiesDisplayLabels,
   recordPropertiesLabels,
 } from '../shared/record-properties.ts'
 import { toPtBr } from '../../../translate.ts'
 
-const schema = toPtBr(recordPropertiesNotes1Schema)
+const schema = toPtBr(recordPropertiesDocuments1Schema)
 
-export const recordPropertiesNotes1PtBr = {
+export const recordPropertiesDocuments1PtBr = {
   displayLabels: recordPropertiesDisplayLabels,
   labels: recordPropertiesLabels,
   schema,

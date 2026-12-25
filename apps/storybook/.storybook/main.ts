@@ -64,6 +64,8 @@ export default defineMain({
   }),
   storySorts: [
     (a, b) => {
+      if (a.title === b.title && a.type !== b.type)
+        return a.type === 'docs' ? -1 : 1
       const roots = [
         'Introduction',
         'Foundations',

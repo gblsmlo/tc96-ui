@@ -31,7 +31,7 @@ foundation".
 | Performance | [performance.md](performance.md) | `PERF-*` | 1.0.0 | always | none |
 | Documentation | [../README.md](../README.md) | `DOC-*` | 1.1.0 | always | none |
 | Writing | [writing.md](writing.md) | `WRITE-*` | 1.0.0 | always | none |
-| Blocks | [blocks.md](blocks.md) | `BLOCK-*` | 2.4.0 | adding, renaming, splitting or reviewing a block | none |
+| Blocks | [blocks.md](blocks.md) | `BLOCK-*` | 2.5.0 | adding, renaming, splitting or reviewing a block | none |
 
 Words used across them: [glossary.md](glossary.md).
 

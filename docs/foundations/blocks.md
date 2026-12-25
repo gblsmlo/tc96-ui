@@ -1,7 +1,7 @@
 ---
 title: Blocks
 kind: foundation
-version: 2.4.0
+version: 2.5.0
 description: "What a block is, how it is named, when a new number is born, where it lives, what it promises and what a consumer may change, with the BLOCK-* rules. Read before adding, renaming, splitting or reviewing a block."
 origin: tc96-ui
 local-changes: []
@@ -62,9 +62,10 @@ A name is a group and a number: `Tasks1`, `RecordDialogTasks1`.
 - **`BLOCK-05` The group is the name without its number.** `record-dialog-tasks-1`
   belongs to the group `record-dialog-tasks`. The catalog sidebar shows the group
   in full words, in the same singular or plural: `Settings Account`. An acronym
-  counts as a word: `CRM` is `crm`. A `record-dialog-<subject>` group and a
-  `<subject>-dashboard` group show only the subject, `Records / Tasks` and
-  `Dashboards / Finance`, and the story below keeps the full name,
+  counts as a word: `CRM` is `crm`. A `record-dialog-<subject>`, a
+  `record-properties-<subject>` and a `<subject>-dashboard` group show only the
+  subject, `Records / Tasks` and `Dashboards / Finance`, and the story below
+  keeps the full name,
   `RecordDialogTasks1`.
 - **`BLOCK-06` The name is unique without the category.** When the entity already
   names another group, the new group opens with what it does with that entity:
@@ -161,8 +162,10 @@ is how a fix reaches every app.
   group share in the `shared` folder of the group; groups of one category, in
   that of the category. Code two categories need becomes a pattern, or a helper
   when it draws nothing.
-- **`BLOCK-20` One page per group, one visible story per block.** Stories of a
-  layout, a state or a behavior stay out of the sidebar.
+- **`BLOCK-20` One page per group, one visible story per block.** Groups that
+  `BLOCK-05` shortens to the same subject share its page: `Records / Leads` has
+  `RecordDialogLeads1` and `RecordPropertiesLeads1`. Each group keeps its story
+  file. Stories of a layout, a state or a behavior stay out of the sidebar.
 - **`BLOCK-21` A block enters or leaves whole.** Its catalog
   entry, story, composition graph and public names change together. A renamed or
   split item answers its old name with the new one.
@@ -174,6 +177,11 @@ is how a fix reaches every app.
   none.
 
 ## 9. History
+
+### 2.5.0
+
+By ADR 0030, `BLOCK-05` also shortens the page of the properties of a record, and
+`BLOCK-20` lets the groups of one subject share a page.
 
 ### 2.4.0
 

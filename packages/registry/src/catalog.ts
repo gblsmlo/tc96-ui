@@ -638,6 +638,12 @@ export const blockCatalog = {
       'The properties of a contact, as plain values to read and edit.',
     domain: 'crm',
   },
+  'record-properties-documents-1': {
+    category: 'records',
+    title: 'Note Properties',
+    description: 'The properties of a note, as plain values to read and edit.',
+    domain: 'documents',
+  },
   'record-properties-leads-1': {
     category: 'records',
     title: 'Lead Properties',
@@ -650,12 +656,6 @@ export const blockCatalog = {
     description:
       'The properties of a legal case, as plain values to read and edit.',
     domain: 'legal',
-  },
-  'record-properties-notes-1': {
-    category: 'records',
-    title: 'Note Properties',
-    description: 'The properties of a note, as plain values to read and edit.',
-    domain: 'documents',
   },
   'record-properties-projects-1': {
     category: 'records',

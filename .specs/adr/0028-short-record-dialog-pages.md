@@ -4,6 +4,7 @@
 - **Date:** 2026-12-25
 - **Origin:** pedido do dono em 2026-12-25: reduzir os rótulos de Records na sidebar do Storybook
 - **Amends:** [ADR 0023](0023-blocks-catalog-structure.md), em D3, só para os grupos `record-dialog-<assunto>`
+- **Amended by:** [ADR 0030](0030-one-records-page-per-subject.md): os grupos `record-properties-<assunto>` entram na mesma página
 
 ## Context
 

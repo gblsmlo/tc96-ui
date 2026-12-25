@@ -53,13 +53,13 @@ needed fails the check until it leaves the list.
 | Rule | What the script compares |
 |---|---|
 | `BLOCK-03` | no import of another block |
-| `BLOCK-05` | the group in words is the page of the sidebar; a record dialog and a dashboard show only their subject |
+| `BLOCK-05` | the group in words is the page of the sidebar; a record dialog, the properties of a record and a dashboard show only their subject |
 | `BLOCK-07` | the name ends with a number |
 | `BLOCK-09` | component, props type, definition and parts, main file and story |
 | `BLOCK-24`, `BLOCK-25` | the folder, the story file and the page of the sidebar |
 | `BLOCK-11` | no `context` in the props |
 | `BLOCK-19` | a `shared` folder serves its own group or category |
-| `BLOCK-20` | no page below the one of the group |
+| `BLOCK-20` | no page below the one of the group, or of the subject its groups share |
 | `BLOCK-26` | a title no other block has, and a description |
 | `BLOCK-27` | the group is not `card`, `list`, `table`, `grid`, `board`, `timeline` or `dashboard`, nor a state such as `empty-state`, `loading` or `error` |
 | `BLOCK-23` | no import of a navbar, app shell, sidebar or breadcrumb, and no `navbar` or `breadcrumbs` prop |
