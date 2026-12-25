@@ -62,8 +62,13 @@ export const flowCanvasArgTypes = {
   },
 } as const
 
+export const fullScreen = {
+  docs: { story: { height: '48rem', inline: false } },
+  layout: 'fullscreen',
+} as const
+
 export const CanvasFrame: Decorator = (Story) => (
-  <div className="h-136 w-full overflow-hidden rounded-xl border">
+  <div className="h-dvh w-full overflow-hidden">
     <Story />
   </div>
 )

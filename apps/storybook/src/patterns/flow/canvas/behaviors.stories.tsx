@@ -34,7 +34,12 @@ import {
   twoStepsConnections,
   twoStepsTypes,
 } from './canvas-data'
-import { CanvasFrame, leadRoutingIcons, LockToggle } from './canvas-fixtures'
+import {
+  CanvasFrame,
+  leadRoutingIcons,
+  LockToggle,
+  fullScreen,
+} from './canvas-fixtures'
 
 const timeout = 5000
 
@@ -71,7 +76,7 @@ const meta = preview.type<{ args: FlowCanvasProps }>().meta({
   },
   component: metaComponent<FlowCanvasProps>(FlowCanvas),
   decorators: [CanvasFrame],
-  parameters: { layout: 'padded' },
+  parameters: fullScreen,
   tags: ['!autodocs'],
   title: 'Patterns/Flow/Canvas/Behaviors',
 })
