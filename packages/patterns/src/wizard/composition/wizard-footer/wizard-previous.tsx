@@ -9,7 +9,7 @@ import { useWizardContext } from '../../store/wizard-context'
 export function WizardPrevious({
   disabled,
   onClick,
-  variant = 'secondary',
+  variant = 'ghost',
   ...props
 }: Readonly<WizardPreviousProps>): ReactElement {
   const { move, previous } = useWizardContext('WizardPrevious')

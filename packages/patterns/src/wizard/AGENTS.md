@@ -52,7 +52,7 @@ Moves:
 - The inner radius is concentric: the shell sets `--wizard-shell-radius` (`--radius-lg`, the card radius of the example theme) and passes `--card-radius`, that value minus `--spacing` (the `p-1` gap), down to the `Card`. The theme rule on `[data-slot="card"]` reads `--card-radius`, so the card is 6px under the 10px of the example theme; a theme without that rule leaves the card at the COSS `rounded-2xl`. Renaming either variable breaks the radius without a type error.
 - The layout follows the container, not the viewport: from `@2xl/wizard` (42rem) the shell is a grid of a 16rem nav and the inner card; below it the nav stacks above the card.
 - The indicator is the wizard's own `span` (`size-9`, `bg-muted` when `upcoming`); `complete` adds `bg-primary text-primary-foreground` and `current` also `ring-4 ring-primary/16`. It is not an `IconFrame`: that one only tints at 6%, too faint with a neutral `primary` to tell the statuses apart, and filling it would be a class override.
-- `WizardPrevious` defaults to the `secondary` variant and `WizardNext` to the `Button` default; both take any `Button` prop.
+- `WizardFooter` keeps its actions together at the end of the row. `WizardPrevious` defaults to the `ghost` variant and `WizardNext` to the `Button` default; both take any `Button` prop.
 
 ## Verify
 
