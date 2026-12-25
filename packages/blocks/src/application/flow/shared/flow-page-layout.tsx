@@ -30,7 +30,7 @@ export function FlowPageLayout({
   return (
     <div
       className={cn(
-        'flex min-h-160 min-w-0 flex-1 flex-col overflow-hidden rounded-xl border bg-background',
+        'flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden bg-background',
         className,
       )}
       data-slot="flow-page"

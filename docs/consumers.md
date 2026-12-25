@@ -97,7 +97,7 @@ The `blocks` alias only needs to resolve when you install a block. When `helpers
 
 ## Blocks
 
-160 blocks. A block is installed and then edited. It lands in `blocks/<group>/<block>`, or `blocks/<group>/<entity>/<block>` when the group holds several entities (Auth, Settings), and is imported from its own folder:
+158 blocks. A block is installed and then edited. It lands in `blocks/<group>/<block>`, or `blocks/<group>/<entity>/<block>` when the group holds several entities (Auth, Settings), and is imported from its own folder:
 
 ```bash
 npx @tc96/cli add login-1 card-1
@@ -118,7 +118,7 @@ import { Card1 } from '@tc96/blocks/card/card-1'
 | Empty state | `empty-state-1` to `empty-state-6` | 6 |
 | Timeline | `timeline-1` to `timeline-4` | 4 |
 | Onboarding | `onboarding-1` to `onboarding-3` | 3 |
-| Flow editor | `flow-1` to `flow-4` | 4 |
+| Flow editor | `flow-1`, `flow-2` | 2 |
 | Rich text editor | `rich-text-editor-1` to `rich-text-editor-5` | 5 |
 | View settings | `view-settings-1` to `view-settings-5` | 5 |
 | Record dialog | `record-dialog-tasks-1`, `record-dialog-tasks-2`, `record-dialog-calendar-1`, `record-dialog-documents-1`, `record-dialog-documents-2`, `record-dialog-documents-3`, `record-dialog-leads-1`, `record-dialog-contacts-1`, `record-dialog-projects-1`, `record-dialog-legal-1`, `record-dialog-finance-1` to `record-dialog-finance-7` | 17 |
@@ -136,7 +136,7 @@ A number with its trend is not a block either: use `MetricWidget` of `@tc96/ui`,
 
 ### Blocks that need one more step
 
-**Flow editors** (`flow-1` to `flow-4`) bring `@xyflow/react`. Import its stylesheet once in your global CSS, or the canvas does not place nodes and edges:
+**Flow editors** (`flow-1` and `flow-2`) bring `@xyflow/react`. Import its stylesheet once in your global CSS, or the canvas does not place nodes and edges:
 
 ```css
 @import '@xyflow/react/dist/base.css';
