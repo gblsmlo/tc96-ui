@@ -21,19 +21,13 @@ import {
   collectionsStepTypes,
   collectionsSuggestions,
 } from './fixtures/collections-agent'
-import { Flow3 as Flow3Block } from '@tc96/blocks/application/flow/flow-3'
-import { connections, steps } from './fixtures/flow-3.ts'
 import { LiveFlow } from './fixtures/live-flow'
-import { Flow4 as Flow4Block } from '@tc96/blocks/application/flow/flow-4'
-import { links, nodes } from './fixtures/flow-4.ts'
 import { flow1PtBr } from '../../../vocabulary/pt-br/blocks/application/flow/flow-1.ts'
 import { flow2PtBr } from '../../../vocabulary/pt-br/blocks/application/flow/flow-2.ts'
-import { flow3PtBr } from '../../../vocabulary/pt-br/blocks/application/flow/flow-3.ts'
-import { flow4PtBr } from '../../../vocabulary/pt-br/blocks/application/flow/flow-4.ts'
 
 const meta = {
   component: Flow1Block,
-  subcomponents: { Flow2: Flow2Block, Flow3: Flow3Block, Flow4: Flow4Block },
+  subcomponents: { Flow2: Flow2Block },
   title: 'Blocks/Application/Flow',
 } satisfies Meta<typeof Flow1Block>
 
@@ -106,7 +100,6 @@ const flow2Story = {
       open: false,
       suggestions: collectionsSuggestions,
     },
-    className: 'rounded-none border-0',
     connections: collectionsConnections,
     icons: collectionsIcons,
     logs: collectionsLogs,
@@ -139,31 +132,4 @@ const flow2Story = {
 export const Flow2: Flow2Story = {
   ...flow2Story,
   name: 'Flow2',
-}
-
-export const Flow3: StoryObj<typeof Flow3Block> = {
-  args: {
-    connections,
-    onApprove: fn(),
-    onReject: fn(),
-    onReplay: fn(),
-    onRetry: fn(),
-    steps,
-  },
-  name: 'Flow3',
-  parameters: { layout: 'padded' },
-  render: (args) => <Flow3Block {...flow3PtBr} {...args} />,
-}
-
-export const Flow4: StoryObj<typeof Flow4Block> = {
-  args: {
-    links,
-    nodes,
-    onNodeSelect: fn(),
-    onRetry: fn(),
-    selectedId: 'onboarding',
-  },
-  name: 'Flow4',
-  parameters: { layout: 'padded' },
-  render: (args) => <Flow4Block {...flow4PtBr} {...args} />,
 }
