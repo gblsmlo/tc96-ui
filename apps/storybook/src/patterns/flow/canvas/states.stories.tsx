@@ -7,6 +7,7 @@ import {
   flowCanvasArgs,
   flowCanvasArgTypes,
   type FlowCanvasStoryArgs,
+  fullScreen,
 } from './canvas-fixtures'
 
 const meta = preview.type<{ args: FlowCanvasStoryArgs }>().meta({
@@ -14,7 +15,7 @@ const meta = preview.type<{ args: FlowCanvasStoryArgs }>().meta({
   argTypes: flowCanvasArgTypes,
   component: metaComponent<FlowCanvasStoryArgs>(FlowCanvas),
   decorators: [CanvasFrame],
-  parameters: { layout: 'padded' },
+  parameters: fullScreen,
   render: (args) => <ComposedFlowCanvas {...args} />,
   tags: ['!autodocs'],
   title: 'Patterns/Flow/Canvas/States',
