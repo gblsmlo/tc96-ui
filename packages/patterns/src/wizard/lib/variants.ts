@@ -30,4 +30,4 @@ export const wizardPanelClassName =
   'flex min-w-0 flex-1 flex-col gap-6 p-6 outline-none'
 
 export const wizardFooterClassName =
-  'mt-auto flex flex-wrap items-center justify-between gap-4'
+  'mt-auto flex flex-wrap items-center justify-end gap-2'
