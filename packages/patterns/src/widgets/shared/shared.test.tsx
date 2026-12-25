@@ -11,6 +11,7 @@ const {
   ProgressRing,
   StatList,
   TrendIndicator,
+  WidgetFrame,
   WidgetPeriodToggle,
   WidgetShell,
 } = await import('./index')
@@ -225,5 +226,81 @@ test('the shell is a region with the name the caller gives', () => {
 
   expect(screen.getByRole('region', { name: 'Revenue' }).tagName).toBe(
     'SECTION',
+  )
+})
+
+test('a widget frame shows one state at a time: loading, error, empty, content', () => {
+  const frame = (props: object) => (
+    <WidgetFrame
+      labels={{ errorTitle: 'No deals loaded', loading: 'Loading deals' }}
+      skeleton={<span data-slot="shape" />}
+      title="Deals"
+      {...props}
+    >
+      <p>Content</p>
+    </WidgetFrame>
+  )
+  const { container, rerender } = render(
+    frame({ empty: 'No deals', error: true, pending: true }),
+  )
+  expect(
+    screen
+      .getByRole('status', { name: 'Loading deals' })
+      .getAttribute('aria-busy'),
+  ).toBe('true')
+  expect(container.querySelector('[data-slot="shape"]')).not.toBeNull()
+  expect(screen.queryByText('No deals loaded')).toBeNull()
+
+  rerender(frame({ empty: 'No deals', error: true }))
+  expect(screen.getByText('No deals loaded')).toBeTruthy()
+  expect(screen.queryByText('No deals')).toBeNull()
+
+  rerender(frame({ empty: 'No deals' }))
+  expect(screen.getByText('No deals')).toBeTruthy()
+  expect(screen.queryByText('Content')).toBeNull()
+
+  rerender(frame({}))
+  expect(screen.getByText('Content')).toBeTruthy()
+})
+
+test('a widget frame offers to retry only when it receives onRetry', () => {
+  const onRetry = mock()
+  const { rerender } = render(
+    <WidgetFrame error skeleton={null} title="Deals" />,
+  )
+  expect(screen.queryByRole('button')).toBeNull()
+
+  rerender(
+    <WidgetFrame error onRetry={onRetry} skeleton={null} title="Deals" />,
+  )
+  fireEvent.click(screen.getByRole('button', { name: 'Try again' }))
+  expect(onRetry).toHaveBeenCalledTimes(1)
+})
+
+test('a widget frame is named by its title, or by the state without one', () => {
+  const { rerender } = render(
+    <WidgetFrame skeleton={null} title="Deals">
+      Content
+    </WidgetFrame>,
+  )
+  expect(screen.getByRole('region', { name: 'Deals' })).toBeTruthy()
+
+  rerender(
+    <WidgetFrame
+      aria-labelledby="contact-name"
+      labels={{ loading: 'Loading the contact' }}
+      pending
+      skeleton={null}
+    />,
+  )
+  expect(
+    screen.getByRole('region', { name: 'Loading the contact' }),
+  ).toBeTruthy()
+})
+
+test('a widget frame is at least 320px wide', () => {
+  render(<WidgetFrame className="w-full" skeleton={null} title="Deals" />)
+  expect(screen.getByRole('region', { name: 'Deals' }).className).toContain(
+    'min-w-80',
   )
 })

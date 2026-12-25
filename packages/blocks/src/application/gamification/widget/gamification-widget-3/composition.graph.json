@@ -1,0 +1,33 @@
+{
+  "block": "application/gamification/widget/gamification-widget-3",
+  "domains": ["saas"],
+  "nodes": [
+    {
+      "id": "GamificationWidget3",
+      "from": "@tc96/blocks/application/gamification/widget/gamification-widget-3"
+    },
+    {
+      "id": "MetricPill",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "ProgressRing",
+      "from": "@tc96/patterns"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "GamificationWidget3",
+      "child": "MetricPill",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "GamificationWidget3",
+      "child": "ProgressRing",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-application-gamification-widget--gamification-widget-3"
+}

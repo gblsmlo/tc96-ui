@@ -97,7 +97,7 @@ The `blocks` alias only needs to resolve when you install a block. When `helpers
 
 ## Blocks
 
-158 blocks. A block is installed and then edited. It lands in `blocks/<group>/<block>`, or `blocks/<group>/<entity>/<block>` when the group holds several entities (Auth, Settings), and is imported from its own folder:
+179 blocks. A block is installed and then edited. It lands in `blocks/<group>/<block>`, or `blocks/<group>/<entity>/<block>` when the group holds several entities (Auth, Settings, CRM), and is imported from its own folder:
 
 ```bash
 npx @tc96/cli add login-1 card-1
@@ -113,6 +113,7 @@ import { Card1 } from '@tc96/blocks/card/card-1'
 | Auth | `login-1` to `login-10`, `signup-1`, `signup-2`, `signup-3`, `signup-6`, `otp-1`, `forgot-password-1`, `forgot-password-2`, `forgot-password-6`, `reset-password-1`, `reset-password-2`, `reset-password-6`, `magic-link-6` | 22 |
 | Settings | `settings-account-1` to `-4`, `settings-preference-1` to `-3`, `settings-workspace-1` and `-2`, `settings-catalog-1` to `-10`, `settings-security-1`, `settings-role-permission-1`, `settings-integration-1` to `-8`, `settings-notification-channel-1` | 30 |
 | Dashboard | `dashboard-1` to `dashboard-7` | 7 |
+| Widget | `crm-widget-1` to `-4`, `finance-widget-1` to `-6`, `gamification-widget-1` to `-6`, `productivity-widget-1` to `-5` | 21 |
 | Card | `card-1` to `card-9` | 9 |
 | List | `list-1` to `list-6` | 6 |
 | Empty state | `empty-state-1` to `empty-state-6` | 6 |

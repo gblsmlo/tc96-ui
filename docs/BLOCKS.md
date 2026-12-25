@@ -20,6 +20,10 @@ The old and new name of each item:
 |---|---|---|
 | Data | none | `Tasks1` |
 | Auth | none: no other group has these entities | `Login1` |
+| CRM | `Crm` | `CrmWidget1` |
+| Finance | `Finance` | `FinanceWidget1` |
+| Gamification | `Gamification` | `GamificationWidget1` |
+| Productivity | `Productivity` | `ProductivityWidget1` |
 | Settings | `Settings` | `SettingsAccount1` |
 | Record Dialog | `RecordDialog` | `RecordDialogTasks1` |
 | Record Properties | `RecordProperties` | `RecordPropertiesLeads1` |
