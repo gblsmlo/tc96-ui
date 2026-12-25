@@ -81,7 +81,10 @@ test('a block that follows the foundation passes', async () => {
   expect((await check({})).failures).toEqual([])
 })
 
-test('a block whose group has several words passes', async () => {
+test.each<[string, BlockRule[]]>([
+  ['Notes', []],
+  ['Record Dialog Notes', ['group']],
+])('the page of a record dialog is its subject: %s', async (page, rules) => {
   const path = 'records/record-dialog-notes/record-dialog-notes-1'
   const report = await check(
     {
@@ -91,15 +94,15 @@ test('a block whose group has several words passes', async () => {
       [`blocks/${path}/composition.graph.json`]: graph(
         path,
         'RecordDialogNotes1',
-        'blocks-records-record-dialog-notes--default',
+        `blocks-records-${page.toLowerCase().replaceAll(' ', '-')}--default`,
       ),
       'stories/records/record-dialog-notes/record-dialog-notes.stories.tsx':
-        story('Blocks/Records/Record Dialog Notes', 'RecordDialogNotes1'),
+        story(`Blocks/Records/${page}`, 'RecordDialogNotes1'),
     },
     { 'record-dialog-notes-1': path },
     { 'record-dialog-notes-1': entry({ category: 'records' }) },
   )
-  expect(report.failures).toEqual([])
+  expect(rulesOf(report)).toEqual(rules)
 })
 
 test('a block without a number fails', async () => {

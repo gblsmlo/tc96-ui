@@ -44,7 +44,7 @@ const meta = {
   },
   component: RecordDialogLegal1,
   parameters: { layout: 'padded' },
-  title: 'Blocks/Records/Record Dialog Legal',
+  title: 'Blocks/Records/Legal',
 } satisfies Meta<typeof RecordDialogLegal1>
 
 export default meta

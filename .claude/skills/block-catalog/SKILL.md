@@ -31,7 +31,7 @@ the report.
 | Category, from the catalog entry | `records` |
 | Folder | `packages/blocks/src/records/record-dialog-tasks/record-dialog-tasks-1/` |
 | Story file | `apps/storybook/src/blocks/records/record-dialog-tasks/record-dialog-tasks.stories.tsx` |
-| Sidebar | `Blocks/Records/Record Dialog Tasks`, story `RecordDialogTasks1` |
+| Sidebar | `Blocks/Records/Tasks`, story `RecordDialogTasks1` |
 | Texts in pt-BR, for the stories | `apps/storybook/src/vocabulary/pt-br/blocks/records/record-dialog-tasks/record-dialog-tasks-1.ts` |
 | Install | `tc96 add record-dialog-tasks-1` |
 

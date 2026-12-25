@@ -21,7 +21,7 @@ const meta = {
     RecordDialogDocuments3: RecordDialogDocuments3Block,
   },
   tags: ['!autodocs'],
-  title: 'Blocks/Records/Record Dialog Documents',
+  title: 'Blocks/Records/Documents',
 } satisfies Meta<typeof RecordDialogDocuments1Block>
 
 export default meta

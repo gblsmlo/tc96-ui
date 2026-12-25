@@ -11,7 +11,7 @@ const meta = {
   parameters: { layout: 'padded' },
   subcomponents: { RecordDialogTasks2: RecordDialogTasks2Block },
   tags: ['!autodocs'],
-  title: 'Blocks/Records/Record Dialog Tasks',
+  title: 'Blocks/Records/Tasks',
 } satisfies Meta<typeof RecordDialogTasks1Block>
 
 export default meta

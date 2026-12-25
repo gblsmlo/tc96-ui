@@ -1,7 +1,7 @@
 ---
 title: Blocks
 kind: foundation
-version: 2.2.1
+version: 2.3.0
 description: "What a block is, how it is named, when a new number is born, where it lives, what it promises and what a consumer may change, with the BLOCK-* rules. Read before adding, renaming, splitting or reviewing a block."
 origin: tc96-ui
 local-changes: []
@@ -61,8 +61,10 @@ A name is a group and a number: `Tasks1`, `RecordDialogTasks1`.
 
 - **`BLOCK-05` The group is the name without its number.** `record-dialog-tasks-1`
   belongs to the group `record-dialog-tasks`. The catalog sidebar shows the group
-  in full words, in the same singular or plural: `Record Dialog Tasks`. An acronym
-  counts as a word: `CRM` is `crm`.
+  in full words, in the same singular or plural: `Settings Account`. An acronym
+  counts as a word: `CRM` is `crm`. A `record-dialog-<subject>` group shows only
+  its subject, `Records / Tasks`, and the story below it keeps the full name,
+  `RecordDialogTasks1`.
 - **`BLOCK-06` The name is unique without the category.** When the entity already
   names another group, the new group opens with what it does with that entity:
   `record-dialog-tasks` beside `tasks`, `finance-widget` beside `finance`. The
@@ -87,7 +89,7 @@ A name is a group and a number: `Tasks1`, `RecordDialogTasks1`.
 | Definition, parts or schema it exports | camelCase + role | `tasks1Definition` | `recordDialogTasks1Schema` |
 | Registry item | kebab-case | `tasks-1` | `record-dialog-tasks-1` |
 | Folder and main file | category, group, item | `data/tasks/tasks-1/tasks-1` | `records/record-dialog-tasks/record-dialog-tasks-1/record-dialog-tasks-1` |
-| Sidebar page | category, group in words | `Blocks/Data/Tasks` | `Blocks/Records/Record Dialog Tasks` |
+| Sidebar page | category, group in words | `Blocks/Data/Tasks` | `Blocks/Records/Tasks` |
 | Story | the component | `Tasks1` | `RecordDialogTasks1` |
 
 ## 3. Place in the catalog
@@ -171,6 +173,10 @@ is how a fix reaches every app.
   none.
 
 ## 9. History
+
+### 2.3.0
+
+`BLOCK-05` shortens the sidebar page of a record dialog to its subject, by ADR 0028.
 
 ### 2.2.1
 

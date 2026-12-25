@@ -77,7 +77,7 @@ const meta = {
   component: metaComponent<Args>(RecordDialogFinance1Block),
   parameters: { layout: 'padded' },
   tags: ['!autodocs'],
-  title: 'Blocks/Records/Record Dialog Finance',
+  title: 'Blocks/Records/Finance',
 } satisfies Meta<Args>
 
 export default meta

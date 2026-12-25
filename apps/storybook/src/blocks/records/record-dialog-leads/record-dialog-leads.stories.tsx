@@ -15,7 +15,7 @@ const meta = {
   },
   component: RecordDialogLeads1Block,
   parameters: { layout: 'padded' },
-  title: 'Blocks/Records/Record Dialog Leads',
+  title: 'Blocks/Records/Leads',
 } satisfies Meta<typeof RecordDialogLeads1Block>
 
 export default meta

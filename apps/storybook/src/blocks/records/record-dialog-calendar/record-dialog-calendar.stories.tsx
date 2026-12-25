@@ -22,7 +22,7 @@ const meta = {
   component: RecordDialogCalendar1Block,
   parameters: { layout: 'padded' },
   tags: ['!autodocs'],
-  title: 'Blocks/Records/Record Dialog Calendar',
+  title: 'Blocks/Records/Calendar',
 } satisfies Meta<typeof RecordDialogCalendar1Block>
 
 export default meta
