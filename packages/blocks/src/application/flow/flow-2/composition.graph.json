@@ -7,19 +7,11 @@
       "from": "@tc96/blocks/application/flow/flow-2"
     },
     {
-      "id": "Flow2Menu",
-      "from": "@tc96/blocks/application/flow/flow-2/partials"
-    },
-    {
       "id": "Flow2Canvas",
       "from": "@tc96/blocks/application/flow/flow-2/partials"
     },
     {
-      "id": "Flow2Library",
-      "from": "@tc96/blocks/application/flow/flow-2/partials"
-    },
-    {
-      "id": "Flow2Dialogs",
+      "id": "Flow2Picker",
       "from": "@tc96/blocks/application/flow/flow-2/partials"
     },
     {
@@ -31,7 +23,7 @@
       "from": "@tc96/patterns"
     },
     {
-      "id": "FlowStepLibrary",
+      "id": "FlowStepPicker",
       "from": "@tc96/patterns"
     },
     {
@@ -50,25 +42,13 @@
   "edges": [
     {
       "parent": "Flow2",
-      "child": "Flow2Menu",
-      "slot": "children",
-      "cardinality": "one"
-    },
-    {
-      "parent": "Flow2",
       "child": "Flow2Canvas",
       "slot": "children",
       "cardinality": "one"
     },
     {
       "parent": "Flow2",
-      "child": "Flow2Library",
-      "slot": "children",
-      "cardinality": "one"
-    },
-    {
-      "parent": "Flow2",
-      "child": "Flow2Dialogs",
+      "child": "Flow2Picker",
       "slot": "children",
       "cardinality": "one"
     },
@@ -85,13 +65,13 @@
       "cardinality": "one"
     },
     {
-      "parent": "Flow2",
-      "child": "FlowStepLibrary",
+      "parent": "Flow2Picker",
+      "child": "FlowStepPicker",
       "slot": "children",
       "cardinality": "one"
     },
     {
-      "parent": "FlowStepLibrary",
+      "parent": "Flow2",
       "child": "FlowRunCard",
       "slot": "children",
       "cardinality": "one"

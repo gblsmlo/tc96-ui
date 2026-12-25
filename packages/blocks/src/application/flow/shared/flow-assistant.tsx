@@ -13,7 +13,7 @@ export interface FlowAssistantProps {
   assistant: FlowAssistantConfig
   /** Resolved page labels. */
   labels: FlowPageLabels
-  /** Page state that holds whether the assistant is open and expanded. */
+  /** Page state that holds whether the assistant is expanded. */
   state: FlowPageState
 }
 
@@ -24,7 +24,7 @@ export function FlowAssistant({
   state,
 }: Readonly<FlowAssistantProps>): ReactElement | null {
   const wide = useMediaQuery('md')
-  if (!state.assistantOpen) return null
+  if (!assistant.open) return null
 
   const panel = (
     <AssistantPanel
@@ -33,7 +33,7 @@ export function FlowAssistant({
       greeting={assistant.greeting}
       labels={labels.assistant}
       messages={assistant.messages}
-      onEnd={() => state.setAssistantOpen(false)}
+      onEnd={() => assistant.onOpenChange(false)}
       onExpandedChange={wide ? state.setAssistantExpanded : undefined}
       onNewChat={assistant.onNewChat}
       onRetry={assistant.onRetry}
@@ -48,12 +48,7 @@ export function FlowAssistant({
 
   if (wide) return panel
   return (
-    <Sheet
-      onOpenChange={(next) => {
-        if (!next) state.setAssistantOpen(false)
-      }}
-      open
-    >
+    <Sheet onOpenChange={assistant.onOpenChange} open>
       <SheetPopup
         aria-label={mergeAssistantLabels(labels.assistant).title}
         className="h-full w-full max-w-none p-0"

@@ -1,25 +1,21 @@
 'use client'
 
 import { flowRunSummary } from '@tc96/patterns/flow/canvas/core'
-import { type ReactElement, useMemo } from 'react'
+import { FlowRunCard } from '@tc96/patterns/flow/step-library/composition/flow-run-card/flow-run-card'
+import { type ReactElement, useMemo, useState } from 'react'
 import { createFlowEditorHandlers } from '../shared/create-flow-editor-handlers'
 import { FlowAssistant } from '../shared/flow-assistant'
-import { FlowPageHeader } from '../shared/flow-page-header'
+import { FlowDeleteDialog } from '../shared/flow-delete-dialog'
 import { FlowPageLayout } from '../shared/flow-page-layout'
 import { FlowStepInspector } from '../shared/flow-step-inspector'
 import { agentPageLabels, resolveFlowPageLabels } from '../shared/labels'
-import type { FlowEditorProps } from '../shared/types'
+import type { FlowEditorProps, FlowStepInsertion } from '../shared/types'
 import { useFlowPageState } from '../shared/use-flow-page-state'
-import { Flow2Canvas, Flow2Dialogs, Flow2Library, Flow2Menu } from './partials'
+import { Flow2Canvas, Flow2Picker } from './partials'
 
-export interface Flow2Props extends FlowEditorProps {
-  /** Called after the confirmation of Clear results; without it the menu item is not rendered. */
-  onClearResults?: () => void
-  /** Called by Restore example; without it the menu item is not rendered. */
-  onRestoreExample?: () => void
-}
+export type Flow2Props = FlowEditorProps
 
-/** Builder for AI agents as a tree of steps: the page of `Flow1` with a vertical `FlowCanvas` (edge controls and a node menu), an Arrange tree button in the canvas controls, no minimap and Path in place of Owner in the step form. Composes `Flow2Menu`, `Flow2Canvas`, `Flow2Library` and `Flow2Dialogs` over the shared page layout and inspector. It keeps only ephemeral state; steps, connections, selection and every result are props. It never fetches, persists or runs anything. Import `@xyflow/react/dist/base.css` once in the global CSS. */
+/** Builder for AI agents as a tree of steps: the page of `Flow1` with a vertical `FlowCanvas` (edge controls and a node menu), Add step and Arrange tree in the canvas controls, no minimap, no step library and Path in place of Owner in the step form. A step is added where it goes: the "+" of a connection or a leaf, the node actions, Add step and a double click on the canvas open a search beside that place. Composes `Flow2Canvas` and `Flow2Picker` over the shared layout and inspector. The name of the agent and its actions belong to the page that mounts it. It keeps only ephemeral state; steps, connections, selection and every result are props. It never fetches, persists or runs anything. Import `@xyflow/react/dist/base.css` once in the global CSS. */
 export function Flow2(props: Readonly<Flow2Props>): ReactElement {
   const {
     assistant,
@@ -29,19 +25,14 @@ export function Flow2(props: Readonly<Flow2Props>): ReactElement {
     labels: labelsProp,
     loading = false,
     logs,
-    name,
     onConnect,
     onConnectionsChange,
-    onClearResults,
-    onCopyJson,
-    onRestoreExample,
     onRun,
     onSelectedStepChange,
     onStepsChange,
     onStepsChangeEnd,
     owners,
     run,
-    running = false,
     selectedStepId,
     stepStats,
     stepTypes,
@@ -54,6 +45,14 @@ export function Flow2(props: Readonly<Flow2Props>): ReactElement {
   const state = useFlowPageState()
   const editor = createFlowEditorHandlers(props, state)
   const summary = run ?? flowRunSummary(steps)
+  const [insertion, setInsertion] = useState<FlowStepInsertion | null>(null)
+  const [picking, setPicking] = useState(false)
+
+  const requestStep = (next: FlowStepInsertion) => {
+    if (state.locked) return
+    setInsertion(next)
+    setPicking(true)
+  }
 
   return (
     <>
@@ -67,6 +66,7 @@ export function Flow2(props: Readonly<Flow2Props>): ReactElement {
             locked={state.locked}
             onConnect={onConnect}
             onConnectionsChange={onConnectionsChange}
+            onInsert={requestStep}
             onSelect={onSelectedStepChange}
             onStepAction={editor.onStepAction}
             onStepDrop={editor.onStepDrop}
@@ -79,28 +79,6 @@ export function Flow2(props: Readonly<Flow2Props>): ReactElement {
           />
         }
         className={className}
-        header={
-          <FlowPageHeader
-            addStepDisabled={state.locked}
-            labels={labels}
-            name={name}
-            onAddStep={() => state.openInspector('create')}
-            onAskAi={assistant ? () => state.setAssistantOpen(true) : undefined}
-            onRun={onRun}
-            running={running}
-          >
-            <Flow2Menu
-              labels={labels}
-              onClearResults={
-                onClearResults
-                  ? () => state.setConfirmingClear(true)
-                  : undefined
-              }
-              onCopyJson={onCopyJson}
-              onRestoreExample={onRestoreExample}
-            />
-          </FlowPageHeader>
-        }
         inspector={
           <FlowStepInspector
             connections={connections}
@@ -122,37 +100,44 @@ export function Flow2(props: Readonly<Flow2Props>): ReactElement {
           />
         }
         overlay={
-          assistant ? (
-            <FlowAssistant
-              assistant={assistant}
-              labels={labels}
-              state={state}
-            />
-          ) : null
+          <>
+            {steps.length > 0 && !assistant?.open ? (
+              <FlowRunCard
+                className="absolute end-4 top-4 z-10 w-72 max-md:hidden"
+                labels={labels.runCard}
+                run={summary}
+              />
+            ) : null}
+            {assistant ? (
+              <FlowAssistant
+                assistant={assistant}
+                labels={labels}
+                state={state}
+              />
+            ) : null}
+          </>
         }
-        renderLibrary={(collapsed) => (
-          <Flow2Library
-            collapsed={collapsed}
-            disabled={state.locked}
-            icons={icons}
-            labels={labels}
-            loading={loading}
-            onAdd={editor.onLibraryAdd}
-            run={steps.length > 0 ? summary : undefined}
-            stepTypes={stepTypes}
-          />
-        )}
       />
-      <Flow2Dialogs
-        clearOpen={state.confirmingClear}
+      <Flow2Picker
+        icons={icons}
+        insertion={insertion}
+        labels={labels}
+        onOpenChange={setPicking}
+        onPick={(type) => {
+          if (insertion) editor.insertStep(type, insertion)
+          setPicking(false)
+        }}
+        open={picking}
+        stepName={steps.find((step) => step.id === insertion?.stepId)?.name}
+        stepTypes={stepTypes}
+      />
+      <FlowDeleteDialog
         connections={connections}
         labels={labels}
-        onClearOpenChange={state.setConfirmingClear}
-        onClearResults={onClearResults}
         onDelete={editor.deleteStep}
         onPendingDeleteChange={state.setPendingDelete}
         pendingDelete={state.pendingDelete}
-        pendingDeleteName={editor.pendingDeleteName}
+        stepName={editor.pendingDeleteName}
       />
     </>
   )

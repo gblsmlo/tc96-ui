@@ -2,18 +2,10 @@ import { propertyLabels } from '@tc96/primitives/lib/vocabulary'
 import type { FlowPageLabels } from './types'
 
 export const defaultFlowPageLabels: FlowPageLabels = {
-  actions: 'Flow actions',
   add: 'Add step',
   addStep: 'Add step',
-  askAi: 'Ask AI',
   assistantPlaceholder: 'Ask about this flow…',
   cancel: 'Cancel',
-  canvasGroup: 'Canvas',
-  clearDialogDescription:
-    'The states and metrics of the last run are removed from every step.',
-  clearDialogTitle: 'Clear the results?',
-  clearResults: 'Clear results',
-  copyJson: 'Copy as JSON',
   delete: 'Delete step',
   deleteConfirm: 'Delete',
   deleteDialogDescription: (name, connections) =>
@@ -37,14 +29,15 @@ export const defaultFlowPageLabels: FlowPageLabels = {
   formOwnerNone: 'No owner',
   formPath: 'Path',
   formType: propertyLabels.type,
+  insertAfter: (name, path) =>
+    path ? `After ${name}, on the ${path} path` : `After ${name}`,
+  insertFree: 'With no connection',
   lock: 'Lock canvas',
   newStep: 'New step',
   next: 'Next step →',
   notAdded: 'Not added yet',
   organizeTree: 'Arrange tree',
   redo: 'Redo',
-  restoreExample: 'Restore example',
-  run: 'Run once',
   runEmptyAction: 'Run once',
   save: 'Save step',
   snapToGrid: 'Snap to grid',
@@ -55,15 +48,11 @@ export const defaultFlowPageLabels: FlowPageLabels = {
 }
 
 export const workflowPageLabels: Partial<FlowPageLabels> = {
-  actions: 'Workflow actions',
   assistantPlaceholder: 'Ask about this workflow',
-  run: 'Run once',
 }
 
 export const agentPageLabels: Partial<FlowPageLabels> = {
-  actions: 'Agent actions',
   assistantPlaceholder: 'Ask about this agent',
-  run: 'Run test',
   runEmptyAction: 'Run test',
 }
 
