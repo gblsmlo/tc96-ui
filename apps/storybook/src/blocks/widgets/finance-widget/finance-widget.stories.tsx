@@ -1,16 +1,20 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { fn } from 'storybook/test'
 import { FinanceWidget1 as FinanceWidget1Block } from '@tc96/blocks/widgets/finance-widget/finance-widget-1'
 import { FinanceWidget2 as FinanceWidget2Block } from '@tc96/blocks/widgets/finance-widget/finance-widget-2'
 import { FinanceWidget3 as FinanceWidget3Block } from '@tc96/blocks/widgets/finance-widget/finance-widget-3'
 import { FinanceWidget4 as FinanceWidget4Block } from '@tc96/blocks/widgets/finance-widget/finance-widget-4'
 import { FinanceWidget5 as FinanceWidget5Block } from '@tc96/blocks/widgets/finance-widget/finance-widget-5'
 import { FinanceWidget6 as FinanceWidget6Block } from '@tc96/blocks/widgets/finance-widget/finance-widget-6'
+import { FinanceWidget7 as FinanceWidget7Block } from '@tc96/blocks/widgets/finance-widget/finance-widget-7'
 import { financeWidget1PtBr } from '../../../vocabulary/pt-br/blocks/widgets/finance-widget/finance-widget-1.ts'
 import { financeWidget2PtBr } from '../../../vocabulary/pt-br/blocks/widgets/finance-widget/finance-widget-2.ts'
 import { financeWidget3PtBr } from '../../../vocabulary/pt-br/blocks/widgets/finance-widget/finance-widget-3.ts'
 import { financeWidget4PtBr } from '../../../vocabulary/pt-br/blocks/widgets/finance-widget/finance-widget-4.ts'
 import { financeWidget5PtBr } from '../../../vocabulary/pt-br/blocks/widgets/finance-widget/finance-widget-5.ts'
 import { financeWidget6PtBr } from '../../../vocabulary/pt-br/blocks/widgets/finance-widget/finance-widget-6.ts'
+import { financeWidget7PtBr } from '../../../vocabulary/pt-br/blocks/widgets/finance-widget/finance-widget-7.ts'
+import { movers } from './fixtures/finance-widget-7.ts'
 import { financeWidget1Args } from './fixtures/finance-widget-1.tsx'
 import { financeWidget2Args } from './fixtures/finance-widget-2.tsx'
 import { financeWidget3Args } from './fixtures/finance-widget-3.tsx'
@@ -34,6 +38,7 @@ const meta = {
     FinanceWidget4: FinanceWidget4Block,
     FinanceWidget5: FinanceWidget5Block,
     FinanceWidget6: FinanceWidget6Block,
+    FinanceWidget7: FinanceWidget7Block,
   },
   title: 'Blocks/Widgets/Finance Widget',
 } satisfies Meta<typeof FinanceWidget1Block>
@@ -74,4 +79,17 @@ export const FinanceWidget6: StoryObj<typeof FinanceWidget6Block> = {
   args: financeWidget6Args,
   name: 'FinanceWidget6',
   render: (args) => <FinanceWidget6Block {...financeWidget6PtBr} {...args} />,
+}
+
+export const FinanceWidget7: StoryObj<typeof FinanceWidget7Block> = {
+  args: {
+    movers,
+    onQueryChange: fn(),
+    onRetry: fn(),
+    query: '',
+  },
+  name: 'FinanceWidget7',
+  render: (args) => (
+    <FinanceWidget7Block {...financeWidget7PtBr} locale="pt-BR" {...args} />
+  ),
 }

@@ -97,26 +97,26 @@ The `blocks` alias only needs to resolve when you install a block. When `helpers
 
 ## Blocks
 
-183 blocks. A block is installed and then edited. It lands in `blocks/<category>/<group>/<block>`, where the group is its name without the number, and is imported from its own folder:
+179 blocks. A block is installed and then edited. It lands in `blocks/<category>/<group>/<block>`, where the group is its name without the number, and is imported from its own folder:
 
 ```bash
-npx @tc96/cli add login-1 card-1
+npx @tc96/cli add login-1 jobs-1
 ```
 
 ```tsx
 import { Login1 } from '@tc96/blocks/auth/login/login-1'
-import { Card1 } from '@tc96/blocks/application/card/card-1'
+import { Jobs1 } from '@tc96/blocks/application/jobs/jobs-1'
 ```
 
-### Application (47)
+### Application (34)
 
-- `card-1` Detail Tiles · `card-2` Integration Cards · `card-3` Profile Card · `card-4` Meeting Cards · `card-5` Shortcut Launcher · `card-6` Job Cards · `card-7` Contact Summary · `card-8` Meeting Cards With Menu · `card-9` Delivery Card
 - `dashboard-1` Fulfillment Exceptions Dashboard · `dashboard-2` Retail Revenue Dashboard · `dashboard-3` Crew Coverage Dashboard · `dashboard-4` Module Tracker Dashboard · `dashboard-5` Legal Workload Dashboard · `dashboard-6` CRM Summary Dashboard · `dashboard-7` Finance Dashboard
 - `empty-state-1` Data Import Empty State · `empty-state-2` No Results Empty State · `empty-state-3` First Project Empty State · `empty-state-4` Invite Teammate Empty State · `empty-state-5` Connect Services Empty State · `empty-state-6` Setup Tabs Empty State
 - `flow-1` Automation Workflow Editor · `flow-2` AI Agent Tree Builder
-- `list-1` Metric List · `list-2` Leaderboard List · `list-3` Transaction Feed · `list-4` Integration Directory · `list-5` Module Catalog List · `list-6` Market Movers Table
+- `jobs-1` Recommended Jobs
 - `onboarding-1` Sidebar Stepper Onboarding · `onboarding-2` Centered Card Onboarding · `onboarding-3` Dialog Onboarding
 - `rich-text-editor-1` Document Editor · `rich-text-editor-2` Wiki Page Editor · `rich-text-editor-3` Contract Review Editor · `rich-text-editor-4` Collaborative Editor · `rich-text-editor-5` AI Writing Assistant Editor
+- `shortcuts-1` Shortcut Launcher
 - `timeline-1` Activity Timeline · `timeline-2` Changelog Timeline · `timeline-3` Approval Track · `timeline-4` Activity Sheet
 - `view-settings-1` View Settings Without Layouts · `view-settings-2` View Settings With Layout Tabs · `view-settings-3` View Settings With Stacked Tabs · `view-settings-4` View Settings With Option Icons · `view-settings-5` View Settings As Separate Menus
 
@@ -129,18 +129,19 @@ import { Card1 } from '@tc96/blocks/application/card/card-1'
 - `reset-password-1` Reset Password · `reset-password-2` Reset Password With Expiry · `reset-password-6` Split Reset Password
 - `signup-1` Card Sign Up · `signup-2` Minimal Sign Up · `signup-3` Trial Sign Up · `signup-6` Split Sign Up
 
-### Settings (30)
+### Settings (31)
 
 - `settings-account-1` Profile Settings · `settings-account-2` Billing Plan Settings · `settings-account-3` Invoice Settings · `settings-account-4` Account Access Settings
 - `settings-catalog-1` Tag Settings · `settings-catalog-2` SLA Settings · `settings-catalog-3` Automation Rule Settings · `settings-catalog-4` Pipeline Stage Settings · `settings-catalog-5` Project Status Settings · `settings-catalog-6` Next Action Settings · `settings-catalog-7` Loss Reason Settings · `settings-catalog-8` Bank Account Settings · `settings-catalog-9` Finance Category Settings · `settings-catalog-10` Cost Center Settings
 - `settings-integration-1` Webhook Settings · `settings-integration-2` Connected App Settings · `settings-integration-3` API Key Settings · `settings-integration-4` Connections By Type Settings · `settings-integration-5` Integration Event Settings · `settings-integration-6` Integration Gallery Settings · `settings-integration-7` Connector Catalog Settings · `settings-integration-8` API Integration Settings
+- `settings-module-1` Module Settings
 - `settings-notification-channel-1` Notification Channel Settings
 - `settings-preference-1` Interface Preference Settings · `settings-preference-2` Language Preference Settings · `settings-preference-3` Theme Picker Settings
 - `settings-role-permission-1` Role Permission Settings
 - `settings-security-1` Privacy Settings
 - `settings-workspace-1` Workspace Settings · `settings-workspace-2` Member Settings
 
-### Records (29)
+### Records (30)
 
 - `record-dialog-calendar-1` Calendar Event Dialog
 - `record-dialog-contacts-1` Contact Dialog
@@ -158,13 +159,18 @@ import { Card1 } from '@tc96/blocks/application/card/card-1'
 - `record-properties-legal-1` Legal Case Properties
 - `record-properties-notes-1` Note Properties
 - `record-properties-projects-1` Project Properties
+- `record-summary-1` Record Summary
 
-### Widgets (21)
+### Widgets (28)
 
-- `crm-widget-1` Recent Activity Widget · `crm-widget-2` Contact Widget · `crm-widget-3` Deals Widget · `crm-widget-4` Pipeline Widget
-- `finance-widget-1` Budget Widget · `finance-widget-2` Cash Flow Widget · `finance-widget-3` Invoice Status Widget · `finance-widget-4` Market Share Widget · `finance-widget-5` Risk Score Widget · `finance-widget-6` Transactions Widget
+- `crm-widget-1` Recent Activity Widget · `crm-widget-2` Contact Widget · `crm-widget-3` Deals Widget · `crm-widget-4` Pipeline Widget · `crm-widget-5` Contact Deals Widget
+- `delivery-widget-1` Delivery Widget
+- `finance-widget-1` Budget Widget · `finance-widget-2` Cash Flow Widget · `finance-widget-3` Invoice Status Widget · `finance-widget-4` Market Share Widget · `finance-widget-5` Risk Score Widget · `finance-widget-6` Transactions Widget · `finance-widget-7` Market Movers Widget
 - `gamification-widget-1` Achievements Widget · `gamification-widget-2` Level Widget · `gamification-widget-3` Progress Footer · `gamification-widget-4` Progress Strip · `gamification-widget-5` Quests Widget · `gamification-widget-6` Streak Widget
-- `productivity-widget-1` Agenda Widget · `productivity-widget-2` Project Widget · `productivity-widget-3` Task Progress Widget · `productivity-widget-4` Upcoming Event Widget · `productivity-widget-5` World Clock Widget
+- `kpi-widget-1` Business Metrics Widget
+- `productivity-widget-1` Agenda Widget · `productivity-widget-2` Project Widget · `productivity-widget-3` Task Progress Widget · `productivity-widget-4` Upcoming Event Widget · `productivity-widget-5` World Clock Widget · `productivity-widget-6` Upcoming Meetings Widget
+- `revenue-widget-1` Sales Ranking Widget
+- `team-widget-1` Profile Widget
 
 ### Data (29)
 

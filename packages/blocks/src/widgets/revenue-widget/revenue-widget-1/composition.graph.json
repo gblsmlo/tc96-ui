@@ -1,0 +1,83 @@
+{
+  "block": "widgets/revenue-widget/revenue-widget-1",
+  "domains": ["saas"],
+  "nodes": [
+    {
+      "id": "RevenueWidget1",
+      "from": "@tc96/blocks/widgets/revenue-widget/revenue-widget-1"
+    },
+    {
+      "id": "Select",
+      "from": "@tc96/primitives/select"
+    },
+    {
+      "id": "SelectTrigger",
+      "from": "@tc96/primitives/select"
+    },
+    {
+      "id": "SelectPopup",
+      "from": "@tc96/primitives/select"
+    },
+    {
+      "id": "SelectItem",
+      "from": "@tc96/primitives/select"
+    },
+    {
+      "id": "List",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "Amount",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "StateSurface",
+      "from": "@tc96/patterns"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "RevenueWidget1",
+      "child": "Select",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Select",
+      "child": "SelectTrigger",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Select",
+      "child": "SelectPopup",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SelectPopup",
+      "child": "SelectItem",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "RevenueWidget1",
+      "child": "List",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "RevenueWidget1",
+      "child": "Amount",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "RevenueWidget1",
+      "child": "StateSurface",
+      "slot": "children",
+      "cardinality": "many"
+    }
+  ],
+  "reference": "blocks-widgets-revenue-widget--revenue-widget-1"
+}

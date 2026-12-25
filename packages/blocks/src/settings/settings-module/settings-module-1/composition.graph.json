@@ -1,0 +1,43 @@
+{
+  "block": "settings/settings-module/settings-module-1",
+  "domains": ["shared"],
+  "nodes": [
+    {
+      "id": "SettingsModule1",
+      "from": "@tc96/blocks/settings/settings-module/settings-module-1"
+    },
+    {
+      "id": "List",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "Button",
+      "from": "@tc96/primitives/button"
+    },
+    {
+      "id": "StateSurface",
+      "from": "@tc96/patterns"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "SettingsModule1",
+      "child": "List",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "SettingsModule1",
+      "child": "Button",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "SettingsModule1",
+      "child": "StateSurface",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-settings-settings-module--settings-module-1"
+}

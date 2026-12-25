@@ -1,0 +1,12 @@
+{
+  "name": "jobs-1",
+  "type": "registry:block",
+  "dependencies": ["@tc96/ui"],
+  "files": [
+    {
+      "path": "blocks/application/jobs/jobs-1/index.ts",
+      "type": "registry:file",
+      "content": "import { Button } from \"@tc96/primitives/button\"\nexport const Jobs1 = Button({ variant: \"ghost\" })\n"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "jobs-1",
+  "type": "registry:block",
+  "dependencies": ["@tc96/ui"],
+  "files": [
+    {
+      "path": "blocks/application/jobs/jobs-1/index.ts",
+      "type": "registry:file",
+      "content": "import { Button } from \"@tc96/primitives/button\"\nimport { Checklist } from \"@tc96/patterns/checklist/composition/checklist/checklist\"\nimport { initials } from \"@tc96/core/helpers/initials\"\nexport const Jobs1 = [Button({ variant: \"outline\" }), Checklist(), initials(\"Ana Lima\")]\n"
+    },
+    {
+      "path": "helpers/initials.ts",
+      "type": "registry:file",
+      "content": "export function initials(name: string) {\n  return name.slice(0, 1)\n}\n"
+    }
+  ]
+}

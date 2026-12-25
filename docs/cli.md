@@ -37,7 +37,7 @@ It writes `components.json` with `ui`, `components` and `patterns` pointing at `
 Installs one or more blocks, with the helpers and npm dependencies they need.
 
 ```bash
-npx @tc96/cli add login-1 card-1
+npx @tc96/cli add login-1 jobs-1
 ```
 
 Preview before writing:

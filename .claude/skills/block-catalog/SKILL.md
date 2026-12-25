@@ -49,7 +49,8 @@ person when the request left any of them open.
    layout, state, density or text of a block that exists is not a new number
    (`BLOCK-10`, `BLOCK-11`).
 3. **Which group?** An existing one when the entity and the kind of piece are the
-   same. A new group follows `BLOCK-05` and `BLOCK-06`.
+   same. A new group follows `BLOCK-05`, `BLOCK-06` and
+   `BLOCK-27`.
 4. **Which number?** The highest number the group ever had, plus one. Look in
    `replacedItems` (`packages/registry/src/manifest.ts`) and in
    `git log --all --oneline -- 'packages/blocks/src/**/<group>-*'` for numbers
@@ -118,6 +119,7 @@ Never add an entry to `scripts/block-exceptions.json` to make a new block pass
    | Loading, then error, then empty, then data? | `BLOCK-13` |
    | Is there a visible or announced text no prop replaces, or a default not in English? | `BLOCK-14` |
    | Does a `className` or `style` restyle a part of a pattern? | `BLOCK-15` |
+   | Does the group name a subject, and not a layout the script does not list? | `BLOCK-27` |
    | Is it in the first category that is true, with the right domain? | `BLOCK-25` |
    | Do the title and the description match what the code draws, and tell it apart? | `BLOCK-26` |
 

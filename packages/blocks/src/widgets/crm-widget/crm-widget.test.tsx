@@ -9,6 +9,7 @@ const { CrmWidget1 } = await import('./crm-widget-1')
 const { CrmWidget2 } = await import('./crm-widget-2')
 const { CrmWidget3 } = await import('./crm-widget-3')
 const { CrmWidget4 } = await import('./crm-widget-4')
+const { CrmWidget5 } = await import('./crm-widget-5')
 
 afterEach(cleanup)
 
@@ -136,6 +137,26 @@ test('a pipeline totals its stages and counts a negative one as zero', () => {
   ])
 })
 
+test('a contact formats the amount of each deal and hides what it has not', () => {
+  const contact = { email: 'ana@acme.com', name: 'Ana Martins' }
+  const { rerender } = render(<CrmWidget5 contact={contact} />)
+  expect(screen.queryByRole('list')).toBeNull()
+  expect(screen.queryByRole('button')).toBeNull()
+
+  rerender(
+    <CrmWidget5
+      contact={contact}
+      currency="USD"
+      items={[{ amount: 4800, icon: null, id: 'acme', label: 'Acme Corp' }]}
+      onAction={() => {}}
+    />,
+  )
+  expect(screen.getByRole('list', { name: 'Deals' }).textContent).toBe(
+    'Acme Corp$4,800',
+  )
+  expect(screen.getByRole('button', { name: 'Send proposal' })).toBeTruthy()
+})
+
 test.each([
   [
     'CrmWidget1',
@@ -150,6 +171,7 @@ test.each([
     'CrmWidget4',
     (state: object) => <CrmWidget4 stages={[]} title="Title" {...state} />,
   ],
+  ['CrmWidget5', (state: object) => <CrmWidget5 {...state} />],
 ])('%s shows its loading state, then its error with a retry', (_, block) => {
   const onRetry = mock()
   const { container, rerender } = render(block({ error: true, pending: true }))

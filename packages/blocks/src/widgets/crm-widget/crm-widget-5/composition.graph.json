@@ -1,0 +1,63 @@
+{
+  "block": "widgets/crm-widget/crm-widget-5",
+  "domains": ["saas"],
+  "nodes": [
+    {
+      "id": "CrmWidget5",
+      "from": "@tc96/blocks/widgets/crm-widget/crm-widget-5"
+    },
+    {
+      "id": "WidgetShell",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "CardPanel",
+      "from": "@tc96/primitives/card"
+    },
+    {
+      "id": "Avatar",
+      "from": "@tc96/primitives/avatar"
+    },
+    {
+      "id": "IconFrame",
+      "from": "@tc96/primitives/icon-frame"
+    },
+    {
+      "id": "Button",
+      "from": "@tc96/primitives/button"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "CrmWidget5",
+      "child": "WidgetShell",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "CrmWidget5",
+      "child": "Avatar",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "CrmWidget5",
+      "child": "IconFrame",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "CrmWidget5",
+      "child": "Button",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "WidgetShell",
+      "child": "CardPanel",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-widgets-crm-widget--crm-widget-5"
+}

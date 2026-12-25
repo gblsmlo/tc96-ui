@@ -40,59 +40,6 @@ export interface BlockEntry {
 }
 
 export const blockCatalog = {
-  'card-1': {
-    category: 'application',
-    title: 'Detail Tiles',
-    description:
-      'A card with a grid of label and value pairs, each with an optional badge, avatar stack or icon.',
-  },
-  'card-2': {
-    category: 'application',
-    title: 'Integration Cards',
-    description:
-      'A grid of integrations, each with its icon, plan badge and a connect button or a connected mark.',
-  },
-  'card-3': {
-    category: 'application',
-    title: 'Profile Card',
-    description:
-      'One person with avatar, role, availability, up to three stats and the message and follow buttons.',
-  },
-  'card-4': {
-    category: 'application',
-    title: 'Meeting Cards',
-    description:
-      'A grid of meetings with time, duration, attendees and a join button.',
-  },
-  'card-5': {
-    category: 'application',
-    title: 'Shortcut Launcher',
-    description: 'A grid of shortcut tiles, each a link or a button.',
-  },
-  'card-6': {
-    category: 'application',
-    title: 'Job Cards',
-    description:
-      'A grid of jobs with company, salary range, a save toggle and an apply button.',
-  },
-  'card-7': {
-    category: 'application',
-    title: 'Contact Summary',
-    description:
-      'One contact with status, a strip of stats, a list of items with amounts and one action.',
-  },
-  'card-8': {
-    category: 'application',
-    title: 'Meeting Cards With Menu',
-    description:
-      'A grid of meetings with description, provider, tag, attendees, a join button and an actions menu.',
-  },
-  'card-9': {
-    category: 'application',
-    title: 'Delivery Card',
-    description:
-      'One delivery with address, duration, tracking, optional notes and an actions menu.',
-  },
   'dashboard-1': {
     category: 'application',
     title: 'Fulfillment Exceptions Dashboard',
@@ -187,38 +134,11 @@ export const blockCatalog = {
     description:
       'A vertical tree of steps, added from a picker beside the place each one will go.',
   },
-  'list-1': {
+  'jobs-1': {
     category: 'application',
-    title: 'Metric List',
-    description: 'One row per business metric, with its value and trend.',
-  },
-  'list-2': {
-    category: 'application',
-    title: 'Leaderboard List',
+    title: 'Recommended Jobs',
     description:
-      'A ranked list with a range select, each row with its amount and share of the total.',
-  },
-  'list-3': {
-    category: 'application',
-    title: 'Transaction Feed',
-    description: 'Credits and debits by day, with a period switch.',
-  },
-  'list-4': {
-    category: 'application',
-    title: 'Integration Directory',
-    description:
-      'One row per integration, with a connect button or a connected badge.',
-  },
-  'list-5': {
-    category: 'application',
-    title: 'Module Catalog List',
-    description:
-      'One row per module to add, with an icon button and an optional browse button.',
-  },
-  'list-6': {
-    category: 'application',
-    title: 'Market Movers Table',
-    description: 'A searchable table of assets with status, price and change.',
+      'A grid of jobs with company, salary range, a save toggle and an apply button.',
   },
   'onboarding-1': {
     category: 'application',
@@ -265,6 +185,11 @@ export const blockCatalog = {
     title: 'AI Writing Assistant Editor',
     description:
       'A page with an assistant card that runs tasks and proposes edits as suggestions.',
+  },
+  'shortcuts-1': {
+    category: 'application',
+    title: 'Shortcut Launcher',
+    description: 'A grid of shortcut tiles, each a link or a button.',
   },
   'timeline-1': {
     category: 'application',
@@ -577,6 +502,12 @@ export const blockCatalog = {
     description:
       'A paginated grid with the key, daily calls and switch of each integration.',
   },
+  'settings-module-1': {
+    category: 'settings',
+    title: 'Module Settings',
+    description:
+      'The modules a person can add to the app, each with an add button, and an optional browse button.',
+  },
   'settings-notification-channel-1': {
     category: 'settings',
     title: 'Notification Channel Settings',
@@ -810,6 +741,12 @@ export const blockCatalog = {
       'The properties of a project, as plain values to read and edit.',
     domain: 'projects',
   },
+  'record-summary-1': {
+    category: 'records',
+    title: 'Record Summary',
+    description:
+      'The main facts of a record as a grid of tiles, each with an optional badge, avatar stack or icon.',
+  },
   'crm-widget-1': {
     category: 'widgets',
     title: 'Recent Activity Widget',
@@ -834,6 +771,19 @@ export const blockCatalog = {
     title: 'Pipeline Widget',
     description: 'A card with the total of the funnel and one bar per stage.',
     domain: 'crm',
+  },
+  'crm-widget-5': {
+    category: 'widgets',
+    domain: 'crm',
+    title: 'Contact Deals Widget',
+    description:
+      'A card with one contact, a strip of figures, the deals with their amounts and one action.',
+  },
+  'delivery-widget-1': {
+    category: 'widgets',
+    title: 'Delivery Widget',
+    description:
+      'One delivery with address, duration, tracking, optional notes and an actions menu.',
   },
   'finance-widget-1': {
     category: 'widgets',
@@ -875,6 +825,12 @@ export const blockCatalog = {
       'A card with a list of transactions that collapses past a number of rows.',
     domain: 'finance',
   },
+  'finance-widget-7': {
+    category: 'widgets',
+    domain: 'finance',
+    title: 'Market Movers Widget',
+    description: 'A searchable table of assets with status, price and change.',
+  },
   'gamification-widget-1': {
     category: 'widgets',
     title: 'Achievements Widget',
@@ -913,6 +869,11 @@ export const blockCatalog = {
     description: 'A card with the streak count and the days of the week.',
     domain: 'gamification',
   },
+  'kpi-widget-1': {
+    category: 'widgets',
+    title: 'Business Metrics Widget',
+    description: 'One row per business metric, with its value and trend.',
+  },
   'productivity-widget-1': {
     category: 'widgets',
     title: 'Agenda Widget',
@@ -945,6 +906,27 @@ export const blockCatalog = {
     title: 'World Clock Widget',
     description: 'A card with the current time in several time zones.',
     domain: 'productivity',
+  },
+  'productivity-widget-6': {
+    category: 'widgets',
+    domain: 'productivity',
+    title: 'Upcoming Meetings Widget',
+    description:
+      'One card per meeting, with description, people, tag, a join button and an actions menu.',
+  },
+  'revenue-widget-1': {
+    category: 'widgets',
+    domain: 'revenue',
+    title: 'Sales Ranking Widget',
+    description:
+      'The sellers in order, with a range select, each with its amount and share of the total.',
+  },
+  'team-widget-1': {
+    category: 'widgets',
+    domain: 'team',
+    title: 'Profile Widget',
+    description:
+      'A card with one person: role, availability, up to three stats and the message and follow buttons.',
   },
   'calendar-1': {
     category: 'data',

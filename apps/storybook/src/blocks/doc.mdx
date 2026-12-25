@@ -8,7 +8,7 @@ A block is one entity for one use, with real content, such as a sign in page or 
 
 The frame of the app is not a block. Build the bar, the sidebar and the page path with the `app-shell` and `navbar` patterns: [Patterns/Navbar/Layouts](?path=/story/patterns-navbar-layouts--breadcrumb-with-people-and-share) has whole bars to copy.
 
-Blocks live in categories, by what each one is for: **Application**, **Auth**, **Settings**, **Records**, **Widgets**, **Data**, **AI & Agents** and **Marketing**. Each group is one page, `Blocks/<Category>/<Group>`, with one story per block: `Card1` to `Card9` are on `Blocks/Application/Card`. The group is the name you install without its number, so `settings-account-1` is on `Blocks/Settings/Settings Account`.
+Blocks live in categories, by what each one is for: **Application**, **Auth**, **Settings**, **Records**, **Widgets**, **Data**, **AI & Agents** and **Marketing**. Each group is one page, `Blocks/<Category>/<Group>`, with one story per block: `Timeline1` to `Timeline4` are on `Blocks/Application/Timeline`. The group is the name you install without its number, so `settings-account-1` is on `Blocks/Settings/Settings Account`.
 
 
 ## Install
@@ -22,7 +22,7 @@ npx @tc96/cli add login-1
 Install several at once:
 
 ```bash
-npx @tc96/cli add login-1 card-1
+npx @tc96/cli add login-1 jobs-1
 ```
 
 Preview what would change before writing anything, print the new files, or compare installed files with the current version:
