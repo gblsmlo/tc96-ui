@@ -26,7 +26,12 @@ export const blockRules = {
 export type BlockRule = keyof typeof blockRules
 
 /** The group folders whose name opens the name of their blocks. */
-export const prefixedGroups = ['settings', 'record-dialog', 'record-properties']
+export const prefixedGroups = [
+  'settings',
+  'record-dialog',
+  'record-properties',
+  'blog',
+]
 
 /** Categories that are a single group, so their own `shared/` serves one group. */
 const groupCategories = new Set(['data'])
