@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { RecordPropertiesContacts1 } from '@tc96/blocks/records/record-properties-contacts/record-properties-contacts-1/record-properties-contacts-1'
+import { RecordPropertiesContacts1 as RecordPropertiesContacts1Block } from '@tc96/blocks/records/record-properties-contacts/record-properties-contacts-1/record-properties-contacts-1'
 import { fn } from 'storybook/test'
 import { recordPropertiesContacts1 } from '../fixtures/record-properties-domains.ts'
 import { recordPropertiesContacts1PtBr } from '../../../vocabulary/pt-br/blocks/records/record-properties-contacts/record-properties-contacts-1.ts'
@@ -11,7 +11,7 @@ const meta = {
     locale: 'pt-BR',
     onValueChange: fn(),
   },
-  component: RecordPropertiesContacts1,
+  component: RecordPropertiesContacts1Block,
   decorators: [
     (Story) => (
       <div className="w-150 max-w-full">
@@ -20,14 +20,14 @@ const meta = {
     ),
   ],
   parameters: { layout: 'centered' },
-  title: 'Blocks/Records/Record Properties Contacts',
-} satisfies Meta<typeof RecordPropertiesContacts1>
+  title: 'Blocks/Records/Contacts',
+} satisfies Meta<typeof RecordPropertiesContacts1Block>
 
 export default meta
 
 type Story = StoryObj<typeof meta>
 
-export const Default: Story = {
+export const RecordPropertiesContacts1: Story = {
   name: 'RecordPropertiesContacts1',
 }
 

@@ -2,7 +2,7 @@ import type { RecordPropertiesCalendar1Props } from '@tc96/blocks/records/record
 import type { RecordPropertiesContacts1Props } from '@tc96/blocks/records/record-properties-contacts/record-properties-contacts-1/record-properties-contacts-1'
 import type { RecordPropertiesLeads1Props } from '@tc96/blocks/records/record-properties-leads/record-properties-leads-1/record-properties-leads-1'
 import type { RecordPropertiesLegal1Props } from '@tc96/blocks/records/record-properties-legal/record-properties-legal-1/record-properties-legal-1'
-import type { RecordPropertiesNotes1Props } from '@tc96/blocks/records/record-properties-notes/record-properties-notes-1/record-properties-notes-1'
+import type { RecordPropertiesDocuments1Props } from '@tc96/blocks/records/record-properties-documents/record-properties-documents-1/record-properties-documents-1'
 import type { RecordPropertiesProjects1Props } from '@tc96/blocks/records/record-properties-projects/record-properties-projects-1/record-properties-projects-1'
 import type { PersonPropertyOption } from '@tc96/patterns/properties/display/person/person-property'
 
@@ -88,7 +88,7 @@ export const recordPropertiesLegal1 = {
   },
 } satisfies RecordPropertiesLegal1Props
 
-export const recordPropertiesNotes1 = {
+export const recordPropertiesDocuments1 = {
   ariaLabel: 'Propriedades da nota',
   options: { owner: people, tags },
   value: {
@@ -97,7 +97,7 @@ export const recordPropertiesNotes1 = {
     tags: ['internal'],
     updatedAt: '2026-12-05',
   },
-} satisfies RecordPropertiesNotes1Props
+} satisfies RecordPropertiesDocuments1Props
 
 export const recordPropertiesProjects1 = {
   ariaLabel: 'Propriedades do projeto',

@@ -166,7 +166,8 @@ export const replacedItems: Record<string, BlockName[]> = {
   'record-properties-contacts': ['record-properties-contacts-1'],
   'record-properties-leads': ['record-properties-leads-1'],
   'record-properties-legal': ['record-properties-legal-1'],
-  'record-properties-notes': ['record-properties-notes-1'],
+  'record-properties-notes': ['record-properties-documents-1'],
+  'record-properties-notes-1': ['record-properties-documents-1'],
   'record-properties-projects': ['record-properties-projects-1'],
 }
 export function isBlock(name: string): name is BlockName {

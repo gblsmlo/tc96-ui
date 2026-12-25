@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { RecordPropertiesCalendar1 } from '@tc96/blocks/records/record-properties-calendar/record-properties-calendar-1/record-properties-calendar-1'
+import { RecordPropertiesCalendar1 as RecordPropertiesCalendar1Block } from '@tc96/blocks/records/record-properties-calendar/record-properties-calendar-1/record-properties-calendar-1'
 import { fn } from 'storybook/test'
 import { recordPropertiesCalendar1 } from '../fixtures/record-properties-domains.ts'
 import { recordPropertiesCalendar1PtBr } from '../../../vocabulary/pt-br/blocks/records/record-properties-calendar/record-properties-calendar-1.ts'
@@ -11,7 +11,7 @@ const meta = {
     locale: 'pt-BR',
     onValueChange: fn(),
   },
-  component: RecordPropertiesCalendar1,
+  component: RecordPropertiesCalendar1Block,
   decorators: [
     (Story) => (
       <div className="w-150 max-w-full">
@@ -20,14 +20,14 @@ const meta = {
     ),
   ],
   parameters: { layout: 'centered' },
-  title: 'Blocks/Records/Record Properties Calendar',
-} satisfies Meta<typeof RecordPropertiesCalendar1>
+  title: 'Blocks/Records/Calendar',
+} satisfies Meta<typeof RecordPropertiesCalendar1Block>
 
 export default meta
 
 type Story = StoryObj<typeof meta>
 
-export const Default: Story = {
+export const RecordPropertiesCalendar1: Story = {
   name: 'RecordPropertiesCalendar1',
 }
 

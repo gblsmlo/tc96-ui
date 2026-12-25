@@ -15,6 +15,7 @@ const meta = {
   },
   component: RecordDialogLeads1Block,
   parameters: { layout: 'padded' },
+  tags: ['!autodocs'],
   title: 'Blocks/Records/Leads',
 } satisfies Meta<typeof RecordDialogLeads1Block>
 

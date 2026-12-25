@@ -19,5 +19,5 @@
       "cardinality": "one"
     }
   ],
-  "reference": "blocks-records-record-properties-projects--default"
+  "reference": "blocks-records-projects--record-properties-projects-1"
 }

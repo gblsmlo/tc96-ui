@@ -1,7 +1,7 @@
 import { propertyLabels } from '@tc96/primitives/lib/vocabulary'
 import { defineRecordProperties } from '@tc96/patterns/properties/core'
 
-export const recordPropertiesNotes1Schema = defineRecordProperties({
+export const recordPropertiesDocuments1Schema = defineRecordProperties({
   properties: [
     { icon: 'person', id: 'owner', kind: 'person', label: 'Author' },
     {
@@ -28,4 +28,5 @@ export const recordPropertiesNotes1Schema = defineRecordProperties({
   ],
 })
 
-export type RecordPropertiesNotes1Schema = typeof recordPropertiesNotes1Schema
+export type RecordPropertiesDocuments1Schema =
+  typeof recordPropertiesDocuments1Schema

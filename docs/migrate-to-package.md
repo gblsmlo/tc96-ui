@@ -215,7 +215,8 @@ A block you already installed keeps working: nothing in your repository changes.
 | `record-properties-contacts` | `record-properties-contacts-1` |
 | `record-properties-leads` | `record-properties-leads-1` |
 | `record-properties-legal` | `record-properties-legal-1` |
-| `record-properties-notes` | `record-properties-notes-1` |
+| `record-properties-notes` | `record-properties-documents-1` |
+| `record-properties-notes-1` | `record-properties-documents-1` |
 | `record-properties-projects` | `record-properties-projects-1` |
 | `revenue` | `revenue-1`, `revenue-2` |
 | `rich-text-editor-1` | `document-editor-1` |

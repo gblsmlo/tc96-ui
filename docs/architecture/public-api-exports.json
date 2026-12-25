@@ -3347,6 +3347,12 @@
     "RecordPropertiesContacts1Schema",
     "recordPropertiesContacts1Schema"
   ],
+  "block:record-properties-documents-1": [
+    "RecordPropertiesDocuments1",
+    "RecordPropertiesDocuments1Props",
+    "RecordPropertiesDocuments1Schema",
+    "recordPropertiesDocuments1Schema"
+  ],
   "block:record-properties-leads-1": [
     "RecordPropertiesLeads1",
     "RecordPropertiesLeads1Props",
@@ -3358,12 +3364,6 @@
     "RecordPropertiesLegal1Props",
     "RecordPropertiesLegal1Schema",
     "recordPropertiesLegal1Schema"
-  ],
-  "block:record-properties-notes-1": [
-    "RecordPropertiesNotes1",
-    "RecordPropertiesNotes1Props",
-    "RecordPropertiesNotes1Schema",
-    "recordPropertiesNotes1Schema"
   ],
   "block:record-properties-projects-1": [
     "RecordPropertiesProjects1",
