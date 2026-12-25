@@ -46,11 +46,40 @@ export const flowEdgePathVariants = cva(
 export const flowEdgeLabelClassName =
   'nodrag nopan pointer-events-auto absolute flex items-center gap-1'
 
-export const flowEdgeControlsClassName =
-  'flex items-center gap-1 opacity-0 transition-opacity focus-within:opacity-100 hover:opacity-100 pointer-coarse:opacity-100'
+export const flowEdgeControlsClassName = 'group/edge relative flex items-center'
+
+export const flowEdgeRemoveClassName =
+  'absolute start-full ps-1 opacity-0 transition-opacity group-focus-within/edge:opacity-100 group-hover/edge:opacity-100 pointer-coarse:opacity-100'
+
+export const flowEdgeButtonClassName = 'flex rounded-lg bg-card'
+
+export const flowEdgeSurfaceClassName = 'bg-card dark:bg-card'
+
+export const flowInsertPointVariants = cva(
+  'pointer-events-none flex items-center justify-center rounded-full border-2 border-background bg-primary text-primary-foreground transition-[width,height] duration-normal',
+  {
+    defaultVariants: { active: false, beside: false },
+    variants: {
+      active: {
+        false: 'size-4',
+        true: 'size-10 ring-4 ring-primary/32',
+      },
+      beside: {
+        false: '',
+        true: 'absolute bottom-full start-1/2 mb-1 -translate-x-1/2',
+      },
+    },
+  },
+)
+
+export const flowDragPreviewLayerClassName =
+  'pointer-events-none fixed inset-0 z-overlay overflow-hidden'
+
+export const flowDragPreviewClassName =
+  'invisible absolute start-0 top-0 w-64 origin-top-left'
 
 export const flowControlsPanelClassName =
-  'm-4 flex items-center gap-2 rounded-xl border bg-card p-1 text-card-foreground shadow-(shadow:--card-shadow)'
+  'm-4 flex flex-wrap items-center gap-2 rounded-xl border bg-card p-1 text-card-foreground shadow-(shadow:--card-shadow)'
 
 export const flowMinimapClassName =
   'm-4 hidden overflow-hidden rounded-xl border! shadow-(shadow:--card-shadow) md:block'

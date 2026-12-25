@@ -18,7 +18,7 @@ export const defaultFlowCanvasLabels: FlowCanvasLabels = {
     label
       ? `Remove the connection of the ${label} path`
       : 'Remove this connection',
-  emptyDescription: 'Drag a step from the library or click Add step.',
+  emptyDescription: 'Add the first step to start the flow.',
   emptyTitle: 'No steps yet',
   menuActions: {
     'add-after': 'Add step after',

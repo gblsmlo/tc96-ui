@@ -3,10 +3,13 @@ export type {
   FlowRunCardLabels,
   FlowStepGroup,
   FlowStepLibraryLabels,
+  FlowStepLibraryLayout,
+  FlowStepPickerLabels,
 } from './core'
 export {
   defaultFlowRunCardLabels,
   defaultFlowStepLibraryLabels,
+  defaultFlowStepPickerLabels,
   groupStepTypes,
 } from './core'
 export type {
@@ -14,4 +17,5 @@ export type {
   FlowStepLibraryGroupProps,
   FlowStepLibraryItemProps,
   FlowStepLibraryProps,
+  FlowStepPickerProps,
 } from './types'

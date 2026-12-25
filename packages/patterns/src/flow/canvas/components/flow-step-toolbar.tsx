@@ -15,11 +15,16 @@ export function FlowStepToolbar({
   step,
   visible,
 }: Readonly<{ step: FlowStep; visible: boolean }>): ReactElement {
-  const { labels, locked, onStepAction, stepTypes } =
+  const { direction, labels, locked, onStepAction, stepTypes } =
     useFlowCanvasContext('FlowStepToolbar')
   const kind = resolveStepKind(step, stepTypes)
   return (
-    <NodeToolbar isVisible={visible} offset={12} position={Position.Top}>
+    <NodeToolbar
+      align={direction === 'vertical' ? 'end' : 'center'}
+      isVisible={visible}
+      offset={12}
+      position={Position.Top}
+    >
       <Group
         aria-label={labels.stepToolbar(step.name)}
         className="nodrag nopan"

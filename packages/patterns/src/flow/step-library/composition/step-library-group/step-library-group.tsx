@@ -5,6 +5,7 @@ import type { ReactElement } from 'react'
 import {
   flowStepGroupClassName,
   flowStepGroupLabelClassName,
+  flowStepLibraryItemsVariants,
 } from '../../lib/variants'
 import type { FlowStepLibraryGroupProps } from '../../types'
 import { FlowStepLibraryItem } from '../step-library-item/step-library-item'
@@ -15,6 +16,7 @@ export function FlowStepLibraryGroup({
   disabled = false,
   group,
   icons,
+  layout = 'grid',
   onAdd,
 }: Readonly<FlowStepLibraryGroupProps>): ReactElement {
   return (
@@ -27,16 +29,23 @@ export function FlowStepLibraryGroup({
       >
         {group.label}
       </legend>
-      {group.types.map((type) => (
-        <FlowStepLibraryItem
-          collapsed={collapsed}
-          disabled={disabled}
-          icon={icons?.[type.id]}
-          key={type.id}
-          onAdd={onAdd}
-          type={type}
-        />
-      ))}
+      <div
+        className={flowStepLibraryItemsVariants({
+          layout: collapsed ? 'collapsed' : layout,
+        })}
+      >
+        {group.types.map((type) => (
+          <FlowStepLibraryItem
+            collapsed={collapsed}
+            disabled={disabled}
+            icon={icons?.[type.id]}
+            key={type.id}
+            layout={layout}
+            onAdd={onAdd}
+            type={type}
+          />
+        ))}
+      </div>
     </fieldset>
   )
 }

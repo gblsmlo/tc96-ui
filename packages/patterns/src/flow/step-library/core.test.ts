@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test'
 import type { FlowStepType } from '../canvas/core'
-import { groupStepTypes } from './core'
+import { groupStepTypes, matchesStepType } from './core'
 
 const types: FlowStepType[] = [
   { group: 'Mensagens', id: 'send-email', label: 'Enviar e-mail' },
@@ -29,4 +29,17 @@ test('keeps the order of step types inside a group', () => {
     'send-sms',
     'send-email',
   ])
+})
+
+test('matches the label, the description and the group, ignoring case and accents', () => {
+  const type = {
+    description: 'Lê o cadastro',
+    group: 'Dados',
+    id: 'a',
+    label: 'Condição',
+  }
+
+  for (const query of [' CONDICAO ', 'le o cad', 'dados'])
+    expect(matchesStepType(type, query)).toBe(true)
+  expect(matchesStepType(type, 'mensagens')).toBe(false)
 })

@@ -7,8 +7,10 @@ import {
   type NodeChange,
   ReactFlow,
   ReactFlowProvider,
+  useReactFlow,
 } from '@xyflow/react'
 import {
+  type MouseEvent,
   type ReactElement,
   type ReactNode,
   useCallback,
@@ -18,11 +20,14 @@ import {
   useState,
 } from 'react'
 import { FlowCanvasEmpty } from '../../components/flow-canvas-empty'
+import { FlowDragPreview } from '../../components/flow-drag-preview'
 import { FlowStepEdge } from '../../components/flow-step-edge'
 import { FlowStepNode } from '../../components/flow-step-node'
 import type { FlowConnection, FlowStepAction, FlowStepType } from '../../core'
 import { useFlowDrop } from '../../hooks/use-flow-drop'
 import { useFlowShortcuts } from '../../hooks/use-flow-shortcuts'
+import { useRevealAddedStep } from '../../hooks/use-reveal-added-step'
+import { centeredStepPosition } from '../../lib/drop-target'
 import { resolveFlowCanvasLabels } from '../../lib/labels'
 import { resolveStepKind, resolveStepTypeLabel } from '../../lib/steps'
 import {
@@ -70,6 +75,7 @@ function FlowCanvasContent({
   locked = false,
   onConnect,
   onConnectionsChange,
+  onPaneDoubleClick,
   onSelect,
   onStepAction,
   onStepDrop,
@@ -83,6 +89,8 @@ function FlowCanvasContent({
 }: Readonly<FlowCanvasProps>): ReactElement {
   const [modeState, setMode] = useState<FlowCanvasMode>('select')
   const mode: FlowCanvasMode = locked ? 'select' : modeState
+  const canvas = useRef<HTMLElement>(null)
+  const { screenToFlowPosition } = useReactFlow()
   const [measured, setMeasured] = useState<MeasuredSizes>({})
   const labels = useMemo(
     () => resolveFlowCanvasLabels(labelsProp),
@@ -127,8 +135,15 @@ function FlowCanvasContent({
     [],
   )
   const handleStepDrop = useCallback(
-    (type: FlowStepType, position: FlowPosition) =>
-      latest.current.onStepDrop?.(type, position),
+    (
+      type: FlowStepType,
+      position: FlowPosition,
+      connection?: FlowConnection,
+    ) => {
+      const { onStepDrop: drop } = latest.current
+      if (connection) drop?.(type, position, connection)
+      else drop?.(type, position)
+    },
     [],
   )
   const emitSelect = useCallback((id: string | null) => {
@@ -190,16 +205,35 @@ function FlowCanvasContent({
   }, [handleStepAction, locked, selectedStep, types])
 
   const onKeyDown = useFlowShortcuts({ onDelete, onMode: setMode })
-  const drop = useFlowDrop({
+  const { dragged, onDragOver, onDrop, preview } = useFlowDrop({
+    canvas,
+    connections,
+    direction,
     disabled: locked || loading,
+    grid: snapToGrid ? gridSize : undefined,
+    measured,
     onStepDrop: handleStepDrop,
-    snapToGrid,
+    steps,
   })
+  useRevealAddedStep({ canvas, measured, steps })
+  const onDoubleClick = (event: MouseEvent) => {
+    if (!onPaneDoubleClick || locked || loading) return
+    if (!(event.target as Element).matches('.react-flow__pane')) return
+    const pointer = { x: event.clientX, y: event.clientY }
+    onPaneDoubleClick(
+      centeredStepPosition(
+        screenToFlowPosition(pointer, { snapToGrid: false }),
+        snapToGrid ? gridSize : undefined,
+      ),
+      pointer,
+    )
+  }
 
   const context = useMemo<FlowCanvasContextValue>(
     () => ({
       connections,
       direction,
+      dragged,
       edgeControls: edgeControls ?? vertical,
       icons: icons ?? emptyIcons,
       labels,
@@ -214,6 +248,7 @@ function FlowCanvasContent({
     [
       connections,
       direction,
+      dragged,
       edgeControls,
       icons,
       labels,
@@ -237,7 +272,9 @@ function FlowCanvasContent({
         data-locked={locked || undefined}
         data-mode={mode}
         data-slot="flow-canvas"
+        onDoubleClick={onDoubleClick}
         onKeyDown={onKeyDown}
+        ref={canvas}
         tabIndex={-1}
       >
         <ReactFlow<FlowNodeType>
@@ -261,8 +298,9 @@ function FlowCanvasContent({
           onConnect={(connection) =>
             latest.current.onConnect?.(connectionFromReactFlow(connection))
           }
-          onDragOver={drop.onDragOver}
-          onDrop={drop.onDrop}
+          onDragEnter={onDragOver}
+          onDragOver={onDragOver}
+          onDrop={onDrop}
           onNodeClick={(_, node) => emitSelect(node.id)}
           onNodesChange={onNodesChange}
           onPaneClick={() => emitSelect(null)}
@@ -276,6 +314,7 @@ function FlowCanvasContent({
           {children}
         </ReactFlow>
         {!loading && steps.length === 0 ? <FlowCanvasEmpty /> : null}
+        {dragged ? <FlowDragPreview ref={preview} type={dragged.type} /> : null}
       </section>
     </FlowCanvasContext.Provider>
   )
