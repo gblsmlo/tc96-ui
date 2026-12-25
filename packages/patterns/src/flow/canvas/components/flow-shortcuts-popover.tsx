@@ -36,12 +36,16 @@ export function FlowShortcutsPopover({
     <Popover>
       <PopoverTrigger
         render={
-          <Button aria-label={labels.trigger} size="icon" variant="outline" />
+          <Button
+            aria-label={labels.trigger}
+            size="icon-sm"
+            variant="outline"
+          />
         }
       >
         <KeyboardIcon aria-hidden="true" />
       </PopoverTrigger>
-      <PopoverPopup align="end">
+      <PopoverPopup align="start">
         <PopoverTitle className="mb-3">{labels.title}</PopoverTitle>
         <ul className="m-0 flex list-none flex-col gap-2 p-0">
           {shortcuts.map(([name, keys]) => (

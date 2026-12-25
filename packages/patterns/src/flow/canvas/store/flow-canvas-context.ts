@@ -5,11 +5,13 @@ import type {
   FlowStepAction,
   FlowStepType,
 } from '../core'
+import type { DraggedStep } from '../hooks/use-flow-drop'
 import type { FlowCanvasLabels, FlowCanvasMode } from '../types'
 
 export interface FlowCanvasContextValue {
   connections: readonly FlowConnection[]
   direction: FlowDirection
+  dragged: DraggedStep | null
   edgeControls: boolean
   icons: Record<string, ReactNode>
   labels: FlowCanvasLabels

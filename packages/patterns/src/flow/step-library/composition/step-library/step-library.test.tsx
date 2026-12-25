@@ -43,21 +43,33 @@ const panelIn = (body: HTMLElement) => {
   return panel
 }
 
+const itemIn = (body: HTMLElement) =>
+  body.querySelector('[data-slot="flow-step-library-item"]')
+
 const textOf = (body: HTMLElement, id: string | null | undefined) =>
   id ? body.ownerDocument.getElementById(id)?.textContent : undefined
 
 describe('FlowStepLibrary', () => {
-  test('is a region named and described by its labels', () => {
-    const body = library({ labels: { hint: 'Hint', title: 'Library' } })
+  test('is a region named by its title and the number of steps', () => {
+    const body = library({ labels: { title: 'Library' } })
     const panel = panelIn(body)
 
-    expect(textOf(body, panel.getAttribute('aria-labelledby'))).toBe('Library')
-    expect(textOf(body, panel.getAttribute('aria-describedby'))).toBe('Hint')
+    expect(textOf(body, panel.getAttribute('aria-labelledby'))).toBe('Library2')
+  })
+
+  test('has a filter only when there is more than one group', () => {
+    const filterIn = (body: HTMLElement) =>
+      body.querySelector('[data-slot="record-group-filter-trigger"]')
+
+    expect(filterIn(library())?.getAttribute('aria-label')).toBe('Filter steps')
+    expect(
+      filterIn(library({ groups: [{ label: 'Data', types: [readRecord] }] })),
+    ).toBeNull()
   })
 
   test('groups the steps under their label, each a draggable button with its description', () => {
     const body = library()
-    const [button] = body.querySelectorAll('button')
+    const button = itemIn(body)
 
     expect(
       [...body.querySelectorAll('fieldset > legend')].map(
@@ -72,7 +84,7 @@ describe('FlowStepLibrary', () => {
 
   test('collapsed it keeps the names and drops the descriptions', () => {
     const body = library({ collapsed: true })
-    const [button] = body.querySelectorAll('button')
+    const button = itemIn(body)
 
     expect(
       textOf(body, panelIn(body).getAttribute('aria-labelledby')),

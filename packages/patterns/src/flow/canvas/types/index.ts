@@ -92,8 +92,14 @@ export interface FlowCanvasProps {
   onConnect?: (connection: FlowConnectInput) => void
   /** Called once per selection change with the step id, or `null`. */
   onSelect?: (stepId: string | null) => void
-  /** Called when a step type is dropped on the pane, with the flow position. */
-  onStepDrop?: (type: FlowStepType, position: FlowPosition) => void
+  /** Called on a double click on the empty canvas, with the position of a step centered there and the pointer in the window. */
+  onPaneDoubleClick?: (position: FlowPosition, pointer: FlowPosition) => void
+  /** Called when a step type is dropped, with the position of a step centered on the pointer and, when it lands on a connection, that connection. */
+  onStepDrop?: (
+    type: FlowStepType,
+    position: FlowPosition,
+    connection?: FlowConnection,
+  ) => void
   /** Called for toolbar, menu, edge and keyboard actions. */
   onStepAction?: (
     action: FlowStepAction,
