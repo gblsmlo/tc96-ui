@@ -182,6 +182,9 @@ A block you already installed keeps working: nothing in your repository changes.
 | `finance` | `finance-1`, `finance-2`, `finance-3`, `finance-4`, `finance-5` |
 | `inventory` | `inventory-1` |
 | `legal` | `legal-1`, `legal-2`, `legal-3`, `legal-4`, `legal-5`, `legal-6`, `legal-7` |
+| `empty-state-3` | `project-start-1` |
+| `empty-state-4` | `team-invite-1` |
+| `empty-state-5` | `settings-integration-6` |
 | `list-1` | `kpi-widget-1` |
 | `list-2` | `revenue-widget-1` |
 | `list-3` | `finance-widget-6` |
@@ -222,6 +225,7 @@ A block you already installed keeps working: nothing in your repository changes.
 - The Auth blocks keep their names and move into the folder of their group: `auth/login-1` is `auth/login/login-1`.
 - Every block is now installed at `<category>/<group>/<block>`: `timeline/timeline-1` is `application/timeline/timeline-1`, `settings/account/settings-account-1` is `settings/settings-account/settings-account-1` and `tasks/tasks-1` is `data/tasks/tasks-1`. The CLI does not move a copy you already have: install the block again, carry your edits over and delete the old folder.
 - `app-shell-*`, `navbar-*`, `layout-*` and `single-shell-1` left the catalog with no new name. Build the frame of the app with the `app-shell` and `navbar` patterns.
+- `empty-state-1`, `empty-state-2` and `empty-state-6` left the catalog with no new name. Build them with `StateSurface`: kind `empty` for the first and `no-result` for the second, with the buttons, links or suggested searches in `actions`, and one `StateSurface` per tab for the last. `empty-state-5` repeated `settings-integration-6`. Installed copies do not change.
 - `stats-1` to `stats-8` (`stats-finance` before) left the catalog with no new name. Build the row of numbers with `MetricWidget` in a `Grid`. Installed copies do not change.
 
 To move to a new name, install it next to the old folder, carry your edits over and delete the old folder.

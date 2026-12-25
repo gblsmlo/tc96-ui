@@ -15,6 +15,7 @@ export const blockRules = {
   number: 'BLOCK-07',
   group: 'BLOCK-05',
   layout: 'BLOCK-27',
+  state: 'BLOCK-27',
   component: 'BLOCK-09',
   props: 'BLOCK-09',
   definition: 'BLOCK-09',
@@ -63,6 +64,7 @@ export interface BlockReport {
 }
 
 const layouts = new Set(['board', 'card', 'grid', 'list', 'table'])
+const states = new Set(['empty', 'empty-state', 'error', 'loading', 'skeleton'])
 
 const exceptionsPath = 'scripts/block-exceptions.json'
 
@@ -245,6 +247,7 @@ export function checkBlocks({
     if (!/-[1-9]\d*$/.test(item)) fail('number', 'the name has no number')
     if (layouts.has(group))
       fail('layout', `"${group}" is a layout, not a subject`)
+    if (states.has(group)) fail('state', `"${group}" is a state, not a subject`)
     if (path !== `${category}/${group}/${item}`)
       fail('folder', `the folder is not ${category}/${group}/${item}`)
     if (!entry?.title.trim() || !entry.description.trim())

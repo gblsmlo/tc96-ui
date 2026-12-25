@@ -2483,40 +2483,6 @@
     "Dashboard7Receivables",
     "Dashboard7TextIndicator"
   ],
-  "block:empty-state-1": [
-    "EmptyState1",
-    "EmptyState1Guide",
-    "EmptyState1Labels",
-    "EmptyState1Props"
-  ],
-  "block:empty-state-2": [
-    "EmptyState2",
-    "EmptyState2Labels",
-    "EmptyState2Props"
-  ],
-  "block:empty-state-3": [
-    "EmptyState3",
-    "EmptyState3Labels",
-    "EmptyState3Props",
-    "EmptyState3Template"
-  ],
-  "block:empty-state-4": [
-    "EmptyState4",
-    "EmptyState4Labels",
-    "EmptyState4Props"
-  ],
-  "block:empty-state-5": [
-    "EmptyState5",
-    "EmptyState5Connector",
-    "EmptyState5Labels",
-    "EmptyState5Props"
-  ],
-  "block:empty-state-6": [
-    "EmptyState6",
-    "EmptyState6Labels",
-    "EmptyState6Props",
-    "EmptyState6Tab"
-  ],
   "block:flow-1": [
     "AssistantMessage",
     "AssistantSuggestion",
@@ -2583,11 +2549,22 @@
     "Onboarding3Props",
     "OnboardingStep"
   ],
+  "block:project-start-1": [
+    "ProjectStart1",
+    "ProjectStart1Labels",
+    "ProjectStart1Props",
+    "ProjectStart1Template"
+  ],
   "block:shortcuts-1": [
     "Shortcuts1",
     "Shortcuts1Labels",
     "Shortcuts1Props",
     "Shortcuts1Shortcut"
+  ],
+  "block:team-invite-1": [
+    "TeamInvite1",
+    "TeamInvite1Labels",
+    "TeamInvite1Props"
   ],
   "block:timeline-1": [
     "Timeline1",

@@ -119,7 +119,7 @@ Never add an entry to `scripts/block-exceptions.json` to make a new block pass
    | Loading, then error, then empty, then data? | `BLOCK-13` |
    | Is there a visible or announced text no prop replaces, or a default not in English? | `BLOCK-14` |
    | Does a `className` or `style` restyle a part of a pattern? | `BLOCK-15` |
-   | Does the group name a subject, and not a layout the script does not list? | `BLOCK-27` |
+   | Does the group name a subject, and not a layout or a state the script does not list? | `BLOCK-27` |
    | Is it in the first category that is true, with the right domain? | `BLOCK-25` |
    | Do the title and the description match what the code draws, and tell it apart? | `BLOCK-26` |
 

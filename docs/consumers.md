@@ -97,7 +97,7 @@ The `blocks` alias only needs to resolve when you install a block. When `helpers
 
 ## Blocks
 
-179 blocks. A block is installed and then edited. It lands in `blocks/<category>/<group>/<block>`, where the group is its name without the number, and is imported from its own folder:
+175 blocks. A block is installed and then edited. It lands in `blocks/<category>/<group>/<block>`, where the group is its name without the number, and is imported from its own folder:
 
 ```bash
 npx @tc96/cli add login-1 jobs-1
@@ -108,14 +108,15 @@ import { Login1 } from '@tc96/blocks/auth/login/login-1'
 import { Jobs1 } from '@tc96/blocks/application/jobs/jobs-1'
 ```
 
-### Application (29)
+### Application (25)
 
 - `dashboard-1` Fulfillment Exceptions Dashboard · `dashboard-2` Retail Revenue Dashboard · `dashboard-3` Crew Coverage Dashboard · `dashboard-4` Module Tracker Dashboard · `dashboard-5` Legal Workload Dashboard · `dashboard-6` CRM Summary Dashboard · `dashboard-7` Finance Dashboard
-- `empty-state-1` Data Import Empty State · `empty-state-2` No Results Empty State · `empty-state-3` First Project Empty State · `empty-state-4` Invite Teammate Empty State · `empty-state-5` Connect Services Empty State · `empty-state-6` Setup Tabs Empty State
 - `flow-1` Automation Workflow Editor · `flow-2` AI Agent Tree Builder
 - `jobs-1` Recommended Jobs
 - `onboarding-1` Sidebar Stepper Onboarding · `onboarding-2` Centered Card Onboarding · `onboarding-3` Dialog Onboarding
+- `project-start-1` First Project
 - `shortcuts-1` Shortcut Launcher
+- `team-invite-1` First Teammate Invite
 - `timeline-1` Activity Timeline · `timeline-2` Changelog Timeline · `timeline-3` Approval Track · `timeline-4` Activity Sheet
 - `view-settings-1` View Settings Without Layouts · `view-settings-2` View Settings With Layout Tabs · `view-settings-3` View Settings With Stacked Tabs · `view-settings-4` View Settings With Option Icons · `view-settings-5` View Settings As Separate Menus
 
