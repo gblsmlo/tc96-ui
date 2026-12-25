@@ -60,7 +60,7 @@ needed fails the check until it leaves the list.
 | `BLOCK-19` | a `shared` folder serves its own group or category |
 | `BLOCK-20` | no page below the one of the group |
 | `BLOCK-26` | a title no other block has, and a description |
-| `BLOCK-27` | the group is not `card`, `list`, `table`, `grid` or `board`, nor a state such as `empty-state`, `loading` or `error` |
+| `BLOCK-27` | the group is not `card`, `list`, `table`, `grid`, `board` or `timeline`, nor a state such as `empty-state`, `loading` or `error` |
 | `BLOCK-23` | no import of a navbar, app shell, sidebar or breadcrumb, and no `navbar` or `breadcrumbs` prop |
 | `BLOCK-21` | the composition graph names the block and a story that exists |
 

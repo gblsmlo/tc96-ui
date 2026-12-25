@@ -1,7 +1,7 @@
 ---
 title: Blocks
 kind: foundation
-version: 2.2.0
+version: 2.2.1
 description: "What a block is, how it is named, when a new number is born, where it lives, what it promises and what a consumer may change, with the BLOCK-* rules. Read before adding, renaming, splitting or reviewing a block."
 origin: tc96-ui
 local-changes: []
@@ -68,7 +68,7 @@ A name is a group and a number: `Tasks1`, `RecordDialogTasks1`.
   `record-dialog-tasks` beside `tasks`, `finance-widget` beside `finance`. The
   category is never part of the name to be installed.
 - **`BLOCK-27` The group names a subject.** A layout that fits any subject, such as
-  a card, a list, a table, a grid or a board, is never a group: `jobs`, not
+  a card, a list, a table, a grid, a board or a timeline, is never a group: `jobs`, not
   `card`. Two blocks that only look alike belong to different groups. A state,
   such as empty, loading or error, is never a group either: it belongs to the
   block that shows the data.
@@ -171,6 +171,10 @@ is how a fix reaches every app.
   none.
 
 ## 9. History
+
+### 2.2.1
+
+`BLOCK-27` names the timeline among the layouts, by ADR 0027.
 
 ### 2.2.0
 

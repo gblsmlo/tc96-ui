@@ -3,19 +3,16 @@
 import { Wizard } from '@tc96/patterns/wizard/composition/wizard/wizard'
 import { WizardFooter } from '@tc96/patterns/wizard/composition/wizard-footer/wizard-footer'
 import { cn } from '@tc96/utils'
-import { OnboardingActions } from '../shared/onboarding-actions'
-import { OnboardingError } from '../shared/onboarding-error'
-import { OnboardingSuccess } from '../shared/onboarding-success'
-import {
-  useFocusOnChange,
-  useOnboardingFlow,
-} from '../shared/use-onboarding-flow'
+import { OnboardingActions } from './onboarding-actions'
+import { OnboardingError } from './onboarding-error'
+import { OnboardingSuccess } from './onboarding-success'
+import { useFocusOnChange, useOnboardingFlow } from './use-onboarding-flow'
 import { defaultOnboarding1Labels } from './labels'
 import type { Onboarding1Props } from './types'
 
 /**
  * A sidebar stepper beside the content of the current step, ending in a success state.
- * Composes the `Wizard` pattern (stepper and `WizardFooter`) with the shared actions and error alert.
+ * Composes the `Wizard` pattern (stepper and `WizardFooter`) with its actions and an error `Alert`.
  * It keeps no state and never fetches: the step, `completed` and every move are controlled by the consumer.
  */
 export function Onboarding1({

@@ -40,6 +40,18 @@ export interface BlockEntry {
 }
 
 export const blockCatalog = {
+  'approval-1': {
+    category: 'application',
+    title: 'Approval Flow',
+    description:
+      'A row of approval steps with owner and status, and approve and reject on the current one.',
+  },
+  'changelog-1': {
+    category: 'application',
+    title: 'Version History',
+    description:
+      'One row per release, with its date and a badge per kind of change.',
+  },
   'dashboard-1': {
     category: 'application',
     title: 'Fulfillment Exceptions Dashboard',
@@ -106,19 +118,9 @@ export const blockCatalog = {
   },
   'onboarding-1': {
     category: 'application',
-    title: 'Sidebar Stepper Onboarding',
+    title: 'Account Setup',
     description:
-      'The steps listed in a sidebar beside the content of the current one.',
-  },
-  'onboarding-2': {
-    category: 'application',
-    title: 'Centered Card Onboarding',
-    description: 'One centered card per step, under a progress bar.',
-  },
-  'onboarding-3': {
-    category: 'application',
-    title: 'Dialog Onboarding',
-    description: 'The steps inside a dialog, over the page the user is on.',
+      'The steps that set up a new account, with skip, back and continue, ending in a success state.',
   },
   'project-start-1': {
     category: 'application',
@@ -138,29 +140,6 @@ export const blockCatalog = {
     description:
       'Asks the user to invite the first teammate, by invite or by a copied link.',
     domain: 'team',
-  },
-  'timeline-1': {
-    category: 'application',
-    title: 'Activity Timeline',
-    description:
-      'Who did what and when, with an optional status and attachments per event.',
-  },
-  'timeline-2': {
-    category: 'application',
-    title: 'Changelog Timeline',
-    description:
-      'One row per release, with its date and a badge per kind of change.',
-  },
-  'timeline-3': {
-    category: 'application',
-    title: 'Approval Track',
-    description:
-      'A horizontal row of approval steps, with approve and reject on the current one.',
-  },
-  'timeline-4': {
-    category: 'application',
-    title: 'Activity Sheet',
-    description: 'The activity feed inside a side sheet, opened by a button.',
   },
   'view-settings-1': {
     category: 'application',
@@ -535,6 +514,12 @@ export const blockCatalog = {
     description:
       'A page with an assistant card that runs tasks and proposes edits as suggestions.',
     domain: 'documents',
+  },
+  'record-activity-1': {
+    category: 'records',
+    title: 'Record Activity',
+    description:
+      'Who did what and when in a record, with an optional status and attachments per event.',
   },
   'record-dialog-calendar-1': {
     category: 'records',

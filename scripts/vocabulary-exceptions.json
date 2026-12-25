@@ -20,9 +20,9 @@
     "reason": "Free badge content of DashboardBadgeData: the tone is a Badge variant, not a status property."
   },
   {
-    "file": "apps/storybook/src/blocks/application/timeline/fixtures/timeline-1.ts",
+    "file": "apps/storybook/src/blocks/records/record-activity/fixtures/record-activity-1.ts",
     "match": "Em revisão",
-    "reason": "Free badge content of TimelineBadgeData: the tone is a Badge variant, not a status property."
+    "reason": "Free badge content of RecordActivity1Status: the tone is a Badge variant, not a status property."
   },
   {
     "file": "apps/storybook/src/patterns/kanban/kanban-data.ts",
