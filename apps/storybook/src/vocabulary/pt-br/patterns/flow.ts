@@ -3,6 +3,7 @@ import type { FlowInspectorLabels } from '@tc96/patterns'
 import type {
   FlowRunCardLabels,
   FlowStepLibraryLabels,
+  FlowStepPickerLabels,
 } from '@tc96/patterns/flow/step-library/core'
 
 import { propertyLabels } from '../vocabulary.ts'
@@ -25,8 +26,7 @@ export const flowCanvasLabels: FlowCanvasLabels = {
       : 'Adicionar um passo aqui',
   edgeRemove: (label) =>
     label ? `Remover a conexão do caminho ${label}` : 'Remover esta conexão',
-  emptyDescription:
-    'Arraste um passo da biblioteca ou clique em Adicionar passo.',
+  emptyDescription: 'Adicione o primeiro passo para começar o fluxo.',
   emptyTitle: 'Nenhum passo ainda',
   menuActions: {
     'add-after': 'Adicionar passo depois',
@@ -105,8 +105,20 @@ export const flowInspectorLabels: FlowInspectorLabels = {
 
 export const flowStepLibraryLabels: FlowStepLibraryLabels = {
   empty: 'Nenhum passo disponível',
-  hint: 'Arraste um passo para o canvas ou clique para adicionar',
+  filter: 'Filtrar passos',
+  filterAll: 'Todos os grupos',
+  filterClear: 'Limpar filtros',
+  filterGroup: 'Grupo',
+  layout: 'Exibição',
+  layoutGrid: 'Grade',
+  layoutList: 'Lista',
   title: 'Passos',
+}
+
+export const flowStepPickerLabels: FlowStepPickerLabels = {
+  empty: 'Nenhum passo com esse nome',
+  search: 'Buscar passo',
+  title: 'Escolher passo',
 }
 
 export const flowRunCardLabels: FlowRunCardLabels = {
@@ -125,5 +137,6 @@ export const flowRunCardLabels: FlowRunCardLabels = {
 export const flowCanvasPtBr = { labels: flowCanvasLabels }
 export const flowInspectorPtBr = { labels: flowInspectorLabels }
 export const flowStepLibraryPtBr = { labels: flowStepLibraryLabels }
+export const flowStepPickerPtBr = { labels: flowStepPickerLabels }
 export const flowRunCardPtBr = { labels: flowRunCardLabels }
 export const flowShortcutsPopoverPtBr = { labels: flowShortcutsLabels }

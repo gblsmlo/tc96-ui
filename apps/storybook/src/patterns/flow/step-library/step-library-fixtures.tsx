@@ -95,7 +95,7 @@ export interface StepLibraryStoryArgs {
   collapsed: boolean
   disabled: boolean
   empty: boolean
-  hint: string
+  layout?: FlowStepLibraryProps['layout']
   loading: boolean
   onAdd?: FlowStepLibraryProps['onAdd']
   run: keyof typeof runs
@@ -107,7 +107,6 @@ export const stepLibraryArgs: StepLibraryStoryArgs = {
   collapsed: false,
   disabled: false,
   empty: false,
-  hint: flowStepLibraryPtBr.labels.hint,
   loading: false,
   run: 'failed',
   runCard: true,
@@ -115,11 +114,17 @@ export const stepLibraryArgs: StepLibraryStoryArgs = {
 }
 
 export const stepLibraryArgTypes = {
+  layout: { control: 'inline-radio', options: ['grid', 'list'] },
   run: { control: 'inline-radio', options: Object.keys(runs) },
 } as const
 
+export const fullScreen = {
+  docs: { story: { height: '48rem', inline: false } },
+  layout: 'fullscreen',
+} as const
+
 export const EditorFrame: Decorator = (Story) => (
-  <div className="flex h-128 w-full max-w-3xl overflow-hidden rounded-xl border">
+  <div className="flex h-dvh w-full overflow-hidden">
     <Story />
   </div>
 )
@@ -128,7 +133,7 @@ export const ComposedStepLibrary = ({
   collapsed,
   disabled,
   empty,
-  hint,
+  layout,
   loading,
   onAdd = () => {},
   run,
@@ -139,7 +144,8 @@ export const ComposedStepLibrary = ({
     collapsed={collapsed}
     disabled={disabled}
     groups={empty ? [] : groupStepTypes(workflowStepTypes)}
-    labels={{ ...flowStepLibraryPtBr.labels, hint, title }}
+    labels={{ ...flowStepLibraryPtBr.labels, title }}
+    layout={layout}
     loading={loading}
     onAdd={onAdd}
   >

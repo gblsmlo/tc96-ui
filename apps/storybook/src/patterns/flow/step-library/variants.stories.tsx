@@ -4,6 +4,7 @@ import { metaComponent } from '../../../test-utils/meta-component'
 import {
   ComposedStepLibrary,
   EditorFrame,
+  fullScreen,
   stepLibraryArgs,
   stepLibraryArgTypes,
   type StepLibraryStoryArgs,
@@ -14,11 +15,14 @@ const meta = preview.type<{ args: StepLibraryStoryArgs }>().meta({
   argTypes: stepLibraryArgTypes,
   component: metaComponent<StepLibraryStoryArgs>(FlowStepLibrary),
   decorators: [EditorFrame],
-  parameters: { layout: 'padded' },
+  parameters: fullScreen,
   render: (args) => <ComposedStepLibrary {...args} />,
   tags: ['!autodocs'],
   title: 'Patterns/Flow/Step Library/Variants',
 })
+
+/** One row per step, with its description. */
+export const List = meta.story({ args: { layout: 'list' } })
 
 /** For a last run that finished every step. */
 export const RunCardSucceeded = meta.story({ args: { run: 'success' } })
