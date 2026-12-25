@@ -1,6 +1,6 @@
 [
   {
-    "file": "packages/blocks/src/application/settings/preference/settings-preference-3/settings-preference-3.tsx",
+    "file": "packages/blocks/src/settings/settings-preference/settings-preference-3/settings-preference-3.tsx",
     "match": "CircleHalfIcon",
     "reason": "Icon of the theme mode row (light, dark, system), not a status."
   },
@@ -110,9 +110,9 @@
     "reason": "inventory1Definition is the React-free definition and @tc96/ui/lib/vocabulary imports Phosphor, so the Draft status option is repeated; inventory-1-definition.test.ts fails when they differ from stateLabels."
   },
   {
-    "file": "packages/blocks/src/data/marketing/marketing-1/marketing-1-definition.ts",
+    "file": "packages/blocks/src/data/campaigns/campaigns-1/campaigns-1-definition.ts",
     "match": "the property label",
-    "reason": "marketing1Definition is the React-free definition and @tc96/ui/lib/vocabulary imports Phosphor, so the Status label is repeated; marketing-1-definition.test.ts fails when they differ from propertyLabels."
+    "reason": "campaigns1Definition is the React-free definition and @tc96/ui/lib/vocabulary imports Phosphor, so the Status label is repeated; campaigns-1-definition.test.ts fails when they differ from propertyLabels."
   },
   {
     "file": "packages/blocks/src/data/projects/projects-tasks-definition.ts",
@@ -190,9 +190,9 @@
     "reason": "Stage of a renewal, not a status option."
   },
   {
-    "file": "packages/blocks/src/data/marketing/marketing-1/marketing-1-definition.ts",
+    "file": "packages/blocks/src/data/campaigns/campaigns-1/campaigns-1-definition.ts",
     "match": "the label of 'active'",
-    "reason": "marketing1Definition is the React-free definition and @tc96/ui/lib/vocabulary imports Phosphor, so the Active status option is repeated; marketing-1-definition.test.ts fails when they differ from stateLabels."
+    "reason": "campaigns1Definition is the React-free definition and @tc96/ui/lib/vocabulary imports Phosphor, so the Active status option is repeated; campaigns-1-definition.test.ts fails when they differ from stateLabels."
   },
   {
     "file": "packages/blocks/src/data/support/support-1/support-1-definition.ts",

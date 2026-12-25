@@ -216,7 +216,7 @@ Variante `inset`: contraste medido sobre o `card` do tema (alfa do hover compost
 
 Invólucro de `card` e `inset`: contraste medido nas cores computadas da story `Card`, com o fundo do invólucro composto sobre o `background` do tema: claro, rótulo (`muted-foreground`) 5,16:1, valor e título (`foreground`) 13,66:1; escuro, rótulo 4,94:1, valor e título 14,84:1.
 
-Métricas (`RecordGroupMetrics`): contraste medido na story `Usages/Indicators` (hoje o bloco `Blocks/Application/Record Group/Metrics/RecordGroupMetrics1`, com o mesmo conteúdo) sobre o `card` do tema do exemplo: rótulo e `target` (`muted-foreground`) 5,73:1 no claro e 5,07:1 no escuro; indicador do `Meter` (`primary`) 15,17:1 e 11,00:1 contra o card.
+Métricas (`RecordGroupMetrics`): contraste medido na story `Usages/Indicators` (hoje o bloco `Blocks/Records/Record Group/Metrics/RecordGroupMetrics1`, com o mesmo conteúdo) sobre o `card` do tema do exemplo: rótulo e `target` (`muted-foreground`) 5,73:1 no claro e 5,07:1 no escuro; indicador do `Meter` (`primary`) 15,17:1 e 11,00:1 contra o card.
 
 `RecordStatusBadge`: o texto é `color` misturado a 90% com `--foreground` sobre o fundo de `color` a 8%, sem mudar token. Com `--warning-foreground` no claro, calculado sobre o `background` do tema: 4,95:1 (4,31:1 com a cor pura, medido pelo axe na usage `Versions`, hoje o bloco `RecordGroupDocuments2`). As stories `Finance …` de `Patterns/RecordGroup/Layouts`, o bloco `RecordGroupDocuments2` e a story `StatusBadgeKeepsOneHeightInEveryVariant` de `Patterns/RecordGroup/Measures` passam no axe no claro e no escuro; as demais razões não foram medidas.
 
@@ -250,11 +250,11 @@ O placeholder de um `TagsProperty` somente leitura e vazio, em `muted-foreground
 
 ### Placeholder de `PropertySurface`
 
-O placeholder de uma propriedade vazia (`data-empty="true"`, como "Não informado") era `text-muted-foreground` e media 4,36:1 no escuro sobre o shell `card` de um `RecordGroup` (`#938d89` sobre `#2c2a28`, axe em `Blocks/Application/Record Preview/RecordPreview1`, story `Details`, com o campo Profissão vazio), abaixo de 4,5:1. Decidido pelo dono em 2026-12-06: o placeholder passa a `text-foreground`, no badge e na superfície `plain`. Calculado com os tokens do `Twincan` sobre o mesmo fundo: 13,11:1 no escuro e 14,27:1 no claro (o fundo claro, `muted` a 72% sobre branco, é estimado; o escuro é o que o axe mediu). O placeholder deixa de se distinguir do valor pela cor no `Twincan`, em que `primary` e `foreground` são o mesmo stone; o que marca a ausência é o badge `outline` e o texto do placeholder.
+O placeholder de uma propriedade vazia (`data-empty="true"`, como "Não informado") era `text-muted-foreground` e media 4,36:1 no escuro sobre o shell `card` de um `RecordGroup` (`#938d89` sobre `#2c2a28`, axe em `Blocks/Records/Record Preview/RecordPreview1`, story `Details`, com o campo Profissão vazio), abaixo de 4,5:1. Decidido pelo dono em 2026-12-06: o placeholder passa a `text-foreground`, no badge e na superfície `plain`. Calculado com os tokens do `Twincan` sobre o mesmo fundo: 13,11:1 no escuro e 14,27:1 no claro (o fundo claro, `muted` a 72% sobre branco, é estimado; o escuro é o que o axe mediu). O placeholder deixa de se distinguir do valor pela cor no `Twincan`, em que `primary` e `foreground` são o mesmo stone; o que marca a ausência é o badge `outline` e o texto do placeholder.
 
 ### Abas do `RecordPreviewView`
 
-As abas do `RecordPreviewView` passaram a ser um `SegmentedControl` (dono, 2026-12-06). O texto das abas inativas, `text-muted-foreground/96` do COSS sobre o `bg-muted` do controle dentro do sheet, media 4,31:1 no escuro (`#8f8985` sobre `#292725`, axe em `Blocks/Application/Record Preview/RecordPreview2`, story `Task`, texto de 14 px), abaixo de 4,5:1. Seguindo a decisão do placeholder acima, as abas usam `text-foreground`; o axe passa nos dois temas. A aba ativa continua marcada pelo indicador `background`/`input`.
+As abas do `RecordPreviewView` passaram a ser um `SegmentedControl` (dono, 2026-12-06). O texto das abas inativas, `text-muted-foreground/96` do COSS sobre o `bg-muted` do controle dentro do sheet, media 4,31:1 no escuro (`#8f8985` sobre `#292725`, axe em `Blocks/Records/Record Preview/RecordPreview2`, story `Task`, texto de 14 px), abaixo de 4,5:1. Seguindo a decisão do placeholder acima, as abas usam `text-foreground`; o axe passa nos dois temas. A aba ativa continua marcada pelo indicador `background`/`input`.
 
 ### `PropertySurface` `plain` interativa
 

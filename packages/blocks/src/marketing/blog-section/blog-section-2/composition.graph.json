@@ -1,0 +1,33 @@
+{
+  "block": "marketing/blog-section/blog-section-2",
+  "domains": ["shared"],
+  "nodes": [
+    {
+      "id": "BlogSection2",
+      "from": "@tc96/blocks/marketing/blog-section/blog-section-2"
+    },
+    {
+      "id": "Badge",
+      "from": "@tc96/primitives/badge"
+    },
+    {
+      "id": "StateSurface",
+      "from": "@tc96/patterns"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "BlogSection2",
+      "child": "Badge",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "BlogSection2",
+      "child": "StateSurface",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-marketing-blog-section--blog-section-2"
+}

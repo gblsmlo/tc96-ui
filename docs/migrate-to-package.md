@@ -173,7 +173,8 @@ A block you already installed keeps working: nothing in your repository changes.
 | `finance` | `finance-1`, `finance-2`, `finance-3`, `finance-4`, `finance-5` |
 | `inventory` | `inventory-1` |
 | `legal` | `legal-1`, `legal-2`, `legal-3`, `legal-4`, `legal-5`, `legal-6`, `legal-7` |
-| `marketing` | `marketing-1` |
+| `marketing` | `campaigns-1` |
+| `marketing-1` | `campaigns-1` |
 | `record-dialog-3` | `record-dialog-leads-1` |
 | `record-dialog-4` | `record-dialog-contacts-1` |
 | `record-dialog-7` | `record-dialog-projects-1` |
@@ -196,7 +197,8 @@ A block you already installed keeps working: nothing in your repository changes.
 
 - An item with several new names was one block with several screens. Install the ones you use.
 - The component, its props type, the definition and the parts follow the new name: `Inventory`, `inventoryDefinition` and `inventoryParts` are `Inventory1`, `inventory1Definition` and `inventory1Parts` in `inventory-1`.
-- The Auth blocks keep their names and move into the folder of their entity: `auth/login-1` is `auth/login/login-1`.
+- The Auth blocks keep their names and move into the folder of their group: `auth/login-1` is `auth/login/login-1`.
+- Every block is now installed at `<category>/<group>/<block>`: `card/card-1` is `application/card/card-1`, `settings/account/settings-account-1` is `settings/settings-account/settings-account-1` and `tasks/tasks-1` is `data/tasks/tasks-1`. The CLI does not move a copy you already have: install the block again, carry your edits over and delete the old folder.
 - `app-shell-*`, `navbar-*`, `layout-*` and `single-shell-1` left the catalog with no new name. Build the frame of the app with the `app-shell` and `navbar` patterns.
 - `stats-1` to `stats-8` (`stats-finance` before) left the catalog with no new name. Build the row of numbers with `MetricWidget` in a `Grid`. Installed copies do not change.
 

@@ -39,7 +39,7 @@ The media panel family is four blocks on one frame, `AuthSplitLayout`, in `block
 ## tc96-mono (2026-12-04)
 
 - Survey: aliases `@tc96/ui`, blocks at `packages/ui/src/blocks`; pages in `apps/web/src/features/auth/pages/`, mounted by Astro pages with `client:load`; logic in `@tc96/auth-actions` (`signInWithEmail`, `signUpWithEmail`, `resetPassword`, `requestPasswordReset`), `@tc96/auth-hooks` (`useRedirectSignedIn`), `lib/auth-field-errors.ts`; media `components/auth-media.tsx`; tests `apps/web/test/auth-pages.test.tsx`; gates `bun run --filter <ws> typecheck`, `bun fmt`, `bun test packages/tooling/boundaries`.
-- Older copy at `packages/ui/src/blocks/application/auth/` (installed before the category folder was dropped), plus a local `forgot-password-6` built on its `shared/`.
+- Older copy at `packages/ui/src/blocks/application/auth/` (from an early version, when Auth was a group of Application), plus a local `forgot-password-6` built on its `shared/`.
 - Install: `tc96 init` added the `helpers` and `patterns` exports; `tc96 add login-6 signup-6 reset-password-6 magic-link-6` wrote 25 files to `blocks/auth/`; the old folder was removed, `forgot-password-6` moved to `blocks/auth/` unchanged, and the four pages only changed their import path.
 - Left out: magic link page (no magic-link action or route), providers (no social sign-in), terms and privacy links (no pages).
 - Result: both typechecks, 15 page tests, 66 boundary tests and `bun fmt --check` passed; in the browser every page showed the two panes with `p-6` and no scroll at 1330x820, and hid the media at 375 px.

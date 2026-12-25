@@ -1,0 +1,1192 @@
+/** The categories of the catalog: the folder and the word the sidebar shows. */
+export const blockCategories = {
+  application: 'Application',
+  auth: 'Auth',
+  settings: 'Settings',
+  records: 'Records',
+  widgets: 'Widgets',
+  data: 'Data',
+  'ai-agents': 'AI & Agents',
+  marketing: 'Marketing',
+} as const
+export type BlockCategory = keyof typeof blockCategories
+
+/** The business subjects that gather blocks of several categories. */
+export const blockDomains = [
+  'calendar',
+  'crm',
+  'documents',
+  'finance',
+  'gamification',
+  'inventory',
+  'legal',
+  'marketing',
+  'productivity',
+  'projects',
+  'revenue',
+  'support',
+  'tasks',
+  'team',
+] as const
+export type BlockDomain = (typeof blockDomains)[number]
+
+export interface BlockEntry {
+  category: BlockCategory
+  /** Unique in the catalog: the use case in a few words. */
+  title: string
+  /** What the block shows and what sets it apart in its group. */
+  description: string
+  domain?: BlockDomain
+}
+
+export const blockCatalog = {
+  'card-1': {
+    category: 'application',
+    title: 'Detail Tiles',
+    description:
+      'A card with a grid of label and value pairs, each with an optional badge, avatar stack or icon.',
+  },
+  'card-2': {
+    category: 'application',
+    title: 'Integration Cards',
+    description:
+      'A grid of integrations, each with its icon, plan badge and a connect button or a connected mark.',
+  },
+  'card-3': {
+    category: 'application',
+    title: 'Profile Card',
+    description:
+      'One person with avatar, role, availability, up to three stats and the message and follow buttons.',
+  },
+  'card-4': {
+    category: 'application',
+    title: 'Meeting Cards',
+    description:
+      'A grid of meetings with time, duration, attendees and a join button.',
+  },
+  'card-5': {
+    category: 'application',
+    title: 'Shortcut Launcher',
+    description: 'A grid of shortcut tiles, each a link or a button.',
+  },
+  'card-6': {
+    category: 'application',
+    title: 'Job Cards',
+    description:
+      'A grid of jobs with company, salary range, a save toggle and an apply button.',
+  },
+  'card-7': {
+    category: 'application',
+    title: 'Contact Summary',
+    description:
+      'One contact with status, a strip of stats, a list of items with amounts and one action.',
+  },
+  'card-8': {
+    category: 'application',
+    title: 'Meeting Cards With Menu',
+    description:
+      'A grid of meetings with description, provider, tag, attendees, a join button and an actions menu.',
+  },
+  'card-9': {
+    category: 'application',
+    title: 'Delivery Card',
+    description:
+      'One delivery with address, duration, tracking, optional notes and an actions menu.',
+  },
+  'dashboard-1': {
+    category: 'application',
+    title: 'Fulfillment Exceptions Dashboard',
+    description:
+      'KPIs, warehouse capacity, exception reasons and a filterable table of exceptions.',
+  },
+  'dashboard-2': {
+    category: 'application',
+    title: 'Retail Revenue Dashboard',
+    description:
+      'KPIs with sparklines, sales against plan, channel mix and a sortable table of orders.',
+  },
+  'dashboard-3': {
+    category: 'application',
+    title: 'Crew Coverage Dashboard',
+    description:
+      'KPIs, a supply forecast, a queue of actions and a crew table with coverage progress.',
+    domain: 'team',
+  },
+  'dashboard-4': {
+    category: 'application',
+    title: 'Module Tracker Dashboard',
+    description:
+      'Metric cards and a filterable, sortable table of modules with progress and favorites.',
+  },
+  'dashboard-5': {
+    category: 'application',
+    title: 'Legal Workload Dashboard',
+    description:
+      'The queue by bucket, the due days and lists of appointments, deadlines and publications.',
+    domain: 'legal',
+  },
+  'dashboard-6': {
+    category: 'application',
+    title: 'CRM Summary Dashboard',
+    description:
+      'Summary metrics, the pipeline funnel, the loss reasons and a table of stages.',
+    domain: 'crm',
+  },
+  'dashboard-7': {
+    category: 'application',
+    title: 'Finance Dashboard',
+    description:
+      'Balance, cash flow by month, income and expense by category, receivables and client money.',
+    domain: 'finance',
+  },
+  'empty-state-1': {
+    category: 'application',
+    title: 'Data Import Empty State',
+    description:
+      'For a list with no records, where importing is the fastest start: two actions and guide links.',
+  },
+  'empty-state-2': {
+    category: 'application',
+    title: 'No Results Empty State',
+    description:
+      'For a search that found nothing: the query, other searches and a clear button.',
+  },
+  'empty-state-3': {
+    category: 'application',
+    title: 'First Project Empty State',
+    description:
+      'For the first project or document: two actions and a list of templates to start from.',
+  },
+  'empty-state-4': {
+    category: 'application',
+    title: 'Invite Teammate Empty State',
+    description:
+      'Asks the user to invite the first teammate, by invite or by a copied link.',
+  },
+  'empty-state-5': {
+    category: 'application',
+    title: 'Connect Services Empty State',
+    description:
+      'A grid of services to connect, each with a connect action or a connected badge.',
+  },
+  'empty-state-6': {
+    category: 'application',
+    title: 'Setup Tabs Empty State',
+    description:
+      'One empty state per tab, each with its own icon, text and setup action.',
+  },
+  'flow-1': {
+    category: 'application',
+    title: 'Automation Workflow Editor',
+    description:
+      'A horizontal canvas with a step library, a minimap, the step inspector and an assistant.',
+  },
+  'flow-2': {
+    category: 'application',
+    title: 'AI Agent Tree Builder',
+    description:
+      'A vertical tree of steps, added from a picker beside the place each one will go.',
+  },
+  'list-1': {
+    category: 'application',
+    title: 'Metric List',
+    description: 'One row per business metric, with its value and trend.',
+  },
+  'list-2': {
+    category: 'application',
+    title: 'Leaderboard List',
+    description:
+      'A ranked list with a range select, each row with its amount and share of the total.',
+  },
+  'list-3': {
+    category: 'application',
+    title: 'Transaction Feed',
+    description: 'Credits and debits by day, with a period switch.',
+  },
+  'list-4': {
+    category: 'application',
+    title: 'Integration Directory',
+    description:
+      'One row per integration, with a connect button or a connected badge.',
+  },
+  'list-5': {
+    category: 'application',
+    title: 'Module Catalog List',
+    description:
+      'One row per module to add, with an icon button and an optional browse button.',
+  },
+  'list-6': {
+    category: 'application',
+    title: 'Market Movers Table',
+    description: 'A searchable table of assets with status, price and change.',
+  },
+  'onboarding-1': {
+    category: 'application',
+    title: 'Sidebar Stepper Onboarding',
+    description:
+      'The steps listed in a sidebar beside the content of the current one.',
+  },
+  'onboarding-2': {
+    category: 'application',
+    title: 'Centered Card Onboarding',
+    description: 'One centered card per step, under a progress bar.',
+  },
+  'onboarding-3': {
+    category: 'application',
+    title: 'Dialog Onboarding',
+    description: 'The steps inside a dialog, over the page the user is on.',
+  },
+  'rich-text-editor-1': {
+    category: 'application',
+    title: 'Document Editor',
+    description:
+      'A plain document page with a fixed toolbar, counts, shortcuts and a view-only mode.',
+  },
+  'rich-text-editor-2': {
+    category: 'application',
+    title: 'Wiki Page Editor',
+    description:
+      'A page with a slash menu, mentions, tables, a heading outline and page settings.',
+  },
+  'rich-text-editor-3': {
+    category: 'application',
+    title: 'Contract Review Editor',
+    description:
+      'Tracks changes as suggestions, with a panel to accept, reject and export them.',
+  },
+  'rich-text-editor-4': {
+    category: 'application',
+    title: 'Collaborative Editor',
+    description:
+      'A shared page with presence, remote carets, comment threads and an offline queue.',
+  },
+  'rich-text-editor-5': {
+    category: 'application',
+    title: 'AI Writing Assistant Editor',
+    description:
+      'A page with an assistant card that runs tasks and proposes edits as suggestions.',
+  },
+  'timeline-1': {
+    category: 'application',
+    title: 'Activity Timeline',
+    description:
+      'Who did what and when, with an optional status and attachments per event.',
+  },
+  'timeline-2': {
+    category: 'application',
+    title: 'Changelog Timeline',
+    description:
+      'One row per release, with its date and a badge per kind of change.',
+  },
+  'timeline-3': {
+    category: 'application',
+    title: 'Approval Track',
+    description:
+      'A horizontal row of approval steps, with approve and reject on the current one.',
+  },
+  'timeline-4': {
+    category: 'application',
+    title: 'Activity Sheet',
+    description: 'The activity feed inside a side sheet, opened by a button.',
+  },
+  'view-settings-1': {
+    category: 'application',
+    title: 'View Settings Without Layouts',
+    description:
+      'One menu with density, sort and filters, for a list with a single layout.',
+  },
+  'view-settings-2': {
+    category: 'application',
+    title: 'View Settings With Layout Tabs',
+    description:
+      'The menu with the layout tabs in one row above density, sort and filters.',
+  },
+  'view-settings-3': {
+    category: 'application',
+    title: 'View Settings With Stacked Tabs',
+    description:
+      'The menu with the layout tabs stacked, each icon above its label.',
+  },
+  'view-settings-4': {
+    category: 'application',
+    title: 'View Settings With Option Icons',
+    description: 'The menu with layout tabs and an icon on every option.',
+  },
+  'view-settings-5': {
+    category: 'application',
+    title: 'View Settings As Separate Menus',
+    description:
+      'One icon button per setting: filter, layout, sort and grouping.',
+  },
+  'forgot-password-1': {
+    category: 'auth',
+    title: 'Forgot Password',
+    description:
+      'Asks for the e-mail, then confirms with a resend countdown and a link back to sign in.',
+  },
+  'forgot-password-2': {
+    category: 'auth',
+    title: 'Minimal Forgot Password',
+    description:
+      'Asks for the e-mail, then confirms, with no logo, resend or link back.',
+  },
+  'forgot-password-6': {
+    category: 'auth',
+    title: 'Split Forgot Password',
+    description:
+      'The e-mail form in one pane and an image in the other, with a resend countdown.',
+  },
+  'login-1': {
+    category: 'auth',
+    title: 'Card Login',
+    description:
+      'E-mail and password in a centered card, with providers, remember me and links.',
+  },
+  'login-2': {
+    category: 'auth',
+    title: 'Minimal Login',
+    description: 'Only e-mail, password and the submit button.',
+  },
+  'login-3': {
+    category: 'auth',
+    title: 'Login With Aside',
+    description: 'The card login beside a free aside, such as a testimonial.',
+  },
+  'login-4': {
+    category: 'auth',
+    title: 'Magic Link Login',
+    description:
+      'Asks for the e-mail in a card, sends a magic link and confirms it.',
+  },
+  'login-5': {
+    category: 'auth',
+    title: 'Login Method Picker',
+    description:
+      'Starts at a list of methods (passkey, SSO, e-mail) and moves to the password form.',
+  },
+  'login-6': {
+    category: 'auth',
+    title: 'Split Login',
+    description:
+      'The form with providers in one pane and an image in a rounded panel in the other.',
+  },
+  'login-7': {
+    category: 'auth',
+    title: 'Login With Footer Links',
+    description:
+      'A centered card with the providers below the form and a row of links under the page.',
+  },
+  'login-8': {
+    category: 'auth',
+    title: 'Split Magic Link Login',
+    description:
+      'The magic link form with stacked providers in one pane and an image in the other.',
+  },
+  'login-9': {
+    category: 'auth',
+    title: 'Magic Link Login With Testimonial',
+    description:
+      'The magic link form beside a testimonial with a rating and a strip of brands.',
+  },
+  'login-10': {
+    category: 'auth',
+    title: 'Login With Testimonial Carousel',
+    description: 'The password form beside a carousel of testimonials.',
+  },
+  'magic-link-6': {
+    category: 'auth',
+    title: 'Split Magic Link',
+    description:
+      'Asks for the e-mail in one pane beside an image, then confirms with a resend countdown.',
+  },
+  'otp-1': {
+    category: 'auth',
+    title: 'One-Time Code',
+    description: 'One input per digit, with an optional resend countdown.',
+  },
+  'reset-password-1': {
+    category: 'auth',
+    title: 'Reset Password',
+    description:
+      'A new password with live feedback and its confirmation, in a centered card.',
+  },
+  'reset-password-2': {
+    category: 'auth',
+    title: 'Reset Password With Expiry',
+    description:
+      'The reset form with the time left on the link and an expired state that offers a new one.',
+  },
+  'reset-password-6': {
+    category: 'auth',
+    title: 'Split Reset Password',
+    description: 'The new password form in one pane and an image in the other.',
+  },
+  'signup-1': {
+    category: 'auth',
+    title: 'Card Sign Up',
+    description:
+      'Name, e-mail and password with live feedback in a card, with providers and a terms notice.',
+  },
+  'signup-2': {
+    category: 'auth',
+    title: 'Minimal Sign Up',
+    description:
+      'Only name, e-mail, password, confirmation and the submit button.',
+  },
+  'signup-3': {
+    category: 'auth',
+    title: 'Trial Sign Up',
+    description:
+      'The form in a card beside a pitch with a badge, a heading and a strip of brands.',
+  },
+  'signup-6': {
+    category: 'auth',
+    title: 'Split Sign Up',
+    description:
+      'The form with providers in one pane and an image in the other.',
+  },
+  'settings-account-1': {
+    category: 'settings',
+    title: 'Profile Settings',
+    description: 'The avatar upload and the editable fields of the profile.',
+  },
+  'settings-account-2': {
+    category: 'settings',
+    title: 'Billing Plan Settings',
+    description: 'The current plan with its usage gauges.',
+  },
+  'settings-account-3': {
+    category: 'settings',
+    title: 'Invoice Settings',
+    description:
+      'A table of the invoices of the subscription, with status and download.',
+  },
+  'settings-account-4': {
+    category: 'settings',
+    title: 'Account Access Settings',
+    description:
+      'The e-mail, the open sessions and the account actions, such as deleting it.',
+  },
+  'settings-catalog-1': {
+    category: 'settings',
+    title: 'Tag Settings',
+    description: 'Tags with their subtags and how many records use each one.',
+  },
+  'settings-catalog-2': {
+    category: 'settings',
+    title: 'SLA Settings',
+    description: 'One switch that turns the SLAs on or off.',
+  },
+  'settings-catalog-3': {
+    category: 'settings',
+    title: 'Automation Rule Settings',
+    description: 'Rules written as a "when, then" pair, each with a menu.',
+  },
+  'settings-catalog-4': {
+    category: 'settings',
+    title: 'Pipeline Stage Settings',
+    description:
+      'Stages of the funnel by phase, with lead counts and a dialog to create one.',
+    domain: 'crm',
+  },
+  'settings-catalog-5': {
+    category: 'settings',
+    title: 'Project Status Settings',
+    description:
+      'Statuses in collapsible groups, with how many projects use each one.',
+    domain: 'projects',
+  },
+  'settings-catalog-6': {
+    category: 'settings',
+    title: 'Next Action Settings',
+    description:
+      'The actions each open stage requires, and whether they block a stage change.',
+    domain: 'crm',
+  },
+  'settings-catalog-7': {
+    category: 'settings',
+    title: 'Loss Reason Settings',
+    description:
+      'Active and archived reasons for a lost lead, and whether a reason is required.',
+    domain: 'crm',
+  },
+  'settings-catalog-8': {
+    category: 'settings',
+    title: 'Bank Account Settings',
+    description:
+      'Bank and cash accounts with opening balance and a default, active and archived.',
+    domain: 'finance',
+  },
+  'settings-catalog-9': {
+    category: 'settings',
+    title: 'Finance Category Settings',
+    description:
+      'Income and expense categories with their subcategories, active and archived.',
+    domain: 'finance',
+  },
+  'settings-catalog-10': {
+    category: 'settings',
+    title: 'Cost Center Settings',
+    description:
+      'Cost centers with how many entries use each one, active and archived.',
+    domain: 'finance',
+  },
+  'settings-integration-1': {
+    category: 'settings',
+    title: 'Webhook Settings',
+    description:
+      'Endpoints with their last delivery and a switch, and an alert when one is failing.',
+  },
+  'settings-integration-2': {
+    category: 'settings',
+    title: 'Connected App Settings',
+    description:
+      'One row per app with a status and a connect, reconnect or disconnect button.',
+  },
+  'settings-integration-3': {
+    category: 'settings',
+    title: 'API Key Settings',
+    description:
+      'A table of keys with a masked token, a copy button and a switch.',
+  },
+  'settings-integration-4': {
+    category: 'settings',
+    title: 'Connections By Type Settings',
+    description: 'Apps grouped by type, each with a status and a menu.',
+  },
+  'settings-integration-5': {
+    category: 'settings',
+    title: 'Integration Event Settings',
+    description: 'One switch per event channel under each connected app.',
+  },
+  'settings-integration-6': {
+    category: 'settings',
+    title: 'Integration Gallery Settings',
+    description:
+      'One card per tool, with connect and, once connected, a pause switch.',
+  },
+  'settings-integration-7': {
+    category: 'settings',
+    title: 'Connector Catalog Settings',
+    description:
+      'Connectors with their availability and an action, plus a button to build one.',
+  },
+  'settings-integration-8': {
+    category: 'settings',
+    title: 'API Integration Settings',
+    description:
+      'A paginated grid with the key, daily calls and switch of each integration.',
+  },
+  'settings-notification-channel-1': {
+    category: 'settings',
+    title: 'Notification Channel Settings',
+    description:
+      'One tab per category, each a table of events by channel with checkboxes.',
+  },
+  'settings-preference-1': {
+    category: 'settings',
+    title: 'Interface Preference Settings',
+    description: 'Theme, font size, display names and underlined links.',
+  },
+  'settings-preference-2': {
+    category: 'settings',
+    title: 'Language Preference Settings',
+    description: 'Language, font size and the e-mail summary.',
+  },
+  'settings-preference-3': {
+    category: 'settings',
+    title: 'Theme Picker Settings',
+    description: 'The light or dark mode and a grouped select of color themes.',
+  },
+  'settings-role-permission-1': {
+    category: 'settings',
+    title: 'Role Permission Settings',
+    description: 'One switch per capability of the role chosen in the header.',
+  },
+  'settings-security-1': {
+    category: 'settings',
+    title: 'Privacy Settings',
+    description:
+      'Privacy controls in rows, each with a switch or an action button.',
+  },
+  'settings-workspace-1': {
+    category: 'settings',
+    title: 'Workspace Settings',
+    description:
+      'The logo, name, URL and time zone, and the section that deletes the workspace.',
+  },
+  'settings-workspace-2': {
+    category: 'settings',
+    title: 'Member Settings',
+    description:
+      'Members with their role, pending invitations and the seats in use.',
+    domain: 'team',
+  },
+  'record-dialog-calendar-1': {
+    category: 'records',
+    title: 'Calendar Event Dialog',
+    description: 'Creates an event, with one labeled row per property.',
+    domain: 'calendar',
+  },
+  'record-dialog-contacts-1': {
+    category: 'records',
+    title: 'Contact Dialog',
+    description:
+      'Creates a contact, with pickers that accept new items and optional properties.',
+    domain: 'crm',
+  },
+  'record-dialog-documents-1': {
+    category: 'records',
+    title: 'Note Dialog',
+    description:
+      'Creates or edits a note, with a rich text body and the properties under it.',
+    domain: 'documents',
+  },
+  'record-dialog-documents-2': {
+    category: 'records',
+    title: 'Page Dialog',
+    description:
+      'Creates or edits a document page: title and rich text body, with no properties.',
+    domain: 'documents',
+  },
+  'record-dialog-documents-3': {
+    category: 'records',
+    title: 'Weblink Dialog',
+    description: 'Saves a link, with its name, address and a preview.',
+    domain: 'documents',
+  },
+  'record-dialog-finance-1': {
+    category: 'records',
+    title: 'Finance Entry Dialog',
+    description: 'Creates or edits an income or expense entry.',
+    domain: 'finance',
+  },
+  'record-dialog-finance-2': {
+    category: 'records',
+    title: 'Case Expense Dialog',
+    description: 'Creates or edits an expense of one legal case.',
+    domain: 'finance',
+  },
+  'record-dialog-finance-3': {
+    category: 'records',
+    title: 'Court Payout Dialog',
+    description:
+      'Registers a court payout received on a lawsuit and confirms its division.',
+    domain: 'finance',
+  },
+  'record-dialog-finance-4': {
+    category: 'records',
+    title: 'Client Money Dialog',
+    description:
+      'Creates or edits money received from a client or transferred to one.',
+    domain: 'finance',
+  },
+  'record-dialog-finance-5': {
+    category: 'records',
+    title: 'Payment Dialog',
+    description: 'Creates or edits a payment, in two steps.',
+    domain: 'finance',
+  },
+  'record-dialog-finance-6': {
+    category: 'records',
+    title: 'Statement Adjustment Dialog',
+    description: 'Creates or edits an adjustment of a bank statement.',
+    domain: 'finance',
+  },
+  'record-dialog-finance-7': {
+    category: 'records',
+    title: 'Account Transfer Dialog',
+    description:
+      'Creates or edits a transfer between two accounts, with the amount as the title.',
+    domain: 'finance',
+  },
+  'record-dialog-leads-1': {
+    category: 'records',
+    title: 'Lead Dialog',
+    description:
+      'Creates a lead with stage, source, next action and owner, and can create another.',
+    domain: 'crm',
+  },
+  'record-dialog-legal-1': {
+    category: 'records',
+    title: 'Legal Matter Dialog',
+    description:
+      'Creates or edits a lawsuit or a case, by hand, by its number or by a bar number import.',
+    domain: 'legal',
+  },
+  'record-dialog-projects-1': {
+    category: 'records',
+    title: 'Project Dialog',
+    description:
+      'Creates a project with status, priority, lead, dates and optional properties.',
+    domain: 'projects',
+  },
+  'record-dialog-tasks-1': {
+    category: 'records',
+    title: 'Task Dialog With Rows',
+    description: 'Creates a task, with one labeled row per property.',
+    domain: 'tasks',
+  },
+  'record-dialog-tasks-2': {
+    category: 'records',
+    title: 'Inline Task Dialog',
+    description:
+      'Creates a task, with the properties side by side under the title.',
+    domain: 'tasks',
+  },
+  'record-group-1': {
+    category: 'records',
+    title: 'Record Fields Group',
+    description: 'A group of a record as rows of label and value.',
+  },
+  'record-group-2': {
+    category: 'records',
+    title: 'Record Items Group',
+    description:
+      'A group of a record as a list of items, each with icon, text and badge.',
+  },
+  'record-group-3': {
+    category: 'records',
+    title: 'Record Metrics Group',
+    description:
+      'A group of a record as tiles of metrics, with target and progress.',
+  },
+  'record-preview-1': {
+    category: 'records',
+    title: 'Stacked Record Preview',
+    description:
+      'The quick view of a record in a side sheet, with its groups in one column.',
+  },
+  'record-preview-2': {
+    category: 'records',
+    title: 'Tabbed Record Preview',
+    description:
+      'The quick view of a record in a side sheet, with its groups split into tabs.',
+  },
+  'record-preview-3': {
+    category: 'records',
+    title: 'Document Preview',
+    description:
+      'The quick view of a document in a side sheet, opening with its cover.',
+    domain: 'documents',
+  },
+  'record-properties-calendar-1': {
+    category: 'records',
+    title: 'Calendar Event Properties',
+    description:
+      'The properties of an event, as plain values to read and edit.',
+    domain: 'calendar',
+  },
+  'record-properties-contacts-1': {
+    category: 'records',
+    title: 'Contact Properties',
+    description:
+      'The properties of a contact, as plain values to read and edit.',
+    domain: 'crm',
+  },
+  'record-properties-leads-1': {
+    category: 'records',
+    title: 'Lead Properties',
+    description: 'The properties of a lead, as plain values to read and edit.',
+    domain: 'crm',
+  },
+  'record-properties-legal-1': {
+    category: 'records',
+    title: 'Legal Case Properties',
+    description:
+      'The properties of a legal case, as plain values to read and edit.',
+    domain: 'legal',
+  },
+  'record-properties-notes-1': {
+    category: 'records',
+    title: 'Note Properties',
+    description: 'The properties of a note, as plain values to read and edit.',
+    domain: 'documents',
+  },
+  'record-properties-projects-1': {
+    category: 'records',
+    title: 'Project Properties',
+    description:
+      'The properties of a project, as plain values to read and edit.',
+    domain: 'projects',
+  },
+  'crm-widget-1': {
+    category: 'widgets',
+    title: 'Recent Activity Widget',
+    description: 'A card with a feed of recent activity.',
+    domain: 'crm',
+  },
+  'crm-widget-2': {
+    category: 'widgets',
+    title: 'Contact Widget',
+    description:
+      'A card with one contact, buttons for each channel and the recent entries.',
+    domain: 'crm',
+  },
+  'crm-widget-3': {
+    category: 'widgets',
+    title: 'Deals Widget',
+    description: 'A card with a list of sales deals.',
+    domain: 'crm',
+  },
+  'crm-widget-4': {
+    category: 'widgets',
+    title: 'Pipeline Widget',
+    description: 'A card with the total of the funnel and one bar per stage.',
+    domain: 'crm',
+  },
+  'finance-widget-1': {
+    category: 'widgets',
+    title: 'Budget Widget',
+    description:
+      'A card with the total spent against the limit and one meter per category.',
+    domain: 'finance',
+  },
+  'finance-widget-2': {
+    category: 'widgets',
+    title: 'Cash Flow Widget',
+    description:
+      'A card with income, expenses and net totals over a bar chart by period.',
+    domain: 'finance',
+  },
+  'finance-widget-3': {
+    category: 'widgets',
+    title: 'Invoice Status Widget',
+    description: 'A card with the open invoice total split by status.',
+    domain: 'finance',
+  },
+  'finance-widget-4': {
+    category: 'widgets',
+    title: 'Market Share Widget',
+    description:
+      'A card with one bar split by segment and room for a list below it.',
+    domain: 'finance',
+  },
+  'finance-widget-5': {
+    category: 'widgets',
+    title: 'Risk Score Widget',
+    description: 'A card with a striped scale that shows where a score falls.',
+    domain: 'finance',
+  },
+  'finance-widget-6': {
+    category: 'widgets',
+    title: 'Transactions Widget',
+    description:
+      'A card with a list of transactions that collapses past a number of rows.',
+    domain: 'finance',
+  },
+  'gamification-widget-1': {
+    category: 'widgets',
+    title: 'Achievements Widget',
+    description:
+      'A card with a grid of achievements and how many are unlocked.',
+    domain: 'gamification',
+  },
+  'gamification-widget-2': {
+    category: 'widgets',
+    title: 'Level Widget',
+    description:
+      'A card with the current level, a progress ring and the XP left for the next one.',
+    domain: 'gamification',
+  },
+  'gamification-widget-3': {
+    category: 'widgets',
+    title: 'Progress Footer',
+    description: 'A footer strip with a score ring and metric pills.',
+    domain: 'gamification',
+  },
+  'gamification-widget-4': {
+    category: 'widgets',
+    title: 'Progress Strip',
+    description: 'A compact bar with level, XP, streak and achievements.',
+    domain: 'gamification',
+  },
+  'gamification-widget-5': {
+    category: 'widgets',
+    title: 'Quests Widget',
+    description: 'A card with the quests, the pending ones first.',
+    domain: 'gamification',
+  },
+  'gamification-widget-6': {
+    category: 'widgets',
+    title: 'Streak Widget',
+    description: 'A card with the streak count and the days of the week.',
+    domain: 'gamification',
+  },
+  'productivity-widget-1': {
+    category: 'widgets',
+    title: 'Agenda Widget',
+    description: 'A card with a calendar and the events of the selected day.',
+    domain: 'productivity',
+  },
+  'productivity-widget-2': {
+    category: 'widgets',
+    title: 'Project Widget',
+    description:
+      'A card with one project: summary, subtasks, progress and people.',
+    domain: 'productivity',
+  },
+  'productivity-widget-3': {
+    category: 'widgets',
+    title: 'Task Progress Widget',
+    description:
+      'A card with a bar chart of task progress and an optional change badge.',
+    domain: 'productivity',
+  },
+  'productivity-widget-4': {
+    category: 'widgets',
+    title: 'Upcoming Event Widget',
+    description:
+      'A card with the timeline of an event and a button to join its meeting.',
+    domain: 'productivity',
+  },
+  'productivity-widget-5': {
+    category: 'widgets',
+    title: 'World Clock Widget',
+    description: 'A card with the current time in several time zones.',
+    domain: 'productivity',
+  },
+  'calendar-1': {
+    category: 'data',
+    title: 'Calendar',
+    description:
+      'Appointments, tasks and deadlines as a calendar, a list or a table.',
+    domain: 'calendar',
+  },
+  'crm-1': {
+    category: 'data',
+    title: 'People',
+    description:
+      'The people of the CRM as a list or a table, with tags and saved views.',
+    domain: 'crm',
+  },
+  'crm-2': {
+    category: 'data',
+    title: 'Companies',
+    description:
+      'The companies of the CRM as a list or a table, with their sector.',
+    domain: 'crm',
+  },
+  'crm-3': {
+    category: 'data',
+    title: 'Leads',
+    description:
+      'The leads as a board by stage, owner or source, or as a table.',
+    domain: 'crm',
+  },
+  'documents-1': {
+    category: 'data',
+    title: 'Document Library',
+    description:
+      'Notes, pages, links and files as a table or a gallery, with actions on the selection.',
+    domain: 'documents',
+  },
+  'documents-2': {
+    category: 'data',
+    title: 'Document Gallery',
+    description:
+      'Notes, pages, links and files only as a gallery, with a menu on each card.',
+    domain: 'documents',
+  },
+  'finance-1': {
+    category: 'data',
+    title: 'Finance Entries',
+    description:
+      'Income and expense entries in a table, with views for what to receive and to pay.',
+    domain: 'finance',
+  },
+  'finance-2': {
+    category: 'data',
+    title: 'Receivables',
+    description:
+      'The installments to collect, with the charge sent for each one.',
+    domain: 'finance',
+  },
+  'finance-3': {
+    category: 'data',
+    title: 'Bank Statement',
+    description:
+      'The lines of a bank statement, with their category and matching entry.',
+    domain: 'finance',
+  },
+  'finance-4': {
+    category: 'data',
+    title: 'Payment History',
+    description: 'Payments received, refunded or flagged.',
+    domain: 'finance',
+  },
+  'finance-5': {
+    category: 'data',
+    title: 'Client Money',
+    description: 'The balance held for each client.',
+    domain: 'finance',
+  },
+  'inbox-1': {
+    category: 'data',
+    title: 'Notification Inbox',
+    description:
+      'The notifications of a member by category, read or unread, loaded by cursor.',
+  },
+  'inventory-1': {
+    category: 'data',
+    title: 'Product Inventory',
+    description:
+      'Products in a table with price and stock edited in place and saved together.',
+    domain: 'inventory',
+  },
+  'legal-1': {
+    category: 'data',
+    title: 'Lawsuits And Cases',
+    description:
+      'The matters of an office as a table or a board by phase, type or owner.',
+    domain: 'legal',
+  },
+  'legal-2': {
+    category: 'data',
+    title: 'Legal Deadlines',
+    description:
+      'Deadlines with the fatal date, the internal date and the days left.',
+    domain: 'legal',
+  },
+  'legal-3': {
+    category: 'data',
+    title: 'Court Publications',
+    description: 'The publications of the courts, linked or not to a lawsuit.',
+    domain: 'legal',
+  },
+  'legal-4': {
+    category: 'data',
+    title: 'Court Monitoring',
+    description: 'The monitoring of each lawsuit, by status or owner.',
+    domain: 'legal',
+  },
+  'legal-5': {
+    category: 'data',
+    title: 'Legal Contracts',
+    description:
+      'The contracts of an office as a table or a board by status or owner.',
+    domain: 'legal',
+  },
+  'legal-6': {
+    category: 'data',
+    title: 'Legal Fees',
+    description:
+      'The fee agreements of an office as a table or a board by status or owner.',
+    domain: 'legal',
+  },
+  'legal-7': {
+    category: 'data',
+    title: 'Legal Clients',
+    description:
+      'The clients of an office, with contact, active cases and contracts.',
+    domain: 'legal',
+  },
+  'campaigns-1': {
+    category: 'data',
+    title: 'Campaign Performance',
+    description:
+      'Campaigns in a table with spend against budget, conversions, trend and return.',
+    domain: 'marketing',
+  },
+  projects: {
+    category: 'data',
+    title: 'Project Tasks',
+    description:
+      'The tasks of the projects, as a delivery queue or as the board of the team.',
+    domain: 'projects',
+  },
+  'revenue-1': {
+    category: 'data',
+    title: 'Renewals',
+    description:
+      'The contracts to renew, with their stage, owner and saved views.',
+    domain: 'revenue',
+  },
+  'revenue-2': {
+    category: 'data',
+    title: 'Revenue By Region',
+    description: 'Accounts grouped by region, with a subtotal per group.',
+    domain: 'revenue',
+  },
+  'support-1': {
+    category: 'data',
+    title: 'Support Tickets',
+    description: 'The queue of tickets, to assign and to change status.',
+    domain: 'support',
+  },
+  'support-2': {
+    category: 'data',
+    title: 'Routing Rules',
+    description: 'The rules that route a ticket, in the order they run.',
+    domain: 'support',
+  },
+  'tasks-1': {
+    category: 'data',
+    title: 'Task List',
+    description: 'A flat list of tasks as a list, a board or a table.',
+    domain: 'tasks',
+  },
+  'tasks-2': {
+    category: 'data',
+    title: 'Tasks With Subtasks',
+    description:
+      'Tasks that expand into their sub-tasks and have a toggle to complete each one.',
+    domain: 'tasks',
+  },
+  'team-1': {
+    category: 'data',
+    title: 'Team Members',
+    description:
+      'The members with role, team and priority, and a switch for the paused ones.',
+    domain: 'team',
+  },
+  'chat-1': {
+    category: 'ai-agents',
+    title: 'Copilot Conversation',
+    description:
+      'A conversation with sources and reasoning, and a composer with context and model.',
+  },
+  'blog-section-1': {
+    category: 'marketing',
+    title: 'Post Index',
+    description:
+      'A grid of posts with cover, date, reading time, excerpt and author.',
+  },
+  'blog-section-2': {
+    category: 'marketing',
+    title: 'Cover Stories',
+    description:
+      'A row of posts drawn as square covers with the title over them.',
+  },
+  'hero-1': {
+    category: 'marketing',
+    title: 'Product Pitch Hero',
+    description:
+      'Opens a landing page with the pitch beside a picture of the product.',
+  },
+  'hero-2': {
+    category: 'marketing',
+    title: 'Integrations Hero',
+    description:
+      'Opens a landing page with what the product connects to, as tiles on a grid.',
+  },
+} as const satisfies Record<string, BlockEntry>
+export type BlockName = keyof typeof blockCatalog
+
+export const blockNames = Object.keys(blockCatalog) as BlockName[]
+
+export function blockEntry(name: BlockName): BlockEntry {
+  return blockCatalog[name]
+}
+
+/** The name without its number. */
+export function blockGroup(name: string) {
+  return name.replace(/-\d+$/, '')
+}
+
+/** Every folder is <category>/<group>/<block>, but the one of `projects`, which leaves with #845. */
+export function blockFolder(name: BlockName) {
+  const { category } = blockEntry(name)
+  const group = blockGroup(name)
+  return group === name ? `${category}/${name}` : `${category}/${group}/${name}`
+}

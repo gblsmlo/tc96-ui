@@ -51,8 +51,7 @@ Rules this script follows:
   Target     the aliases and paths tc96 add would use: read from the
              components.json and tsconfig of --cwd <consumer>, or the tc96-mono
              defaults. Every import the prompt shows is rewritten to them, as
-             the CLI rewrites the installed files (a block loses its category
-             folder: blocks/application/auth -> blocks/auth).
+             the CLI rewrites the installed files.
   Install    blocks and patterns: tc96 init, the dry run, the add, and where
              the files land.
   Mount      blocks: the block is the only part a page mounts; every prop of

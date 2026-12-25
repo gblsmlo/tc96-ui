@@ -2,6 +2,7 @@ import { beforeAll, expect, test } from 'bun:test'
 import { type SpawnSyncReturns, spawnSync } from 'node:child_process'
 import { existsSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
+import { blockEntry } from './catalog'
 import {
   assertDistributable,
   blockNames,
@@ -146,9 +147,9 @@ test('maps block files and imports to the blocks destination', () => {
     config,
   )
   expect(result.files[0]).toMatchObject({
-    target: '~/apps/web/src/blocks/card/card-1/card-1.tsx',
+    target: '~/apps/web/src/blocks/application/card/card-1/card-1.tsx',
     content:
-      'import { Sidebar } from "@tc96/ui/web"\nimport { ProgressRing } from "@tc96/ui/web"\nimport { NavMain } from "@consumer/blocks/card/shared/nav-main"\nimport { initials } from "@consumer/toolkit/initials"\nimport { cn } from "@consumer/helpers/cn"\nconst text = "@tc96/primitives/button"\n',
+      'import { Sidebar } from "@tc96/ui/web"\nimport { ProgressRing } from "@tc96/ui/web"\nimport { NavMain } from "@consumer/blocks/application/card/shared/nav-main"\nimport { initials } from "@consumer/toolkit/initials"\nimport { cn } from "@consumer/helpers/cn"\nconst text = "@tc96/primitives/button"\n',
   })
   expect(() =>
     prepareItem(item('blocks/application/card/card-1/index.ts', ''), {
@@ -262,12 +263,7 @@ test('names the import that replaces a published item', () => {
 })
 
 test('lists every block folder in blockSources', () => {
-  const folders = [
-    '*/*/*/index.ts',
-    'application/{auth,crm,finance,gamification,productivity,record-dialog,record-properties,settings}/*/*/index.ts',
-    'marketing/blog/*/*/index.ts',
-    '*/*/index.ts',
-  ]
+  const folders = ['*/*/*/index.ts', '*/*/index.ts']
     .flatMap((pattern) => [
       ...new Bun.Glob(pattern).scanSync(join(root, 'packages/blocks/src')),
     ])
@@ -294,16 +290,19 @@ test('builds every block importing ui and patterns from @tc96/ui/web, with the p
     )
     expect(block.dependencies.includes('@tc96/ui')).toBe(usesPackage)
     expect(block).not.toHaveProperty('registryDependencies')
+    const { category, description, domain, title } = blockEntry(name)
+    expect(block).toMatchObject({ title, description })
+    expect(block.categories).toEqual(domain ? [category, domain] : [category])
   }
 })
 
 test('builds login-1 with its auth shared files and the form parts from @tc96/ui/web', () => {
   const block = built('login-1')
   const paths = block.files.map((file) => file.path)
-  expect(paths).toContain('blocks/application/auth/login/login-1/index.ts')
-  expect(
-    paths.some((path) => path.startsWith('blocks/application/auth/shared/')),
-  ).toBe(true)
+  expect(paths).toContain('blocks/auth/login/login-1/index.ts')
+  expect(paths.some((path) => path.startsWith('blocks/auth/shared/'))).toBe(
+    true,
+  )
   expect(block.files.map((file) => file.content).join('\n')).toContain(
     "from '@tc96/ui/web'",
   )
@@ -352,4 +351,12 @@ test('lists every pattern and ui item as published, and emits no installable ite
   for (const leftover of ['ui', 'aggregate.json', 'view.json'])
     expect(existsSync(join(root, 'dist/cli/registry', leftover))).toBe(false)
   expect(existsSync(join(root, 'dist/cli/registry/published.json'))).toBe(true)
+})
+
+test('installs every block in a folder of its own', () => {
+  const folders = Object.values(blockSources)
+  expect(new Set(folders).size).toBe(folders.length)
+  expect(
+    folders.filter((a) => folders.some((b) => b.startsWith(`${a}/`))),
+  ).toEqual([])
 })

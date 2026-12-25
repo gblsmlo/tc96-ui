@@ -1,0 +1,23 @@
+import type { Meta, StoryObj } from '@storybook/react-vite'
+import { SettingsSecurity1 as SettingsSecurity1Block } from '@tc96/blocks/settings/settings-security/settings-security-1'
+import { fn } from 'storybook/test'
+import { privacyControls } from '../fixtures/settings-security-1.ts'
+import { settingsSecurity1PtBr } from '../../../vocabulary/pt-br/blocks/settings/settings-security/settings-security-1.ts'
+
+const meta = {
+  args: {
+    ...settingsSecurity1PtBr,
+    controls: privacyControls,
+    onAction: fn(),
+    onCheckedChange: fn(),
+  },
+  component: SettingsSecurity1Block,
+  parameters: { layout: 'padded' },
+  title: 'Blocks/Settings/Settings Security',
+} satisfies Meta<typeof SettingsSecurity1Block>
+
+export default meta
+
+type Story = StoryObj<typeof meta>
+
+export const SettingsSecurity1: Story = { name: 'SettingsSecurity1' }

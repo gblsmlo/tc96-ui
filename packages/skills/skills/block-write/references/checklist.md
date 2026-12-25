@@ -19,10 +19,10 @@
 Each check is pass, fail or n/a, with evidence (`file:line` or command output). Score = passes / (passes + fails). The run is accepted above 90%. A case reference adds its own checks, scored the same way and reported apart.
 
 ### Install
-1. Every file the CLI wrote lands under the consumer's blocks path from its components.json, in `<group>/[<entity>/]<block>` (no category folder).
+1. Every file the CLI wrote lands under the consumer's blocks path from its components.json, in `<category>/<group>/<block>`.
 2. No installed file imports `@tc96/` when the consumer's aliases are not `@tc96/`.
 3. The npm packages the installed files import are declared by the consumer package that owns them.
-4. The block import path (`<blocks alias>/<group>/[<entity>/]<block>`) resolves through the `exports` of the consumer package that holds the blocks or tsconfig paths.
+4. The block import path (`<blocks alias>/<category>/<group>/<block>`) resolves through the `exports` of the consumer package that holds the blocks or tsconfig paths.
 5. Existing consumer files were handled on purpose: each CLI conflict was overwritten (registry file) or kept (consumer-owned), an older copy at another path was migrated, and the report says which.
 
 ### Wiring (per page in scope)

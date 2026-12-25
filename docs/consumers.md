@@ -54,7 +54,7 @@ packages/
     src/helpers/       React-free functions          @tc96/core/helpers/*
     src/property-tone.ts
     src/composer-query.ts
-  blocks/              @tc96/blocks/<group>/[<entity>/]<block>
+  blocks/              @tc96/blocks/<category>/<group>/<block>
   utils/               @tc96/utils, exports cn
 apps/
   web/                 routes and pages, imports @tc96/ui
@@ -97,7 +97,7 @@ The `blocks` alias only needs to resolve when you install a block. When `helpers
 
 ## Blocks
 
-183 blocks. A block is installed and then edited. It lands in `blocks/<group>/<block>`, or `blocks/<group>/<entity>/<block>` when the group holds several entities (Auth, Settings, CRM), and is imported from its own folder:
+183 blocks. A block is installed and then edited. It lands in `blocks/<category>/<group>/<block>`, where the group is its name without the number, and is imported from its own folder:
 
 ```bash
 npx @tc96/cli add login-1 card-1
@@ -105,31 +105,91 @@ npx @tc96/cli add login-1 card-1
 
 ```tsx
 import { Login1 } from '@tc96/blocks/auth/login/login-1'
-import { Card1 } from '@tc96/blocks/card/card-1'
+import { Card1 } from '@tc96/blocks/application/card/card-1'
 ```
 
-| Group | Items | Count |
-| --- | --- | --- |
-| Auth | `login-1` to `login-10`, `signup-1`, `signup-2`, `signup-3`, `signup-6`, `otp-1`, `forgot-password-1`, `forgot-password-2`, `forgot-password-6`, `reset-password-1`, `reset-password-2`, `reset-password-6`, `magic-link-6` | 22 |
-| Settings | `settings-account-1` to `-4`, `settings-preference-1` to `-3`, `settings-workspace-1` and `-2`, `settings-catalog-1` to `-10`, `settings-security-1`, `settings-role-permission-1`, `settings-integration-1` to `-8`, `settings-notification-channel-1` | 30 |
-| Dashboard | `dashboard-1` to `dashboard-7` | 7 |
-| Widget | `crm-widget-1` to `-4`, `finance-widget-1` to `-6`, `gamification-widget-1` to `-6`, `productivity-widget-1` to `-5` | 21 |
-| Card | `card-1` to `card-9` | 9 |
-| List | `list-1` to `list-6` | 6 |
-| Empty state | `empty-state-1` to `empty-state-6` | 6 |
-| Timeline | `timeline-1` to `timeline-4` | 4 |
-| Onboarding | `onboarding-1` to `onboarding-3` | 3 |
-| Flow editor | `flow-1`, `flow-2` | 2 |
-| Rich text editor | `rich-text-editor-1` to `rich-text-editor-5` | 5 |
-| View settings | `view-settings-1` to `view-settings-5` | 5 |
-| Record dialog | `record-dialog-tasks-1`, `record-dialog-tasks-2`, `record-dialog-calendar-1`, `record-dialog-documents-1`, `record-dialog-documents-2`, `record-dialog-documents-3`, `record-dialog-leads-1`, `record-dialog-contacts-1`, `record-dialog-projects-1`, `record-dialog-legal-1`, `record-dialog-finance-1` to `record-dialog-finance-7` | 17 |
-| Record group | `record-group-1` (fields), `record-group-2` (list), `record-group-3` (metrics), each with one schema per category | 3 |
-| Record preview | `record-preview-1` (groups), `record-preview-2` (tabs), `record-preview-3` (documents, with a cover), each with one schema per variation | 3 |
-| Record properties | One block per entity: `record-properties-calendar-1`, `record-properties-contacts-1`, `record-properties-leads-1`, `record-properties-legal-1`, `record-properties-notes-1`, `record-properties-projects-1` | 6 |
-| Chat | `chat-1` | 1 |
-| Hero | `hero-1` (product pitch beside the product art), `hero-2` (integrations over an isometric grid) | 2 |
-| Blog | `blog-section-1` (post index grid), `blog-section-2` (cover story cards) | 2 |
-| Data | One block per domain: `calendar-1`, `documents-1`, `documents-2`, `inbox-1`, `inventory-1`, `marketing-1`, `projects`, `team-1`. One block per kind of record: `crm-1` (people), `crm-2` (companies), `crm-3` (leads); `finance-1` (entries), `finance-2` (receivables), `finance-3` (statement), `finance-4` (payments), `finance-5` (client money); `legal-1` (matters), `legal-2` (deadlines), `legal-3` (publications), `legal-4` (court monitoring), `legal-5` (contracts), `legal-6` (fees), `legal-7` (clients); `revenue-1` (renewals), `revenue-2` (regions); `support-1` (tickets), `support-2` (routing rules); `tasks-1` (flat list), `tasks-2` (with sub-tasks) | 29 |
+### Application (47)
+
+- `card-1` Detail Tiles · `card-2` Integration Cards · `card-3` Profile Card · `card-4` Meeting Cards · `card-5` Shortcut Launcher · `card-6` Job Cards · `card-7` Contact Summary · `card-8` Meeting Cards With Menu · `card-9` Delivery Card
+- `dashboard-1` Fulfillment Exceptions Dashboard · `dashboard-2` Retail Revenue Dashboard · `dashboard-3` Crew Coverage Dashboard · `dashboard-4` Module Tracker Dashboard · `dashboard-5` Legal Workload Dashboard · `dashboard-6` CRM Summary Dashboard · `dashboard-7` Finance Dashboard
+- `empty-state-1` Data Import Empty State · `empty-state-2` No Results Empty State · `empty-state-3` First Project Empty State · `empty-state-4` Invite Teammate Empty State · `empty-state-5` Connect Services Empty State · `empty-state-6` Setup Tabs Empty State
+- `flow-1` Automation Workflow Editor · `flow-2` AI Agent Tree Builder
+- `list-1` Metric List · `list-2` Leaderboard List · `list-3` Transaction Feed · `list-4` Integration Directory · `list-5` Module Catalog List · `list-6` Market Movers Table
+- `onboarding-1` Sidebar Stepper Onboarding · `onboarding-2` Centered Card Onboarding · `onboarding-3` Dialog Onboarding
+- `rich-text-editor-1` Document Editor · `rich-text-editor-2` Wiki Page Editor · `rich-text-editor-3` Contract Review Editor · `rich-text-editor-4` Collaborative Editor · `rich-text-editor-5` AI Writing Assistant Editor
+- `timeline-1` Activity Timeline · `timeline-2` Changelog Timeline · `timeline-3` Approval Track · `timeline-4` Activity Sheet
+- `view-settings-1` View Settings Without Layouts · `view-settings-2` View Settings With Layout Tabs · `view-settings-3` View Settings With Stacked Tabs · `view-settings-4` View Settings With Option Icons · `view-settings-5` View Settings As Separate Menus
+
+### Auth (22)
+
+- `forgot-password-1` Forgot Password · `forgot-password-2` Minimal Forgot Password · `forgot-password-6` Split Forgot Password
+- `login-1` Card Login · `login-2` Minimal Login · `login-3` Login With Aside · `login-4` Magic Link Login · `login-5` Login Method Picker · `login-6` Split Login · `login-7` Login With Footer Links · `login-8` Split Magic Link Login · `login-9` Magic Link Login With Testimonial · `login-10` Login With Testimonial Carousel
+- `magic-link-6` Split Magic Link
+- `otp-1` One-Time Code
+- `reset-password-1` Reset Password · `reset-password-2` Reset Password With Expiry · `reset-password-6` Split Reset Password
+- `signup-1` Card Sign Up · `signup-2` Minimal Sign Up · `signup-3` Trial Sign Up · `signup-6` Split Sign Up
+
+### Settings (30)
+
+- `settings-account-1` Profile Settings · `settings-account-2` Billing Plan Settings · `settings-account-3` Invoice Settings · `settings-account-4` Account Access Settings
+- `settings-catalog-1` Tag Settings · `settings-catalog-2` SLA Settings · `settings-catalog-3` Automation Rule Settings · `settings-catalog-4` Pipeline Stage Settings · `settings-catalog-5` Project Status Settings · `settings-catalog-6` Next Action Settings · `settings-catalog-7` Loss Reason Settings · `settings-catalog-8` Bank Account Settings · `settings-catalog-9` Finance Category Settings · `settings-catalog-10` Cost Center Settings
+- `settings-integration-1` Webhook Settings · `settings-integration-2` Connected App Settings · `settings-integration-3` API Key Settings · `settings-integration-4` Connections By Type Settings · `settings-integration-5` Integration Event Settings · `settings-integration-6` Integration Gallery Settings · `settings-integration-7` Connector Catalog Settings · `settings-integration-8` API Integration Settings
+- `settings-notification-channel-1` Notification Channel Settings
+- `settings-preference-1` Interface Preference Settings · `settings-preference-2` Language Preference Settings · `settings-preference-3` Theme Picker Settings
+- `settings-role-permission-1` Role Permission Settings
+- `settings-security-1` Privacy Settings
+- `settings-workspace-1` Workspace Settings · `settings-workspace-2` Member Settings
+
+### Records (29)
+
+- `record-dialog-calendar-1` Calendar Event Dialog
+- `record-dialog-contacts-1` Contact Dialog
+- `record-dialog-documents-1` Note Dialog · `record-dialog-documents-2` Page Dialog · `record-dialog-documents-3` Weblink Dialog
+- `record-dialog-finance-1` Finance Entry Dialog · `record-dialog-finance-2` Case Expense Dialog · `record-dialog-finance-3` Court Payout Dialog · `record-dialog-finance-4` Client Money Dialog · `record-dialog-finance-5` Payment Dialog · `record-dialog-finance-6` Statement Adjustment Dialog · `record-dialog-finance-7` Account Transfer Dialog
+- `record-dialog-leads-1` Lead Dialog
+- `record-dialog-legal-1` Legal Matter Dialog
+- `record-dialog-projects-1` Project Dialog
+- `record-dialog-tasks-1` Task Dialog With Rows · `record-dialog-tasks-2` Inline Task Dialog
+- `record-group-1` Record Fields Group · `record-group-2` Record Items Group · `record-group-3` Record Metrics Group
+- `record-preview-1` Stacked Record Preview · `record-preview-2` Tabbed Record Preview · `record-preview-3` Document Preview
+- `record-properties-calendar-1` Calendar Event Properties
+- `record-properties-contacts-1` Contact Properties
+- `record-properties-leads-1` Lead Properties
+- `record-properties-legal-1` Legal Case Properties
+- `record-properties-notes-1` Note Properties
+- `record-properties-projects-1` Project Properties
+
+### Widgets (21)
+
+- `crm-widget-1` Recent Activity Widget · `crm-widget-2` Contact Widget · `crm-widget-3` Deals Widget · `crm-widget-4` Pipeline Widget
+- `finance-widget-1` Budget Widget · `finance-widget-2` Cash Flow Widget · `finance-widget-3` Invoice Status Widget · `finance-widget-4` Market Share Widget · `finance-widget-5` Risk Score Widget · `finance-widget-6` Transactions Widget
+- `gamification-widget-1` Achievements Widget · `gamification-widget-2` Level Widget · `gamification-widget-3` Progress Footer · `gamification-widget-4` Progress Strip · `gamification-widget-5` Quests Widget · `gamification-widget-6` Streak Widget
+- `productivity-widget-1` Agenda Widget · `productivity-widget-2` Project Widget · `productivity-widget-3` Task Progress Widget · `productivity-widget-4` Upcoming Event Widget · `productivity-widget-5` World Clock Widget
+
+### Data (29)
+
+- `calendar-1` Calendar
+- `crm-1` People · `crm-2` Companies · `crm-3` Leads
+- `documents-1` Document Library · `documents-2` Document Gallery
+- `finance-1` Finance Entries · `finance-2` Receivables · `finance-3` Bank Statement · `finance-4` Payment History · `finance-5` Client Money
+- `inbox-1` Notification Inbox
+- `inventory-1` Product Inventory
+- `legal-1` Lawsuits And Cases · `legal-2` Legal Deadlines · `legal-3` Court Publications · `legal-4` Court Monitoring · `legal-5` Legal Contracts · `legal-6` Legal Fees · `legal-7` Legal Clients
+- `campaigns-1` Campaign Performance
+- `projects` Project Tasks
+- `revenue-1` Renewals · `revenue-2` Revenue By Region
+- `support-1` Support Tickets · `support-2` Routing Rules
+- `tasks-1` Task List · `tasks-2` Tasks With Subtasks
+- `team-1` Team Members
+
+### AI & Agents (1)
+
+- `chat-1` Copilot Conversation
+
+### Marketing (4)
+
+- `blog-section-1` Post Index · `blog-section-2` Cover Stories
+- `hero-1` Product Pitch Hero · `hero-2` Integrations Hero
 
 The numbers are those of the current version; `tc96 --help` lists the items of the one you run. Looking for an older name? See [Block names that changed](./migrate-to-package.md#10-block-names-that-changed).
 

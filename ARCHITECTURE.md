@@ -90,6 +90,7 @@ Where each runs:
 |---|---|
 | Layers and where a new piece goes | [Layer decision map](docs/architecture/layer-decision-map.md) |
 | Blocks above patterns, one use case per number | [ADR 0019](.specs/adr/0019-blocks-foundation.md) |
+| One address per block: category, group and number, from one catalog | [ADR 0023](.specs/adr/0023-blocks-catalog-structure.md) |
 | `@tc96/ui` is the published package; the CLI installs blocks and themes | [ADR 0016](.specs/adr/0016-multiplatform-package.md), [Installation contract](docs/architecture/installation-contract.md) |
 | Test levels | [Testing](docs/foundations/testing.md); this project's: [docs/TESTING.md](docs/TESTING.md) |
 | Accessibility target | [Accessibility](docs/foundations/accessibility.md) |

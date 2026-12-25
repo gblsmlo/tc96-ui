@@ -3,10 +3,13 @@ import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import {
+  blockCategories,
+  type BlockEntry,
+} from '../packages/registry/src/catalog'
+import {
   type BlockRule,
   checkBlocks,
   formatReport,
-  prefixedGroups,
   readExceptions,
 } from './check-blocks'
 
@@ -19,6 +22,7 @@ beforeEach(async () => {
 afterEach(() => rm(root, { recursive: true, force: true }))
 
 const notes = 'data/notes/notes-1'
+const notesStory = 'stories/data/notes/notes.stories.tsx'
 
 const story = (title: string, name: string) =>
   `const meta = { title: '${title}' }\nexport default meta\nexport const Default = { name: '${name}' }\n`
@@ -42,12 +46,20 @@ const conforming: Record<string, string> = {
     'Notes1',
     'blocks-data-notes--default',
   ),
-  'stories/notes.stories.tsx': story('Blocks/Data/Notes', 'Notes1'),
+  [notesStory]: story('Blocks/Data/Notes', 'Notes1'),
 }
+
+const entry = (values: Partial<BlockEntry> = {}): BlockEntry => ({
+  category: 'data',
+  title: 'Notes',
+  description: 'The notes of a person.',
+  ...values,
+})
 
 async function check(
   files: Record<string, string>,
   sources: Record<string, string> = { 'notes-1': notes },
+  catalog: Record<string, BlockEntry> = { 'notes-1': entry() },
 ) {
   for (const [name, text] of Object.entries({ ...conforming, ...files })) {
     const file = join(root, name)
@@ -56,6 +68,7 @@ async function check(
   }
   return checkBlocks({
     blocksRoot: join(root, 'blocks'),
+    catalog,
     sources,
     storiesRoot: join(root, 'stories'),
   })
@@ -68,8 +81,8 @@ test('a block that follows the foundation passes', async () => {
   expect((await check({})).failures).toEqual([])
 })
 
-test('a block with a prefix passes in the folder of its entity', async () => {
-  const path = 'application/record-dialog/notes/record-dialog-notes-1'
+test('a block whose group has several words passes', async () => {
+  const path = 'records/record-dialog-notes/record-dialog-notes-1'
   const report = await check(
     {
       [`blocks/${path}/index.ts`]: "export * from './record-dialog-notes-1'\n",
@@ -78,14 +91,13 @@ test('a block with a prefix passes in the folder of its entity', async () => {
       [`blocks/${path}/composition.graph.json`]: graph(
         path,
         'RecordDialogNotes1',
-        'blocks-application-record-dialog-notes--default',
+        'blocks-records-record-dialog-notes--default',
       ),
-      'stories/dialog.stories.tsx': story(
-        'Blocks/Application/Record Dialog/Notes',
-        'RecordDialogNotes1',
-      ),
+      'stories/records/record-dialog-notes/record-dialog-notes.stories.tsx':
+        story('Blocks/Records/Record Dialog Notes', 'RecordDialogNotes1'),
     },
     { 'record-dialog-notes-1': path },
+    { 'record-dialog-notes-1': entry({ category: 'records' }) },
   )
   expect(report.failures).toEqual([])
 })
@@ -95,12 +107,30 @@ test('a block without a number fails', async () => {
   expect(rulesOf(report)).toContain('number')
 })
 
-test('a name in a prefixed group without the prefix fails', async () => {
+test.each([
+  ['a level more', 'data/notes/personal/notes-1'],
+  ['another category', 'records/notes/notes-1'],
+])('a folder with %s fails', async (_, path) => {
+  expect(rulesOf(await check({}, { 'notes-1': path }))).toContain('folder')
+})
+
+test.each([
+  ['no description', { 'notes-1': entry({ description: ' ' }) }],
+  ['no entry', {}],
+])('a block with %s in the catalog fails', async (_, catalog) => {
+  const report = await check({}, { 'notes-1': notes }, catalog)
+  expect(rulesOf(report)).toContain('title')
+})
+
+test('two blocks with one title fail', async () => {
   const report = await check(
     {},
-    { 'notes-1': 'application/settings/notes/notes-1' },
+    { 'notes-1': notes, 'notes-2': 'data/notes/notes-2' },
+    { 'notes-1': entry(), 'notes-2': entry({ title: 'notes' }) },
   )
-  expect(rulesOf(report)).toContain('prefix')
+  expect(report.failures.filter(({ rule }) => rule === 'title')).toMatchObject([
+    { block: 'notes-2' },
+  ])
 })
 
 const broken: [BlockRule, Record<string, string>][] = [
@@ -123,14 +153,11 @@ const broken: [BlockRule, Record<string, string>][] = [
         "export { Notes1, type Notes1Props, noteDialogSchema } from './x'",
     },
   ],
+  ['story', { [notesStory]: story('Blocks/Data/Notes', 'Table') }],
   [
-    'story',
-    { 'stories/notes.stories.tsx': story('Blocks/Data/Notes', 'Table') },
-  ],
-  [
-    'entity',
+    'group',
     {
-      'stories/notes.stories.tsx': story('Blocks/Data/Note', 'Notes1'),
+      [notesStory]: story('Blocks/Data/Note', 'Notes1'),
       [`blocks/${notes}/composition.graph.json`]: graph(
         notes,
         'Notes1',
@@ -141,12 +168,30 @@ const broken: [BlockRule, Record<string, string>][] = [
   [
     'page',
     {
-      'stories/notes.stories.tsx': story('Blocks/Data/Notes/Notes1', 'Notes1'),
+      [notesStory]: story('Blocks/Data/Notes/Notes1', 'Notes1'),
       [`blocks/${notes}/composition.graph.json`]: graph(
         notes,
         'Notes1',
         'blocks-data-notes-notes1--default',
       ),
+    },
+  ],
+  [
+    'category',
+    {
+      [notesStory]: story('Blocks/Records/Notes', 'Notes1'),
+      [`blocks/${notes}/composition.graph.json`]: graph(
+        notes,
+        'Notes1',
+        'blocks-records-notes--default',
+      ),
+    },
+  ],
+  [
+    'story-file',
+    {
+      [notesStory]: '',
+      'stories/data/notes.stories.tsx': story('Blocks/Data/Notes', 'Notes1'),
     },
   ],
   [
@@ -170,7 +215,7 @@ const broken: [BlockRule, Record<string, string>][] = [
     'shared',
     {
       [`blocks/${notes}/cells.ts`]:
-        "import '@tc96/blocks/application/shared/cells'",
+        "import '@tc96/blocks/records/shared/cells'",
     },
   ],
 ]
@@ -201,7 +246,7 @@ test('a block that imports another fails by either form of import', async () => 
   ).toHaveLength(2)
 })
 
-test('shared folders of the entity and of the group are allowed', async () => {
+test('shared folders of the group and of the category are allowed', async () => {
   const report = await check({
     [`blocks/${notes}/a.ts`]:
       "import '../shared/cells'\nimport '../../shared/people'",
@@ -225,7 +270,7 @@ test.each([
   },
 )
 
-const entry = (values: object) =>
+const exception = (values: object) =>
   JSON.stringify([
     {
       rule: 'page',
@@ -237,20 +282,20 @@ const entry = (values: object) =>
   ])
 
 test('an exception excuses its rule only', async () => {
-  const report = await check(
-    {},
-    { 'notes-1': 'application/settings/notes/notes-1' },
-  )
+  const report = await check({}, { 'notes-1': 'records/notes/notes-1' })
   const { text } = formatReport(
     report,
-    readExceptions(entry({ rule: 'prefix' })),
+    readExceptions(exception({ rule: 'folder' })),
   )
-  expect(text).not.toContain('(prefix)')
+  expect(text).not.toContain('(folder)')
   expect(text).toContain('(component)')
 })
 
 test('an exception whose rule passes must leave the list', async () => {
-  const { ok, text } = formatReport(await check({}), readExceptions(entry({})))
+  const { ok, text } = formatReport(
+    await check({}),
+    readExceptions(exception({})),
+  )
   expect(ok).toBe(false)
   expect(text).toContain('"page notes-1" passes now')
 })
@@ -262,14 +307,13 @@ test.each([
   ['no phase or issue', { closedBy: 'later' }],
   ['a repeated block', { blocks: ['notes-1', 'notes-1'] }],
 ])('an exception with %s is rejected', (_, values) => {
-  expect(readExceptions(entry(values)).problems).toHaveLength(1)
+  expect(readExceptions(exception(values)).problems).toHaveLength(1)
 })
 
-test('docs/BLOCKS.md registers the prefixes the check uses', async () => {
+test('docs/BLOCKS.md lists the categories of the catalog', async () => {
   const map = await readFile('docs/BLOCKS.md', 'utf8')
-  const registered = [...map.matchAll(/^\| [^|]+ \| `([A-Z]\w+)` \|/gm)].map(
-    ([, prefix = '']) =>
-      prefix.replace(/([a-z])([A-Z])/g, '$1-$2').toLowerCase(),
+  const rows = [...map.matchAll(/^\| ([^|]+) \| `([a-z-]+)` \|/gm)].map(
+    ([, label = '', folder = '']) => [folder, label],
   )
-  expect(registered.sort()).toEqual([...prefixedGroups].sort())
+  expect(Object.fromEntries(rows)).toEqual(blockCategories)
 })

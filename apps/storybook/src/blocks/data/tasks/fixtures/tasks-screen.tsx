@@ -1,7 +1,7 @@
 import {
   RecordDialogTasks1,
   type RecordDialogTasks1Values,
-} from '@tc96/blocks/application/record-dialog/tasks/record-dialog-tasks-1'
+} from '@tc96/blocks/records/record-dialog-tasks/record-dialog-tasks-1'
 import {
   Tasks1,
   type Tasks1Props,
@@ -14,7 +14,7 @@ import {
   initialCollectionState,
 } from '@tc96/patterns/collection/core'
 import { type ComponentType, useMemo, useRef, useState } from 'react'
-import { recordDialogTasks1PtBr } from '../../../../vocabulary/pt-br/blocks/application/record-dialog/tasks/record-dialog-tasks-1.ts'
+import { recordDialogTasks1PtBr } from '../../../../vocabulary/pt-br/blocks/records/record-dialog-tasks/record-dialog-tasks-1.ts'
 import { tasks1DefinitionPtBr } from '../../../../vocabulary/pt-br/blocks/data/tasks/tasks-1/tasks-1-definition.ts'
 import { tasks2DefinitionPtBr } from '../../../../vocabulary/pt-br/blocks/data/tasks/tasks-2/tasks-2-definition.ts'
 

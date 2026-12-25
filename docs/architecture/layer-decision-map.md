@@ -74,11 +74,12 @@ mindmap
       Nunca importa outro block
       Categorias
         Application
+        Auth
+        Settings
+        Records
+        Widgets
         Data
-        Charts
-        Solutions
         AI & Agents
-        eCommerce
         Marketing
 ```
 
@@ -95,7 +96,7 @@ flowchart TD
   Q2 -->|não, ele define a página ou a seção| Q4{"É para o consumidor instalar e editar?"}
   Q4 -->|sim, com conteúdo real| BLK["block"]
   Q4 -->|não, junta blocks em uma rota, com dados| TPL["page do app consumidor"]
-  BLK --> CAT{"Categoria: ver a tabela de categorias"}
+  BLK --> CAT{"Categoria: ver docs/BLOCKS.md"}
 ```
 
 Regras de desempate, na ordem:
@@ -126,19 +127,11 @@ Regras de desempate, na ordem:
 
 ## Categorias de block
 
-Caminho: `packages/blocks/src/<categoria>/<entidade>/<block>/`, com a pasta do grupo antes da entidade quando ele tem várias (`application/auth/login/login-1`). Story: uma página por entidade, `Blocks/<Categoria>/<Entidade>`, com uma story por block (`BLOCK-20`). O nome no registry não leva a categoria e é único em todo o registry (`login-1`, não `application-login-1`).
+Caminho: `packages/blocks/src/<categoria>/<grupo>/<block>/` (`BLOCK-24`), onde o grupo é o nome do block sem o número (`BLOCK-05`). A sidebar repete: `Blocks/<Categoria>/<Grupo>`, uma página por grupo, com uma story por block (`BLOCK-20`). O nome no registry não leva a categoria e é único (`BLOCK-06`).
 
-| Categoria | Pasta | Escolha quando a tela serve para… | Grupos atuais e previstos | Patterns que costuma consumir |
-| --- | --- | --- | --- | --- |
-| Application | `application/` | dar acesso ao app ou uma seção de página | `auth` (`login-1`, `signup-1`, `forgot-password-1`, `reset-password-1`, `otp-1`, `magic-link-6`), `settings` (`settings-<categoria>-<n>`, em oito categorias), `card` (`card-1..9`), `list` (`list-1..6`), `empty-state` (`empty-state-1..6`), `timeline` (`timeline-1..4`), `dashboard` (`dashboard-1..7`), `onboarding` (`onboarding-1..3`), `crm` (`crm-widget-1..4`), `finance` (`finance-widget-1..6`), `gamification` (`gamification-widget-1..6`), `productivity` (`productivity-widget-1..5`), `rich-text-editor` (`rich-text-editor-1..5`), `flow` (`flow-1..4`), `record-dialog` (por entidade: `record-dialog-tasks-1` e `-2`, `record-dialog-calendar-1`, `record-dialog-documents-1..3`, `record-dialog-leads-1`, `record-dialog-contacts-1`, `record-dialog-projects-1`, `record-dialog-legal-1`, `record-dialog-finance-1..7`), `record-group` (`record-group-1..3`), `record-preview` (`record-preview-1..3`), `record-properties` (`record-properties-<entidade>-1`, em seis entidades), `view-settings` (`view-settings-1..5`), `errors` | `setting-surface`, `state-surface`, `widgets`, `record-dialog` |
-| Data | `data/` | ver e editar registros de qualquer domínio | por domínio: `calendar-1`, `crm-1` a `crm-3`, `documents-1`, `documents-2`, `finance-1` a `finance-5`, `inbox-1`, `inventory-1`, `legal-1` a `legal-7`, `marketing-1`, `projects`, `revenue-1`, `revenue-2`, `support-1`, `support-2`, `tasks-1`, `tasks-2`, `team-1`; cada um é uma definição sobre `collection` (ver abaixo); o que os blocks de uma entidade dividem fica no `shared/` dela, e no `data/shared/` só `properties/` e algumas peças de registro | `collection`, `properties` |
-| Charts | `charts/` | ler métricas | `dashboard`, `report` | `widgets` |
-| Solutions | `solutions/` | uma vertical sem categoria própria (CRM, helpdesk) | `crm` | vários |
-| AI & Agents | `ai-agents/` | conversar com IA ou acompanhar agentes | `chat` (`chat-1`) | `chat/*` |
-| eCommerce | `ecommerce/` | catálogo, carrinho, checkout, pedidos | nenhum ainda | `collection`, `widgets` |
-| Marketing | `marketing/` | páginas públicas e suas seções (hero, pricing, CTA) | `hero` (`hero-1`, `hero-2`), `blog` (por entidade: `blog-section-1`, `blog-section-2`) | poucos; quase sempre só `ui` |
+As categorias, e como escolher uma, estão em [`docs/BLOCKS.md`](../BLOCKS.md#categories). Os blocks de cada uma, com título e descrição, estão em `packages/registry/src/catalog.ts`. Decisão: [ADR 0023](../../.specs/adr/0023-blocks-catalog-structure.md).
 
-**Um domínio de dados é uma definição, não um block montado à mão** ([ADR 0013](../../.specs/adr/0013-data-domain-as-collection-view-definition.md)). A pergunta de D1, "variação estrutural ou configuração por props?", tem aqui a segunda resposta: o domínio configura o pattern `collection` (`packages/patterns/src/collection`; era `collection-view` até o [ADR 0014](../../.specs/adr/0014-collection-as-single-source.md), 2026-12-12) e não monta toolbar, colunas, ações de seleção nem view settings. Em `packages/ui/src/blocks/data/<domínio>/` moram:
+**Um domínio de dados é uma definição, não um block montado à mão** ([ADR 0013](../../.specs/adr/0013-data-domain-as-collection-view-definition.md)). A pergunta de D1, "variação estrutural ou configuração por props?", tem aqui a segunda resposta: o domínio configura o pattern `collection` (`packages/patterns/src/collection`; era `collection-view` até o [ADR 0014](../../.specs/adr/0014-collection-as-single-source.md), 2026-12-12) e não monta toolbar, colunas, ações de seleção nem view settings. Em `packages/blocks/src/data/<domínio>/` moram:
 
 - `<domínio>-<n>/`: um block por tipo de registro, com os arquivos abaixo; o que os blocks do domínio dividem fica no `shared/` dele.
 - `<domínio>-<n>-definition.ts`: a definição, sem React, feita com `defineCollection` (ids, tamanhos, filtros, ordenações, ações, rótulos e textos); exporta `<domínio><N>Definition`.
@@ -146,13 +139,6 @@ Caminho: `packages/blocks/src/<categoria>/<entidade>/<block>/`, com a pasta do g
 - `<domínio>-<n>.tsx`: o componente público fino, que monta `Collection` com os dois.
 
 Os nomes de arquivo e de extensão foram decididos em `.specs/collection/design.md`. O consumidor importa de `@tc96/blocks/data/<domínio>/<domínio>-<n>`. O consumidor muda um domínio instalado com `extendCollection(<domínio><N>Definition, { change, remove, add })` e passa o resultado na prop `definition` do componente. As pastas `shared/table`, `shared/grid`, a moldura e a toolbar antiga de `shared/collection` saíram: nenhum domínio as usa.
-
-Desempate de categoria, na ordem:
-
-1. **Domínio explícito vence o genérico.** Uma tabela de pedidos é eCommerce, não Data; um chat com agente é AI & Agents, não Application.
-2. **Solutions** só recebe o que pertence a uma vertical sem categoria própria. Se a tela usa o vocabulário de um domínio que já tem categoria, ela vai para essa categoria.
-3. **Entre Data e Charts**, decide o conteúdo dominante: registros para Data, métricas para Charts.
-4. **Application** é o que sobra: auth, settings, erros.
 
 ## Blocks consomem patterns, nunca o inverso
 

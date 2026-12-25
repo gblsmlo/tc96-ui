@@ -1,0 +1,33 @@
+{
+  "block": "records/record-dialog-documents/record-dialog-documents-2",
+  "domains": ["saas"],
+  "nodes": [
+    {
+      "id": "RecordDialogDocuments2",
+      "from": "@tc96/blocks/records/record-dialog-documents/record-dialog-documents-2"
+    },
+    {
+      "id": "RecordDialogForm",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "RichTextEditor",
+      "from": "@tc96/patterns"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "RecordDialogDocuments2",
+      "child": "RecordDialogForm",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "RecordDialogForm",
+      "child": "RichTextEditor",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-records-record-dialog-documents--record-dialog-documents-2"
+}

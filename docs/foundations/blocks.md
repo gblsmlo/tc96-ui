@@ -1,8 +1,8 @@
 ---
 title: Blocks
 kind: foundation
-version: 1.2.0
-description: "What a block is, how it is named, when a new number is born, what it promises and what a consumer may change, with the BLOCK-* rules. Read before adding, renaming, splitting or reviewing a block."
+version: 2.0.0
+description: "What a block is, how it is named, when a new number is born, where it lives, what it promises and what a consumer may change, with the BLOCK-* rules. Read before adding, renaming, splitting or reviewing a block."
 origin: tc96-ui
 local-changes: []
 defines: BLOCK
@@ -16,12 +16,13 @@ aliases:
 
 1. What a block is
 2. Name
-3. When a new number is born
-4. Contract
-5. What the consumer changes
-6. Files and stories
-7. Exceptions
-8. History
+3. Place in the catalog
+4. When a new number is born
+5. Contract
+6. What the consumer changes
+7. Files and stories
+8. Exceptions
+9. History
 
 The model is `Tasks1` and `Tasks2`: the same entity, two use cases, two
 numbers. `Tasks1` is a flat list of tasks; `Tasks2` has sub-tasks. Both share
@@ -56,35 +57,49 @@ does this piece work", and has no entity.
 
 ## 2. Name
 
-A name is an optional prefix, an entity and a number: `Tasks1`,
-`RecordDialogTasks1`.
+A name is a group and a number: `Tasks1`, `RecordDialogTasks1`.
 
-- **`BLOCK-05` The entity is the word of the catalog.** The name uses the same
-  word a person reads in the catalog sidebar, in the same singular or plural:
-  the `Tasks` page holds `Tasks1`, the `Documents` page holds `Documents1`. An
-  acronym counts as a word: `Crm1`.
-- **`BLOCK-06` The prefix is the group.** A group whose blocks repeat entities
-  of another group puts its name first: `RecordDialogTasks1`, never
-  `TasksRecordDialog1`. The prefix of each group is registered once and applies
-  to all of its blocks.
-- **`BLOCK-07` Always a number.** The number starts at 1, also when the entity
-  has one block. A name never describes a variation (`TasksTable`,
-  `StatsFinance`) in place of the number.
+- **`BLOCK-05` The group is the name without its number.** `record-dialog-tasks-1`
+  belongs to the group `record-dialog-tasks`. The catalog sidebar shows the group
+  in full words, in the same singular or plural: `Record Dialog Tasks`. An acronym
+  counts as a word: `CRM` is `crm`.
+- **`BLOCK-06` The name is unique without the category.** When the entity already
+  names another group, the new group opens with what it does with that entity:
+  `record-dialog-tasks` beside `tasks`, `finance-widget` beside `finance`. The
+  category is never part of the name to be installed.
+- **`BLOCK-07` Always a number.** The number starts at 1, also when the group
+  has one block, with no leading zero. A name never describes a variation
+  (`TasksTable`, `StatsFinance`) in place of the number: the title does.
 - **`BLOCK-08` A number is permanent.** A new block takes the next number of its
-  entity. A published number is never reused, and a gap is never closed.
+  group. A published number is never reused, and a gap is never closed.
 - **`BLOCK-09` One name in every place.** The forms below come from the same
   name, and no other form exists.
 
-| Place | Form | `Tasks1` | With a prefix |
+| Place | Form | `Tasks1` | `RecordDialogTasks1` |
 |---|---|---|---|
 | Component | PascalCase | `Tasks1` | `RecordDialogTasks1` |
 | Props type | component + `Props` | `Tasks1Props` | `RecordDialogTasks1Props` |
 | Definition, parts or schema it exports | camelCase + role | `tasks1Definition` | `recordDialogTasks1Schema` |
 | Registry item | kebab-case | `tasks-1` | `record-dialog-tasks-1` |
-| Folder and main file | the item | `tasks/tasks-1/tasks-1` | `record-dialog/tasks/record-dialog-tasks-1/record-dialog-tasks-1` |
+| Folder and main file | category, group, item | `data/tasks/tasks-1/tasks-1` | `records/record-dialog-tasks/record-dialog-tasks-1/record-dialog-tasks-1` |
+| Sidebar page | category, group in words | `Blocks/Data/Tasks` | `Blocks/Records/Record Dialog Tasks` |
 | Story | the component | `Tasks1` | `RecordDialogTasks1` |
 
-## 3. When a new number is born
+## 3. Place in the catalog
+
+- **`BLOCK-24` Three levels, the same everywhere.** A block lives in
+  `<category>/<group>/<block>`: in the source, in the stories, in the sidebar and
+  in the installed copy. No group has a level more or a level less.
+- **`BLOCK-25` A category says what the block is for.** A block has one category,
+  from the list the project registers. A category enters the list with its first
+  block. A business domain (finance, legal) is a label of the catalog entry, never
+  a folder: it gathers blocks of several categories.
+- **`BLOCK-26` The catalog says what each block is.** Every block has an entry
+  with its category, a title and a description. The title is unique in the catalog
+  and names the use case in a few words. The description says what the block shows
+  and what sets it apart from the others of its group.
+
+## 4. When a new number is born
 
 - **`BLOCK-10` A number is a use case.** A new number exists only when a person
   would choose between the two blocks by what they are for: other records,
@@ -103,7 +118,7 @@ A name is an optional prefix, an entity and a number: `Tasks1`,
 | texts, language, tenant data | same block, props |
 | a look the pattern does not have | change in the pattern |
 
-## 4. Contract
+## 5. Contract
 
 - **`BLOCK-12` Controlled.** Data comes in by props and every gesture goes out
   by a callback. A block never fetches, stores, reads a session or a route, or
@@ -118,7 +133,7 @@ A name is an optional prefix, an entity and a number: `Tasks1`,
   pattern declares and never restyles its parts. A missing option is added to
   the pattern.
 
-## 5. What the consumer changes
+## 6. What the consumer changes
 
 The copy belongs to the consumer. The dependency belongs to the library, which
 is how a fix reaches every app.
@@ -130,27 +145,35 @@ is how a fix reaches every app.
 - **`BLOCK-17` The call to the pattern is easy to find.** The main file of a
   block mounts its patterns directly, so the third way is an edit in one file.
 
-## 6. Files and stories
+## 7. Files and stories
 
 - **`BLOCK-18` One folder, one block.** The folder has the main file, the
   `index` with the public names and what only this block uses.
 - **`BLOCK-19` Shared code sits at the lowest common folder.** Blocks of one
-  entity share in the `shared` folder of the entity; blocks of one group, in
-  that of the group. Code two groups need becomes a pattern, or a helper when
-  it draws nothing.
-- **`BLOCK-20` One page per entity, one visible story per block.** Stories of a
+  group share in the `shared` folder of the group; groups of one category, in
+  that of the category. Code two categories need becomes a pattern, or a helper
+  when it draws nothing.
+- **`BLOCK-20` One page per group, one visible story per block.** Stories of a
   layout, a state or a behavior stay out of the sidebar.
-- **`BLOCK-21` A block enters or leaves whole.** Its registry item, story,
-  composition graph, public names and catalog row change together. A renamed or
+- **`BLOCK-21` A block enters or leaves whole.** Its catalog
+  entry, story, composition graph and public names change together. A renamed or
   split item answers its old name with the new one.
 
-## 7. Exceptions
+## 8. Exceptions
 
 - **`BLOCK-22` An exception is written down.** It names the block, the rule, the
   reason and the issue or plan phase that removes it. A new block enters with
   none.
 
-## 8. History
+## 9. History
+
+### 2.0.0
+
+One address per block, by ADR 0023. `BLOCK-05` and `BLOCK-06` change meaning:
+the group is the name without its number, and the table of prefixes ends.
+`BLOCK-24` (three levels), `BLOCK-25` (categories and domains) and `BLOCK-26`
+(title and description) are new. `BLOCK-09`, `BLOCK-19`, `BLOCK-20` and
+`BLOCK-21` follow them.
 
 ### 1.2.0
 

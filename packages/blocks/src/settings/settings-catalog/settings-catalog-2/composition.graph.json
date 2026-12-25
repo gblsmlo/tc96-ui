@@ -1,0 +1,43 @@
+{
+  "block": "settings/settings-catalog/settings-catalog-2",
+  "domains": ["saas"],
+  "nodes": [
+    {
+      "id": "SettingsCatalog2",
+      "from": "@tc96/blocks/settings/settings-catalog/settings-catalog-2"
+    },
+    {
+      "id": "SettingsFields",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "SettingsSection",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "SettingsSectionHeader",
+      "from": "@tc96/patterns"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "SettingsSection",
+      "child": "SettingsFields",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SettingsCatalog2",
+      "child": "SettingsSection",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SettingsSection",
+      "child": "SettingsSectionHeader",
+      "slot": "header",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-settings-settings-catalog--settings-catalog-2"
+}

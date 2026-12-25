@@ -116,7 +116,7 @@ place its text is written.
 | [foundations/accessibility.md](foundations/accessibility.md) | the WCAG 2.2 AA target | `A11Y-*` |
 | [foundations/performance.md](foundations/performance.md) | Core Web Vitals, latency percentiles, budgets | `PERF-*` |
 | [foundations/writing.md](foundations/writing.md) | frontmatter, stable IDs, self-contained sections, descriptions, errors | `WRITE-*` |
-| [foundations/blocks.md](foundations/blocks.md) | what a block is, its name and number, its contract, what the consumer changes | `BLOCK-*` |
+| [foundations/blocks.md](foundations/blocks.md) | what a block is, its name and number, its place in the catalog, its contract, what the consumer changes | `BLOCK-*` |
 | [foundations/glossary.md](foundations/glossary.md) | the words the docs use | none |
 
 This file is the foundation for documentation itself (`DOC-*`).

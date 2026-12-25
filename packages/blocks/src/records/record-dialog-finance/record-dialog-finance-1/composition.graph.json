@@ -1,0 +1,23 @@
+{
+  "block": "records/record-dialog-finance/record-dialog-finance-1",
+  "domains": ["lawtech", "saas"],
+  "nodes": [
+    {
+      "id": "RecordDialogFinance1",
+      "from": "@tc96/blocks/records/record-dialog-finance/record-dialog-finance-1"
+    },
+    {
+      "id": "RecordDialogForm",
+      "from": "@tc96/patterns"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "RecordDialogFinance1",
+      "child": "RecordDialogForm",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-records-record-dialog-finance--record-dialog-finance-1"
+}

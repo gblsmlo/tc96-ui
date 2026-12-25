@@ -68,7 +68,7 @@ A skill whose rules differ from this project's foundation (another major version
 - Product decisions (ADRs): `.specs/adr/`
 - Feature specs: `.specs/<feature>/`
 - Where new code goes (primitive, pattern or block): `docs/architecture/layer-decision-map.md`
-- Blocks (what one is, its name and number, contract): `docs/foundations/blocks.md`; prefixes and exceptions: `docs/BLOCKS.md`
+- Blocks (what one is, its name and number, contract): `docs/foundations/blocks.md`; categories and exceptions: `docs/BLOCKS.md`; to write or audit one: the `block-catalog` skill
 - Using the packages: `docs/consumers.md` · The CLI: `docs/cli.md`
 - Architecture (layers, direction, boundaries): `ARCHITECTURE.md`
 - Frontend map (layers, placement, state): `docs/FRONTEND.md`
