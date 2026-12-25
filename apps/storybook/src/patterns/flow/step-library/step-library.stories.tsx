@@ -3,12 +3,14 @@ import {
   FlowStepLibrary,
   FlowStepLibraryGroup,
   FlowStepLibraryItem,
+  FlowStepPicker,
 } from '@tc96/patterns'
 import preview from '../../../../.storybook/preview'
 import { metaComponent } from '../../../test-utils/meta-component'
 import {
   ComposedStepLibrary,
   EditorFrame,
+  fullScreen,
   stepLibraryArgs,
   stepLibraryArgTypes,
   type StepLibraryStoryArgs,
@@ -19,12 +21,13 @@ const meta = preview.type<{ args: StepLibraryStoryArgs }>().meta({
   argTypes: stepLibraryArgTypes,
   component: metaComponent<StepLibraryStoryArgs>(FlowStepLibrary),
   decorators: [EditorFrame],
-  parameters: { layout: 'padded' },
+  parameters: fullScreen,
   render: (args) => <ComposedStepLibrary {...args} />,
   subcomponents: {
     FlowRunCard,
     FlowStepLibraryGroup,
     FlowStepLibraryItem,
+    FlowStepPicker,
   },
   tags: ['autodocs'],
   title: 'Patterns/Flow/Step Library',

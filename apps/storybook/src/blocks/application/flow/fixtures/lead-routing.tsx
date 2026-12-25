@@ -1,6 +1,4 @@
 import {
-  ChatIcon,
-  EnvelopeSimpleIcon,
   FileTextIcon,
   GitBranchIcon,
   ListPlusIcon,
@@ -16,34 +14,149 @@ import type {
   FlowStepStats,
   FlowStepType,
 } from '@tc96/blocks/application/flow/flow-1'
+import gmail from '@thesvg/icons/gmail'
+import googleCalendar from '@thesvg/icons/google-calendar'
+import mongodb from '@thesvg/icons/mongodb'
+import mysql from '@thesvg/icons/mysql'
+import postgresql from '@thesvg/icons/postgresql'
+import slack from '@thesvg/icons/slack'
+import supabase from '@thesvg/icons/supabase'
+import whatsapp from '@thesvg/icons/whatsapp'
 import type { ReactNode } from 'react'
+import { brand } from './brand'
 
 export const leadRoutingStepTypes: FlowStepType[] = [
   {
     group: 'Gatilhos',
+    description: 'Começa quando alguém envia o formulário',
     id: 'form',
     kind: 'trigger',
     label: 'Formulário enviado',
   },
-  { group: 'Fluxo', id: 'condition', kind: 'condition', label: 'Condição' },
-  { group: 'Dados', id: 'crm', kind: 'action', label: 'Criar contato' },
-  { group: 'Dados', id: 'list', kind: 'action', label: 'Adicionar à lista' },
   {
-    group: 'Mensagens',
+    group: 'Fluxo',
+    description: 'Desvia o fluxo em dois caminhos',
+    id: 'condition',
+    kind: 'condition',
+    label: 'Condição',
+  },
+  {
+    group: 'Dados',
+    description: 'Cria o contato no CRM',
+    id: 'crm',
+    kind: 'action',
+    label: 'Criar contato',
+  },
+  {
+    group: 'Dados',
+    description: 'Põe o contato em uma lista',
+    id: 'list',
+    kind: 'action',
+    label: 'Adicionar à lista',
+  },
+  {
+    group: 'Comunicação',
+    description: 'Avisa um canal do time',
     id: 'slack',
     kind: 'action',
     label: 'Mensagem no Slack',
   },
-  { group: 'Mensagens', id: 'email', kind: 'action', label: 'Enviar e-mail' },
+  {
+    group: 'Comunicação',
+    description: 'Abre um canal para o assunto',
+    id: 'slack-channel',
+    kind: 'action',
+    label: 'Criar canal no Slack',
+  },
+  {
+    group: 'Comunicação',
+    description: 'Responde ao contato na conversa',
+    id: 'whatsapp',
+    kind: 'action',
+    label: 'Mensagem no WhatsApp',
+  },
+  {
+    group: 'Comunicação',
+    description: 'Envia um modelo aprovado',
+    id: 'whatsapp-template',
+    kind: 'action',
+    label: 'Modelo do WhatsApp',
+  },
+  {
+    group: 'Comunicação',
+    description: 'Envia um modelo pelo Gmail',
+    id: 'email',
+    kind: 'action',
+    label: 'Enviar e-mail',
+  },
+  {
+    group: 'Comunicação',
+    description: 'Deixa o e-mail pronto no Gmail',
+    id: 'email-draft',
+    kind: 'action',
+    label: 'Criar rascunho',
+  },
+  {
+    group: 'Database',
+    description: 'Lê linhas de uma tabela',
+    id: 'postgresql',
+    kind: 'action',
+    label: 'Consultar PostgreSQL',
+  },
+  {
+    group: 'Database',
+    description: 'Lê linhas de uma tabela',
+    id: 'mysql',
+    kind: 'action',
+    label: 'Consultar MySQL',
+  },
+  {
+    group: 'Database',
+    description: 'Lê documentos de uma coleção',
+    id: 'mongodb',
+    kind: 'action',
+    label: 'Buscar no MongoDB',
+  },
+  {
+    group: 'Database',
+    description: 'Insere ou atualiza uma linha',
+    id: 'supabase',
+    kind: 'action',
+    label: 'Gravar no Supabase',
+  },
+  {
+    group: 'Agenda',
+    description: 'Marca um horário no Google Agenda',
+    id: 'calendar',
+    kind: 'action',
+    label: 'Agendar reunião',
+  },
+  {
+    group: 'Agenda',
+    description: 'Lê a agenda do responsável',
+    id: 'calendar-free',
+    kind: 'action',
+    label: 'Buscar horário livre',
+  },
 ]
 
 export const leadRoutingIcons: Record<string, ReactNode> = {
   condition: <GitBranchIcon aria-hidden="true" />,
   crm: <UserPlusIcon aria-hidden="true" />,
-  email: <EnvelopeSimpleIcon aria-hidden="true" />,
+  calendar: brand(googleCalendar),
+  'calendar-free': brand(googleCalendar),
+  email: brand(gmail),
+  'email-draft': brand(gmail),
   form: <FileTextIcon aria-hidden="true" />,
   list: <ListPlusIcon aria-hidden="true" />,
-  slack: <ChatIcon aria-hidden="true" />,
+  mongodb: brand(mongodb),
+  mysql: brand(mysql, true),
+  postgresql: brand(postgresql),
+  slack: brand(slack),
+  'slack-channel': brand(slack),
+  supabase: brand(supabase),
+  whatsapp: brand(whatsapp),
+  'whatsapp-template': brand(whatsapp),
 }
 
 export const leadRoutingOwners: FlowOwner[] = [

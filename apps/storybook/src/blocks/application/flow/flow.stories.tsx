@@ -23,6 +23,7 @@ import {
 } from './fixtures/collections-agent'
 import { Flow3 as Flow3Block } from '@tc96/blocks/application/flow/flow-3'
 import { connections, steps } from './fixtures/flow-3.ts'
+import { LiveFlow } from './fixtures/live-flow'
 import { Flow4 as Flow4Block } from '@tc96/blocks/application/flow/flow-4'
 import { links, nodes } from './fixtures/flow-4.ts'
 import { flow1PtBr } from '../../../vocabulary/pt-br/blocks/application/flow/flow-1.ts'
@@ -53,16 +54,16 @@ const flow1Story = {
       description: 'Li o workflow, a última execução e o que você anexar.',
       greeting: 'Oi, Marina',
       messages: [],
+      onOpenChange: fn(),
       onSend: fn(),
       onSuggestion: fn(),
+      open: false,
       suggestions: leadRoutingSuggestions,
     },
     connections: leadRoutingConnections,
     icons: leadRoutingIcons,
     logs: leadRoutingLogs,
-    name: 'Roteamento de leads',
     onConnect: fn(),
-    onCopyJson: fn(),
     onRun: fn(),
     onStepAdd: fn(),
     onStepChange: fn(),
@@ -81,6 +82,9 @@ const flow1Story = {
     docs: { story: { height: '48rem', inline: false } },
     layout: 'fullscreen',
   },
+  render: (args) => (
+    <LiveFlow block={Flow1Block} blockProps={args} direction="horizontal" />
+  ),
 } satisfies Flow1Story
 
 export const Flow1: Flow1Story = {
@@ -96,19 +100,17 @@ const flow2Story = {
       description: 'Li o agente, a última execução e o que você anexar.',
       greeting: 'Oi, Marina',
       messages: [],
+      onOpenChange: fn(),
       onSend: fn(),
       onSuggestion: fn(),
+      open: false,
       suggestions: collectionsSuggestions,
     },
     className: 'rounded-none border-0',
     connections: collectionsConnections,
     icons: collectionsIcons,
     logs: collectionsLogs,
-    name: 'Agente de cobrança',
-    onClearResults: fn(),
     onConnect: fn(),
-    onCopyJson: fn(),
-    onRestoreExample: fn(),
     onRun: fn(),
     onStepAdd: fn(),
     onStepChange: fn(),
@@ -125,7 +127,13 @@ const flow2Story = {
     docs: { story: { height: '56rem', inline: false } },
     layout: 'fullscreen',
   },
-  render: (args) => <Flow2Block {...flow2PtBr} {...args} />,
+  render: (args) => (
+    <LiveFlow
+      block={Flow2Block}
+      blockProps={{ ...flow2PtBr, ...args }}
+      direction="vertical"
+    />
+  ),
 } satisfies Flow2Story
 
 export const Flow2: Flow2Story = {

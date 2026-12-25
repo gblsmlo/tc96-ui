@@ -5,25 +5,18 @@ import {
   flowRunCardLabels,
   flowShortcutsLabels,
   flowStepLibraryLabels,
+  flowStepPickerLabels,
 } from '../../../patterns/flow.ts'
 import { propertyLabels } from '../../../vocabulary.ts'
 import type { FlowPageLabels } from '@tc96/blocks/application/flow/shared/types'
 
 export const flowPageLabels: FlowPageLabels = {
-  actions: 'Ações do fluxo',
   add: 'Adicionar passo',
   addStep: 'Adicionar passo',
   assistant: assistantLabels,
-  askAi: 'Pergunte à IA',
   assistantPlaceholder: 'Pergunte sobre este fluxo…',
   cancel: 'Cancelar',
   canvas: flowCanvasLabels,
-  canvasGroup: 'Canvas',
-  clearDialogDescription:
-    'Os estados e as métricas da última execução saem de todos os passos.',
-  clearDialogTitle: 'Limpar os resultados?',
-  clearResults: 'Limpar resultados',
-  copyJson: 'Copiar como JSON',
   delete: 'Excluir passo',
   deleteConfirm: 'Excluir',
   deleteDialogDescription: (name, connections) =>
@@ -42,6 +35,7 @@ export const flowPageLabels: FlowPageLabels = {
   edit: 'Editar passo',
   inspector: flowInspectorLabels,
   library: flowStepLibraryLabels,
+  picker: flowStepPickerLabels,
   runCard: flowRunCardLabels,
   shortcuts: flowShortcutsLabels,
   formDescription: 'Descrição',
@@ -51,14 +45,15 @@ export const flowPageLabels: FlowPageLabels = {
   formOwnerNone: 'Sem responsável',
   formPath: 'Caminho',
   formType: propertyLabels.type,
+  insertAfter: (name, path) =>
+    path ? `Depois de ${name}, no caminho ${path}` : `Depois de ${name}`,
+  insertFree: 'Sem conexão',
   lock: 'Travar canvas',
   newStep: 'Novo passo',
   next: 'Próximo passo →',
   notAdded: 'Ainda não adicionado',
   organizeTree: 'Organizar árvore',
   redo: 'Refazer',
-  restoreExample: 'Restaurar exemplo',
-  run: 'Executar uma vez',
   runEmptyAction: 'Executar uma vez',
   save: 'Salvar passo',
   snapToGrid: 'Alinhar à grade',
@@ -69,14 +64,10 @@ export const flowPageLabels: FlowPageLabels = {
 }
 
 export const workflowPageLabels: Partial<FlowPageLabels> = {
-  actions: 'Ações do workflow',
   assistantPlaceholder: 'Pergunte sobre este workflow',
-  run: 'Executar uma vez',
 }
 
 export const agentPageLabels: Partial<FlowPageLabels> = {
-  actions: 'Ações do agente',
   assistantPlaceholder: 'Pergunte sobre este agente',
-  run: 'Executar teste',
   runEmptyAction: 'Executar teste',
 }

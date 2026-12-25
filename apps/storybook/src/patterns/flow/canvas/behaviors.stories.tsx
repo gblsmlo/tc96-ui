@@ -89,7 +89,11 @@ const pane = async (canvasElement: HTMLElement): Promise<Element> => {
   return canvasElement.querySelector('.react-flow') as Element
 }
 
-const drop = (target: Element, payload: Record<string, string>) => {
+const drop = (
+  target: Element,
+  payload: Record<string, string>,
+  point = { x: 123, y: 87 },
+) => {
   const dataTransfer = new DataTransfer()
   for (const [format, value] of Object.entries(payload))
     dataTransfer.setData(format, value)
@@ -97,8 +101,8 @@ const drop = (target: Element, payload: Record<string, string>) => {
     new DragEvent('drop', {
       bubbles: true,
       cancelable: true,
-      clientX: 123,
-      clientY: 87,
+      clientX: point.x,
+      clientY: point.y,
       dataTransfer,
     }),
   )
@@ -375,6 +379,58 @@ export const DropCallsOnStepDrop = meta.story({
       .calls[0] as [FlowStepType, FlowPosition]
     await expect(Number.isFinite(position.x)).toBe(true)
     await expect(Number.isFinite(position.y)).toBe(true)
+  },
+})
+
+export const DragOverAnswersWithCopy = meta.story({
+  play: async ({ canvasElement }) => {
+    const target = await pane(canvasElement)
+    const dataTransfer = new DataTransfer()
+    dataTransfer.setData(FLOW_STEP_TRANSFER_TYPE, serializeStepTransfer(mail))
+    let dropEffect = 'none'
+    Object.defineProperty(dataTransfer, 'dropEffect', {
+      get: () => dropEffect,
+      set: (value: string) => {
+        dropEffect = value
+      },
+    })
+    const over = new DragEvent('dragover', {
+      bubbles: true,
+      cancelable: true,
+      dataTransfer,
+    })
+    target.dispatchEvent(over)
+    await expect(over.defaultPrevented).toBe(true)
+    await expect(dropEffect).toBe('copy')
+  },
+})
+
+export const DropOnConnectionReportsIt = meta.story({
+  play: async ({ args, canvasElement }) => {
+    const target = await pane(canvasElement)
+    const [from, to] = [...canvasElement.querySelectorAll('.react-flow__node')]
+      .map((node) => node.getBoundingClientRect())
+      .sort((a, b) => a.x - b.x) as [DOMRect, DOMRect]
+    drop(
+      target,
+      { [FLOW_STEP_TRANSFER_TYPE]: serializeStepTransfer(mail) },
+      { x: (from.right + to.left) / 2, y: from.y + from.height / 2 },
+    )
+    await expect(args.onStepDrop).toHaveBeenLastCalledWith(
+      mail,
+      expect.anything(),
+      expect.objectContaining({ id: 'form-mail' }),
+    )
+  },
+})
+
+export const DoubleClickOnTheEmptyCanvas = meta.story({
+  args: { onPaneDoubleClick: fn() },
+  play: async ({ args, canvasElement }) => {
+    await mailStep(canvasElement)
+    const empty = canvasElement.querySelector('.react-flow__pane') as Element
+    await userEvent.dblClick(empty)
+    await expect(args.onPaneDoubleClick).toHaveBeenCalledOnce()
   },
 })
 

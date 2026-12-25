@@ -7,46 +7,46 @@ import type {
   FlowStepType,
 } from '@tc96/blocks/application/flow/flow-2'
 import { flowStepNodeSize, tidyTree } from '@tc96/patterns/flow/canvas/core'
-import type { IconModule } from '@thesvg/icons'
 import anthropic from '@thesvg/icons/anthropic'
 import clickup from '@thesvg/icons/clickup'
 import neon from '@thesvg/icons/neon'
 import resend from '@thesvg/icons/resend'
 import stripe from '@thesvg/icons/stripe'
 import type { ReactNode } from 'react'
-
-function brand(icon: IconModule, mono = false): ReactNode {
-  return (
-    <img
-      alt=""
-      className={mono ? 'size-4 invert dark:invert-0' : 'size-4'}
-      src={`data:image/svg+xml;charset=utf-8,${encodeURIComponent(icon.svg)}`}
-    />
-  )
-}
+import { brand } from './brand'
 
 export const collectionsStepTypes: FlowStepType[] = [
   {
     group: 'Gatilhos',
+    description: 'Começa quando uma fatura vence',
     id: 'invoice',
     kind: 'trigger',
     label: 'Fatura vencida',
   },
   {
     group: 'Dados',
+    description: 'Busca o histórico do cliente',
     id: 'customer',
     kind: 'action',
     label: 'Consultar cliente',
   },
   {
     group: 'Modelos',
+    description: 'O modelo escolhe o próximo caminho',
     id: 'decide',
     kind: 'condition',
     label: 'Decidir abordagem',
   },
-  { group: 'Mensagens', id: 'email', kind: 'action', label: 'Enviar e-mail' },
+  {
+    group: 'Mensagens',
+    description: 'Envia um modelo de e-mail',
+    id: 'email',
+    kind: 'action',
+    label: 'Enviar e-mail',
+  },
   {
     group: 'Ferramentas',
+    description: 'Marca o próximo contato',
     id: 'schedule',
     kind: 'action',
     label: 'Agendar retorno',
