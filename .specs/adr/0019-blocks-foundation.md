@@ -4,7 +4,7 @@
 - **Date:** 2026-12-22
 - **Origin:** pedido do dono em 2026-12-22: criar uma base sólida e documentada para blocks, seguida com rigidez, com o nome no modelo `Tasks1` e `Tasks2`, sem contar as decisões e skills anteriores
 - **Supersedes:** [ADR 0009](0009-blocks-layer.md)
-- **Amended by:** [ADR 0020](0020-templates-hold-pages.md), em D9: a moldura pertence ao template
+- **Amended by:** [ADR 0020](0020-templates-hold-pages.md), em D9: a moldura pertence ao template; [ADR 0023](0023-blocks-catalog-structure.md), em D2 e D6: o grupo é o nome sem o número, em três níveis e oito categorias
 - **Amends:** [ADR 0013](0013-data-domain-as-collection-view-definition.md), em D1 (sem variações numeradas), D2 a D5 (nomes de pasta, de arquivo e de import) e D7 (não editar o arquivo copiado); [ADR 0018](0018-navbar-pattern.md), no que mantém os 12 blocks `navbar-*`
 
 ## Context
