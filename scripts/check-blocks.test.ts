@@ -133,6 +133,17 @@ test.each(['board', 'card', 'grid', 'list', 'table'])(
   },
 )
 
+test.each(['empty', 'empty-state', 'error', 'loading', 'skeleton'])(
+  'a group named after the state %s fails',
+  async (group) => {
+    const report = await check(
+      {},
+      { [`${group}-1`]: `data/${group}/${group}-1` },
+    )
+    expect(rulesOf(report)).toContain('state')
+  },
+)
+
 test('two blocks with one title fail', async () => {
   const report = await check(
     {},

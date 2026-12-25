@@ -86,42 +86,6 @@ export const blockCatalog = {
       'Balance, cash flow by month, income and expense by category, receivables and client money.',
     domain: 'finance',
   },
-  'empty-state-1': {
-    category: 'application',
-    title: 'Data Import Empty State',
-    description:
-      'For a list with no records, where importing is the fastest start: two actions and guide links.',
-  },
-  'empty-state-2': {
-    category: 'application',
-    title: 'No Results Empty State',
-    description:
-      'For a search that found nothing: the query, other searches and a clear button.',
-  },
-  'empty-state-3': {
-    category: 'application',
-    title: 'First Project Empty State',
-    description:
-      'For the first project or document: two actions and a list of templates to start from.',
-  },
-  'empty-state-4': {
-    category: 'application',
-    title: 'Invite Teammate Empty State',
-    description:
-      'Asks the user to invite the first teammate, by invite or by a copied link.',
-  },
-  'empty-state-5': {
-    category: 'application',
-    title: 'Connect Services Empty State',
-    description:
-      'A grid of services to connect, each with a connect action or a connected badge.',
-  },
-  'empty-state-6': {
-    category: 'application',
-    title: 'Setup Tabs Empty State',
-    description:
-      'One empty state per tab, each with its own icon, text and setup action.',
-  },
   'flow-1': {
     category: 'application',
     title: 'Automation Workflow Editor',
@@ -156,10 +120,24 @@ export const blockCatalog = {
     title: 'Dialog Onboarding',
     description: 'The steps inside a dialog, over the page the user is on.',
   },
+  'project-start-1': {
+    category: 'application',
+    title: 'First Project',
+    description:
+      'Starts the first project from scratch, from an import or from a list of templates.',
+    domain: 'projects',
+  },
   'shortcuts-1': {
     category: 'application',
     title: 'Shortcut Launcher',
     description: 'A grid of shortcut tiles, each a link or a button.',
+  },
+  'team-invite-1': {
+    category: 'application',
+    title: 'First Teammate Invite',
+    description:
+      'Asks the user to invite the first teammate, by invite or by a copied link.',
+    domain: 'team',
   },
   'timeline-1': {
     category: 'application',

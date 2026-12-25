@@ -1,0 +1,93 @@
+{
+  "block": "application/team-invite/team-invite-1",
+  "domains": ["shared"],
+  "nodes": [
+    {
+      "id": "TeamInvite1",
+      "from": "@tc96/blocks/application/team-invite/team-invite-1"
+    },
+    {
+      "id": "Empty",
+      "from": "@tc96/primitives/empty"
+    },
+    {
+      "id": "EmptyHeader",
+      "from": "@tc96/primitives/empty"
+    },
+    {
+      "id": "EmptyMedia",
+      "from": "@tc96/primitives/empty"
+    },
+    {
+      "id": "EmptyTitle",
+      "from": "@tc96/primitives/empty"
+    },
+    {
+      "id": "EmptyDescription",
+      "from": "@tc96/primitives/empty"
+    },
+    {
+      "id": "EmptyContent",
+      "from": "@tc96/primitives/empty"
+    },
+    {
+      "id": "Button",
+      "from": "@tc96/primitives/button"
+    },
+    {
+      "id": "IconFrame",
+      "from": "@tc96/primitives/icon-frame"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "TeamInvite1",
+      "child": "Empty",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Empty",
+      "child": "EmptyHeader",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "EmptyHeader",
+      "child": "EmptyMedia",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "EmptyHeader",
+      "child": "EmptyTitle",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "EmptyHeader",
+      "child": "EmptyDescription",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "EmptyMedia",
+      "child": "IconFrame",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Empty",
+      "child": "EmptyContent",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "EmptyContent",
+      "child": "Button",
+      "slot": "children",
+      "cardinality": "many"
+    }
+  ],
+  "reference": "blocks-application-team-invite--team-invite-1"
+}
