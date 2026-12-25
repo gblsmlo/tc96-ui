@@ -1,0 +1,53 @@
+{
+  "block": "widgets/delivery-widget/delivery-widget-1",
+  "domains": ["shared"],
+  "nodes": [
+    {
+      "id": "DeliveryWidget1",
+      "from": "@tc96/blocks/widgets/delivery-widget/delivery-widget-1"
+    },
+    {
+      "id": "CardFrame",
+      "from": "@tc96/primitives/card"
+    },
+    {
+      "id": "Card",
+      "from": "@tc96/primitives/card"
+    },
+    {
+      "id": "CardPanel",
+      "from": "@tc96/primitives/card"
+    },
+    {
+      "id": "IconFrame",
+      "from": "@tc96/primitives/icon-frame"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "DeliveryWidget1",
+      "child": "CardFrame",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "DeliveryWidget1",
+      "child": "IconFrame",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "CardFrame",
+      "child": "Card",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Card",
+      "child": "CardPanel",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-widgets-delivery-widget--delivery-widget-1"
+}

@@ -10,6 +10,7 @@ const { ProductivityWidget2 } = await import('./productivity-widget-2')
 const { ProductivityWidget3 } = await import('./productivity-widget-3')
 const { ProductivityWidget4 } = await import('./productivity-widget-4')
 const { ProductivityWidget5 } = await import('./productivity-widget-5')
+const { ProductivityWidget6 } = await import('./productivity-widget-6')
 
 afterEach(cleanup)
 
@@ -188,6 +189,23 @@ test('without now the clocks follow the time', async () => {
   }
 })
 
+test('each meeting is joined by its own id', () => {
+  const onJoin = mock()
+  render(
+    <ProductivityWidget6
+      meetings={[
+        { duration: '30 min', id: 'sprint', time: '09:00', title: 'Sprint' },
+        { duration: '90 min', id: 'budget', time: '11:30', title: 'Budget' },
+      ]}
+      onJoin={onJoin}
+    />,
+  )
+
+  fireEvent.click(screen.getByRole('button', { name: 'Join meeting Budget' }))
+  expect(onJoin).toHaveBeenCalledTimes(1)
+  expect(onJoin).toHaveBeenCalledWith('budget')
+})
+
 test.each([
   [
     'ProductivityWidget1',
@@ -212,6 +230,10 @@ test.each([
   [
     'ProductivityWidget5',
     (state: object) => <ProductivityWidget5 clocks={[]} {...state} />,
+  ],
+  [
+    'ProductivityWidget6',
+    (state: object) => <ProductivityWidget6 meetings={[]} {...state} />,
   ],
 ])('%s shows its loading state, then its error with a retry', (_, block) => {
   const onRetry = mock()

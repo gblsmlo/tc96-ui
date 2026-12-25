@@ -4,8 +4,9 @@
 - Applies to: `packages/blocks`, its items in `packages/registry` and its stories in `apps/storybook/src/blocks`
 
 The rules are in [foundations/blocks.md](foundations/blocks.md) (`BLOCK-*`),
-decided in [ADR 0019](../.specs/adr/0019-blocks-foundation.md) and
-[ADR 0023](../.specs/adr/0023-blocks-catalog-structure.md). This map holds what
+decided in [ADR 0019](../.specs/adr/0019-blocks-foundation.md),
+[ADR 0023](../.specs/adr/0023-blocks-catalog-structure.md) and
+[ADR 0024](../.specs/adr/0024-block-groups-name-a-subject.md). This map holds what
 belongs to this project: the categories and the open exceptions.
 Whether a new piece is a block at all:
 [architecture/layer-decision-map.md](architecture/layer-decision-map.md).
@@ -59,6 +60,7 @@ needed fails the check until it leaves the list.
 | `BLOCK-19` | a `shared` folder serves its own group or category |
 | `BLOCK-20` | no page below the one of the group |
 | `BLOCK-26` | a title no other block has, and a description |
+| `BLOCK-27` | the group is not `card`, `list`, `table`, `grid` or `board` |
 | `BLOCK-23` | no import of a navbar, app shell, sidebar or breadcrumb, and no `navbar` or `breadcrumbs` prop |
 | `BLOCK-21` | the composition graph names the block and a story that exists |
 

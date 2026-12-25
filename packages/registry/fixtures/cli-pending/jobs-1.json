@@ -1,0 +1,12 @@
+{
+  "name": "jobs-1",
+  "type": "registry:block",
+  "dependencies": ["absent-package@1.0.0"],
+  "files": [
+    {
+      "path": "blocks/application/jobs/jobs-1/index.ts",
+      "type": "registry:file",
+      "content": "import \"absent-package\"\nexport const Jobs1 = 1\n"
+    }
+  ]
+}

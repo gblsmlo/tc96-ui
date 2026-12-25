@@ -1,0 +1,43 @@
+{
+  "block": "application/shortcuts/shortcuts-1",
+  "domains": ["shared"],
+  "nodes": [
+    {
+      "id": "Shortcuts1",
+      "from": "@tc96/blocks/application/shortcuts/shortcuts-1"
+    },
+    {
+      "id": "WidgetShell",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "IconFrame",
+      "from": "@tc96/primitives/icon-frame"
+    },
+    {
+      "id": "StateSurface",
+      "from": "@tc96/patterns"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "Shortcuts1",
+      "child": "WidgetShell",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Shortcuts1",
+      "child": "IconFrame",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Shortcuts1",
+      "child": "StateSurface",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-application-shortcuts--shortcuts-1"
+}

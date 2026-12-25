@@ -50,4 +50,4 @@ The stories are in `apps/storybook/src/patterns/list/`, one file per story group
 ## Pointers
 
 - Public API: `index.ts` and the `list` entry of `docs/architecture/public-api-exports.json`.
-- `Patterns/List` (`apps/storybook/src/patterns/list/list.stories.tsx`), with the generated `Doc` page: the consumer contract. The rows in use are the blocks of `packages/blocks/src/application/list/`.
+- `Patterns/List` (`apps/storybook/src/patterns/list/list.stories.tsx`), with the generated `Doc` page: the consumer contract. The blocks that use the row are `kpi-widget-1`, `revenue-widget-1` (`packages/blocks/src/widgets/`) and `settings-module-1` (`packages/blocks/src/settings/`).

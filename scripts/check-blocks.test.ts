@@ -122,6 +122,17 @@ test.each([
   expect(rulesOf(report)).toContain('title')
 })
 
+test.each(['board', 'card', 'grid', 'list', 'table'])(
+  'a group named after the layout %s fails',
+  async (group) => {
+    const report = await check(
+      {},
+      { [`${group}-1`]: `data/${group}/${group}-1` },
+    )
+    expect(rulesOf(report)).toContain('layout')
+  },
+)
+
 test('two blocks with one title fail', async () => {
   const report = await check(
     {},

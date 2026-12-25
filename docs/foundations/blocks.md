@@ -1,7 +1,7 @@
 ---
 title: Blocks
 kind: foundation
-version: 2.0.0
+version: 2.1.0
 description: "What a block is, how it is named, when a new number is born, where it lives, what it promises and what a consumer may change, with the BLOCK-* rules. Read before adding, renaming, splitting or reviewing a block."
 origin: tc96-ui
 local-changes: []
@@ -67,6 +67,9 @@ A name is a group and a number: `Tasks1`, `RecordDialogTasks1`.
   names another group, the new group opens with what it does with that entity:
   `record-dialog-tasks` beside `tasks`, `finance-widget` beside `finance`. The
   category is never part of the name to be installed.
+- **`BLOCK-27` The group names a subject.** A layout that fits any subject, such as
+  a card, a list, a table, a grid or a board, is never a group: `jobs`, not
+  `card`. Two blocks that only look alike belong to different groups.
 - **`BLOCK-07` Always a number.** The number starts at 1, also when the group
   has one block, with no leading zero. A name never describes a variation
   (`TasksTable`, `StatsFinance`) in place of the number: the title does.
@@ -166,6 +169,10 @@ is how a fix reaches every app.
   none.
 
 ## 9. History
+
+### 2.1.0
+
+`BLOCK-27` added, by ADR 0024: a layout is never a group.
 
 ### 2.0.0
 

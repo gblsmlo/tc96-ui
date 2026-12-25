@@ -2375,53 +2375,6 @@
     "wizardStepStatus",
     "wizardStepStatuses"
   ],
-  "block:card-1": [
-    "Card1",
-    "Card1Accent",
-    "Card1Fact",
-    "Card1Labels",
-    "Card1Props"
-  ],
-  "block:card-2": ["Card2", "Card2Integration", "Card2Labels", "Card2Props"],
-  "block:card-3": [
-    "Card3",
-    "Card3Labels",
-    "Card3Profile",
-    "Card3Props",
-    "Card3Stat"
-  ],
-  "block:card-4": ["Card4", "Card4Labels", "Card4Meeting", "Card4Props"],
-  "block:card-5": ["Card5", "Card5Labels", "Card5Props", "Card5Shortcut"],
-  "block:card-6": [
-    "Card6",
-    "Card6Job",
-    "Card6Labels",
-    "Card6Props",
-    "Card6Salary",
-    "Card6WorkMode"
-  ],
-  "block:card-7": [
-    "Card7",
-    "Card7Contact",
-    "Card7Item",
-    "Card7Labels",
-    "Card7Props",
-    "Card7Stat"
-  ],
-  "block:card-8": [
-    "Card8",
-    "Card8Action",
-    "Card8Labels",
-    "Card8Meeting",
-    "Card8Props"
-  ],
-  "block:card-9": [
-    "Card9",
-    "Card9Action",
-    "Card9Delivery",
-    "Card9Labels",
-    "Card9Props"
-  ],
   "block:dashboard-1": [
     "Dashboard1",
     "Dashboard1CapacityPoint",
@@ -2604,35 +2557,13 @@
     "FlowStepType",
     "FlowStepValues"
   ],
-  "block:list-1": [
-    "List1",
-    "List1Labels",
-    "List1Metric",
-    "List1MetricKind",
-    "List1Props"
-  ],
-  "block:list-2": [
-    "List2",
-    "List2Entry",
-    "List2Labels",
-    "List2Props",
-    "List2Range"
-  ],
-  "block:list-3": [
-    "List3",
-    "List3Labels",
-    "List3Period",
-    "List3Props",
-    "List3Transaction"
-  ],
-  "block:list-4": ["List4", "List4Integration", "List4Labels", "List4Props"],
-  "block:list-5": ["List5", "List5Labels", "List5Module", "List5Props"],
-  "block:list-6": [
-    "List6",
-    "List6Labels",
-    "List6Mover",
-    "List6MoverStatus",
-    "List6Props"
+  "block:jobs-1": [
+    "Jobs1",
+    "Jobs1Job",
+    "Jobs1Labels",
+    "Jobs1Props",
+    "Jobs1Salary",
+    "Jobs1WorkMode"
   ],
   "block:onboarding-1": [
     "Onboarding1",
@@ -2716,6 +2647,12 @@
     "RichTextEditor5StepKind",
     "RichTextEditor5Task",
     "planAction"
+  ],
+  "block:shortcuts-1": [
+    "Shortcuts1",
+    "Shortcuts1Labels",
+    "Shortcuts1Props",
+    "Shortcuts1Shortcut"
   ],
   "block:timeline-1": [
     "Timeline1",
@@ -3188,6 +3125,12 @@
     "SettingsIntegration8Labels",
     "SettingsIntegration8Props"
   ],
+  "block:settings-module-1": [
+    "SettingsModule1",
+    "SettingsModule1Labels",
+    "SettingsModule1Module",
+    "SettingsModule1Props"
+  ],
   "block:settings-notification-channel-1": [
     "SettingsNotificationChannel1",
     "SettingsNotificationChannel1Category",
@@ -3577,6 +3520,13 @@
     "RecordPropertiesProjects1Schema",
     "recordPropertiesProjects1Schema"
   ],
+  "block:record-summary-1": [
+    "RecordSummary1",
+    "RecordSummary1Accent",
+    "RecordSummary1Fact",
+    "RecordSummary1Labels",
+    "RecordSummary1Props"
+  ],
   "block:crm-widget-1": ["CrmWidget1", "CrmWidget1Labels", "CrmWidget1Props"],
   "block:crm-widget-2": [
     "ContactTag",
@@ -3600,6 +3550,21 @@
     "CrmWidget4Labels",
     "CrmWidget4Props",
     "PipelineStage"
+  ],
+  "block:crm-widget-5": [
+    "CrmWidget5",
+    "CrmWidget5Contact",
+    "CrmWidget5Item",
+    "CrmWidget5Labels",
+    "CrmWidget5Props",
+    "CrmWidget5Stat"
+  ],
+  "block:delivery-widget-1": [
+    "DeliveryWidget1",
+    "DeliveryWidget1Action",
+    "DeliveryWidget1Delivery",
+    "DeliveryWidget1Labels",
+    "DeliveryWidget1Props"
   ],
   "block:finance-widget-1": [
     "BudgetCategory",
@@ -3640,6 +3605,13 @@
     "TransactionListItemProps",
     "TransactionListProps"
   ],
+  "block:finance-widget-7": [
+    "FinanceWidget7",
+    "FinanceWidget7Labels",
+    "FinanceWidget7Mover",
+    "FinanceWidget7MoverStatus",
+    "FinanceWidget7Props"
+  ],
   "block:gamification-widget-1": [
     "GamificationWidget1",
     "GamificationWidget1Labels",
@@ -3672,6 +3644,13 @@
     "GamificationWidget6Labels",
     "GamificationWidget6Props"
   ],
+  "block:kpi-widget-1": [
+    "KpiWidget1",
+    "KpiWidget1Labels",
+    "KpiWidget1Metric",
+    "KpiWidget1MetricKind",
+    "KpiWidget1Props"
+  ],
   "block:productivity-widget-1": [
     "AgendaEvent",
     "ProductivityWidget1",
@@ -3701,6 +3680,27 @@
     "ProductivityWidget5Labels",
     "ProductivityWidget5Props",
     "WorldClock"
+  ],
+  "block:productivity-widget-6": [
+    "ProductivityWidget6",
+    "ProductivityWidget6Action",
+    "ProductivityWidget6Labels",
+    "ProductivityWidget6Meeting",
+    "ProductivityWidget6Props"
+  ],
+  "block:revenue-widget-1": [
+    "RevenueWidget1",
+    "RevenueWidget1Entry",
+    "RevenueWidget1Labels",
+    "RevenueWidget1Props",
+    "RevenueWidget1Range"
+  ],
+  "block:team-widget-1": [
+    "TeamWidget1",
+    "TeamWidget1Labels",
+    "TeamWidget1Profile",
+    "TeamWidget1Props",
+    "TeamWidget1Stat"
   ],
   "block:calendar-1": [
     "Calendar1",

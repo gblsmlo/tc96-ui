@@ -11,6 +11,7 @@ const { FinanceWidget3 } = await import('./finance-widget-3')
 const { FinanceWidget4 } = await import('./finance-widget-4')
 const { FinanceWidget5 } = await import('./finance-widget-5')
 const { FinanceWidget6 } = await import('./finance-widget-6')
+const { FinanceWidget7 } = await import('./finance-widget-7')
 
 afterEach(cleanup)
 
@@ -143,6 +144,17 @@ test('a cash flow takes an action in the header and totals its periods', () => {
   ).toEqual(['$20.00', '$30.00', '-$10.00'])
 })
 
+test('no asset at all and no asset found are different states', () => {
+  const { rerender } = render(
+    <FinanceWidget7 movers={[]} onQueryChange={() => {}} query="" />,
+  )
+  expect(screen.getByText('No assets')).toBeTruthy()
+
+  rerender(<FinanceWidget7 movers={[]} onQueryChange={() => {}} query="x" />)
+  expect(screen.getByText('No assets found')).toBeTruthy()
+  expect(screen.getByRole('searchbox', { name: 'Search assets' })).toBeTruthy()
+})
+
 test.each([
   [
     'FinanceWidget1',
@@ -174,6 +186,17 @@ test.each([
     'FinanceWidget6',
     (state: object) => (
       <FinanceWidget6 transactions={[]} title="Title" {...state} />
+    ),
+  ],
+  [
+    'FinanceWidget7',
+    (state: object) => (
+      <FinanceWidget7
+        movers={[]}
+        onQueryChange={() => {}}
+        query=""
+        {...state}
+      />
     ),
   ],
 ])('%s shows its loading state, then its error with a retry', (_, block) => {

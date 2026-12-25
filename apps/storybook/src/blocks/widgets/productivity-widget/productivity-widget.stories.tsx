@@ -4,12 +4,18 @@ import { ProductivityWidget2 as ProductivityWidget2Block } from '@tc96/blocks/wi
 import { ProductivityWidget3 as ProductivityWidget3Block } from '@tc96/blocks/widgets/productivity-widget/productivity-widget-3'
 import { ProductivityWidget4 as ProductivityWidget4Block } from '@tc96/blocks/widgets/productivity-widget/productivity-widget-4'
 import { ProductivityWidget5 as ProductivityWidget5Block } from '@tc96/blocks/widgets/productivity-widget/productivity-widget-5'
+import { ProductivityWidget6 as ProductivityWidget6Block } from '@tc96/blocks/widgets/productivity-widget/productivity-widget-6'
 import { fn } from 'storybook/test'
 import { productivityWidget1PtBr } from '../../../vocabulary/pt-br/blocks/widgets/productivity-widget/productivity-widget-1.ts'
 import { productivityWidget2PtBr } from '../../../vocabulary/pt-br/blocks/widgets/productivity-widget/productivity-widget-2.ts'
 import { productivityWidget3PtBr } from '../../../vocabulary/pt-br/blocks/widgets/productivity-widget/productivity-widget-3.ts'
 import { productivityWidget4PtBr } from '../../../vocabulary/pt-br/blocks/widgets/productivity-widget/productivity-widget-4.ts'
 import { productivityWidget5PtBr } from '../../../vocabulary/pt-br/blocks/widgets/productivity-widget/productivity-widget-5.ts'
+import { productivityWidget6PtBr } from '../../../vocabulary/pt-br/blocks/widgets/productivity-widget/productivity-widget-6.ts'
+import {
+  productivityWidget6Meetings,
+  meetingActions,
+} from './fixtures/productivity-widget-6.tsx'
 import { productivityWidget1Args } from './fixtures/productivity-widget-1.tsx'
 import {
   productivityWidget2Args,
@@ -34,6 +40,7 @@ const meta = {
     ProductivityWidget3: ProductivityWidget3Block,
     ProductivityWidget4: ProductivityWidget4Block,
     ProductivityWidget5: ProductivityWidget5Block,
+    ProductivityWidget6: ProductivityWidget6Block,
   },
   title: 'Blocks/Widgets/Productivity Widget',
 } satisfies Meta<typeof ProductivityWidget1Block>
@@ -75,5 +82,18 @@ export const ProductivityWidget5: StoryObj<typeof ProductivityWidget5Block> = {
   name: 'ProductivityWidget5',
   render: (args) => (
     <ProductivityWidget5Block {...productivityWidget5PtBr} {...args} />
+  ),
+}
+
+export const ProductivityWidget6: StoryObj<typeof ProductivityWidget6Block> = {
+  args: {
+    actions: meetingActions,
+    meetings: productivityWidget6Meetings,
+    onActionSelect: fn(),
+    onJoin: fn(),
+  },
+  name: 'ProductivityWidget6',
+  render: (args) => (
+    <ProductivityWidget6Block {...productivityWidget6PtBr} {...args} />
   ),
 }

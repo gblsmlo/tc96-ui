@@ -167,12 +167,27 @@ A block you already installed keeps working: nothing in your repository changes.
 | Old name | New name |
 | --- | --- |
 | `ai-chat-1` | `chat-1` |
+| `card-1` | `record-summary-1` |
+| `card-2` | `settings-integration-6` |
+| `card-3` | `team-widget-1` |
+| `card-4` | `productivity-widget-6` |
+| `card-5` | `shortcuts-1` |
+| `card-6` | `jobs-1` |
+| `card-7` | `crm-widget-5` |
+| `card-8` | `productivity-widget-6` |
+| `card-9` | `delivery-widget-1` |
 | `crm` | `crm-1`, `crm-2`, `crm-3` |
 | `document-1` | `documents-1` |
 | `document-2` | `documents-2` |
 | `finance` | `finance-1`, `finance-2`, `finance-3`, `finance-4`, `finance-5` |
 | `inventory` | `inventory-1` |
 | `legal` | `legal-1`, `legal-2`, `legal-3`, `legal-4`, `legal-5`, `legal-6`, `legal-7` |
+| `list-1` | `kpi-widget-1` |
+| `list-2` | `revenue-widget-1` |
+| `list-3` | `finance-widget-6` |
+| `list-4` | `settings-integration-2` |
+| `list-5` | `settings-module-1` |
+| `list-6` | `finance-widget-7` |
 | `marketing` | `campaigns-1` |
 | `marketing-1` | `campaigns-1` |
 | `record-dialog-3` | `record-dialog-leads-1` |
@@ -195,10 +210,11 @@ A block you already installed keeps working: nothing in your repository changes.
 | `tasks` | `tasks-1`, `tasks-2` |
 | `team` | `team-1` |
 
+- `card-*` and `list-*` were named after a layout. Four of them repeated another block and point to it: `card-2`, `card-4`, `list-3` and `list-4`. The texts and props of the new block are its own.
 - An item with several new names was one block with several screens. Install the ones you use.
 - The component, its props type, the definition and the parts follow the new name: `Inventory`, `inventoryDefinition` and `inventoryParts` are `Inventory1`, `inventory1Definition` and `inventory1Parts` in `inventory-1`.
 - The Auth blocks keep their names and move into the folder of their group: `auth/login-1` is `auth/login/login-1`.
-- Every block is now installed at `<category>/<group>/<block>`: `card/card-1` is `application/card/card-1`, `settings/account/settings-account-1` is `settings/settings-account/settings-account-1` and `tasks/tasks-1` is `data/tasks/tasks-1`. The CLI does not move a copy you already have: install the block again, carry your edits over and delete the old folder.
+- Every block is now installed at `<category>/<group>/<block>`: `timeline/timeline-1` is `application/timeline/timeline-1`, `settings/account/settings-account-1` is `settings/settings-account/settings-account-1` and `tasks/tasks-1` is `data/tasks/tasks-1`. The CLI does not move a copy you already have: install the block again, carry your edits over and delete the old folder.
 - `app-shell-*`, `navbar-*`, `layout-*` and `single-shell-1` left the catalog with no new name. Build the frame of the app with the `app-shell` and `navbar` patterns.
 - `stats-1` to `stats-8` (`stats-finance` before) left the catalog with no new name. Build the row of numbers with `MetricWidget` in a `Grid`. Installed copies do not change.
 

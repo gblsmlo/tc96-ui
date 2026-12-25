@@ -1,0 +1,53 @@
+{
+  "block": "widgets/team-widget/team-widget-1",
+  "domains": ["saas"],
+  "nodes": [
+    {
+      "id": "TeamWidget1",
+      "from": "@tc96/blocks/widgets/team-widget/team-widget-1"
+    },
+    {
+      "id": "WidgetShell",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "CardPanel",
+      "from": "@tc96/primitives/card"
+    },
+    {
+      "id": "Avatar",
+      "from": "@tc96/primitives/avatar"
+    },
+    {
+      "id": "Button",
+      "from": "@tc96/primitives/button"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "TeamWidget1",
+      "child": "WidgetShell",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "TeamWidget1",
+      "child": "Avatar",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "TeamWidget1",
+      "child": "Button",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "WidgetShell",
+      "child": "CardPanel",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-widgets-team-widget--team-widget-1"
+}

@@ -1,0 +1,63 @@
+{
+  "block": "widgets/productivity-widget/productivity-widget-6",
+  "domains": ["saas"],
+  "nodes": [
+    {
+      "id": "ProductivityWidget6",
+      "from": "@tc96/blocks/widgets/productivity-widget/productivity-widget-6"
+    },
+    {
+      "id": "Card",
+      "from": "@tc96/primitives/card"
+    },
+    {
+      "id": "CardPanel",
+      "from": "@tc96/primitives/card"
+    },
+    {
+      "id": "AvatarStack",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "Button",
+      "from": "@tc96/primitives/button"
+    },
+    {
+      "id": "StateSurface",
+      "from": "@tc96/patterns"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "ProductivityWidget6",
+      "child": "Card",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "ProductivityWidget6",
+      "child": "AvatarStack",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "ProductivityWidget6",
+      "child": "Button",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "ProductivityWidget6",
+      "child": "StateSurface",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Card",
+      "child": "CardPanel",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-widgets-productivity-widget--productivity-widget-6"
+}
