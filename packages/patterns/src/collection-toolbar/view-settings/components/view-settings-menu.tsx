@@ -67,6 +67,8 @@ export interface ViewSettingsMenuProps<S extends AnyViewSettingsSchema> {
   options?: {
     readonly [Id in RuntimeItemIdOf<S>]?: readonly ViewSettingsSchemaOption[]
   }
+  /** Whether the save item is disabled, for a consumer that knows what is stored; by default, while nothing differs from the defaults. */
+  savePreferenceDisabled?: boolean
   /** The menu as data: modes, sections, fields and labels. */
   schema: S
   /** The whole value; makes the menu controlled. */
@@ -128,6 +130,7 @@ export function ViewSettingsMenu<S extends AnyViewSettingsSchema>({
   onSavePreference,
   onValueChange,
   options,
+  savePreferenceDisabled,
   schema,
   value: controlledValue,
 }: Readonly<ViewSettingsMenuProps<S>>): ReactElement {
@@ -324,7 +327,7 @@ export function ViewSettingsMenu<S extends AnyViewSettingsSchema>({
       }
       resetDisabled={!modified}
       resetLabel={schema.labels?.reset}
-      savePreferenceDisabled={!modified}
+      savePreferenceDisabled={savePreferenceDisabled ?? !modified}
       savePreferenceLabel={schema.labels?.savePreference}
     >
       {renderedSections.map((section, index) => (

@@ -131,6 +131,9 @@ export function useCollectionStorage(
       ),
     /** Nothing is known yet about the state to open on, so the records wait. */
     pending: changed === null && isPending,
+    /** Whether a save of the preference would change what the server has; unknown until it answers. */
+    preferenceModified:
+      stored && !sameCollectionSettings(definition, state, stored.preference),
     renameView: (view: StoredCollectionView, label: string) =>
       putView({ ...view, label }),
     savePreference: () =>

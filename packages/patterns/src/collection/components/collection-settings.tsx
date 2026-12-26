@@ -50,6 +50,7 @@ export interface CollectionSettingsProps<D extends CollectionDefinition> {
   icons: Readonly<Record<string, CollectionIcon | undefined>>
   catalogs: CollectionCatalogsOf<D> | undefined
   catalogsLoading: CollectionCatalogsLoadingOf<D> | undefined
+  preferenceModified: boolean | undefined
   savePreference: boolean
   onChange: (change: CollectionChangeOf<D>) => void
   onAction: (action: CollectionAction<D>) => void
@@ -112,6 +113,7 @@ export function CollectionSettings<D extends CollectionDefinition>({
   icons,
   onAction,
   onChange,
+  preferenceModified,
   savePreference,
   schema,
   state,
@@ -123,12 +125,12 @@ export function CollectionSettings<D extends CollectionDefinition>({
     () => runtimeFilterOptions(definition, current, catalogs),
     [catalogs, current, definition],
   )
-  const defaultPageSize = useMemo(
-    () =>
-      (initialCollectionState(definition) as unknown as CollectionState)
-        .pageSize,
+  const initial = useMemo(
+    () => initialCollectionState(definition) as unknown as CollectionState,
     [definition],
   )
+  const viewModified = current.view !== initial.view ? true : undefined
+  const saveEnabled = preferenceModified ?? viewModified
 
   return (
     <ViewSettingsMenu
@@ -137,7 +139,7 @@ export function CollectionSettings<D extends CollectionDefinition>({
       }
       icons={icons as unknown as ViewSettingsIconMap}
       loading={loadingFilters(definition, catalogsLoading)}
-      modifiedOutside={current.pageSize !== defaultPageSize}
+      modifiedOutside={current.pageSize !== initial.pageSize}
       onSavePreference={
         savePreference
           ? () => onAction({ state, type: 'savePreference' })
@@ -148,6 +150,9 @@ export function CollectionSettings<D extends CollectionDefinition>({
         if (change !== null) onChange(change)
       }}
       options={options}
+      savePreferenceDisabled={
+        saveEnabled === undefined ? undefined : !saveEnabled
+      }
       schema={schema}
       value={
         collectionSettingsValue(definition, state) as unknown as SettingsValue

@@ -2,7 +2,7 @@ import type { CollectionState } from '@tc96/patterns/collection/core'
 import type { StoryContext } from '@storybook/react-vite'
 import { expect, waitFor } from 'storybook/test'
 import { clearMockTables } from '../../../mocks/database.ts'
-import { collectionHandlers } from './collection-api.ts'
+import { collectionHandlers, collectionPath } from './collection-api.ts'
 import type {
   CollectionRecord,
   CollectionResource,
@@ -49,7 +49,10 @@ export const freshStory = <TRecord extends CollectionRecord>(
   state?: Partial<CollectionState>,
 ) => ({
   beforeEach: async ({ msw }: StoryServer) => {
-    await clearMockTables()
+    await clearMockTables([
+      resource.path,
+      collectionPath(resource.definition.key),
+    ])
     const draft = collectionDraftKey(resource.definition)
     localStorage.removeItem(draft)
     if (state)

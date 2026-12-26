@@ -202,6 +202,7 @@ export function Collection<
     pageCount,
     pending = false,
     records,
+    preferenceModified,
     savedViewModified = false,
     savedViews,
     savedViewsLoading = false,
@@ -1121,6 +1122,7 @@ export function Collection<
           locale={locale}
           onAction={report}
           onChange={apply}
+          preferenceModified={preferenceModified}
           savedViewModified={savedViewModified}
           savedViews={savedViews}
           savedViewsLoading={savedViewsLoading}

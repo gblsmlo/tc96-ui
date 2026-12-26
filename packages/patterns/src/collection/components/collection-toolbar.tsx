@@ -50,6 +50,7 @@ export interface CollectionHeaderToolbarProps<D extends CollectionDefinition> {
         readonly icon?: string
       }[]
     | undefined
+  preferenceModified: boolean | undefined
   savedViewModified: boolean
   savedViewsLoading: boolean
   savedViewsPending: boolean
@@ -129,6 +130,7 @@ export function CollectionHeaderToolbar<D extends CollectionDefinition>({
   onAction,
   onChange,
   pending,
+  preferenceModified,
   savedViewModified,
   savedViews,
   savedViewsLoading,
@@ -187,6 +189,7 @@ export function CollectionHeaderToolbar<D extends CollectionDefinition>({
             icons={icons}
             onAction={onAction}
             onChange={onChange}
+            preferenceModified={preferenceModified}
             savePreference={description.savePreference}
             schema={settings}
             state={state}

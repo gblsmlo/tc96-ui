@@ -49,4 +49,7 @@ export function mockTable<T>(name: string, seed: T): MockTable<T> {
   return { read: () => update((current) => current), update }
 }
 
-export const clearMockTables = () => transact((store) => store.clear())
+export const clearMockTables = (names: readonly string[]) =>
+  transact((store) => {
+    for (const name of names) store.delete(name)
+  })

@@ -45,6 +45,8 @@ export const inbox1Parts = defineCollectionParts<
     due: InboxDueCell,
     received: InboxReceivedCell,
   },
-  icons: inboxCategoryIcons,
-  options: { dueToneClasses: inboxDueToneClasses },
+  options: {
+    categoryIcons: inboxCategoryIcons,
+    dueToneClasses: inboxDueToneClasses,
+  },
 })

@@ -421,6 +421,48 @@ describe('saved views', () => {
   })
 })
 
+describe('save preference', () => {
+  const definition = defineCollection({
+    ...base,
+    labels: {
+      ...base.labels,
+      sorts: { title: 'Title' },
+      views: { all: 'All', late: 'Late' },
+    },
+    savePreference: true,
+    sorts: ['title'],
+    views: { all: true, items: ['late'] },
+  })
+  const parts = defineCollectionParts(definition, { cells })
+  const isDisabled = async (name: string, props: AnyProps) => {
+    await draw({ definition, parts, ...props })
+    const item = (await openMenu(/^Display/)).getByRole('menuitem', { name })
+    const disabled = item.getAttribute('aria-disabled') === 'true'
+    cleanup()
+    return disabled
+  }
+
+  test('a view alone can be saved, and has nothing to reset', async () => {
+    const late = { defaultState: { view: 'late' } }
+
+    expect(await isDisabled('Save preference', {})).toBe(true)
+    expect(await isDisabled('Save preference', late)).toBe(false)
+    expect(await isDisabled('Reset', late)).toBe(true)
+  })
+
+  test('what the consumer knows is stored decides over the defaults', async () => {
+    expect(
+      await isDisabled('Save preference', { preferenceModified: true }),
+    ).toBe(false)
+    expect(
+      await isDisabled('Save preference', {
+        defaultState: { view: 'late' },
+        preferenceModified: false,
+      }),
+    ).toBe(true)
+  })
+})
+
 describe('layout switch', () => {
   test('the table never takes the grouping of the kanban that is about to replace it', async () => {
     const definition = defineCollection({
