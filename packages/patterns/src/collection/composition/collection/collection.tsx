@@ -3,7 +3,13 @@
 import type { ExpandedState } from '@tanstack/react-table'
 import { defaultDateLocale, resolveTimeZone } from '@tc96/core/helpers/date'
 import { cn } from '@tc96/utils'
-import { type ReactNode, useDeferredValue, useMemo, useState } from 'react'
+import {
+  type ReactNode,
+  useCallback,
+  useDeferredValue,
+  useMemo,
+  useState,
+} from 'react'
 import type { CalendarRecordRenderContext } from '../../../calendar-view/types'
 import {
   resolveViewSettingsIcon,
@@ -703,6 +709,18 @@ export function Collection<
       renderField,
     }
   })
+  const columnIconOf = useCallback(
+    (id: string) => {
+      const Icon = resolveViewSettingsIcon(
+        descriptions.find((description) => description.id === id)?.icon,
+        icons as unknown as ViewSettingsIconMap,
+      )
+      return Icon === undefined ? undefined : (
+        <Icon aria-hidden="true" className="size-4 shrink-0" />
+      )
+    },
+    [descriptions, icons],
+  )
   const renderers = useMemo(() => {
     const cellOf = (record: CollectionRow<D>) => (id: string) => {
       const Cell = cells[id]
@@ -712,6 +730,7 @@ export function Collection<
       kanban: (record: CollectionRow<D>) => (
         <CollectionKanbanFields
           fields={shownKanbanFields}
+          iconOf={columnIconOf}
           renderCell={cellOf(record)}
         />
       ),
@@ -830,6 +849,7 @@ export function Collection<
       list: recordParts?.list && renderWith(recordParts.list, 'list'),
     }
   }, [
+    columnIconOf,
     catalogMap,
     cells,
     completedField,
@@ -1033,15 +1053,7 @@ export function Collection<
       ? collectionListColumns({
           actionsLabel: resolved.actions,
           fields: shownListFields,
-          iconOf: (id) => {
-            const Icon = resolveViewSettingsIcon(
-              descriptions.find((description) => description.id === id)?.icon,
-              icons as unknown as ViewSettingsIconMap,
-            )
-            return Icon === undefined ? undefined : (
-              <Icon aria-hidden="true" className="size-4 shrink-0" />
-            )
-          },
+          iconOf: columnIconOf,
           rowActions: rowMenuOf !== undefined,
           title: listFields.title,
         })
