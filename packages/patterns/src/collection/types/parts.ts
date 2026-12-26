@@ -341,6 +341,8 @@ export type CollectionProps<
   }[]
   /** The selected saved view differs from what is stored: the switcher offers the update item. */
   savedViewModified?: boolean
+  /** Whether the state differs from the stored preference: the save item of the display menu enables only then. Without it, the item compares the state with the defaults of the definition. */
+  preferenceModified?: boolean
   /** A saved view change is in flight: duplicate and update stay disabled. */
   savedViewsPending?: boolean
   /** The saved views are still loading: the saved group of the switcher shows skeleton rows after the views already given. */
