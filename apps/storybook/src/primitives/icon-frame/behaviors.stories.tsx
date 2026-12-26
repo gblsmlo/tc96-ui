@@ -35,7 +35,7 @@ export const GrowsWithItsIconAtEachSize = meta.story({
       (frame) => frame.querySelector('svg')?.getBoundingClientRect().width ?? 0,
     )
     await expect(sides).toEqual([...new Set(sides)].sort((a, b) => a - b))
-    await expect(icons).toEqual([...new Set(icons)].sort((a, b) => a - b))
+    await expect(icons).toEqual([...icons].sort((a, b) => a - b))
   },
 })
 

@@ -102,6 +102,8 @@ Na implementação (2026-12-21):
 | PersonAvatar e os casos de A5 | `xs`, 16px | `sm`, 24px (feito na 1a) | cresce 8px; passa a mostrar as iniciais completas |
 | Esqueleto do chat | `xs` | `sm` | largura de 32 para 64px |
 
+Em 2026-12-26, a pedido do dono, o `xs` do IconFrame voltou (quadro de 24px, ícone de 16px), para `campaigns-1`. O Button continua sem `xs`.
+
 Tarefas para os executores:
 
 | Tarefa | Arquivos | Pronto quando |
