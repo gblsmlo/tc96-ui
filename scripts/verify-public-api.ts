@@ -8,7 +8,7 @@ import {
   patternNames,
   patternSources,
 } from '../packages/registry/src/manifest'
-import { exportsSnapshotPath, uiDist } from './ui-package'
+import { exportsSnapshotPath, packageExports, uiDist } from './ui-package'
 
 // The public API is what a consumer imports from the patterns alias: each
 // pattern barrel the registry installs, and the aggregate entry. Each block
@@ -63,6 +63,11 @@ if (!existsSync(uiManifestPath))
 const uiExports = Object.keys(
   JSON.parse(await readFile(uiManifestPath, 'utf8')).exports,
 ).sort()
+const sourceExports = Object.keys(packageExports()).sort()
+if (uiExports.join() !== sourceExports.join())
+  throw new Error(
+    `${uiDist} comes from an older build: its exports differ from the source. Run \`bun run ui:build\` and run the command again.`,
+  )
 const baselinePath = 'docs/architecture/public-api-exports.json'
 if (process.argv.includes('--record')) {
   await writeFile(baselinePath, `${JSON.stringify(snapshot, null, 2)}\n`)
