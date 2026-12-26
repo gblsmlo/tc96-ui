@@ -4,12 +4,12 @@
 - Plan: [Tokens and foundations](../.specs/tokens-foundations/plan.md)
 - Applies: Design system · Foundations · Themes
 
-A theme, or preset, gives every token of [TOKENS.md](TOKENS.md) a value for light and for dark. It adds no token and no rule of its own. tc96-ui ships 48 presets in four kinds:
+A theme, or preset, gives every token of [TOKENS.md](TOKENS.md) a value for light and for dark. It adds no token and no rule of its own. tc96-ui ships 53 presets in four kinds:
 
 | Kind | Presets | Built from |
 |---|---|---|
 | Default | twincan | the tc96 design system; every other preset falls back to it |
-| Product | finple | family finance: green for what is yours to act on, red and amber kept for warnings, Figtree; it defines every token |
+| Product | finple, finple-lime, finple-forest, finple-lagoon, finple-ocean, finple-plum | family finance, one tone each: Figtree, the same radius and shadows, red and amber kept for warnings; each defines every token |
 | Grays | neutral, slate, stone, zinc | the Tailwind gray of the same name, on the design system core |
 | References | 42 presets | tweakcn themes, kept as references |
 
@@ -37,6 +37,12 @@ Twincan is the default theme and the base of every other one. It defines every t
 - What a preset leaves out comes from twincan: status, component, destructive-foreground, the surface shadows, typography and other. Seven presets take the twincan radius this way: bold-tech, neutral, notebook, slate, stone, sunset-horizon and zinc.
 - resolvePreset, in packages/themes/src/registry/resolve.ts, fills the gaps, so the generated CSS always declares every token.
 - A value may use Tailwind's palette or functions, such as `var(--color-neutral-800)` or `--alpha()`. Only the consumer's Tailwind build resolves them; when a preset is applied at runtime, `--alpha()` becomes color-mix.
+
+## Finple tones
+
+The person picks one of six tones; `finple`, the indigo one, is the first. The six are built by one function in packages/themes/src/presets/finple.ts, so only the tone changes: type, radius, shadows and status colors are the same.
+
+An app that lets the person choose loads `@tc96/ui/tokens.css`, which carries every preset, sets `data-theme-preset` on the root element to the picked name, and loads Figtree itself. `tc96 add --theme` installs a single tone.
 
 ## Outputs
 
