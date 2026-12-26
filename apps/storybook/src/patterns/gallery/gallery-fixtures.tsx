@@ -34,6 +34,7 @@ import { RecordsPager } from '../collection/fixtures/records-pager'
 
 export interface GalleryStoryArgs {
   action: boolean
+  columns?: 3 | 4
   density: CollectionDensity
   descriptionLines: number
   empty?: boolean
@@ -189,6 +190,7 @@ function SampleCard({
 
 export const ComposedGallery = ({
   action,
+  columns,
   density,
   descriptionLines,
   empty,
@@ -203,6 +205,7 @@ export const ComposedGallery = ({
     collection={createItemCollection(
       empty ? [] : collectionItems.slice(0, pageSize),
     )}
+    columns={columns}
     emptyMessage={emptyMessage}
     loading={loading}
     loadingAnatomy={{

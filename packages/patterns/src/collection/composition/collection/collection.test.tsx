@@ -301,6 +301,26 @@ describe('actions and slots', () => {
     expect(screen.getByText('Pinned')).not.toBeNull()
     expect(slot('data-table-sticky-rows')).toBeNull()
   })
+
+  test('the gallery takes its columns from the definition, three without them', async () => {
+    await draw({ defaultState: { layout: 'gallery' }, definition, parts })
+    await waitFor(() =>
+      expect(slot('gallery-view')?.getAttribute('data-columns')).toBe('3'),
+    )
+    cleanup()
+
+    await draw({
+      defaultState: { layout: 'gallery' },
+      definition: {
+        ...definition,
+        layouts: { datatable: true, gallery: { columns: 4 } },
+      },
+      parts,
+    })
+    await waitFor(() =>
+      expect(slot('gallery-view')?.getAttribute('data-columns')).toBe('4'),
+    )
+  })
 })
 
 describe('display menu', () => {

@@ -74,6 +74,20 @@ describe('GalleryView', () => {
     expect(statusNames(gallery)).toHaveLength(6)
   })
 
+  test('four columns reserve a full page of twelve in three rows', () => {
+    const rowsAtLarge = (columns: 3 | 4) =>
+      [...drawGallery(films, { columns, pageSize: 12 }).classList].filter(
+        (name) => name.startsWith('lg:grid-rows-'),
+      )
+
+    expect(rowsAtLarge(3)).toEqual([
+      'lg:grid-rows-[repeat(4,minmax(13rem,auto))]',
+    ])
+    expect(rowsAtLarge(4)).toEqual([
+      'lg:grid-rows-[repeat(3,minmax(13rem,auto))]',
+    ])
+  })
+
   test('an empty collection draws only the message', () => {
     const gallery = drawGallery([], { emptyMessage: 'No film yet.' })
 

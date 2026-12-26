@@ -6,7 +6,7 @@ A grid of cards for one collection, usable alone or mounted by `CollectionLayout
 
 | Folder | Holds |
 | --- | --- |
-| `components/` | `GalleryView`, the memoized item and the card skeleton, with `gallery-view.test.tsx` |
+| `components/` | `GalleryView`, the memoized item, the grid classes and the card skeleton, with `gallery-view.test.tsx` |
 | `index.ts` | the barrel |
 
 Import direction: `components/` → `layout-shared/lib/skeleton-keys.ts` and `layout-shared/types/`. It never imports another layout.
@@ -18,7 +18,7 @@ Import direction: `components/` → `layout-shared/lib/skeleton-keys.ts` and `la
 
 ## Invariants
 
-- `GalleryView` renders the flat `collection.records` in source order and never groups, sorts or owns card anatomy. The grid has one column, two from `sm` and three from `lg`. It never paginates: `pageSize` (3, 6, 9 or 12, whole rows of three) only sizes the page the consumer passes, so loading renders that many skeletons and the grid reserves the rows of a full page (`minmax(13rem, auto)`, the card `min-h-52`) at each breakpoint, and a partial last page keeps the height. Each size maps to one complete class string, so the Tailwind scanner sees every class. Loading renders `loadingCount` skeletons (four by default) shaped by `loadingAnatomy` (`eyebrow`, `action`, `titleLines`, `descriptionLines`, `footer`, `density`), at the real line heights of the COSS `Card`, and an empty collection renders `emptyMessage` through the COSS `Empty` block.
+- `GalleryView` renders the flat `collection.records` in source order and never groups, sorts or owns card anatomy. The grid has one column, two from `sm` and `columns` from `lg` (3 by default, or 4; `galleryGridClassName`, which the loading fallback of the collection reads too). It never paginates: `pageSize` (3, 6, 9 or 12) only sizes the page the consumer passes, so loading renders that many skeletons and the grid reserves the rows of a full page (`minmax(13rem, auto)`, the card `min-h-52`) at each breakpoint, and a partial last page keeps the height. Each size maps to one complete class string, so the Tailwind scanner sees every class. Loading renders `loadingCount` skeletons (four by default) shaped by `loadingAnatomy` (`eyebrow`, `action`, `titleLines`, `descriptionLines`, `footer`, `density`), at the real line heights of the COSS `Card`, and an empty collection renders `emptyMessage` through the COSS `Empty` block.
 - The grid sits in its own `ScrollArea` (`flex-1`, bottom fade like the list), so inside a bounded flex column it takes the height left and scrolls there; without it, the grid overflowed `Collection`'s body and the cards ran under the pagination. Unbounded, it grows with its cards.
 - `GalleryRowSkeleton` wraps the card in an `output` with `aria-busy`, because an `article` cannot be `status`.
 - The consumer's renderer runs in a memoized leaf below the stateful component: it re-runs only when its identity or inputs change, so a renderer that reads other state with a stable identity goes stale.
@@ -29,6 +29,7 @@ Import direction: `components/` → `layout-shared/lib/skeleton-keys.ts` and `la
 | --- | --- | --- |
 | `data-slot="gallery-view-scroll-area"` | the `ScrollArea` around the grid | tests; not styled |
 | `data-slot="gallery-view"` | the `GalleryView` grid, inside the scroll area | consumers and tests; not styled outside the view |
+| `data-columns` | the `GalleryView` grid root and the gallery fallback of the collection | tests; not styled |
 | `data-page-size` | the `GalleryView` grid root, when `pageSize` is set | tests; not styled |
 | `data-density`, `data-description-lines` | the `output` of `GalleryRowSkeleton`, from `loadingAnatomy` | tests; not styled |
 

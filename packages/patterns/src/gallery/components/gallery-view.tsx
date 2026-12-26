@@ -12,9 +12,10 @@ import {
   GalleryRowSkeleton,
   type GalleryRowSkeletonAnatomy,
 } from './gallery-row-skeleton'
+import { galleryGridClassName } from './gallery-grid-class-name'
 import { GalleryViewItem } from './gallery-view-item'
 
-/** Cards per page: whole rows of three at `lg`. */
+/** Cards per page. */
 export type GalleryPageSize = 3 | 6 | 9 | 12
 
 const pageRowsClassName = {
@@ -30,15 +31,18 @@ export interface GalleryViewProps<
 > extends CollectionViewStatusProps<GalleryRowSkeletonAnatomy> {
   /** Records to show, flat and in source order; only `getKey` and `records` are read. */
   collection: CollectionRecords<TRecord>
+  /** Columns from `lg` on; below it the grid has one column, two from `sm`. */
+  columns?: 3 | 4
   /** Size of the page the consumer passes. Reserves the height of a full page and sets the skeleton count while loading; it does not paginate. */
   pageSize?: GalleryPageSize
   /** Renders the card of one record. */
   renderRecord: (record: TRecord) => ReactNode
 }
 
-/** Responsive grid of cards (one column, two from `sm`, three from `lg`) over one collection, with loading and empty states. Never groups, sorts or paginates. */
+/** Responsive grid of cards (one column, two from `sm`, `columns` from `lg`) over one collection, with loading and empty states. Never groups, sorts or paginates. */
 export function GalleryView<TRecord>({
   collection,
+  columns = 3,
   emptyMessage = viewStatusLabels.empty,
   loading = false,
   loadingAnatomy,
@@ -59,11 +63,17 @@ export function GalleryView<TRecord>({
       <div
         aria-busy={loading ? 'true' : undefined}
         className={cn(
-          'grid min-w-0 grid-cols-1 items-stretch gap-3 sm:grid-cols-2 lg:grid-cols-3',
+          galleryGridClassName[columns],
           pageSize && (loading || collection.records.length > 0)
-            ? pageRowsClassName[pageSize]
+            ? [
+                pageRowsClassName[pageSize],
+                columns === 4 &&
+                  pageSize === 12 &&
+                  'lg:grid-rows-[repeat(3,minmax(13rem,auto))]',
+              ]
             : undefined,
         )}
+        data-columns={columns}
         data-page-size={pageSize}
         data-slot="gallery-view"
       >
