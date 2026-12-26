@@ -91,9 +91,7 @@ export function SettingsCatalog6({
   } as const
 
   return (
-    <div
-      className={cn('mx-auto flex w-full max-w-2xl flex-col gap-8', className)}
-    >
+    <div className={cn('flex w-full flex-col gap-8', className)}>
       <SettingsSection
         header={
           <SettingsSectionHeader>

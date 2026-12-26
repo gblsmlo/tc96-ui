@@ -3,6 +3,7 @@ import { SettingsRolePermission1 as SettingsRolePermission1Block } from '@tc96/b
 import { fn } from 'storybook/test'
 import { capabilities, roles } from '../fixtures/settings-role-permission-1.ts'
 import { settingsRolePermission1PtBr } from './fixtures/settings-role-permission-1-texts.ts'
+import { withSettingsPage } from '../shared/settings-page.tsx'
 
 const meta = {
   args: {
@@ -14,7 +15,9 @@ const meta = {
     selectedRole: 'editor',
   },
   component: SettingsRolePermission1Block,
+  decorators: [withSettingsPage],
   parameters: { layout: 'padded' },
+  tags: ['!autodocs'],
   title: 'Blocks/Settings/Role Permission',
 } satisfies Meta<typeof SettingsRolePermission1Block>
 

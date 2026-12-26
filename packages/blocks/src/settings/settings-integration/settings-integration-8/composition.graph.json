@@ -7,64 +7,80 @@
       "from": "@tc96/blocks/settings/settings-integration/settings-integration-8"
     },
     {
-      "id": "Badge",
-      "from": "@tc96/primitives/badge"
-    },
-    {
       "id": "Button",
       "from": "@tc96/primitives/button"
+    },
+    {
+      "id": "SettingsSection",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "SettingsSectionHeader",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "StateSurface",
+      "from": "@tc96/patterns"
     },
     {
       "id": "Switch",
       "from": "@tc96/primitives/switch"
     },
     {
-      "id": "DataGrid",
-      "from": "@tc96/patterns"
+      "id": "Table",
+      "from": "@tc96/primitives/table"
     },
     {
-      "id": "DataGridPagination",
-      "from": "@tc96/patterns"
-    },
-    {
-      "id": "StateSurface",
-      "from": "@tc96/patterns"
+      "id": "TableRow",
+      "from": "@tc96/primitives/table"
     }
   ],
   "edges": [
     {
       "parent": "SettingsIntegration8",
-      "child": "Badge",
+      "child": "SettingsSection",
       "slot": "children",
       "cardinality": "one"
     },
     {
-      "parent": "SettingsIntegration8",
+      "parent": "SettingsSection",
+      "child": "SettingsSectionHeader",
+      "slot": "header",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SettingsSectionHeader",
+      "child": "Switch",
+      "slot": "actions",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SettingsSection",
+      "child": "StateSurface",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SettingsSection",
+      "child": "Table",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Table",
+      "child": "TableRow",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "TableRow",
       "child": "Button",
       "slot": "children",
       "cardinality": "one"
     },
     {
-      "parent": "SettingsIntegration8",
+      "parent": "TableRow",
       "child": "Switch",
-      "slot": "children",
-      "cardinality": "one"
-    },
-    {
-      "parent": "SettingsIntegration8",
-      "child": "DataGrid",
-      "slot": "children",
-      "cardinality": "one"
-    },
-    {
-      "parent": "DataGrid",
-      "child": "DataGridPagination",
-      "slot": "footer",
-      "cardinality": "one"
-    },
-    {
-      "parent": "SettingsIntegration8",
-      "child": "StateSurface",
       "slot": "children",
       "cardinality": "one"
     }

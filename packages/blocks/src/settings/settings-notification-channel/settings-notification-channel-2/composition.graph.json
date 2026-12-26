@@ -1,0 +1,83 @@
+{
+  "block": "settings/settings-notification-channel/settings-notification-channel-2",
+  "domains": ["shared"],
+  "nodes": [
+    {
+      "id": "SettingsNotificationChannel2",
+      "from": "@tc96/blocks/settings/settings-notification-channel/settings-notification-channel-2"
+    },
+    {
+      "id": "SettingsCollapsed",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "SettingsRow",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "SettingsSection",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "SettingsSectionHeader",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "StateSurface",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "ToggleGroup",
+      "from": "@tc96/primitives/toggle-group"
+    },
+    {
+      "id": "ToggleGroupItem",
+      "from": "@tc96/primitives/toggle-group"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "SettingsNotificationChannel2",
+      "child": "SettingsSection",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SettingsSection",
+      "child": "SettingsSectionHeader",
+      "slot": "header",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SettingsSection",
+      "child": "StateSurface",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SettingsSection",
+      "child": "SettingsCollapsed",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "SettingsCollapsed",
+      "child": "SettingsRow",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "SettingsRow",
+      "child": "ToggleGroup",
+      "slot": "trailing",
+      "cardinality": "one"
+    },
+    {
+      "parent": "ToggleGroup",
+      "child": "ToggleGroupItem",
+      "slot": "children",
+      "cardinality": "many"
+    }
+  ],
+  "reference": "blocks-settings-notification-channel--settings-notification-channel-2"
+}

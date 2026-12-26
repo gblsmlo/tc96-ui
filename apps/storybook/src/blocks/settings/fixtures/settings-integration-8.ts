@@ -19,7 +19,6 @@ const item = (
   calls: number,
   enabled = true,
 ): SettingsIntegration8Item => ({
-  calls,
   callsLabel: calls.toLocaleString('pt-BR'),
   enabled,
   id,

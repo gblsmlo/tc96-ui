@@ -32,23 +32,27 @@ export function SettingsSectionHeader({
 }
 
 /**
- * The `h2` that names the section; it must sit inside the `header` of a `SettingsSection`.
+ * The heading that names the section, an `h2`, or a smaller muted `h3` with `level={3}` for a group under another title; it must sit inside the `header` of a `SettingsSection`.
  */
 export function SettingsSectionTitle({
   children,
   className,
+  level = 2,
 }: Readonly<SettingsSectionTitleProps>): ReactElement {
   const id = useSettingsSectionTitleId()
+  const group = level === 3
+  const Heading = group ? 'h3' : 'h2'
 
   return (
     <Text
       className={className}
       render={
-        <h2 data-slot="settings-section-title" id={id}>
+        <Heading data-slot="settings-section-title" id={id}>
           {children}
-        </h2>
+        </Heading>
       }
-      size="base"
+      foreground={group ? 'muted' : undefined}
+      size={group ? 'sm' : 'base'}
       weight="medium"
     />
   )

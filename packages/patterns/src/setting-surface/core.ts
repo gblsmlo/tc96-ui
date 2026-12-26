@@ -77,6 +77,8 @@ export interface SettingsSectionTitleProps {
   children?: ReactNode
   /** Classes added to the heading. */
   className?: string
+  /** The rank of the heading: `2` names a section, `3` names a group under a section title, smaller and muted. Defaults to `2`. */
+  level?: 2 | 3
 }
 
 export interface SettingsSectionDescriptionProps {

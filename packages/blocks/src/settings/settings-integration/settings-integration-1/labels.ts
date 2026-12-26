@@ -14,11 +14,6 @@ export const defaultSettingsIntegration1Labels: SettingsIntegration1Labels = {
   enable: (url) => `Enable ${url}`,
   eventCount: (count) => `${count} ${count === 1 ? 'event' : 'events'}`,
   failing: 'Failing',
-  failingDescription: (count) =>
-    count === 1
-      ? 'One endpoint is not receiving deliveries.'
-      : `${count} endpoints are not receiving deliveries.`,
-  failingTitle: 'Failed deliveries',
   lastDelivery: (value) => `Last delivery ${value}`,
   newEndpoint: 'New endpoint',
   sendTest: 'Send test',

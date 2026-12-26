@@ -1,4 +1,3 @@
-import { dataGridPaginationPtBr } from '../../../../patterns/data-grid/fixtures/data-grid-texts.ts'
 import { settingsLoadLabels } from '../../shared/settings-texts.ts'
 import type { SettingsIntegration8Labels } from '@tc96/blocks/settings/settings-integration/settings-integration-8/types'
 
@@ -15,9 +14,7 @@ const labels: SettingsIntegration8Labels = {
   enabledColumn: 'Ativa',
   integrationColumn: 'Integração',
   keyColumn: 'Chave de API',
-  pagination: dataGridPaginationPtBr,
   pauseAll: 'Pausar tudo',
-  rowsPerPage: 'Linhas por página',
   title: 'Integrações de API',
 }
 

@@ -12,6 +12,7 @@ import { settingsPreference3Data } from '../fixtures/settings-preference-3.ts'
 import { settingsPreference1PtBr } from './fixtures/settings-preference-1-texts.ts'
 import { settingsPreference2PtBr } from './fixtures/settings-preference-2-texts.ts'
 import { settingsPreference3PtBr } from './fixtures/settings-preference-3-texts.ts'
+import { withSettingsPage } from '../shared/settings-page.tsx'
 
 const meta = {
   args: {
@@ -20,11 +21,13 @@ const meta = {
     values: settingsPreference1Values,
   },
   component: SettingsPreference1Block,
+  decorators: [withSettingsPage],
   parameters: { layout: 'padded' },
   subcomponents: {
     SettingsPreference2: SettingsPreference2Block,
     SettingsPreference3: SettingsPreference3Block,
   },
+  tags: ['!autodocs'],
   title: 'Blocks/Settings/Preference',
 } satisfies Meta<typeof SettingsPreference1Block>
 

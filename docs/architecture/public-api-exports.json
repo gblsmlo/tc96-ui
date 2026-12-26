@@ -2831,6 +2831,15 @@
     "SettingsIntegration8Labels",
     "SettingsIntegration8Props"
   ],
+  "block:settings-integration-9": [
+    "SettingsIntegration9",
+    "SettingsIntegration9Action",
+    "SettingsIntegration9App",
+    "SettingsIntegration9Labels",
+    "SettingsIntegration9Props",
+    "SettingsIntegration9Section",
+    "SettingsIntegration9Status"
+  ],
   "block:settings-module-1": [
     "SettingsModule1",
     "SettingsModule1Labels",
@@ -2845,6 +2854,15 @@
     "SettingsNotificationChannel1Labels",
     "SettingsNotificationChannel1Matrix",
     "SettingsNotificationChannel1Props"
+  ],
+  "block:settings-notification-channel-2": [
+    "SettingsNotificationChannel2",
+    "SettingsNotificationChannel2Category",
+    "SettingsNotificationChannel2Channel",
+    "SettingsNotificationChannel2Event",
+    "SettingsNotificationChannel2Labels",
+    "SettingsNotificationChannel2Matrix",
+    "SettingsNotificationChannel2Props"
   ],
   "block:settings-preference-1": [
     "SettingsPreference1",

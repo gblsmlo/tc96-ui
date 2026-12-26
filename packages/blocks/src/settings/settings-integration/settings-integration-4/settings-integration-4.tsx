@@ -88,9 +88,7 @@ export function SettingsIntegration4({
   const visible = sections.filter((section) => section.apps.length > 0)
 
   return (
-    <div
-      className={cn('mx-auto flex w-full max-w-2xl flex-col gap-6', className)}
-    >
+    <div className={cn('flex w-full flex-col gap-6', className)}>
       <SettingsSectionHeader
         actions={
           onCreate ? (
@@ -117,7 +115,9 @@ export function SettingsIntegration4({
             <SettingsSection
               header={
                 <SettingsSectionHeader>
-                  <SettingsSectionTitle>{section.title}</SettingsSectionTitle>
+                  <SettingsSectionTitle level={3}>
+                    {section.title}
+                  </SettingsSectionTitle>
                 </SettingsSectionHeader>
               }
               key={section.id}
