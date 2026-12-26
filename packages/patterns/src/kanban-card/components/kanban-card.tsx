@@ -131,6 +131,8 @@ export type KanbanCardHeaderProps = ComponentProps<typeof CardHeader>
 export type KanbanCardOpenTriggerProps = ComponentPropsWithoutRef<'button'>
 export type KanbanCardTitleProps = ComponentProps<typeof CardTitle>
 
+export const KanbanCardContext = createContext(false)
+
 const KanbanCardDisplayContext = createContext<KanbanCardDisplay>('full')
 const KanbanCardFooterContext = createContext(false)
 
@@ -150,23 +152,25 @@ export function KanbanCard({
   ...props
 }: KanbanCardProps): ReactElement {
   return (
-    <KanbanCardDisplayContext.Provider value={display}>
-      <Card
-        className={cn(
-          kanbanCardVariants({ dimmed, interactive, selected }),
-          className,
-        )}
-        data-display={display}
-        data-interactive={interactive ? '' : undefined}
-        data-pattern="kanban-card"
-        data-state={selected ? 'selected' : undefined}
-        render={render ?? <article />}
-        ref={ref as ComponentProps<typeof Card>['ref']}
-        {...props}
-      >
-        {children}
-      </Card>
-    </KanbanCardDisplayContext.Provider>
+    <KanbanCardContext.Provider value>
+      <KanbanCardDisplayContext.Provider value={display}>
+        <Card
+          className={cn(
+            kanbanCardVariants({ dimmed, interactive, selected }),
+            className,
+          )}
+          data-display={display}
+          data-interactive={interactive ? '' : undefined}
+          data-pattern="kanban-card"
+          data-state={selected ? 'selected' : undefined}
+          render={render ?? <article />}
+          ref={ref as ComponentProps<typeof Card>['ref']}
+          {...props}
+        >
+          {children}
+        </Card>
+      </KanbanCardDisplayContext.Provider>
+    </KanbanCardContext.Provider>
   )
 }
 

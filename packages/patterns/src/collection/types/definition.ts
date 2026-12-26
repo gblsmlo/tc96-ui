@@ -65,6 +65,8 @@ export interface CollectionGroupingInput {
 interface CollectionActionBase {
   readonly icon?: string
   readonly menu?: 'more'
+  /** Id of the action this one undoes. The selection bar draws the two as one: this action while no selected record passes the `when` of the other, the other one otherwise. */
+  readonly toggleOf?: string
   readonly tone?: 'destructive'
   readonly when?: CollectionWhen
   readonly choices?: CollectionOptionsInput

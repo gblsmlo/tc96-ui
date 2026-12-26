@@ -76,8 +76,25 @@ export function resolveCollectionSelectionActions<
     recordsById.has(selectedId),
   )
 
-  return Object.entries(input.actions ?? {})
-    .filter(([, action]) => offersSelection(action))
+  const offered = Object.entries(input.actions ?? {}).filter(([, action]) =>
+    offersSelection(action),
+  )
+  const runsOnNone = (id: string) => {
+    const when = input.actions?.[id]?.when
+    return !onScreen.some((selectedId) =>
+      isAllowedBy(when, recordsById.get(selectedId) as RecordFields),
+    )
+  }
+  const hidden = new Set(
+    offered.flatMap(([id, { toggleOf }]) => {
+      if (!offered.some(([other]) => other === toggleOf)) return []
+      const undone = toggleOf as string
+      return runsOnNone(undone) && !runsOnNone(id) ? [undone] : [id]
+    }),
+  )
+
+  return offered
+    .filter(([id]) => !hidden.has(id))
     .map(([id, action]) => {
       const ids = onScreen.filter((selectedId) => {
         const row = recordsById.get(selectedId)

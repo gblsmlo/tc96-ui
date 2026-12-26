@@ -296,3 +296,60 @@ describe('resolveCollectionSelectionActions: disabled with a reason', () => {
     expect(offered.map((action) => action.id)).toContain('archive')
   })
 })
+
+describe('resolveCollectionSelectionActions: an action that undoes another', () => {
+  const toggled = {
+    ...definition,
+    actions: {
+      markRead: { on: 'selection', when: { read: false } },
+      markUnread: {
+        on: 'selection',
+        toggleOf: 'markRead',
+        when: { read: true },
+      },
+    },
+    labels: {
+      columns: { title: 'Title' },
+      actions: { markRead: 'Mark as read', markUnread: 'Mark as unread' },
+    },
+  } as const satisfies CollectionDefinition
+
+  const offered = (...selectedIds: string[]) =>
+    resolveCollectionSelectionActions(
+      toggled,
+      { ...baseState, selectedIds },
+      records,
+    ).map(({ disabled, id, ids }) => ({ disabled, id, ids }))
+
+  test('offers the action the selected records still need', () => {
+    expect(offered('r1')).toEqual([
+      { disabled: false, id: 'markRead', ids: ['r1'] },
+    ])
+  })
+
+  test('offers the one that undoes it when every selected record has it', () => {
+    expect(offered('r3')).toEqual([
+      { disabled: false, id: 'markUnread', ids: ['r3'] },
+    ])
+  })
+
+  test('offers the first one for a mixed selection, only on the records that need it', () => {
+    expect(offered('r1', 'r3')).toEqual([
+      { disabled: false, id: 'markRead', ids: ['r1'] },
+    ])
+  })
+
+  test('keeps the first one, disabled, when neither runs', () => {
+    expect(offered()).toEqual([{ disabled: true, id: 'markRead', ids: [] }])
+  })
+
+  test('leaves the action on its own when the other is not on the bar', () => {
+    const { markUnread } = toggled.actions
+    const alone = resolveCollectionSelectionActions(
+      { ...toggled, actions: { markUnread } } as CollectionDefinition,
+      { ...baseState, selectedIds: ['r1'] } as never,
+      records as never,
+    )
+    expect(alone.map(({ id }) => id)).toEqual(['markUnread'])
+  })
+})
