@@ -11,10 +11,6 @@
       "from": "@tc96/patterns"
     },
     {
-      "id": "StatList",
-      "from": "@tc96/patterns"
-    },
-    {
       "id": "Amount",
       "from": "@tc96/patterns"
     },
@@ -31,12 +27,6 @@
     {
       "parent": "FinanceWidget2",
       "child": "Widget",
-      "slot": "children",
-      "cardinality": "one"
-    },
-    {
-      "parent": "Widget",
-      "child": "StatList",
       "slot": "children",
       "cardinality": "one"
     },

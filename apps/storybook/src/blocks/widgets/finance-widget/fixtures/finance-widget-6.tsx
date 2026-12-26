@@ -1,6 +1,6 @@
 import {
   BriefcaseIcon,
-  CoffeeIcon,
+  ForkKnifeIcon,
   HouseIcon,
   ShoppingCartIcon,
 } from '@phosphor-icons/react'
@@ -15,19 +15,18 @@ export const financeWidget6Args = {
     {
       amount: 4850,
       icon: (
-        <IconFrame color="#059669" shape="rounded">
+        <IconFrame color="var(--primary)" shape="rounded">
           <BriefcaseIcon aria-hidden="true" />
         </IconFrame>
       ),
       id: 'salary',
       meta: 'Salário · 30 mai.',
       name: 'Northwind Labs',
-      status: <Badge variant="success">Compensada</Badge>,
     },
     {
       amount: -1800,
       icon: (
-        <IconFrame color="#2563eb" shape="rounded">
+        <IconFrame color="var(--primary)" shape="rounded">
           <HouseIcon aria-hidden="true" />
         </IconFrame>
       ),
@@ -38,7 +37,7 @@ export const financeWidget6Args = {
     {
       amount: -86.4,
       icon: (
-        <IconFrame color="#0d9488" shape="rounded">
+        <IconFrame color="var(--primary)" shape="rounded">
           <ShoppingCartIcon aria-hidden="true" />
         </IconFrame>
       ),
@@ -49,8 +48,8 @@ export const financeWidget6Args = {
     {
       amount: -5.75,
       icon: (
-        <IconFrame color="#b45309" shape="rounded">
-          <CoffeeIcon aria-hidden="true" />
+        <IconFrame color="var(--primary)" shape="rounded">
+          <ForkKnifeIcon aria-hidden="true" />
         </IconFrame>
       ),
       id: 'coffee',

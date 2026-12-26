@@ -6,7 +6,7 @@ const labels: FinanceWidget2Labels = {
   empty: 'Sem movimentos',
   expenses: 'Saídas',
   income: 'Entradas',
-  net: 'Saldo',
+  net: 'de saldo no período',
   errorTitle: 'Não foi possível carregar o fluxo de caixa',
   loading: 'Carregando o fluxo de caixa',
 }

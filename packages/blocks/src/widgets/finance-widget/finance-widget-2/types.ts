@@ -25,7 +25,7 @@ export interface FinanceWidget2Labels extends WidgetLoadLabels {
   expenses: string
   /** Name of the income series. */
   income: string
-  /** Name of the net result. */
+  /** Text beside the net result. */
   net: ReactNode
 }
 

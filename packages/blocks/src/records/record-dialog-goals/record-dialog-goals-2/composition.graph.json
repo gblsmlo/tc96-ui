@@ -1,0 +1,43 @@
+{
+  "block": "records/record-dialog-goals/record-dialog-goals-2",
+  "domains": ["fintech"],
+  "nodes": [
+    {
+      "id": "RecordDialogGoals2",
+      "from": "@tc96/blocks/records/record-dialog-goals/record-dialog-goals-2"
+    },
+    {
+      "id": "RecordDialogForm",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "Label",
+      "from": "@tc96/primitives/label"
+    },
+    {
+      "id": "NumberField",
+      "from": "@tc96/primitives/number-field"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "RecordDialogGoals2",
+      "child": "RecordDialogForm",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "RecordDialogForm",
+      "child": "Label",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "RecordDialogForm",
+      "child": "NumberField",
+      "slot": "children",
+      "cardinality": "many"
+    }
+  ],
+  "reference": "blocks-records-goals--record-dialog-goals-2"
+}

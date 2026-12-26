@@ -1,0 +1,63 @@
+{
+  "block": "data/finance/finance-6",
+  "domains": ["fintech"],
+  "nodes": [
+    {
+      "id": "Finance6",
+      "from": "@tc96/blocks/data/finance/finance-6"
+    },
+    {
+      "id": "Collection",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "Widget",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "Label",
+      "from": "@tc96/primitives/label"
+    },
+    {
+      "id": "NumberField",
+      "from": "@tc96/primitives/number-field"
+    },
+    {
+      "id": "Meter",
+      "from": "@tc96/primitives/meter"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "Finance6",
+      "child": "Collection",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Collection",
+      "child": "Widget",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Widget",
+      "child": "Label",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Widget",
+      "child": "NumberField",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Collection",
+      "child": "Meter",
+      "slot": "children",
+      "cardinality": "many"
+    }
+  ],
+  "reference": "blocks-data-finance--finance-6"
+}

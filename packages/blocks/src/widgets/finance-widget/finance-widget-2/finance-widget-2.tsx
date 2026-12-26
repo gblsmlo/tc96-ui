@@ -5,8 +5,9 @@ import type { ReactElement, ReactNode } from 'react'
 import { BarChart } from '@tc96/patterns/charts/bar-chart'
 import { ChartLegend } from '@tc96/patterns/charts/chart-legend'
 import { Amount } from '@tc96/patterns/widgets/shared/amount'
-import { StatList } from '@tc96/patterns/widgets/shared/stat-list'
 import { Widget } from '@tc96/patterns/widgets/shared/widget'
+import { widgetValueClassName } from '@tc96/patterns/widgets/shared/widget-scale'
+import { cn } from '@tc96/utils'
 import { FinanceWidget2Skeleton } from './finance-widget-2-skeleton'
 import { defaultFinanceWidget2Labels } from './labels'
 import type { CashFlowPoint, FinanceWidget2Props } from './types'
@@ -18,7 +19,7 @@ const pointExpenses = (point: CashFlowPoint) => point.expenses
 const seriesName = (label: ReactNode, fallback: string) =>
   typeof label === 'string' ? label : fallback
 
-/** Card with income, expenses and net totals and a bar chart by period. */
+/** Card with the net result over a bar chart by period, whose legend carries the totals of income and expenses. */
 export function FinanceWidget2({
   action,
   className,
@@ -38,9 +39,8 @@ export function FinanceWidget2({
   const income = data.reduce((sum, point) => sum + point.income, 0)
   const expenses = data.reduce((sum, point) => sum + point.expenses, 0)
   const net = income - expenses
-  const amount = (value: number) => (
-    <Amount className="text-sm" value={value} {...(format ? { format } : {})} />
-  )
+  const written = (amount: number) =>
+    formatAmount(amount, { maximumFractionDigits: 0, ...format })
 
   return (
     <Widget
@@ -56,6 +56,15 @@ export function FinanceWidget2({
       data-widget="cash-flow"
       {...props}
     >
+      <Amount
+        className={cn(
+          widgetValueClassName.comfortable,
+          net < 0 && 'text-destructive-foreground',
+        )}
+        format={{ maximumFractionDigits: 0, ...format }}
+        label={labels.net}
+        value={net}
+      />
       <div className="grid gap-3">
         <div className="min-w-0" data-slot="cash-flow-widget-chart">
           <BarChart
@@ -87,30 +96,21 @@ export function FinanceWidget2({
           className="justify-center"
           data-slot="cash-flow-legend"
           items={[
-            { color: incomeColor, id: 'income', label: labels.income },
-            { color: expensesColor, id: 'expenses', label: labels.expenses },
+            {
+              color: incomeColor,
+              id: 'income',
+              label: labels.income,
+              value: written(income),
+            },
+            {
+              color: expensesColor,
+              id: 'expenses',
+              label: labels.expenses,
+              value: written(expenses),
+            },
           ]}
         />
       </div>
-      <StatList
-        align="center"
-        stats={[
-          { id: 'income', label: labels.income, value: amount(income) },
-          { id: 'expenses', label: labels.expenses, value: amount(expenses) },
-          {
-            id: 'net',
-            label: labels.net,
-            value: (
-              <span
-                className={net < 0 ? 'text-destructive-foreground' : undefined}
-              >
-                {amount(net)}
-              </span>
-            ),
-          },
-        ]}
-        variant="muted"
-      />
     </Widget>
   )
 }

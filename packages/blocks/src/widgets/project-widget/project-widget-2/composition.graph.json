@@ -1,0 +1,53 @@
+{
+  "block": "widgets/project-widget/project-widget-2",
+  "domains": ["saas"],
+  "nodes": [
+    {
+      "id": "ProjectWidget2",
+      "from": "@tc96/blocks/widgets/project-widget/project-widget-2"
+    },
+    {
+      "id": "Widget",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "Button",
+      "from": "@tc96/primitives/button"
+    },
+    {
+      "id": "CardBadge",
+      "from": "@tc96/blocks/widgets/shared/card-badge"
+    },
+    {
+      "id": "PeopleAvatars",
+      "from": "@tc96/blocks/widgets/shared/people-avatars"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "ProjectWidget2",
+      "child": "Widget",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Widget",
+      "child": "Button",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Widget",
+      "child": "CardBadge",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Widget",
+      "child": "PeopleAvatars",
+      "slot": "children",
+      "cardinality": "many"
+    }
+  ],
+  "reference": "blocks-widgets-project--project-widget-2"
+}

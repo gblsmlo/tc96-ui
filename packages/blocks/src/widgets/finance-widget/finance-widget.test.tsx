@@ -14,6 +14,13 @@ const { FinanceWidget6 } = await import('./finance-widget-6')
 const { FinanceWidget7 } = await import('./finance-widget-7')
 const { FinanceWidget9 } = await import('./finance-widget-9')
 const { FinanceWidget10 } = await import('./finance-widget-10')
+const { FinanceWidget11 } = await import('./finance-widget-11')
+const { FinanceWidget12 } = await import('./finance-widget-12')
+const { FinanceWidget13 } = await import('./finance-widget-13')
+const { FinanceWidget14 } = await import('./finance-widget-14')
+const { settleUp } = await import('./finance-widget-14/settle-up')
+const { FinanceWidget15 } = await import('./finance-widget-15')
+const { FinanceWidget16 } = await import('./finance-widget-16')
 
 afterEach(cleanup)
 
@@ -75,39 +82,27 @@ test('a budget past its limit is marked and its meter stops at the limit', () =>
   const [food, dining] = screen.getAllByRole('listitem')
 
   expect(screen.getByRole('region').textContent).toStartWith(
-    'BudgetSpent$450.00Limit $800.00',
+    'Budget$350left of $800',
   )
   expect(food?.hasAttribute('data-over')).toBe(false)
   expect(dining?.getAttribute('data-over')).toBe('true')
-  expect(dining?.textContent).toEndWith('150.00%')
+  expect(food?.textContent).toStartWith('Food$450 left of $600')
+  expect(dining?.textContent).toStartWith('Dining$100 over $200')
   expect(
     screen.getByRole('meter', { name: 'Dining' }).getAttribute('aria-valuenow'),
   ).toBe('200')
 })
 
-test('every category shows its percent at the tip, also past the limit', () => {
+test('a budget passed as a whole says by how much', () => {
   render(
     <FinanceWidget1
-      categories={[
-        { id: 'none', label: 'None', limit: 100, spent: 0 },
-        { id: 'part', label: 'Part', limit: 100, spent: 40 },
-        { id: 'full', label: 'Full', limit: 100, spent: 100 },
-        { id: 'over', label: 'Over', limit: 100, spent: 130 },
-        { id: 'unlimited', label: 'No limit', limit: 0, spent: 0 },
-      ]}
-      expand={{ visibleCount: 5 }}
+      categories={[{ id: 'food', label: 'Food', limit: 100, spent: 130 }]}
       title="Budget"
     />,
   )
-
-  expect(
-    screen
-      .getAllByRole('meter')
-      .map(
-        (meter) =>
-          meter.querySelector('[data-slot="budget-percent"]')?.textContent,
-      ),
-  ).toEqual(['0%', '40%', '100%', '130%', '0%'])
+  expect(screen.getByRole('region').textContent).toStartWith(
+    'Budget$30over $100',
+  )
 })
 
 test('the locale of format also writes the shares read by screen readers', () => {
@@ -164,11 +159,9 @@ test('a cash flow takes an action in the header and totals its periods', () => {
   const cashFlow = screen.getByRole('region', { name: 'Cash flow' })
 
   expect(within(cashFlow).getByRole('button').textContent).toBe('Quarter')
-  expect(
-    within(cashFlow)
-      .getAllByRole('definition')
-      .map((total) => total.textContent),
-  ).toEqual(['$20.00', '$30.00', '-$10.00'])
+  expect(within(cashFlow).getByText('-$10')).toBeTruthy()
+  expect(within(cashFlow).getByText('$20')).toBeTruthy()
+  expect(within(cashFlow).getByText('$30')).toBeTruthy()
 })
 
 test('no asset at all and no asset under a status are different states', () => {
@@ -298,4 +291,172 @@ test.each([
   expect(container.querySelector('[aria-busy="true"]')).toBeNull()
   fireEvent.click(screen.getByRole('button', { name: 'Try again' }))
   expect(onRetry).toHaveBeenCalledTimes(1)
+})
+
+test('what is free is split by the days left, and the bill gives its id back', () => {
+  const onPay = mock()
+  render(
+    <FinanceWidget11
+      daysLeft={6}
+      due={{ amount: 89.9, id: 'net', name: 'Internet', note: 'Due today' }}
+      free={770}
+      onPay={onPay}
+      title="Free"
+    />,
+  )
+  expect(screen.getByText('$770')).toBeTruthy()
+  expect(screen.getByText('$128 a day, for 6 days.')).toBeTruthy()
+  fireEvent.click(screen.getByRole('button', { name: 'Pay Internet' }))
+  expect(onPay).toHaveBeenCalledWith('net')
+})
+
+test('when nothing is free there is no amount for the day', () => {
+  render(<FinanceWidget11 daysLeft={6} free={-50} title="Free" />)
+  expect(screen.getByRole('region').textContent).toBe('FreePassed by $50')
+})
+
+test('the total of the month is the sum of its parts', () => {
+  render(
+    <FinanceWidget12
+      parts={[
+        { amount: 300, id: 'bills', label: 'Bills' },
+        { amount: 100, highlighted: true, id: 'free', label: 'Free' },
+      ]}
+      title="Month"
+    />,
+  )
+  expect(screen.getByText('$400')).toBeTruthy()
+  expect(rows()).toEqual(['Bills$300', 'Free$100'])
+})
+
+test('the slider moves the end of the goal and the amount of a month with it', () => {
+  const onSave = mock()
+  const { container } = render(
+    <FinanceWidget13
+      defaultMonths={5}
+      freeMonthly={110}
+      onSave={onSave}
+      saved={100}
+      target={700}
+      title="Trip"
+      today="2026-12-26"
+    />,
+  )
+  expect(screen.getByRole('status').textContent).toBe(
+    '$120a month, to be ready in May 2027It is $10 above the $110 usually free in a month.',
+  )
+  const slider = container.querySelector('input[type="range"]')
+  if (!slider) throw new Error('no slider')
+  expect(slider.getAttribute('aria-label')).toBe('Months until then')
+  fireEvent.change(slider, { target: { value: '6' } })
+  fireEvent.click(screen.getByRole('button', { name: 'Keep this plan' }))
+  expect(onSave).toHaveBeenCalledWith({
+    endsOn: '2027-06-01',
+    monthly: 100,
+    months: 6,
+  })
+})
+
+const person = (id: string, paid: number, share: number) => ({
+  id,
+  label: id,
+  paid,
+  share,
+})
+
+test.each([
+  [
+    [person('Ana', 214, 180), person('Bia', 86, 120)],
+    [{ amount: 34, fromId: 'Bia', toId: 'Ana' }],
+  ],
+  [
+    [person('Ana', 90, 30), person('Bia', 0, 30), person('Caio', 0, 30)],
+    [
+      { amount: 30, fromId: 'Bia', toId: 'Ana' },
+      { amount: 30, fromId: 'Caio', toId: 'Ana' },
+    ],
+  ],
+  [[person('Ana', 10, 10), person('Bia', 10, 10)], []],
+])('the payments leave nobody owing', (people, transfers) => {
+  expect(settleUp(people)).toEqual(transfers)
+})
+
+test('an even house has no payment to mark', () => {
+  render(
+    <FinanceWidget14
+      onSettle={mock()}
+      people={[person('Ana', 10, 10), person('Bia', 10, 10)]}
+      title="House"
+    />,
+  )
+  expect(screen.getByText('Everyone is even')).toBeTruthy()
+  expect(screen.queryByRole('button')).toBeNull()
+})
+
+test('the request of an allowance goes back with its answer', () => {
+  const onAnswer = mock()
+  render(
+    <FinanceWidget15
+      onAnswer={onAnswer}
+      people={[{ id: 'lia', label: 'Lia', left: 30, total: 80 }]}
+      request={{ amount: 45, id: 'cinema', name: 'Lia', reason: 'Cinema' }}
+      title="Allowances"
+    />,
+  )
+  expect(screen.getByText('Lia asked for $45')).toBeTruthy()
+  fireEvent.click(screen.getByRole('button', { name: 'Not now' }))
+  expect(onAnswer).toHaveBeenCalledWith('cinema', false)
+})
+
+test('an answer carries the category and brings the next expense', () => {
+  const onAnswer = mock()
+  render(
+    <FinanceWidget16
+      categories={[
+        { id: 'food', label: 'Food' },
+        { id: 'home', label: 'Home' },
+      ]}
+      expenses={[
+        { amount: 10, categoryId: 'food', id: 'a', name: 'Market' },
+        { amount: 20, id: 'b', name: 'Hardware store' },
+      ]}
+      onAnswer={onAnswer}
+      title="To sort"
+    />,
+  )
+  expect(screen.getByText('1 more after this')).toBeTruthy()
+  fireEvent.click(screen.getByRole('button', { name: 'It is shared' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Home' }))
+  fireEvent.click(screen.getByRole('button', { name: 'It is mine' }))
+  expect(onAnswer.mock.calls).toEqual([
+    [{ categoryId: 'food', id: 'a', shared: true }],
+    [{ categoryId: 'home', id: 'b', shared: false }],
+  ])
+  expect(screen.getByText('Everything is sorted')).toBeTruthy()
+})
+
+test('the frame of an icon takes the primary color, unless the category has its own', () => {
+  const { container } = render(
+    <FinanceWidget1
+      categories={[
+        { icon: <svg />, id: 'food', label: 'Food', limit: 600, spent: 150 },
+        {
+          color: 'red',
+          icon: <svg />,
+          id: 'home',
+          label: 'Home',
+          limit: 200,
+          spent: 100,
+        },
+      ]}
+      title="Budget"
+    />,
+  )
+  const frames = container.querySelectorAll<HTMLElement>(
+    '[data-slot="icon-frame"]',
+  )
+  expect([...frames].map((frame) => frame.style.color)).toEqual([
+    'var(--primary)',
+    'red',
+  ])
 })

@@ -1,0 +1,23 @@
+{
+  "block": "records/record-dialog-goals/record-dialog-goals-1",
+  "domains": ["fintech"],
+  "nodes": [
+    {
+      "id": "RecordDialogGoals1",
+      "from": "@tc96/blocks/records/record-dialog-goals/record-dialog-goals-1"
+    },
+    {
+      "id": "RecordDialogForm",
+      "from": "@tc96/patterns"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "RecordDialogGoals1",
+      "child": "RecordDialogForm",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-records-goals--record-dialog-goals-1"
+}

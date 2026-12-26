@@ -19,8 +19,13 @@ import {
   Finance5 as Finance5Block,
   type Finance5Props,
 } from '@tc96/blocks/data/finance/finance-5'
+import {
+  Finance6 as Finance6Block,
+  type Finance6Props,
+} from '@tc96/blocks/data/finance/finance-6'
 import { fn } from 'storybook/test'
 import { metaComponent } from '../../../test-utils/meta-component.ts'
+import { QueryScreen } from '../shared/query-screen.tsx'
 import { entryCountsOf } from './fixtures/dataset.ts'
 import {
   createFinanceAdjustment,
@@ -31,12 +36,18 @@ import {
 } from './fixtures/finance-create.tsx'
 import { FinanceScreen } from './fixtures/finance-screen.tsx'
 import { fintechDataset } from './fixtures/fintech.ts'
+import {
+  householdCards,
+  householdInstallmentMonths,
+  householdInstallments,
+} from './fixtures/household.ts'
 import { lawtechDataset } from './fixtures/lawtech.ts'
 import { finance1DefinitionPtBr } from './fixtures/finance-1-definition-texts.ts'
 import { finance2DefinitionPtBr } from './fixtures/finance-2-definition-texts.ts'
 import { finance3DefinitionPtBr } from './fixtures/finance-3-definition-texts.ts'
 import { finance4DefinitionPtBr } from './fixtures/finance-4-definition-texts.ts'
 import { finance5DefinitionPtBr } from './fixtures/finance-5-definition-texts.ts'
+import { finance6DefinitionPtBr } from './fixtures/finance-6-definition-texts.ts'
 
 const { accounts, cases, categories, clients, entries, owners } = lawtechDataset
 
@@ -66,6 +77,7 @@ const meta = {
     Finance3: metaComponent<Finance3Props>(Finance3Block),
     Finance4: metaComponent<Finance4Props>(Finance4Block),
     Finance5: metaComponent<Finance5Props>(Finance5Block),
+    Finance6: metaComponent<Finance6Props>(Finance6Block),
   },
   title: 'Blocks/Data/Finance',
 } satisfies Meta<Finance1Props>
@@ -130,6 +142,31 @@ export const Finance5: Story = {
       block={Finance5Block as never}
       create={createFinanceClientMoney(lawtechDataset)}
       definition={finance5DefinitionPtBr}
+    />
+  ),
+}
+
+export const Finance6: StoryObj<Finance6Props> = {
+  args: {
+    locale: 'pt-BR',
+    onAction: fn(),
+    onStateChange: fn(),
+    catalogs: { cards: householdCards },
+    months: householdInstallmentMonths,
+    records: householdInstallments,
+  },
+  name: 'Finance6',
+  render: (args) => (
+    <QueryScreen
+      {...args}
+      block={Finance6Block}
+      definition={finance6DefinitionPtBr}
+      matches={(item, _filter, value) => item.card === value}
+      records={args.records}
+      sortValue={(item, sort) => {
+        if (sort === 'amount') return item.amountCents
+        return sort === 'remaining' ? item.remainingCents : item.endsOn
+      }}
     />
   ),
 }

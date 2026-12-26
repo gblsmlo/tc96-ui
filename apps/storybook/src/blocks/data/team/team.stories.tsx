@@ -5,12 +5,20 @@ import {
   type Team1Props,
   teamCatalogsOf,
 } from '@tc96/blocks/data/team/team-1'
+import {
+  Team2 as Team2Block,
+  type Team2Props,
+  type TeamWorkload,
+} from '@tc96/blocks/data/team/team-2'
 import { initialCollectionState } from '@tc96/patterns/collection/core'
 import { useMemo, useState } from 'react'
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
 import { metaComponent } from '../../../test-utils/meta-component.ts'
+import { QueryScreen } from '../shared/query-screen.tsx'
 import { members, membersFor } from './fixtures/team.ts'
+import { teamWorkload } from './fixtures/team-2.ts'
 import { team1DefinitionPtBr } from './fixtures/team-1-definition-texts.ts'
+import { team2DefinitionPtBr } from './fixtures/team-2-definition-texts.ts'
 
 type TeamStoryArgs = Omit<Team1Props, 'records'> & {
   /** Every member; the story filters, sorts and pages them as a server would. */
@@ -86,6 +94,7 @@ export function TeamScreen({ members, state, onStateChange, onAction }) {
     layout: 'padded',
   },
   render: (args) => <TeamScreen locale="pt-BR" {...args} />,
+  subcomponents: { Team2: metaComponent<Team2Props>(Team2Block) },
   title: 'Blocks/Data/Team',
 } satisfies Meta<TeamStoryArgs>
 
@@ -95,6 +104,39 @@ type Story = StoryObj<typeof meta>
 
 export const Default: Story = {
   name: 'Team1',
+}
+
+const weekLoad = ({ weeks: [week] }: TeamWorkload) =>
+  week && week.capacity > 0 ? week.planned / week.capacity : 0
+
+const hasRoomBelow = 0.8
+
+function loadLevel(member: TeamWorkload) {
+  const load = weekLoad(member)
+  if (load > 1) return 'over'
+  return load < hasRoomBelow ? 'free' : 'balanced'
+}
+
+export const Team2: StoryObj<Team2Props> = {
+  args: {
+    locale: 'pt-BR',
+    onAction: fn(),
+    onStateChange: fn(),
+    records: teamWorkload,
+  },
+  name: 'Team2',
+  render: (args) => (
+    <QueryScreen
+      {...args}
+      block={Team2Block}
+      definition={team2DefinitionPtBr}
+      matches={(member, _filter, value) => loadLevel(member) === value}
+      records={args.records}
+      sortValue={(member, sort) =>
+        sort === 'load' ? weekLoad(member) : member.name
+      }
+    />
+  ),
 }
 
 const startsWith = (text: string) =>
