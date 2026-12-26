@@ -1132,7 +1132,10 @@ export function Collection<
         />
         {renderSlot('beforeRecords')}
       </CollectionFrameHeader>
-      <CollectionFrameBody scroll={drawnLayout !== 'kanban'}>
+      <CollectionFrameBody
+        className={drawnLayout === 'kanban' ? 'flex-1' : undefined}
+        scroll={drawnLayout !== 'kanban'}
+      >
         {error ? (
           <CollectionError
             onRetry={() => report({ type: 'retry' })}
