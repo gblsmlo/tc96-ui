@@ -113,7 +113,8 @@ export const OpenAsPageShowsItsNameOnFocus = meta.story({
     await expect(
       screen.getByRole('button', { name: 'Open as page' }),
     ).toHaveFocus()
-    await expect(await screen.findByText('Open as page')).toBeVisible()
+    const name = await screen.findByText('Open as page')
+    await waitFor(() => expect(name).toBeVisible())
   },
 })
 
