@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { RecordPreview1 as RecordPreview1Block } from '@tc96/blocks/records/record-preview/record-preview-1'
-import { expect, screen, userEvent, waitFor, within, fn } from 'storybook/test'
+import { fn } from 'storybook/test'
 import {
   detailsPreviewValue,
   financeValue,
@@ -101,86 +101,6 @@ export const RecordPreview1Matter: RecordPreview1Story = {
   tags: ['!dev'],
 }
 
-const dialog = (canvasElement: HTMLElement) =>
-  within(canvasElement.ownerDocument.body).findByRole('dialog', {
-    name: 'Protocolar recurso ordinário',
-  })
-
-export const GroupsAreCardsInSchemaOrder: RecordPreview1Story = {
-  ...recordPreview1Story,
-  play: async ({ canvasElement }) => {
-    const sheet = await dialog(canvasElement)
-    const groups = sheet.querySelectorAll('[data-slot="record-group"]')
-    await expect(
-      [...groups].map((group) => group.getAttribute('data-variant')),
-    ).toEqual(['card', 'card', 'card'])
-    await expect(
-      within(sheet)
-        .getAllByRole('region')
-        .map((region) => region.querySelector('h2')?.textContent),
-    ).toEqual(['Propriedades', 'Agenda', 'Registro'])
-  },
-  tags: ['!dev', '!autodocs'],
-}
-
-export const EditReportsTheGroupAndField: RecordPreview1Story = {
-  ...recordPreview1Story,
-  play: async ({ args, canvasElement }) => {
-    const sheet = await dialog(canvasElement)
-    await userEvent.click(
-      within(sheet).getByRole('combobox', { name: /^Prioridade/ }),
-    )
-    await userEvent.click(
-      await screen.findByRole('option', { name: 'Baixa' }, { timeout: 3000 }),
-    )
-    await waitFor(() =>
-      expect(args.onValueChange).toHaveBeenCalledWith(
-        expect.objectContaining({
-          properties: expect.objectContaining({ priority: 'low' }),
-          schedule: taskValue.schedule,
-        }),
-        { field: 'priority', group: 'properties' },
-      ),
-    )
-  },
-  tags: ['!dev', '!autodocs'],
-}
-
-export const LoadingKeepsTheGroupLabels: RecordPreview1Story = {
-  ...recordPreview1Story,
-  args: { ...recordPreview1Story.args, status: 'loading', title: undefined },
-  play: async ({ canvasElement }) => {
-    const sheet = await within(canvasElement.ownerDocument.body).findByRole(
-      'dialog',
-      { name: 'Tarefa' },
-    )
-    await expect(within(sheet).getByText('Prioridade')).toBeVisible()
-    await expect(
-      sheet.querySelectorAll('[data-slot="record-group"][aria-busy="true"]'),
-    ).toHaveLength(3)
-    await expect(
-      within(sheet).queryByRole('button', { name: 'Ampliar' }),
-    ).toBeNull()
-  },
-  tags: ['!dev', '!autodocs'],
-}
-
-export const NullValueIsNotFound: RecordPreview1Story = {
-  ...recordPreview1Story,
-  args: { ...recordPreview1Story.args, title: undefined, value: null },
-  play: async ({ canvasElement }) => {
-    const sheet = await within(canvasElement.ownerDocument.body).findByRole(
-      'dialog',
-      { name: 'Tarefa' },
-    )
-    await expect(
-      await within(sheet).findByText('Registro não encontrado'),
-    ).toBeVisible()
-    await expect(sheet.querySelector('[data-slot="record-group"]')).toBeNull()
-  },
-  tags: ['!dev', '!autodocs'],
-}
-
 type RecordPreview2Story = StoryObj<typeof RecordPreview2Block>
 
 const recordPreview2Story = {
@@ -218,75 +138,6 @@ export const RecordPreview2Matter: RecordPreview2Story = {
     value: matterValue,
   },
   tags: ['!dev'],
-}
-
-export const TabsSplitTheGroups: RecordPreview2Story = {
-  ...recordPreview2Story,
-  play: async ({ args, canvasElement }) => {
-    const sheet = await within(canvasElement.ownerDocument.body).findByRole(
-      'dialog',
-      { name: 'Protocolar recurso ordinário' },
-    )
-    const tabs = within(sheet).getByRole('tablist', { name: 'Seções' })
-    await expect(
-      within(tabs)
-        .getAllByRole('tab')
-        .map((tab) => tab.textContent),
-    ).toEqual(['Visão geral', 'Atividade', 'Registro'])
-    await expect(
-      within(sheet)
-        .getAllByRole('region')
-        .map((region) => region.querySelector('h2')?.textContent),
-    ).toEqual(['Propriedades', 'Agenda'])
-
-    await userEvent.click(within(tabs).getByRole('tab', { name: 'Atividade' }))
-    await expect(args.onTabChange).toHaveBeenCalledWith('activity')
-    await expect(
-      within(sheet).getByRole('region', { name: /^Atividade/ }),
-    ).toBeVisible()
-  },
-  tags: ['!dev', '!autodocs'],
-}
-
-export const MatterSummaryShowsThePartiesAndTheLawsuit: RecordPreview2Story = {
-  ...recordPreview2Story,
-  args: RecordPreview2Matter.args,
-  play: async ({ canvasElement }) => {
-    const sheet = await within(canvasElement.ownerDocument.body).findByRole(
-      'dialog',
-      { name: 'Reclamação trabalhista, Mariana Costa' },
-    )
-    await expect(
-      within(sheet)
-        .getAllByRole('region')
-        .map((region) => region.querySelector('h2')?.textContent),
-    ).toEqual(['Propriedades', 'Partes', 'Informações do processo'])
-    const parties = within(sheet).getByRole('region', { name: /^Partes/ })
-    await expect(within(parties).getByText('Mariana Costa')).toBeVisible()
-    await expect(
-      within(parties).getByDisplayValue('TransVale Logística S.A.'),
-    ).toBeVisible()
-    const lawsuit = within(sheet).getByRole('region', {
-      name: /^Informações do processo/,
-    })
-    await expect(
-      within(lawsuit).getByDisplayValue(
-        'Juízo da 2ª Vara do Trabalho de São Paulo',
-      ),
-    ).toBeVisible()
-    await expect(
-      within(lawsuit).getByDisplayValue('2ª Vara do Trabalho'),
-    ).toBeVisible()
-    const properties = within(sheet).getByRole('region', {
-      name: /^Propriedades/,
-    })
-    await expect(within(properties).getByText('Sem contrato')).toBeVisible()
-    await expect(
-      within(properties).getByText('Audiência de instrução e julgamento'),
-    ).toBeVisible()
-    await expect(within(properties).getByText('Urgente')).toBeVisible()
-  },
-  tags: ['!dev', '!autodocs'],
 }
 
 type RecordPreview3Story = StoryObj<typeof RecordPreview3Block>
@@ -332,80 +183,4 @@ export const RecordPreview3WithoutThumbnail: RecordPreview3Story = {
     cover: { alt: 'Contrato de honorários', src: null },
   },
   tags: ['!dev'],
-}
-
-const documentDialog = (canvasElement: HTMLElement, name: string) =>
-  within(canvasElement.ownerDocument.body).findByRole('dialog', { name })
-
-export const CoverComesBeforeTheGroups: RecordPreview3Story = {
-  ...recordPreview3Story,
-  play: async ({ canvasElement }) => {
-    const sheet = await documentDialog(
-      canvasElement,
-      'Contrato de honorários.pdf',
-    )
-    const sections = sheet.querySelectorAll(
-      '[data-slot="record-preview-slot"], [data-slot="record-group"]',
-    )
-    await expect(sections[0]?.getAttribute('data-section')).toBe('cover')
-    await expect(
-      within(sheet).getByRole('img', {
-        name: 'Primeira página do contrato de honorários',
-      }),
-    ).toBeVisible()
-    await expect(
-      within(sheet)
-        .getAllByRole('region')
-        .map((region) => region.querySelector('h2')?.textContent),
-    ).toEqual(['Propriedades', 'Agenda', 'Registro'])
-    await expect(within(sheet).getByText('Campanha')).toBeVisible()
-  },
-  tags: ['!dev', '!autodocs'],
-}
-
-export const DetailsSwapsThePropertiesGroup: RecordPreview3Story = {
-  ...recordPreview3Story,
-  args: RecordPreview3Details.args,
-  play: async ({ canvasElement }) => {
-    const sheet = await documentDialog(
-      canvasElement,
-      'Contrato de honorários.pdf',
-    )
-    await expect(
-      within(sheet)
-        .getAllByRole('region')
-        .map((region) => region.querySelector('h2')?.textContent),
-    ).toEqual(['Mais informações', 'Agenda', 'Registro'])
-  },
-  tags: ['!dev', '!autodocs'],
-}
-
-export const NoThumbnailShowsTheIcon: RecordPreview3Story = {
-  ...recordPreview3Story,
-  args: RecordPreview3WithoutThumbnail.args,
-  play: async ({ canvasElement }) => {
-    const sheet = await documentDialog(
-      canvasElement,
-      'Contrato de honorários.pdf',
-    )
-    const cover = sheet.querySelector('[data-slot="record-preview-cover"]')
-    await expect(cover?.querySelector('img')).toBeNull()
-    await expect(cover?.querySelector('svg')).not.toBeNull()
-  },
-  tags: ['!dev', '!autodocs'],
-}
-
-export const LoadingHidesTheCover: RecordPreview3Story = {
-  ...recordPreview3Story,
-  args: { ...recordPreview3Story.args, status: 'loading', title: undefined },
-  play: async ({ canvasElement }) => {
-    const sheet = await documentDialog(canvasElement, 'Documento')
-    await expect(
-      sheet.querySelector('[data-slot="record-preview-cover"]'),
-    ).toBeNull()
-    await expect(
-      sheet.querySelectorAll('[data-slot="record-group"][aria-busy="true"]'),
-    ).toHaveLength(3)
-  },
-  tags: ['!dev', '!autodocs'],
 }

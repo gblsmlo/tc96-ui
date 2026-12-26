@@ -9,7 +9,6 @@ import { CollectionScreen } from '../shared/collection-screen.tsx'
 import { storedStory } from '../shared/stored-story.ts'
 import { modulesResource } from './fixtures/modules-api.ts'
 import { modules, pageSize } from './fixtures/modules.ts'
-import { savedPreferenceStory } from '../shared/saved-preference.tsx'
 
 const meta = {
   args: {
@@ -39,10 +38,3 @@ export const Modules1: StoryObj<typeof meta> = {
   ...storedStory(modulesResource),
   name: 'Modules1',
 }
-
-export const Modules1SavesThePreference: StoryObj<Modules1Props> =
-  savedPreferenceStory(
-    modulesResource,
-    { pageSize: 50 },
-    { render: meta.render },
-  )

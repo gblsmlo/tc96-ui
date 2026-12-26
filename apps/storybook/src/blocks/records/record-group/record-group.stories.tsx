@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { RecordGroup1 as RecordGroup1Block } from '@tc96/blocks/records/record-group/record-group-1'
-import { expect, screen, userEvent, waitFor, within, fn } from 'storybook/test'
+import { fn } from 'storybook/test'
 import {
   recordGroupArgs,
   recordGroupArgTypes,
@@ -133,22 +133,6 @@ export const RecordGroup1Info: RecordGroup1Story = {
     value: infoValue,
   },
   tags: ['!dev'],
-}
-
-export const ScheduleCalendarsReadInPortuguese: RecordGroup1Story = {
-  ...RecordGroup1Schedule,
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement)
-
-    for (const name of [/^Início: /, /^Vencimento: /]) {
-      await userEvent.click(canvas.getByRole('button', { name }))
-      const grid = await screen.findByRole('grid')
-      await expect(grid).toHaveAccessibleName('novembro 2026')
-      await userEvent.keyboard('{Escape}')
-      await waitFor(() => expect(screen.queryByRole('grid')).toBeNull())
-    }
-  },
-  tags: ['!dev', '!autodocs'],
 }
 
 type RecordGroup2Story = StoryObj<typeof RecordGroup2Block>

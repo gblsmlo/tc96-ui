@@ -51,7 +51,7 @@ configuração da collection e a tela.
 | Mudança ainda não salva | `localStorage` | `tc96:collection:<key da definição>` |
 | Preferência, visualizações salvas e registros | IndexedDB `tc96-mock-api` | caminho do endpoint |
 
-- Uma story visível usa `storedStory(recurso)`; um teste, `freshStory(recurso, estado)`,
-  que começa sem nada salvo.
+- A story de um block usa `storedStory(recurso)` e não tem `play`: o comportamento é
+  testado nas stories de `Patterns`.
 - Para voltar aos dados iniciais, limpe os dados do site no navegador. Mudar o
   dado inicial no código também recomeça a tabela.

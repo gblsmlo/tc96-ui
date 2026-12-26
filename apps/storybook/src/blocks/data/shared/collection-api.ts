@@ -16,14 +16,10 @@ import type {
 
 export const collectionPath = (key: string) => `/api/collections/${key}`
 
-const defaultLatency = 600
+const latency = 600
 
 /** The endpoints that keep the preference and the saved views of one collection. Every write answers with what is stored after it. */
-function settingsHandlers(
-  key: string,
-  initial: StoredCollection,
-  latency: number,
-) {
+function settingsHandlers(key: string, initial: StoredCollection) {
   const path = collectionPath(key)
   const table = mockTable<StoredCollection>(path, initial)
   const answer = async (stored: Promise<StoredCollection>) => {
@@ -61,7 +57,6 @@ function settingsHandlers(
 /** The endpoints of the records of a resource and of the settings of its collection, over tables that outlive the page. */
 export function collectionHandlers<TRecord extends CollectionRecord>(
   resource: CollectionResource<TRecord>,
-  latency = defaultLatency,
 ) {
   const { definition, path, preference = null, records, views = [] } = resource
   const table = mockTable(path, records)
@@ -85,6 +80,6 @@ export function collectionHandlers<TRecord extends CollectionRecord>(
       await table.update((stored) => reduceRecords(resource, stored, action))
       return new HttpResponse(null, { status: 204 })
     }),
-    ...settingsHandlers(definition.key, { preference, views }, latency),
+    ...settingsHandlers(definition.key, { preference, views }),
   ]
 }

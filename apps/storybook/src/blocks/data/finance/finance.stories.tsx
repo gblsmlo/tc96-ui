@@ -50,7 +50,6 @@ import {
   householdInstallments,
 } from './fixtures/household.ts'
 import { lawtechDataset } from './fixtures/lawtech.ts'
-import { savedPreferenceStory } from '../shared/saved-preference.tsx'
 
 const { accounts, cases, categories, clients, entries, owners } = lawtechDataset
 
@@ -174,6 +173,3 @@ export const Finance6: StoryObj<Finance6Props> = {
     />
   ),
 }
-
-export const Finance6SavesThePreference: StoryObj<Finance6Props> =
-  savedPreferenceStory(installmentsResource, { pageSize: 50 }, Finance6)
