@@ -30,6 +30,7 @@ export const revenue2Definition = defineCollection({
     search: collectionType<string>(),
   },
   density: true,
+  savePreference: true,
   defaults: { groupBy: 'region' },
   labels: {
     columns: {

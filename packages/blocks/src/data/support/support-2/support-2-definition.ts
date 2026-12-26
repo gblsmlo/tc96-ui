@@ -16,6 +16,8 @@ export const support2Definition = defineCollection({
   reorder: true,
   pagination: true,
   pageSizes: [10, 20, 50],
+  savePreference: true,
+  density: true,
   defaults: { pageSize: 20 },
   columns: [
     { id: 'rank', size: 56, loading: 'text' },

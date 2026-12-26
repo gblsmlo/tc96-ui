@@ -47,6 +47,7 @@ export const tasks3Definition = defineCollection({
   },
   pagination: true,
   pageSizes: [10, 20, 50],
+  savePreference: true,
   defaults: { pageSize: 20, sort: { id: 'due', direction: 'asc' } },
   labels: {
     columns: columnLabels,

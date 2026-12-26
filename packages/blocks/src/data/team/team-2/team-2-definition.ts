@@ -36,6 +36,7 @@ export const team2Definition = defineCollection({
   },
   pagination: true,
   pageSizes: [10, 20, 50],
+  savePreference: true,
   defaults: { pageSize: 20, sort: { id: 'load', direction: 'desc' } },
   labels: {
     columns: columnLabels,
