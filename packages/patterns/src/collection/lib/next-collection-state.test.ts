@@ -465,12 +465,50 @@ describe('nextCollectionState: reset settings', () => {
 })
 
 describe('nextCollectionState: layout', () => {
+  const switchTo = (
+    state: typeof base,
+    layout: 'datatable' | 'kanban' | 'list',
+  ) => nextCollectionState(definition, state, { type: 'layout', layout })
+
   test('sets the layout and keeps view, filters, sort, selection and page', () => {
-    const next = nextCollectionState(definition, base, {
-      type: 'layout',
+    const start = stateWith({ groupBy: null, collapsedGroupIds: [] })
+    expect(switchTo(start, 'list')).toEqual({
+      ...start,
       layout: 'list',
+      layoutGroupBy: { datatable: null },
     })
-    expect(next).toEqual({ ...base, layout: 'list' })
+  })
+
+  test('a layout with no grouping has none again after the kanban', () => {
+    const start = stateWith({ groupBy: null, collapsedGroupIds: [] })
+    const back = switchTo(switchTo(start, 'kanban'), 'datatable')
+    expect(back.layout).toBe('datatable')
+    expect(back.groupBy).toBeNull()
+  })
+
+  test('each layout gets back the grouping picked in it', () => {
+    const table = stateWith({ groupBy: 'owner' })
+    const kanban = nextCollectionState(definition, switchTo(table, 'kanban'), {
+      type: 'groupBy',
+      groupBy: 'owner',
+    })
+    const list = switchTo(kanban, 'list')
+    expect(list.groupBy).toBeNull()
+    expect(switchTo(list, 'kanban').groupBy).toBe('owner')
+    expect(switchTo(list, 'datatable').groupBy).toBe('owner')
+  })
+
+  test('a switch to another grouping forgets the collapsed groups', () => {
+    const start = stateWith({ groupBy: 'owner', collapsedGroupIds: ['ana'] })
+    expect(switchTo(start, 'list').collapsedGroupIds).toEqual([])
+  })
+
+  test('reset settings forgets the grouping of every layout', () => {
+    const kanban = switchTo(stateWith({ groupBy: 'owner' }), 'kanban')
+    const reset = nextCollectionState(definition, kanban, {
+      type: 'resetSettings',
+    })
+    expect(switchTo(reset, 'datatable').groupBy).toBeNull()
   })
 
   test('kanban without a grouping takes the grouping the kanban layout declares', () => {
@@ -483,11 +521,18 @@ describe('nextCollectionState: layout', () => {
     expect(next.groupBy).toBe('status')
   })
 
-  test('kanban keeps a grouping that is already set', () => {
-    const next = nextCollectionState(definition, base, {
-      type: 'layout',
-      layout: 'kanban',
-    })
+  test('kanban does not take the grouping of the layout it replaces', () => {
+    expect(base.groupBy).toBe('owner')
+    expect(switchTo(base, 'kanban').groupBy).toBe('status')
+  })
+
+  test('a layout not opened yet starts on the default grouping of the definition', () => {
+    const grouped = { ...definition, defaults: { groupBy: 'owner' } } as const
+    const next = nextCollectionState(
+      grouped,
+      stateWith({ groupBy: null }) as never,
+      { type: 'layout', layout: 'list' } as never,
+    ) as { groupBy: string | null }
     expect(next.groupBy).toBe('owner')
   })
 

@@ -42,12 +42,24 @@ function sameSort(a: State['sort'], b: State['sort']): boolean {
   return a.id === b.id && a.direction === b.direction
 }
 
+function sameLayoutGroupBy(
+  a: State['layoutGroupBy'] = {},
+  b: State['layoutGroupBy'] = {},
+): boolean {
+  const layouts = Object.keys(a) as State['layout'][]
+  return (
+    layouts.length === Object.keys(b).length &&
+    layouts.every((layout) => a[layout] === b[layout])
+  )
+}
+
 function sameState(a: State, b: State): boolean {
   return (
     a.layout === b.layout &&
     a.view === b.view &&
     a.savedViewId === b.savedViewId &&
     a.groupBy === b.groupBy &&
+    sameLayoutGroupBy(a.layoutGroupBy, b.layoutGroupBy) &&
     a.page === b.page &&
     a.pageSize === b.pageSize &&
     a.density === b.density &&
@@ -136,16 +148,26 @@ function reduce(
   change: Change,
 ): State {
   switch (change.type) {
-    case 'layout':
-      return settle(
-        state,
-        {
-          ...state,
-          layout: change.layout,
-          groupBy: kanbanGroupBy(definition, change.layout, state.groupBy),
-        },
-        false,
+    case 'layout': {
+      if (change.layout === state.layout) return state
+      const left = state.layoutGroupBy?.[change.layout]
+      const groupBy = kanbanGroupBy(
+        definition,
+        change.layout,
+        left === undefined ? (definition.defaults?.groupBy ?? null) : left,
       )
+      return {
+        ...state,
+        layout: change.layout,
+        groupBy,
+        layoutGroupBy: {
+          ...state.layoutGroupBy,
+          [state.layout]: state.groupBy,
+        },
+        collapsedGroupIds:
+          groupBy === state.groupBy ? state.collapsedGroupIds : [],
+      }
+    }
     case 'view':
       return settle(
         state,
@@ -194,6 +216,7 @@ function reduce(
           sort: initial.sort,
           filters: initial.filters,
           groupBy: kanbanGroupBy(definition, state.layout, initial.groupBy),
+          layoutGroupBy: undefined,
           visibleColumns: initial.visibleColumns,
           pageSize: initial.pageSize,
           density: initial.density,

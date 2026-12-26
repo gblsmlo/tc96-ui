@@ -92,7 +92,8 @@ export const inventory1Parts = defineCollectionParts<typeof inventory1Definition
 state.layout        // a layout the definition declares
 state.sort          // { id, direction } | null
 state.filters       // { [filterId]: value }
-state.groupBy       // a grouping id | null
+state.groupBy       // a grouping id | null, of the layout on screen
+state.layoutGroupBy // the grouping each other layout had when it was left
 state.page          // 1-based
 state.pageSize      // number | null
 state.visibleColumns

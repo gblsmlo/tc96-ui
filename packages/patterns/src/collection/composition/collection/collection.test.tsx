@@ -7,8 +7,13 @@ await import('../../test/dom')
 
 const { act, cleanup, fireEvent, render, screen, waitFor, within } =
   await import('@testing-library/react')
-const { Collection, collectionType, defineCollection, defineCollectionParts } =
-  await import('../../index')
+const {
+  Collection,
+  collectionType,
+  defineCollection,
+  defineCollectionParts,
+  initialCollectionState,
+} = await import('../../index')
 
 afterEach(cleanup)
 
@@ -413,6 +418,48 @@ describe('saved views', () => {
     views = await openViews()
     expect(views.getByText('My week')).not.toBeNull()
     expect(views.getAllByRole('button').length).toBeGreaterThan(buttons + 1)
+  })
+})
+
+describe('layout switch', () => {
+  test('the table never takes the grouping of the kanban that is about to replace it', async () => {
+    const definition = defineCollection({
+      ...base,
+      groupings: { area: { field: 'area', options: ['legal', 'sales'] } },
+      labels: { ...base.labels, groupings: { area: 'Area' } },
+      layouts: { datatable: true, kanban: { groupBy: 'area' } },
+    })
+    const drawnTableGroupings: (string | null)[] = []
+    const parts = defineCollectionParts(definition, {
+      cells,
+      records: { kanban: ({ record }) => <article>{record.title}</article> },
+      slots: {
+        tableGroup: ({ group }) => {
+          drawnTableGroupings.push(group.groupBy)
+          return null
+        },
+      },
+    })
+    const stateOf = (layout: 'datatable' | 'kanban') => ({
+      ...initialCollectionState(definition),
+      groupBy: layout === 'kanban' ? 'area' : null,
+      layout,
+    })
+    const screenOf = (layout: 'datatable' | 'kanban') => (
+      <Loose
+        definition={definition}
+        onAction={() => undefined}
+        onStateChange={() => undefined}
+        parts={parts}
+        records={tasks}
+        state={stateOf(layout) as never}
+      />
+    )
+    const { rerender } = render(screenOf('datatable'))
+    await waitFor(() => expect(slot('collection-layout-fallback')).toBeNull())
+    await act(async () => rerender(screenOf('kanban')))
+    await waitFor(() => expect(slot('kanban-column')).not.toBeNull())
+    expect(drawnTableGroupings).toEqual([])
   })
 })
 
