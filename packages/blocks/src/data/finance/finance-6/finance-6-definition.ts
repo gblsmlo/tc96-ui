@@ -34,6 +34,7 @@ export const finance6Definition = defineCollection({
   create: {},
   pagination: true,
   pageSizes: [10, 20, 50],
+  savePreference: true,
   defaults: { pageSize: 20, sort: { id: 'ends', direction: 'asc' } },
   labels: {
     columns: columnLabels,

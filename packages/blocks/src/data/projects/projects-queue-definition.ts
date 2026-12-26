@@ -33,6 +33,7 @@ export const projectsQueueDefinition = defineCollection({
   create: {},
   pagination: true,
   pageSizes: [10, 20, 50],
+  savePreference: true,
   defaults: { pageSize: 20, showSubRecords: true },
   labels: {
     columns: {

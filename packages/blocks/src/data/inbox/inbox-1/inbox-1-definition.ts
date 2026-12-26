@@ -43,6 +43,7 @@ export const inbox1Definition = defineCollection({
   edits: ['read'],
   pagination: true,
   pageSizes: [10, 20, 50],
+  savePreference: true,
   selection: true,
   defaults: {
     pageSize: 20,

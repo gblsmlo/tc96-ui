@@ -31,7 +31,7 @@ export type Support2Props<
   orderChanged?: boolean
 }
 
-/** Routing rules: the routing rules as a Table in evaluation order, reordered by drag or keyboard, each with its switch. Controlled: it never fetches or reorders records; every gesture reaches `onAction`. A row opens only when its record sets `openable`. */
+/** Routing rules: the routing rules as a Table in evaluation order, reordered by drag or keyboard, each with its switch, with the row height and Save preference in the display menu. Controlled: it never fetches or reorders records; every gesture reaches `onAction`. A row opens only when its record sets `openable`. */
 export function Support2<
   const D extends CollectionDefinition = typeof support2Definition,
 >(props: Support2Props<D>): ReactNode {
