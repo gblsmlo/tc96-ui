@@ -38,7 +38,6 @@ export const DocumentsCard: CollectionRecordRenderer<
   return (
     <Card
       className="h-full min-h-52 overflow-hidden"
-      data-slot="documents-card"
       density="compact"
       render={<article aria-label={record.name} />}
     >

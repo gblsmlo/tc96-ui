@@ -19,7 +19,7 @@ export interface CardProps extends useRender.ComponentProps<'div'> {
   density?: CardDensity
 }
 
-/** A bordered, rounded surface that stacks its parts in a column. Compose it with `CardHeader`, `CardPanel` and `CardFooter`; the paddings of each part adjust to the neighbours it has. Pass `render` to draw another element. */
+/** A bordered, rounded surface that stacks its parts in a column. Compose it with `CardHeader`, `CardPanel` and `CardFooter`; the paddings of each part adjust to the neighbours it has. The radius is `--card-radius`, or `--radius-lg` when it is not set. Pass `render` to draw another element. */
 export function Card({
   className,
   density = 'comfortable',
@@ -28,7 +28,7 @@ export function Card({
 }: CardProps): React.ReactElement {
   const defaultProps = {
     className: cn(
-      'relative flex flex-col rounded-2xl border bg-card not-dark:bg-clip-padding text-card-foreground shadow-(shadow:--card-shadow)',
+      'relative flex flex-col rounded-(--card-radius,var(--radius-lg)) border bg-card not-dark:bg-clip-padding text-card-foreground shadow-(shadow:--card-shadow)',
       cardDensityClassNames[density],
       className,
     ),
@@ -51,7 +51,7 @@ export function CardFrame({
 }: useRender.ComponentProps<'div'>): React.ReactElement {
   const defaultProps = {
     className: cn(
-      'relative flex flex-col rounded-2xl border bg-card not-dark:bg-clip-padding text-card-foreground shadow-(shadow:--card-shadow) [--clip-bottom:-1rem] [--clip-top:-1rem] before:pointer-events-none before:absolute before:inset-0 before:rounded-[calc(var(--radius-2xl)-1px)] before:bg-muted/72 has-data-[slot=table-container]:overflow-hidden *:data-[slot=card]:-m-px *:data-[slot=table-container]:-m-px *:data-[slot=table-container]:w-[calc(100%+2px)] *:not-first:data-[slot=card]:rounded-t-xl *:not-last:data-[slot=card]:rounded-b-xl *:data-[slot=card]:bg-clip-padding *:data-[slot=card]:shadow-none *:data-[slot=card]:before:hidden *:not-first:data-[slot=card]:before:rounded-t-[calc(var(--radius-xl)-1px)] *:not-last:data-[slot=card]:before:rounded-b-[calc(var(--radius-xl)-1px)] *:data-[slot=card]:[clip-path:inset(var(--clip-top)_1px_var(--clip-bottom)_1px_round_calc(var(--radius-2xl)-1px))] *:data-[slot=card]:last:[--clip-bottom:1px] *:data-[slot=card]:first:[--clip-top:1px]',
+      'relative flex flex-col rounded-2xl border bg-card not-dark:bg-clip-padding text-card-foreground shadow-(shadow:--card-shadow) [--clip-bottom:-1rem] [--clip-top:-1rem] before:pointer-events-none before:absolute before:inset-0 before:rounded-[calc(var(--radius-2xl)-1px)] before:bg-muted/72 has-data-[slot=table-container]:overflow-hidden *:data-[slot=card]:-m-px *:data-[slot=card]:rounded-2xl *:data-[slot=table-container]:-m-px *:data-[slot=table-container]:w-[calc(100%+2px)] *:not-first:data-[slot=card]:rounded-t-xl *:not-last:data-[slot=card]:rounded-b-xl *:data-[slot=card]:bg-clip-padding *:data-[slot=card]:shadow-none *:data-[slot=card]:before:hidden *:not-first:data-[slot=card]:before:rounded-t-[calc(var(--radius-xl)-1px)] *:not-last:data-[slot=card]:before:rounded-b-[calc(var(--radius-xl)-1px)] *:data-[slot=card]:[clip-path:inset(var(--clip-top)_1px_var(--clip-bottom)_1px_round_calc(var(--radius-2xl)-1px))] *:data-[slot=card]:last:[--clip-bottom:1px] *:data-[slot=card]:first:[--clip-top:1px]',
       className,
     ),
     'data-slot': 'card-frame',

@@ -46,11 +46,6 @@ import {
 } from './documents'
 import { people } from './tasks'
 
-const pinnedCardClassName =
-  'group h-full rounded-lg border-border/80 bg-card/40 shadow-none transition-colors before:hidden hover:bg-muted/50'
-const galleryCardClassName =
-  'h-full min-h-52 overflow-hidden rounded-lg border-border/80 bg-card/40 shadow-none before:hidden'
-
 export interface DocumentActions {
   onArchive: (id: string) => void
   onOpen: (id: string) => void
@@ -125,7 +120,7 @@ function KindIcon({
 export const renderPinnedDocumentCard =
   (actions: DocumentActions) => (document: DocumentRecord) => (
     <Card
-      className={pinnedCardClassName}
+      className="group h-full"
       render={<article aria-label={document.title} />}
     >
       <CardHeader className="flex items-center gap-3 p-4">
@@ -168,7 +163,7 @@ export const renderPinnedDocumentCard =
 export const renderDocumentCard =
   (actions: DocumentActions) => (document: DocumentRecord) => (
     <Card
-      className={galleryCardClassName}
+      className="h-full min-h-52 overflow-hidden"
       render={<article aria-label={document.title} />}
     >
       <CardHeader className="p-4">

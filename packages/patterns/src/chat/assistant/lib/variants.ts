@@ -20,7 +20,7 @@ export const assistantPanelVariants = cva('flex min-h-0 flex-col', {
     placement: {
       docked: 'size-full',
       floating:
-        'absolute end-4 bottom-4 z-20 rounded-2xl shadow-(shadow:--popover-shadow)',
+        'absolute end-4 bottom-4 z-20 rounded-2xl shadow-(shadow:--popover-shadow) [--card-radius:var(--radius-2xl)]',
     },
   },
 })
