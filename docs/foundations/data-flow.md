@@ -1,7 +1,7 @@
 ---
 title: Data Flow
 kind: foundation
-version: 1.1.1
+version: 1.2.0
 aliases:
   - Fluxo de dados
   - Data flow foundations
@@ -11,7 +11,8 @@ tags:
   - contract
 description: "How a user intent travels from a route to the service and back, tool-agnostic: the layers and the trust boundary, the contract (outcome, refusals, idempotency key, version), the read and write flows, the reconcile, the normative DF-* rules, and the theory that justifies each decision."
 origin: tc96-claude
-local-changes: []
+local-changes:
+  - "0005: DF-16 and § 4, View state"
 defines: DF
 ---
 
@@ -215,6 +216,28 @@ const isStale = (shown: number, received: number) => received < shown
 
 A read never writes (`DF-14`) and is safe to retry: it needs no key.
 
+### View state
+
+How the person arranged a collection (layout, grouping, sort, filters, columns, page size) is not a record. It chooses the read, and it has a flow of its own:
+
+`change → memory → browser storage → save → service`
+
+| Step | Kept in | Lives until | On a failure |
+|---|---|---|---|
+| 1. Change | memory, the state of the screen; it is the query of the next read | the screen closes | — |
+| 2. Draft | browser storage, on every change | the person saves, or returns to what is saved | the storage is blocked or full: the state stays in memory, and the screen goes on |
+| 3. Save | the service, as the preference or as a saved view; the draft is dropped only after the value comes back | the person changes or deletes it | the draft stays, and the person is told |
+
+**One identifier per collection.** The draft, the preference and the saved views use the `key` the collection declares. Two collections never share one, even over the same records. Changing a key drops what was stored under the old one.
+
+**Where the screen opens.** The first that exists: the view state in the URL, when the app keeps it there; the unsaved draft; the last saved view chosen; the preference; the defaults of the collection.
+
+**What is stored is input.** It is kept as `{ version, value }` and parsed when read. An unknown version is discarded, and an id the collection no longer declares falls back to its default.
+
+**What is not stored.** The records, the selection and the page number.
+
+The records wait for the state only when there is no draft: the preference decides the first read. Until then the screen is pending.
+
 ---
 
 ## 5. Write flow
@@ -377,6 +400,7 @@ A finding cites the ID, the file and the line. It does not paraphrase the rule.
 | `DF-13` | An answer that crosses the boundary **NEVER** carries a stack, a query, a path, an internal version or a secret. | critical | test |
 | `DF-14` | A read **NEVER** writes. A write returns the canonical state it produced. | high | review |
 | `DF-15` | Every feature **MUST** declare its actions in its spec (§ 11). | medium | review |
+| `DF-16` | The view state of a collection **MUST** be kept under a key of its own: in browser storage while it is unsaved, and in the service once the person saves it. What is read back **MUST** be parsed (§ 4, View state). | high | test (reload, failed save, unknown id); unit test (unique keys) |
 
 **Owned elsewhere, applied here.** `BFF-01` (rules and authorization in the backend), `BFF-04` (no write across two services orchestrated by the BFF), `BFF-05` (three validations, three purposes), `BFF-07` (payload types derive from the contract), `SCH-03` to `SCH-06` (schemas).
 
@@ -395,6 +419,8 @@ A finding cites the ID, the file and the line. It does not paraphrase the rule.
 | An `if (user.role === 'admin')` in the boundary | `DF-03` | the service authorizes against the object |
 | A slow first answer overwrites a fast second one | `DF-11` | compare versions before replacing |
 | The error message of the database reaches the screen | `DF-13` | map to a refusal or a generic failure at the boundary |
+| Two collections store their view under the same key | `DF-16` | one `key` per collection, with a test that they are unique |
+| The draft is erased when the save is sent, and the save fails | `DF-16` | drop the draft when the service answers with the saved value |
 
 ---
 
@@ -488,6 +514,16 @@ A project names the version it follows in its `ARCHITECTURE.md` and updates it w
 ### History
 
 Each entry says what changed and what a project must change to follow it.
+
+#### 1.2.0 — 2026-12-26
+
+§ 4 gains View state: how a person arranged a collection goes from memory to browser storage and, on save, to the service. New rule `DF-16`. Decision: [0005](../decisions/0005-view-state-in-the-data-flow.md).
+
+##### What a project must change
+
+1. Give each collection a `key` of its own.
+2. Keep the unsaved view state in browser storage under that key, as `{ version, value }`, and parse it when it is read.
+3. Drop it only after the service answers a save.
 
 #### 1.1.1 — 2026-12-20
 
