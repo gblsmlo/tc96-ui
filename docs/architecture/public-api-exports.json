@@ -2025,6 +2025,8 @@
     "SchedulePropertyProps",
     "ScheduleTimeControl",
     "ScheduleValue",
+    "SearchInput",
+    "SearchInputProps",
     "SelectProperty",
     "SelectPropertyGroup",
     "SelectPropertyLabels",

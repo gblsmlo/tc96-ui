@@ -1,7 +1,6 @@
 'use client'
 
 import { Dialog as CommandDialogPrimitive } from '@base-ui/react/dialog'
-import { MagnifyingGlassIcon } from '@phosphor-icons/react'
 import {
   Autocomplete,
   AutocompleteCollection,
@@ -15,6 +14,7 @@ import {
 } from '@tc96/primitives/autocomplete'
 import { cn } from '@tc96/utils'
 import type * as React from 'react'
+import { SearchInput } from '../search-input/components/search-input'
 
 /**
  * The root of a command palette in a dialog: holds the open state and renders no element of its own.
@@ -130,10 +130,11 @@ export function Command({
   )
 }
 
-/** The search field, focused on mount, with a search icon and no border. It is the combobox of the list: give it an `aria-label`. */
+/** The search field, focused on mount, a `SearchInput` without its border. It is the combobox of the list: give it an `aria-label`. */
 export function CommandInput({
   className,
-  placeholder = undefined,
+  size = 'lg',
+  startAddon,
   ...props
 }: React.ComponentProps<typeof AutocompleteInput>): React.ReactElement {
   return (
@@ -144,9 +145,9 @@ export function CommandInput({
           'border-transparent! bg-transparent! shadow-none before:hidden has-focus-visible:ring-0',
           className,
         )}
-        placeholder={placeholder}
-        size="lg"
-        startAddon={<MagnifyingGlassIcon aria-hidden="true" />}
+        render={
+          <SearchInput icon={startAddon} nativeInput size={size} type="text" />
+        }
         {...props}
       />
     </div>

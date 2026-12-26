@@ -6,6 +6,7 @@
     { "id": "CommandDialogTrigger", "from": "@tc96/patterns" },
     { "id": "CommandDialogPopup", "from": "@tc96/patterns" },
     { "id": "CommandInput", "from": "@tc96/patterns" },
+    { "id": "SearchInput", "from": "@tc96/patterns" },
     { "id": "CommandPanel", "from": "@tc96/patterns" },
     { "id": "CommandList", "from": "@tc96/patterns" },
     { "id": "CommandEmpty", "from": "@tc96/patterns" },
@@ -39,6 +40,12 @@
     {
       "parent": "Command",
       "child": "CommandInput",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "CommandInput",
+      "child": "SearchInput",
       "slot": "children",
       "cardinality": "one"
     },
