@@ -85,6 +85,31 @@ test('a budget past its limit is marked and its meter stops at the limit', () =>
   ).toBe('200')
 })
 
+test('every category shows its percent at the tip, also past the limit', () => {
+  render(
+    <FinanceWidget1
+      categories={[
+        { id: 'none', label: 'None', limit: 100, spent: 0 },
+        { id: 'part', label: 'Part', limit: 100, spent: 40 },
+        { id: 'full', label: 'Full', limit: 100, spent: 100 },
+        { id: 'over', label: 'Over', limit: 100, spent: 130 },
+        { id: 'unlimited', label: 'No limit', limit: 0, spent: 0 },
+      ]}
+      expand={{ visibleCount: 5 }}
+      title="Budget"
+    />,
+  )
+
+  expect(
+    screen
+      .getAllByRole('meter')
+      .map(
+        (meter) =>
+          meter.querySelector('[data-slot="budget-percent"]')?.textContent,
+      ),
+  ).toEqual(['0%', '40%', '100%', '130%', '0%'])
+})
+
 test('the locale of format also writes the shares read by screen readers', () => {
   render(
     <FinanceWidget3

@@ -1,7 +1,7 @@
 import { defaultWidgetLoadLabels } from '../../shared/labels'
-import type { DeliveryWidget1Labels } from './types'
+import type { DeliveryLabels } from './types'
 
-export const defaultDeliveryWidget1Labels: DeliveryWidget1Labels = {
+export const defaultDeliveryLabels: DeliveryLabels = {
   ...defaultWidgetLoadLabels,
   address: 'Address',
   duration: 'Delivery time',

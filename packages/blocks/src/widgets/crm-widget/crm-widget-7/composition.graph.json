@@ -1,0 +1,83 @@
+{
+  "block": "widgets/crm-widget/crm-widget-7",
+  "domains": ["saas"],
+  "nodes": [
+    {
+      "id": "CrmWidget7",
+      "from": "@tc96/blocks/widgets/crm-widget/crm-widget-7"
+    },
+    {
+      "id": "Widget",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "Avatar",
+      "from": "@tc96/primitives/avatar"
+    },
+    {
+      "id": "IconFrame",
+      "from": "@tc96/primitives/icon-frame"
+    },
+    {
+      "id": "Button",
+      "from": "@tc96/primitives/button"
+    },
+    {
+      "id": "StatList",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "Badge",
+      "from": "@tc96/primitives/badge"
+    },
+    {
+      "id": "Menu",
+      "from": "@tc96/primitives/menu"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "CrmWidget7",
+      "child": "Widget",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "CrmWidget7",
+      "child": "Avatar",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "CrmWidget7",
+      "child": "IconFrame",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "CrmWidget7",
+      "child": "Button",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "CrmWidget7",
+      "child": "StatList",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "CrmWidget7",
+      "child": "Badge",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "CrmWidget7",
+      "child": "Menu",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-widgets-crm-widget--crm-widget-7"
+}

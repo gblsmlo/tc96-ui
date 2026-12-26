@@ -3475,12 +3475,36 @@
     "CrmWidget5Props",
     "CrmWidget5Stat"
   ],
+  "block:crm-widget-6": [
+    "CrmWidget6",
+    "CrmWidget6Contact",
+    "CrmWidget6Item",
+    "CrmWidget6Labels",
+    "CrmWidget6Props",
+    "CrmWidget6Stat"
+  ],
+  "block:crm-widget-7": [
+    "CrmWidget7",
+    "CrmWidget7Action",
+    "CrmWidget7Contact",
+    "CrmWidget7Item",
+    "CrmWidget7Labels",
+    "CrmWidget7Props",
+    "CrmWidget7Stat"
+  ],
   "block:delivery-widget-1": [
     "DeliveryWidget1",
     "DeliveryWidget1Action",
     "DeliveryWidget1Delivery",
     "DeliveryWidget1Labels",
     "DeliveryWidget1Props"
+  ],
+  "block:delivery-widget-2": [
+    "DeliveryWidget2",
+    "DeliveryWidget2Action",
+    "DeliveryWidget2Delivery",
+    "DeliveryWidget2Labels",
+    "DeliveryWidget2Props"
   ],
   "block:finance-widget-1": [
     "BudgetCategory",

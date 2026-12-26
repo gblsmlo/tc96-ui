@@ -754,7 +754,7 @@ Decidido em 2026-12-25, a pedido do dono. Substitui o que as entradas anteriores
 - `widgets/finance/` saiu do pattern: `AssetStatWidget`, `BalanceWidget` e `AssetList` são `finance-widget-8`, `-9` e `-10`.
 - O `WidgetPeriodToggle` desenha o `SegmentedControl`; continua um grupo de botões de alternância (`aria-pressed`), não abas.
 - O `Meter` ganhou o `MeterFooter` e a `variant="caption"` em `MeterLabel` e `MeterValue`.
-- Nos blocks, o `CardMenu` saiu e o menu é o `actions` do `Widget`; `delivery-widget-1` e `productivity-widget-6` usam `variant="frame"`; todo `IconFrame` dos widgets é `rounded`; os atalhos de `shortcuts-1` ficam num `Card` simples.
+- Nos blocks, o `CardMenu` saiu e o menu é o `actions` do `Widget`; `delivery-widget-2` e `productivity-widget-6` usam `variant="frame"`; todo `IconFrame` dos widgets é `rounded`; os atalhos de `shortcuts-1` ficam num `Card` simples.
 
 ## UI: Gauge
 

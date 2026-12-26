@@ -7,5 +7,4 @@ export const defaultCrmWidget3Labels: Omit<
   empty: 'No deals',
   errorTitle: 'Could not load the deals',
   loading: 'Loading the deals',
-  owner: 'Owner',
 }

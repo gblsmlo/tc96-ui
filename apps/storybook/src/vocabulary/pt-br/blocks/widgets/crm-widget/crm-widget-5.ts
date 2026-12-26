@@ -3,7 +3,6 @@ import type { CrmWidget5Labels } from '@tc96/blocks/widgets/crm-widget/crm-widge
 
 const labels: CrmWidget5Labels = {
   ...widgetLoadLabels,
-  action: 'Enviar proposta',
   errorTitle: 'Não foi possível carregar o contato',
   items: 'Negócios',
   loading: 'Carregando contato',

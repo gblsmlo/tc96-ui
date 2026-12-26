@@ -1,4 +1,4 @@
-import { Gauge } from '@tc96/primitives/gauge'
+import { Meter, MeterIndicator, MeterTrack } from '@tc96/primitives/meter'
 import { formatAmount } from '@tc96/core/helpers/format'
 import { IconFrame } from '@tc96/primitives/icon-frame'
 import { cn } from '@tc96/utils'
@@ -13,6 +13,55 @@ import type { BudgetCategory, FinanceWidget1Props } from './types'
 
 function categoryColor(category: BudgetCategory, index: number) {
   return category.color ?? `var(--chart-${(index % 5) + 1})`
+}
+
+/** Meter with the percent where the fill ends; past the limit the fill stops and the percent goes on. */
+function BudgetMeter({
+  color,
+  label,
+  limit,
+  locale,
+  share,
+  spent,
+}: Readonly<{
+  color: string
+  label: string
+  limit: number
+  locale?: string
+  share: number
+  spent: number
+}>) {
+  return (
+    <Meter
+      aria-label={label}
+      data-slot="budget-meter"
+      max={limit}
+      value={spent}
+    >
+      <div className="relative flex h-5 items-center">
+        <MeterTrack>
+          <MeterIndicator style={{ backgroundColor: color }} />
+        </MeterTrack>
+        <span
+          aria-hidden="true"
+          className="-translate-x-1/2 absolute rounded-full px-1.5 font-medium text-xs tabular-nums leading-5 rtl:translate-x-1/2"
+          data-slot="budget-percent"
+          style={{
+            backgroundColor: color,
+            // Black where white stops reaching 4.5:1 on the color, else white.
+            color: `lab(from ${color} calc((50 - l) * 1000) 0 0)`,
+            insetInlineStart: `clamp(1.25rem, ${share * 100}%, calc(100% - 1.25rem))`,
+          }}
+        >
+          {formatAmount(share, {
+            maximumFractionDigits: 0,
+            style: 'percent',
+            ...(locale ? { locale } : {}),
+          })}
+        </span>
+      </div>
+    </Meter>
+  )
 }
 
 /** Card with the total spent against the limit and one meter per category. */
@@ -52,15 +101,17 @@ export function FinanceWidget1({
         <Amount
           className={widgetValueClassName.comfortable}
           dimFraction
+          label={
+            <>
+              {labels.limit}{' '}
+              <span className="tabular-nums">
+                {formatAmount(totalLimit, format)}
+              </span>
+            </>
+          }
           value={totalSpent}
           {...(format ? { format } : {})}
         />
-        <p className="text-muted-foreground text-sm">
-          {labels.limit}{' '}
-          <span className="tabular-nums">
-            {formatAmount(totalLimit, format)}
-          </span>
-        </p>
       </div>
       <ExpandableList items={categories} {...expand}>
         {(shown) => (
@@ -102,13 +153,13 @@ export function FinanceWidget1({
                       </span>
                     </div>
                   </div>
-                  <Gauge
-                    aria-label={category.label}
-                    data-slot="budget-meter"
-                    max={category.limit}
-                    size="sm"
-                    value={Math.min(category.spent, category.limit)}
-                    {...(over ? { tone: 'destructive' as const } : { color })}
+                  <BudgetMeter
+                    color={over ? 'var(--destructive)' : color}
+                    label={category.label}
+                    limit={category.limit}
+                    locale={format?.locale}
+                    share={share}
+                    spent={category.spent}
                   />
                   <span className="sr-only">
                     {formatAmount(share, {

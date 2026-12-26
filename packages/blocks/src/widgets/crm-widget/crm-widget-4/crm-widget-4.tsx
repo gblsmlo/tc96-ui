@@ -48,15 +48,13 @@ export function CrmWidget4({
       data-widget="pipeline"
       {...props}
     >
-      <div className="grid gap-1">
-        <Amount
-          className={widgetValueClassName.comfortable}
-          dimFraction
-          value={total}
-          {...(format ? { format } : {})}
-        />
-        <p className="text-muted-foreground text-sm">{labels.total}</p>
-      </div>
+      <Amount
+        className={widgetValueClassName.comfortable}
+        dimFraction
+        label={labels.total}
+        value={total}
+        {...(format ? { format } : {})}
+      />
       <ExpandableList items={stages} {...expand}>
         {(shown) => (
           <ol

@@ -312,7 +312,7 @@ import { FinanceWidget1 } from '@tc96/blocks/finance/widget/finance-widget-1'
 | `AssetList` and `AssetListItem` | `finance-widget-10`, with the rows in `assets` | none |
 | `ActivityFeedWidget` | `crm-widget-1` | `emptyLabel` → `empty`, `listLabel` → `list` |
 | `ContactWidget` | `crm-widget-2` | `activitiesLabel` → `activities`, `emptyLabel` → `empty`, `channelLabels` → `email`, `phone`, `whatsapp` |
-| `DealsWidget` | `crm-widget-3` | `emptyLabel` → `empty`, `listLabel` → `list`, `ownerLabel` → `owner` |
+| `DealsWidget` | `crm-widget-3` | `emptyLabel` → `empty`, `listLabel` → `list`; `ownerLabel` and the `icon` and `owner` of a deal are gone |
 | `PipelineWidget` | `crm-widget-4` | `countLabel` → `count`, `listLabel` → `list`, `totalLabel` → `total` |
 | `BudgetWidget` | `finance-widget-1` | `limitLabel` → `limit`, `spentLabel` → `spent` |
 | `CashFlowWidget` | `finance-widget-2` | `chartLabel` → `chart`, `expensesLabel` → `expenses`, `incomeLabel` → `income`, `netLabel` → `net` |

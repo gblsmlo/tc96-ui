@@ -10,6 +10,8 @@ const { CrmWidget2 } = await import('./crm-widget-2')
 const { CrmWidget3 } = await import('./crm-widget-3')
 const { CrmWidget4 } = await import('./crm-widget-4')
 const { CrmWidget5 } = await import('./crm-widget-5')
+const { CrmWidget6 } = await import('./crm-widget-6')
+const { CrmWidget7 } = await import('./crm-widget-7')
 
 afterEach(cleanup)
 
@@ -23,7 +25,7 @@ const entry = {
   verb: 'called',
 }
 
-test('a deal shows its name, stage, company, value and owner', () => {
+test('a deal shows its name, company, value and stage', () => {
   render(
     <CrmWidget3
       deals={[
@@ -32,7 +34,6 @@ test('a deal shows its name, stage, company, value and owner', () => {
           id: 'acme',
           meta: 'Closes Jun 30',
           name: 'Website redesign',
-          owner: person,
           stage: { label: 'Won', tone: 'success' },
           value: 48000,
         },
@@ -46,16 +47,11 @@ test('a deal shows its name, stage, company, value and owner', () => {
     2,
   )
   expect(
-    within(screen.getByRole('group', { name: 'Owner' })).getByRole('img', {
-      name: 'Ana Martins',
-    }).textContent,
-  ).toBe('AM')
-  expect(
     [...screen.getByRole('list', { name: 'Top deals' }).children].map(
       (row) => row.textContent,
     ),
   ).toEqual([
-    'Website redesignWonAcme Corp·Closes Jun 30$48,000.00AM',
+    'Website redesignAcme Corp·Closes Jun 30$48,000.00Won',
     'Support plan$4,800.00',
   ])
 })
@@ -153,20 +149,94 @@ test('a contact formats the amount of each deal and hides what it has not', () =
   const contact = { email: 'ana@acme.com', name: 'Ana Martins' }
   const { rerender } = render(<CrmWidget5 contact={contact} />)
   expect(screen.queryByRole('list')).toBeNull()
-  expect(screen.queryByRole('button')).toBeNull()
 
   rerender(
     <CrmWidget5
       contact={contact}
       currency="USD"
       items={[{ amount: 4800, icon: null, id: 'acme', label: 'Acme Corp' }]}
-      onAction={() => {}}
     />,
   )
   expect(screen.getByRole('list', { name: 'Deals' }).textContent).toBe(
     'Acme Corp$4,800',
   )
-  expect(screen.getByRole('button', { name: 'Send proposal' })).toBeTruthy()
+  expect(screen.queryByRole('button')).toBeNull()
+})
+
+test('a contact shows its alert only when it has one', () => {
+  const contact = { email: 'ana@acme.com', name: 'Ana Martins' }
+  const { container, rerender } = render(
+    <CrmWidget6 contact={contact} onAction={() => {}} />,
+  )
+  expect(container.querySelector('[data-slot="contact-corner"]')).toBeNull()
+
+  rerender(
+    <CrmWidget6
+      contact={{ ...contact, alert: { label: 'Follow-up overdue' } }}
+      onAction={() => {}}
+    />,
+  )
+  expect(
+    container.querySelector('[data-slot="contact-corner"]')?.textContent,
+  ).toBe('Follow-up overdue')
+})
+
+test('the profile contact centers its header and keeps the alert', () => {
+  const contact = {
+    alert: { label: 'Follow-up overdue' },
+    email: 'ana@acme.com',
+    name: 'Ana Martins',
+  }
+  const { container } = render(
+    <>
+      <CrmWidget6 contact={contact} onAction={() => {}} />
+      <CrmWidget7 contact={contact} onAction={() => {}} />
+    </>,
+  )
+
+  expect(
+    [
+      ...container.querySelectorAll<HTMLElement>(
+        '[data-slot="contact-header"]',
+      ),
+    ].map((header) => header.dataset.align),
+  ).toEqual(['start', 'center'])
+  expect(
+    [...container.querySelectorAll('[data-slot="contact-corner"]')].map(
+      (badge) => badge.textContent,
+    ),
+  ).toEqual(['Follow-up overdue', 'Follow-up overdue'])
+})
+
+test('the menu of the profile contact needs its actions and their handler', async () => {
+  const props = {
+    actions: [{ id: 'open', label: 'Open contact' }],
+    contact: { email: 'ana@acme.com', name: 'Ana Martins' },
+    onAction: () => {},
+  }
+  const onActionSelect = mock()
+  const { rerender } = render(<CrmWidget7 {...props} />)
+  expect(
+    screen.queryByRole('button', { name: 'More contact actions' }),
+  ).toBeNull()
+
+  rerender(<CrmWidget7 {...props} onActionSelect={onActionSelect} />)
+  fireEvent.click(screen.getByRole('button', { name: 'More contact actions' }))
+  fireEvent.click(await screen.findByRole('menuitem', { name: 'Open contact' }))
+  expect(onActionSelect).toHaveBeenCalledWith('open')
+})
+
+test('the button of a contact reports its action', () => {
+  const onAction = mock()
+  render(
+    <CrmWidget6
+      contact={{ email: 'ana@acme.com', name: 'Ana Martins' }}
+      onAction={onAction}
+    />,
+  )
+
+  fireEvent.click(screen.getByRole('button', { name: 'Send proposal' }))
+  expect(onAction).toHaveBeenCalledTimes(1)
 })
 
 test.each([
@@ -184,6 +254,14 @@ test.each([
     (state: object) => <CrmWidget4 stages={[]} title="Title" {...state} />,
   ],
   ['CrmWidget5', (state: object) => <CrmWidget5 {...state} />],
+  [
+    'CrmWidget6',
+    (state: object) => <CrmWidget6 onAction={() => {}} {...state} />,
+  ],
+  [
+    'CrmWidget7',
+    (state: object) => <CrmWidget7 onAction={() => {}} {...state} />,
+  ],
 ])('%s shows its loading state, then its error with a retry', (_, block) => {
   const onRetry = mock()
   const { container, rerender } = render(block({ error: true, pending: true }))

@@ -14,7 +14,6 @@ export const contact: CrmWidget5Contact = {
   avatarUrl: avatarUrl('Mara Alves'),
   email: 'mara.alves@northline.com.br',
   name: 'Mara Alves',
-  status: { label: 'Aberta a propostas', tone: 'success' },
 }
 
 export const stats: CrmWidget5Stat[] = [

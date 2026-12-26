@@ -19,10 +19,6 @@
       "from": "@tc96/primitives/icon-frame"
     },
     {
-      "id": "Button",
-      "from": "@tc96/primitives/button"
-    },
-    {
       "id": "StatList",
       "from": "@tc96/patterns"
     }
@@ -43,12 +39,6 @@
     {
       "parent": "CrmWidget5",
       "child": "IconFrame",
-      "slot": "children",
-      "cardinality": "many"
-    },
-    {
-      "parent": "CrmWidget5",
-      "child": "Button",
       "slot": "children",
       "cardinality": "many"
     },

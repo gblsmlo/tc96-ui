@@ -4,7 +4,6 @@ import { widgetLoadLabels } from '../widget-load-labels.ts'
 const labels: CrmWidget3Labels = {
   ...widgetLoadLabels,
   empty: 'Sem negócios',
-  owner: 'Responsável',
   errorTitle: 'Não foi possível carregar os negócios',
   loading: 'Carregando os negócios',
 }

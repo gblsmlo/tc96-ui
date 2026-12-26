@@ -19,8 +19,8 @@
       "from": "@tc96/blocks/widgets/shared/expandable-list"
     },
     {
-      "id": "Gauge",
-      "from": "@tc96/primitives/gauge"
+      "id": "Meter",
+      "from": "@tc96/primitives/meter"
     },
     {
       "id": "IconFrame",
@@ -48,7 +48,7 @@
     },
     {
       "parent": "Widget",
-      "child": "Gauge",
+      "child": "Meter",
       "slot": "children",
       "cardinality": "one"
     },
