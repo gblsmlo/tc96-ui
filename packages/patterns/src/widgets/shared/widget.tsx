@@ -4,6 +4,7 @@ import {
   Card,
   CardFrame,
   CardFrameAction,
+  CardFrameDescription,
   CardFrameHeader,
   CardFrameTitle,
   CardPanel,
@@ -52,6 +53,8 @@ export interface WidgetProps
   actions?: readonly WidgetAction[]
   /** Accessible name of the menu button. */
   actionsLabel?: string
+  /** Muted text under the title; needs `title`. */
+  description?: ReactNode
   /** Text shown in place of the content when there is nothing to list. */
   empty?: ReactNode
   /** Texts of the states; any key left out keeps its English default. */
@@ -89,6 +92,7 @@ export function Widget({
   children,
   className,
   density = 'comfortable',
+  description,
   empty,
   error = false,
   labels: labelsProp,
@@ -201,6 +205,9 @@ export function Widget({
         {hasTitle ? (
           <CardFrameHeader>
             <CardFrameTitle id={titleId}>{title}</CardFrameTitle>
+            {description ? (
+              <CardFrameDescription>{description}</CardFrameDescription>
+            ) : null}
             {controls ? <CardFrameAction>{controls}</CardFrameAction> : null}
           </CardFrameHeader>
         ) : null}
@@ -214,7 +221,12 @@ export function Widget({
         {...props}
       >
         {hasTitle ? (
-          <WidgetHeader action={controls} title={title} titleId={titleId} />
+          <WidgetHeader
+            action={controls}
+            description={description}
+            title={title}
+            titleId={titleId}
+          />
         ) : null}
         {panel}
       </Card>

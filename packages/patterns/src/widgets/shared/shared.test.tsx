@@ -282,6 +282,27 @@ test.each(['card', 'frame'] as const)(
   },
 )
 
+test.each(['card', 'frame'] as const)(
+  'a %s widget shows its description in the header, never without a title',
+  (variant) => {
+    const { container, rerender } = render(
+      <Widget description="This quarter" title="Sales" variant={variant} />,
+    )
+    const header = container.querySelector('[data-slot$="header"]')
+    expect(header?.textContent).toBe('SalesThis quarter')
+    expect(screen.getByRole('region', { name: 'Sales' })).toBeTruthy()
+
+    rerender(
+      <Widget
+        aria-label="Sales"
+        description="This quarter"
+        variant={variant}
+      />,
+    )
+    expect(screen.queryByText('This quarter')).toBeNull()
+  },
+)
+
 test('a widget sets no width of its own, with or without a title', () => {
   const { rerender } = render(<Widget title="Deals" />)
   const widget = () => screen.getByRole('region', { name: 'Deals' })
