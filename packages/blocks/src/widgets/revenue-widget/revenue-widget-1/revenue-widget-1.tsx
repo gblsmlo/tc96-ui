@@ -3,6 +3,7 @@ import { getInitials } from '@tc96/core/helpers/initials'
 import { List } from '@tc96/patterns/list/composition/list/list'
 import { StateSurface } from '@tc96/patterns/state-surface/composition/state-surface/state-surface'
 import { Amount } from '@tc96/patterns/widgets/shared/amount'
+import { Widget } from '@tc96/patterns/widgets/shared/widget'
 import {
   Select,
   SelectItem,
@@ -10,7 +11,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@tc96/primitives/select'
-import { cn } from '@tc96/utils'
 import { widgetLoadState } from '../../shared/load-state'
 import { defaultRevenueWidget1Labels } from './labels'
 import { RevenueWidget1Skeleton } from './revenue-widget-1-skeleton'
@@ -18,7 +18,7 @@ import type { RevenueWidget1Props, RevenueWidget1Range } from './types'
 
 const defaultRanges: RevenueWidget1Range[] = ['7d', '30d', '12m']
 
-/** Ranked leaderboard with a range select: an ordered list where each `List` row shows its rank, an `Amount` and the share of the total. Composes `Select`, `List`, `Amount` and `StateSurface`. It never fetches: the app owns the range and passes the entries for it. Loading, error and empty are its own; the precedence is `pending`, then `error`, then empty. */
+/** Ranked leaderboard in a `Widget` with a range select in its header: an ordered list where each `List` row shows its rank, an `Amount` and the share of the total. Composes `Widget`, `Select`, `List`, `Amount` and `StateSurface`. It never fetches: the app owns the range and passes the entries for it. Loading, error and empty are its own; the precedence is `pending`, then `error`, then empty. */
 export function RevenueWidget1({
   error,
   onRetry,
@@ -46,9 +46,8 @@ export function RevenueWidget1({
   }))
 
   return (
-    <section aria-label={labels.title} className={cn('grid gap-3', className)}>
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <h3 className="font-medium text-base">{labels.title}</h3>
+    <Widget
+      action={
         <Select
           items={items}
           onValueChange={(next) => {
@@ -67,7 +66,10 @@ export function RevenueWidget1({
             ))}
           </SelectPopup>
         </Select>
-      </div>
+      }
+      className={className}
+      title={labels.title}
+    >
       {loadState ??
         (entries.length === 0 ? (
           <StateSurface
@@ -120,6 +122,6 @@ export function RevenueWidget1({
             ))}
           </ol>
         ))}
-    </section>
+    </Widget>
   )
 }

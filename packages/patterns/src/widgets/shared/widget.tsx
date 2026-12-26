@@ -77,8 +77,8 @@ const defaultLabels: WidgetLoadLabels = {
 
 /**
  * The surface of a widget, with an optional header and one state at a time:
- * loading, error, empty or the content. With a `title` it is never narrower
- * than 320px (`min-w-80`).
+ * loading, error, empty or the content. It sets no width: the container it
+ * sits in decides it.
  */
 export function Widget({
   action,
@@ -189,12 +189,11 @@ export function Widget({
     'data-variant': variant,
     render,
   }
-  const minWidthClassName = hasTitle ? 'min-w-80' : 'min-w-0'
 
   const root =
     variant === 'frame' ? (
       <CardFrame
-        className={cn(minWidthClassName, className)}
+        className={cn('min-w-0', className)}
         data-density={density}
         {...rootProps}
         {...props}
@@ -209,7 +208,7 @@ export function Widget({
       </CardFrame>
     ) : (
       <Card
-        className={cn('border-transparent', minWidthClassName, className)}
+        className={cn('border-transparent', 'min-w-0', className)}
         density={density}
         {...rootProps}
         {...props}

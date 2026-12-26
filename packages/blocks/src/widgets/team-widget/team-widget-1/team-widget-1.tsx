@@ -2,6 +2,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '@tc96/primitives/avatar'
 import { Button } from '@tc96/primitives/button'
 import { formatAmount } from '@tc96/core/helpers/format'
 import { getInitials } from '@tc96/core/helpers/initials'
+import { StatList } from '@tc96/patterns/widgets/shared/stat-list'
 import { Widget } from '@tc96/patterns/widgets/shared/widget'
 import { useId } from 'react'
 import { CardBadge } from '../../shared/card-badge'
@@ -9,7 +10,7 @@ import { TeamWidget1Skeleton } from './team-widget-1-skeleton'
 import { defaultTeamWidget1Labels } from './labels'
 import type { TeamWidget1Props } from './types'
 
-/** Profile card with an avatar, name, role, availability badge, up to three stats and optional Message and Follow buttons. Composes `Widget`, `Avatar` and `Button`. Renders nothing when there is no profile and the card is neither pending nor in error. It never fetches or persists; the app passes the profile and handles the actions. */
+/** Profile card with an avatar, name, role, availability badge, up to three stats and optional Message and Follow buttons. Composes `Widget`, `Avatar`, `StatList` and `Button`. Renders nothing when there is no profile and the card is neither pending nor in error. It never fetches or persists; the app passes the profile and handles the actions. */
 export function TeamWidget1({
   error,
   onRetry,
@@ -39,7 +40,10 @@ export function TeamWidget1({
 
   if (!profile) return null
 
-  const stats = profile.stats.slice(0, 3)
+  const stats = profile.stats.slice(0, 3).map((stat) => ({
+    ...stat,
+    value: formatAmount(stat.value, { locale, style: 'decimal' }),
+  }))
 
   return (
     <Widget aria-labelledby={nameId} className={className}>
@@ -58,25 +62,7 @@ export function TeamWidget1({
         </div>
         {profile.availability ? <CardBadge {...profile.availability} /> : null}
       </div>
-      <dl
-        aria-label={labels.stats}
-        className="grid grid-flow-col auto-cols-fr divide-x border-t pt-4 text-center"
-      >
-        {stats.map((stat) => (
-          <div
-            className="flex flex-col-reverse gap-0.5 px-2"
-            data-stat={stat.id}
-            key={stat.id}
-          >
-            <dt className="truncate text-muted-foreground text-xs">
-              {stat.label}
-            </dt>
-            <dd className="font-medium text-lg tabular-nums">
-              {formatAmount(stat.value, { locale, style: 'decimal' })}
-            </dd>
-          </div>
-        ))}
-      </dl>
+      <StatList align="center" aria-label={labels.stats} stats={stats} />
       {onMessage || onFollow ? (
         <div className="flex gap-2">
           {onMessage ? (

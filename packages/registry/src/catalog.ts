@@ -793,14 +793,8 @@ export const blockCatalog = {
     category: 'widgets',
     domain: 'finance',
     title: 'Market Movers Widget',
-    description: 'A searchable table of assets with status, price and change.',
-  },
-  'finance-widget-8': {
-    category: 'widgets',
-    title: 'Asset Value Widget',
     description:
-      'A card with the current value of one asset and its recent change.',
-    domain: 'finance',
+      'A table of assets with status, price and change, filtered by status.',
   },
   'finance-widget-9': {
     category: 'widgets',

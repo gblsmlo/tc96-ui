@@ -7,6 +7,10 @@
       "from": "@tc96/blocks/widgets/kpi-widget/kpi-widget-1"
     },
     {
+      "id": "Widget",
+      "from": "@tc96/patterns"
+    },
+    {
       "id": "List",
       "from": "@tc96/patterns"
     },
@@ -24,6 +28,12 @@
     }
   ],
   "edges": [
+    {
+      "parent": "KpiWidget1",
+      "child": "Widget",
+      "slot": "children",
+      "cardinality": "one"
+    },
     {
       "parent": "KpiWidget1",
       "child": "List",

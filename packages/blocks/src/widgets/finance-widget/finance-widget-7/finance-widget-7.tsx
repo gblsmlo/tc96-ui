@@ -1,14 +1,22 @@
-import { MagnifyingGlassIcon } from '@phosphor-icons/react'
+import { FunnelSimpleIcon } from '@phosphor-icons/react'
 import { Badge } from '@tc96/primitives/badge'
 import { formatAmount } from '@tc96/core/helpers/format'
 import { getInitials } from '@tc96/core/helpers/initials'
 import { IconFrame } from '@tc96/primitives/icon-frame'
+import { Button } from '@tc96/primitives/button'
 import {
-  InputGroup,
-  InputGroupAddon,
-  InputGroupInput,
-} from '@tc96/primitives/input-group'
+  Menu,
+  MenuCheckboxItem,
+  MenuGroup,
+  MenuGroupLabel,
+  MenuItem,
+  MenuPopup,
+  MenuSeparator,
+  MenuTrigger,
+} from '@tc96/primitives/menu'
 import { StateSurface } from '@tc96/patterns/state-surface/composition/state-surface/state-surface'
+import { TrendIndicator } from '@tc96/patterns/widgets/shared/trend-indicator'
+import { Widget } from '@tc96/patterns/widgets/shared/widget'
 import {
   Table,
   TableBody,
@@ -18,7 +26,6 @@ import {
   TableHeader,
   TableRow,
 } from '@tc96/primitives/table'
-import { cn } from '@tc96/utils'
 import { widgetLoadState } from '../../shared/load-state'
 import { defaultFinanceWidget7Labels } from './labels'
 import { FinanceWidget7Skeleton } from './finance-widget-7-skeleton'
@@ -30,14 +37,13 @@ const statusVariant = {
   live: 'success',
 } as const satisfies Record<FinanceWidget7MoverStatus, string>
 
-const trendClassName = (change: number) =>
-  change > 0
-    ? 'text-success-foreground'
-    : change < 0
-      ? 'text-destructive-foreground'
-      : 'text-muted-foreground'
+const moverStatuses: readonly FinanceWidget7MoverStatus[] = [
+  'live',
+  'delayed',
+  'halted',
+]
 
-/** Searchable table of market movers: a search field over a `Table` with name, status badge, price and change. Composes `InputGroup`, `Table`, `Badge`, `IconFrame` and `StateSurface`. It never searches or fetches: the app owns the query and passes the filtered rows. Loading, error, empty and no-result are its own; the precedence is `pending`, then `error`, then empty. */
+/** Table of market movers in a `Widget`: name, status badge, price and change, with a status filter menu in the header. Composes `Widget`, `Menu`, `Table`, `Badge`, `IconFrame`, `TrendIndicator` and `StateSurface`. It never filters or fetches: the app owns `statusFilter` and passes the rows for it; the filter button renders only with `onStatusFilterChange`. Loading, error, empty and no-result are its own; the precedence is `pending`, then `error`, then empty. */
 export function FinanceWidget7({
   error,
   onRetry,
@@ -47,10 +53,11 @@ export function FinanceWidget7({
   labels: labelsProp,
   locale = 'en-US',
   movers,
-  onQueryChange,
-  query,
+  onStatusFilterChange,
+  statusFilter = [],
 }: Readonly<FinanceWidget7Props>) {
   const labels = { ...defaultFinanceWidget7Labels, ...labelsProp }
+  const filtered = statusFilter.length > 0
   const loadState = widgetLoadState({
     error,
     labels,
@@ -60,27 +67,72 @@ export function FinanceWidget7({
   })
 
   return (
-    <div className={cn('grid gap-3', className)}>
-      <InputGroup>
-        <InputGroupAddon>
-          <MagnifyingGlassIcon aria-hidden="true" />
-        </InputGroupAddon>
-        <InputGroupInput
-          aria-label={labels.search}
-          onChange={(event) => onQueryChange(event.target.value)}
-          placeholder={labels.searchPlaceholder}
-          type="search"
-          value={query}
-        />
-      </InputGroup>
+    <Widget
+      action={
+        onStatusFilterChange ? (
+          <Menu>
+            <MenuTrigger
+              render={
+                <Button
+                  aria-label={
+                    filtered
+                      ? labels.activeFilters(statusFilter.length)
+                      : labels.filter
+                  }
+                  size={filtered ? 'sm' : 'icon-sm'}
+                  type="button"
+                  variant="ghost"
+                />
+              }
+            >
+              <FunnelSimpleIcon aria-hidden="true" />
+              {filtered ? (
+                <Badge aria-hidden="true">{statusFilter.length}</Badge>
+              ) : null}
+            </MenuTrigger>
+            <MenuPopup align="end">
+              <MenuGroup>
+                <MenuGroupLabel>{labels.columnStatus}</MenuGroupLabel>
+                {moverStatuses.map((status) => (
+                  <MenuCheckboxItem
+                    checked={statusFilter.includes(status)}
+                    key={status}
+                    onCheckedChange={(checked) =>
+                      onStatusFilterChange(
+                        moverStatuses.filter((other) =>
+                          other === status
+                            ? checked
+                            : statusFilter.includes(other),
+                        ),
+                      )
+                    }
+                  >
+                    {labels.statuses[status]}
+                  </MenuCheckboxItem>
+                ))}
+              </MenuGroup>
+              <MenuSeparator />
+              <MenuItem
+                disabled={!filtered}
+                onClick={() => onStatusFilterChange([])}
+              >
+                {labels.clearFilters}
+              </MenuItem>
+            </MenuPopup>
+          </Menu>
+        ) : undefined
+      }
+      className={className}
+      title={labels.title}
+    >
       {loadState ??
         (movers.length === 0 ? (
           <StateSurface
             description={
-              query ? labels.noResultDescription : labels.emptyDescription
+              filtered ? labels.noResultDescription : labels.emptyDescription
             }
-            kind={query ? 'no-result' : 'empty'}
-            title={query ? labels.noResultTitle : labels.emptyTitle}
+            kind={filtered ? 'no-result' : 'empty'}
+            title={filtered ? labels.noResultTitle : labels.emptyTitle}
           />
         ) : (
           <Table>
@@ -116,29 +168,19 @@ export function FinanceWidget7({
                   <TableCell className="text-end tabular-nums">
                     {formatAmount(mover.price, { currency, locale })}
                   </TableCell>
-                  <TableCell className="text-end tabular-nums">
-                    <span
-                      className={trendClassName(mover.change)}
-                      data-trend={
-                        mover.change > 0
-                          ? 'up'
-                          : mover.change < 0
-                            ? 'down'
-                            : 'flat'
-                      }
-                    >
-                      {formatAmount(mover.change, {
-                        locale,
-                        signDisplay: 'exceptZero',
-                        style: 'percent',
-                      })}
-                    </span>
+                  <TableCell className="text-end">
+                    <TrendIndicator
+                      format={{ locale, style: 'percent' }}
+                      value={mover.change}
+                      variant="plain"
+                      {...(labels.trend ? { labels: labels.trend } : {})}
+                    />
                   </TableCell>
                 </TableRow>
               ))}
             </TableBody>
           </Table>
         ))}
-    </div>
+    </Widget>
   )
 }

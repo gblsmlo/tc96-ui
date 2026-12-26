@@ -7,16 +7,8 @@
       "from": "@tc96/blocks/widgets/finance-widget/finance-widget-7"
     },
     {
-      "id": "InputGroup",
-      "from": "@tc96/primitives/input-group"
-    },
-    {
-      "id": "InputGroupAddon",
-      "from": "@tc96/primitives/input-group"
-    },
-    {
-      "id": "InputGroupInput",
-      "from": "@tc96/primitives/input-group"
+      "id": "Widget",
+      "from": "@tc96/patterns"
     },
     {
       "id": "Table",
@@ -49,24 +41,32 @@
     {
       "id": "StateSurface",
       "from": "@tc96/patterns"
+    },
+    {
+      "id": "TrendIndicator",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "Menu",
+      "from": "@tc96/primitives/menu"
+    },
+    {
+      "id": "MenuTrigger",
+      "from": "@tc96/primitives/menu"
+    },
+    {
+      "id": "MenuPopup",
+      "from": "@tc96/primitives/menu"
+    },
+    {
+      "id": "MenuCheckboxItem",
+      "from": "@tc96/primitives/menu"
     }
   ],
   "edges": [
     {
       "parent": "FinanceWidget7",
-      "child": "InputGroup",
-      "slot": "children",
-      "cardinality": "one"
-    },
-    {
-      "parent": "InputGroup",
-      "child": "InputGroupAddon",
-      "slot": "children",
-      "cardinality": "one"
-    },
-    {
-      "parent": "InputGroup",
-      "child": "InputGroupInput",
+      "child": "Widget",
       "slot": "children",
       "cardinality": "one"
     },
@@ -117,6 +117,36 @@
       "child": "StateSurface",
       "slot": "children",
       "cardinality": "one"
+    },
+    {
+      "parent": "TableCell",
+      "child": "TrendIndicator",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Widget",
+      "child": "Menu",
+      "slot": "action",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Menu",
+      "child": "MenuTrigger",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Menu",
+      "child": "MenuPopup",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "MenuPopup",
+      "child": "MenuCheckboxItem",
+      "slot": "children",
+      "cardinality": "many"
     }
   ],
   "reference": "blocks-widgets-finance-widget--finance-widget-7"

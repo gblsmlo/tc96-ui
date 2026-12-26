@@ -17,6 +17,10 @@
     {
       "id": "Button",
       "from": "@tc96/primitives/button"
+    },
+    {
+      "id": "StatList",
+      "from": "@tc96/patterns"
     }
   ],
   "edges": [
@@ -37,6 +41,12 @@
       "child": "Button",
       "slot": "children",
       "cardinality": "many"
+    },
+    {
+      "parent": "TeamWidget1",
+      "child": "StatList",
+      "slot": "children",
+      "cardinality": "one"
     }
   ],
   "reference": "blocks-widgets-team-widget--team-widget-1"

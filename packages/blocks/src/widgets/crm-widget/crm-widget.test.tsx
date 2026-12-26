@@ -131,12 +131,22 @@ test('a pipeline totals its stages and counts a negative one as zero', () => {
     screen.getByRole('region', { name: 'Pipeline' }).textContent,
   ).toStartWith('Pipeline$100,000.00Pipeline total')
   expect(
-    screen.getAllByRole('listitem').map((stage) => stage.textContent),
+    screen
+      .getAllByRole('listitem')
+      .map((stage) => [
+        stage.firstElementChild?.textContent,
+        stage.lastElementChild?.textContent,
+      ]),
   ).toEqual([
-    'Lead12$75,000.0075.00%',
-    'Won2$25,000.0025.00%',
-    'Lost1-$5,000.000.00%',
+    ['Lead12$75,000.00', '75.00%'],
+    ['Won2$25,000.00', '25.00%'],
+    ['Lost1-$5,000.00', '0.00%'],
   ])
+  expect(
+    screen
+      .getAllByRole('meter')
+      .map((meter) => meter.getAttribute('aria-valuenow')),
+  ).toEqual(['75000', '25000', '0'])
 })
 
 test('a contact formats the amount of each deal and hides what it has not', () => {

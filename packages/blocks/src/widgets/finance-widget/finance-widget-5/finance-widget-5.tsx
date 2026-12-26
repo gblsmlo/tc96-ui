@@ -6,7 +6,7 @@ import {
 } from '@tc96/primitives/meter'
 import { cn } from '@tc96/utils'
 import type { ReactElement } from 'react'
-import { StatList } from '../../shared/stat-list'
+import { StatList } from '@tc96/patterns/widgets/shared/stat-list'
 import type { WidgetTone } from '@tc96/patterns'
 import { Widget } from '@tc96/patterns/widgets/shared/widget'
 import { widgetTextClassName } from '@tc96/patterns/widgets/shared/widget-scale'

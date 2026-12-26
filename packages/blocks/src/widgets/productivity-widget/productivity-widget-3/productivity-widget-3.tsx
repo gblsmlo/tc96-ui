@@ -3,7 +3,7 @@
 import { formatAmount } from '@tc96/core/helpers/format'
 import type { ReactElement } from 'react'
 import { BarChart } from '@tc96/patterns/charts/bar-chart'
-import { StatList } from '../../shared/stat-list'
+import { StatList } from '@tc96/patterns/widgets/shared/stat-list'
 import { TrendIndicator } from '@tc96/patterns/widgets/shared/trend-indicator'
 import { Widget } from '@tc96/patterns/widgets/shared/widget'
 import { ProductivityWidget3Skeleton } from './productivity-widget-3-skeleton'

@@ -34,7 +34,7 @@ export interface GamificationWidget3Labels extends WidgetLoadLabels {}
 
 /** Props of `GamificationWidget3`. */
 export interface GamificationWidget3Props
-  extends Omit<ComponentProps<'div'>, 'children'>, WidgetLoadProps {
+  extends Omit<ComponentProps<'div'>, 'children' | 'title'>, WidgetLoadProps {
   /** Texts of the block; any key left out keeps its English default. */
   labels?: Partial<GamificationWidget3Labels>
   /** Pills shown beside the ring. */

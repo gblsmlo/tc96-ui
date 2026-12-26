@@ -5,7 +5,6 @@ await import('../../../test/dom')
 const { act, cleanup, fireEvent, render, screen } =
   await import('@testing-library/react')
 const { ExpandableList } = await import('./expandable-list')
-const { StatList } = await import('./stat-list')
 
 afterEach(cleanup)
 
@@ -97,24 +96,4 @@ test('an uncontrolled list shows every row and folds back', async () => {
     fireEvent.click(screen.getByRole('button', { name: 'View less' }))
   })
   expect(screen.getAllByRole('listitem')).toHaveLength(3)
-})
-
-test('each stat pairs its label with its value', () => {
-  render(
-    <StatList
-      stats={[
-        { id: 'current', label: 'This month', value: '$12,450' },
-        { id: 'previous', label: 'Last month', value: '$10,230' },
-      ]}
-    />,
-  )
-
-  expect(
-    screen
-      .getAllByRole('term')
-      .map((term) => [term.textContent, term.nextElementSibling?.textContent]),
-  ).toEqual([
-    ['This month', '$12,450'],
-    ['Last month', '$10,230'],
-  ])
 })
