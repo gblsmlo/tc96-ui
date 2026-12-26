@@ -602,7 +602,8 @@ export const FieldSearchNarrowsTheFiltersMenu = meta.story({
 
     await userEvent.type(search, 'seg')
     await waitFor(() => expect(screen.getAllByRole('option')).toHaveLength(1))
-    await expect(screen.getByRole('option', { name: 'Segmento' })).toBeVisible()
+    const segment = screen.getByRole('option', { name: 'Segmento' })
+    await waitFor(() => expect(segment).toBeVisible())
 
     await userEvent.clear(search)
     await userEvent.type(search, 'zzz')
