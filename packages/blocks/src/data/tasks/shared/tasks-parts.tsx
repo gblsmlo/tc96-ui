@@ -1,10 +1,6 @@
 'use client'
 
-import {
-  CheckCircleIcon,
-  ListChecksIcon,
-  TrashIcon,
-} from '@phosphor-icons/react'
+import { CheckCircleIcon, TrashIcon } from '@phosphor-icons/react'
 import { defineCollectionParts } from '@tc96/patterns/collection/parts'
 import {
   TasksAssigneesCell,
@@ -34,7 +30,7 @@ export const tasksParts = defineCollectionParts<
     priority: TasksPriorityCell,
     updated: TasksUpdatedCell,
   },
-  icons: { all: ListChecksIcon, complete: CheckCircleIcon, delete: TrashIcon },
-  options: { tags: [] },
+  icons: { complete: CheckCircleIcon, delete: TrashIcon },
+  options: { completable: true, tags: [] },
   records: { kanban: TasksKanbanCard, list: TasksListRow },
 })

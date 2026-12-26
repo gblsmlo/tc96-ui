@@ -41,6 +41,14 @@ export const tasksDefinition = defineCollection({
     type: collectionType<TasksRow>(),
     key: 'id',
     label: 'title',
+    subRecords: {
+      field: 'subtasks',
+      hideable: true,
+      completed: 'completed',
+      create: {
+        fields: [{ id: 'status' }, { id: 'priority' }, { id: 'assignees' }],
+      },
+    },
   },
   layouts: {
     list: {

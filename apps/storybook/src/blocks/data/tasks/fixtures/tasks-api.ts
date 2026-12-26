@@ -3,8 +3,9 @@ import type {
   CollectionResource,
   CollectionScreenAction,
 } from '../../shared/collection-resource.ts'
+import { tasks1DefinitionPtBr } from './tasks-1-definition-texts.ts'
 import { tasks2DefinitionPtBr } from './tasks-2-definition-texts.ts'
-import { tasks2, tasks2Kinds } from './tasks2.ts'
+import { tasks, tasksKinds } from './tasks.ts'
 
 const subtaskOf = (
   parent: TasksTask,
@@ -40,17 +41,15 @@ const mapTasks = (
       : next
   })
 
-export const tasks2Resource: CollectionResource<TasksTask> = {
-  definition: tasks2DefinitionPtBr,
+const tasksResource = {
   fields: {
     assignee: 'assigneeIds',
     assignees: 'assigneeIds',
     due: 'dueAt',
     updated: 'updatedAt',
   },
-  groups: { kind: tasks2Kinds.map(({ id }) => id) },
-  path: '/api/tasks-2',
-  records: tasks2,
+  groups: { kind: tasksKinds.map(({ id }) => id) },
+  records: tasks,
   reduce: (records, action) => {
     if (action.type === 'createSubRecord')
       return mapTasks(records, [action.parentId ?? ''], (parent) => ({
@@ -64,4 +63,16 @@ export const tasks2Resource: CollectionResource<TasksTask> = {
       }))
     return undefined
   },
+} satisfies Omit<CollectionResource<TasksTask>, 'definition' | 'path'>
+
+export const tasks1Resource: CollectionResource<TasksTask> = {
+  ...tasksResource,
+  definition: tasks1DefinitionPtBr,
+  path: '/api/tasks-1',
+}
+
+export const tasks2Resource: CollectionResource<TasksTask> = {
+  ...tasksResource,
+  definition: tasks2DefinitionPtBr,
+  path: '/api/tasks-2',
 }

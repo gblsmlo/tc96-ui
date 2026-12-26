@@ -3,19 +3,20 @@ import {
   type RecordDialogTasks1Values,
 } from '@tc96/blocks/records/record-dialog-tasks/record-dialog-tasks-1'
 import {
-  Tasks2,
-  type Tasks2Props,
+  Tasks1,
+  type Tasks1Props,
   type TasksTask,
-} from '@tc96/blocks/data/tasks/tasks-2'
+} from '@tc96/blocks/data/tasks/tasks-1'
+import { Tasks2 } from '@tc96/blocks/data/tasks/tasks-2'
 import { recordDialogTasks1PtBr } from '../../../records/record-dialog-tasks/fixtures/record-dialog-tasks-1-texts.ts'
 import {
   type CollectionCreateDialog,
   CollectionScreen,
 } from '../../shared/collection-screen.tsx'
-import { tasks2Resource } from './tasks-api.ts'
+import { tasks1Resource, tasks2Resource } from './tasks-api.ts'
 
 type TasksScreenProps = Pick<
-  Tasks2Props,
+  Tasks1Props,
   'catalogs' | 'now' | 'onAction' | 'onStateChange' | 'tags'
 > & { readonly expandedIds?: readonly string[] }
 
@@ -60,6 +61,16 @@ const createTask =
       }}
     />
   )
+
+export const Tasks1Screen = (props: TasksScreenProps) => (
+  <CollectionScreen
+    locale="pt-BR"
+    {...props}
+    block={Tasks1}
+    create={createTask(props)}
+    resource={tasks1Resource}
+  />
+)
 
 export const Tasks2Screen = (props: TasksScreenProps) => (
   <CollectionScreen

@@ -33,7 +33,7 @@ export interface TasksTask {
   priority: TasksPriority | null
   kindId: string | null
   status: TasksStatus
-  /** Drawn only by a definition with `add.subRecords` on `subtasks`, as the one of Tasks2. */
+  /** Drawn under the task in the table and the list, and counted on the Kanban card. */
   subtasks?: TasksTask[]
   tagIds: string[]
   title: string
@@ -47,7 +47,7 @@ export interface TasksRow extends TasksTask {
 }
 
 export interface TasksPartsOptions {
-  /** Draws a toggle before each title that marks the task Completed, or To do again when it is done. */
+  /** Draws a toggle before each title of the table and the list that marks the task Completed, or To do again when it is done. */
   readonly completable?: boolean
   /** ISO instant Atualizada measures today against; without it, the time of the render. */
   readonly now?: string

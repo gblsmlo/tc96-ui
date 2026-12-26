@@ -8,7 +8,4 @@ import { tasks2Definition } from './tasks-2-definition'
 export const tasks2Parts = defineCollectionParts<
   typeof tasks2Definition,
   TasksPartsOptions
->(tasks2Definition, {
-  ...tasksParts,
-  options: { ...tasksParts.options, completable: true },
-})
+>(tasks2Definition, tasksParts)

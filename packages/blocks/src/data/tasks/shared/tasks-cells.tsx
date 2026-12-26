@@ -14,16 +14,15 @@ import type {
   CollectionCell,
   CollectionCellProps,
 } from '@tc96/patterns/collection/parts'
+import { CollectionCompleteToggle } from '@tc96/patterns/collection/shared/components/collection-complete-toggle'
 import { DateProperty } from '@tc96/patterns/properties/display/date/date-property'
 import { IconLabelProperty } from '@tc96/patterns/properties/display/icon-label/icon-label-property'
 import { PeopleProperty } from '@tc96/patterns/properties/display/people/people-property'
 import { SelectProperty } from '@tc96/patterns/properties/display/select/select-property'
 import { TagsProperty } from '@tc96/patterns/properties/display/tags/tags-property'
-import { Button } from '@tc96/primitives/button'
 import {
   propertyIcons,
   statusAppearance,
-  statusColor,
 } from '@tc96/primitives/lib/vocabulary'
 import { dataPriorityAppearance } from '../../shared/properties/data-priority'
 import { dataSelectOptions } from '../../shared/properties/data-properties'
@@ -37,6 +36,11 @@ export type TasksCellProps = CollectionCellProps<
 >
 
 type TasksCell = CollectionCell<typeof tasksDefinition, TasksPartsOptions>
+
+const tasksStatusAppearance = {
+  ...statusAppearance,
+  done: { ...statusAppearance.done, weight: 'fill' },
+} as const
 
 const serializeDay = (date: Date) => calendarDateKey(calendarDateFromDate(date))
 
@@ -62,43 +66,32 @@ export const TasksStatusCell: TasksCell = ({ labels, record, report }) => (
     options={dataSelectOptions(
       tasksStatuses,
       labels.options.status,
-      statusAppearance,
+      tasksStatusAppearance,
     )}
     value={record.status}
     variant="plain"
   />
 )
 
-/** The circle before a task's title: empty until the task is done, then the Completed icon. Pressing it reports an `edit` of `status`, `done` or back to `todo`. */
+/** The complete toggle of a task: pressing it reports an `edit` of `status`, `done` or back to `todo`. */
 export function TasksCompleteToggle({
   labels,
   record,
   report,
 }: Pick<TasksCellProps, 'labels' | 'record' | 'report'>) {
-  const done = record.status === 'done'
-  const { icon: Icon } = statusAppearance[done ? 'done' : 'todo']
   return (
-    <Button
-      aria-label={`${labels.actions.complete}: ${record.title}`}
-      aria-pressed={done}
-      data-slot="tasks-complete-toggle"
-      onClick={() =>
+    <CollectionCompleteToggle
+      done={record.status === 'done'}
+      label={`${labels.actions.complete}: ${record.title}`}
+      onDoneChange={(done) =>
         report({
           field: 'status',
           id: record.id,
           type: 'edit',
-          value: done ? 'todo' : 'done',
+          value: done ? 'done' : 'todo',
         })
       }
-      size="icon-sm"
-      variant="ghost"
-    >
-      <Icon
-        aria-hidden
-        style={{ color: statusColor(done ? 'done' : 'todo') }}
-        weight={done ? 'fill' : 'regular'}
-      />
-    </Button>
+    />
   )
 }
 
