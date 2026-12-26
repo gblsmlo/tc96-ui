@@ -36,7 +36,18 @@ export const documentsDefinition = defineCollection({
     openWhen: { settled: true },
     stickyWhen: { pinned: true },
   },
-  layouts: { datatable: true, gallery: { columns: 4 } },
+  layouts: {
+    datatable: true,
+    gallery: {
+      columns: 4,
+      loading: {
+        density: 'compact',
+        eyebrow: false,
+        footerSeparator: false,
+        media: true,
+      },
+    },
+  },
   views: { all: true, items: documentsViews, saved: true },
   columns: [
     { id: 'name', size: 420, loading: 'title' },
