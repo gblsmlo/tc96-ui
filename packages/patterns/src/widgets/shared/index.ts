@@ -12,6 +12,13 @@ export { Amount } from './amount'
 export type { ProgressRingProps } from './progress-ring'
 export { clampRatio, ProgressRing } from './progress-ring'
 export type {
+  StatListAlign,
+  StatListProps,
+  StatListVariant,
+  WidgetStat,
+} from './stat-list'
+export { StatList } from './stat-list'
+export type {
   TrendIndicatorLabels,
   TrendIndicatorProps,
 } from './trend-indicator'

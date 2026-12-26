@@ -4,6 +4,7 @@ import { Button } from '@tc96/primitives/button'
 import { formatAmount } from '@tc96/core/helpers/format'
 import { getInitials } from '@tc96/core/helpers/initials'
 import { IconFrame } from '@tc96/primitives/icon-frame'
+import { StatList } from '@tc96/patterns/widgets/shared/stat-list'
 import { Widget } from '@tc96/patterns/widgets/shared/widget'
 import { cn } from '@tc96/utils'
 import { useId } from 'react'
@@ -13,7 +14,7 @@ import { CrmWidget5Skeleton } from './crm-widget-5-skeleton'
 import { defaultCrmWidget5Labels } from './labels'
 import type { CrmWidget5Props } from './types'
 
-/** Contact summary card with an avatar, name, email, status badge, a stats strip, a list of items with formatted amounts and an optional action button. Composes `Widget`, `Avatar`, `IconFrame` and `Button`. It shows its skeleton while there is no contact and no error, so a missing contact reads as loading. It never fetches or persists; the app passes the data and handles `onAction`. */
+/** Contact summary card with an avatar, name, email, status badge, a stats strip, a list of items with formatted amounts and an optional action button. Composes `Widget`, `Avatar`, `StatList`, `IconFrame` and `Button`. It shows its skeleton while there is no contact and no error, so a missing contact reads as loading. It never fetches or persists; the app passes the data and handles `onAction`. */
 export function CrmWidget5({
   actionIcon = <ChatCircleIcon />,
   className,
@@ -67,20 +68,12 @@ export function CrmWidget5({
           </div>
         </div>
         {stats.length > 0 ? (
-          <dl
+          <StatList
+            align="center"
             aria-label={labels.stats}
-            className="grid auto-cols-fr grid-flow-col divide-x rounded-lg bg-muted py-3"
-          >
-            {stats.map((stat) => (
-              <div
-                className="flex flex-col-reverse items-center gap-0.5 px-2 text-center"
-                key={stat.id}
-              >
-                <dt className="text-muted-foreground text-xs">{stat.label}</dt>
-                <dd className="font-medium tabular-nums">{stat.value}</dd>
-              </div>
-            ))}
-          </dl>
+            stats={stats}
+            variant="muted"
+          />
         ) : null}
         {items.length > 0 ? (
           <ul aria-label={labels.items} className="grid divide-y divide-dashed">

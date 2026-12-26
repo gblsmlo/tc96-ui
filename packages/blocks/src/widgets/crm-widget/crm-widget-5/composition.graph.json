@@ -21,6 +21,10 @@
     {
       "id": "Button",
       "from": "@tc96/primitives/button"
+    },
+    {
+      "id": "StatList",
+      "from": "@tc96/patterns"
     }
   ],
   "edges": [
@@ -47,6 +51,12 @@
       "child": "Button",
       "slot": "children",
       "cardinality": "many"
+    },
+    {
+      "parent": "CrmWidget5",
+      "child": "StatList",
+      "slot": "children",
+      "cardinality": "one"
     }
   ],
   "reference": "blocks-widgets-crm-widget--crm-widget-5"

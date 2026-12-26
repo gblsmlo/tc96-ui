@@ -1,12 +1,12 @@
 # Widgets pattern
 
-The shell of a dashboard widget: the surface (`Widget`, with its variants, header, menu and states), `WidgetPeriodToggle` (a header control) and the scale (`widget-scale.ts`). `WidgetActivityEntries` is content but stays for now: it draws with `ActivityEntryItem` and `useActivityNow`, which `@tc96/ui/web` does not export, and a block imports only exported names. `Amount`, `TrendIndicator` and `ProgressRing` stay here, and `IconFrame` is re-exported, because other patterns or blocks of several categories use them (`BLOCK-19`). Body content that only widget blocks use (`ExpandableList`, `StatList`, `MetricPill`) lives in `packages/blocks/src/widgets/shared/`: content is the consumer's, not the shell's. The pattern is a non-thematic shell: themed widgets live in `packages/blocks/src/widgets/`, and a new widget is a block. The consumer passes values already computed and labelled. The pattern never fetches, stores derived values or ships CSS.
+The shell of a dashboard widget: the surface (`Widget`, with its variants, header, menu and states), `WidgetPeriodToggle` (a header control) and the scale (`widget-scale.ts`). `WidgetActivityEntries` is content but stays for now: it draws with `ActivityEntryItem` and `useActivityNow`, which `@tc96/ui/web` does not export, and a block imports only exported names. `Amount`, `TrendIndicator` and `ProgressRing` stay here, and `IconFrame` is re-exported, because other patterns or blocks of several categories use them (`BLOCK-19`). `StatList` is here too (owner, 2026-12-25): a part that repeats across widget groups lives in the pattern and is shown on `Patterns/Widget/Compositions`. The other body content only widget blocks use (`ExpandableList`, `MetricPill`) still lives in `packages/blocks/src/widgets/shared/`. The pattern is a non-thematic shell: themed widgets live in `packages/blocks/src/widgets/`, and a new widget is a block. The consumer passes values already computed and labelled. The pattern never fetches, stores derived values or ships CSS.
 
 ## Map
 
 | Folder | Holds |
 | --- | --- |
-| `shared/` | `Widget`, its header, menu and period toggle, the scale and `Amount`, `TrendIndicator` and `ProgressRing`; `shared/index.ts` also re-exports `IconFrame` and `formatAmount`, so a copied pattern gets both from the widgets barrel |
+| `shared/` | `Widget`, its header, menu and period toggle, the scale and `Amount`, `TrendIndicator`, `ProgressRing` and `StatList` (label and value pairs in a `dl`, the value drawn above its label, in equal columns of one row that never wraps, each marked `data-stat`; `align="center"` centers them and `variant="muted"` puts them in a filled box, both reported as `data-align` and `data-variant`); `shared/index.ts` also re-exports `IconFrame` and `formatAmount`, so a copied pattern gets both from the widgets barrel |
 | `types/` | `TrendDirection`, `WidgetPeriodOption`, `WidgetSurfaceTone`, `WidgetTone`, used by `shared/` and the widget blocks |
 
 Import direction: `shared/` → `types/`. `shared/widget-activity-entries.tsx` also imports the `activity` pattern by file path (`components/activity-entry-item.tsx`, `composition/activity-group/`, `hooks/use-activity-now.ts`, `lib/activity-schema.ts` and the types of `core.ts`), and `shared/widget.tsx` imports `state-surface`; the registry ships those files with the `widgets` item.
@@ -30,7 +30,7 @@ Surface and regions:
 - `Widget` shows one state at a time, in the order `pending`, `error`, `empty`, content (tested). The region is named by `aria-labelledby` when the caller passes it, else by the `title`, else by `aria-label`; while a state replaces the content, a caller's `aria-labelledby` would point at nothing, so the title names the card, or the state when there is no title. The retry button exists only with `onRetry`.
 - `Widget` wraps its children in the panel: a caller writes no `CardHeader` or `CardPanel`.
 - The header exists only with `title`. It holds `action`, then the ellipsis menu of `actions`; the three props are optional and the menu renders only with all of them (`actions` not empty), so a block passes its own optional props straight through; `actionsLabel` has no default.
-- A widget with a `title` is at least 320px wide (`min-w-80`, tested); without one it has no minimum. The consumer's `className` wins.
+- A widget sets no width (owner, 2026-12-25): only `min-w-0`, so it shrinks with the column, and the container or the canvas decides how wide it is (tested). The consumer's `className` wins.
 - `density` is the only scale prop, default `comfortable`: it sets the inner space of the card and the gap between rows (`widget-scale.ts`).
 - `tone="inverted"` wraps the widget in `<div className="dark contents">` and sets `data-tone` on the root; the dark palette comes from the consumer's theme, not from the pattern.
 
@@ -66,7 +66,7 @@ No class is keyed on a `data-*` attribute (no `data-*:` or `group-data-*:` varia
 | `data-direction="up\|down\|flat"` | `[data-slot=trend-indicator]` |
 | `data-empty` | `[data-slot=progress-ring]` |
 
-- `Card` and `CardFrame` own border and shadow, and the consumer theme owns the radius. The `card` variant adds only the minimum width and `border-transparent`; the `frame` variant only the minimum width. The border is transparent, not `border-0`, so the fill area keeps its 1px inset and the `before:` highlight corner stays aligned. `border-transparent` is a neutral override. Borderless widgets separate from the page at about 1.04:1 light and 1.05:1 dark; that is a consumer token note (`--card` or shadow), not a pattern fix.
+- `Card` and `CardFrame` own border and shadow, and the consumer theme owns the radius. The `card` variant adds only `min-w-0` and `border-transparent`; the `frame` variant only `min-w-0`. The border is transparent, not `border-0`, so the fill area keeps its 1px inset and the `before:` highlight corner stays aligned. `border-transparent` is a neutral override. Borderless widgets separate from the page at about 1.04:1 light and 1.05:1 dark; that is a consumer token note (`--card` or shadow), not a pattern fix.
 - Text classes come from `widgetTextClassName`, and the main value from `widgetValueClassName`, one whole string per density: joining a size class after `leading-tight` through `cn` would drop the line height.
 - Colors only from theme tokens and the `--chart-1` to `--chart-5` variables, never palette classes. An item without `color` gets `var(--chart-${(index % 5) + 1})`.
 

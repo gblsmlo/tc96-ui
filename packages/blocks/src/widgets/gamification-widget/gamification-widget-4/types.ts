@@ -22,9 +22,7 @@ export interface GamificationWidget4Labels extends WidgetLoadLabels {
 
 /** Props of `GamificationWidget4`. */
 export interface GamificationWidget4Props
-  extends
-    Omit<ComponentProps<'section'>, 'children' | 'title'>,
-    WidgetLoadProps {
+  extends Omit<ComponentProps<'div'>, 'children' | 'title'>, WidgetLoadProps {
   /** Achievement count; the pill is hidden when omitted. */
   achievements?: { total: number; unlocked: number }
   /** Intl formatting options for the XP numbers. Defaults to a whole number. */

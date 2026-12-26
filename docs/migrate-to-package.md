@@ -244,6 +244,7 @@ A block you already installed keeps working: nothing in your repository changes.
 - `app-shell-*`, `navbar-*`, `layout-*` and `single-shell-1` left the catalog with no new name. Build the frame of the app with the `app-shell` and `navbar` patterns.
 - `empty-state-1`, `empty-state-2` and `empty-state-6` left the catalog with no new name. Build them with `StateSurface`: kind `empty` for the first and `no-result` for the second, with the buttons, links or suggested searches in `actions`, and one `StateSurface` per tab for the last. `empty-state-5` repeated `settings-integration-6`. Installed copies do not change.
 - `stats-1` to `stats-8` (`stats-finance` before) left the catalog with no new name. Build the row of numbers in a `Grid`, each one a `Widget` with `Amount` and `TrendIndicator` ([One widget surface](#14-one-widget-surface)). Installed copies do not change.
+- `finance-widget-8` (Asset Value Widget) left the catalog with no new name: one value with its change is a stat, not a widget. Build it as a `Widget` with `Amount` and `TrendIndicator` ([One widget surface](#14-one-widget-surface)). The numbers `finance-widget-9` and `-10` keep their names. Installed copies do not change.
 
 To move to a new name, install it next to the old folder, carry your edits over and delete the old folder.
 
@@ -306,7 +307,7 @@ import { FinanceWidget1 } from '@tc96/blocks/finance/widget/finance-widget-1'
 
 | Before, from `@tc96/ui` | Now | Texts moved to `labels` |
 | --- | --- | --- |
-| `AssetStatWidget` | `finance-widget-8` | `trendLabels` → `trend` |
+| `AssetStatWidget` | none since 2026-12-25: a `Widget` with `Amount` and `TrendIndicator` | none |
 | `BalanceWidget` | `finance-widget-9` | `changeLabel` → `change`, `chartLabel` → `chart`, `trendLabels` → `trend` |
 | `AssetList` and `AssetListItem` | `finance-widget-10`, with the rows in `assets` | none |
 | `ActivityFeedWidget` | `crm-widget-1` | `emptyLabel` → `empty`, `listLabel` → `list` |
@@ -333,7 +334,7 @@ import { FinanceWidget1 } from '@tc96/blocks/finance/widget/finance-widget-1'
 
 - Props with data keep their names. Texts are keys of `labels`; the keys you leave out stay in English.
 - Every widget takes `pending`, `error` and `onRetry`. A widget with one record (`crm-widget-2`, `finance-widget-5`, `gamification-widget-2` to `-4`, `productivity-widget-4`) also shows its skeleton until the record arrives.
-- Every widget is at least 320px wide (`min-w-80`). Give the column that much room, or let it scroll.
+- A widget sets no width since 2026-12-25 (it was at least 320px wide, `min-w-80`): the column it sits in decides it.
 - `ShareBar` and `XpMeter` ship with the blocks that draw them and are no longer exported by the package.
 
 ## 14. One widget surface
@@ -350,7 +351,7 @@ import { FinanceWidget1 } from '@tc96/blocks/finance/widget/finance-widget-1'
 - `density` is the only scale. The `size` of `MetricWidget` is gone: size the value with `widgetValueClassName`.
 - `ExpandableList` (with `WidgetExpandProps`), `StatList` (with `WidgetStat`) and `MetricPill` (with `MetricPillTone`) left `@tc96/ui`. They are body content, not part of the surface: they ship as source with the widget blocks that use them.
 - `WidgetActivityEntries` stays in the package and lost `expand`: wrap it in `ExpandableList` to collapse the entries.
-- `skeleton` is optional. `Widget` is at least 320px wide only when it has a `title`.
+- `skeleton` is optional. `Widget` sets no width: its container decides it.
 - From `MetricWidget`: `label` is `title`, or your own text named by `aria-labelledby` in a narrow column; `trailing` is `action`, which needs `title`, or `actions` for a menu; `change`, `changeFormat` and `trendLabels` are `value`, `format` and `labels` of `TrendIndicator`; `lowerIsBetter` goes on `TrendIndicator`.
 - `WidgetPeriodToggle` now draws the `SegmentedControl`. It is still a group of buttons with `aria-pressed`, so a test that finds them by the `button` role does not change.
 

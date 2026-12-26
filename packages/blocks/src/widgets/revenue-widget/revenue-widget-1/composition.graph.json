@@ -7,6 +7,10 @@
       "from": "@tc96/blocks/widgets/revenue-widget/revenue-widget-1"
     },
     {
+      "id": "Widget",
+      "from": "@tc96/patterns"
+    },
+    {
       "id": "Select",
       "from": "@tc96/primitives/select"
     },
@@ -36,6 +40,12 @@
     }
   ],
   "edges": [
+    {
+      "parent": "RevenueWidget1",
+      "child": "Widget",
+      "slot": "children",
+      "cardinality": "one"
+    },
     {
       "parent": "RevenueWidget1",
       "child": "Select",

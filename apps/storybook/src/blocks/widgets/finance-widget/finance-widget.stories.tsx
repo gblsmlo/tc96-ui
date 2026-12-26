@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { useState } from 'react'
 import { fn } from 'storybook/test'
 import { FinanceWidget1 as FinanceWidget1Block } from '@tc96/blocks/widgets/finance-widget/finance-widget-1'
 import { FinanceWidget2 as FinanceWidget2Block } from '@tc96/blocks/widgets/finance-widget/finance-widget-2'
@@ -7,7 +8,6 @@ import { FinanceWidget4 as FinanceWidget4Block } from '@tc96/blocks/widgets/fina
 import { FinanceWidget5 as FinanceWidget5Block } from '@tc96/blocks/widgets/finance-widget/finance-widget-5'
 import { FinanceWidget6 as FinanceWidget6Block } from '@tc96/blocks/widgets/finance-widget/finance-widget-6'
 import { FinanceWidget7 as FinanceWidget7Block } from '@tc96/blocks/widgets/finance-widget/finance-widget-7'
-import { FinanceWidget8 as FinanceWidget8Block } from '@tc96/blocks/widgets/finance-widget/finance-widget-8'
 import { FinanceWidget9 as FinanceWidget9Block } from '@tc96/blocks/widgets/finance-widget/finance-widget-9'
 import { FinanceWidget10 as FinanceWidget10Block } from '@tc96/blocks/widgets/finance-widget/finance-widget-10'
 import { financeWidget1PtBr } from '../../../vocabulary/pt-br/blocks/widgets/finance-widget/finance-widget-1.ts'
@@ -17,7 +17,6 @@ import { financeWidget4PtBr } from '../../../vocabulary/pt-br/blocks/widgets/fin
 import { financeWidget5PtBr } from '../../../vocabulary/pt-br/blocks/widgets/finance-widget/finance-widget-5.ts'
 import { financeWidget6PtBr } from '../../../vocabulary/pt-br/blocks/widgets/finance-widget/finance-widget-6.ts'
 import { financeWidget7PtBr } from '../../../vocabulary/pt-br/blocks/widgets/finance-widget/finance-widget-7.ts'
-import { financeWidget8PtBr } from '../../../vocabulary/pt-br/blocks/widgets/finance-widget/finance-widget-8.ts'
 import { financeWidget9PtBr } from '../../../vocabulary/pt-br/blocks/widgets/finance-widget/finance-widget-9.ts'
 import { financeWidget10PtBr } from '../../../vocabulary/pt-br/blocks/widgets/finance-widget/finance-widget-10.ts'
 import { movers } from './fixtures/finance-widget-7.ts'
@@ -27,15 +26,20 @@ import { financeWidget3Args } from './fixtures/finance-widget-3.tsx'
 import { financeWidget4Args } from './fixtures/finance-widget-4.tsx'
 import { financeWidget5Args } from './fixtures/finance-widget-5.tsx'
 import { financeWidget6Args } from './fixtures/finance-widget-6.tsx'
-import { financeWidget8Args } from './fixtures/finance-widget-8.tsx'
 import { financeWidget9Args } from './fixtures/finance-widget-9.tsx'
 import { financeWidget10Args } from './fixtures/finance-widget-10.tsx'
 
 const meta = {
   component: FinanceWidget1Block,
   decorators: [
-    (Story) => (
-      <div className="mx-auto w-full max-w-md">
+    (Story, { parameters }) => (
+      <div
+        className={
+          parameters.wide
+            ? 'mx-auto w-full max-w-xl'
+            : 'mx-auto w-full max-w-md'
+        }
+      >
         <Story />
       </div>
     ),
@@ -48,7 +52,6 @@ const meta = {
     FinanceWidget5: FinanceWidget5Block,
     FinanceWidget6: FinanceWidget6Block,
     FinanceWidget7: FinanceWidget7Block,
-    FinanceWidget8: FinanceWidget8Block,
     FinanceWidget9: FinanceWidget9Block,
     FinanceWidget10: FinanceWidget10Block,
   },
@@ -96,20 +99,33 @@ export const FinanceWidget6: StoryObj<typeof FinanceWidget6Block> = {
 export const FinanceWidget7: StoryObj<typeof FinanceWidget7Block> = {
   args: {
     movers,
-    onQueryChange: fn(),
     onRetry: fn(),
-    query: '',
+    onStatusFilterChange: fn(),
+    statusFilter: [],
   },
   name: 'FinanceWidget7',
-  render: (args) => (
-    <FinanceWidget7Block {...financeWidget7PtBr} locale="pt-BR" {...args} />
-  ),
-}
+  parameters: { wide: true },
+  render: function FinanceWidget7Story(args) {
+    const [statusFilter, setStatusFilter] = useState(args.statusFilter ?? [])
 
-export const FinanceWidget8: StoryObj<typeof FinanceWidget8Block> = {
-  args: financeWidget8Args,
-  name: 'FinanceWidget8',
-  render: (args) => <FinanceWidget8Block {...financeWidget8PtBr} {...args} />,
+    return (
+      <FinanceWidget7Block
+        {...financeWidget7PtBr}
+        locale="pt-BR"
+        {...args}
+        movers={
+          statusFilter.length
+            ? args.movers.filter((mover) => statusFilter.includes(mover.status))
+            : args.movers
+        }
+        onStatusFilterChange={(statuses) => {
+          setStatusFilter(statuses)
+          args.onStatusFilterChange?.(statuses)
+        }}
+        statusFilter={statusFilter}
+      />
+    )
+  },
 }
 
 export const FinanceWidget9: StoryObj<typeof FinanceWidget9Block> = {

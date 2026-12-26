@@ -12,7 +12,7 @@
     },
     {
       "id": "StatList",
-      "from": "@tc96/blocks/widgets/shared/stat-list"
+      "from": "@tc96/patterns"
     },
     {
       "id": "Amount",

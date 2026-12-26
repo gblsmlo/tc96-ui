@@ -17,6 +17,10 @@
     {
       "id": "ExpandableList",
       "from": "@tc96/blocks/widgets/shared/expandable-list"
+    },
+    {
+      "id": "Gauge",
+      "from": "@tc96/primitives/gauge"
     }
   ],
   "edges": [
@@ -37,6 +41,12 @@
       "child": "ExpandableList",
       "slot": "children",
       "cardinality": "one"
+    },
+    {
+      "parent": "ExpandableList",
+      "child": "Gauge",
+      "slot": "children",
+      "cardinality": "many"
     }
   ],
   "reference": "blocks-widgets-crm-widget--crm-widget-4"

@@ -1,7 +1,8 @@
 'use client'
 
 import { formatAmount } from '@tc96/core/helpers/format'
-import type { ReactElement } from 'react'
+import { Gauge } from '@tc96/primitives/gauge'
+import { type ReactElement, useId } from 'react'
 import { Amount } from '@tc96/patterns/widgets/shared/amount'
 import { ExpandableList } from '../../shared/expandable-list'
 import { Widget } from '@tc96/patterns/widgets/shared/widget'
@@ -29,6 +30,7 @@ export function CrmWidget4({
   ...props
 }: Readonly<CrmWidget4Props>): ReactElement {
   const labels = { ...defaultCrmWidget4Labels, ...labelsProp }
+  const stagesId = useId()
   const total = stages.reduce((sum, stage) => sum + Math.max(0, stage.value), 0)
   const peak = stages.reduce((max, stage) => Math.max(max, stage.value), 0)
 
@@ -66,7 +68,7 @@ export function CrmWidget4({
           >
             {shown.map((stage, index) => {
               const share = total ? Math.max(0, stage.value) / total : 0
-              const width = peak ? (Math.max(0, stage.value) / peak) * 100 : 0
+              const labelId = `${stagesId}-${stage.id}`
               return (
                 <li
                   className="grid gap-2"
@@ -75,7 +77,9 @@ export function CrmWidget4({
                 >
                   <div className="flex items-baseline justify-between gap-3">
                     <span className="flex min-w-0 items-baseline gap-1.5">
-                      <span className="truncate text-sm">{stage.label}</span>
+                      <span className="truncate text-sm" id={labelId}>
+                        {stage.label}
+                      </span>
                       <span className="text-muted-foreground text-xs tabular-nums">
                         {labels.count(stage.count)}
                       </span>
@@ -84,18 +88,13 @@ export function CrmWidget4({
                       {formatAmount(stage.value, format)}
                     </span>
                   </div>
-                  <div
-                    aria-hidden="true"
-                    className="h-2 overflow-hidden rounded-full bg-muted"
-                  >
-                    <div
-                      className="h-full rounded-full transition-[width] duration-slow"
-                      style={{
-                        backgroundColor: stageColor(stage, index),
-                        width: `${width}%`,
-                      }}
-                    />
-                  </div>
+                  <Gauge
+                    aria-labelledby={labelId}
+                    color={stageColor(stage, index)}
+                    data-slot="pipeline-meter"
+                    max={Math.max(peak, 1)}
+                    value={Math.max(0, stage.value)}
+                  />
                   <span className="sr-only">
                     {formatAmount(share, {
                       style: 'percent',

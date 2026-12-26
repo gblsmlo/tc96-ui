@@ -12,7 +12,6 @@ const { FinanceWidget4 } = await import('./finance-widget-4')
 const { FinanceWidget5 } = await import('./finance-widget-5')
 const { FinanceWidget6 } = await import('./finance-widget-6')
 const { FinanceWidget7 } = await import('./finance-widget-7')
-const { FinanceWidget8 } = await import('./finance-widget-8')
 const { FinanceWidget9 } = await import('./finance-widget-9')
 const { FinanceWidget10 } = await import('./finance-widget-10')
 
@@ -147,34 +146,20 @@ test('a cash flow takes an action in the header and totals its periods', () => {
   ).toEqual(['$20.00', '$30.00', '-$10.00'])
 })
 
-test('no asset at all and no asset found are different states', () => {
-  const { rerender } = render(
-    <FinanceWidget7 movers={[]} onQueryChange={() => {}} query="" />,
-  )
+test('no asset at all and no asset under a status are different states', () => {
+  const { rerender } = render(<FinanceWidget7 movers={[]} />)
   expect(screen.getByText('No assets')).toBeTruthy()
+  expect(screen.queryByRole('button', { name: 'Filter' })).toBeNull()
 
-  rerender(<FinanceWidget7 movers={[]} onQueryChange={() => {}} query="x" />)
+  rerender(
+    <FinanceWidget7
+      movers={[]}
+      onStatusFilterChange={() => {}}
+      statusFilter={['halted']}
+    />,
+  )
   expect(screen.getByText('No assets found')).toBeTruthy()
-  expect(screen.getByRole('searchbox', { name: 'Search assets' })).toBeTruthy()
-})
-
-test('the name and the symbol of an asset name its card', () => {
-  render(<FinanceWidget8 label="Rate" name="Zcash" symbol="ZEC" value={12} />)
-
-  expect(screen.getByRole('region', { name: 'Zcash ZEC' }).textContent).toBe(
-    'Zcash ZECRate$12.00',
-  )
-})
-
-test('an inverted asset card is scoped to the dark palette', () => {
-  render(
-    <FinanceWidget8 label="Rate" name="Zcash" tone="inverted" value={12} />,
-  )
-  const card = screen.getByRole('region', { name: 'Zcash' })
-
-  expect(card.getAttribute('data-widget')).toBe('asset-stat')
-  expect(card.getAttribute('data-tone')).toBe('inverted')
-  expect(card.parentElement?.classList).toContain('dark')
+  expect(screen.getByRole('button', { name: 'Filter (1)' })).toBeTruthy()
 })
 
 test('the balance takes an action in the header and names its chart', () => {
@@ -244,20 +229,7 @@ test.each([
   ],
   [
     'FinanceWidget7',
-    (state: object) => (
-      <FinanceWidget7
-        movers={[]}
-        onQueryChange={() => {}}
-        query=""
-        {...state}
-      />
-    ),
-  ],
-  [
-    'FinanceWidget8',
-    (state: object) => (
-      <FinanceWidget8 label="Rate" name="Zcash" value={0} {...state} />
-    ),
+    (state: object) => <FinanceWidget7 movers={[]} {...state} />,
   ],
   [
     'FinanceWidget9',

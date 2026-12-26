@@ -3,7 +3,7 @@ import {
   type AmountFormatOptions,
   formatAmount,
 } from '@tc96/core/helpers/format'
-import { cn } from '@tc96/utils'
+import { Widget } from '@tc96/patterns/widgets/shared/widget'
 import type { ReactElement } from 'react'
 import { MetricPill } from '../../shared/metric-pill'
 import {
@@ -21,7 +21,7 @@ const defaultFormat: AmountFormatOptions = {
   style: 'decimal',
 }
 
-/** Compact bar with level, XP meter, streak and achievements. */
+/** Untitled `Widget` with one row: level, XP meter, streak and achievements. */
 export function GamificationWidget4({
   achievements,
   className,
@@ -38,70 +38,71 @@ export function GamificationWidget4({
   const labels = { ...defaultGamificationWidget4Labels, ...labelsProp }
 
   return (
-    <section
+    <Widget
       aria-label={labels.title}
-      className={cn(
-        'flex min-w-80 items-center gap-3 rounded-full border border-border/80 bg-card py-1.5 ps-1.5 pe-2 text-card-foreground',
-        !pending && error && 'ps-5',
-        className,
-      )}
+      className={className}
       data-widget="progress-hud"
+      density="compact"
       {...props}
     >
-      {pending || error || level === undefined || !xp ? (
-        <InlineLoadState
-          error={!pending && error}
-          labels={labels}
-          onRetry={onRetry}
-          skeleton={<GamificationWidget4Skeleton />}
-        />
-      ) : (
-        <>
-          <ProgressRing
-            className="size-10"
-            ratio={clampRatio(xp.current, xp.target)}
-          >
-            <span className="font-semibold text-sm tabular-nums">{level}</span>
-          </ProgressRing>
-          <div className="grid min-w-24 flex-1 gap-1">
-            <div className="flex items-baseline justify-between gap-2 text-xs">
-              <span className="font-medium">{labels.level(level)}</span>
-              <span className="text-muted-foreground tabular-nums">
-                {formatAmount(xp.current, format)}/
-                {formatAmount(xp.target, format)} XP
+      <div className="flex items-center gap-3">
+        {pending || error || level === undefined || !xp ? (
+          <InlineLoadState
+            error={!pending && error}
+            labels={labels}
+            onRetry={onRetry}
+            skeleton={<GamificationWidget4Skeleton />}
+          />
+        ) : (
+          <>
+            <ProgressRing
+              className="size-10"
+              ratio={clampRatio(xp.current, xp.target)}
+            >
+              <span className="font-semibold text-sm tabular-nums">
+                {level}
               </span>
+            </ProgressRing>
+            <div className="grid min-w-24 flex-1 gap-1">
+              <div className="flex items-baseline justify-between gap-2 text-xs">
+                <span className="font-medium">{labels.level(level)}</span>
+                <span className="text-muted-foreground tabular-nums">
+                  {formatAmount(xp.current, format)}/
+                  {formatAmount(xp.target, format)} XP
+                </span>
+              </div>
+              <XpMeter
+                aria-label={labels.meter(level + 1)}
+                className="w-full"
+                current={xp.current}
+                target={xp.target}
+              />
             </div>
-            <XpMeter
-              aria-label={labels.meter(level + 1)}
-              className="w-full"
-              current={xp.current}
-              target={xp.target}
-            />
-          </div>
-          {streakDays === undefined ? null : (
-            <MetricPill
-              className="shrink-0"
-              data-slot="hud-streak"
-              tone="warning"
-            >
-              <FireIcon aria-hidden="true" />
-              {streakDays}
-              <span className="sr-only"> {labels.streak(streakDays)}</span>
-            </MetricPill>
-          )}
-          {achievements ? (
-            <MetricPill
-              className="shrink-0"
-              data-slot="hud-achievements"
-              tone="primary"
-            >
-              <TrophyIcon aria-hidden="true" />
-              {achievements.unlocked}/{achievements.total}
-              <span className="sr-only"> {labels.achievements}</span>
-            </MetricPill>
-          ) : null}
-        </>
-      )}
-    </section>
+            {streakDays === undefined ? null : (
+              <MetricPill
+                className="shrink-0"
+                data-slot="hud-streak"
+                tone="warning"
+              >
+                <FireIcon aria-hidden="true" />
+                {streakDays}
+                <span className="sr-only"> {labels.streak(streakDays)}</span>
+              </MetricPill>
+            )}
+            {achievements ? (
+              <MetricPill
+                className="shrink-0"
+                data-slot="hud-achievements"
+                tone="primary"
+              >
+                <TrophyIcon aria-hidden="true" />
+                {achievements.unlocked}/{achievements.total}
+                <span className="sr-only"> {labels.achievements}</span>
+              </MetricPill>
+            ) : null}
+          </>
+        )}
+      </div>
+    </Widget>
   )
 }

@@ -5,7 +5,7 @@ import type { ReactElement, ReactNode } from 'react'
 import { BarChart } from '@tc96/patterns/charts/bar-chart'
 import { ChartLegend } from '@tc96/patterns/charts/chart-legend'
 import { Amount } from '@tc96/patterns/widgets/shared/amount'
-import { StatList } from '../../shared/stat-list'
+import { StatList } from '@tc96/patterns/widgets/shared/stat-list'
 import { Widget } from '@tc96/patterns/widgets/shared/widget'
 import { FinanceWidget2Skeleton } from './finance-widget-2-skeleton'
 import { defaultFinanceWidget2Labels } from './labels'
@@ -57,7 +57,7 @@ export function FinanceWidget2({
       {...props}
     >
       <StatList
-        className="justify-center text-center"
+        align="center"
         stats={[
           { id: 'income', label: labels.income, value: amount(income) },
           { id: 'expenses', label: labels.expenses, value: amount(expenses) },

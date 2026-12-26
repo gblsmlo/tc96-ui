@@ -3,7 +3,7 @@ import { List } from '@tc96/patterns/list/composition/list/list'
 import { StateSurface } from '@tc96/patterns/state-surface/composition/state-surface/state-surface'
 import { Amount } from '@tc96/patterns/widgets/shared/amount'
 import { TrendIndicator } from '@tc96/patterns/widgets/shared/trend-indicator'
-import { cn } from '@tc96/utils'
+import { Widget } from '@tc96/patterns/widgets/shared/widget'
 import { widgetLoadState } from '../../shared/load-state'
 import { defaultKpiWidget1Labels } from './labels'
 import { KpiWidget1Skeleton } from './kpi-widget-1-skeleton'
@@ -21,7 +21,7 @@ function amountFormat(
   return { locale, style: 'decimal' as const }
 }
 
-/** List of business metrics: one `List` row per metric with its value as an `Amount` and, when it has a `change`, a `TrendIndicator`. Composes `List`, `Amount`, `TrendIndicator` and `StateSurface`. It never fetches or formats on its own beyond the locale: the app passes prepared metrics. Loading, error and empty are its own; the precedence is `pending`, then `error`, then empty. */
+/** List of business metrics in a `Widget`: one `List` row per metric with its value as an `Amount` and, when it has a `change`, a `TrendIndicator`. Composes `Widget`, `List`, `Amount`, `TrendIndicator` and `StateSurface`. It never fetches or formats on its own beyond the locale: the app passes prepared metrics. Loading, error and empty are its own; the precedence is `pending`, then `error`, then empty. */
 export function KpiWidget1({
   error,
   onRetry,
@@ -43,63 +43,63 @@ export function KpiWidget1({
 
   if (loadState)
     return (
-      <section aria-label={labels.title} className={className}>
+      <Widget className={className} title={labels.title}>
         {loadState}
-      </section>
+      </Widget>
     )
 
   if (metrics.length === 0) {
     return (
-      <StateSurface
-        className={className}
-        description={labels.emptyDescription}
-        kind="empty"
-        title={labels.emptyTitle}
-      />
+      <Widget className={className} title={labels.title}>
+        <StateSurface
+          description={labels.emptyDescription}
+          kind="empty"
+          title={labels.emptyTitle}
+        />
+      </Widget>
     )
   }
 
   return (
-    <ul
-      aria-label={labels.title}
-      className={cn('grid list-none gap-2', className)}
-    >
-      {metrics.map((metric) => (
-        <List
-          actions={
-            <span className="flex items-center gap-3">
-              <Amount
-                className="font-medium text-sm"
-                format={amountFormat(metric.kind, currency, locale)}
-                value={metric.value}
-              />
-              {metric.change === undefined ? null : (
-                <TrendIndicator
-                  className="min-w-18 justify-end"
-                  format={{
-                    locale,
-                    maximumFractionDigits: 1,
-                    style: 'percent',
-                  }}
-                  labels={labels.trend}
-                  value={metric.change}
+    <Widget className={className} title={labels.title}>
+      <ul aria-label={labels.title} className="grid list-none gap-2">
+        {metrics.map((metric) => (
+          <List
+            actions={
+              <span className="flex items-center gap-3">
+                <Amount
+                  className="font-medium text-sm"
+                  format={amountFormat(metric.kind, currency, locale)}
+                  value={metric.value}
                 />
-              )}
-            </span>
-          }
-          description={metric.description}
-          icon={
-            metric.icon ?? (
-              <span className="font-medium text-xs">
-                {getInitials(metric.name)}
+                {metric.change === undefined ? null : (
+                  <TrendIndicator
+                    className="min-w-18 justify-end"
+                    format={{
+                      locale,
+                      maximumFractionDigits: 1,
+                      style: 'percent',
+                    }}
+                    labels={labels.trend}
+                    value={metric.change}
+                  />
+                )}
               </span>
-            )
-          }
-          key={metric.id}
-          render={<li data-metric={metric.id} />}
-          title={metric.name}
-        />
-      ))}
-    </ul>
+            }
+            description={metric.description}
+            icon={
+              metric.icon ?? (
+                <span className="font-medium text-xs">
+                  {getInitials(metric.name)}
+                </span>
+              )
+            }
+            key={metric.id}
+            render={<li data-metric={metric.id} />}
+            title={metric.name}
+          />
+        ))}
+      </ul>
+    </Widget>
   )
 }

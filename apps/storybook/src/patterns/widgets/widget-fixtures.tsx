@@ -2,6 +2,7 @@ import { CurrencyDollarIcon } from '@phosphor-icons/react'
 import {
   Amount,
   IconFrame,
+  StatList,
   TrendIndicator,
   type WidgetAction,
   WidgetPeriodToggle,
@@ -45,23 +46,15 @@ export const salesActions = [
 ] satisfies WidgetAction[]
 
 const salesStats = [
-  { label: 'Open', value: '312' },
-  { label: 'Won', value: '946' },
-  { label: 'Lost', value: '26' },
+  { id: 'open', label: 'Open', value: '312' },
+  { id: 'won', label: 'Won', value: '946' },
+  { id: 'lost', label: 'Lost', value: '26' },
 ]
 
-export const salesIndicators = (
-  <dl className="flex flex-wrap gap-x-4 gap-y-3">
-    {salesStats.map((stat) => (
-      <div
-        className="grid gap-1 not-first:border-border/40 not-first:border-s not-first:ps-4"
-        key={stat.label}
-      >
-        <dt className={widgetTextClassName.label}>{stat.label}</dt>
-        <dd className={widgetTextClassName.statValue}>{stat.value}</dd>
-      </div>
-    ))}
-  </dl>
+export const salesIndicators = <StatList stats={salesStats} />
+
+export const salesIndicatorsMuted = (
+  <StatList align="center" stats={salesStats} variant="muted" />
 )
 
 export const widgetArgs = {

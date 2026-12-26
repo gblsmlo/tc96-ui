@@ -7,6 +7,7 @@ const { act, cleanup, fireEvent, render, screen } =
 const {
   Amount,
   ProgressRing,
+  StatList,
   TrendIndicator,
   Widget,
   widgetGapClassName,
@@ -273,19 +274,18 @@ test.each(['card', 'frame'] as const)(
   },
 )
 
-test('only a titled widget has a minimum width, and className wins', () => {
-  const { rerender } = render(<Widget className="w-full" title="Deals" />)
+test('a widget sets no width of its own, with or without a title', () => {
+  const { rerender } = render(<Widget title="Deals" />)
   const widget = () => screen.getByRole('region', { name: 'Deals' })
-  expect(widget().classList).toContain('min-w-80')
-  expect(widget().classList).toContain('w-full')
+  const widths = () =>
+    [...widget().classList].filter((name) => /^(min-w|max-w|w)-/.test(name))
+  expect(widths()).toEqual(['min-w-0'])
 
   rerender(<Widget aria-label="Deals" />)
-  expect(widget().classList).not.toContain('min-w-80')
-  expect(widget().classList).toContain('min-w-0')
+  expect(widths()).toEqual(['min-w-0'])
 
-  rerender(<Widget className="min-w-40" title="Deals" />)
-  expect(widget().classList).toContain('min-w-40')
-  expect(widget().classList).not.toContain('min-w-80')
+  rerender(<Widget className="min-w-40" title="Deals" variant="frame" />)
+  expect(widths()).toEqual(['min-w-40'])
 })
 
 test('the period toggle is a segmented control that emits only a new period', async () => {
@@ -317,4 +317,38 @@ test('the period toggle is a segmented control that emits only a new period', as
 
   fireEvent.click(screen.getByRole('button', { name: 'Week' }))
   expect(onValueChange.mock.calls).toEqual([['week']])
+})
+
+test('each stat pairs its label with its value', () => {
+  render(
+    <StatList
+      stats={[
+        { id: 'current', label: 'This month', value: '$12,450' },
+        { id: 'previous', label: 'Last month', value: '$10,230' },
+      ]}
+    />,
+  )
+
+  expect(
+    screen
+      .getAllByRole('term')
+      .map((term) => [term.textContent, term.nextElementSibling?.textContent]),
+  ).toEqual([
+    ['This month', '$12,450'],
+    ['Last month', '$10,230'],
+  ])
+})
+
+test('a stat list is plain and starts at the left until asked otherwise', () => {
+  const stats = [{ id: 'open', label: 'Open', value: '312' }]
+  const { container, rerender } = render(<StatList stats={stats} />)
+  const list = () => container.querySelector('[data-slot="stat-list"]')
+
+  expect(list()?.getAttribute('data-variant')).toBe('plain')
+  expect(list()?.getAttribute('data-align')).toBe('start')
+  expect(list()?.classList).not.toContain('bg-muted')
+
+  rerender(<StatList align="center" stats={stats} variant="muted" />)
+  expect(list()?.classList).toContain('bg-muted')
+  expect(list()?.classList).toContain('text-center')
 })
