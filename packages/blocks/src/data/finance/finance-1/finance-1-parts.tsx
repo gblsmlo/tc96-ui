@@ -2,10 +2,9 @@ import {
   type CollectionCellProps,
   defineCollectionParts,
 } from '@tc96/patterns/collection/parts'
-import {
-  DataSelect,
-  dataSelectOptions,
-} from '../../shared/properties/data-properties'
+import { propertyToneColor } from '@tc96/core/property-tone'
+import { IconFrame } from '@tc96/primitives/icon-frame'
+import { DataSelect } from '../../shared/properties/data-properties'
 import {
   FinanceTransferAccounts,
   financeAccountOptions,
@@ -30,12 +29,10 @@ import {
 } from '../shared/finance-fields'
 import {
   financeCategoryDirectionOf,
-  financeEntryKinds,
   financeFeeTypes,
   financeKindDirection,
   financeSituations,
 } from '../shared/finance-options'
-import { FinanceExportButton } from '../shared/finance-slots'
 import type { FinancePartsOptions } from '../shared/types'
 import { finance1Definition } from './finance-1-definition'
 
@@ -43,6 +40,19 @@ type EntryCell = CollectionCellProps<
   typeof finance1Definition,
   FinancePartsOptions
 >
+
+function EntryTitleCell({ labels, record }: EntryCell) {
+  const { icon: KindIcon, tone } = financeKindAppearance[record.kind]
+  return (
+    <span className="flex min-w-0 items-center gap-3">
+      <IconFrame color={propertyToneColor[tone]} shape="rounded" size="xs">
+        <KindIcon aria-hidden="true" />
+      </IconFrame>
+      <span className="sr-only">{labels.options.kind[record.kind]}</span>
+      <FinanceTitleCell record={record} />
+    </span>
+  )
+}
 
 function AccountCell(cell: EntryCell) {
   const { labels, options, record, report, texts } = cell
@@ -134,19 +144,7 @@ export const finance1Parts = defineCollectionParts<
   FinancePartsOptions
 >(finance1Definition, {
   cells: {
-    title: FinanceTitleCell,
-    kind: ({ labels, record }) => (
-      <DataSelect
-        ariaLabel={labels.columns.kind}
-        options={dataSelectOptions(
-          financeEntryKinds,
-          labels.options.kind,
-          financeKindAppearance,
-        )}
-        value={record.kind}
-        variant="plain"
-      />
-    ),
+    title: EntryTitleCell,
     feeType: ({ labels, record }) =>
       record.feeType ? (
         <DataSelect
@@ -263,6 +261,5 @@ export const finance1Parts = defineCollectionParts<
     ),
   },
   icons: financeIcons,
-  slots: { toolbarEnd: FinanceExportButton },
   options: financeDefaultOptions,
 })

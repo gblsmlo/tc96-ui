@@ -1,4 +1,5 @@
 import {
+  ArrowsClockwiseIcon,
   ArrowUUpLeftIcon,
   BriefcaseIcon,
   ChatCircleIcon,
@@ -112,6 +113,7 @@ export const financeIcons = {
   person: propertyIcons.person,
   reason: NotePencilIcon,
   refund: ArrowUUpLeftIcon,
+  reissue: ArrowsClockwiseIcon,
   service: BriefcaseIcon,
   settle: CheckCircleIcon,
   status: propertyIcons.status,

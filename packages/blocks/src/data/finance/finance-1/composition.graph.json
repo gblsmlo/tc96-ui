@@ -11,6 +11,10 @@
       "from": "@tc96/patterns"
     },
     {
+      "id": "IconFrame",
+      "from": "@tc96/primitives/icon-frame"
+    },
+    {
       "id": "TextProperty",
       "from": "@tc96/patterns"
     },
@@ -21,14 +25,6 @@
     {
       "id": "SelectProperty",
       "from": "@tc96/patterns"
-    },
-    {
-      "id": "ToolbarButton",
-      "from": "@tc96/primitives/toolbar"
-    },
-    {
-      "id": "Button",
-      "from": "@tc96/primitives/button"
     }
   ],
   "edges": [
@@ -37,6 +33,12 @@
       "child": "Collection",
       "slot": "children",
       "cardinality": "one"
+    },
+    {
+      "parent": "Finance1",
+      "child": "IconFrame",
+      "slot": "children",
+      "cardinality": "many"
     },
     {
       "parent": "Finance1",
@@ -55,18 +57,6 @@
       "child": "SelectProperty",
       "slot": "children",
       "cardinality": "many"
-    },
-    {
-      "parent": "Finance1",
-      "child": "ToolbarButton",
-      "slot": "children",
-      "cardinality": "one"
-    },
-    {
-      "parent": "Finance1",
-      "child": "Button",
-      "slot": "children",
-      "cardinality": "one"
     }
   ],
   "reference": "blocks-data-finance--finance-1"

@@ -16,10 +16,7 @@ import {
   financeChargeStatuses,
   formatFinanceDay,
 } from '../shared/finance-options'
-import {
-  FinanceExportButton,
-  FinanceTruncatedNotice,
-} from '../shared/finance-slots'
+import { FinanceTruncatedNotice } from '../shared/finance-slots'
 import type { FinanceChargeStatus, FinancePartsOptions } from '../shared/types'
 import { finance2Definition } from './finance-2-definition'
 
@@ -106,9 +103,6 @@ export const finance2Parts = defineCollectionParts<
     },
   },
   icons: financeIcons,
-  slots: {
-    beforeRecords: FinanceTruncatedNotice,
-    toolbarEnd: FinanceExportButton,
-  },
+  slots: { beforeRecords: FinanceTruncatedNotice },
   options: financeDefaultOptions,
 })

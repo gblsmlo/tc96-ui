@@ -60,6 +60,7 @@ const none: readonly never[] = []
 /** Turns the props of a finance block into the ones `Collection` takes: the options of the cells, the account catalogs and the rows in the order of the grouping. It mirrors the state it reads, the selection for Pay and the grouping for the rows. */
 export function useFinanceCollectionProps<D extends CollectionDefinition>({
   accounts = none,
+  actionState,
   catalogs,
   categories = none,
   currency = 'BRL',
@@ -154,6 +155,10 @@ export function useFinanceCollectionProps<D extends CollectionDefinition>({
   }, [definition, groupBy, mountedCatalogs, records])
   return {
     ...rest,
+    actionState: (input: Parameters<NonNullable<typeof actionState>>[0]) =>
+      exporting && input.action === 'exportSelected'
+        ? { disabled: true }
+        : actionState?.(input),
     catalogs: mountedCatalogs,
     definition,
     locale,
