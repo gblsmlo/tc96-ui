@@ -19,16 +19,8 @@
       "from": "@tc96/patterns"
     },
     {
-      "id": "ToolbarButton",
-      "from": "@tc96/primitives/toolbar"
-    },
-    {
       "id": "Alert",
       "from": "@tc96/primitives/alert"
-    },
-    {
-      "id": "Button",
-      "from": "@tc96/primitives/button"
     }
   ],
   "edges": [
@@ -52,19 +44,7 @@
     },
     {
       "parent": "Finance2",
-      "child": "ToolbarButton",
-      "slot": "children",
-      "cardinality": "one"
-    },
-    {
-      "parent": "Finance2",
       "child": "Alert",
-      "slot": "children",
-      "cardinality": "one"
-    },
-    {
-      "parent": "Finance2",
-      "child": "Button",
       "slot": "children",
       "cardinality": "one"
     }

@@ -205,7 +205,6 @@ describe('finance definitions', () => {
       client: propertyLabels.client,
       due: propertyLabels.due,
       feeType: propertyLabels.feeType,
-      kind: propertyLabels.type,
       owner: propertyLabels.owner,
       situation: propertyLabels.status,
     })

@@ -28,7 +28,6 @@ export const finance1Definition = defineCollection({
   views: { all: true, items: ['receivable', 'payable'], saved: true },
   columns: [
     { id: 'title', size: 320, loading: 'title' },
-    { id: 'kind', size: 190, hideable: true, icon: 'type' },
     { id: 'feeType', size: 170, hideable: true, icon: 'feeType' },
     { id: 'client', size: 200, hideable: true, icon: 'client' },
     { id: 'case', size: 220, hideable: true, icon: 'case' },
@@ -91,7 +90,6 @@ export const finance1Definition = defineCollection({
     'ownerId',
     'situation',
   ],
-  events: { export: collectionType<null>() },
   create: {},
   pagination: true,
   pageSizes: [10, 20, 50],
@@ -99,15 +97,7 @@ export const finance1Definition = defineCollection({
   savePreference: true,
   defaults: {
     pageSize: 20,
-    visibleColumns: [
-      'title',
-      'kind',
-      'client',
-      'case',
-      'due',
-      'situation',
-      'amount',
-    ],
+    visibleColumns: ['title', 'client', 'case', 'due', 'situation', 'amount'],
   },
   labels: {
     columns: {
@@ -118,7 +108,6 @@ export const finance1Definition = defineCollection({
       client: financeTerms.client,
       due: financeTerms.due,
       feeType: financeTerms.feeType,
-      kind: financeTerms.type,
       owner: financeTerms.owner,
       situation: financeTerms.status,
       title: 'Description',
