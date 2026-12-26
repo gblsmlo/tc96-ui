@@ -41,12 +41,20 @@ One part: `IconFrame` (`icon-frame`), a `span` through Base UI `useRender`, or t
 | --- | --- | --- |
 | `shape` | `rounded-lg` | the consumer's `--radius-lg` |
 
+### Size `xs`
+
+| Name | Selectors | Description |
+| --- | --- | --- |
+| `size` | `size-6` | 24px |
+| `shape` | `data-[shape=rounded]:rounded-sm` | `rounded-lg` would draw a circle at 24px |
+| `icon` | `[&_svg:not([class*=size-])]:size-4` | 16px; a `size-*` class on the icon wins |
+
 ### Size `sm`
 
 | Name | Selectors | Description |
 | --- | --- | --- |
 | `size` | `size-8` | 32px |
-| `icon` | `[&_svg:not([class*=size-])]:size-4` | 16px; a `size-*` class on the icon wins |
+| `icon` | `[&_svg:not([class*=size-])]:size-4` | 16px |
 
 ### Size `default`
 

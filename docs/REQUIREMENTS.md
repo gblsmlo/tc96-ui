@@ -117,7 +117,7 @@ use; its guide says when to reach for it. `es-toolkit`, `ts-pattern` and
 | d3-hierarchy | 3.1.2 | root `devDependencies` | — |
 | `@types/d3-hierarchy` | 3.1.7 | root `devDependencies` | — |
 | `@phosphor-icons/react` | 2.1.10 | root `devDependencies` | — |
-| `@thesvg/icons` | 3.4.1 | root `devDependencies`; peer of `@tc96/ui` | — |
+| `@thesvg/icons` | 3.4.1 | root `devDependencies`; `packages/blocks`; peer of `@tc96/ui` | — |
 | zod | 4.4.3 | root `devDependencies` | — |
 
 ## Consumers

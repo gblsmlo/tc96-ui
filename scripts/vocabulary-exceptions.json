@@ -120,6 +120,11 @@
     "reason": "campaigns1Definition is the React-free definition and @tc96/ui/lib/vocabulary imports Phosphor, so the Status label is repeated; campaigns-1-definition.test.ts fails when they differ from propertyLabels."
   },
   {
+    "file": "packages/blocks/src/data/campaigns/campaigns-2/campaigns-2-definition.ts",
+    "match": "the property label",
+    "reason": "campaigns2Definition is the React-free definition and @tc96/ui/lib/vocabulary imports Phosphor, so the Status label is repeated; campaigns-2-definition.test.ts fails when they differ from propertyLabels."
+  },
+  {
     "file": "packages/blocks/src/data/projects/projects-tasks-definition.ts",
     "match": "the property label",
     "reason": "projectsTasksDefinition is the React-free definition and @tc96/ui/lib/vocabulary imports Phosphor, so the Type, Priority, Status, Due date and Tags labels are repeated; projects-definition.test.ts fails when they differ from propertyLabels."
@@ -198,6 +203,11 @@
     "file": "packages/blocks/src/data/campaigns/campaigns-1/campaigns-1-definition.ts",
     "match": "the label of 'active'",
     "reason": "campaigns1Definition is the React-free definition and @tc96/ui/lib/vocabulary imports Phosphor, so the Active status option is repeated; campaigns-1-definition.test.ts fails when they differ from stateLabels."
+  },
+  {
+    "file": "packages/blocks/src/data/campaigns/campaigns-2/campaigns-2-definition.ts",
+    "match": "the label of 'active'",
+    "reason": "campaigns2Definition is the React-free definition and @tc96/ui/lib/vocabulary imports Phosphor, so the Active status option is repeated; campaigns-2-definition.test.ts fails when they differ from stateLabels."
   },
   {
     "file": "packages/blocks/src/data/support/support-1/support-1-definition.ts",

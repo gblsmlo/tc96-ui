@@ -20,6 +20,7 @@ export const iconFrameVariants = cva(
         rounded: 'rounded-lg',
       },
       size: {
+        xs: 'size-6 data-[shape=rounded]:rounded-sm [&_svg:not([class*=size-])]:size-4',
         sm: 'size-8 [&_svg:not([class*=size-])]:size-4',
         default: 'size-9 [&_svg:not([class*=size-])]:size-4.5',
         lg: 'size-11 [&_svg:not([class*=size-])]:size-5',
@@ -35,7 +36,7 @@ export const iconFrameVariants = cva(
 
 export const iconFrameShapes = ['circle', 'rounded'] as const
 export type IconFrameShape = (typeof iconFrameShapes)[number]
-export const iconFrameSizes = ['sm', 'default', 'lg', 'xl'] as const
+export const iconFrameSizes = ['xs', 'sm', 'default', 'lg', 'xl'] as const
 export type IconFrameSize = (typeof iconFrameSizes)[number]
 export const iconFrameVariantNames = ['color', 'plain'] as const
 export type IconFrameVariant = (typeof iconFrameVariantNames)[number]

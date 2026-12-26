@@ -1,10 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import { readFileSync } from 'node:fs'
-import {
-  enVocabularyLabels,
-  propertyLabels,
-  stateLabels,
-} from '@tc96/primitives/lib/vocabulary'
+import { propertyLabels, stateLabels } from '@tc96/primitives/lib/vocabulary'
 import { initialCollectionState } from '@tc96/patterns/collection/core'
 import { campaigns1Definition } from './campaigns-1-definition'
 
@@ -31,9 +27,6 @@ describe('campaigns1Definition', () => {
     )
     expect<string>(campaigns1Definition.labels.options.status.active).toBe(
       stateLabels.active,
-    )
-    expect<string>(campaigns1Definition.texts.channels.display).toBe(
-      enVocabularyLabels.viewSettings.display,
     )
   })
 

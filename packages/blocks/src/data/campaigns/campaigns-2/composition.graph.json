@@ -1,0 +1,43 @@
+{
+  "block": "data/campaigns/campaigns-2",
+  "domains": ["saas"],
+  "nodes": [
+    {
+      "id": "Campaigns2",
+      "from": "@tc96/blocks/data/campaigns/campaigns-2"
+    },
+    {
+      "id": "Collection",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "IconFrame",
+      "from": "@tc96/primitives/icon-frame"
+    },
+    {
+      "id": "KanbanCard",
+      "from": "@tc96/patterns"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "Campaigns2",
+      "child": "Collection",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Campaigns2",
+      "child": "IconFrame",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Campaigns2",
+      "child": "KanbanCard",
+      "slot": "children",
+      "cardinality": "many"
+    }
+  ],
+  "reference": "blocks-data-campaigns--campaigns-2"
+}

@@ -3,13 +3,21 @@ import {
   Campaigns1,
   type Campaigns1Props,
 } from '@tc96/blocks/data/campaigns/campaigns-1'
+import {
+  Campaigns2 as Campaigns2Block,
+  type Campaigns2Props,
+} from '@tc96/blocks/data/campaigns/campaigns-2'
 import { fn } from 'storybook/test'
 import { metaComponent } from '../../../test-utils/meta-component.ts'
 import { campaigns, pageSize } from './fixtures/campaigns.ts'
 import { campaigns1DefinitionPtBr } from './fixtures/campaigns-1-definition-texts.ts'
 import { CollectionScreen } from '../shared/collection-screen.tsx'
 import { storedStory } from '../shared/stored-story.ts'
-import { campaignsResource } from './fixtures/campaigns-api.ts'
+import { metaCampaigns } from './fixtures/campaigns-2.ts'
+import {
+  campaignsResource,
+  metaCampaignsResource,
+} from './fixtures/campaigns-api.ts'
 
 const meta = {
   args: {
@@ -17,23 +25,28 @@ const meta = {
     onStateChange: fn(),
     pageCount: Math.ceil(campaigns.length / pageSize),
     records: campaigns.slice(0, pageSize),
-    search: '',
     total: campaigns.length,
   },
   component: metaComponent<Campaigns1Props>(Campaigns1),
+  decorators: [
+    (Story) => (
+      <div className="h-[calc(100dvh-2rem)]">
+        <Story />
+      </div>
+    ),
+  ],
   parameters: {
     docs: {
       usage: `
 import { Campaigns1 } from '@tc96/blocks/data/campaigns/campaigns-1'
 
-export function CampaignsScreen({ campaigns, search, page, state, onStateChange, onAction }) {
+export function CampaignsScreen({ campaigns, page, state, onStateChange, onAction }) {
   return (
     <Campaigns1
       onAction={onAction}
       onStateChange={onStateChange}
       pageCount={page.count}
       records={campaigns}
-      search={search}
       state={state}
       total={page.total}
     />
@@ -50,6 +63,9 @@ export function CampaignsScreen({ campaigns, search, page, state, onStateChange,
       {...args}
     />
   ),
+  subcomponents: {
+    Campaigns2: metaComponent<Campaigns2Props>(Campaigns2Block),
+  },
   title: 'Blocks/Data/Campaigns',
 } satisfies Meta<Campaigns1Props>
 
@@ -66,6 +82,25 @@ export const Default: Story = {
       {...args}
       block={Campaigns1}
       resource={campaignsResource}
+    />
+  ),
+}
+
+export const Campaigns2: StoryObj<Campaigns2Props> = {
+  ...storedStory(metaCampaignsResource),
+  args: {
+    onAction: fn(),
+    onStateChange: fn(),
+    records: metaCampaigns,
+  },
+  name: 'Campaigns2',
+  render: (args) => (
+    <CollectionScreen
+      {...args}
+      block={Campaigns2Block}
+      expandedIds={['m1', 'm1-1']}
+      locale="pt-BR"
+      resource={metaCampaignsResource}
     />
   ),
 }

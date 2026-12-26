@@ -8,9 +8,9 @@ import type {
 } from '@tc96/patterns/collection/parts'
 import { type ReactNode, useMemo } from 'react'
 import { campaigns1Definition } from './campaigns-1-definition'
-import { createCampaignFormat } from './campaigns-format'
+import { createCampaignFormat } from '../shared/campaigns-format'
 import { campaigns1Parts } from './campaigns-1-parts'
-import type { CampaignPartsOptions } from './types'
+import type { CampaignPartsOptions } from '../shared/types'
 
 export type Campaigns1Props<
   D extends CollectionDefinition = typeof campaigns1Definition,
@@ -21,11 +21,9 @@ export type Campaigns1Props<
   parts?: CollectionParts<NoInfer<D>, CampaignPartsOptions>
   /** ISO currency code of the amounts; `BRL` by default. */
   currency?: string
-  /** The search text; when set, the toolbar shows the search field, which reports the `search` event on submit and when emptied. */
-  search?: string
 }
 
-/** Campaign performance as a Table built on `Collection` with `campaigns1Definition` and `campaigns1Parts` by default: spend against budget, conversions with their change, an in-cell trend line, the CPA, the ROAS against its target and the share of new buyers, with the search, Export, New campaign and the row menu. Controlled: it never fetches, filters, sorts, pages or sums; numbers arrive raw and are formatted with `locale` and `currency`. A row opens only when its record sets `openable`. A section, not a page. */
+/** Campaign performance as a Table built on `Collection` with `campaigns1Definition` and `campaigns1Parts` by default: the provider and the objective, spend against budget, impressions, CTR, CPC, results and cost per result with their change, an in-cell trend line, the ROAS against its target and the share of new buyers, with the saved views, New campaign and the selection bar, which opens, duplicates, exports and pauses the selected campaigns. Controlled: it never fetches, filters, sorts, pages or sums; numbers arrive raw and are formatted with `locale` and `currency`. A row opens only when its record sets `openable`. A section, not a page. */
 export function Campaigns1<
   const D extends CollectionDefinition = typeof campaigns1Definition,
 >(props: Campaigns1Props<D>): ReactNode {
@@ -35,7 +33,6 @@ export function Campaigns1<
     locale = 'en-US',
     parts,
     records,
-    search,
     ...rest
   } = props as unknown as Campaigns1Props<typeof campaigns1Definition>
   const base = parts ?? campaigns1Parts
@@ -44,8 +41,8 @@ export function Campaigns1<
     [currency, locale],
   )
   const mountedParts = useMemo(
-    () => ({ ...base, options: { ...base.options, format, search } }),
-    [base, format, search],
+    () => ({ ...base, options: { ...base.options, format } }),
+    [base, format],
   )
   const rows = useMemo(
     () =>

@@ -15,7 +15,7 @@ Local accessibility and usability decisions for the icon frame. The repo-wide ru
 
 ## Pointer and touch
 
-- The frame is not interactive. Sizes run from 32px (`sm`) to 56px (`xl`); a frame inside a control does not change the control's 44px hit area.
+- The frame is not interactive. Sizes run from 24px (`xs`) to 56px (`xl`); a frame inside a control does not change the control's 44px hit area.
 
 ## Verified by
 

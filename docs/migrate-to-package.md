@@ -117,7 +117,6 @@ From `@tc96/ui` 0.4.0, size and inner space are props. The copies you had used c
 | --- | --- |
 | `<Button size="xs">` | `<Button size="sm">` |
 | `<Button size="icon-xs">` | `<Button size="icon-sm">` |
-| `<IconFrame size="xs">` | `<IconFrame size="sm">` |
 | `<PersonProperty avatarSize="xs">` | `<PersonProperty>` |
 | `<Avatar className="size-6">` | `<Avatar size="sm">` |
 | `<Avatar className="size-8">` | `<Avatar>` |

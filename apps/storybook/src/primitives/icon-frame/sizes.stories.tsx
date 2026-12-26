@@ -15,6 +15,8 @@ export const All = meta.story({
   render: (args) => <IconFrameSizeRow {...args} />,
 })
 
+export const ExtraSmall = meta.story({ args: { size: 'xs' } })
+
 export const Small = meta.story({ args: { size: 'sm' } })
 
 export const Large = meta.story({ args: { size: 'lg' } })

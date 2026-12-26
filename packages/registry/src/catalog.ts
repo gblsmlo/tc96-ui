@@ -1147,7 +1147,14 @@ export const blockCatalog = {
     category: 'data',
     title: 'Campaign Performance',
     description:
-      'Campaigns in a table with spend against budget, conversions, trend and return.',
+      'Meta, Google and TikTok campaigns in a table with objective, spend against budget, results and return.',
+    domain: 'marketing',
+  },
+  'campaigns-2': {
+    category: 'data',
+    title: 'Meta Ads Structure',
+    description:
+      'The campaigns of a Meta ad account with their ad sets and ads, each level with its own settings and metrics.',
     domain: 'marketing',
   },
   projects: {
