@@ -66,7 +66,7 @@ No class is keyed on a `data-*` attribute (no `data-*:` or `group-data-*:` varia
 | `data-direction="up\|down\|flat"` | `[data-slot=trend-indicator]` |
 | `data-empty` | `[data-slot=progress-ring]` |
 
-- `Card` and `CardFrame` own border and shadow, and the consumer theme owns the radius. The `card` variant adds only `min-w-0` and `border-transparent`; the `frame` variant only `min-w-0`. The border is transparent, not `border-0`, so the fill area keeps its 1px inset and the `before:` highlight corner stays aligned. `border-transparent` is a neutral override. Borderless widgets separate from the page at about 1.04:1 light and 1.05:1 dark; that is a consumer token note (`--card` or shadow), not a pattern fix.
+- `Card` and `CardFrame` own border and shadow, and `Card` reads its radius from `--card-radius`. The `card` variant adds only `min-w-0` and `border-transparent`; the `frame` variant only `min-w-0`. The border is transparent, not `border-0`, so the fill area keeps its 1px inset and the `before:` highlight corner stays aligned. `border-transparent` is a neutral override. Borderless widgets separate from the page at about 1.04:1 light and 1.05:1 dark; that is a consumer token note (`--card` or shadow), not a pattern fix.
 - Text classes come from `widgetTextClassName`, and the main value from `widgetValueClassName`, one whole string per density: joining a size class after `leading-tight` through `cn` would drop the line height.
 - Colors only from theme tokens and the `--chart-1` to `--chart-5` variables, never palette classes. An item without `color` gets `var(--chart-${(index % 5) + 1})`.
 

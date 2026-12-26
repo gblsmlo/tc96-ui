@@ -15,5 +15,6 @@ export const documents1Definition = extendCollection(
         delete: { on: 'selection' },
       },
     },
+    remove: { columns: ['type'] },
   },
 )

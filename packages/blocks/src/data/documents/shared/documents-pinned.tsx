@@ -57,7 +57,6 @@ export function DocumentsPinned({
           return (
             <Card
               className="min-w-0 flex-row items-center gap-3 p-3"
-              data-slot="documents-pinned-item"
               key={record.id}
               render={<li />}
             >

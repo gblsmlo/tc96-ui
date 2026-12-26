@@ -130,7 +130,7 @@ export const checklistItemVariants = cva(
     },
     variants: {
       variant: {
-        card: "before:-left-9 before:absolute before:inset-y-0 before:w-9 before:content-[''] first:rounded-t-[calc(var(--card-surface-radius,var(--radius-2xl))-1px)] last:rounded-b-[calc(var(--card-surface-radius,var(--radius-2xl))-1px)]",
+        card: "before:-left-9 before:absolute before:inset-y-0 before:w-9 before:content-[''] first:rounded-t-[calc(var(--card-radius,var(--radius-lg))-1px)] last:rounded-b-[calc(var(--card-radius,var(--radius-lg))-1px)]",
         plain:
           "before:-left-9 before:absolute before:inset-y-0 before:w-9 before:content-[''] rounded-md -mx-[var(--record-group-hover-offset,0px)]",
       },

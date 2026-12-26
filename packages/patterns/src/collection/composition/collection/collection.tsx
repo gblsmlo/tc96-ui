@@ -1135,7 +1135,11 @@ export function Collection<
         {renderSlot('beforeRecords')}
       </CollectionFrameHeader>
       <CollectionFrameBody
-        className={drawnLayout === 'kanban' ? 'flex-1' : undefined}
+        className={cn(
+          drawnLayout === 'kanban'
+            ? 'flex-1'
+            : '-m-2 p-2 [--scrollbar-outset:-0.5rem]',
+        )}
         scroll={drawnLayout !== 'kanban'}
       >
         {error ? (
@@ -1152,7 +1156,12 @@ export function Collection<
               collection={collection}
               preferences={preferences}
             >
-              <div className="relative flex min-h-0 min-w-0 flex-1 flex-col">
+              <div
+                className={cn(
+                  'relative flex min-h-0 min-w-0 flex-1 flex-col',
+                  drawnLayout === 'gallery' && '-m-2',
+                )}
+              >
                 <CollectionLayoutOutlet
                   collection={collection}
                   datagrid={{

@@ -3,6 +3,7 @@
 - **Status:** Draft (decisão do dono na conversa de 2026-10-17, "use option a"; o texto espera a revisão dele)
 - **Date:** 2026-10-17
 - **Origin:** pedido do dono na conversa de 2026-10-17 ("analise como podemos eliminar a necessidade do card surface"), opção A da análise
+- **Revised:** 2026-12-26, a pedido do dono: D2, D3 e D4 deixam de valer. O `Card` lê `--card-radius`, com `--radius-lg` de reserva, e a regra `[data-slot="card"]` saiu do `styles.css` do exemplo; é a alternativa D, possível desde que o [ADR 0008](0008-ui-owned-source.md) tornou os primitivos editáveis
 - **Supersedes:** `.specs/adr/0002-card-surface-standard.md` (D1, D2, D4 (4) e (5), D6, D8 e D9 no que citam `CardSurface`); a invariante "a classe da superfície só existe em `card-surface.tsx`"
 
 ## Context

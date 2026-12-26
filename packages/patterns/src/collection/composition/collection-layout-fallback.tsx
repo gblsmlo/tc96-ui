@@ -503,7 +503,12 @@ function KanbanFallback<TRecord>({
         <div className={KANBAN_MOBILE_PANEL_CLASS}>
           {firstColumn ? renderColumn(firstColumn) : null}
         </div>
-        <ScrollArea className={KANBAN_BOARD_SCROLL_AREA_CLASS} fill scrollFade>
+        <ScrollArea
+          className={KANBAN_BOARD_SCROLL_AREA_CLASS}
+          fill
+          scrollFade
+          scrollbarGutter
+        >
           <div className={KANBAN_BOARD_CLASS}>
             {shownColumns.map(renderColumn)}
           </div>

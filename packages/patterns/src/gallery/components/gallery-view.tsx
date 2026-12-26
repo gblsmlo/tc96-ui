@@ -55,6 +55,7 @@ export function GalleryView<TRecord>({
     <ScrollArea
       className="min-w-0 flex-1"
       data-slot="gallery-view-scroll-area"
+      verticalScrollbarProps={{ className: 'mx-px' }}
       viewportProps={{
         className:
           'mask-b-from-[calc(100%-min(var(--fade-size),var(--scroll-area-overflow-y-end)))] [--fade-size:1.5rem]',

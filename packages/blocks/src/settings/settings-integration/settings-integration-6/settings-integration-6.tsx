@@ -33,7 +33,7 @@ function AppCard({
   const action = app.connected ? onDisconnect : onConnect
 
   return (
-    <Card data-slot="settings-integration-card">
+    <Card>
       <CardHeader>
         <div className="flex items-center gap-3">
           <SettingsAppLogo logo={app.logo} name={app.name} />

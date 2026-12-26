@@ -27,24 +27,29 @@ export function CalendarMonthGridFrame({
 
   return (
     <div
-      className="flex h-full min-h-0 min-w-0 flex-col overflow-hidden rounded-lg border border-border/80 bg-border/70"
+      className="group/month-grid flex h-full min-h-0 min-w-0 flex-col overflow-hidden rounded-lg border border-border/80"
       data-slot="calendar-month-grid"
     >
       <h2 className="sr-only">{gridLabel}</h2>
-      <div aria-hidden="true" className="grid grid-cols-7 gap-px">
-        {weekdayLabels.map((label) => (
-          <div
-            className="bg-background px-1.5 py-2 text-center font-medium text-muted-foreground text-xs"
-            key={label}
-          >
-            {label}
-          </div>
-        ))}
+      <div
+        aria-hidden="true"
+        className="group-has-[[data-has-overflow-y]]/month-grid:pe-2.5"
+      >
+        <div className="grid grid-cols-7 gap-px bg-border/70">
+          {weekdayLabels.map((label) => (
+            <div
+              className="bg-background px-1.5 py-2 text-center font-medium text-muted-foreground text-xs"
+              key={label}
+            >
+              {label}
+            </div>
+          ))}
+        </div>
       </div>
 
-      <ScrollArea className="min-h-0 flex-1" fill>
+      <ScrollArea className="min-h-0 flex-1" fill scrollbarGutter>
         <div
-          className="grid min-h-full"
+          className="grid min-h-full bg-border/70"
           style={{ gridTemplateRows: `repeat(${weeks.length}, 1fr)` }}
         >
           {weeks.map((week) => (

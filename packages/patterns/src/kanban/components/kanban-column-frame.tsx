@@ -227,7 +227,12 @@ export function KanbanColumnFrame<TCard>({
       />
 
       {!column.collapsed ? (
-        <ScrollArea className="min-h-0 flex-1" fill scrollFade>
+        <ScrollArea
+          className="min-h-0 flex-1"
+          fill
+          scrollFade
+          verticalScrollbarProps={{ className: 'mx-px' }}
+        >
           <div
             ref={bodyRef}
             className="grid h-full min-h-full min-w-0 max-w-full content-start gap-2 px-2 pb-2"
