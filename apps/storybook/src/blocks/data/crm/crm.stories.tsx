@@ -20,7 +20,6 @@ import {
   leadCounts,
   leadSavedViews,
   leadTags,
-  owners,
   savedViews,
   stages,
   stageValues,
@@ -36,6 +35,7 @@ import { contactsResource, leadsResource } from './fixtures/crm-api.ts'
 import { CollectionScreen } from '../shared/collection-screen.tsx'
 import type { CollectionPage } from '../shared/collection-resource.ts'
 import { Reloadable } from '../shared/reloadable.tsx'
+import { savedPreferenceStory } from '../shared/saved-preference.tsx'
 import { freshStory, storedStory } from '../shared/stored-story.ts'
 import { collectionPath } from '../shared/collection-api.ts'
 import { collectionDraftKey } from '../shared/collection-storage.ts'
@@ -109,7 +109,7 @@ type LeadsStory = StoryObj<Crm2Props>
 const leads = {
   args: {
     counts: leadCounts,
-    owners,
+    owners: contactOwners,
     records: boardLeads,
     savedViews: leadSavedViews,
     stageValues,
@@ -121,8 +121,7 @@ const leads = {
   ),
 } satisfies LeadsStory
 
-// The board's stage grouping would carry into the table; the consumer orders a grouped table by the grouping.
-const leadsTable = { groupBy: null, layout: 'datatable' } as const
+const leadsList = { groupBy: null, layout: 'list' } as const
 
 export const Crm2: LeadsStory = {
   args: leads.args,
@@ -134,9 +133,9 @@ export const Crm2: LeadsStory = {
   ),
 }
 
-export const LeadsTable: LeadsStory = {
+export const LeadsList: LeadsStory = {
   ...leads,
-  args: { ...leads.args, defaultState: leadsTable },
+  args: { ...leads.args, defaultState: leadsList },
   tags: ['!dev', '!autodocs'],
 }
 
@@ -465,7 +464,7 @@ export const LeadsReloading: LeadsStory = {
   parameters: { a11y: reloadingA11y },
   args: {
     ...leads.args,
-    defaultState: { ...leadsTable, selectedIds: [firstLead.id] },
+    defaultState: { ...leadsList, selectedIds: [firstLead.id] },
     pending: true,
   },
   play: async ({ canvasElement }) => {
@@ -511,17 +510,18 @@ export const ContactsMountOnceInTheKanban: Story = {
   tags: ['!dev', '!autodocs'],
 }
 
-export const LeadsMountOnceInTheTable: LeadsStory = {
+export const LeadsMountOnceInTheList: LeadsStory = {
   ...leads,
   args: {
     ...leads.args,
     definition: crm2DefinitionPtBr,
-    defaultState: leadsTable,
+    defaultState: leadsList,
   },
   ...mountsOnce(pendingArgs, {
     block: Crm2Block,
     footer: false,
-    mode: 'table',
+    header: true,
+    mode: 'list',
     recordText: firstLead.title,
   }),
   tags: ['!dev', '!autodocs'],
@@ -538,3 +538,138 @@ export const LeadsMountOnceInTheKanban: LeadsStory = {
   }),
   tags: ['!dev', '!autodocs'],
 }
+
+/** The board and its columns end where the screen does, whatever the number of cards. */
+const expectColumnsToFillTheScreen = async () => {
+  const slot = (name: string) => [
+    ...document.querySelectorAll<HTMLElement>(`[data-slot="${name}"]`),
+  ]
+  await waitFor(() =>
+    expect(
+      slot('kanban-column').filter((column) => column.offsetHeight > 0).length,
+    ).toBeGreaterThan(1),
+  )
+  const bottom = slot('collection')[0].getBoundingClientRect().bottom
+  for (const column of slot('kanban-column'))
+    if (column.offsetHeight > 0)
+      await expect(
+        Math.abs(column.getBoundingClientRect().bottom - bottom),
+      ).toBeLessThanOrEqual(1)
+}
+
+const inShortScreen: Decorator = (Story) => (
+  <div className="h-96">
+    <Story />
+  </div>
+)
+
+/** The records scroll inside the screen: the header and the pagination stay in place and the page does not grow. */
+const expectRecordsToScroll = async (
+  canvasElement: HTMLElement,
+  { header, viewport }: Readonly<{ header: string; viewport: string }>,
+) => {
+  const area = await waitFor(() => {
+    const node = canvasElement.querySelector<HTMLElement>(viewport)
+    if (!node) throw new Error('The records are not on screen')
+    return node
+  })
+  await waitFor(() =>
+    expect(area.scrollHeight).toBeGreaterThan(area.clientHeight),
+  )
+  const topOf = (selector: string) =>
+    Math.round(
+      canvasElement.querySelector(selector)?.getBoundingClientRect().top ??
+        Number.NaN,
+    )
+  const pagination = '[data-slot="collection-pagination"]'
+  const before = [topOf(header), topOf(pagination)]
+  area.scrollTop = area.scrollHeight
+  await waitFor(() => expect(area.scrollTop).toBeGreaterThan(0))
+  await expect([topOf(header), topOf(pagination)]).toEqual(before)
+  const screenBottom = canvasElement
+    .querySelector('[data-slot="collection"]')
+    ?.getBoundingClientRect().bottom
+  await expect(
+    canvasElement.querySelector(pagination)?.getBoundingClientRect().bottom,
+  ).toBeLessThanOrEqual((screenBottom ?? 0) + 1)
+}
+
+export const ContactsColumnsFillTheScreen: Story = {
+  args: {
+    defaultState: { groupBy: 'stage', layout: 'kanban' },
+    definition: crm1DefinitionPtBr,
+    records: [firstContact],
+  },
+  decorators: [inViewport],
+  play: expectColumnsToFillTheScreen,
+  tags: ['!dev', '!autodocs'],
+}
+
+export const LeadsColumnsFillTheScreen: LeadsStory = {
+  ...leads,
+  args: { ...leads.args, records: [firstLead] },
+  decorators: [inViewport],
+  play: expectColumnsToFillTheScreen,
+  tags: ['!dev', '!autodocs'],
+}
+
+export const ContactsScrollInTheTable: Story = {
+  args: {
+    defaultState: { layout: 'datatable' },
+    definition: crm1DefinitionPtBr,
+  },
+  decorators: [inShortScreen],
+  play: ({ canvasElement }) =>
+    expectRecordsToScroll(canvasElement, {
+      header: 'thead',
+      viewport: '[data-slot="data-table-viewport"]',
+    }),
+  tags: ['!dev', '!autodocs'],
+}
+
+export const LeadsScrollInTheList: LeadsStory = {
+  ...leads,
+  args: { ...leads.args, defaultState: leadsList, pageCount: 1, total: 10 },
+  decorators: [inShortScreen],
+  play: ({ canvasElement }) =>
+    expectRecordsToScroll(canvasElement, {
+      header: '[data-slot="list-view-header"]',
+      viewport: '[data-slot="list-view"] [data-slot="scroll-area-viewport"]',
+    }),
+  tags: ['!dev', '!autodocs'],
+}
+
+export const LeadsCardOffersWhatTheContactCardDoes: LeadsStory = {
+  ...leads,
+  args: { ...leads.args, records: [firstLead] },
+  play: async ({ args, canvasElement }) => {
+    const { id, relatedCounts, summary, title } = firstLead
+    const canvas = within(canvasElement)
+    const cardSummary = await canvas.findByText(String(summary))
+    await expect(
+      cardSummary.getBoundingClientRect().height,
+    ).toBeLessThanOrEqual(
+      2 * Number.parseFloat(getComputedStyle(cardSummary).lineHeight) + 1,
+    )
+    await userEvent.click(
+      canvas.getByRole('button', {
+        name: `Tarefas de ${title}: ${relatedCounts.task}`,
+      }),
+    )
+    await userEvent.click(
+      await screen.findByRole('menuitem', { name: 'Criar tarefa' }),
+    )
+    await expect(args.onAction).toHaveBeenLastCalledWith({
+      event: 'createRelated',
+      payload: { id, kind: 'task' },
+      type: 'event',
+    })
+  },
+  tags: ['!dev', '!autodocs'],
+}
+
+export const LeadsSaveThePreference: LeadsStory = savedPreferenceStory(
+  leadsResource,
+  { groupBy: null, layout: 'list', pageSize: 50 },
+  Crm2,
+)

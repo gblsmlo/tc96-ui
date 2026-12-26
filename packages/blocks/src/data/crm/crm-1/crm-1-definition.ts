@@ -11,7 +11,6 @@ import {
 import type { CrmContactsRecord, CrmContactsRelated } from './types'
 
 const stageLabel = 'Stage'
-const tagsLabel = 'Tags'
 
 export const crm1Definition = defineCollection({
   key: 'crm-contacts',
@@ -25,9 +24,9 @@ export const crm1Definition = defineCollection({
     kanban: {
       groupBy: 'stage',
       fields: [
+        { id: 'kind' },
         { id: 'email', interactive: true },
         { id: 'phone', interactive: true },
-        { id: 'tags' },
       ],
     },
   },
@@ -35,12 +34,11 @@ export const crm1Definition = defineCollection({
   sorts: crmContactsSorts,
   columns: [
     { id: 'name', size: 240, loading: 'title' },
-    { id: 'kind', size: 120, loading: 'text' },
+    { id: 'kind', size: 120, loading: 'text', icon: 'kind' },
     { id: 'stage', size: 170, loading: 'badge' },
     { id: 'email', size: 250, loading: 'text', icon: 'email' },
     { id: 'phone', size: 190, loading: 'text', icon: 'phone' },
     { id: 'document', size: 220, loading: 'text' },
-    { id: 'tags', size: 110, loading: 'badge', icon: 'tags' },
   ],
   filters: {
     stage: { options: 'stages', icon: 'stage' },
@@ -88,12 +86,11 @@ export const crm1Definition = defineCollection({
       email: 'Email',
       phone: 'Phone',
       document: 'CPF or CNPJ',
-      tags: tagsLabel,
     },
     filters: {
       stage: stageLabel,
       archived: 'Archived',
-      tags: tagsLabel,
+      tags: 'Tags',
       lead: 'Leads',
     },
     options: {
@@ -132,7 +129,6 @@ export const crm1Definition = defineCollection({
     noOwner: 'No owner',
     noPhone: 'No phone',
     noStage: 'No stage',
-    noTags: 'No tags',
     owner: 'Owner',
     pagination: 'Contacts pagination',
     person: 'Person',

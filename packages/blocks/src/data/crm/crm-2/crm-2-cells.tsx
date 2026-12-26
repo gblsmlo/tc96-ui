@@ -11,17 +11,15 @@ import type {
   CollectionRecordProps,
   CollectionSlotProps,
 } from '@tc96/patterns/collection/parts'
-import { TagsProperty } from '@tc96/patterns/properties/display/tags/tags-property'
+import { DateProperty } from '@tc96/patterns/properties/display/date/date-property'
 import { TextProperty } from '@tc96/patterns/properties/display/text/text-property'
+import { DataCollectionListRow } from '../../shared/collection/data-collection-record-parts'
+import { DataOwner, DataSelect } from '../../shared/properties/data-properties'
 import {
-  DataCollectionKanbanCard,
-  type DataCollectionKanbanField,
-} from '../../shared/collection/data-collection-record-parts'
-import {
-  DataDate,
-  DataOwner,
-  DataSelect,
-} from '../../shared/properties/data-properties'
+  CrmKanbanCard,
+  CrmPartyKindProperty,
+  useOnCrmCard,
+} from '../shared/crm-kanban-card'
 import type { crm2Definition } from './crm-2-definition'
 import {
   activeCrmLeadsStageOf,
@@ -41,12 +39,19 @@ const fill = (template: string, name: string, value: string) =>
 const moneyOf = (cents: number, currency: string, locale: string) =>
   createAmountFormatter({ currency, locale }).format(cents / 100)
 
-/** Renders the title of a lead in the table. */
+/** Renders the title of a lead. */
 export function CrmLeadsTitleCell({ record }: CrmLeadsCellProps) {
+  return <span className="block truncate font-medium">{record.title}</span>
+}
+
+/** Renders whether a lead is a person or a company. */
+export function CrmLeadsKindCell({ labels, record, texts }: CrmLeadsCellProps) {
   return (
-    <span className="block min-w-40 max-w-72 truncate font-medium">
-      {record.title}
-    </span>
+    <CrmPartyKindProperty
+      ariaLabel={labels.columns.kind}
+      texts={texts}
+      value={record.kind}
+    />
   )
 }
 
@@ -137,22 +142,17 @@ export function CrmLeadsOriginCell({
 
 /** Renders the owner of a lead; an editable lead reports an `edit` of `ownerId`. */
 export function CrmLeadsOwnerCell({
-  avatarOnly = false,
   catalogs,
   labels,
   record,
   report,
   texts,
-}: CrmLeadsCellProps & {
-  /** Shows only the avatar and edits nothing, as on the kanban card. */
-  avatarOnly?: boolean
-}) {
+}: CrmLeadsCellProps) {
   return (
     <DataOwner
       ariaLabel={labels.columns.owner}
-      avatarOnly={avatarOnly}
       onChange={
-        !avatarOnly && canEditCrmLead(record)
+        canEditCrmLead(record)
           ? (ownerId) => {
               if (ownerId !== record.ownerId)
                 report({
@@ -167,7 +167,6 @@ export function CrmLeadsOwnerCell({
       owners={catalogs.owners ?? []}
       placeholder={texts.unassigned}
       value={record.ownerId}
-      variant={avatarOnly ? 'plain' : undefined}
     />
   )
 }
@@ -180,9 +179,11 @@ export function CrmLeadsValueCell({
   texts,
 }: CrmLeadsCellProps) {
   if (record.valueCents === null)
-    return <span className="text-muted-foreground">{texts.noValue}</span>
+    return (
+      <span className="text-muted-foreground text-sm">{texts.noValue}</span>
+    )
   return (
-    <span className="tabular-nums" data-slot="crm-leads-value">
+    <span className="text-sm tabular-nums" data-slot="crm-leads-value">
       {moneyOf(record.valueCents, options.currency, locale)}
     </span>
   )
@@ -212,12 +213,14 @@ export function CrmLeadsDeadlineCell({
   texts,
   timeZone,
 }: CrmLeadsCellProps) {
+  const onCard = useOnCrmCard()
   return (
-    <DataDate
+    <DateProperty
       ariaLabel={labels.columns.nextActionAt}
-      fallback={texts.noDeadline}
+      className={onCard ? '[&_[data-slot=property-icon]]:hidden' : undefined}
+      isOverdue={Boolean(record.nextActionAt && record.nextActionOverdue)}
+      labels={{ fallback: texts.noDeadline }}
       locale={locale}
-      overdue={Boolean(record.nextActionAt && record.nextActionOverdue)}
       timeZone={timeZone}
       value={record.nextActionAt}
       variant="plain"
@@ -225,67 +228,73 @@ export function CrmLeadsDeadlineCell({
   )
 }
 
-/** Renders the tags of a lead as a count badge; nothing without tags. */
-export function CrmLeadsTagsCell({
-  catalogs,
-  labels,
+type CrmLeadsRecordProps = CollectionRecordProps<
+  typeof crm2Definition,
+  CrmLeadsPartsOptions
+>
+
+/** Renders a lead as a list row: the select box, the title that opens it and, on the right, the `fields` the collection draws from `layouts.list`. */
+export function CrmLeadsListRow({
+  fields,
+  onSelectedChange,
   record,
-}: CrmLeadsCellProps) {
-  const options = (catalogs.tags ?? [])
-    .filter((tag) => record.tagIds.includes(tag.id))
-    .map((tag) => ({ label: tag.label, value: tag.id }))
-  if (options.length === 0) return null
+  report,
+  selected,
+  texts,
+}: CrmLeadsRecordProps) {
   return (
-    <TagsProperty
-      ariaLabel={labels.columns.tags}
-      display="count"
-      options={options}
-      readOnly
-      value={options.map((option) => option.value)}
-      variant="badge"
+    <DataCollectionListRow
+      fields={fields}
+      onOpen={() => report({ id: record.id, type: 'open' })}
+      openLabel={fill(texts.openRecord, 'label', record.title)}
+      selection={
+        onSelectedChange && {
+          checked: selected,
+          label: fill(texts.selectRecord, 'label', record.title),
+          onCheckedChange: onSelectedChange,
+        }
+      }
+      title={record.title}
     />
   )
 }
 
-/** Renders a lead as a kanban card: the contact as caption, the next action, its date, the value and the tags when set, and the owner's avatar. */
-export function CrmLeadsKanbanCard(
-  props: CollectionRecordProps<typeof crm2Definition, CrmLeadsPartsOptions>,
-) {
-  const { labels, record, report, texts } = props
-  const fields: DataCollectionKanbanField[] = [
-    {
-      id: 'next-action',
-      label: labels.columns.nextAction,
-      value: <CrmLeadsNextActionCell {...props} />,
-    },
-  ]
-  if (record.nextActionAt)
-    fields.push({
-      id: 'next-action-at',
-      label: labels.columns.nextActionAt,
-      value: <CrmLeadsDeadlineCell {...props} />,
-    })
-  if (record.valueCents !== null)
-    fields.push({
-      id: 'value',
-      label: labels.columns.value,
-      value: <CrmLeadsValueCell {...props} />,
-    })
-  if (record.tagIds.length > 0)
-    fields.push({
-      id: 'tags',
-      label: labels.columns.tags,
-      value: <CrmLeadsTagsCell {...props} />,
-    })
+/** Renders a lead as the kanban card of the CRM blocks; a lead that may not be edited keeps its owner. */
+export function CrmLeadsKanbanCard({
+  fields,
+  labels,
+  options,
+  record,
+  report,
+  rowMenu,
+  texts,
+}: CrmLeadsRecordProps) {
+  const { id } = record
   return (
-    <DataCollectionKanbanCard
-      caption={record.contact ? [record.contact] : []}
+    <CrmKanbanCard
       fields={fields}
-      footer={
-        record.ownerId ? <CrmLeadsOwnerCell {...props} avatarOnly /> : undefined
+      onCreateRelated={(kind) =>
+        report({ event: 'createRelated', payload: { id, kind }, type: 'event' })
       }
-      onOpen={() => report({ id: record.id, type: 'open' })}
-      openLabel={fill(texts.openRecord, 'label', record.title)}
+      onOpen={() => report({ id, type: 'open' })}
+      onOwnerChange={
+        canEditCrmLead(record)
+          ? (value) => report({ field: 'ownerId', id, type: 'edit', value })
+          : undefined
+      }
+      onViewRelated={(kind) =>
+        report({ event: 'viewRelated', payload: { id, kind }, type: 'event' })
+      }
+      ownerId={record.ownerId}
+      owners={options.owners}
+      relatedCounts={record.relatedCounts}
+      rowMenu={rowMenu}
+      summary={record.summary}
+      texts={{
+        ...texts,
+        noOwner: texts.unassigned,
+        owner: labels.columns.owner,
+      }}
       title={record.title}
     />
   )

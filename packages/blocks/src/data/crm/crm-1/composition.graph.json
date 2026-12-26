@@ -15,10 +15,6 @@
       "from": "@tc96/patterns"
     },
     {
-      "id": "TagsProperty",
-      "from": "@tc96/patterns"
-    },
-    {
       "id": "SelectProperty",
       "from": "@tc96/patterns"
     },
@@ -45,12 +41,6 @@
     {
       "parent": "Crm1",
       "child": "TextProperty",
-      "slot": "children",
-      "cardinality": "many"
-    },
-    {
-      "parent": "Crm1",
-      "child": "TagsProperty",
       "slot": "children",
       "cardinality": "many"
     },

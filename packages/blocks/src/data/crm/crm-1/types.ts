@@ -47,5 +47,7 @@ export interface CrmContactsRecord {
   /** How many comments, documents and tasks the contact has. */
   relatedCounts: Readonly<Record<CrmContactsRelatedKind, number>>
   stageId: string | null
+  /** What the contact is about, shown on the card in up to two lines. */
+  summary: string | null
   tagIds: string[]
 }

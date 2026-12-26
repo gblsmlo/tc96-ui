@@ -1026,7 +1026,7 @@ export const blockCatalog = {
     category: 'data',
     title: 'Leads',
     description:
-      'The leads as a board by stage, owner or source, or as a table.',
+      'The leads as a board by stage, owner or source, or as a list.',
     domain: 'crm',
   },
   'documents-1': {

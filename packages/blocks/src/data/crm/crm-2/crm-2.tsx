@@ -23,9 +23,9 @@ export type Crm2Props<D extends CollectionDefinition = typeof crm2Definition> =
   Omit<CrmBlockProps<D, CrmLeadsPartsOptions, CrmLead>, 'catalogs'> & {
     /** Every stage of the pipeline: the board draws the active ones and the inactive ones that hold a lead, the filters and the Move to stage action offer the active ones. */
     stages: readonly CrmLeadsStage[]
-    /** The owners the Owner cell, filter and action offer; the board draws a column per owner that holds a lead. */
+    /** The owners the Owner cell, card, filter and action offer; the board draws a column per owner that holds a lead. */
     owners?: readonly CrmLeadsPerson[]
-    /** The tag catalog of the Tags cell and filter. */
+    /** The tag catalog of the Tags filter. */
     tags?: readonly CrmLeadsOption[]
     /** ISO currency code of the amounts; defaults to `BRL`. */
     currency?: string
@@ -37,7 +37,7 @@ export type Crm2Props<D extends CollectionDefinition = typeof crm2Definition> =
 
 const noOptions: readonly CrmLeadsOption[] = []
 
-/** Leads: the pipeline as a board by Etapa, Owner or Origem, or as Table. It builds the board catalogs from the leads on screen and drops a `move` to an inactive stage. Controlled: it never fetches, filters, sorts, pages or edits records; every gesture reaches `onStateChange` or `onAction`. */
+/** Leads: the pipeline as a board by Etapa, Owner or Origem, or as List. It builds the board catalogs from the leads on screen and drops a `move` to an inactive stage. Controlled: it never fetches, filters, sorts, pages or edits records; every gesture reaches `onStateChange` or `onAction`. */
 export function Crm2<
   const D extends CollectionDefinition = typeof crm2Definition,
 >(props: Crm2Props<D>): ReactNode {
@@ -71,11 +71,12 @@ export function Crm2<
         ...parts.options,
         boardHasMore: showsBoardNotice,
         currency,
+        owners,
         stageValues,
         stages,
       },
     }),
-    [currency, parts, showsBoardNotice, stageValues, stages],
+    [currency, owners, parts, showsBoardNotice, stageValues, stages],
   )
   // An inactive stage still draws its column while it holds leads, but takes no new ones.
   const report: typeof onAction = (action) => {
