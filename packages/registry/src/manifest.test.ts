@@ -67,7 +67,7 @@ test('selects blocks once, each with its companions', () => {
     'login-1',
   ])
   expect(selectItems(['legal-1'])).toEqual(['legal-1', 'record-dialog-legal-1'])
-  expect(selectItems(['tasks-1'])).toEqual(['tasks-1', 'record-dialog-tasks-1'])
+  expect(selectItems(['tasks-2'])).toEqual(['tasks-2', 'record-dialog-tasks-1'])
   expect(selectItems(['record-dialog-legal-1', 'legal-1'])).toEqual([
     'record-dialog-legal-1',
     'legal-1',
@@ -91,8 +91,11 @@ test('names only blocks as companions', () => {
   }
 })
 test('answers a replaced name with the blocks that took its place', () => {
-  expect(() => selectItems(['tasks'])).toThrow(
-    'tasks was replaced by tasks-1, tasks-2. Install with: tc96 add <name>',
+  expect(() => selectItems(['support'])).toThrow(
+    'support was replaced by support-1, support-2. Install with: tc96 add <name>',
+  )
+  expect(() => selectItems(['tasks-1'])).toThrow(
+    'tasks-1 was replaced by tasks-2. Install with: tc96 add tasks-2',
   )
   for (const [name, blocks] of Object.entries(replacedItems)) {
     expect(isBlock(name)).toBe(false)
@@ -309,22 +312,12 @@ test('builds login-1 with its auth shared files and the form parts from @tc96/ui
   expect(block.prompt?.kind).toBe('block')
 })
 
-test('builds each tasks item with its own folder, the shared one and no pattern file', () => {
-  for (const [item, other] of [
-    ['tasks-1', 'tasks-2'],
-    ['tasks-2', 'tasks-1'],
-  ]) {
-    const paths = built(item).files.map((file) => file.path)
-    expect(paths).toContain(`blocks/data/tasks/${item}/index.ts`)
-    expect(paths).toContain(`blocks/data/tasks/${item}/${item}-definition.ts`)
-    expect(paths).toContain('blocks/data/tasks/shared/types.ts')
-    expect(
-      paths.some(
-        (path) =>
-          path.startsWith('patterns/') || path.includes(`/tasks/${other}/`),
-      ),
-    ).toBe(false)
-  }
+test('builds tasks-2 with its own folder, the shared one and no pattern file', () => {
+  const paths = built('tasks-2').files.map((file) => file.path)
+  expect(paths).toContain('blocks/data/tasks/tasks-2/index.ts')
+  expect(paths).toContain('blocks/data/tasks/tasks-2/tasks-2-definition.ts')
+  expect(paths).toContain('blocks/data/tasks/shared/types.ts')
+  expect(paths.some((path) => path.startsWith('patterns/'))).toBe(false)
 })
 
 test('lists every pattern and ui item as published, and emits no installable item for them', () => {

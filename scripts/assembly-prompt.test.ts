@@ -18,7 +18,7 @@ test('a block keeps the shared folder and the family of its category', async () 
   expect(prompt).toContain(
     '`forgot-password-6`, `login-6`, `magic-link-6`, `reset-password-6`, `signup-6` mount the same `AuthSplitLayout`',
   )
-  expect((await buildPrompt('tasks-1')).prompt).not.toContain('mount the same')
+  expect((await buildPrompt('tasks-2')).prompt).not.toContain('mount the same')
 })
 
 test('a consumer prompt never names the Storybook or its stories', async () => {

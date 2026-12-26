@@ -15,7 +15,7 @@ One line each; the rule and its reason are in the doc named.
 Blocks (`docs/foundations/blocks.md`, `packages/blocks/src/AGENTS.md`):
 - A block is a real use case with mock data, ready to install and use (`BLOCK-01`). It applies patterns to one entity.
 - A block has no test in its stories: no `play`, no hidden test story, no story of a state or a behavior (`BLOCK-20`). Those are tested in Patterns.
-- Call a block by its id, `tasks-1`, never by its title. The number is permanent (`BLOCK-07` to `BLOCK-09`).
+- Call a block by its id, `tasks-2`, never by its title. The number is permanent (`BLOCK-07` to `BLOCK-09`).
 - A block never imports another block, never copies a pattern and never restyles its parts (`BLOCK-03`, `BLOCK-04`, `BLOCK-15`). What is missing goes into the pattern.
 - A block never fetches, stores, or reads a route or a session (`BLOCK-12`).
 

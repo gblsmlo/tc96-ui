@@ -1,7 +1,7 @@
 ---
 title: Blocks
 kind: foundation
-version: 2.7.0
+version: 2.7.1
 description: "What a block is, how it is named, when a new number is born, where it lives, what it promises and what a consumer may change, with the BLOCK-* rules. Read before adding, renaming, splitting or reviewing a block."
 origin: tc96-ui
 local-changes: []
@@ -24,9 +24,9 @@ aliases:
 8. Exceptions
 9. History
 
-The model is `Tasks1` and `Tasks2`: the same entity, two use cases, two
-numbers. `Tasks1` is a flat list of tasks; `Tasks2` has sub-tasks. Both share
-their cells and vocabulary.
+The model is `Team1` and `Team2`: the same entity, two use cases, two
+numbers. `Team1` lists the members of a team with their role; `Team2` shows how
+busy each one is.
 
 ## 1. What a block is
 
@@ -37,7 +37,7 @@ does this piece work", and has no entity.
 |---|---|---|---|
 | Primitive | no | dependency | `Button` |
 | Pattern | no | dependency | `Collection` |
-| Block | yes | source, copied | `Tasks1` |
+| Block | yes | source, copied | `Tasks2` |
 
 - **`BLOCK-01` One use case.** A block renders one entity for one use, with its
   real fields, texts and actions.
@@ -57,7 +57,7 @@ does this piece work", and has no entity.
 
 ## 2. Name
 
-A name is a group and a number: `Tasks1`, `RecordDialogTasks1`.
+A name is a group and a number: `Tasks2`, `RecordDialogTasks1`.
 
 - **`BLOCK-05` The group is the name without its number.** `record-dialog-tasks-1`
   belongs to the group `record-dialog-tasks`. The catalog sidebar shows the group
@@ -85,15 +85,15 @@ A name is a group and a number: `Tasks1`, `RecordDialogTasks1`.
 - **`BLOCK-09` One name in every place.** The forms below come from the same
   name, and no other form exists.
 
-| Place | Form | `Tasks1` | `RecordDialogTasks1` |
+| Place | Form | `Tasks2` | `RecordDialogTasks1` |
 |---|---|---|---|
-| Component | PascalCase | `Tasks1` | `RecordDialogTasks1` |
-| Props type | component + `Props` | `Tasks1Props` | `RecordDialogTasks1Props` |
-| Definition, parts or schema it exports | camelCase + role | `tasks1Definition` | `recordDialogTasks1Schema` |
-| Registry item | kebab-case | `tasks-1` | `record-dialog-tasks-1` |
-| Folder and main file | category, group, item | `data/tasks/tasks-1/tasks-1` | `records/record-dialog-tasks/record-dialog-tasks-1/record-dialog-tasks-1` |
+| Component | PascalCase | `Tasks2` | `RecordDialogTasks1` |
+| Props type | component + `Props` | `Tasks2Props` | `RecordDialogTasks1Props` |
+| Definition, parts or schema it exports | camelCase + role | `tasks2Definition` | `recordDialogTasks1Schema` |
+| Registry item | kebab-case | `tasks-2` | `record-dialog-tasks-1` |
+| Folder and main file | category, group, item | `data/tasks/tasks-2/tasks-2` | `records/record-dialog-tasks/record-dialog-tasks-1/record-dialog-tasks-1` |
 | Sidebar page | category, group in words | `Blocks/Data/Tasks` | `Blocks/Records/Tasks` |
-| Story | the component | `Tasks1` | `RecordDialogTasks1` |
+| Story | the component | `Tasks2` | `RecordDialogTasks1` |
 
 ## 3. Place in the catalog
 
@@ -121,7 +121,7 @@ A name is a group and a number: `Tasks1`, `RecordDialogTasks1`.
 | The difference is | Then |
 |---|---|
 | other records: receivables instead of entries | new number |
-| another flow: tasks with sub-tasks | new number |
+| another flow: the load of a team instead of its roles | new number |
 | list, kanban or table of the same records | same block, layout state |
 | loading, error or empty | same block, state |
 | density, order, hidden column | same block, state or definition |
@@ -179,6 +179,11 @@ is how a fix reaches every app.
   none.
 
 ## 9. History
+
+### 2.7.1
+
+The examples follow the catalog: `Tasks1` left it, so the model is `Team1` and
+`Team2`.
 
 ### 2.7.0
 

@@ -68,7 +68,7 @@ mindmap
       Importa ui e helpers
     blocks
       Uma entidade para um uso, com conteúdo real
-      Um número por caso de uso: tasks-1, tasks-2
+      Um número por caso de uso: team-1, team-2
       O consumidor edita depois de instalar
       Importa patterns por arquivo, ui e helpers
       Nunca importa outro block
@@ -123,7 +123,7 @@ Regras de desempate, na ordem:
 | Textos (padrão em inglês; o consumidor troca cada um) | do consumidor | do consumidor ou `labels` | `labels`, schema ou definição (`BLOCK-14`) | do app |
 | Testes | `play` no Storybook | `play` mais `bun test` em `core.ts` e `lib/` | axe em cada story, sem `play` (`BLOCK-20`), e o teste do item no registry | testes do app, com axe |
 | Nome no registry | nome do COSS | domínio (`record-dialog`) | `BLOCK-05` a `BLOCK-09` (`login-1`) | — |
-| Exemplo | `Button`, `IconFrame` | `collection`, `wizard`, `settings`, `app-shell` | `tasks-1`, `login-1` | `PageTasks` |
+| Exemplo | `Button`, `IconFrame` | `collection`, `wizard`, `settings`, `app-shell` | `tasks-2`, `login-1` | `PageTasks` |
 
 ## Categorias de block
 

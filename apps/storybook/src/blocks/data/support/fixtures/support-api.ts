@@ -1,6 +1,6 @@
 import type { SupportTicket } from '@tc96/blocks/data/support/support-1'
 import type { SupportRule } from '@tc96/blocks/data/support/support-2'
-import { tasksPriorities } from '@tc96/blocks/data/tasks/tasks-1'
+import { tasksPriorities } from '@tc96/blocks/data/tasks/tasks-2'
 import {
   type CollectionResource,
   rankOf,
