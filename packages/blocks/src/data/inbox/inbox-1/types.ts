@@ -1,3 +1,5 @@
+import type { CollectionIcon } from '@tc96/patterns/collection/parts'
+
 export type InboxCategory = 'court' | 'deadlines' | 'monitoring' | 'tasks'
 
 export type InboxKind =
@@ -46,6 +48,10 @@ export type InboxColumnId =
 export type InboxActionId = 'markRead' | 'open'
 
 export interface InboxPartsOptions {
+  /** Icons of the Area column, keyed by category; a category without one shows its label alone. */
+  readonly categoryIcons?: Readonly<
+    Partial<Record<InboxCategory, CollectionIcon>>
+  >
   /** Classes of each due tone, keyed by tone. */
   readonly dueToneClasses: Readonly<Record<InboxDueTone, string | undefined>>
 }

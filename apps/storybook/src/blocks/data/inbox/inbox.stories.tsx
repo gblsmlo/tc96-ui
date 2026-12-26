@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
+import type { Decorator, Meta, StoryObj } from '@storybook/react-vite'
 import {
   Inbox1 as Inbox1Block,
   type Inbox1Props,
@@ -14,11 +14,18 @@ import {
 import { entries, pageSize, readInbox } from './fixtures/inbox.ts'
 import { inbox1DefinitionPtBr } from './fixtures/inbox-1-definition-texts.ts'
 import { CollectionScreen } from '../shared/collection-screen.tsx'
-import { storedStory } from '../shared/stored-story.ts'
+import { freshStory, storedStory } from '../shared/stored-story.ts'
 import { inboxResource } from './fixtures/inbox-api.ts'
-import { savedPreferenceStory } from '../shared/saved-preference.tsx'
+import { collectionDraftKey } from '../shared/collection-storage.ts'
+import { Reloadable } from '../shared/reloadable.tsx'
 
 const { items, total } = readInbox(entries)
+
+const inViewport: Decorator = (Story) => (
+  <div className="h-[calc(100dvh-2rem)]">
+    <Story />
+  </div>
+)
 
 const meta = {
   args: {
@@ -33,7 +40,12 @@ const meta = {
     docs: {
       usage: `
 import { ScalesIcon } from '@phosphor-icons/react'
-import { Inbox1, inbox1Parts, inbox1Definition } from '@tc96/blocks/data/inbox/inbox-1'
+import {
+  Inbox1,
+  inbox1Definition,
+  inbox1Parts,
+  inboxCategoryIcons,
+} from '@tc96/blocks/data/inbox/inbox-1'
 import { extendCollection, defineCollectionParts } from '@tc96/patterns/collection/index'
 
 const view = extendCollection(inbox1Definition, {
@@ -46,7 +58,10 @@ const view = extendCollection(inbox1Definition, {
 
 const parts = defineCollectionParts(view, {
   ...inbox1Parts,
-  icons: { ...inbox1Parts.icons, court: ScalesIcon },
+  options: {
+    ...inbox1Parts.options,
+    categoryIcons: { ...inboxCategoryIcons, court: ScalesIcon },
+  },
 })
 
 export function InboxScreen({ records }) {
@@ -68,6 +83,7 @@ type Story = StoryObj<typeof meta>
 
 export const Inbox1: Story = {
   ...storedStory(inboxResource),
+  decorators: [inViewport],
   name: 'Inbox1',
   render: (args) => (
     <CollectionScreen
@@ -400,6 +416,34 @@ export const PaginationGoesToNextPage: Story = {
   tags: ['!dev', '!autodocs'],
 }
 
+export const OnlyTheRowsScroll: Story = {
+  decorators: [
+    (Story) => (
+      <div className="h-80" data-testid="screen">
+        <Story />
+      </div>
+    ),
+  ],
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    const lastEntry = await canvas.findByText(items.at(-1)?.title ?? '')
+    const toolbar = canvas.getByRole('button', { name: 'Exibição' })
+    const next = canvas.getByRole('button', { name: 'Próxima página' })
+    const topOf = (element: HTMLElement) => element.getBoundingClientRect().top
+    const before = [toolbar, next].map(topOf)
+    const { bottom } = canvas.getByTestId('screen').getBoundingClientRect()
+    await expect(next.getBoundingClientRect().bottom).toBeLessThanOrEqual(
+      bottom,
+    )
+    await expect(topOf(lastEntry)).toBeGreaterThan(bottom)
+
+    lastEntry.scrollIntoView({ block: 'nearest' })
+    await expect(topOf(lastEntry)).toBeLessThan(topOf(next))
+    await expect([toolbar, next].map(topOf)).toEqual(before)
+  },
+  tags: ['!dev', '!autodocs'],
+}
+
 export const ReceivedTimeExposesHint: Story = {
   play: async ({ canvasElement }) => {
     const trigger = within(canvasElement).getAllByRole('button', {
@@ -412,8 +456,43 @@ export const ReceivedTimeExposesHint: Story = {
   tags: ['!dev', '!autodocs'],
 }
 
-export const Inbox1SavesThePreference: Story = savedPreferenceStory(
-  inboxResource,
-  { pageSize: 50 },
-  Inbox1,
-)
+export const Inbox1SavesTheViewAndTheWayBack: Story = {
+  ...freshStory(inboxResource),
+  render: (args, context) => (
+    <Reloadable>{Inbox1.render?.(args, context)}</Reloadable>
+  ),
+  play: async () => {
+    const draft = collectionDraftKey(inbox1DefinitionPtBr)
+    const chooseView = async (from: string, to: string) => {
+      await userEvent.click(await screen.findByRole('button', { name: from }))
+      const views = within(await screen.findByRole('dialog'))
+      await userEvent.click(views.getByRole('button', { name: to }))
+      await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+    }
+    const save = async () => {
+      await userEvent.click(screen.getByRole('button', { name: 'Exibição' }))
+      await userEvent.click(
+        await screen.findByRole('menuitem', { name: 'Salvar preferência' }),
+      )
+      await waitFor(() => expect(localStorage.getItem(draft)).toBeNull())
+    }
+    const reload = () =>
+      userEvent.click(
+        screen.getByRole('button', { name: 'Recarregar a página' }),
+      )
+
+    await screen.findByText(firstEntry.title)
+    await chooseView('Todos', 'Tarefas')
+    await expect(localStorage.getItem(draft)).toContain('tasks')
+    await save()
+    await reload()
+    await screen.findByRole('button', { name: 'Tarefas' })
+
+    await chooseView('Tarefas', 'Todos')
+    await save()
+    await reload()
+    await screen.findByText(firstEntry.title)
+    await screen.findByRole('button', { name: 'Todos' })
+  },
+  tags: ['msw', '!dev', '!autodocs'],
+}

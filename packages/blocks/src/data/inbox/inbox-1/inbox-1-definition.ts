@@ -22,7 +22,7 @@ export const inbox1Definition = defineCollection({
   layouts: { datatable: true },
   views: { all: true, items: inboxCategories },
   columns: [
-    { id: 'read', size: 44, headerHidden: true, loading: 'none' },
+    { id: 'read', size: 52, headerHidden: true, loading: 'none' },
     { id: 'entry', size: 420, loading: 'title' },
     { id: 'area', size: 160, grow: true, loading: 'avatar' },
     { id: 'origin', size: 140, grow: true, loading: 'text' },
