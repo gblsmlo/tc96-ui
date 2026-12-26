@@ -2,8 +2,8 @@ import { Card, CardPanel } from '@tc96/primitives/card'
 import { Skeleton } from '@tc96/primitives/skeleton'
 import { WidgetSkeleton } from '../../shared/load-state'
 
-/** Loading placeholder of `ProductivityWidget6`, shaped like its loaded content. Rendered by the block while `pending`; it never fetches. */
-export function ProductivityWidget6Skeleton({
+/** Placeholder shapes of `MeetingCards`, shown while `pending`. */
+export function MeetingsSkeleton({
   label,
 }: Readonly<{
   /** Accessible name announced while the skeleton is busy. */

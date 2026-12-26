@@ -3640,6 +3640,13 @@
     "ProductivityWidget6Meeting",
     "ProductivityWidget6Props"
   ],
+  "block:productivity-widget-7": [
+    "ProductivityWidget7",
+    "ProductivityWidget7Action",
+    "ProductivityWidget7Labels",
+    "ProductivityWidget7Meeting",
+    "ProductivityWidget7Props"
+  ],
   "block:revenue-widget-1": [
     "RevenueWidget1",
     "RevenueWidget1Entry",

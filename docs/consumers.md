@@ -97,7 +97,7 @@ The `blocks` alias only needs to resolve when you install a block. When `helpers
 
 ## Blocks
 
-177 blocks. A block is installed and then edited. It lands in `blocks/<category>/<group>/<block>`, where the group is its name without the number, and is imported from its own folder:
+178 blocks. A block is installed and then edited. It lands in `blocks/<category>/<group>/<block>`, where the group is its name without the number, and is imported from its own folder:
 
 ```bash
 npx @tc96/cli add login-1 jobs-1
@@ -179,7 +179,7 @@ import { Jobs1 } from '@tc96/blocks/application/jobs/jobs-1'
 - `finance-widget-1` Budget Widget · `finance-widget-2` Cash Flow Widget · `finance-widget-3` Invoice Status Widget · `finance-widget-4` Market Share Widget · `finance-widget-5` Risk Score Widget · `finance-widget-6` Transactions Widget · `finance-widget-7` Market Movers Widget · `finance-widget-9` Balance History Widget · `finance-widget-10` Asset List Widget
 - `gamification-widget-1` Achievements Widget · `gamification-widget-2` Level Widget · `gamification-widget-3` Progress Footer · `gamification-widget-4` Progress Strip · `gamification-widget-5` Quests Widget · `gamification-widget-6` Streak Widget
 - `kpi-widget-1` Business Metrics Widget
-- `productivity-widget-1` Agenda Widget · `productivity-widget-2` Project Widget · `productivity-widget-3` Task Progress Widget · `productivity-widget-4` Upcoming Event Widget · `productivity-widget-5` World Clock Widget · `productivity-widget-6` Upcoming Meetings Widget
+- `productivity-widget-1` Agenda Widget · `productivity-widget-2` Project Widget · `productivity-widget-3` Task Progress Widget · `productivity-widget-4` Upcoming Event Widget · `productivity-widget-5` World Clock Widget · `productivity-widget-6` Upcoming Meetings Widget · `productivity-widget-7` Framed Upcoming Meetings Widget
 - `revenue-widget-1` Sales Ranking Widget
 - `team-widget-1` Profile Widget
 

@@ -4,7 +4,6 @@ import { Skeleton } from '@tc96/primitives/skeleton'
 export function ProductivityWidget2Skeleton() {
   return (
     <div className="grid gap-5">
-      <Skeleton className="h-4 w-full" />
       <div className="grid gap-2.5">
         {['a', 'b', 'c', 'd'].map((id) => (
           <div className="flex items-center gap-2.5" key={id}>
@@ -14,6 +13,10 @@ export function ProductivityWidget2Skeleton() {
         ))}
       </div>
       <Skeleton className="h-2 w-full rounded-full" />
+      <div className="flex items-center justify-between gap-3">
+        <Skeleton className="h-8 w-24 rounded-full" />
+        <Skeleton className="h-5 w-28" />
+      </div>
     </div>
   )
 }

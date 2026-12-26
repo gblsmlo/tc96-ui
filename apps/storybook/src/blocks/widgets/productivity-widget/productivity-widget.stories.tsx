@@ -5,6 +5,7 @@ import { ProductivityWidget3 as ProductivityWidget3Block } from '@tc96/blocks/wi
 import { ProductivityWidget4 as ProductivityWidget4Block } from '@tc96/blocks/widgets/productivity-widget/productivity-widget-4'
 import { ProductivityWidget5 as ProductivityWidget5Block } from '@tc96/blocks/widgets/productivity-widget/productivity-widget-5'
 import { ProductivityWidget6 as ProductivityWidget6Block } from '@tc96/blocks/widgets/productivity-widget/productivity-widget-6'
+import { ProductivityWidget7 as ProductivityWidget7Block } from '@tc96/blocks/widgets/productivity-widget/productivity-widget-7'
 import { fn } from 'storybook/test'
 import { productivityWidget1PtBr } from './fixtures/productivity-widget-1-texts.ts'
 import { productivityWidget2PtBr } from './fixtures/productivity-widget-2-texts.ts'
@@ -12,6 +13,7 @@ import { productivityWidget3PtBr } from './fixtures/productivity-widget-3-texts.
 import { productivityWidget4PtBr } from './fixtures/productivity-widget-4-texts.ts'
 import { productivityWidget5PtBr } from './fixtures/productivity-widget-5-texts.ts'
 import { productivityWidget6PtBr } from './fixtures/productivity-widget-6-texts.ts'
+import { productivityWidget7PtBr } from './fixtures/productivity-widget-7-texts.ts'
 import {
   productivityWidget6Meetings,
   meetingActions,
@@ -41,6 +43,7 @@ const meta = {
     ProductivityWidget4: ProductivityWidget4Block,
     ProductivityWidget5: ProductivityWidget5Block,
     ProductivityWidget6: ProductivityWidget6Block,
+    ProductivityWidget7: ProductivityWidget7Block,
   },
   title: 'Blocks/Widgets/Productivity Widget',
 } satisfies Meta<typeof ProductivityWidget1Block>
@@ -95,5 +98,18 @@ export const ProductivityWidget6: StoryObj<typeof ProductivityWidget6Block> = {
   name: 'ProductivityWidget6',
   render: (args) => (
     <ProductivityWidget6Block {...productivityWidget6PtBr} {...args} />
+  ),
+}
+
+export const ProductivityWidget7: StoryObj<typeof ProductivityWidget7Block> = {
+  args: {
+    actions: meetingActions,
+    meetings: productivityWidget6Meetings,
+    onActionSelect: fn(),
+    onJoin: fn(),
+  },
+  name: 'ProductivityWidget7',
+  render: (args) => (
+    <ProductivityWidget7Block {...productivityWidget7PtBr} {...args} />
   ),
 }

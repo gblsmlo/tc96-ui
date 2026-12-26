@@ -6,6 +6,13 @@ import { metrics } from './fixtures/kpi-widget-1.ts'
 
 const meta = {
   component: KpiWidget1Block,
+  decorators: [
+    (Story) => (
+      <div className="mx-auto w-full max-w-md">
+        <Story />
+      </div>
+    ),
+  ],
   parameters: { layout: 'padded' },
   title: 'Blocks/Widgets/KPI Widget',
 } satisfies Meta<typeof KpiWidget1Block>

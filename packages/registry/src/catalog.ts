@@ -883,14 +883,14 @@ export const blockCatalog = {
     category: 'widgets',
     title: 'Project Widget',
     description:
-      'A card with one project: summary, subtasks, progress and people.',
+      'A card with one project: summary, subtasks, progress, people and tags.',
     domain: 'productivity',
   },
   'productivity-widget-3': {
     category: 'widgets',
     title: 'Task Progress Widget',
     description:
-      'A card with a bar chart of task progress and an optional change badge.',
+      'A card with a bar chart of task progress, its trend and the totals.',
     domain: 'productivity',
   },
   'productivity-widget-4': {
@@ -912,6 +912,13 @@ export const blockCatalog = {
     title: 'Upcoming Meetings Widget',
     description:
       'One card per meeting, with description, people, tag, a join button and an actions menu.',
+  },
+  'productivity-widget-7': {
+    category: 'widgets',
+    domain: 'productivity',
+    title: 'Framed Upcoming Meetings Widget',
+    description:
+      'The upcoming meetings with the title of each on a frame around its card.',
   },
   'revenue-widget-1': {
     category: 'widgets',

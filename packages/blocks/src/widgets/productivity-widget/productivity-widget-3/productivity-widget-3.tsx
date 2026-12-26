@@ -38,7 +38,7 @@ export function ProductivityWidget3({
     labels.chart ?? (typeof title === 'string' ? title : 'Chart')
   const trend =
     change === undefined ? null : (
-      <div className="flex items-center gap-2 text-muted-foreground text-sm">
+      <div className="flex items-center gap-2">
         <TrendIndicator
           value={change}
           {...(changeFormat ? { format: changeFormat } : {})}
@@ -49,7 +49,8 @@ export function ProductivityWidget3({
     )
   const card = (
     <Widget
-      action={action ?? trend}
+      action={action}
+      description={trend}
       empty={data.length ? undefined : labels.empty}
       error={error}
       labels={labels}
@@ -62,7 +63,6 @@ export function ProductivityWidget3({
       data-widget="task-progress"
       {...props}
     >
-      {action ? trend : null}
       <div className="min-w-0" data-slot="task-progress-chart">
         <BarChart
           ariaLabel={chartName}
@@ -76,7 +76,7 @@ export function ProductivityWidget3({
           x={pointLabel}
         />
       </div>
-      {stats?.length ? <StatList stats={stats} /> : null}
+      {stats?.length ? <StatList stats={stats} variant="muted" /> : null}
     </Widget>
   )
 

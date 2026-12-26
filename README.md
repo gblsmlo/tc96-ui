@@ -108,7 +108,7 @@ If the repository blocks `npx`, use `bunx @tc96/cli ...` or `pnpm dlx @tc96/cli 
 | --- | --- | --- | --- |
 | Patterns | 23 | `@tc96/ui` | `collection`, `properties`, `editable`, `record-dialog`, `record-preview`, `rich-text-editor`, `wizard`, `widgets` |
 | ui components | 74 | `@tc96/ui` | `Button`, `Dialog`, `Menu`, `Sidebar`, `Text`, `IconFrame` |
-| Blocks | 177 | `tc96 add` | 22 auth pages, 31 settings screens, dashboards, 33 widgets, record dialogs and previews, flow editors, and data blocks for 13 domains, one per kind of record (`crm-1`, `finance-1`, `legal-1`) |
+| Blocks | 178 | `tc96 add` | 22 auth pages, 31 settings screens, dashboards, 34 widgets, record dialogs and previews, flow editors, and data blocks for 13 domains, one per kind of record (`crm-1`, `finance-1`, `legal-1`) |
 | Themes | 47 | `tc96 add --theme` | `twincan` (the tc96 theme), `claude`, `vercel`, `supabase`, `catppuccin` |
 
 A block is imported from its own folder:

@@ -62,7 +62,12 @@ export function TeamWidget1({
         </div>
         {profile.availability ? <CardBadge {...profile.availability} /> : null}
       </div>
-      <StatList align="center" aria-label={labels.stats} stats={stats} />
+      <StatList
+        align="center"
+        aria-label={labels.stats}
+        stats={stats}
+        variant="muted"
+      />
       {onMessage || onFollow ? (
         <div className="flex gap-2">
           {onMessage ? (

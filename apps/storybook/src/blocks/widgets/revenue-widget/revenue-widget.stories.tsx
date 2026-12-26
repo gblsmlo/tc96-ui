@@ -6,6 +6,13 @@ import { entries } from './fixtures/revenue-widget-1.ts'
 
 const meta = {
   component: RevenueWidget1Block,
+  decorators: [
+    (Story) => (
+      <div className="mx-auto w-full max-w-md">
+        <Story />
+      </div>
+    ),
+  ],
   parameters: { layout: 'padded' },
   title: 'Blocks/Widgets/Revenue Widget',
 } satisfies Meta<typeof RevenueWidget1Block>
