@@ -11,6 +11,11 @@ import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
 import { metaComponent } from '../../../test-utils/meta-component.ts'
 import { products, rows } from './fixtures/inventory.ts'
 import { inventory1DefinitionPtBr } from './fixtures/inventory-1-definition-texts.ts'
+import { Reloadable } from '../shared/reloadable.tsx'
+import { freshStory, storedStory } from '../shared/stored-story.ts'
+import { inventoryResource } from './fixtures/inventory-api.ts'
+import { InventoryScreen } from './fixtures/inventory-screen.tsx'
+import { savedPreferenceStory } from '../shared/saved-preference.tsx'
 
 const pageSize = 20
 
@@ -62,7 +67,11 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 export const Default: Story = {
+  ...storedStory(inventoryResource),
   name: 'Inventory1',
+  render: ({ onAction, onStateChange }) => (
+    <InventoryScreen onAction={onAction} onStateChange={onStateChange} />
+  ),
 }
 
 const [shirt, boots] = products
@@ -326,3 +335,32 @@ export const DraftsKeptByTheConsumer: Story = {
   render: (args) => <InventoryWithDrafts locale="pt-BR" {...args} />,
   tags: ['!dev', '!autodocs'],
 }
+
+export const SavedValuesComeBack: Story = {
+  ...freshStory(inventoryResource),
+  play: async () => {
+    await screen.findByText(boots.name)
+    await editCell(boots.name, stockColumn, 'Estoque', '5')
+    await userEvent.keyboard('{Enter}')
+    await userEvent.click(
+      await screen.findByRole('button', { name: 'Salvar alterações' }),
+    )
+    await screen.findByText('Todas as alterações salvas')
+    await userEvent.click(
+      screen.getByRole('button', { name: 'Recarregar a página' }),
+    )
+    await screen.findByText(boots.name)
+    await expect(cellOf(boots.name, stockColumn)).toHaveTextContent('5')
+  },
+  render: () => (
+    <Reloadable>
+      <InventoryScreen />
+    </Reloadable>
+  ),
+}
+
+export const Inventory1SavesThePreference: Story = savedPreferenceStory(
+  inventoryResource,
+  { pageSize: 50 },
+  Default,
+)

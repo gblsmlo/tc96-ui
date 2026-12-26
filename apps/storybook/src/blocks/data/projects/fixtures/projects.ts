@@ -1,3 +1,4 @@
+import type { StoredCollectionView } from '../../shared/collection-storage.ts'
 import type {
   ProjectsOption,
   ProjectsPerson,
@@ -281,9 +282,17 @@ export const tags: ProjectsOption[] = [
   { id: 'lancamento', label: 'Lançamento' },
 ]
 
-export const savedViews: ProjectsOption[] = [
-  { id: 'view-mine', label: 'Minhas pendentes' },
-  { id: 'view-week', label: 'Vencem nesta semana' },
+export const savedViews: readonly StoredCollectionView[] = [
+  {
+    id: 'view-mine',
+    label: 'Minhas pendentes',
+    settings: { filters: { assignee: 'ana' } },
+  },
+  {
+    id: 'view-week',
+    label: 'Vencem nesta semana',
+    settings: { sort: { direction: 'asc', id: 'due' } },
+  },
 ]
 
 export const tasks: ProjectsTask[] = [

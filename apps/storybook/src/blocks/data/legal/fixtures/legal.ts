@@ -13,7 +13,7 @@ import type {
   LegalPublication,
 } from '@tc96/blocks/data/legal/legal-1'
 
-import type { LegalSavedViewRecord } from './saved-views.ts'
+import type { StoredCollectionView } from '../../shared/collection-storage.ts'
 
 export { legalOwners as owners } from './owners.ts'
 
@@ -643,26 +643,15 @@ export const monitoringCounts: Record<LegalMonitoringView, number> = {
   unread: monitorings.filter((item) => item.unreadMovements > 0).length,
 }
 
-export interface LegalMatterSavedViewConfig {
-  ownerFilter: string | null
-  stageFilter: string[]
-  view: LegalMatterView
-}
-
-export const matterSavedViews: LegalSavedViewRecord<LegalMatterSavedViewConfig>[] =
-  [
-    {
-      config: { ownerFilter: 'beatriz', stageFilter: [], view: 'lawsuit' },
-      id: 'view-beatriz',
-      label: 'Processos da Beatriz',
-    },
-    {
-      config: {
-        ownerFilter: null,
-        stageFilter: ['instrucao', 'sentenca'],
-        view: 'all',
-      },
-      id: 'view-instrucao',
-      label: 'Instrução e sentença',
-    },
-  ]
+export const matterSavedViews: readonly StoredCollectionView[] = [
+  {
+    id: 'view-beatriz',
+    label: 'Processos da Beatriz',
+    settings: { filters: { owner: 'beatriz' }, view: 'lawsuit' },
+  },
+  {
+    id: 'view-instrucao',
+    label: 'Instrução e sentença',
+    settings: { filters: { stage: ['instrucao', 'sentenca'] } },
+  },
+]

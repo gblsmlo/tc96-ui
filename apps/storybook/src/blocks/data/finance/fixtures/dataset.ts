@@ -10,13 +10,7 @@ import type {
   FinanceReceivable,
   FinanceStatementLine,
 } from '@tc96/blocks/data/finance/finance-1'
-import type { FinanceSavedViewRecord } from './saved-views.ts'
-
-export interface FinanceEntriesSavedViewConfig {
-  ownerFilter: string | null
-  stageFilter: string[]
-  view: FinanceEntryView
-}
+import type { StoredCollectionView } from '../../shared/collection-storage.ts'
 
 export type StatementStatus = 'divergent' | 'pending' | 'reconciled'
 
@@ -41,7 +35,7 @@ export interface FinanceDataset {
   clientBalances: FinanceClientBalance[]
   clients: FinanceOption[]
   entries: FinanceEntry[]
-  entrySavedViews: FinanceSavedViewRecord<FinanceEntriesSavedViewConfig>[]
+  entrySavedViews: readonly StoredCollectionView[]
   legal: boolean
   owners: FinancePerson[]
   payments: FinancePayment[]

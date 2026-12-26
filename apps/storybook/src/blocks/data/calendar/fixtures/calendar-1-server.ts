@@ -6,25 +6,14 @@ import {
   recordDialogCalendarSlotFromCalendar,
 } from '@tc96/blocks/records/record-dialog-calendar/record-dialog-calendar-1'
 import {
-  type Calendar1Props,
   type CalendarEntry,
   type CalendarModality,
   type CalendarPerson,
   type CalendarReschedule,
   type CalendarSlot,
-  calendarKinds,
-  calendarModalities,
 } from '@tc96/blocks/data/calendar/calendar-1'
 import { parseCalendarDateKey } from '@tc96/core/helpers/calendar-date'
 import { toZonedDateTime } from '@tc96/core/helpers/zoned-date-time'
-
-export const calendarLatency = { load: 400, save: 500 }
-
-export const wait = (ms: number) =>
-  new Promise<void>((resolve) => setTimeout(resolve, ms))
-
-export const byStart = (a: CalendarEntry, b: CalendarEntry) =>
-  Date.parse(a.start) - Date.parse(b.start)
 
 const overlaps = (a: CalendarEntry, start: number, end: number) => {
   const aStart = Date.parse(a.start)
@@ -149,90 +138,3 @@ export const entryEditedBy = (
   completed: entry.completed,
   kind: entry.kind,
 })
-
-type CalendarState = Parameters<NonNullable<Calendar1Props['onStateChange']>>[0]
-
-export type CalendarArrangement = Pick<
-  CalendarState,
-  'filters' | 'layout' | 'sort'
-> &
-  Partial<Pick<CalendarState, 'page' | 'pageSize'>>
-
-const optionRank = (options: readonly string[], value?: string | null) => {
-  const index = value ? options.indexOf(value) : -1
-  return index === -1 ? options.length : index
-}
-
-const compareBy: Record<
-  string,
-  (a: CalendarEntry, b: CalendarEntry) => number
-> = {
-  kind: (a, b) =>
-    optionRank(calendarKinds, a.kind) - optionRank(calendarKinds, b.kind),
-  modality: (a, b) =>
-    optionRank(calendarModalities, a.modality) -
-    optionRank(calendarModalities, b.modality),
-  title: (a, b) => a.title.localeCompare(b.title, 'pt-BR'),
-  when: byStart,
-}
-
-const matches = (
-  value: string | readonly string[] | undefined,
-  candidate: string,
-) => {
-  if (value === undefined || value.length === 0) return true
-  return (typeof value === 'string' ? [value] : value).includes(candidate)
-}
-
-export function arrangeEntries(
-  entries: readonly CalendarEntry[],
-  {
-    filters,
-    layout,
-    sort,
-  }: Pick<CalendarArrangement, 'filters' | 'layout' | 'sort'>,
-): CalendarEntry[] {
-  if (layout === 'calendar') return [...entries].sort(byStart)
-  const filtered = entries.filter(
-    (entry) =>
-      matches(filters.kind, entry.kind) &&
-      matches(filters.modality, entry.modality ?? 'none') &&
-      matches(filters.owner, entry.ownerId ?? 'none') &&
-      matches(filters.calendar, entry.calendar ?? 'none'),
-  )
-  const compare = sort ? compareBy[sort.id] : undefined
-  if (!sort || !compare) return filtered.sort(byStart)
-  const direction = sort.direction === 'asc' ? 1 : -1
-  return filtered.sort((a, b) => compare(a, b) * direction || byStart(a, b))
-}
-
-export function pageOfEntries(
-  entries: readonly CalendarEntry[],
-  {
-    layout,
-    page,
-    pageSize,
-  }: Pick<CalendarArrangement, 'layout' | 'page' | 'pageSize'>,
-): {
-  pageCount: number
-  pageSize: number
-  records: CalendarEntry[]
-  total: number
-} {
-  const size = pageSize ?? 20
-  const pageCount = Math.max(1, Math.ceil(entries.length / size))
-  if (layout === 'calendar')
-    return {
-      pageCount,
-      pageSize: size,
-      records: [...entries],
-      total: entries.length,
-    }
-  const current = Math.min(Math.max(page ?? 1, 1), pageCount)
-  return {
-    pageCount,
-    pageSize: size,
-    records: entries.slice((current - 1) * size, current * size),
-    total: entries.length,
-  }
-}

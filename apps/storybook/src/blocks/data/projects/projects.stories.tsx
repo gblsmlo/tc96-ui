@@ -21,6 +21,10 @@ import {
 } from './fixtures/projects.ts'
 import { projectsQueueDefinitionPtBr } from './fixtures/projects-queue-definition-texts.ts'
 import { projectsTasksDefinitionPtBr } from './fixtures/projects-tasks-definition-texts.ts'
+import { CollectionScreen } from '../shared/collection-screen.tsx'
+import { storedStory } from '../shared/stored-story.ts'
+import { projectTasksResource, queueResource } from './fixtures/projects-api.ts'
+import { savedPreferenceStory } from '../shared/saved-preference.tsx'
 
 const active = tasks.filter((task) => !task.archived)
 
@@ -86,7 +90,17 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 export const Default: Story = {
+  ...storedStory(queueResource),
   name: 'Projects',
+  render: (args) => (
+    <CollectionScreen
+      locale="pt-BR"
+      {...args}
+      block={Projects}
+      expandedIds={queueExpandedIds}
+      resource={queueResource}
+    />
+  ),
 }
 
 const tasksArgs = {
@@ -102,7 +116,16 @@ const tasksArgs = {
 } as const
 
 export const Tasks: Story = {
+  ...storedStory(projectTasksResource),
   args: tasksArgs,
+  render: (args) => (
+    <CollectionScreen
+      locale="pt-BR"
+      {...args}
+      block={Projects}
+      resource={projectTasksResource}
+    />
+  ),
 }
 
 const [firstQueueTask] = queueTasks
@@ -471,3 +494,9 @@ export const TasksMountOnceInTheKanban: Story = {
   }),
   tags: ['!dev', '!autodocs'],
 }
+
+export const QueueSavesThePreference: Story = savedPreferenceStory(
+  queueResource,
+  { pageSize: 50 },
+  Default,
+)

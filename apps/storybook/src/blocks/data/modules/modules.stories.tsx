@@ -5,8 +5,11 @@ import {
 } from '@tc96/blocks/data/modules/modules-1'
 import { fn } from 'storybook/test'
 import { metaComponent } from '../../../test-utils/meta-component.ts'
-import { modules1DefinitionPtBr } from './fixtures/modules-1-definition-texts.ts'
+import { CollectionScreen } from '../shared/collection-screen.tsx'
+import { storedStory } from '../shared/stored-story.ts'
+import { modulesResource } from './fixtures/modules-api.ts'
 import { modules, pageSize } from './fixtures/modules.ts'
+import { savedPreferenceStory } from '../shared/saved-preference.tsx'
 
 const meta = {
   args: {
@@ -20,10 +23,11 @@ const meta = {
   component: metaComponent<Modules1Props>(Modules1Block),
   parameters: { layout: 'padded' },
   render: (args) => (
-    <Modules1Block
-      definition={modules1DefinitionPtBr}
+    <CollectionScreen
       locale="pt-BR"
       {...args}
+      block={Modules1Block}
+      resource={modulesResource}
     />
   ),
   title: 'Blocks/Data/Modules',
@@ -31,4 +35,14 @@ const meta = {
 
 export default meta
 
-export const Modules1: StoryObj<typeof meta> = { name: 'Modules1' }
+export const Modules1: StoryObj<typeof meta> = {
+  ...storedStory(modulesResource),
+  name: 'Modules1',
+}
+
+export const Modules1SavesThePreference: StoryObj<Modules1Props> =
+  savedPreferenceStory(
+    modulesResource,
+    { pageSize: 50 },
+    { render: meta.render },
+  )

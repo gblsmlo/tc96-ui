@@ -8,6 +8,11 @@ import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
 import { metaComponent } from '../../../test-utils/meta-component.ts'
 import { campaigns, pageSize } from './fixtures/campaigns.ts'
 import { campaigns1DefinitionPtBr } from './fixtures/campaigns-1-definition-texts.ts'
+import { CollectionScreen } from '../shared/collection-screen.tsx'
+import { Reloadable } from '../shared/reloadable.tsx'
+import { freshStory, storedStory } from '../shared/stored-story.ts'
+import { campaignsResource } from './fixtures/campaigns-api.ts'
+import { savedPreferenceStory } from '../shared/saved-preference.tsx'
 
 const meta = {
   args: {
@@ -56,12 +61,16 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 export const Default: Story = {
+  ...storedStory(campaignsResource),
   name: 'Campaigns1',
-  play: async ({ canvasElement }) => {
-    await within(canvasElement).findByRole('button', {
-      name: `Ações de ${campaigns[0]?.name}`,
-    })
-  },
+  render: (args) => (
+    <CollectionScreen
+      locale="pt-BR"
+      {...args}
+      block={Campaigns1}
+      resource={campaignsResource}
+    />
+  ),
 }
 
 export const Loading: Story = {
@@ -340,3 +349,32 @@ export const PageSizeReportsOnce: Story = {
   },
   tags: ['!dev', '!autodocs'],
 }
+
+export const TheFilterComesBackWithoutASave: Story = {
+  ...freshStory(campaignsResource),
+  play: async ({ canvasElement }) => {
+    await screen.findByText(spring.name)
+    await chooseInDisplay(
+      canvasElement,
+      campaigns1DefinitionPtBr.labels.filters.status,
+      campaigns1DefinitionPtBr.labels.options.status.paused,
+    )
+    await closeMenus()
+    await waitFor(() => expect(screen.queryByText(spring.name)).toBeNull())
+    const paused = campaigns.find(({ status }) => status === 'paused')
+    await userEvent.click(
+      screen.getByRole('button', { name: 'Recarregar a página' }),
+    )
+    await expect(await screen.findByText(paused?.name ?? '')).toBeVisible()
+    await expect(screen.queryByText(spring.name)).toBeNull()
+  },
+  render: (args, context) => (
+    <Reloadable>{Default.render?.(args, context)}</Reloadable>
+  ),
+}
+
+export const Campaigns1SavesThePreference: Story = savedPreferenceStory(
+  campaignsResource,
+  { pageSize: 50 },
+  Default,
+)
