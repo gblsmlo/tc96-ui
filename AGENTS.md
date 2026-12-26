@@ -2,6 +2,31 @@
 
 UI library in a Bun monorepo: `@tc96/ui` (tokens, core and web entries) and the `@tc96/cli` that installs blocks and themes as source with `tc96 add`.
 
+## Before you create or change anything
+1. Read this file, then the `AGENTS.md` of every folder you will touch (`packages/blocks/src/AGENTS.md`, `packages/patterns/src/<pattern>/AGENTS.md`), its Invariants and Guardrails included.
+2. Find the row of what you are deciding in `docs/index.md` and read that doc in full.
+3. Create only what the person asked for. An extra story, example, variation, test or file is a question first.
+4. The rule wins over the code around it. Code that breaks a rule is never a model: do not copy it, say where it is.
+5. A rule that is missing or wrong is fixed in its doc, in the same change. Do not add a check script unless the person asks.
+
+## Guardrails
+One line each; the rule and its reason are in the doc named.
+
+Blocks (`docs/foundations/blocks.md`, `packages/blocks/src/AGENTS.md`):
+- A block is a real use case with mock data, ready to install and use (`BLOCK-01`). It applies patterns to one entity.
+- A block has no test in its stories: no `play`, no hidden test story, no story of a state or a behavior (`BLOCK-20`). Those are tested in Patterns.
+- Call a block by its id, `tasks-1`, never by its title. The number is permanent (`BLOCK-07` to `BLOCK-09`).
+- A block never imports another block, never copies a pattern and never restyles its parts (`BLOCK-03`, `BLOCK-04`, `BLOCK-15`). What is missing goes into the pattern.
+- A block never fetches, stores, or reads a route or a session (`BLOCK-12`).
+
+Patterns and primitives (`docs/architecture/layer-decision-map.md`, `ARCHITECTURE.md`):
+- A layer imports only the layers before it: primitives, patterns, blocks.
+- A pattern has no domain and no mocked data. Its behavior, states and measures are tested in its own stories and unit tests.
+- A label, an icon of a property or a status comes from the vocabulary, and a date from `formatDate`; neither is written by hand.
+
+Collections (`docs/foundations/data-flow.md`, `DF-16`):
+- A change goes to memory, then to local storage; saving sends it to the server.
+
 ## Commands
 - Install: `bun install`
 - Storybook: `bun run storybook` · Docs site: `bun run docs:dev`

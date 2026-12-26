@@ -12,10 +12,9 @@ import { records, savedViews } from './documents.ts'
 
 const documentsResource = {
   countedViews: ['all', ...documentsViews],
-  directedSorts: ['newest', 'oldest'],
   fields: {
     creator: 'createdById',
-    newest: ({ createdAt }) => -Date.parse(createdAt),
+    newest: 'createdAt',
     oldest: 'createdAt',
     type: documentsTypeOf,
   },

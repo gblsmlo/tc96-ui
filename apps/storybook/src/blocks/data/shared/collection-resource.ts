@@ -63,8 +63,6 @@ export interface CollectionResource<TRecord extends CollectionRecord> {
   readonly definition: CollectionDefinition
   /** The events that change a record; the others stay in the browser. */
   readonly events?: readonly string[]
-  /** The sorts whose id already says the direction, such as `newest`. */
-  readonly directedSorts?: readonly string[]
   /** By id of a filter, sort, grouping or action, the field it reads and writes when it is not the id, nor the field of the grouping. */
   readonly fields?: Readonly<Record<string, FieldOf<TRecord>>>
   /** By grouping, the ids of its options in order, when the definition takes them from a catalog. */
@@ -267,7 +265,7 @@ export function pageOf<TRecord extends CollectionRecord>(
       compare(
         sortValue(resource, a, sort.id),
         sortValue(resource, b, sort.id),
-        resource.directedSorts?.includes(sort.id) ? 'asc' : sort.direction,
+        sort.direction,
       ),
     )
   if (sticky) found.sort((a, b) => Number(sticky(b)) - Number(sticky(a)))

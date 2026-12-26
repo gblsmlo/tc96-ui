@@ -225,41 +225,48 @@ export function CollectionLayoutFallback<TRecord extends RowData>({
         data-layout={layout}
         data-slot="collection-layout-fallback"
       >
-        <Table
-          aria-busy="true"
-          className={FIXED_TABLE_CLASS}
-          style={{ minWidth: tableMinWidthOf(columns, resizedColumnIds) }}
+        <ScrollArea
+          className="relative flex size-auto min-h-0 flex-1 flex-col"
+          clampContentMinWidth={false}
+          viewportProps={{ className: 'h-auto min-h-0 flex-1' }}
         >
-          <DataTableColGroup
-            columns={columns}
-            resizedColumnIds={resizedColumnIds}
-          />
-          <TableHeader>
-            {headerGroups.map((headerGroup) => (
-              <TableRow key={headerGroup.id}>
-                {headerGroup.headers.map((header) => (
-                  <TableHead key={header.id}>
-                    {header.isPlaceholder
-                      ? null
-                      : flexRender(
-                          header.column.columnDef.header,
-                          header.getContext(),
-                        )}
-                  </TableHead>
-                ))}
-              </TableRow>
-            ))}
-          </TableHeader>
-          <TableBody>
-            <DataTableSkeletonRows
-              anatomy={datatable?.loadingAnatomy ?? {}}
+          <Table
+            aria-busy="true"
+            className={FIXED_TABLE_CLASS}
+            render={<div className="overflow-x-visible!" />}
+            style={{ minWidth: tableMinWidthOf(columns, resizedColumnIds) }}
+          >
+            <DataTableColGroup
               columns={columns}
-              label={loadingLabel}
-              rowCount={datatable?.loadingCount ?? DEFAULT_LOADING_ROWS}
-              scope="fallback"
+              resizedColumnIds={resizedColumnIds}
             />
-          </TableBody>
-        </Table>
+            <TableHeader>
+              {headerGroups.map((headerGroup) => (
+                <TableRow key={headerGroup.id}>
+                  {headerGroup.headers.map((header) => (
+                    <TableHead key={header.id}>
+                      {header.isPlaceholder
+                        ? null
+                        : flexRender(
+                            header.column.columnDef.header,
+                            header.getContext(),
+                          )}
+                    </TableHead>
+                  ))}
+                </TableRow>
+              ))}
+            </TableHeader>
+            <TableBody>
+              <DataTableSkeletonRows
+                anatomy={datatable?.loadingAnatomy ?? {}}
+                columns={columns}
+                label={loadingLabel}
+                rowCount={datatable?.loadingCount ?? DEFAULT_LOADING_ROWS}
+                scope="fallback"
+              />
+            </TableBody>
+          </Table>
+        </ScrollArea>
       </div>
     )
   }

@@ -9,9 +9,8 @@ import { entries, type InboxFixtureEntry, receivedLimit } from './inbox.ts'
 
 export const inboxResource: CollectionResource<InboxFixtureEntry> = {
   definition: inbox1DefinitionPtBr,
-  directedSorts: ['newest', 'oldest', 'unread'],
   fields: {
-    newest: 'minutesAgo',
+    newest: ({ minutesAgo }) => -minutesAgo,
     oldest: ({ minutesAgo }) => -minutesAgo,
     unread: ({ minutesAgo, read }) => (read ? 1e9 : 0) + minutesAgo,
   },
