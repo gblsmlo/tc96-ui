@@ -38,7 +38,7 @@ Status: draft · Applies to: ...
 |---|---|---|
 | server state | ... | ... |
 | the resource on screen | ... | ... |
-| the view of it: filters, sort, page, tab, open item | ... | ... |
+| the view of it: filters, sort, page, tab, open item | the consumer; in Storybook, `useCollectionStorage` | memory, then browser storage under the `key` of the definition, then the service on save (`DF-16`, [Data Flow § 4](foundations/data-flow.md#4-read-flow)) |
 | form state | ... | ... |
 | UI state shared by a frame | ... | ... |
 | optimistic state | ... | ... |

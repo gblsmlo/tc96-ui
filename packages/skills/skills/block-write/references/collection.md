@@ -109,8 +109,10 @@ The consumer maps it to the list endpoint params in one place, the hook. The pro
 | URL | Each key is a search param; a key equal to its default is left out. |
 | Invalid value | A layout, sort, filter or column id the definition does not declare falls back to the default, from the URL and from a stored preference alike. |
 | Page reset | `nextCollectionState` already sets the page to 1 and clears the selection when the view, filter, sort or grouping changes; the hook does not redo it. |
-| Preference | Applied as the starting state when the URL carries no view key. The URL wins over the preference. The pattern reports `onAction({ type: 'savePreference', state })`, and that state is what the service stores. |
-| Stored shape | `{ version, value }`; a version the screen no longer knows falls back to the default. |
+| Unsaved change | Written to browser storage on every change, under the `key` of the definition. It is dropped when the service answers a save, or when the state equals what is saved. A storage that is blocked or full leaves the state in memory. |
+| Opening order | The URL, the unsaved change, the last saved view chosen, the preference, the defaults of the definition: the first that exists. The list read waits for the preference only when nothing before it exists. |
+| Preference | The pattern reports `onAction({ type: 'savePreference', state })`, and that state is what the service stores. |
+| Stored shape | `{ version, value }`, in browser storage and in the service alike; a version the screen no longer knows falls back to the default. |
 | Selection, collapsed groups | In `state`; the pattern owns them and the hook only passes them through. |
 
 ## The feature hook
@@ -136,9 +138,10 @@ export function useTasksCollection() {
 
 ## Preferences and saved views
 
-1. `onAction({ type: 'savePreference', state })` carries the state to store; the service keeps it with the screen key.
+1. `onAction({ type: 'savePreference', state })` carries the state to store; the service keeps it under the `key` of the definition. Two collections never share a key: a definition derived from another sets its own.
 2. Saved views come in as `savedViews` and `savedViewModified`; the operations come out as `onAction({ type: 'savedView', operation, savedViewId })` (`create`, `update`, `rename`, `duplicate`, `delete`), and choosing one is a `savedViewId` state change. They use the same service and the same state shape.
 3. A definition that does not set `views.saved` shows no saved views; do not pass `savedViews` to fake them.
+4. A save that fails keeps the unsaved change in browser storage and tells the person. Pass `savedViewsLoading` while the saved views load and `savedViewsPending` while one is saved.
 
 ## Anti-patterns
 
@@ -163,8 +166,9 @@ C6. The records reach `Collection` as the endpoint returned them: no `.filter(` 
 C7. The list read takes its params from the hook, and `Collection` gets `total` or `pageCount` from the response.
 C8. A changed domain goes through `extendCollection` or the parts map; the copied `<domain>-definition.ts` is unedited, and no definition imports React.
 C9. API records reach `Collection` through one pure mapper, covered by a unit test.
-C10. "Salvar preferência" and the saved views go through one service keyed by user, workspace and screen, storing `{ version, value }`.
+C10. "Salvar preferência" and the saved views go through one service keyed by user, workspace and the `key` of the definition, storing `{ version, value }`.
+C11. An unsaved change is in browser storage under that same `key`, and a failed save keeps it; a test proves both.
 
 ## Browser checks (add to Step 5)
 
-On one screen, change layout, sort, a filter and the page; reload and confirm the URL brings them back. Save the preference, open the screen with a clean URL and confirm it starts from it. In the network requests, each change sends one list read with the new params.
+On one screen, change layout, sort, a filter and the page; reload and confirm the URL brings them back. Open the screen with a clean URL and confirm the unsaved change comes back. Save the preference, clear the browser storage, open the screen again and confirm it starts from the preference. In the network requests, each change sends one list read with the new params.
