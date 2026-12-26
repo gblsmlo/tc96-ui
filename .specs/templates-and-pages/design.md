@@ -43,7 +43,7 @@ holds several pages. The roles are the same: structure and content
 | AC-8 | Creating a task in `PageTasks` and a lead in `PageDeals` shows the new record in the list | component | `apps/saas-crm/src/test/pages.test.tsx` |
 | AC-9 | Each page of `saas-crm` has no axe violation in the light and the dark theme | component | `apps/saas-crm/src/test/accessibility.test.tsx` |
 | AC-10 | `templates:check` fails when a page imports a block its graph does not name, when the graph names one the page does not import, and when a route and the template graph differ | unit | `scripts/check-templates.test.ts` |
-| AC-11 | `tc96 add templates/saas-crm/tasks` installs `tasks-1` and `record-dialog-tasks-1`, writes no page, route or mock, and prints the guide | unit | `packages/registry/src/cli.test.ts` |
+| AC-11 | `tc96 add templates/saas-crm/tasks` installs `tasks-2` and `record-dialog-tasks-1`, writes no page, route or mock, and prints the guide | unit | `packages/registry/src/cli.test.ts` |
 | AC-12 | `tc96 add templates/saas-crm` installs the blocks of every page once, and `--prompt` prints the guide and writes nothing | unit | `packages/registry/src/cli.test.ts` |
 | AC-13 | A consumer outside the repository installs the blocks of `templates/saas-crm/tasks` from the packed CLI and type-checks | integration | `scripts/test-consumer-registry.ts` |
 | AC-14 | Storybook has no `Templates` root, and no file imports from `apps/storybook/src/templates` | static | `scripts/check-templates.test.ts` |
@@ -54,7 +54,7 @@ holds several pages. The roles are the same: structure and content
 | Page | Route | Blocks | Copies |
 |---|---|---|---|
 | `PageLogin` | `/login` | `Login1` | the `Login1` story |
-| `PageTasks` | `/tasks` | `Tasks1`, opens `RecordDialogTasks1`; alternative `Tasks2` | the `Tasks1` story |
+| `PageTasks` | `/tasks` | `Tasks2`, opens `RecordDialogTasks1` | the `Tasks2` story |
 | `PageDeals` | `/deals` | `Crm2`, opens `RecordPreview1` and `RecordDialogLeads1` | `DealsTemplate` |
 | `PageContacts` | `/contacts` | `Crm1` | `Templates/Contacts` |
 | `PageContact` | `/contacts/$contactId` | `SingleShell` with `RecordPropertiesContacts1` | `ContactDetailTemplate` |

@@ -81,7 +81,7 @@ when the group is new.
 ### 3. Rename, move, split or remove
 
 - Everything moves in one change (`BLOCK-21`). Search for the old name in its three
-  forms (`tasks-1`, `Tasks1`, `tasks1`), the old folder and the old story id
+  forms (`tasks-2`, `Tasks2`, `tasks2`), the old folder and the old story id
   (`blocks-<category>-<group>--<story>`).
 - The old name goes to `replacedItems` and to the table of
   `docs/migrate-to-package.md` § 10.

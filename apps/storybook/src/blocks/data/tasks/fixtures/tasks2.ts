@@ -5,6 +5,8 @@ import type {
   TasksTask,
 } from '@tc96/blocks/data/tasks/tasks-2'
 
+export const now = '2026-11-25T18:00:00.000Z'
+
 export const tasks2People: TasksPerson[] = [
   { id: 'marina', label: 'Marina Peres' },
   { id: 'jonas', label: 'Jonas Ribeiro' },

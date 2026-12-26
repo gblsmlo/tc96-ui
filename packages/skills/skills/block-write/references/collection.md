@@ -1,6 +1,6 @@
 # Case: collection views
 
-The data blocks (`tasks-1`, `tasks-2`, `documents-1`, `projects`, `crm-1`, `legal-1`, `finance-1`, `inbox-1`, `support-1`, `team-1`, `calendar-1`, `inventory-1`, `campaigns-1`, `revenue-1`) draw a whole collection through the `Collection` pattern: the layouts, the toolbar, the Exibição menu, the saved views, the selection bar and the pagination. A data domain is not a block with its own callbacks. It is a React-free definition, a parts map and a thin component ([ADR 0013](https://github.com/gblsmlo/tc96-ui/blob/main/.specs/adr/0013-data-domain-as-collection-view-definition.md)).
+The data blocks (`tasks-2`, `documents-1`, `projects`, `crm-1`, `legal-1`, `finance-1`, `inbox-1`, `support-1`, `team-1`, `calendar-1`, `inventory-1`, `campaigns-1`, `revenue-1`) draw a whole collection through the `Collection` pattern: the layouts, the toolbar, the Exibição menu, the saved views, the selection bar and the pagination. A data domain is not a block with its own callbacks. It is a React-free definition, a parts map and a thin component ([ADR 0013](https://github.com/gblsmlo/tc96-ui/blob/main/.specs/adr/0013-data-domain-as-collection-view-definition.md)).
 
 `Collection` never fetches, filters, sorts or pages. The consumer hands it one page of records and the whole screen `state`. Each gesture reports one `onStateChange(next, change)` and at most one `onAction(action)`.
 
@@ -31,16 +31,16 @@ The consumer's work is the link between that state and its data. It is written o
 
 ```text
 blocks/tasks/
-  shared/                                   the cells, options, types and base definition Tasks1 and Tasks2 share
-  tasks-1/tasks-1-definition.ts             the definition, React-free: tasks1Definition
-  tasks-1/tasks-1-parts.tsx                 the parts map: tasks1Parts (defineCollectionParts)
-  tasks-1/tasks-1.tsx                       the thin component: <Tasks1 /> mounts Collection
+  shared/                                   the cells, options, types and base definition of Tasks2
+  tasks-2/tasks-2-definition.ts             the definition, React-free: tasks2Definition
+  tasks-2/tasks-2-parts.tsx                 the parts map: tasks2Parts (defineCollectionParts)
+  tasks-2/tasks-2.tsx                       the thin component: <Tasks2 /> mounts Collection
 shared/hooks/use-collection-state.ts        the hook: URL, defaults, validation, page reset, query params
 shared/lib/collection-preferences.ts        the one service for "Salvar preferência" and saved views
 features/tasks/
   api/to-tasks-task.ts                      API record -> record of the definition, pure, tested
-  hooks/use-tasks-collection.ts             calls the shared hook with tasks1Definition; reads the list
-  components/tasks-view/tasks-screen.tsx    <Tasks1 state={...} onStateChange={...} records={...} />
+  hooks/use-tasks-collection.ts             calls the shared hook with tasks2Definition; reads the list
+  components/tasks-view/tasks-screen.tsx    <Tasks2 state={...} onStateChange={...} records={...} />
 ```
 
 The names are examples; follow the consumer's own folders and router.
@@ -119,7 +119,7 @@ The consumer maps it to the list endpoint params in one place, the hook. The pro
 
 ```ts
 export function useTasksCollection() {
-  const view = useCollectionState(tasks1Definition)
+  const view = useCollectionState(tasks2Definition)
   const list = useTasksList(view.query)
   return {
     state: view.state,
