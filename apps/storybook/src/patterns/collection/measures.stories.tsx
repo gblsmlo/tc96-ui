@@ -3,7 +3,10 @@ import {
   CollectionToolbar,
   ViewSettings,
   ViewSettingsSection,
+  useDataTable,
 } from '@tc96/patterns'
+import { CollectionLayoutFallback } from '@tc96/patterns/collection/composition/collection-layout-fallback'
+import { CollectionProvider } from '@tc96/patterns/collection/store/collection-provider'
 import { MenuItem } from '@tc96/primitives/menu'
 import { expect, screen, userEvent, waitFor } from 'storybook/test'
 import preview from '../../../.storybook/preview'
@@ -124,5 +127,44 @@ export const SettingsWidenForTheFourthLayout = meta.story({
       await userEvent.keyboard('{Escape}')
       await waitFor(() => expect(screen.queryByRole('menu')).toBeNull())
     }
+  },
+})
+
+const wideColumns = ['Nome', 'Responsável', 'Situação'].map((header) => ({
+  accessorKey: header,
+  header,
+  size: 320,
+}))
+
+function WideTableFallback() {
+  const { table } = useDataTable({ columns: wideColumns, data: [] })
+  return (
+    <CollectionProvider
+      collection={{
+        getKey: String,
+        getLabel: String,
+        groupings: [],
+        records: [],
+      }}
+      defaultPreferences={{ groupBy: null, layout: 'datatable' }}
+    >
+      <CollectionLayoutFallback datatable={{ table }} />
+    </CollectionProvider>
+  )
+}
+
+export const WideTableScrollsByKeyboardWhileItLoads = meta.story({
+  render: () => (
+    <div className="flex h-80 w-96 flex-col">
+      <WideTableFallback />
+    </div>
+  ),
+  play: async ({ canvas, canvasElement }) => {
+    const table = canvas.getByRole('table')
+    await userEvent.tab()
+    const region = document.activeElement
+    await expect(canvasElement).toContainElement(region as HTMLElement)
+    await expect(region).toContainElement(table)
+    await expect(region?.scrollWidth).toBeGreaterThan(region?.clientWidth ?? 0)
   },
 })

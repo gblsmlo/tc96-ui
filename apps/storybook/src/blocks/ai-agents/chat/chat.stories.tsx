@@ -47,8 +47,3 @@ type Story = StoryObj<typeof meta>
 export const Chat1: Story = {
   name: 'Chat1',
 }
-
-export const Starter: Story = {
-  args: { chips: [], messages: [] },
-  tags: ['!dev'],
-}
