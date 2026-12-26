@@ -8,9 +8,7 @@ import { statusAppearance } from '@tc96/primitives/lib/vocabulary'
 import type {
   CollectionCell,
   CollectionCellProps,
-  CollectionSlotProps,
 } from '@tc96/patterns/collection/parts'
-import { CollectionSearchField } from '@tc96/patterns/collection/shared/components/collection-search-field'
 import { DateProperty } from '@tc96/patterns/properties/display/date/date-property'
 import { SelectProperty } from '@tc96/patterns/properties/display/select/select-property'
 import { TagsProperty } from '@tc96/patterns/properties/display/tags/tags-property'
@@ -21,7 +19,6 @@ import {
   DataSelect,
   dataSelectOptions,
 } from '../shared/properties/data-properties'
-import type { DataPropertyVariant } from '../shared/properties/types'
 import { projectsPriorities, projectsTasksStatuses } from './options'
 import type { projectsTasksDefinition } from './projects-tasks-definition'
 import type { ProjectsTasksPartsOptions } from './types'
@@ -29,10 +26,7 @@ import type { ProjectsTasksPartsOptions } from './types'
 export type ProjectsTasksCellProps = CollectionCellProps<
   typeof projectsTasksDefinition,
   ProjectsTasksPartsOptions
-> & {
-  /** `plain` on a Kanban card; the table draws the badge. */
-  variant?: DataPropertyVariant
-}
+>
 
 type ProjectsTasksCell = CollectionCell<
   typeof projectsTasksDefinition,
@@ -127,7 +121,6 @@ export function ProjectsTasksPriorityCell({
   record,
   report,
   texts,
-  variant,
 }: ProjectsTasksCellProps) {
   return (
     <SelectProperty
@@ -152,7 +145,6 @@ export function ProjectsTasksPriorityCell({
       )}
       placeholder={texts.priorities.none}
       value={record.priority}
-      variant={variant}
     />
   )
 }
@@ -218,7 +210,6 @@ export function ProjectsTasksDueCell({
   report,
   texts,
   timeZone,
-  variant,
 }: ProjectsTasksCellProps) {
   return (
     <DateProperty
@@ -230,7 +221,6 @@ export function ProjectsTasksDueCell({
       }
       serializeDate={serializeDay}
       {...dateDisplayOf(record.dueAt, timeZone)}
-      variant={variant}
       labels={{ clear: texts.clearDate, fallback: texts.noDue }}
     />
   )
@@ -243,7 +233,6 @@ export function ProjectsTasksTagsCell({
   record,
   report,
   texts,
-  variant = 'badge',
 }: ProjectsTasksCellProps) {
   const { count, ...tagPicker } = texts.tagPicker
   return (
@@ -272,29 +261,7 @@ export function ProjectsTasksTagsCell({
       }))}
       placeholder={texts.noTags}
       value={record.tagIds}
-      variant={variant}
-    />
-  )
-}
-
-/** The search field of the toolbar, drawn only when `options.search` is set: it shows that text and reports the `search` event on submit and when emptied. */
-export function ProjectsTasksSearch({
-  options,
-  report,
-  texts,
-}: CollectionSlotProps<
-  typeof projectsTasksDefinition,
-  ProjectsTasksPartsOptions
->) {
-  if (options.search === undefined) return null
-  return (
-    <CollectionSearchField
-      label={texts.search}
-      onCommit={(search) =>
-        report({ event: 'search', payload: search, type: 'event' })
-      }
-      placeholder={texts.search}
-      value={options.search}
+      variant="badge"
     />
   )
 }

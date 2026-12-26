@@ -1,7 +1,7 @@
 import { DownloadSimpleIcon, InfoIcon } from '@phosphor-icons/react'
 import { Alert, AlertAction, AlertTitle } from '@tc96/primitives/alert'
 import { Button } from '@tc96/primitives/button'
-import { ToolbarButton } from '@tc96/primitives/toolbar'
+import { DataCollectionToolbarButton } from '../../shared/collection/data-collection-toolbar-button'
 import type { FinancePartsOptions } from './types'
 
 interface FinanceExportSlotProps {
@@ -21,14 +21,13 @@ export function FinanceExportButton({
   }
 >) {
   return (
-    <ToolbarButton
+    <DataCollectionToolbarButton
       disabled={options.exporting}
       onClick={() => report({ event: 'export', payload: null, type: 'event' })}
-      render={<Button type="button" variant="outline" />}
     >
       <DownloadSimpleIcon aria-hidden="true" />
       <span className="max-sm:sr-only">{texts.export}</span>
-    </ToolbarButton>
+    </DataCollectionToolbarButton>
   )
 }
 

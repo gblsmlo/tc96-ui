@@ -3,6 +3,7 @@
 import { HeartbeatIcon } from '@phosphor-icons/react'
 import { defineCollectionParts } from '@tc96/patterns/collection/parts'
 import { createRevenueFormat } from '../shared/revenue-format'
+import { DataCollectionSearch } from '../../shared/collection/data-collection-search'
 import {
   RevenueRegionsAccountCell,
   RevenueRegionsArrCell,
@@ -11,7 +12,6 @@ import {
   RevenueRegionsNrrCell,
   RevenueRegionsOwnerCell,
   RevenueRegionsRenewalCell,
-  RevenueRegionsSearch,
   RevenueRegionsToolbarActions,
 } from './revenue-2-cells'
 import { revenue2Definition } from './revenue-2-definition'
@@ -36,6 +36,6 @@ export const revenue2Parts = defineCollectionParts<
   slots: {
     tableGroup: RevenueRegionsGroupCell,
     toolbarEnd: RevenueRegionsToolbarActions,
-    toolbarStart: RevenueRegionsSearch,
+    toolbarStart: DataCollectionSearch,
   },
 })

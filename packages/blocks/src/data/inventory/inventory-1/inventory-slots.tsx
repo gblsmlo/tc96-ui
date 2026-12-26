@@ -1,6 +1,5 @@
 import { CheckCircleIcon, PencilSimpleIcon } from '@phosphor-icons/react'
 import { Button } from '@tc96/primitives/button'
-import { Input } from '@tc96/primitives/input'
 import type { CollectionSlotProps } from '@tc96/patterns/collection/parts'
 import type { inventory1Definition } from './inventory-1-definition'
 import type { InventoryPartsOptions } from './types'
@@ -9,28 +8,6 @@ type InventorySlotProps = CollectionSlotProps<
   typeof inventory1Definition,
   InventoryPartsOptions
 >
-
-/** The search field of the toolbar, drawn only when `options.search` is set: it shows that text and reports the `search` event on every keystroke. */
-export function InventorySearch({
-  options,
-  report,
-  texts,
-}: InventorySlotProps) {
-  if (options.search === undefined) return null
-  return (
-    <Input
-      aria-label={texts.search}
-      className="w-40 max-w-64 sm:w-64"
-      data-slot="inventory-search"
-      onChange={(event) =>
-        report({ event: 'search', payload: event.target.value, type: 'event' })
-      }
-      placeholder={texts.search}
-      type="search"
-      value={options.search}
-    />
-  )
-}
 
 /** The save bar below the table, drawn only when `options.unsavedCount` is set: the unsaved count, Discard and Save changes, which report the `discard` and `save` events. */
 export function InventorySaveBar({

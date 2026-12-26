@@ -31,6 +31,7 @@ const createIcons = {
 /** The Novo menu of `Documents1`, through the `toolbarEnd` slot: each create option reports `create` with it, and Upload file reports the picked files as the `upload` event. It never creates or uploads anything. */
 export function DocumentsCreateMenu({
   options,
+  pending,
   report,
   texts,
 }: Readonly<
@@ -42,7 +43,13 @@ export function DocumentsCreateMenu({
     <>
       <Menu>
         <MenuTrigger
-          render={<ToolbarButton render={<Button type="button" />} />}
+          disabled={pending}
+          render={
+            <ToolbarButton
+              disabled={pending}
+              render={<Button disabled={pending} type="button" />}
+            />
+          }
         >
           {texts.create}
           <CaretDownIcon aria-hidden="true" />

@@ -37,7 +37,6 @@ const meta = {
     onAction: fn(),
     onStateChange: fn(),
     pageCount: 1,
-    pageSize: 20,
     records: people,
     savedViews,
     search: '',

@@ -370,6 +370,11 @@ export const DisplayMenuSortsEntries: Story = {
 }
 
 export const PaginationGoesToNextPage: Story = {
+  args: {
+    defaultState: { pageSize: 10 },
+    pageCount: 2,
+    records: items.slice(0, 10),
+  },
   play: async ({ args, canvasElement }) => {
     await userEvent.click(
       within(canvasElement).getByRole('button', { name: 'Próxima página' }),

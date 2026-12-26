@@ -37,12 +37,12 @@ describe('campaigns1Definition', () => {
     )
   })
 
-  it('starts on the table at the medium density, unsorted, 10 rows per page, with every column', () => {
+  it('starts on the table at the medium density, unsorted, 20 rows per page, with every column', () => {
     const state = initialCollectionState(campaigns1Definition)
     expect(state.layout).toBe('datatable')
     expect(state.density).toBe('medium')
     expect(state.sort).toBeNull()
-    expect(state.pageSize).toBe(10)
+    expect(state.pageSize).toBe(20)
     expect(state.visibleColumns).toEqual(
       campaigns1Definition.columns.map((column) => column.id),
     )

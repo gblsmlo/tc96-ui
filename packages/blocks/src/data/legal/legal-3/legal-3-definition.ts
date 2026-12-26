@@ -34,9 +34,11 @@ export const legal3Definition = defineCollection({
   sorts: ['recent', 'availableOn'],
   create: {},
   pagination: true,
+  pageSizes: [10, 20, 50],
   selection: true,
   savePreference: true,
   defaults: {
+    pageSize: 20,
     view: 'all',
     sort: { id: 'recent', direction: 'asc' },
     visibleColumns: ['title', 'lawsuit', 'number'],

@@ -77,8 +77,9 @@ export const crm3Definition = defineCollection({
   events: { createInStage: collectionType<string>() },
   create: {},
   pagination: true,
+  pageSizes: [10, 20, 50],
   selection: true,
-  defaults: { sort: { id: 'created', direction: 'desc' } },
+  defaults: { pageSize: 20, sort: { id: 'created', direction: 'desc' } },
   labels: {
     columns: {
       ...fieldLabels,

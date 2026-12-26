@@ -23,6 +23,7 @@ import {
   defaultDataCollectionLocale,
   defaultDataCollectionTimeZone,
 } from '../../shared/collection/labels'
+import { orderByGroup } from '../../shared/collection/order-by-group'
 import { useControllable } from '../../shared/collection/use-controllable'
 import { calendar1Definition } from './calendar-1-definition'
 import { calendar1Parts } from './calendar-1-parts'
@@ -182,12 +183,11 @@ export function Calendar1<
   const orderedRows = useMemo(() => {
     if (layout !== 'datatable' || groupBy === null) return rows
     const grouping = calendarGroupings[groupBy]
-    const rank = new Map<string, number>(
-      groupCatalogs[grouping.catalog].map(({ id }, index) => [id, index]),
+    return orderByGroup(
+      rows,
+      groupCatalogs[grouping.catalog].map(({ id }) => id),
+      (row) => row[grouping.field],
     )
-    const rankOf = (row: CalendarRecord) =>
-      rank.get(row[grouping.field] ?? '') ?? rank.size
-    return [...rows].sort((a, b) => rankOf(a) - rankOf(b))
   }, [groupBy, groupCatalogs, layout, rows])
 
   const base = parts ?? calendar1Parts

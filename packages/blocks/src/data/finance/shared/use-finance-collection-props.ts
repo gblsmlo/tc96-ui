@@ -10,6 +10,7 @@ import type {
   CollectionProps,
 } from '@tc96/patterns/collection/parts'
 import { useMemo, useState } from 'react'
+import { orderByGroup } from '../../shared/collection/order-by-group'
 import { financeAccountsFor, financeAccountTypeOf } from './finance-accounts'
 import {
   createFinanceAmountFormatter,
@@ -127,7 +128,6 @@ export function useFinanceCollectionProps<D extends CollectionDefinition>({
       ),
     }
   }, [accounts, catalogs, records, selectedIds])
-  // The table groups only consecutive rows: they come in the grouping's option order, as the list and the kanban draw them.
   const rows = useMemo(() => {
     const own = records as readonly Row[]
     const grouping =
@@ -147,14 +147,10 @@ export function useFinanceCollectionProps<D extends CollectionDefinition>({
             )[options] ?? none
           ).map(({ id }) => id)
         : []
-    const rank = new Map(ids.map((id, index) => [id, index]))
-    const rankOf = (row: Row) => {
+    return orderByGroup(own, ids, (row) => {
       const value = row[field]
-      return value == null
-        ? rank.size + 1
-        : (rank.get(String(value)) ?? rank.size)
-    }
-    return [...own].sort((a, b) => rankOf(a) - rankOf(b))
+      return value == null ? null : String(value)
+    })
   }, [definition, groupBy, mountedCatalogs, records])
   return {
     ...rest,

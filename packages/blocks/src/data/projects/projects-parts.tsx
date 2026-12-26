@@ -2,11 +2,11 @@
 
 import { ArchiveIcon, CheckCircleIcon } from '@phosphor-icons/react'
 import { defineCollectionParts } from '@tc96/patterns/collection/parts'
+import { DataCollectionSearch } from '../shared/collection/data-collection-search'
 import {
   ProjectsQueueAssigneeCell,
   ProjectsQueuePriorityCell,
   ProjectsQueueProjectCell,
-  ProjectsQueueSearch,
   ProjectsQueueStatusCell,
   ProjectsQueueTabs,
   ProjectsQueueTaskCell,
@@ -16,7 +16,6 @@ import {
   ProjectsTasksAssigneeCell,
   ProjectsTasksDueCell,
   ProjectsTasksPriorityCell,
-  ProjectsTasksSearch,
   ProjectsTasksStartCell,
   ProjectsTasksStatusCell,
   ProjectsTasksTagsCell,
@@ -44,7 +43,7 @@ export const projectsQueueParts = defineCollectionParts<
   options: {},
   slots: {
     beforeRecords: ProjectsQueueTabs,
-    toolbarStart: ProjectsQueueSearch,
+    toolbarStart: DataCollectionSearch,
   },
 })
 
@@ -65,7 +64,7 @@ export const projectsTasksParts = defineCollectionParts<
   icons: { archive: ArchiveIcon, complete: CheckCircleIcon },
   options: {},
   records: { kanban: ProjectsTasksKanbanCard },
-  slots: { toolbarStart: ProjectsTasksSearch },
+  slots: { toolbarStart: DataCollectionSearch },
 })
 
 export const projectsParts = {

@@ -1,20 +1,13 @@
 'use client'
 
 import { type Icon, IdentificationCardIcon } from '@phosphor-icons/react'
-import { CollectionSearchField } from '@tc96/patterns/collection/shared/components/collection-search-field'
 import { TagsProperty } from '@tc96/patterns/properties/display/tags/tags-property'
 import { TextProperty } from '@tc96/patterns/properties/display/text/text-property'
 import { IconFrame } from '@tc96/primitives/icon-frame'
 import { propertyIcons } from '@tc96/primitives/lib/vocabulary'
-import {
-  DataCollectionListField,
-  DataCollectionListRow,
-} from '../../shared/collection/data-collection-record-parts'
-import type {
-  CrmContactsContact,
-  CrmContactsOption,
-  CrmContactsPartsOptions,
-} from './types'
+import type { ReactNode } from 'react'
+import { DataCollectionListRow } from '../../shared/collection/data-collection-record-parts'
+import type { CrmContactsContact, CrmContactsOption } from './types'
 
 /** What the cells of both contact blocks read, so a cell serves people and companies. */
 interface ContactCellProps {
@@ -29,6 +22,7 @@ interface ContactCellProps {
 }
 
 interface ContactRecordProps extends ContactCellProps {
+  readonly fields?: ReactNode
   readonly onSelectedChange?: (selected: boolean) => void
   readonly report: (action: { id: string; type: 'open' }) => void
   readonly selected: boolean
@@ -112,7 +106,7 @@ export function CrmContactsTagsCell({
   )
 }
 
-/** Renders a contact as a list row: the icon, the name that opens it, the caption, the phone and the tags. */
+/** Renders a contact as a list row: the icon, the name that opens it, the caption and the `fields` the collection draws from `layouts.list`. */
 export function CrmContactsListRow({
   caption,
   icon: RowIcon,
@@ -121,20 +115,11 @@ export function CrmContactsListRow({
   caption: readonly (string | null | undefined)[]
   icon: Icon
 }) {
-  const { onSelectedChange, record, report, selected, texts } = props
+  const { fields, onSelectedChange, record, report, selected, texts } = props
   return (
     <DataCollectionListRow
       caption={presentParts(caption)}
-      fields={
-        <>
-          <DataCollectionListField className="w-40" columnId="phone">
-            <CrmContactsPhoneCell {...props} />
-          </DataCollectionListField>
-          <DataCollectionListField className="w-20" columnId="tags">
-            <CrmContactsTagsCell {...props} />
-          </DataCollectionListField>
-        </>
-      }
+      fields={fields}
       icon={
         <IconFrame shape="rounded" size="sm">
           <RowIcon aria-hidden="true" />
@@ -155,29 +140,6 @@ export function CrmContactsListRow({
           }
         : {})}
       title={record.name}
-    />
-  )
-}
-
-/** The search field of the toolbar, drawn only when `options.search` is set: it shows that text and reports the `search` event on submit and when emptied. */
-export function CrmContactsSearch({
-  options,
-  report,
-  texts,
-}: {
-  options: CrmContactsPartsOptions
-  report: (action: { event: 'search'; payload: string; type: 'event' }) => void
-  texts: { readonly search: string }
-}) {
-  if (options.search === undefined) return null
-  return (
-    <CollectionSearchField
-      label={texts.search}
-      onCommit={(search) =>
-        report({ event: 'search', payload: search, type: 'event' })
-      }
-      placeholder={texts.search}
-      value={options.search}
     />
   )
 }

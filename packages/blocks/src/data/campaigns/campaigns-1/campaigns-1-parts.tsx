@@ -12,7 +12,8 @@ import {
 } from './campaigns-cells'
 import { campaigns1Definition } from './campaigns-1-definition'
 import { createCampaignFormat } from './campaigns-format'
-import { CampaignExportButton, CampaignSearch } from './campaigns-slots'
+import { DataCollectionSearch } from '../../shared/collection/data-collection-search'
+import { CampaignExportButton } from './campaigns-slots'
 import type { CampaignPartsOptions } from './types'
 
 export const campaigns1Parts = defineCollectionParts<
@@ -30,6 +31,9 @@ export const campaigns1Parts = defineCollectionParts<
     newBuyers: CampaignNewBuyersCell,
   },
   icons: { status: PulseIcon },
-  slots: { toolbarEnd: CampaignExportButton, toolbarStart: CampaignSearch },
+  slots: {
+    toolbarEnd: CampaignExportButton,
+    toolbarStart: DataCollectionSearch,
+  },
   options: { format: createCampaignFormat('BRL', 'en-US') },
 })

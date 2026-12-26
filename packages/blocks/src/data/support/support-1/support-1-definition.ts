@@ -58,7 +58,7 @@ export const support1Definition = defineCollection({
   create: {},
   pagination: true,
   pageSizes: [10, 20, 50],
-  defaults: { pageSize: 10 },
+  defaults: { pageSize: 20 },
   selection: true,
   savePreference: true,
   density: true,

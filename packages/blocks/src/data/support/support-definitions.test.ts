@@ -43,12 +43,12 @@ describe('support definitions', () => {
     )
   })
 
-  it('open the tickets on the table at the medium density, ten per page, with every column and no sort', () => {
+  it('open the tickets on the table at the medium density, twenty per page, with every column and no sort', () => {
     const state = initialCollectionState(support1Definition)
     expect(state.layout).toBe('datatable')
     expect(state.density).toBe('medium')
     expect(state.sort).toBeNull()
-    expect(state.pageSize).toBe(10)
+    expect(state.pageSize).toBe(20)
     expect(state.visibleColumns).toEqual(
       support1Definition.columns.map((column) => column.id),
     )
@@ -62,7 +62,7 @@ describe('support definitions', () => {
 })
 
 describe('supportRuleRowsOf', () => {
-  it('numbers the rules in the given order from 1', () => {
+  it('numbers the rules in the given order from 1, or after the earlier pages', () => {
     const rule = (id: string): SupportRule => ({
       condition: '',
       description: '',
@@ -83,5 +83,6 @@ describe('supportRuleRowsOf', () => {
       ['b', 1],
       ['a', 2],
     ])
+    expect(supportRuleRowsOf([rule('c')], 20)[0]?.position).toBe(21)
   })
 })

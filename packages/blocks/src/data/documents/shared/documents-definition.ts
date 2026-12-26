@@ -36,7 +36,7 @@ export const documentsDefinition = defineCollection({
     openWhen: { settled: true },
     stickyWhen: { pinned: true },
   },
-  layouts: { datatable: true, gallery: true },
+  layouts: { datatable: true, gallery: { columns: 4 } },
   views: { all: true, items: documentsViews, saved: true },
   columns: [
     { id: 'name', size: 420, loading: 'title' },
@@ -84,11 +84,11 @@ export const documentsDefinition = defineCollection({
   },
   events: { upload: collectionType<readonly File[]>() },
   pagination: true,
-  pageSizes: [12, 24, 48],
+  pageSizes: [10, 20, 50],
   selection: true,
   savePreference: true,
   defaults: {
-    pageSize: 12,
+    pageSize: 20,
     sort: { id: 'newest', direction: 'desc' },
   },
   labels: {

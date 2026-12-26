@@ -1,12 +1,15 @@
 'use client'
 
 import { Collection } from '@tc96/patterns/collection/composition/collection/collection'
-import type { CollectionDefinition } from '@tc96/patterns/collection/core'
+import {
+  type CollectionDefinition,
+  initialCollectionState,
+} from '@tc96/patterns/collection/core'
 import type {
   CollectionParts,
   CollectionProps,
 } from '@tc96/patterns/collection/parts'
-import { type ReactNode, useMemo } from 'react'
+import { type ReactNode, useMemo, useState } from 'react'
 import { support2Definition } from './support-2-definition'
 import { supportRuleRowsOf } from './support-2-options'
 import { support2Parts } from './support-2-parts'
@@ -22,7 +25,7 @@ export type Support2Props<
   definition?: D
   /** Overrides the parts map of the block, typically produced with `defineCollectionParts`. */
   parts?: CollectionParts<NoInfer<D>, SupportRulesPartsOptions>
-  /** The rules in evaluation order; the position column is the index plus one. A drop or a keyboard move reports `reorder`: move the rule and pass the new array. */
+  /** The rules of the page, in evaluation order; the position column counts from the first rule of the first page. A drop or a keyboard move reports `reorder`, with the indexes of the page: move the rule and pass the new array. */
   records: readonly SupportRule[]
   /** Whether the order differs from the saved one; when set, the toolbar shows Restore order, enabled only when `true`, which reports the `resetOrder` event. */
   orderChanged?: boolean
@@ -33,13 +36,25 @@ export function Support2<
   const D extends CollectionDefinition = typeof support2Definition,
 >(props: Support2Props<D>): ReactNode {
   const {
+    defaultState,
     definition = support2Definition,
+    onStateChange,
     orderChanged,
     parts = support2Parts,
     records,
+    state,
     ...rest
   } = props as unknown as Support2Props
-  const rows = useMemo(() => supportRuleRowsOf(records), [records])
+  const [shownState, setShownState] = useState(() => ({
+    ...initialCollectionState(definition),
+    ...defaultState,
+  }))
+  const { page, pageSize } = state ?? shownState
+  const offset = (page - 1) * (pageSize ?? 0)
+  const rows = useMemo(
+    () => supportRuleRowsOf(records, offset),
+    [offset, records],
+  )
   const mountedParts = useMemo(
     () => ({ ...parts, options: { ...parts.options, orderChanged } }),
     [orderChanged, parts],
@@ -47,9 +62,15 @@ export function Support2<
   return (
     <Collection
       {...rest}
+      defaultState={defaultState}
       definition={definition}
+      onStateChange={(next, change) => {
+        setShownState(next)
+        onStateChange?.(next, change)
+      }}
       parts={mountedParts}
       records={rows}
+      state={state}
     />
   )
 }

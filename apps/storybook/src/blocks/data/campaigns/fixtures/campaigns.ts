@@ -290,4 +290,4 @@ export const campaigns: Campaign[] = rows.map(
   }),
 )
 
-export const pageSize = 10
+export const pageSize = 20

@@ -537,4 +537,4 @@ export const tasks: ProjectsTask[] = [
   },
 ]
 
-export const pageSize = 5
+export const pageSize = 20

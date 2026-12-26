@@ -95,7 +95,6 @@ const tasksArgs = {
   definition: projectsTasksDefinitionPtBr,
   defaultState: {},
   pageCount: Math.ceil(active.length / pageSize),
-  pageSize,
   records: active.slice(0, pageSize),
   savedViews,
   search: '',
@@ -239,7 +238,7 @@ export const QueueSearchReportsTheEvent: Story = {
   play: async ({ args, canvasElement }) => {
     await userEvent.type(
       within(canvasElement).getByRole('searchbox', { name: 'Buscar tarefas' }),
-      'a',
+      'a{Enter}',
     )
     await expect(args.onAction).toHaveBeenCalledWith({
       event: 'search',
@@ -252,6 +251,11 @@ export const QueueSearchReportsTheEvent: Story = {
 }
 
 export const QueuePaginationReportsThePage: Story = {
+  args: {
+    defaultState: { pageSize: 10 },
+    pageCount: 2,
+    records: queueTasks.slice(0, 10),
+  },
   play: async ({ args, canvasElement }) => {
     await userEvent.click(
       within(canvasElement).getByRole('button', { name: 'Próxima página' }),
@@ -434,6 +438,27 @@ export const TasksMountOnceInTheTable: Story = {
     mode: 'table',
     recordText: firstTask.title,
   }),
+  tags: ['!dev', '!autodocs'],
+}
+
+export const TasksKanbanLeavesOutTheGroupedField: Story = {
+  args: {
+    ...tasksArgs,
+    defaultState: { groupBy: 'priority', layout: 'kanban' },
+  },
+  play: async ({ canvasElement }) => {
+    const cards = await within(canvasElement).findAllByRole(
+      'article',
+      undefined,
+      { timeout: 5000 },
+    )
+    for (const card of cards)
+      await expect(
+        [...card.querySelectorAll('[data-slot="kanban-card-field-label"]')].map(
+          (label) => label.textContent,
+        ),
+      ).toEqual(['Vencimento', 'Tags'])
+  },
   tags: ['!dev', '!autodocs'],
 }
 

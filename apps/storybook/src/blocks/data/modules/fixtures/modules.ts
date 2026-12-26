@@ -8,7 +8,7 @@ const nina = { id: 'nina', label: 'Nina Santos' }
 const elijah = { id: 'elijah', label: 'Elijah Morgan' }
 const jonah = { id: 'jonah', label: 'Jonah Lee' }
 
-export const pageSize = 10
+export const pageSize = 20
 
 export const modules: Module[] = [
   {

@@ -12,14 +12,13 @@ import { metaComponent } from '../../../test-utils/meta-component.ts'
 import { products, rows } from './fixtures/inventory.ts'
 import { inventory1DefinitionPtBr } from './fixtures/inventory-1-definition-texts.ts'
 
-const pageSize = 10
+const pageSize = 20
 
 const meta = {
   args: {
     onAction: fn(),
     onStateChange: fn(),
     pageCount: Math.ceil(rows.length / pageSize),
-    pageSize,
     records: rows,
     search: '',
     total: rows.length,
@@ -201,7 +200,7 @@ export const ToolbarReportsSearchFilterAndCreate: Story = {
     const canvas = within(canvasElement)
     await userEvent.type(
       canvas.getByRole('searchbox', { name: 'Buscar produtos' }),
-      'b',
+      'b{Enter}',
     )
     await expect(args.onAction).toHaveBeenLastCalledWith({
       event: 'search',

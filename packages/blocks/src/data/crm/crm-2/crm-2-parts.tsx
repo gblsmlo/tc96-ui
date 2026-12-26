@@ -7,12 +7,12 @@ import {
   defineCollectionParts,
 } from '@tc96/patterns/collection/parts'
 import { SelectProperty } from '@tc96/patterns/properties/display/select/select-property'
+import { DataCollectionSearch } from '../../shared/collection/data-collection-search'
 import {
   CrmContactsDocumentCell,
   CrmContactsListRow,
   CrmContactsNameCell,
   CrmContactsPhoneCell,
-  CrmContactsSearch,
   CrmContactsTagsCell,
 } from '../shared/crm-contacts-cells'
 import { crmContactsIcons } from '../shared/crm-contacts-icons'
@@ -70,7 +70,8 @@ export const crm2Parts = defineCollectionParts<
     tags: CrmContactsTagsCell,
   },
   icons: { ...crmContactsIcons, sector: ShapesIcon },
+  listHeader: { selection: { mediaSize: 32 } },
   options: {},
   records: { list: CompanyListRow },
-  slots: { toolbarStart: CrmContactsSearch },
+  slots: { toolbarStart: DataCollectionSearch },
 })

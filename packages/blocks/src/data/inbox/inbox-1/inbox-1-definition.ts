@@ -42,10 +42,10 @@ export const inbox1Definition = defineCollection({
   },
   edits: ['read'],
   pagination: true,
-  pageSizes: [6, 12, 24],
+  pageSizes: [10, 20, 50],
   selection: true,
   defaults: {
-    pageSize: 6,
+    pageSize: 20,
     sort: { id: 'newest', direction: 'desc' },
   },
   labels: {

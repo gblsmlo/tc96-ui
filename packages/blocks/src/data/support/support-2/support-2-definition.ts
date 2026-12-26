@@ -14,6 +14,9 @@ export const support2Definition = defineCollection({
   },
   layouts: { datatable: true },
   reorder: true,
+  pagination: true,
+  pageSizes: [10, 20, 50],
+  defaults: { pageSize: 20 },
   columns: [
     { id: 'rank', size: 56, loading: 'text' },
     { id: 'rule', size: 280, loading: 'title' },
@@ -44,6 +47,7 @@ export const support2Definition = defineCollection({
     errorTitle: 'Could not load the rules',
     loading: 'Loading rules',
     matchesIn: '{matches} matches in the last 7 days',
+    pagination: 'Routing rules pagination',
     period: '7d',
     reorder: {
       cancel: 'Move of the rule {label} canceled.',

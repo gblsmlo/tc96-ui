@@ -6,16 +6,14 @@ import {
   ShieldCheckIcon,
 } from '@phosphor-icons/react'
 import { Avatar, AvatarFallback, AvatarImage } from '@tc96/primitives/avatar'
-import { Button } from '@tc96/primitives/button'
 import { getInitials } from '@tc96/core/helpers/initials'
-import { Input } from '@tc96/primitives/input'
 import { defineStatusAppearance } from '@tc96/primitives/lib/vocabulary'
 import type {
   CollectionCellProps,
   CollectionSlotProps,
 } from '@tc96/patterns/collection/parts'
-import { ToolbarButton } from '@tc96/primitives/toolbar'
 import { cn } from '@tc96/utils'
+import { DataCollectionToolbarButton } from '../../shared/collection/data-collection-toolbar-button'
 import {
   dataPriorities,
   dataPriorityAppearance,
@@ -170,40 +168,17 @@ export function SupportStatusCell({ labels, record }: SupportTicketCellProps) {
   )
 }
 
-/** The search field of the toolbar, drawn only when `options.search` is set: it shows that text and reports the `search` event on every keystroke. */
-export function SupportTicketsSearch({
-  options,
-  report,
-  texts,
-}: SupportTicketsSlotProps) {
-  if (options.search === undefined) return null
-  return (
-    <Input
-      aria-label={texts.search}
-      className="w-40 max-w-64 sm:w-64"
-      data-slot="support-search"
-      onChange={(event) =>
-        report({ event: 'search', payload: event.target.value, type: 'event' })
-      }
-      placeholder={texts.search}
-      type="search"
-      value={options.search}
-    />
-  )
-}
-
 /** Export CSV at the end of the toolbar: reports the `export` event. */
 export function SupportTicketsExport({
   report,
   texts,
 }: SupportTicketsSlotProps) {
   return (
-    <ToolbarButton
+    <DataCollectionToolbarButton
       onClick={() => report({ event: 'export', payload: null, type: 'event' })}
-      render={<Button type="button" variant="outline" />}
     >
       <DownloadSimpleIcon aria-hidden="true" />
       {texts.export}
-    </ToolbarButton>
+    </DataCollectionToolbarButton>
   )
 }

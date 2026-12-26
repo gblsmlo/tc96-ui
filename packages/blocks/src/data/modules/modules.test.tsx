@@ -95,15 +95,19 @@ test.each([
   expect(items.map((item) => item.textContent)).toEqual(actions)
 })
 
-test('the search reports what is typed, and is there only with a text', () => {
+test('the search reports the text once confirmed, and is there only with a text', () => {
   const onAction = mock()
   const { rerender } = render(<Modules1 records={[api]} />)
   expect(screen.queryByRole('searchbox')).toBeNull()
 
   rerender(<Modules1 onAction={onAction} records={[api]} search="" />)
-  fireEvent.change(screen.getByRole('searchbox', { name: 'Search modules' }), {
-    target: { value: 'api' },
+  const search = screen.getByRole<HTMLInputElement>('searchbox', {
+    name: 'Search modules',
   })
+  fireEvent.change(search, { target: { value: 'api' } })
+  expect(onAction).not.toHaveBeenCalled()
+  if (!search.form) throw new Error('The search field needs its form.')
+  fireEvent.submit(search.form)
   expect(onAction).toHaveBeenCalledWith({
     event: 'search',
     payload: 'api',

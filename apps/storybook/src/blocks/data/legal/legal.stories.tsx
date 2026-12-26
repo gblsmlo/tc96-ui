@@ -76,7 +76,6 @@ const meta = {
     onAction: fn(),
     onStateChange: fn(),
     pageCount: 1,
-    pageSize: 25,
     records: matters,
     total: matters.length,
   },
@@ -352,7 +351,6 @@ export const ExtendedDefinition: Story = {
         onAction={args.onAction}
         onStateChange={(state) => setSort(state.sort)}
         pageCount={args.pageCount}
-        pageSize={args.pageSize}
         records={sortMatters(args.records as LegalMatter[], sort)}
         total={args.total}
       />

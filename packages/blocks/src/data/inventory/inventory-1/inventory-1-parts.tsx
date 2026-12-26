@@ -10,7 +10,8 @@ import {
   InventoryVisibleCell,
 } from './inventory-cells'
 import { inventory1Definition } from './inventory-1-definition'
-import { InventorySaveBar, InventorySearch } from './inventory-slots'
+import { DataCollectionSearch } from '../../shared/collection/data-collection-search'
+import { InventorySaveBar } from './inventory-slots'
 import type { InventoryPartsOptions } from './types'
 
 export const inventory1Parts = defineCollectionParts<
@@ -26,7 +27,7 @@ export const inventory1Parts = defineCollectionParts<
     visible: InventoryVisibleCell,
   },
   icons: { status: propertyIcons.status },
-  slots: { footer: InventorySaveBar, toolbarStart: InventorySearch },
+  slots: { footer: InventorySaveBar, toolbarStart: DataCollectionSearch },
   options: {
     format: createInventoryFormat('BRL', 'en-US'),
     lowStockThreshold: 10,

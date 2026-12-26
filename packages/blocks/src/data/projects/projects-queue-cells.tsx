@@ -2,7 +2,6 @@
 
 import { CheckCircleIcon, CircleIcon, FolderIcon } from '@phosphor-icons/react'
 import { Badge } from '@tc96/primitives/badge'
-import { Input } from '@tc96/primitives/input'
 import { statusAppearance } from '@tc96/primitives/lib/vocabulary'
 import type {
   CollectionCell,
@@ -117,28 +116,6 @@ export const ProjectsQueueProjectCell: ProjectsQueueCell = ({
     value={record.project}
   />
 )
-
-/** The search field of the toolbar, drawn only when `options.search` is set: it shows that text and reports the `search` event on every keystroke. */
-export function ProjectsQueueSearch({
-  options,
-  report,
-  texts,
-}: ProjectsQueueSlotProps) {
-  if (options.search === undefined) return null
-  return (
-    <Input
-      aria-label={texts.search}
-      className="w-40 max-w-64 sm:w-64"
-      data-slot="projects-queue-search"
-      onChange={(event) =>
-        report({ event: 'search', payload: event.target.value, type: 'event' })
-      }
-      placeholder={texts.search}
-      type="search"
-      value={options.search}
-    />
-  )
-}
 
 const pickView = (value: unknown) =>
   projectsQueueViews.find((view) => view === value)

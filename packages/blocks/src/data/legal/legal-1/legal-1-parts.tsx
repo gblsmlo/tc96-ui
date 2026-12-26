@@ -71,6 +71,7 @@ const cells = {
 } satisfies LegalCellsOf<typeof legal1Definition>
 
 function CreateMenu({
+  pending,
   report,
   state,
   texts,
@@ -79,6 +80,7 @@ function CreateMenu({
   if (view === 'lawsuit' || view === 'matter')
     return (
       <DataCollectionToolbarButton
+        disabled={pending}
         onClick={() => report({ option: view, type: 'create' })}
         variant="default"
       >
@@ -89,7 +91,13 @@ function CreateMenu({
     <Menu>
       <MenuTrigger
         aria-label={texts.createName}
-        render={<ToolbarButton render={<Button type="button" />} />}
+        disabled={pending}
+        render={
+          <ToolbarButton
+            disabled={pending}
+            render={<Button disabled={pending} type="button" />}
+          />
+        }
       >
         {texts.createMenu}
         <CaretDownIcon aria-hidden="true" />

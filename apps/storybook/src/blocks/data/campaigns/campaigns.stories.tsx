@@ -157,7 +157,7 @@ export const ToolbarReportsSearchExportAndCreate: Story = {
       canvas.getByRole('searchbox', {
         name: campaigns1DefinitionPtBr.texts.search,
       }),
-      'v',
+      'v{Enter}',
     )
     await expect(args.onAction).toHaveBeenLastCalledWith({
       event: 'search',
@@ -302,6 +302,11 @@ export const HiddenColumnReportsOnce: Story = {
 }
 
 export const PageReportsOnce: Story = {
+  args: {
+    defaultState: { pageSize: 10 },
+    pageCount: 2,
+    records: campaigns.slice(0, 10),
+  },
   play: async ({ args, canvasElement }) => {
     await userEvent.click(
       within(canvasElement).getByRole('button', {
@@ -325,11 +330,11 @@ export const PageSizeReportsOnce: Story = {
         name: labels.collection.pageSize,
       }),
     )
-    await userEvent.click(await screen.findByRole('option', { name: '20' }))
+    await userEvent.click(await screen.findByRole('option', { name: '50' }))
     await expect(args.onStateChange).toHaveBeenCalledTimes(1)
     await expect(args.onStateChange).toHaveBeenCalledWith(
-      expect.objectContaining({ page: 1, pageSize: 20 }),
-      { pageSize: 20, type: 'pageSize' },
+      expect.objectContaining({ page: 1, pageSize: 50 }),
+      { pageSize: 50, type: 'pageSize' },
     )
     await expect(args.onAction).not.toHaveBeenCalled()
   },
