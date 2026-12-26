@@ -67,6 +67,17 @@ import { legal4DefinitionPtBr } from './fixtures/legal-4-definition-texts.ts'
 import { legal5DefinitionPtBr } from './fixtures/legal-5-definition-texts.ts'
 import { legal6DefinitionPtBr } from './fixtures/legal-6-definition-texts.ts'
 import { legal7DefinitionPtBr } from './fixtures/legal-7-definition-texts.ts'
+import { CollectionScreen } from '../shared/collection-screen.tsx'
+import { storedStory } from '../shared/stored-story.ts'
+import {
+  mattersResource,
+  deadlinesResource,
+  publicationsResource,
+  monitoringsResource,
+  contractsResource,
+  feesResource,
+  firmClientsResource,
+} from './fixtures/legal-api.ts'
 
 const meta = {
   args: {
@@ -97,13 +108,19 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 export const Legal1: Story = {
+  ...storedStory(mattersResource),
   name: 'Legal1',
   render: (args) => (
-    <Legal1Block definition={legal1DefinitionPtBr} locale="pt-BR" {...args} />
+    <CollectionScreen
+      {...args}
+      block={Legal1Block}
+      resource={mattersResource}
+    />
   ),
 }
 
 export const Legal2: StoryObj<Legal2Props> = {
+  ...storedStory(deadlinesResource),
   args: {
     counts: deadlineCounts,
     records: deadlines,
@@ -111,11 +128,16 @@ export const Legal2: StoryObj<Legal2Props> = {
   },
   name: 'Legal2',
   render: (args) => (
-    <Legal2Block definition={legal2DefinitionPtBr} locale="pt-BR" {...args} />
+    <CollectionScreen
+      {...args}
+      block={Legal2Block}
+      resource={deadlinesResource}
+    />
   ),
 }
 
 export const Legal3: StoryObj<Legal3Props> = {
+  ...storedStory(publicationsResource),
   args: {
     counts: undefined,
     records: publications,
@@ -123,11 +145,16 @@ export const Legal3: StoryObj<Legal3Props> = {
   },
   name: 'Legal3',
   render: (args) => (
-    <Legal3Block definition={legal3DefinitionPtBr} locale="pt-BR" {...args} />
+    <CollectionScreen
+      {...args}
+      block={Legal3Block}
+      resource={publicationsResource}
+    />
   ),
 }
 
 export const Legal4: StoryObj<Legal4Props> = {
+  ...storedStory(monitoringsResource),
   args: {
     counts: monitoringCounts,
     records: monitorings,
@@ -135,11 +162,16 @@ export const Legal4: StoryObj<Legal4Props> = {
   },
   name: 'Legal4',
   render: (args) => (
-    <Legal4Block definition={legal4DefinitionPtBr} locale="pt-BR" {...args} />
+    <CollectionScreen
+      {...args}
+      block={Legal4Block}
+      resource={monitoringsResource}
+    />
   ),
 }
 
 export const Legal5: StoryObj<Legal5Props> = {
+  ...storedStory(contractsResource),
   args: {
     counts: undefined,
     records: contracts,
@@ -147,11 +179,16 @@ export const Legal5: StoryObj<Legal5Props> = {
   },
   name: 'Legal5',
   render: (args) => (
-    <Legal5Block definition={legal5DefinitionPtBr} locale="pt-BR" {...args} />
+    <CollectionScreen
+      {...args}
+      block={Legal5Block}
+      resource={contractsResource}
+    />
   ),
 }
 
 export const Legal6: StoryObj<Legal6Props> = {
+  ...storedStory(feesResource),
   args: {
     counts: undefined,
     records: fees,
@@ -159,11 +196,12 @@ export const Legal6: StoryObj<Legal6Props> = {
   },
   name: 'Legal6',
   render: (args) => (
-    <Legal6Block definition={legal6DefinitionPtBr} locale="pt-BR" {...args} />
+    <CollectionScreen {...args} block={Legal6Block} resource={feesResource} />
   ),
 }
 
 export const Legal7: StoryObj<Legal7Props> = {
+  ...storedStory(firmClientsResource),
   args: {
     counts: undefined,
     records: firmClients,
@@ -171,7 +209,11 @@ export const Legal7: StoryObj<Legal7Props> = {
   },
   name: 'Legal7',
   render: (args) => (
-    <Legal7Block definition={legal7DefinitionPtBr} locale="pt-BR" {...args} />
+    <CollectionScreen
+      {...args}
+      block={Legal7Block}
+      resource={firmClientsResource}
+    />
   ),
 }
 

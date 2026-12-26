@@ -2,7 +2,6 @@ import type {
   CrmContactsRecord,
   CrmContactsStage,
 } from '@tc96/blocks/data/crm/crm-1'
-import { includesValue } from '../../shared/query-screen.tsx'
 import { avatarUrl } from '../../../../test-utils/avatar-url.ts'
 import { companies, owners, people, tags } from './crm.ts'
 
@@ -109,41 +108,10 @@ export function contactCountsOf(records: readonly CrmContactsRecord[]) {
   return { all: listed.length, companies: listed.length - people, people }
 }
 
-const kindOfView: Readonly<Record<string, CrmContactsRecord['kind']>> = {
-  companies: 'company',
-  people: 'person',
-}
-
 const leadOfStage: Readonly<Record<string, string>> = {
   cliente: 'won',
   inativo: 'lost',
 }
 
-export function contactInView(
-  contact: CrmContactsRecord,
-  {
-    filters,
-    view,
-  }: Readonly<{
-    filters: Readonly<Record<string, unknown>>
-    view: string | null
-  }>,
-) {
-  return (
-    (view === null || contact.kind === kindOfView[view]) &&
-    (!contact.archived || Boolean(filters.archived))
-  )
-}
-
-export function contactMatches(
-  contact: CrmContactsRecord,
-  filter: string,
-  value: unknown,
-) {
-  if (filter === 'archived') return value === 'include' || contact.archived
-  if (filter === 'tags')
-    return contact.tagIds.some((tag) => includesValue(value, tag))
-  if (filter === 'lead')
-    return includesValue(value, leadOfStage[contact.stageId ?? ''] ?? 'open')
-  return includesValue(value, contact.stageId)
-}
+export const contactLead = ({ stageId }: CrmContactsRecord) =>
+  leadOfStage[stageId ?? ''] ?? 'open'

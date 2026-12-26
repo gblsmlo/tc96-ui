@@ -8,14 +8,9 @@ import type {
   FinanceReceivable,
   FinanceStatementLine,
 } from '@tc96/blocks/data/finance/finance-1'
-import {
-  type FinanceDataset,
-  type FinanceEntriesSavedViewConfig,
-  periods,
-  statementOf,
-} from './dataset.ts'
+import { type FinanceDataset, periods, statementOf } from './dataset.ts'
 import { financeOwners } from './owners.ts'
-import type { FinanceSavedViewRecord } from './saved-views.ts'
+import type { StoredCollectionView } from '../../shared/collection-storage.ts'
 
 const clients: FinanceOption[] = [
   { id: 'moinho', label: 'Moinho Santa Clara Ltda.' },
@@ -352,19 +347,18 @@ const entries: FinanceEntry[] = [
   },
 ]
 
-const entrySavedViews: FinanceSavedViewRecord<FinanceEntriesSavedViewConfig>[] =
-  [
-    {
-      config: { ownerFilter: null, stageFilter: ['overdue'], view: 'all' },
-      id: 'view-vencidos',
-      label: 'Lançamentos vencidos',
-    },
-    {
-      config: { ownerFilter: 'beatriz', stageFilter: [], view: 'receivable' },
-      id: 'view-beatriz',
-      label: 'Honorários da Beatriz',
-    },
-  ]
+const entrySavedViews: readonly StoredCollectionView[] = [
+  {
+    id: 'view-vencidos',
+    label: 'Lançamentos vencidos',
+    settings: { filters: { stage: ['overdue'] } },
+  },
+  {
+    id: 'view-beatriz',
+    label: 'Honorários da Beatriz',
+    settings: { filters: { owner: 'beatriz' }, view: 'receivable' },
+  },
+]
 
 const receivables: FinanceReceivable[] = [
   {

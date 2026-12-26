@@ -14,6 +14,10 @@ import { metaComponent } from '../../../test-utils/meta-component.ts'
 import { owners, rules, tickets } from './fixtures/support.ts'
 import { support1DefinitionPtBr } from './fixtures/support-1-definition-texts.ts'
 import { support2DefinitionPtBr } from './fixtures/support-2-definition-texts.ts'
+import { CollectionScreen } from '../shared/collection-screen.tsx'
+import { storedStory } from '../shared/stored-story.ts'
+import { rulesResource, ticketsResource } from './fixtures/support-api.ts'
+import { savedPreferenceStory } from '../shared/saved-preference.tsx'
 
 const pageSize = 20
 
@@ -59,12 +63,14 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 export const Support1: Story = {
+  ...storedStory(ticketsResource),
   name: 'Support1',
   render: (args) => (
-    <Support1Block
-      definition={support1DefinitionPtBr}
+    <CollectionScreen
       locale="pt-BR"
       {...args}
+      block={Support1Block}
+      resource={ticketsResource}
     />
   ),
 }
@@ -109,9 +115,17 @@ const routingRules = {
 } satisfies RulesStory
 
 export const Support2: RulesStory = {
-  ...routingRules,
+  ...storedStory(rulesResource),
+  args: routingRules.args,
   name: 'Support2',
-  render: (args) => <RoutingRules locale="pt-BR" {...args} />,
+  render: (args) => (
+    <CollectionScreen
+      locale="pt-BR"
+      {...args}
+      block={Support2Block}
+      resource={rulesResource}
+    />
+  ),
 }
 
 const [firstRule, secondRule] = rules
@@ -324,3 +338,9 @@ export const ExportReportsTheEvent: Story = {
   },
   tags: ['!dev', '!autodocs'],
 }
+
+export const Support2SavesThePreference: RulesStory = savedPreferenceStory(
+  rulesResource,
+  { density: 'compact' },
+  Support2,
+)

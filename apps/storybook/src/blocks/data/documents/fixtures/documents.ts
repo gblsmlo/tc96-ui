@@ -1,3 +1,4 @@
+import type { StoredCollectionView } from '../../shared/collection-storage.ts'
 import {
   type DocumentsRecord,
   type DocumentsType,
@@ -201,9 +202,13 @@ export const uploads: DocumentsRecord[] = [
   },
 ]
 
-export const savedViews = [
-  { id: 'contracts', label: 'Contratos do escritório' },
-  { id: 'evidence', label: 'Provas em mídia' },
+export const savedViews: readonly StoredCollectionView[] = [
+  {
+    id: 'contracts',
+    label: 'Contratos do escritório',
+    settings: { sort: { direction: 'asc', id: 'name' }, view: 'documents' },
+  },
+  { id: 'evidence', label: 'Provas em mídia', settings: { view: 'media' } },
 ]
 
 export const pageSize = 5

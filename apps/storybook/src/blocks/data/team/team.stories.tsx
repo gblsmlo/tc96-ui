@@ -8,17 +8,19 @@ import {
 import {
   Team2 as Team2Block,
   type Team2Props,
-  type TeamWorkload,
 } from '@tc96/blocks/data/team/team-2'
 import { initialCollectionState } from '@tc96/patterns/collection/core'
 import { useMemo, useState } from 'react'
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
 import { metaComponent } from '../../../test-utils/meta-component.ts'
-import { QueryScreen } from '../shared/query-screen.tsx'
+import { CollectionScreen } from '../shared/collection-screen.tsx'
+import type { CollectionScreenAction } from '../shared/collection-resource.ts'
+import { storedStory } from '../shared/stored-story.ts'
 import { members, membersFor } from './fixtures/team.ts'
 import { teamWorkload } from './fixtures/team-2.ts'
 import { team1DefinitionPtBr } from './fixtures/team-1-definition-texts.ts'
-import { team2DefinitionPtBr } from './fixtures/team-2-definition-texts.ts'
+import { membersResource, workloadResource } from './fixtures/team-api.ts'
+import { savedPreferenceStory } from '../shared/saved-preference.tsx'
 
 type TeamStoryArgs = Omit<Team1Props, 'records'> & {
   /** Every member; the story filters, sorts and pages them as a server would. */
@@ -102,22 +104,40 @@ export default meta
 
 type Story = StoryObj<typeof meta>
 
-export const Default: Story = {
-  name: 'Team1',
+function StoredTeam({
+  members: _members,
+  onAction,
+  showPaused: firstShowPaused,
+  ...props
+}: TeamStoryArgs) {
+  const [showPaused, setShowPaused] = useState(firstShowPaused)
+  return (
+    <CollectionScreen
+      locale="pt-BR"
+      {...props}
+      block={Team1}
+      catalogs={memberCatalogs}
+      onAction={(action: CollectionScreenAction) => {
+        onAction?.(action as never)
+        if (action.event === 'showPaused')
+          setShowPaused(action.payload as boolean)
+      }}
+      resource={membersResource}
+      showPaused={showPaused}
+    />
+  )
 }
 
-const weekLoad = ({ weeks: [week] }: TeamWorkload) =>
-  week && week.capacity > 0 ? week.planned / week.capacity : 0
+const memberCatalogs = teamCatalogsOf(members)
 
-const hasRoomBelow = 0.8
-
-function loadLevel(member: TeamWorkload) {
-  const load = weekLoad(member)
-  if (load > 1) return 'over'
-  return load < hasRoomBelow ? 'free' : 'balanced'
+export const Default: Story = {
+  ...storedStory(membersResource),
+  name: 'Team1',
+  render: (args) => <StoredTeam {...args} />,
 }
 
 export const Team2: StoryObj<Team2Props> = {
+  ...storedStory(workloadResource),
   args: {
     locale: 'pt-BR',
     onAction: fn(),
@@ -126,15 +146,10 @@ export const Team2: StoryObj<Team2Props> = {
   },
   name: 'Team2',
   render: (args) => (
-    <QueryScreen
+    <CollectionScreen
       {...args}
       block={Team2Block}
-      definition={team2DefinitionPtBr}
-      matches={(member, _filter, value) => loadLevel(member) === value}
-      records={args.records}
-      sortValue={(member, sort) =>
-        sort === 'load' ? weekLoad(member) : member.name
-      }
+      resource={workloadResource}
     />
   ),
 }
@@ -429,3 +444,6 @@ export const EmptyShowsTheMessage: Story = {
   },
   tags: ['!dev', '!autodocs'],
 }
+
+export const Team2SavesThePreference: StoryObj<Team2Props> =
+  savedPreferenceStory(workloadResource, { pageSize: 50 }, Team2)

@@ -15,11 +15,14 @@ import {
   records,
   savedViews,
 } from './fixtures/documents.ts'
-import { documents1DefinitionPtBr } from './fixtures/documents-1-definition-texts.ts'
-import { documents2DefinitionPtBr } from './fixtures/documents-2-definition-texts.ts'
+import { CollectionScreen } from '../shared/collection-screen.tsx'
+import { storedStory } from '../shared/stored-story.ts'
+import {
+  documentsGalleryResource,
+  documentsTableResource,
+} from './fixtures/documents-api.ts'
 
 const pageSize = 20
-const galleryPageSize = 12
 
 const meta = {
   args: {
@@ -42,13 +45,6 @@ const meta = {
     ),
   ],
   parameters: { layout: 'padded' },
-  render: (args) => (
-    <Documents1Block
-      definition={documents1DefinitionPtBr}
-      locale="pt-BR"
-      {...args}
-    />
-  ),
   subcomponents: {
     Documents2: metaComponent<Documents2Props>(Documents2Block),
   },
@@ -59,19 +55,28 @@ export default meta
 
 type Story = StoryObj<typeof meta>
 
-export const Documents1: Story = { name: 'Documents1' }
+export const Documents1: Story = {
+  ...storedStory(documentsTableResource),
+  name: 'Documents1',
+  render: (args) => (
+    <CollectionScreen
+      locale="pt-BR"
+      {...args}
+      block={Documents1Block}
+      resource={documentsTableResource}
+    />
+  ),
+}
 
 export const Documents2: Story = {
-  args: {
-    pageCount: Math.ceil(records.length / galleryPageSize),
-    records: records.slice(0, galleryPageSize),
-  },
+  ...storedStory(documentsGalleryResource),
   name: 'Documents2',
   render: (args) => (
-    <Documents2Block
-      definition={documents2DefinitionPtBr}
+    <CollectionScreen
       locale="pt-BR"
-      {...(args as Documents2Props)}
+      {...args}
+      block={Documents2Block}
+      resource={documentsGalleryResource}
     />
   ),
 }

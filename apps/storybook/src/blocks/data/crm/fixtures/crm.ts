@@ -8,6 +8,7 @@ import type {
   CrmLeadsPerson,
   CrmLeadsStage,
 } from '@tc96/blocks/data/crm/crm-2'
+import type { StoredCollectionView } from '../../shared/collection-storage.ts'
 
 export const tags: CrmContactsOption[] = [
   { id: 'cliente', label: 'Cliente' },
@@ -231,9 +232,20 @@ export const companies: ContactFields[] = [
   },
 ]
 
-export const savedViews = [
-  { id: 'view-1', label: 'Clientes VIP' },
-  { id: 'view-2', label: 'Arquivados recentes' },
+export const savedViews: readonly StoredCollectionView[] = [
+  {
+    id: 'view-1',
+    label: 'Clientes VIP',
+    settings: { filters: { tags: ['vip'] } },
+  },
+  {
+    id: 'view-2',
+    label: 'Arquivados recentes',
+    settings: {
+      filters: { archived: 'only' },
+      sort: { direction: 'desc', id: 'created' },
+    },
+  },
 ]
 
 export const stages: CrmLeadsStage[] = [
@@ -260,9 +272,22 @@ export const leadTags: CrmLeadsOption[] = [
   { id: 'parceiro', label: 'Parceiro' },
 ]
 
-export const leadSavedViews = [
-  { id: 'sv-quentes', label: 'Meus leads quentes' },
-  { id: 'sv-propostas', label: 'Propostas em aberto' },
+export const leadSavedViews: readonly StoredCollectionView[] = [
+  {
+    id: 'sv-quentes',
+    label: 'Meus leads quentes',
+    settings: { filters: { tags: ['quente'] } },
+  },
+  {
+    id: 'sv-propostas',
+    label: 'Propostas em aberto',
+    settings: {
+      filters: { stage: 'proposta' },
+      groupBy: null,
+      layout: 'datatable',
+      sort: { direction: 'desc', id: 'value' },
+    },
+  },
 ]
 
 export const leads: CrmLead[] = [

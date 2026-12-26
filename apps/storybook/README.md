@@ -38,3 +38,20 @@ Patterns
 ```
 
 `Patterns` reúne Collection Views (com a paginação), Properties, Toolbar e Action Bar.
+
+## Mocks das collections
+
+Os blocks de dados usam uma API simulada com MSW; os patterns não têm dados
+simulados. Cada block tem um recurso em `src/blocks/data/<grupo>/fixtures/<grupo>-api.ts`,
+e `src/blocks/data/shared` guarda o que é igual em todos: a consulta, as ações, a
+configuração da collection e a tela.
+
+| O que | Onde fica | Chave |
+| --- | --- | --- |
+| Mudança ainda não salva | `localStorage` | `tc96:collection:<key da definição>` |
+| Preferência, visualizações salvas e registros | IndexedDB `tc96-mock-api` | caminho do endpoint |
+
+- Uma story visível usa `storedStory(recurso)`; um teste, `freshStory(recurso, estado)`,
+  que começa sem nada salvo.
+- Para voltar aos dados iniciais, limpe os dados do site no navegador. Mudar o
+  dado inicial no código também recomeça a tabela.

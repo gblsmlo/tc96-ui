@@ -211,7 +211,7 @@ export function withReadState(
   })
 }
 
-const receivedLimit = {
+export const receivedLimit = {
   last30: 30 * 24 * 60,
   last7: 7 * 24 * 60,
   today: 15 * 60,

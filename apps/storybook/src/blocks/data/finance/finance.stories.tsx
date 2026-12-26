@@ -25,7 +25,8 @@ import {
 } from '@tc96/blocks/data/finance/finance-6'
 import { fn } from 'storybook/test'
 import { metaComponent } from '../../../test-utils/meta-component.ts'
-import { QueryScreen } from '../shared/query-screen.tsx'
+import { CollectionScreen } from '../shared/collection-screen.tsx'
+import { storedStory } from '../shared/stored-story.ts'
 import { entryCountsOf } from './fixtures/dataset.ts'
 import {
   createFinanceAdjustment,
@@ -34,7 +35,14 @@ import {
   createFinancePayment,
   createFinanceReceivable,
 } from './fixtures/finance-create.tsx'
-import { FinanceScreen } from './fixtures/finance-screen.tsx'
+import {
+  clientMoneyResource,
+  entriesResource,
+  installmentsResource,
+  paymentsResource,
+  receivablesResource,
+  statementResource,
+} from './fixtures/finance-api.ts'
 import { fintechDataset } from './fixtures/fintech.ts'
 import {
   householdCards,
@@ -42,12 +50,7 @@ import {
   householdInstallments,
 } from './fixtures/household.ts'
 import { lawtechDataset } from './fixtures/lawtech.ts'
-import { finance1DefinitionPtBr } from './fixtures/finance-1-definition-texts.ts'
-import { finance2DefinitionPtBr } from './fixtures/finance-2-definition-texts.ts'
-import { finance3DefinitionPtBr } from './fixtures/finance-3-definition-texts.ts'
-import { finance4DefinitionPtBr } from './fixtures/finance-4-definition-texts.ts'
-import { finance5DefinitionPtBr } from './fixtures/finance-5-definition-texts.ts'
-import { finance6DefinitionPtBr } from './fixtures/finance-6-definition-texts.ts'
+import { savedPreferenceStory } from '../shared/saved-preference.tsx'
 
 const { accounts, cases, categories, clients, entries, owners } = lawtechDataset
 
@@ -65,11 +68,11 @@ const meta = {
   component: metaComponent<Finance1Props>(Finance1Block),
   parameters: { layout: 'padded' },
   render: (args) => (
-    <FinanceScreen
+    <CollectionScreen
       {...args}
-      block={Finance1Block as never}
+      block={Finance1Block}
       create={createFinanceEntry(lawtechDataset)}
-      definition={finance1DefinitionPtBr}
+      resource={entriesResource}
     />
   ),
   subcomponents: {
@@ -86,67 +89,74 @@ export default meta
 
 type Story = StoryObj<typeof meta>
 
-export const Finance1: Story = { name: 'Finance1' }
+export const Finance1: Story = {
+  ...storedStory(entriesResource),
+  name: 'Finance1',
+}
 
 export const Finance2: Story = {
+  ...storedStory(receivablesResource),
   args: { records: lawtechDataset.receivables as never },
   name: 'Finance2',
   render: (args) => (
-    <FinanceScreen
+    <CollectionScreen
       {...args}
-      block={Finance2Block as never}
+      block={Finance2Block}
       create={createFinanceReceivable(lawtechDataset)}
-      definition={finance2DefinitionPtBr}
+      resource={receivablesResource}
     />
   ),
 }
 
 export const Finance3: Story = {
+  ...storedStory(statementResource),
   args: {
     accounts: fintechDataset.accounts,
     catalogs: { periods: fintechDataset.periods } as never,
     categories: fintechDataset.categories,
-    defaultState: { filters: { account: 'itau' } },
     records: fintechDataset.statementLines as never,
   },
   name: 'Finance3',
   render: (args) => (
-    <FinanceScreen
+    <CollectionScreen
       {...args}
-      block={Finance3Block as never}
+      block={Finance3Block}
       create={createFinanceAdjustment(fintechDataset)}
-      definition={finance3DefinitionPtBr}
+      resource={statementResource}
     />
   ),
 }
 
 export const Finance4: Story = {
+  ...storedStory(paymentsResource),
   args: { records: fintechDataset.payments as never },
   name: 'Finance4',
   render: (args) => (
-    <FinanceScreen
+    <CollectionScreen
       {...args}
-      block={Finance4Block as never}
+      block={Finance4Block}
       create={createFinancePayment()}
-      definition={finance4DefinitionPtBr}
+      resource={paymentsResource}
     />
   ),
 }
 
 export const Finance5: Story = {
+  ...storedStory(clientMoneyResource),
   args: { records: lawtechDataset.clientBalances as never },
   name: 'Finance5',
   render: (args) => (
-    <FinanceScreen
+    <CollectionScreen
       {...args}
-      block={Finance5Block as never}
+      block={Finance5Block}
       create={createFinanceClientMoney(lawtechDataset)}
-      definition={finance5DefinitionPtBr}
+      resource={clientMoneyResource}
     />
   ),
 }
 
 export const Finance6: StoryObj<Finance6Props> = {
+  ...storedStory(installmentsResource),
   args: {
     locale: 'pt-BR',
     onAction: fn(),
@@ -157,16 +167,13 @@ export const Finance6: StoryObj<Finance6Props> = {
   },
   name: 'Finance6',
   render: (args) => (
-    <QueryScreen
+    <CollectionScreen
       {...args}
       block={Finance6Block}
-      definition={finance6DefinitionPtBr}
-      matches={(item, _filter, value) => item.card === value}
-      records={args.records}
-      sortValue={(item, sort) => {
-        if (sort === 'amount') return item.amountCents
-        return sort === 'remaining' ? item.remainingCents : item.endsOn
-      }}
+      resource={installmentsResource}
     />
   ),
 }
+
+export const Finance6SavesThePreference: StoryObj<Finance6Props> =
+  savedPreferenceStory(installmentsResource, { pageSize: 50 }, Finance6)

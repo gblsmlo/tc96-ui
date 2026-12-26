@@ -1,16 +1,18 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
+import type { Decorator, Meta, StoryObj } from '@storybook/react-vite'
 import {
   Crm1 as Crm1Block,
   type Crm1Props,
   type CrmContactsRecord,
 } from '@tc96/blocks/data/crm/crm-1'
 import { Crm2 as Crm2Block, type Crm2Props } from '@tc96/blocks/data/crm/crm-2'
+import { http, HttpResponse } from 'msw'
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
 import { metaComponent } from '../../../test-utils/meta-component.ts'
 import { mountsOnce } from '../../../test-utils/mounts-once.tsx'
 import {
   expectBulkActionsDisabled,
   expectRecordsStayWhileReloading,
+  expectSkeletonWhilePending,
   reloadingA11y,
 } from '../../../test-utils/reloading.ts'
 import {
@@ -30,15 +32,21 @@ import {
   contactTags,
   contacts,
 } from './fixtures/crm-1-contacts.ts'
-import {
-  contactsResource,
-  type CrmPage,
-  crmHandlers,
-  leadsResource,
-} from './fixtures/crm-api.ts'
-import { CrmScreen } from './fixtures/crm-screen.tsx'
+import { contactsResource, leadsResource } from './fixtures/crm-api.ts'
+import { CollectionScreen } from '../shared/collection-screen.tsx'
+import type { CollectionPage } from '../shared/collection-resource.ts'
+import { Reloadable } from '../shared/reloadable.tsx'
+import { freshStory, storedStory } from '../shared/stored-story.ts'
+import { collectionPath } from '../shared/collection-api.ts'
+import { collectionDraftKey } from '../shared/collection-storage.ts'
 import { crm1DefinitionPtBr } from './fixtures/crm-1-definition-texts.ts'
 import { crm2DefinitionPtBr } from './fixtures/crm-2-definition-texts.ts'
+
+const inViewport: Decorator = (Story) => (
+  <div className="h-[calc(100dvh-2rem)]">
+    <Story />
+  </div>
+)
 
 const meta = {
   args: {
@@ -88,19 +96,12 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 export const Crm1: Story = {
-  beforeEach: ({ msw }) => {
-    msw.use(...crmHandlers(contactsResource))
-  },
+  ...storedStory(contactsResource),
+  decorators: [inViewport],
   name: 'Crm1',
   render: (args) => (
-    <CrmScreen
-      {...args}
-      block={Crm1Block}
-      definition={crm1DefinitionPtBr}
-      resource={contactsResource}
-    />
+    <CollectionScreen {...args} block={Crm1Block} resource={contactsResource} />
   ),
-  tags: ['msw'],
 }
 
 type LeadsStory = StoryObj<Crm2Props>
@@ -125,19 +126,12 @@ const leadsTable = { groupBy: null, layout: 'datatable' } as const
 
 export const Crm2: LeadsStory = {
   args: leads.args,
-  beforeEach: ({ msw }) => {
-    msw.use(...crmHandlers(leadsResource))
-  },
+  ...storedStory(leadsResource),
+  decorators: [inViewport],
   name: 'Crm2',
   render: (args) => (
-    <CrmScreen
-      {...args}
-      block={Crm2Block}
-      definition={crm2DefinitionPtBr}
-      resource={leadsResource}
-    />
+    <CollectionScreen {...args} block={Crm2Block} resource={leadsResource} />
   ),
-  tags: ['msw'],
 }
 
 export const LeadsTable: LeadsStory = {
@@ -205,9 +199,183 @@ export const ContactsCardOffersWhatBelongsToIt: Story = {
   tags: ['!dev', '!autodocs'],
 }
 
-export const ContactsKeepAChangeOnTheServer: Story = {
+const contactsDraft = collectionDraftKey(crm1DefinitionPtBr)
+
+const storedContacts = {
   ...Crm1,
+  ...freshStory(contactsResource),
   name: undefined,
+  render: (args, context) => (
+    <Reloadable>{Crm1.render?.(args, context)}</Reloadable>
+  ),
+} satisfies Story
+
+const reloadPage = () =>
+  userEvent.click(screen.getByRole('button', { name: 'Recarregar a página' }))
+
+const expectTable = () =>
+  waitFor(() => expect(screen.getByRole('table')).toBeVisible())
+
+const expectBoard = () =>
+  waitFor(() => {
+    expect(screen.queryByRole('table')).toBeNull()
+    expect(screen.getAllByText('Em negociação').length).toBeGreaterThan(0)
+  })
+
+const inDisplay = async (role: 'menuitem' | 'menuitemradio', name: string) => {
+  await waitFor(() => expect(screen.queryByRole('menu')).toBeNull())
+  await userEvent.click(screen.getByRole('button', { name: /^Exibição/ }))
+  const menu = within(await screen.findByRole('menu'))
+  await userEvent.click(menu.getByRole(role, { name }))
+  await userEvent.keyboard('{Escape}')
+  await waitFor(() => expect(screen.queryByRole('menu')).toBeNull())
+}
+
+const openViews = async (current: string) => {
+  await userEvent.click(await screen.findByRole('button', { name: current }))
+  return within(await screen.findByRole('dialog'))
+}
+
+export const ContactsLoadBeforeTheyShow: Story = {
+  ...storedContacts,
+  play: async ({ canvasElement }) => {
+    await expectSkeletonWhilePending(canvasElement)
+    await expect(screen.queryByText(firstContact.name)).toBeNull()
+    await expect(await screen.findByText(firstContact.name)).toBeVisible()
+  },
+}
+
+export const ContactsComeBackWithTheUnsavedChanges: Story = {
+  ...storedContacts,
+  play: async () => {
+    await screen.findByText(firstContact.name)
+    await inDisplay('menuitemradio', 'Kanban')
+    await expectBoard()
+    await reloadPage()
+    await screen.findByText(firstContact.name)
+    await expectBoard()
+    await expect(localStorage.getItem(contactsDraft)).toContain('kanban')
+  },
+}
+
+export const ContactsComeBackGrouped: Story = {
+  ...storedContacts,
+  ...freshStory(contactsResource, { groupBy: 'stage' }),
+  play: async () => {
+    await screen.findByText(firstContact.name)
+    for (const { label } of contactStages)
+      await expect(
+        screen.getAllByRole('row', { name: new RegExp(`${label} ?\\d+$`) }),
+      ).toHaveLength(1)
+  },
+}
+
+export const ContactsComeBackWithThePreference: Story = {
+  ...storedContacts,
+  play: async () => {
+    await screen.findByText(firstContact.name)
+    await inDisplay('menuitemradio', 'Kanban')
+    await expectBoard()
+    await inDisplay('menuitem', 'Salvar preferência')
+    await screen.findByText('Preferência salva')
+    await expect(localStorage.getItem(contactsDraft)).toBeNull()
+    await reloadPage()
+    await screen.findByText(firstContact.name)
+    await expectBoard()
+  },
+}
+
+export const ContactsComeBackWithASavedView: Story = {
+  ...storedContacts,
+  play: async () => {
+    await screen.findByText(firstContact.name)
+    await inDisplay('menuitemradio', 'Kanban')
+    await expectBoard()
+    await userEvent.click(
+      (await openViews('Todos os contatos')).getByRole('button', {
+        name: 'Nova visualização',
+      }),
+    )
+    await userEvent.type(
+      await screen.findByRole('textbox', { name: 'Nome' }),
+      'Funil{Enter}',
+    )
+    await screen.findByText('Visualização salva')
+    await screen.findByRole('button', { name: 'Funil' })
+    await inDisplay('menuitemradio', 'Tabela')
+    await expectTable()
+    await screen.findByRole('button', { name: 'Funil (alterada)' })
+
+    localStorage.removeItem(contactsDraft)
+    await reloadPage()
+    await screen.findByText(firstContact.name)
+    await expectTable()
+    await userEvent.click(
+      (await openViews('Todos os contatos')).getByRole('button', {
+        name: 'Funil',
+      }),
+    )
+    await screen.findByText(firstContact.name)
+    await expectBoard()
+  },
+}
+
+export const ContactsKeepTheChangesASaveLost: Story = {
+  ...storedContacts,
+  beforeEach: async (context) => {
+    await storedContacts.beforeEach(context)
+    context.msw.use(
+      http.put(
+        `${collectionPath(crm1DefinitionPtBr.key)}/preference`,
+        () => new HttpResponse(null, { status: 500 }),
+      ),
+    )
+  },
+  play: async () => {
+    await screen.findByText(firstContact.name)
+    await inDisplay('menuitemradio', 'Kanban')
+    await inDisplay('menuitem', 'Salvar preferência')
+    await screen.findByText('Não foi possível salvar')
+    await reloadPage()
+    await screen.findByText(firstContact.name)
+    await expectBoard()
+  },
+}
+
+export const ContactsIgnoreStoredIdsThatLeft: Story = {
+  ...storedContacts,
+  beforeEach: async (context) => {
+    await storedContacts.beforeEach(context)
+    localStorage.setItem(
+      contactsDraft,
+      JSON.stringify({
+        value: {
+          savedViewId: 'gone',
+          state: {
+            filters: { gone: 'x' },
+            layout: 'gone',
+            sort: { direction: 'asc', id: 'gone' },
+            visibleColumns: ['name', 'gone'],
+          },
+        },
+        version: 1,
+      }),
+    )
+  },
+  play: async () => {
+    await screen.findByText(firstContact.name)
+    await expectTable()
+    await expect(
+      screen.getByRole('button', { name: 'Todos os contatos' }),
+    ).toBeVisible()
+    await expect(
+      screen.queryByRole('columnheader', { name: 'Telefone' }),
+    ).toBeNull()
+  },
+}
+
+export const ContactsKeepAChangeOnTheServer: Story = {
+  ...storedContacts,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     const rowOf = async () =>
@@ -224,22 +392,30 @@ export const ContactsKeepAChangeOnTheServer: Story = {
     const leadsOnTheServer = new URLSearchParams({
       query: JSON.stringify({
         filters: { stage: 'lead' },
+        groupBy: null,
         page: 1,
         pageSize: null,
+        search: '',
         sort: null,
         view: null,
       }),
     })
     await waitFor(async () => {
       const saved = await fetch(`${contactsResource.path}?${leadsOnTheServer}`)
-      const { records } = (await saved.json()) as CrmPage<CrmContactsRecord>
+      const { records } =
+        (await saved.json()) as CollectionPage<CrmContactsRecord>
       expect(records.map((record) => record.id)).toContain(firstContact.id)
     })
     await expect(
       (await rowOf()).getByRole('combobox', { name: 'Etapa: Lead' }),
     ).toBeVisible()
+    await reloadPage()
+    await expect(
+      await screen.findByRole('row', {
+        name: new RegExp(firstContact.name),
+      }),
+    ).toHaveTextContent('Lead')
   },
-  tags: ['msw', '!dev', '!autodocs'],
 }
 
 export const LeadsColumnCreatesInStage: LeadsStory = {

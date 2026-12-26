@@ -12,7 +12,7 @@ import type {
   FinanceStatementLine,
 } from '@tc96/blocks/data/finance/finance-1'
 import type { FinanceDataset } from './dataset.ts'
-import type { FinanceCreateDialog } from './finance-screen.tsx'
+import type { CollectionCreateDialog } from '../../shared/collection-screen.tsx'
 import { recordDialogFinance6PtBr } from '../../../records/record-dialog-finance/fixtures/record-dialog-finance-6-texts.ts'
 import { recordDialogFinance1PtBr } from '../../../records/record-dialog-finance/fixtures/record-dialog-finance-1-texts.ts'
 import { recordDialogFinance4PtBr } from '../../../records/record-dialog-finance/fixtures/record-dialog-finance-4-texts.ts'
@@ -25,9 +25,7 @@ const timeZone = 'America/Sao_Paulo'
 
 type Values = Readonly<Record<string, unknown>>
 
-let created = 0
-
-const nextId = (prefix: string) => `${prefix}-nova-${++created}`
+const nextId = (prefix: string) => `${prefix}-${crypto.randomUUID()}`
 
 const text = (value: unknown) => (typeof value === 'string' ? value : null)
 
@@ -69,7 +67,7 @@ function entryOf(values: Values, dataset: FinanceDataset): FinanceEntry {
 
 function entryDialog(dataset: FinanceDataset) {
   return function EntryDialog(
-    dialog: FinanceCreateDialog,
+    dialog: CollectionCreateDialog,
     onCreate: (values: Values) => void,
   ) {
     return (
@@ -98,15 +96,13 @@ function entryDialog(dataset: FinanceDataset) {
 
 export function createFinanceEntry(dataset: FinanceDataset) {
   const render = entryDialog(dataset)
-  return (dialog: FinanceCreateDialog) =>
-    render(dialog, (values) =>
-      dialog.change((records) => [entryOf(values, dataset), ...records]),
-    )
+  return (dialog: CollectionCreateDialog) =>
+    render(dialog, (values) => dialog.add(entryOf(values, dataset)))
 }
 
 export function createFinanceReceivable(dataset: FinanceDataset) {
   const render = entryDialog(dataset)
-  return (dialog: FinanceCreateDialog) =>
+  return (dialog: CollectionCreateDialog) =>
     render(dialog, (values) => {
       const installments = Number(values.installments) || 1
       const receivable: FinanceReceivable = {
@@ -124,12 +120,12 @@ export function createFinanceReceivable(dataset: FinanceDataset) {
         service: text(values.title) ?? 'Novo lançamento',
         title: labelOf(dataset.clients, values.clientId) ?? 'Sem cliente',
       }
-      dialog.change((records) => [receivable, ...records])
+      dialog.add(receivable)
     })
 }
 
 export function createFinanceAdjustment(dataset: FinanceDataset) {
-  return function AdjustmentDialog(dialog: FinanceCreateDialog) {
+  return function AdjustmentDialog(dialog: CollectionCreateDialog) {
     return (
       <RecordDialogFinance6
         {...recordDialogFinance6PtBr}
@@ -143,23 +139,20 @@ export function createFinanceAdjustment(dataset: FinanceDataset) {
           const reason = values.reason
             ? financeRecordDialogAdjustmentReasonLabels[values.reason]
             : null
-          dialog.change((records) => {
-            const lines = records as readonly FinanceStatementLine[]
-            const line: FinanceStatementLine = {
-              amountCents,
-              balanceCents: (lines.at(-1)?.balanceCents ?? 0) + amountCents,
-              canEdit: true,
-              categoryId: text(values.categoryId),
-              counterpartAccount: null,
-              day: text(values.day) ?? today,
-              entryId: text(values.entryId),
-              id: nextId('ajuste'),
-              kind: amountCents > 0 ? 'transfer_in' : 'transfer_out',
-              reason,
-              title: reason ?? 'Ajuste de extrato',
-            }
-            return [...lines, line]
-          })
+          const line: FinanceStatementLine = {
+            amountCents,
+            balanceCents: 0,
+            canEdit: true,
+            categoryId: text(values.categoryId),
+            counterpartAccount: null,
+            day: text(values.day) ?? today,
+            entryId: text(values.entryId),
+            id: nextId('ajuste'),
+            kind: amountCents > 0 ? 'transfer_in' : 'transfer_out',
+            reason,
+            title: reason ?? 'Ajuste de extrato',
+          }
+          dialog.add(line)
         }}
         onOpenChange={dialog.onOpenChange}
         open={dialog.open}
@@ -178,7 +171,7 @@ export function createFinanceAdjustment(dataset: FinanceDataset) {
 }
 
 export function createFinancePayment() {
-  return function PaymentDialog(dialog: FinanceCreateDialog) {
+  return function PaymentDialog(dialog: CollectionCreateDialog) {
     return (
       <RecordDialogFinance5
         {...recordDialogFinance5PtBr('fintech')}
@@ -197,7 +190,7 @@ export function createFinancePayment() {
               'pending') as FinancePayment['status'],
             title: text(values.title) ?? 'Novo pagamento',
           }
-          dialog.change((records) => [payment, ...records])
+          dialog.add(payment)
         }}
         onOpenChange={dialog.onOpenChange}
         open={dialog.open}
@@ -209,7 +202,7 @@ export function createFinancePayment() {
 }
 
 export function createFinanceClientMoney(dataset: FinanceDataset) {
-  return function ClientMoneyDialog(dialog: FinanceCreateDialog) {
+  return function ClientMoneyDialog(dialog: CollectionCreateDialog) {
     return (
       <RecordDialogFinance4
         {...recordDialogFinance4PtBr('received')}
@@ -218,28 +211,11 @@ export function createFinanceClientMoney(dataset: FinanceDataset) {
         defaultValues={{ ownerId: dataset.owners[0]?.id ?? null }}
         kind="received"
         onCreate={(values) => {
-          const client = labelOf(dataset.clients, values.clientId)
-          const amountCents = cents(values.amountCents)
-          dialog.change((records) => {
-            const balances = records as readonly FinanceClientBalance[]
-            if (!balances.some((balance) => balance.title === client))
-              return [
-                {
-                  balanceCents: amountCents,
-                  id: nextId('cliente'),
-                  title: client ?? 'Sem cliente',
-                },
-                ...balances,
-              ]
-            return balances.map((balance) =>
-              balance.title === client
-                ? {
-                    ...balance,
-                    balanceCents: balance.balanceCents + amountCents,
-                  }
-                : balance,
-            )
-          })
+          dialog.add({
+            balanceCents: cents(values.amountCents),
+            id: nextId('cliente'),
+            title: labelOf(dataset.clients, values.clientId) ?? 'Sem cliente',
+          } as FinanceClientBalance)
         }}
         onOpenChange={dialog.onOpenChange}
         open={dialog.open}

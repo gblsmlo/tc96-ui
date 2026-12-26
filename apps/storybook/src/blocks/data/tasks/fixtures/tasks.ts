@@ -1,3 +1,4 @@
+import type { StoredCollectionView } from '../../shared/collection-storage.ts'
 import type {
   TasksOption,
   TasksPerson,
@@ -5,10 +6,26 @@ import type {
   TasksTask,
 } from '@tc96/blocks/data/tasks/tasks-1'
 
-export const savedViews = [
-  { id: 'mine', label: 'Minhas tarefas' },
-  { id: 'overdue', label: 'Atrasadas' },
-  { id: 'this-week', label: 'Prazo nesta semana' },
+export const savedViews: readonly StoredCollectionView[] = [
+  {
+    id: 'mine',
+    label: 'Minhas tarefas',
+    settings: { filters: { assignee: 'ana' } },
+  },
+  {
+    id: 'overdue',
+    label: 'Atrasadas',
+    settings: { filters: { status: 'in-progress' }, layout: 'datatable' },
+  },
+  {
+    id: 'this-week',
+    label: 'Prazo nesta semana',
+    settings: {
+      sort: { direction: 'asc', id: 'due' },
+      groupBy: 'priority',
+      layout: 'datatable',
+    },
+  },
 ]
 
 export const now = '2026-11-25T18:00:00.000Z'

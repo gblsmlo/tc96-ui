@@ -1,3 +1,4 @@
+import type { StoredCollectionView } from '../../shared/collection-storage.ts'
 import type {
   RevenueRenewal,
   RevenueRenewalsCondition,
@@ -173,10 +174,18 @@ export const renewals: RevenueRenewal[] = [
   },
 ]
 
-export const savedViews = [
-  { id: 'all', label: 'Todas as renovações' },
-  { id: 'quarter', label: 'Próximo trimestre' },
-  { id: 'risk', label: 'Em risco' },
+export const savedViews: readonly StoredCollectionView[] = [
+  { id: 'all', label: 'Todas as renovações', settings: {} },
+  {
+    id: 'quarter',
+    label: 'Próximo trimestre',
+    settings: { sort: { direction: 'asc', id: 'renewal' } },
+  },
+  {
+    id: 'risk',
+    label: 'Em risco',
+    settings: { sort: { direction: 'asc', id: 'risk' } },
+  },
 ]
 
 export const initialConditions: RevenueRenewalsCondition[] = [

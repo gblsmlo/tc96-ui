@@ -13,6 +13,10 @@ import {
 } from '../../../test-utils/reloading.ts'
 import { entries, pageSize, readInbox } from './fixtures/inbox.ts'
 import { inbox1DefinitionPtBr } from './fixtures/inbox-1-definition-texts.ts'
+import { CollectionScreen } from '../shared/collection-screen.tsx'
+import { storedStory } from '../shared/stored-story.ts'
+import { inboxResource } from './fixtures/inbox-api.ts'
+import { savedPreferenceStory } from '../shared/saved-preference.tsx'
 
 const { items, total } = readInbox(entries)
 
@@ -63,7 +67,16 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 export const Inbox1: Story = {
+  ...storedStory(inboxResource),
   name: 'Inbox1',
+  render: (args) => (
+    <CollectionScreen
+      locale="pt-BR"
+      {...args}
+      block={Inbox1Block}
+      resource={inboxResource}
+    />
+  ),
 }
 
 const closeMenu = async () => {
@@ -398,3 +411,9 @@ export const ReceivedTimeExposesHint: Story = {
   },
   tags: ['!dev', '!autodocs'],
 }
+
+export const Inbox1SavesThePreference: Story = savedPreferenceStory(
+  inboxResource,
+  { pageSize: 50 },
+  Inbox1,
+)

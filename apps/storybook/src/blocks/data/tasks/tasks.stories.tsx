@@ -20,7 +20,13 @@ import {
   expectSkeletonWhilePending,
   reloadingA11y,
 } from '../../../test-utils/reloading.ts'
-import { QueryScreen } from '../shared/query-screen.tsx'
+import { CollectionScreen } from '../shared/collection-screen.tsx'
+import { freshStory, storedStory } from '../shared/stored-story.ts'
+import {
+  tasks1Resource,
+  tasks2Resource,
+  unassignedResource,
+} from './fixtures/tasks-api.ts'
 import {
   kinds,
   now,
@@ -39,7 +45,7 @@ import {
 import { tasks1DefinitionPtBr } from './fixtures/tasks-1-definition-texts.ts'
 import { tasks2DefinitionPtBr } from './fixtures/tasks-2-definition-texts.ts'
 import { unassignedProjects, unassignedTasks } from './fixtures/tasks-3.ts'
-import { tasks3DefinitionPtBr } from './fixtures/tasks-3-definition-texts.ts'
+import { savedPreferenceStory } from '../shared/saved-preference.tsx'
 
 const pageSize = 20
 
@@ -138,35 +144,29 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 export const Default: Story = {
-  args: { records: tasksByDue },
+  ...storedStory(tasks1Resource),
   name: 'Tasks1',
-  render: (args) => <Tasks1Screen locale="pt-BR" {...args} />,
+  render: (args) => <Tasks1Screen {...args} />,
 }
 
 const [firstTree] = tasks2.filter((task) => task.subtasks?.length)
 
+const firstTreeIds = firstTree ? [firstTree.id] : []
+
 export const Tasks2: Story = {
+  ...storedStory(tasks2Resource),
   args: {
     catalogs: { kinds: tasks2Kinds, people: tasks2People },
-    defaultState: { groupBy: null, layout: 'datatable' },
     records: tasks2,
     savedViews: [],
     tags: tasks2Tags,
   },
   name: 'Tasks2',
-  render: (args) => (
-    <Tasks2Screen
-      locale="pt-BR"
-      {...args}
-      defaultState={{
-        ...args.defaultState,
-        expandedIds: firstTree ? [firstTree.id] : [],
-      }}
-    />
-  ),
+  render: (args) => <Tasks2Screen {...args} expandedIds={firstTreeIds} />,
 }
 
 export const Tasks3: StoryObj<Tasks3Props> = {
+  ...storedStory(unassignedResource),
   args: {
     catalogs: { projects: unassignedProjects },
     onAction: fn(),
@@ -174,44 +174,24 @@ export const Tasks3: StoryObj<Tasks3Props> = {
     records: unassignedTasks,
   },
   name: 'Tasks3',
-  render: ({ catalogs, onAction, onStateChange, records }) => (
-    <QueryScreen
+  render: (args) => (
+    <CollectionScreen
+      {...args}
       block={Tasks3Block}
-      catalogs={catalogs}
-      definition={tasks3DefinitionPtBr}
       locale="pt-BR"
-      matches={(task, filter, value) =>
-        (filter === 'project' ? task.project : task.priority) === value
-      }
-      onAction={onAction}
-      onStateChange={onStateChange}
-      records={records}
-      reduce={(task, { event, payload }) => {
-        const { personId, taskId } = (payload ?? {}) as {
-          personId?: string
-          taskId?: string
-        }
-        if (taskId !== task.id) return task
-        return {
-          ...task,
-          proposedTo: event === 'propose' ? (personId ?? null) : null,
-        }
-      }}
-      sortValue={(task, sort) => {
-        if (sort === 'due') return task.dueOn ?? '9999'
-        return sort === 'priority'
-          ? tasksPriorities.indexOf(task.priority ?? 'low')
-          : task.title
-      }}
+      resource={unassignedResource}
     />
   ),
 }
 
 const tasks2Args = Tasks2.args
 
-const renderTasks2 = (args: Parameters<NonNullable<Story['render']>>[0]) => (
-  <Tasks2Screen locale="pt-BR" {...args} />
-)
+const tasks2In = (layout: 'datatable' | 'kanban' | 'list') =>
+  ({
+    ...freshStory(tasks2Resource, { groupBy: null, layout }),
+    args: tasks2Args,
+    render: (args) => <Tasks2Screen {...args} />,
+  }) satisfies Story
 
 const treeTitle = firstTree?.title ?? ''
 
@@ -237,13 +217,8 @@ const rowOf = (canvasElement: HTMLElement, title: string) => {
   return row
 }
 
-const tableArgs2 = {
-  ...tasks2Args,
-  defaultState: { groupBy: null, layout: 'datatable' },
-} satisfies Partial<Tasks1Props>
-
 export const Tasks2TableExpandsSubtasks: Story = {
-  args: tableArgs2,
+  ...tasks2In('datatable'),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     await userEvent.click(
@@ -265,12 +240,10 @@ export const Tasks2TableExpandsSubtasks: Story = {
     )
     await waitFor(() => expect(canvas.queryByText(subtaskTitle)).toBeNull())
   },
-  render: renderTasks2,
-  tags: ['!dev', '!autodocs'],
 }
 
 export const Tasks2FilterChangesTheRows: Story = {
-  args: tableArgs2,
+  ...tasks2In('datatable'),
   play: async ({ canvasElement }) => {
     await within(canvasElement).findAllByRole('combobox', {
       name: /^Status: /,
@@ -288,12 +261,10 @@ export const Tasks2FilterChangesTheRows: Story = {
       ),
     )
   },
-  render: renderTasks2,
-  tags: ['!dev', '!autodocs'],
 }
 
 export const Tasks2EditsSubtaskPriority: Story = {
-  args: tableArgs2,
+  ...tasks2In('datatable'),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     await userEvent.click(
@@ -317,12 +288,10 @@ export const Tasks2EditsSubtaskPriority: Story = {
       ).toHaveAccessibleName('Prioridade: Baixa'),
     )
   },
-  render: renderTasks2,
-  tags: ['!dev', '!autodocs'],
 }
 
 export const Tasks2CompletesFromTheTitle: Story = {
-  args: tableArgs2,
+  ...tasks2In('datatable'),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     await canvas.findByText(treeTitle)
@@ -348,12 +317,10 @@ export const Tasks2CompletesFromTheTitle: Story = {
       expect(statusOf()).toHaveAccessibleName('Status: A fazer'),
     )
   },
-  render: renderTasks2,
-  tags: ['!dev', '!autodocs'],
 }
 
 export const Tasks2KanbanCompletesFromTheTitle: Story = {
-  args: { ...tasks2Args, defaultState: { groupBy: null, layout: 'kanban' } },
+  ...tasks2In('kanban'),
   play: async ({ canvasElement }) => {
     const columnOf = (name: string) =>
       within(canvasElement).getByRole('region', {
@@ -372,12 +339,10 @@ export const Tasks2KanbanCompletesFromTheTitle: Story = {
       expect(within(columnOf('Concluído')).getByText(treeTitle)).toBeVisible(),
     )
   },
-  render: renderTasks2,
-  tags: ['!dev', '!autodocs'],
 }
 
 export const Tasks2CompletesTheSelection: Story = {
-  args: tableArgs2,
+  ...tasks2In('datatable'),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     await canvas.findByText(treeTitle)
@@ -395,12 +360,10 @@ export const Tasks2CompletesTheSelection: Story = {
       ).toHaveAccessibleName('Status: Concluído'),
     )
   },
-  render: renderTasks2,
-  tags: ['!dev', '!autodocs'],
 }
 
 export const Tasks2SetsPriorityFromMoreActions: Story = {
-  args: tableArgs2,
+  ...tasks2In('datatable'),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     await canvas.findByText(treeTitle)
@@ -429,12 +392,10 @@ export const Tasks2SetsPriorityFromMoreActions: Story = {
       ).toHaveAccessibleName('Prioridade: Baixa'),
     )
   },
-  render: renderTasks2,
-  tags: ['!dev', '!autodocs'],
 }
 
 export const Tasks2CreatesSubtaskFromTheBar: Story = {
-  args: tableArgs2,
+  ...tasks2In('datatable'),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     await canvas.findByText(treeTitle)
@@ -475,12 +436,10 @@ export const Tasks2CreatesSubtaskFromTheBar: Story = {
       await canvas.findByText('Revisar o contrato de licença'),
     ).toBeVisible()
   },
-  render: renderTasks2,
-  tags: ['!dev', '!autodocs'],
 }
 
 export const Tasks2ListExpandsSubtasks: Story = {
-  args: { ...tasks2Args, defaultState: { groupBy: null, layout: 'list' } },
+  ...tasks2In('list'),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     const [firstSubtask] = firstTree?.subtasks ?? []
@@ -501,12 +460,10 @@ export const Tasks2ListExpandsSubtasks: Story = {
       expect(canvas.queryByText(firstSubtask?.title ?? '')).toBeNull(),
     )
   },
-  render: renderTasks2,
-  tags: ['!dev', '!autodocs'],
 }
 
 export const Tasks2KanbanCreatesAndChecksSubtask: Story = {
-  args: { ...tasks2Args, defaultState: { groupBy: null, layout: 'kanban' } },
+  ...tasks2In('kanban'),
   play: async ({ canvasElement }) => {
     const total = firstTree?.subtasks?.length ?? 0
     const done =
@@ -556,8 +513,6 @@ export const Tasks2KanbanCreatesAndChecksSubtask: Story = {
       ),
     )
   },
-  render: renderTasks2,
-  tags: ['!dev', '!autodocs'],
 }
 
 const statusNames = (canvasElement: HTMLElement) =>
@@ -565,8 +520,13 @@ const statusNames = (canvasElement: HTMLElement) =>
     .queryAllByRole('combobox', { name: /^Status: / })
     .map((field) => field.getAttribute('aria-label'))
 
+const tasks1Table = {
+  ...freshStory(tasks1Resource, { groupBy: null, layout: 'datatable' }),
+  render: (args) => <Tasks1Screen {...args} />,
+} satisfies Story
+
 export const Tasks1FilterChangesTheRows: Story = {
-  args: { defaultState: { groupBy: null, layout: 'datatable' } },
+  ...tasks1Table,
   play: async ({ canvasElement }) => {
     await within(canvasElement).findAllByRole('combobox', {
       name: /^Status: /,
@@ -584,14 +544,10 @@ export const Tasks1FilterChangesTheRows: Story = {
       ),
     )
   },
-  render: (args) => (
-    <Tasks1Screen locale="pt-BR" {...args} records={tasksByDue} />
-  ),
-  tags: ['!dev', '!autodocs'],
 }
 
 export const Tasks1EditChangesTheCell: Story = {
-  args: { defaultState: { groupBy: null, layout: 'datatable' } },
+  ...tasks1Table,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     const done = await canvas.findAllByRole('combobox', {
@@ -607,10 +563,6 @@ export const Tasks1EditChangesTheCell: Story = {
       ).toHaveLength(done.length - 1),
     )
   },
-  render: (args) => (
-    <Tasks1Screen locale="pt-BR" {...args} records={tasksByDue} />
-  ),
-  tags: ['!dev', '!autodocs'],
 }
 
 export const EmptyGroupsStartClosed: Story = {
@@ -1388,3 +1340,6 @@ export const KanbanFieldsTakeAnAddedColumn: Story = {
   },
   tags: ['!dev', '!autodocs'],
 }
+
+export const Tasks3SavesThePreference: StoryObj<Tasks3Props> =
+  savedPreferenceStory(unassignedResource, { pageSize: 50 }, Tasks3)

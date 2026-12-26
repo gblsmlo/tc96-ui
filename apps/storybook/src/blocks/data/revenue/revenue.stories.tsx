@@ -13,6 +13,10 @@ import { metaComponent } from '../../../test-utils/meta-component.ts'
 import { accounts, regions, renewals, savedViews } from './fixtures/revenue.ts'
 import { revenue1DefinitionPtBr } from './fixtures/revenue-1-definition-texts.ts'
 import { revenue2DefinitionPtBr } from './fixtures/revenue-2-definition-texts.ts'
+import { CollectionScreen } from '../shared/collection-screen.tsx'
+import { storedStory } from '../shared/stored-story.ts'
+import { regionsResource, renewalsResource } from './fixtures/revenue-api.ts'
+import { savedPreferenceStory } from '../shared/saved-preference.tsx'
 
 const pageSize = 20
 
@@ -56,12 +60,14 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 export const Revenue1: Story = {
+  ...storedStory(renewalsResource),
   name: 'Revenue1',
   render: (args) => (
-    <Revenue1Block
-      definition={revenue1DefinitionPtBr}
+    <CollectionScreen
       locale="pt-BR"
       {...args}
+      block={Revenue1Block}
+      resource={renewalsResource}
     />
   ),
 }
@@ -86,7 +92,19 @@ const byRegion = {
   ),
 } satisfies RegionsStory
 
-export const Revenue2: RegionsStory = { ...byRegion, name: 'Revenue2' }
+export const Revenue2: RegionsStory = {
+  ...storedStory(regionsResource),
+  args: byRegion.args,
+  name: 'Revenue2',
+  render: (args) => (
+    <CollectionScreen
+      locale="pt-BR"
+      {...args}
+      block={Revenue2Block}
+      resource={regionsResource}
+    />
+  ),
+}
 
 const [atlas] = renewals
 
@@ -406,3 +424,9 @@ export const RegionsWithoutOnActionHaveNoButtons: RegionsStory = {
   },
   tags: ['!dev', '!autodocs'],
 }
+
+export const Revenue2SavesThePreference: RegionsStory = savedPreferenceStory(
+  regionsResource,
+  { density: 'compact' },
+  Revenue2,
+)
