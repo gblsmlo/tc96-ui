@@ -4,11 +4,12 @@ import { Collection } from '@tc96/patterns/collection/composition/collection/col
 import type { CollectionDefinition } from '@tc96/patterns/collection/core'
 import { type ReactNode, useMemo } from 'react'
 import type { DataCollectionPerson } from '../../shared/collection/types'
-import type { CrmBlockProps, CrmContactsOption } from '../shared/types'
+import type { CrmBlockProps } from '../shared/types'
 import { crm1Definition } from './crm-1-definition'
 import { crm1Parts } from './crm-1-parts'
 import type {
   Crm1PartsOptions,
+  CrmContactsOption,
   CrmContactsRecord,
   CrmContactsStage,
 } from './types'

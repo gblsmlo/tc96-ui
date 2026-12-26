@@ -27,6 +27,7 @@ import {
 } from '@tc96/patterns/kanban-card/components/kanban-card'
 import { PersonProperty } from '@tc96/patterns/properties/display/person/person-property'
 import { SelectProperty } from '@tc96/patterns/properties/display/select/select-property'
+import { TagsProperty } from '@tc96/patterns/properties/display/tags/tags-property'
 import { TextProperty } from '@tc96/patterns/properties/display/text/text-property'
 import {
   propertyIcons,
@@ -34,7 +35,6 @@ import {
 } from '@tc96/primitives/lib/vocabulary'
 import { Menu, MenuItem, MenuPopup, MenuTrigger } from '@tc96/primitives/menu'
 import { createContext, useContext } from 'react'
-import { CrmContactsTagsCell } from '../shared/crm-contacts-cells'
 import type { crm1Definition } from './crm-1-definition'
 import type { Crm1PartsOptions, CrmContactsRelatedKind } from './types'
 
@@ -45,6 +45,18 @@ type Crm1CellProps = CollectionCellProps<
   typeof crm1Definition,
   Crm1PartsOptions
 >
+
+/** Renders the name of a contact, with the archived mark when archived. */
+export function Crm1NameCell({ record, texts }: Crm1CellProps) {
+  return (
+    <span className="flex min-w-0 items-center gap-2">
+      <span className="min-w-0 truncate font-medium">{record.name}</span>
+      {record.archived ? (
+        <span className="shrink-0 text-muted-foreground">{texts.archived}</span>
+      ) : null}
+    </span>
+  )
+}
 
 /** Renders whether a contact is a person or a company. */
 export function Crm1KindCell({ labels, record, texts }: Crm1CellProps) {
@@ -140,10 +152,28 @@ export function Crm1DocumentCell({ labels, record, texts }: Crm1CellProps) {
 }
 
 /** Renders the tags of a contact as a count badge, or `texts.noTags`. */
-export function Crm1TagsCell(props: Crm1CellProps) {
-  if (props.record.tagIds.length === 0)
-    return <span className="text-muted-foreground">{props.texts.noTags}</span>
-  return <CrmContactsTagsCell {...props} />
+export function Crm1TagsCell({
+  catalogs,
+  labels,
+  record,
+  texts,
+}: Crm1CellProps) {
+  if (record.tagIds.length === 0)
+    return <span className="text-muted-foreground">{texts.noTags}</span>
+  const options = (catalogs.tags ?? [])
+    .filter((tag) => record.tagIds.includes(tag.id))
+    .map((tag) => ({ label: tag.label, value: tag.id }))
+  if (options.length === 0) return null
+  return (
+    <TagsProperty
+      ariaLabel={labels.columns.tags}
+      display="count"
+      options={options}
+      readOnly
+      value={options.map((option) => option.value)}
+      variant="badge"
+    />
+  )
 }
 
 type Crm1RecordProps = CollectionRecordProps<

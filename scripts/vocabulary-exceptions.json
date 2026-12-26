@@ -75,24 +75,19 @@
     "reason": "calendar1Definition is the React-free definition and @tc96/ui/lib/vocabulary imports Phosphor, so the Owner and Due date labels are repeated; calendar-1-definition.test.ts fails when they differ from propertyLabels."
   },
   {
-    "file": "packages/blocks/src/data/crm/shared/crm-contacts-base.ts",
+    "file": "packages/blocks/src/data/crm/crm-1/crm-1-definition.ts",
     "match": "the property label",
-    "reason": "crm-contacts-base.ts is the React-free base of crm1Definition and crm2Definition and @tc96/ui/lib/vocabulary imports Phosphor, so the Tags labels are repeated; crm-definitions.test.ts fails when they differ from propertyLabels."
-  },
-  {
-    "file": "packages/blocks/src/data/crm/shared/crm-contacts-base.ts",
-    "match": "status and priority labels come from the vocabulary",
-    "reason": "crm-contacts-base.ts is the React-free base of crm1Definition and crm2Definition and @tc96/ui/lib/vocabulary imports Phosphor, so the open, won and lost lead options are repeated; crm-definitions.test.ts fails when they differ from stateLabels."
+    "reason": "crm1Definition is the React-free definition and @tc96/ui/lib/vocabulary imports Phosphor, so the Owner and Tags labels are repeated; crm-definitions.test.ts fails when they differ from propertyLabels."
   },
   {
     "file": "packages/blocks/src/data/crm/crm-1/crm-1-definition.ts",
-    "match": "the property label",
-    "reason": "crm1Definition is the React-free definition and @tc96/ui/lib/vocabulary imports Phosphor, so the Owner label is repeated; crm-definitions.test.ts fails when it differs from propertyLabels."
+    "match": "status and priority labels come from the vocabulary",
+    "reason": "crm1Definition is the React-free definition and @tc96/ui/lib/vocabulary imports Phosphor, so the open, won and lost lead options are repeated; crm-definitions.test.ts fails when they differ from stateLabels."
   },
   {
-    "file": "packages/blocks/src/data/crm/crm-3/crm-3-definition.ts",
+    "file": "packages/blocks/src/data/crm/crm-2/crm-2-definition.ts",
     "match": "the property label",
-    "reason": "crm3Definition is the React-free definition and @tc96/ui/lib/vocabulary imports Phosphor, so the Stage, Owner and Tags labels are repeated; crm-definitions.test.ts fails when they differ from propertyLabels."
+    "reason": "crm2Definition is the React-free definition and @tc96/ui/lib/vocabulary imports Phosphor, so the Stage, Owner and Tags labels are repeated; crm-definitions.test.ts fails when they differ from propertyLabels."
   },
   {
     "file": "packages/blocks/src/data/documents/shared/documents-definition.ts",

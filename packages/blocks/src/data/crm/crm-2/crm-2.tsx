@@ -3,33 +3,98 @@
 import { Collection } from '@tc96/patterns/collection/composition/collection/collection'
 import type { CollectionDefinition } from '@tc96/patterns/collection/core'
 import { type ReactNode, useMemo } from 'react'
-import type {
-  CrmBlockProps,
-  CrmContactsCompany,
-  CrmContactsPartsOptions,
-} from '../shared/types'
+import type { CrmBlockProps } from '../shared/types'
 import { crm2Definition } from './crm-2-definition'
+import {
+  activeCrmLeadsStageOf,
+  crmLeadRowOf,
+  crmLeadsCatalogsOf,
+} from './crm-2-options'
 import { crm2Parts } from './crm-2-parts'
+import type {
+  CrmLead,
+  CrmLeadsOption,
+  CrmLeadsPartsOptions,
+  CrmLeadsPerson,
+  CrmLeadsStage,
+} from './types'
 
 export type Crm2Props<D extends CollectionDefinition = typeof crm2Definition> =
-  CrmBlockProps<D, CrmContactsPartsOptions, CrmContactsCompany> & {
-    /** The confirmed search text; when set, the toolbar shows the search field, which reports the `search` event. */
-    search?: string
+  Omit<CrmBlockProps<D, CrmLeadsPartsOptions, CrmLead>, 'catalogs'> & {
+    /** Every stage of the pipeline: the board draws the active ones and the inactive ones that hold a lead, the filters and the Move to stage action offer the active ones. */
+    stages: readonly CrmLeadsStage[]
+    /** The owners the Owner cell, filter and action offer; the board draws a column per owner that holds a lead. */
+    owners?: readonly CrmLeadsPerson[]
+    /** The tag catalog of the Tags cell and filter. */
+    tags?: readonly CrmLeadsOption[]
+    /** ISO currency code of the amounts; defaults to `BRL`. */
+    currency?: string
+    /** Total value of each stage, shown in its column header instead of the sum of the column's leads. */
+    stageValues?: CrmLeadsPartsOptions['stageValues']
+    /** Some stages show only their first leads: the board shows a notice under the toolbar, except while the first load runs and after an error. */
+    boardHasMore?: boolean
   }
 
-/** Companies: the companies of the CRM as List or Table, with the saved views, the Archived, Tags and Leads filters, Set industry, Archive and Unarchive. The People and Companies items of its view switcher report a `view` change through `onStateChange`; the consumer answers `people` by mounting `Crm1`. Controlled: it never fetches, filters, sorts, pages or edits records; every gesture reaches `onStateChange` or `onAction`. */
+const noOptions: readonly CrmLeadsOption[] = []
+
+/** Leads: the pipeline as a board by Etapa, Owner or Origem, or as Table. It builds the board catalogs from the leads on screen and drops a `move` to an inactive stage. Controlled: it never fetches, filters, sorts, pages or edits records; every gesture reaches `onStateChange` or `onAction`. */
 export function Crm2<
   const D extends CollectionDefinition = typeof crm2Definition,
 >(props: Crm2Props<D>): ReactNode {
   const {
+    boardHasMore = false,
+    currency = 'BRL',
     definition = crm2Definition,
+    error,
+    onAction,
+    owners = noOptions,
     parts = crm2Parts,
-    search,
+    pending,
+    records,
+    stageValues,
+    stages,
+    tags = noOptions,
     ...rest
   } = props as unknown as Crm2Props
-  const mountedParts = useMemo(
-    () => ({ ...parts, options: { ...parts.options, search } }),
-    [parts, search],
+  const origins = definition.labels.options.origin
+  const rows = useMemo(() => records.map(crmLeadRowOf), [records])
+  const catalogs = useMemo(
+    () => crmLeadsCatalogsOf({ leads: records, origins, owners, stages, tags }),
+    [origins, owners, records, stages, tags],
   )
-  return <Collection {...rest} definition={definition} parts={mountedParts} />
+  const showsBoardNotice =
+    boardHasMore && !error && !(pending && records.length === 0)
+  const mountedParts = useMemo(
+    () => ({
+      ...parts,
+      options: {
+        ...parts.options,
+        boardHasMore: showsBoardNotice,
+        currency,
+        stageValues,
+        stages,
+      },
+    }),
+    [currency, parts, showsBoardNotice, stageValues, stages],
+  )
+  // An inactive stage still draws its column while it holds leads, but takes no new ones.
+  const report: typeof onAction = (action) => {
+    const toInactiveStage =
+      action.type === 'move' &&
+      action.groupBy === 'stage' &&
+      !activeCrmLeadsStageOf(stages, action.to)
+    if (!toInactiveStage) onAction?.(action)
+  }
+  return (
+    <Collection
+      {...rest}
+      catalogs={catalogs}
+      definition={definition}
+      error={error}
+      onAction={report}
+      parts={mountedParts}
+      pending={pending}
+      records={rows}
+    />
+  )
 }

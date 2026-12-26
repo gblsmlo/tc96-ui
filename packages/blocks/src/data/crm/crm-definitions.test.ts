@@ -7,13 +7,12 @@ import {
 } from '@tc96/patterns/collection/core'
 import { crm1Definition } from './crm-1/crm-1-definition'
 import { crm2Definition } from './crm-2/crm-2-definition'
-import { crm3Definition } from './crm-3/crm-3-definition'
 import {
   activeCrmLeadsStageOf,
   crmLeadRowOf,
   crmLeadsCatalogsOf,
-} from './crm-3/crm-3-options'
-import type { CrmLead, CrmLeadsStage } from './crm-3/types'
+} from './crm-2/crm-2-options'
+import type { CrmLead, CrmLeadsStage } from './crm-2/types'
 
 const lead = (fields: Partial<CrmLead>): CrmLead => ({
   archived: false,
@@ -42,13 +41,11 @@ describe('crm definitions', () => {
   it('stay React-free across their module graph', () => {
     for (const file of [
       './crm-1/crm-1-definition.ts',
+      './crm-1/crm-1-options.ts',
       './crm-1/types.ts',
       './crm-2/crm-2-definition.ts',
-      './crm-3/crm-3-definition.ts',
-      './crm-3/crm-3-options.ts',
-      './crm-3/types.ts',
-      './shared/crm-contacts-base.ts',
-      './shared/crm-contacts-options.ts',
+      './crm-2/crm-2-options.ts',
+      './crm-2/types.ts',
       './shared/types.ts',
     ]) {
       const source = readFileSync(new URL(file, import.meta.url), 'utf8')
@@ -60,7 +57,7 @@ describe('crm definitions', () => {
 
   it('repeat the vocabulary property labels they cannot import', () => {
     const widen = (value: unknown): unknown => value
-    const { columns } = crm3Definition.labels
+    const { columns } = crm2Definition.labels
     expect(
       widen([columns.owner, columns.stage, columns.tags, columns.nextActionAt]),
     ).toEqual([
@@ -76,15 +73,12 @@ describe('crm definitions', () => {
       propertyLabels.stage,
       propertyLabels.tags,
     ])
-    expect(widen(crm2Definition.labels.columns.tags)).toBe(propertyLabels.tags)
-    for (const contacts of [crm1Definition, crm2Definition]) {
-      expect(widen(contacts.labels.filters.tags)).toBe(propertyLabels.tags)
-      expect(widen(contacts.labels.options.lead)).toEqual({
-        lost: stateLabels.lost,
-        open: stateLabels.open,
-        won: stateLabels.won,
-      })
-    }
+    expect(widen(crm1Definition.labels.filters.tags)).toBe(propertyLabels.tags)
+    expect(widen(crm1Definition.labels.options.lead)).toEqual({
+      lost: stateLabels.lost,
+      open: stateLabels.open,
+      won: stateLabels.won,
+    })
   })
 
   it('opens the contacts on the table with everyone and groups the board by stage', () => {
@@ -99,15 +93,15 @@ describe('crm definitions', () => {
   })
 
   it('opens the leads on the board by stage and groups it by stage when entered without a grouping', () => {
-    const start = initialCollectionState(crm3Definition)
+    const start = initialCollectionState(crm2Definition)
     expect(start.layout).toBe('kanban')
     expect(start.groupBy).toBe('stage')
-    const table = nextCollectionState(crm3Definition, start, {
+    const table = nextCollectionState(crm2Definition, start, {
       layout: 'datatable',
       type: 'layout',
     })
     const back = nextCollectionState(
-      crm3Definition,
+      crm2Definition,
       { ...table, groupBy: null },
       { layout: 'kanban', type: 'layout' },
     )
@@ -139,7 +133,7 @@ describe('crmLeadsCatalogsOf', () => {
         lead({ ownerId: 'ana', stageId: 'antigo' }),
         lead({ id: 'l2', origin: 'referral' }),
       ],
-      origins: crm3Definition.labels.options.origin,
+      origins: crm2Definition.labels.options.origin,
       owners: [
         { id: 'ana', label: 'Ana' },
         { id: 'rui', label: 'Rui' },

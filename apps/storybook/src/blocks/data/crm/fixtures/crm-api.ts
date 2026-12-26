@@ -1,9 +1,8 @@
-import type { CrmContactsCompany } from '@tc96/blocks/data/crm/crm-1'
 import type {
   CrmContactsRecord,
   CrmContactsRelated,
 } from '@tc96/blocks/data/crm/crm-1'
-import type { CrmLead } from '@tc96/blocks/data/crm/crm-3'
+import type { CrmLead } from '@tc96/blocks/data/crm/crm-2'
 import { http, HttpResponse } from 'msw'
 import { includesValue } from '../../shared/query-screen.tsx'
 import {
@@ -12,7 +11,7 @@ import {
   contactMatches,
   contacts,
 } from './crm-1-contacts.ts'
-import { companies, leads, stageValuesOf } from './crm.ts'
+import { leads, stageValuesOf } from './crm.ts'
 
 /** The part of the state of a collection that chooses its records. */
 export interface CrmQuery {
@@ -20,7 +19,6 @@ export interface CrmQuery {
   readonly page: number
   /** `null` asks for every record, as a board does. */
   readonly pageSize: number | null
-  readonly search: string
   readonly sort: {
     readonly direction: 'asc' | 'desc'
     readonly id: string
@@ -134,7 +132,6 @@ export function crmHandlers<TRecord extends CrmRecord>(
 const groupFields: Readonly<Record<string, string>> = {
   origin: 'origin',
   owner: 'ownerId',
-  sector: 'sectorId',
   stage: 'stageId',
 }
 
@@ -176,28 +173,6 @@ export const contactsResource: CrmResource<CrmContactsRecord> = {
 
 const archivedInView = (record: CrmRecord, { filters }: CrmQuery) =>
   !record.archived || Boolean(filters.archived)
-
-const plain = (text: string) =>
-  text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
-
-export const companiesResource: CrmResource<CrmContactsCompany> = {
-  countsOf: (records) => ({
-    companies: records.filter((company) => !company.archived).length,
-  }),
-  inView: (company, query) =>
-    archivedInView(company, query) &&
-    plain(company.name).includes(plain(query.search)),
-  matches: (company, filter, value) => {
-    if (filter === 'archived') return value === 'include' || company.archived
-    if (filter === 'tags')
-      return company.tagIds.some((tag) => includesValue(value, tag))
-    return true
-  },
-  path: '/api/crm/companies',
-  records: companies,
-  reduce: reduceRecord,
-  sortValue: (company, sort) => (sort === 'name' ? company.name : company.id),
-}
 
 export const leadsResource: CrmResource<CrmLead> = {
   countsOf: (records) => ({

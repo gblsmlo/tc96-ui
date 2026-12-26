@@ -22,8 +22,6 @@ export interface CrmScreenProps<TRecord extends CrmScreenRecord> {
   readonly onAction?: unknown
   readonly onStateChange?: unknown
   readonly resource: CrmResource<TRecord>
-  /** Whether the block draws a search field. */
-  readonly searchable?: boolean
   readonly [prop: string]: unknown
 }
 
@@ -44,7 +42,6 @@ export function CrmScreen<TRecord extends CrmScreenRecord>({
   onAction,
   onStateChange,
   resource,
-  searchable = false,
   ...rest
 }: CrmScreenProps<TRecord>) {
   const Block = block as ComponentType<Record<string, unknown>>
@@ -52,13 +49,11 @@ export function CrmScreen<TRecord extends CrmScreenRecord>({
   const [state, setState] = useState<CollectionState>(() =>
     initialCollectionState(definition),
   )
-  const [search, setSearch] = useState('')
   const { filters, layout, page, pageSize, sort, view } = state
   const query: CrmQuery = {
     filters,
     page: layout === 'kanban' ? 1 : page,
     pageSize: layout === 'kanban' ? null : pageSize,
-    search,
     sort,
     view,
   }
@@ -97,16 +92,12 @@ export function CrmScreen<TRecord extends CrmScreenRecord>({
     <div className="h-[calc(100dvh-2rem)]">
       <Block
         {...rest}
-        {...(searchable ? { search } : {})}
         counts={data?.counts}
         definition={definition}
         error={isError}
         onAction={(action: CrmAction) => {
           if (action.type === 'retry') void refetch()
-          else if (action.event === 'search') {
-            setSearch(String(action.payload))
-            setState((current) => ({ ...current, page: 1 }))
-          } else if (!localTypes.has(action.type)) mutate(action)
+          else if (!localTypes.has(action.type)) mutate(action)
           ;(onAction as Handler)?.(action)
         }}
         onStateChange={(next: CollectionState, change: unknown) => {

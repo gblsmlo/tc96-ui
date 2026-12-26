@@ -5,7 +5,6 @@ import {
   type CrmContactsRecord,
 } from '@tc96/blocks/data/crm/crm-1'
 import { Crm2 as Crm2Block, type Crm2Props } from '@tc96/blocks/data/crm/crm-2'
-import { Crm3 as Crm3Block, type Crm3Props } from '@tc96/blocks/data/crm/crm-3'
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
 import { metaComponent } from '../../../test-utils/meta-component.ts'
 import { mountsOnce } from '../../../test-utils/mounts-once.tsx'
@@ -16,17 +15,13 @@ import {
 } from '../../../test-utils/reloading.ts'
 import {
   boardLeads,
-  companies,
-  counts,
   leadCounts,
   leadSavedViews,
   leadTags,
   owners,
   savedViews,
-  sectors,
   stages,
   stageValues,
-  tags,
 } from './fixtures/crm.ts'
 import {
   contactCountsOf,
@@ -36,7 +31,6 @@ import {
   contacts,
 } from './fixtures/crm-1-contacts.ts'
 import {
-  companiesResource,
   contactsResource,
   type CrmPage,
   crmHandlers,
@@ -45,7 +39,6 @@ import {
 import { CrmScreen } from './fixtures/crm-screen.tsx'
 import { crm1DefinitionPtBr } from './fixtures/crm-1-definition-texts.ts'
 import { crm2DefinitionPtBr } from './fixtures/crm-2-definition-texts.ts'
-import { crm3DefinitionPtBr } from './fixtures/crm-3-definition-texts.ts'
 
 const meta = {
   args: {
@@ -65,11 +58,11 @@ const meta = {
   parameters: {
     docs: {
       usage: `
-import { Crm3 } from '@tc96/blocks/data/crm/crm-3'
+import { Crm2 } from '@tc96/blocks/data/crm/crm-2'
 
 export function LeadsScreen({ leads, stages, owners, tags, state, onStateChange, onAction }) {
   return (
-    <Crm3
+    <Crm2
       onAction={onAction}
       onStateChange={onStateChange}
       owners={owners}
@@ -86,7 +79,6 @@ export function LeadsScreen({ leads, stages, owners, tags, state, onStateChange,
   },
   subcomponents: {
     Crm2: metaComponent<Crm2Props>(Crm2Block),
-    Crm3: metaComponent<Crm3Props>(Crm3Block),
   },
   title: 'Blocks/Data/CRM',
 } satisfies Meta<Crm1Props>
@@ -111,33 +103,7 @@ export const Crm1: Story = {
   tags: ['msw'],
 }
 
-const companiesArgs = {
-  catalogs: { sectors, tags },
-  counts,
-  records: companies,
-  search: '',
-  total: companies.length,
-} satisfies Partial<Crm2Props>
-
-export const Crm2: StoryObj<Crm2Props> = {
-  args: companiesArgs,
-  beforeEach: ({ msw }) => {
-    msw.use(...crmHandlers(companiesResource))
-  },
-  name: 'Crm2',
-  render: (args) => (
-    <CrmScreen
-      {...args}
-      block={Crm2Block}
-      definition={crm2DefinitionPtBr}
-      resource={companiesResource}
-      searchable
-    />
-  ),
-  tags: ['msw'],
-}
-
-type LeadsStory = StoryObj<Crm3Props>
+type LeadsStory = StoryObj<Crm2Props>
 
 const leads = {
   args: {
@@ -150,24 +116,24 @@ const leads = {
     tags: leadTags,
   },
   render: (args) => (
-    <Crm3Block definition={crm3DefinitionPtBr} locale="pt-BR" {...args} />
+    <Crm2Block definition={crm2DefinitionPtBr} locale="pt-BR" {...args} />
   ),
 } satisfies LeadsStory
 
 // The board's stage grouping would carry into the table; the consumer orders a grouped table by the grouping.
 const leadsTable = { groupBy: null, layout: 'datatable' } as const
 
-export const Crm3: LeadsStory = {
+export const Crm2: LeadsStory = {
   args: leads.args,
   beforeEach: ({ msw }) => {
     msw.use(...crmHandlers(leadsResource))
   },
-  name: 'Crm3',
+  name: 'Crm2',
   render: (args) => (
     <CrmScreen
       {...args}
-      block={Crm3Block}
-      definition={crm3DefinitionPtBr}
+      block={Crm2Block}
+      definition={crm2DefinitionPtBr}
       resource={leadsResource}
     />
   ),
@@ -182,24 +148,6 @@ export const LeadsTable: LeadsStory = {
 
 const [firstContact] = contacts
 const [firstLead] = boardLeads
-
-export const SearchReportsTheEvent: StoryObj<Crm2Props> = {
-  args: companiesArgs,
-  render: (args) => <Crm2Block definition={crm2DefinitionPtBr} {...args} />,
-  play: async ({ args, canvasElement }) => {
-    const search = within(canvasElement).getByRole('searchbox', {
-      name: 'Buscar empresas',
-    })
-    await userEvent.type(search, 'Ana{Enter}')
-    await expect(args.onAction).toHaveBeenCalledOnce()
-    await expect(args.onAction).toHaveBeenCalledWith({
-      event: 'search',
-      payload: 'Ana',
-      type: 'event',
-    })
-  },
-  tags: ['!dev', '!autodocs'],
-}
 
 export const ContactsRowChangesTheStage: Story = {
   args: { definition: crm1DefinitionPtBr, records: [firstContact] },
@@ -278,7 +226,6 @@ export const ContactsKeepAChangeOnTheServer: Story = {
         filters: { stage: 'lead' },
         page: 1,
         pageSize: null,
-        search: '',
         sort: null,
         view: null,
       }),
@@ -392,11 +339,11 @@ export const LeadsMountOnceInTheTable: LeadsStory = {
   ...leads,
   args: {
     ...leads.args,
-    definition: crm3DefinitionPtBr,
+    definition: crm2DefinitionPtBr,
     defaultState: leadsTable,
   },
   ...mountsOnce(pendingArgs, {
-    block: Crm3Block,
+    block: Crm2Block,
     footer: false,
     mode: 'table',
     recordText: firstLead.title,
@@ -406,9 +353,9 @@ export const LeadsMountOnceInTheTable: LeadsStory = {
 
 export const LeadsMountOnceInTheKanban: LeadsStory = {
   ...leads,
-  args: { ...leads.args, definition: crm3DefinitionPtBr },
+  args: { ...leads.args, definition: crm2DefinitionPtBr },
   ...mountsOnce(pendingArgs, {
-    block: Crm3Block,
+    block: Crm2Block,
     footer: false,
     mode: 'kanban',
     recordText: firstLead.title,

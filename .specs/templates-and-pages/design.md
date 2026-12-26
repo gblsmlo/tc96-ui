@@ -55,11 +55,11 @@ holds several pages. The roles are the same: structure and content
 |---|---|---|---|
 | `PageLogin` | `/login` | `Login1` | the `Login1` story |
 | `PageTasks` | `/tasks` | `Tasks1`, opens `RecordDialogTasks1`; alternative `Tasks2` | the `Tasks1` story |
-| `PageDeals` | `/deals` | `Crm3`, opens `RecordPreview1` and `RecordDialogLeads1` | `DealsTemplate` |
+| `PageDeals` | `/deals` | `Crm2`, opens `RecordPreview1` and `RecordDialogLeads1` | `DealsTemplate` |
 | `PageContacts` | `/contacts` | `Crm1` | `Templates/Contacts` |
 | `PageContact` | `/contacts/$contactId` | `SingleShell` with `RecordPropertiesContacts1` | `ContactDetailTemplate` |
 
-Phase 6 adds `PageCompanies` (`Crm2`), `PageCalendar` (`Calendar1`) and
+Phase 6 adds `PageCalendar` (`Calendar1`) and
 `PageSettings`, so every current Storybook template has a new home.
 
 ## Data
