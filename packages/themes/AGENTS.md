@@ -5,7 +5,7 @@
 ## Map
 
 - `src/schema/`: the shape of a preset (`ThemePreset`), built from the token names and groups of `@tc96/tokens`.
-- `src/presets/`: one file per preset; `index.ts` sets the order of the toolbar and of the generated CSS, with `twincan`, the tc96 theme, as the base.
+- `src/presets/`: one file per preset, and `finple.ts` for its six tones; `index.ts` sets the order of the toolbar and of the generated CSS, with `twincan`, the tc96 theme, as the base.
 - `src/registry/`: preset to CSS (`css.ts`), the installable item (`themes.ts`, with the `@theme inline` block of `@tc96/tokens`), the same tokens as a plain object with the CSS values and fallbacks (`tokens.ts`, `presetTokens`).
 - `src/fonts/`: font stacks and Google Fonts links. `src/apply/`: DOM helpers for Storybook and theme pickers, exported from `@tc96/themes` like every other folder.
 - `scripts/build-themes.ts`: writes `apps/example/packages/ui/src/themes/presets.css`.

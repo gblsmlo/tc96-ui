@@ -98,7 +98,7 @@ npx @tc96/cli add --theme claude
 
 ## Themes
 
-48 theme presets, each with colors for light and dark, typography, radius and shadows. The tc96 theme is `twincan`. `tc96 --help` lists the names.
+53 theme presets, each with colors for light and dark, typography, radius and shadows. The tc96 theme is `twincan`. `tc96 --help` lists the names.
 
 ```bash
 npx @tc96/cli add --theme claude
