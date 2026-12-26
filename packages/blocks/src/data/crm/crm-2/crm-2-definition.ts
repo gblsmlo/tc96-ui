@@ -7,13 +7,13 @@ import {
   crmLeadsOrigins,
   crmLeadsSorts,
 } from './crm-2-options'
+import type { CrmRelatedKind } from '../shared/types'
 import type { CrmLeadRow } from './types'
 
 const fieldLabels = {
   stage: 'Stage',
   owner: 'Owner',
   origin: 'Source',
-  tags: 'Tags',
 } as const
 
 export const crm2Definition = defineCollection({
@@ -23,18 +23,39 @@ export const crm2Definition = defineCollection({
     key: 'id',
     label: 'title',
   },
-  layouts: { kanban: { groupBy: 'stage' }, datatable: true },
+  layouts: {
+    kanban: {
+      groupBy: 'stage',
+      fields: [
+        { id: 'kind' },
+        { id: 'nextAction' },
+        { id: 'nextActionAt' },
+        { id: 'value' },
+      ],
+    },
+    list: {
+      fields: [
+        { id: 'kind', width: 'w-20' },
+        { id: 'contact', width: 'w-40' },
+        { id: 'stage', width: 'w-44' },
+        { id: 'origin', width: 'w-32' },
+        { id: 'nextActionAt', width: 'w-24' },
+        { id: 'value', width: 'w-24' },
+        { id: 'owner', width: 'w-36' },
+      ],
+    },
+  },
   views: { all: true, saved: true },
   columns: [
     { id: 'title', size: 280, loading: 'text' },
-    { id: 'contact', size: 220, loading: 'text' },
-    { id: 'stage', size: 170, loading: 'badge' },
-    { id: 'origin', size: 160, loading: 'text' },
-    { id: 'owner', size: 170, loading: 'avatar' },
-    { id: 'value', size: 140, loading: 'text', align: 'end' },
-    { id: 'nextAction', size: 220, loading: 'text' },
-    { id: 'nextActionAt', size: 140, loading: 'text' },
-    { id: 'tags', size: 200, loading: 'badge' },
+    { id: 'kind', size: 120, loading: 'text', icon: 'kind' },
+    { id: 'contact', size: 220, loading: 'text', icon: 'contact' },
+    { id: 'stage', size: 170, loading: 'badge', icon: 'stage' },
+    { id: 'origin', size: 160, loading: 'text', icon: 'origin' },
+    { id: 'owner', size: 170, loading: 'avatar', icon: 'owner' },
+    { id: 'value', size: 140, loading: 'text', icon: 'value' },
+    { id: 'nextAction', size: 220, loading: 'text', icon: 'nextAction' },
+    { id: 'nextActionAt', size: 140, loading: 'text', icon: 'date' },
   ],
   sorts: crmLeadsSorts,
   filters: {
@@ -68,22 +89,28 @@ export const crm2Definition = defineCollection({
       when: { editable: true },
     },
     archive: {
-      on: 'selection',
+      on: ['row', 'selection'],
       icon: 'archive',
       when: { editable: true, archived: false },
     },
   },
   edits: ['stageId', 'origin', 'ownerId'],
-  events: { createInStage: collectionType<string>() },
+  events: {
+    createInStage: collectionType<string>(),
+    createRelated: collectionType<{ id: string; kind: CrmRelatedKind }>(),
+    viewRelated: collectionType<{ id: string; kind: CrmRelatedKind }>(),
+  },
   create: {},
   pagination: true,
   pageSizes: [10, 20, 50],
   selection: true,
+  savePreference: true,
   defaults: { pageSize: 20, sort: { id: 'created', direction: 'desc' } },
   labels: {
     columns: {
       ...fieldLabels,
       title: 'Lead',
+      kind: 'Type',
       contact: 'Contact',
       value: 'Amount',
       nextAction: 'Next action',
@@ -95,7 +122,7 @@ export const crm2Definition = defineCollection({
       'next-action': 'Next action',
       value: 'Amount',
     },
-    filters: { ...fieldLabels, archived: 'Archived' },
+    filters: { ...fieldLabels, tags: 'Tags', archived: 'Archived' },
     options: {
       origin: {
         referral: 'Referral',
@@ -128,9 +155,15 @@ export const crm2Definition = defineCollection({
   },
   texts: {
     boardHasMore:
-      'Some stages show only the first leads. Filter or use the table to see the rest.',
-    create: 'New lead',
+      'Some stages show only the first leads. Filter or use the list to see the rest.',
+    comments: 'Comments of {label}: {count}',
+    company: 'Company',
+    create: 'New record',
+    createComment: 'Create comment',
+    createDocument: 'Create document',
     createInStage: 'New lead in {stage}',
+    createTask: 'Create task',
+    documents: 'Documents of {label}: {count}',
     empty: 'No leads yet.',
     emptyColumn: 'No leads in this stage.',
     emptyFiltered: 'No leads match these filters.',
@@ -142,6 +175,7 @@ export const crm2Definition = defineCollection({
     noNextAction: 'No next action',
     noValue: 'No value',
     pagination: 'Leads pagination',
+    person: 'Person',
     savedViews: {
       create: 'Save view',
       modified: '{label} (edited)',
@@ -156,6 +190,7 @@ export const crm2Definition = defineCollection({
       other: '{count} leads selected',
     },
     selectionActions: 'Actions for the selected leads',
+    tasks: 'Tasks of {label}: {count}',
     title: 'Leads',
     toolbar: 'Lead controls',
     unassigned: 'No owner',
@@ -163,6 +198,9 @@ export const crm2Definition = defineCollection({
       one: '{label}, {count} lead',
       other: '{label}, {count} leads',
     },
+    viewComments: 'View all comments',
+    viewDocuments: 'View all documents',
     viewList: 'Views',
+    viewTasks: 'View all tasks',
   },
 })

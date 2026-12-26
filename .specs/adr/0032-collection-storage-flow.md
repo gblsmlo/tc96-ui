@@ -18,7 +18,7 @@
 **Axis that decided it:** a mudança é da pessoa na hora; o que ela salva é da conta
 
 - A mudança fica na memória e no `localStorage`. "Salvar preferência" e as visualizações salvas vão para o servidor.
-- Todo block de dados com collection oferece "Salvar preferência", menos `crm-2`, que só tem visualizações salvas.
+- Todo block de dados com collection oferece "Salvar preferência".
 - O identificador é a `key` da definição, única por block. As quatro que repetiam passam a `tasks-1`, `tasks-2`, `documents-1` e `documents-2`.
 - A tela abre na mudança não salva; sem ela, na última visualização salva escolhida; depois na preferência; por fim no padrão da definição.
 - Os patterns não têm dados simulados. No Storybook, cada block com collection fala com uma API simulada em MSW, com tempo de resposta, e o que foi salvo fica no IndexedDB.

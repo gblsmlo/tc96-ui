@@ -34,7 +34,9 @@ export const savedPreferenceStory = <
   TContext,
 >(
   resource: CollectionResource<TRecord>,
-  changed: Partial<Pick<CollectionSettings, 'density' | 'pageSize'>>,
+  changed: Partial<
+    Pick<CollectionSettings, 'density' | 'groupBy' | 'layout' | 'pageSize'>
+  >,
   { args, render }: StoredStory<TArgs, TContext>,
 ) => {
   const { definition } = resource

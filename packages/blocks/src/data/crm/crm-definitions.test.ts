@@ -18,12 +18,15 @@ const lead = (fields: Partial<CrmLead>): CrmLead => ({
   archived: false,
   contact: null,
   id: 'l1',
+  kind: 'person',
   nextAction: null,
   nextActionAt: null,
   origin: 'website',
   ownerId: null,
+  relatedCounts: { comment: 0, document: 0, task: 0 },
   stageId: 'novo',
   status: 'open',
+  summary: null,
   tagIds: [],
   title: 'Lead',
   valueCents: null,
@@ -57,21 +60,27 @@ describe('crm definitions', () => {
 
   it('repeat the vocabulary property labels they cannot import', () => {
     const widen = (value: unknown): unknown => value
-    const { columns } = crm2Definition.labels
+    const { columns, filters } = crm2Definition.labels
     expect(
-      widen([columns.owner, columns.stage, columns.tags, columns.nextActionAt]),
+      widen([
+        columns.owner,
+        columns.stage,
+        columns.kind,
+        filters.tags,
+        columns.nextActionAt,
+      ]),
     ).toEqual([
       propertyLabels.owner,
       propertyLabels.stage,
+      propertyLabels.type,
       propertyLabels.tags,
       propertyLabels.dueDate,
     ])
-    const { kind, stage, tags } = crm1Definition.labels.columns
+    const { kind, stage } = crm1Definition.labels.columns
     expect(widen(crm1Definition.texts.owner)).toBe(propertyLabels.owner)
-    expect(widen([kind, stage, tags])).toEqual([
+    expect(widen([kind, stage])).toEqual([
       propertyLabels.type,
       propertyLabels.stage,
-      propertyLabels.tags,
     ])
     expect(widen(crm1Definition.labels.filters.tags)).toBe(propertyLabels.tags)
     expect(widen(crm1Definition.labels.options.lead)).toEqual({
@@ -96,13 +105,13 @@ describe('crm definitions', () => {
     const start = initialCollectionState(crm2Definition)
     expect(start.layout).toBe('kanban')
     expect(start.groupBy).toBe('stage')
-    const table = nextCollectionState(crm2Definition, start, {
-      layout: 'datatable',
+    const list = nextCollectionState(crm2Definition, start, {
+      layout: 'list',
       type: 'layout',
     })
     const back = nextCollectionState(
       crm2Definition,
-      { ...table, groupBy: null },
+      { ...list, groupBy: null },
       { layout: 'kanban', type: 'layout' },
     )
     expect(back.groupBy).toBe('stage')

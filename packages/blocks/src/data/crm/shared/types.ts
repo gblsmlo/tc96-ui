@@ -17,3 +17,9 @@ export type CrmBlockProps<
   /** The page to show, already filtered, sorted and paginated. */
   records: readonly TRecord[]
 }
+
+export type CrmPartyKind = 'company' | 'person'
+
+export type CrmRelatedKind = 'comment' | 'document' | 'task'
+
+export type CrmRelatedCounts = Readonly<Record<CrmRelatedKind, number>>

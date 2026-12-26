@@ -1,5 +1,6 @@
 import type { StatusCategory } from '@tc96/primitives/lib/vocabulary'
 import type { DataCollectionPerson } from '../../shared/collection/types'
+import type { CrmPartyKind, CrmRelatedCounts } from '../shared/types'
 
 export type CrmLeadsSort = 'created' | 'next-action' | 'updated' | 'value'
 
@@ -33,13 +34,19 @@ export interface CrmLead {
   contact: string | null
   editable?: boolean
   id: string
+  /** Whether the lead is a person or a company. */
+  kind: CrmPartyKind
   nextAction: string | null
   nextActionAt: string | null
   nextActionOverdue?: boolean
   origin: CrmLeadsOrigin
   ownerId: string | null
+  /** How many comments, documents and tasks the lead has. */
+  relatedCounts: CrmRelatedCounts
   stageId: string
   status: CrmLeadsStatus
+  /** What the lead is about, shown on the card in up to two lines. */
+  summary: string | null
   tagIds: string[]
   title: string
   valueCents: number | null
@@ -54,6 +61,8 @@ export interface CrmLeadRow extends CrmLead {
 export interface CrmLeadsPartsOptions {
   /** ISO currency code of the amounts. */
   readonly currency: string
+  /** The people the Owner avatar of the card offers. */
+  readonly owners: readonly CrmLeadsPerson[]
   /** The stage catalog with its category and whether it is inactive: the Etapa cell offers the active stages and the current one. */
   readonly stages: readonly CrmLeadsStage[]
   /** Total value of each stage, shown in its column header instead of the sum of the column's leads. */

@@ -1,7 +1,9 @@
 'use client'
 
 import {
+  AddressBookIcon,
   ArchiveIcon,
+  ArrowRightIcon,
   ArrowsLeftRightIcon,
   CircleIcon,
   MegaphoneIcon,
@@ -9,17 +11,19 @@ import {
   UserIcon,
 } from '@phosphor-icons/react'
 import { defineCollectionParts } from '@tc96/patterns/collection/parts'
+import { propertyIcons } from '@tc96/primitives/lib/vocabulary'
 import {
   CrmLeadsBoardNotice,
   CrmLeadsColumnHeader,
   CrmLeadsContactCell,
   CrmLeadsDeadlineCell,
   CrmLeadsKanbanCard,
+  CrmLeadsKindCell,
+  CrmLeadsListRow,
   CrmLeadsNextActionCell,
   CrmLeadsOriginCell,
   CrmLeadsOwnerCell,
   CrmLeadsStageCell,
-  CrmLeadsTagsCell,
   CrmLeadsTitleCell,
   CrmLeadsValueCell,
 } from './crm-2-cells'
@@ -32,6 +36,7 @@ export const crm2Parts = defineCollectionParts<
 >(crm2Definition, {
   cells: {
     title: CrmLeadsTitleCell,
+    kind: CrmLeadsKindCell,
     contact: CrmLeadsContactCell,
     stage: CrmLeadsStageCell,
     origin: CrmLeadsOriginCell,
@@ -39,19 +44,23 @@ export const crm2Parts = defineCollectionParts<
     value: CrmLeadsValueCell,
     nextAction: CrmLeadsNextActionCell,
     nextActionAt: CrmLeadsDeadlineCell,
-    tags: CrmLeadsTagsCell,
   },
   icons: {
     archive: ArchiveIcon,
     archived: ArchiveIcon,
+    contact: AddressBookIcon,
+    date: propertyIcons.date,
+    kind: propertyIcons.type,
     move: ArrowsLeftRightIcon,
+    nextAction: ArrowRightIcon,
     origin: MegaphoneIcon,
     owner: UserIcon,
     stage: CircleIcon,
     tags: TagIcon,
+    value: propertyIcons.amount,
   },
-  options: { boardHasMore: false, currency: 'BRL', stages: [] },
-  records: { kanban: CrmLeadsKanbanCard },
+  options: { boardHasMore: false, currency: 'BRL', owners: [], stages: [] },
+  records: { kanban: CrmLeadsKanbanCard, list: CrmLeadsListRow },
   slots: {
     beforeRecords: CrmLeadsBoardNotice,
     kanbanGroup: CrmLeadsColumnHeader,
