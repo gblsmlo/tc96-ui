@@ -79,7 +79,7 @@ export function CalendarScreen(props: Omit<Calendar1Props, 'records'>) {
 
   return (
     <ToastProvider
-      position="bottom-center"
+      position="top-right"
       viewportProps={{ 'aria-label': 'Notificações' }}
     >
       <Calendar1
