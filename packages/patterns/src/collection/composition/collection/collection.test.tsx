@@ -463,6 +463,44 @@ describe('layout switch', () => {
   })
 })
 
+describe('kanban fields', () => {
+  test('a column with an icon draws it beside the label of its field', async () => {
+    const definition = defineCollection({
+      ...base,
+      columns: [
+        { id: 'title' },
+        { icon: 'coin', id: 'amount' },
+        { id: 'state' },
+      ],
+      groupings: { area: { field: 'area', options: ['legal', 'sales'] } },
+      labels: {
+        columns: { ...base.labels.columns, state: 'State' },
+        groupings: { area: 'Area' },
+      },
+      layouts: { kanban: { groupBy: 'area' } },
+    })
+    const parts = defineCollectionParts(definition, {
+      cells: { ...cells, state: ({ record }) => String(record.done) },
+      icons: { coin: () => <svg data-icon="coin" /> },
+      records: { kanban: ({ fields }) => <article>{fields}</article> },
+    })
+    await draw({ definition, parts, records: tasks.slice(0, 1) })
+    await waitFor(() => expect(slot('kanban-card-field-label')).not.toBeNull())
+    const labels = [
+      ...document.querySelectorAll('[data-slot="kanban-card-field-label"]'),
+    ].slice(0, 2)
+    expect(
+      labels.map((label) => [
+        label.textContent,
+        label.querySelectorAll('[data-icon="coin"]').length,
+      ]),
+    ).toEqual([
+      ['Amount', 1],
+      ['State', 0],
+    ])
+  })
+})
+
 describe('sub-records', () => {
   const definition = defineCollection({
     ...base,
