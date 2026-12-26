@@ -123,12 +123,16 @@ export function useCollectionStorage(
     modified:
       savedView !== undefined &&
       !sameCollectionSettings(definition, state, savedView.settings),
-    onStateChange: (next: CollectionState, change: CollectionChange) =>
-      commit(
-        change.type === 'savedView'
-          ? storedCollectionState(definition, stored, change.savedViewId)
-          : next,
-      ),
+    onStateChange: (next: CollectionState, change: CollectionChange) => {
+      if (change.type === 'savedView')
+        return commit(
+          storedCollectionState(definition, stored, change.savedViewId),
+        )
+      const leavesSavedView = change.type === 'view' && savedViewId !== null
+      if (!leavesSavedView) return commit(next)
+      const { filters, sort } = storedCollectionState(definition, stored, null)
+      commit({ ...next, filters, sort })
+    },
     /** Nothing is known yet about the state to open on, so the records wait. */
     pending: changed === null && isPending,
     /** Whether a save of the preference would change what the server has; unknown until it answers. */
