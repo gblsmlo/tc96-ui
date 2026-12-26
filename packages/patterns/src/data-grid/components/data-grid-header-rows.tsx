@@ -36,7 +36,7 @@ export function DataGridHeaderRows<TData extends RowData>({
 
   return (
     <div
-      className="sticky top-0 z-10 grid border-b bg-[color-mix(in_srgb,var(--card),var(--color-black)_2%)] dark:bg-[color-mix(in_srgb,var(--card),var(--color-white)_2%)]"
+      className="sticky top-0 z-10 grid grid-cols-1 border-b bg-[color-mix(in_srgb,var(--card),var(--color-black)_2%)] dark:bg-[color-mix(in_srgb,var(--card),var(--color-white)_2%)]"
       data-slot="data-grid-header"
       role="rowgroup"
       style={{ minWidth: totalSize }}

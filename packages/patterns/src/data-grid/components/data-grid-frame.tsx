@@ -73,7 +73,7 @@ export function DataGridBodyFrame({
   return (
     <div
       {...props}
-      className={cn('relative grid', className)}
+      className={cn('relative grid grid-cols-1', className)}
       role="rowgroup"
     />
   )
