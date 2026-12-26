@@ -1,3 +1,4 @@
+import { SettingsRow } from '@tc96/patterns/setting-surface/composition/settings-row/settings-row'
 import { SettingsSection } from '@tc96/patterns/setting-surface/composition/settings-section/settings-section'
 import {
   SettingsSectionDescription,
@@ -6,7 +7,6 @@ import {
 } from '@tc96/patterns/setting-surface/composition/settings-section/settings-section-header'
 import { StateSurface } from '@tc96/patterns/state-surface/composition/state-surface/state-surface'
 import { Switch } from '@tc96/primitives/switch'
-import { Text } from '@tc96/primitives/text'
 import { cn } from '@tc96/utils'
 import { settingsLoadState } from '../../shared/settings-load-state'
 import { SettingsSelect } from '../../shared/settings-select'
@@ -15,10 +15,10 @@ import { SettingsRolePermission1Skeleton } from './settings-role-permission-1-sk
 import type { SettingsRolePermission1Props } from './types'
 
 /**
- * Permissions section: a role select in the header and one card per capability
- * with a switch. Composes `SettingsSection`, `Switch` and `StateSurface`. It
- * takes prepared data, calls the handlers and never fetches, filters or stores
- * anything.
+ * Permissions section: a role select in the header and one row per capability
+ * with a switch. Composes `SettingsSection`, `SettingsRow`, `Switch` and
+ * `StateSurface`. It takes prepared data, calls the handlers and never fetches,
+ * filters or stores anything.
  */
 export function SettingsRolePermission1({
   error,
@@ -43,7 +43,7 @@ export function SettingsRolePermission1({
 
   return (
     <SettingsSection
-      className={cn('mx-auto w-full max-w-3xl', className)}
+      className={cn('w-full', className)}
       header={
         <SettingsSectionHeader
           actions={
@@ -70,24 +70,12 @@ export function SettingsRolePermission1({
             title={labels.emptyTitle}
           />
         ) : (
-          <ul className="grid grid-cols-1 gap-3 py-3 sm:grid-cols-2">
-            {capabilities.map((capability) => (
-              <li
-                className="flex items-start justify-between gap-3 rounded-lg border p-4"
-                key={capability.id}
-              >
-                <div className="min-w-0">
-                  <Text
-                    render={<p>{capability.title}</p>}
-                    size="sm"
-                    weight="semibold"
-                  />
-                  <Text
-                    foreground="muted"
-                    render={<p>{capability.description}</p>}
-                    size="sm"
-                  />
-                </div>
+          capabilities.map((capability) => (
+            <SettingsRow
+              description={capability.description}
+              key={capability.id}
+              title={capability.title}
+              trailing={
                 <Switch
                   aria-label={capability.title}
                   checked={capability.checked}
@@ -95,9 +83,9 @@ export function SettingsRolePermission1({
                     onCapabilityChange?.(capability.id, next)
                   }
                 />
-              </li>
-            ))}
-          </ul>
+              }
+            />
+          ))
         ))}
     </SettingsSection>
   )

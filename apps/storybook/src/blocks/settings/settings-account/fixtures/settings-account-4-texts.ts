@@ -14,7 +14,6 @@ const labels: SettingsAccount4Labels = {
   emailDescription: 'Usado para entrar e para receber notificações',
   emailInvalid: 'Informe um e-mail válido.',
   emailLabel: 'E-mail',
-  emailSave: 'Salvar',
   emailTitle: 'E-mail',
   sessionsDescription: (count) =>
     `Conectado em ${count} ${count === 1 ? 'dispositivo' : 'dispositivos'}`,

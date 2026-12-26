@@ -207,7 +207,7 @@ export function SettingsCatalog4({
   const [creating, setCreating] = useState(false)
 
   return (
-    <main className={cn('mx-auto w-full max-w-2xl', className)}>
+    <main className={cn('w-full', className)}>
       <SettingsSection
         header={
           <SettingsSectionHeader

@@ -52,6 +52,21 @@ test('a section with a header is a region named by its title', async () => {
   expect(screen.getByRole('region', { name: 'General' })).toBeTruthy()
 })
 
+test('a group title ranks under the section title and still names its region', async () => {
+  await draw(
+    <SettingsSection
+      header={
+        <SettingsSectionHeader>
+          <SettingsSectionTitle level={3}>Communication</SettingsSectionTitle>
+        </SettingsSectionHeader>
+      }
+    />,
+  )
+  const region = screen.getByRole('region', { name: 'Communication' })
+
+  expect(within(region).getByRole('heading', { level: 3 })).toBeTruthy()
+})
+
 test('a section with no header is no landmark and has no heading', async () => {
   await draw(
     <SettingsSection>

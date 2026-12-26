@@ -10,7 +10,7 @@ import {
   SettingsSectionTitle,
 } from '@tc96/patterns/setting-surface/composition/settings-section/settings-section-header'
 import { cn } from '@tc96/utils'
-import { useState } from 'react'
+import { useRef } from 'react'
 import { settingsLoadState } from '../../shared/settings-load-state'
 import { defaultSettingsAccount4Labels } from './labels'
 import { SettingsAccount4Skeleton } from './settings-account-4-skeleton'
@@ -27,20 +27,20 @@ function EmailForm({
   labels,
   onSubmit,
 }: Readonly<EmailFormProps>) {
-  const [savedEmail, setSavedEmail] = useState(defaultEmail)
+  const savedEmail = useRef(defaultEmail)
   const form = useForm({
     defaultValues: { email: defaultEmail },
     onSubmit: ({ value }) => {
       const next = value.email.trim()
-      onSubmit?.(next)
-      setSavedEmail(next)
       form.reset({ email: next })
+      if (next === savedEmail.current) return
+      savedEmail.current = next
+      onSubmit?.(next)
     },
   })
 
   return (
     <form
-      className="flex items-start gap-3"
       noValidate
       onSubmit={(event) => {
         event.preventDefault()
@@ -62,10 +62,17 @@ function EmailForm({
             <Input
               aria-label={labels.emailLabel}
               className="w-56"
-              onBlur={field.handleBlur}
+              onBlur={() => {
+                field.handleBlur()
+                form.handleSubmit()
+              }}
               onChange={(event) =>
                 field.handleChange(event.currentTarget.value)
               }
+              onKeyDown={(event) => {
+                if (event.key === 'Escape')
+                  form.reset({ email: savedEmail.current })
+              }}
               type="email"
               value={field.state.value}
             />
@@ -75,24 +82,13 @@ function EmailForm({
           </Field>
         )}
       </form.Field>
-      <form.Subscribe selector={(state) => state.values.email}>
-        {(email) => (
-          <Button
-            disabled={email.trim() === savedEmail}
-            type="submit"
-            variant="outline"
-          >
-            {labels.emailSave}
-          </Button>
-        )}
-      </form.Subscribe>
     </form>
   )
 }
 
 /**
- * Account section: the e-mail with its own save button, the sessions count and
- * the account actions. Composes the settings pattern (`SettingsSection`,
+ * Account section: the e-mail, saved on blur or Enter and restored by Escape,
+ * the sessions count and the account actions. Composes the settings pattern (`SettingsSection`,
  * `SettingsRow`) with `Input`, `Field` and `Button`; it renders no `main`
  * landmark. The e-mail form validates the address and clears its error on the
  * next valid submit. It takes prepared data, calls the handlers and never
@@ -120,9 +116,7 @@ export function SettingsAccount4({
   })
 
   return (
-    <div
-      className={cn('mx-auto flex w-full max-w-2xl flex-col gap-8', className)}
-    >
+    <div className={cn('flex w-full flex-col gap-8', className)}>
       <SettingsSection
         header={
           <SettingsSectionHeader>

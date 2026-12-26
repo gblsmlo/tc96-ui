@@ -39,10 +39,12 @@ import { settingsCatalog6PtBr } from './fixtures/settings-catalog-6-texts.ts'
 import { settingsCatalog7PtBr } from './fixtures/settings-catalog-7-texts.ts'
 import { settingsCatalog8PtBr } from './fixtures/settings-catalog-8-texts.ts'
 import { settingsCatalog9PtBr } from './fixtures/settings-catalog-9-texts.ts'
+import { withSettingsPage } from '../shared/settings-page.tsx'
 
 const meta = {
   args: { onCreate: fn(), onTagAction: fn(), tags },
   component: SettingsCatalog1Block,
+  decorators: [withSettingsPage],
   parameters: { layout: 'padded' },
   subcomponents: {
     SettingsCatalog2: SettingsCatalog2Block,
@@ -55,6 +57,7 @@ const meta = {
     SettingsCatalog9: SettingsCatalog9Block,
     SettingsCatalog10: SettingsCatalog10Block,
   },
+  tags: ['!autodocs'],
   title: 'Blocks/Settings/Catalog',
 } satisfies Meta<typeof SettingsCatalog1Block>
 

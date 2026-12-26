@@ -1,20 +1,22 @@
 import { Button } from '@tc96/primitives/button'
-import { Card } from '@tc96/primitives/card'
-import { Gauge } from '@tc96/primitives/gauge'
+import { Meter } from '@tc96/primitives/meter'
 import { formatAmount } from '@tc96/core/helpers/format'
-import { SettingsSectionHeader } from '@tc96/patterns/setting-surface/composition/settings-section/settings-section-header'
-import { Text } from '@tc96/primitives/text'
+import { SettingsRow } from '@tc96/patterns/setting-surface/composition/settings-row/settings-row'
+import { SettingsSection } from '@tc96/patterns/setting-surface/composition/settings-section/settings-section'
+import {
+  SettingsSectionHeader,
+  SettingsSectionTitle,
+} from '@tc96/patterns/setting-surface/composition/settings-section/settings-section-header'
 import { cn } from '@tc96/utils'
-import { useId } from 'react'
 import { settingsLoadState } from '../../shared/settings-load-state'
 import { defaultSettingsAccount2Labels } from './labels'
 import { SettingsAccount2Skeleton } from './settings-account-2-skeleton'
 import type { SettingsAccount2Props } from './types'
 
 /**
- * Billing section: the current plan with its usage gauges. Composes
- * `SettingsSectionHeader`, `Card` and `Gauge`. It takes prepared data, calls the
- * handler and never fetches, filters or stores anything.
+ * Billing section: the current plan and one row with a meter per usage limit.
+ * Composes `SettingsSection`, `SettingsRow` and `Meter`. It takes prepared data,
+ * calls the handler and never fetches, filters or stores anything.
  */
 export function SettingsAccount2({
   error,
@@ -36,93 +38,55 @@ export function SettingsAccount2({
     pending,
     skeleton: <SettingsAccount2Skeleton />,
   })
-  const baseId = useId()
-  const planId = `settings-account-2-plan-${baseId}`
 
   return (
-    <div
-      className={cn('mx-auto flex w-full max-w-2xl flex-col gap-8', className)}
-    >
-      <section aria-labelledby={planId} className="flex flex-col gap-3">
+    <SettingsSection
+      className={cn('w-full', className)}
+      header={
         <SettingsSectionHeader>
-          <Text
-            render={<h2 id={planId}>{labels.title}</h2>}
-            size="base"
-            weight="medium"
-          />
+          <SettingsSectionTitle>{labels.title}</SettingsSectionTitle>
         </SettingsSectionHeader>
-        {loadState ?? (
-          <Card>
-            <div className="flex flex-col gap-6 p-6">
-              <div className="flex items-start justify-between gap-4">
-                <div className="flex flex-col gap-1">
-                  <Text
-                    foreground="muted"
-                    render={<p>{labels.planTitle}</p>}
-                    size="sm"
-                  />
-                  <Text render={<p>{plan.name}</p>} size="lg" weight="medium" />
-                  <Text
-                    foreground="muted"
-                    render={
-                      <p>
-                        {formatAmount(plan.price, { currency, locale })}{' '}
-                        {labels.perMonth} · {labels.renewsOn(plan.renewsOn)}
-                      </p>
-                    }
-                    size="sm"
-                  />
-                </div>
-                {onChangePlan ? (
-                  <Button onClick={onChangePlan} size="sm" variant="outline">
-                    {labels.changePlan}
-                  </Button>
-                ) : null}
-              </div>
-              <ul
-                className="flex flex-col gap-4"
-                aria-label={labels.usageTitle}
-              >
-                {usage.map((metric) => (
-                  <li key={metric.id}>
-                    <div className="flex flex-col gap-2">
-                      <div className="flex items-center justify-between gap-2">
-                        <span
-                          className="font-medium text-foreground text-sm"
-                          id={`${baseId}-${metric.id}-usage`}
-                        >
-                          {metric.label}
-                        </span>
-                        <Text
-                          foreground="muted"
-                          render={
-                            <span>
-                              {labels.usage(
-                                metric.used,
-                                metric.limit,
-                                metric.unit,
-                              )}
-                            </span>
-                          }
-                          size="sm"
-                        />
-                      </div>
-                      <Gauge
-                        aria-labelledby={`${baseId}-${metric.id}-usage`}
-                        getAriaValueText={() =>
-                          labels.usage(metric.used, metric.limit, metric.unit)
-                        }
+      }
+    >
+      {loadState ?? (
+        <>
+          <SettingsRow
+            description={`${plan.name} · ${formatAmount(plan.price, { currency, locale })} ${labels.perMonth} · ${labels.renewsOn(plan.renewsOn)}`}
+            title={labels.planTitle}
+            trailing={
+              onChangePlan ? (
+                <Button onClick={onChangePlan} size="sm" variant="outline">
+                  {labels.changePlan}
+                </Button>
+              ) : undefined
+            }
+          />
+          <ul aria-label={labels.usageTitle} className="divide-y">
+            {usage.map((metric) => {
+              const text = labels.usage(metric.used, metric.limit, metric.unit)
+
+              return (
+                <li key={metric.id}>
+                  <SettingsRow
+                    description={text}
+                    title={metric.label}
+                    trailing={
+                      <Meter
+                        aria-label={metric.label}
+                        className="w-24 sm:w-44"
+                        getAriaValueText={() => text}
                         max={metric.limit}
+                        percent="tip"
                         value={metric.used}
                       />
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </Card>
-        )}
-      </section>
-    </div>
+                    }
+                  />
+                </li>
+              )
+            })}
+          </ul>
+        </>
+      )}
+    </SettingsSection>
   )
 }

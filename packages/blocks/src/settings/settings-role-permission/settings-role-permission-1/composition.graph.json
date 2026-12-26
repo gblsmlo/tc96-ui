@@ -19,6 +19,10 @@
       "from": "@tc96/patterns"
     },
     {
+      "id": "SettingsRow",
+      "from": "@tc96/patterns"
+    },
+    {
       "id": "Switch",
       "from": "@tc96/primitives/switch"
     }
@@ -44,9 +48,15 @@
     },
     {
       "parent": "SettingsSection",
-      "child": "Switch",
+      "child": "SettingsRow",
       "slot": "children",
       "cardinality": "many"
+    },
+    {
+      "parent": "SettingsRow",
+      "child": "Switch",
+      "slot": "trailing",
+      "cardinality": "one"
     }
   ],
   "reference": "blocks-settings-role-permission--settings-role-permission-1"

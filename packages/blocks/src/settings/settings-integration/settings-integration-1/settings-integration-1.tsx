@@ -1,5 +1,3 @@
-import { WarningIcon } from '@phosphor-icons/react'
-import { Alert, AlertDescription, AlertTitle } from '@tc96/primitives/alert'
 import { Badge } from '@tc96/primitives/badge'
 import { Button } from '@tc96/primitives/button'
 import { SettingsRow } from '@tc96/patterns/setting-surface/composition/settings-row/settings-row'
@@ -73,11 +71,10 @@ function EndpointRow({
 }
 
 /**
- * Webhooks section: endpoints with their last delivery, an enable switch and a
- * row menu, with an alert at the top when some endpoint is failing. Composes
- * `SettingsSection`, `SettingsRow`, `Alert`, `Badge` and `Switch`. It takes
- * prepared data, calls the handlers and never fetches, filters or stores
- * anything.
+ * Webhooks section: endpoints with their last delivery, an enable switch, a row
+ * menu and a badge on the ones that are failing. Composes `SettingsSection`,
+ * `SettingsRow`, `Badge` and `Switch`. It takes prepared data, calls the
+ * handlers and never fetches, filters or stores anything.
  */
 export function SettingsIntegration1({
   error,
@@ -98,58 +95,45 @@ export function SettingsIntegration1({
     pending,
     skeleton: <SettingsIntegration1Skeleton />,
   })
-  const failingCount = endpoints.filter((endpoint) => endpoint.failing).length
 
   return (
-    <div
-      className={cn('mx-auto flex w-full max-w-2xl flex-col gap-4', className)}
+    <SettingsSection
+      className={cn('w-full', className)}
+      header={
+        <SettingsSectionHeader
+          actions={
+            onCreate ? (
+              <Button onClick={onCreate} size="sm">
+                {labels.newEndpoint}
+              </Button>
+            ) : undefined
+          }
+        >
+          <SettingsSectionTitle>{labels.title}</SettingsSectionTitle>
+          <SettingsSectionDescription>
+            {labels.description}
+          </SettingsSectionDescription>
+        </SettingsSectionHeader>
+      }
     >
-      {!loadState && failingCount > 0 ? (
-        <Alert variant="error">
-          <WarningIcon aria-hidden="true" />
-          <AlertTitle>{labels.failingTitle}</AlertTitle>
-          <AlertDescription>
-            {labels.failingDescription(failingCount)}
-          </AlertDescription>
-        </Alert>
-      ) : null}
-      <SettingsSection
-        header={
-          <SettingsSectionHeader
-            actions={
-              onCreate ? (
-                <Button onClick={onCreate} size="sm">
-                  {labels.newEndpoint}
-                </Button>
-              ) : undefined
-            }
-          >
-            <SettingsSectionTitle>{labels.title}</SettingsSectionTitle>
-            <SettingsSectionDescription>
-              {labels.description}
-            </SettingsSectionDescription>
-          </SettingsSectionHeader>
-        }
-      >
-        {loadState ??
-          (endpoints.length === 0 ? (
-            <StateSurface
-              description={labels.emptyDescription}
-              kind="empty"
-              title={labels.emptyTitle}
+      {loadState ??
+        (endpoints.length === 0 ? (
+          <StateSurface
+            description={labels.emptyDescription}
+            kind="empty"
+            title={labels.emptyTitle}
+          />
+        ) : (
+          endpoints.map((endpoint) => (
+            <EndpointRow
+              endpoint={endpoint}
+              key={endpoint.id}
+              labels={labels}
+              onEnabledChange={onEnabledChange}
+              onEndpointAction={onEndpointAction}
             />
-          ) : (
-            endpoints.map((endpoint) => (
-              <EndpointRow
-                endpoint={endpoint}
-                key={endpoint.id}
-                labels={labels}
-                onEnabledChange={onEnabledChange}
-                onEndpointAction={onEndpointAction}
-              />
-            ))
-          ))}
-      </SettingsSection>
-    </div>
+          ))
+        ))}
+    </SettingsSection>
   )
 }
