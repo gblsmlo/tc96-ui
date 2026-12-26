@@ -48,7 +48,7 @@ export interface GalleryStoryArgs {
 
 export const galleryArgs: GalleryStoryArgs = {
   action: true,
-  density: 'medium',
+  density: 'comfortable',
   descriptionLines: 2,
   emptyMessage: 'Nenhum registro para exibir.',
   eyebrow: true,

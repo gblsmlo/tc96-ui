@@ -134,7 +134,7 @@ export const renderPinnedDocumentCard =
               <h3>
                 <button
                   aria-label={`Abrir ${document.title}`}
-                  className="max-w-full truncate text-start outline-none after:absolute after:inset-0 after:rounded-[inherit] focus-visible:after:ring-2 focus-visible:after:ring-ring"
+                  className="max-w-full truncate text-start outline-none after:absolute after:inset-0 after:rounded-[calc(var(--card-radius,var(--radius-lg))-1px)] focus-visible:after:ring-2 focus-visible:after:ring-ring focus-visible:after:ring-inset"
                   onClick={() => actions.onOpen(document.id)}
                   type="button"
                 >

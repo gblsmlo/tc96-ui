@@ -181,6 +181,8 @@ function toggledId(
   return id === undefined ? undefined : { added: added !== undefined, id }
 }
 
+const GALLERY_LOADING_ROWS = 3
+
 /** One collection screen from a definition and a parts map: the frame, the toolbar with the view switcher, the display menu and the create control, the layout in `state.layout`, the row menu, the selection bar, the pagination and the loading, empty and error states. It fetches, filters, sorts, paginates and persists nothing: each gesture reports one state change through `onStateChange` and at most one request through `onAction`. It draws the `datatable`, `datagrid`, `list`, `gallery`, `kanban` and `calendar` layouts, the two tables from `parts.cells` at `state.density` and the other four through `parts.records`, groups the list and the kanban by `state.groupBy`, and offers the declared ones as tabs of the display menu; a kanban drop reports one `move` action and a calendar drop one `reschedule` event, and neither moves the record itself. A cell edit reports one `edit` action; the draft and the error it leaves are fields of the records the consumer passes back. */
 export function Collection<
   const D extends CollectionDefinition,
@@ -587,10 +589,10 @@ export function Collection<
   const reschedules =
     onAction !== undefined && definition.events?.reschedule !== undefined
 
-  const galleryLayout =
+  const { columns: galleryColumns = 3, loading: galleryAnatomy } =
     typeof definition.layouts.gallery === 'object'
       ? definition.layouts.gallery
-      : undefined
+      : {}
   const reorderable =
     definition.reorder === true &&
     onAction !== undefined &&
@@ -1239,7 +1241,11 @@ export function Collection<
                       : undefined
                   }
                   emptyMessage={emptyMessage}
-                  gallery={galleryLayout}
+                  gallery={{
+                    columns: galleryColumns,
+                    loadingAnatomy: galleryAnatomy,
+                    loadingCount: galleryColumns * GALLERY_LOADING_ROWS,
+                  }}
                   kanban={{
                     emptyGroupLabel: resolved.emptyColumn,
                     getRecordMoveLabel: moveLabelOf,

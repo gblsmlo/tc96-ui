@@ -6,24 +6,9 @@ import { cn } from '@tc96/utils'
 import type { ReactElement } from 'react'
 import { skeletonKeys } from '../../layout-shared/lib/skeleton-keys'
 import type { CollectionDensity } from '../../layout-shared/types/density'
+import type { GalleryRowSkeletonAnatomy } from '../../layout-shared/types/gallery-skeleton'
 
-export type { CollectionDensity }
-
-/** Shape of a skeleton card, so it keeps the height of a loaded card. */
-export interface GalleryRowSkeletonAnatomy {
-  /** Shows an action button placeholder in the header. Defaults to false. */
-  action?: boolean
-  /** Card padding step; `compact` uses tighter padding. Defaults to `medium`. */
-  density?: CollectionDensity
-  /** Placeholder lines of the description; 0 omits it. Defaults to 1. */
-  descriptionLines?: number
-  /** Shows the eyebrow placeholder above the title. Defaults to true. */
-  eyebrow?: boolean
-  /** Shows the footer placeholder. Defaults to true. */
-  footer?: boolean
-  /** Placeholder lines of the title. Defaults to 1. */
-  titleLines?: 1 | 2
-}
+export type { CollectionDensity, GalleryRowSkeletonAnatomy }
 
 /** Props of `GalleryRowSkeleton`: the anatomy plus its accessible name. */
 export interface GalleryRowSkeletonProps extends GalleryRowSkeletonAnatomy {
@@ -37,11 +22,13 @@ const descriptionWidths = ['w-full', 'w-11/12', 'w-4/5', 'w-2/3'] as const
 /** Card-shaped placeholder for a gallery item while data loads, announced as busy. */
 export function GalleryRowSkeleton({
   action = false,
-  density = 'medium',
+  density = 'comfortable',
   descriptionLines = 1,
   eyebrow = true,
   footer = true,
+  footerSeparator = true,
   label = viewStatusLabels.loadingItem,
+  media = false,
   titleLines = 1,
 }: GalleryRowSkeletonProps): ReactElement {
   return (
@@ -54,10 +41,13 @@ export function GalleryRowSkeleton({
     >
       <Card
         aria-hidden="true"
-        className="min-h-52 pointer-events-none select-none"
-        density={density === 'compact' ? 'compact' : 'comfortable'}
+        className="min-h-52 pointer-events-none select-none overflow-hidden"
+        density={density}
         render={<article />}
       >
+        {media ? (
+          <Skeleton className="aspect-video shrink-0 rounded-none" />
+        ) : null}
         <CardHeader>
           {eyebrow || action ? (
             <div className="flex items-center justify-between gap-2">
@@ -98,15 +88,21 @@ export function GalleryRowSkeleton({
         </CardHeader>
         {footer ? (
           <>
-            <Separator className="mt-auto" />
+            {footerSeparator ? <Separator className="mt-auto" /> : null}
             <CardFooter
               className={cn(
                 'justify-between gap-3',
                 density === 'compact' && 'px-4 py-3',
+                !footerSeparator && 'mt-auto pt-0 pb-(--card-space)',
               )}
             >
               <Skeleton className="my-1 h-3 w-28" />
-              <Skeleton className="size-6 rounded-full" />
+              <Skeleton
+                className={cn(
+                  'rounded-full',
+                  footerSeparator ? 'size-6' : 'size-5',
+                )}
+              />
             </CardFooter>
           </>
         ) : null}

@@ -6,7 +6,7 @@ A grid of cards for one collection, usable alone or mounted by `CollectionLayout
 
 | Folder | Holds |
 | --- | --- |
-| `components/` | `GalleryView`, the memoized item, the grid classes and the card skeleton, with `gallery-view.test.tsx` |
+| `components/` | `GalleryView`, the memoized item, the grid classes, the scroll box and the card skeleton, with `gallery-view.test.tsx` |
 | `index.ts` | the barrel |
 
 Import direction: `components/` → `layout-shared/lib/skeleton-keys.ts` and `layout-shared/types/`. It never imports another layout.
@@ -18,9 +18,10 @@ Import direction: `components/` → `layout-shared/lib/skeleton-keys.ts` and `la
 
 ## Invariants
 
-- `GalleryView` renders the flat `collection.records` in source order and never groups, sorts or owns card anatomy. The grid has one column, two from `sm` and `columns` from `lg` (3 by default, or 4; `galleryGridClassName`, which the loading fallback of the collection reads too). It never paginates: `pageSize` (3, 6, 9 or 12) only sizes the page the consumer passes, so loading renders that many skeletons and the grid reserves the rows of a full page (`minmax(13rem, auto)`, the card `min-h-52`) at each breakpoint, and a partial last page keeps the height. Each size maps to one complete class string, so the Tailwind scanner sees every class. Loading renders `loadingCount` skeletons (four by default) shaped by `loadingAnatomy` (`eyebrow`, `action`, `titleLines`, `descriptionLines`, `footer`, `density`), at the real line heights of the COSS `Card`, and an empty collection renders `emptyMessage` through the COSS `Empty` block.
-- The grid sits in its own `ScrollArea` (`flex-1`, bottom fade like the list), so inside a bounded flex column it takes the height left and scrolls there; without it, the grid overflowed `Collection`'s body and the cards ran under the pagination. Unbounded, it grows with its cards.
+- `GalleryView` renders the flat `collection.records` in source order and never groups, sorts or owns card anatomy. The grid has one column, two from `sm` and `columns` from `lg` (3 by default, or 4; `galleryGridClassName`, which the loading fallback of the collection reads too). It never paginates: `pageSize` (3, 6, 9 or 12) only sizes the page the consumer passes, so loading renders that many skeletons and the grid reserves the rows of a full page (`minmax(13rem, auto)`, the card `min-h-52`) at each breakpoint, and a partial last page keeps the height. Each size maps to one complete class string, so the Tailwind scanner sees every class. Loading renders `loadingCount` skeletons (four by default) shaped by `loadingAnatomy` (`media`, `eyebrow`, `action`, `titleLines`, `descriptionLines`, `footer`, `footerSeparator`, `density`, which is the one of `Card`), at the real line heights of the COSS `Card`, and an empty collection renders `emptyMessage` through the COSS `Empty` block.
+- The grid sits in its own `ScrollArea` (`GalleryScrollArea`, which the loading fallback of the collection draws too; `flex-1`, bottom fade like the list), so inside a bounded flex column it takes the height left and scrolls there; without it, the grid overflowed `Collection`'s body and the cards ran under the pagination. Unbounded, it grows with its cards.
 - The grid keeps 8px of inner space (`p-2`, in `galleryGridClassName`), because its `ScrollArea` clips the shadow and the outer ring of the cards at the edge. `Collection` offsets it, so the cards still line up with the toolbar. The scrollbar takes `mx-px` to fit in that space, beside the cards; `scrollbarGutter` would push the cards 10px in as soon as the grid scrolls.
+- The view draws the selection ring (`ring-2 ring-primary`) around a direct child with `data-state="selected"`; the renderer sets the attribute and draws the select box.
 - `GalleryRowSkeleton` wraps the card in an `output` with `aria-busy`, because an `article` cannot be `status`.
 - The consumer's renderer runs in a memoized leaf below the stateful component: it re-runs only when its identity or inputs change, so a renderer that reads other state with a stable identity goes stale.
 

@@ -1,3 +1,4 @@
+import type { GalleryRowSkeletonAnatomy } from '../../layout-shared/types/gallery-skeleton'
 import type { CollectionDensity, CollectionLayout } from './layout'
 
 export type { CollectionDensity } from './layout'
@@ -95,11 +96,17 @@ export interface CollectionKanbanLayoutInput {
   readonly fields?: readonly CollectionKanbanFieldInput[]
 }
 
+export interface CollectionGalleryLayoutInput {
+  readonly columns: 3 | 4
+  /** Shape of the skeleton cards, so they keep the height of the loaded ones. */
+  readonly loading?: Readonly<GalleryRowSkeletonAnatomy>
+}
+
 export interface CollectionLayoutsInput {
   readonly calendar?: true
   readonly datagrid?: true
   readonly datatable?: true
-  readonly gallery?: true | { readonly columns: 3 | 4 }
+  readonly gallery?: true | CollectionGalleryLayoutInput
   readonly kanban?: CollectionKanbanLayoutInput
   readonly list?: true | CollectionListLayoutInput
 }

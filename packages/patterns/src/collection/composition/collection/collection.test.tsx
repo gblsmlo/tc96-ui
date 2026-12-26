@@ -307,7 +307,7 @@ describe('actions and slots', () => {
     expect(slot('data-table-sticky-rows')).toBeNull()
   })
 
-  test('the gallery takes its columns from the definition, three without them', async () => {
+  test('the gallery takes its columns and its skeleton from the definition, three columns without them', async () => {
     await draw({ defaultState: { layout: 'gallery' }, definition, parts })
     await waitFor(() =>
       expect(slot('gallery-view')?.getAttribute('data-columns')).toBe('3'),
@@ -325,6 +325,26 @@ describe('actions and slots', () => {
     await waitFor(() =>
       expect(slot('gallery-view')?.getAttribute('data-columns')).toBe('4'),
     )
+    cleanup()
+
+    await draw({
+      defaultState: { layout: 'gallery' },
+      definition: {
+        ...definition,
+        layouts: {
+          datatable: true,
+          gallery: { columns: 4, loading: { density: 'compact' } },
+        },
+      },
+      parts,
+      pending: true,
+      records: [],
+    })
+    await waitFor(() => expect(slot('gallery-view')).not.toBeNull())
+    const skeletons = slot('gallery-view')?.querySelectorAll('output') ?? []
+    expect(
+      [...skeletons].map((skeleton) => skeleton.getAttribute('data-density')),
+    ).toEqual(Array(12).fill('compact'))
   })
 })
 
