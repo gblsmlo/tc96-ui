@@ -42,7 +42,10 @@ export function AppShellSearch({
       onSelect={onNavigate}
       trigger={
         inSidebar ? (
-          <SidebarMenuButton tooltip={labels.search} variant="outline" />
+          <SidebarMenuButton
+            className="border border-input bg-background shadow-(shadow:--input-shadow) dark:bg-input/32 dark:hover:bg-sidebar-accent"
+            tooltip={labels.search}
+          />
         ) : (
           <Button size="sm" variant="outline" />
         )

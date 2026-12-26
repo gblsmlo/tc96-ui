@@ -33,6 +33,7 @@ for (const path of [
   'record-preview',
   'record-properties',
   'rich-text-editor',
+  'search-input',
   'setting-surface',
   'state-surface',
   'status-list',

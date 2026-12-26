@@ -1,7 +1,10 @@
 import {
   ChartBarIcon,
+  CreditCardIcon,
+  GearIcon,
   HouseIcon,
   LifebuoyIcon,
+  UserIcon,
   UsersIcon,
 } from '@phosphor-icons/react'
 import {
@@ -31,6 +34,7 @@ import {
   type AppShellUserMenuProps,
   AppShellWorkspaceSwitcher,
   type AppShellWorkspaceSwitcherProps,
+  type ShellAction,
   type ShellBreadcrumbItem,
   type ShellNavGroup,
   type ShellNotification,
@@ -40,6 +44,7 @@ import {
   type ShellWorkspace,
 } from '@tc96/patterns'
 import type { ReactNode } from 'react'
+import { fn } from 'storybook/test'
 import { appShellPtBr } from './fixtures/app-shell-texts.ts'
 
 export const navigation: ShellNavGroup[] = [
@@ -65,7 +70,6 @@ export const navigation: ShellNavGroup[] = [
         title: 'Contatos',
       },
     ],
-    label: 'Plataforma',
   },
 ]
 
@@ -137,6 +141,26 @@ export const sections: ShellSection[] = [
 
 export const user: ShellUser = { email: 'ana@example.com', name: 'Ana Lima' }
 
+export const userActions: ShellAction[] = [
+  { icon: <UserIcon aria-hidden="true" />, label: 'Perfil', onSelect: fn() },
+  {
+    icon: <CreditCardIcon aria-hidden="true" />,
+    label: 'Cobrança',
+    onSelect: fn(),
+  },
+  {
+    icon: <GearIcon aria-hidden="true" />,
+    label: 'Configurações',
+    onSelect: fn(),
+  },
+]
+
+export const accountArgs = {
+  onSignOut: fn(),
+  onThemeChange: fn(),
+  theme: 'system' as const,
+}
+
 export const workspaces: ShellWorkspace[] = [
   { description: 'Plano anual', id: 'north', name: 'Equipe Norte' },
   { description: 'Plano mensal', id: 'south', name: 'Equipe Sul' },
@@ -170,7 +194,6 @@ export interface ComposedShellProps
   body?: ReactNode
   navigation?: ShellNavGroup[]
   notifications?: ShellNotification[]
-  searchPlacement?: AppShellSearchProps['placement']
   secondaryNavigation?: ShellNavGroup[]
   settings?: ShellSettings
   sidebarVariant?: AppShellSidebarProps['variant']
@@ -188,21 +211,12 @@ export function ComposedShell({
   onSignOut,
   onThemeChange,
   onWorkspaceChange,
-  searchPlacement,
   secondaryNavigation,
   settings: settingsLevel,
   sidebarVariant,
   theme,
   ...shell
 }: Readonly<ComposedShellProps>) {
-  const search = (
-    <AppShellSearch
-      groups={groups}
-      onNavigate={onNavigate}
-      placement={searchPlacement}
-    />
-  )
-
   return (
     <AppShell {...appShellPtBr} {...shell}>
       <AppShellSidebar edgeToggle={edgeToggle} variant={sidebarVariant}>
@@ -216,7 +230,7 @@ export function ComposedShell({
                 workspaceId="north"
                 workspaces={workspaces}
               />
-              {searchPlacement === 'header' ? null : search}
+              <AppShellSearch groups={groups} onNavigate={onNavigate} />
             </>
           )}
         </AppShellSidebarHeader>
@@ -237,13 +251,13 @@ export function ComposedShell({
               onThemeChange={onThemeChange}
               theme={theme}
               user={user}
+              userActions={userActions}
             />
           </AppShellSidebarFooter>
         )}
       </AppShellSidebar>
       <AppShellMain>
         <AppShellMainHeader breadcrumbs={breadcrumbs}>
-          {searchPlacement === 'header' ? search : null}
           {notificationItems ? (
             <AppShellNotifications
               notifications={notificationItems}
@@ -290,12 +304,20 @@ export function RailShell({
             />
           </AppShellSidebarContent>
           <AppShellSidebarFooter>
-            <AppShellUserMenu compact user={user} />
+            <AppShellUserMenu
+              {...accountArgs}
+              compact
+              user={user}
+              userActions={userActions}
+            />
           </AppShellSidebarFooter>
         </AppShellSidebarRail>
         <AppShellSidebarPanel>
           <AppShellSidebarHeader height="bar">
             <AppShellSidebarTitle>Início</AppShellSidebarTitle>
+          </AppShellSidebarHeader>
+          <AppShellSidebarHeader>
+            <AppShellSearch groups={groups} />
           </AppShellSidebarHeader>
           <AppShellSidebarContent>
             <AppShellNav groups={groups} label="Início" />

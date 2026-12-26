@@ -41,6 +41,7 @@
   "./web/patterns/record-preview",
   "./web/patterns/record-properties",
   "./web/patterns/rich-text-editor",
+  "./web/patterns/search-input",
   "./web/patterns/setting-surface",
   "./web/patterns/state-surface",
   "./web/patterns/status-badge",

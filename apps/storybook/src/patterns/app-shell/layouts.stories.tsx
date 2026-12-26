@@ -1,6 +1,7 @@
 import { AppShell } from '@tc96/patterns'
 import { fn } from 'storybook/test'
 import {
+  accountArgs,
   ComposedShell,
   type ComposedShellProps,
   helpNavigation,
@@ -9,7 +10,7 @@ import {
 import preview from '../../../.storybook/preview'
 
 const meta = preview.type<{ args: ComposedShellProps }>().meta({
-  args: { onOpenChange: fn() },
+  args: { ...accountArgs, onOpenChange: fn() },
   component: AppShell,
   parameters: { layout: 'fullscreen' },
   render: (args) => <ComposedShell {...args} />,
@@ -33,11 +34,6 @@ export const RailBesidePanel = meta.story({
   render: ({ defaultOpen, onOpenChange }) => (
     <RailShell defaultOpen={defaultOpen} onOpenChange={onOpenChange} />
   ),
-})
-
-/** For a sidebar that gives its whole header to the workspace. */
-export const SearchInHeader = meta.story({
-  args: { searchPlacement: 'header' },
 })
 
 /** On a phone the sidebar leaves the page and opens from the header. */
