@@ -18,6 +18,7 @@ const meta = {
     roles: recordDialogContacts1Roles,
   },
   component: RecordDialogContacts1Block,
+  id: 'blocks-records-contacts-dialog',
   parameters: { layout: 'padded' },
   tags: ['!autodocs'],
   title: 'Blocks/Records/Contacts',

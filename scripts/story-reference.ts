@@ -18,8 +18,8 @@ const sanitize = (value: string) =>
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '')
 
-function storyId(title: string, exportName: string) {
-  const kind = title.split('/').map(sanitize).join('-')
+function storyId(prefix: string, exportName: string) {
+  const kind = prefix.split('/').map(sanitize).join('-')
   return `${kind}--${sanitize(startCase(exportName))}`
 }
 
@@ -53,21 +53,20 @@ function readStoryEntries(source: string): (StoryEntry & { id: string })[] {
   const { declarations, meta: statement } = indexStatements(sourceFile)
   const meta = statement && metaObjectOf(statement, declarations)
   if (!meta) return []
-  const titleProperty = meta.properties.find(
-    (property): property is ts.PropertyAssignment =>
-      ts.isPropertyAssignment(property) &&
-      ts.isIdentifier(property.name) &&
-      property.name.text === 'title',
-  )
-  if (
-    !titleProperty ||
-    !(
-      ts.isStringLiteral(titleProperty.initializer) ||
-      ts.isNoSubstitutionTemplateLiteral(titleProperty.initializer)
-    )
-  )
-    return []
-  const title = titleProperty.initializer.text
+  const metaText = (key: string) => {
+    for (const property of meta.properties)
+      if (
+        ts.isPropertyAssignment(property) &&
+        ts.isIdentifier(property.name) &&
+        property.name.text === key &&
+        ts.isStringLiteralLike(property.initializer)
+      )
+        return property.initializer.text
+    return undefined
+  }
+  const title = metaText('title')
+  if (title === undefined) return []
+  const prefix = metaText('id') ?? title
 
   const ids: (StoryEntry & { id: string })[] = []
   for (const statement of sourceFile.statements) {
@@ -80,7 +79,7 @@ function readStoryEntries(source: string): (StoryEntry & { id: string })[] {
       for (const declaration of statement.declarationList.declarations)
         if (ts.isIdentifier(declaration.name))
           ids.push({
-            id: storyId(title, declaration.name.text),
+            id: storyId(prefix, declaration.name.text),
             exportName: declaration.name.text,
             name:
               declaredName(declaration.initializer) ?? declaration.name.text,
@@ -97,7 +96,7 @@ function readStoryEntries(source: string): (StoryEntry & { id: string })[] {
         ?.some((modifier) => modifier.kind === ts.SyntaxKind.DefaultKeyword)
     )
       ids.push({
-        id: storyId(title, statement.name.text),
+        id: storyId(prefix, statement.name.text),
         exportName: statement.name.text,
         name: statement.name.text,
         title,

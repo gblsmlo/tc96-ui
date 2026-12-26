@@ -43,6 +43,7 @@ const meta = {
     venues: recordDialogLegal1Venues,
   },
   component: RecordDialogLegal1Block,
+  id: 'blocks-records-legal-dialog',
   parameters: { layout: 'padded' },
   tags: ['!autodocs'],
   title: 'Blocks/Records/Legal',

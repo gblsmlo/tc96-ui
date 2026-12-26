@@ -14,6 +14,7 @@ const meta = {
     people: recordDialogLeads1People,
   },
   component: RecordDialogLeads1Block,
+  id: 'blocks-records-leads-dialog',
   parameters: { layout: 'padded' },
   tags: ['!autodocs'],
   title: 'Blocks/Records/Leads',

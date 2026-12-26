@@ -21,6 +21,7 @@ const meta = {
     repos: recordDialogProjects1Repos,
   },
   component: RecordDialogProjects1Block,
+  id: 'blocks-records-projects-dialog',
   parameters: { layout: 'padded' },
   subcomponents: {
     RecordDialogProjects2: RecordDialogProjects2Block,
