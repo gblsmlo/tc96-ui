@@ -10,7 +10,7 @@ import { useMemo, useState } from 'react'
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
 import { metaComponent } from '../../../test-utils/meta-component.ts'
 import { members, membersFor } from './fixtures/team.ts'
-import { team1DefinitionPtBr } from '../../../vocabulary/pt-br/blocks/data/team/team-1/team-1-definition.ts'
+import { team1DefinitionPtBr } from './fixtures/team-1-definition-texts.ts'
 
 type TeamStoryArgs = Omit<Team1Props, 'records'> & {
   /** Every member; the story filters, sorts and pages them as a server would. */

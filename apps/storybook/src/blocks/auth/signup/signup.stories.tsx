@@ -6,10 +6,10 @@ import { Signup6 as Signup6Block } from '@tc96/blocks/auth/signup/signup-6'
 import { fn } from 'storybook/test'
 import { authLogo, authProviders, gradientMedia } from '../fixtures/auth-data'
 import { signup3Brands, signup3Heading } from '../fixtures/signup-3'
-import { signup1PtBr } from '../../../vocabulary/pt-br/blocks/auth/signup/signup-1.ts'
-import { signup2PtBr } from '../../../vocabulary/pt-br/blocks/auth/signup/signup-2.ts'
-import { signup3PtBr } from '../../../vocabulary/pt-br/blocks/auth/signup/signup-3.ts'
-import { signup6PtBr } from '../../../vocabulary/pt-br/blocks/auth/signup/signup-6.ts'
+import { signup1PtBr } from './fixtures/signup-1-texts.ts'
+import { signup2PtBr } from './fixtures/signup-2-texts.ts'
+import { signup3PtBr } from './fixtures/signup-3-texts.ts'
+import { signup6PtBr } from './fixtures/signup-6-texts.ts'
 
 const meta = {
   args: {

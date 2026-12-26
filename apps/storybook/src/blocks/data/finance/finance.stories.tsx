@@ -32,11 +32,11 @@ import {
 import { FinanceScreen } from './fixtures/finance-screen.tsx'
 import { fintechDataset } from './fixtures/fintech.ts'
 import { lawtechDataset } from './fixtures/lawtech.ts'
-import { finance1DefinitionPtBr } from '../../../vocabulary/pt-br/blocks/data/finance/finance-1/finance-1-definition.ts'
-import { finance2DefinitionPtBr } from '../../../vocabulary/pt-br/blocks/data/finance/finance-2/finance-2-definition.ts'
-import { finance3DefinitionPtBr } from '../../../vocabulary/pt-br/blocks/data/finance/finance-3/finance-3-definition.ts'
-import { finance4DefinitionPtBr } from '../../../vocabulary/pt-br/blocks/data/finance/finance-4/finance-4-definition.ts'
-import { finance5DefinitionPtBr } from '../../../vocabulary/pt-br/blocks/data/finance/finance-5/finance-5-definition.ts'
+import { finance1DefinitionPtBr } from './fixtures/finance-1-definition-texts.ts'
+import { finance2DefinitionPtBr } from './fixtures/finance-2-definition-texts.ts'
+import { finance3DefinitionPtBr } from './fixtures/finance-3-definition-texts.ts'
+import { finance4DefinitionPtBr } from './fixtures/finance-4-definition-texts.ts'
+import { finance5DefinitionPtBr } from './fixtures/finance-5-definition-texts.ts'
 
 const { accounts, cases, categories, clients, entries, owners } = lawtechDataset
 

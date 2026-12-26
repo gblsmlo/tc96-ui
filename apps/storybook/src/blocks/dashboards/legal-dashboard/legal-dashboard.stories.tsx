@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { LegalDashboard1 as LegalDashboard1Block } from '@tc96/blocks/dashboards/legal-dashboard/legal-dashboard-1'
 import { fn } from 'storybook/test'
-import { legalDashboard1PtBr } from '../../../vocabulary/pt-br/blocks/dashboards/legal-dashboard/legal-dashboard-1.ts'
+import { legalDashboard1PtBr } from './fixtures/legal-dashboard-1-texts.ts'
 import {
   appointments,
   deadlines,

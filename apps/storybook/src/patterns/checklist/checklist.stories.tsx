@@ -1,7 +1,7 @@
 import { Checklist } from '@tc96/patterns'
 import { fn } from 'storybook/test'
 import { ChecklistCanvas, checklistArgs } from './checklist-fixtures.tsx'
-import { checklistPtBr } from '../../vocabulary/pt-br/patterns/checklist.ts'
+import { checklistPtBr } from './fixtures/checklist-texts.ts'
 import preview from '../../../.storybook/preview'
 
 const meta = preview.meta({

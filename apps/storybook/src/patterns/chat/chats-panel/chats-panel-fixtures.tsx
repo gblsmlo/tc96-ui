@@ -20,7 +20,7 @@ import whatsapp from '@thesvg/icons/whatsapp'
 import {
   collectionToolbarPtBr,
   viewSettingsPtBr,
-} from '../../../vocabulary/pt-br/patterns/collection.ts'
+} from '../../collection/fixtures/collection-texts.ts'
 
 type Channel = 'instagram' | 'messenger' | 'whatsapp'
 

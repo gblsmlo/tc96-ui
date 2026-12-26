@@ -24,8 +24,8 @@ import {
   type Task,
   TIME_ZONE,
 } from './tasks'
-import { propertyLabels } from '../../../vocabulary/pt-br/vocabulary.ts'
-import { dataGridSelectColumnPtBr } from '../../../vocabulary/pt-br/patterns/data-grid.ts'
+import { propertyLabels } from '../../../config/vocabulary.ts'
+import { dataGridSelectColumnPtBr } from '../../data-grid/fixtures/data-grid-texts.ts'
 
 export type TaskChange = Partial<Omit<Task, 'id'>>
 export type UpdateTask = (id: string, change: TaskChange) => void

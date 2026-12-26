@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Onboarding1 as Onboarding1Block } from '@tc96/blocks/application/onboarding/onboarding-1'
 import { fn } from 'storybook/test'
-import { onboarding1PtBr } from '../../../vocabulary/pt-br/blocks/application/onboarding/onboarding-1.ts'
+import { onboarding1PtBr } from './fixtures/onboarding-1-texts.ts'
 import { simpleSteps } from './fixtures/onboarding-demo.tsx'
 
 const meta = {

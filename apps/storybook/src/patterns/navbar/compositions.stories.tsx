@@ -100,7 +100,7 @@ import {
   sourceOptions,
   user,
 } from './navbar-fixtures'
-import { navbarPtBr } from '../../vocabulary/pt-br/patterns/navbar.ts'
+import { navbarPtBr } from './fixtures/navbar-texts.ts'
 
 const meta = preview.meta({
   component: Navbar,

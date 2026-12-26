@@ -280,7 +280,7 @@ Every text a pattern or a block brings is now in English. Before, most were in B
 <Tasks1 definition={tasksDefinition} locale="pt-BR" records={tasks} />
 ```
 
-The Portuguese texts that were the defaults are in [`apps/storybook/src/vocabulary/pt-br`](https://github.com/gblsmlo/tc96-ui/tree/main/apps/storybook/src/vocabulary/pt-br), one file per component. Copy the ones you use. Statuses, priorities, properties and the other shared words come ready from `@tc96/ui`:
+The Portuguese texts that were the defaults are in the `*-texts.ts` files next to the stories, in [`apps/storybook/src`](https://github.com/gblsmlo/tc96-ui/tree/main/apps/storybook/src). Copy the ones you use. Statuses, priorities, properties and the other shared words come ready from `@tc96/ui`:
 
 ```ts
 import { ptBRVocabularyLabels } from '@tc96/ui/core'

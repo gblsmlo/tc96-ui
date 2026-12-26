@@ -22,7 +22,7 @@ import { type ReactNode, useState } from 'react'
 import {
   flowCanvasPtBr,
   flowShortcutsPopoverPtBr,
-} from '../../../vocabulary/pt-br/patterns/flow.ts'
+} from '../fixtures/flow-texts.ts'
 import {
   leadRoutingConnections,
   leadRoutingIn,

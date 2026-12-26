@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { RecordSummary1 as RecordSummary1Block } from '@tc96/blocks/records/record-summary/record-summary-1'
-import { recordSummary1PtBr } from '../../../vocabulary/pt-br/blocks/records/record-summary/record-summary-1.ts'
+import { recordSummary1PtBr } from './fixtures/record-summary-1-texts.ts'
 import { facts } from './fixtures/record-summary-1.ts'
 
 const meta = {

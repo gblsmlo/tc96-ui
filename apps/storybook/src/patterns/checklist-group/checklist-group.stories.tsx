@@ -2,7 +2,7 @@ import { ChecklistGroup } from '@tc96/patterns'
 import { fn } from 'storybook/test'
 import { ChecklistCanvas } from '../checklist/checklist-fixtures.tsx'
 import { checklistGroupArgs } from './checklist-group-fixtures.tsx'
-import { checklistGroupPtBr } from '../../vocabulary/pt-br/patterns/checklist.ts'
+import { checklistGroupPtBr } from '../checklist/fixtures/checklist-texts.ts'
 import preview from '../../../.storybook/preview'
 
 const meta = preview.meta({

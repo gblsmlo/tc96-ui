@@ -46,7 +46,7 @@ import {
 import {
   editorTitlePtBr,
   richTextEditorPtBr,
-} from '../../vocabulary/pt-br/patterns/rich-text-editor.ts'
+} from './fixtures/rich-text-editor-texts.ts'
 import {
   englishLabels,
   paragraph,

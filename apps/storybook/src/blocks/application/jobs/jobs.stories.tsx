@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Jobs1 as Jobs1Block } from '@tc96/blocks/application/jobs/jobs-1'
 import { fn } from 'storybook/test'
-import { jobs1PtBr } from '../../../vocabulary/pt-br/blocks/application/jobs/jobs-1.ts'
+import { jobs1PtBr } from './fixtures/jobs-1-texts.ts'
 import { jobs } from './fixtures/jobs-1.ts'
 
 const meta = {

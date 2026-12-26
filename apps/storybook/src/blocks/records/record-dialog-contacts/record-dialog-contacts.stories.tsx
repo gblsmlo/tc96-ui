@@ -5,7 +5,7 @@ import {
   recordDialogContacts1Companies,
   recordDialogContacts1Roles,
 } from '../fixtures/record-dialog-contacts-1.ts'
-import { recordDialogContacts1PtBr } from '../../../vocabulary/pt-br/blocks/records/record-dialog-contacts/record-dialog-contacts-1.ts'
+import { recordDialogContacts1PtBr } from './fixtures/record-dialog-contacts-1-texts.ts'
 
 const meta = {
   args: {

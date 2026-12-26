@@ -2,8 +2,8 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { DeliveryWidget1 as DeliveryWidget1Block } from '@tc96/blocks/widgets/delivery-widget/delivery-widget-1'
 import { DeliveryWidget2 as DeliveryWidget2Block } from '@tc96/blocks/widgets/delivery-widget/delivery-widget-2'
 import { fn } from 'storybook/test'
-import { deliveryWidget1PtBr } from '../../../vocabulary/pt-br/blocks/widgets/delivery-widget/delivery-widget-1.ts'
-import { deliveryWidget2PtBr } from '../../../vocabulary/pt-br/blocks/widgets/delivery-widget/delivery-widget-2.ts'
+import { deliveryWidget1PtBr } from './fixtures/delivery-widget-1-texts.ts'
+import { deliveryWidget2PtBr } from './fixtures/delivery-widget-2-texts.ts'
 import { delivery, deliveryActions } from './fixtures/delivery-widget-1.ts'
 
 const meta = {

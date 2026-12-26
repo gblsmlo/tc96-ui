@@ -5,7 +5,7 @@ import {
 } from '@tc96/blocks/data/modules/modules-1'
 import { fn } from 'storybook/test'
 import { metaComponent } from '../../../test-utils/meta-component.ts'
-import { modules1DefinitionPtBr } from '../../../vocabulary/pt-br/blocks/data/modules/modules-1/modules-1-definition.ts'
+import { modules1DefinitionPtBr } from './fixtures/modules-1-definition-texts.ts'
 import { modules, pageSize } from './fixtures/modules.ts'
 
 const meta = {

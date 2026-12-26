@@ -9,9 +9,9 @@ import {
   type RecordDialogDocuments3Props,
 } from '@tc96/blocks/records/record-dialog-documents/record-dialog-documents-3'
 import { useEffect, useRef, useState } from 'react'
-import { recordDialogDocuments1PtBr } from '../../../vocabulary/pt-br/blocks/records/record-dialog-documents/record-dialog-documents-1.ts'
-import { recordDialogDocuments2PtBr } from '../../../vocabulary/pt-br/blocks/records/record-dialog-documents/record-dialog-documents-2.ts'
-import { recordDialogDocuments3PtBr } from '../../../vocabulary/pt-br/blocks/records/record-dialog-documents/record-dialog-documents-3.ts'
+import { recordDialogDocuments1PtBr } from './fixtures/record-dialog-documents-1-texts.ts'
+import { recordDialogDocuments2PtBr } from './fixtures/record-dialog-documents-2-texts.ts'
+import { recordDialogDocuments3PtBr } from './fixtures/record-dialog-documents-3-texts.ts'
 
 const meta = {
   component: RecordDialogDocuments1Block,

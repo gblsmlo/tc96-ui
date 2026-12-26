@@ -13,7 +13,7 @@ import { metaComponent } from '../../../test-utils/meta-component'
 import {
   flowStepLibraryPtBr,
   flowStepPickerPtBr,
-} from '../../../vocabulary/pt-br/patterns/flow.ts'
+} from '../fixtures/flow-texts.ts'
 import { EditorFrame, fullScreen } from './step-library-fixtures'
 
 const sendEmail: FlowStepType = {

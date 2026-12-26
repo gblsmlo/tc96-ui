@@ -3,8 +3,8 @@ import { RecordDialogTasks1 as RecordDialogTasks1Block } from '@tc96/blocks/reco
 import { fn } from 'storybook/test'
 import { recordDialogTaskOptions } from '../fixtures/record-dialog-tasks.ts'
 import { RecordDialogTasks2 as RecordDialogTasks2Block } from '@tc96/blocks/records/record-dialog-tasks/record-dialog-tasks-2'
-import { recordDialogTasks1PtBr } from '../../../vocabulary/pt-br/blocks/records/record-dialog-tasks/record-dialog-tasks-1.ts'
-import { recordDialogTasks2PtBr } from '../../../vocabulary/pt-br/blocks/records/record-dialog-tasks/record-dialog-tasks-2.ts'
+import { recordDialogTasks1PtBr } from './fixtures/record-dialog-tasks-1-texts.ts'
+import { recordDialogTasks2PtBr } from './fixtures/record-dialog-tasks-2-texts.ts'
 
 const meta = {
   component: RecordDialogTasks1Block,

@@ -11,10 +11,10 @@ import {
 } from '../fixtures/settings-account-2.ts'
 import { settingsAccount3Invoices } from '../fixtures/settings-account-3.ts'
 import { settingsAccount4General } from '../fixtures/settings-account-4.ts'
-import { settingsAccount1PtBr } from '../../../vocabulary/pt-br/blocks/settings/settings-account/settings-account-1.ts'
-import { settingsAccount2PtBr } from '../../../vocabulary/pt-br/blocks/settings/settings-account/settings-account-2.ts'
-import { settingsAccount3PtBr } from '../../../vocabulary/pt-br/blocks/settings/settings-account/settings-account-3.ts'
-import { settingsAccount4PtBr } from '../../../vocabulary/pt-br/blocks/settings/settings-account/settings-account-4.ts'
+import { settingsAccount1PtBr } from './fixtures/settings-account-1-texts.ts'
+import { settingsAccount2PtBr } from './fixtures/settings-account-2-texts.ts'
+import { settingsAccount3PtBr } from './fixtures/settings-account-3-texts.ts'
+import { settingsAccount4PtBr } from './fixtures/settings-account-4-texts.ts'
 
 const meta = {
   args: {

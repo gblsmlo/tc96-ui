@@ -47,10 +47,7 @@ import { Badge } from '@tc96/primitives/badge'
 import { Text } from '@tc96/primitives/text'
 import { ToggleGroup, ToggleGroupItem } from '@tc96/primitives/toggle-group'
 import { type ReactNode, useState } from 'react'
-import {
-  emptyValueLabels,
-  propertyLabels,
-} from '../../../vocabulary/pt-br/vocabulary.ts'
+import { emptyValueLabels, propertyLabels } from '../../../config/vocabulary.ts'
 
 type Area = 'finance' | 'legal' | 'sales'
 

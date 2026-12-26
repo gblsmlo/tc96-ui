@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { CrmDashboard1 as CrmDashboard1Block } from '@tc96/blocks/dashboards/crm-dashboard/crm-dashboard-1'
 import { fn } from 'storybook/test'
-import { crmDashboard1PtBr } from '../../../vocabulary/pt-br/blocks/dashboards/crm-dashboard/crm-dashboard-1.ts'
+import { crmDashboard1PtBr } from './fixtures/crm-dashboard-1-texts.ts'
 import {
   crmPeriodOptions,
   lossReasons,

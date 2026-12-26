@@ -1,5 +1,5 @@
 import type { Login7FooterLink } from '@tc96/blocks/auth/login/login-7'
-import { propertyLabels } from '../../../vocabulary/pt-br/vocabulary.ts'
+import { propertyLabels } from '../../../config/vocabulary.ts'
 
 export const footerLinks: Login7FooterLink[] = [
   { href: '/privacy', label: 'Privacidade' },

@@ -16,7 +16,7 @@ import { viewSwitcherArgs } from '../view-switcher/view-switcher-fixtures.tsx'
 import {
   collectionSearchFieldPtBr,
   collectionToolbarPtBr,
-} from '../../vocabulary/pt-br/patterns/collection.ts'
+} from '../collection/fixtures/collection-texts.ts'
 
 const toolbarModeNames = [
   'default',

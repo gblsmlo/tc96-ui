@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { TeamInvite1 as TeamInvite1Block } from '@tc96/blocks/application/team-invite/team-invite-1'
 import { fn } from 'storybook/test'
-import { teamInvite1PtBr } from '../../../vocabulary/pt-br/blocks/application/team-invite/team-invite-1.ts'
+import { teamInvite1PtBr } from './fixtures/team-invite-1-texts.ts'
 
 const meta = {
   component: TeamInvite1Block,

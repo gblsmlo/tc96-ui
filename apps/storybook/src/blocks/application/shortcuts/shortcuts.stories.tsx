@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Shortcuts1 as Shortcuts1Block } from '@tc96/blocks/application/shortcuts/shortcuts-1'
 import { fn } from 'storybook/test'
-import { shortcuts1PtBr } from '../../../vocabulary/pt-br/blocks/application/shortcuts/shortcuts-1.ts'
+import { shortcuts1PtBr } from './fixtures/shortcuts-1-texts.ts'
 import { shortcuts } from './fixtures/shortcuts-1.ts'
 
 const meta = {
