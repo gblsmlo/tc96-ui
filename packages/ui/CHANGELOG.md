@@ -105,6 +105,7 @@
 - 92a33c4: `Card` sets its own radius: `--card-radius`, or `--radius-lg` when it is not set. Before, a rule of the theme CSS on `[data-slot="card"]` set it, so a card with another `data-slot` came out rounder than the rest. A card placed directly in a `CardFrame` follows the radius of the frame.
 - 92a33c4: The scrollbars of `Collection` no longer cover the content: outside the frame in the table, the data grid and the list, and in a space of their own in the gallery, the kanban and the month of the calendar. The grid of `GalleryView` keeps 8px of inner space, so the shadow of the cards is not clipped at the edge.
 - fcedcd2: The header of `DataGrid` stays in line with its columns when the grid is narrower than a long title.
+- 2143c2f: The days of another month in `Calendar` use `muted-foreground` at full strength, so they reach a contrast of 4.5:1 over `bg-muted` in the dark theme.
 
 ## 0.4.0
 
