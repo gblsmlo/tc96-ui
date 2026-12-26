@@ -14,6 +14,7 @@ import { cyberpunk } from './cyberpunk'
 import { darkmatter } from './darkmatter'
 import { doom64 } from './doom-64'
 import { elegantLuxury } from './elegant-luxury'
+import { finple } from './finple'
 import { graphite } from './graphite'
 import { kodamaGrove } from './kodama-grove'
 import { midnightBloom } from './midnight-bloom'
@@ -51,6 +52,7 @@ export const defaultPreset: ThemePreset = twincan
 
 export const presets: ThemePreset[] = [
   twincan,
+  finple,
   stone,
   neutral,
   slate,
