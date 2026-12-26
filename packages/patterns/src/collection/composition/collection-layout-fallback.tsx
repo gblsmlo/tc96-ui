@@ -178,6 +178,7 @@ interface CollectionLayoutFallbackProps<TRecord extends RowData> {
   list?: Pick<
     ListViewProps<TRecord>,
     | 'columns'
+    | 'getSubRecords'
     | 'header'
     | 'loadingAnatomy'
     | 'loadingCount'
@@ -329,6 +330,7 @@ export function CollectionLayoutFallback<TRecord extends RowData>({
         <div className="border-b">
           <ListViewColumnsHeader
             columns={list.columns}
+            expandInset={list.getSubRecords !== undefined}
             selection={list.selection}
           />
         </div>

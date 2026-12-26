@@ -181,12 +181,17 @@ export interface ListViewColumn extends Omit<
   label: ReactNode
 }
 
-/** The header row of `ListView` built from `columns`, with the optional selection checkbox before the first one. The first column without `className` takes `min-w-80 flex-1`. */
+/** Start padding of the first column when rows place `ListRowExpandToggle`: its slot, `size-8` below `sm` and `size-7` from `sm`, and the 4px after it. */
+const EXPAND_SLOT_INSET_CLASS = 'ps-9 sm:ps-8'
+
+/** The header row of `ListView` built from `columns`, with the optional selection checkbox before the first one. The first column without `className` takes the width of `ListRowBody`, plus the expand slot with `expandInset`. */
 export function ListViewColumnsHeader({
   columns,
+  expandInset = false,
   selection,
 }: Readonly<{
   columns: readonly ListViewColumn[]
+  expandInset?: boolean
   selection?: ListViewHeaderSelectProps
 }>): ReactElement {
   return (
@@ -194,7 +199,15 @@ export function ListViewColumnsHeader({
       {selection ? <ListViewHeaderSelect {...selection} /> : null}
       {columns.map(({ id, label, className, ...cell }, index) => (
         <ListViewHeaderCell
-          className={className ?? (index === 0 ? 'min-w-80 flex-1' : undefined)}
+          className={cn(
+            index === 0 && expandInset && EXPAND_SLOT_INSET_CLASS,
+            className ??
+              (index === 0 &&
+                cn(
+                  'flex-1',
+                  expandInset ? 'min-w-89 sm:min-w-88' : 'min-w-80',
+                )),
+          )}
           key={id}
           {...cell}
         >

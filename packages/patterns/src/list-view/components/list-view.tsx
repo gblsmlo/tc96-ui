@@ -245,7 +245,11 @@ export function ListView<TRecord>({
   const header =
     headerProp ??
     (columns?.length ? (
-      <ListViewColumnsHeader columns={columns} selection={selection} />
+      <ListViewColumnsHeader
+        columns={columns}
+        expandInset={getSubRecords !== undefined}
+        selection={selection}
+      />
     ) : null)
 
   const titleStart =

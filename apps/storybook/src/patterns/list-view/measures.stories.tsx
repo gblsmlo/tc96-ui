@@ -16,6 +16,7 @@ import {
   listViewArgs,
   ListViewCanvas,
   PlaygroundList,
+  SubTaskList,
   TasksList,
 } from './list-view-fixtures'
 
@@ -106,6 +107,45 @@ export const RowsAreTwoPixelsApart = meta.story({
           first.getBoundingClientRect().bottom,
       ),
     ).toBe(2)
+  },
+})
+
+export const HeaderLinesUpWithTheTitleAfterTheToggle = meta.story({
+  render: () => <SubTaskList header />,
+  play: async ({ canvasElement }) => {
+    const label = required(
+      canvasElement.querySelector('[data-slot="list-view-header-cell"]'),
+      'header cell',
+    )
+    const title = required(
+      canvasElement.querySelector('[data-slot="list-row-title"]'),
+      'row title',
+    )
+
+    await expect(
+      gapBetween(textStartOf(label), textStartOf(title)),
+    ).toBeLessThanOrEqual(1)
+  },
+})
+
+export const SubRowFieldsLineUpWithTheParentInANarrowList = meta.story({
+  render: () => (
+    <div className="w-80">
+      <SubTaskList defaultExpandedIds={['t1']} header />
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const fieldOf = (depth: number) =>
+      required(
+        canvasElement.querySelector(
+          `[data-slot="list-row"][data-depth="${depth}"] [data-slot="list-row-field"]`,
+        ),
+        `the field at depth ${depth}`,
+      )
+
+    await expect(
+      gapBetween(startOf(fieldOf(0)), startOf(fieldOf(1))),
+    ).toBeLessThanOrEqual(1)
   },
 })
 

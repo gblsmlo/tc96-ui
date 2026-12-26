@@ -670,14 +670,19 @@ const subTaskCollection: CollectionRecords<SubTask> = {
 
 export function SubTaskList({
   defaultExpandedIds,
+  header = false,
   onExpandedIdsChange,
 }: Readonly<{
   defaultExpandedIds?: readonly string[]
+  header?: boolean
   onExpandedIdsChange?: (ids: readonly string[]) => void
 }>) {
   return (
     <ListView<SubTask>
       collection={subTaskCollection}
+      {...(header
+        ? { columns: [{ always: true, id: 'title', label: 'Tarefa' }] }
+        : {})}
       {...(defaultExpandedIds ? { defaultExpandedIds } : {})}
       getExpandToggleLabel={(record, expanded) =>
         `${expanded ? 'Recolher' : 'Expandir'} ${record.title}`
