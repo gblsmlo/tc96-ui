@@ -67,7 +67,25 @@ for (const event of [SET_GLOBALS, GLOBALS_UPDATED])
       applyGlobals(globals),
     )
 
+// Some embedded browsers expose the API but block every registration, and MSW
+// falls back to intercepting in the page only when the API is absent.
+const dropBlockedServiceWorker = async () => {
+  if (!navigator.serviceWorker || navigator.serviceWorker.controller) return
+  try {
+    // MSW reloads the page when it finds its own worker already registered.
+    const probe = await navigator.serviceWorker.register(
+      '/mockServiceWorker.js',
+      { scope: '/msw-probe/' },
+    )
+    await probe.unregister()
+  } catch (error) {
+    console.warn('MSW runs in the page, without its service worker.', error)
+    Reflect.deleteProperty(Navigator.prototype, 'serviceWorker')
+  }
+}
+
 const mockedNetwork = mswLoader(async () => {
+  await dropBlockedServiceWorker()
   const worker = setupWorker()
   await worker.start({ onUnhandledFrame: 'bypass', quiet: true })
   return worker
