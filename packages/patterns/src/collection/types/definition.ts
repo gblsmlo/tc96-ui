@@ -99,7 +99,7 @@ export interface CollectionLayoutsInput {
   readonly calendar?: true
   readonly datagrid?: true
   readonly datatable?: true
-  readonly gallery?: true
+  readonly gallery?: true | { readonly columns: 3 | 4 }
   readonly kanban?: CollectionKanbanLayoutInput
   readonly list?: true | CollectionListLayoutInput
 }

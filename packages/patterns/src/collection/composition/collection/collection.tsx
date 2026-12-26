@@ -572,6 +572,10 @@ export function Collection<
   const reschedules =
     onAction !== undefined && definition.events?.reschedule !== undefined
 
+  const galleryLayout =
+    typeof definition.layouts.gallery === 'object'
+      ? definition.layouts.gallery
+      : undefined
   const reorderable =
     definition.reorder === true &&
     onAction !== undefined &&
@@ -1206,6 +1210,7 @@ export function Collection<
                       : undefined
                   }
                   emptyMessage={emptyMessage}
+                  gallery={galleryLayout}
                   kanban={{
                     emptyGroupLabel: resolved.emptyColumn,
                     getRecordMoveLabel: moveLabelOf,

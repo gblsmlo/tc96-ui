@@ -5,6 +5,7 @@ import { metaComponent } from '../../test-utils/meta-component'
 import { initialDocuments } from '../collection/fixtures/documents'
 import {
   BoundedGallery,
+  ComposedGallery,
   DOCUMENTS_PAGE_SIZE,
   DocumentsGallery,
   GalleryCanvas,
@@ -37,6 +38,25 @@ export const LoadingKeepsTheHeight = meta.story({
       { timeout: LOAD_DELAY * 2 },
     )
     await expect(gallery.getBoundingClientRect().height).toBe(loadingHeight)
+  },
+})
+
+export const ColumnsSetTheWideGrid = meta.story({
+  render: () => (
+    <>
+      <ComposedGallery {...galleryArgs} />
+      <ComposedGallery {...galleryArgs} columns={4} />
+    </>
+  ),
+  play: async ({ canvasElement }) => {
+    const wide = window.matchMedia('(min-width: 64rem)').matches
+    const columns = [
+      ...canvasElement.querySelectorAll('[data-slot="gallery-view"]'),
+    ].map(
+      (grid) => getComputedStyle(grid).gridTemplateColumns.split(' ').length,
+    )
+    await expect(wide).toBe(true)
+    await expect(columns).toEqual([3, 4])
   },
 })
 

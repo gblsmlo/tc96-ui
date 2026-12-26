@@ -70,6 +70,7 @@ import {
 import type { DataTableTable } from '../../data-table/data-table-features'
 import { DataTableSkeletonRows } from '../../data-table/data-table-skeleton-rows'
 import { GalleryRowSkeleton } from '../../gallery/components/gallery-row-skeleton'
+import { galleryGridClassName } from '../../gallery/components/gallery-grid-class-name'
 import type { GalleryViewProps } from '../../gallery/components/gallery-view'
 import {
   KanbanColumnFrame,
@@ -169,7 +170,7 @@ interface CollectionLayoutFallbackProps<TRecord extends RowData> {
   >
   gallery?: Pick<
     GalleryViewProps<TRecord>,
-    'loadingAnatomy' | 'loadingCount' | 'loadingLabel'
+    'columns' | 'loadingAnatomy' | 'loadingCount' | 'loadingLabel'
   >
   groups?: readonly CollectionGroup<TRecord>[]
   kanban?: FallbackKanbanProps<TRecord>
@@ -266,7 +267,8 @@ export function CollectionLayoutFallback<TRecord extends RowData>({
   if (layout === 'gallery') {
     return (
       <div
-        className="grid min-w-0 grid-cols-1 items-stretch gap-3 sm:grid-cols-2 lg:grid-cols-3"
+        className={galleryGridClassName[gallery?.columns ?? 3]}
+        data-columns={gallery?.columns ?? 3}
         data-layout={layout}
         data-slot="collection-layout-fallback"
       >
