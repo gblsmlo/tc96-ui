@@ -48,7 +48,12 @@ export interface CollectionState<TIds extends CollectionIds = CollectionIds> {
   savedViewId: string | null
   sort: { id: TIds['sort']; direction: CollectionSortDirection } | null
   filters: { readonly [K in TIds['filter']]?: CollectionFilterValue }
+  /** The grouping of the layout on screen. */
   groupBy: TIds['group'] | null
+  /** The grouping each layout had when it was left. One that is missing opens on the default of the definition. */
+  layoutGroupBy?: {
+    readonly [K in keyof CollectionLayoutsInput]?: TIds['group'] | null
+  }
   collapsedGroupIds: readonly string[]
   visibleColumns: readonly TIds['column'][]
   selectedIds: readonly string[]
@@ -63,7 +68,11 @@ export type CollectionDefaultsOf<TIds extends CollectionIds = CollectionIds> =
   Partial<
     Omit<
       CollectionState<TIds>,
-      'collapsedGroupIds' | 'expandedIds' | 'page' | 'selectedIds'
+      | 'collapsedGroupIds'
+      | 'expandedIds'
+      | 'layoutGroupBy'
+      | 'page'
+      | 'selectedIds'
     >
   >
 

@@ -497,7 +497,15 @@ export function Collection<
     tableOptions: treeOptions,
   })
 
-  const groupBy = kanbanGroupBy(definition, current.layout, current.groupBy)
+  const nextGroupBy = kanbanGroupBy(definition, current.layout, current.groupBy)
+  const preferences = useMemo(
+    () => ({ groupBy: nextGroupBy, layout: current.layout }),
+    [current.layout, nextGroupBy],
+  )
+  // The outlet keeps the current layout while the next one loads, so its grouping waits too.
+  const drawn = useDeferredValue(preferences)
+  const drawnLayout = drawn.layout
+  const groupBy = drawnLayout === current.layout ? nextGroupBy : drawn.groupBy
   const groupLabels = useMemo(
     () =>
       groupBy === null
@@ -619,11 +627,6 @@ export function Collection<
     }
   }, [definition.reorder, recordLabelOf, resolved])
 
-  const preferences = useMemo(
-    () => ({ groupBy, layout: current.layout }),
-    [current.layout, groupBy],
-  )
-  const drawnLayout = useDeferredValue(current.layout)
   const selectedIds = useMemo(
     () => new Set(current.selectedIds),
     [current.selectedIds],
@@ -885,7 +888,7 @@ export function Collection<
   const listCollapsedGroupIds = useMemo(() => {
     if (
       pending ||
-      current.layout !== 'list' ||
+      drawnLayout !== 'list' ||
       groupBy === null ||
       !collection.groupings.some(({ id }) => id === groupBy)
     )
@@ -894,7 +897,7 @@ export function Collection<
       .filter(({ count }) => count === 0)
       .map(({ id }) => id)
     return [...new Set([...collapsedGroupIds, ...empty])]
-  }, [collapsedGroupIds, collection, current.layout, groupBy, pending])
+  }, [collapsedGroupIds, collection, drawnLayout, groupBy, pending])
 
   const slotProps: CollectionSlotProps<D, TOptions> = {
     pending,
