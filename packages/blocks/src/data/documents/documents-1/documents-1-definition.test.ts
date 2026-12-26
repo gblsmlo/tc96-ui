@@ -21,17 +21,9 @@ describe('documents1Definition', () => {
 
   it('repeats the vocabulary type and creation date labels it cannot import', () => {
     const { columns, filters, groupings } = documents1Definition.labels
-    expect<string[]>([
-      columns.type,
-      filters.type,
-      groupings.type,
-      columns.createdAt,
-    ]).toEqual([
-      propertyLabels.type,
-      propertyLabels.type,
-      propertyLabels.type,
-      propertyLabels.createdAt,
-    ])
+    expect<string[]>([filters.type, groupings.type, columns.createdAt]).toEqual(
+      [propertyLabels.type, propertyLabels.type, propertyLabels.createdAt],
+    )
   })
 
   it('starts on the table, newest first, with every column', () => {

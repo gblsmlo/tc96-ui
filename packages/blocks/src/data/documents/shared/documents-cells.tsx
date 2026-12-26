@@ -189,9 +189,11 @@ export function DocumentsUploadState({
   )
 }
 
-/** Renders the name of a `Documents1` record with its pinned mark and upload state. */
-export const DocumentsNameCell: DocumentsCell = ({ record, texts }) => (
-  <span className="flex min-w-56 max-w-96 items-center gap-2">
+/** Renders the framed type icon and the name of a `Documents1` record with its pinned mark and upload state; assistive technology also reads the type. */
+export const DocumentsNameCell: DocumentsCell = ({ labels, record, texts }) => (
+  <span className="flex min-w-56 max-w-96 items-center gap-3">
+    <DocumentsTypeIcon size="xs" type={record.type} />
+    <span className="sr-only">{labels.options.type[record.type]}</span>
     <span className="grid min-w-0 gap-1">
       <span className="flex min-w-0 items-center gap-1.5">
         <span className="min-w-0 truncate font-medium">{record.name}</span>
