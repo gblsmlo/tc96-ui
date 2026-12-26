@@ -5,7 +5,6 @@ import type {
   ProjectsQueueStatus,
   ProjectsQueueTask,
   ProjectsQueueView,
-  ProjectsQueueViewCounts,
   ProjectsTask,
 } from '@tc96/blocks/data/projects'
 
@@ -248,12 +247,6 @@ export const queueTasksForView = (
   if (view === 'backlog')
     return list.filter((task) => task.status === 'backlog')
   return list
-}
-
-export const queueViewCounts: ProjectsQueueViewCounts = {
-  active: queueTasksForView('active').length,
-  all: queueTasks.length,
-  backlog: queueTasksForView('backlog').length,
 }
 
 export const queueExpandedIds: readonly string[] = ['task-1']

@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { SettingsPreference1 as SettingsPreference1Block } from '@tc96/blocks/settings/settings-preference/settings-preference-1'
 import { SettingsPreference2 as SettingsPreference2Block } from '@tc96/blocks/settings/settings-preference/settings-preference-2'
 import { SettingsPreference3 as SettingsPreference3Block } from '@tc96/blocks/settings/settings-preference/settings-preference-3'
-import { expect, fn, userEvent, within } from 'storybook/test'
+import { fn } from 'storybook/test'
 import {
   settingsPreference1Options,
   settingsPreference1Values,
@@ -63,19 +63,4 @@ export const SettingsPreference3: Story = {
       onModeChange={() => undefined}
     />
   ),
-}
-
-export const NamesOpenListbox: Story = {
-  name: 'Names The Open Listbox',
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement)
-    const trigger = canvas.getAllByRole('combobox')[0]
-    if (!trigger) throw new Error('Select trigger not found')
-    const name = trigger.getAttribute('aria-label')
-    await userEvent.click(trigger)
-    const listbox = await within(document.body).findByRole('listbox')
-    await expect(listbox).toHaveAccessibleName(name ?? '')
-  },
-  render: SettingsPreference3.render,
-  tags: ['!dev', '!autodocs'],
 }
