@@ -187,7 +187,7 @@ import { Jobs1 } from '@tc96/blocks/application/jobs/jobs-1'
 ### Data (33)
 
 - `calendar-1` Calendar
-- `crm-1` People · `crm-2` Companies · `crm-3` Leads
+- `crm-1` Contacts · `crm-2` Companies · `crm-3` Leads
 - `documents-1` Document Library · `documents-2` Document Gallery
 - `finance-1` Finance Entries · `finance-2` Receivables · `finance-3` Bank Statement · `finance-4` Payment History · `finance-5` Client Money · `finance-6` Card Installments
 - `inbox-1` Notification Inbox

@@ -136,7 +136,6 @@ export const crm3Definition = defineCollection({
     emptyFiltered: 'No leads match these filters.',
     errorDescription: 'Check your connection and try again.',
     errorTitle: 'Could not list the leads',
-    layouts: { kanban: 'Board' },
     loading: 'Loading leads',
     noContact: '—',
     noDeadline: '—',

@@ -1017,9 +1017,9 @@ export const blockCatalog = {
   },
   'crm-1': {
     category: 'data',
-    title: 'People',
+    title: 'Contacts',
     description:
-      'The people of the CRM as a list or a table, with tags and saved views.',
+      'The people and companies of the CRM as a table or a board by stage.',
     domain: 'crm',
   },
   'crm-2': {

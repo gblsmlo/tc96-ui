@@ -5,5 +5,6 @@ export const crm1DefinitionPtBr = toPtBr(crm1Definition, {
   Lost: 'Perdidos',
   Won: 'Ganhos',
   'labels.filters.archived': 'Arquivados',
-  'texts.selectedCount.other': '{count} selecionadas',
+  'texts.selectedCount.one': '{count} selecionado',
+  'texts.selectedCount.other': '{count} selecionados',
 })
