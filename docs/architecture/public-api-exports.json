@@ -4775,29 +4775,6 @@
     "support2Parts",
     "supportRuleRowsOf"
   ],
-  "block:tasks-1": [
-    "Tasks1",
-    "Tasks1Props",
-    "TasksCreateOption",
-    "TasksOption",
-    "TasksPartsOptions",
-    "TasksPerson",
-    "TasksPriority",
-    "TasksPriorityChoice",
-    "TasksRow",
-    "TasksSort",
-    "TasksStatus",
-    "TasksTag",
-    "TasksTask",
-    "tasks1Definition",
-    "tasks1Parts",
-    "tasksCreateOptions",
-    "tasksPriorities",
-    "tasksPriorityChoices",
-    "tasksRowOf",
-    "tasksSorts",
-    "tasksStatuses"
-  ],
   "block:tasks-2": [
     "Tasks2",
     "Tasks2Props",
@@ -4820,16 +4797,6 @@
     "tasksRowOf",
     "tasksSorts",
     "tasksStatuses"
-  ],
-  "block:tasks-3": [
-    "TaskCandidate",
-    "TaskProposal",
-    "Tasks3",
-    "Tasks3PartsOptions",
-    "Tasks3Props",
-    "UnassignedTask",
-    "tasks3Definition",
-    "tasks3Parts"
   ],
   "block:team-1": [
     "Team1",

@@ -141,7 +141,7 @@ test('refuses an unknown item', async () =>
 
 test('refuses a replaced item with its new names', async () =>
   withConsumer(async (root) => {
-    const expected = 'tasks was replaced by tasks-1, tasks-2.'
+    const expected = 'tasks was replaced by tasks-2.'
     const result = add(root, installRegistryDirectory, 'tasks')
     expect(result.status).toBe(1)
     expect(result.stderr).toContain(expected)

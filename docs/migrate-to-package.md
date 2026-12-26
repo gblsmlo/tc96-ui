@@ -225,7 +225,8 @@ A block you already installed keeps working: nothing in your repository changes.
 | `rich-text-editor-4` | `document-editor-4` |
 | `rich-text-editor-5` | `document-editor-5` |
 | `support` | `support-1`, `support-2` |
-| `tasks` | `tasks-1`, `tasks-2` |
+| `tasks` | `tasks-2` |
+| `tasks-1` | `tasks-2` |
 | `team` | `team-1` |
 | `timeline-1` | `record-activity-1` |
 | `timeline-2` | `changelog-1` |
@@ -245,11 +246,13 @@ A block you already installed keeps working: nothing in your repository changes.
 - An item with several new names was one block with several screens. Install the ones you use.
 - The component, its props type, the definition and the parts follow the new name: `Inventory`, `inventoryDefinition` and `inventoryParts` are `Inventory1`, `inventory1Definition` and `inventory1Parts` in `inventory-1`.
 - The Auth blocks keep their names and move into the folder of their group: `auth/login-1` is `auth/login/login-1`.
-- Every block is now installed at `<category>/<group>/<block>`: `flow/flow-1` is `application/flow/flow-1`, `settings/account/settings-account-1` is `settings/settings-account/settings-account-1` and `tasks/tasks-1` is `data/tasks/tasks-1`. The CLI does not move a copy you already have: install the block again, carry your edits over and delete the old folder.
+- Every block is now installed at `<category>/<group>/<block>`: `flow/flow-1` is `application/flow/flow-1`, `settings/account/settings-account-1` is `settings/settings-account/settings-account-1` and `tasks/tasks-2` is `data/tasks/tasks-2`. The CLI does not move a copy you already have: install the block again, carry your edits over and delete the old folder.
 - `app-shell-*`, `navbar-*`, `layout-*` and `single-shell-1` left the catalog with no new name. Build the frame of the app with the `app-shell` and `navbar` patterns.
 - `empty-state-1`, `empty-state-2` and `empty-state-6` left the catalog with no new name. Build them with `StateSurface`: kind `empty` for the first and `no-result` for the second, with the buttons, links or suggested searches in `actions`, and one `StateSurface` per tab for the last. `empty-state-5` repeated `settings-integration-6`. Installed copies do not change.
 - `stats-1` to `stats-8` (`stats-finance` before) left the catalog with no new name. Build the row of numbers in a `Grid`, each one a `Widget` with `Amount` and `TrendIndicator` ([One widget surface](#14-one-widget-surface)). Installed copies do not change.
 - `finance-widget-8` (Asset Value Widget) left the catalog with no new name: one value with its change is a stat, not a widget. Build it as a `Widget` with `Amount` and `TrendIndicator` ([One widget surface](#14-one-widget-surface)). The numbers `finance-widget-9` and `-10` keep their names. Installed copies do not change.
+- `tasks-1` left the catalog for `tasks-2`, which takes the same props: `Tasks1`, `tasks1Definition` and `tasks1Parts` are `Tasks2`, `tasks2Definition` and `tasks2Parts`. A task without `subtasks` is a plain row. `tasks-2` opens on the table instead of the list, and has a toggle to complete each task. Its `key` is `tasks-2`, so a view stored under `tasks-1` is not read.
+- `tasks-3` (Unassigned Tasks) left the catalog with no new name. `tasks-2` shows a task with no one on it, but not the people who could take it, nor the `propose` and `withdraw` events. Installed copies do not change.
 - `view-settings-1` to `view-settings-5` left the catalog with no new name: the display menu is the `ViewSettings` pattern of `@tc96/ui`. Build `-1`, `-2` and `-4` with `ViewSettingsMenu` and a schema (no `modes` for the first, an `icon` or `appearance` in each option for the last), `-3` with `ViewSettings` and `modeLayout="stacked"`, and `-5` with `ViewSettingsMenuButton` and `ViewSettingsRadioMenu`. `Patterns/ViewSettings/Layouts` in Storybook shows the last three. A data block on `Collection` already draws the menu from its definition. Installed copies do not change.
 - The settings blocks set no maximum width: put them in a `PageFrame` with `container`, or in a `Container`. `settings-integration-8` is a table with no pages: `pageSize`, `pageSizeOptions`, `calls` and the labels `pagination` and `rowsPerPage` are gone. `settings-integration-1` has no alert (`failingTitle`, `failingDescription`) and `settings-account-4` saves the e-mail on blur or Enter (`emailSave`). Installed copies do not change.
 
@@ -284,7 +287,7 @@ Every text a pattern or a block brings is now in English. Before, most were in B
 ```tsx
 <AppShell labels={shellLabels} />
 <Login1 labels={loginLabels} onSubmit={signIn} />
-<Tasks1 definition={tasksDefinition} locale="pt-BR" records={tasks} />
+<Tasks2 definition={tasksDefinition} locale="pt-BR" records={tasks} />
 ```
 
 The Portuguese texts that were the defaults are in the `*-texts.ts` files next to the stories, in [`apps/storybook/src`](https://github.com/gblsmlo/tc96-ui/tree/main/apps/storybook/src). Copy the ones you use. Statuses, priorities, properties and the other shared words come ready from `@tc96/ui`:

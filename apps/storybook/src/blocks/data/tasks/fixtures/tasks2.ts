@@ -4,8 +4,11 @@ import type {
   TasksTag,
   TasksTask,
 } from '@tc96/blocks/data/tasks/tasks-2'
+import { avatarUrl } from '../../../../test-utils/avatar-url.ts'
 
-export const tasks2People: TasksPerson[] = [
+export const now = '2026-11-25T18:00:00.000Z'
+
+const people = [
   { id: 'marina', label: 'Marina Peres' },
   { id: 'jonas', label: 'Jonas Ribeiro' },
   { id: 'emilio', label: 'Emílio Novaes' },
@@ -16,6 +19,11 @@ export const tasks2People: TasksPerson[] = [
   { id: 'carla', label: 'Carla Mendes' },
   { id: 'diego', label: 'Diego Sato' },
 ]
+
+export const tasks2People: TasksPerson[] = people.map((person) => ({
+  ...person,
+  imageUrl: avatarUrl(person.label),
+}))
 
 export const tasks2Kinds: TasksOption[] = [
   { id: 'api-de-registro', label: 'API de registro' },

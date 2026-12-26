@@ -1196,24 +1196,11 @@ export const blockCatalog = {
     description: 'The rules that route a ticket, in the order they run.',
     domain: 'support',
   },
-  'tasks-1': {
-    category: 'data',
-    title: 'Task List',
-    description: 'A flat list of tasks as a list, a board or a table.',
-    domain: 'tasks',
-  },
   'tasks-2': {
     category: 'data',
     title: 'Tasks With Subtasks',
     description:
       'Tasks that expand into their sub-tasks and have a toggle to complete each one.',
-    domain: 'tasks',
-  },
-  'tasks-3': {
-    category: 'data',
-    title: 'Unassigned Tasks',
-    description:
-      'The tasks with no one on them, each with the people who could take it, why and how busy they are.',
     domain: 'tasks',
   },
   'team-1': {
