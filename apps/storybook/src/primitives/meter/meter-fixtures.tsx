@@ -2,6 +2,7 @@ import type { Decorator } from '@storybook/react-vite'
 import { Button } from '@tc96/primitives/button'
 import {
   Meter,
+  MeterFooter,
   MeterIndicator,
   MeterLabel,
   type MeterPrimitive,
@@ -53,6 +54,18 @@ export const MeterWithValueBesideTrack = (props: MeterPrimitive.Root.Props) => (
       </MeterTrack>
       <MeterValue />
     </div>
+  </Meter>
+)
+
+export const MeterWithFooter = (props: MeterPrimitive.Root.Props) => (
+  <Meter {...props}>
+    <MeterTrack>
+      <MeterIndicator />
+    </MeterTrack>
+    <MeterFooter>
+      <MeterLabel variant="caption">Storage used</MeterLabel>
+      <MeterValue variant="caption" />
+    </MeterFooter>
   </Meter>
 )
 

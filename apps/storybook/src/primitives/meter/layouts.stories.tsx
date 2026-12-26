@@ -2,6 +2,7 @@ import { Meter } from '@tc96/primitives/meter'
 import preview from '../../../.storybook/preview'
 import {
   MeterCanvas,
+  MeterWithFooter,
   MeterWithValueBesideTrack,
   MeterWithoutTrack,
   meterArgs,
@@ -28,6 +29,11 @@ export const WithoutTrack = meta.story({
 /** When rows are tight and the figure reads at the end of the bar. */
 export const ValueBesideTrack = meta.story({
   render: (args) => <MeterWithValueBesideTrack {...args} />,
+})
+
+/** When the bar leads and the label and figure read as its caption. */
+export const LabelAndValueBelowTrack = meta.story({
+  render: (args) => <MeterWithFooter {...args} />,
 })
 
 /** When the bar alone must say the share, with no line of text around it. */
