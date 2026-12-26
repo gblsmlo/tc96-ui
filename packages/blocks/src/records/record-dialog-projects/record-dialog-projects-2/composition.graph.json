@@ -1,0 +1,23 @@
+{
+  "block": "records/record-dialog-projects/record-dialog-projects-2",
+  "domains": ["saas"],
+  "nodes": [
+    {
+      "id": "RecordDialogProjects2",
+      "from": "@tc96/blocks/records/record-dialog-projects/record-dialog-projects-2"
+    },
+    {
+      "id": "RecordDialogForm",
+      "from": "@tc96/patterns"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "RecordDialogProjects2",
+      "child": "RecordDialogForm",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-records-projects--record-dialog-projects-2"
+}

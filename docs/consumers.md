@@ -97,7 +97,7 @@ The `blocks` alias only needs to resolve when you install a block. When `helpers
 
 ## Blocks
 
-175 blocks. A block is installed and then edited. It lands in `blocks/<category>/<group>/<block>`, where the group is its name without the number, and is imported from its own folder:
+191 blocks. A block is installed and then edited. It lands in `blocks/<category>/<group>/<block>`, where the group is its name without the number, and is imported from its own folder:
 
 ```bash
 npx @tc96/cli add login-1 jobs-1
@@ -128,7 +128,7 @@ import { Jobs1 } from '@tc96/blocks/application/jobs/jobs-1'
 - `reset-password-1` Reset Password · `reset-password-2` Reset Password With Expiry · `reset-password-6` Split Reset Password
 - `signup-1` Card Sign Up · `signup-2` Minimal Sign Up · `signup-3` Trial Sign Up · `signup-6` Split Sign Up
 
-### Settings (31)
+### Settings (33)
 
 - `settings-account-1` Profile Settings · `settings-account-2` Billing Plan Settings · `settings-account-3` Invoice Settings · `settings-account-4` Account Access Settings
 - `settings-catalog-1` Tag Settings · `settings-catalog-2` SLA Settings · `settings-catalog-3` Automation Rule Settings · `settings-catalog-4` Pipeline Stage Settings · `settings-catalog-5` Project Status Settings · `settings-catalog-6` Next Action Settings · `settings-catalog-7` Loss Reason Settings · `settings-catalog-8` Bank Account Settings · `settings-catalog-9` Finance Category Settings · `settings-catalog-10` Cost Center Settings
@@ -140,17 +140,18 @@ import { Jobs1 } from '@tc96/blocks/application/jobs/jobs-1'
 - `settings-security-1` Privacy Settings
 - `settings-workspace-1` Workspace Settings · `settings-workspace-2` Member Settings
 
-### Records (36)
+### Records (41)
 
 - `document-editor-1` Document Editor · `document-editor-2` Wiki Page Editor · `document-editor-3` Contract Review Editor · `document-editor-4` Collaborative Editor · `document-editor-5` AI Writing Assistant Editor
 - `record-activity-1` Record Activity
 - `record-dialog-calendar-1` Calendar Event Dialog
 - `record-dialog-contacts-1` Contact Dialog
 - `record-dialog-documents-1` Note Dialog · `record-dialog-documents-2` Page Dialog · `record-dialog-documents-3` Weblink Dialog
-- `record-dialog-finance-1` Finance Entry Dialog · `record-dialog-finance-2` Case Expense Dialog · `record-dialog-finance-3` Court Payout Dialog · `record-dialog-finance-4` Client Money Dialog · `record-dialog-finance-5` Payment Dialog · `record-dialog-finance-6` Statement Adjustment Dialog · `record-dialog-finance-7` Account Transfer Dialog
+- `record-dialog-finance-1` Finance Entry Dialog · `record-dialog-finance-2` Case Expense Dialog · `record-dialog-finance-3` Court Payout Dialog · `record-dialog-finance-4` Client Money Dialog · `record-dialog-finance-5` Payment Dialog · `record-dialog-finance-6` Statement Adjustment Dialog · `record-dialog-finance-7` Account Transfer Dialog · `record-dialog-finance-8` Quick Expense Dialog · `record-dialog-finance-9` House Agreement Dialog
+- `record-dialog-goals-1` Savings Goal Dialog · `record-dialog-goals-2` Goal Contribution Split Dialog
 - `record-dialog-leads-1` Lead Dialog
 - `record-dialog-legal-1` Legal Matter Dialog
-- `record-dialog-projects-1` Project Dialog
+- `record-dialog-projects-1` Project Dialog · `record-dialog-projects-2` Project Date Change Dialog
 - `record-dialog-tasks-1` Task Dialog With Rows · `record-dialog-tasks-2` Inline Task Dialog
 - `record-group-1` Record Fields Group · `record-group-2` Record Items Group · `record-group-3` Record Metrics Group
 - `record-preview-1` Stacked Record Preview · `record-preview-2` Tabbed Record Preview · `record-preview-3` Document Preview
@@ -171,23 +172,24 @@ import { Jobs1 } from '@tc96/blocks/application/jobs/jobs-1'
 - `revenue-dashboard-1` Retail Revenue Dashboard
 - `team-dashboard-1` Crew Coverage Dashboard
 
-### Widgets (30)
+### Widgets (42)
 
 - `crm-widget-1` Recent Activity Widget · `crm-widget-2` Contact Widget · `crm-widget-3` Deals Widget · `crm-widget-4` Pipeline Widget · `crm-widget-5` Contact Deals Widget · `crm-widget-6` Contact Proposal Widget · `crm-widget-7` Contact Profile Widget
 - `delivery-widget-1` Delivery Widget · `delivery-widget-2` Framed Delivery Widget
-- `finance-widget-1` Budget Widget · `finance-widget-2` Cash Flow Widget · `finance-widget-3` Invoice Status Widget · `finance-widget-4` Market Share Widget · `finance-widget-5` Risk Score Widget · `finance-widget-6` Transactions Widget · `finance-widget-7` Market Movers Widget · `finance-widget-9` Balance History Widget · `finance-widget-10` Asset List Widget
+- `finance-widget-1` Budget Widget · `finance-widget-2` Cash Flow Widget · `finance-widget-3` Invoice Status Widget · `finance-widget-4` Market Share Widget · `finance-widget-5` Risk Score Widget · `finance-widget-6` Transactions Widget · `finance-widget-7` Market Movers Widget · `finance-widget-9` Balance History Widget · `finance-widget-10` Asset List Widget · `finance-widget-11` Free to Spend Widget · `finance-widget-12` Month Split Widget · `finance-widget-13` Goal Plan Widget · `finance-widget-14` House Settlement Widget · `finance-widget-15` Allowances Widget · `finance-widget-16` Expense Sorting Widget
 - `gamification-widget-1` Achievements Widget · `gamification-widget-2` Level Widget · `gamification-widget-3` Progress Footer · `gamification-widget-4` Progress Strip · `gamification-widget-5` Quests Widget · `gamification-widget-6` Streak Widget
 - `kpi-widget-1` Business Metrics Widget
 - `productivity-widget-1` Agenda Widget · `productivity-widget-2` Project Widget · `productivity-widget-3` Task Progress Widget · `productivity-widget-4` Upcoming Event Widget · `productivity-widget-5` World Clock Widget · `productivity-widget-6` Upcoming Meetings Widget · `productivity-widget-7` Framed Upcoming Meetings Widget
+- `project-widget-1` Project Update Widget · `project-widget-2` Next Milestones Widget
 - `revenue-widget-1` Sales Ranking Widget
 - `team-widget-1` Profile Widget
 
-### Data (30)
+### Data (33)
 
 - `calendar-1` Calendar
 - `crm-1` People · `crm-2` Companies · `crm-3` Leads
 - `documents-1` Document Library · `documents-2` Document Gallery
-- `finance-1` Finance Entries · `finance-2` Receivables · `finance-3` Bank Statement · `finance-4` Payment History · `finance-5` Client Money
+- `finance-1` Finance Entries · `finance-2` Receivables · `finance-3` Bank Statement · `finance-4` Payment History · `finance-5` Client Money · `finance-6` Card Installments
 - `inbox-1` Notification Inbox
 - `inventory-1` Product Inventory
 - `legal-1` Lawsuits And Cases · `legal-2` Legal Deadlines · `legal-3` Court Publications · `legal-4` Court Monitoring · `legal-5` Legal Contracts · `legal-6` Legal Fees · `legal-7` Legal Clients
@@ -196,8 +198,8 @@ import { Jobs1 } from '@tc96/blocks/application/jobs/jobs-1'
 - `modules-1` Module Tracker
 - `revenue-1` Renewals · `revenue-2` Revenue By Region
 - `support-1` Support Tickets · `support-2` Routing Rules
-- `tasks-1` Task List · `tasks-2` Tasks With Subtasks
-- `team-1` Team Members
+- `tasks-1` Task List · `tasks-2` Tasks With Subtasks · `tasks-3` Unassigned Tasks
+- `team-1` Team Members · `team-2` Team Workload
 
 ### AI & Agents (1)
 

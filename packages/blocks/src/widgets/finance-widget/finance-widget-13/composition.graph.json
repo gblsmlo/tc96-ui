@@ -1,0 +1,53 @@
+{
+  "block": "widgets/finance-widget/finance-widget-13",
+  "domains": ["fintech"],
+  "nodes": [
+    {
+      "id": "FinanceWidget13",
+      "from": "@tc96/blocks/widgets/finance-widget/finance-widget-13"
+    },
+    {
+      "id": "Widget",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "Progress",
+      "from": "@tc96/primitives/progress"
+    },
+    {
+      "id": "Slider",
+      "from": "@tc96/primitives/slider"
+    },
+    {
+      "id": "Button",
+      "from": "@tc96/primitives/button"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "FinanceWidget13",
+      "child": "Widget",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Widget",
+      "child": "Progress",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Widget",
+      "child": "Slider",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Widget",
+      "child": "Button",
+      "slot": "children",
+      "cardinality": "many"
+    }
+  ],
+  "reference": "blocks-widgets-finance--finance-widget-13"
+}

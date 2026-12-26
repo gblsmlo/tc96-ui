@@ -1,0 +1,23 @@
+{
+  "block": "widgets/finance-widget/finance-widget-12",
+  "domains": ["fintech"],
+  "nodes": [
+    {
+      "id": "FinanceWidget12",
+      "from": "@tc96/blocks/widgets/finance-widget/finance-widget-12"
+    },
+    {
+      "id": "Widget",
+      "from": "@tc96/patterns"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "FinanceWidget12",
+      "child": "Widget",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-widgets-finance--finance-widget-12"
+}

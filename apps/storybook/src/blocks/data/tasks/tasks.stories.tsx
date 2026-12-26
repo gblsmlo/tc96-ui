@@ -6,6 +6,10 @@ import {
   tasks1Parts,
   tasksPriorities,
 } from '@tc96/blocks/data/tasks/tasks-1'
+import {
+  Tasks3 as Tasks3Block,
+  type Tasks3Props,
+} from '@tc96/blocks/data/tasks/tasks-3'
 import { extendCollection } from '@tc96/patterns/collection/core'
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
 import { metaComponent } from '../../../test-utils/meta-component.ts'
@@ -16,6 +20,7 @@ import {
   expectSkeletonWhilePending,
   reloadingA11y,
 } from '../../../test-utils/reloading.ts'
+import { QueryScreen } from '../shared/query-screen.tsx'
 import {
   kinds,
   now,
@@ -33,6 +38,8 @@ import {
 } from './fixtures/tasks2.ts'
 import { tasks1DefinitionPtBr } from './fixtures/tasks-1-definition-texts.ts'
 import { tasks2DefinitionPtBr } from './fixtures/tasks-2-definition-texts.ts'
+import { unassignedProjects, unassignedTasks } from './fixtures/tasks-3.ts'
+import { tasks3DefinitionPtBr } from './fixtures/tasks-3-definition-texts.ts'
 
 const pageSize = 20
 
@@ -122,6 +129,7 @@ export function TasksScreen({ records, people, kinds, tags, state, onStateChange
   render: (args) => (
     <Tasks1 definition={tasks1DefinitionPtBr} locale="pt-BR" {...args} />
   ),
+  subcomponents: { Tasks3: metaComponent<Tasks3Props>(Tasks3Block) },
   title: 'Blocks/Data/Tasks',
 } satisfies Meta<Tasks1Props>
 
@@ -153,6 +161,47 @@ export const Tasks2: Story = {
       defaultState={{
         ...args.defaultState,
         expandedIds: firstTree ? [firstTree.id] : [],
+      }}
+    />
+  ),
+}
+
+export const Tasks3: StoryObj<Tasks3Props> = {
+  args: {
+    catalogs: { projects: unassignedProjects },
+    onAction: fn(),
+    onStateChange: fn(),
+    records: unassignedTasks,
+  },
+  name: 'Tasks3',
+  render: ({ catalogs, onAction, onStateChange, records }) => (
+    <QueryScreen
+      block={Tasks3Block}
+      catalogs={catalogs}
+      definition={tasks3DefinitionPtBr}
+      locale="pt-BR"
+      matches={(task, filter, value) =>
+        (filter === 'project' ? task.project : task.priority) === value
+      }
+      onAction={onAction}
+      onStateChange={onStateChange}
+      records={records}
+      reduce={(task, { event, payload }) => {
+        const { personId, taskId } = (payload ?? {}) as {
+          personId?: string
+          taskId?: string
+        }
+        if (taskId !== task.id) return task
+        return {
+          ...task,
+          proposedTo: event === 'propose' ? (personId ?? null) : null,
+        }
+      }}
+      sortValue={(task, sort) => {
+        if (sort === 'due') return task.dueOn ?? '9999'
+        return sort === 'priority'
+          ? tasksPriorities.indexOf(task.priority ?? 'low')
+          : task.title
       }}
     />
   ),

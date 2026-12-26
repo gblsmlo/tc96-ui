@@ -4,8 +4,10 @@ import { widgetLoadLabels } from '../../shared/widget-load-labels-texts.ts'
 const labels: FinanceWidget1Labels = {
   ...widgetLoadLabels,
   empty: 'Sem categorias',
-  limit: 'Limite',
-  spent: 'Gasto',
+  left: 'Restam {amount} de {limit}',
+  over: 'Passou {amount} de {limit}',
+  totalLeft: 'restam de {limit}',
+  totalOver: 'acima de {limit}',
   errorTitle: 'Não foi possível carregar o orçamento',
   loading: 'Carregando o orçamento',
 }

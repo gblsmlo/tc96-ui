@@ -3142,6 +3142,42 @@
     "recordDialogFinance7Schema",
     "validateFinanceTransfer"
   ],
+  "block:record-dialog-finance-8": [
+    "RecordDialogFinance8",
+    "RecordDialogFinance8Category",
+    "RecordDialogFinance8House",
+    "RecordDialogFinance8Labels",
+    "RecordDialogFinance8Props",
+    "RecordDialogFinance8Values"
+  ],
+  "block:record-dialog-finance-9": [
+    "RecordDialogFinance9",
+    "RecordDialogFinance9Labels",
+    "RecordDialogFinance9Mode",
+    "RecordDialogFinance9Person",
+    "RecordDialogFinance9Props",
+    "RecordDialogFinance9Values"
+  ],
+  "block:record-dialog-goals-1": [
+    "GoalPlan",
+    "RecordDialogGoals1",
+    "RecordDialogGoals1Labels",
+    "RecordDialogGoals1Props",
+    "RecordDialogGoals1Schema",
+    "RecordDialogGoals1Values",
+    "goalPlanByAmount",
+    "goalPlanByDate",
+    "recordDialogGoals1Schema"
+  ],
+  "block:record-dialog-goals-2": [
+    "GoalSplit",
+    "RecordDialogGoals2",
+    "RecordDialogGoals2Labels",
+    "RecordDialogGoals2Props",
+    "RecordDialogGoals2Schema",
+    "SplitGoal",
+    "recordDialogGoals2Schema"
+  ],
   "block:record-dialog-leads-1": [
     "RecordDialogLeads1",
     "RecordDialogLeads1DefaultValues",
@@ -3195,6 +3231,15 @@
     "RecordDialogProjects1Values",
     "createRecordDialogProjects1PriorityOptions",
     "createRecordDialogProjects1StatusOptions"
+  ],
+  "block:record-dialog-projects-2": [
+    "ProjectDateDependent",
+    "RecordDialogProjects2",
+    "RecordDialogProjects2Labels",
+    "RecordDialogProjects2Props",
+    "RecordDialogProjects2Schema",
+    "RecordDialogProjects2Values",
+    "recordDialogProjects2Schema"
   ],
   "block:record-dialog-tasks-1": [
     "RecordDialogTasks1",
@@ -3539,6 +3584,46 @@
     "FinanceWidget10Labels",
     "FinanceWidget10Props"
   ],
+  "block:finance-widget-11": [
+    "FinanceWidget11",
+    "FinanceWidget11Due",
+    "FinanceWidget11Labels",
+    "FinanceWidget11Props"
+  ],
+  "block:finance-widget-12": [
+    "FinanceWidget12",
+    "FinanceWidget12Labels",
+    "FinanceWidget12Part",
+    "FinanceWidget12Props"
+  ],
+  "block:finance-widget-13": [
+    "FinanceWidget13",
+    "FinanceWidget13Labels",
+    "FinanceWidget13Plan",
+    "FinanceWidget13Props"
+  ],
+  "block:finance-widget-14": [
+    "FinanceWidget14",
+    "FinanceWidget14Labels",
+    "FinanceWidget14Person",
+    "FinanceWidget14Props",
+    "FinanceWidget14Transfer"
+  ],
+  "block:finance-widget-15": [
+    "FinanceWidget15",
+    "FinanceWidget15Labels",
+    "FinanceWidget15Person",
+    "FinanceWidget15Props",
+    "FinanceWidget15Request"
+  ],
+  "block:finance-widget-16": [
+    "FinanceWidget16",
+    "FinanceWidget16Answer",
+    "FinanceWidget16Category",
+    "FinanceWidget16Expense",
+    "FinanceWidget16Labels",
+    "FinanceWidget16Props"
+  ],
   "block:gamification-widget-1": [
     "GamificationWidget1",
     "GamificationWidget1Labels",
@@ -3621,6 +3706,22 @@
     "ProductivityWidget7Labels",
     "ProductivityWidget7Meeting",
     "ProductivityWidget7Props"
+  ],
+  "block:project-widget-1": [
+    "ProjectHealth",
+    "ProjectHealthSignal",
+    "ProjectUpdate",
+    "ProjectWidget1",
+    "ProjectWidget1Labels",
+    "ProjectWidget1Props"
+  ],
+  "block:project-widget-2": [
+    "MilestoneBlocker",
+    "MilestoneState",
+    "ProjectMilestone",
+    "ProjectWidget2",
+    "ProjectWidget2Labels",
+    "ProjectWidget2Props"
   ],
   "block:revenue-widget-1": [
     "RevenueWidget1",
@@ -4036,6 +4137,15 @@
     "financeSituations",
     "formatFinanceDay",
     "parseFinanceAmount"
+  ],
+  "block:finance-6": [
+    "Finance6",
+    "Finance6PartsOptions",
+    "Finance6Props",
+    "InstallmentMonth",
+    "InstallmentPurchase",
+    "finance6Definition",
+    "finance6Parts"
   ],
   "block:inbox-1": [
     "Inbox1",
@@ -4706,6 +4816,16 @@
     "tasksSorts",
     "tasksStatuses"
   ],
+  "block:tasks-3": [
+    "TaskCandidate",
+    "TaskProposal",
+    "Tasks3",
+    "Tasks3PartsOptions",
+    "Tasks3Props",
+    "UnassignedTask",
+    "tasks3Definition",
+    "tasks3Parts"
+  ],
   "block:team-1": [
     "Team1",
     "Team1Props",
@@ -4720,6 +4840,17 @@
     "team1Definition",
     "team1Parts",
     "teamCatalogsOf"
+  ],
+  "block:team-2": [
+    "Team2",
+    "Team2Props",
+    "TeamWorkload",
+    "TeamWorkloadPartsOptions",
+    "WorkloadLevel",
+    "WorkloadWeek",
+    "team2Definition",
+    "team2Parts",
+    "workloadLevels"
   ],
   "block:chat-1": [
     "Chat1",

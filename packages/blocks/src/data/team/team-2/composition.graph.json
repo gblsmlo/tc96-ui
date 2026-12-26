@@ -1,0 +1,43 @@
+{
+  "block": "data/team/team-2",
+  "domains": ["saas"],
+  "nodes": [
+    {
+      "id": "Team2",
+      "from": "@tc96/blocks/data/team/team-2"
+    },
+    {
+      "id": "Collection",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "Avatar",
+      "from": "@tc96/primitives/avatar"
+    },
+    {
+      "id": "Meter",
+      "from": "@tc96/primitives/meter"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "Team2",
+      "child": "Collection",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Collection",
+      "child": "Avatar",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Collection",
+      "child": "Meter",
+      "slot": "children",
+      "cardinality": "many"
+    }
+  ],
+  "reference": "blocks-data-team--team-2"
+}

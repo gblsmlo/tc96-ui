@@ -27,6 +27,14 @@ import {
   RecordDialogFinance7 as RecordDialogFinance7Block,
   type RecordDialogFinance7Props,
 } from '@tc96/blocks/records/record-dialog-finance/record-dialog-finance-7'
+import {
+  RecordDialogFinance8 as RecordDialogFinance8Block,
+  type RecordDialogFinance8Props,
+} from '@tc96/blocks/records/record-dialog-finance/record-dialog-finance-8'
+import {
+  RecordDialogFinance9 as RecordDialogFinance9Block,
+  type RecordDialogFinance9Props,
+} from '@tc96/blocks/records/record-dialog-finance/record-dialog-finance-9'
 import { useState } from 'react'
 import { fn } from 'storybook/test'
 import { metaComponent } from '../../../test-utils/meta-component.ts'
@@ -60,6 +68,13 @@ import { recordDialogFinance2PtBr } from './fixtures/record-dialog-finance-2-tex
 import { recordDialogFinance3PtBr } from './fixtures/record-dialog-finance-3-texts.ts'
 import { recordDialogFinance6PtBr } from './fixtures/record-dialog-finance-6-texts.ts'
 import { recordDialogFinance7PtBr } from './fixtures/record-dialog-finance-7-texts.ts'
+import { recordDialogFinance8PtBr } from './fixtures/record-dialog-finance-8-texts.ts'
+import { recordDialogFinance9PtBr } from './fixtures/record-dialog-finance-9-texts.ts'
+import {
+  household,
+  householdExpenseCategories,
+  householdIncomes,
+} from './fixtures/household.tsx'
 import { recordDialogFinance1PtBr } from './fixtures/record-dialog-finance-1-texts.ts'
 import { recordDialogFinance4PtBr } from './fixtures/record-dialog-finance-4-texts.ts'
 import { recordDialogFinance5PtBr } from './fixtures/record-dialog-finance-5-texts.ts'
@@ -219,6 +234,35 @@ export const RecordDialogFinance7: Story = {
       {...recordDialogFinance7PtBr}
       locale="pt-BR"
       {...(args as unknown as RecordDialogFinance7Props)}
+    />
+  ),
+}
+
+export const RecordDialogFinance8: Story = {
+  args: {
+    categories: householdExpenseCategories,
+    defaultValues: { amountCents: 4200, categoryId: 'market', shared: true },
+    freeCents: 77_000,
+    house: household,
+  },
+  name: 'RecordDialogFinance8',
+  render: (args) => (
+    <RecordDialogFinance8Block
+      {...recordDialogFinance8PtBr}
+      locale="pt-BR"
+      {...(args as unknown as RecordDialogFinance8Props)}
+    />
+  ),
+}
+
+export const RecordDialogFinance9: Story = {
+  args: { defaultMode: 'income', onSave: fn(), people: householdIncomes },
+  name: 'RecordDialogFinance9',
+  render: (args) => (
+    <RecordDialogFinance9Block
+      {...recordDialogFinance9PtBr}
+      locale="pt-BR"
+      {...(args as unknown as RecordDialogFinance9Props)}
     />
   ),
 }

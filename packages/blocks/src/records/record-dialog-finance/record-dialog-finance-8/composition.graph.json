@@ -1,0 +1,43 @@
+{
+  "block": "records/record-dialog-finance/record-dialog-finance-8",
+  "domains": ["fintech"],
+  "nodes": [
+    {
+      "id": "RecordDialogFinance8",
+      "from": "@tc96/blocks/records/record-dialog-finance/record-dialog-finance-8"
+    },
+    {
+      "id": "RecordDialog",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "NumberField",
+      "from": "@tc96/primitives/number-field"
+    },
+    {
+      "id": "ToggleGroup",
+      "from": "@tc96/primitives/toggle-group"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "RecordDialogFinance8",
+      "child": "RecordDialog",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "RecordDialog",
+      "child": "NumberField",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "RecordDialog",
+      "child": "ToggleGroup",
+      "slot": "children",
+      "cardinality": "many"
+    }
+  ],
+  "reference": "blocks-records-finance--record-dialog-finance-8"
+}

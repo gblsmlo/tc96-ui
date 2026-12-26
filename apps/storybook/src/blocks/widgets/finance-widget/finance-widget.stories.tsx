@@ -11,6 +11,12 @@ import { FinanceWidget6 as FinanceWidget6Block } from '@tc96/blocks/widgets/fina
 import { FinanceWidget7 as FinanceWidget7Block } from '@tc96/blocks/widgets/finance-widget/finance-widget-7'
 import { FinanceWidget9 as FinanceWidget9Block } from '@tc96/blocks/widgets/finance-widget/finance-widget-9'
 import { FinanceWidget10 as FinanceWidget10Block } from '@tc96/blocks/widgets/finance-widget/finance-widget-10'
+import { FinanceWidget11 as FinanceWidget11Block } from '@tc96/blocks/widgets/finance-widget/finance-widget-11'
+import { FinanceWidget12 as FinanceWidget12Block } from '@tc96/blocks/widgets/finance-widget/finance-widget-12'
+import { FinanceWidget13 as FinanceWidget13Block } from '@tc96/blocks/widgets/finance-widget/finance-widget-13'
+import { FinanceWidget14 as FinanceWidget14Block } from '@tc96/blocks/widgets/finance-widget/finance-widget-14'
+import { FinanceWidget15 as FinanceWidget15Block } from '@tc96/blocks/widgets/finance-widget/finance-widget-15'
+import { FinanceWidget16 as FinanceWidget16Block } from '@tc96/blocks/widgets/finance-widget/finance-widget-16'
 import { financeWidget1PtBr } from './fixtures/finance-widget-1-texts.ts'
 import { financeWidget2PtBr } from './fixtures/finance-widget-2-texts.ts'
 import { financeWidget3PtBr } from './fixtures/finance-widget-3-texts.ts'
@@ -20,6 +26,18 @@ import { financeWidget6PtBr } from './fixtures/finance-widget-6-texts.ts'
 import { financeWidget7PtBr } from './fixtures/finance-widget-7-texts.ts'
 import { financeWidget9PtBr } from './fixtures/finance-widget-9-texts.ts'
 import { financeWidget10PtBr } from './fixtures/finance-widget-10-texts.ts'
+import { financeWidget11PtBr } from './fixtures/finance-widget-11-texts.ts'
+import { financeWidget11Args } from './fixtures/finance-widget-11.tsx'
+import { financeWidget12Args } from './fixtures/finance-widget-12.ts'
+import { financeWidget13Args } from './fixtures/finance-widget-13.ts'
+import { financeWidget12PtBr } from './fixtures/finance-widget-12-texts.ts'
+import { financeWidget13PtBr } from './fixtures/finance-widget-13-texts.ts'
+import { financeWidget14Args } from './fixtures/finance-widget-14.ts'
+import { financeWidget14PtBr } from './fixtures/finance-widget-14-texts.ts'
+import { financeWidget15Args } from './fixtures/finance-widget-15.ts'
+import { financeWidget15PtBr } from './fixtures/finance-widget-15-texts.ts'
+import { financeWidget16Args } from './fixtures/finance-widget-16.tsx'
+import { financeWidget16PtBr } from './fixtures/finance-widget-16-texts.ts'
 import { movers } from './fixtures/finance-widget-7.ts'
 import { financeWidget1Args } from './fixtures/finance-widget-1.tsx'
 import { financeWidget2Args } from './fixtures/finance-widget-2.tsx'
@@ -60,6 +78,12 @@ const meta = {
     FinanceWidget7: FinanceWidget7Block,
     FinanceWidget9: FinanceWidget9Block,
     FinanceWidget10: FinanceWidget10Block,
+    FinanceWidget11: FinanceWidget11Block,
+    FinanceWidget12: FinanceWidget12Block,
+    FinanceWidget13: FinanceWidget13Block,
+    FinanceWidget14: FinanceWidget14Block,
+    FinanceWidget15: FinanceWidget15Block,
+    FinanceWidget16: FinanceWidget16Block,
   },
   title: 'Blocks/Widgets/Finance',
 } satisfies Meta<typeof FinanceWidget1Block>
@@ -165,4 +189,40 @@ export const FinanceWidget10: StoryObj<typeof FinanceWidget10Block> = {
       />
     )
   },
+}
+
+export const FinanceWidget11: StoryObj<typeof FinanceWidget11Block> = {
+  args: { ...financeWidget11Args, onPay: fn() },
+  name: 'FinanceWidget11',
+  render: (args) => <FinanceWidget11Block {...financeWidget11PtBr} {...args} />,
+}
+
+export const FinanceWidget12: StoryObj<typeof FinanceWidget12Block> = {
+  args: financeWidget12Args,
+  name: 'FinanceWidget12',
+  render: (args) => <FinanceWidget12Block {...financeWidget12PtBr} {...args} />,
+}
+
+export const FinanceWidget13: StoryObj<typeof FinanceWidget13Block> = {
+  args: { ...financeWidget13Args, onSave: fn() },
+  name: 'FinanceWidget13',
+  render: (args) => <FinanceWidget13Block {...financeWidget13PtBr} {...args} />,
+}
+
+export const FinanceWidget14: StoryObj<typeof FinanceWidget14Block> = {
+  args: { ...financeWidget14Args, onSettle: fn() },
+  name: 'FinanceWidget14',
+  render: (args) => <FinanceWidget14Block {...financeWidget14PtBr} {...args} />,
+}
+
+export const FinanceWidget15: StoryObj<typeof FinanceWidget15Block> = {
+  args: { ...financeWidget15Args, onAnswer: fn() },
+  name: 'FinanceWidget15',
+  render: (args) => <FinanceWidget15Block {...financeWidget15PtBr} {...args} />,
+}
+
+export const FinanceWidget16: StoryObj<typeof FinanceWidget16Block> = {
+  args: { ...financeWidget16Args, onAnswer: fn() },
+  name: 'FinanceWidget16',
+  render: (args) => <FinanceWidget16Block {...financeWidget16PtBr} {...args} />,
 }

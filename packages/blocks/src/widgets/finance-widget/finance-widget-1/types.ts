@@ -8,7 +8,7 @@ import type {
 
 /** A spending category with its limit. */
 export interface BudgetCategory {
-  /** Color of the bar and its percent. Defaults to a chart color picked by position. */
+  /** Color of the icon and of its frame. Defaults to the primary color of the theme; the bar never takes it. */
   color?: string
   /** Icon shown in a frame before the label. */
   icon?: ReactNode
@@ -26,10 +26,14 @@ export interface BudgetCategory {
 export interface FinanceWidget1Labels extends WidgetLoadLabels {
   /** Text shown when there are no categories. */
   empty: ReactNode
-  /** Caption before the total limit, beside the total spent. */
-  limit: ReactNode
-  /** Caption above the total spent. */
-  spent: ReactNode
+  /** What is left of a category; `{amount}` and `{limit}` are amounts. */
+  left: string
+  /** By how much a category passed its limit; `{amount}` and `{limit}` are amounts. */
+  over: string
+  /** Beside what is left of the budget; `{limit}` is the whole budget. */
+  totalLeft: string
+  /** Beside the amount when the budget was passed; `{limit}` is the whole budget. */
+  totalOver: string
 }
 
 /** Props of `FinanceWidget1`. */

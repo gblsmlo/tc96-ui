@@ -21,6 +21,8 @@ import { finance4Definition } from './finance-4/finance-4-definition'
 import { finance4Parts } from './finance-4/finance-4-parts'
 import { finance5Definition } from './finance-5/finance-5-definition'
 import { finance5Parts } from './finance-5/finance-5-parts'
+import { finance6Definition } from './finance-6/finance-6-definition'
+import { finance6Parts } from './finance-6/finance-6-parts'
 import {
   financeAccountTypeLabels,
   financePaymentMethodLabels,
@@ -34,6 +36,7 @@ const definitions = {
   'finance-3': finance3Definition,
   'finance-4': finance4Definition,
   'finance-5': finance5Definition,
+  'finance-6': finance6Definition,
 } as const
 
 const partsOf = {
@@ -42,6 +45,7 @@ const partsOf = {
   'finance-3': finance3Parts,
   'finance-4': finance4Parts,
   'finance-5': finance5Parts,
+  'finance-6': finance6Parts,
 } as const
 
 type FinanceBlock = keyof typeof definitions

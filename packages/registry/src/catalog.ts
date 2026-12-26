@@ -537,6 +537,34 @@ export const blockCatalog = {
       'Creates or edits a transfer between two accounts, with the amount as the title.',
     domain: 'finance',
   },
+  'record-dialog-finance-8': {
+    category: 'records',
+    title: 'Quick Expense Dialog',
+    description:
+      'Notes an expense with an amount, a category and whose it is, and shows what is still free after it.',
+    domain: 'finance',
+  },
+  'record-dialog-finance-9': {
+    category: 'records',
+    title: 'House Agreement Dialog',
+    description:
+      'Sets how a house splits its expenses, equally, by income or by hand, with what each person pays of every hundred.',
+    domain: 'finance',
+  },
+  'record-dialog-goals-1': {
+    category: 'records',
+    title: 'Savings Goal Dialog',
+    description:
+      'Creates a goal from its cost and its date, and answers with the amount of a month.',
+    domain: 'finance',
+  },
+  'record-dialog-goals-2': {
+    category: 'records',
+    title: 'Goal Contribution Split Dialog',
+    description:
+      'Splits money left over between the goals, shows when each one ends and keeps the rest as a cushion.',
+    domain: 'finance',
+  },
   'record-dialog-leads-1': {
     category: 'records',
     title: 'Lead Dialog',
@@ -556,6 +584,13 @@ export const blockCatalog = {
     title: 'Project Dialog',
     description:
       'Creates a project with status, priority, lead, dates and optional properties.',
+    domain: 'projects',
+  },
+  'record-dialog-projects-2': {
+    category: 'records',
+    title: 'Project Date Change Dialog',
+    description:
+      'Asks to move the target date of a project, with the reason, who approves, how much it moves and what moves together.',
     domain: 'projects',
   },
   'record-dialog-tasks-1': {
@@ -756,14 +791,14 @@ export const blockCatalog = {
     category: 'widgets',
     title: 'Budget Widget',
     description:
-      'A card with the total spent against the limit and one meter per category.',
+      'A card with what is left of the budget and one meter per category.',
     domain: 'finance',
   },
   'finance-widget-2': {
     category: 'widgets',
     title: 'Cash Flow Widget',
     description:
-      'A card with income, expenses and net totals over a bar chart by period.',
+      'A card with the net result over a bar chart of income and expenses by period.',
     domain: 'finance',
   },
   'finance-widget-3': {
@@ -811,6 +846,48 @@ export const blockCatalog = {
     title: 'Asset List Widget',
     description:
       'A card with a list of assets, each with its value and a badge with its change.',
+    domain: 'finance',
+  },
+  'finance-widget-11': {
+    category: 'widgets',
+    title: 'Free to Spend Widget',
+    description:
+      'A card with what is free to spend, what that gives in a day and the one bill that asks for an action.',
+    domain: 'finance',
+  },
+  'finance-widget-12': {
+    category: 'widgets',
+    title: 'Month Split Widget',
+    description:
+      'A card with the total of a month as one stack, each row as tall as its part.',
+    domain: 'finance',
+  },
+  'finance-widget-13': {
+    category: 'widgets',
+    title: 'Goal Plan Widget',
+    description:
+      'A card where a slider sets when a goal ends and the amount of a month follows.',
+    domain: 'finance',
+  },
+  'finance-widget-14': {
+    category: 'widgets',
+    title: 'House Settlement Widget',
+    description:
+      'A card with who pays whom to even out a house, over what each person paid against their part.',
+    domain: 'finance',
+  },
+  'finance-widget-15': {
+    category: 'widgets',
+    title: 'Allowances Widget',
+    description:
+      'A card with one column per person, as full as the allowance left, and a request to answer.',
+    domain: 'finance',
+  },
+  'finance-widget-16': {
+    category: 'widgets',
+    title: 'Expense Sorting Widget',
+    description:
+      'A card that asks about one expense at a time, its category and whether it is shared.',
     domain: 'finance',
   },
   'gamification-widget-1': {
@@ -903,6 +980,20 @@ export const blockCatalog = {
     description:
       'The upcoming meetings with the title of each on a frame around its card.',
   },
+  'project-widget-1': {
+    category: 'widgets',
+    title: 'Project Update Widget',
+    description:
+      'A card with the last written update of a project: health, the decision it needs and a notice when the tasks disagree.',
+    domain: 'projects',
+  },
+  'project-widget-2': {
+    category: 'widgets',
+    title: 'Next Milestones Widget',
+    description:
+      'A card with the next dates of a project and, on a blocked one, what is missing, who can clear it and for how long it waits.',
+    domain: 'projects',
+  },
   'revenue-widget-1': {
     category: 'widgets',
     domain: 'revenue',
@@ -990,6 +1081,13 @@ export const blockCatalog = {
     category: 'data',
     title: 'Client Money',
     description: 'The balance held for each client.',
+    domain: 'finance',
+  },
+  'finance-6': {
+    category: 'data',
+    title: 'Card Installments',
+    description:
+      'The purchases in installments and what they still owe, under the load of the next months, which also tries a new purchase.',
     domain: 'finance',
   },
   'inbox-1': {
@@ -1111,11 +1209,25 @@ export const blockCatalog = {
       'Tasks that expand into their sub-tasks and have a toggle to complete each one.',
     domain: 'tasks',
   },
+  'tasks-3': {
+    category: 'data',
+    title: 'Unassigned Tasks',
+    description:
+      'The tasks with no one on them, each with the people who could take it, why and how busy they are.',
+    domain: 'tasks',
+  },
   'team-1': {
     category: 'data',
     title: 'Team Members',
     description:
       'The members with role, team and priority, and a switch for the paused ones.',
+    domain: 'team',
+  },
+  'team-2': {
+    category: 'data',
+    title: 'Team Workload',
+    description:
+      'The people of a team by load: this week against their capacity, the next weeks, time off and tasks with no estimate.',
     domain: 'team',
   },
   'chat-1': {

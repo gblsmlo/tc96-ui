@@ -6,7 +6,9 @@ export const defaultFinanceWidget1Labels: Omit<
 > = {
   empty: 'No categories',
   errorTitle: 'Could not load the budget',
-  limit: 'Limit',
+  left: '{amount} left of {limit}',
   loading: 'Loading the budget',
-  spent: 'Spent',
+  over: '{amount} over {limit}',
+  totalLeft: 'left of {limit}',
+  totalOver: 'over {limit}',
 }
