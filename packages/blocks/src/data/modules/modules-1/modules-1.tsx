@@ -18,7 +18,7 @@ export type Modules1Props<
   definition?: D
   /** Overrides the default `modules1Parts` map, typically produced with `defineCollectionParts`. */
   parts?: CollectionParts<NoInfer<D>, ModulePartsOptions>
-  /** The search text; when set, the toolbar shows the search field, which reports the `search` event on every keystroke. */
+  /** The search text; when set, the toolbar shows the search field, which reports the `search` event on submit and when emptied. */
   search?: string
 }
 

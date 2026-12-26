@@ -15,8 +15,8 @@
       "from": "@tc96/primitives/avatar"
     },
     {
-      "id": "Input",
-      "from": "@tc96/primitives/input"
+      "id": "CollectionSearchField",
+      "from": "@tc96/patterns"
     }
   ],
   "edges": [
@@ -34,7 +34,7 @@
     },
     {
       "parent": "Modules1",
-      "child": "Input",
+      "child": "CollectionSearchField",
       "slot": "children",
       "cardinality": "one"
     }

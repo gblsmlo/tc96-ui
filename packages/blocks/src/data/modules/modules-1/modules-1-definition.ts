@@ -40,6 +40,7 @@ export const modules1Definition = defineCollection({
   create: {},
   pagination: true,
   pageSizes: [10, 20, 50],
+  defaults: { pageSize: 20 },
   density: true,
   labels: {
     columns: columnLabels,

@@ -19,8 +19,8 @@
       "from": "@tc96/primitives/button"
     },
     {
-      "id": "Input",
-      "from": "@tc96/primitives/input"
+      "id": "CollectionSearchField",
+      "from": "@tc96/patterns"
     }
   ],
   "edges": [
@@ -44,7 +44,7 @@
     },
     {
       "parent": "Support1",
-      "child": "Input",
+      "child": "CollectionSearchField",
       "slot": "children",
       "cardinality": "one"
     }

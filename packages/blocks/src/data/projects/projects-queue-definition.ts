@@ -32,8 +32,8 @@ export const projectsQueueDefinition = defineCollection({
   },
   create: {},
   pagination: true,
-  pageSizes: [5, 10, 20],
-  defaults: { pageSize: 5, showSubRecords: true },
+  pageSizes: [10, 20, 50],
+  defaults: { pageSize: 20, showSubRecords: true },
   labels: {
     columns: {
       task: 'Task',

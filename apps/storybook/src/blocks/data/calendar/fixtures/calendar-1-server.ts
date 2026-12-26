@@ -219,7 +219,7 @@ export function pageOfEntries(
   records: CalendarEntry[]
   total: number
 } {
-  const size = pageSize ?? 10
+  const size = pageSize ?? 20
   const pageCount = Math.max(1, Math.ceil(entries.length / size))
   if (layout === 'calendar')
     return {

@@ -9,7 +9,6 @@ import {
   UsersIcon,
   WarningIcon,
 } from '@phosphor-icons/react'
-import { Button } from '@tc96/primitives/button'
 import { formatAmount } from '@tc96/core/helpers/format'
 import { IconFrame } from '@tc96/primitives/icon-frame'
 import type {
@@ -17,9 +16,9 @@ import type {
   CollectionSlotProps,
 } from '@tc96/patterns/collection/parts'
 import { Switch } from '@tc96/primitives/switch'
-import { ToolbarButton } from '@tc96/primitives/toolbar'
 import { cn } from '@tc96/utils'
 import type { ComponentType } from 'react'
+import { DataCollectionToolbarButton } from '../../shared/collection/data-collection-toolbar-button'
 import { DataSelect } from '../../shared/properties/data-properties'
 import type { support2Definition } from './support-2-definition'
 import type {
@@ -188,15 +187,14 @@ export function SupportRulesResetOrder({
 }: CollectionSlotProps<typeof support2Definition, SupportRulesPartsOptions>) {
   if (options.orderChanged === undefined) return null
   return (
-    <ToolbarButton
+    <DataCollectionToolbarButton
       disabled={!options.orderChanged}
       onClick={() =>
         report({ event: 'resetOrder', payload: null, type: 'event' })
       }
-      render={<Button type="button" variant="outline" />}
     >
       <ArrowCounterClockwiseIcon aria-hidden="true" />
       {texts.resetOrder}
-    </ToolbarButton>
+    </DataCollectionToolbarButton>
   )
 }

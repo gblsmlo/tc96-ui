@@ -7,8 +7,8 @@ import type {
   CollectionProps,
 } from '@tc96/patterns/collection/parts'
 import { type ReactNode, useMemo } from 'react'
+import { orderByGroup } from '../../shared/collection/order-by-group'
 import { createRevenueFormat } from '../shared/revenue-format'
-import { sortByRegion } from './region-summary'
 import { revenue2Definition } from './revenue-2-definition'
 import { revenue2Parts } from './revenue-2-parts'
 import type {
@@ -33,7 +33,7 @@ export type Revenue2Props<
   currency?: string
   /** The groups, in display order. Records are drawn in this order, and a record whose `regionId` names no region gets no group row. */
   regions: readonly RevenueRegion[]
-  /** The search text; when set, the toolbar shows the search field, which reports the `search` event on every keystroke. */
+  /** The search text; when set, the toolbar shows the search field, which reports the `search` event on submit and when emptied. */
   search?: string
 }
 
@@ -55,9 +55,10 @@ export function Revenue2<
   } = props as unknown as Revenue2Props
   const rows = useMemo(
     () =>
-      sortByRegion(
+      orderByGroup(
         records,
         regions.map((region) => region.id),
+        (record) => record.regionId,
       ).map((record) => ({ ...record, openable: record.openable === true })),
     [records, regions],
   )

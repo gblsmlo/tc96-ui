@@ -74,9 +74,11 @@ export const legal2Definition = defineCollection({
   edits: ['status', 'ownerId'],
   create: {},
   pagination: true,
+  pageSizes: [10, 20, 50],
   selection: true,
   savePreference: true,
   defaults: {
+    pageSize: 20,
     view: 'all',
     sort: { id: 'recent', direction: 'asc' },
     visibleColumns: [

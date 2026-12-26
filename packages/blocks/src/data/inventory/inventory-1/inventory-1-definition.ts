@@ -36,6 +36,8 @@ export const inventory1Definition = defineCollection({
   },
   create: {},
   pagination: true,
+  pageSizes: [10, 20, 50],
+  defaults: { pageSize: 20 },
   labels: {
     columns: {
       product: 'Product',

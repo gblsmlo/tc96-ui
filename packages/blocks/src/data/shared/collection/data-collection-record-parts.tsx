@@ -13,10 +13,8 @@ import {
 } from '@tc96/patterns/kanban-card/components/kanban-card'
 import {
   ListRow,
-  ListRowAction,
   ListRowBody,
   ListRowDescription,
-  ListRowField,
   ListRowHeader,
   ListRowLeading,
   ListRowOpenTrigger,
@@ -24,7 +22,6 @@ import {
   ListRowTitle,
   ListRowTrailing,
 } from '@tc96/patterns/list-view/components/list-row'
-import { cn } from '@tc96/utils'
 import { Fragment, type ReactNode } from 'react'
 
 /** Renders the caption part of `DataCollection`. Takes prepared data through props; it never fetches or persists. */
@@ -64,33 +61,6 @@ export function DataCollectionTitleCell({
   )
 }
 
-/** One trailing field of a `DataCollection` list row, at the width of its header column. */
-export function DataCollectionListField({
-  children,
-  className,
-  columnId,
-  width,
-}: Readonly<{
-  /** The field to show. */
-  children?: ReactNode
-  /** Width class shared with the header cell of the column. */
-  className?: string
-  /** Id of the column the field belongs to. */
-  columnId: string
-  /** Width in pixels of the header cell of the column. */
-  width?: number
-}>) {
-  return (
-    <span
-      className={cn('flex min-w-0 shrink-0', className)}
-      data-column-id={columnId}
-      style={width === undefined ? undefined : { width }}
-    >
-      {children}
-    </span>
-  )
-}
-
 export interface DataCollectionListRowSelection {
   checked: boolean
   label: string
@@ -98,11 +68,9 @@ export interface DataCollectionListRowSelection {
 }
 
 export interface DataCollectionListRowProps {
-  /** Actions rendered at the end of the row or toolbar. */
-  actions?: ReactNode
   /** Secondary text under the title. */
   caption?: readonly string[]
-  /** Fields shown on the row or card, in order. */
+  /** The `fields` a list renderer receives. */
   fields?: ReactNode
   /** Icon rendered before the text. */
   icon?: ReactNode
@@ -120,7 +88,6 @@ export interface DataCollectionListRowProps {
 
 /** Renders the list row part of `DataCollection`. Takes prepared data through props; it never fetches or persists. */
 export function DataCollectionListRow({
-  actions,
   caption,
   fields,
   icon,
@@ -173,12 +140,7 @@ export function DataCollectionListRow({
           </ListRowDescription>
         ) : null}
       </ListRowBody>
-      {fields || actions ? (
-        <ListRowTrailing>
-          {fields ? <ListRowField always>{fields}</ListRowField> : null}
-          {actions ? <ListRowAction>{actions}</ListRowAction> : null}
-        </ListRowTrailing>
-      ) : null}
+      {fields ? <ListRowTrailing>{fields}</ListRowTrailing> : null}
     </ListRow>
   )
 }

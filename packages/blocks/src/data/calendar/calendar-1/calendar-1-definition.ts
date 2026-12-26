@@ -112,7 +112,7 @@ export const calendar1Definition = defineCollection({
   selection: true,
   savePreference: true,
   defaults: {
-    pageSize: 10,
+    pageSize: 20,
     groupBy: 'day',
     sort: { id: 'when', direction: 'asc' },
     visibleColumns: ['title', 'modality', 'when', 'location'],

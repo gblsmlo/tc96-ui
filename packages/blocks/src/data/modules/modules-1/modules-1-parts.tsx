@@ -7,7 +7,7 @@ import {
   ModuleStatusCell,
   ModuleWindowCell,
 } from './modules-cells'
-import { ModuleSearch } from './modules-slots'
+import { DataCollectionSearch } from '../../shared/collection/data-collection-search'
 import type { ModulePartsOptions } from './types'
 
 export const modules1Parts = defineCollectionParts<
@@ -21,6 +21,6 @@ export const modules1Parts = defineCollectionParts<
     status: ModuleStatusCell,
   },
   icons: { status: PulseIcon },
-  slots: { toolbarStart: ModuleSearch },
+  slots: { toolbarStart: DataCollectionSearch },
   options: {},
 })

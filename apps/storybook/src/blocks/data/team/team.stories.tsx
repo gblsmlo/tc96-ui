@@ -182,13 +182,13 @@ const dataRows = (table: HTMLElement) =>
 export const ShowsTheFirstPage: Story = {
   play: async ({ args, canvasElement }) => {
     const table = await tableOf(canvasElement)
-    await expect(dataRows(table)).toHaveLength(10)
+    await expect(dataRows(table)).toHaveLength(12)
     await expect(
       within(table).queryByRole('columnheader', {
         name: team1DefinitionPtBr.labels.columns.location,
       }),
     ).toBeNull()
-    await expect(within(canvasElement).getByText('1–10 de 12')).toBeVisible()
+    await expect(within(canvasElement).getByText('1–12 de 12')).toBeVisible()
     await expect(
       within(table).queryByRole('button', { name: /^Abrir / }),
     ).toBeNull()
@@ -302,14 +302,22 @@ export const FilterReportsOnce: Story = {
   tags: ['!dev', '!autodocs'],
 }
 
+const pickPageSize = async (canvasElement: HTMLElement, size: string) => {
+  await userEvent.click(
+    within(canvasElement).getByRole('combobox', { name: 'Linhas por página' }),
+  )
+  await userEvent.click(await screen.findByRole('option', { name: size }))
+}
+
 export const PageReportsOnce: Story = {
   play: async ({ args, canvasElement }) => {
     const canvas = within(canvasElement)
+    await pickPageSize(canvasElement, '10')
     await userEvent.click(
       canvas.getByRole('button', { name: 'Próxima página' }),
     )
-    await expect(args.onStateChange).toHaveBeenCalledTimes(1)
-    await expect(args.onStateChange).toHaveBeenCalledWith(
+    await expect(args.onStateChange).toHaveBeenCalledTimes(2)
+    await expect(args.onStateChange).toHaveBeenLastCalledWith(
       expect.objectContaining({ page: 2, pageSize: 10 }),
       { page: 2, type: 'page' },
     )
@@ -322,11 +330,8 @@ export const PageReportsOnce: Story = {
 export const PageSizeReportsOnce: Story = {
   play: async ({ args, canvasElement }) => {
     const canvas = within(canvasElement)
-    await userEvent.click(
-      canvas.getByRole('button', { name: 'Próxima página' }),
-    )
     const size = canvas.getByRole('combobox', { name: 'Linhas por página' })
-    await expect(size).toHaveTextContent('10')
+    await expect(size).toHaveTextContent('20')
     await userEvent.click(size)
     const options = await screen.findAllByRole('option')
     await expect(options.map((option) => option.textContent)).toEqual([
@@ -334,15 +339,15 @@ export const PageSizeReportsOnce: Story = {
       '20',
       '50',
     ])
-    await userEvent.click(await screen.findByRole('option', { name: '20' }))
-    await expect(args.onStateChange).toHaveBeenCalledTimes(2)
+    await userEvent.click(await screen.findByRole('option', { name: '10' }))
+    await expect(args.onStateChange).toHaveBeenCalledTimes(1)
     await expect(args.onStateChange).toHaveBeenLastCalledWith(
-      expect.objectContaining({ page: 1, pageSize: 20 }),
-      { pageSize: 20, type: 'pageSize' },
+      expect.objectContaining({ page: 1, pageSize: 10 }),
+      { pageSize: 10, type: 'pageSize' },
     )
     await expect(args.onAction).not.toHaveBeenCalled()
-    await waitFor(() => expect(canvas.getByText('1–12 de 12')).toBeVisible())
-    await expect(dataRows(await tableOf(canvasElement))).toHaveLength(12)
+    await waitFor(() => expect(canvas.getByText('1–10 de 12')).toBeVisible())
+    await expect(dataRows(await tableOf(canvasElement))).toHaveLength(10)
   },
   tags: ['!dev', '!autodocs'],
 }

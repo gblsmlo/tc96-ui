@@ -857,6 +857,7 @@ export const ptBRDictionary: Readonly<Record<string, string>> = {
   State: 'Estadual',
   Statement: 'Extrato',
   'Statement controls': 'Controles do extrato',
+  'Routing rules pagination': 'Paginação das regras de roteamento',
   'Statement pagination': 'Paginação do extrato',
   Stock: 'Estoque',
   Subject: 'Objeto',

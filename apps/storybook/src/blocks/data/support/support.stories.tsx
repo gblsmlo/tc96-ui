@@ -15,7 +15,7 @@ import { owners, rules, tickets } from './fixtures/support.ts'
 import { support1DefinitionPtBr } from './fixtures/support-1-definition-texts.ts'
 import { support2DefinitionPtBr } from './fixtures/support-2-definition-texts.ts'
 
-const pageSize = 10
+const pageSize = 20
 
 const meta = {
   args: {
@@ -98,7 +98,7 @@ function RoutingRules({ onAction, ...props }: Support2Props) {
 type RulesStory = StoryObj<Support2Props>
 
 const routingRules = {
-  args: { records: rules },
+  args: { pageCount: 1, records: rules, total: rules.length },
   render: (args) => (
     <Support2Block
       definition={support2DefinitionPtBr}
@@ -227,7 +227,7 @@ export const SearchReportsTheEvent: Story = {
   play: async ({ args, canvasElement }) => {
     await userEvent.type(
       within(canvasElement).getByRole('searchbox', { name: 'Buscar chamados' }),
-      'S',
+      'S{Enter}',
     )
     await expect(args.onAction).toHaveBeenCalledOnce()
     await expect(args.onAction).toHaveBeenCalledWith({
@@ -240,7 +240,12 @@ export const SearchReportsTheEvent: Story = {
 }
 
 export const PaginationReportsThePage: Story = {
-  args: { definition: support1DefinitionPtBr },
+  args: {
+    defaultState: { pageSize: 10 },
+    definition: support1DefinitionPtBr,
+    pageCount: 2,
+    records: tickets.slice(0, 10),
+  },
   play: async ({ args, canvasElement }) => {
     const canvas = within(canvasElement)
     await expect(canvas.getByText('1–10 de 11')).toBeVisible()
@@ -265,11 +270,11 @@ export const PageSizeReportsOneChange: Story = {
         name: 'Linhas por página',
       }),
     )
-    await userEvent.click(await screen.findByRole('option', { name: '20' }))
+    await userEvent.click(await screen.findByRole('option', { name: '50' }))
     await expect(args.onStateChange).toHaveBeenCalledOnce()
     await expect(args.onStateChange).toHaveBeenCalledWith(
-      expect.objectContaining({ page: 1, pageSize: 20 }),
-      { pageSize: 20, type: 'pageSize' },
+      expect.objectContaining({ page: 1, pageSize: 50 }),
+      { pageSize: 50, type: 'pageSize' },
     )
     await expect(args.onAction).not.toHaveBeenCalled()
   },

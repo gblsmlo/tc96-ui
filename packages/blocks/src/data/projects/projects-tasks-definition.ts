@@ -32,7 +32,17 @@ export const projectsTasksDefinition = defineCollection({
     label: 'title',
     subRecords: { field: 'subtasks' },
   },
-  layouts: { datatable: true, kanban: { groupBy: 'status' } },
+  layouts: {
+    datatable: true,
+    kanban: {
+      groupBy: 'status',
+      fields: [
+        { id: 'due', interactive: true },
+        { id: 'priority', interactive: true },
+        { id: 'tags', interactive: true },
+      ],
+    },
+  },
   views: { all: true, saved: true },
   columns: [
     { id: 'title', size: 360, loading: 'title' },
@@ -75,9 +85,10 @@ export const projectsTasksDefinition = defineCollection({
   events: { search: collectionType<string>() },
   create: {},
   pagination: true,
+  pageSizes: [10, 20, 50],
   selection: true,
   savePreference: true,
-  defaults: { sort: { id: 'newest', direction: 'desc' } },
+  defaults: { pageSize: 20, sort: { id: 'newest', direction: 'desc' } },
   labels: {
     columns: {
       title: 'Task',

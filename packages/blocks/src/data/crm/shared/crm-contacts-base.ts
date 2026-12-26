@@ -7,7 +7,15 @@ import {
 } from './crm-contacts-options'
 
 export const crmContactsBase = {
-  layouts: { list: true, datatable: true },
+  layouts: {
+    list: {
+      fields: [
+        { id: 'phone', width: 'w-40' },
+        { id: 'tags', width: 'w-20' },
+      ],
+    },
+    datatable: true,
+  },
   views: { items: crmContactsVariants, saved: true },
   sorts: crmContactsSorts,
   filters: {
@@ -18,6 +26,7 @@ export const crmContactsBase = {
   events: { search: collectionType<string>() },
   create: {},
   pagination: true,
+  pageSizes: [10, 20, 50],
   selection: true,
   savePreference: true,
 } as const

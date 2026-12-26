@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { sortByRegion, summarizeRegion } from './region-summary'
+import { summarizeRegion } from './region-summary'
 import type { RevenueRegionsAccount } from './types'
 
 const account = (
@@ -45,20 +45,5 @@ describe('summarizeRegion', () => {
       nextRenewal: null,
       nrr: null,
     })
-  })
-})
-
-describe('sortByRegion', () => {
-  test('follows the region order and keeps the order inside a region', () => {
-    const sorted = sortByRegion(
-      [
-        account('a', 1, 1, '2026-01-01', 'emea'),
-        account('b', 1, 1, '2026-01-01', 'na'),
-        account('c', 1, 1, '2026-01-01', 'emea'),
-        account('d', 1, 1, '2026-01-01', 'other'),
-      ],
-      ['na', 'emea'],
-    )
-    expect(sorted.map((item) => item.id)).toEqual(['b', 'a', 'c', 'd'])
   })
 })

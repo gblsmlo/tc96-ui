@@ -5,18 +5,10 @@ import {
   KanbanCard,
   KanbanCardBody,
   KanbanCardDescription,
-  KanbanCardField,
-  KanbanCardFieldLabel,
-  KanbanCardFieldValue,
   KanbanCardHeader,
   KanbanCardOpenTrigger,
   KanbanCardTitle,
 } from '@tc96/patterns/kanban-card/components/kanban-card'
-import {
-  ProjectsTasksDueCell,
-  ProjectsTasksPriorityCell,
-  ProjectsTasksTagsCell,
-} from './projects-tasks-cells'
 import type { projectsTasksDefinition } from './projects-tasks-definition'
 import type { ProjectsTasksPartsOptions } from './types'
 
@@ -25,15 +17,13 @@ type ProjectsTasksRecordProps = CollectionRecordProps<
   ProjectsTasksPartsOptions
 >
 
-const cardFields = [
-  { Cell: ProjectsTasksDueCell, id: 'due' },
-  { Cell: ProjectsTasksPriorityCell, id: 'priority' },
-  { Cell: ProjectsTasksTagsCell, id: 'tags' },
-] as const
-
-/** Renders a task as a Kanban card: the title that opens it, the description and Payment due, Priority and Tags, each editable in place. */
-export function ProjectsTasksKanbanCard(props: ProjectsTasksRecordProps) {
-  const { labels, record, report, texts } = props
+/** Renders a task as a Kanban card: the title that opens it, the description and the `fields` the collection draws from `layouts.kanban`, each editable in place. */
+export function ProjectsTasksKanbanCard({
+  fields,
+  record,
+  report,
+  texts,
+}: ProjectsTasksRecordProps) {
   return (
     <KanbanCard interactive>
       <KanbanCardOpenTrigger
@@ -48,16 +38,7 @@ export function ProjectsTasksKanbanCard(props: ProjectsTasksRecordProps) {
           {record.description ? <span>{record.description}</span> : null}
         </KanbanCardDescription>
       </KanbanCardHeader>
-      <KanbanCardBody>
-        {cardFields.map(({ Cell, id }) => (
-          <KanbanCardField key={id}>
-            <KanbanCardFieldLabel>{labels.columns[id]}</KanbanCardFieldLabel>
-            <KanbanCardFieldValue interactive>
-              <Cell {...props} variant="plain" />
-            </KanbanCardFieldValue>
-          </KanbanCardField>
-        ))}
-      </KanbanCardBody>
+      <KanbanCardBody>{fields}</KanbanCardBody>
     </KanbanCard>
   )
 }

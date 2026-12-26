@@ -10,6 +10,7 @@ import type {
   CollectionProps,
 } from '@tc96/patterns/collection/parts'
 import { type ReactNode, useMemo, useState } from 'react'
+import { orderByGroup } from '../shared/collection/order-by-group'
 import {
   projectsNoChoice,
   projectsPriorityChoices,
@@ -26,7 +27,6 @@ import type {
   ProjectsQueueViewCounts,
   ProjectsTask,
   ProjectsTasksPartsOptions,
-  ProjectsTasksRow,
 } from './types'
 
 type ProjectsViews = typeof projectsViews
@@ -62,7 +62,7 @@ export type ProjectsQueueProps<
   ProjectsQueuePartsOptions,
   ProjectsQueueTask
 > & {
-  /** The search text; when set, the toolbar shows the search field, which reports the `search` event on every keystroke. */
+  /** The search text; when set, the toolbar shows the search field, which reports the `search` event on submit and when emptied. */
   search?: string
   /** The selected tab; when set, the All, Ativas and Backlog tabs show under the toolbar and report the `view` event. */
   view?: ProjectsQueueView
@@ -186,12 +186,7 @@ function ProjectsTasks({
       typeof grouping.options === 'string'
         ? mountedCatalogs[grouping.options].map(({ id }) => id)
         : grouping.options
-    const rank = new Map<string, number>(
-      options.map((id, index) => [id, index]),
-    )
-    const rankOf = (row: ProjectsTasksRow) =>
-      rank.get(row[grouping.field]) ?? rank.size
-    return [...rows].sort((a, b) => rankOf(a) - rankOf(b))
+    return orderByGroup(rows, options, (row) => row[grouping.field])
   }, [activeDefinition, groupBy, layout, mountedCatalogs, rows])
   const base = parts ?? projectsParts.tasks
   const mountedParts = useMemo(

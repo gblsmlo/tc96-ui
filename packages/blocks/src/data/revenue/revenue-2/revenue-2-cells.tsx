@@ -14,12 +14,10 @@ import type {
   CollectionTableGroupProps,
 } from '@tc96/patterns/collection/parts'
 import { Avatar, AvatarFallback, AvatarImage } from '@tc96/primitives/avatar'
-import { Button } from '@tc96/primitives/button'
 import { IconFrame } from '@tc96/primitives/icon-frame'
-import { Input } from '@tc96/primitives/input'
 import { defineStatusAppearance } from '@tc96/primitives/lib/vocabulary'
-import { ToolbarButton } from '@tc96/primitives/toolbar'
 import { cn } from '@tc96/utils'
+import { DataCollectionToolbarButton } from '../../shared/collection/data-collection-toolbar-button'
 import {
   DataDate,
   DataSelect,
@@ -234,28 +232,6 @@ export function RevenueRegionsGroupCell({
   ) : null
 }
 
-/** The search field of the toolbar, drawn only when `options.search` is set: it shows that text and reports the `search` event on every keystroke. */
-export function RevenueRegionsSearch({
-  options,
-  report,
-  texts,
-}: RegionsSlotProps) {
-  if (options.search === undefined) return null
-  return (
-    <Input
-      aria-label={texts.search}
-      className="w-40 max-w-64 sm:w-64"
-      data-slot="revenue-regions-search"
-      onChange={(event) =>
-        report({ event: 'search', payload: event.target.value, type: 'event' })
-      }
-      placeholder={texts.search}
-      type="search"
-      value={options.search}
-    />
-  )
-}
-
 /** Expand all or Collapse all, while the table is grouped and `options.collapsible` is set, reporting the `collapseGroups` event with the next collapsed region ids; Export, with `options.exportable`, reporting the `export` event. */
 export function RevenueRegionsToolbarActions({
   options,
@@ -277,7 +253,7 @@ export function RevenueRegionsToolbarActions({
   return (
     <>
       {collapsible ? (
-        <ToolbarButton
+        <DataCollectionToolbarButton
           onClick={() =>
             report({
               event: 'collapseGroups',
@@ -285,22 +261,20 @@ export function RevenueRegionsToolbarActions({
               type: 'event',
             })
           }
-          render={<Button type="button" variant="outline" />}
         >
           <ToggleIcon aria-hidden="true" />
           {allCollapsed ? texts.expandAll : texts.collapseAll}
-        </ToolbarButton>
+        </DataCollectionToolbarButton>
       ) : null}
       {options.exportable ? (
-        <ToolbarButton
+        <DataCollectionToolbarButton
           onClick={() =>
             report({ event: 'export', payload: null, type: 'event' })
           }
-          render={<Button type="button" variant="outline" />}
         >
           <DownloadSimpleIcon aria-hidden="true" />
           {texts.export}
-        </ToolbarButton>
+        </DataCollectionToolbarButton>
       ) : null}
     </>
   )

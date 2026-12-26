@@ -26,7 +26,11 @@ export const crm1Definition = defineCollection({
     { id: 'tags', size: 220, loading: 'badge' },
   ],
   actions: crmContactsArchiveActions,
-  defaults: { view: 'people', sort: { id: 'name', direction: 'asc' } },
+  defaults: {
+    pageSize: 20,
+    view: 'people',
+    sort: { id: 'name', direction: 'asc' },
+  },
   labels: {
     ...crmContactsLabels,
     columns: {

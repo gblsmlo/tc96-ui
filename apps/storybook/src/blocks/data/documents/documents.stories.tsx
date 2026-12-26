@@ -18,7 +18,8 @@ import {
 import { documents1DefinitionPtBr } from './fixtures/documents-1-definition-texts.ts'
 import { documents2DefinitionPtBr } from './fixtures/documents-2-definition-texts.ts'
 
-const pageSize = 12
+const pageSize = 20
+const galleryPageSize = 12
 
 const meta = {
   args: {
@@ -61,6 +62,10 @@ type Story = StoryObj<typeof meta>
 export const Documents1: Story = { name: 'Documents1' }
 
 export const Documents2: Story = {
+  args: {
+    pageCount: Math.ceil(records.length / galleryPageSize),
+    records: records.slice(0, galleryPageSize),
+  },
   name: 'Documents2',
   render: (args) => (
     <Documents2Block

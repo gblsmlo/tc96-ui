@@ -29,7 +29,11 @@ export const crm2Definition = defineCollection({
     sector: { on: 'selection', choices: 'sectors', icon: 'sector' },
     ...crmContactsArchiveActions,
   },
-  defaults: { view: 'companies', sort: { id: 'name', direction: 'asc' } },
+  defaults: {
+    pageSize: 20,
+    view: 'companies',
+    sort: { id: 'name', direction: 'asc' },
+  },
   labels: {
     ...crmContactsLabels,
     columns: {

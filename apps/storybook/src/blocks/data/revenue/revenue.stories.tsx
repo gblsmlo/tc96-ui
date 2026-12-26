@@ -14,7 +14,7 @@ import { accounts, regions, renewals, savedViews } from './fixtures/revenue.ts'
 import { revenue1DefinitionPtBr } from './fixtures/revenue-1-definition-texts.ts'
 import { revenue2DefinitionPtBr } from './fixtures/revenue-2-definition-texts.ts'
 
-const pageSize = 8
+const pageSize = 20
 
 const meta = {
   args: {
@@ -22,7 +22,6 @@ const meta = {
     onAction: fn(),
     onStateChange: fn(),
     pageCount: Math.ceil(renewals.length / pageSize),
-    pageSize,
     records: renewals.slice(0, pageSize),
     savedViews,
     total: renewals.length,
@@ -72,7 +71,6 @@ type RegionsStory = StoryObj<Revenue2Props>
 const byRegion = {
   args: {
     pageCount: undefined,
-    pageSize: undefined,
     records: accounts,
     regions,
     savedViews: undefined,
@@ -260,7 +258,12 @@ export const RenewalsSaveViewReportsTheState: Story = {
 }
 
 export const RenewalsPageReportsOnce: Story = {
-  args: { definition: revenue1DefinitionPtBr },
+  args: {
+    defaultState: { pageSize: 10 },
+    definition: revenue1DefinitionPtBr,
+    pageCount: 2,
+    records: renewals.slice(0, 10),
+  },
   play: async ({ args, canvasElement }) => {
     await userEvent.click(
       within(canvasElement).getByRole('button', { name: /Próxima página/ }),
@@ -359,7 +362,7 @@ export const RegionsSearchAndExportReport: RegionsStory = {
     const canvas = within(canvasElement)
     await userEvent.type(
       canvas.getByRole('searchbox', { name: 'Buscar contas' }),
-      'a',
+      'a{Enter}',
     )
     await expect(args.onAction).toHaveBeenLastCalledWith({
       event: 'search',

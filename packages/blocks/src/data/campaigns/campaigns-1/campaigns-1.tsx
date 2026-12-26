@@ -21,7 +21,7 @@ export type Campaigns1Props<
   parts?: CollectionParts<NoInfer<D>, CampaignPartsOptions>
   /** ISO currency code of the amounts; `BRL` by default. */
   currency?: string
-  /** The search text; when set, the toolbar shows the search field, which reports the `search` event on every keystroke. */
+  /** The search text; when set, the toolbar shows the search field, which reports the `search` event on submit and when emptied. */
   search?: string
 }
 

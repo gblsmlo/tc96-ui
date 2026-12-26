@@ -84,7 +84,7 @@ export const team1Definition = defineCollection({
   },
   defaults: {
     density: 'medium',
-    pageSize: 10,
+    pageSize: 20,
     visibleColumns: [
       'member',
       'role',

@@ -27,7 +27,7 @@ export interface InboxPage {
   total: number
 }
 
-export const pageSize = 6
+export const pageSize = 20
 
 export const entries: InboxFixtureEntry[] = [
   {

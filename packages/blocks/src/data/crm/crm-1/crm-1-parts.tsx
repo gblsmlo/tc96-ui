@@ -8,12 +8,12 @@ import {
 } from '@tc96/patterns/collection/parts'
 import { TextProperty } from '@tc96/patterns/properties/display/text/text-property'
 import { propertyIcons } from '@tc96/primitives/lib/vocabulary'
+import { DataCollectionSearch } from '../../shared/collection/data-collection-search'
 import {
   CrmContactsDocumentCell,
   CrmContactsListRow,
   CrmContactsNameCell,
   CrmContactsPhoneCell,
-  CrmContactsSearch,
   CrmContactsTagsCell,
 } from '../shared/crm-contacts-cells'
 import { crmContactsIcons } from '../shared/crm-contacts-icons'
@@ -63,7 +63,8 @@ export const crm1Parts = defineCollectionParts<
     tags: CrmContactsTagsCell,
   },
   icons: crmContactsIcons,
+  listHeader: { selection: { mediaSize: 32 } },
   options: {},
   records: { list: PersonListRow },
-  slots: { toolbarStart: CrmContactsSearch },
+  slots: { toolbarStart: DataCollectionSearch },
 })

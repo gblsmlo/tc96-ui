@@ -39,10 +39,6 @@
       "from": "@tc96/primitives/badge"
     },
     {
-      "id": "Input",
-      "from": "@tc96/primitives/input"
-    },
-    {
       "id": "Tabs",
       "from": "@tc96/primitives/tabs"
     }
@@ -95,12 +91,6 @@
       "child": "Badge",
       "slot": "children",
       "cardinality": "many"
-    },
-    {
-      "parent": "Projects",
-      "child": "Input",
-      "slot": "children",
-      "cardinality": "one"
     },
     {
       "parent": "Projects",

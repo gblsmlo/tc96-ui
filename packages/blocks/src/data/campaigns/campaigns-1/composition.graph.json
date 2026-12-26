@@ -15,8 +15,8 @@
       "from": "@tc96/primitives/icon-frame"
     },
     {
-      "id": "Input",
-      "from": "@tc96/primitives/input"
+      "id": "CollectionSearchField",
+      "from": "@tc96/patterns"
     },
     {
       "id": "ToolbarButton",
@@ -38,7 +38,7 @@
     },
     {
       "parent": "Campaigns1",
-      "child": "Input",
+      "child": "CollectionSearchField",
       "slot": "children",
       "cardinality": "one"
     },

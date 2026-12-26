@@ -23,8 +23,8 @@
       "from": "@tc96/primitives/icon-frame"
     },
     {
-      "id": "Input",
-      "from": "@tc96/primitives/input"
+      "id": "CollectionSearchField",
+      "from": "@tc96/patterns"
     }
   ],
   "edges": [
@@ -54,7 +54,7 @@
     },
     {
       "parent": "Revenue2",
-      "child": "Input",
+      "child": "CollectionSearchField",
       "slot": "children",
       "cardinality": "one"
     }

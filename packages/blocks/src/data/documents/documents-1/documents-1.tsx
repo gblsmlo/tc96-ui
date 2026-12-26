@@ -6,7 +6,6 @@ import type {
   CollectionParts,
   CollectionProps,
 } from '@tc96/patterns/collection/parts'
-import { cn } from '@tc96/utils'
 import { type ReactNode, useMemo } from 'react'
 import { documents1Definition } from './documents-1-definition'
 import { documentsRowOf } from '../shared/documents-options'
@@ -37,7 +36,6 @@ export function Documents1<
 >(props: Documents1Props<D>): ReactNode {
   const {
     catalogs,
-    className,
     definition,
     error,
     parts,
@@ -72,7 +70,6 @@ export function Documents1<
   const mounted = {
     ...rest,
     catalogs: groupCatalogs,
-    className: cn('lg:[&_[data-slot=gallery-view]]:grid-cols-4', className),
     definition: activeDefinition,
     error,
     parts: partsWithPinned,

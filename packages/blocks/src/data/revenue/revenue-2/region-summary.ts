@@ -20,12 +20,3 @@ export function summarizeRegion(
   }
   return { arr, nextRenewal, nrr: arr > 0 ? weighted / arr : null }
 }
-
-export function sortByRegion<
-  TAccount extends Pick<RevenueRegionsAccount, 'regionId'>,
->(accounts: readonly TAccount[], regionIds: readonly string[]): TAccount[] {
-  const order = new Map(regionIds.map((id, index) => [id, index]))
-  const rank = (account: TAccount) =>
-    order.get(account.regionId) ?? regionIds.length
-  return [...accounts].sort((a, b) => rank(a) - rank(b))
-}
