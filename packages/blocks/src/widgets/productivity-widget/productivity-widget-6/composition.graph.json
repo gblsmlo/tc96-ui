@@ -43,7 +43,7 @@
       "cardinality": "many"
     },
     {
-      "parent": "Widget",
+      "parent": "CardFooter",
       "child": "AvatarGroup",
       "slot": "children",
       "cardinality": "one"

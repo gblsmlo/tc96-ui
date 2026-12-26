@@ -3,16 +3,25 @@ import {
   type ProductivityWidget2Props,
 } from '@tc96/blocks/widgets/productivity-widget/productivity-widget-2'
 import { type ReactElement, useState } from 'react'
+import { avatarUrl } from '../../../../test-utils/avatar-url.ts'
 
 export const productivityWidget2Args = {
   locale: 'pt-BR',
   description: 'Site responsivo de uma loja de roupas.',
   endLabel: '25 mai.',
   people: [
-    { id: 'ana', label: 'Ana Martins' },
-    { id: 'gabriel', label: 'Gabriel Melo' },
-    { id: 'marina', label: 'Marina Souza' },
-    { id: 'joao', label: 'João Lima' },
+    { id: 'ana', imageUrl: avatarUrl('Ana Martins'), label: 'Ana Martins' },
+    {
+      id: 'gabriel',
+      imageUrl: avatarUrl('Gabriel Melo'),
+      label: 'Gabriel Melo',
+    },
+    {
+      id: 'marina',
+      imageUrl: avatarUrl('Marina Souza'),
+      label: 'Marina Souza',
+    },
+    { id: 'joao', imageUrl: avatarUrl('João Lima'), label: 'João Lima' },
   ],
   startLabel: '10 mai.',
   subtasks: [

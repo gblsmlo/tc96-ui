@@ -31,8 +31,8 @@ export interface ProductivityWidget3Props
   /** Control shown at the end of the header, such as a `WidgetPeriodToggle`, a link or a menu. */
   action?: ReactNode
   /**
-   * Change as a ratio (`0.0044`); the trend badge is hidden when omitted.
-   * Shown in the header, or in the card body when there is an `action`.
+   * Change as a ratio (`0.0044`), shown as a trend badge under the title; the
+   * badge is hidden when omitted.
    */
   change?: number
   /** Intl formatting options for the change. Defaults to a percentage. */
@@ -47,7 +47,7 @@ export interface ProductivityWidget3Props
   format?: AmountFormatOptions
   /** Chart height in pixels. Defaults to 140. */
   height?: number
-  /** Figures shown under the chart. */
+  /** Figures under the chart, in a muted box. */
   stats?: readonly WidgetStat[]
   /** Card heading; also names the card region. */
   title: ReactNode

@@ -1,7 +1,7 @@
 import { defaultWidgetLoadLabels } from '../../shared/labels'
-import type { ProductivityWidget6Labels } from './types'
+import type { MeetingLabels } from './types'
 
-export const defaultProductivityWidget6Labels: ProductivityWidget6Labels = {
+export const defaultMeetingLabels: MeetingLabels = {
   ...defaultWidgetLoadLabels,
   emptyDescription: 'Upcoming meetings appear here.',
   emptyTitle: 'No meetings scheduled',

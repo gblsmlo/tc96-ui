@@ -66,7 +66,7 @@ export interface ProductivityWidget2Props
   startLabel?: ReactNode
   /** Subtasks in display order. */
   subtasks?: readonly ProjectSubtask[]
-  /** Tags shown on the card. */
+  /** Tags at the end of the last row, beside the people. */
   tags?: readonly ProjectTag[]
   /** Card heading; also names the card region. */
   title: ReactNode

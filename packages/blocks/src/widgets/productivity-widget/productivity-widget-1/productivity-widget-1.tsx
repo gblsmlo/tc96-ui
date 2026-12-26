@@ -2,12 +2,19 @@
 
 import { Calendar } from '@tc96/primitives/calendar'
 import { calendarDateKey } from '@tc96/core/helpers/calendar-date'
+import { cn } from '@tc96/utils'
 import { type ReactElement, useState } from 'react'
 import { ExpandableList } from '../../shared/expandable-list'
 import { Widget } from '@tc96/patterns/widgets/shared/widget'
 import { ProductivityWidget1Skeleton } from './productivity-widget-1-skeleton'
 import { defaultProductivityWidget1Labels } from './labels'
 import type { ProductivityWidget1Props } from './types'
+
+const calendarClassNames = {
+  day: 'w-auto bg-muted p-0.5 in-[tr:first-child]:first:rounded-ss-xl in-[tr:first-child]:last:rounded-se-xl in-[tr:last-child]:first:rounded-es-xl in-[tr:last-child]:last:rounded-ee-xl',
+  day_button: 'mx-auto not-in-data-selected:hover:bg-background',
+  weekday: 'w-auto',
+}
 
 function dayKeyOf(date: Date): string {
   return calendarDateKey({
@@ -62,9 +69,14 @@ export function ProductivityWidget1({
       {...props}
     >
       <Calendar
-        className="mx-auto"
+        dayShape="circle"
         defaultMonth={current}
         {...calendarProps}
+        className={cn(
+          'w-full [&_table]:w-full [&_table]:table-fixed',
+          calendarProps?.className,
+        )}
+        classNames={{ ...calendarClassNames, ...calendarProps?.classNames }}
         mode="single"
         modifiers={{ busy: busyDays }}
         modifiersClassNames={{

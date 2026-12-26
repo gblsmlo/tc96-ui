@@ -21,7 +21,7 @@ COSS has `Meter` and `Progress` but no segmented bar, stacked bar or ring; each 
 
 - `packages/patterns/src/widgets/shared/progress-ring.tsx`: `ProgressRing` renders `GaugeRing` with `data-slot="progress-ring"`, so its public name, DOM hooks, text content and plays stay as they were.
 - `packages/patterns/src`: `record-group` (`RecordGroupMetric`), and `GaugeRing` in `ProgressRing` of `widgets`.
-- `packages/blocks/src`: the meters of the widget blocks (`finance-widget-1` with `color` per category and `tone="destructive"` over the limit, `gamification-widget-5`, `XpMeter`, `productivity-widget-2`).
+- `packages/blocks/src`: the meters of the widget blocks (`crm-widget-4`, `gamification-widget-5`, `XpMeter`).
 - Blocks use this component; which ones is in `packages/blocks/src/AGENTS.md`, Dependents.
 - Not migrated, on purpose: `Progress` stays where a task runs (`flow-run-card`, `team-dashboard-1`), since that is a `progressbar`, not a `meter`; `finance-widget-5` (a striped scale) and `ShareBar` (a trend column per segment) are not plain bars.
 

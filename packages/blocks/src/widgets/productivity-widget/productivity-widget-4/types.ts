@@ -21,17 +21,17 @@ export interface ProductivityWidget4Props
     WidgetLoadProps,
     Omit<ComponentProps<'div'>, 'children' | 'onCopy' | 'title'>,
     DateFormatOptions {
+  /** Muted text under the title, such as a countdown. */
+  description?: ReactNode
   /** End of the event. The skeleton shows until it and `start` arrive. */
   end?: Date
-  /** Short text above the title, such as a countdown. */
-  eyebrow?: ReactNode
   /** Meeting link; the join row is hidden when omitted. */
   joinHref?: string
   /** Meeting link as shown to the reader, next to the copy button. */
   joinText?: ReactNode
   /** Texts of the block; any key left out keeps its English default. */
   labels?: Partial<ProductivityWidget4Labels>
-  /** Shows a live indicator before the eyebrow. Defaults to `false`. */
+  /** Shows a live indicator before the description. Defaults to `false`. */
   live?: boolean
   /** Called with the meeting link after it is copied to the clipboard. */
   onCopy?: (href: string) => void
@@ -39,7 +39,7 @@ export interface ProductivityWidget4Props
   provider?: ReactNode
   /** Start of the event. */
   start?: Date
-  /** Event name. */
+  /** Event name; heads the card and names its region. */
   title?: ReactNode
   /** End of the timeline. Defaults to 30 minutes after `end`. */
   windowEnd?: Date

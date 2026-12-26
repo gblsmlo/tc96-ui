@@ -24,16 +24,6 @@ export const productivityWidget6Meetings: ProductivityWidget6Meeting[] = [
     time: '09:00',
     title: 'Apollo CRM - Planejamento da sprint',
   },
-  {
-    description:
-      'Revisão dos gastos do trimestre, ajuste de previsões e alinhamento de orçamento entre as áreas.',
-    duration: '90 min',
-    id: 'budget',
-    people: people.slice(0, 4),
-    tag: { label: 'Interna', tone: 'secondary' },
-    time: '11:30',
-    title: 'Delta Finanças - Alinhamento de orçamento',
-  },
 ]
 
 export const meetingActions: ProductivityWidget6Action[] = [

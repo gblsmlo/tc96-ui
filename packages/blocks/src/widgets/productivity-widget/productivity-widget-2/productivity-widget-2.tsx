@@ -2,8 +2,13 @@
 
 import { Badge } from '@tc96/primitives/badge'
 import { Checkbox } from '@tc96/primitives/checkbox'
-import { Gauge } from '@tc96/primitives/gauge'
-import { formatAmount } from '@tc96/core/helpers/format'
+import {
+  Meter,
+  MeterIndicator,
+  MeterLabel,
+  MeterTrack,
+  MeterValue,
+} from '@tc96/primitives/meter'
 import { cn } from '@tc96/utils'
 import { type ReactElement, useId } from 'react'
 import { ExpandableList } from '../../shared/expandable-list'
@@ -46,6 +51,7 @@ export function ProductivityWidget2({
   return (
     <Widget
       action={action}
+      description={description}
       error={error}
       labels={labels}
       onRetry={onRetry}
@@ -56,25 +62,6 @@ export function ProductivityWidget2({
       data-widget="project-card"
       {...props}
     >
-      {tags?.length || description ? (
-        <div className="grid gap-3">
-          {tags?.length ? (
-            <ul
-              className="flex flex-wrap gap-1.5"
-              data-slot="project-card-tags"
-            >
-              {tags.map((tag) => (
-                <li key={tag.id}>
-                  <Badge variant="outline">{tag.label}</Badge>
-                </li>
-              ))}
-            </ul>
-          ) : null}
-          {description ? (
-            <p className="text-muted-foreground text-sm">{description}</p>
-          ) : null}
-        </div>
-      ) : null}
       {subtasks?.length ? (
         <ExpandableList items={subtasks} {...expand}>
           {(shown) => (
@@ -114,26 +101,21 @@ export function ProductivityWidget2({
         </ExpandableList>
       ) : null}
       <div className="grid gap-2">
-        <div className="flex items-center justify-between gap-3">
-          <span
-            className="text-muted-foreground text-sm"
-            id={`${titleId}-progress`}
-          >
-            {labels.progress}
-          </span>
-          <span className="font-medium text-foreground text-sm tabular-nums">
-            {formatAmount(value / 100, {
-              maximumFractionDigits: 0,
-              style: 'percent',
-              ...(locale ? { locale } : {}),
-            })}
-          </span>
-        </div>
-        <Gauge
-          aria-labelledby={`${titleId}-progress`}
+        <Meter
           data-slot="project-card-progress"
+          locale={locale ?? 'en-US'}
           value={value}
-        />
+        >
+          <div className="flex items-center justify-between gap-3">
+            <MeterLabel className="font-normal text-muted-foreground">
+              {labels.progress}
+            </MeterLabel>
+            <MeterValue className="font-medium" />
+          </div>
+          <MeterTrack>
+            <MeterIndicator />
+          </MeterTrack>
+        </Meter>
         {startLabel || endLabel ? (
           <div className="flex justify-between gap-3 text-muted-foreground text-xs">
             <span>{startLabel}</span>
@@ -141,24 +123,36 @@ export function ProductivityWidget2({
           </div>
         ) : null}
       </div>
-      {people?.length || meta || footer ? (
+      {people?.length || meta || tags?.length ? (
         <div className="flex items-center justify-between gap-3">
           {people?.length ? (
             <PeopleAvatars
               people={people}
               {...(labels.people ? { 'aria-label': labels.people } : {})}
             />
-          ) : (
-            <span />
-          )}
-          {meta ? (
-            <div
-              className="flex items-center gap-3 text-muted-foreground text-sm tabular-nums"
-              data-slot="project-card-meta"
-            >
-              {meta}
-            </div>
           ) : null}
+          <div className="ms-auto flex min-w-0 items-center gap-3">
+            {meta ? (
+              <div
+                className="flex items-center gap-3 text-muted-foreground text-sm tabular-nums"
+                data-slot="project-card-meta"
+              >
+                {meta}
+              </div>
+            ) : null}
+            {tags?.length ? (
+              <ul
+                className="flex flex-wrap justify-end gap-1.5"
+                data-slot="project-card-tags"
+              >
+                {tags.map((tag) => (
+                  <li key={tag.id}>
+                    <Badge variant="secondary">{tag.label}</Badge>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+          </div>
         </div>
       ) : null}
       {footer}

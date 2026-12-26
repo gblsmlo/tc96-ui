@@ -17,12 +17,17 @@ const meta = preview.meta({
   title: 'Patterns/Widget/Compositions',
 })
 
+/** For the context of the title, such as the period it compares with. */
+export const WithDescription = meta.story({
+  args: { children: salesTotal, description: 'This quarter, all regions' },
+})
+
 /** For one number that leads the card. */
 export const WithAmount = meta.story({
   args: { children: salesTotal },
 })
 
-/** For the numbers that break the main one down, in a `StatList` that closes the card. */
+/** For what completes the main number, on the same line. */
 export const WithAmountLabel = meta.story({
   args: {
     children: (
@@ -36,6 +41,7 @@ export const WithAmountLabel = meta.story({
   },
 })
 
+/** For the numbers that break the main one down, in a `StatList` that closes the card. */
 export const WithIndicators = meta.story({
   args: {
     children: (

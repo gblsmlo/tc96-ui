@@ -11,6 +11,7 @@ const { ProductivityWidget3 } = await import('./productivity-widget-3')
 const { ProductivityWidget4 } = await import('./productivity-widget-4')
 const { ProductivityWidget5 } = await import('./productivity-widget-5')
 const { ProductivityWidget6 } = await import('./productivity-widget-6')
+const { ProductivityWidget7 } = await import('./productivity-widget-7')
 
 afterEach(cleanup)
 
@@ -27,17 +28,16 @@ const meeting = {
   title: 'Product meeting',
 }
 
-test('with an action the trend moves from the header to the body', () => {
+test('the trend stays under the title, with or without an action', () => {
   const data = [{ label: 'Jan', value: 1 }]
-  const trendIn = (slot: string) =>
+  const trend = () =>
     document.querySelector(
-      `[data-slot="${slot}"] [data-slot="trend-indicator"]`,
+      '[data-slot="card-description"] [data-slot="trend-indicator"]',
     )
   const { rerender } = render(
     <ProductivityWidget3 change={0.1} data={data} title="Tasks" />,
   )
-  expect(trendIn('card-header')).not.toBeNull()
-  expect(trendIn('card-panel')).toBeNull()
+  expect(trend()).not.toBeNull()
 
   rerender(
     <ProductivityWidget3
@@ -47,8 +47,7 @@ test('with an action the trend moves from the header to the body', () => {
       title="Tasks"
     />,
   )
-  expect(trendIn('card-header')).toBeNull()
-  expect(trendIn('card-panel')).not.toBeNull()
+  expect(trend()).not.toBeNull()
 })
 
 test('onCopy runs after the link is in the clipboard, never when it fails', async () => {
@@ -189,6 +188,54 @@ test('without now the clocks follow the time', async () => {
   }
 })
 
+test('an event is named by its title, with the countdown under it', () => {
+  render(<ProductivityWidget4 {...meeting} description="In 30 minutes" />)
+
+  const event = screen.getByRole('region', { name: 'Product meeting' })
+  expect(
+    event.querySelector('[data-slot="card-description"]')?.textContent,
+  ).toBe('In 30 minutes')
+})
+
+test.each([
+  ['ProductivityWidget6', ProductivityWidget6, 'card'],
+  ['ProductivityWidget7', ProductivityWidget7, 'frame'],
+] as const)('%s draws each meeting on its own surface', (_, Block, variant) => {
+  render(
+    <Block
+      meetings={[
+        { duration: '30 min', id: 'sprint', time: '09:00', title: 'Sprint' },
+      ]}
+    />,
+  )
+
+  expect(
+    screen.getByRole('region', { name: 'Sprint' }).getAttribute('data-variant'),
+  ).toBe(variant)
+})
+
+test('a meeting closes with its tag, then its people, even with nothing to join', () => {
+  render(
+    <ProductivityWidget6
+      meetings={[
+        {
+          duration: '30 min',
+          id: 'sprint',
+          people: [{ id: 'ana', label: 'Ana Martins' }],
+          tag: { label: 'Client' },
+          time: '09:00',
+          title: 'Sprint',
+        },
+      ]}
+    />,
+  )
+
+  expect(document.querySelector('[data-slot="card-footer"]')?.textContent).toBe(
+    'ClientAM',
+  )
+  expect(screen.queryByRole('button')).toBeNull()
+})
+
 test('each meeting is joined by its own id', () => {
   const onJoin = mock()
   render(
@@ -235,6 +282,10 @@ test.each([
   [
     'ProductivityWidget6',
     (state: object) => <ProductivityWidget6 meetings={[]} {...state} />,
+  ],
+  [
+    'ProductivityWidget7',
+    (state: object) => <ProductivityWidget7 meetings={[]} {...state} />,
   ],
 ])('%s shows its loading state, then its error with a retry', (_, block) => {
   const onRetry = mock()

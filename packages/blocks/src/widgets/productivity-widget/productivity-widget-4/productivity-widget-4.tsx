@@ -6,7 +6,7 @@ import { copyToClipboard } from '@tc96/core/helpers/clipboard'
 import { type DateFormatOptions, formatDate } from '@tc96/core/helpers/date'
 import { cn } from '@tc96/utils'
 import { Widget } from '@tc96/patterns/widgets/shared/widget'
-import { type ReactElement, useId } from 'react'
+import type { ReactElement } from 'react'
 import { defaultProductivityWidget4Labels } from './labels'
 import { ProductivityWidget4Skeleton } from './productivity-widget-4-skeleton'
 import type { ProductivityWidget4Props } from './types'
@@ -118,9 +118,9 @@ function EventTimeline({
 /** Card with an event timeline and a button to join its meeting. */
 export function ProductivityWidget4({
   className,
+  description,
   end,
   error,
-  eyebrow,
   hourCycle,
   joinHref,
   joinText,
@@ -139,23 +139,14 @@ export function ProductivityWidget4({
   ...props
 }: Readonly<ProductivityWidget4Props>): ReactElement {
   const labels = { ...defaultProductivityWidget4Labels, ...labelsProp }
-  const titleId = useId()
 
   return (
     <Widget
-      aria-labelledby={titleId}
       className={className}
       data-widget="upcoming-event"
-      error={error}
-      labels={labels}
-      onRetry={onRetry}
-      pending={pending || (!error && !(start && end))}
-      skeleton={<ProductivityWidget4Skeleton />}
-      {...props}
-    >
-      <div className="grid gap-1">
-        {eyebrow ? (
-          <p className="flex items-center gap-2 text-muted-foreground text-sm">
+      description={
+        description ? (
+          <span className="flex items-center gap-2">
             {live ? (
               <span
                 aria-hidden="true"
@@ -163,13 +154,18 @@ export function ProductivityWidget4({
                 data-slot="upcoming-event-live"
               />
             ) : null}
-            {eyebrow}
-          </p>
-        ) : null}
-        <h3 className="font-semibold text-base" id={titleId}>
-          {title}
-        </h3>
-      </div>
+            {description}
+          </span>
+        ) : null
+      }
+      error={error}
+      labels={labels}
+      onRetry={onRetry}
+      pending={pending || (!error && !(start && end))}
+      skeleton={<ProductivityWidget4Skeleton />}
+      title={title}
+      {...props}
+    >
       {start && end ? (
         <EventTimeline
           end={end}

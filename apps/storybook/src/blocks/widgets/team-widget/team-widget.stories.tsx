@@ -6,6 +6,13 @@ import { profile } from './fixtures/team-widget-1.ts'
 
 const meta = {
   component: TeamWidget1Block,
+  decorators: [
+    (Story) => (
+      <div className="mx-auto w-full max-w-md">
+        <Story />
+      </div>
+    ),
+  ],
   parameters: { layout: 'padded' },
   title: 'Blocks/Widgets/Team Widget',
 } satisfies Meta<typeof TeamWidget1Block>
@@ -14,7 +21,6 @@ export default meta
 
 export const TeamWidget1: StoryObj<typeof TeamWidget1Block> = {
   args: {
-    className: 'max-w-sm',
     onFollow: fn(),
     onMessage: fn(),
     profile,

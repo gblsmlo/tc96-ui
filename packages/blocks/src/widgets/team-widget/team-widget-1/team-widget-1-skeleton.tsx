@@ -9,7 +9,7 @@ export function TeamWidget1Skeleton() {
         <Skeleton className="h-5 w-36" />
         <Skeleton className="h-4 w-24" />
       </div>
-      <div className="grid grid-cols-3 gap-2 border-t pt-4">
+      <div className="grid grid-cols-3 gap-2 rounded-lg bg-muted px-4 py-3">
         {['a', 'b', 'c'].map((id) => (
           <div className="flex flex-col items-center gap-1" key={id}>
             <Skeleton className="h-5 w-10" />
