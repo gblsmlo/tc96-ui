@@ -95,7 +95,9 @@ export function SettingsIntegration8({
                 <TableHead>{labels.integrationColumn}</TableHead>
                 <TableHead>{labels.keyColumn}</TableHead>
                 <TableHead>{labels.callsColumn}</TableHead>
-                <TableHead>{labels.enabledColumn}</TableHead>
+                <TableHead className="text-end">
+                  {labels.enabledColumn}
+                </TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -134,7 +136,7 @@ export function SettingsIntegration8({
                       size="sm"
                     />
                   </TableCell>
-                  <TableCell>
+                  <TableCell className="text-end">
                     <Switch
                       aria-label={labels.enableAction(integration.name)}
                       checked={integration.enabled && !allPaused}
