@@ -4,12 +4,7 @@ import { fn } from 'storybook/test'
 import { ptBRPropertyLabels } from '../../../patterns/properties/properties-labels.ts'
 import {
   activityValue,
-  detailsValue,
-  documentsValue,
-  financeFieldsValue,
-  financeListValue,
   infoValue,
-  metricsValue,
   owners,
   propertiesValue,
   scheduleValue,
@@ -53,78 +48,6 @@ export const taskValue = {
   info: infoValue,
   properties: propertiesValue,
   schedule: scheduleValue,
-}
-
-export const detailsPreviewValue = {
-  details: detailsValue,
-  info: infoValue,
-  properties: propertiesValue,
-}
-
-export const financeValue = {
-  entries: financeListValue,
-  fees: financeFieldsValue,
-  info: infoValue,
-}
-
-export const matterValue = {
-  documents: documentsValue,
-  entries: financeListValue,
-  fees: financeFieldsValue,
-  info: infoValue,
-  lawsuit: {
-    actionClass: 'Ação trabalhista, rito ordinário',
-    claimAmount: 'R$ 85.000,00',
-    court: 'TRT-2',
-    division: '2ª Vara do Trabalho',
-    instance: '1º grau',
-    jurisdiction: 'Juízo da 2ª Vara do Trabalho de São Paulo',
-    justice: 'labor',
-    subject: 'Horas extras e adicional noturno',
-    venue: 'Fórum Trabalhista Ruy Barbosa',
-  },
-  metrics: metricsValue,
-  parties: {
-    client: 'mariana',
-    otherParty: 'TransVale Logística S.A.',
-    pole: 'plaintiff',
-  },
-  properties: {
-    area: 'labor',
-    contract: null,
-    number: '0001234-56.2026.5.02.0002',
-    owner: 'gabriel',
-    phase: 'trial-hearing',
-    tags: ['urgent'],
-  },
-}
-
-export const matterGroups = {
-  info: { options: { createdBy: owners } },
-  parties: {
-    options: {
-      client: [{ fallback: 'MC', label: 'Mariana Costa', value: 'mariana' }],
-    },
-  },
-  properties: {
-    options: {
-      owner: owners,
-      phase: [
-        { label: 'Despacho inicial', value: 'initial-order' },
-        { label: 'Citação', value: 'summons' },
-        {
-          label: 'Audiência de instrução e julgamento',
-          value: 'trial-hearing',
-        },
-        { label: 'Sentença', value: 'judgment' },
-        { label: 'Recurso', value: 'appeal' },
-      ],
-      tags: [
-        { label: 'Urgente', value: 'urgent' },
-        { label: 'Liminar', value: 'injunction' },
-      ],
-    },
-  },
 }
 
 interface StatefulArgs {
@@ -173,12 +96,6 @@ function Stateful({
 export const documentValue = {
   info: infoValue,
   properties: propertiesValue,
-  schedule: scheduleValue,
-}
-
-export const documentDetailsValue = {
-  details: detailsValue,
-  info: infoValue,
   schedule: scheduleValue,
 }
 

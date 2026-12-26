@@ -9,7 +9,6 @@ import { Login7 as Login7Block } from '@tc96/blocks/auth/login/login-7'
 import { Login8 as Login8Block } from '@tc96/blocks/auth/login/login-8'
 import { Login9 as Login9Block } from '@tc96/blocks/auth/login/login-9'
 import { Login10 as Login10Block } from '@tc96/blocks/auth/login/login-10'
-import { MagicLink6 } from '@tc96/blocks/auth/magic-link/magic-link-6'
 import { fn } from 'storybook/test'
 import { authLogo, authProviders, gradientMedia } from '../fixtures/auth-data'
 import { testimonial } from '../fixtures/login-3'
@@ -36,7 +35,6 @@ import { login6PtBr } from './fixtures/login-6-texts.ts'
 import { login7PtBr } from './fixtures/login-7-texts.ts'
 import { login8PtBr } from './fixtures/login-8-texts.ts'
 import { login9PtBr } from './fixtures/login-9-texts.ts'
-import { magicLink6PtBr } from '../magic-link/fixtures/magic-link-6-texts.ts'
 
 const meta = {
   args: {
@@ -214,107 +212,4 @@ export const Login10: Story = {
       testimonials={login10Testimonials}
     />
   ),
-}
-
-interface LoginPlaygroundArgs {
-  error?: string
-  frame: 'card' | 'split'
-  onProviderSelect: (id: string) => void
-  onSubmit: (values: unknown) => void
-  pending: boolean
-  sent: boolean
-  signIn: 'password' | 'magic-link'
-}
-
-export const Playground: StoryObj<LoginPlaygroundArgs> = {
-  args: {
-    frame: 'card',
-    onProviderSelect: fn(),
-    onSubmit: fn(),
-    pending: false,
-    sent: false,
-    signIn: 'password',
-  },
-  argTypes: {
-    error: { control: 'text' },
-    frame: { control: 'inline-radio', options: ['card', 'split'] },
-    signIn: { control: 'inline-radio', options: ['password', 'magic-link'] },
-  },
-  parameters: {
-    controls: { include: ['signIn', 'frame', 'sent', 'pending', 'error'] },
-  },
-  render: ({
-    error,
-    frame,
-    onProviderSelect,
-    onSubmit,
-    pending,
-    sent,
-    signIn,
-  }) => {
-    if (signIn === 'magic-link' && frame === 'split') {
-      return (
-        <MagicLink6
-          {...magicLink6PtBr}
-          destination="ana@acme.com"
-          error={error}
-          logo={authLogo}
-          media={gradientMedia}
-          onProviderSelect={onProviderSelect}
-          onReset={() => undefined}
-          onSubmit={onSubmit}
-          pending={pending}
-          providers={authProviders}
-          sent={sent}
-          signupHref="/signup"
-        />
-      )
-    }
-    if (signIn === 'magic-link') {
-      return (
-        <Login4Block
-          {...login4PtBr}
-          destination="ana@acme.com"
-          error={error}
-          logo={authLogo}
-          onProviderSelect={onProviderSelect}
-          onSubmit={onSubmit}
-          passwordLoginHref="/login"
-          pending={pending}
-          providers={authProviders}
-          sent={sent}
-        />
-      )
-    }
-    if (frame === 'split') {
-      return (
-        <Login6Block
-          {...login6PtBr}
-          error={error}
-          forgotPasswordHref="/forgot-password"
-          logo={authLogo}
-          media={gradientMedia}
-          onProviderSelect={onProviderSelect}
-          onSubmit={onSubmit}
-          pending={pending}
-          providers={authProviders}
-          signupHref="/signup"
-        />
-      )
-    }
-    return (
-      <Login1Block
-        {...login1PtBr}
-        error={error}
-        forgotPasswordHref="/forgot-password"
-        logo={authLogo}
-        onProviderSelect={onProviderSelect}
-        onSubmit={onSubmit}
-        pending={pending}
-        providers={authProviders}
-        signupHref="/signup"
-      />
-    )
-  },
-  tags: ['!dev'],
 }

@@ -1,21 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { ArrowRightIcon, HexagonIcon } from '@phosphor-icons/react'
-import {
-  Navbar,
-  NavbarBrand,
-  NavbarCenter,
-  NavbarEnd,
-  NavbarLinks,
-  NavbarLinksMenu,
-  NavbarStart,
-} from '@tc96/patterns'
-import type { NavbarLinksItem } from '@tc96/patterns/navbar/core'
-import { Button } from '@tc96/primitives/button'
-import { renderAnchor } from '@tc96/primitives/render-anchor'
 import { Hero1 as Hero1Block } from '@tc96/blocks/marketing/hero/hero-1'
 import { Hero2 as Hero2Block } from '@tc96/blocks/marketing/hero/hero-2'
 import { hero2PtBr } from './fixtures/hero-2-texts.ts'
-import { navbarPtBr } from '../../../patterns/navbar/fixtures/navbar-texts.ts'
 import {
   hero1Actions,
   hero1Announcement,
@@ -36,35 +22,6 @@ const meta = {
 } satisfies Meta<typeof Hero1Block>
 
 export default meta
-
-const siteMenu: NavbarLinksItem[] = [
-  { href: '#produto', label: 'Produto' },
-  { href: '#integracoes', label: 'Integrações' },
-  { href: '#blog', label: 'Blog' },
-  { href: '#precos', label: 'Preços' },
-]
-
-const siteNavbar = (
-  <Navbar {...navbarPtBr}>
-    <NavbarStart>
-      <NavbarBrand
-        href="#inicio"
-        logo={<HexagonIcon className="size-5" weight="fill" />}
-        name="Orbit"
-      />
-    </NavbarStart>
-    <NavbarCenter align="start">
-      <NavbarLinks items={siteMenu} />
-    </NavbarCenter>
-    <NavbarEnd>
-      <Button render={renderAnchor('#cadastro')} size="sm">
-        Começar agora
-        <ArrowRightIcon aria-hidden="true" />
-      </Button>
-      <NavbarLinksMenu items={siteMenu} />
-    </NavbarEnd>
-  </Navbar>
-)
 
 export const Hero1: StoryObj<typeof Hero1Block> = {
   args: {
@@ -93,32 +50,4 @@ export const Hero2: StoryObj<typeof Hero2Block> = {
   },
   name: 'Hero2',
   render: (args) => <Hero2Block {...hero2PtBr} {...args} />,
-}
-
-/** The header of a landing page: the site lays the `Navbar` pattern above the block, which brings no bar of its own. */
-export const Hero1WithNavbar: StoryObj<typeof Hero1Block> = {
-  args: Hero1.args,
-  render: (args) => (
-    <>
-      {siteNavbar}
-      <main>
-        <Hero1Block {...args} />
-      </main>
-    </>
-  ),
-  tags: ['!dev'],
-}
-
-/** The same header over the integrations hero. */
-export const Hero2WithNavbar: StoryObj<typeof Hero2Block> = {
-  args: Hero2.args,
-  render: (args) => (
-    <>
-      {siteNavbar}
-      <main>
-        <Hero2Block {...hero2PtBr} {...args} />
-      </main>
-    </>
-  ),
-  tags: ['!dev'],
 }

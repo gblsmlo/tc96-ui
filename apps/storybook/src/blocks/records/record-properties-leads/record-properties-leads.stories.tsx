@@ -30,9 +30,3 @@ type Story = StoryObj<typeof meta>
 export const RecordPropertiesLeads1: Story = {
   name: 'RecordPropertiesLeads1',
 }
-
-export const WithoutLabelIcons: Story = {
-  args: { labelIcons: false },
-  name: 'Without label icons',
-  tags: ['!dev'],
-}
