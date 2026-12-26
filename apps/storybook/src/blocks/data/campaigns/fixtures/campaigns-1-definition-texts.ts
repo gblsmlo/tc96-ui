@@ -3,5 +3,5 @@ import { toPtBr } from '../../../../config/translate.ts'
 
 export const campaigns1DefinitionPtBr = toPtBr(campaigns1Definition, {
   Active: 'Ativa',
-  Display: 'Display',
+  Sales: 'Vendas',
 })

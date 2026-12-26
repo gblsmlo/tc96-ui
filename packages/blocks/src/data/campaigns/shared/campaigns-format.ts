@@ -30,11 +30,11 @@ export function createCampaignFormat(
         minimumFractionDigits: fractionDigits,
         style: 'decimal',
       }),
-    percent: (ratio) =>
+    percent: (ratio, fractionDigits = 0) =>
       formatAmount(ratio, {
         locale,
-        maximumFractionDigits: 0,
-        minimumFractionDigits: 0,
+        maximumFractionDigits: fractionDigits,
+        minimumFractionDigits: fractionDigits,
         style: 'percent',
       }),
   }

@@ -4,7 +4,8 @@ export {
   campaignStatusAppearance,
 } from './campaigns-cells'
 export { campaigns1Definition } from './campaigns-1-definition'
-export { createCampaignFormat } from './campaigns-format'
-export { campaignStatuses } from './campaigns-options'
+export { createCampaignFormat } from '../shared/campaigns-format'
+export { campaignProviders, campaignStatuses } from './campaigns-options'
 export { campaigns1Parts } from './campaigns-1-parts'
+export type * from '../shared/types'
 export type * from './types'

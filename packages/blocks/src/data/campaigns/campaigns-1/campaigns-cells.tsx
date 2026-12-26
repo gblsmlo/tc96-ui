@@ -1,31 +1,31 @@
-import {
-  ArrowDownIcon,
-  ArrowUpIcon,
-  EnvelopeSimpleIcon,
-  ImageIcon,
-  MagnifyingGlassIcon,
-  MinusIcon,
-  PlayIcon,
-  UsersThreeIcon,
-} from '@phosphor-icons/react'
 import { IconFrame } from '@tc96/primitives/icon-frame'
 import { defineStatusAppearance } from '@tc96/primitives/lib/vocabulary'
-import type { CollectionCellProps } from '@tc96/patterns/collection/parts'
+import type {
+  CollectionCellProps,
+  CollectionRecordProps,
+} from '@tc96/patterns/collection/parts'
 import { cn } from '@tc96/utils'
-import type { ComponentType } from 'react'
+import googleLogo from '@thesvg/icons/google'
+import metaLogo from '@thesvg/icons/meta'
+import tiktokLogo from '@thesvg/icons/tiktok'
 import {
   DataSelect,
   dataSelectOptions,
 } from '../../shared/properties/data-properties'
+import { type BrandLogo, BrandLogoImage, brandLogo } from '../shared/brand-logo'
+import {
+  MetricWithDelta,
+  NewBuyersShare,
+  RoasOfTarget,
+  SpendOfBudget,
+} from '../shared/campaigns-metrics'
+import { CampaignKanbanCard } from '../shared/campaigns-kanban-card'
+import { fillText } from '../shared/campaigns-texts'
+import type { CampaignPartsOptions } from '../shared/types'
 import type { campaigns1Definition } from './campaigns-1-definition'
 import { campaignStatuses } from './campaigns-options'
 import { buildSparklinePath } from './sparkline'
-import type {
-  CampaignChannel,
-  CampaignDeltaDirection,
-  CampaignPartsOptions,
-  CampaignStatus,
-} from './types'
+import type { CampaignProvider, CampaignStatus } from './types'
 
 /** The props every cell of `campaigns1Parts` receives. */
 export type CampaignCellProps = CollectionCellProps<
@@ -40,65 +40,39 @@ export const campaignStatusAppearance = defineStatusAppearance<CampaignStatus>({
   paused: 'todo',
 })
 
-const channelIcons = {
-  display: ImageIcon,
-  email: EnvelopeSimpleIcon,
-  search: MagnifyingGlassIcon,
-  social: UsersThreeIcon,
-  video: PlayIcon,
-} as const satisfies Record<
-  CampaignChannel,
-  ComponentType<{ 'aria-hidden'?: 'true' }>
->
-
-const deltaIcons = {
-  down: ArrowDownIcon,
-  flat: MinusIcon,
-  up: ArrowUpIcon,
-} as const
-
-const deltaTones = {
-  bad: 'text-destructive-foreground',
-  flat: 'text-muted-foreground',
-  good: 'text-success-foreground',
-} as const
+const providerLogos: Readonly<Record<CampaignProvider, BrandLogo>> = {
+  google: brandLogo(googleLogo.svg),
+  meta: brandLogo(metaLogo.svg),
+  tiktok: brandLogo(tiktokLogo.variants.light, tiktokLogo.variants['dark']),
+}
 
 const sparklineBox = { height: 24, width: 72 }
 
-const fill = (text: string, values: Readonly<Record<string, string>>) =>
-  text.replace(/\{(\w+)\}/g, (match, key: string) => values[key] ?? match)
+function ProviderMark({
+  record,
+  texts,
+}: Pick<CampaignCellProps, 'record' | 'texts'>) {
+  return (
+    <>
+      <IconFrame shape="rounded" size="xs">
+        <BrandLogoImage logo={providerLogos[record.provider]} />
+      </IconFrame>
+      <span className="sr-only">{texts.providers[record.provider]}</span>
+    </>
+  )
+}
 
-const countryFlag = (code: string): string =>
-  /^[A-Za-z]{2}$/.test(code)
-    ? [...code.toUpperCase()]
-        .map((letter) =>
-          String.fromCodePoint(0x1f1e6 + letter.charCodeAt(0) - 65),
-        )
-        .join('')
-    : ''
-
-const deltaDirection = (value: number): CampaignDeltaDirection =>
-  value > 0 ? 'up' : value < 0 ? 'down' : 'flat'
-
-/** The channel icon, the name, the country and the objective of the campaign. */
+/** The provider logo and the name of the campaign, with its description beside it when the record has one; assistive technology also reads the provider. */
 export function CampaignNameCell({ record, texts }: CampaignCellProps) {
-  const Icon = channelIcons[record.channel]
-
   return (
     <div className="flex min-w-0 items-center gap-3">
-      <IconFrame shape="rounded" size="sm">
-        <Icon aria-hidden="true" />
-        <span className="sr-only">{texts.channels[record.channel]}</span>
-      </IconFrame>
-      <span className="grid min-w-0 gap-0.5">
-        <span className="truncate font-medium">{record.name}</span>
-        <span className="flex items-center gap-1.5 text-muted-foreground">
-          <span aria-hidden="true">{countryFlag(record.country)}</span>
-          <span>{record.country.toUpperCase()}</span>
-          <span aria-hidden="true">·</span>
-          <span className="truncate">{record.objective}</span>
+      <ProviderMark record={record} texts={texts} />
+      <span className="truncate font-medium">{record.name}</span>
+      {record.description ? (
+        <span className="min-w-0 flex-1 truncate text-muted-foreground">
+          {record.description}
         </span>
-      </span>
+      ) : null}
     </div>
   )
 }
@@ -118,101 +92,36 @@ export function CampaignStatusCell({ labels, record }: CampaignCellProps) {
   )
 }
 
-function DeltaText({
-  favorableWhen,
-  cell: { options, texts },
-  value,
-}: Readonly<{
-  favorableWhen: 'down' | 'up'
-  cell: CampaignCellProps
-  value: number
-}>) {
-  const direction = deltaDirection(value)
-  const Icon = deltaIcons[direction]
-  const favorable = direction === favorableWhen
-  const tone = direction === 'flat' ? 'flat' : favorable ? 'good' : 'bad'
-  const description =
-    direction === 'flat'
-      ? texts.delta.flat
-      : texts.delta[direction][favorable ? 'favorable' : 'unfavorable']
-
-  return (
-    <span
-      className={cn(
-        'inline-flex items-center gap-0.5 tabular-nums',
-        deltaTones[tone],
-      )}
-      data-delta={direction}
-      data-tone={tone}
-    >
-      <Icon aria-hidden="true" className="size-3" />
-      <span className="sr-only">{description} </span>
-      {options.format.delta(Math.abs(value)).replace(/^[+-]/, '')}
-    </span>
-  )
+/** The objective of the campaign. */
+export function CampaignObjectiveCell({ record, texts }: CampaignCellProps) {
+  return <span>{texts.objectives[record.objective]}</span>
 }
 
-function MetricWithDelta({
-  cell,
-  delta,
-  favorableWhen,
-  value,
-}: Readonly<{
-  cell: CampaignCellProps
-  delta: number
-  favorableWhen: 'down' | 'up'
-  value: string
-}>) {
-  return (
-    <span className="grid justify-items-end">
-      <span className="tabular-nums">{value}</span>
-      <DeltaText cell={cell} favorableWhen={favorableWhen} value={delta} />
-    </span>
-  )
-}
-
-/** The spend and its share of the budget. */
-export function CampaignSpendCell({
+/** How many times the ads were shown. */
+export function CampaignImpressionsCell({
   options,
   record,
-  texts,
 }: CampaignCellProps) {
-  const { format } = options
   return (
-    <span className="grid justify-items-end">
-      <span className="tabular-nums">{format.money(record.spend)}</span>
-      <span className="text-muted-foreground tabular-nums">
-        {fill(texts.ofBudget, {
-          percent: format.percent(
-            record.budget > 0 ? record.spend / record.budget : 0,
-          ),
-        })}
-      </span>
+    <span className="tabular-nums">
+      {options.format.number(record.impressions)}
     </span>
   )
 }
 
-/** The conversions with their change; a rise reads as favorable. */
-export function CampaignConversionsCell(cell: CampaignCellProps) {
+/** The click-through rate. */
+export function CampaignCtrCell({ options, record }: CampaignCellProps) {
   return (
-    <MetricWithDelta
-      cell={cell}
-      delta={cell.record.conversionsDelta}
-      favorableWhen="up"
-      value={cell.options.format.number(cell.record.conversions)}
-    />
+    <span className="tabular-nums">
+      {options.format.percent(record.ctr, 2)}
+    </span>
   )
 }
 
-/** The CPA with its change; a fall reads as favorable. */
-export function CampaignCpaCell(cell: CampaignCellProps) {
+/** The average cost of a click. */
+export function CampaignCpcCell({ options, record }: CampaignCellProps) {
   return (
-    <MetricWithDelta
-      cell={cell}
-      delta={cell.record.cpaDelta}
-      favorableWhen="down"
-      value={cell.options.format.money(cell.record.cpa, 2)}
-    />
+    <span className="tabular-nums">{options.format.money(record.cpc, 2)}</span>
   )
 }
 
@@ -249,12 +158,62 @@ export function CampaignTrendCell({
         />
       </svg>
       <span className="sr-only">
-        {fill(texts.trendSummary, {
+        {fillText(texts.trendSummary, {
           from: options.format.number(first),
           to: options.format.number(last),
         })}
       </span>
     </span>
+  )
+}
+
+/** The spend and its share of the budget. */
+export function CampaignSpendCell({
+  options,
+  record,
+  texts,
+}: CampaignCellProps) {
+  return (
+    <SpendOfBudget
+      budgetShare={record.budget > 0 ? record.spend / record.budget : 0}
+      format={options.format}
+      spend={record.spend}
+      texts={texts}
+    />
+  )
+}
+
+/** The results with their change; a rise reads as favorable. */
+export function CampaignResultsCell({
+  options,
+  record,
+  texts,
+}: CampaignCellProps) {
+  return (
+    <MetricWithDelta
+      delta={record.resultsDelta}
+      favorableWhen="up"
+      format={options.format}
+      texts={texts}
+      value={options.format.number(record.results)}
+    />
+  )
+}
+
+/** The cost per result with its change; a fall reads as favorable. */
+export function CampaignCostPerResultCell({
+  options,
+  record,
+  texts,
+}: CampaignCellProps) {
+  return (
+    <MetricWithDelta
+      delta={record.costPerResultDelta}
+      favorableWhen="down"
+      format={options.format}
+      texts={texts}
+      value={options.format.money(record.costPerResult, 2)}
+    />
   )
 }
 
@@ -264,40 +223,13 @@ export function CampaignRoasCell({
   record,
   texts,
 }: CampaignCellProps) {
-  const { format } = options
-  const scale = Math.max(record.roas, record.roasTarget, 1) * 1.25
-  const value = `${format.number(record.roas, 1)}x`
-  const target = `${format.number(record.roasTarget, 1)}x`
-  const reached = record.roas >= record.roasTarget
-
   return (
-    <div className="flex items-center gap-2">
-      <span
-        aria-hidden="true"
-        className="relative block h-2 w-16 shrink-0 rounded-full bg-muted"
-        data-slot="bullet-bar"
-      >
-        <span
-          className={cn(
-            'absolute inset-y-0 start-0 block rounded-full',
-            reached ? 'bg-success' : 'bg-warning',
-          )}
-          style={{ width: `${(record.roas / scale) * 100}%` }}
-        />
-        <span
-          className="-inset-y-0.5 absolute block w-0.5 bg-foreground"
-          style={{
-            insetInlineStart: `${(record.roasTarget / scale) * 100}%`,
-          }}
-        />
-      </span>
-      <span aria-hidden="true" className="text-sm tabular-nums">
-        {value}
-      </span>
-      <span className="sr-only">
-        {fill(texts.roasOfTarget, { target, value })}
-      </span>
-    </div>
+    <RoasOfTarget
+      format={options.format}
+      roas={record.roas}
+      target={record.roasTarget}
+      texts={texts}
+    />
   )
 }
 
@@ -307,25 +239,34 @@ export function CampaignNewBuyersCell({
   record,
   texts,
 }: CampaignCellProps) {
-  const ratio = record.newBuyers
-  const percent = options.format.percent(ratio)
-
   return (
-    <div className="flex items-center gap-2">
-      <span
-        aria-hidden="true"
-        className="block h-2 w-16 shrink-0 overflow-hidden rounded-full bg-muted"
-        data-slot="share-bar"
-      >
-        <span
-          className="block h-full rounded-full bg-primary"
-          style={{ width: `${Math.min(Math.max(ratio, 0), 1) * 100}%` }}
-        />
-      </span>
-      <span aria-hidden="true" className="text-sm tabular-nums">
-        {percent}
-      </span>
-      <span className="sr-only">{fill(texts.newBuyersShare, { percent })}</span>
-    </div>
+    <NewBuyersShare
+      format={options.format}
+      ratio={record.newBuyers}
+      texts={texts}
+    />
+  )
+}
+
+/** The campaign as a kanban card, with the fields of `layouts.kanban`. */
+export function CampaignCard({
+  fields,
+  record,
+  report,
+  texts,
+}: CollectionRecordProps<typeof campaigns1Definition, CampaignPartsOptions>) {
+  return (
+    <CampaignKanbanCard
+      caption={record.description}
+      fields={fields}
+      leading={<ProviderMark record={record} texts={texts} />}
+      onOpen={
+        record.openable
+          ? () => report({ id: record.id, type: 'open' })
+          : undefined
+      }
+      openLabel={fillText(texts.openRecord, { label: record.name })}
+      title={record.name}
+    />
   )
 }

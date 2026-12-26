@@ -1,20 +1,31 @@
-import { PulseIcon } from '@phosphor-icons/react'
+import {
+  ArrowSquareOutIcon,
+  CopyIcon,
+  DownloadSimpleIcon,
+  MegaphoneIcon,
+  PauseIcon,
+  PulseIcon,
+  TargetIcon,
+} from '@phosphor-icons/react'
 import { defineCollectionParts } from '@tc96/patterns/collection/parts'
 import {
+  CampaignCard,
   CampaignNameCell,
-  CampaignConversionsCell,
-  CampaignCpaCell,
+  CampaignCostPerResultCell,
+  CampaignCpcCell,
+  CampaignCtrCell,
+  CampaignImpressionsCell,
   CampaignNewBuyersCell,
+  CampaignObjectiveCell,
+  CampaignResultsCell,
   CampaignRoasCell,
   CampaignSpendCell,
   CampaignStatusCell,
   CampaignTrendCell,
 } from './campaigns-cells'
 import { campaigns1Definition } from './campaigns-1-definition'
-import { createCampaignFormat } from './campaigns-format'
-import { DataCollectionSearch } from '../../shared/collection/data-collection-search'
-import { CampaignExportButton } from './campaigns-slots'
-import type { CampaignPartsOptions } from './types'
+import { createCampaignFormat } from '../shared/campaigns-format'
+import type { CampaignPartsOptions } from '../shared/types'
 
 export const campaigns1Parts = defineCollectionParts<
   typeof campaigns1Definition,
@@ -23,17 +34,26 @@ export const campaigns1Parts = defineCollectionParts<
   cells: {
     campaign: CampaignNameCell,
     status: CampaignStatusCell,
+    objective: CampaignObjectiveCell,
     spend: CampaignSpendCell,
-    conversions: CampaignConversionsCell,
+    impressions: CampaignImpressionsCell,
+    ctr: CampaignCtrCell,
+    cpc: CampaignCpcCell,
+    results: CampaignResultsCell,
+    costPerResult: CampaignCostPerResultCell,
     trend: CampaignTrendCell,
-    cpa: CampaignCpaCell,
     roas: CampaignRoasCell,
     newBuyers: CampaignNewBuyersCell,
   },
-  icons: { status: PulseIcon },
-  slots: {
-    toolbarEnd: CampaignExportButton,
-    toolbarStart: DataCollectionSearch,
+  icons: {
+    duplicate: CopyIcon,
+    export: DownloadSimpleIcon,
+    objective: TargetIcon,
+    open: ArrowSquareOutIcon,
+    pause: PauseIcon,
+    provider: MegaphoneIcon,
+    status: PulseIcon,
   },
+  records: { kanban: CampaignCard },
   options: { format: createCampaignFormat('BRL', 'en-US') },
 })

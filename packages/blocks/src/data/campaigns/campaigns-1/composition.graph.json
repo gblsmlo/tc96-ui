@@ -15,12 +15,8 @@
       "from": "@tc96/primitives/icon-frame"
     },
     {
-      "id": "CollectionSearchField",
+      "id": "KanbanCard",
       "from": "@tc96/patterns"
-    },
-    {
-      "id": "ToolbarButton",
-      "from": "@tc96/primitives/toolbar"
     }
   ],
   "edges": [
@@ -38,15 +34,9 @@
     },
     {
       "parent": "Campaigns1",
-      "child": "CollectionSearchField",
+      "child": "KanbanCard",
       "slot": "children",
-      "cardinality": "one"
-    },
-    {
-      "parent": "Campaigns1",
-      "child": "ToolbarButton",
-      "slot": "children",
-      "cardinality": "one"
+      "cardinality": "many"
     }
   ],
   "reference": "blocks-data-campaigns--default"
