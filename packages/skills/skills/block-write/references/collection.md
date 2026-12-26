@@ -31,7 +31,7 @@ The consumer's work is the link between that state and its data. It is written o
 
 ```text
 blocks/tasks/
-  shared/                                   the cells, options, types and base definition of Tasks2
+  shared/                                   the cells, options, types and base definition of Tasks1 and Tasks2
   tasks-2/tasks-2-definition.ts             the definition, React-free: tasks2Definition
   tasks-2/tasks-2-parts.tsx                 the parts map: tasks2Parts (defineCollectionParts)
   tasks-2/tasks-2.tsx                       the thin component: <Tasks2 /> mounts Collection

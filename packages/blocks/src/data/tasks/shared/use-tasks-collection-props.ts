@@ -82,3 +82,21 @@ export function useTasksCollectionProps<D extends CollectionDefinition>({
     'catalogs' | 'definition' | 'parts' | 'records'
   >
 }
+
+/** Turns the `edit` of `completed`, reported by the sub-task checklist, into an `edit` of `status`: `done`, or back to `todo`. */
+export function withStatusEdits<TAction>(
+  onAction: ((action: TAction) => void) | undefined,
+): ((action: TAction) => void) | undefined {
+  return onAction && ((action) => onAction(statusEditOf(action)))
+}
+
+function statusEditOf<TAction>(action: TAction): TAction {
+  const edit = action as { field?: string; type: string; value?: unknown }
+  return edit.type === 'edit' && edit.field === 'completed'
+    ? ({
+        ...edit,
+        field: 'status',
+        value: edit.value ? 'done' : 'todo',
+      } as TAction)
+    : action
+}

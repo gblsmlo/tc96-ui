@@ -79,7 +79,16 @@ const columnPatchKeys = [
 ]
 const addedColumnKeys = ['after', 'id', ...columnPatchKeys]
 const filterPatchKeys = ['icon', 'multiple', 'options']
-const actionPatchKeys = ['choices', 'icon', 'max', 'menu', 'on', 'tone', 'when']
+const actionPatchKeys = [
+  'choices',
+  'icon',
+  'max',
+  'menu',
+  'on',
+  'toggleOf',
+  'tone',
+  'when',
+]
 const defaultsKeys = [
   'density',
   'filters',

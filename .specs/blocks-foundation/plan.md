@@ -35,7 +35,7 @@ O registry tinha 175 itens: 124 ficam com o nome que têm, 28 mudam, 22 saem e 1
 
 | Hoje | Vira |
 | --- | --- |
-| `tasks` | `tasks-2` (com subtarefas); decisão do dono, 2026-12-26: `tasks-1` (lista simples) saiu |
+| `tasks` | `tasks-1` (tabela e kanban) e `tasks-2` (lista e kanban), ambos com subtarefas; decisão do dono, 2026-12-26 |
 | `finance` | `finance-1` a `finance-5`; os componentes já existem |
 | `crm` | `crm-1` (contatos: pessoas e empresas), `crm-2` (leads); decisão do dono, 2026-12-26: o block só de empresas saiu e os leads, antes `crm-3`, ficaram com o número |
 | `legal` | `legal-1` (processos), `legal-2` (prazos), `legal-3` (publicações), `legal-4` (monitoramento), `legal-5` (contratos), `legal-6` (honorários), `legal-7` (clientes) |

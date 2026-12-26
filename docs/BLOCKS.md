@@ -78,6 +78,10 @@ Some numbers published before the foundation differ only in layout:
 `BLOCK-08` (owner, 2026-12-22), and are not a model for a new number, which
 follows `BLOCK-10`.
 
+`tasks-1` (table and board) and `tasks-2` (list and board) also differ only in
+layout, by decision of the owner (2026-12-26). `tasks-1` takes back a number that
+had left the catalog the same day, against `BLOCK-08`.
+
 ## Skills
 
 To write or audit a block in this repository, use the `block-catalog` skill

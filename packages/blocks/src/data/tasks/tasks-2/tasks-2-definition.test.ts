@@ -2,11 +2,10 @@ import { expect, it } from 'bun:test'
 import { initialCollectionState } from '@tc96/patterns/collection/core'
 import { tasks2Definition } from './tasks-2-definition'
 
-it('has sub-tasks, starts on the table and creates only tasks', () => {
-  expect(tasks2Definition.record.subRecords).toMatchObject({
-    completed: 'completed',
-    field: 'subtasks',
+it('offers the list and the board, starts on the list and shows the sub-tasks', () => {
+  expect(Object.keys(tasks2Definition.layouts)).toEqual(['list', 'kanban'])
+  expect(initialCollectionState(tasks2Definition)).toMatchObject({
+    layout: 'list',
+    showSubRecords: true,
   })
-  expect(initialCollectionState(tasks2Definition).layout).toBe('datatable')
-  expect<readonly string[]>(tasks2Definition.create.options).toEqual(['task'])
 })

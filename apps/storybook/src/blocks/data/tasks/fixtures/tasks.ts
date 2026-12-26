@@ -20,12 +20,12 @@ const people = [
   { id: 'diego', label: 'Diego Sato' },
 ]
 
-export const tasks2People: TasksPerson[] = people.map((person) => ({
+export const tasksPeople: TasksPerson[] = people.map((person) => ({
   ...person,
   imageUrl: avatarUrl(person.label),
 }))
 
-export const tasks2Kinds: TasksOption[] = [
+export const tasksKinds: TasksOption[] = [
   { id: 'api-de-registro', label: 'API de registro' },
   { id: 'acesso-ao-workspace', label: 'Acesso ao workspace' },
   { id: 'metricas-de-lancamento', label: 'Métricas de lançamento' },
@@ -33,14 +33,14 @@ export const tasks2Kinds: TasksOption[] = [
   { id: 'faturamento', label: 'Faturamento' },
 ]
 
-export const tasks2Tags: TasksTag[] = [
+export const tasksTags: TasksTag[] = [
   { id: 'cliente', label: 'Cliente', tone: 'teal' },
   { id: 'interno', label: 'Interno', tone: 'neutral' },
   { id: 'financeiro', label: 'Financeiro', tone: 'warning' },
   { id: 'lancamento', label: 'Lançamento', tone: 'purple' },
 ]
 
-export const tasks2: TasksTask[] = [
+export const tasks: TasksTask[] = [
   {
     assigneeIds: ['marina'],
     creatorId: null,

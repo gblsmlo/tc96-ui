@@ -43,4 +43,13 @@ describe('documents1Definition', () => {
     for (const action of Object.values(documents1Definition.actions))
       expect<string | readonly string[]>(action.on).toBe('selection')
   })
+
+  it('keeps Download and Visibility under More actions and draws Pin and Unpin as one', () => {
+    const { actions } = documents1Definition
+    const grouped = Object.entries(actions).flatMap(([id, action]) =>
+      'menu' in action && action.menu === 'more' ? [id] : [],
+    )
+    expect(grouped).toEqual(['download', 'share'])
+    expect(actions.unpin).toMatchObject({ toggleOf: 'pin' })
+  })
 })

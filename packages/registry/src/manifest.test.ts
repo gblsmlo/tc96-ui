@@ -67,7 +67,11 @@ test('selects blocks once, each with its companions', () => {
     'login-1',
   ])
   expect(selectItems(['legal-1'])).toEqual(['legal-1', 'record-dialog-legal-1'])
-  expect(selectItems(['tasks-2'])).toEqual(['tasks-2', 'record-dialog-tasks-1'])
+  expect(selectItems(['tasks-1', 'tasks-2'])).toEqual([
+    'tasks-1',
+    'record-dialog-tasks-1',
+    'tasks-2',
+  ])
   expect(selectItems(['record-dialog-legal-1', 'legal-1'])).toEqual([
     'record-dialog-legal-1',
     'legal-1',
@@ -94,8 +98,8 @@ test('answers a replaced name with the blocks that took its place', () => {
   expect(() => selectItems(['support'])).toThrow(
     'support was replaced by support-1, support-2. Install with: tc96 add <name>',
   )
-  expect(() => selectItems(['tasks-1'])).toThrow(
-    'tasks-1 was replaced by tasks-2. Install with: tc96 add tasks-2',
+  expect(() => selectItems(['crm-3'])).toThrow(
+    'crm-3 was replaced by crm-2. Install with: tc96 add crm-2',
   )
   for (const [name, blocks] of Object.entries(replacedItems)) {
     expect(isBlock(name)).toBe(false)

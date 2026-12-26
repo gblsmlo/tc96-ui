@@ -5,6 +5,7 @@ import { cn } from '@tc96/utils'
 import {
   type ComponentPropsWithoutRef,
   createContext,
+  type CSSProperties,
   type MouseEvent,
   type ReactElement,
   type ReactNode,
@@ -270,15 +271,27 @@ export function ListRowLeading({
   )
 }
 
-/** Main column holding the title and description. */
+/** Main column holding the title and description. Its minimum width gives up the indent of a sub-row, so the fields keep the x of the parent's. */
 export function ListRowBody({
   className,
+  style,
   ...props
 }: ListRowBodyProps): ReactElement {
+  const depth = useContext(ListRowTreeContext)?.depth ?? 0
+
   return (
     <div
-      className={cn('flex min-w-80 flex-1 flex-col gap-0.5', className)}
+      className={cn(
+        'flex min-w-[calc(--spacing(80)-var(--list-row-indent))] flex-1 flex-col gap-0.5',
+        className,
+      )}
       data-slot="list-row-body"
+      style={
+        {
+          '--list-row-indent': `${depth * EXPAND_INDENT_PX}px`,
+          ...style,
+        } as CSSProperties
+      }
       {...props}
     />
   )

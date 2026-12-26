@@ -225,8 +225,7 @@ A block you already installed keeps working: nothing in your repository changes.
 | `rich-text-editor-4` | `document-editor-4` |
 | `rich-text-editor-5` | `document-editor-5` |
 | `support` | `support-1`, `support-2` |
-| `tasks` | `tasks-2` |
-| `tasks-1` | `tasks-2` |
+| `tasks` | `tasks-1`, `tasks-2` |
 | `team` | `team-1` |
 | `timeline-1` | `record-activity-1` |
 | `timeline-2` | `changelog-1` |
@@ -251,8 +250,8 @@ A block you already installed keeps working: nothing in your repository changes.
 - `empty-state-1`, `empty-state-2` and `empty-state-6` left the catalog with no new name. Build them with `StateSurface`: kind `empty` for the first and `no-result` for the second, with the buttons, links or suggested searches in `actions`, and one `StateSurface` per tab for the last. `empty-state-5` repeated `settings-integration-6`. Installed copies do not change.
 - `stats-1` to `stats-8` (`stats-finance` before) left the catalog with no new name. Build the row of numbers in a `Grid`, each one a `Widget` with `Amount` and `TrendIndicator` ([One widget surface](#14-one-widget-surface)). Installed copies do not change.
 - `finance-widget-8` (Asset Value Widget) left the catalog with no new name: one value with its change is a stat, not a widget. Build it as a `Widget` with `Amount` and `TrendIndicator` ([One widget surface](#14-one-widget-surface)). The numbers `finance-widget-9` and `-10` keep their names. Installed copies do not change.
-- `tasks-1` left the catalog for `tasks-2`, which takes the same props: `Tasks1`, `tasks1Definition` and `tasks1Parts` are `Tasks2`, `tasks2Definition` and `tasks2Parts`. A task without `subtasks` is a plain row. `tasks-2` opens on the table instead of the list, and has a toggle to complete each task. Its `key` is `tasks-2`, so a view stored under `tasks-1` is not read.
-- `tasks-3` (Unassigned Tasks) left the catalog with no new name. `tasks-2` shows a task with no one on it, but not the people who could take it, nor the `propose` and `withdraw` events. Installed copies do not change.
+- `tasks-1` is now the tasks as a table and a board, and `tasks-2` as a list and a board. Both take the same props, show the sub-tasks of `subtasks` in every layout and have a toggle to complete each task in the table and the list; on the board, a task changes status by moving its card. The table that was in `tasks-2` is in `tasks-1`: `Tasks2`, `tasks2Definition` and `tasks2Parts` are `Tasks1`, `tasks1Definition` and `tasks1Parts` there. The list that was in `tasks-1` is in `tasks-2`. The view switcher has no icon. A stored state that names a layout the block no longer has starts from its default. Installed copies do not change.
+- `tasks-3` (Unassigned Tasks) left the catalog with no new name. `tasks-1` and `tasks-2` show a task with no one on it, but not the people who could take it, nor the `propose` and `withdraw` events. Installed copies do not change.
 - `view-settings-1` to `view-settings-5` left the catalog with no new name: the display menu is the `ViewSettings` pattern of `@tc96/ui`. Build `-1`, `-2` and `-4` with `ViewSettingsMenu` and a schema (no `modes` for the first, an `icon` or `appearance` in each option for the last), `-3` with `ViewSettings` and `modeLayout="stacked"`, and `-5` with `ViewSettingsMenuButton` and `ViewSettingsRadioMenu`. `Patterns/ViewSettings/Layouts` in Storybook shows the last three. A data block on `Collection` already draws the menu from its definition. Installed copies do not change.
 - The settings blocks set no maximum width: put them in a `PageFrame` with `container`, or in a `Container`. `settings-integration-8` is a table with no pages: `pageSize`, `pageSizeOptions`, `calls` and the labels `pagination` and `rowsPerPage` are gone. `settings-integration-1` has no alert (`failingTitle`, `failingDescription`) and `settings-account-4` saves the e-mail on blur or Enter (`emailSave`). Installed copies do not change.
 

@@ -1,35 +1,39 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import {
+  Tasks1 as Tasks1Block,
+  type Tasks1Props,
+} from '@tc96/blocks/data/tasks/tasks-1'
+import {
   Tasks2 as Tasks2Block,
   type Tasks2Props,
 } from '@tc96/blocks/data/tasks/tasks-2'
 import { fn } from 'storybook/test'
 import { metaComponent } from '../../../test-utils/meta-component.ts'
 import { storedStory } from '../shared/stored-story.ts'
-import { tasks2Resource } from './fixtures/tasks-api.ts'
-import { Tasks2Screen } from './fixtures/tasks-screen.tsx'
+import { tasks1Resource, tasks2Resource } from './fixtures/tasks-api.ts'
+import { Tasks1Screen, Tasks2Screen } from './fixtures/tasks-screen.tsx'
 import {
   now,
-  tasks2,
-  tasks2Kinds,
-  tasks2People,
-  tasks2Tags,
-} from './fixtures/tasks2.ts'
+  tasks,
+  tasksKinds,
+  tasksPeople,
+  tasksTags,
+} from './fixtures/tasks.ts'
 
-const [firstTree] = tasks2.filter((task) => task.subtasks?.length)
+const [firstTree] = tasks.filter((task) => task.subtasks?.length)
 
 const firstTreeIds = firstTree ? [firstTree.id] : []
 
 const meta = {
   args: {
-    catalogs: { kinds: tasks2Kinds, people: tasks2People },
+    catalogs: { kinds: tasksKinds, people: tasksPeople },
     now,
     onAction: fn(),
     onStateChange: fn(),
-    records: tasks2,
-    tags: tasks2Tags,
+    records: tasks,
+    tags: tasksTags,
   },
-  component: metaComponent<Tasks2Props>(Tasks2Block),
+  component: metaComponent<Tasks1Props>(Tasks1Block),
   decorators: [
     (Story) => (
       <div className="h-[calc(100dvh-2rem)]">
@@ -40,10 +44,10 @@ const meta = {
   parameters: {
     docs: {
       usage: `
-import { Tasks2, tasks2Definition } from '@tc96/blocks/data/tasks/tasks-2'
+import { Tasks1, tasks1Definition } from '@tc96/blocks/data/tasks/tasks-1'
 import { extendCollection } from '@tc96/patterns/collection/index'
 
-const definition = extendCollection(tasks2Definition, {
+const definition = extendCollection(tasks1Definition, {
   remove: { layouts: ['kanban'] },
   change: { texts: { title: 'Minhas tarefas' } },
 })
@@ -52,7 +56,7 @@ const definition = extendCollection(tasks2Definition, {
 // sub-task reaches onAction as an edit of \`status\`.
 export function TasksScreen({ records, people, kinds, tags, state, onStateChange, onAction }) {
   return (
-    <Tasks2
+    <Tasks1
       catalogs={{ kinds, people }}
       definition={definition}
       onAction={onAction}
@@ -67,10 +71,19 @@ export function TasksScreen({ records, people, kinds, tags, state, onStateChange
     },
     layout: 'padded',
   },
+  subcomponents: {
+    Tasks2: metaComponent<Tasks2Props>(Tasks2Block),
+  },
   title: 'Blocks/Data/Tasks',
-} satisfies Meta<Tasks2Props>
+} satisfies Meta<Tasks1Props>
 
 export default meta
+
+export const Tasks1: StoryObj<typeof meta> = {
+  ...storedStory(tasks1Resource),
+  name: 'Tasks1',
+  render: (args) => <Tasks1Screen {...args} expandedIds={firstTreeIds} />,
+}
 
 export const Tasks2: StoryObj<typeof meta> = {
   ...storedStory(tasks2Resource),
