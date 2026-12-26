@@ -150,6 +150,9 @@ export function useCollectionScreen<TRecord extends CollectionRecord>(
     total: data?.total,
     ...data?.props,
     ...(definition.events?.search && { search }),
+    ...(definition.savePreference && {
+      preferenceModified: storage.preferenceModified,
+    }),
     ...(definition.views?.saved && {
       savedViewModified: storage.modified,
       savedViews: storage.views,
