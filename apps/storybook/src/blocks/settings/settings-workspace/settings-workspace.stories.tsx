@@ -24,7 +24,7 @@ const meta = {
   component: SettingsWorkspace1Block,
   parameters: { layout: 'padded' },
   subcomponents: { SettingsWorkspace2: SettingsWorkspace2Block },
-  title: 'Blocks/Settings/Settings Workspace',
+  title: 'Blocks/Settings/Workspace',
 } satisfies Meta<typeof SettingsWorkspace1Block>
 
 export default meta

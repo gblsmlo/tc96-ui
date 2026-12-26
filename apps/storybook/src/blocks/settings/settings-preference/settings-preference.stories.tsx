@@ -25,7 +25,7 @@ const meta = {
     SettingsPreference2: SettingsPreference2Block,
     SettingsPreference3: SettingsPreference3Block,
   },
-  title: 'Blocks/Settings/Settings Preference',
+  title: 'Blocks/Settings/Preference',
 } satisfies Meta<typeof SettingsPreference1Block>
 
 export default meta

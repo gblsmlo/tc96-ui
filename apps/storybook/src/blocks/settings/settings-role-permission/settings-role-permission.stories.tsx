@@ -15,7 +15,7 @@ const meta = {
   },
   component: SettingsRolePermission1Block,
   parameters: { layout: 'padded' },
-  title: 'Blocks/Settings/Settings Role Permission',
+  title: 'Blocks/Settings/Role Permission',
 } satisfies Meta<typeof SettingsRolePermission1Block>
 
 export default meta

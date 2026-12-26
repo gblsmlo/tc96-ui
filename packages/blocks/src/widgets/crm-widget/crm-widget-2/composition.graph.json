@@ -69,5 +69,5 @@
       "cardinality": "one"
     }
   ],
-  "reference": "blocks-widgets-crm-widget--crm-widget-2"
+  "reference": "blocks-widgets-crm--crm-widget-2"
 }

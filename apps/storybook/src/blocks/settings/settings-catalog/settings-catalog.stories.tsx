@@ -55,7 +55,7 @@ const meta = {
     SettingsCatalog9: SettingsCatalog9Block,
     SettingsCatalog10: SettingsCatalog10Block,
   },
-  title: 'Blocks/Settings/Settings Catalog',
+  title: 'Blocks/Settings/Catalog',
 } satisfies Meta<typeof SettingsCatalog1Block>
 
 export default meta

@@ -61,7 +61,7 @@ const meta = {
     FinanceWidget9: FinanceWidget9Block,
     FinanceWidget10: FinanceWidget10Block,
   },
-  title: 'Blocks/Widgets/Finance Widget',
+  title: 'Blocks/Widgets/Finance',
 } satisfies Meta<typeof FinanceWidget1Block>
 
 export default meta

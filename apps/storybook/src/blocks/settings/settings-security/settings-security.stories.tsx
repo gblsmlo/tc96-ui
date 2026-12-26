@@ -13,7 +13,7 @@ const meta = {
   },
   component: SettingsSecurity1Block,
   parameters: { layout: 'padded' },
-  title: 'Blocks/Settings/Settings Security',
+  title: 'Blocks/Settings/Security',
 } satisfies Meta<typeof SettingsSecurity1Block>
 
 export default meta

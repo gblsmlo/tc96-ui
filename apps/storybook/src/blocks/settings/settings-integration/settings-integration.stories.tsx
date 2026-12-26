@@ -43,7 +43,7 @@ const meta = {
     SettingsIntegration7: SettingsIntegration7Block,
     SettingsIntegration8: SettingsIntegration8Block,
   },
-  title: 'Blocks/Settings/Settings Integration',
+  title: 'Blocks/Settings/Integration',
 } satisfies Meta<typeof SettingsIntegration1Block>
 
 export default meta

@@ -89,5 +89,5 @@
       "cardinality": "many"
     }
   ],
-  "reference": "blocks-widgets-revenue-widget--revenue-widget-1"
+  "reference": "blocks-widgets-revenue--revenue-widget-1"
 }

@@ -14,7 +14,7 @@ const meta = {
     ),
   ],
   parameters: { layout: 'padded' },
-  title: 'Blocks/Widgets/KPI Widget',
+  title: 'Blocks/Widgets/KPI',
 } satisfies Meta<typeof KpiWidget1Block>
 
 export default meta

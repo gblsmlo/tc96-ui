@@ -7,7 +7,7 @@ import { modules } from '../fixtures/settings-module-1.ts'
 const meta = {
   component: SettingsModule1Block,
   parameters: { layout: 'padded' },
-  title: 'Blocks/Settings/Settings Module',
+  title: 'Blocks/Settings/Module',
 } satisfies Meta<typeof SettingsModule1Block>
 
 export default meta

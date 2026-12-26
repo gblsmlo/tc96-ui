@@ -109,5 +109,5 @@
       "cardinality": "many"
     }
   ],
-  "reference": "blocks-settings-settings-notification-channel--settings-notification-channel-1"
+  "reference": "blocks-settings-notification-channel--settings-notification-channel-1"
 }

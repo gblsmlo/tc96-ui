@@ -85,5 +85,5 @@
       "cardinality": "many"
     }
   ],
-  "reference": "blocks-settings-settings-integration--settings-integration-3"
+  "reference": "blocks-settings-integration--settings-integration-3"
 }

@@ -35,7 +35,7 @@ const meta = {
     GamificationWidget5: GamificationWidget5Block,
     GamificationWidget6: GamificationWidget6Block,
   },
-  title: 'Blocks/Widgets/Gamification Widget',
+  title: 'Blocks/Widgets/Gamification',
 } satisfies Meta<typeof GamificationWidget1Block>
 
 export default meta
