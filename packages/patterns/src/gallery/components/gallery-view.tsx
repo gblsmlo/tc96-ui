@@ -2,7 +2,6 @@
 
 import { Empty, EmptyDescription } from '@tc96/primitives/empty'
 import { viewStatusLabels } from '@tc96/primitives/lib/vocabulary'
-import { ScrollArea } from '@tc96/primitives/scroll-area'
 import { cn } from '@tc96/utils'
 import type { ReactNode } from 'react'
 import { skeletonKeys } from '../../layout-shared/lib/skeleton-keys'
@@ -13,6 +12,7 @@ import {
   type GalleryRowSkeletonAnatomy,
 } from './gallery-row-skeleton'
 import { galleryGridClassName } from './gallery-grid-class-name'
+import { GalleryScrollArea } from './gallery-scroll-area'
 import { GalleryViewItem } from './gallery-view-item'
 
 /** Cards per page. */
@@ -35,7 +35,7 @@ export interface GalleryViewProps<
   columns?: 3 | 4
   /** Size of the page the consumer passes. Reserves the height of a full page and sets the skeleton count while loading; it does not paginate. */
   pageSize?: GalleryPageSize
-  /** Renders the card of one record. */
+  /** Renders the card of one record. A card with `data-state="selected"` gets the selection ring. */
   renderRecord: (record: TRecord) => ReactNode
 }
 
@@ -52,19 +52,12 @@ export function GalleryView<TRecord>({
   renderRecord,
 }: GalleryViewProps<TRecord>) {
   return (
-    <ScrollArea
-      className="min-w-0 flex-1"
-      data-slot="gallery-view-scroll-area"
-      verticalScrollbarProps={{ className: 'mx-px' }}
-      viewportProps={{
-        className:
-          'mask-b-from-[calc(100%-min(var(--fade-size),var(--scroll-area-overflow-y-end)))] [--fade-size:1.5rem]',
-      }}
-    >
+    <GalleryScrollArea>
       <div
         aria-busy={loading ? 'true' : undefined}
         className={cn(
           galleryGridClassName[columns],
+          '*:data-[state=selected]:ring-2 *:data-[state=selected]:ring-primary',
           pageSize && (loading || collection.records.length > 0)
             ? [
                 pageRowsClassName[pageSize],
@@ -102,6 +95,6 @@ export function GalleryView<TRecord>({
           </Empty>
         )}
       </div>
-    </ScrollArea>
+    </GalleryScrollArea>
   )
 }

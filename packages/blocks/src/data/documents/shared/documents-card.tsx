@@ -10,7 +10,9 @@ import {
   CardHeader,
   CardTitle,
 } from '@tc96/primitives/card'
+import { Checkbox } from '@tc96/primitives/checkbox'
 import { IconFrame } from '@tc96/primitives/icon-frame'
+import { Label } from '@tc96/primitives/label'
 import { DataCollectionCaption } from '../../shared/collection/data-collection-record-parts'
 import {
   DocumentsCreatedByCell,
@@ -28,16 +30,25 @@ const detailOf = (record: DocumentsRecord): string | null | undefined => {
   return record.excerpt
 }
 
-/** Renders a `Documents1` record as a gallery card: preview, title that opens it, row menu, caption and creator or upload state. */
+/** Renders a `Documents1` record as a gallery card: preview with the select box, title that opens it, row menu, caption and creator or upload state. */
 export const DocumentsCard: CollectionRecordRenderer<
   typeof documentsDefinition,
   DocumentsPartsOptions
 > = (props) => {
-  const { record, report, rowMenu, texts } = props
+  const {
+    onSelectedChange,
+    record,
+    report,
+    rowMenu,
+    selectable,
+    selected,
+    texts,
+  } = props
   const detail = detailOf(record)
   return (
     <Card
       className="h-full min-h-52 overflow-hidden"
+      data-state={selected ? 'selected' : undefined}
       density="compact"
       render={<article aria-label={record.name} />}
     >
@@ -56,6 +67,16 @@ export const DocumentsCard: CollectionRecordRenderer<
         ) : (
           <DocumentsTypeIcon size="xl" type={record.type} />
         )}
+        {onSelectedChange ? (
+          <Label className="absolute start-2 top-2 z-10 flex size-8 items-center justify-center rounded-md bg-background">
+            <Checkbox
+              aria-label={texts.selectRecord.replace('{label}', record.name)}
+              checked={selected}
+              disabled={!selectable}
+              onCheckedChange={(checked) => onSelectedChange(checked === true)}
+            />
+          </Label>
+        ) : null}
         {record.pinned ? (
           <span
             aria-label={texts.pinned}
@@ -77,7 +98,7 @@ export const DocumentsCard: CollectionRecordRenderer<
           {record.settled ? (
             <button
               aria-label={texts.openRecord.replace('{label}', record.name)}
-              className="min-w-0 truncate text-start outline-none after:absolute after:inset-0 focus-visible:underline"
+              className="min-w-0 truncate text-start outline-none after:absolute after:inset-0 after:rounded-[calc(var(--card-radius,var(--radius-lg))-1px)] focus-visible:after:ring-2 focus-visible:after:ring-ring focus-visible:after:ring-inset"
               onClick={() => report({ id: record.id, type: 'open' })}
               type="button"
             >

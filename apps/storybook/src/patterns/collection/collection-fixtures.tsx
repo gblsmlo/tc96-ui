@@ -212,9 +212,7 @@ function EntryCard(props: EntryRecordProps) {
   const { record, rowMenu, selected, visibleColumns } = props
   return (
     <Card
-      className={
-        selected ? 'relative h-full ring-2 ring-primary' : 'relative h-full'
-      }
+      className="h-full"
       data-state={selected ? 'selected' : undefined}
       render={<article />}
     >

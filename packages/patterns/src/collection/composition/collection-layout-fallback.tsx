@@ -71,6 +71,7 @@ import type { DataTableTable } from '../../data-table/data-table-features'
 import { DataTableSkeletonRows } from '../../data-table/data-table-skeleton-rows'
 import { GalleryRowSkeleton } from '../../gallery/components/gallery-row-skeleton'
 import { galleryGridClassName } from '../../gallery/components/gallery-grid-class-name'
+import { GalleryScrollArea } from '../../gallery/components/gallery-scroll-area'
 import type { GalleryViewProps } from '../../gallery/components/gallery-view'
 import {
   KanbanColumnFrame,
@@ -273,20 +274,22 @@ export function CollectionLayoutFallback<TRecord extends RowData>({
 
   if (layout === 'gallery') {
     return (
-      <div
-        className={galleryGridClassName[gallery?.columns ?? 3]}
-        data-columns={gallery?.columns ?? 3}
-        data-layout={layout}
-        data-slot="collection-layout-fallback"
-      >
-        {skeletonKeys('fallback', gallery?.loadingCount ?? 4).map((key) => (
-          <GalleryRowSkeleton
-            key={key}
-            {...gallery?.loadingAnatomy}
-            {...labelProp(gallery?.loadingLabel ?? definitionLabel)}
-          />
-        ))}
-      </div>
+      <GalleryScrollArea>
+        <div
+          className={galleryGridClassName[gallery?.columns ?? 3]}
+          data-columns={gallery?.columns ?? 3}
+          data-layout={layout}
+          data-slot="collection-layout-fallback"
+        >
+          {skeletonKeys('fallback', gallery?.loadingCount ?? 4).map((key) => (
+            <GalleryRowSkeleton
+              key={key}
+              {...gallery?.loadingAnatomy}
+              {...labelProp(gallery?.loadingLabel ?? definitionLabel)}
+            />
+          ))}
+        </div>
+      </GalleryScrollArea>
     )
   }
 
