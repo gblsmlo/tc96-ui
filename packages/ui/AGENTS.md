@@ -9,7 +9,7 @@
 - `src/web/index.ts`: the `web` entry, `export *` of every web primitive and of the patterns aggregate (`@tc96/patterns`). `webBarrelModules()` in `scripts/ui-package.ts` is the list it must hold; `scripts/ui-barrel.ts` finds a name two of its modules export, which `export *` would drop without an error.
 - The other web entries have no file here: `scripts/ui-package.ts` maps `web/primitives/<item>` to each `packages/primitives/ui.manifest.json` item (an item of several modules without an index gives one entry per module) and `web/patterns/<folder>` to each barrel the patterns aggregate re-exports, plus `web/patterns` for the aggregate.
 - `scripts/build-ui.ts` (`bun run ui:build`): refuses to build when `src/web/index.ts` differs from `webBarrelModules()` or two of its modules export the same name; tsdown bundles every entry with its `.d.ts` into `dist/ui`, with `@tc96/*` inlined and every npm package external, shared code in `dist/ui/chunks`; a chunk that holds a `'use client'` module starts with the directive. It then writes `dist/ui/package.json` (exports from `packageExports()`, dependency versions from the bundled packages' `package.json`), `tokens.css` and `web/styles.css` compiled by Tailwind, and `web/theme.css`, the example stylesheet (`apps/example/packages/ui/src/styles.css`) without its imports and with `@source` on the built files.
-- `package.json` holds the name, the version changesets bumps (`bun run ui:version`) and the description; `prepublishOnly` refuses a publish from this folder.
+- `package.json` holds the name, the version changesets bumps (`bun run ui:version`), which `packages/registry/src/build-registry.ts` also gives to `@tc96/cli`, and the description; `prepublishOnly` refuses a publish from this folder.
 
 ## Dependents
 
@@ -17,7 +17,7 @@
 - `scripts/ui-barrel.test.ts` (`bun test scripts/ui-barrel.test.ts`): the `web` barrel lists `webBarrelModules()` and no two of its modules export the same name.
 - `scripts/pack-check.ts ui` (`bun run ui:pack:check`): the tarball holds only built files, every export target exists and nothing the core entry loads imports a package.
 - `scripts/verify-public-api.ts` (`bun run public-api:check`): the export keys of `dist/ui/package.json` match `docs/architecture/ui-package-exports.json`.
-- `.github/workflows/publish-ui.yml`: started by hand, builds, tests the tarball and runs `npm publish --provenance` from `dist/ui`.
+- `.github/workflows/publish.yml`: started by a version change on `main` or by hand, tests both packages and runs `npm publish --provenance` from `dist/ui`, then from `dist/cli`.
 
 ## Invariants
 

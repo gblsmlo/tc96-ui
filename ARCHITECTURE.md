@@ -81,7 +81,7 @@ Where each runs:
 - `.github/workflows/tooling.yml`, job `release`, on a `chore/release-*` branch or by hand: `build`, `test:consumer:registry`, `test:consumer:ssr`, `bench:views` and `pack:check`.
 - `.github/workflows/unit.yml`, every pull request: `test:helpers`, `test:primitives`, `test:patterns`, `test:blocks` and `test:registry`. `test:themes` is not in it.
 - `.github/workflows/storybook.yml`: the story tests and the Storybook and docs builds, only on a `chore/release-*` branch or by hand.
-- `.github/workflows/publish-ui.yml` and `publish.yml`: the publish gates (`test:consumer:package`, `ui:pack:check`, `public-api:check`; `typecheck`, `test`, `pack:check`).
+- `.github/workflows/publish.yml`, on a push to `main` that changes `packages/ui/package.json` or by hand: the publish gates of both packages (`typecheck`, `test`, `public-api:check`, `test:consumer:package`, `pack:check` and `ui:pack:check`).
 - `vocabulary:check`, `dates:check`, `domains:check`, `blocks:check`, `skills:check` and `themes:check` run in the pre-push hook and in `bun run check`, and in no workflow.
 
 ## Decisions in force
@@ -92,6 +92,7 @@ Where each runs:
 | Blocks above patterns, one use case per number | [ADR 0019](.specs/adr/0019-blocks-foundation.md) |
 | One address per block: category, group and number, from one catalog; the group names a subject | [ADR 0023](.specs/adr/0023-blocks-catalog-structure.md), [ADR 0024](.specs/adr/0024-block-groups-name-a-subject.md) |
 | `@tc96/ui` is the published package; the CLI installs blocks and themes | [ADR 0016](.specs/adr/0016-multiplatform-package.md), [Installation contract](docs/architecture/installation-contract.md) |
+| `@tc96/ui` and `@tc96/cli` share one version and one release | [ADR 0034](.specs/adr/0034-one-version.md) |
 | Test levels | [Testing](docs/foundations/testing.md); this project's: [docs/TESTING.md](docs/TESTING.md) |
 | Accessibility target | [Accessibility](docs/foundations/accessibility.md) |
 | Performance indicators | [Performance](docs/foundations/performance.md) |

@@ -262,9 +262,11 @@ bun run test:scope record-dialog
 
 ### Releases
 
-`@tc96/cli` is published by the `Publish` workflow, which runs on `main`, publishes to npm with provenance and creates the GitHub release. `feat` commits raise the minor version and `fix` commits the patch.
+`@tc96/ui` and `@tc96/cli` share one version, the one in `packages/ui/package.json`, and are released together ([ADR 0034](.specs/adr/0034-one-version.md)).
 
-`@tc96/ui` is versioned with changesets: a change to it adds a file in `.changeset/` (`bunx changeset`), `bun run ui:version` turns them into the version and `packages/ui/CHANGELOG.md`, and the `Publish @tc96/ui` workflow, started by hand, builds, tests the packed tarball and publishes `dist/ui`.
+1. A change that reaches a consumer, in the package, a block, a theme or the CLI, adds a file in `.changeset/` for `@tc96/ui` (`bunx changeset`).
+2. The release pull request runs `bun run ui:version`, which turns those files into the next version and `packages/ui/CHANGELOG.md`, and `bun install`, which updates the lockfile.
+3. Merging it runs the `Publish` workflow: it tests both packages, publishes `@tc96/ui` and then `@tc96/cli` to npm with provenance, and creates the GitHub release `vX.Y.Z`.
 
 ### Credits
 

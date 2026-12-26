@@ -55,11 +55,12 @@ Each folder under `packages/` is one workspace. Only `@tc96/ui` and `@tc96/cli` 
 | `packages/themes` | `@tc96/themes` | every theme preset as data, and the CSS built from it | no; presets ship inside `@tc96/ui` (`tokens`, `web/styles.css`) and as source with `tc96 add --theme` | `@tc96/tokens` |
 | `packages/registry` | `@tc96/registry` | the source of the CLI: the item manifest, the registry build, the installer and `src/cli.ts` | no; `bun run build` bundles it into `dist/cli` | `@tc96/themes` |
 | `packages/skills` | `@tc96/skills` | agent skills for a consumer's repository, a Claude Code plugin; no `exports` | no | none |
-| `packages/ui` | `@tc96/ui` | the published facade: `tokens`, `core` and `web` entries that re-export the other packages | yes, on npm, from `dist/ui` (`bun run ui:build`, then `publish-ui.yml`) | `@tc96/core`, `@tc96/patterns`, `@tc96/primitives`, `@tc96/themes`, `@tc96/tokens`, `@tc96/utils`, all `devDependencies` |
+| `packages/ui` | `@tc96/ui` | the published facade: `tokens`, `core` and `web` entries that re-export the other packages | yes, on npm, from `dist/ui` (`bun run ui:build`, then `publish.yml`) | `@tc96/core`, `@tc96/patterns`, `@tc96/primitives`, `@tc96/themes`, `@tc96/tokens`, `@tc96/utils`, all `devDependencies` |
 
 How each is published:
 
-- `@tc96/ui` is built into `dist/ui` and published from there; `prepublishOnly` in `packages/ui` exits 1 on purpose (`packages/ui/package.json`, `.github/workflows/publish-ui.yml`).
+- Both take the version in `packages/ui/package.json` and are released together by `.github/workflows/publish.yml` ([ADR 0034](../.specs/adr/0034-one-version.md)).
+- `@tc96/ui` is built into `dist/ui` and published from there; `prepublishOnly` in `packages/ui` exits 1 on purpose (`packages/ui/package.json`, `.github/workflows/publish.yml`).
 - `@tc96/cli` is bundled by `packages/registry/src/build-registry.ts` into `dist/cli` and published from there (`.github/workflows/publish.yml`). It installs blocks and themes only; primitives and patterns come from `@tc96/ui` ([installation-contract.md](architecture/installation-contract.md)).
 - `packages/registry` reads the sources of `primitives`, `patterns` and `blocks` by path, without declaring them as dependencies (`packages/registry/package.json`, `build-registry.ts`).
 
