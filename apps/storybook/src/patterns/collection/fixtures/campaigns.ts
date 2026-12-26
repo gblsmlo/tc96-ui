@@ -11,10 +11,7 @@ import {
   createVocabularyOptions,
   defineStatusAppearance,
 } from '@tc96/primitives/lib/vocabulary'
-import {
-  propertyLabels,
-  statusLabels,
-} from '../../../vocabulary/pt-br/vocabulary.ts'
+import { propertyLabels, statusLabels } from '../../../config/vocabulary.ts'
 
 export type CampaignObjective =
   'awareness' | 'traffic' | 'engagement' | 'leads' | 'app-promotion' | 'sales'

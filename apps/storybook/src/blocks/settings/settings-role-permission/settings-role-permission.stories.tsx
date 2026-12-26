@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { SettingsRolePermission1 as SettingsRolePermission1Block } from '@tc96/blocks/settings/settings-role-permission/settings-role-permission-1'
 import { fn } from 'storybook/test'
 import { capabilities, roles } from '../fixtures/settings-role-permission-1.ts'
-import { settingsRolePermission1PtBr } from '../../../vocabulary/pt-br/blocks/settings/settings-role-permission/settings-role-permission-1.ts'
+import { settingsRolePermission1PtBr } from './fixtures/settings-role-permission-1-texts.ts'
 
 const meta = {
   args: {

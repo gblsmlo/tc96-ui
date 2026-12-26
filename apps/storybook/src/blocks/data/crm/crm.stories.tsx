@@ -25,9 +25,9 @@ import {
   stageValues,
   tags,
 } from './fixtures/crm.ts'
-import { crm1DefinitionPtBr } from '../../../vocabulary/pt-br/blocks/data/crm/crm-1/crm-1-definition.ts'
-import { crm2DefinitionPtBr } from '../../../vocabulary/pt-br/blocks/data/crm/crm-2/crm-2-definition.ts'
-import { crm3DefinitionPtBr } from '../../../vocabulary/pt-br/blocks/data/crm/crm-3/crm-3-definition.ts'
+import { crm1DefinitionPtBr } from './fixtures/crm-1-definition-texts.ts'
+import { crm2DefinitionPtBr } from './fixtures/crm-2-definition-texts.ts'
+import { crm3DefinitionPtBr } from './fixtures/crm-3-definition-texts.ts'
 
 const meta = {
   args: {

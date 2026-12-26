@@ -24,7 +24,7 @@ import {
 import { fn } from 'storybook/test'
 import { breadcrumbs, navigation, user, workspaces } from './app-shell-fixtures'
 import preview from '../../../.storybook/preview'
-import { appShellPtBr } from '../../vocabulary/pt-br/patterns/app-shell.ts'
+import { appShellPtBr } from './fixtures/app-shell-texts.ts'
 
 const meta = preview.meta({
   args: {

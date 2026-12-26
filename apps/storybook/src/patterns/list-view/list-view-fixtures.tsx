@@ -28,7 +28,7 @@ import { Button } from '@tc96/primitives/button'
 import { IconFrame } from '@tc96/primitives/icon-frame'
 import { Text } from '@tc96/primitives/text'
 import { useState } from 'react'
-import { propertyLabels } from '../../vocabulary/pt-br/vocabulary.ts'
+import { propertyLabels } from '../../config/vocabulary.ts'
 import { DescriptionSegments } from '../collection/fixtures/description-segments'
 import {
   AssigneeField,

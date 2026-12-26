@@ -33,11 +33,11 @@ import {
   rolloutTime,
   rolloutValue,
 } from './fixtures/document-editor-5.ts'
-import { documentEditor1PtBr } from '../../../vocabulary/pt-br/blocks/records/document-editor/document-editor-1.ts'
-import { documentEditor2PtBr } from '../../../vocabulary/pt-br/blocks/records/document-editor/document-editor-2.ts'
-import { documentEditor3PtBr } from '../../../vocabulary/pt-br/blocks/records/document-editor/document-editor-3.ts'
-import { documentEditor4PtBr } from '../../../vocabulary/pt-br/blocks/records/document-editor/document-editor-4.ts'
-import { documentEditor5PtBr } from '../../../vocabulary/pt-br/blocks/records/document-editor/document-editor-5.ts'
+import { documentEditor1PtBr } from './fixtures/document-editor-1-texts.ts'
+import { documentEditor2PtBr } from './fixtures/document-editor-2-texts.ts'
+import { documentEditor3PtBr } from './fixtures/document-editor-3-texts.ts'
+import { documentEditor4PtBr } from './fixtures/document-editor-4-texts.ts'
+import { documentEditor5PtBr } from './fixtures/document-editor-5-texts.ts'
 
 const meta = {
   component: DocumentEditor1Block,

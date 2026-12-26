@@ -1,5 +1,5 @@
 import type { RecordSummary1Fact } from '@tc96/blocks/records/record-summary/record-summary-1'
-import { propertyLabels } from '../../../../vocabulary/pt-br/vocabulary.ts'
+import { propertyLabels } from '../../../../config/vocabulary.ts'
 
 export const facts: RecordSummary1Fact[] = [
   { id: 'owner', label: propertyLabels.owner, value: 'Marina Costa' },

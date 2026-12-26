@@ -15,8 +15,8 @@ import {
   records,
   savedViews,
 } from './fixtures/documents.ts'
-import { documents1DefinitionPtBr } from '../../../vocabulary/pt-br/blocks/data/documents/documents-1/documents-1-definition.ts'
-import { documents2DefinitionPtBr } from '../../../vocabulary/pt-br/blocks/data/documents/documents-2/documents-2-definition.ts'
+import { documents1DefinitionPtBr } from './fixtures/documents-1-definition-texts.ts'
+import { documents2DefinitionPtBr } from './fixtures/documents-2-definition-texts.ts'
 
 const pageSize = 12
 

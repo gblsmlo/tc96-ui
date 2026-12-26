@@ -11,7 +11,7 @@ import { metaComponent } from '../../test-utils/meta-component'
 import {
   collectionToolbarPtBr,
   viewSettingsPtBr,
-} from '../../vocabulary/pt-br/patterns/collection.ts'
+} from './fixtures/collection-texts.ts'
 import { modesOf } from './fixtures/filters'
 import { Frame } from './fixtures/outlet'
 import { PinnedDocuments } from './fixtures/pinned-documents'

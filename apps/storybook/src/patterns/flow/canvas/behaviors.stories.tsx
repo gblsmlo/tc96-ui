@@ -24,7 +24,7 @@ import { metaComponent } from '../../../test-utils/meta-component'
 import {
   flowCanvasPtBr,
   flowShortcutsPopoverPtBr,
-} from '../../../vocabulary/pt-br/patterns/flow.ts'
+} from '../fixtures/flow-texts.ts'
 import {
   leadRoutingConnections,
   leadRoutingIn,

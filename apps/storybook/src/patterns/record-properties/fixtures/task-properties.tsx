@@ -9,7 +9,7 @@ import {
   priorityLabels,
   propertyLabels,
   statusLabels,
-} from '../../../vocabulary/pt-br/vocabulary.ts'
+} from '../../../config/vocabulary.ts'
 
 export const taskPropertiesSchema = defineRecordProperties({
   properties: [

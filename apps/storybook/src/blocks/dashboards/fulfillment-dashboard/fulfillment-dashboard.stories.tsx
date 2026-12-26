@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { FulfillmentDashboard1 as FulfillmentDashboard1Block } from '@tc96/blocks/dashboards/fulfillment-dashboard/fulfillment-dashboard-1'
 import { fn } from 'storybook/test'
-import { fulfillmentDashboard1PtBr } from '../../../vocabulary/pt-br/blocks/dashboards/fulfillment-dashboard/fulfillment-dashboard-1.ts'
+import { fulfillmentDashboard1PtBr } from './fixtures/fulfillment-dashboard-1-texts.ts'
 import { periodOptions } from '../fixtures/shared.ts'
 import {
   capacity,

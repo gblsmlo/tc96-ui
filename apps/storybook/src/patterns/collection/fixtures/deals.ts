@@ -4,7 +4,7 @@ import {
   type StatusCategory,
   statusAppearance,
 } from '@tc96/primitives/lib/vocabulary'
-import { propertyLabels } from '../../../vocabulary/pt-br/vocabulary.ts'
+import { propertyLabels } from '../../../config/vocabulary.ts'
 
 export type DealStage =
   'lead' | 'qualified' | 'proposal' | 'negotiation' | 'won' | 'lost'

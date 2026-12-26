@@ -26,17 +26,17 @@ import {
   login10Rating,
   login10Testimonials,
 } from '../fixtures/login-10'
-import { login1PtBr } from '../../../vocabulary/pt-br/blocks/auth/login/login-1.ts'
-import { login10PtBr } from '../../../vocabulary/pt-br/blocks/auth/login/login-10.ts'
-import { login2PtBr } from '../../../vocabulary/pt-br/blocks/auth/login/login-2.ts'
-import { login3PtBr } from '../../../vocabulary/pt-br/blocks/auth/login/login-3.ts'
-import { login4PtBr } from '../../../vocabulary/pt-br/blocks/auth/login/login-4.ts'
-import { login5PtBr } from '../../../vocabulary/pt-br/blocks/auth/login/login-5.ts'
-import { login6PtBr } from '../../../vocabulary/pt-br/blocks/auth/login/login-6.ts'
-import { login7PtBr } from '../../../vocabulary/pt-br/blocks/auth/login/login-7.ts'
-import { login8PtBr } from '../../../vocabulary/pt-br/blocks/auth/login/login-8.ts'
-import { login9PtBr } from '../../../vocabulary/pt-br/blocks/auth/login/login-9.ts'
-import { magicLink6PtBr } from '../../../vocabulary/pt-br/blocks/auth/magic-link/magic-link-6.ts'
+import { login1PtBr } from './fixtures/login-1-texts.ts'
+import { login10PtBr } from './fixtures/login-10-texts.ts'
+import { login2PtBr } from './fixtures/login-2-texts.ts'
+import { login3PtBr } from './fixtures/login-3-texts.ts'
+import { login4PtBr } from './fixtures/login-4-texts.ts'
+import { login5PtBr } from './fixtures/login-5-texts.ts'
+import { login6PtBr } from './fixtures/login-6-texts.ts'
+import { login7PtBr } from './fixtures/login-7-texts.ts'
+import { login8PtBr } from './fixtures/login-8-texts.ts'
+import { login9PtBr } from './fixtures/login-9-texts.ts'
+import { magicLink6PtBr } from '../magic-link/fixtures/magic-link-6-texts.ts'
 
 const meta = {
   args: {

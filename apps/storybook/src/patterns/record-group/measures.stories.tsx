@@ -11,7 +11,7 @@ import {
 } from '@tc96/patterns'
 import { expect } from 'storybook/test'
 import preview from '../../../.storybook/preview'
-import { checklistPtBr } from '../../vocabulary/pt-br/patterns/checklist.ts'
+import { checklistPtBr } from '../checklist/fixtures/checklist-texts.ts'
 import {
   ContractRows,
   contractMetricsSchema,

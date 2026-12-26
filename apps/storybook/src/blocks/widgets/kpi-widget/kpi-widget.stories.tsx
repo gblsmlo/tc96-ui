@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { KpiWidget1 as KpiWidget1Block } from '@tc96/blocks/widgets/kpi-widget/kpi-widget-1'
 import { fn } from 'storybook/test'
-import { kpiWidget1PtBr } from '../../../vocabulary/pt-br/blocks/widgets/kpi-widget/kpi-widget-1.ts'
+import { kpiWidget1PtBr } from './fixtures/kpi-widget-1-texts.ts'
 import { metrics } from './fixtures/kpi-widget-1.ts'
 
 const meta = {

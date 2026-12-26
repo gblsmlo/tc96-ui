@@ -17,7 +17,7 @@ import { ToolbarGroup, ToolbarSeparator } from '@tc96/primitives/toolbar'
 import {
   editorTitlePtBr,
   richTextEditorPtBr,
-} from '../../vocabulary/pt-br/patterns/rich-text-editor.ts'
+} from './fixtures/rich-text-editor-texts.ts'
 
 export const sampleMentions: readonly RichTextMention[] = [
   { id: 'ana', label: 'Ana Souza' },

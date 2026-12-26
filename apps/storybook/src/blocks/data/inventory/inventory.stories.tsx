@@ -10,7 +10,7 @@ import { useMemo, useState } from 'react'
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
 import { metaComponent } from '../../../test-utils/meta-component.ts'
 import { products, rows } from './fixtures/inventory.ts'
-import { inventory1DefinitionPtBr } from '../../../vocabulary/pt-br/blocks/data/inventory/inventory-1/inventory-1-definition.ts'
+import { inventory1DefinitionPtBr } from './fixtures/inventory-1-definition-texts.ts'
 
 const pageSize = 10
 

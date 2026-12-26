@@ -56,13 +56,13 @@ import {
   financeRecordDialogTimeZone,
   financeRecordDialogToday,
 } from './fixtures/shared.ts'
-import { recordDialogFinance2PtBr } from '../../../vocabulary/pt-br/blocks/records/record-dialog-finance/record-dialog-finance-2.ts'
-import { recordDialogFinance3PtBr } from '../../../vocabulary/pt-br/blocks/records/record-dialog-finance/record-dialog-finance-3.ts'
-import { recordDialogFinance6PtBr } from '../../../vocabulary/pt-br/blocks/records/record-dialog-finance/record-dialog-finance-6.ts'
-import { recordDialogFinance7PtBr } from '../../../vocabulary/pt-br/blocks/records/record-dialog-finance/record-dialog-finance-7.ts'
-import { recordDialogFinance1PtBr } from '../../../vocabulary/pt-br/blocks/records/record-dialog-finance/record-dialog-finance-1.ts'
-import { recordDialogFinance4PtBr } from '../../../vocabulary/pt-br/blocks/records/record-dialog-finance/record-dialog-finance-4.ts'
-import { recordDialogFinance5PtBr } from '../../../vocabulary/pt-br/blocks/records/record-dialog-finance/record-dialog-finance-5.ts'
+import { recordDialogFinance2PtBr } from './fixtures/record-dialog-finance-2-texts.ts'
+import { recordDialogFinance3PtBr } from './fixtures/record-dialog-finance-3-texts.ts'
+import { recordDialogFinance6PtBr } from './fixtures/record-dialog-finance-6-texts.ts'
+import { recordDialogFinance7PtBr } from './fixtures/record-dialog-finance-7-texts.ts'
+import { recordDialogFinance1PtBr } from './fixtures/record-dialog-finance-1-texts.ts'
+import { recordDialogFinance4PtBr } from './fixtures/record-dialog-finance-4-texts.ts'
+import { recordDialogFinance5PtBr } from './fixtures/record-dialog-finance-5-texts.ts'
 
 type Args = Record<string, unknown>
 

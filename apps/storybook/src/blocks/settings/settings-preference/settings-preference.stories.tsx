@@ -9,9 +9,9 @@ import {
 } from '../fixtures/settings-preference-1.ts'
 import { settingsPreference2Data } from '../fixtures/settings-preference-2.ts'
 import { settingsPreference3Data } from '../fixtures/settings-preference-3.ts'
-import { settingsPreference1PtBr } from '../../../vocabulary/pt-br/blocks/settings/settings-preference/settings-preference-1.ts'
-import { settingsPreference2PtBr } from '../../../vocabulary/pt-br/blocks/settings/settings-preference/settings-preference-2.ts'
-import { settingsPreference3PtBr } from '../../../vocabulary/pt-br/blocks/settings/settings-preference/settings-preference-3.ts'
+import { settingsPreference1PtBr } from './fixtures/settings-preference-1-texts.ts'
+import { settingsPreference2PtBr } from './fixtures/settings-preference-2-texts.ts'
+import { settingsPreference3PtBr } from './fixtures/settings-preference-3-texts.ts'
 
 const meta = {
   args: {

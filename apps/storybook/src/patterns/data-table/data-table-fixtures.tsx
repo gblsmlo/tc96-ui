@@ -46,21 +46,21 @@ import {
   useState,
 } from 'react'
 import { sleep } from '../../test-utils/sleep'
-import { actionBarPtBr } from '../../vocabulary/pt-br/patterns/action-bar.ts'
+import { actionBarPtBr } from '../action-bar/fixtures/action-bar-texts.ts'
 import {
   collectionToolbarPtBr,
   viewSettingsPtBr,
-} from '../../vocabulary/pt-br/patterns/collection.ts'
+} from '../collection/fixtures/collection-texts.ts'
 import {
   dataGridDensitySubmenuPtBr,
   dataGridPaginationPtBr,
   dataGridSortSubmenuPtBr,
-} from '../../vocabulary/pt-br/patterns/data-grid.ts'
+} from '../data-grid/fixtures/data-grid-texts.ts'
 import {
   dataTableColumnsSubmenuPtBr,
   dataTablePtBr,
-} from '../../vocabulary/pt-br/patterns/data-table.ts'
-import { propertyLabels } from '../../vocabulary/pt-br/vocabulary.ts'
+} from './fixtures/data-table-texts.ts'
+import { propertyLabels } from '../../config/vocabulary.ts'
 import { DescriptionSegments } from '../collection/fixtures/description-segments'
 import {
   AssigneeField,

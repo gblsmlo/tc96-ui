@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { TeamWidget1 as TeamWidget1Block } from '@tc96/blocks/widgets/team-widget/team-widget-1'
 import { fn } from 'storybook/test'
-import { teamWidget1PtBr } from '../../../vocabulary/pt-br/blocks/widgets/team-widget/team-widget-1.ts'
+import { teamWidget1PtBr } from './fixtures/team-widget-1-texts.ts'
 import { profile } from './fixtures/team-widget-1.ts'
 
 const meta = {

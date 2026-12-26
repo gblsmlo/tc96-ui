@@ -7,7 +7,7 @@ import { ptBRVocabularyLabels as labels } from '@tc96/primitives/lib/vocabulary'
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
 import { metaComponent } from '../../../test-utils/meta-component.ts'
 import { campaigns, pageSize } from './fixtures/campaigns.ts'
-import { campaigns1DefinitionPtBr } from '../../../vocabulary/pt-br/blocks/data/campaigns/campaigns-1/campaigns-1-definition.ts'
+import { campaigns1DefinitionPtBr } from './fixtures/campaigns-1-definition-texts.ts'
 
 const meta = {
   args: {

@@ -12,7 +12,7 @@ import {
   reloadingA11y,
 } from '../../../test-utils/reloading.ts'
 import { entries, pageSize, readInbox } from './fixtures/inbox.ts'
-import { inbox1DefinitionPtBr } from '../../../vocabulary/pt-br/blocks/data/inbox/inbox-1/inbox-1-definition.ts'
+import { inbox1DefinitionPtBr } from './fixtures/inbox-1-definition-texts.ts'
 
 const { items, total } = readInbox(entries)
 

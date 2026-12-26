@@ -2,7 +2,7 @@ import { CollectionToolbar } from '@tc96/patterns'
 import { ToolbarButton } from '@tc96/primitives/toolbar'
 import { expect } from 'storybook/test'
 import preview from '../../../.storybook/preview'
-import { collectionToolbarPtBr } from '../../vocabulary/pt-br/patterns/collection.ts'
+import { collectionToolbarPtBr } from '../collection/fixtures/collection-texts.ts'
 import { CollectionToolbarCanvas } from './collection-toolbar-fixtures.tsx'
 
 const meta = preview.meta({

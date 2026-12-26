@@ -1,5 +1,5 @@
 import { CollectionPagination } from '@tc96/patterns'
-import { collectionPaginationTextsPtBr } from '../../../vocabulary/pt-br/patterns/collection.ts'
+import { collectionPaginationTextsPtBr } from './collection-texts.ts'
 
 export interface RecordsPagerProps {
   readonly label: string

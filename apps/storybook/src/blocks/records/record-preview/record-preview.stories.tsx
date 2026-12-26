@@ -17,14 +17,14 @@ import {
 } from './record-preview-story.tsx'
 import { RecordPreview2 as RecordPreview2Block } from '@tc96/blocks/records/record-preview/record-preview-2'
 import { RecordPreview3 as RecordPreview3Block } from '@tc96/blocks/records/record-preview/record-preview-3'
-import { recordPreview1DetailsSchemaPtBr } from '../../../vocabulary/pt-br/blocks/records/record-preview/record-preview-1/details-schema-ui.ts'
-import { recordPreview1FinanceSchemaPtBr } from '../../../vocabulary/pt-br/blocks/records/record-preview/record-preview-1/finance-schema-ui.ts'
-import { recordPreview1MatterSchemaPtBr } from '../../../vocabulary/pt-br/blocks/records/record-preview/record-preview-1/matter-schema-ui.ts'
-import { recordPreview1TaskSchemaPtBr } from '../../../vocabulary/pt-br/blocks/records/record-preview/record-preview-1/task-schema-ui.ts'
-import { recordPreview2MatterSchemaPtBr } from '../../../vocabulary/pt-br/blocks/records/record-preview/record-preview-2/matter-schema-ui.ts'
-import { recordPreview2TaskSchemaPtBr } from '../../../vocabulary/pt-br/blocks/records/record-preview/record-preview-2/task-schema-ui.ts'
-import { recordPreview3DocumentDetailsSchemaPtBr } from '../../../vocabulary/pt-br/blocks/records/record-preview/record-preview-3/document-details-schema-ui.ts'
-import { recordPreview3DocumentSchemaPtBr } from '../../../vocabulary/pt-br/blocks/records/record-preview/record-preview-3/document-schema-ui.ts'
+import { recordPreview1DetailsSchemaPtBr } from './fixtures/record-preview-1-details-schema-ui-texts.ts'
+import { recordPreview1FinanceSchemaPtBr } from './fixtures/record-preview-1-finance-schema-ui-texts.ts'
+import { recordPreview1MatterSchemaPtBr } from './fixtures/record-preview-1-matter-schema-ui-texts.ts'
+import { recordPreview1TaskSchemaPtBr } from './fixtures/record-preview-1-task-schema-ui-texts.ts'
+import { recordPreview2MatterSchemaPtBr } from './fixtures/record-preview-2-matter-schema-ui-texts.ts'
+import { recordPreview2TaskSchemaPtBr } from './fixtures/record-preview-2-task-schema-ui-texts.ts'
+import { recordPreview3DocumentDetailsSchemaPtBr } from './fixtures/record-preview-3-document-details-schema-ui-texts.ts'
+import { recordPreview3DocumentSchemaPtBr } from './fixtures/record-preview-3-document-schema-ui-texts.ts'
 
 const meta = {
   component: RecordPreview1Block,

@@ -25,7 +25,7 @@ import {
   siteLinks,
   user,
 } from './navbar-fixtures'
-import { navbarLabels } from '../../vocabulary/pt-br/patterns/navbar.ts'
+import { navbarLabels } from './fixtures/navbar-texts.ts'
 
 type BehaviorsArgs = ComposedNavbarProps &
   Pick<NavbarNotificationsProps, 'onMarkAllRead' | 'onNotificationSelect'> &

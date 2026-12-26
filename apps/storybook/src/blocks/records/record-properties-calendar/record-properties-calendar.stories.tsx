@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { RecordPropertiesCalendar1 as RecordPropertiesCalendar1Block } from '@tc96/blocks/records/record-properties-calendar/record-properties-calendar-1/record-properties-calendar-1'
 import { fn } from 'storybook/test'
 import { recordPropertiesCalendar1 } from '../fixtures/record-properties-domains.ts'
-import { recordPropertiesCalendar1PtBr } from '../../../vocabulary/pt-br/blocks/records/record-properties-calendar/record-properties-calendar-1.ts'
+import { recordPropertiesCalendar1PtBr } from './fixtures/record-properties-calendar-1-texts.ts'
 
 const meta = {
   args: {

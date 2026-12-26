@@ -19,7 +19,7 @@ import {
 } from '@tc96/patterns'
 import preview from '../../../.storybook/preview'
 import { searchGroups, user } from './navbar-fixtures'
-import { navbarPtBr } from '../../vocabulary/pt-br/patterns/navbar.ts'
+import { navbarPtBr } from './fixtures/navbar-texts.ts'
 
 const meta = preview.meta({
   args: {

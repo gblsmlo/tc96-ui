@@ -6,7 +6,7 @@ import {
   RecordPropertiesCanvas,
   taskPropertiesValue,
 } from './fixtures/task-properties.tsx'
-import { statusLabels } from '../../vocabulary/pt-br/vocabulary.ts'
+import { statusLabels } from '../../config/vocabulary.ts'
 
 const meta = preview.meta({
   args: { ...recordPropertiesArgs, onValueChange: fn() },

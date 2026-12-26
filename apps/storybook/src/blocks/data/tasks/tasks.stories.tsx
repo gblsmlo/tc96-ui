@@ -31,8 +31,8 @@ import {
   tasks2People,
   tasks2Tags,
 } from './fixtures/tasks2.ts'
-import { tasks1DefinitionPtBr } from '../../../vocabulary/pt-br/blocks/data/tasks/tasks-1/tasks-1-definition.ts'
-import { tasks2DefinitionPtBr } from '../../../vocabulary/pt-br/blocks/data/tasks/tasks-2/tasks-2-definition.ts'
+import { tasks1DefinitionPtBr } from './fixtures/tasks-1-definition-texts.ts'
+import { tasks2DefinitionPtBr } from './fixtures/tasks-2-definition-texts.ts'
 
 const pageSize = 20
 

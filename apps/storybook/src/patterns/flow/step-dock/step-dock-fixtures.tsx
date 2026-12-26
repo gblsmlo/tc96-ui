@@ -29,7 +29,7 @@ import {
   flowCanvasPtBr,
   flowShortcutsPopoverPtBr,
   flowStepDockPtBr,
-} from '../../../vocabulary/pt-br/patterns/flow.ts'
+} from '../fixtures/flow-texts.ts'
 
 export interface StepDockStoryArgs {
   disabled: boolean

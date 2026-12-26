@@ -33,7 +33,7 @@ import {
 import {
   checklistGroupPtBr,
   checklistPtBr,
-} from '../../../vocabulary/pt-br/patterns/checklist.ts'
+} from '../../checklist/fixtures/checklist-texts.ts'
 
 const documentLinks = [
   {

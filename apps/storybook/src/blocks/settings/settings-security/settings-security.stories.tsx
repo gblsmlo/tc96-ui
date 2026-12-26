@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { SettingsSecurity1 as SettingsSecurity1Block } from '@tc96/blocks/settings/settings-security/settings-security-1'
 import { fn } from 'storybook/test'
 import { privacyControls } from '../fixtures/settings-security-1.ts'
-import { settingsSecurity1PtBr } from '../../../vocabulary/pt-br/blocks/settings/settings-security/settings-security-1.ts'
+import { settingsSecurity1PtBr } from './fixtures/settings-security-1-texts.ts'
 
 const meta = {
   args: {

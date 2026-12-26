@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { RevenueDashboard1 as RevenueDashboard1Block } from '@tc96/blocks/dashboards/revenue-dashboard/revenue-dashboard-1'
 import { fn } from 'storybook/test'
-import { revenueDashboard1PtBr } from '../../../vocabulary/pt-br/blocks/dashboards/revenue-dashboard/revenue-dashboard-1.ts'
+import { revenueDashboard1PtBr } from './fixtures/revenue-dashboard-1-texts.ts'
 import { periodOptions } from '../fixtures/shared.ts'
 import {
   channels,

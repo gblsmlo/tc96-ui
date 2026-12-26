@@ -28,7 +28,7 @@ import {
 } from '@tc96/patterns'
 import { Badge } from '@tc96/primitives/badge'
 import type { ReactNode } from 'react'
-import { navbarPtBr } from '../../vocabulary/pt-br/patterns/navbar.ts'
+import { navbarPtBr } from './fixtures/navbar-texts.ts'
 
 export const user: NavbarUser = { email: 'ana@example.com', name: 'Ana Lima' }
 

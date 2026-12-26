@@ -25,7 +25,7 @@ import { sleep } from '../../test-utils/sleep'
 import {
   kanbanColumnActionsPtBr,
   kanbanViewPtBr,
-} from '../../vocabulary/pt-br/patterns/kanban.ts'
+} from './fixtures/kanban-texts.ts'
 import {
   createDealCollection,
   type Deal,

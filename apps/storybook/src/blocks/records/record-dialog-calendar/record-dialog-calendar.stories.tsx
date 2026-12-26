@@ -5,7 +5,7 @@ import {
   recordDialogCalendarPeople,
   recordDialogCalendarSlot,
 } from '../fixtures/record-dialog-calendar.ts'
-import { recordDialogCalendar1PtBr } from '../../../vocabulary/pt-br/blocks/records/record-dialog-calendar/record-dialog-calendar-1.ts'
+import { recordDialogCalendar1PtBr } from './fixtures/record-dialog-calendar-1-texts.ts'
 
 const meta = {
   args: {

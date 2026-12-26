@@ -5,8 +5,8 @@ import { type ComponentProps, useState } from 'react'
 import { fn } from 'storybook/test'
 import { timeZones, workspace } from '../fixtures/settings-workspace-1.ts'
 import { roles, seats, team } from '../fixtures/settings-workspace-2.ts'
-import { settingsWorkspace1PtBr } from '../../../vocabulary/pt-br/blocks/settings/settings-workspace/settings-workspace-1.ts'
-import { settingsWorkspace2PtBr } from '../../../vocabulary/pt-br/blocks/settings/settings-workspace/settings-workspace-2.ts'
+import { settingsWorkspace1PtBr } from './fixtures/settings-workspace-1-texts.ts'
+import { settingsWorkspace2PtBr } from './fixtures/settings-workspace-2-texts.ts'
 
 const meta = {
   args: {

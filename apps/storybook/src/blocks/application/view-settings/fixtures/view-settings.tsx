@@ -34,7 +34,7 @@ import {
   priorityLabels,
   propertyLabels,
   statusLabels,
-} from '../../../../vocabulary/pt-br/vocabulary.ts'
+} from '../../../../config/vocabulary.ts'
 
 const options = (...labels: string[]) =>
   labels.map((label) => ({ label, value: label }))
