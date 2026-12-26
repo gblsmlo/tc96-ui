@@ -370,7 +370,10 @@ export const OpensASubmenuWithArrowRight = meta.story({
   render: (args) => <ComposedMenu {...args} submenu />,
   play: async ({ canvas, userEvent }) => {
     const share = await openSubmenu(canvas, userEvent)
-    await expect(share).toHaveAttribute('aria-expanded', 'true')
+    await expect(share).toHaveAttribute('data-popup-open')
+    // Base UI drops aria-expanded from a submenu trigger opened by keyboard on
+    // Apple platforms, so that VoiceOver reads the first item of the submenu.
+    await expect(share).not.toHaveAttribute('aria-expanded', 'false')
     await closeMenus(userEvent)
   },
 })
