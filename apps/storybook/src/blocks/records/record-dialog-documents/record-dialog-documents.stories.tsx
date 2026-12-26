@@ -15,6 +15,7 @@ import { recordDialogDocuments3PtBr } from './fixtures/record-dialog-documents-3
 
 const meta = {
   component: RecordDialogDocuments1Block,
+  id: 'blocks-records-documents-dialog',
   parameters: { layout: 'padded' },
   subcomponents: {
     RecordDialogDocuments2: RecordDialogDocuments2Block,

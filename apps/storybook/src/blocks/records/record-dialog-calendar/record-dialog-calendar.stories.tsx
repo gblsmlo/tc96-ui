@@ -20,6 +20,7 @@ const meta = {
     timeZone: 'America/Sao_Paulo',
   },
   component: RecordDialogCalendar1Block,
+  id: 'blocks-records-calendar-dialog',
   parameters: { layout: 'padded' },
   tags: ['!autodocs'],
   title: 'Blocks/Records/Calendar',
