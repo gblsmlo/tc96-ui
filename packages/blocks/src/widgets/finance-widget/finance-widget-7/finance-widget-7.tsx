@@ -28,6 +28,7 @@ import {
 } from '@tc96/primitives/table'
 import { widgetLoadState } from '../../shared/load-state'
 import { defaultFinanceWidget7Labels } from './labels'
+import type { CSSProperties } from 'react'
 import { FinanceWidget7Skeleton } from './finance-widget-7-skeleton'
 import type { FinanceWidget7MoverStatus, FinanceWidget7Props } from './types'
 
@@ -135,7 +136,10 @@ export function FinanceWidget7({
             title={filtered ? labels.noResultTitle : labels.emptyTitle}
           />
         ) : (
-          <Table>
+          <Table
+            variant="card"
+            style={{ '--card': 'var(--muted)' } as CSSProperties}
+          >
             <TableCaption className="sr-only">{labels.title}</TableCaption>
             <TableHeader>
               <TableRow>

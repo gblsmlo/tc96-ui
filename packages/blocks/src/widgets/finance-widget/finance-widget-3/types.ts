@@ -27,7 +27,7 @@ export interface FinanceWidget3Labels extends WidgetLoadLabels {
   count: (count: number) => ReactNode
   /** Text shown when there are no statuses. */
   empty: ReactNode
-  /** Caption above the total. */
+  /** Caption beside the total. */
   total: ReactNode
 }
 

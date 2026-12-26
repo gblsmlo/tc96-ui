@@ -48,15 +48,13 @@ export function FinanceWidget3({
       data-widget="invoice-status"
       {...props}
     >
-      <div className="grid gap-1">
-        <p className="text-muted-foreground text-sm">{labels.total}</p>
-        <Amount
-          className={widgetValueClassName.comfortable}
-          dimFraction
-          value={total}
-          {...(format ? { format } : {})}
-        />
-      </div>
+      <Amount
+        className={widgetValueClassName.comfortable}
+        dimFraction
+        label={labels.total}
+        value={total}
+        {...(format ? { format } : {})}
+      />
       <ShareBar
         segments={statuses.map((status) => ({
           color: toneColors[status.tone],

@@ -206,6 +206,28 @@ test('the balance takes an action in the header and names its chart', () => {
   expect(balance.getByRole('img', { name: /^Balance/ })).toBeTruthy()
 })
 
+test('an asset says whether its change went up, down or nowhere', () => {
+  render(
+    <FinanceWidget10
+      assets={[
+        { change: 0.0043, id: 'btc', name: 'Bitcoin', value: '$10' },
+        { change: -0.0123, id: 'eth', name: 'Ethereum', value: '$5' },
+        { change: 0, id: 'usdc', name: 'USDC', value: '$1' },
+        { id: 'new', name: 'New', value: '$2' },
+      ]}
+      expand={{ visibleCount: 4 }}
+      title="Assets"
+    />,
+  )
+
+  expect(rows()).toEqual([
+    'Bitcoin$10Up 0.43%',
+    'Ethereum$5Down 1.23%',
+    'USDC$1No change 0.00%',
+    'New$2',
+  ])
+})
+
 test('an asset row reads its name, value and secondary figure', () => {
   render(
     <FinanceWidget10

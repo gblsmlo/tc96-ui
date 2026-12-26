@@ -827,7 +827,7 @@ export const blockCatalog = {
     category: 'widgets',
     title: 'Asset List Widget',
     description:
-      'A card with a list of assets, each with its value and a secondary figure.',
+      'A card with a list of assets, each with its value and a badge with its change.',
     domain: 'finance',
   },
   'gamification-widget-1': {
