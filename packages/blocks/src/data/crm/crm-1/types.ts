@@ -1,6 +1,18 @@
 import type { StatusCategory } from '@tc96/primitives/lib/vocabulary'
 import type { DataCollectionPerson } from '../../shared/collection/types'
-import type { CrmContactsOption, CrmContactsPerson } from '../shared/types'
+
+export type CrmContactsVariant = 'companies' | 'people'
+
+export type CrmContactsSort = 'created' | 'name'
+
+export type CrmContactsArchived = 'include' | 'only'
+
+export type CrmContactsLeadStatus = 'lost' | 'open' | 'won'
+
+export interface CrmContactsOption {
+  id: string
+  label: string
+}
 
 export type CrmContactsKind = 'company' | 'person'
 
@@ -23,10 +35,17 @@ export interface Crm1PartsOptions {
   readonly stages: readonly CrmContactsStage[]
 }
 
-export interface CrmContactsRecord extends CrmContactsPerson {
+export interface CrmContactsRecord {
+  archived: boolean
+  document: string | null
+  email: string | null
+  id: string
   kind: CrmContactsKind
+  name: string
   ownerId: string | null
+  phone: string | null
   /** How many comments, documents and tasks the contact has. */
   relatedCounts: Readonly<Record<CrmContactsRelatedKind, number>>
   stageId: string | null
+  tagIds: string[]
 }

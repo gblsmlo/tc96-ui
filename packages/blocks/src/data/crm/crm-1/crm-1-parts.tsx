@@ -1,15 +1,20 @@
 'use client'
 
-import { CircleIcon } from '@phosphor-icons/react'
+import {
+  ArchiveIcon,
+  BoxArrowUpIcon,
+  CircleIcon,
+  HandshakeIcon,
+  TagIcon,
+} from '@phosphor-icons/react'
 import { defineCollectionParts } from '@tc96/patterns/collection/parts'
 import { propertyIcons } from '@tc96/primitives/lib/vocabulary'
-import { CrmContactsNameCell } from '../shared/crm-contacts-cells'
-import { crmContactsIcons } from '../shared/crm-contacts-icons'
 import {
   Crm1DocumentCell,
   Crm1EmailCell,
   Crm1KanbanCard,
   Crm1KindCell,
+  Crm1NameCell,
   Crm1PhoneCell,
   Crm1StageCell,
   Crm1TagsCell,
@@ -22,7 +27,7 @@ export const crm1Parts = defineCollectionParts<
   Crm1PartsOptions
 >(crm1Definition, {
   cells: {
-    name: CrmContactsNameCell,
+    name: Crm1NameCell,
     kind: Crm1KindCell,
     stage: Crm1StageCell,
     email: Crm1EmailCell,
@@ -31,10 +36,14 @@ export const crm1Parts = defineCollectionParts<
     tags: Crm1TagsCell,
   },
   icons: {
-    ...crmContactsIcons,
+    archive: ArchiveIcon,
+    archived: ArchiveIcon,
     email: propertyIcons.email,
+    lead: HandshakeIcon,
     phone: propertyIcons.phone,
     stage: CircleIcon,
+    tags: TagIcon,
+    unarchive: BoxArrowUpIcon,
   },
   options: { owners: [], stages: [] },
   records: { kanban: Crm1KanbanCard },

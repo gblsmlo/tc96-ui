@@ -3,18 +3,17 @@ import {
   defineCollection,
 } from '@tc96/patterns/collection/core'
 import {
-  crmContactsArchiveActions,
-  crmContactsBase,
-  crmContactsLabels,
-  crmContactsTexts,
-} from '../shared/crm-contacts-base'
-import { crmContactsVariants } from '../shared/crm-contacts-options'
+  crmContactsArchivedChoices,
+  crmContactsLeadStatuses,
+  crmContactsSorts,
+  crmContactsVariants,
+} from './crm-1-options'
 import type { CrmContactsRecord, CrmContactsRelated } from './types'
 
 const stageLabel = 'Stage'
+const tagsLabel = 'Tags'
 
 export const crm1Definition = defineCollection({
-  ...crmContactsBase,
   key: 'crm-contacts',
   record: {
     type: collectionType<CrmContactsRecord>(),
@@ -33,6 +32,7 @@ export const crm1Definition = defineCollection({
     },
   },
   views: { all: true, items: crmContactsVariants, saved: true },
+  sorts: crmContactsSorts,
   columns: [
     { id: 'name', size: 240, loading: 'title' },
     { id: 'kind', size: 120, loading: 'text' },
@@ -44,7 +44,9 @@ export const crm1Definition = defineCollection({
   ],
   filters: {
     stage: { options: 'stages', icon: 'stage' },
-    ...crmContactsBase.filters,
+    archived: { options: crmContactsArchivedChoices, icon: 'archived' },
+    tags: { options: 'tags', multiple: true, icon: 'tags' },
+    lead: { options: crmContactsLeadStatuses, icon: 'lead' },
   },
   groupings: {
     stage: {
@@ -56,12 +58,14 @@ export const crm1Definition = defineCollection({
   },
   actions: {
     archive: {
-      ...crmContactsArchiveActions.archive,
       on: ['row', 'selection'],
+      icon: 'archive',
+      when: { archived: false },
     },
     unarchive: {
-      ...crmContactsArchiveActions.unarchive,
       on: ['row', 'selection'],
+      icon: 'unarchive',
+      when: { archived: true },
     },
   },
   edits: ['stageId', 'ownerId'],
@@ -69,9 +73,14 @@ export const crm1Definition = defineCollection({
     createRelated: collectionType<CrmContactsRelated>(),
     viewRelated: collectionType<CrmContactsRelated>(),
   },
+  create: {},
+  pagination: true,
+  pageSizes: [10, 20, 50],
+  selection: true,
+  savePreference: true,
   defaults: { pageSize: 20, sort: { id: 'name', direction: 'asc' } },
   labels: {
-    ...crmContactsLabels,
+    sorts: { name: 'Name', created: 'Creation' },
     columns: {
       name: 'Name',
       kind: 'Type',
@@ -79,16 +88,29 @@ export const crm1Definition = defineCollection({
       email: 'Email',
       phone: 'Phone',
       document: 'CPF or CNPJ',
-      tags: crmContactsLabels.filters.tags,
+      tags: tagsLabel,
     },
-    filters: { stage: stageLabel, ...crmContactsLabels.filters },
-    anyValue: { stage: 'All', ...crmContactsLabels.anyValue },
+    filters: {
+      stage: stageLabel,
+      archived: 'Archived',
+      tags: tagsLabel,
+      lead: 'Leads',
+    },
+    options: {
+      archived: { include: 'Include archived', only: 'Archived only' },
+      lead: { open: 'Open', won: 'Won', lost: 'Lost' },
+    },
+    anyValue: { stage: 'All', archived: 'Hide archived', lead: 'All leads' },
     groupings: { stage: stageLabel },
-    views: { all: 'All contacts', ...crmContactsLabels.views },
+    views: {
+      all: 'All contacts',
+      people: 'People',
+      companies: 'Companies',
+    },
     actions: { archive: 'Archive', unarchive: 'Unarchive' },
   },
   texts: {
-    ...crmContactsTexts,
+    archived: 'Archived',
     comments: 'Comments of {label}: {count}',
     company: 'Company',
     copyDocument: 'Copy document',
@@ -102,21 +124,30 @@ export const crm1Definition = defineCollection({
     empty: 'No contacts yet.',
     emptyColumn: 'No contacts in this stage.',
     emptyFiltered: 'No contacts match these filters.',
+    errorDescription: 'Check the search and the filters.',
     errorTitle: 'Could not list the contacts',
     loading: 'Loading contacts',
     noDocument: 'No document',
     noEmail: 'No email',
     noOwner: 'No owner',
+    noPhone: 'No phone',
     noStage: 'No stage',
     noTags: 'No tags',
     owner: 'Owner',
     pagination: 'Contacts pagination',
     person: 'Person',
+    savedViews: { savedViews: 'My views' },
     selectAll: 'Select all contacts',
+    selectedCount: { one: '{count} selected', other: '{count} selected' },
     selectionActions: 'Actions for the selected contacts',
     tasks: 'Tasks of {label}: {count}',
     title: 'Contacts',
     toolbar: 'Contact controls',
+    viewCount: {
+      one: '{label}, {count} item',
+      other: '{label}, {count} items',
+    },
+    viewList: 'Contacts',
     viewComments: 'View all comments',
     viewDocuments: 'View all documents',
     viewTasks: 'View all tasks',

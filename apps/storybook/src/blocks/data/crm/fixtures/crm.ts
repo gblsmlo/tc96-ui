@@ -1,15 +1,13 @@
 import type {
-  CrmContactsCompany,
   CrmContactsOption,
-  CrmContactsPerson,
-  CrmContactsVariant,
+  CrmContactsRecord,
 } from '@tc96/blocks/data/crm/crm-1'
 import type {
   CrmLead,
   CrmLeadsOption,
   CrmLeadsPerson,
   CrmLeadsStage,
-} from '@tc96/blocks/data/crm/crm-3'
+} from '@tc96/blocks/data/crm/crm-2'
 
 export const tags: CrmContactsOption[] = [
   { id: 'cliente', label: 'Cliente' },
@@ -18,22 +16,12 @@ export const tags: CrmContactsOption[] = [
   { id: 'inadimplente', label: 'Inadimplente' },
 ]
 
-export const sectors: CrmContactsOption[] = [
-  { id: 'construction', label: 'Construção' },
-  { id: 'retail', label: 'Comércio' },
-  { id: 'services', label: 'Serviços' },
-  { id: 'industry', label: 'Indústria' },
-  { id: 'agribusiness', label: 'Agronegócio' },
-  { id: 'technology', label: 'Tecnologia' },
-  { id: 'health', label: 'Saúde' },
-  { id: 'education', label: 'Educação' },
-  { id: 'finance', label: 'Finanças' },
-  { id: 'transport', label: 'Transporte' },
-  { id: 'public_sector', label: 'Setor público' },
-  { id: 'other', label: 'Outro' },
-]
+type ContactFields = Omit<
+  CrmContactsRecord,
+  'email' | 'kind' | 'ownerId' | 'relatedCounts' | 'stageId'
+>
 
-export const people: CrmContactsPerson[] = [
+export const people: (ContactFields & Pick<CrmContactsRecord, 'email'>)[] = [
   {
     archived: false,
     document: '•••.•••.•••-37',
@@ -144,14 +132,13 @@ export const people: CrmContactsPerson[] = [
   },
 ]
 
-export const companies: CrmContactsCompany[] = [
+export const companies: ContactFields[] = [
   {
     archived: false,
     document: '••.•••.•••/••••-01',
     id: 'company-201',
     name: 'Moinho Santa Clara Ltda.',
     phone: '(11) 3456-7890',
-    sectorId: 'industry',
     tagIds: ['cliente', 'vip'],
   },
   {
@@ -160,7 +147,6 @@ export const companies: CrmContactsCompany[] = [
     id: 'company-202',
     name: 'TransVale Logística S.A.',
     phone: '(19) 3232-1010',
-    sectorId: 'transport',
     tagIds: ['cliente'],
   },
   {
@@ -169,7 +155,6 @@ export const companies: CrmContactsCompany[] = [
     id: 'company-203',
     name: 'Clínica Vida Plena',
     phone: '(85) 3021-4455',
-    sectorId: 'health',
     tagIds: ['indicacao'],
   },
   {
@@ -178,7 +163,6 @@ export const companies: CrmContactsCompany[] = [
     id: 'company-204',
     name: 'Padaria Pão de Ouro',
     phone: '(31) 3344-2211',
-    sectorId: 'retail',
     tagIds: [],
   },
   {
@@ -187,7 +171,6 @@ export const companies: CrmContactsCompany[] = [
     id: 'company-205',
     name: 'Construtora Alicerce Ltda.',
     phone: null,
-    sectorId: 'construction',
     tagIds: ['inadimplente'],
   },
   {
@@ -196,7 +179,6 @@ export const companies: CrmContactsCompany[] = [
     id: 'company-206',
     name: 'Agropecuária Campo Verde',
     phone: '(65) 3025-8800',
-    sectorId: 'agribusiness',
     tagIds: ['cliente'],
   },
   {
@@ -205,7 +187,6 @@ export const companies: CrmContactsCompany[] = [
     id: 'company-207',
     name: 'Nuvem Azul Tecnologia',
     phone: '(48) 3333-7070',
-    sectorId: 'technology',
     tagIds: ['vip'],
   },
   {
@@ -214,7 +195,6 @@ export const companies: CrmContactsCompany[] = [
     id: 'company-208',
     name: 'Colégio Horizonte',
     phone: '(41) 3011-5566',
-    sectorId: 'education',
     tagIds: [],
   },
   {
@@ -223,7 +203,6 @@ export const companies: CrmContactsCompany[] = [
     id: 'company-209',
     name: 'Cooperativa de Crédito Serra',
     phone: '(54) 3222-9090',
-    sectorId: 'finance',
     tagIds: ['cliente'],
   },
   {
@@ -232,7 +211,6 @@ export const companies: CrmContactsCompany[] = [
     id: 'company-210',
     name: 'Escritório Contábil Martins',
     phone: null,
-    sectorId: null,
     tagIds: ['indicacao'],
   },
   {
@@ -241,7 +219,6 @@ export const companies: CrmContactsCompany[] = [
     id: 'company-211',
     name: 'Prefeitura de Vale Alegre',
     phone: '(35) 3441-1000',
-    sectorId: 'public_sector',
     tagIds: [],
   },
   {
@@ -250,7 +227,6 @@ export const companies: CrmContactsCompany[] = [
     id: 'company-212',
     name: 'Limpa Bem Serviços Gerais',
     phone: '(21) 3555-1212',
-    sectorId: 'services',
     tagIds: ['cliente'],
   },
 ]
@@ -259,19 +235,6 @@ export const savedViews = [
   { id: 'view-1', label: 'Clientes VIP' },
   { id: 'view-2', label: 'Arquivados recentes' },
 ]
-
-export const pageSize = 20
-
-export const counts: Record<CrmContactsVariant, number> = {
-  companies: companies.length,
-  people: people.length,
-}
-
-export interface CrmContactsPage<TRecord> {
-  counts: Record<CrmContactsVariant, number>
-  items: TRecord[]
-  total: number
-}
 
 export const stages: CrmLeadsStage[] = [
   { id: 'novo', label: 'Novo contato', category: 'backlog' },

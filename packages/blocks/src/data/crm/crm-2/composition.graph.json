@@ -11,10 +11,6 @@
       "from": "@tc96/patterns"
     },
     {
-      "id": "CollectionSearchField",
-      "from": "@tc96/patterns"
-    },
-    {
       "id": "TextProperty",
       "from": "@tc96/patterns"
     },
@@ -27,20 +23,18 @@
       "from": "@tc96/patterns"
     },
     {
-      "id": "IconFrame",
-      "from": "@tc96/primitives/icon-frame"
+      "id": "Alert",
+      "from": "@tc96/primitives/alert"
+    },
+    {
+      "id": "Button",
+      "from": "@tc96/primitives/button"
     }
   ],
   "edges": [
     {
       "parent": "Crm2",
       "child": "Collection",
-      "slot": "children",
-      "cardinality": "one"
-    },
-    {
-      "parent": "Crm2",
-      "child": "CollectionSearchField",
       "slot": "children",
       "cardinality": "one"
     },
@@ -64,7 +58,13 @@
     },
     {
       "parent": "Crm2",
-      "child": "IconFrame",
+      "child": "Alert",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Crm2",
+      "child": "Button",
       "slot": "children",
       "cardinality": "many"
     }

@@ -22,16 +22,16 @@ import {
   DataOwner,
   DataSelect,
 } from '../../shared/properties/data-properties'
-import type { crm3Definition } from './crm-3-definition'
+import type { crm2Definition } from './crm-2-definition'
 import {
   activeCrmLeadsStageOf,
   canEditCrmLead,
   crmLeadsOrigins,
-} from './crm-3-options'
+} from './crm-2-options'
 import type { CrmLeadsOrigin, CrmLeadsPartsOptions } from './types'
 
 type CrmLeadsCellProps = CollectionCellProps<
-  typeof crm3Definition,
+  typeof crm2Definition,
   CrmLeadsPartsOptions
 >
 
@@ -249,7 +249,7 @@ export function CrmLeadsTagsCell({
 
 /** Renders a lead as a kanban card: the contact as caption, the next action, its date, the value and the tags when set, and the owner's avatar. */
 export function CrmLeadsKanbanCard(
-  props: CollectionRecordProps<typeof crm3Definition, CrmLeadsPartsOptions>,
+  props: CollectionRecordProps<typeof crm2Definition, CrmLeadsPartsOptions>,
 ) {
   const { labels, record, report, texts } = props
   const fields: DataCollectionKanbanField[] = [
@@ -298,7 +298,7 @@ export function CrmLeadsColumnHeader({
   options,
   report,
   texts,
-}: CollectionKanbanGroupProps<typeof crm3Definition, CrmLeadsPartsOptions>) {
+}: CollectionKanbanGroupProps<typeof crm2Definition, CrmLeadsPartsOptions>) {
   const byStage = group.groupBy === 'stage'
   const stage = byStage
     ? activeCrmLeadsStageOf(options.stages, group.value)
@@ -338,7 +338,7 @@ export function CrmLeadsBoardNotice({
   options,
   state,
   texts,
-}: CollectionSlotProps<typeof crm3Definition, CrmLeadsPartsOptions>) {
+}: CollectionSlotProps<typeof crm2Definition, CrmLeadsPartsOptions>) {
   if (state.layout !== 'kanban' || !options.boardHasMore) return null
   return (
     <Alert role="status" variant="info">

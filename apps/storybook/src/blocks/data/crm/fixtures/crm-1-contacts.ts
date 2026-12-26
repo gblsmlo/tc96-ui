@@ -92,7 +92,7 @@ export const contacts: CrmContactsRecord[] = [
     stageId: stageOf[person.id] ?? null,
     tagIds: withoutClientTag(person.tagIds),
   })),
-  ...companies.map(({ sectorId: _sectorId, ...company }) => ({
+  ...companies.map((company) => ({
     ...company,
     ...cardOf(company.id),
     document: documentOf(company.document, company.id),
