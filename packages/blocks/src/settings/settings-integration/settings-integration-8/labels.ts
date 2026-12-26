@@ -15,6 +15,5 @@ export const defaultSettingsIntegration8Labels: SettingsIntegration8Labels = {
   integrationColumn: 'Integration',
   keyColumn: 'API key',
   pauseAll: 'Pause all',
-  rowsPerPage: 'Rows per page',
   title: 'API integrations',
 }

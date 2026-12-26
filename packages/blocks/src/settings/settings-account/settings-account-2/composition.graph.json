@@ -11,32 +11,52 @@
       "from": "@tc96/primitives/button"
     },
     {
-      "id": "Card",
-      "from": "@tc96/primitives/card"
+      "id": "Meter",
+      "from": "@tc96/primitives/meter"
     },
     {
-      "id": "Gauge",
-      "from": "@tc96/primitives/gauge"
+      "id": "SettingsRow",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "SettingsSection",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "SettingsSectionHeader",
+      "from": "@tc96/patterns"
     }
   ],
   "edges": [
     {
-      "parent": "Card",
-      "child": "Button",
-      "slot": "children",
-      "cardinality": "many"
-    },
-    {
       "parent": "SettingsAccount2",
-      "child": "Card",
+      "child": "SettingsSection",
       "slot": "children",
       "cardinality": "one"
     },
     {
-      "parent": "Card",
-      "child": "Gauge",
+      "parent": "SettingsSection",
+      "child": "SettingsSectionHeader",
+      "slot": "header",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SettingsSection",
+      "child": "SettingsRow",
       "slot": "children",
       "cardinality": "many"
+    },
+    {
+      "parent": "SettingsRow",
+      "child": "Button",
+      "slot": "trailing",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SettingsRow",
+      "child": "Meter",
+      "slot": "trailing",
+      "cardinality": "one"
     }
   ],
   "reference": "blocks-settings-account--settings-account-2"

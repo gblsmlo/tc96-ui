@@ -100,7 +100,7 @@ export function SettingsIntegration6({
   return (
     <section
       aria-labelledby={titleId}
-      className={cn('mx-auto flex w-full max-w-5xl flex-col gap-3', className)}
+      className={cn('flex w-full flex-col gap-3', className)}
       data-slot="settings-section"
     >
       <div className="flex min-w-0 flex-col gap-1">

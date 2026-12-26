@@ -3,6 +3,7 @@ import { SettingsSecurity1 as SettingsSecurity1Block } from '@tc96/blocks/settin
 import { fn } from 'storybook/test'
 import { privacyControls } from '../fixtures/settings-security-1.ts'
 import { settingsSecurity1PtBr } from './fixtures/settings-security-1-texts.ts'
+import { withSettingsPage } from '../shared/settings-page.tsx'
 
 const meta = {
   args: {
@@ -12,7 +13,9 @@ const meta = {
     onCheckedChange: fn(),
   },
   component: SettingsSecurity1Block,
+  decorators: [withSettingsPage],
   parameters: { layout: 'padded' },
+  tags: ['!autodocs'],
   title: 'Blocks/Settings/Security',
 } satisfies Meta<typeof SettingsSecurity1Block>
 

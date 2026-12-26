@@ -5,7 +5,7 @@ export interface SettingsIntegration1Endpoint {
   enabled: boolean
   /** Count of event types the endpoint subscribes to. */
   events: number
-  /** Marks the endpoint as failing; shows a badge and the alert at the top. */
+  /** Marks the endpoint as failing; shows a badge in its row. */
   failing?: boolean
   /** Identifies the endpoint in the callbacks. */
   id: string
@@ -29,8 +29,6 @@ export interface SettingsIntegration1Labels extends SettingsLoadLabels {
   enable: (url: string) => string
   eventCount: (count: number) => string
   failing: string
-  failingDescription: (count: number) => string
-  failingTitle: string
   lastDelivery: (value: string) => string
   newEndpoint: string
   sendTest: string

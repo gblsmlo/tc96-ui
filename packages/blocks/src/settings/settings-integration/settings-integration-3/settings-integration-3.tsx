@@ -60,7 +60,7 @@ export function SettingsIntegration3({
 
   return (
     <SettingsSection
-      className={cn('mx-auto w-full max-w-4xl', className)}
+      className={cn('w-full', className)}
       header={
         <SettingsSectionHeader
           actions={

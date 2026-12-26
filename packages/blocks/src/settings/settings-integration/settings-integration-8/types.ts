@@ -1,16 +1,13 @@
-import type { DataGridPaginationProps } from '@tc96/patterns/data-grid/components/data-grid-pagination'
 import type {
   SettingsAppLogoData,
   SettingsLoadLabels,
   SettingsLoadProps,
 } from '../../shared/types'
 
-/** An API integration, one row of the grid. */
+/** An API integration, one row of the table. */
 export interface SettingsIntegration8Item {
   /** Daily calls text, already formatted for display. */
   callsLabel: string
-  /** Daily call count behind the calls column. */
-  calls: number
   /** Whether the integration is on; drives its switch. */
   enabled: boolean
   /** Identifies the item in the callbacks. */
@@ -34,13 +31,7 @@ export interface SettingsIntegration8Labels extends SettingsLoadLabels {
   enabledColumn: string
   integrationColumn: string
   keyColumn: string
-  /** Texts of the page buttons, the row range and the region; each one defaults to English. */
-  pagination?: Pick<
-    DataGridPaginationProps,
-    'buttonLabels' | 'formatRange' | 'label'
-  >
   pauseAll: string
-  rowsPerPage: string
   title: string
 }
 
@@ -53,7 +44,7 @@ export interface SettingsIntegration8Props extends SettingsLoadProps {
   allPaused?: boolean
   /** Merged into the root element's classes. */
   className?: string
-  /** The rows of the grid. An empty list shows the empty state. */
+  /** The rows of the table. An empty list shows the empty state. */
   integrations: SettingsIntegration8Item[]
   /** Overrides the English texts of the block; keys left out keep their defaults. */
   labels?: Partial<SettingsIntegration8Labels>
@@ -69,8 +60,4 @@ export interface SettingsIntegration8Props extends SettingsLoadProps {
    * toggled.
    */
   onEnabledChange?: (integrationId: string, enabled: boolean) => void
-  /** Rows per page at first. Defaults to 10. */
-  pageSize?: number
-  /** The choices of the rows-per-page select. */
-  pageSizeOptions?: readonly number[]
 }

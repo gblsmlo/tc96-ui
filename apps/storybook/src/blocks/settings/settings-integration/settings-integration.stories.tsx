@@ -7,6 +7,7 @@ import { SettingsIntegration5 as SettingsIntegration5Block } from '@tc96/blocks/
 import { SettingsIntegration6 as SettingsIntegration6Block } from '@tc96/blocks/settings/settings-integration/settings-integration-6'
 import { SettingsIntegration7 as SettingsIntegration7Block } from '@tc96/blocks/settings/settings-integration/settings-integration-7'
 import { SettingsIntegration8 as SettingsIntegration8Block } from '@tc96/blocks/settings/settings-integration/settings-integration-8'
+import { SettingsIntegration9 as SettingsIntegration9Block } from '@tc96/blocks/settings/settings-integration/settings-integration-9'
 import { fn } from 'storybook/test'
 import { endpoints } from '../fixtures/settings-integration-1.ts'
 import { settingsIntegration2Apps } from '../fixtures/settings-integration-2.ts'
@@ -16,6 +17,7 @@ import { settingsIntegration5Apps } from '../fixtures/settings-integration-5.ts'
 import { settingsIntegration6Apps } from '../fixtures/settings-integration-6.ts'
 import { settingsIntegration7Apps } from '../fixtures/settings-integration-7.ts'
 import { settingsIntegration8Items } from '../fixtures/settings-integration-8.ts'
+import { settingsIntegration9Sections } from '../fixtures/settings-integration-9.ts'
 import { settingsIntegration1PtBr } from './fixtures/settings-integration-1-texts.ts'
 import { settingsIntegration2PtBr } from './fixtures/settings-integration-2-texts.ts'
 import { settingsIntegration3PtBr } from './fixtures/settings-integration-3-texts.ts'
@@ -24,6 +26,8 @@ import { settingsIntegration5PtBr } from './fixtures/settings-integration-5-text
 import { settingsIntegration6PtBr } from './fixtures/settings-integration-6-texts.ts'
 import { settingsIntegration7PtBr } from './fixtures/settings-integration-7-texts.ts'
 import { settingsIntegration8PtBr } from './fixtures/settings-integration-8-texts.ts'
+import { settingsIntegration9PtBr } from './fixtures/settings-integration-9-texts.ts'
+import { withSettingsPage } from '../shared/settings-page.tsx'
 
 const meta = {
   args: {
@@ -33,6 +37,7 @@ const meta = {
     onEndpointAction: fn(),
   },
   component: SettingsIntegration1Block,
+  decorators: [withSettingsPage],
   parameters: { layout: 'padded' },
   subcomponents: {
     SettingsIntegration2: SettingsIntegration2Block,
@@ -42,7 +47,9 @@ const meta = {
     SettingsIntegration6: SettingsIntegration6Block,
     SettingsIntegration7: SettingsIntegration7Block,
     SettingsIntegration8: SettingsIntegration8Block,
+    SettingsIntegration9: SettingsIntegration9Block,
   },
+  tags: ['!autodocs'],
   title: 'Blocks/Settings/Integration',
 } satisfies Meta<typeof SettingsIntegration1Block>
 
@@ -112,7 +119,7 @@ export const SettingsIntegration5: Story = {
 
 export const SettingsIntegration6: Story = {
   name: 'SettingsIntegration6',
-  parameters: { controls: { disable: true } },
+  parameters: { container: 'lg', controls: { disable: true } },
   render: () => (
     <SettingsIntegration6Block
       {...settingsIntegration6PtBr}
@@ -147,6 +154,20 @@ export const SettingsIntegration8: Story = {
       onAllPausedChange={() => undefined}
       onCopyKey={() => undefined}
       onEnabledChange={() => undefined}
+    />
+  ),
+}
+
+export const SettingsIntegration9: Story = {
+  name: 'SettingsIntegration9',
+  parameters: { controls: { disable: true } },
+  render: () => (
+    <SettingsIntegration9Block
+      {...settingsIntegration9PtBr}
+      onAction={() => undefined}
+      onConnectedChange={() => undefined}
+      onCreate={() => undefined}
+      sections={settingsIntegration9Sections}
     />
   ),
 }

@@ -77,7 +77,7 @@ export function SettingsPreference2({
 
   return (
     <SettingsSection
-      className={cn('mx-auto w-full max-w-2xl', className)}
+      className={cn('w-full', className)}
       header={
         <SettingsSectionHeader>
           <SettingsSectionTitle>{labels.title}</SettingsSectionTitle>

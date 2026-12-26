@@ -14,7 +14,6 @@ export const defaultSettingsAccount4Labels: SettingsAccount4Labels = {
   emailDescription: 'Used to sign in and to receive notifications',
   emailInvalid: 'Enter a valid email.',
   emailLabel: 'Email',
-  emailSave: 'Save',
   emailTitle: 'Email',
   sessionsDescription: (count) =>
     `Signed in on ${count} ${count === 1 ? 'device' : 'devices'}`,

@@ -14,11 +14,6 @@ const labels: SettingsIntegration1Labels = {
   enable: (url) => `Ativar ${url}`,
   eventCount: (count) => `${count} ${count === 1 ? 'evento' : 'eventos'}`,
   failing: 'Falhando',
-  failingDescription: (count) =>
-    count === 1
-      ? 'Um endpoint não está recebendo as entregas.'
-      : `${count} endpoints não estão recebendo as entregas.`,
-  failingTitle: 'Entregas com falha',
   lastDelivery: (value) => `Última entrega ${value}`,
   newEndpoint: 'Novo endpoint',
   sendTest: 'Enviar teste',

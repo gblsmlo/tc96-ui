@@ -59,9 +59,7 @@ export function SettingsAccount3({
   })
 
   return (
-    <div
-      className={cn('mx-auto flex w-full max-w-3xl flex-col gap-8', className)}
-    >
+    <div className={cn('flex w-full flex-col gap-8', className)}>
       <SettingsSection
         header={
           <SettingsSectionHeader>
@@ -84,10 +82,8 @@ export function SettingsAccount3({
               <TableHeader>
                 <TableRow>
                   <TableHead>{labels.columnDate}</TableHead>
-                  <TableHead className="text-right">
-                    {labels.columnAmount}
-                  </TableHead>
                   <TableHead>{labels.columnStatus}</TableHead>
+                  <TableHead>{labels.columnAmount}</TableHead>
                   <TableHead>
                     <span className="sr-only">{labels.columnActions}</span>
                   </TableHead>
@@ -97,13 +93,13 @@ export function SettingsAccount3({
                 {invoices.map((invoice) => (
                   <TableRow key={invoice.id}>
                     <TableCell>{invoice.date}</TableCell>
-                    <TableCell className="text-right tabular-nums">
-                      {formatAmount(invoice.amount, { currency, locale })}
-                    </TableCell>
                     <TableCell>
                       <Badge variant={statusVariant[invoice.status]}>
                         {labels.statuses[invoice.status]}
                       </Badge>
+                    </TableCell>
+                    <TableCell className="tabular-nums">
+                      {formatAmount(invoice.amount, { currency, locale })}
                     </TableCell>
                     <TableCell className="text-end">
                       {onDownload ? (

@@ -1,33 +1,35 @@
-'use client'
-
-import type { PaginationState } from '@tanstack/react-table'
-import { DataGrid } from '@tc96/patterns/data-grid/components/data-grid'
-import { DataGridPagination } from '@tc96/patterns/data-grid/components/data-grid-pagination'
-import { useDataGrid } from '@tc96/patterns/data-grid/hooks/use-data-grid'
+import { CopyIcon } from '@phosphor-icons/react'
+import { SettingsSection } from '@tc96/patterns/setting-surface/composition/settings-section/settings-section'
+import {
+  SettingsSectionDescription,
+  SettingsSectionHeader,
+  SettingsSectionTitle,
+} from '@tc96/patterns/setting-surface/composition/settings-section/settings-section-header'
 import { StateSurface } from '@tc96/patterns/state-surface/composition/state-surface/state-surface'
+import { Button } from '@tc96/primitives/button'
 import { Switch } from '@tc96/primitives/switch'
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from '@tc96/primitives/table'
 import { Text } from '@tc96/primitives/text'
 import { cn } from '@tc96/utils'
-import { useId, useMemo, useState } from 'react'
+import { useId } from 'react'
+import { SettingsAppLogo } from '../../shared/settings-app-logo'
 import { settingsLoadState } from '../../shared/settings-load-state'
 import { defaultSettingsIntegration8Labels } from './labels'
-import { createSettingsIntegration8Columns } from './settings-integration-8-columns'
 import { SettingsIntegration8Skeleton } from './settings-integration-8-skeleton'
-import type {
-  SettingsIntegration8Item,
-  SettingsIntegration8Props,
-} from './types'
-
-export const defaultSettingsIntegration8PageSizeOptions: readonly number[] = [
-  10, 20, 50,
-]
+import type { SettingsIntegration8Props } from './types'
 
 /**
- * API integrations section: a paginated data grid with the key, daily calls and
- * an enable switch of each integration, plus a switch that pauses all. Composes
- * `DataGrid`, `DataGridPagination`, `Switch` and `StateSurface`. It takes
- * prepared data, calls the handlers and never fetches, filters or stores
- * anything.
+ * API integrations section: a table with the key, daily calls and an enable
+ * switch of each integration, plus a switch that pauses all. Composes
+ * `SettingsSection`, `Table`, `Switch` and `StateSurface`. It takes prepared
+ * data, calls the handlers and never fetches, filters or stores anything.
  */
 export function SettingsIntegration8({
   allPaused = false,
@@ -39,36 +41,9 @@ export function SettingsIntegration8({
   onCopyKey,
   onEnabledChange,
   onRetry,
-  pageSize: pageSizeProp = 10,
-  pageSizeOptions = defaultSettingsIntegration8PageSizeOptions,
   pending,
 }: Readonly<SettingsIntegration8Props>) {
-  const labels = useMemo(
-    () => ({ ...defaultSettingsIntegration8Labels, ...labelsProp }),
-    [labelsProp],
-  )
-  const columns = useMemo(
-    () =>
-      createSettingsIntegration8Columns({
-        labels,
-        onCopyKey,
-        onEnabledChange,
-        paused: allPaused,
-      }),
-    [allPaused, labels, onCopyKey, onEnabledChange],
-  )
-  const [pagination, setPagination] = useState<PaginationState>({
-    pageIndex: 0,
-    pageSize: pageSizeProp,
-  })
-  const { table } = useDataGrid<SettingsIntegration8Item>({
-    columns,
-    data: integrations,
-    enablePagination: true,
-    getRowId: (item) => item.id,
-    onPaginationChange: setPagination,
-    pagination,
-  })
+  const labels = { ...defaultSettingsIntegration8Labels, ...labelsProp }
   const loadState = settingsLoadState({
     error,
     labels,
@@ -76,42 +51,36 @@ export function SettingsIntegration8({
     pending,
     skeleton: <SettingsIntegration8Skeleton />,
   })
-  const titleId = `settings-integration-8-title-${useId()}`
   const pauseId = `settings-integration-8-pause-${useId()}`
 
   return (
-    <section
-      aria-labelledby={titleId}
-      className={cn('mx-auto flex w-full max-w-4xl flex-col gap-3', className)}
-      data-slot="settings-section"
+    <SettingsSection
+      className={cn('w-full', className)}
+      header={
+        <SettingsSectionHeader
+          actions={
+            onAllPausedChange && !loadState && integrations.length > 0 ? (
+              <div className="flex items-center gap-2">
+                <Switch
+                  aria-labelledby={pauseId}
+                  checked={allPaused}
+                  onCheckedChange={(paused) => onAllPausedChange(paused)}
+                />
+                <Text
+                  render={<span id={pauseId}>{labels.pauseAll}</span>}
+                  size="sm"
+                />
+              </div>
+            ) : undefined
+          }
+        >
+          <SettingsSectionTitle>{labels.title}</SettingsSectionTitle>
+          <SettingsSectionDescription>
+            {labels.description}
+          </SettingsSectionDescription>
+        </SettingsSectionHeader>
+      }
     >
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div className="flex min-w-0 flex-col gap-1">
-          <Text
-            render={<h2 id={titleId}>{labels.title}</h2>}
-            size="base"
-            weight="medium"
-          />
-          <Text
-            foreground="muted"
-            render={<p>{labels.description}</p>}
-            size="sm"
-          />
-        </div>
-        {onAllPausedChange && !loadState && integrations.length > 0 ? (
-          <div className="flex items-center gap-2">
-            <Switch
-              aria-labelledby={pauseId}
-              checked={allPaused}
-              onCheckedChange={(paused) => onAllPausedChange(paused)}
-            />
-            <Text
-              render={<span id={pauseId}>{labels.pauseAll}</span>}
-              size="sm"
-            />
-          </div>
-        ) : null}
-      </div>
       {loadState ??
         (integrations.length === 0 ? (
           <StateSurface
@@ -120,19 +89,66 @@ export function SettingsIntegration8({
             title={labels.emptyTitle}
           />
         ) : (
-          <DataGrid
-            aria-label={labels.title}
-            footer={
-              <DataGridPagination
-                {...labels.pagination}
-                pageSizeLabel={labels.rowsPerPage}
-                pageSizeOptions={pageSizeOptions}
-                table={table}
-              />
-            }
-            table={table}
-          />
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead>{labels.integrationColumn}</TableHead>
+                <TableHead>{labels.keyColumn}</TableHead>
+                <TableHead>{labels.callsColumn}</TableHead>
+                <TableHead>{labels.enabledColumn}</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {integrations.map((integration) => (
+                <TableRow key={integration.id}>
+                  <TableCell className="font-medium">
+                    <span className="flex items-center gap-3">
+                      <SettingsAppLogo
+                        logo={integration.logo}
+                        name={integration.name}
+                      />
+                      {integration.name}
+                    </span>
+                  </TableCell>
+                  <TableCell>
+                    <span className="flex items-center gap-1">
+                      <code className="font-mono text-muted-foreground text-xs">
+                        {integration.keyPreview}
+                      </code>
+                      {onCopyKey ? (
+                        <Button
+                          aria-label={labels.copyAction(integration.name)}
+                          onClick={() => onCopyKey(integration.id)}
+                          size="icon-sm"
+                          variant="ghost"
+                        >
+                          <CopyIcon aria-hidden="true" />
+                        </Button>
+                      ) : null}
+                    </span>
+                  </TableCell>
+                  <TableCell className="tabular-nums">
+                    <Text
+                      foreground="muted"
+                      render={<span>{integration.callsLabel}</span>}
+                      size="sm"
+                    />
+                  </TableCell>
+                  <TableCell>
+                    <Switch
+                      aria-label={labels.enableAction(integration.name)}
+                      checked={integration.enabled && !allPaused}
+                      disabled={allPaused || !onEnabledChange}
+                      onCheckedChange={(enabled) =>
+                        onEnabledChange?.(integration.id, enabled)
+                      }
+                    />
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
         ))}
-    </section>
+    </SettingsSection>
   )
 }

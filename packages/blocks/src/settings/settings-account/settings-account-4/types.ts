@@ -10,7 +10,6 @@ export interface SettingsAccount4Labels extends SettingsLoadLabels {
   emailDescription: string
   emailInvalid: string
   emailLabel: string
-  emailSave: string
   emailTitle: string
   sessionsDescription: (count: number) => string
   sessionsTitle: string
@@ -34,7 +33,7 @@ export interface SettingsAccount4Props extends SettingsLoadProps {
    */
   onDeleteAccount?: () => void
   /**
-   * Called with the trimmed e-mail when the save button is clicked and the
+   * Called with the trimmed e-mail on blur or Enter, when it changed and the
    * address is valid.
    */
   onEmailSubmit?: (email: string) => void

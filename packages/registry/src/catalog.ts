@@ -260,7 +260,7 @@ export const blockCatalog = {
   'settings-account-2': {
     category: 'settings',
     title: 'Billing Plan Settings',
-    description: 'The current plan with its usage gauges.',
+    description: 'The current plan with a usage meter per limit.',
   },
   'settings-account-3': {
     category: 'settings',
@@ -342,7 +342,7 @@ export const blockCatalog = {
     category: 'settings',
     title: 'Webhook Settings',
     description:
-      'Endpoints with their last delivery and a switch, and an alert when one is failing.',
+      'Endpoints with their last delivery, a switch and a badge on the failing ones.',
   },
   'settings-integration-2': {
     category: 'settings',
@@ -382,7 +382,13 @@ export const blockCatalog = {
     category: 'settings',
     title: 'API Integration Settings',
     description:
-      'A paginated grid with the key, daily calls and switch of each integration.',
+      'A table with the key, daily calls and switch of each integration, and a switch that pauses all.',
+  },
+  'settings-integration-9': {
+    category: 'settings',
+    title: 'Connection Switch Settings',
+    description:
+      'Apps grouped by type, each with a switch that connects it, and a badge only on a review or an error.',
   },
   'settings-module-1': {
     category: 'settings',
@@ -395,6 +401,12 @@ export const blockCatalog = {
     title: 'Notification Channel Settings',
     description:
       'One tab per category, each a table of events by channel with checkboxes.',
+  },
+  'settings-notification-channel-2': {
+    category: 'settings',
+    title: 'Notification Toggle Settings',
+    description:
+      'One collapsible group per category, each event a row with a toggle for every channel.',
   },
   'settings-preference-1': {
     category: 'settings',

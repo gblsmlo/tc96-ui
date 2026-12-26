@@ -7,12 +7,24 @@
       "from": "@tc96/blocks/settings/settings-module/settings-module-1"
     },
     {
-      "id": "List",
+      "id": "Button",
+      "from": "@tc96/primitives/button"
+    },
+    {
+      "id": "IconFrame",
+      "from": "@tc96/primitives/icon-frame"
+    },
+    {
+      "id": "SettingsRow",
       "from": "@tc96/patterns"
     },
     {
-      "id": "Button",
-      "from": "@tc96/primitives/button"
+      "id": "SettingsSection",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "SettingsSectionHeader",
+      "from": "@tc96/patterns"
     },
     {
       "id": "StateSurface",
@@ -22,20 +34,44 @@
   "edges": [
     {
       "parent": "SettingsModule1",
-      "child": "List",
+      "child": "SettingsSection",
       "slot": "children",
-      "cardinality": "many"
+      "cardinality": "one"
     },
     {
-      "parent": "SettingsModule1",
+      "parent": "SettingsSection",
+      "child": "SettingsSectionHeader",
+      "slot": "header",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SettingsSectionHeader",
       "child": "Button",
-      "slot": "children",
-      "cardinality": "many"
+      "slot": "actions",
+      "cardinality": "one"
     },
     {
-      "parent": "SettingsModule1",
+      "parent": "SettingsSection",
       "child": "StateSurface",
       "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SettingsSection",
+      "child": "SettingsRow",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "SettingsRow",
+      "child": "IconFrame",
+      "slot": "leading",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SettingsRow",
+      "child": "Button",
+      "slot": "trailing",
       "cardinality": "one"
     }
   ],

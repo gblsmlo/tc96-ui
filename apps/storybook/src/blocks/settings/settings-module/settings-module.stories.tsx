@@ -3,10 +3,13 @@ import { SettingsModule1 as SettingsModule1Block } from '@tc96/blocks/settings/s
 import { fn } from 'storybook/test'
 import { settingsModule1PtBr } from './fixtures/settings-module-1-texts.ts'
 import { modules } from '../fixtures/settings-module-1.ts'
+import { withSettingsPage } from '../shared/settings-page.tsx'
 
 const meta = {
   component: SettingsModule1Block,
+  decorators: [withSettingsPage],
   parameters: { layout: 'padded' },
+  tags: ['!autodocs'],
   title: 'Blocks/Settings/Module',
 } satisfies Meta<typeof SettingsModule1Block>
 

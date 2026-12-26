@@ -151,9 +151,7 @@ export function SettingsWorkspace2({
     roles.find((option) => option.value === role)?.label ?? role
 
   return (
-    <div
-      className={cn('mx-auto flex w-full max-w-2xl flex-col gap-8', className)}
-    >
+    <div className={cn('flex w-full flex-col gap-8', className)}>
       <SettingsSection
         header={
           <SettingsSectionHeader

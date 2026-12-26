@@ -50,7 +50,7 @@ export function SettingsNotificationChannel1({
 
   return (
     <SettingsSection
-      className={cn('mx-auto w-full max-w-3xl', className)}
+      className={cn('w-full', className)}
       header={
         <SettingsSectionHeader>
           <SettingsSectionTitle>{labels.title}</SettingsSectionTitle>

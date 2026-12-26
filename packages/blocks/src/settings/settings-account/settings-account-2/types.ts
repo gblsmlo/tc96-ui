@@ -9,13 +9,13 @@ export interface SettingsAccount2Plan {
   renewsOn: string
 }
 
-/** One usage metric of the plan, drawn as a gauge. */
+/** One usage metric of the plan, drawn as a meter. */
 export interface SettingsAccount2Usage {
   /** Identifies the usage in the callbacks. */
   id: string
   /** Text shown for the usage. */
   label: string
-  /** Maximum of the metric; the gauge is full at this value. */
+  /** Maximum of the metric; the meter is full at this value. */
   limit: number
   /** Unit appended to the used and limit values. */
   unit?: string
@@ -49,8 +49,8 @@ export interface SettingsAccount2Props extends SettingsLoadProps {
    * rendered.
    */
   onChangePlan?: () => void
-  /** The current plan shown at the top of the card. */
+  /** The current plan shown in the first row. */
   plan: SettingsAccount2Plan
-  /** The usage metrics of the plan, one gauge each. */
+  /** The usage metrics of the plan, one meter each. */
   usage: SettingsAccount2Usage[]
 }

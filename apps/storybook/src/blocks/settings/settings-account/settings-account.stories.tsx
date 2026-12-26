@@ -15,6 +15,7 @@ import { settingsAccount1PtBr } from './fixtures/settings-account-1-texts.ts'
 import { settingsAccount2PtBr } from './fixtures/settings-account-2-texts.ts'
 import { settingsAccount3PtBr } from './fixtures/settings-account-3-texts.ts'
 import { settingsAccount4PtBr } from './fixtures/settings-account-4-texts.ts'
+import { withSettingsPage } from '../shared/settings-page.tsx'
 
 const meta = {
   args: {
@@ -24,12 +25,14 @@ const meta = {
     onSignOutEverywhere: fn(),
   },
   component: SettingsAccount4Block,
+  decorators: [withSettingsPage],
   parameters: { layout: 'padded' },
   subcomponents: {
     SettingsAccount1: SettingsAccount1Block,
     SettingsAccount2: SettingsAccount2Block,
     SettingsAccount3: SettingsAccount3Block,
   },
+  tags: ['!autodocs'],
   title: 'Blocks/Settings/Account',
 } satisfies Meta<typeof SettingsAccount4Block>
 

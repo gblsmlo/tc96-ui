@@ -7,18 +7,6 @@
       "from": "@tc96/blocks/settings/settings-integration/settings-integration-1"
     },
     {
-      "id": "Alert",
-      "from": "@tc96/primitives/alert"
-    },
-    {
-      "id": "AlertDescription",
-      "from": "@tc96/primitives/alert"
-    },
-    {
-      "id": "AlertTitle",
-      "from": "@tc96/primitives/alert"
-    },
-    {
       "id": "Badge",
       "from": "@tc96/primitives/badge"
     },
@@ -48,24 +36,6 @@
     }
   ],
   "edges": [
-    {
-      "parent": "SettingsIntegration1",
-      "child": "Alert",
-      "slot": "children",
-      "cardinality": "one"
-    },
-    {
-      "parent": "Alert",
-      "child": "AlertDescription",
-      "slot": "children",
-      "cardinality": "one"
-    },
-    {
-      "parent": "Alert",
-      "child": "AlertTitle",
-      "slot": "children",
-      "cardinality": "one"
-    },
     {
       "parent": "SettingsRow",
       "child": "Badge",

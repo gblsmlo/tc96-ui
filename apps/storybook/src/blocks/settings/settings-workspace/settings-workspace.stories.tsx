@@ -7,6 +7,7 @@ import { timeZones, workspace } from '../fixtures/settings-workspace-1.ts'
 import { roles, seats, team } from '../fixtures/settings-workspace-2.ts'
 import { settingsWorkspace1PtBr } from './fixtures/settings-workspace-1-texts.ts'
 import { settingsWorkspace2PtBr } from './fixtures/settings-workspace-2-texts.ts'
+import { withSettingsPage } from '../shared/settings-page.tsx'
 
 const meta = {
   args: {
@@ -22,8 +23,10 @@ const meta = {
     timeZones,
   },
   component: SettingsWorkspace1Block,
+  decorators: [withSettingsPage],
   parameters: { layout: 'padded' },
   subcomponents: { SettingsWorkspace2: SettingsWorkspace2Block },
+  tags: ['!autodocs'],
   title: 'Blocks/Settings/Workspace',
 } satisfies Meta<typeof SettingsWorkspace1Block>
 
