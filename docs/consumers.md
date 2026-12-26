@@ -97,7 +97,7 @@ The `blocks` alias only needs to resolve when you install a block. When `helpers
 
 ## Blocks
 
-172 blocks. A block is installed and then edited. It lands in `blocks/<category>/<group>/<block>`, where the group is its name without the number, and is imported from its own folder:
+175 blocks. A block is installed and then edited. It lands in `blocks/<category>/<group>/<block>`, where the group is its name without the number, and is imported from its own folder:
 
 ```bash
 npx @tc96/cli add login-1 jobs-1
@@ -172,11 +172,11 @@ import { Jobs1 } from '@tc96/blocks/application/jobs/jobs-1'
 - `revenue-dashboard-1` Retail Revenue Dashboard
 - `team-dashboard-1` Crew Coverage Dashboard
 
-### Widgets (28)
+### Widgets (31)
 
 - `crm-widget-1` Recent Activity Widget · `crm-widget-2` Contact Widget · `crm-widget-3` Deals Widget · `crm-widget-4` Pipeline Widget · `crm-widget-5` Contact Deals Widget
 - `delivery-widget-1` Delivery Widget
-- `finance-widget-1` Budget Widget · `finance-widget-2` Cash Flow Widget · `finance-widget-3` Invoice Status Widget · `finance-widget-4` Market Share Widget · `finance-widget-5` Risk Score Widget · `finance-widget-6` Transactions Widget · `finance-widget-7` Market Movers Widget
+- `finance-widget-1` Budget Widget · `finance-widget-2` Cash Flow Widget · `finance-widget-3` Invoice Status Widget · `finance-widget-4` Market Share Widget · `finance-widget-5` Risk Score Widget · `finance-widget-6` Transactions Widget · `finance-widget-7` Market Movers Widget · `finance-widget-8` Asset Value Widget · `finance-widget-9` Balance History Widget · `finance-widget-10` Asset List Widget
 - `gamification-widget-1` Achievements Widget · `gamification-widget-2` Level Widget · `gamification-widget-3` Progress Footer · `gamification-widget-4` Progress Strip · `gamification-widget-5` Quests Widget · `gamification-widget-6` Streak Widget
 - `kpi-widget-1` Business Metrics Widget
 - `productivity-widget-1` Agenda Widget · `productivity-widget-2` Project Widget · `productivity-widget-3` Task Progress Widget · `productivity-widget-4` Upcoming Event Widget · `productivity-widget-5` World Clock Widget · `productivity-widget-6` Upcoming Meetings Widget
@@ -213,7 +213,7 @@ The numbers are those of the current version; `tc96 --help` lists the items of t
 
 The frame of the app is not a block: build it with the `app-shell` and `navbar` patterns of `@tc96/ui`, as in the `Patterns/App Shell` and `Patterns/Navbar/Compositions` stories.
 
-A number with its trend is not a block either: use `MetricWidget` of `@tc96/ui`, as in the `Patterns/Stats` stories.
+A number with its trend is not a block either: compose `Widget` with `Amount` and `TrendIndicator`, from `@tc96/ui/web/patterns/widgets`, as in the `Patterns/Widget` story, which also shows the states, the header and the menu of the surface.
 
 ### Blocks that need one more step
 

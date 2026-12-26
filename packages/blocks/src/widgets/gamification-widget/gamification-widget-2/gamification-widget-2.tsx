@@ -7,7 +7,8 @@ import {
   clampRatio,
   ProgressRing,
 } from '@tc96/patterns/widgets/shared/progress-ring'
-import { WidgetFrame } from '@tc96/patterns/widgets/shared/widget-frame'
+import { Widget } from '@tc96/patterns/widgets/shared/widget'
+import { widgetValueClassName } from '@tc96/patterns/widgets/shared/widget-scale'
 import type { XpProgress } from '../shared/types'
 import { XpMeter } from '../shared/xp-meter'
 import { GamificationWidget2Skeleton } from './gamification-widget-2-skeleton'
@@ -46,9 +47,7 @@ function LevelSummary({
         <span className="text-muted-foreground text-xs uppercase tracking-widest">
           {labels.ring}
         </span>
-        <span className="font-medium text-4xl leading-tight tabular-nums tracking-tight">
-          {level}
-        </span>
+        <span className={widgetValueClassName.comfortable}>{level}</span>
       </ProgressRing>
       <div className="grid w-full min-w-0 flex-1 gap-3">
         <div className="flex items-baseline justify-between gap-3">
@@ -90,7 +89,7 @@ export function GamificationWidget2({
   const loaded = level !== undefined && xp !== undefined
 
   return (
-    <WidgetFrame
+    <Widget
       action={action}
       className={className}
       data-widget="level"
@@ -105,6 +104,6 @@ export function GamificationWidget2({
       {loaded ? (
         <LevelSummary format={format} labels={labels} level={level} xp={xp} />
       ) : null}
-    </WidgetFrame>
+    </Widget>
   )
 }

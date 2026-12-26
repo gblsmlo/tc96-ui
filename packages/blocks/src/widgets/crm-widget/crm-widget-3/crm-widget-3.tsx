@@ -2,10 +2,10 @@ import { Badge } from '@tc96/primitives/badge'
 import { formatAmount } from '@tc96/core/helpers/format'
 import { cn } from '@tc96/utils'
 import type { ReactElement } from 'react'
-import { AvatarStack } from '@tc96/patterns/widgets/shared/avatar-stack'
-import { ExpandableList } from '@tc96/patterns/widgets/shared/expandable-list'
+import { ExpandableList } from '../../shared/expandable-list'
 import type { WidgetTone } from '@tc96/patterns'
-import { WidgetFrame } from '@tc96/patterns/widgets/shared/widget-frame'
+import { Widget } from '@tc96/patterns/widgets/shared/widget'
+import { PeopleAvatars } from '../../shared/people-avatars'
 import { CrmWidget3Skeleton } from './crm-widget-3-skeleton'
 import { defaultCrmWidget3Labels } from './labels'
 import type { CrmWidget3Props, DealListItemProps, DealListProps } from './types'
@@ -85,7 +85,7 @@ export function DealListItem({
         </span>
       </div>
       {owner ? (
-        <AvatarStack
+        <PeopleAvatars
           aria-label={ownerLabel}
           className="shrink-0"
           people={[owner]}
@@ -113,7 +113,7 @@ export function CrmWidget3({
   const labels = { ...defaultCrmWidget3Labels, ...labelsProp }
 
   return (
-    <WidgetFrame
+    <Widget
       action={action}
       empty={deals.length ? undefined : labels.empty}
       error={error}
@@ -144,6 +144,6 @@ export function CrmWidget3({
           </DealList>
         )}
       </ExpandableList>
-    </WidgetFrame>
+    </Widget>
   )
 }

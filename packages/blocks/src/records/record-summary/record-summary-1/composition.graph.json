@@ -7,7 +7,7 @@
       "from": "@tc96/blocks/records/record-summary/record-summary-1"
     },
     {
-      "id": "WidgetFrame",
+      "id": "Widget",
       "from": "@tc96/patterns"
     },
     {
@@ -15,8 +15,16 @@
       "from": "@tc96/primitives/badge"
     },
     {
-      "id": "AvatarStack",
-      "from": "@tc96/patterns"
+      "id": "AvatarGroup",
+      "from": "@tc96/primitives/avatar"
+    },
+    {
+      "id": "Avatar",
+      "from": "@tc96/primitives/avatar"
+    },
+    {
+      "id": "AvatarGroupCount",
+      "from": "@tc96/primitives/avatar"
     },
     {
       "id": "IconFrame",
@@ -26,7 +34,7 @@
   "edges": [
     {
       "parent": "RecordSummary1",
-      "child": "WidgetFrame",
+      "child": "Widget",
       "slot": "children",
       "cardinality": "one"
     },
@@ -38,9 +46,21 @@
     },
     {
       "parent": "RecordSummary1",
-      "child": "AvatarStack",
+      "child": "AvatarGroup",
       "slot": "children",
       "cardinality": "many"
+    },
+    {
+      "parent": "AvatarGroup",
+      "child": "Avatar",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "AvatarGroup",
+      "child": "AvatarGroupCount",
+      "slot": "children",
+      "cardinality": "one"
     },
     {
       "parent": "RecordSummary1",

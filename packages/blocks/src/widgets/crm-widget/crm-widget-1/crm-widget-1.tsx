@@ -1,6 +1,7 @@
 import type { ReactElement } from 'react'
 import { WidgetActivityEntries } from '@tc96/patterns/widgets/shared/widget-activity-entries'
-import { WidgetFrame } from '@tc96/patterns/widgets/shared/widget-frame'
+import { ExpandableList } from '../../shared/expandable-list'
+import { Widget } from '@tc96/patterns/widgets/shared/widget'
 import { CrmWidget1Skeleton } from './crm-widget-1-skeleton'
 import { defaultCrmWidget1Labels } from './labels'
 import type { CrmWidget1Props } from './types'
@@ -25,7 +26,7 @@ export function CrmWidget1({
   const labels = { ...defaultCrmWidget1Labels, ...labelsProp }
 
   return (
-    <WidgetFrame
+    <Widget
       action={action}
       error={error}
       labels={labels}
@@ -37,18 +38,21 @@ export function CrmWidget1({
       data-widget="activity-feed"
       {...props}
     >
-      <WidgetActivityEntries
-        aria-label={
-          labels.list ?? (typeof title === 'string' ? title : 'Activities')
-        }
-        emptyLabel={labels.empty}
-        entries={entries}
-        expand={expand}
-        locale={locale}
-        now={now}
-        schema={schema}
-        timeZone={timeZone}
-      />
-    </WidgetFrame>
+      <ExpandableList items={entries} {...expand}>
+        {(shown) => (
+          <WidgetActivityEntries
+            aria-label={
+              labels.list ?? (typeof title === 'string' ? title : 'Activities')
+            }
+            emptyLabel={labels.empty}
+            entries={shown}
+            locale={locale}
+            now={now}
+            schema={schema}
+            timeZone={timeZone}
+          />
+        )}
+      </ExpandableList>
+    </Widget>
   )
 }

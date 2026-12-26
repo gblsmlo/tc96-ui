@@ -1,7 +1,7 @@
 import type {
   WidgetLoadLabels,
   WidgetLoadProps,
-} from '@tc96/patterns/widgets/shared/widget-frame'
+} from '@tc96/patterns/widgets/shared/widget'
 export type Jobs1WorkMode = 'hybrid' | 'onsite' | 'remote'
 
 export interface Jobs1Salary {

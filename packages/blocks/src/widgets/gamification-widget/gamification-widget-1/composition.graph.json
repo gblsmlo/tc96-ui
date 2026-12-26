@@ -7,12 +7,12 @@
       "from": "@tc96/blocks/widgets/gamification-widget/gamification-widget-1"
     },
     {
-      "id": "WidgetFrame",
+      "id": "Widget",
       "from": "@tc96/patterns"
     },
     {
       "id": "ExpandableList",
-      "from": "@tc96/patterns"
+      "from": "@tc96/blocks/widgets/shared/expandable-list"
     },
     {
       "id": "IconFrame",
@@ -22,18 +22,18 @@
   "edges": [
     {
       "parent": "GamificationWidget1",
-      "child": "WidgetFrame",
+      "child": "Widget",
       "slot": "children",
       "cardinality": "one"
     },
     {
-      "parent": "WidgetFrame",
+      "parent": "Widget",
       "child": "ExpandableList",
       "slot": "children",
       "cardinality": "one"
     },
     {
-      "parent": "WidgetFrame",
+      "parent": "Widget",
       "child": "IconFrame",
       "slot": "children",
       "cardinality": "one"

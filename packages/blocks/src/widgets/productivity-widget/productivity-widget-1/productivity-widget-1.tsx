@@ -3,8 +3,8 @@
 import { Calendar } from '@tc96/primitives/calendar'
 import { calendarDateKey } from '@tc96/core/helpers/calendar-date'
 import { type ReactElement, useState } from 'react'
-import { ExpandableList } from '@tc96/patterns/widgets/shared/expandable-list'
-import { WidgetFrame } from '@tc96/patterns/widgets/shared/widget-frame'
+import { ExpandableList } from '../../shared/expandable-list'
+import { Widget } from '@tc96/patterns/widgets/shared/widget'
 import { ProductivityWidget1Skeleton } from './productivity-widget-1-skeleton'
 import { defaultProductivityWidget1Labels } from './labels'
 import type { ProductivityWidget1Props } from './types'
@@ -49,7 +49,7 @@ export function ProductivityWidget1({
   const dayEvents = events.filter((event) => event.date === currentKey)
 
   return (
-    <WidgetFrame
+    <Widget
       action={action}
       error={error}
       labels={labels}
@@ -118,6 +118,6 @@ export function ProductivityWidget1({
           {labels.empty}
         </p>
       )}
-    </WidgetFrame>
+    </Widget>
   )
 }

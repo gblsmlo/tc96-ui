@@ -1,16 +1,16 @@
-import type { AvatarStackPerson } from '@tc96/patterns/widgets/shared/avatar-stack'
 import type { ReactNode } from 'react'
 import type {
+  WidgetAction,
   WidgetLoadLabels,
   WidgetLoadProps,
-} from '@tc96/patterns/widgets/shared/widget-frame'
-import type { CardBadgeData, CardMenuAction } from '../../shared/types'
+} from '@tc96/patterns/widgets/shared/widget'
+import type { CardBadgeData, WidgetPerson } from '../../shared/types'
 
 export interface ProductivityWidget6Meeting {
   description?: string
   duration: string
   id: string
-  people?: readonly AvatarStackPerson[]
+  people?: readonly WidgetPerson[]
   providerIcon?: ReactNode
   tag?: CardBadgeData
   time: string
@@ -32,7 +32,7 @@ export interface ProductivityWidget6Labels extends WidgetLoadLabels {
 /** Props of `ProductivityWidget6`; `pending`, `error` and `onRetry` come from `WidgetLoadProps`. */
 export interface ProductivityWidget6Props extends WidgetLoadProps {
   /** Entries of the menu on each card; the menu needs both `actions` and `onActionSelect`. */
-  actions?: readonly CardMenuAction[]
+  actions?: readonly WidgetAction[]
   /** Extra classes merged into the root element. */
   className?: string
   /** Texts of the block; any key left out keeps its English default. */

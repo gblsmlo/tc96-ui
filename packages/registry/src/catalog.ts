@@ -795,6 +795,27 @@ export const blockCatalog = {
     title: 'Market Movers Widget',
     description: 'A searchable table of assets with status, price and change.',
   },
+  'finance-widget-8': {
+    category: 'widgets',
+    title: 'Asset Value Widget',
+    description:
+      'A card with the current value of one asset and its recent change.',
+    domain: 'finance',
+  },
+  'finance-widget-9': {
+    category: 'widgets',
+    title: 'Balance History Widget',
+    description:
+      'A card with the current balance, its change and an area chart of its history.',
+    domain: 'finance',
+  },
+  'finance-widget-10': {
+    category: 'widgets',
+    title: 'Asset List Widget',
+    description:
+      'A card with a list of assets, each with its value and a secondary figure.',
+    domain: 'finance',
+  },
   'gamification-widget-1': {
     category: 'widgets',
     title: 'Achievements Widget',

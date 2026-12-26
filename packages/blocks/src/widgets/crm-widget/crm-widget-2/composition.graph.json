@@ -7,8 +7,12 @@
       "from": "@tc96/blocks/widgets/crm-widget/crm-widget-2"
     },
     {
-      "id": "WidgetFrame",
+      "id": "Widget",
       "from": "@tc96/patterns"
+    },
+    {
+      "id": "ExpandableList",
+      "from": "@tc96/blocks/widgets/shared/expandable-list"
     },
     {
       "id": "WidgetActivityEntries",
@@ -30,30 +34,36 @@
   "edges": [
     {
       "parent": "CrmWidget2",
-      "child": "WidgetFrame",
+      "child": "Widget",
       "slot": "children",
       "cardinality": "one"
     },
     {
-      "parent": "WidgetFrame",
+      "parent": "Widget",
+      "child": "ExpandableList",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "ExpandableList",
       "child": "WidgetActivityEntries",
       "slot": "children",
       "cardinality": "one"
     },
     {
-      "parent": "WidgetFrame",
+      "parent": "Widget",
       "child": "Avatar",
       "slot": "children",
       "cardinality": "one"
     },
     {
-      "parent": "WidgetFrame",
+      "parent": "Widget",
       "child": "Badge",
       "slot": "children",
       "cardinality": "one"
     },
     {
-      "parent": "WidgetFrame",
+      "parent": "Widget",
       "child": "Button",
       "slot": "children",
       "cardinality": "one"

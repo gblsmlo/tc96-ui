@@ -2,7 +2,8 @@ import { FireIcon } from '@phosphor-icons/react'
 import { IconFrame } from '@tc96/primitives/icon-frame'
 import { cn } from '@tc96/utils'
 import type { ReactElement } from 'react'
-import { WidgetFrame } from '@tc96/patterns/widgets/shared/widget-frame'
+import { Widget } from '@tc96/patterns/widgets/shared/widget'
+import { widgetValueClassName } from '@tc96/patterns/widgets/shared/widget-scale'
 import { GamificationWidget6Skeleton } from './gamification-widget-6-skeleton'
 import { defaultGamificationWidget6Labels } from './labels'
 import type { GamificationWidget6Props } from './types'
@@ -24,7 +25,7 @@ export function GamificationWidget6({
   const labels = { ...defaultGamificationWidget6Labels, ...labelsProp }
 
   return (
-    <WidgetFrame
+    <Widget
       action={action}
       empty={week.length ? undefined : labels.empty}
       error={error}
@@ -38,13 +39,11 @@ export function GamificationWidget6({
       {...props}
     >
       <div className="flex items-center gap-3">
-        <IconFrame color={color} size="lg">
+        <IconFrame color={color} shape="rounded" size="lg">
           <FireIcon aria-hidden="true" />
         </IconFrame>
         <div className="grid gap-0.5">
-          <span className="font-medium text-4xl leading-tight tabular-nums tracking-tight">
-            {days}
-          </span>
+          <span className={widgetValueClassName.comfortable}>{days}</span>
           <span className="text-muted-foreground text-sm">
             {labels.days(days)}
           </span>
@@ -71,6 +70,7 @@ export function GamificationWidget6({
                       'ring-2 ring-ring ring-offset-2 ring-offset-card',
                   )}
                   color={color}
+                  shape="rounded"
                 >
                   <FireIcon aria-hidden="true" />
                 </IconFrame>
@@ -81,6 +81,7 @@ export function GamificationWidget6({
                     day.today &&
                       'ring-2 ring-ring ring-offset-2 ring-offset-card',
                   )}
+                  shape="rounded"
                   variant="plain"
                 >
                   <FireIcon aria-hidden="true" className="opacity-40" />
@@ -95,6 +96,6 @@ export function GamificationWidget6({
           ))}
         </ol>
       </div>
-    </WidgetFrame>
+    </Widget>
   )
 }

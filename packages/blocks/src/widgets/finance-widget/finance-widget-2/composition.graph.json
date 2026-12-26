@@ -7,12 +7,12 @@
       "from": "@tc96/blocks/widgets/finance-widget/finance-widget-2"
     },
     {
-      "id": "WidgetFrame",
+      "id": "Widget",
       "from": "@tc96/patterns"
     },
     {
       "id": "StatList",
-      "from": "@tc96/patterns"
+      "from": "@tc96/blocks/widgets/shared/stat-list"
     },
     {
       "id": "Amount",
@@ -30,30 +30,30 @@
   "edges": [
     {
       "parent": "FinanceWidget2",
-      "child": "WidgetFrame",
+      "child": "Widget",
       "slot": "children",
       "cardinality": "one"
     },
     {
-      "parent": "WidgetFrame",
+      "parent": "Widget",
       "child": "StatList",
       "slot": "children",
       "cardinality": "one"
     },
     {
-      "parent": "WidgetFrame",
+      "parent": "Widget",
       "child": "Amount",
       "slot": "children",
       "cardinality": "one"
     },
     {
-      "parent": "WidgetFrame",
+      "parent": "Widget",
       "child": "BarChart",
       "slot": "children",
       "cardinality": "one"
     },
     {
-      "parent": "WidgetFrame",
+      "parent": "Widget",
       "child": "ChartLegend",
       "slot": "children",
       "cardinality": "one"

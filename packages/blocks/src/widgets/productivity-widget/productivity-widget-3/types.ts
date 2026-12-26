@@ -1,11 +1,11 @@
 import type { AmountFormatOptions } from '@tc96/core/helpers/format'
 import type { ComponentProps, ReactNode } from 'react'
-import type { WidgetStat } from '@tc96/patterns/widgets/shared/stat-list'
+import type { WidgetStat } from '../../shared/stat-list'
 import type { TrendIndicatorLabels } from '@tc96/patterns/widgets/shared/trend-indicator'
 import type {
   WidgetLoadLabels,
   WidgetLoadProps,
-} from '@tc96/patterns/widgets/shared/widget-frame'
+} from '@tc96/patterns/widgets/shared/widget'
 
 /** One bar of the task progress chart. */
 export interface TaskProgressPoint {

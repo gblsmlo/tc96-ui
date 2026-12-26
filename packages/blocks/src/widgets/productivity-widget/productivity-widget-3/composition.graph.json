@@ -7,7 +7,7 @@
       "from": "@tc96/blocks/widgets/productivity-widget/productivity-widget-3"
     },
     {
-      "id": "WidgetFrame",
+      "id": "Widget",
       "from": "@tc96/patterns"
     },
     {
@@ -16,7 +16,7 @@
     },
     {
       "id": "StatList",
-      "from": "@tc96/patterns"
+      "from": "@tc96/blocks/widgets/shared/stat-list"
     },
     {
       "id": "TrendIndicator",
@@ -26,24 +26,24 @@
   "edges": [
     {
       "parent": "ProductivityWidget3",
-      "child": "WidgetFrame",
+      "child": "Widget",
       "slot": "children",
       "cardinality": "one"
     },
     {
-      "parent": "WidgetFrame",
+      "parent": "Widget",
       "child": "BarChart",
       "slot": "children",
       "cardinality": "one"
     },
     {
-      "parent": "WidgetFrame",
+      "parent": "Widget",
       "child": "StatList",
       "slot": "children",
       "cardinality": "one"
     },
     {
-      "parent": "WidgetFrame",
+      "parent": "Widget",
       "child": "TrendIndicator",
       "slot": "children",
       "cardinality": "one"

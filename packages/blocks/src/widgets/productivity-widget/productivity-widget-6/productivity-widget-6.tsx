@@ -1,22 +1,14 @@
 import { VideoCameraIcon } from '@phosphor-icons/react'
 import { Badge } from '@tc96/primitives/badge'
 import { Button } from '@tc96/primitives/button'
-import {
-  Card,
-  CardFooter,
-  CardFrame,
-  CardFrameAction,
-  CardFrameHeader,
-  CardFrameTitle,
-  CardPanel,
-} from '@tc96/primitives/card'
+import { CardFooter } from '@tc96/primitives/card'
 import { StateSurface } from '@tc96/patterns/state-surface/composition/state-surface/state-surface'
-import { AvatarStack } from '@tc96/patterns/widgets/shared/avatar-stack'
+import { Widget } from '@tc96/patterns/widgets/shared/widget'
 import { Separator } from '@tc96/primitives/separator'
 import { useId } from 'react'
 import { CardBadge } from '../../shared/card-badge'
+import { PeopleAvatars } from '../../shared/people-avatars'
 import { widgetLoadState } from '../../shared/load-state'
-import { CardMenu } from '../../shared/card-menu'
 import { ProductivityWidget6Skeleton } from './productivity-widget-6-skeleton'
 import { defaultProductivityWidget6Labels } from './labels'
 import type {
@@ -43,74 +35,67 @@ function MeetingCard({
   const titleId = useId()
 
   return (
-    <CardFrame
+    <Widget
+      actions={actions}
+      actionsLabel={labels.more(meeting.title)}
       aria-labelledby={titleId}
       data-meeting={meeting.id}
-      render={<section />}
+      density="medium"
+      onActionSelect={
+        onActionSelect
+          ? (actionId) => onActionSelect(meeting.id, actionId)
+          : undefined
+      }
+      title={labels.heading}
+      variant="frame"
     >
-      <CardFrameHeader>
-        <CardFrameTitle>{labels.heading}</CardFrameTitle>
-        {actions?.length && onActionSelect ? (
-          <CardFrameAction>
-            <CardMenu
-              actions={actions}
-              label={labels.more(meeting.title)}
-              onSelect={(actionId) => onActionSelect(meeting.id, actionId)}
-            />
-          </CardFrameAction>
-        ) : null}
-      </CardFrameHeader>
-      <Card density="medium">
-        <CardPanel className="grid gap-3">
-          <div className="flex items-start justify-between gap-3">
-            <div className="grid min-w-0 gap-0.5">
-              <h3 className="truncate font-medium" id={titleId}>
-                {meeting.title}
-              </h3>
-              <p className="text-muted-foreground text-sm">{meeting.time}</p>
-            </div>
-            <Badge variant="secondary">{meeting.duration}</Badge>
+      <div className="grid gap-3">
+        <div className="flex items-start justify-between gap-3">
+          <div className="grid min-w-0 gap-0.5">
+            <h3 className="truncate font-medium" id={titleId}>
+              {meeting.title}
+            </h3>
+            <p className="text-muted-foreground text-sm">{meeting.time}</p>
           </div>
-          {meeting.description ? (
-            <p className="text-muted-foreground text-sm">
-              {meeting.description}
-            </p>
-          ) : null}
-          {meeting.people?.length || meeting.tag ? (
-            <div className="flex flex-wrap items-center gap-2">
-              {meeting.people?.length ? (
-                <AvatarStack
-                  aria-label={labels.people}
-                  people={meeting.people}
-                  size="sm"
-                />
-              ) : null}
-              {meeting.tag ? <CardBadge {...meeting.tag} /> : null}
-            </div>
-          ) : null}
-        </CardPanel>
-        {onJoin ? (
-          <>
-            <Separator />
-            <CardFooter className="px-5 py-3">
-              <Button
-                aria-label={labels.joinTo(meeting.title)}
-                onClick={() => onJoin(meeting.id)}
-                size="sm"
-                variant="ghost"
-              >
-                {meeting.providerIcon ?? <VideoCameraIcon />}
-                {labels.join}
-              </Button>
-            </CardFooter>
-          </>
+          <Badge variant="secondary">{meeting.duration}</Badge>
+        </div>
+        {meeting.description ? (
+          <p className="text-muted-foreground text-sm">{meeting.description}</p>
         ) : null}
-      </Card>
-    </CardFrame>
+        {meeting.people?.length || meeting.tag ? (
+          <div className="flex flex-wrap items-center gap-2">
+            {meeting.people?.length ? (
+              <PeopleAvatars
+                aria-label={labels.people}
+                people={meeting.people}
+                size="sm"
+              />
+            ) : null}
+            {meeting.tag ? <CardBadge {...meeting.tag} /> : null}
+          </div>
+        ) : null}
+      </div>
+      {onJoin ? (
+        <div className="-mx-(--card-space) -mb-(--card-space)">
+          <Separator />
+          <CardFooter className="px-5 py-3">
+            <Button
+              aria-label={labels.joinTo(meeting.title)}
+              onClick={() => onJoin(meeting.id)}
+              size="sm"
+              variant="ghost"
+            >
+              {meeting.providerIcon ?? <VideoCameraIcon />}
+              {labels.join}
+            </Button>
+          </CardFooter>
+        </div>
+      ) : null}
+    </Widget>
   )
 }
 
-/** Grid of meeting cards with description, time, duration, provider icon, tag badge, attendee avatar stack, a Join button and an optional actions menu; an empty list shows an empty state surface. Composes `AvatarStack`, `Button`, a menu and `StateSurface`. It never fetches or sorts; the app passes the meetings and handles `onJoin` and `onActionSelect`. */
+/** Grid of meeting cards with description, time, duration, provider icon, tag badge, attendee avatars, a Join button and an optional actions menu; an empty list shows an empty state surface. Composes `Widget`, `AvatarGroup`, `Button` and `StateSurface`. It never fetches or sorts; the app passes the meetings and handles `onJoin` and `onActionSelect`. */
 export function ProductivityWidget6({
   actions,
   className,

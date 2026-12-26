@@ -3,7 +3,7 @@ import type { ComponentProps, ReactNode } from 'react'
 import type {
   WidgetLoadLabels,
   WidgetLoadProps,
-} from '@tc96/patterns/widgets/shared/widget-frame'
+} from '@tc96/patterns/widgets/shared/widget'
 
 /** A clock shown in `ProductivityWidget5`. */
 export interface WorldClock {

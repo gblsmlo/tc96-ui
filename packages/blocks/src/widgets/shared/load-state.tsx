@@ -6,7 +6,7 @@ import type { ReactNode } from 'react'
 import type {
   WidgetLoadLabels,
   WidgetLoadProps,
-} from '@tc96/patterns/widgets/shared/widget-frame'
+} from '@tc96/patterns/widgets/shared/widget'
 
 /** Busy wrapper (`output` with `aria-busy`) that every widget skeleton renders its placeholder shapes inside. */
 export function WidgetSkeleton({

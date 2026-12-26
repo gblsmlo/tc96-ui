@@ -201,6 +201,7 @@ test('each meeting is joined by its own id', () => {
     />,
   )
 
+  expect(screen.getByRole('region', { name: 'Sprint' })).toBeTruthy()
   fireEvent.click(screen.getByRole('button', { name: 'Join meeting Budget' }))
   expect(onJoin).toHaveBeenCalledTimes(1)
   expect(onJoin).toHaveBeenCalledWith('budget')
@@ -245,4 +246,34 @@ test.each([
   expect(container.querySelector('[aria-busy="true"]')).toBeNull()
   fireEvent.click(screen.getByRole('button', { name: 'Try again' }))
   expect(onRetry).toHaveBeenCalledTimes(1)
+})
+
+test('people past max fold into a count named after them', () => {
+  render(
+    <ProductivityWidget2
+      people={[
+        { id: 'ana', label: 'Ana Martins' },
+        { fallback: 'G', id: 'gabriel', label: 'Gabriel Melo' },
+        { id: 'marina', label: 'Marina Souza' },
+        { id: 'cris', label: 'Cris Lopes' },
+        { id: 'dani', label: 'Dani Reis' },
+      ]}
+      title="Website"
+    />,
+  )
+  const avatars = within(
+    screen.getByRole('group', { name: 'People' }),
+  ).getAllByRole('img')
+
+  expect(
+    avatars.map((avatar) => [
+      avatar.getAttribute('aria-label'),
+      avatar.textContent,
+    ]),
+  ).toEqual([
+    ['Ana Martins', 'AM'],
+    ['Gabriel Melo', 'G'],
+    ['Marina Souza', 'MS'],
+    ['Cris Lopes, Dani Reis', '+2'],
+  ])
 })

@@ -1,11 +1,10 @@
 import { ChatCircleIcon } from '@phosphor-icons/react'
 import { Avatar, AvatarFallback, AvatarImage } from '@tc96/primitives/avatar'
 import { Button } from '@tc96/primitives/button'
-import { CardPanel } from '@tc96/primitives/card'
 import { formatAmount } from '@tc96/core/helpers/format'
 import { getInitials } from '@tc96/core/helpers/initials'
 import { IconFrame } from '@tc96/primitives/icon-frame'
-import { WidgetShell } from '@tc96/patterns/widgets/shared/widget-shell'
+import { Widget } from '@tc96/patterns/widgets/shared/widget'
 import { cn } from '@tc96/utils'
 import { useId } from 'react'
 import { CardBadge } from '../../shared/card-badge'
@@ -14,7 +13,7 @@ import { CrmWidget5Skeleton } from './crm-widget-5-skeleton'
 import { defaultCrmWidget5Labels } from './labels'
 import type { CrmWidget5Props } from './types'
 
-/** Contact summary card with an avatar, name, email, status badge, a stats strip, a list of items with formatted amounts and an optional action button. Composes `WidgetShell`, `CardPanel`, `Avatar`, `IconFrame` and `Button`. It shows its skeleton while there is no contact and no error, so a missing contact reads as loading. It never fetches or persists; the app passes the data and handles `onAction`. */
+/** Contact summary card with an avatar, name, email, status badge, a stats strip, a list of items with formatted amounts and an optional action button. Composes `Widget`, `Avatar`, `IconFrame` and `Button`. It shows its skeleton while there is no contact and no error, so a missing contact reads as loading. It never fetches or persists; the app passes the data and handles `onAction`. */
 export function CrmWidget5({
   actionIcon = <ChatCircleIcon />,
   className,
@@ -42,12 +41,12 @@ export function CrmWidget5({
   if (loadState || !contact) return <div className={className}>{loadState}</div>
 
   return (
-    <WidgetShell
+    <Widget
       density="medium"
       aria-labelledby={nameId}
       className={cn('w-full', className)}
     >
-      <CardPanel className="grid gap-5">
+      <div className="grid gap-5">
         <div className="flex items-center gap-4">
           <Avatar size="xl">
             {contact.avatarUrl ? (
@@ -115,7 +114,7 @@ export function CrmWidget5({
             {labels.action}
           </Button>
         ) : null}
-      </CardPanel>
-    </WidgetShell>
+      </div>
+    </Widget>
   )
 }

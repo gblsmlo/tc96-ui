@@ -3,12 +3,12 @@ import type {
   ActivityDefinition,
   ActivityEntry,
 } from '@tc96/patterns/activity/core'
-import type { AvatarStackPerson } from '@tc96/patterns/widgets/shared/avatar-stack'
-import type { WidgetExpandProps } from '@tc96/patterns/widgets/shared/expandable-list'
+import type { WidgetExpandProps } from '../../shared/expandable-list'
 import type {
   WidgetLoadLabels,
   WidgetLoadProps,
-} from '@tc96/patterns/widgets/shared/widget-frame'
+} from '@tc96/patterns/widgets/shared/widget'
+import type { WidgetPerson } from '../../shared/types'
 
 /** A tag shown under the contact name. */
 export interface ContactTag {
@@ -53,7 +53,7 @@ export interface CrmWidget2Props
   /** The reference instant of the relative times; without it, the time of the first render. */
   now?: Date
   /** The contact; its label is the card title. The skeleton shows until it arrives. */
-  person?: AvatarStackPerson
+  person?: WidgetPerson
   /** Phone number; adds a `tel:` button. */
   phone?: string
   /** Job title shown under the name. */

@@ -1,10 +1,15 @@
 import { IdentificationBadgeIcon, StarIcon } from '@phosphor-icons/react'
-import { Avatar, AvatarFallback, AvatarImage } from '@tc96/primitives/avatar'
+import {
+  Avatar,
+  AvatarFallback,
+  AvatarGroup,
+  AvatarGroupCount,
+  AvatarImage,
+} from '@tc96/primitives/avatar'
 import { formatDate, parseDayOrInstant } from '@tc96/core/helpers/date'
 import { formatAmount } from '@tc96/core/helpers/format'
-import { getInitials } from '@tc96/core/helpers/initials'
+import { getInitials, resolveInitials } from '@tc96/core/helpers/initials'
 import type { CollectionCellProps } from '@tc96/patterns/collection/parts'
-import { AvatarStack } from '@tc96/patterns/widgets/shared/avatar-stack'
 import { ProgressRing } from '@tc96/patterns/widgets/shared/progress-ring'
 import { cn } from '@tc96/utils'
 import {
@@ -123,14 +128,38 @@ export function TeamRoleCell({ labels, record }: TeamCellProps) {
 
 /** The team's people and its name. */
 export function TeamTeamCell({ record, texts }: TeamCellProps) {
+  const shown = record.team.members.slice(0, 3)
+  const hidden = record.team.members.slice(3)
+
   return (
     <div className="flex items-center gap-2">
-      <AvatarStack
+      <AvatarGroup
         aria-label={texts.teamMembers.replace('{team}', record.team.name)}
-        max={3}
-        people={record.team.members}
+        role="group"
         size="sm"
-      />
+      >
+        {shown.map((person) => (
+          <Avatar
+            aria-label={person.label}
+            key={person.id}
+            role="img"
+            title={person.label}
+          >
+            {person.imageUrl ? (
+              <AvatarImage alt="" src={person.imageUrl} />
+            ) : null}
+            <AvatarFallback>{resolveInitials(person)}</AvatarFallback>
+          </Avatar>
+        ))}
+        {hidden.length ? (
+          <AvatarGroupCount
+            aria-label={hidden.map((person) => person.label).join(', ')}
+            role="img"
+          >
+            +{hidden.length}
+          </AvatarGroupCount>
+        ) : null}
+      </AvatarGroup>
       <span className="truncate">{record.team.name}</span>
     </div>
   )

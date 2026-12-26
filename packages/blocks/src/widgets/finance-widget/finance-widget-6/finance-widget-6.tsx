@@ -1,8 +1,8 @@
 import { formatAmount } from '@tc96/core/helpers/format'
 import { cn } from '@tc96/utils'
 import type { ReactElement } from 'react'
-import { ExpandableList } from '@tc96/patterns/widgets/shared/expandable-list'
-import { WidgetFrame } from '@tc96/patterns/widgets/shared/widget-frame'
+import { ExpandableList } from '../../shared/expandable-list'
+import { Widget } from '@tc96/patterns/widgets/shared/widget'
 import { FinanceWidget6Skeleton } from './finance-widget-6-skeleton'
 import { defaultFinanceWidget6Labels } from './labels'
 import type {
@@ -101,7 +101,7 @@ export function FinanceWidget6({
   const labels = { ...defaultFinanceWidget6Labels, ...labelsProp }
 
   return (
-    <WidgetFrame
+    <Widget
       action={action}
       empty={transactions.length ? undefined : labels.empty}
       error={error}
@@ -131,6 +131,6 @@ export function FinanceWidget6({
           </TransactionList>
         )}
       </ExpandableList>
-    </WidgetFrame>
+    </Widget>
   )
 }

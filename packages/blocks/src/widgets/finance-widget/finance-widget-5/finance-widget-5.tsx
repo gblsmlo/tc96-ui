@@ -1,9 +1,15 @@
-import { MeterPrimitive } from '@tc96/primitives/meter'
+import {
+  Meter,
+  MeterFooter,
+  MeterIndicator,
+  MeterTrack,
+} from '@tc96/primitives/meter'
 import { cn } from '@tc96/utils'
 import type { ReactElement } from 'react'
-import { StatList } from '@tc96/patterns/widgets/shared/stat-list'
+import { StatList } from '../../shared/stat-list'
 import type { WidgetTone } from '@tc96/patterns'
-import { WidgetFrame } from '@tc96/patterns/widgets/shared/widget-frame'
+import { Widget } from '@tc96/patterns/widgets/shared/widget'
+import { widgetTextClassName } from '@tc96/patterns/widgets/shared/widget-scale'
 import { FinanceWidget5Skeleton } from './finance-widget-5-skeleton'
 import { defaultFinanceWidget5Labels } from './labels'
 import type { FinanceWidget5Props } from './types'
@@ -36,7 +42,7 @@ export function FinanceWidget5({
     labels.meter ?? (typeof title === 'string' ? title : 'Score')
 
   return (
-    <WidgetFrame
+    <Widget
       action={action}
       error={error}
       labels={labels}
@@ -50,29 +56,25 @@ export function FinanceWidget5({
     >
       {stats?.length ? <StatList stats={stats} /> : null}
       {score === undefined ? null : (
-        <MeterPrimitive.Root
+        <Meter
           aria-label={accessibleMeterLabel}
-          className="grid gap-2"
           data-slot="risk-score-meter"
           max={max}
           min={min}
           value={score}
         >
-          <MeterPrimitive.Track className="relative block h-7 overflow-hidden rounded-md bg-[repeating-linear-gradient(90deg,var(--border)_0_2px,transparent_2px_5px)]">
-            <MeterPrimitive.Indicator
-              className={cn(
-                'block h-full rounded-md transition-[width] duration-slow',
-                indicatorTones[tone],
-              )}
+          <MeterTrack className="relative h-7 rounded-md bg-transparent bg-[repeating-linear-gradient(90deg,var(--border)_0_2px,transparent_2px_5px)]">
+            <MeterIndicator
+              className={cn('block h-full rounded-md', indicatorTones[tone])}
               data-tone={tone}
             />
-          </MeterPrimitive.Track>
-          <div className="flex justify-between gap-3 text-muted-foreground text-xs">
-            <span>{labels.low}</span>
-            <span>{labels.high}</span>
-          </div>
-        </MeterPrimitive.Root>
+          </MeterTrack>
+          <MeterFooter className="gap-3">
+            <span className={widgetTextClassName.caption}>{labels.low}</span>
+            <span className={widgetTextClassName.caption}>{labels.high}</span>
+          </MeterFooter>
+        </Meter>
       )}
-    </WidgetFrame>
+    </Widget>
   )
 }

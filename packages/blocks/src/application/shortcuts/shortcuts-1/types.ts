@@ -3,7 +3,7 @@ import type { RenderLink } from '@tc96/primitives/render-anchor'
 import type {
   WidgetLoadLabels,
   WidgetLoadProps,
-} from '@tc96/patterns/widgets/shared/widget-frame'
+} from '@tc96/patterns/widgets/shared/widget'
 
 export interface Shortcuts1Shortcut {
   description: string

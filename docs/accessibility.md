@@ -52,7 +52,7 @@ Classes e tokens:
 
 - Um condicional interno emite uma classe só por propriedade; nunca duas utilities da mesma propriedade para o merge do `cn` escolher.
 - Estado que já está num atributo é estilizado pelo atributo (`data-highlighted:` na opção do menu `/`).
-- Texto de ~10 px é `text-[0.625rem]` (rótulos de hora do calendar, iniciais do `Avatar` `sm` e do avatar de 16 px das properties de pessoa, `AvatarStack` pequeno). Nota para o consumidor: um `--text-2xs: 0.625rem` no tema cobre todos.
+- Texto de ~10 px é `text-[0.625rem]` (rótulos de hora do calendar, iniciais do `Avatar` `sm` e do avatar de 16 px das properties de pessoa). Nota para o consumidor: um `--text-2xs: 0.625rem` no tema cobre todos.
 - Destaque e realce usam token: a marca do editor é `bg-warning/30` (`/25` no escuro) e o ícone das abas de modo usa `bg-primary text-primary-foreground`.
 
 ## Uso
@@ -266,7 +266,7 @@ Nota de token para o consumidor: sem borda, o widget se separa da página em 1,0
 
 O texto sobre o card mede `foreground` 15,20:1 (claro) e 15,27:1 (escuro) e `muted-foreground` 5,69:1 e 5,10:1.
 
-O `Avatar` do COSS sobre o card some no tema do Storybook (o fallback é `background` mais 4% de preto, 1,1:1 sobre o card branco, e o mesmo ocorre no escuro), então `AvatarStack` e o bloco `crm-widget-2` envolvem cada avatar num elemento próprio com `border-input`, sem tocar no componente.
+O bloco `crm-widget-2` envolve o avatar num elemento próprio com `border-input`, sem tocar no componente: a medida que pediu o anel (1,1:1 sobre o card) é do fallback antigo, `background` mais 4% de preto. O fallback atual é `bg-border text-foreground`, e os avatares sobrepostos usam o `AvatarGroup`, que os separa pelo recorte da máscara, sem anel.
 
 Contraste medido no tema do Storybook (card branco sobre página `stone-50` no claro): os textos semânticos `success`, `destructive`, `info` e `warning` em `-foreground` ficam entre 5,1:1 e 6,8:1 no claro e acima de 5,7:1 no escuro; `muted-foreground` fica em 5,7:1 no claro e 4,2:1 no escuro (medido em 2026-10-03 sobre o fundo do tema do Storybook; sobre `bg-card`, a medição de 2026-10-12 dá 5,69:1 e 5,10:1 e vale no lugar desta para o texto sobre o card).
 

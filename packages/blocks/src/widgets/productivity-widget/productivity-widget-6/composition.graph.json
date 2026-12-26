@@ -7,16 +7,24 @@
       "from": "@tc96/blocks/widgets/productivity-widget/productivity-widget-6"
     },
     {
-      "id": "Card",
-      "from": "@tc96/primitives/card"
-    },
-    {
-      "id": "CardPanel",
-      "from": "@tc96/primitives/card"
-    },
-    {
-      "id": "AvatarStack",
+      "id": "Widget",
       "from": "@tc96/patterns"
+    },
+    {
+      "id": "CardFooter",
+      "from": "@tc96/primitives/card"
+    },
+    {
+      "id": "AvatarGroup",
+      "from": "@tc96/primitives/avatar"
+    },
+    {
+      "id": "Avatar",
+      "from": "@tc96/primitives/avatar"
+    },
+    {
+      "id": "AvatarGroupCount",
+      "from": "@tc96/primitives/avatar"
     },
     {
       "id": "Button",
@@ -30,31 +38,43 @@
   "edges": [
     {
       "parent": "ProductivityWidget6",
-      "child": "Card",
+      "child": "Widget",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Widget",
+      "child": "AvatarGroup",
       "slot": "children",
       "cardinality": "one"
     },
     {
-      "parent": "ProductivityWidget6",
-      "child": "AvatarStack",
+      "parent": "AvatarGroup",
+      "child": "Avatar",
       "slot": "children",
       "cardinality": "many"
     },
     {
-      "parent": "ProductivityWidget6",
+      "parent": "AvatarGroup",
+      "child": "AvatarGroupCount",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Widget",
+      "child": "CardFooter",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "CardFooter",
       "child": "Button",
       "slot": "children",
-      "cardinality": "many"
+      "cardinality": "one"
     },
     {
       "parent": "ProductivityWidget6",
       "child": "StateSurface",
-      "slot": "children",
-      "cardinality": "one"
-    },
-    {
-      "parent": "Card",
-      "child": "CardPanel",
       "slot": "children",
       "cardinality": "one"
     }

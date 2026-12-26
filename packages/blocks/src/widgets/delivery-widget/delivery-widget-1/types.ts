@@ -1,8 +1,9 @@
 import type {
+  WidgetAction,
   WidgetLoadLabels,
   WidgetLoadProps,
-} from '@tc96/patterns/widgets/shared/widget-frame'
-import type { CardBadgeData, CardMenuAction } from '../../shared/types'
+} from '@tc96/patterns/widgets/shared/widget'
+import type { CardBadgeData } from '../../shared/types'
 
 export interface DeliveryWidget1Delivery {
   address: string
@@ -27,7 +28,7 @@ export interface DeliveryWidget1Labels extends WidgetLoadLabels {
 /** Props of `DeliveryWidget1`; `pending`, `error` and `onRetry` come from `WidgetLoadProps`. */
 export interface DeliveryWidget1Props extends WidgetLoadProps {
   /** Entries of the menu in the header; the menu needs both `actions` and `onActionSelect`. */
-  actions?: readonly CardMenuAction[]
+  actions?: readonly WidgetAction[]
   /** Extra classes merged into the root element. */
   className?: string
   /** The delivery to show; while it is missing and there is no error the card renders its skeleton. */

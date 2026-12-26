@@ -11,8 +11,12 @@
       "from": "@tc96/patterns"
     },
     {
-      "id": "AvatarStack",
-      "from": "@tc96/patterns"
+      "id": "AvatarGroup",
+      "from": "@tc96/primitives/avatar"
+    },
+    {
+      "id": "AvatarGroupCount",
+      "from": "@tc96/primitives/avatar"
     },
     {
       "id": "ProgressRing",
@@ -36,9 +40,21 @@
     },
     {
       "parent": "Team1",
-      "child": "AvatarStack",
+      "child": "AvatarGroup",
       "slot": "children",
       "cardinality": "many"
+    },
+    {
+      "parent": "AvatarGroup",
+      "child": "Avatar",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "AvatarGroup",
+      "child": "AvatarGroupCount",
+      "slot": "children",
+      "cardinality": "one"
     },
     {
       "parent": "Team1",

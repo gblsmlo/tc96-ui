@@ -2,7 +2,7 @@ import { Button } from '@tc96/primitives/button'
 import type {
   WidgetLoadLabels,
   WidgetLoadProps,
-} from '@tc96/patterns/widgets/shared/widget-frame'
+} from '@tc96/patterns/widgets/shared/widget'
 import type { ReactElement, ReactNode } from 'react'
 
 export const defaultInlineLoadLabels: Pick<

@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import type {
   WidgetLoadLabels,
   WidgetLoadProps,
-} from '@tc96/patterns/widgets/shared/widget-frame'
+} from '@tc96/patterns/widgets/shared/widget'
 
 export type RevenueWidget1Range = '7d' | '30d' | '12m'
 

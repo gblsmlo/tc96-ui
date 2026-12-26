@@ -3,7 +3,7 @@ import type { StreakDay } from '../shared/types'
 import type {
   WidgetLoadLabels,
   WidgetLoadProps,
-} from '@tc96/patterns/widgets/shared/widget-frame'
+} from '@tc96/patterns/widgets/shared/widget'
 
 /** Texts of `GamificationWidget6`; every key has an English default. */
 export interface GamificationWidget6Labels extends WidgetLoadLabels {

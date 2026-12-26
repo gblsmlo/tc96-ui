@@ -3,7 +3,7 @@
 import { splitTimeOfDay } from '@tc96/core/helpers/time'
 import { cn } from '@tc96/utils'
 import { type ReactElement, useEffect, useState } from 'react'
-import { WidgetFrame } from '@tc96/patterns/widgets/shared/widget-frame'
+import { Widget } from '@tc96/patterns/widgets/shared/widget'
 import { ProductivityWidget5Skeleton } from './productivity-widget-5-skeleton'
 import { defaultProductivityWidget5Labels } from './labels'
 import type { ProductivityWidget5Props } from './types'
@@ -39,7 +39,7 @@ export function ProductivityWidget5({
   const dateTime = instant.toISOString()
 
   return (
-    <WidgetFrame
+    <Widget
       empty={clocks.length ? undefined : labels.empty}
       error={error}
       labels={labels}
@@ -89,6 +89,6 @@ export function ProductivityWidget5({
           )
         })}
       </div>
-    </WidgetFrame>
+    </Widget>
   )
 }

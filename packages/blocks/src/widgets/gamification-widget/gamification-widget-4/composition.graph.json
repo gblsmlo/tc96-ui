@@ -12,7 +12,7 @@
     },
     {
       "id": "MetricPill",
-      "from": "@tc96/patterns"
+      "from": "@tc96/blocks/widgets/shared/metric-pill"
     }
   ],
   "edges": [

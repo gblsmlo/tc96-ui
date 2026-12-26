@@ -1,12 +1,12 @@
 import type { AmountFormatOptions } from '@tc96/core/helpers/format'
 import type { ComponentProps, ReactNode } from 'react'
-import type { AvatarStackPerson } from '@tc96/patterns/widgets/shared/avatar-stack'
-import type { WidgetExpandProps } from '@tc96/patterns/widgets/shared/expandable-list'
+import type { WidgetExpandProps } from '../../shared/expandable-list'
 import type { WidgetTone } from '@tc96/patterns'
 import type {
   WidgetLoadLabels,
   WidgetLoadProps,
-} from '@tc96/patterns/widgets/shared/widget-frame'
+} from '@tc96/patterns/widgets/shared/widget'
+import type { WidgetPerson } from '../../shared/types'
 
 /** Stage badge of a deal. */
 export interface DealStage {
@@ -29,7 +29,7 @@ export interface Deal {
   /** Deal name. */
   name: ReactNode
   /** Person in charge of the deal. */
-  owner?: AvatarStackPerson
+  owner?: WidgetPerson
   /** Current stage, shown as a badge. */
   stage?: DealStage
   /** Deal amount. */
@@ -55,7 +55,7 @@ export interface DealListItemProps extends Omit<
   /** Deal name. */
   name: ReactNode
   /** Person in charge of the deal. */
-  owner?: AvatarStackPerson
+  owner?: WidgetPerson
   /** Accessible name of the owner avatar. Defaults to `Owner`. */
   ownerLabel?: string
   /** Current stage, shown as a badge. */

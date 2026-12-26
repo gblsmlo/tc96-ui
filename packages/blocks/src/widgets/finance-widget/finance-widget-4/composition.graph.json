@@ -7,7 +7,7 @@
       "from": "@tc96/blocks/widgets/finance-widget/finance-widget-4"
     },
     {
-      "id": "WidgetFrame",
+      "id": "Widget",
       "from": "@tc96/patterns"
     },
     {
@@ -18,12 +18,12 @@
   "edges": [
     {
       "parent": "FinanceWidget4",
-      "child": "WidgetFrame",
+      "child": "Widget",
       "slot": "children",
       "cardinality": "one"
     },
     {
-      "parent": "WidgetFrame",
+      "parent": "Widget",
       "child": "TrendIndicator",
       "slot": "children",
       "cardinality": "one"

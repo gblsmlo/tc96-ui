@@ -1,15 +1,9 @@
 import { Skeleton } from '@tc96/primitives/skeleton'
-import { WidgetSkeleton } from '../../shared/load-state'
 
-/** Loading placeholder of `TeamWidget1`, shaped like its loaded content. Rendered by the block while `pending`; it never fetches. */
-export function TeamWidget1Skeleton({
-  label,
-}: Readonly<{
-  /** Accessible name announced while the skeleton is busy. */
-  label: string
-}>) {
+/** Placeholder shapes of `TeamWidget1`, shown by its card while `pending`. */
+export function TeamWidget1Skeleton() {
   return (
-    <WidgetSkeleton className="grid gap-5 p-6" label={label}>
+    <div className="grid gap-5">
       <div className="flex flex-col items-center gap-3">
         <Skeleton className="size-12 rounded-full" />
         <Skeleton className="h-5 w-36" />
@@ -27,6 +21,6 @@ export function TeamWidget1Skeleton({
         <Skeleton className="h-8 flex-1" />
         <Skeleton className="h-8 flex-1" />
       </div>
-    </WidgetSkeleton>
+    </div>
   )
 }

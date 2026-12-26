@@ -43,7 +43,19 @@
       "from": "@tc96/patterns"
     },
     {
-      "id": "MetricWidget",
+      "id": "Widget",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "Amount",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "TrendIndicator",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "Sparkline",
       "from": "@tc96/patterns"
     }
   ],
@@ -110,9 +122,27 @@
     },
     {
       "parent": "FulfillmentDashboard1",
-      "child": "MetricWidget",
+      "child": "Widget",
       "slot": "children",
       "cardinality": "many"
+    },
+    {
+      "parent": "Widget",
+      "child": "Amount",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Widget",
+      "child": "TrendIndicator",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Widget",
+      "child": "Sparkline",
+      "slot": "children",
+      "cardinality": "one"
     }
   ],
   "reference": "blocks-dashboards-fulfillment--fulfillment-dashboard-1"

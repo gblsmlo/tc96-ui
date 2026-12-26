@@ -1,8 +1,8 @@
 import { LockKeyIcon } from '@phosphor-icons/react'
 import { IconFrame } from '@tc96/primitives/icon-frame'
 import type { ReactElement } from 'react'
-import { ExpandableList } from '@tc96/patterns/widgets/shared/expandable-list'
-import { WidgetFrame } from '@tc96/patterns/widgets/shared/widget-frame'
+import { ExpandableList } from '../../shared/expandable-list'
+import { Widget } from '@tc96/patterns/widgets/shared/widget'
 import { GamificationWidget1Skeleton } from './gamification-widget-1-skeleton'
 import { defaultGamificationWidget1Labels } from './labels'
 import type { GamificationWidget1Props } from './types'
@@ -30,7 +30,7 @@ export function GamificationWidget1({
   )
 
   return (
-    <WidgetFrame
+    <Widget
       action={headerAction}
       empty={achievements.length ? undefined : labels.empty}
       error={error}
@@ -57,12 +57,13 @@ export function GamificationWidget1({
                 key={achievement.id}
               >
                 {achievement.unlocked ? (
-                  <IconFrame color={color} size="xl">
+                  <IconFrame color={color} shape="rounded" size="xl">
                     {achievement.icon}
                   </IconFrame>
                 ) : (
                   <IconFrame
                     className="border border-input border-dashed text-muted-foreground"
+                    shape="rounded"
                     size="xl"
                     variant="plain"
                   >
@@ -87,6 +88,6 @@ export function GamificationWidget1({
           </ul>
         )}
       </ExpandableList>
-    </WidgetFrame>
+    </Widget>
   )
 }

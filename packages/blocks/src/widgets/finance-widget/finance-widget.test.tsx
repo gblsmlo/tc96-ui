@@ -12,6 +12,9 @@ const { FinanceWidget4 } = await import('./finance-widget-4')
 const { FinanceWidget5 } = await import('./finance-widget-5')
 const { FinanceWidget6 } = await import('./finance-widget-6')
 const { FinanceWidget7 } = await import('./finance-widget-7')
+const { FinanceWidget8 } = await import('./finance-widget-8')
+const { FinanceWidget9 } = await import('./finance-widget-9')
+const { FinanceWidget10 } = await import('./finance-widget-10')
 
 afterEach(cleanup)
 
@@ -155,6 +158,57 @@ test('no asset at all and no asset found are different states', () => {
   expect(screen.getByRole('searchbox', { name: 'Search assets' })).toBeTruthy()
 })
 
+test('the name and the symbol of an asset name its card', () => {
+  render(<FinanceWidget8 label="Rate" name="Zcash" symbol="ZEC" value={12} />)
+
+  expect(screen.getByRole('region', { name: 'Zcash ZEC' }).textContent).toBe(
+    'Zcash ZECRate$12.00',
+  )
+})
+
+test('an inverted asset card is scoped to the dark palette', () => {
+  render(
+    <FinanceWidget8 label="Rate" name="Zcash" tone="inverted" value={12} />,
+  )
+  const card = screen.getByRole('region', { name: 'Zcash' })
+
+  expect(card.getAttribute('data-widget')).toBe('asset-stat')
+  expect(card.getAttribute('data-tone')).toBe('inverted')
+  expect(card.parentElement?.classList).toContain('dark')
+})
+
+test('the balance takes an action in the header and names its chart', () => {
+  render(
+    <FinanceWidget9
+      action={<button type="button">Year</button>}
+      change={0.1}
+      data={[
+        { label: 'May', value: 10 },
+        { label: 'Jun', value: 20 },
+      ]}
+      title="Balance"
+      value={20}
+    />,
+  )
+  const balance = within(screen.getByRole('region', { name: 'Balance' }))
+
+  expect(balance.getByRole('button', { name: 'Year' })).toBeTruthy()
+  expect(balance.getByRole('img', { name: /^Balance/ })).toBeTruthy()
+})
+
+test('an asset row reads its name, value and secondary figure', () => {
+  render(
+    <FinanceWidget10
+      assets={[{ id: 'btc', meta: '+1', name: 'Bitcoin', value: '$10' }]}
+      labels={{ list: 'Leaders' }}
+      title="Assets"
+    />,
+  )
+
+  expect(screen.getByRole('list', { name: 'Leaders' })).toBeTruthy()
+  expect(rows()).toEqual(['Bitcoin$10+1'])
+})
+
 test.each([
   [
     'FinanceWidget1',
@@ -198,6 +252,22 @@ test.each([
         {...state}
       />
     ),
+  ],
+  [
+    'FinanceWidget8',
+    (state: object) => (
+      <FinanceWidget8 label="Rate" name="Zcash" value={0} {...state} />
+    ),
+  ],
+  [
+    'FinanceWidget9',
+    (state: object) => (
+      <FinanceWidget9 data={[]} title="Title" value={0} {...state} />
+    ),
+  ],
+  [
+    'FinanceWidget10',
+    (state: object) => <FinanceWidget10 assets={[]} title="Title" {...state} />,
   ],
 ])('%s shows its loading state, then its error with a retry', (_, block) => {
   const onRetry = mock()

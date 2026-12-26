@@ -4,7 +4,7 @@ import type { XpProgress } from '../shared/types'
 import type {
   WidgetLoadLabels,
   WidgetLoadProps,
-} from '@tc96/patterns/widgets/shared/widget-frame'
+} from '@tc96/patterns/widgets/shared/widget'
 
 /** Texts of `GamificationWidget2`; every key has an English default. */
 export interface GamificationWidget2Labels extends WidgetLoadLabels {

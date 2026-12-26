@@ -43,7 +43,6 @@
   "./web/patterns/rich-text-editor",
   "./web/patterns/setting-surface",
   "./web/patterns/state-surface",
-  "./web/patterns/stats",
   "./web/patterns/status-badge",
   "./web/patterns/status-list",
   "./web/patterns/widgets",
