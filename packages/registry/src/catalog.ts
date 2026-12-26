@@ -96,35 +96,6 @@ export const blockCatalog = {
       'Asks the user to invite the first teammate, by invite or by a copied link.',
     domain: 'team',
   },
-  'view-settings-1': {
-    category: 'application',
-    title: 'View Settings Without Layouts',
-    description:
-      'One menu with density, sort and filters, for a list with a single layout.',
-  },
-  'view-settings-2': {
-    category: 'application',
-    title: 'View Settings With Layout Tabs',
-    description:
-      'The menu with the layout tabs in one row above density, sort and filters.',
-  },
-  'view-settings-3': {
-    category: 'application',
-    title: 'View Settings With Stacked Tabs',
-    description:
-      'The menu with the layout tabs stacked, each icon above its label.',
-  },
-  'view-settings-4': {
-    category: 'application',
-    title: 'View Settings With Option Icons',
-    description: 'The menu with layout tabs and an icon on every option.',
-  },
-  'view-settings-5': {
-    category: 'application',
-    title: 'View Settings As Separate Menus',
-    description:
-      'One icon button per setting: filter, layout, sort and grouping.',
-  },
   'forgot-password-1': {
     category: 'auth',
     title: 'Forgot Password',

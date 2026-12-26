@@ -613,6 +613,8 @@ Em 2026-12-24, na revisão da API (aguarda a revisão do dono): `ViewSwitcher`, 
 
 Em 2026-12-24, na revisão da API (aguarda a revisão do dono): `ViewSettingsFieldSection` e `ViewSettingsShowAllFields` passaram a ser internas, porque o schema do `ViewSettingsMenu` já as monta por `fields` e nenhum bloco as usava. Saiu o hook `useViewSettingsState`. O menu sem item de rodapé deixou de terminar num separador.
 
+Decisão de 2026-12-26, do dono, que substitui a parte da decisão de 2026-11-26 que levou os menus reais para blocos: `view-settings-1` a `view-settings-5` saíram do catálogo, e `ViewSettings` é só um pattern de `@tc96/ui`, usado como dependência. As composições de `-3`, `-4` e `-5` viraram as stories de `Patterns/ViewSettings/Layouts`. Os blocks de dados já recebem o menu pelo `Collection`.
+
 ## Itens de menu do COSS ficam em `packages/ui`
 
 Decisão de 2026-11-19, do dono. Todo componente de menu instalado do COSS mora em `packages/ui` e é editado lá; nenhum pattern recria ou embrulha um deles para mudar a aparência.

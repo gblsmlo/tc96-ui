@@ -97,7 +97,7 @@ The `blocks` alias only needs to resolve when you install a block. When `helpers
 
 ## Blocks
 
-180 blocks. A block is installed and then edited. It lands in `blocks/<category>/<group>/<block>`, where the group is its name without the number, and is imported from its own folder:
+175 blocks. A block is installed and then edited. It lands in `blocks/<category>/<group>/<block>`, where the group is its name without the number, and is imported from its own folder:
 
 ```bash
 npx @tc96/cli add login-1 jobs-1
@@ -108,7 +108,7 @@ import { Login1 } from '@tc96/blocks/auth/login/login-1'
 import { Jobs1 } from '@tc96/blocks/application/jobs/jobs-1'
 ```
 
-### Application (14)
+### Application (9)
 
 - `approval-1` Approval Flow
 - `changelog-1` Version History
@@ -118,7 +118,6 @@ import { Jobs1 } from '@tc96/blocks/application/jobs/jobs-1'
 - `project-start-1` First Project
 - `shortcuts-1` Shortcut Launcher
 - `team-invite-1` First Teammate Invite
-- `view-settings-1` View Settings Without Layouts · `view-settings-2` View Settings With Layout Tabs · `view-settings-3` View Settings With Stacked Tabs · `view-settings-4` View Settings With Option Icons · `view-settings-5` View Settings As Separate Menus
 
 ### Auth (22)
 

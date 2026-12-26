@@ -2433,49 +2433,6 @@
     "TeamInvite1Labels",
     "TeamInvite1Props"
   ],
-  "block:view-settings-1": [
-    "ViewSettings1",
-    "ViewSettings1Labels",
-    "ViewSettings1Props",
-    "ViewSettingsDensity",
-    "ViewSettingsFilter",
-    "ViewSettingsFilterOption",
-    "ViewSettingsFilterValues"
-  ],
-  "block:view-settings-2": [
-    "ViewSettings2",
-    "ViewSettings2Labels",
-    "ViewSettings2Props",
-    "ViewSettingsDensity",
-    "ViewSettingsFilter",
-    "ViewSettingsFilterOption",
-    "ViewSettingsFilterValues"
-  ],
-  "block:view-settings-3": [
-    "ViewSettings3",
-    "ViewSettings3Labels",
-    "ViewSettings3Props",
-    "ViewSettingsDensity",
-    "ViewSettingsFilter",
-    "ViewSettingsFilterOption",
-    "ViewSettingsFilterValues"
-  ],
-  "block:view-settings-4": [
-    "ViewSettings4",
-    "ViewSettings4Labels",
-    "ViewSettings4Props",
-    "ViewSettingsDensity",
-    "ViewSettingsFilter",
-    "ViewSettingsFilterOption",
-    "ViewSettingsFilterValues"
-  ],
-  "block:view-settings-5": [
-    "ViewSettings5",
-    "ViewSettings5Filter",
-    "ViewSettings5FilterValues",
-    "ViewSettings5Labels",
-    "ViewSettings5Props"
-  ],
   "block:forgot-password-1": [
     "AuthBaseProps",
     "AuthCommonLabels",
