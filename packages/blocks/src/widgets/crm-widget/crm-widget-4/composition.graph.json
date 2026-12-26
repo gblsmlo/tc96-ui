@@ -49,5 +49,5 @@
       "cardinality": "many"
     }
   ],
-  "reference": "blocks-widgets-crm-widget--crm-widget-4"
+  "reference": "blocks-widgets-crm--crm-widget-4"
 }

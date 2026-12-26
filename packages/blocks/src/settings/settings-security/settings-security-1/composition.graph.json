@@ -79,5 +79,5 @@
       "cardinality": "one"
     }
   ],
-  "reference": "blocks-settings-settings-security--settings-security-1"
+  "reference": "blocks-settings-security--settings-security-1"
 }

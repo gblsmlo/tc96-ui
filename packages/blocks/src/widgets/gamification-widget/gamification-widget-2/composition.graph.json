@@ -29,5 +29,5 @@
       "cardinality": "one"
     }
   ],
-  "reference": "blocks-widgets-gamification-widget--gamification-widget-2"
+  "reference": "blocks-widgets-gamification--gamification-widget-2"
 }

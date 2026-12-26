@@ -69,5 +69,5 @@
       "cardinality": "one"
     }
   ],
-  "reference": "blocks-settings-settings-account--settings-account-4"
+  "reference": "blocks-settings-account--settings-account-4"
 }

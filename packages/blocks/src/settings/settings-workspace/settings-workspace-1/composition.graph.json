@@ -119,5 +119,5 @@
       "cardinality": "one"
     }
   ],
-  "reference": "blocks-settings-settings-workspace--settings-workspace-1"
+  "reference": "blocks-settings-workspace--settings-workspace-1"
 }

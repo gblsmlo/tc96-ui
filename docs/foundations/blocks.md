@@ -1,7 +1,7 @@
 ---
 title: Blocks
 kind: foundation
-version: 2.5.0
+version: 2.6.0
 description: "What a block is, how it is named, when a new number is born, where it lives, what it promises and what a consumer may change, with the BLOCK-* rules. Read before adding, renaming, splitting or reviewing a block."
 origin: tc96-ui
 local-changes: []
@@ -61,11 +61,12 @@ A name is a group and a number: `Tasks1`, `RecordDialogTasks1`.
 
 - **`BLOCK-05` The group is the name without its number.** `record-dialog-tasks-1`
   belongs to the group `record-dialog-tasks`. The catalog sidebar shows the group
-  in full words, in the same singular or plural: `Settings Account`. An acronym
+  in full words, in the same singular or plural: `Document Editor`. An acronym
   counts as a word: `CRM` is `crm`. A `record-dialog-<subject>`, a
-  `record-properties-<subject>` and a `<subject>-dashboard` group show only the
-  subject, `Records / Tasks` and `Dashboards / Finance`, and the story below
-  keeps the full name,
+  `record-properties-<subject>`, a `settings-<subject>`, a `<subject>-dashboard`
+  and a `<subject>-widget` group show only the subject, `Records / Tasks`,
+  `Settings / Account`, `Dashboards / Finance` and `Widgets / Finance`, and the
+  story below keeps the full name,
   `RecordDialogTasks1`.
 - **`BLOCK-06` The name is unique without the category.** When the entity already
   names another group, the new group opens with what it does with that entity:
@@ -177,6 +178,11 @@ is how a fix reaches every app.
   none.
 
 ## 9. History
+
+### 2.6.0
+
+By ADR 0031, `BLOCK-05` also shortens the page of a widget and of a settings
+screen to its subject.
 
 ### 2.5.0
 

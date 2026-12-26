@@ -45,7 +45,7 @@ const meta = {
     ProductivityWidget6: ProductivityWidget6Block,
     ProductivityWidget7: ProductivityWidget7Block,
   },
-  title: 'Blocks/Widgets/Productivity Widget',
+  title: 'Blocks/Widgets/Productivity',
 } satisfies Meta<typeof ProductivityWidget1Block>
 
 export default meta

@@ -38,7 +38,7 @@ const meta = {
     CrmWidget6: CrmWidget6Block,
     CrmWidget7: CrmWidget7Block,
   },
-  title: 'Blocks/Widgets/CRM Widget',
+  title: 'Blocks/Widgets/CRM',
 } satisfies Meta<typeof CrmWidget1Block>
 
 export default meta

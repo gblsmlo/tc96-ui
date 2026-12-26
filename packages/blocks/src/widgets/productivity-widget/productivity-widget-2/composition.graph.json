@@ -89,5 +89,5 @@
       "cardinality": "one"
     }
   ],
-  "reference": "blocks-widgets-productivity-widget--productivity-widget-2"
+  "reference": "blocks-widgets-productivity--productivity-widget-2"
 }

@@ -29,5 +29,5 @@
       "cardinality": "one"
     }
   ],
-  "reference": "blocks-widgets-finance-widget--finance-widget-6"
+  "reference": "blocks-widgets-finance--finance-widget-6"
 }

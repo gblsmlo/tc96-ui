@@ -39,5 +39,5 @@
       "cardinality": "one"
     }
   ],
-  "reference": "blocks-settings-settings-preference--settings-preference-2"
+  "reference": "blocks-settings-preference--settings-preference-2"
 }

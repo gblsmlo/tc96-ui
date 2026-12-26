@@ -14,7 +14,7 @@ const meta = {
     ),
   ],
   parameters: { layout: 'padded' },
-  title: 'Blocks/Widgets/Team Widget',
+  title: 'Blocks/Widgets/Team',
 } satisfies Meta<typeof TeamWidget1Block>
 
 export default meta

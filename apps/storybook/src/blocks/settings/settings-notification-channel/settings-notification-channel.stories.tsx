@@ -18,7 +18,7 @@ const meta = {
   },
   component: SettingsNotificationChannel1Block,
   parameters: { layout: 'padded' },
-  title: 'Blocks/Settings/Settings Notification Channel',
+  title: 'Blocks/Settings/Notification Channel',
 } satisfies Meta<typeof SettingsNotificationChannel1Block>
 
 export default meta

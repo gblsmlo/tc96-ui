@@ -30,7 +30,7 @@ const meta = {
     SettingsAccount2: SettingsAccount2Block,
     SettingsAccount3: SettingsAccount3Block,
   },
-  title: 'Blocks/Settings/Settings Account',
+  title: 'Blocks/Settings/Account',
 } satisfies Meta<typeof SettingsAccount4Block>
 
 export default meta

@@ -39,5 +39,5 @@
       "cardinality": "many"
     }
   ],
-  "reference": "blocks-settings-settings-account--settings-account-2"
+  "reference": "blocks-settings-account--settings-account-2"
 }

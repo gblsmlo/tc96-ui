@@ -14,7 +14,7 @@ const meta = {
     ),
   ],
   parameters: { layout: 'padded' },
-  title: 'Blocks/Widgets/Revenue Widget',
+  title: 'Blocks/Widgets/Revenue',
 } satisfies Meta<typeof RevenueWidget1Block>
 
 export default meta

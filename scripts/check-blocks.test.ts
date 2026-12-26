@@ -93,6 +93,10 @@ test.each<[string, string, string, BlockRule[]]>([
   ],
   ['dashboards', 'notes-dashboard', 'Dashboards/Notes', []],
   ['dashboards', 'notes-dashboard', 'Dashboards/Notes Dashboard', ['group']],
+  ['widgets', 'notes-widget', 'Widgets/Notes', []],
+  ['widgets', 'notes-widget', 'Widgets/Notes Widget', ['group']],
+  ['settings', 'settings-notes', 'Settings/Notes', []],
+  ['settings', 'settings-notes', 'Settings/Settings Notes', ['group']],
 ])(
   'the page of a %s block shows only its subject: %s on %s',
   async (category, group, page, rules) => {

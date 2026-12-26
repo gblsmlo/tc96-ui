@@ -17,7 +17,7 @@ const meta = {
   ],
   parameters: { layout: 'padded' },
   subcomponents: { DeliveryWidget2: DeliveryWidget2Block },
-  title: 'Blocks/Widgets/Delivery Widget',
+  title: 'Blocks/Widgets/Delivery',
 } satisfies Meta<typeof DeliveryWidget1Block>
 
 export default meta
