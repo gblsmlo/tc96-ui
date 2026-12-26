@@ -1,7 +1,7 @@
 import { Skeleton } from '@tc96/primitives/skeleton'
 
-/** Placeholder shapes of `DeliveryWidget1`, shown by its frame while `pending`. */
-export function DeliveryWidget1Skeleton() {
+/** Placeholder shapes of `DeliveryCard`, shown by its `Widget` while `pending`. */
+export function DeliverySkeleton() {
   return (
     <div className="grid gap-4">
       {['a', 'b', 'c'].map((id) => (

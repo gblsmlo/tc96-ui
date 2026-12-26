@@ -97,7 +97,7 @@ The `blocks` alias only needs to resolve when you install a block. When `helpers
 
 ## Blocks
 
-174 blocks. A block is installed and then edited. It lands in `blocks/<category>/<group>/<block>`, where the group is its name without the number, and is imported from its own folder:
+177 blocks. A block is installed and then edited. It lands in `blocks/<category>/<group>/<block>`, where the group is its name without the number, and is imported from its own folder:
 
 ```bash
 npx @tc96/cli add login-1 jobs-1
@@ -174,8 +174,8 @@ import { Jobs1 } from '@tc96/blocks/application/jobs/jobs-1'
 
 ### Widgets (30)
 
-- `crm-widget-1` Recent Activity Widget · `crm-widget-2` Contact Widget · `crm-widget-3` Deals Widget · `crm-widget-4` Pipeline Widget · `crm-widget-5` Contact Deals Widget
-- `delivery-widget-1` Delivery Widget
+- `crm-widget-1` Recent Activity Widget · `crm-widget-2` Contact Widget · `crm-widget-3` Deals Widget · `crm-widget-4` Pipeline Widget · `crm-widget-5` Contact Deals Widget · `crm-widget-6` Contact Proposal Widget · `crm-widget-7` Contact Profile Widget
+- `delivery-widget-1` Delivery Widget · `delivery-widget-2` Framed Delivery Widget
 - `finance-widget-1` Budget Widget · `finance-widget-2` Cash Flow Widget · `finance-widget-3` Invoice Status Widget · `finance-widget-4` Market Share Widget · `finance-widget-5` Risk Score Widget · `finance-widget-6` Transactions Widget · `finance-widget-7` Market Movers Widget · `finance-widget-9` Balance History Widget · `finance-widget-10` Asset List Widget
 - `gamification-widget-1` Achievements Widget · `gamification-widget-2` Level Widget · `gamification-widget-3` Progress Footer · `gamification-widget-4` Progress Strip · `gamification-widget-5` Quests Widget · `gamification-widget-6` Streak Widget
 - `kpi-widget-1` Business Metrics Widget

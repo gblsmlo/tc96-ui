@@ -6,7 +6,6 @@ import type {
   WidgetLoadLabels,
   WidgetLoadProps,
 } from '@tc96/patterns/widgets/shared/widget'
-import type { WidgetPerson } from '../../shared/types'
 
 /** Stage badge of a deal. */
 export interface DealStage {
@@ -22,14 +21,10 @@ export interface Deal {
   meta?: ReactNode
   /** Company the deal is with. */
   company?: ReactNode
-  /** Leading icon or logo. */
-  icon?: ReactNode
   /** Stable key of the deal. */
   id: string
   /** Deal name. */
   name: ReactNode
-  /** Person in charge of the deal. */
-  owner?: WidgetPerson
   /** Current stage, shown as a badge. */
   stage?: DealStage
   /** Deal amount. */
@@ -50,14 +45,8 @@ export interface DealListItemProps extends Omit<
   company?: ReactNode
   /** Intl formatting options for the value. */
   format?: AmountFormatOptions
-  /** Leading icon or logo. */
-  icon?: ReactNode
   /** Deal name. */
   name: ReactNode
-  /** Person in charge of the deal. */
-  owner?: WidgetPerson
-  /** Accessible name of the owner avatar. Defaults to `Owner`. */
-  ownerLabel?: string
   /** Current stage, shown as a badge. */
   stage?: DealStage
   /** Deal amount. */
@@ -70,8 +59,6 @@ export interface CrmWidget3Labels extends WidgetLoadLabels {
   empty: ReactNode
   /** Accessible name of the list. Defaults to the title when it is a string, else `Deals`. */
   list?: string
-  /** Accessible name of each owner avatar. */
-  owner: string
 }
 
 /** Props of `CrmWidget3`. */

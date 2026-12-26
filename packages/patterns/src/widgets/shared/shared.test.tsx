@@ -30,6 +30,14 @@ test('an amount reads as US dollars until a format is passed', () => {
   expect(container.textContent).toBe('09.34%')
 })
 
+test('an amount shows its label after the number', () => {
+  const { container } = render(<Amount label="of $600.00" value={450} />)
+  const amount = container.querySelector('[data-slot="amount"]')
+
+  expect(amount?.textContent).toBe('$450.00')
+  expect(amount?.nextElementSibling?.textContent).toBe('of $600.00')
+})
+
 test('the sign of a trend gives its direction and the words before it', () => {
   const { container } = render(
     <>

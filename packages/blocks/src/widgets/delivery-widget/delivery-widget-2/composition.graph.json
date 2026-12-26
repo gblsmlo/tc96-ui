@@ -1,0 +1,33 @@
+{
+  "block": "widgets/delivery-widget/delivery-widget-2",
+  "domains": ["shared"],
+  "nodes": [
+    {
+      "id": "DeliveryWidget2",
+      "from": "@tc96/blocks/widgets/delivery-widget/delivery-widget-2"
+    },
+    {
+      "id": "Widget",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "IconFrame",
+      "from": "@tc96/primitives/icon-frame"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "DeliveryWidget2",
+      "child": "Widget",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Widget",
+      "child": "IconFrame",
+      "slot": "children",
+      "cardinality": "many"
+    }
+  ],
+  "reference": "blocks-widgets-delivery-widget--delivery-widget-2"
+}

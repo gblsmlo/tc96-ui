@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { WidgetPeriodToggle } from '@tc96/patterns'
 import { useState } from 'react'
 import { fn } from 'storybook/test'
 import { FinanceWidget1 as FinanceWidget1Block } from '@tc96/blocks/widgets/finance-widget/finance-widget-1'
@@ -27,7 +28,12 @@ import { financeWidget4Args } from './fixtures/finance-widget-4.tsx'
 import { financeWidget5Args } from './fixtures/finance-widget-5.tsx'
 import { financeWidget6Args } from './fixtures/finance-widget-6.tsx'
 import { financeWidget9Args } from './fixtures/finance-widget-9.tsx'
-import { financeWidget10Args } from './fixtures/finance-widget-10.tsx'
+import {
+  assetChanges,
+  type AssetPeriod,
+  assetPeriods,
+  financeWidget10Args,
+} from './fixtures/finance-widget-10.tsx'
 
 const meta = {
   component: FinanceWidget1Block,
@@ -137,5 +143,26 @@ export const FinanceWidget9: StoryObj<typeof FinanceWidget9Block> = {
 export const FinanceWidget10: StoryObj<typeof FinanceWidget10Block> = {
   args: financeWidget10Args,
   name: 'FinanceWidget10',
-  render: (args) => <FinanceWidget10Block {...financeWidget10PtBr} {...args} />,
+  render: function FinanceWidget10Story(args) {
+    const [period, setPeriod] = useState<AssetPeriod>('24h')
+
+    return (
+      <FinanceWidget10Block
+        {...financeWidget10PtBr}
+        action={
+          <WidgetPeriodToggle
+            aria-label="Período"
+            onValueChange={setPeriod}
+            options={assetPeriods}
+            value={period}
+          />
+        }
+        {...args}
+        assets={args.assets.map((asset) => ({
+          ...asset,
+          change: assetChanges[period][asset.id],
+        }))}
+      />
+    )
+  },
 }

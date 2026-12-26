@@ -1,6 +1,11 @@
 import type { FinanceWidget4Props } from '@tc96/blocks/widgets/finance-widget/finance-widget-4'
 import { financeWidget10Args } from './finance-widget-10.tsx'
 
+const dayChanges: Record<string, string> = {
+  btc: '24h: +R$ 500,00',
+  eth: '24h: -R$ 56,10',
+}
+
 export const financeWidget4Args = {
   changeFormat: { locale: 'pt-BR', style: 'percent' },
   locale: 'pt-BR',
@@ -21,7 +26,7 @@ export const financeWidget4Args = {
             </span>
           </div>
           <span className="shrink-0 self-end text-muted-foreground text-sm tabular-nums">
-            {asset.meta}
+            {dayChanges[asset.id]}
           </span>
         </li>
       ))}

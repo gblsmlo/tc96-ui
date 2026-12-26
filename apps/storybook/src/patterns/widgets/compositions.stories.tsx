@@ -1,4 +1,4 @@
-import { Widget } from '@tc96/patterns'
+import { Amount, Widget, widgetValueClassName } from '@tc96/patterns'
 import { fn } from 'storybook/test'
 import preview from '../../../.storybook/preview'
 import { WidgetCanvas } from './widgets-fixtures.tsx'
@@ -23,6 +23,19 @@ export const WithAmount = meta.story({
 })
 
 /** For the numbers that break the main one down, in a `StatList` that closes the card. */
+export const WithAmountLabel = meta.story({
+  args: {
+    children: (
+      <Amount
+        className={widgetValueClassName.comfortable}
+        format={{ style: 'decimal' }}
+        label="of 1,500 planned"
+        value={1284}
+      />
+    ),
+  },
+})
+
 export const WithIndicators = meta.story({
   args: {
     children: (

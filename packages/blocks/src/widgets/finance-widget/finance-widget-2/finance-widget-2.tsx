@@ -39,7 +39,7 @@ export function FinanceWidget2({
   const expenses = data.reduce((sum, point) => sum + point.expenses, 0)
   const net = income - expenses
   const amount = (value: number) => (
-    <Amount value={value} {...(format ? { format } : {})} />
+    <Amount className="text-sm" value={value} {...(format ? { format } : {})} />
   )
 
   return (
@@ -56,24 +56,6 @@ export function FinanceWidget2({
       data-widget="cash-flow"
       {...props}
     >
-      <StatList
-        align="center"
-        stats={[
-          { id: 'income', label: labels.income, value: amount(income) },
-          { id: 'expenses', label: labels.expenses, value: amount(expenses) },
-          {
-            id: 'net',
-            label: labels.net,
-            value: (
-              <span
-                className={net < 0 ? 'text-destructive-foreground' : undefined}
-              >
-                {amount(net)}
-              </span>
-            ),
-          },
-        ]}
-      />
       <div className="grid gap-3">
         <div className="min-w-0" data-slot="cash-flow-widget-chart">
           <BarChart
@@ -110,6 +92,25 @@ export function FinanceWidget2({
           ]}
         />
       </div>
+      <StatList
+        align="center"
+        stats={[
+          { id: 'income', label: labels.income, value: amount(income) },
+          { id: 'expenses', label: labels.expenses, value: amount(expenses) },
+          {
+            id: 'net',
+            label: labels.net,
+            value: (
+              <span
+                className={net < 0 ? 'text-destructive-foreground' : undefined}
+              >
+                {amount(net)}
+              </span>
+            ),
+          },
+        ]}
+        variant="muted"
+      />
     </Widget>
   )
 }

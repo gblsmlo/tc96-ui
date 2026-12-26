@@ -5,11 +5,15 @@ import { CrmWidget2 as CrmWidget2Block } from '@tc96/blocks/widgets/crm-widget/c
 import { CrmWidget3 as CrmWidget3Block } from '@tc96/blocks/widgets/crm-widget/crm-widget-3'
 import { CrmWidget4 as CrmWidget4Block } from '@tc96/blocks/widgets/crm-widget/crm-widget-4'
 import { CrmWidget5 as CrmWidget5Block } from '@tc96/blocks/widgets/crm-widget/crm-widget-5'
+import { CrmWidget6 as CrmWidget6Block } from '@tc96/blocks/widgets/crm-widget/crm-widget-6'
+import { CrmWidget7 as CrmWidget7Block } from '@tc96/blocks/widgets/crm-widget/crm-widget-7'
 import { crmWidget1PtBr } from './fixtures/crm-widget-1-texts.ts'
 import { crmWidget2PtBr } from './fixtures/crm-widget-2-texts.ts'
 import { crmWidget3PtBr } from './fixtures/crm-widget-3-texts.ts'
 import { crmWidget4PtBr } from './fixtures/crm-widget-4-texts.ts'
 import { crmWidget5PtBr } from './fixtures/crm-widget-5-texts.ts'
+import { crmWidget6PtBr } from './fixtures/crm-widget-6-texts.ts'
+import { crmWidget7PtBr } from './fixtures/crm-widget-7-texts.ts'
 import { contact, items, stats } from './fixtures/crm-widget-5.tsx'
 import { crmWidget1Args } from './fixtures/crm-widget-1.tsx'
 import { crmWidget2Args } from './fixtures/crm-widget-2.tsx'
@@ -31,6 +35,8 @@ const meta = {
     CrmWidget3: CrmWidget3Block,
     CrmWidget4: CrmWidget4Block,
     CrmWidget5: CrmWidget5Block,
+    CrmWidget6: CrmWidget6Block,
+    CrmWidget7: CrmWidget7Block,
   },
   title: 'Blocks/Widgets/CRM Widget',
 } satisfies Meta<typeof CrmWidget1Block>
@@ -65,11 +71,41 @@ export const CrmWidget5: StoryObj<typeof CrmWidget5Block> = {
   args: {
     contact,
     items,
-    onAction: fn(),
     stats,
   },
   name: 'CrmWidget5',
   render: (args) => (
     <CrmWidget5Block {...crmWidget5PtBr} locale="pt-BR" {...args} />
+  ),
+}
+
+export const CrmWidget6: StoryObj<typeof CrmWidget6Block> = {
+  args: {
+    contact: { ...contact, alert: { label: 'Retorno atrasado' } },
+    items,
+    onAction: fn(),
+    stats,
+  },
+  name: 'CrmWidget6',
+  render: (args) => (
+    <CrmWidget6Block {...crmWidget6PtBr} locale="pt-BR" {...args} />
+  ),
+}
+
+export const CrmWidget7: StoryObj<typeof CrmWidget7Block> = {
+  args: {
+    actions: [
+      { id: 'open', label: 'Abrir contato' },
+      { id: 'copy', label: 'Copiar email' },
+    ],
+    onActionSelect: fn(),
+    contact: { ...contact, alert: { label: 'Retorno atrasado' } },
+    items,
+    onAction: fn(),
+    stats,
+  },
+  name: 'CrmWidget7',
+  render: (args) => (
+    <CrmWidget7Block {...crmWidget7PtBr} locale="pt-BR" {...args} />
   ),
 }

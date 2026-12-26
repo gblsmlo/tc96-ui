@@ -7,6 +7,7 @@ const labels: FinanceWidget10Labels = {
   loading: 'Carregando ativos',
   empty: 'Sem ativos',
   list: 'Líderes de mercado',
+  trend: { down: 'Queda de', flat: 'Sem variação', up: 'Alta de' },
 }
 
 export const financeWidget10PtBr = { labels }

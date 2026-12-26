@@ -3,7 +3,8 @@ import {
   splitAmountAtDecimal,
 } from '@tc96/core/helpers/format'
 import { cn } from '@tc96/utils'
-import type { ComponentProps, ReactElement } from 'react'
+import type { ComponentProps, ReactElement, ReactNode } from 'react'
+import { widgetTextClassName } from './widget-scale'
 
 /** Props of `Amount`. */
 export interface AmountProps extends Omit<ComponentProps<'span'>, 'children'> {
@@ -17,21 +18,24 @@ export interface AmountProps extends Omit<ComponentProps<'span'>, 'children'> {
    * omitted.
    */
   format?: AmountFormatOptions
+  /** Extra information on the same line, after the number; it wraps below when there is no room. */
+  label?: ReactNode
   /** Number to render. */
   value: number
 }
 
-/** Renders a number with tabular digits, optionally dimming its fraction. */
+/** Renders a number with tabular digits, optionally dimming its fraction and with a label beside it. */
 export function Amount({
   className,
   dimFraction = false,
   format,
+  label,
   value,
   ...props
 }: Readonly<AmountProps>): ReactElement {
   const { fraction, integer } = splitAmountAtDecimal(value, format)
 
-  return (
+  const amount = (
     <span
       className={cn('tabular-nums', className)}
       data-slot="amount"
@@ -43,6 +47,20 @@ export function Amount({
           {fraction}
         </span>
       ) : null}
+    </span>
+  )
+
+  if (label === undefined || label === null) return amount
+
+  return (
+    <span
+      className="flex min-w-0 flex-wrap items-baseline gap-x-2"
+      data-slot="amount-group"
+    >
+      {amount}
+      <span className={widgetTextClassName.label} data-slot="amount-label">
+        {label}
+      </span>
     </span>
   )
 }

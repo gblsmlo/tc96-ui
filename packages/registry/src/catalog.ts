@@ -741,13 +741,33 @@ export const blockCatalog = {
     domain: 'crm',
     title: 'Contact Deals Widget',
     description:
-      'A card with one contact, a strip of figures, the deals with their amounts and one action.',
+      'A card with one contact, a strip of figures and the deals with their amounts.',
+  },
+  'crm-widget-6': {
+    category: 'widgets',
+    domain: 'crm',
+    title: 'Contact Proposal Widget',
+    description:
+      'A card with one contact, a strip of figures, the deals with their amounts and a button to send a proposal.',
+  },
+  'crm-widget-7': {
+    category: 'widgets',
+    domain: 'crm',
+    title: 'Contact Profile Widget',
+    description:
+      'A card with one contact centered as a profile, an actions menu, a strip of figures, the deals with their amounts and a button to send a proposal.',
   },
   'delivery-widget-1': {
     category: 'widgets',
     title: 'Delivery Widget',
     description:
       'One delivery with address, duration, tracking, optional notes and an actions menu.',
+  },
+  'delivery-widget-2': {
+    category: 'widgets',
+    title: 'Framed Delivery Widget',
+    description:
+      'One delivery with address, duration, tracking, optional notes and an actions menu, with the title on a frame around the card.',
   },
   'finance-widget-1': {
     category: 'widgets',
@@ -807,7 +827,7 @@ export const blockCatalog = {
     category: 'widgets',
     title: 'Asset List Widget',
     description:
-      'A card with a list of assets, each with its value and a secondary figure.',
+      'A card with a list of assets, each with its value and a badge with its change.',
     domain: 'finance',
   },
   'gamification-widget-1': {

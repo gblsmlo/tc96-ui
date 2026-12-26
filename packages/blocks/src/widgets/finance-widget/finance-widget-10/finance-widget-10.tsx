@@ -1,14 +1,16 @@
 import type { ReactElement } from 'react'
 import { ExpandableList } from '../../shared/expandable-list'
+import { TrendIndicator } from '@tc96/patterns/widgets/shared/trend-indicator'
 import { Widget } from '@tc96/patterns/widgets/shared/widget'
 import { FinanceWidget10Skeleton } from './finance-widget-10-skeleton'
 import { defaultFinanceWidget10Labels } from './labels'
 import type { FinanceWidget10Props } from './types'
 
-/** Card with a divided list of assets, each with its value and secondary figure. */
+/** Card with a divided list of assets, each with its value, a badge with its change and a secondary figure. */
 export function FinanceWidget10({
   action,
   assets,
+  changeFormat,
   error,
   expand,
   labels: labelsProp,
@@ -55,10 +57,18 @@ export function FinanceWidget10({
                   </span>
                 </div>
                 {asset.meta ? (
-                  <div className="shrink-0 self-end text-muted-foreground text-sm tabular-nums">
+                  <div className="shrink-0 text-muted-foreground text-sm tabular-nums">
                     {asset.meta}
                   </div>
                 ) : null}
+                {asset.change === undefined ? null : (
+                  <TrendIndicator
+                    className="shrink-0"
+                    value={asset.change}
+                    {...(changeFormat ? { format: changeFormat } : {})}
+                    {...(labels.trend ? { labels: labels.trend } : {})}
+                  />
+                )}
               </li>
             ))}
           </ul>

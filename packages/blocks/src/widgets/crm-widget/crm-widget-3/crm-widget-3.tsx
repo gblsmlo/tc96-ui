@@ -5,7 +5,6 @@ import type { ReactElement } from 'react'
 import { ExpandableList } from '../../shared/expandable-list'
 import type { WidgetTone } from '@tc96/patterns'
 import { Widget } from '@tc96/patterns/widgets/shared/widget'
-import { PeopleAvatars } from '../../shared/people-avatars'
 import { CrmWidget3Skeleton } from './crm-widget-3-skeleton'
 import { defaultCrmWidget3Labels } from './labels'
 import type { CrmWidget3Props, DealListItemProps, DealListProps } from './types'
@@ -34,16 +33,13 @@ export function DealList({
   )
 }
 
-/** Row with the name, stage, company, value and owner of one deal. */
+/** Row with the name and company of one deal, and its value and stage on the right. */
 export function DealListItem({
   className,
   meta,
   company,
   format,
-  icon,
   name,
-  owner,
-  ownerLabel = 'Owner',
   stage,
   value,
   ...props
@@ -57,41 +53,30 @@ export function DealListItem({
       data-slot="deal-list-item"
       {...props}
     >
-      {icon}
-      <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-3 gap-y-1">
-        <div className="grid min-w-40 flex-1 gap-1">
-          <div className="flex min-w-0 items-center gap-2">
-            <span className="truncate font-medium text-sm">{name}</span>
-            {stage ? (
-              <Badge
-                data-slot="deal-stage"
-                data-tone={stage.tone ?? 'info'}
-                variant={stageVariants[stage.tone ?? 'info']}
-              >
-                {stage.label}
-              </Badge>
-            ) : null}
-          </div>
-          {company || meta ? (
-            <span className="flex min-w-0 items-center gap-1.5 text-muted-foreground text-xs">
-              {company ? <span className="truncate">{company}</span> : null}
-              {company && meta ? <span aria-hidden="true">·</span> : null}
-              {meta ? <span className="shrink-0 truncate">{meta}</span> : null}
-            </span>
-          ) : null}
-        </div>
-        <span className="shrink-0 font-semibold text-sm tabular-nums">
+      <div className="grid min-w-0 flex-1 gap-1">
+        <span className="truncate font-medium text-sm">{name}</span>
+        {company || meta ? (
+          <span className="flex min-w-0 items-center gap-1.5 text-muted-foreground text-xs">
+            {company ? <span className="truncate">{company}</span> : null}
+            {company && meta ? <span aria-hidden="true">·</span> : null}
+            {meta ? <span className="shrink-0 truncate">{meta}</span> : null}
+          </span>
+        ) : null}
+      </div>
+      <div className="grid shrink-0 justify-items-end gap-1">
+        <span className="font-medium text-xs tabular-nums">
           {formatAmount(value, format)}
         </span>
+        {stage ? (
+          <Badge
+            data-slot="deal-stage"
+            data-tone={stage.tone ?? 'info'}
+            variant={stageVariants[stage.tone ?? 'info']}
+          >
+            {stage.label}
+          </Badge>
+        ) : null}
       </div>
-      {owner ? (
-        <PeopleAvatars
-          aria-label={ownerLabel}
-          className="shrink-0"
-          people={[owner]}
-          size="sm"
-        />
-      ) : null}
     </li>
   )
 }
@@ -138,7 +123,6 @@ export function CrmWidget3({
                 key={id}
                 {...deal}
                 {...(format ? { format } : {})}
-                {...(labels.owner ? { ownerLabel: labels.owner } : {})}
               />
             ))}
           </DealList>

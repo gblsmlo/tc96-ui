@@ -15,18 +15,6 @@
       "from": "@tc96/blocks/widgets/shared/expandable-list"
     },
     {
-      "id": "AvatarGroup",
-      "from": "@tc96/primitives/avatar"
-    },
-    {
-      "id": "Avatar",
-      "from": "@tc96/primitives/avatar"
-    },
-    {
-      "id": "AvatarGroupCount",
-      "from": "@tc96/primitives/avatar"
-    },
-    {
       "id": "Badge",
       "from": "@tc96/primitives/badge"
     }
@@ -41,24 +29,6 @@
     {
       "parent": "Widget",
       "child": "ExpandableList",
-      "slot": "children",
-      "cardinality": "one"
-    },
-    {
-      "parent": "Widget",
-      "child": "AvatarGroup",
-      "slot": "children",
-      "cardinality": "one"
-    },
-    {
-      "parent": "AvatarGroup",
-      "child": "Avatar",
-      "slot": "children",
-      "cardinality": "many"
-    },
-    {
-      "parent": "AvatarGroup",
-      "child": "AvatarGroupCount",
       "slot": "children",
       "cardinality": "one"
     },

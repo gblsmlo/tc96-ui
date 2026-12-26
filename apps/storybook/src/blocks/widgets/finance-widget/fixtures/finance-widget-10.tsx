@@ -11,7 +11,6 @@ export const financeWidget10Args = {
         </IconFrame>
       ),
       id: 'btc',
-      meta: '24h: +R$ 500,00',
       name: 'Bitcoin',
       value: 'R$ 115.485,04',
     },
@@ -22,10 +21,26 @@ export const financeWidget10Args = {
         </IconFrame>
       ),
       id: 'eth',
-      meta: '24h: -R$ 56,10',
       name: 'Ethereum',
       value: 'R$ 4.510,64',
     },
   ],
+  changeFormat: { locale: 'pt-BR', style: 'percent' },
   title: 'Líderes de mercado',
 } satisfies FinanceWidget10Props
+
+export const assetPeriods = [
+  { label: '15m', value: '15m' },
+  { label: '30m', value: '30m' },
+  { label: '1h', value: '1h' },
+  { label: '24h', value: '24h' },
+] as const
+
+export type AssetPeriod = (typeof assetPeriods)[number]['value']
+
+export const assetChanges: Record<AssetPeriod, Record<string, number>> = {
+  '15m': { btc: -0.0004, eth: 0.0011 },
+  '30m': { btc: 0.0009, eth: -0.0016 },
+  '1h': { btc: 0.0021, eth: 0 },
+  '24h': { btc: 0.0043, eth: -0.0123 },
+}

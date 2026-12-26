@@ -4,7 +4,7 @@ import { Skeleton } from '@tc96/primitives/skeleton'
 export function FinanceWidget1Skeleton() {
   return (
     <div className="grid gap-5">
-      <div className="grid gap-1.5">
+      <div className="flex flex-wrap items-end gap-2">
         <Skeleton className="h-10 w-40" />
         <Skeleton className="h-4 w-24" />
       </div>

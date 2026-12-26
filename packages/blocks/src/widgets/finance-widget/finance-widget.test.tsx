@@ -85,6 +85,31 @@ test('a budget past its limit is marked and its meter stops at the limit', () =>
   ).toBe('200')
 })
 
+test('every category shows its percent at the tip, also past the limit', () => {
+  render(
+    <FinanceWidget1
+      categories={[
+        { id: 'none', label: 'None', limit: 100, spent: 0 },
+        { id: 'part', label: 'Part', limit: 100, spent: 40 },
+        { id: 'full', label: 'Full', limit: 100, spent: 100 },
+        { id: 'over', label: 'Over', limit: 100, spent: 130 },
+        { id: 'unlimited', label: 'No limit', limit: 0, spent: 0 },
+      ]}
+      expand={{ visibleCount: 5 }}
+      title="Budget"
+    />,
+  )
+
+  expect(
+    screen
+      .getAllByRole('meter')
+      .map(
+        (meter) =>
+          meter.querySelector('[data-slot="budget-percent"]')?.textContent,
+      ),
+  ).toEqual(['0%', '40%', '100%', '130%', '0%'])
+})
+
 test('the locale of format also writes the shares read by screen readers', () => {
   render(
     <FinanceWidget3
@@ -179,6 +204,28 @@ test('the balance takes an action in the header and names its chart', () => {
 
   expect(balance.getByRole('button', { name: 'Year' })).toBeTruthy()
   expect(balance.getByRole('img', { name: /^Balance/ })).toBeTruthy()
+})
+
+test('an asset says whether its change went up, down or nowhere', () => {
+  render(
+    <FinanceWidget10
+      assets={[
+        { change: 0.0043, id: 'btc', name: 'Bitcoin', value: '$10' },
+        { change: -0.0123, id: 'eth', name: 'Ethereum', value: '$5' },
+        { change: 0, id: 'usdc', name: 'USDC', value: '$1' },
+        { id: 'new', name: 'New', value: '$2' },
+      ]}
+      expand={{ visibleCount: 4 }}
+      title="Assets"
+    />,
+  )
+
+  expect(rows()).toEqual([
+    'Bitcoin$10Up 0.43%',
+    'Ethereum$5Down 1.23%',
+    'USDC$1No change 0.00%',
+    'New$2',
+  ])
 })
 
 test('an asset row reads its name, value and secondary figure', () => {

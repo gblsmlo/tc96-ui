@@ -43,7 +43,7 @@ Composition inside a widget:
 
 Numbers:
 
-- Every number goes through `@tc96/core/helpers/format`. Percentages follow Intl semantics (`0.0934` is `9.34%`); with no `format` the tests render currency (`$48,250.75`). `Amount` dims the fraction only with `dimFraction`.
+- Every number goes through `@tc96/core/helpers/format`. Percentages follow Intl semantics (`0.0934` is `9.34%`); with no `format` the tests render currency (`$48,250.75`). `Amount` dims the fraction only with `dimFraction`; what completes the main value goes in its `label`, on the same line, not in a line below (owner, 2026-12-25).
 - `TrendIndicator` derives the direction from the sign, renders `Math.abs(value)` and prefixes an `sr-only` label (`Up`, `Down`, `No change`).
 - Derived values are computed in render, never stored.
 
