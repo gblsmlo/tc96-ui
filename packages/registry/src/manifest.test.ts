@@ -39,6 +39,9 @@ const config: InstallConfig = {
 }
 
 const root = resolve(import.meta.dir, '../../..')
+const { version: uiVersion } = JSON.parse(
+  readFileSync(join(root, 'packages/ui/package.json'), 'utf8'),
+)
 let build: SpawnSyncReturns<Buffer>
 
 beforeAll(() => {
@@ -295,12 +298,21 @@ test('builds every block importing ui and patterns from @tc96/ui/web, with the p
     const usesPackage = block.files.some((file) =>
       file.content.includes("from '@tc96/ui/web'"),
     )
-    expect(block.dependencies.includes('@tc96/ui')).toBe(usesPackage)
+    expect(
+      block.dependencies.filter((name) => name.startsWith('@tc96/ui')),
+    ).toEqual(usesPackage ? [`@tc96/ui@${uiVersion}`] : [])
     expect(block).not.toHaveProperty('registryDependencies')
     const { category, description, domain, title } = blockEntry(name)
     expect(block).toMatchObject({ title, description })
     expect(block.categories).toEqual(domain ? [category, domain] : [category])
   }
+})
+
+test('builds the CLI with the version of @tc96/ui', () => {
+  const cli = JSON.parse(
+    readFileSync(join(root, 'dist/cli/package.json'), 'utf8'),
+  )
+  expect(cli.version).toBe(uiVersion)
 })
 
 test('builds login-1 with its auth shared files and the form parts from @tc96/ui/web', () => {

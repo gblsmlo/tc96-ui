@@ -47,7 +47,7 @@
     "format:check": "bun fmt --check",
     "pr-ops:format": "bun fmt scripts packages/registry/src && bun lint --no-script --fix scripts packages/registry/src && bun run --cwd apps/storybook pr-ops:format",
     "check": "bun run ui-registry:check && bun run vocabulary:check && bun run dates:check && bun run motion:check && bun run domains:check && bun run blocks:check && bun run skills:check && bun run core:check && bun run typecheck && bun run lint:ci && bun run storybook:typecheck && bun run storybook:lint && bun run test && bun run build && bun run public-api:check && bun run storybook:test && bun run storybook:build && bun run docs:build",
-    "release:check": "bun run check && bun run test:consumer:registry && bun run test:consumer:ssr && bun run bench:views && bun run pack:check",
+    "release:check": "bun run check && bun run test:consumer:registry && bun run test:consumer:ssr && bun run test:consumer:package && bun run bench:views && bun run pack:check && bun run ui:pack:check",
     "public-api:check": "bun scripts/verify-public-api.ts",
     "test:consumer:registry": "bun scripts/test-consumer-registry.ts",
     "test:consumer:ssr": "bun scripts/test-consumer-ssr.ts",

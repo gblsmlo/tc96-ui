@@ -3,6 +3,7 @@
 - **Status:** Accepted (dono, na conversa de 2026-12-21: "continue até a conclusão do plano")
 - **Date:** 2026-12-20
 - **Origin:** conversa com o dono em 2026-12-20: o `tc96-ui` vai atender apps do monorepo, apps fora dele e, depois, apps React Native e desktop (Electron ou Tauri), todos com a mesma cara
+- **Amended by:** [ADR 0034](0034-one-version.md), em D13 e D15: `@tc96/ui` e `@tc96/cli` têm uma versão e uma publicação só, e o block declara `@tc96/ui` na versão do CLI
 - **Supersedes:** a decisão "não há biblioteca npm" de `docs/architecture/tc96-ui.md` (2026-10-01, reafirmada no ADR 0015), para os componentes que entram no pacote
 - **Amends:** [ADR 0001](0001-instalador-proprio.md): o CLI deixa de ser o único caminho de entrega dos componentes; [ADR 0011](0011-themes-package.md): os presets de `packages/themes` passam a gerar também a entrada `tokens`
 
