@@ -7,10 +7,7 @@ import {
   type FlowStepType,
   groupStepTypes,
 } from '@tc96/patterns'
-import {
-  flowRunCardPtBr,
-  flowStepLibraryPtBr,
-} from '../../../vocabulary/pt-br/patterns/flow.ts'
+import { flowRunCardPtBr, flowStepLibraryPtBr } from '../fixtures/flow-texts.ts'
 
 const workflowStepTypes: FlowStepType[] = [
   {

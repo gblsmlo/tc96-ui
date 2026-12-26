@@ -45,10 +45,7 @@ import {
 import { Text } from '@tc96/primitives/text'
 import { ToggleGroup, ToggleGroupItem } from '@tc96/primitives/toggle-group'
 
-import {
-  emptyValueLabels,
-  propertyLabels,
-} from '../../vocabulary/pt-br/vocabulary.ts'
+import { emptyValueLabels, propertyLabels } from '../../config/vocabulary.ts'
 
 export const CollectionCanvas: Decorator = (Story) => (
   <div className="mx-auto w-full max-w-[1440px]">

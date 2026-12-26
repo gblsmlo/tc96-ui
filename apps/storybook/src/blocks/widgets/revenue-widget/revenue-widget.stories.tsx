@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { RevenueWidget1 as RevenueWidget1Block } from '@tc96/blocks/widgets/revenue-widget/revenue-widget-1'
 import { fn } from 'storybook/test'
-import { revenueWidget1PtBr } from '../../../vocabulary/pt-br/blocks/widgets/revenue-widget/revenue-widget-1.ts'
+import { revenueWidget1PtBr } from './fixtures/revenue-widget-1-texts.ts'
 import { entries } from './fixtures/revenue-widget-1.ts'
 
 const meta = {

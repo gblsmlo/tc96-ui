@@ -22,8 +22,8 @@ import {
   collectionsSuggestions,
 } from './fixtures/collections-agent'
 import { LiveFlow } from './fixtures/live-flow'
-import { flow1PtBr } from '../../../vocabulary/pt-br/blocks/application/flow/flow-1.ts'
-import { flow2PtBr } from '../../../vocabulary/pt-br/blocks/application/flow/flow-2.ts'
+import { flow1PtBr } from './fixtures/flow-1-texts.ts'
+import { flow2PtBr } from './fixtures/flow-2-texts.ts'
 
 const meta = {
   component: Flow1Block,

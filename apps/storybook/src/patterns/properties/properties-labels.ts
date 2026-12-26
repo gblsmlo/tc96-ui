@@ -1,5 +1,5 @@
 import ptBRCountryNames from 'react-phone-number-input/locale/pt-BR.json'
-import { propertyLabels } from '../../vocabulary/pt-br/vocabulary.ts'
+import { propertyLabels } from '../../config/vocabulary.ts'
 
 export const ptBRPhoneCountries = {
   countryNames: ptBRCountryNames,

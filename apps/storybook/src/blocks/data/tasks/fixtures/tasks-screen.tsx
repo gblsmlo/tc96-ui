@@ -14,9 +14,9 @@ import {
   initialCollectionState,
 } from '@tc96/patterns/collection/core'
 import { type ComponentType, useMemo, useRef, useState } from 'react'
-import { recordDialogTasks1PtBr } from '../../../../vocabulary/pt-br/blocks/records/record-dialog-tasks/record-dialog-tasks-1.ts'
-import { tasks1DefinitionPtBr } from '../../../../vocabulary/pt-br/blocks/data/tasks/tasks-1/tasks-1-definition.ts'
-import { tasks2DefinitionPtBr } from '../../../../vocabulary/pt-br/blocks/data/tasks/tasks-2/tasks-2-definition.ts'
+import { recordDialogTasks1PtBr } from '../../../records/record-dialog-tasks/fixtures/record-dialog-tasks-1-texts.ts'
+import { tasks1DefinitionPtBr } from './tasks-1-definition-texts.ts'
+import { tasks2DefinitionPtBr } from './tasks-2-definition-texts.ts'
 
 type State = ReturnType<
   typeof initialCollectionState<typeof tasks1DefinitionPtBr>

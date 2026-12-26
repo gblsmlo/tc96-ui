@@ -40,7 +40,7 @@ import {
   type ShellWorkspace,
 } from '@tc96/patterns'
 import type { ReactNode } from 'react'
-import { appShellPtBr } from '../../vocabulary/pt-br/patterns/app-shell.ts'
+import { appShellPtBr } from './fixtures/app-shell-texts.ts'
 
 export const navigation: ShellNavGroup[] = [
   {

@@ -11,8 +11,8 @@ import { initialCollectionState } from '@tc96/patterns/collection/core'
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
 import { metaComponent } from '../../../test-utils/meta-component.ts'
 import { accounts, regions, renewals, savedViews } from './fixtures/revenue.ts'
-import { revenue1DefinitionPtBr } from '../../../vocabulary/pt-br/blocks/data/revenue/revenue-1/revenue-1-definition.ts'
-import { revenue2DefinitionPtBr } from '../../../vocabulary/pt-br/blocks/data/revenue/revenue-2/revenue-2-definition.ts'
+import { revenue1DefinitionPtBr } from './fixtures/revenue-1-definition-texts.ts'
+import { revenue2DefinitionPtBr } from './fixtures/revenue-2-definition-texts.ts'
 
 const pageSize = 8
 

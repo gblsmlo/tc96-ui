@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Changelog1 as Changelog1Block } from '@tc96/blocks/application/changelog/changelog-1'
 import { fn } from 'storybook/test'
-import { changelog1PtBr } from '../../../vocabulary/pt-br/blocks/application/changelog/changelog-1.ts'
+import { changelog1PtBr } from './fixtures/changelog-1-texts.ts'
 import { releases } from './fixtures/changelog-1.ts'
 
 const meta = {

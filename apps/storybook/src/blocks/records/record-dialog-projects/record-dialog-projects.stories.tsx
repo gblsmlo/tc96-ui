@@ -5,7 +5,7 @@ import {
   recordDialogProjects1People,
   recordDialogProjects1Repos,
 } from '../fixtures/record-dialog-projects-1.ts'
-import { recordDialogProjects1PtBr } from '../../../vocabulary/pt-br/blocks/records/record-dialog-projects/record-dialog-projects-1.ts'
+import { recordDialogProjects1PtBr } from './fixtures/record-dialog-projects-1-texts.ts'
 
 const meta = {
   args: {

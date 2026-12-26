@@ -21,7 +21,7 @@ import { sleep } from '../../test-utils/sleep'
 import {
   collectionSearchFieldPtBr,
   collectionToolbarPtBr,
-} from '../../vocabulary/pt-br/patterns/collection.ts'
+} from './fixtures/collection-texts.ts'
 import {
   CollectionCanvas,
   boardParts,

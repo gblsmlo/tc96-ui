@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Approval1 as Approval1Block } from '@tc96/blocks/application/approval/approval-1'
 import { fn } from 'storybook/test'
-import { approval1PtBr } from '../../../vocabulary/pt-br/blocks/application/approval/approval-1.ts'
+import { approval1PtBr } from './fixtures/approval-1-texts.ts'
 import { approvalSteps, currentStepId } from './fixtures/approval-1.ts'
 
 const meta = {

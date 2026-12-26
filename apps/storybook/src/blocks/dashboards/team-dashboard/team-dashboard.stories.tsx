@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { TeamDashboard1 as TeamDashboard1Block } from '@tc96/blocks/dashboards/team-dashboard/team-dashboard-1'
 import { fn } from 'storybook/test'
-import { teamDashboard1PtBr } from '../../../vocabulary/pt-br/blocks/dashboards/team-dashboard/team-dashboard-1.ts'
+import { teamDashboard1PtBr } from './fixtures/team-dashboard-1-texts.ts'
 import { periodOptions } from '../fixtures/shared.ts'
 import {
   crew,

@@ -4,9 +4,9 @@ import { ForgotPassword2 as ForgotPassword2Block } from '@tc96/blocks/auth/forgo
 import { ForgotPassword6 as ForgotPassword6Block } from '@tc96/blocks/auth/forgot-password/forgot-password-6'
 import { fn } from 'storybook/test'
 import { authLogo, gradientMedia } from '../fixtures/auth-data'
-import { forgotPassword1PtBr } from '../../../vocabulary/pt-br/blocks/auth/forgot-password/forgot-password-1.ts'
-import { forgotPassword2PtBr } from '../../../vocabulary/pt-br/blocks/auth/forgot-password/forgot-password-2.ts'
-import { forgotPassword6PtBr } from '../../../vocabulary/pt-br/blocks/auth/forgot-password/forgot-password-6.ts'
+import { forgotPassword1PtBr } from './fixtures/forgot-password-1-texts.ts'
+import { forgotPassword2PtBr } from './fixtures/forgot-password-2-texts.ts'
+import { forgotPassword6PtBr } from './fixtures/forgot-password-6-texts.ts'
 
 const meta = {
   args: {

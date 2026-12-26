@@ -28,16 +28,13 @@ import {
 import { Button } from '@tc96/primitives/button'
 import { MenuItem } from '@tc96/primitives/menu'
 import { useState } from 'react'
-import {
-  collectionToolbarPtBr,
-  viewSettingsPtBr,
-} from '../../../vocabulary/pt-br/patterns/collection.ts'
-import { dataTablePtBr } from '../../../vocabulary/pt-br/patterns/data-table.ts'
+import { collectionToolbarPtBr, viewSettingsPtBr } from './collection-texts.ts'
+import { dataTablePtBr } from '../../data-table/fixtures/data-table-texts.ts'
 import {
   kanbanColumnActionsPtBr,
   kanbanViewPtBr,
-} from '../../../vocabulary/pt-br/patterns/kanban.ts'
-import { statusLabels } from '../../../vocabulary/pt-br/vocabulary.ts'
+} from '../../kanban/fixtures/kanban-texts.ts'
+import { statusLabels } from '../../../config/vocabulary.ts'
 import { layoutModes } from './default-collection'
 
 interface Item {

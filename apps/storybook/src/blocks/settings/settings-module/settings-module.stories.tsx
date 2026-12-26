@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { SettingsModule1 as SettingsModule1Block } from '@tc96/blocks/settings/settings-module/settings-module-1'
 import { fn } from 'storybook/test'
-import { settingsModule1PtBr } from '../../../vocabulary/pt-br/blocks/settings/settings-module/settings-module-1.ts'
+import { settingsModule1PtBr } from './fixtures/settings-module-1-texts.ts'
 import { modules } from '../fixtures/settings-module-1.ts'
 
 const meta = {

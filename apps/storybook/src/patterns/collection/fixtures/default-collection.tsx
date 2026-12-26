@@ -14,10 +14,7 @@ import {
   createPriorityOptions,
   createStatusOptions,
 } from '@tc96/primitives/lib/vocabulary'
-import {
-  priorityLabels,
-  statusLabels,
-} from '../../../vocabulary/pt-br/vocabulary.ts'
+import { priorityLabels, statusLabels } from '../../../config/vocabulary.ts'
 
 export const itemStatusOptions = createStatusOptions(
   ['todo', 'in-progress', 'done'],

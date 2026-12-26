@@ -18,7 +18,7 @@ import {
   collectionItems,
   itemSchedule,
 } from '../collection/fixtures/default-collection'
-import { calendarViewPtBr } from '../../vocabulary/pt-br/patterns/calendar-view.ts'
+import { calendarViewPtBr } from './fixtures/calendar-view-texts.ts'
 
 export type CalendarSample = CollectionItem
 

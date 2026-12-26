@@ -25,6 +25,11 @@
     "reason": "The column color is the user's pick from the swatch palette of the column settings (Cinza, Vermelho), which the swatch plays assert, not the status tone."
   },
   {
+    "file": "apps/storybook/src/blocks/data/legal/fixtures/legal-1-definition-texts.ts",
+    "match": "'Situação' is not a vocabulary term",
+    "reason": "pt-BR text of the Situação filter of Legal matters (active, archived), a filter of its own and not the lifecycle Status."
+  },
+  {
     "file": "packages/blocks/src/data/legal/shared/legal-labels.ts",
     "match": "'Situação' is not a vocabulary term",
     "reason": "Label of the Situação filter of Legal matters (active, archived), a filter of its own and not the lifecycle Status."
@@ -215,7 +220,7 @@
     "reason": "Name of the checkbox of a to-do block, not a task status."
   },
   {
-    "file": "apps/storybook/src/vocabulary/pt-br/patterns/rich-text-editor.ts",
+    "file": "apps/storybook/src/patterns/rich-text-editor/fixtures/rich-text-editor-texts.ts",
     "match": "the label of 'todo'",
     "reason": "Name of the checkbox of a to-do block, not a task status."
   }

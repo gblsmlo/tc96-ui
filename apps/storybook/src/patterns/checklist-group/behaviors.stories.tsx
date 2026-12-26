@@ -6,7 +6,7 @@ import {
   checklistGroupArgs,
   statusFilter,
 } from './checklist-group-fixtures.tsx'
-import { checklistGroupPtBr } from '../../vocabulary/pt-br/patterns/checklist.ts'
+import { checklistGroupPtBr } from '../checklist/fixtures/checklist-texts.ts'
 import preview from '../../../.storybook/preview'
 
 const meta = preview.meta({

@@ -12,8 +12,8 @@ import { useState } from 'react'
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
 import { metaComponent } from '../../../test-utils/meta-component.ts'
 import { owners, rules, tickets } from './fixtures/support.ts'
-import { support1DefinitionPtBr } from '../../../vocabulary/pt-br/blocks/data/support/support-1/support-1-definition.ts'
-import { support2DefinitionPtBr } from '../../../vocabulary/pt-br/blocks/data/support/support-2/support-2-definition.ts'
+import { support1DefinitionPtBr } from './fixtures/support-1-definition-texts.ts'
+import { support2DefinitionPtBr } from './fixtures/support-2-definition-texts.ts'
 
 const pageSize = 10
 

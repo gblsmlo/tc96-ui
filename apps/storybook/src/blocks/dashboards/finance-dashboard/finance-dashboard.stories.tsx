@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { FinanceDashboard1 as FinanceDashboard1Block } from '@tc96/blocks/dashboards/finance-dashboard/finance-dashboard-1'
 import { fn } from 'storybook/test'
-import { financeDashboard1PtBr } from '../../../vocabulary/pt-br/blocks/dashboards/finance-dashboard/finance-dashboard-1.ts'
+import { financeDashboard1PtBr } from './fixtures/finance-dashboard-1-texts.ts'
 import {
   accountBalances,
   balances,

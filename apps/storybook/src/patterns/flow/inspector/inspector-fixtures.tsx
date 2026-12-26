@@ -13,8 +13,8 @@ import {
 } from '@tc96/patterns'
 import { Button } from '@tc96/primitives/button'
 import { useState } from 'react'
-import { flowInspectorPtBr } from '../../../vocabulary/pt-br/patterns/flow.ts'
-import { propertyLabels } from '../../../vocabulary/pt-br/vocabulary.ts'
+import { flowInspectorPtBr } from '../fixtures/flow-texts.ts'
+import { propertyLabels } from '../../../config/vocabulary.ts'
 
 export interface FlowInspectorStoryArgs {
   badge: string

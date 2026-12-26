@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Otp1 as Otp1Block } from '@tc96/blocks/auth/otp/otp-1'
 import { fn } from 'storybook/test'
 import { authLogo } from '../fixtures/auth-data'
-import { otp1PtBr } from '../../../vocabulary/pt-br/blocks/auth/otp/otp-1.ts'
+import { otp1PtBr } from './fixtures/otp-1-texts.ts'
 
 const meta = {
   args: {

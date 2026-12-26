@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { RecordActivity1 as RecordActivity1Block } from '@tc96/blocks/records/record-activity/record-activity-1'
 import { fn } from 'storybook/test'
-import { recordActivity1PtBr } from '../../../vocabulary/pt-br/blocks/records/record-activity/record-activity-1.ts'
+import { recordActivity1PtBr } from './fixtures/record-activity-1-texts.ts'
 import { events } from './fixtures/record-activity-1.ts'
 
 const meta = {

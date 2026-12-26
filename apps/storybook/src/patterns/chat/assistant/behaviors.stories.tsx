@@ -2,7 +2,7 @@ import { AssistantComposer, AssistantPanel } from '@tc96/patterns'
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test'
 import preview from '../../../../.storybook/preview'
 import { metaComponent } from '../../../test-utils/meta-component'
-import { assistantComposerPtBr } from '../../../vocabulary/pt-br/patterns/assistant.ts'
+import { assistantComposerPtBr } from './fixtures/assistant-texts.ts'
 import {
   AssistantCanvas,
   assistantArgs,

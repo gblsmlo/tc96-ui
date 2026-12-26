@@ -27,10 +27,7 @@ import {
 import { ToggleGroup, ToggleGroupItem } from '@tc96/primitives/toggle-group'
 import type { ReactNode } from 'react'
 import { TIME_ZONE } from './tasks'
-import {
-  collectionToolbarPtBr,
-  viewSettingsPtBr,
-} from '../../../vocabulary/pt-br/patterns/collection.ts'
+import { collectionToolbarPtBr, viewSettingsPtBr } from './collection-texts.ts'
 
 export const CALENDAR_LOCALE = 'pt-BR'
 export const CALENDAR_WEEK_STARTS_ON = 1

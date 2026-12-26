@@ -5,7 +5,7 @@ import {
   type PropertyVariant,
 } from '@tc96/patterns'
 import { useState } from 'react'
-import { propertyLabels } from '../../../../vocabulary/pt-br/vocabulary'
+import { propertyLabels } from '../../../../config/vocabulary'
 import { personOptions } from './person-data'
 
 const personValues = ['gabriel', 'ana', 'marina', 'none'] as const

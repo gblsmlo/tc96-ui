@@ -29,16 +29,16 @@ import {
   settingsCatalog10CostCenters,
 } from '../fixtures/settings-catalog-10.ts'
 import { tags } from '../fixtures/tags.ts'
-import { settingsCatalog1PtBr } from '../../../vocabulary/pt-br/blocks/settings/settings-catalog/settings-catalog-1.ts'
-import { settingsCatalog10PtBr } from '../../../vocabulary/pt-br/blocks/settings/settings-catalog/settings-catalog-10.ts'
-import { settingsCatalog2PtBr } from '../../../vocabulary/pt-br/blocks/settings/settings-catalog/settings-catalog-2.ts'
-import { settingsCatalog3PtBr } from '../../../vocabulary/pt-br/blocks/settings/settings-catalog/settings-catalog-3.ts'
-import { settingsCatalog4PtBr } from '../../../vocabulary/pt-br/blocks/settings/settings-catalog/settings-catalog-4.ts'
-import { settingsCatalog5PtBr } from '../../../vocabulary/pt-br/blocks/settings/settings-catalog/settings-catalog-5.ts'
-import { settingsCatalog6PtBr } from '../../../vocabulary/pt-br/blocks/settings/settings-catalog/settings-catalog-6.ts'
-import { settingsCatalog7PtBr } from '../../../vocabulary/pt-br/blocks/settings/settings-catalog/settings-catalog-7.ts'
-import { settingsCatalog8PtBr } from '../../../vocabulary/pt-br/blocks/settings/settings-catalog/settings-catalog-8.ts'
-import { settingsCatalog9PtBr } from '../../../vocabulary/pt-br/blocks/settings/settings-catalog/settings-catalog-9.ts'
+import { settingsCatalog1PtBr } from './fixtures/settings-catalog-1-texts.ts'
+import { settingsCatalog10PtBr } from './fixtures/settings-catalog-10-texts.ts'
+import { settingsCatalog2PtBr } from './fixtures/settings-catalog-2-texts.ts'
+import { settingsCatalog3PtBr } from './fixtures/settings-catalog-3-texts.ts'
+import { settingsCatalog4PtBr } from './fixtures/settings-catalog-4-texts.ts'
+import { settingsCatalog5PtBr } from './fixtures/settings-catalog-5-texts.ts'
+import { settingsCatalog6PtBr } from './fixtures/settings-catalog-6-texts.ts'
+import { settingsCatalog7PtBr } from './fixtures/settings-catalog-7-texts.ts'
+import { settingsCatalog8PtBr } from './fixtures/settings-catalog-8-texts.ts'
+import { settingsCatalog9PtBr } from './fixtures/settings-catalog-9-texts.ts'
 
 const meta = {
   args: { onCreate: fn(), onTagAction: fn(), tags },

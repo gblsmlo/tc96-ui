@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { ProjectStart1 as ProjectStart1Block } from '@tc96/blocks/application/project-start/project-start-1'
 import { fn } from 'storybook/test'
-import { projectStart1PtBr } from '../../../vocabulary/pt-br/blocks/application/project-start/project-start-1.ts'
+import { projectStart1PtBr } from './fixtures/project-start-1-texts.ts'
 import { templates } from './fixtures/project-start-1.ts'
 
 const meta = {

@@ -36,16 +36,13 @@ import {
   useState,
 } from 'react'
 import { sleep } from '../../test-utils/sleep'
-import { actionBarPtBr } from '../../vocabulary/pt-br/patterns/action-bar.ts'
+import { actionBarPtBr } from '../action-bar/fixtures/action-bar-texts.ts'
 import {
   dataGridPaginationPtBr,
   dataGridPtBr,
   dataGridSelectColumnPtBr,
-} from '../../vocabulary/pt-br/patterns/data-grid.ts'
-import {
-  propertyLabels,
-  viewSettingsLabels,
-} from '../../vocabulary/pt-br/vocabulary.ts'
+} from './fixtures/data-grid-texts.ts'
+import { propertyLabels, viewSettingsLabels } from '../../config/vocabulary.ts'
 import {
   type CollectionItem,
   collectionItems,

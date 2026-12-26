@@ -6,7 +6,7 @@ import {
   settingsNotificationChannel1Channels,
   settingsNotificationChannel1Matrix,
 } from '../fixtures/settings-notification-channel-1.ts'
-import { settingsNotificationChannel1PtBr } from '../../../vocabulary/pt-br/blocks/settings/settings-notification-channel/settings-notification-channel-1.ts'
+import { settingsNotificationChannel1PtBr } from './fixtures/settings-notification-channel-1-texts.ts'
 
 const meta = {
   args: {

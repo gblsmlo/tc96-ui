@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { BlogSection1 as BlogSection1Block } from '@tc96/blocks/marketing/blog-section/blog-section-1'
 import { BlogSection2 as BlogSection2Block } from '@tc96/blocks/marketing/blog-section/blog-section-2'
-import { blogSection1PtBr } from '../../../vocabulary/pt-br/blocks/marketing/blog-section/blog-section-1.ts'
-import { blogSection2PtBr } from '../../../vocabulary/pt-br/blocks/marketing/blog-section/blog-section-2.ts'
+import { blogSection1PtBr } from './fixtures/blog-section-1-texts.ts'
+import { blogSection2PtBr } from './fixtures/blog-section-2-texts.ts'
 import { posts } from './fixtures/blog-section-1.ts'
 import { stories } from './fixtures/blog-section-2.ts'
 

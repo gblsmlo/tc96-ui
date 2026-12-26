@@ -19,8 +19,8 @@ import {
   tasks,
   types,
 } from './fixtures/projects.ts'
-import { projectsQueueDefinitionPtBr } from '../../../vocabulary/pt-br/blocks/data/projects/projects-queue-definition.ts'
-import { projectsTasksDefinitionPtBr } from '../../../vocabulary/pt-br/blocks/data/projects/projects-tasks-definition.ts'
+import { projectsQueueDefinitionPtBr } from './fixtures/projects-queue-definition-texts.ts'
+import { projectsTasksDefinitionPtBr } from './fixtures/projects-tasks-definition-texts.ts'
 
 const active = tasks.filter((task) => !task.archived)
 

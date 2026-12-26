@@ -5,7 +5,7 @@ import {
   type AssistantPlacement,
   type AssistantSuggestion,
 } from '@tc96/patterns'
-import { assistantPanelPtBr } from '../../../vocabulary/pt-br/patterns/assistant.ts'
+import { assistantPanelPtBr } from './fixtures/assistant-texts.ts'
 
 export const assistantSuggestions: AssistantSuggestion[] = [
   { id: 'why-failed', label: 'Por que o passo Enriquecer empresa falhou?' },

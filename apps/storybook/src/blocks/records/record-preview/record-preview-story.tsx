@@ -14,8 +14,8 @@ import {
   propertiesValue,
   scheduleValue,
 } from '../record-group/record-group-values.ts'
-import { recordGroupLabels } from '../../../vocabulary/pt-br/blocks/records/record-group/shared.ts'
-import { recordPreviewLabels } from '../../../vocabulary/pt-br/blocks/records/record-preview/shared.ts'
+import { recordGroupLabels } from '../record-group/fixtures/record-group-texts.ts'
+import { recordPreviewLabels } from './fixtures/record-preview-texts.ts'
 
 export const recordPreviewArgs = {
   displayLabels: ptBRPropertyLabels,

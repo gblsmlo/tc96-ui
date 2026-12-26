@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { RecordDialogLeads1 as RecordDialogLeads1Block } from '@tc96/blocks/records/record-dialog-leads/record-dialog-leads-1'
 import { fn } from 'storybook/test'
 import { recordDialogLeads1People } from '../fixtures/record-dialog-leads-1.ts'
-import { recordDialogLeads1PtBr } from '../../../vocabulary/pt-br/blocks/records/record-dialog-leads/record-dialog-leads-1.ts'
+import { recordDialogLeads1PtBr } from './fixtures/record-dialog-leads-1-texts.ts'
 
 const meta = {
   args: {

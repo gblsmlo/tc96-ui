@@ -11,7 +11,7 @@ import {
   type ActionBarItem,
   type ActionBarProps,
 } from '@tc96/patterns'
-import { actionBarPtBr } from '../../vocabulary/pt-br/patterns/action-bar.ts'
+import { actionBarPtBr } from './fixtures/action-bar-texts.ts'
 
 export interface DraftRow {
   id: string

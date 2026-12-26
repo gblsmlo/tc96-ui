@@ -34,8 +34,8 @@ import {
   rescheduleRefusal,
   wait,
 } from './fixtures/calendar-1-server.ts'
-import { recordDialogCalendar1PtBr } from '../../../vocabulary/pt-br/blocks/records/record-dialog-calendar/record-dialog-calendar-1.ts'
-import { calendar1DefinitionPtBr } from '../../../vocabulary/pt-br/blocks/data/calendar/calendar-1/calendar-1-definition.ts'
+import { recordDialogCalendar1PtBr } from '../../records/record-dialog-calendar/fixtures/record-dialog-calendar-1-texts.ts'
+import { calendar1DefinitionPtBr } from './fixtures/calendar-1-definition-texts.ts'
 
 const { from, to } = calendarWindow(calendarAnchor, 'week', calendarTimeZone)
 

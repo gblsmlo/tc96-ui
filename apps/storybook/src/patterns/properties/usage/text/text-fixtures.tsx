@@ -6,7 +6,7 @@ import {
   type TextPropertyProps,
 } from '@tc96/patterns'
 import { useState } from 'react'
-import { propertyLabels } from '../../../../vocabulary/pt-br/vocabulary'
+import { propertyLabels } from '../../../../config/vocabulary'
 import { ptBRPropertyLabels } from '../../properties-labels'
 
 const textEditings = ['none', 'trigger', 'inline'] as const

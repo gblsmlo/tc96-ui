@@ -12,7 +12,7 @@ import {
   propertyIcons,
 } from '@tc96/primitives/lib/vocabulary'
 import { useState } from 'react'
-import { propertyLabels } from '../../../vocabulary/pt-br/vocabulary'
+import { propertyLabels } from '../../../config/vocabulary'
 import { ptBRPropertyLabels } from '../properties-labels'
 import {
   people,

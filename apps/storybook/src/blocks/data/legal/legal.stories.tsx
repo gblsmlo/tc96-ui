@@ -60,13 +60,13 @@ import {
   tags,
 } from './fixtures/legal.ts'
 import { legalOwners } from './fixtures/owners.ts'
-import { legal1DefinitionPtBr } from '../../../vocabulary/pt-br/blocks/data/legal/legal-1/legal-1-definition.ts'
-import { legal2DefinitionPtBr } from '../../../vocabulary/pt-br/blocks/data/legal/legal-2/legal-2-definition.ts'
-import { legal3DefinitionPtBr } from '../../../vocabulary/pt-br/blocks/data/legal/legal-3/legal-3-definition.ts'
-import { legal4DefinitionPtBr } from '../../../vocabulary/pt-br/blocks/data/legal/legal-4/legal-4-definition.ts'
-import { legal5DefinitionPtBr } from '../../../vocabulary/pt-br/blocks/data/legal/legal-5/legal-5-definition.ts'
-import { legal6DefinitionPtBr } from '../../../vocabulary/pt-br/blocks/data/legal/legal-6/legal-6-definition.ts'
-import { legal7DefinitionPtBr } from '../../../vocabulary/pt-br/blocks/data/legal/legal-7/legal-7-definition.ts'
+import { legal1DefinitionPtBr } from './fixtures/legal-1-definition-texts.ts'
+import { legal2DefinitionPtBr } from './fixtures/legal-2-definition-texts.ts'
+import { legal3DefinitionPtBr } from './fixtures/legal-3-definition-texts.ts'
+import { legal4DefinitionPtBr } from './fixtures/legal-4-definition-texts.ts'
+import { legal5DefinitionPtBr } from './fixtures/legal-5-definition-texts.ts'
+import { legal6DefinitionPtBr } from './fixtures/legal-6-definition-texts.ts'
+import { legal7DefinitionPtBr } from './fixtures/legal-7-definition-texts.ts'
 
 const meta = {
   args: {

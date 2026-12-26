@@ -31,15 +31,12 @@ import {
   statusAppearance,
 } from '@tc96/primitives/lib/vocabulary'
 import { PropertyMetaIcon } from '@tc96/primitives/property-meta'
-import { viewSettings1PtBr } from '../../../vocabulary/pt-br/blocks/application/view-settings/view-settings-1.ts'
-import { viewSettings2PtBr } from '../../../vocabulary/pt-br/blocks/application/view-settings/view-settings-2.ts'
-import { viewSettings3PtBr } from '../../../vocabulary/pt-br/blocks/application/view-settings/view-settings-3.ts'
-import { viewSettings4PtBr } from '../../../vocabulary/pt-br/blocks/application/view-settings/view-settings-4.ts'
-import { viewSettings5PtBr } from '../../../vocabulary/pt-br/blocks/application/view-settings/view-settings-5.ts'
-import {
-  priorityLabels,
-  statusLabels,
-} from '../../../vocabulary/pt-br/vocabulary.ts'
+import { viewSettings1PtBr } from './fixtures/view-settings-1-texts.ts'
+import { viewSettings2PtBr } from './fixtures/view-settings-2-texts.ts'
+import { viewSettings3PtBr } from './fixtures/view-settings-3-texts.ts'
+import { viewSettings4PtBr } from './fixtures/view-settings-4-texts.ts'
+import { viewSettings5PtBr } from './fixtures/view-settings-5-texts.ts'
+import { priorityLabels, statusLabels } from '../../../config/vocabulary.ts'
 
 const meta = {
   component: ViewSettings1Block,

@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { RecordPropertiesProjects1 as RecordPropertiesProjects1Block } from '@tc96/blocks/records/record-properties-projects/record-properties-projects-1/record-properties-projects-1'
 import { fn } from 'storybook/test'
 import { recordPropertiesProjects1 } from '../fixtures/record-properties-domains.ts'
-import { recordPropertiesProjects1PtBr } from '../../../vocabulary/pt-br/blocks/records/record-properties-projects/record-properties-projects-1.ts'
+import { recordPropertiesProjects1PtBr } from './fixtures/record-properties-projects-1-texts.ts'
 
 const meta = {
   args: {

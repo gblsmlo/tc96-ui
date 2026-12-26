@@ -4,9 +4,9 @@ import { ResetPassword2 as ResetPassword2Block } from '@tc96/blocks/auth/reset-p
 import { ResetPassword6 as ResetPassword6Block } from '@tc96/blocks/auth/reset-password/reset-password-6'
 import { fn } from 'storybook/test'
 import { authLogo, gradientMedia } from '../fixtures/auth-data'
-import { resetPassword1PtBr } from '../../../vocabulary/pt-br/blocks/auth/reset-password/reset-password-1.ts'
-import { resetPassword2PtBr } from '../../../vocabulary/pt-br/blocks/auth/reset-password/reset-password-2.ts'
-import { resetPassword6PtBr } from '../../../vocabulary/pt-br/blocks/auth/reset-password/reset-password-6.ts'
+import { resetPassword1PtBr } from './fixtures/reset-password-1-texts.ts'
+import { resetPassword2PtBr } from './fixtures/reset-password-2-texts.ts'
+import { resetPassword6PtBr } from './fixtures/reset-password-6-texts.ts'
 
 const meta = {
   args: {

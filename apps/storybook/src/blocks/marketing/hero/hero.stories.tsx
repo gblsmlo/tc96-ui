@@ -14,8 +14,8 @@ import { Button } from '@tc96/primitives/button'
 import { renderAnchor } from '@tc96/primitives/render-anchor'
 import { Hero1 as Hero1Block } from '@tc96/blocks/marketing/hero/hero-1'
 import { Hero2 as Hero2Block } from '@tc96/blocks/marketing/hero/hero-2'
-import { hero2PtBr } from '../../../vocabulary/pt-br/blocks/marketing/hero/hero-2.ts'
-import { navbarPtBr } from '../../../vocabulary/pt-br/patterns/navbar.ts'
+import { hero2PtBr } from './fixtures/hero-2-texts.ts'
+import { navbarPtBr } from '../../../patterns/navbar/fixtures/navbar-texts.ts'
 import {
   hero1Actions,
   hero1Announcement,
