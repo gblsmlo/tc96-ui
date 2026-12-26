@@ -288,6 +288,7 @@ export function KanbanView<TCard>({
             fill
             ref={cardDragEnabled ? rootRef : undefined}
             scrollFade
+            scrollbarGutter
           >
             <div
               className={KANBAN_BOARD_CLASS}

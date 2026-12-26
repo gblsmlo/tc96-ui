@@ -5,6 +5,7 @@
 import { ScrollArea, type ScrollAreaProps } from '@tc96/primitives/scroll-area'
 import { cn } from '@tc96/utils'
 import type { ComponentProps, ReactNode } from 'react'
+import { horizontalScrollbarOutsetClass } from '../../layout-shared/hooks/use-scrollbar-insets'
 
 export interface DataGridFrameProps extends Omit<
   ScrollAreaProps,
@@ -47,6 +48,7 @@ export function DataGridFrame({
         {...props}
         className={cn(
           'relative size-auto min-h-0 flex-1 rounded-md border bg-background text-sm',
+          horizontalScrollbarOutsetClass,
           width,
         )}
         viewportProps={{

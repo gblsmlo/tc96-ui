@@ -2,9 +2,13 @@
 
 import { type RefObject, useEffect } from 'react'
 
+export const horizontalScrollbarOutsetClass =
+  '[&>[data-orientation=horizontal][data-slot=scroll-area-scrollbar]]:mb-(--scrollbar-outset,--spacing(1))'
+
 export const scrollbarInsetStyle = {
   marginBlockEnd: 'calc(var(--scrollbar-inset-end, 0px) + 0.25rem)',
   marginBlockStart: 'calc(var(--scrollbar-inset-start, 0px) + 0.25rem)',
+  marginInlineEnd: 'var(--scrollbar-outset, 0.25rem)',
 } as const
 
 export function useScrollbarInsets<TElement extends HTMLElement>(

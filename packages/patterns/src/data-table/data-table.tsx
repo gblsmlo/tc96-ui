@@ -28,6 +28,7 @@ import { useCollapsedGroups } from '../layout-shared/hooks/use-collapsed-groups'
 import { useEndReached } from '../layout-shared/hooks/use-end-reached'
 import { useLatestCallback } from '../layout-shared/hooks/use-latest-callback'
 import {
+  horizontalScrollbarOutsetClass,
   scrollbarInsetStyle,
   useScrollbarInsets,
 } from '../layout-shared/hooks/use-scrollbar-insets'
@@ -289,6 +290,7 @@ export function DataTable<TData extends RowData>({
       <ScrollArea
         className={cn(
           'relative flex size-auto min-h-0 flex-1 flex-col',
+          horizontalScrollbarOutsetClass,
           bordered && 'rounded-md border bg-background',
         )}
         clampContentMinWidth={false}
