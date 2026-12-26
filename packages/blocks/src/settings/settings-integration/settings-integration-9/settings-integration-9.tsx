@@ -137,7 +137,9 @@ export function SettingsIntegration9({
             <SettingsSection
               header={
                 <SettingsSectionHeader>
-                  <SettingsSectionTitle>{section.title}</SettingsSectionTitle>
+                  <SettingsSectionTitle level={3}>
+                    {section.title}
+                  </SettingsSectionTitle>
                 </SettingsSectionHeader>
               }
               key={section.id}
