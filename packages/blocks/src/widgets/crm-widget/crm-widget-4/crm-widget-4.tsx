@@ -3,8 +3,9 @@
 import { formatAmount } from '@tc96/core/helpers/format'
 import type { ReactElement } from 'react'
 import { Amount } from '@tc96/patterns/widgets/shared/amount'
-import { ExpandableList } from '@tc96/patterns/widgets/shared/expandable-list'
-import { WidgetFrame } from '@tc96/patterns/widgets/shared/widget-frame'
+import { ExpandableList } from '../../shared/expandable-list'
+import { Widget } from '@tc96/patterns/widgets/shared/widget'
+import { widgetValueClassName } from '@tc96/patterns/widgets/shared/widget-scale'
 import { CrmWidget4Skeleton } from './crm-widget-4-skeleton'
 import { defaultCrmWidget4Labels } from './labels'
 import type { CrmWidget4Props, PipelineStage } from './types'
@@ -32,7 +33,7 @@ export function CrmWidget4({
   const peak = stages.reduce((max, stage) => Math.max(max, stage.value), 0)
 
   return (
-    <WidgetFrame
+    <Widget
       action={action}
       empty={stages.length ? undefined : labels.empty}
       error={error}
@@ -47,7 +48,7 @@ export function CrmWidget4({
     >
       <div className="grid gap-1">
         <Amount
-          className="font-medium text-4xl leading-tight tracking-tight"
+          className={widgetValueClassName.comfortable}
           dimFraction
           value={total}
           {...(format ? { format } : {})}
@@ -107,6 +108,6 @@ export function CrmWidget4({
           </ol>
         )}
       </ExpandableList>
-    </WidgetFrame>
+    </Widget>
   )
 }

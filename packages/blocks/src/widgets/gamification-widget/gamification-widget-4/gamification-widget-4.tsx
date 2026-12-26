@@ -5,7 +5,7 @@ import {
 } from '@tc96/core/helpers/format'
 import { cn } from '@tc96/utils'
 import type { ReactElement } from 'react'
-import { MetricPill } from '@tc96/patterns/widgets/shared/metric-pill'
+import { MetricPill } from '../../shared/metric-pill'
 import {
   clampRatio,
   ProgressRing,

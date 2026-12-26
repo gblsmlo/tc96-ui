@@ -1,37 +1,45 @@
 # Widgets pattern
 
-The pieces a dashboard widget is made of: the card (`WidgetShell`, and `WidgetFrame` with its header and states), the shared parts (`WidgetHeader`, `Amount`, `TrendIndicator`, `WidgetPeriodToggle`, `StatList`, `AvatarStack`, `ExpandableList`, `ProgressRing`, `MetricPill`, `IconFrame`, `WidgetActivityEntries`) and three finance components (`AssetStatWidget`, `BalanceWidget`, `AssetList`). The widgets of CRM, Finance, Gamification and Productivity are blocks, in `packages/blocks/src/application/<group>/widget/`; a new widget is a block too. The consumer passes values already computed and labelled. The pattern never fetches, stores derived values or ships CSS; its only state is the uncontrolled expansion of lists.
+The shell of a dashboard widget: the surface (`Widget`, with its variants, header, menu and states), `WidgetPeriodToggle` (a header control) and the scale (`widget-scale.ts`). `WidgetActivityEntries` is content but stays for now: it draws with `ActivityEntryItem` and `useActivityNow`, which `@tc96/ui/web` does not export, and a block imports only exported names. `Amount`, `TrendIndicator` and `ProgressRing` stay here, and `IconFrame` is re-exported, because other patterns or blocks of several categories use them (`BLOCK-19`). Body content that only widget blocks use (`ExpandableList`, `StatList`, `MetricPill`) lives in `packages/blocks/src/widgets/shared/`: content is the consumer's, not the shell's. The pattern is a non-thematic shell: themed widgets live in `packages/blocks/src/widgets/`, and a new widget is a block. The consumer passes values already computed and labelled. The pattern never fetches, stores derived values or ships CSS.
 
 ## Map
 
 | Folder | Holds |
 | --- | --- |
-| `shared/` | the frame and every piece more than one domain uses; `shared/index.ts` also re-exports `IconFrame` and `formatAmount`, so a copied pattern gets both from the widgets barrel |
-| `finance/` | `AssetStatWidget`, `BalanceWidget` and `AssetList`, with its own `index.ts` barrel |
-| `types/` | `TrendDirection`, `WidgetPeriodOption`, `WidgetTone`, shared by `shared/` and the domains |
+| `shared/` | `Widget`, its header, menu and period toggle, the scale and `Amount`, `TrendIndicator` and `ProgressRing`; `shared/index.ts` also re-exports `IconFrame` and `formatAmount`, so a copied pattern gets both from the widgets barrel |
+| `types/` | `TrendDirection`, `WidgetPeriodOption`, `WidgetSurfaceTone`, `WidgetTone`, used by `shared/` and the widget blocks |
 
-Import direction: `finance/` → `shared/`, `types/` and files of its own; `shared/` → `types/`, never `finance/`. `shared/widget-activity-entries.tsx` also imports the `activity` pattern by file path (`components/activity-entry-item.tsx`, `composition/activity-group/`, `hooks/use-activity-now.ts`, `lib/activity-schema.ts` and the types of `core.ts`), `shared/widget-frame.tsx` imports `state-surface`, and `finance/` imports `charts`; the registry ships those files with the `widgets` item.
+Import direction: `shared/` → `types/`. `shared/widget-activity-entries.tsx` also imports the `activity` pattern by file path (`components/activity-entry-item.tsx`, `composition/activity-group/`, `hooks/use-activity-now.ts`, `lib/activity-schema.ts` and the types of `core.ts`), and `shared/widget.tsx` imports `state-surface`; the registry ships those files with the `widgets` item.
 
-`finance/` and `shared/` have one contract test file each over `test/dom.ts` (see Verify). The folder is not split into `composition/` and `components/`.
+`shared/` has one contract test file over `test/dom.ts` (see Verify). The folder is not split into `composition/` and `components/`.
 
 ## Dependents
 
-- The widget blocks (`packages/blocks/src/widgets/`) mount `WidgetFrame` and import the shared parts by file path (`@tc96/patterns/widgets/shared/<file>`): moving or renaming a file, or a prop of `WidgetFrame`, breaks them and the copies already installed.
-- `shared/widget-activity-entries.tsx` draws its rows with `ActivityEntryItem` of `activity/`: renaming or moving `activity/components/activity-entry-item.tsx`, `activity/hooks/use-activity-now.ts` or `ActivityGroup` breaks it.
+- The widget blocks (`packages/blocks/src/widgets/`) mount `Widget` and import the shared parts by file path (`@tc96/patterns/widgets/shared/<file>`): moving or renaming a file, or a prop of `Widget`, breaks them and the copies already installed.
+- `shared/widget-activity-entries.tsx` draws its rows with `ActivityEntryItem` of `activity/`: renaming or moving `activity/components/activity-entry-item.tsx`, `activity/hooks/use-activity-now.ts` or `ActivityGroup` breaks it. It does not collapse: `crm-widget-1` and `-2` wrap it in the `ExpandableList` of the widget blocks.
 - `packages/patterns/src/index.ts` re-exports `widgets/index`; the stories import from `@tc96/patterns`, not by path.
-- `stats/metric-widget.tsx` imports `shared/amount`, `shared/trend-indicator` and `shared/widget-shell` by relative path; moving or renaming those files breaks the `stats` pattern.
 - `packages/registry/src/manifest.ts` and `scripts/test-patterns.ts` list `widgets`; `packages/registry/src/manifest.test.ts` asserts the path `patterns/src/widgets/index.ts`. Renaming the folder or the barrel breaks both.
-- `WidgetShell` (`shared/widget-shell.tsx`) renders `Card` from `@tc96/primitives/card`; the registry item for `widgets` depends on that COSS component. `AvatarStack` imports `@tc96/primitives/avatar` the same way, and `ProgressRing` renders `GaugeRing` from `@tc96/primitives/gauge`.
+- `Widget` renders `Card` and `CardFrame` from `@tc96/primitives/card`, and its menu uses `button` and `menu`; `WidgetPeriodToggle` renders `segmented-control` over `toggle-group` and `toggle`; `ProgressRing` renders `GaugeRing` from `gauge`.
 
 ## Invariants
 
-Frame and regions:
+Surface and regions:
 
-- A card is a `region` named by its title (`aria-labelledby` pointing at a `useId()` title); tests query `getByRole('region', { name })`. `AssetStatWidget` is named by `name` plus `symbol` (a space separates them, so its name is `Zcash ZEC`).
-- `WidgetFrame` shows one state at a time, in the order `pending`, `error`, `empty`, content (tested). Without a `title` it takes the name from `aria-label` or `aria-labelledby`; while a state replaces the content, `aria-labelledby` would point at nothing, so the state names the card. The retry button exists only with `onRetry`.
-- `WidgetFrame` is at least 320px wide (`min-w-80`, tested). `WidgetShell` has no minimum: the Card, Dashboard and Stats cards use it in narrower columns.
-- The shell is a `section[data-slot="card"]` with `border-transparent`; it keeps the shadow of `Card` and the consumer's `className`.
-- `tone="inverted"` on `AssetStatWidget` wraps the card in `<div className="dark contents">` and sets `data-tone` on the shell; the dark palette comes from the consumer's theme, not from the pattern.
+- The surface is `Widget`, with the variants `card` (header inside the card) and `frame` (header on a `CardFrame`, body in an inner `Card`). Nothing themed lives in the pattern.
+- A widget is a `section` and a `region` named by its title (`aria-labelledby` pointing at a `useId()` title); tests query `getByRole('region', { name })`.
+- `Widget` shows one state at a time, in the order `pending`, `error`, `empty`, content (tested). The region is named by `aria-labelledby` when the caller passes it, else by the `title`, else by `aria-label`; while a state replaces the content, a caller's `aria-labelledby` would point at nothing, so the title names the card, or the state when there is no title. The retry button exists only with `onRetry`.
+- `Widget` wraps its children in the panel: a caller writes no `CardHeader` or `CardPanel`.
+- The header exists only with `title`. It holds `action`, then the ellipsis menu of `actions`; the three props are optional and the menu renders only with all of them (`actions` not empty), so a block passes its own optional props straight through; `actionsLabel` has no default.
+- A widget with a `title` is at least 320px wide (`min-w-80`, tested); without one it has no minimum. The consumer's `className` wins.
+- `density` is the only scale prop, default `comfortable`: it sets the inner space of the card and the gap between rows (`widget-scale.ts`).
+- `tone="inverted"` wraps the widget in `<div className="dark contents">` and sets `data-tone` on the root; the dark palette comes from the consumer's theme, not from the pattern.
+
+Composition inside a widget:
+
+- Tabs or a period choice use the `SegmentedControl` primitive (with panels, `Tabs` from `@tc96/primitives/tabs`), never Base UI directly.
+- A value inside a range is drawn with the `Meter` primitive and its parts (or `Gauge`, where a block already uses it), never the raw `MeterPrimitive` or a CSS bar; the widget body is a slot that takes either.
+- An icon goes in `IconFrame` with `shape="rounded"`, never `circle`.
+- The shadow is the `--card-shadow` token of `Card`; no shadow class.
 
 Numbers:
 
@@ -39,16 +47,13 @@ Numbers:
 - `TrendIndicator` derives the direction from the sign, renders `Math.abs(value)` and prefixes an `sr-only` label (`Up`, `Down`, `No change`).
 - Derived values are computed in render, never stored.
 
-Periods and expansion:
+Periods:
 
 - `WidgetPeriodToggle` holds a one-item `value` array and emits only when a period is selected; clicking the active item emits nothing (tested). No widget takes `periods`, `period` or `onPeriodChange`: the toggle goes in `action`, like any other header control.
-- `ExpandableList` is the single collapse mechanism, and every widget block with a list forwards `expand` to it.
 
-Charts, time and markup:
+Charts and markup:
 
-- `BalanceWidget` draws with the `charts` pattern. The chart is the focusable `svg role="img"`, named by `chartLabel`, the string title or `Chart`; the `div` around it only carries the `data-slot`.
-- Every avatar of `AvatarStack` is the `@tc96/primitives/avatar` `Avatar`, sized by its `size` prop, never a class, and sits in a `rounded-full border border-input bg-card` wrapper so the COSS fallback stays visible on the card. The avatars of the activity rows come from the `activity` pattern (`ActivityLeading`) and have no wrapper. The `AvatarStack` overflow chip is not an `Avatar`: its `size-*` classes in `overflowClassNames` (`avatar-stack.tsx`) must match the pixels of each `Avatar` `size` (`default` 32px, `sm` 24px), or the chip and the avatars drift apart.
-- Default labels are English strings: `labels` in `WidgetFrame`, one prop each in the finance components. A widget that draws a `TrendIndicator` passes its words through `trendLabels`.
+- Default labels are English strings: `labels` in `Widget`.
 
 ## Styling
 
@@ -56,14 +61,13 @@ No class is keyed on a `data-*` attribute (no `data-*:` or `group-data-*:` varia
 
 | Attribute | Where |
 | --- | --- |
-| `data-widget="<name>"` | the shell of every card widget |
-| `data-tone="default\|inverted"` | the shell of `AssetStatWidget` |
-| `data-tone="muted\|primary\|success\|warning"` | `[data-slot=metric-pill]` |
+| `data-widget="<name>"` | the root of every card widget |
+| `data-variant="card\|frame"`, `data-tone="default\|inverted"`, `data-density` | the root of `Widget` |
 | `data-direction="up\|down\|flat"` | `[data-slot=trend-indicator]` |
-| `data-expanded="true\|false"` | `[data-slot=expandable-list]`, only when items exceed `visibleCount` |
 | `data-empty` | `[data-slot=progress-ring]` |
 
-- `Card` owns border and shadow, and the consumer theme owns the radius; `WidgetShell` adds only `min-w-0 border-transparent`. The border is transparent, not `border-0`, so the fill area keeps its 1px inset and the `before:` highlight corner stays aligned. `border-transparent` is a neutral override. Borderless widgets separate from the page at about 1.04:1 light and 1.05:1 dark; that is a consumer token note (`--card` or shadow), not a pattern fix.
+- `Card` and `CardFrame` own border and shadow, and the consumer theme owns the radius. The `card` variant adds only the minimum width and `border-transparent`; the `frame` variant only the minimum width. The border is transparent, not `border-0`, so the fill area keeps its 1px inset and the `before:` highlight corner stays aligned. `border-transparent` is a neutral override. Borderless widgets separate from the page at about 1.04:1 light and 1.05:1 dark; that is a consumer token note (`--card` or shadow), not a pattern fix.
+- Text classes come from `widgetTextClassName`, and the main value from `widgetValueClassName`, one whole string per density: joining a size class after `leading-tight` through `cn` would drop the line height.
 - Colors only from theme tokens and the `--chart-1` to `--chart-5` variables, never palette classes. An item without `color` gets `var(--chart-${(index % 5) + 1})`.
 
 ## Verify
@@ -72,12 +76,12 @@ No class is keyed on a `data-*` attribute (no `data-*:` or `group-data-*:` varia
 bun fmt --check packages/patterns/src/widgets && bun lint --no-script packages/patterns/src/widgets
 bun run typecheck && bun run lint && bun run public-api:check
 bun test --isolate ./packages/patterns/src/widgets/
-cd apps/storybook && bunx vitest run --project=storybook src/patterns/widgets/finance
+cd apps/storybook && bunx vitest run --project=storybook src/patterns/widgets
 ```
 
-What a prop gives (a role, a name, a text, a part present or absent, which of two props wins) is a contract test. The stories are in `apps/storybook/src/patterns/widgets/`: the shell at the root (`Patterns/Widgets`) and one folder per component under `finance/` or `shared/` (`Patterns/Widgets/Finance/BalanceWidget`), each with `Default` and a file per group that applies. Collapsing is proved once, in `ExpandableList`, and the period in `WidgetPeriodToggle`; a widget that forwards them has no story for it. A set of cards is a block, not a story of this pattern. While editing, run the folder of the widget.
+What a prop gives (a role, a name, a text, a part present or absent, which of two props wins) is a contract test. The stories are in `apps/storybook/src/patterns/widgets/`, all under the one title `Patterns/Widget`: `Default` and a file per group that applies. There is no `Patterns/Widgets` group and no story per shared part: a story with no place is deleted (owner, 2026-12-25). `density` is a prop of `Default`, with no story per value. The period is proved once, in `Patterns/Widget/Behaviors`; a widget that forwards it has no story for it. A set of cards is a block, not a story of this pattern. While editing, run the folder of the widget.
 
 ## Pointers
 
-- Public API: `index.ts` and the `widgets` entry of `docs/architecture/public-api-exports.json`. Props and defaults are in each file. The registry ships every file the barrel reaches, so a new file must be imported from `finance/index.ts` or `shared/index.ts`; `WidgetHeader` stays internal until a reason is recorded in the architecture doc. Helpers with one caller (`trendDirection`, the defaults of `ExpandableList`) stay internal; `clampRatio` is public because the `modules-1` block imports it.
-- Decisions: `docs/architecture/tc96-ui.md`, sections "Estrutura interna dos patterns" (the `widgets/` paragraph: type scale, shell, `ExpandableList` rule, `IconFrame` sizes; record new scale decisions there); accessibility: `docs/accessibility.md`, sections "Boas práticas" (the `text-[0.625rem]` rule), "Exceções" (the `color-contrast` exceptions) and "Registros de contraste" (`widgets`: avatar wrapper and measured ratios).
+- Public API: `index.ts` and the `widgets` entry of `docs/architecture/public-api-exports.json`. Props and defaults are in each file. The registry ships every file the barrel reaches, so a new file must be imported from `shared/index.ts`; `WidgetHeader` and `WidgetMenu` stay internal until a reason is recorded in the architecture doc. Helpers with one caller (`trendDirection`) stay internal; `clampRatio` is public because the `modules-1` block imports it.
+- Decisions: `docs/architecture/tc96-ui.md`, sections "Estrutura interna dos patterns" (the `widgets/` paragraph: type scale, shell, `IconFrame` sizes; record new scale decisions there); accessibility: `docs/accessibility.md`, sections "Boas práticas" (the `text-[0.625rem]` rule), "Exceções" (the `color-contrast` exceptions) and "Registros de contraste" (`widgets`: measured ratios).

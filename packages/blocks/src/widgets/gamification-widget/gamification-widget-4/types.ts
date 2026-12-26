@@ -3,7 +3,7 @@ import type { ComponentProps, ReactNode } from 'react'
 import type {
   WidgetLoadLabels,
   WidgetLoadProps,
-} from '@tc96/patterns/widgets/shared/widget-frame'
+} from '@tc96/patterns/widgets/shared/widget'
 import type { XpProgress } from '../shared/types'
 
 /** Texts of `GamificationWidget4`; every key has an English default. */

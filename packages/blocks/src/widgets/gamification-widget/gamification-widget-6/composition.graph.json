@@ -7,7 +7,7 @@
       "from": "@tc96/blocks/widgets/gamification-widget/gamification-widget-6"
     },
     {
-      "id": "WidgetFrame",
+      "id": "Widget",
       "from": "@tc96/patterns"
     },
     {
@@ -18,12 +18,12 @@
   "edges": [
     {
       "parent": "GamificationWidget6",
-      "child": "WidgetFrame",
+      "child": "Widget",
       "slot": "children",
       "cardinality": "one"
     },
     {
-      "parent": "WidgetFrame",
+      "parent": "Widget",
       "child": "IconFrame",
       "slot": "children",
       "cardinality": "one"

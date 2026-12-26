@@ -1,6 +1,5 @@
 import { CaretRightIcon } from '@phosphor-icons/react'
-import { CardPanel } from '@tc96/primitives/card'
-import { WidgetShell } from '@tc96/patterns/widgets/shared/widget-shell'
+import { Widget } from '@tc96/patterns/widgets/shared/widget'
 import type { RenderLink } from '@tc96/primitives/render-anchor'
 import { cn } from '@tc96/utils'
 import { DashboardLink } from './dashboard-link'
@@ -49,8 +48,8 @@ export function DashboardMetricCard({
   value,
 }: Readonly<DashboardMetricCardProps>) {
   return (
-    <WidgetShell density="medium" className="h-full" data-metric={id}>
-      <CardPanel className="grid content-start gap-2">
+    <Widget density="medium" className="h-full" data-metric={id}>
+      <div className="grid content-start gap-2">
         {href && renderLink ? (
           <DashboardLink
             className="flex items-center justify-between gap-2 text-muted-foreground text-sm hover:text-foreground"
@@ -83,7 +82,7 @@ export function DashboardMetricCard({
             {description}
           </p>
         ) : null}
-      </CardPanel>
-    </WidgetShell>
+      </div>
+    </Widget>
   )
 }

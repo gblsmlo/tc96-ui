@@ -6,7 +6,6 @@ import { ActivityGroup } from '../../activity/composition/activity-group/activit
 import type { ActivityDefinition, ActivityEntry } from '../../activity/core'
 import { useActivityNow } from '../../activity/hooks/use-activity-now'
 import { defineActivity } from '../../activity/lib/activity-schema'
-import { ExpandableList, type WidgetExpandProps } from './expandable-list'
 
 const widgetActivitySchema = defineActivity({
   labels: { empty: 'No activities', filter: 'Filter', title: 'Activities' },
@@ -22,8 +21,6 @@ export interface WidgetActivityEntriesProps {
   emptyLabel?: ReactNode
   /** The entries in display order. */
   entries: readonly ActivityEntry[]
-  /** Collapse settings of the list. */
-  expand?: WidgetExpandProps
   /** The language of the times; `en-US` by default. */
   locale?: string
   /** The reference instant of the relative times; without it the clock is read on every render and refreshes once a minute. */
@@ -34,13 +31,12 @@ export interface WidgetActivityEntriesProps {
   timeZone?: string
 }
 
-/** The `ActivityGroup` of a widget: one `ActivityItem` per entry inside an `ExpandableList`, or the empty text. */
+/** The `ActivityGroup` of a widget: one `ActivityItem` per entry or the empty text. */
 export function WidgetActivityEntries({
   'aria-label': ariaLabel,
   className,
   emptyLabel = 'No activities',
   entries,
-  expand,
   locale = defaultDateLocale,
   now: nowProp,
   schema = widgetActivitySchema,
@@ -59,26 +55,18 @@ export function WidgetActivityEntries({
     )
 
   return (
-    <ExpandableList items={entries} {...expand}>
-      {(shown) => (
-        <ActivityGroup
-          aria-label={ariaLabel}
-          className={className}
-          role="group"
-        >
-          {shown.map((entry) => (
-            <ActivityEntryItem
-              commentVariant="plain"
-              entry={entry}
-              key={entry.id}
-              locale={locale}
-              now={now}
-              schema={schema}
-              timeZone={timeZone}
-            />
-          ))}
-        </ActivityGroup>
-      )}
-    </ExpandableList>
+    <ActivityGroup aria-label={ariaLabel} className={className} role="group">
+      {entries.map((entry) => (
+        <ActivityEntryItem
+          commentVariant="plain"
+          entry={entry}
+          key={entry.id}
+          locale={locale}
+          now={now}
+          schema={schema}
+          timeZone={timeZone}
+        />
+      ))}
+    </ActivityGroup>
   )
 }

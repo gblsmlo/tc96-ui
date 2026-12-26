@@ -7,8 +7,8 @@
       "from": "@tc96/blocks/application/shortcuts/shortcuts-1"
     },
     {
-      "id": "WidgetShell",
-      "from": "@tc96/patterns"
+      "id": "Card",
+      "from": "@tc96/primitives/card"
     },
     {
       "id": "IconFrame",
@@ -22,7 +22,7 @@
   "edges": [
     {
       "parent": "Shortcuts1",
-      "child": "WidgetShell",
+      "child": "Card",
       "slot": "children",
       "cardinality": "one"
     },

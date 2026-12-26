@@ -2,7 +2,7 @@
 
 import type { ReactElement } from 'react'
 import { ShareBar } from '../shared/share-bar'
-import { WidgetFrame } from '@tc96/patterns/widgets/shared/widget-frame'
+import { Widget } from '@tc96/patterns/widgets/shared/widget'
 import { FinanceWidget4Skeleton } from './finance-widget-4-skeleton'
 import { defaultFinanceWidget4Labels } from './labels'
 import type { FinanceWidget4Props } from './types'
@@ -27,7 +27,7 @@ export function FinanceWidget4({
   const labels = { ...defaultFinanceWidget4Labels, ...labelsProp }
 
   return (
-    <WidgetFrame
+    <Widget
       action={action}
       empty={segments.length ? undefined : labels.empty}
       error={error}
@@ -55,6 +55,6 @@ export function FinanceWidget4({
         ) : null}
       </div>
       {children}
-    </WidgetFrame>
+    </Widget>
   )
 }

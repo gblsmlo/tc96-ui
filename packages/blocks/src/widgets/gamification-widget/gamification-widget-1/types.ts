@@ -1,10 +1,10 @@
 import type { ComponentProps, ReactNode } from 'react'
-import type { WidgetExpandProps } from '@tc96/patterns/widgets/shared/expandable-list'
+import type { WidgetExpandProps } from '../../shared/expandable-list'
 import type { Achievement } from '../shared/types'
 import type {
   WidgetLoadLabels,
   WidgetLoadProps,
-} from '@tc96/patterns/widgets/shared/widget-frame'
+} from '@tc96/patterns/widgets/shared/widget'
 
 /** Texts of `GamificationWidget1`; every key has an English default. */
 export interface GamificationWidget1Labels extends WidgetLoadLabels {

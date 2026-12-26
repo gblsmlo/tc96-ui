@@ -1,4 +1,4 @@
-import type { WidgetLoadLabels } from '@tc96/patterns/widgets/shared/widget-frame'
+import type { WidgetLoadLabels } from '@tc96/patterns/widgets/shared/widget'
 
 export const defaultWidgetLoadLabels: Pick<
   WidgetLoadLabels,

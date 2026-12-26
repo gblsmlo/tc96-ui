@@ -1,10 +1,10 @@
 import { Calendar } from '@tc96/primitives/calendar'
 import type { ComponentProps, ReactNode } from 'react'
-import type { WidgetExpandProps } from '@tc96/patterns/widgets/shared/expandable-list'
+import type { WidgetExpandProps } from '../../shared/expandable-list'
 import type {
   WidgetLoadLabels,
   WidgetLoadProps,
-} from '@tc96/patterns/widgets/shared/widget-frame'
+} from '@tc96/patterns/widgets/shared/widget'
 
 /** An event shown on a day of `ProductivityWidget1`. */
 export interface AgendaEvent {

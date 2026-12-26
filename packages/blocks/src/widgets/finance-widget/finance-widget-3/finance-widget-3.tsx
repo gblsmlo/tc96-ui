@@ -1,10 +1,11 @@
 import { formatAmount } from '@tc96/core/helpers/format'
 import type { ReactElement } from 'react'
 import { Amount } from '@tc96/patterns/widgets/shared/amount'
-import { ExpandableList } from '@tc96/patterns/widgets/shared/expandable-list'
+import { ExpandableList } from '../../shared/expandable-list'
 import type { WidgetTone } from '@tc96/patterns'
 import { ShareBar } from '../shared/share-bar'
-import { WidgetFrame } from '@tc96/patterns/widgets/shared/widget-frame'
+import { Widget } from '@tc96/patterns/widgets/shared/widget'
+import { widgetValueClassName } from '@tc96/patterns/widgets/shared/widget-scale'
 import { FinanceWidget3Skeleton } from './finance-widget-3-skeleton'
 import { defaultFinanceWidget3Labels } from './labels'
 import type { FinanceWidget3Props } from './types'
@@ -34,7 +35,7 @@ export function FinanceWidget3({
   const total = statuses.reduce((sum, status) => sum + status.value, 0)
 
   return (
-    <WidgetFrame
+    <Widget
       action={action}
       empty={statuses.length ? undefined : labels.empty}
       error={error}
@@ -50,7 +51,7 @@ export function FinanceWidget3({
       <div className="grid gap-1">
         <p className="text-muted-foreground text-sm">{labels.total}</p>
         <Amount
-          className="font-medium text-4xl leading-tight tracking-tight"
+          className={widgetValueClassName.comfortable}
           dimFraction
           value={total}
           {...(format ? { format } : {})}
@@ -96,6 +97,6 @@ export function FinanceWidget3({
           </ul>
         )}
       </ExpandableList>
-    </WidgetFrame>
+    </Widget>
   )
 }

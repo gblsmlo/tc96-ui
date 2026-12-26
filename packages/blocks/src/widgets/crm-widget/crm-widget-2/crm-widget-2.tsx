@@ -9,7 +9,8 @@ import { Button } from '@tc96/primitives/button'
 import { resolveInitials } from '@tc96/core/helpers/initials'
 import { type ReactElement, useId } from 'react'
 import { WidgetActivityEntries } from '@tc96/patterns/widgets/shared/widget-activity-entries'
-import { WidgetFrame } from '@tc96/patterns/widgets/shared/widget-frame'
+import { ExpandableList } from '../../shared/expandable-list'
+import { Widget } from '@tc96/patterns/widgets/shared/widget'
 import { CrmWidget2Skeleton } from './crm-widget-2-skeleton'
 import { defaultCrmWidget2Labels } from './labels'
 import type { CrmWidget2Props } from './types'
@@ -65,7 +66,7 @@ export function CrmWidget2({
   ].filter((channel) => channel !== null)
 
   return (
-    <WidgetFrame
+    <Widget
       error={error}
       labels={labels}
       onRetry={onRetry}
@@ -144,18 +145,21 @@ export function CrmWidget2({
           >
             {labels.activities}
           </h4>
-          <WidgetActivityEntries
-            aria-label={labels.activities}
-            emptyLabel={labels.empty}
-            entries={entries}
-            expand={expand}
-            locale={locale}
-            now={now}
-            schema={schema}
-            timeZone={timeZone}
-          />
+          <ExpandableList items={entries} {...expand}>
+            {(shown) => (
+              <WidgetActivityEntries
+                aria-label={labels.activities}
+                emptyLabel={labels.empty}
+                entries={shown}
+                locale={locale}
+                now={now}
+                schema={schema}
+                timeZone={timeZone}
+              />
+            )}
+          </ExpandableList>
         </div>
       ) : null}
-    </WidgetFrame>
+    </Widget>
   )
 }

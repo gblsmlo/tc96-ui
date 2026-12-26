@@ -31,7 +31,7 @@ Import direction: component → `series-chart.tsx` → `chart-host.tsx` → `lib
 ## Dependents
 
 - `packages/patterns/src/index.ts` re-exports `charts/index`; the stories import from `@tc96/patterns`.
-- `widgets/` (`BalanceWidget`), the widget blocks (`finance-widget-2`, `productivity-widget-3`) and the dashboards of `packages/blocks` import the component files. The CLI rewrites block imports to `@tc96/ui/web`, so a component a block uses must be in `index.ts` (ADR 0016, D15).
+- the widget blocks (`finance-widget-2`, `finance-widget-9`, `productivity-widget-3`) and the dashboards of `packages/blocks` import the component files. The CLI rewrites block imports to `@tc96/ui/web`, so a component a block uses must be in `index.ts` (ADR 0016, D15).
 - `packages/registry/src/manifest.ts` (`patternNames`, `patternSources`) and `scripts/test-patterns.ts` list `charts`.
 
 ## Invariants

@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import type {
   WidgetLoadLabels,
   WidgetLoadProps,
-} from '@tc96/patterns/widgets/shared/widget-frame'
+} from '@tc96/patterns/widgets/shared/widget'
 
 export type KpiWidget1MetricKind = 'currency' | 'number' | 'percent'
 

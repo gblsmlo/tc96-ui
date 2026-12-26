@@ -1,6 +1,6 @@
+import { Card } from '@tc96/primitives/card'
 import { IconFrame } from '@tc96/primitives/icon-frame'
 import { StateSurface } from '@tc96/patterns/state-surface/composition/state-surface/state-surface'
-import { WidgetShell } from '@tc96/patterns/widgets/shared/widget-shell'
 import { renderAnchor } from '@tc96/primitives/render-anchor'
 import { cloneElement, type ReactElement } from 'react'
 import { sectionLoadState } from '../../shared/load-state'
@@ -11,7 +11,7 @@ import type { Shortcuts1Props, Shortcuts1Shortcut } from './types'
 const tileClassName =
   'flex flex-1 flex-col items-start gap-3 rounded-[inherit] p-5 text-left outline-none transition-colors hover:bg-accent/50 focus-visible:ring-2 focus-visible:ring-ring'
 
-/** Grid of shortcut tiles; a tile with `href` renders as a link and one without renders as a button that calls `onSelect`. An empty list shows an empty state surface. Composes `WidgetShell`, `IconFrame` and `StateSurface`. It never fetches or navigates by itself; the app passes the shortcuts and the link renderer. */
+/** Grid of shortcut tiles; a tile with `href` renders as a link and one without renders as a button that calls `onSelect`. An empty list shows an empty state surface. Composes `Card`, `IconFrame` and `StateSurface`. It never fetches or navigates by itself; the app passes the shortcuts and the link renderer. */
 export function Shortcuts1({
   error,
   onRetry,
@@ -89,13 +89,13 @@ export function Shortcuts1({
       <ul className="grid list-none gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {shortcuts.map((shortcut) => (
           <li className="min-w-0" key={shortcut.id}>
-            <WidgetShell
-              className="h-full"
+            <Card
+              className="h-full min-w-0 border-transparent"
               data-shortcut={shortcut.id}
               render={<div />}
             >
               {renderTile(shortcut)}
-            </WidgetShell>
+            </Card>
           </li>
         ))}
       </ul>

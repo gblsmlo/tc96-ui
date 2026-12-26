@@ -7,12 +7,8 @@
       "from": "@tc96/blocks/widgets/team-widget/team-widget-1"
     },
     {
-      "id": "WidgetShell",
+      "id": "Widget",
       "from": "@tc96/patterns"
-    },
-    {
-      "id": "CardPanel",
-      "from": "@tc96/primitives/card"
     },
     {
       "id": "Avatar",
@@ -26,7 +22,7 @@
   "edges": [
     {
       "parent": "TeamWidget1",
-      "child": "WidgetShell",
+      "child": "Widget",
       "slot": "children",
       "cardinality": "one"
     },
@@ -41,12 +37,6 @@
       "child": "Button",
       "slot": "children",
       "cardinality": "many"
-    },
-    {
-      "parent": "WidgetShell",
-      "child": "CardPanel",
-      "slot": "children",
-      "cardinality": "one"
     }
   ],
   "reference": "blocks-widgets-team-widget--team-widget-1"

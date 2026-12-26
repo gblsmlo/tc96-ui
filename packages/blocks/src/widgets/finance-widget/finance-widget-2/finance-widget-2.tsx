@@ -5,8 +5,8 @@ import type { ReactElement, ReactNode } from 'react'
 import { BarChart } from '@tc96/patterns/charts/bar-chart'
 import { ChartLegend } from '@tc96/patterns/charts/chart-legend'
 import { Amount } from '@tc96/patterns/widgets/shared/amount'
-import { StatList } from '@tc96/patterns/widgets/shared/stat-list'
-import { WidgetFrame } from '@tc96/patterns/widgets/shared/widget-frame'
+import { StatList } from '../../shared/stat-list'
+import { Widget } from '@tc96/patterns/widgets/shared/widget'
 import { FinanceWidget2Skeleton } from './finance-widget-2-skeleton'
 import { defaultFinanceWidget2Labels } from './labels'
 import type { CashFlowPoint, FinanceWidget2Props } from './types'
@@ -43,7 +43,7 @@ export function FinanceWidget2({
   )
 
   return (
-    <WidgetFrame
+    <Widget
       action={action}
       empty={data.length ? undefined : labels.empty}
       error={error}
@@ -110,6 +110,6 @@ export function FinanceWidget2({
           ]}
         />
       </div>
-    </WidgetFrame>
+    </Widget>
   )
 }

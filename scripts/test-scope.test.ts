@@ -83,7 +83,7 @@ describe('derived scopes', () => {
 
   it('tells whether a scope has bun tests', () => {
     expect(hasBunTests(['packages/patterns/src/collection'])).toBe(true)
-    expect(hasBunTests(['packages/patterns/src/stats'])).toBe(false)
+    expect(hasBunTests(['packages/patterns/src/composer'])).toBe(false)
   })
 })
 

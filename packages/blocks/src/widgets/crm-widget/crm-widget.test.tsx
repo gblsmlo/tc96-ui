@@ -2,7 +2,7 @@ import { afterEach, expect, mock, test } from 'bun:test'
 
 await import('../../../test/dom')
 
-const { cleanup, fireEvent, render, screen } =
+const { cleanup, fireEvent, render, screen, within } =
   await import('@testing-library/react')
 
 const { CrmWidget1 } = await import('./crm-widget-1')
@@ -45,15 +45,17 @@ test('a deal shows its name, stage, company, value and owner', () => {
   expect(screen.getByRole('list', { name: 'Top deals' }).children).toHaveLength(
     2,
   )
-  expect(screen.getByRole('list', { name: 'Owner' }).textContent).toBe(
-    'AMAna Martins',
-  )
+  expect(
+    within(screen.getByRole('group', { name: 'Owner' })).getByRole('img', {
+      name: 'Ana Martins',
+    }).textContent,
+  ).toBe('AM')
   expect(
     [...screen.getByRole('list', { name: 'Top deals' }).children].map(
       (row) => row.textContent,
     ),
   ).toEqual([
-    'Website redesignWonAcme Corp·Closes Jun 30$48,000.00AMAna Martins',
+    'Website redesignWonAcme Corp·Closes Jun 30$48,000.00AM',
     'Support plan$4,800.00',
   ])
 })
@@ -182,4 +184,21 @@ test.each([
   expect(container.querySelector('[aria-busy="true"]')).toBeNull()
   fireEvent.click(screen.getByRole('button', { name: 'Try again' }))
   expect(onRetry).toHaveBeenCalledTimes(1)
+})
+
+test('a long activity feed collapses past the visible entries', () => {
+  render(
+    <CrmWidget1
+      entries={[entry, { ...entry, id: 'email' }]}
+      expand={{ visibleCount: 1 }}
+      title="Activities"
+    />,
+  )
+
+  expect(
+    within(screen.getByRole('group', { name: 'Activities' })).getAllByRole(
+      'listitem',
+    ),
+  ).toHaveLength(1)
+  expect(screen.getByRole('button', { name: 'View all (+1)' })).toBeTruthy()
 })

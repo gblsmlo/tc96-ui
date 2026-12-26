@@ -6,7 +6,7 @@ export function GamificationWidget5Skeleton() {
     <div className="grid gap-4">
       {['a', 'b', 'c'].map((id) => (
         <div className="flex items-center gap-3" key={id}>
-          <Skeleton className="size-8 rounded-full" />
+          <Skeleton className="size-8 rounded-lg" />
           <div className="grid flex-1 gap-1.5">
             <Skeleton className="h-4 w-32" />
             <Skeleton className="h-3 w-24" />

@@ -3,9 +3,9 @@
 import { formatAmount } from '@tc96/core/helpers/format'
 import type { ReactElement } from 'react'
 import { BarChart } from '@tc96/patterns/charts/bar-chart'
-import { StatList } from '@tc96/patterns/widgets/shared/stat-list'
+import { StatList } from '../../shared/stat-list'
 import { TrendIndicator } from '@tc96/patterns/widgets/shared/trend-indicator'
-import { WidgetFrame } from '@tc96/patterns/widgets/shared/widget-frame'
+import { Widget } from '@tc96/patterns/widgets/shared/widget'
 import { ProductivityWidget3Skeleton } from './productivity-widget-3-skeleton'
 import { defaultProductivityWidget3Labels } from './labels'
 import type { ProductivityWidget3Props, TaskProgressPoint } from './types'
@@ -48,7 +48,7 @@ export function ProductivityWidget3({
       </div>
     )
   const card = (
-    <WidgetFrame
+    <Widget
       action={action ?? trend}
       empty={data.length ? undefined : labels.empty}
       error={error}
@@ -77,7 +77,7 @@ export function ProductivityWidget3({
         />
       </div>
       {stats?.length ? <StatList stats={stats} /> : null}
-    </WidgetFrame>
+    </Widget>
   )
 
   return tone === 'inverted' ? (

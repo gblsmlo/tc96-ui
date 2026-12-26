@@ -7,34 +7,64 @@
       "from": "@tc96/blocks/widgets/finance-widget/finance-widget-5"
     },
     {
-      "id": "WidgetFrame",
+      "id": "Widget",
       "from": "@tc96/patterns"
     },
     {
       "id": "StatList",
-      "from": "@tc96/patterns"
+      "from": "@tc96/blocks/widgets/shared/stat-list"
     },
     {
-      "id": "MeterPrimitive",
+      "id": "Meter",
+      "from": "@tc96/primitives/meter"
+    },
+    {
+      "id": "MeterTrack",
+      "from": "@tc96/primitives/meter"
+    },
+    {
+      "id": "MeterIndicator",
+      "from": "@tc96/primitives/meter"
+    },
+    {
+      "id": "MeterFooter",
       "from": "@tc96/primitives/meter"
     }
   ],
   "edges": [
     {
       "parent": "FinanceWidget5",
-      "child": "WidgetFrame",
+      "child": "Widget",
       "slot": "children",
       "cardinality": "one"
     },
     {
-      "parent": "WidgetFrame",
+      "parent": "Widget",
       "child": "StatList",
       "slot": "children",
       "cardinality": "one"
     },
     {
-      "parent": "WidgetFrame",
-      "child": "MeterPrimitive",
+      "parent": "Widget",
+      "child": "Meter",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Meter",
+      "child": "MeterTrack",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "MeterTrack",
+      "child": "MeterIndicator",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Meter",
+      "child": "MeterFooter",
       "slot": "children",
       "cardinality": "one"
     }

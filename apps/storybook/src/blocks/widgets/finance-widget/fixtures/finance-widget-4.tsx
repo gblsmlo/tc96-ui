@@ -1,33 +1,31 @@
-import { CurrencyBtcIcon, DiamondIcon } from '@phosphor-icons/react'
-import { AssetList, AssetListItem, IconFrame } from '@tc96/patterns'
 import type { FinanceWidget4Props } from '@tc96/blocks/widgets/finance-widget/finance-widget-4'
+import { financeWidget10Args } from './finance-widget-10.tsx'
 
 export const financeWidget4Args = {
   changeFormat: { locale: 'pt-BR', style: 'percent' },
   locale: 'pt-BR',
   children: (
-    <AssetList aria-label="Líderes de mercado">
-      <AssetListItem
-        icon={
-          <IconFrame color="#f7931a" shape="rounded">
-            <CurrencyBtcIcon aria-hidden="true" />
-          </IconFrame>
-        }
-        meta="24h: +R$ 500,00"
-        name="Bitcoin"
-        value="R$ 115.485,04"
-      />
-      <AssetListItem
-        icon={
-          <IconFrame color="#627eea" shape="rounded">
-            <DiamondIcon aria-hidden="true" />
-          </IconFrame>
-        }
-        meta="24h: -R$ 56,10"
-        name="Ethereum"
-        value="R$ 4.510,64"
-      />
-    </AssetList>
+    <ul aria-label="Líderes de mercado" className="divide-y divide-border/40">
+      {financeWidget10Args.assets.map((asset) => (
+        <li
+          className="flex min-w-0 items-center gap-3 py-3 first:pt-0 last:pb-0"
+          key={asset.id}
+        >
+          {asset.icon}
+          <div className="grid min-w-0 flex-1 gap-0.5">
+            <span className="truncate text-muted-foreground text-sm">
+              {asset.name}
+            </span>
+            <span className="truncate font-semibold text-sm tabular-nums">
+              {asset.value}
+            </span>
+          </div>
+          <span className="shrink-0 self-end text-muted-foreground text-sm tabular-nums">
+            {asset.meta}
+          </span>
+        </li>
+      ))}
+    </ul>
   ),
   endLabel: '31 mai.',
   segments: [

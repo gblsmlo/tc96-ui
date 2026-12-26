@@ -11,3 +11,6 @@ export interface WidgetPeriodOption<TPeriod extends string = string> {
 
 /** Semantic color taken from the consumer theme. */
 export type WidgetTone = 'destructive' | 'info' | 'success' | 'warning'
+
+/** `inverted` draws a surface in the dark palette of the theme. */
+export type WidgetSurfaceTone = 'default' | 'inverted'

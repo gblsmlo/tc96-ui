@@ -7,6 +7,9 @@ import { FinanceWidget4 as FinanceWidget4Block } from '@tc96/blocks/widgets/fina
 import { FinanceWidget5 as FinanceWidget5Block } from '@tc96/blocks/widgets/finance-widget/finance-widget-5'
 import { FinanceWidget6 as FinanceWidget6Block } from '@tc96/blocks/widgets/finance-widget/finance-widget-6'
 import { FinanceWidget7 as FinanceWidget7Block } from '@tc96/blocks/widgets/finance-widget/finance-widget-7'
+import { FinanceWidget8 as FinanceWidget8Block } from '@tc96/blocks/widgets/finance-widget/finance-widget-8'
+import { FinanceWidget9 as FinanceWidget9Block } from '@tc96/blocks/widgets/finance-widget/finance-widget-9'
+import { FinanceWidget10 as FinanceWidget10Block } from '@tc96/blocks/widgets/finance-widget/finance-widget-10'
 import { financeWidget1PtBr } from '../../../vocabulary/pt-br/blocks/widgets/finance-widget/finance-widget-1.ts'
 import { financeWidget2PtBr } from '../../../vocabulary/pt-br/blocks/widgets/finance-widget/finance-widget-2.ts'
 import { financeWidget3PtBr } from '../../../vocabulary/pt-br/blocks/widgets/finance-widget/finance-widget-3.ts'
@@ -14,6 +17,9 @@ import { financeWidget4PtBr } from '../../../vocabulary/pt-br/blocks/widgets/fin
 import { financeWidget5PtBr } from '../../../vocabulary/pt-br/blocks/widgets/finance-widget/finance-widget-5.ts'
 import { financeWidget6PtBr } from '../../../vocabulary/pt-br/blocks/widgets/finance-widget/finance-widget-6.ts'
 import { financeWidget7PtBr } from '../../../vocabulary/pt-br/blocks/widgets/finance-widget/finance-widget-7.ts'
+import { financeWidget8PtBr } from '../../../vocabulary/pt-br/blocks/widgets/finance-widget/finance-widget-8.ts'
+import { financeWidget9PtBr } from '../../../vocabulary/pt-br/blocks/widgets/finance-widget/finance-widget-9.ts'
+import { financeWidget10PtBr } from '../../../vocabulary/pt-br/blocks/widgets/finance-widget/finance-widget-10.ts'
 import { movers } from './fixtures/finance-widget-7.ts'
 import { financeWidget1Args } from './fixtures/finance-widget-1.tsx'
 import { financeWidget2Args } from './fixtures/finance-widget-2.tsx'
@@ -21,6 +27,9 @@ import { financeWidget3Args } from './fixtures/finance-widget-3.tsx'
 import { financeWidget4Args } from './fixtures/finance-widget-4.tsx'
 import { financeWidget5Args } from './fixtures/finance-widget-5.tsx'
 import { financeWidget6Args } from './fixtures/finance-widget-6.tsx'
+import { financeWidget8Args } from './fixtures/finance-widget-8.tsx'
+import { financeWidget9Args } from './fixtures/finance-widget-9.tsx'
+import { financeWidget10Args } from './fixtures/finance-widget-10.tsx'
 
 const meta = {
   component: FinanceWidget1Block,
@@ -39,6 +48,9 @@ const meta = {
     FinanceWidget5: FinanceWidget5Block,
     FinanceWidget6: FinanceWidget6Block,
     FinanceWidget7: FinanceWidget7Block,
+    FinanceWidget8: FinanceWidget8Block,
+    FinanceWidget9: FinanceWidget9Block,
+    FinanceWidget10: FinanceWidget10Block,
   },
   title: 'Blocks/Widgets/Finance Widget',
 } satisfies Meta<typeof FinanceWidget1Block>
@@ -92,4 +104,22 @@ export const FinanceWidget7: StoryObj<typeof FinanceWidget7Block> = {
   render: (args) => (
     <FinanceWidget7Block {...financeWidget7PtBr} locale="pt-BR" {...args} />
   ),
+}
+
+export const FinanceWidget8: StoryObj<typeof FinanceWidget8Block> = {
+  args: financeWidget8Args,
+  name: 'FinanceWidget8',
+  render: (args) => <FinanceWidget8Block {...financeWidget8PtBr} {...args} />,
+}
+
+export const FinanceWidget9: StoryObj<typeof FinanceWidget9Block> = {
+  args: financeWidget9Args,
+  name: 'FinanceWidget9',
+  render: (args) => <FinanceWidget9Block {...financeWidget9PtBr} {...args} />,
+}
+
+export const FinanceWidget10: StoryObj<typeof FinanceWidget10Block> = {
+  args: financeWidget10Args,
+  name: 'FinanceWidget10',
+  render: (args) => <FinanceWidget10Block {...financeWidget10PtBr} {...args} />,
 }

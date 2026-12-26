@@ -6,6 +6,17 @@ import { cn } from '@tc96/utils'
 
 type MeterVariant = 'default' | 'motion'
 type MeterMotionType = 'shimmer' | 'sweep' | 'glow' | 'stripes'
+type MeterTextVariant = 'default' | 'caption'
+
+const labelClasses: Record<MeterTextVariant, string> = {
+  default: 'font-medium text-foreground text-sm',
+  caption: 'text-muted-foreground text-xs',
+}
+
+const valueClasses: Record<MeterTextVariant, string> = {
+  default: 'text-foreground text-sm tabular-nums',
+  caption: 'text-muted-foreground text-xs tabular-nums',
+}
 
 const shade =
   'color-mix(in oklab, var(--color-primary) 55%, var(--color-background))'
@@ -54,7 +65,7 @@ const overlays = {
 
 /**
  * A graphical display of a value within a known range, as a `div` with `role="meter"`.
- * With no children it renders a `MeterTrack` holding a `MeterIndicator`; children replace that default, so compose `MeterLabel`, `MeterValue` and the track yourself.
+ * With no children it renders a `MeterTrack` holding a `MeterIndicator`; children replace that default, so compose `MeterLabel`, `MeterValue` and the track yourself, with `MeterFooter` to put the label and value below the track.
  * `value` is clamped to `[min, max]`, also for `getAriaValueText` and the children of `MeterValue`.
  * Name it with `MeterLabel` or `aria-label`; the value text is announced through `aria-valuetext`.
  * `variant` and `motionType` set the default indicator; with children, set them on `MeterIndicator`.
@@ -155,15 +166,19 @@ function DefaultBar({
   )
 }
 
-/** The visible name of the meter, in `font-medium`. Wires `aria-labelledby` on the meter. */
+/** The visible name of the meter, in `font-medium`, or small muted text with `variant="caption"`. Wires `aria-labelledby` on the meter. */
 export function MeterLabel({
   className,
+  variant = 'default',
   ...props
-}: MeterPrimitive.Label.Props): React.ReactElement {
+}: MeterPrimitive.Label.Props & {
+  variant?: MeterTextVariant
+}): React.ReactElement {
   return (
     <MeterPrimitive.Label
-      className={cn('font-medium text-foreground text-sm', className)}
+      className={cn(labelClasses[variant], className)}
       data-slot="meter-label"
+      data-variant={variant}
       {...props}
     />
   )
@@ -238,15 +253,33 @@ export function MeterIndicator({
   )
 }
 
-/** The formatted value in `tabular-nums`. Hidden from assistive technology: the meter announces `aria-valuetext` instead. */
+/** The formatted value in `tabular-nums`, small and muted with `variant="caption"`. Hidden from assistive technology: the meter announces `aria-valuetext` instead. */
 export function MeterValue({
   className,
+  variant = 'default',
   ...props
-}: MeterPrimitive.Value.Props): React.ReactElement {
+}: MeterPrimitive.Value.Props & {
+  variant?: MeterTextVariant
+}): React.ReactElement {
   return (
     <MeterPrimitive.Value
-      className={cn('text-foreground text-sm tabular-nums', className)}
+      className={cn(valueClasses[variant], className)}
       data-slot="meter-value"
+      data-variant={variant}
+      {...props}
+    />
+  )
+}
+
+/** The row below the `MeterTrack`, with `MeterLabel` at the start and `MeterValue` at the end. */
+export function MeterFooter({
+  className,
+  ...props
+}: React.ComponentProps<'div'>): React.ReactElement {
+  return (
+    <div
+      className={cn('flex items-center justify-between gap-2', className)}
+      data-slot="meter-footer"
       {...props}
     />
   )

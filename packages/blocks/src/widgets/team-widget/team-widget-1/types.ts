@@ -1,7 +1,7 @@
 import type {
   WidgetLoadLabels,
   WidgetLoadProps,
-} from '@tc96/patterns/widgets/shared/widget-frame'
+} from '@tc96/patterns/widgets/shared/widget'
 import type { CardBadgeData } from '../../shared/types'
 
 export interface TeamWidget1Stat {

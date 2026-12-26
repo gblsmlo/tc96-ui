@@ -4,8 +4,9 @@ import { IconFrame } from '@tc96/primitives/icon-frame'
 import { cn } from '@tc96/utils'
 import type { ReactElement } from 'react'
 import { Amount } from '@tc96/patterns/widgets/shared/amount'
-import { ExpandableList } from '@tc96/patterns/widgets/shared/expandable-list'
-import { WidgetFrame } from '@tc96/patterns/widgets/shared/widget-frame'
+import { ExpandableList } from '../../shared/expandable-list'
+import { Widget } from '@tc96/patterns/widgets/shared/widget'
+import { widgetValueClassName } from '@tc96/patterns/widgets/shared/widget-scale'
 import { FinanceWidget1Skeleton } from './finance-widget-1-skeleton'
 import { defaultFinanceWidget1Labels } from './labels'
 import type { BudgetCategory, FinanceWidget1Props } from './types'
@@ -33,7 +34,7 @@ export function FinanceWidget1({
   const totalLimit = categories.reduce((sum, item) => sum + item.limit, 0)
 
   return (
-    <WidgetFrame
+    <Widget
       action={action}
       empty={categories.length ? undefined : labels.empty}
       error={error}
@@ -49,7 +50,7 @@ export function FinanceWidget1({
       <div className="grid gap-1">
         <p className="text-muted-foreground text-sm">{labels.spent}</p>
         <Amount
-          className="font-medium text-4xl leading-tight tracking-tight"
+          className={widgetValueClassName.comfortable}
           dimFraction
           value={totalSpent}
           {...(format ? { format } : {})}
@@ -77,7 +78,9 @@ export function FinanceWidget1({
                 >
                   <div className="flex min-w-0 items-center gap-3">
                     {category.icon ? (
-                      <IconFrame color={color}>{category.icon}</IconFrame>
+                      <IconFrame color={color} shape="rounded">
+                        {category.icon}
+                      </IconFrame>
                     ) : null}
                     <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-3">
                       <span className="min-w-24 flex-1 truncate text-sm">
@@ -119,6 +122,6 @@ export function FinanceWidget1({
           </ul>
         )}
       </ExpandableList>
-    </WidgetFrame>
+    </Widget>
   )
 }

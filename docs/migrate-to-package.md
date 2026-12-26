@@ -235,7 +235,7 @@ A block you already installed keeps working: nothing in your repository changes.
 - `card-*` and `list-*` were named after a layout. Four of them repeated another block and point to it: `card-2`, `card-4`, `list-3` and `list-4`. The texts and props of the new block are its own.
 - `timeline-4` was the activity of `timeline-1` in a side panel: put `record-activity-1` in a `Sheet`. `onboarding-2` and `onboarding-3` were the steps of `onboarding-1` in a card and in a dialog.
 - The dashboards take `lowerIsBetter` in each item of `kpis`, not `trend`, and their labels have `firstPage`, `lastPage` and `trend`, not `pageOf`.
-- `modules-1` is `dashboard-4` on `Collection`, without the metric cards: put `MetricWidget`s above it. A module has `startsOn`, `endsOn` and a fixed list of `status`, and its search, filter, order and page follow the contract of the other data blocks.
+- `modules-1` is `dashboard-4` on `Collection`, without the metric cards: put them above it, each one a `Widget` with `Amount` and `TrendIndicator`. A module has `startsOn`, `endsOn` and a fixed list of `status`, and its search, filter, order and page follow the contract of the other data blocks.
 - `document-editor-4` has no replay button: `replay` left its labels and the `room` it takes. The room of `createLocalRoom` still has `replay()`.
 - An item with several new names was one block with several screens. Install the ones you use.
 - The component, its props type, the definition and the parts follow the new name: `Inventory`, `inventoryDefinition` and `inventoryParts` are `Inventory1`, `inventory1Definition` and `inventory1Parts` in `inventory-1`.
@@ -243,7 +243,7 @@ A block you already installed keeps working: nothing in your repository changes.
 - Every block is now installed at `<category>/<group>/<block>`: `flow/flow-1` is `application/flow/flow-1`, `settings/account/settings-account-1` is `settings/settings-account/settings-account-1` and `tasks/tasks-1` is `data/tasks/tasks-1`. The CLI does not move a copy you already have: install the block again, carry your edits over and delete the old folder.
 - `app-shell-*`, `navbar-*`, `layout-*` and `single-shell-1` left the catalog with no new name. Build the frame of the app with the `app-shell` and `navbar` patterns.
 - `empty-state-1`, `empty-state-2` and `empty-state-6` left the catalog with no new name. Build them with `StateSurface`: kind `empty` for the first and `no-result` for the second, with the buttons, links or suggested searches in `actions`, and one `StateSurface` per tab for the last. `empty-state-5` repeated `settings-integration-6`. Installed copies do not change.
-- `stats-1` to `stats-8` (`stats-finance` before) left the catalog with no new name. Build the row of numbers with `MetricWidget` in a `Grid`. Installed copies do not change.
+- `stats-1` to `stats-8` (`stats-finance` before) left the catalog with no new name. Build the row of numbers in a `Grid`, each one a `Widget` with `Amount` and `TrendIndicator` ([One widget surface](#14-one-widget-surface)). Installed copies do not change.
 
 To move to a new name, install it next to the old folder, carry your edits over and delete the old folder.
 
@@ -294,7 +294,7 @@ export const { status: statusLabels, priority: priorityLabels } =
 
 ## 13. Widgets are blocks
 
-The CRM, Finance, Gamification and Productivity widgets left `@tc96/ui`. Each one is now a block: install it, and import it from its own folder. `AssetStatWidget`, `BalanceWidget`, `AssetList` and the shared pieces (`WidgetShell`, `Amount`, `StatList`, `ExpandableList` and the others) stay in the package.
+The CRM, Finance, Gamification and Productivity widgets left `@tc96/ui`. Each one is now a block: install it, and import it from its own folder. `Widget`, `WidgetPeriodToggle`, `Amount`, `TrendIndicator` and `ProgressRing` stay in the package; the body content of the widgets ships with the blocks (section 14).
 
 ```bash
 npx @tc96/cli add finance-widget-1
@@ -306,6 +306,9 @@ import { FinanceWidget1 } from '@tc96/blocks/finance/widget/finance-widget-1'
 
 | Before, from `@tc96/ui` | Now | Texts moved to `labels` |
 | --- | --- | --- |
+| `AssetStatWidget` | `finance-widget-8` | `trendLabels` → `trend` |
+| `BalanceWidget` | `finance-widget-9` | `changeLabel` → `change`, `chartLabel` → `chart`, `trendLabels` → `trend` |
+| `AssetList` and `AssetListItem` | `finance-widget-10`, with the rows in `assets` | none |
 | `ActivityFeedWidget` | `crm-widget-1` | `emptyLabel` → `empty`, `listLabel` → `list` |
 | `ContactWidget` | `crm-widget-2` | `activitiesLabel` → `activities`, `emptyLabel` → `empty`, `channelLabels` → `email`, `phone`, `whatsapp` |
 | `DealsWidget` | `crm-widget-3` | `emptyLabel` → `empty`, `listLabel` → `list`, `ownerLabel` → `owner` |
@@ -332,6 +335,24 @@ import { FinanceWidget1 } from '@tc96/blocks/finance/widget/finance-widget-1'
 - Every widget takes `pending`, `error` and `onRetry`. A widget with one record (`crm-widget-2`, `finance-widget-5`, `gamification-widget-2` to `-4`, `productivity-widget-4`) also shows its skeleton until the record arrives.
 - Every widget is at least 320px wide (`min-w-80`). Give the column that much room, or let it scroll.
 - `ShareBar` and `XpMeter` ship with the blocks that draw them and are no longer exported by the package.
+
+## 14. One widget surface
+
+`Widget` is the only surface of a widget, and `@tc96/ui/web/patterns/stats` is gone. Import from `@tc96/ui/web/patterns/widgets`.
+
+| Before | Now |
+| --- | --- |
+| `WidgetShell`, `WidgetFrame` | `Widget` |
+| `MetricWidget` | `Widget` with `Amount` and `TrendIndicator`; for a small chart, `Sparkline` from `@tc96/ui/web/patterns/charts` |
+| `AvatarStack` | `AvatarGroup`, `Avatar` and `AvatarGroupCount` from `@tc96/ui/web/primitives/avatar` |
+
+- `Widget` has `density="comfortable"` by default. `WidgetFrame` and `MetricWidget` had `medium`.
+- `density` is the only scale. The `size` of `MetricWidget` is gone: size the value with `widgetValueClassName`.
+- `ExpandableList` (with `WidgetExpandProps`), `StatList` (with `WidgetStat`) and `MetricPill` (with `MetricPillTone`) left `@tc96/ui`. They are body content, not part of the surface: they ship as source with the widget blocks that use them.
+- `WidgetActivityEntries` stays in the package and lost `expand`: wrap it in `ExpandableList` to collapse the entries.
+- `skeleton` is optional. `Widget` is at least 320px wide only when it has a `title`.
+- From `MetricWidget`: `label` is `title`, or your own text named by `aria-labelledby` in a narrow column; `trailing` is `action`, which needs `title`, or `actions` for a menu; `change`, `changeFormat` and `trendLabels` are `value`, `format` and `labels` of `TrendIndicator`; `lowerIsBetter` goes on `TrendIndicator`.
+- `WidgetPeriodToggle` now draws the `SegmentedControl`. It is still a group of buttons with `aria-pressed`, so a test that finds them by the `button` role does not change.
 
 ## Checklist
 

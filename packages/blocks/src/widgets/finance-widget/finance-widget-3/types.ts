@@ -1,11 +1,11 @@
 import type { AmountFormatOptions } from '@tc96/core/helpers/format'
 import type { ComponentProps, ReactNode } from 'react'
-import type { WidgetExpandProps } from '@tc96/patterns/widgets/shared/expandable-list'
+import type { WidgetExpandProps } from '../../shared/expandable-list'
 import type { WidgetTone } from '@tc96/patterns'
 import type {
   WidgetLoadLabels,
   WidgetLoadProps,
-} from '@tc96/patterns/widgets/shared/widget-frame'
+} from '@tc96/patterns/widgets/shared/widget'
 
 /** One invoice status with its total. */
 export interface InvoiceStatus {

@@ -1,10 +1,10 @@
 import type { ComponentProps, ReactNode } from 'react'
-import type { AvatarStackPerson } from '@tc96/patterns/widgets/shared/avatar-stack'
-import type { WidgetExpandProps } from '@tc96/patterns/widgets/shared/expandable-list'
+import type { WidgetExpandProps } from '../../shared/expandable-list'
 import type {
   WidgetLoadLabels,
   WidgetLoadProps,
-} from '@tc96/patterns/widgets/shared/widget-frame'
+} from '@tc96/patterns/widgets/shared/widget'
+import type { WidgetPerson } from '../../shared/types'
 
 /** A subtask listed in `ProductivityWidget2`. */
 export interface ProjectSubtask {
@@ -57,7 +57,7 @@ export interface ProductivityWidget2Props
    */
   onSubtaskToggle?: (id: string, done: boolean) => void
   /** People working on the project. */
-  people?: readonly AvatarStackPerson[]
+  people?: readonly WidgetPerson[]
   /**
    * Progress as a ratio from 0 to 1. Defaults to the share of done subtasks.
    */

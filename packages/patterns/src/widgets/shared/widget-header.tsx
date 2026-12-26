@@ -1,13 +1,14 @@
 import { CardAction, CardHeader, CardTitle } from '@tc96/primitives/card'
 import type { ReactElement, ReactNode } from 'react'
+import { widgetTextClassName } from './widget-scale'
 
-/** Title row of a widget card, with an optional action on the end. */
+/** Title row of a widget card, with optional controls on the end. */
 export function WidgetHeader({
   action,
   title,
   titleId,
 }: Readonly<{
-  /** Control shown at the end of the header. */
+  /** Controls shown at the end of the header. */
   action?: ReactNode
   /** Heading text. */
   title: ReactNode
@@ -16,7 +17,7 @@ export function WidgetHeader({
 }>): ReactElement {
   return (
     <CardHeader className="grid-rows-1 items-center">
-      <CardTitle className="font-semibold text-base" id={titleId}>
+      <CardTitle className={widgetTextClassName.title} id={titleId}>
         {title}
       </CardTitle>
       {action ? (

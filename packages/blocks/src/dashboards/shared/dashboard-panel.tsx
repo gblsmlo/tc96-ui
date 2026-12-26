@@ -1,12 +1,6 @@
-import {
-  CardAction,
-  CardHeader,
-  CardPanel,
-  CardTitle,
-} from '@tc96/primitives/card'
-import { WidgetShell } from '@tc96/patterns/widgets/shared/widget-shell'
+import { Widget } from '@tc96/patterns/widgets/shared/widget'
+import { cn } from '@tc96/utils'
 import type { ReactNode } from 'react'
-import { useId } from 'react'
 
 export interface DashboardPanelProps {
   /** Element rendered at the end of the panel header. */
@@ -29,23 +23,14 @@ export function DashboardPanel({
   className,
   title,
 }: Readonly<DashboardPanelProps>) {
-  const titleId = useId()
-
   return (
-    <WidgetShell
-      aria-labelledby={titleId}
-      className={className}
+    <Widget
+      action={action}
+      className={cn('min-w-0', className)}
       density="medium"
+      title={title}
     >
-      <CardHeader className="grid-rows-1 items-center">
-        <CardTitle className="font-semibold text-base" id={titleId}>
-          {title}
-        </CardTitle>
-        {action ? (
-          <CardAction className="row-span-1 self-center">{action}</CardAction>
-        ) : null}
-      </CardHeader>
-      <CardPanel className="grid gap-4">{children}</CardPanel>
-    </WidgetShell>
+      {children}
+    </Widget>
   )
 }

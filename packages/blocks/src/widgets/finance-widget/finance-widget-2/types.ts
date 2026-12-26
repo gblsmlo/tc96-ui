@@ -3,7 +3,7 @@ import type { ComponentProps, ReactNode } from 'react'
 import type {
   WidgetLoadLabels,
   WidgetLoadProps,
-} from '@tc96/patterns/widgets/shared/widget-frame'
+} from '@tc96/patterns/widgets/shared/widget'
 
 /** One period of the cash flow chart. */
 export interface CashFlowPoint {

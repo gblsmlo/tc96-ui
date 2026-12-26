@@ -3,11 +3,11 @@ import type {
   ActivityDefinition,
   ActivityEntry,
 } from '@tc96/patterns/activity/core'
-import type { WidgetExpandProps } from '@tc96/patterns/widgets/shared/expandable-list'
+import type { WidgetExpandProps } from '../../shared/expandable-list'
 import type {
   WidgetLoadLabels,
   WidgetLoadProps,
-} from '@tc96/patterns/widgets/shared/widget-frame'
+} from '@tc96/patterns/widgets/shared/widget'
 
 /** Texts of `CrmWidget1`; every key has an English default. */
 export interface CrmWidget1Labels extends WidgetLoadLabels {

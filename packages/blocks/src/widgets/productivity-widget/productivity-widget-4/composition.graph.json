@@ -7,7 +7,7 @@
       "from": "@tc96/blocks/widgets/productivity-widget/productivity-widget-4"
     },
     {
-      "id": "WidgetFrame",
+      "id": "Widget",
       "from": "@tc96/patterns"
     },
     {
@@ -18,12 +18,12 @@
   "edges": [
     {
       "parent": "ProductivityWidget4",
-      "child": "WidgetFrame",
+      "child": "Widget",
       "slot": "children",
       "cardinality": "one"
     },
     {
-      "parent": "WidgetFrame",
+      "parent": "Widget",
       "child": "Button",
       "slot": "children",
       "cardinality": "one"

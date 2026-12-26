@@ -2,30 +2,18 @@ import { afterEach, expect, mock, test } from 'bun:test'
 
 await import('../test/dom')
 
-const { act, cleanup, fireEvent, render, screen, within } =
+const { act, cleanup, fireEvent, render, screen } =
   await import('@testing-library/react')
 const {
   Amount,
-  AvatarStack,
-  ExpandableList,
   ProgressRing,
-  StatList,
   TrendIndicator,
-  WidgetFrame,
+  Widget,
+  widgetGapClassName,
   WidgetPeriodToggle,
-  WidgetShell,
 } = await import('./index')
 
 afterEach(cleanup)
-
-const rows = ['One', 'Two', 'Three', 'Four']
-const list = (shown: readonly string[]) => (
-  <ul>
-    {shown.map((row) => (
-      <li key={row}>{row}</li>
-    ))}
-  </ul>
-)
 
 test('an amount reads as US dollars until a format is passed', () => {
   const { container, rerender } = render(<Amount value={48250.75} />)
@@ -80,93 +68,6 @@ test('a trend takes other words and another format', () => {
   expect(container.textContent).toBe('Fell 2')
 })
 
-test('people past max fold into a count that still names them', () => {
-  render(
-    <AvatarStack
-      aria-label="Team"
-      max={2}
-      people={[
-        { id: 'ana', label: 'Ana Martins' },
-        { id: 'gabriel', label: 'Gabriel Melo' },
-        { id: 'cris', label: 'Cris Lopes' },
-        { id: 'dani', label: 'Dani Reis' },
-      ]}
-    />,
-  )
-  const people = within(
-    screen.getByRole('list', { name: 'Team' }),
-  ).getAllByRole('listitem')
-
-  expect(people.map((person) => person.textContent)).toEqual([
-    'AMAna Martins',
-    'GMGabriel Melo',
-    '+2Cris Lopes, Dani Reis',
-  ])
-})
-
-test('a short list has no button', () => {
-  render(
-    <ExpandableList items={rows} visibleCount={4}>
-      {list}
-    </ExpandableList>,
-  )
-
-  expect(screen.getAllByRole('listitem')).toHaveLength(4)
-  expect(screen.queryByRole('button')).toBeNull()
-})
-
-test('the button receives the number of hidden rows', () => {
-  render(
-    <ExpandableList
-      expandLabel={(hidden) => `${hidden} more`}
-      items={rows}
-      visibleCount={3}
-    >
-      {list}
-    </ExpandableList>,
-  )
-
-  expect(screen.getAllByRole('listitem')).toHaveLength(3)
-  expect(screen.getByRole('button').textContent).toBe('1 more')
-})
-
-test('a controlled list asks to expand and waits for the caller', () => {
-  const onExpandedChange = mock()
-  render(
-    <ExpandableList
-      expanded={false}
-      items={rows}
-      onExpandedChange={onExpandedChange}
-      visibleCount={3}
-    >
-      {list}
-    </ExpandableList>,
-  )
-  fireEvent.click(screen.getByRole('button'))
-
-  expect(onExpandedChange).toHaveBeenCalledTimes(1)
-  expect(onExpandedChange).toHaveBeenCalledWith(true)
-  expect(screen.getAllByRole('listitem')).toHaveLength(3)
-})
-
-test('without a collapse label an expanded list has no button', async () => {
-  await act(async () =>
-    render(
-      <ExpandableList
-        collapseLabel=""
-        defaultExpanded
-        items={rows}
-        visibleCount={3}
-      >
-        {list}
-      </ExpandableList>,
-    ),
-  )
-
-  expect(screen.getAllByRole('listitem')).toHaveLength(4)
-  expect(screen.queryByRole('button')).toBeNull()
-})
-
 test('a ring with no value yet is not a ring at zero', () => {
   const { container } = render(
     <>
@@ -182,27 +83,7 @@ test('a ring with no value yet is not a ring at zero', () => {
   expect(empty?.getAttribute('data-empty')).toBe('true')
 })
 
-test('each stat pairs its label with its value', () => {
-  render(
-    <StatList
-      stats={[
-        { id: 'current', label: 'This month', value: '$12,450' },
-        { id: 'previous', label: 'Last month', value: '$10,230' },
-      ]}
-    />,
-  )
-
-  expect(
-    screen
-      .getAllByRole('term')
-      .map((term) => [term.textContent, term.nextElementSibling?.textContent]),
-  ).toEqual([
-    ['This month', '$12,450'],
-    ['Last month', '$10,230'],
-  ])
-})
-
-test('the active period is pressed and none is without a value', () => {
+test('the active period is pressed and none is without a value', async () => {
   const options = [
     { label: 'Week', value: 'week' },
     { label: 'Month', value: 'month' },
@@ -217,80 +98,77 @@ test('the active period is pressed and none is without a value', () => {
   expect(screen.getByRole('group', { name: 'Period' })).toBeTruthy()
   expect(pressed()).toEqual(['false', 'true'])
 
-  rerender(<WidgetPeriodToggle options={options} />)
+  await act(async () => rerender(<WidgetPeriodToggle options={options} />))
   expect(pressed()).toEqual(['false', 'false'])
 })
 
-test('the shell is a region with the name the caller gives', () => {
-  render(<WidgetShell aria-label="Revenue">$10</WidgetShell>)
+test('a widget is a region with the name the caller gives', () => {
+  render(<Widget aria-label="Revenue">$10</Widget>)
+  const widget = screen.getByRole('region', { name: 'Revenue' })
 
-  expect(screen.getByRole('region', { name: 'Revenue' }).tagName).toBe(
-    'SECTION',
-  )
+  expect(widget.tagName).toBe('SECTION')
+  expect(widget.getAttribute('data-slot')).toBe('card')
+  expect(widget.getAttribute('data-variant')).toBe('card')
+  expect(widget.getAttribute('data-tone')).toBe('default')
 })
 
-test('a widget frame shows one state at a time: loading, error, empty, content', () => {
-  const frame = (props: object) => (
-    <WidgetFrame
-      labels={{ errorTitle: 'No deals loaded', loading: 'Loading deals' }}
-      skeleton={<span data-slot="shape" />}
-      title="Deals"
-      {...props}
-    >
-      <p>Content</p>
-    </WidgetFrame>
-  )
-  const { container, rerender } = render(
-    frame({ empty: 'No deals', error: true, pending: true }),
-  )
-  expect(
-    screen
-      .getByRole('status', { name: 'Loading deals' })
-      .getAttribute('aria-busy'),
-  ).toBe('true')
-  expect(container.querySelector('[data-slot="shape"]')).not.toBeNull()
-  expect(screen.queryByText('No deals loaded')).toBeNull()
+test.each(['card', 'frame'] as const)(
+  'a %s widget shows one state at a time: loading, error, empty, content',
+  (variant) => {
+    const widget = (props: object) => (
+      <Widget
+        labels={{ errorTitle: 'No deals loaded', loading: 'Loading deals' }}
+        skeleton={<span data-slot="shape" />}
+        title="Deals"
+        variant={variant}
+        {...props}
+      >
+        <p>Content</p>
+      </Widget>
+    )
+    const { container, rerender } = render(
+      widget({ empty: 'No deals', error: true, pending: true }),
+    )
+    expect(
+      screen
+        .getByRole('status', { name: 'Loading deals' })
+        .getAttribute('aria-busy'),
+    ).toBe('true')
+    expect(container.querySelector('[data-slot="shape"]')).not.toBeNull()
+    expect(screen.queryByText('No deals loaded')).toBeNull()
 
-  rerender(frame({ empty: 'No deals', error: true }))
-  expect(screen.getByText('No deals loaded')).toBeTruthy()
-  expect(screen.queryByText('No deals')).toBeNull()
+    rerender(widget({ empty: 'No deals', error: true }))
+    expect(screen.getByText('No deals loaded')).toBeTruthy()
+    expect(screen.queryByText('No deals')).toBeNull()
 
-  rerender(frame({ empty: 'No deals' }))
-  expect(screen.getByText('No deals')).toBeTruthy()
-  expect(screen.queryByText('Content')).toBeNull()
+    rerender(widget({ empty: 'No deals' }))
+    expect(screen.getByText('No deals')).toBeTruthy()
+    expect(screen.queryByText('Content')).toBeNull()
 
-  rerender(frame({}))
-  expect(screen.getByText('Content')).toBeTruthy()
-})
+    rerender(widget({}))
+    expect(screen.getByText('Content')).toBeTruthy()
+  },
+)
 
-test('a widget frame offers to retry only when it receives onRetry', () => {
+test('a widget offers to retry only when it receives onRetry', () => {
   const onRetry = mock()
-  const { rerender } = render(
-    <WidgetFrame error skeleton={null} title="Deals" />,
-  )
+  const { rerender } = render(<Widget error title="Deals" />)
   expect(screen.queryByRole('button')).toBeNull()
 
-  rerender(
-    <WidgetFrame error onRetry={onRetry} skeleton={null} title="Deals" />,
-  )
+  rerender(<Widget error onRetry={onRetry} title="Deals" />)
   fireEvent.click(screen.getByRole('button', { name: 'Try again' }))
   expect(onRetry).toHaveBeenCalledTimes(1)
 })
 
-test('a widget frame is named by its title, or by the state without one', () => {
-  const { rerender } = render(
-    <WidgetFrame skeleton={null} title="Deals">
-      Content
-    </WidgetFrame>,
-  )
+test('a widget is named by its title, or by the state without one', () => {
+  const { rerender } = render(<Widget title="Deals">Content</Widget>)
   expect(screen.getByRole('region', { name: 'Deals' })).toBeTruthy()
 
   rerender(
-    <WidgetFrame
+    <Widget
       aria-labelledby="contact-name"
       labels={{ loading: 'Loading the contact' }}
       pending
-      skeleton={null}
     />,
   )
   expect(
@@ -298,9 +176,145 @@ test('a widget frame is named by its title, or by the state without one', () => 
   ).toBeTruthy()
 })
 
-test('a widget frame is at least 320px wide', () => {
-  render(<WidgetFrame className="w-full" skeleton={null} title="Deals" />)
-  expect(screen.getByRole('region', { name: 'Deals' }).className).toContain(
-    'min-w-80',
+test('a framed widget puts the title on the frame and the body in a card', () => {
+  render(
+    <Widget data-widget="delivery" title="Delivery" variant="frame">
+      Content
+    </Widget>,
   )
+  const widget = screen.getByRole('region', { name: 'Delivery' })
+
+  expect(widget.tagName).toBe('SECTION')
+  expect(widget.getAttribute('data-slot')).toBe('card-frame')
+  expect(widget.getAttribute('data-widget')).toBe('delivery')
+  expect(
+    widget.querySelector('[data-slot="card-frame-header"]')?.textContent,
+  ).toBe('Delivery')
+  expect(
+    widget.querySelector('[data-slot="card"] [data-slot="card-panel"]')
+      ?.textContent,
+  ).toBe('Content')
+})
+
+test.each(['card', 'frame'] as const)(
+  'the density of a %s widget sets its card and row gap',
+  (variant) => {
+    const { container, rerender } = render(
+      <Widget aria-label="Deals" variant={variant} />,
+    )
+    const check = (density: 'comfortable' | 'compact' | 'medium') => {
+      expect(screen.getByRole('region').getAttribute('data-density')).toBe(
+        density,
+      )
+      expect(
+        container
+          .querySelector('[data-slot="card"]')
+          ?.getAttribute('data-density'),
+      ).toBe(density)
+      expect(
+        container.querySelector('[data-slot="card-panel"]')?.classList,
+      ).toContain(widgetGapClassName[density])
+    }
+    check('comfortable')
+
+    for (const density of ['compact', 'medium'] as const) {
+      rerender(
+        <Widget aria-label="Deals" density={density} variant={variant} />,
+      )
+      check(density)
+    }
+  },
+)
+
+test('only an inverted widget is wrapped in the dark scope', () => {
+  const { container, rerender } = render(<Widget aria-label="Deals" />)
+  expect(container.querySelector('.dark')).toBeNull()
+
+  rerender(<Widget aria-label="Deals" tone="inverted" />)
+  const widget = screen.getByRole('region', { name: 'Deals' })
+  expect(widget.getAttribute('data-tone')).toBe('inverted')
+  expect(widget.parentElement?.getAttribute('data-slot')).toBe('widget-scope')
+  expect(widget.parentElement?.classList).toContain('dark')
+})
+
+test.each(['card', 'frame'] as const)(
+  'the actions menu of a %s widget follows the action and reports the choice',
+  async (variant) => {
+    const onActionSelect = mock()
+    const widget = (actions: { id: string; label: string }[]) => (
+      <Widget
+        action={<button type="button">Year</button>}
+        actions={actions}
+        actionsLabel="Deal actions"
+        onActionSelect={onActionSelect}
+        title="Deals"
+        variant={variant}
+      />
+    )
+    const { rerender } = render(widget([]))
+    expect(screen.queryByRole('button', { name: 'Deal actions' })).toBeNull()
+
+    rerender(widget([{ id: 'export', label: 'Export' }]))
+    expect(
+      screen
+        .getAllByRole('button')
+        .map(
+          (button) => button.getAttribute('aria-label') ?? button.textContent,
+        ),
+    ).toEqual(['Year', 'Deal actions'])
+
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: 'Deal actions' }))
+    })
+    await act(async () => {
+      fireEvent.click(screen.getByRole('menuitem', { name: 'Export' }))
+    })
+    expect(onActionSelect.mock.calls).toEqual([['export']])
+  },
+)
+
+test('only a titled widget has a minimum width, and className wins', () => {
+  const { rerender } = render(<Widget className="w-full" title="Deals" />)
+  const widget = () => screen.getByRole('region', { name: 'Deals' })
+  expect(widget().classList).toContain('min-w-80')
+  expect(widget().classList).toContain('w-full')
+
+  rerender(<Widget aria-label="Deals" />)
+  expect(widget().classList).not.toContain('min-w-80')
+  expect(widget().classList).toContain('min-w-0')
+
+  rerender(<Widget className="min-w-40" title="Deals" />)
+  expect(widget().classList).toContain('min-w-40')
+  expect(widget().classList).not.toContain('min-w-80')
+})
+
+test('the period toggle is a segmented control that emits only a new period', async () => {
+  const onValueChange = mock()
+  const { container } = await act(async () =>
+    render(
+      <WidgetPeriodToggle
+        onValueChange={onValueChange}
+        options={[
+          { label: 'Week', value: 'week' },
+          { label: 'Month', value: 'month' },
+        ]}
+        value="month"
+      />,
+    ),
+  )
+  expect(
+    screen.getByRole('group', { name: 'Period' }).getAttribute('data-slot'),
+  ).toBe('widget-period-toggle')
+  expect(
+    container.querySelectorAll('[data-slot="segmented-control-item"]'),
+  ).toHaveLength(2)
+  expect(
+    container.querySelector('[data-slot="segmented-control-indicator"]'),
+  ).not.toBeNull()
+
+  fireEvent.click(screen.getByRole('button', { name: 'Month' }))
+  expect(onValueChange).not.toHaveBeenCalled()
+
+  fireEvent.click(screen.getByRole('button', { name: 'Week' }))
+  expect(onValueChange.mock.calls).toEqual([['week']])
 })

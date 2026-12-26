@@ -1,9 +1,9 @@
 import type { ComponentProps, ReactNode } from 'react'
-import type { MetricPillTone } from '@tc96/patterns/widgets/shared/metric-pill'
+import type { MetricPillTone } from '../../shared/metric-pill'
 import type {
   WidgetLoadLabels,
   WidgetLoadProps,
-} from '@tc96/patterns/widgets/shared/widget-frame'
+} from '@tc96/patterns/widgets/shared/widget'
 
 /** A figure shown as a pill in `GamificationWidget3`. */
 export interface ProgressFooterMetric {

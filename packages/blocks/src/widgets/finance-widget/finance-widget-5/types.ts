@@ -1,10 +1,10 @@
 import type { ComponentProps, ReactNode } from 'react'
-import type { WidgetStat } from '@tc96/patterns/widgets/shared/stat-list'
+import type { WidgetStat } from '../../shared/stat-list'
 import type { WidgetTone } from '@tc96/patterns'
 import type {
   WidgetLoadLabels,
   WidgetLoadProps,
-} from '@tc96/patterns/widgets/shared/widget-frame'
+} from '@tc96/patterns/widgets/shared/widget'
 
 /** Texts of `FinanceWidget5`; every key has an English default. */
 export interface FinanceWidget5Labels extends WidgetLoadLabels {

@@ -6,9 +6,9 @@ import { Gauge } from '@tc96/primitives/gauge'
 import { formatAmount } from '@tc96/core/helpers/format'
 import { cn } from '@tc96/utils'
 import { type ReactElement, useId } from 'react'
-import { AvatarStack } from '@tc96/patterns/widgets/shared/avatar-stack'
-import { ExpandableList } from '@tc96/patterns/widgets/shared/expandable-list'
-import { WidgetFrame } from '@tc96/patterns/widgets/shared/widget-frame'
+import { ExpandableList } from '../../shared/expandable-list'
+import { Widget } from '@tc96/patterns/widgets/shared/widget'
+import { PeopleAvatars } from '../../shared/people-avatars'
 import { ProductivityWidget2Skeleton } from './productivity-widget-2-skeleton'
 import { defaultProductivityWidget2Labels } from './labels'
 import type { ProductivityWidget2Props } from './types'
@@ -44,7 +44,7 @@ export function ProductivityWidget2({
   const value = Math.round(Math.min(1, Math.max(0, ratio)) * 100)
 
   return (
-    <WidgetFrame
+    <Widget
       action={action}
       error={error}
       labels={labels}
@@ -144,7 +144,7 @@ export function ProductivityWidget2({
       {people?.length || meta || footer ? (
         <div className="flex items-center justify-between gap-3">
           {people?.length ? (
-            <AvatarStack
+            <PeopleAvatars
               people={people}
               {...(labels.people ? { 'aria-label': labels.people } : {})}
             />
@@ -162,6 +162,6 @@ export function ProductivityWidget2({
         </div>
       ) : null}
       {footer}
-    </WidgetFrame>
+    </Widget>
   )
 }

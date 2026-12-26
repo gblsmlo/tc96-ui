@@ -1,5 +1,4 @@
-import { CardPanel } from '@tc96/primitives/card'
-import { WidgetShell } from '@tc96/patterns/widgets/shared/widget-shell'
+import { Widget } from '@tc96/patterns/widgets/shared/widget'
 import { Skeleton } from '@tc96/primitives/skeleton'
 
 const rowKeys = ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight']
@@ -7,13 +6,13 @@ const rowKeys = ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight']
 /** Loading placeholder of one KPI card. */
 export function KpiSkeleton() {
   return (
-    <WidgetShell density="medium">
-      <CardPanel className="grid gap-3">
+    <Widget density="medium">
+      <div className="grid gap-3">
         <Skeleton className="h-4 w-24" />
         <Skeleton className="h-7 w-32" />
         <Skeleton className="h-3 w-16" />
-      </CardPanel>
-    </WidgetShell>
+      </div>
+    </Widget>
   )
 }
 
@@ -28,12 +27,10 @@ export function PanelSkeleton({
   height?: number
 }>) {
   return (
-    <WidgetShell density="medium" className={className}>
-      <CardPanel className="grid gap-4">
-        <Skeleton className="h-5 w-40" />
-        <Skeleton style={{ height }} />
-      </CardPanel>
-    </WidgetShell>
+    <Widget density="medium" className={className}>
+      <Skeleton className="h-5 w-40" />
+      <Skeleton style={{ height }} />
+    </Widget>
   )
 }
 
@@ -48,13 +45,13 @@ export function TableSkeleton({
   rows?: number
 }>) {
   return (
-    <WidgetShell density="medium" className={className}>
-      <CardPanel className="grid gap-3">
+    <Widget density="medium" className={className}>
+      <div className="grid gap-3">
         <Skeleton className="h-5 w-40" />
         {rowKeys.slice(0, rows).map((key) => (
           <Skeleton className="h-8" key={key} />
         ))}
-      </CardPanel>
-    </WidgetShell>
+      </div>
+    </Widget>
   )
 }

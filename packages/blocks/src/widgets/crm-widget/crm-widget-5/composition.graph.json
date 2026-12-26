@@ -7,12 +7,8 @@
       "from": "@tc96/blocks/widgets/crm-widget/crm-widget-5"
     },
     {
-      "id": "WidgetShell",
+      "id": "Widget",
       "from": "@tc96/patterns"
-    },
-    {
-      "id": "CardPanel",
-      "from": "@tc96/primitives/card"
     },
     {
       "id": "Avatar",
@@ -30,7 +26,7 @@
   "edges": [
     {
       "parent": "CrmWidget5",
-      "child": "WidgetShell",
+      "child": "Widget",
       "slot": "children",
       "cardinality": "one"
     },
@@ -51,12 +47,6 @@
       "child": "Button",
       "slot": "children",
       "cardinality": "many"
-    },
-    {
-      "parent": "WidgetShell",
-      "child": "CardPanel",
-      "slot": "children",
-      "cardinality": "one"
     }
   ],
   "reference": "blocks-widgets-crm-widget--crm-widget-5"

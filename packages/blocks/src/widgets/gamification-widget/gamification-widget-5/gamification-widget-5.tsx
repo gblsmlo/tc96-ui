@@ -4,9 +4,9 @@ import { Gauge } from '@tc96/primitives/gauge'
 import { IconFrame } from '@tc96/primitives/icon-frame'
 import { cn } from '@tc96/utils'
 import type { ReactElement } from 'react'
-import { ExpandableList } from '@tc96/patterns/widgets/shared/expandable-list'
+import { ExpandableList } from '../../shared/expandable-list'
 import type { Quest } from '../shared/types'
-import { WidgetFrame } from '@tc96/patterns/widgets/shared/widget-frame'
+import { Widget } from '@tc96/patterns/widgets/shared/widget'
 import { GamificationWidget5Skeleton } from './gamification-widget-5-skeleton'
 import { defaultGamificationWidget5Labels } from './labels'
 import type { GamificationWidget5Props } from './types'
@@ -48,7 +48,7 @@ export function GamificationWidget5({
     ) : null)
 
   return (
-    <WidgetFrame
+    <Widget
       action={headerAction}
       empty={quests.length ? undefined : labels.empty}
       error={error}
@@ -118,6 +118,6 @@ export function GamificationWidget5({
           </ul>
         )}
       </ExpandableList>
-    </WidgetFrame>
+    </Widget>
   )
 }

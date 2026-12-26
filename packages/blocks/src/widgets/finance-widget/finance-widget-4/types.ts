@@ -5,7 +5,7 @@ import type { MarketShareSegment } from '../shared/share-bar'
 import type {
   WidgetLoadLabels,
   WidgetLoadProps,
-} from '@tc96/patterns/widgets/shared/widget-frame'
+} from '@tc96/patterns/widgets/shared/widget'
 
 /** Texts of `FinanceWidget4`; every key has an English default. */
 export interface FinanceWidget4Labels extends WidgetLoadLabels {
@@ -20,7 +20,7 @@ export interface FinanceWidget4Props
   extends Omit<ComponentProps<'div'>, 'children' | 'title'>, WidgetLoadProps {
   /** Control shown at the end of the header, such as a `WidgetPeriodToggle`, a link or a menu. */
   action?: ReactNode
-  /** Content below the bar, usually an `AssetList`. */
+  /** Content below the bar, usually a list of assets. */
   children?: ReactNode
   /**
    * Intl formatting options for the segment changes. Defaults to a percentage.

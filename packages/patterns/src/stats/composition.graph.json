@@ -1,6 +1,0 @@
-{
-  "pattern": "stats",
-  "nodes": [{ "id": "MetricWidget", "from": "@tc96/patterns" }],
-  "edges": [],
-  "reference": "patterns-stats--default"
-}

@@ -5,7 +5,7 @@ import { Button } from '@tc96/primitives/button'
 import { copyToClipboard } from '@tc96/core/helpers/clipboard'
 import { type DateFormatOptions, formatDate } from '@tc96/core/helpers/date'
 import { cn } from '@tc96/utils'
-import { WidgetFrame } from '@tc96/patterns/widgets/shared/widget-frame'
+import { Widget } from '@tc96/patterns/widgets/shared/widget'
 import { type ReactElement, useId } from 'react'
 import { defaultProductivityWidget4Labels } from './labels'
 import { ProductivityWidget4Skeleton } from './productivity-widget-4-skeleton'
@@ -142,7 +142,7 @@ export function ProductivityWidget4({
   const titleId = useId()
 
   return (
-    <WidgetFrame
+    <Widget
       aria-labelledby={titleId}
       className={className}
       data-widget="upcoming-event"
@@ -222,6 +222,6 @@ export function ProductivityWidget4({
           ) : null}
         </div>
       ) : null}
-    </WidgetFrame>
+    </Widget>
   )
 }

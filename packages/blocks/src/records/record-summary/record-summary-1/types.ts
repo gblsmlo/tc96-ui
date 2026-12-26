@@ -1,9 +1,8 @@
-import type { AvatarStackPerson } from '@tc96/patterns/widgets/shared/avatar-stack'
 import type { ReactNode } from 'react'
 import type {
   WidgetLoadLabels,
   WidgetLoadProps,
-} from '@tc96/patterns/widgets/shared/widget-frame'
+} from '@tc96/patterns/widgets/shared/widget'
 import type { BadgeProps } from '@tc96/primitives/badge'
 
 export type RecordSummary1Accent =
@@ -12,7 +11,16 @@ export type RecordSummary1Accent =
       kind: 'badge'
     }
   | { icon: ReactNode; kind: 'icon' }
-  | { kind: 'people'; people: AvatarStackPerson[] }
+  | {
+      kind: 'people'
+      people: {
+        /** Initials shown without an image; derived from `label` when omitted. */
+        fallback?: string
+        id: string
+        imageUrl?: string
+        label: string
+      }[]
+    }
 
 export interface RecordSummary1Fact {
   accent?: RecordSummary1Accent

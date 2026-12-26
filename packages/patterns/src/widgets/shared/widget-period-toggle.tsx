@@ -1,6 +1,11 @@
 'use client'
 
-import { ToggleGroup, ToggleGroupItem } from '@tc96/primitives/toggle-group'
+import {
+  SegmentedControl,
+  SegmentedControlItem,
+} from '@tc96/primitives/segmented-control'
+import { TogglePrimitive } from '@tc96/primitives/toggle'
+import { ToggleGroupPrimitive } from '@tc96/primitives/toggle-group'
 import type { ReactElement } from 'react'
 import type { WidgetPeriodOption } from '../types'
 
@@ -21,7 +26,7 @@ export interface WidgetPeriodToggleProps<TPeriod extends string = string> {
   value?: TPeriod
 }
 
-/** Toggle group that picks one period for a widget. */
+/** Segmented control that picks one period for a widget. */
 export function WidgetPeriodToggle<TPeriod extends string = string>({
   'aria-label': ariaLabel = 'Period',
   className,
@@ -30,7 +35,7 @@ export function WidgetPeriodToggle<TPeriod extends string = string>({
   value,
 }: Readonly<WidgetPeriodToggleProps<TPeriod>>): ReactElement {
   return (
-    <ToggleGroup
+    <ToggleGroupPrimitive
       aria-label={ariaLabel}
       className={className}
       data-slot="widget-period-toggle"
@@ -38,15 +43,18 @@ export function WidgetPeriodToggle<TPeriod extends string = string>({
         const [period] = next as TPeriod[]
         if (period) onValueChange?.(period)
       }}
-      size="default"
+      render={<SegmentedControl />}
       value={value === undefined ? [] : [value]}
-      variant="default"
     >
       {options.map((option) => (
-        <ToggleGroupItem key={option.value} value={option.value}>
+        <TogglePrimitive
+          key={option.value}
+          render={<SegmentedControlItem />}
+          value={option.value}
+        >
           {option.label}
-        </ToggleGroupItem>
+        </TogglePrimitive>
       ))}
-    </ToggleGroup>
+    </ToggleGroupPrimitive>
   )
 }
