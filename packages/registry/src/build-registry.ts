@@ -8,6 +8,7 @@ import { collectPrompt } from '../../../scripts/assembly-prompt'
 import {
   patternEntries,
   primitiveEntries,
+  uiPackageRoot,
   webBarrelPath,
 } from '../../../scripts/ui-package'
 import { blockEntry } from './catalog'
@@ -41,6 +42,10 @@ for (const layer of ['primitives', 'patterns', 'blocks']) {
   )
   Object.assign(versions, manifest.peerDependencies, manifest.dependencies)
 }
+const { version: releaseVersion } = JSON.parse(
+  await readFile(`${uiPackageRoot}/package.json`, 'utf8'),
+)
+versions[uiPackage] = releaseVersion
 // ui components, hooks, lib and patterns ship in @tc96/ui: a block's import of
 // them becomes an import of webEntry and a dependency on the package, never a
 // file of the item. utils is the consumer's own cn.
@@ -138,10 +143,7 @@ for (const { name, entry } of entries) {
     description,
     categories: domain ? [category, domain] : [category],
     files: sources.sort((a, b) => a.path.localeCompare(b.path)),
-    // @tc96/ui goes unpinned: the consumer takes the version it already has,
-    // or the latest, and the blocks follow the package's semver.
     dependencies: [...external].sort().map((name) => {
-      if (name === uiPackage) return name
       const version = versions[name]
       if (!version) throw new Error(`Missing dependency version: ${name}`)
       return `${name}@${version}`
@@ -371,7 +373,7 @@ await writeFile(
   `${JSON.stringify(
     {
       name: '@tc96/cli',
-      version: '0.34.0',
+      version: releaseVersion,
       description:
         'Installs the tc96 blocks and themes as source into a tc96 monorepo; ui components and patterns come from @tc96/ui.',
       keywords: ['tc96', 'coss', 'react', 'patterns', 'registry', 'cli'],

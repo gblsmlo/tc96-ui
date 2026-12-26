@@ -254,7 +254,7 @@
     },
     "packages/ui": {
       "name": "@tc96/ui",
-      "version": "0.4.0",
+      "version": "0.34.0",
       "devDependencies": {
         "@tc96/core": "workspace:*",
         "@tc96/patterns": "workspace:*",
