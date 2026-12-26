@@ -121,7 +121,7 @@ Regras de desempate, na ordem:
 | Nunca importa | pattern, block | block | outro block | outra page, `AppShell` |
 | Estado | só de interação | só de interação | só de interação (inspector aberto, aba) | os dados da tela e o que está aberto |
 | Textos (padrão em inglês; o consumidor troca cada um) | do consumidor | do consumidor ou `labels` | `labels`, schema ou definição (`BLOCK-14`) | do app |
-| Testes | `play` no Storybook | `play` mais `bun test` em `core.ts` e `lib/` | `play` (axe) e o teste do item no registry | testes do app, com axe |
+| Testes | `play` no Storybook | `play` mais `bun test` em `core.ts` e `lib/` | axe em cada story, sem `play` (`BLOCK-20`), e o teste do item no registry | testes do app, com axe |
 | Nome no registry | nome do COSS | domínio (`record-dialog`) | `BLOCK-05` a `BLOCK-09` (`login-1`) | — |
 | Exemplo | `Button`, `IconFrame` | `collection`, `wizard`, `settings`, `app-shell` | `tasks-1`, `login-1` | `PageTasks` |
 

@@ -1,7 +1,7 @@
 ---
 title: Blocks
 kind: foundation
-version: 2.6.0
+version: 2.7.0
 description: "What a block is, how it is named, when a new number is born, where it lives, what it promises and what a consumer may change, with the BLOCK-* rules. Read before adding, renaming, splitting or reviewing a block."
 origin: tc96-ui
 local-changes: []
@@ -166,7 +166,8 @@ is how a fix reaches every app.
 - **`BLOCK-20` One page per group, one visible story per block.** Groups that
   `BLOCK-05` shortens to the same subject share its page: `Records / Leads` has
   `RecordDialogLeads1` and `RecordPropertiesLeads1`. Each group keeps its story
-  file. Stories of a layout, a state or a behavior stay out of the sidebar.
+  file. A block has no story of a state or a behavior and no `play`: its patterns
+  prove those. A story of a layout stays out of the sidebar.
 - **`BLOCK-21` A block enters or leaves whole.** Its catalog
   entry, story, composition graph and public names change together. A renamed or
   split item answers its old name with the new one.
@@ -178,6 +179,11 @@ is how a fix reaches every app.
   none.
 
 ## 9. History
+
+### 2.7.0
+
+By ADR 0033, `BLOCK-20` no longer lets a block have a story of a state or a
+behavior, nor a `play`.
 
 ### 2.6.0
 
