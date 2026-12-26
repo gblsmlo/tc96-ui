@@ -1,10 +1,14 @@
 import { AppShell } from '@tc96/patterns'
 import { fn } from 'storybook/test'
-import { ComposedShell, type ComposedShellProps } from './app-shell-fixtures'
+import {
+  accountArgs,
+  ComposedShell,
+  type ComposedShellProps,
+} from './app-shell-fixtures'
 import preview from '../../../.storybook/preview'
 
 const meta = preview.type<{ args: ComposedShellProps }>().meta({
-  args: { onOpenChange: fn() },
+  args: { ...accountArgs, onOpenChange: fn() },
   component: AppShell,
   parameters: { layout: 'fullscreen' },
   render: (args) => <ComposedShell {...args} />,

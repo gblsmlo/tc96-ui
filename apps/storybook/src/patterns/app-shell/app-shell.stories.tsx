@@ -22,7 +22,14 @@ import {
   AppShellWorkspaceSwitcher,
 } from '@tc96/patterns'
 import { fn } from 'storybook/test'
-import { breadcrumbs, navigation, user, workspaces } from './app-shell-fixtures'
+import {
+  accountArgs,
+  breadcrumbs,
+  navigation,
+  user,
+  userActions,
+  workspaces,
+} from './app-shell-fixtures'
 import preview from '../../../.storybook/preview'
 import { appShellPtBr } from './fixtures/app-shell-texts.ts'
 
@@ -43,7 +50,11 @@ const meta = preview.meta({
             <AppShellNav groups={navigation} />
           </AppShellSidebarContent>
           <AppShellSidebarFooter>
-            <AppShellUserMenu user={user} />
+            <AppShellUserMenu
+              {...accountArgs}
+              user={user}
+              userActions={userActions}
+            />
           </AppShellSidebarFooter>
         </AppShellSidebar>
         <AppShellMain>

@@ -18,7 +18,7 @@ export interface AppShellSidebarProps {
   children?: ReactNode
   /** Adds a strip on the edge of the sidebar that toggles it on click. */
   edgeToggle?: boolean
-  /** `sidebar` is flush with the edge of the screen, `floating` is a raised card and `inset` raises the main area instead. Defaults to `sidebar`. */
+  /** `sidebar` is flush with the edge of the screen, `floating` is a raised card and `inset` raises the main area instead. Defaults to `inset`. */
   variant?: 'sidebar' | 'floating' | 'inset'
 }
 
@@ -26,7 +26,7 @@ export interface AppShellSidebarProps {
 export function AppShellSidebar({
   children,
   edgeToggle = false,
-  variant,
+  variant = 'inset',
 }: Readonly<AppShellSidebarProps>): ReactElement {
   const { layout } = useAppShellContext('AppShellSidebar')
 
