@@ -1,8 +1,12 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Crm1 as Crm1Block, type Crm1Props } from '@tc96/blocks/data/crm/crm-1'
+import {
+  Crm1 as Crm1Block,
+  type Crm1Props,
+  type CrmContactsRecord,
+} from '@tc96/blocks/data/crm/crm-1'
 import { Crm2 as Crm2Block, type Crm2Props } from '@tc96/blocks/data/crm/crm-2'
 import { Crm3 as Crm3Block, type Crm3Props } from '@tc96/blocks/data/crm/crm-3'
-import { expect, fn, userEvent, within } from 'storybook/test'
+import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
 import { metaComponent } from '../../../test-utils/meta-component.ts'
 import { mountsOnce } from '../../../test-utils/mounts-once.tsx'
 import {
@@ -18,29 +22,44 @@ import {
   leadSavedViews,
   leadTags,
   owners,
-  people,
   savedViews,
   sectors,
   stages,
   stageValues,
   tags,
 } from './fixtures/crm.ts'
+import {
+  contactCountsOf,
+  contactOwners,
+  contactStages,
+  contactTags,
+  contacts,
+} from './fixtures/crm-1-contacts.ts'
+import {
+  companiesResource,
+  contactsResource,
+  type CrmPage,
+  crmHandlers,
+  leadsResource,
+} from './fixtures/crm-api.ts'
+import { CrmScreen } from './fixtures/crm-screen.tsx'
 import { crm1DefinitionPtBr } from './fixtures/crm-1-definition-texts.ts'
 import { crm2DefinitionPtBr } from './fixtures/crm-2-definition-texts.ts'
 import { crm3DefinitionPtBr } from './fixtures/crm-3-definition-texts.ts'
 
 const meta = {
   args: {
-    catalogs: { tags },
-    counts,
+    counts: contactCountsOf(contacts),
     locale: 'pt-BR',
     onAction: fn(),
     onStateChange: fn(),
     pageCount: 1,
-    records: people,
+    records: contacts,
     savedViews,
-    search: '',
-    total: people.length,
+    owners: contactOwners,
+    stages: contactStages,
+    tags: contactTags,
+    total: contacts.length,
   },
   component: metaComponent<Crm1Props>(Crm1Block),
   parameters: {
@@ -77,22 +96,45 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 export const Crm1: Story = {
+  beforeEach: ({ msw }) => {
+    msw.use(...crmHandlers(contactsResource))
+  },
   name: 'Crm1',
   render: (args) => (
-    <Crm1Block definition={crm1DefinitionPtBr} locale="pt-BR" {...args} />
+    <CrmScreen
+      {...args}
+      block={Crm1Block}
+      definition={crm1DefinitionPtBr}
+      resource={contactsResource}
+    />
   ),
+  tags: ['msw'],
 }
 
+const companiesArgs = {
+  catalogs: { sectors, tags },
+  counts,
+  records: companies,
+  search: '',
+  total: companies.length,
+} satisfies Partial<Crm2Props>
+
 export const Crm2: StoryObj<Crm2Props> = {
-  args: {
-    catalogs: { sectors, tags },
-    records: companies,
-    total: companies.length,
+  args: companiesArgs,
+  beforeEach: ({ msw }) => {
+    msw.use(...crmHandlers(companiesResource))
   },
   name: 'Crm2',
   render: (args) => (
-    <Crm2Block definition={crm2DefinitionPtBr} locale="pt-BR" {...args} />
+    <CrmScreen
+      {...args}
+      block={Crm2Block}
+      definition={crm2DefinitionPtBr}
+      resource={companiesResource}
+      searchable
+    />
   ),
+  tags: ['msw'],
 }
 
 type LeadsStory = StoryObj<Crm3Props>
@@ -115,7 +157,22 @@ const leads = {
 // The board's stage grouping would carry into the table; the consumer orders a grouped table by the grouping.
 const leadsTable = { groupBy: null, layout: 'datatable' } as const
 
-export const Crm3: LeadsStory = { ...leads, name: 'Crm3' }
+export const Crm3: LeadsStory = {
+  args: leads.args,
+  beforeEach: ({ msw }) => {
+    msw.use(...crmHandlers(leadsResource))
+  },
+  name: 'Crm3',
+  render: (args) => (
+    <CrmScreen
+      {...args}
+      block={Crm3Block}
+      definition={crm3DefinitionPtBr}
+      resource={leadsResource}
+    />
+  ),
+  tags: ['msw'],
+}
 
 export const LeadsTable: LeadsStory = {
   ...leads,
@@ -123,14 +180,15 @@ export const LeadsTable: LeadsStory = {
   tags: ['!dev', '!autodocs'],
 }
 
-const [firstContact] = people
+const [firstContact] = contacts
 const [firstLead] = boardLeads
 
-export const SearchReportsTheEvent: Story = {
-  args: { definition: crm1DefinitionPtBr },
+export const SearchReportsTheEvent: StoryObj<Crm2Props> = {
+  args: companiesArgs,
+  render: (args) => <Crm2Block definition={crm2DefinitionPtBr} {...args} />,
   play: async ({ args, canvasElement }) => {
     const search = within(canvasElement).getByRole('searchbox', {
-      name: 'Buscar pessoas',
+      name: 'Buscar empresas',
     })
     await userEvent.type(search, 'Ana{Enter}')
     await expect(args.onAction).toHaveBeenCalledOnce()
@@ -141,6 +199,100 @@ export const SearchReportsTheEvent: Story = {
     })
   },
   tags: ['!dev', '!autodocs'],
+}
+
+export const ContactsRowChangesTheStage: Story = {
+  args: { definition: crm1DefinitionPtBr, records: [firstContact] },
+  play: async ({ args, canvasElement }) => {
+    await userEvent.click(
+      await within(canvasElement).findByRole('combobox', {
+        name: 'Etapa: Cliente',
+      }),
+    )
+    await userEvent.click(
+      await screen.findByRole('option', { name: 'Em negociação' }),
+    )
+    await expect(args.onAction).toHaveBeenCalledOnce()
+    await expect(args.onAction).toHaveBeenCalledWith({
+      field: 'stageId',
+      id: firstContact.id,
+      type: 'edit',
+      value: 'negociacao',
+    })
+  },
+  tags: ['!dev', '!autodocs'],
+}
+
+export const ContactsCardOffersWhatBelongsToIt: Story = {
+  args: {
+    defaultState: { groupBy: 'stage', layout: 'kanban' },
+    definition: crm1DefinitionPtBr,
+    records: [firstContact],
+  },
+  play: async ({ args, canvasElement }) => {
+    const { id, name, relatedCounts } = firstContact
+    const canvas = within(canvasElement)
+    const choose = async (menu: string, item: string) => {
+      await userEvent.click(await canvas.findByRole('button', { name: menu }))
+      await userEvent.click(await screen.findByRole('menuitem', { name: item }))
+      await waitFor(() => expect(screen.queryByRole('menu')).toBeNull())
+    }
+    await choose(`Tarefas de ${name}: ${relatedCounts.task}`, 'Criar tarefa')
+    await expect(args.onAction).toHaveBeenLastCalledWith({
+      event: 'createRelated',
+      payload: { id, kind: 'task' },
+      type: 'event',
+    })
+    await choose(
+      `Documentos de ${name}: ${relatedCounts.document}`,
+      'Ver todos os documentos',
+    )
+    await expect(args.onAction).toHaveBeenLastCalledWith({
+      event: 'viewRelated',
+      payload: { id, kind: 'document' },
+      type: 'event',
+    })
+    await expect(args.onAction).toHaveBeenCalledTimes(2)
+  },
+  tags: ['!dev', '!autodocs'],
+}
+
+export const ContactsKeepAChangeOnTheServer: Story = {
+  ...Crm1,
+  name: undefined,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    const rowOf = async () =>
+      within(
+        (await canvas.findByText(firstContact.name)).closest(
+          'tr',
+        ) as HTMLElement,
+      )
+    await userEvent.click(
+      (await rowOf()).getByRole('combobox', { name: 'Etapa: Cliente' }),
+    )
+    await userEvent.click(await screen.findByRole('option', { name: 'Lead' }))
+    await waitFor(() => expect(screen.queryByRole('listbox')).toBeNull())
+    const leadsOnTheServer = new URLSearchParams({
+      query: JSON.stringify({
+        filters: { stage: 'lead' },
+        page: 1,
+        pageSize: null,
+        search: '',
+        sort: null,
+        view: null,
+      }),
+    })
+    await waitFor(async () => {
+      const saved = await fetch(`${contactsResource.path}?${leadsOnTheServer}`)
+      const { records } = (await saved.json()) as CrmPage<CrmContactsRecord>
+      expect(records.map((record) => record.id)).toContain(firstContact.id)
+    })
+    await expect(
+      (await rowOf()).getByRole('combobox', { name: 'Etapa: Lead' }),
+    ).toBeVisible()
+  },
+  tags: ['msw', '!dev', '!autodocs'],
 }
 
 export const LeadsColumnCreatesInStage: LeadsStory = {
@@ -174,11 +326,11 @@ export const ContactsReloading: Story = {
     await expectRecordsStayWhileReloading(
       canvasElement,
       firstContact.name,
-      'Carregando pessoas',
+      'Carregando contatos',
     )
     await expectBulkActionsDisabled(
       canvasElement,
-      'Ações das pessoas selecionadas',
+      'Ações dos contatos selecionados',
       'Limpar seleção',
     )
   },
@@ -223,11 +375,14 @@ export const ContactsMountOnceInTheTable: Story = {
   tags: ['!dev', '!autodocs'],
 }
 
-export const ContactsMountOnceInTheList: Story = {
-  args: { definition: crm1DefinitionPtBr },
+export const ContactsMountOnceInTheKanban: Story = {
+  args: {
+    definition: crm1DefinitionPtBr,
+    defaultState: { groupBy: 'stage', layout: 'kanban' },
+  },
   ...mountsOnce(pendingArgs, {
-    footer: true,
-    mode: 'list',
+    footer: false,
+    mode: 'kanban',
     recordText: firstContact.name,
   }),
   tags: ['!dev', '!autodocs'],

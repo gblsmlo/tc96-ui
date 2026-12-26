@@ -1,5 +1,6 @@
 export * from '../shared/crm-contacts-options'
 export type * from '../shared/types'
+export type * from './types'
 export { Crm1, type Crm1Props } from './crm-1'
 export { crm1Definition } from './crm-1-definition'
 export { crm1Parts } from './crm-1-parts'

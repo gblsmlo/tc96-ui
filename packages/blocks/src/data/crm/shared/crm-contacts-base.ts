@@ -1,29 +1,16 @@
-import { collectionType } from '@tc96/patterns/collection/core'
 import {
   crmContactsArchivedChoices,
   crmContactsLeadStatuses,
   crmContactsSorts,
-  crmContactsVariants,
 } from './crm-contacts-options'
 
 export const crmContactsBase = {
-  layouts: {
-    list: {
-      fields: [
-        { id: 'phone', width: 'w-40' },
-        { id: 'tags', width: 'w-20' },
-      ],
-    },
-    datatable: true,
-  },
-  views: { items: crmContactsVariants, saved: true },
   sorts: crmContactsSorts,
   filters: {
     archived: { options: crmContactsArchivedChoices, icon: 'archived' },
     tags: { options: 'tags', multiple: true, icon: 'tags' },
     lead: { options: crmContactsLeadStatuses, icon: 'lead' },
   },
-  events: { search: collectionType<string>() },
   create: {},
   pagination: true,
   pageSizes: [10, 20, 50],

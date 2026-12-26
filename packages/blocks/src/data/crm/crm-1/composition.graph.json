@@ -11,10 +11,6 @@
       "from": "@tc96/patterns"
     },
     {
-      "id": "CollectionSearchField",
-      "from": "@tc96/patterns"
-    },
-    {
       "id": "TextProperty",
       "from": "@tc96/patterns"
     },
@@ -23,20 +19,26 @@
       "from": "@tc96/patterns"
     },
     {
-      "id": "IconFrame",
-      "from": "@tc96/primitives/icon-frame"
+      "id": "SelectProperty",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "KanbanCard",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "PersonProperty",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "Menu",
+      "from": "@tc96/primitives/menu"
     }
   ],
   "edges": [
     {
       "parent": "Crm1",
       "child": "Collection",
-      "slot": "children",
-      "cardinality": "one"
-    },
-    {
-      "parent": "Crm1",
-      "child": "CollectionSearchField",
       "slot": "children",
       "cardinality": "one"
     },
@@ -54,7 +56,25 @@
     },
     {
       "parent": "Crm1",
-      "child": "IconFrame",
+      "child": "SelectProperty",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Crm1",
+      "child": "KanbanCard",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Crm1",
+      "child": "PersonProperty",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Crm1",
+      "child": "Menu",
       "slot": "children",
       "cardinality": "many"
     }

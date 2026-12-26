@@ -8,6 +8,7 @@ import {
   crmContactsLabels,
   crmContactsTexts,
 } from '../shared/crm-contacts-base'
+import { crmContactsVariants } from '../shared/crm-contacts-options'
 import type { CrmContactsCompany } from '../shared/types'
 
 export const crm2Definition = defineCollection({
@@ -18,6 +19,17 @@ export const crm2Definition = defineCollection({
     key: 'id',
     label: 'name',
   },
+  layouts: {
+    list: {
+      fields: [
+        { id: 'phone', width: 'w-40' },
+        { id: 'tags', width: 'w-20' },
+      ],
+    },
+    datatable: true,
+  },
+  views: { items: crmContactsVariants, saved: true },
+  events: { search: collectionType<string>() },
   columns: [
     { id: 'name', size: 280, loading: 'title' },
     { id: 'phone', size: 200, loading: 'text' },

@@ -42,6 +42,7 @@ describe('crm definitions', () => {
   it('stay React-free across their module graph', () => {
     for (const file of [
       './crm-1/crm-1-definition.ts',
+      './crm-1/types.ts',
       './crm-2/crm-2-definition.ts',
       './crm-3/crm-3-definition.ts',
       './crm-3/crm-3-options.ts',
@@ -68,7 +69,13 @@ describe('crm definitions', () => {
       propertyLabels.tags,
       propertyLabels.dueDate,
     ])
-    expect(widen(crm1Definition.labels.columns.tags)).toBe(propertyLabels.tags)
+    const { kind, stage, tags } = crm1Definition.labels.columns
+    expect(widen(crm1Definition.texts.owner)).toBe(propertyLabels.owner)
+    expect(widen([kind, stage, tags])).toEqual([
+      propertyLabels.type,
+      propertyLabels.stage,
+      propertyLabels.tags,
+    ])
     expect(widen(crm2Definition.labels.columns.tags)).toBe(propertyLabels.tags)
     for (const contacts of [crm1Definition, crm2Definition]) {
       expect(widen(contacts.labels.filters.tags)).toBe(propertyLabels.tags)
@@ -78,6 +85,17 @@ describe('crm definitions', () => {
         won: stateLabels.won,
       })
     }
+  })
+
+  it('opens the contacts on the table with everyone and groups the board by stage', () => {
+    const start = initialCollectionState(crm1Definition)
+    expect(start.layout).toBe('datatable')
+    expect(start.view).toBeNull()
+    const board = nextCollectionState(crm1Definition, start, {
+      layout: 'kanban',
+      type: 'layout',
+    })
+    expect(board.groupBy).toBe('stage')
   })
 
   it('opens the leads on the board by stage and groups it by stage when entered without a grouping', () => {
