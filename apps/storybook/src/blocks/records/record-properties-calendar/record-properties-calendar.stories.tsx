@@ -30,9 +30,3 @@ type Story = StoryObj<typeof meta>
 export const RecordPropertiesCalendar1: Story = {
   name: 'RecordPropertiesCalendar1',
 }
-
-export const WithoutLabelIcons: Story = {
-  args: { labelIcons: false },
-  name: 'Without label icons',
-  tags: ['!dev'],
-}

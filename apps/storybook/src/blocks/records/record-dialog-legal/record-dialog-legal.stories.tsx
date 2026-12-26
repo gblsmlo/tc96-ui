@@ -8,9 +8,7 @@ import {
   recordDialogLegal1Divisions,
   recordDialogLegal1HeldNumber,
   recordDialogLegal1Lawyers,
-  recordDialogLegal1Lookup,
   recordDialogLegal1MatterPhases,
-  recordDialogLegal1OabReady,
   recordDialogLegal1Owners,
   recordDialogLegal1Phases,
   recordDialogLegal1Subjects,
@@ -55,27 +53,4 @@ type Story = StoryObj<typeof meta>
 
 export const RecordDialogLegal1: Story = {
   name: 'RecordDialogLegal1',
-}
-
-export const ManualLawsuit: Story = {
-  args: { source: 'manual' },
-  name: 'Manual lawsuit',
-  tags: ['!dev'],
-}
-
-export const LawsuitByNumber: Story = {
-  args: { lookup: recordDialogLegal1Lookup, source: 'number' },
-  name: 'Lawsuit by number',
-  tags: ['!dev'],
-}
-
-export const LawsuitByOab: Story = {
-  args: { oab: recordDialogLegal1OabReady, source: 'oab' },
-  name: 'Lawsuit by OAB',
-  tags: ['!dev'],
-}
-
-export const Matter: Story = {
-  args: { kind: 'matter' },
-  tags: ['!dev'],
 }
