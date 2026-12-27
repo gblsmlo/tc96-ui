@@ -43,7 +43,7 @@ export function ChatRecentList<T extends { id: string }>({
           <Button
             onClick={() => setExpanded(!expanded)}
             size="sm"
-            variant="ghost"
+            variant="secondary"
           >
             {expanded ? labels.showLess : labels.showMore}
           </Button>

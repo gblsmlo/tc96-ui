@@ -47,7 +47,7 @@ export function SettingsModule1({
         <SettingsSectionHeader
           actions={
             onBrowseMore ? (
-              <Button onClick={onBrowseMore} size="sm" variant="outline">
+              <Button onClick={onBrowseMore} size="sm" variant="secondary">
                 {labels.browseMore}
               </Button>
             ) : undefined
