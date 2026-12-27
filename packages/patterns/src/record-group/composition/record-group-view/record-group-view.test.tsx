@@ -132,6 +132,32 @@ describe('list items', () => {
     ).toBe('var(--success-foreground)')
   })
 
+  test.each([
+    ['frame', 'size-6'],
+    ['plain', 'size-4'],
+  ] as const)(
+    'with a %s icon, a checkbox and a spinner take the width of the icon',
+    (iconVariant, size) => {
+      const { container } = render(
+        <RecordGroupView
+          schema={{ ...listSchema, icon: 'contract', iconVariant }}
+          value={[
+            { ...invoice, checked: false },
+            { ...invoice, id: 'sending', pending: true },
+          ]}
+        />,
+      )
+
+      expect(
+        container.querySelector('[data-slot=checkbox]')?.parentElement
+          ?.classList,
+      ).toContain(size)
+      expect(
+        container.querySelector('[role=status]')?.parentElement?.classList,
+      ).toContain(size)
+    },
+  )
+
   test('with actions, the title still opens the item', () => {
     const onItemOpen = mock()
     render(

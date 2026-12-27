@@ -12,7 +12,7 @@ import {
   MenuSubTrigger,
   MenuTrigger,
 } from '@tc96/primitives/menu'
-import type { ReactElement } from 'react'
+import { type ReactElement, useRef } from 'react'
 import type {
   RecordGroupActionMenuItem,
   RecordGroupActionMenuProps,
@@ -62,13 +62,29 @@ export function RecordGroupActionMenu({
   items,
   label,
   onSelect,
+  selectOnClose = false,
+  triggerRef,
 }: Readonly<RecordGroupActionMenuProps>): ReactElement | null {
+  const chosen = useRef<Parameters<typeof onSelect>>(undefined)
   if (items.length === 0) return null
 
+  const choose = (...choice: Parameters<typeof onSelect>) => {
+    if (selectOnClose) chosen.current = choice
+    else onSelect(...choice)
+  }
+
   return (
-    <Menu>
+    <Menu
+      onOpenChangeComplete={(open) => {
+        const choice = chosen.current
+        chosen.current = undefined
+        // Base UI gives the focus back to the trigger in a microtask after the popup unmounts.
+        if (!open && choice) setTimeout(() => onSelect(...choice))
+      }}
+    >
       <MenuTrigger
         disabled={disabled}
+        ref={triggerRef}
         render={<RecordGroupAction icon={icon} label={label} />}
       />
       <MenuPopup
@@ -89,7 +105,7 @@ export function RecordGroupActionMenu({
                 icon={Icon}
                 key={id}
                 label={text}
-                onChoose={(value) => onSelect(id, value)}
+                onChoose={(value) => choose(id, value)}
                 options={item.options}
                 value={item.value}
               />
@@ -98,7 +114,7 @@ export function RecordGroupActionMenu({
             <MenuItem
               disabled={item.disabled}
               key={id}
-              onClick={() => onSelect(id)}
+              onClick={() => choose(id)}
               variant={destructive ? 'destructive' : 'default'}
             >
               {Icon ? <Icon aria-hidden="true" /> : null}
