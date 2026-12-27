@@ -276,6 +276,8 @@ export interface RecordGroupViewProps<
   className?: string
   /** When false, the group has no trigger and stays open. */
   collapsible?: boolean
+  /** Places the chevron after the title (`"end"`, the default) or before it (`"start"`). */
+  chevron?: 'end' | 'start'
   /** Replaces the count of a list, such as the total when only one page is loaded; `false` hides it. */
   count?: number | false
   /** Sets whether an uncontrolled group starts open. */

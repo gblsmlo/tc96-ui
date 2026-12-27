@@ -146,6 +146,7 @@ export function RecordGroupView<S extends RecordGroupDefinition>(
       onOpenChange={props.onOpenChange}
       open={props.open}
       title={schema.title}
+      chevron={props.chevron}
       variant={props.variant}
     >
       {hasEntries ? (
