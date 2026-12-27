@@ -33,6 +33,8 @@ export type ChatMessageProps = Omit<
     author?: ReactNode
     /** Avatar beside an incoming message. The column is kept for a `grouped` message, which leaves it empty so bubbles stay aligned. */
     avatar?: ReactNode
+    /** What the top of the avatar lines up with: the `content`, such as the bubble, or the `author` line above it, for an answer with no bubble, whose author then starts at the edge of the content. Defaults to `content`. */
+    avatarAlign?: 'author' | 'content' | undefined
     /** Marks a message that continues a run from the same author: no author line and no avatar, and the bubble has every corner rounded. */
     grouped?: boolean
     /** Hides the author, avatar and bubble (`invisible`) but keeps their space, for the original while a copy of it is shown elsewhere. */
@@ -59,6 +61,7 @@ export function ChatMessage({
   side,
   author,
   avatar,
+  avatarAlign = 'content',
   grouped = false,
   lifted = false,
   children,
@@ -76,12 +79,22 @@ export function ChatMessage({
   return (
     <ChatMessageLayout align={own ? 'end' : 'start'} {...props}>
       {!own && !grouped && author && (
-        <ChatMessageHeader className={lifted ? 'invisible' : undefined}>
+        <ChatMessageHeader
+          className={cn(
+            avatarAlign === 'author' && 'px-0',
+            lifted && 'invisible',
+          )}
+        >
           {author}
         </ChatMessageHeader>
       )}
       {!own && avatar && (
-        <ChatMessageAvatar className={lifted ? 'invisible' : undefined}>
+        <ChatMessageAvatar
+          className={cn(
+            avatarAlign === 'author' && 'row-span-2 row-start-1',
+            lifted && 'invisible',
+          )}
+        >
           {!grouped && avatar}
         </ChatMessageAvatar>
       )}

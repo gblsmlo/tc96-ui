@@ -33,7 +33,7 @@ export function ChatMessageLayout({
   })
 }
 
-/** The avatar slot, 32px wide, aligned with the content row. */
+/** The avatar slot, 32px wide, aligned with the content row unless `className` places it on another. */
 export function ChatMessageAvatar({
   className,
   ...props
