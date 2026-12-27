@@ -147,7 +147,7 @@ export function CrmWidget8({
         ) : null
       }
       data-widget="contact-relationship"
-      density="medium"
+      density="compact"
       error={error}
       labels={labels}
       onRetry={onRetry}
