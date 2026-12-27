@@ -1,0 +1,129 @@
+import { readdir, readFile, rm, writeFile } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { json, packUi, run, saveReport } from './consumer'
+
+// The packed @tc96/ui/native typechecks and bundles for Android and iOS in an
+// Expo app outside the monorepo, and Uniwind compiles the classes of its
+// built JavaScript.
+const tarball = await packUi()
+const storybook = JSON.parse(
+  await readFile('apps/storybook-native/package.json', 'utf8'),
+)
+const versions: Record<string, string> = {
+  ...storybook.dependencies,
+  ...storybook.devDependencies,
+}
+const pick = (names: string[]) =>
+  Object.fromEntries(names.map((name) => [name, versions[name]]))
+
+const root = join(tmpdir(), 'tc96-consumers', 'consumer-native')
+await rm(root, { recursive: true, force: true })
+await json(join(root, 'package.json'), {
+  name: 'tc96-consumer-native',
+  private: true,
+  main: 'index.tsx',
+  dependencies: {
+    '@tc96/ui': `file:${tarball}`,
+    ...pick(['expo', 'react', 'react-native', 'tailwindcss', 'uniwind']),
+  },
+  devDependencies: pick(['@types/react', 'typescript']),
+})
+await json(join(root, 'app.json'), {
+  expo: {
+    name: 'consumer-native',
+    slug: 'consumer-native',
+    platforms: ['android', 'ios'],
+  },
+})
+await json(join(root, 'tsconfig.json'), {
+  compilerOptions: {
+    target: 'ES2022',
+    lib: ['ES2023'],
+    module: 'ESNext',
+    moduleResolution: 'Bundler',
+    jsx: 'react-jsx',
+    strict: true,
+    skipLibCheck: true,
+    noEmit: true,
+    types: ['expo/types', 'uniwind/types'],
+  },
+  include: ['index.tsx'],
+})
+await writeFile(
+  join(root, 'metro.config.js'),
+  `const { getDefaultConfig } = require('expo/metro-config')
+const { withUniwindConfig } = require('uniwind/metro')
+
+module.exports = withUniwindConfig(getDefaultConfig(__dirname), {
+  cssEntryFile: './global.css',
+})
+`,
+)
+await writeFile(
+  join(root, 'global.css'),
+  `@import 'tailwindcss';
+@import 'uniwind';
+@import '@tc96/ui/native/theme.css';
+`,
+)
+await writeFile(
+  join(root, 'index.tsx'),
+  `import './global.css'
+import { Button, Text } from '@tc96/ui/native'
+import { nativeThemes } from '@tc96/ui/native/themes'
+import { registerRootComponent } from 'expo'
+import { View } from 'react-native'
+import { Uniwind } from 'uniwind'
+
+const finple = nativeThemes.finple
+if (finple) Uniwind.updateCSSVariables('light', finple.light)
+
+function App() {
+  return (
+    <View className="flex-1 bg-background">
+      <Text size="3xl">Consumer app</Text>
+      <Button loading variant="destructive-outline">Save</Button>
+    </View>
+  )
+}
+
+registerRootComponent(App)
+`,
+)
+
+run(['bun', 'install', '--no-save'], root)
+run(['node_modules/.bin/tsc', '--noEmit', '-p', '.'], root)
+run(
+  [
+    'node_modules/.bin/expo',
+    'export',
+    '--platform',
+    'android',
+    '--platform',
+    'ios',
+    '--no-bytecode',
+    '--output-dir',
+    'dist',
+  ],
+  root,
+)
+
+const sizes: Record<string, number> = {}
+for (const platform of ['android', 'ios']) {
+  const folder = join(root, 'dist/_expo/static/js', platform)
+  const file = (await readdir(folder)).find((name) => name.endsWith('.js'))
+  if (!file) throw new Error(`Expo wrote no ${platform} bundle in ${folder}`)
+  const bundle = await readFile(join(folder, file), 'utf8')
+  sizes[platform] = bundle.length
+  for (const [what, found] of [
+    ['a class of the button', bundle.includes('"bg-popover":[{entries:')],
+    ['a class of the text', bundle.includes('"text-3xl":[{entries:')],
+    ['the default theme', bundle.includes('"--color-popover":')],
+  ] as const)
+    if (!found) throw new Error(`The ${platform} bundle is missing ${what}`)
+}
+
+const report = { passed: true, tarball, consumer: root, bundle: sizes }
+await saveReport('consumer-native', report)
+console.log(report)

@@ -1,0 +1,5 @@
+{
+  "extends": "../../packages/native/tsconfig.json",
+  "compilerOptions": { "types": ["expo/types", "uniwind/types"] },
+  "include": [".rnstorybook/**/*"]
+}

@@ -1,0 +1,26 @@
+{
+  "name": "@tc96/storybook-native",
+  "private": true,
+  "main": ".rnstorybook/index.tsx",
+  "scripts": {
+    "dev": "STORYBOOK_ENABLED=true expo start",
+    "bundle": "STORYBOOK_ENABLED=true expo export --platform android --platform ios --output-dir dist",
+    "typecheck": "sb-rn-get-stories && tsc --noEmit"
+  },
+  "dependencies": {
+    "@storybook/react-native": "11.0.1",
+    "@storybook/react-native-ui-lite": "11.0.1",
+    "@tc96/native": "workspace:*",
+    "expo": "58.1.5",
+    "react": "19.3.0",
+    "react-native": "0.88.2",
+    "react-native-safe-area-context": "5.11.1",
+    "storybook": "^11.0.1",
+    "tailwindcss": "4.3.3",
+    "uniwind": "1.14.1"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.0",
+    "typescript": "6.0.3"
+  }
+}

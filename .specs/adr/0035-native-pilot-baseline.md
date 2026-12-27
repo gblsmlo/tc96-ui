@@ -23,7 +23,9 @@
 - O dono escolhe entre Uniwind e `StyleSheet` depois de Button e Text, antes de Input, Checkbox e Card.
 - `uniwind` e `@rn-primitives/*` são peers opcionais de `@tc96/ui`, como o `react-native`.
 - Só o Checkbox usa o rn-primitives; os outros quatro usam os componentes do React Native.
-- O build gera as cores dos temas já resolvidas para a entrada `native`, num formato que serve ao Uniwind e ao `StyleSheet`.
+- `bun run themes:build` gera as cores e os raios dos temas com valores finais (`packages/native/src/theme.css` e `themes.ts`), num formato que serve ao Uniwind e ao `StyleSheet`. As fontes dos presets ficam de fora: no celular, uma fonte precisa ser carregada pelo app.
+- O app do piloto é um Storybook para React Native, `apps/storybook-native`, em Expo 58 e na interface leve (`@storybook/react-native-ui-lite`), que dispensa `reanimated` e `gesture-handler`. Ele vem da fase 6 para o piloto (dono, 2026-12-27). As stories ficam ao lado de cada componente, em `packages/native`.
+- `bun run test:consumer:native` prova o pacote publicado num app Expo fora do repositório.
 - A conferência visual é no aparelho do dono, com o Expo Go.
 - A fase é feita na branch `feat/native`, que entra em `main` só quando a fase termina.
 
@@ -36,8 +38,10 @@ A versão do React está na [decisão 0006](../../docs/decisions/0006-react-19-3
 | Manter o Expo SDK 54 | Nenhum app do dono o usa |
 | Escolher o Uniwind depois dos cinco componentes | Se ele reprovar, os cinco são refeitos |
 | `uniwind` e `@rn-primitives/*` em `dependencies` | Todo app web os instalaria |
+| Um app de teste com telas próprias | Seria descartado quando o Storybook chegasse |
+| `@storybook/react-native-web-vite`, no navegador | Usa o React Native Web e não prova como o componente fica no celular |
 
 ## Consequences
 
 - **Gains:** o piloto roda nas versões dos apps que vão usá-lo; a escolha do estilo custa no máximo dois componentes refeitos.
-- **Costs:** o app nativo instala os peers à mão; `feat/native` precisa receber a `main` enquanto a fase durar.
+- **Costs:** a instalação do repositório passa a trazer o Expo e o React Native; o app nativo instala os peers à mão; `feat/native` precisa receber a `main` enquanto a fase durar.

@@ -56,8 +56,10 @@ await json(join(root, 'tsconfig.json'), {
 })
 await mkdir(join(root, 'src'), { recursive: true })
 await writeFile(join(root, 'src/css.d.ts'), "declare module '*.css'\n")
+// A web app has no React Native; test-consumer-native.ts proves those entries.
 const entries = Object.entries(published.exports).filter(
-  ([, target]) => typeof target === 'object',
+  ([subpath, target]) =>
+    typeof target === 'object' && !subpath.startsWith('./native'),
 )
 await writeFile(
   join(root, 'src/entries.ts'),
