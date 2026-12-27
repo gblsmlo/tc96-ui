@@ -9,12 +9,14 @@ import { presetsCss, themeRegistryItem } from './themes'
 test('scopes a preset to its data-theme-preset, twincan also to :root', () => {
   const css = presetsCss([twincan, stone], twincan)
   expect(css).toStartWith(':root,\n[data-theme-preset="twincan"] {')
-  expect(css).toContain('.dark,\n.dark [data-theme-preset="twincan"] {')
+  expect(css).toContain(
+    '.dark,\n.dark [data-theme-preset="twincan"],\n[data-theme-preset="twincan"] .dark {',
+  )
   expect(css).toContain(
     ':root[data-theme-preset="stone"],\n[data-theme-preset="stone"] {',
   )
   expect(css).toContain(
-    '.dark[data-theme-preset="stone"],\n.dark [data-theme-preset="stone"] {',
+    '.dark[data-theme-preset="stone"],\n.dark [data-theme-preset="stone"],\n[data-theme-preset="stone"] .dark {',
   )
 })
 
