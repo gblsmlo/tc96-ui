@@ -13,20 +13,20 @@ import { RecordSingleDocuments } from '../../shared/record-single/record-single-
 import { RecordSingleError } from '../../shared/record-single/record-single-error'
 import { RecordSingleTitle } from '../../shared/record-single/record-single-header'
 import {
-  type RecordSingleLeads1Schemas,
-  recordSingleLeads1Schemas,
+  type RecordSingleCrm1Schemas,
+  recordSingleCrm1Schemas,
 } from './schema-ui'
-import type { RecordSingleLeads1Props } from './types'
+import type { RecordSingleCrm1Props } from './types'
 
 /**
- * The page of one lead. It has the properties and, under a line, what the lead is about, what waits for the user and the latest activity, with the documents closed in the sidebar and, under them, what the lead became, who to call, where it came from and how long the first answer took. More activities load in place through `onActivityLoadMore`. It never fetches; `pending`, then `error`, take precedence.
+ * The page of one record of a CRM, such as a lead, a deal or an opportunity. It has the properties and, under a line, what the record is about, what waits for the user and the activity, with the documents closed in the sidebar and, under them, the records it relates to, who to call, where it came from and how long the first answer took. The activity is the one of the lawsuit: newest first, with only what is new counted in its title and its filters, grouping and sort in the menu of its header; more of it loads in place through `onActivityLoadMore`. It never fetches; `pending`, then `error`, take precedence.
  */
-export function RecordSingleLeads1({
+export function RecordSingleCrm1({
   schemas: schemasProp,
   ...props
-}: Readonly<RecordSingleLeads1Props>) {
+}: Readonly<RecordSingleCrm1Props>) {
   const schemas = (schemasProp ??
-    recordSingleLeads1Schemas) as RecordSingleLeads1Schemas
+    recordSingleCrm1Schemas) as RecordSingleCrm1Schemas
   const {
     activities = [],
     className,
@@ -71,7 +71,7 @@ export function RecordSingleLeads1({
             {...group('documents')}
             viewAllLabel={labels.viewAll}
           />
-          <RecordGroupView {...group('outcome')} />
+          <RecordGroupView {...group('related')} />
           <RecordGroupView {...group('contact')} />
           <RecordGroupView {...group('origin')} />
           <RecordGroupView {...group('firstContact')} />
@@ -91,8 +91,10 @@ export function RecordSingleLeads1({
         <RecordSingleActivity
           {...feed}
           collapsible
+          count={undefined}
           defaultOpen={false}
           entries={activities}
+          foldUpdates={false}
           labels={labels}
           onComment={onComment}
           onReply={onReply}

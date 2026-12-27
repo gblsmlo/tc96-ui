@@ -2,41 +2,108 @@ import type { RecordSingleContacts2Props } from '@tc96/blocks/records/record-sin
 import {
   bruno,
   marina,
-  money,
   options,
-  overdueAlert,
   overdueAttention,
   owners,
 } from '../../shared/record-single/record-single-data.ts'
 
+export const companyActivitySeenAt = '2026-11-18T10:00:00.000Z'
+
+export const companyActivities: NonNullable<
+  RecordSingleContacts2Props['activities']
+> = [
+  {
+    actor: bruno,
+    at: '2026-11-18T12:50:00.000Z',
+    body: 'O Caio quer resolver a rescisão com o fornecedor ainda este mês.',
+    id: 'supplier',
+    kind: 'comment',
+  },
+  {
+    at: '2026-11-18T11:15:00.000Z',
+    body: 'Bom dia! Segue o contrato com o fornecedor. Quais são os próximos passos?',
+    connector: 'email',
+    id: 'termination',
+    kind: 'connector',
+    object: 'Contrato com o fornecedor, de Caio Ferraz',
+    state: 'unanswered',
+    verb: 'recebeu',
+  },
+  {
+    actor: marina,
+    at: '2026-11-13T17:45:00.000Z',
+    body: 'A nova sócia passa a responder pelos contratos a partir de dezembro.',
+    id: 'partner',
+    kind: 'comment',
+  },
+  {
+    actor: marina,
+    at: '2026-11-12T14:00:00.000Z',
+    id: 'lead',
+    kind: 'action',
+    object: 'Rescisão com fornecedor',
+    verb: 'abriu o lead',
+  },
+  {
+    actor: bruno,
+    at: '2026-11-11T13:20:00.000Z',
+    id: 'person',
+    kind: 'action',
+    subject: 'Lívia Andrade',
+    verb: 'vinculou',
+  },
+  {
+    actor: bruno,
+    at: '2026-11-11T13:10:00.000Z',
+    id: 'email',
+    kind: 'action',
+    subject: 'E-mail',
+    verb: 'alterou',
+  },
+  {
+    at: '2026-10-05T12:00:00.000Z',
+    body: 'Olá, Caio. Segue o relatório do consultivo de setembro.',
+    connector: 'email',
+    id: 'report',
+    kind: 'connector',
+    object: 'Relatório de setembro, para Caio Ferraz',
+    state: 'answered',
+    verb: 'enviou',
+  },
+  {
+    actor: bruno,
+    at: '2026-09-08T14:10:00.000Z',
+    id: 'contract',
+    kind: 'action',
+    subject: 'Consultivo mensal 2026/018',
+    verb: 'cadastrou',
+  },
+  {
+    actor: bruno,
+    at: '2026-09-08T13:40:00.000Z',
+    id: 'bylaws',
+    kind: 'action',
+    object: 'Contrato social.pdf',
+    verb: 'anexou',
+  },
+  {
+    actor: marina,
+    at: '2026-09-01T12:10:00.000Z',
+    id: 'caio',
+    kind: 'action',
+    subject: 'Caio Ferraz',
+    verb: 'vinculou',
+  },
+  {
+    actor: marina,
+    at: '2026-09-01T12:00:00.000Z',
+    id: 'created',
+    kind: 'action',
+    verb: 'criou o contato',
+  },
+]
+
 export const company = {
-  activities: [
-    {
-      actor: marina,
-      at: '2026-11-13T17:45:00.000Z',
-      body: 'A nova sócia passa a responder pelos contratos a partir de dezembro.',
-      id: 'partner',
-      kind: 'comment',
-    },
-    {
-      actor: bruno,
-      at: '2026-11-11T13:20:00.000Z',
-      id: 'person',
-      kind: 'action',
-      subject: 'Lívia Andrade',
-      verb: 'vinculou',
-    },
-    {
-      actor: bruno,
-      at: '2026-09-08T14:10:00.000Z',
-      id: 'contract',
-      kind: 'action',
-      subject: 'Consultivo mensal 2026/018',
-      verb: 'cadastrou',
-    },
-  ],
-  activitySeenAt: '2026-11-13T18:00:00.000Z',
-  alerts: { money: overdueAlert },
   attention: [{ ...overdueAttention, meta: 'R$ 850,00' }],
   groups: {
     address: {
@@ -46,14 +113,6 @@ export const company = {
       state: 'SP',
       street: 'Avenida Exemplo',
     },
-    contracts: [
-      {
-        badge: { label: 'Ativo', status: 'success' },
-        id: 'advisory',
-        text: '08/09/2026',
-        title: 'Consultivo mensal 2026/018',
-      },
-    ],
     documents: [
       { id: 'bylaws', text: '08/09/2026', title: 'Contrato social.pdf' },
       { id: 'proxy', text: '08/09/2026', title: 'Procuração.pdf' },
@@ -66,7 +125,6 @@ export const company = {
         title: 'Rescisão com fornecedor',
       },
     ],
-    money,
     people: [
       {
         badge: { label: 'Principal' },
@@ -78,7 +136,7 @@ export const company = {
     ],
     record: {
       createdAt: '2026-09-01T12:00:00.000Z',
-      updatedAt: '2026-11-13T17:45:00.000Z',
+      updatedAt: '2026-11-18T12:50:00.000Z',
     },
   },
   properties: {

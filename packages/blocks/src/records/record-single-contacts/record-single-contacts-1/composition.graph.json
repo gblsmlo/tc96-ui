@@ -65,6 +65,14 @@
     {
       "id": "Composer",
       "from": "@tc96/patterns"
+    },
+    {
+      "id": "RichTextEditor",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "RecordPropertyValue",
+      "from": "@tc96/patterns"
     }
   ],
   "edges": [
@@ -129,12 +137,6 @@
       "cardinality": "one"
     },
     {
-      "parent": "RecordGroup",
-      "child": "RecordGroupView",
-      "slot": "children",
-      "cardinality": "one"
-    },
-    {
       "parent": "SingleShell",
       "child": "RecordGroupView",
       "slot": "sidebar",
@@ -181,6 +183,24 @@
       "child": "Button",
       "slot": "footer",
       "cardinality": "many"
+    },
+    {
+      "parent": "SingleShell",
+      "child": "RichTextEditor",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SingleShell",
+      "child": "Skeleton",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "RecordProperties",
+      "child": "RecordPropertyValue",
+      "slot": "render",
+      "cardinality": "one"
     }
   ],
   "reference": "blocks-records-contacts-single--record-single-contacts-1"

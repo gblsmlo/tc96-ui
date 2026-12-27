@@ -669,21 +669,21 @@ export const blockCatalog = {
     category: 'records',
     title: 'Person Page',
     description:
-      'The page of one person: contracts, leads and activity, with money, documents and companies in the sidebar.',
+      'The page of one person: a rich text about them and the activity, with a profile card, the address, campaigns and documents in the sidebar.',
     domain: 'crm',
   },
   'record-single-contacts-2': {
     category: 'records',
     title: 'Company Page',
     description:
-      'The page of one company: its people, contracts, leads and activity, with money and documents in the sidebar.',
+      'The page of one company: its people, leads and activity, with a profile card, the address and documents in the sidebar.',
     domain: 'crm',
   },
-  'record-single-leads-1': {
+  'record-single-crm-1': {
     category: 'records',
-    title: 'Lead Page',
+    title: 'CRM Record Page',
     description:
-      'The page of one lead: what waits for an answer and its activity, with documents and origin in the sidebar.',
+      'The page of one CRM record, such as a lead or a deal: what waits for an answer and its activity, with documents, related records and origin in the sidebar.',
     domain: 'crm',
   },
   'record-single-legal-1': {

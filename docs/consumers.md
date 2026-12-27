@@ -161,7 +161,7 @@ import { Jobs1 } from '@tc96/blocks/application/jobs/jobs-1'
 - `record-properties-legal-1` Legal Case Properties
 - `record-properties-projects-1` Project Properties
 - `record-single-contacts-1` Person Page · `record-single-contacts-2` Company Page
-- `record-single-leads-1` Lead Page
+- `record-single-crm-1` CRM Record Page
 - `record-single-legal-1` Lawsuit Page
 - `record-single-tasks-1` Task Page
 - `record-summary-1` Record Summary

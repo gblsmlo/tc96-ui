@@ -3,4 +3,8 @@ export {
   type RecordSingleContacts1Schemas,
   recordSingleContacts1Schemas,
 } from './schema-ui'
-export type { RecordSingleContacts1Props } from './types'
+export type {
+  RecordSingleContacts1Labels,
+  RecordSingleContacts1Notes,
+  RecordSingleContacts1Props,
+} from './types'

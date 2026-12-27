@@ -20,7 +20,7 @@ import {
 import type { RecordSingleTasks1Props } from './types'
 
 /**
- * The page of one task, whole on one screen: the properties and, under a line, what it asks for, the sub-tasks, what waits for the user and the activity with its comment field, with the documents in the sidebar. It never fetches; `pending`, then `error`, take precedence.
+ * The page of one task, whole on one screen: the properties and, under a line, what it asks for, the sub-tasks, what waits for the user and the activity with its comment field, with the documents in the sidebar. The activity is the one of the lawsuit: newest first, with only what is new counted in its title and its filters, grouping and sort in the menu of its header. It never fetches; `pending`, then `error`, take precedence.
  */
 export function RecordSingleTasks1({
   schemas: schemasProp,
@@ -81,20 +81,24 @@ export function RecordSingleTasks1({
           {description}
         </Text>
       ) : null}
-      {subtasks && !pending ? (
-        <ChecklistGroup
-          {...subtasks}
-          locale={feed.locale}
-          timeZone={feed.timeZone}
-        />
-      ) : null}
       <div className="flex flex-col gap-4 pt-4">
+        {subtasks && !pending ? (
+          <ChecklistGroup
+            chevron="start"
+            density="sm"
+            {...subtasks}
+            locale={feed.locale}
+            timeZone={feed.timeZone}
+          />
+        ) : null}
         <RecordSingleAttention {...attention} labels={labels} />
         <RecordSingleActivity
           {...feed}
           collapsible
+          count={undefined}
           defaultOpen={false}
           entries={activities}
+          foldUpdates={false}
           labels={labels}
           onComment={onComment}
           onReply={onReply}

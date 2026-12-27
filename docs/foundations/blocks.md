@@ -1,7 +1,7 @@
 ---
 title: Blocks
 kind: foundation
-version: 2.8.0
+version: 2.8.1
 description: "What a block is, how it is named, when a new number is born, where it lives, what it promises and what a consumer may change, with the BLOCK-* rules. Read before adding, renaming, splitting or reviewing a block."
 origin: tc96-ui
 local-changes: []
@@ -165,8 +165,8 @@ is how a fix reaches every app.
   that of the category. Code two categories need becomes a pattern, or a helper
   when it draws nothing.
 - **`BLOCK-20` One page per group, one visible story per block.** Groups that
-  `BLOCK-05` shortens to the same subject share its page: `Records / Leads` has
-  `RecordDialogLeads1`, `RecordSingleLeads1` and `RecordPropertiesLeads1`. Each
+  `BLOCK-05` shortens to the same subject share its page: `Records / Tasks` has
+  `RecordDialogTasks1` and `RecordSingleTasks1`. Each
   group keeps its story file. A block has no story of a state or a behavior and no `play`: its patterns
   prove those. A story of a layout stays out of the sidebar.
 - **`BLOCK-21` A block enters or leaves whole.** Its catalog
@@ -180,6 +180,11 @@ is how a fix reaches every app.
   none.
 
 ## 9. History
+
+### 2.8.1
+
+The example of `BLOCK-20` follows the catalog: `RecordSingleLeads1` became
+`RecordSingleCrm1`, so the example is the page of `Tasks`.
 
 ### 2.8.0
 
