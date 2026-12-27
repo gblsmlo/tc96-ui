@@ -1,0 +1,27 @@
+---
+title: SearchInput
+description: Um campo de busca com lupa, no React Native.
+---
+
+# SearchInput
+
+```tsx
+import { SearchInput } from '@tc96/ui/native'
+
+<SearchInput
+  aria-label="Search songs"
+  onChangeText={setQuery}
+  placeholder="Search songs"
+  value={query}
+/>
+```
+
+| Prop | Valores | Padrão |
+| --- | --- | --- |
+| `variant` | `default`, `outline` (sem fundo) | `default` |
+| `size` | `sm`, `default`, `lg` | `default` |
+| `icon` | troca a lupa | lupa |
+
+- Aceita as props do [`Input`](./input). O texto de exemplo não é um nome: passe `aria-label`.
+- A tecla de busca do teclado chama `onSubmitEditing`.
+- O botão de limpar dentro do campo aparece só no iOS.

@@ -1,0 +1,50 @@
+---
+title: SettingsSection
+description: Um cartão de configurações com uma linha para cada uma, no React Native.
+---
+
+# SettingsSection
+
+```tsx
+import {
+  SelectProperty,
+  SettingsRow,
+  SettingsSection,
+  SettingsSectionDescription,
+  SettingsSectionHeader,
+  SettingsSectionTitle,
+} from '@tc96/ui/native'
+
+<SettingsSection
+  header={
+    <SettingsSectionHeader>
+      <SettingsSectionTitle>Appearance</SettingsSectionTitle>
+      <SettingsSectionDescription>How the app looks.</SettingsSectionDescription>
+    </SettingsSectionHeader>
+  }
+>
+  <SettingsRow
+    title="Theme"
+    trailing={
+      <SelectProperty
+        ariaLabel="Theme"
+        onValueChange={setTheme}
+        options={themes}
+        value={theme}
+      />
+    }
+  />
+</SettingsSection>
+```
+
+| Prop de `SettingsRow` | O que faz |
+| --- | --- |
+| `title`, `description` | os textos |
+| `leading` | um ícone antes do título |
+| `trailing` | o controle ou o valor, no fim da linha |
+
+- O controle precisa do próprio nome: o título da linha não dá nome a ele.
+- As linhas são filhas diretas da seção, que desenha a linha entre elas.
+- `SettingsSectionTitle` com `level={3}` é menor, para um grupo dentro de outra seção.
+- Para uma linha que abre outra tela, use [`List`](./list) com `variant="plain"`.
+- Os campos por schema e o grupo que abre e fecha existem só na web.
