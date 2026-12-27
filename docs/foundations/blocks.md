@@ -1,7 +1,7 @@
 ---
 title: Blocks
 kind: foundation
-version: 2.7.1
+version: 2.8.0
 description: "What a block is, how it is named, when a new number is born, where it lives, what it promises and what a consumer may change, with the BLOCK-* rules. Read before adding, renaming, splitting or reviewing a block."
 origin: tc96-ui
 local-changes: []
@@ -63,8 +63,9 @@ A name is a group and a number: `Tasks2`, `RecordDialogTasks1`.
   belongs to the group `record-dialog-tasks`. The catalog sidebar shows the group
   in full words, in the same singular or plural: `Document Editor`. An acronym
   counts as a word: `CRM` is `crm`. A `record-dialog-<subject>`, a
-  `record-properties-<subject>`, a `settings-<subject>`, a `<subject>-dashboard`
-  and a `<subject>-widget` group show only the subject, `Records / Tasks`,
+  `record-properties-<subject>`, a `record-single-<subject>`, a
+  `settings-<subject>`, a `<subject>-dashboard` and a `<subject>-widget` group
+  show only the subject, `Records / Tasks`,
   `Settings / Account`, `Dashboards / Finance` and `Widgets / Finance`, and the
   story below keeps the full name,
   `RecordDialogTasks1`.
@@ -165,8 +166,8 @@ is how a fix reaches every app.
   when it draws nothing.
 - **`BLOCK-20` One page per group, one visible story per block.** Groups that
   `BLOCK-05` shortens to the same subject share its page: `Records / Leads` has
-  `RecordDialogLeads1` and `RecordPropertiesLeads1`. Each group keeps its story
-  file. A block has no story of a state or a behavior and no `play`: its patterns
+  `RecordDialogLeads1`, `RecordSingleLeads1` and `RecordPropertiesLeads1`. Each
+  group keeps its story file. A block has no story of a state or a behavior and no `play`: its patterns
   prove those. A story of a layout stays out of the sidebar.
 - **`BLOCK-21` A block enters or leaves whole.** Its catalog
   entry, story, composition graph and public names change together. A renamed or
@@ -179,6 +180,11 @@ is how a fix reaches every app.
   none.
 
 ## 9. History
+
+### 2.8.0
+
+`BLOCK-05` also shortens `record-single-<subject>`, the page of one record, to its
+subject, so it joins the page its subject already has by ADR 0030.
 
 ### 2.7.1
 

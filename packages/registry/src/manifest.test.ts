@@ -69,7 +69,11 @@ test('selects blocks once, each with its companions', () => {
     'jobs-1',
     'login-1',
   ])
-  expect(selectItems(['legal-1'])).toEqual(['legal-1', 'record-dialog-legal-1'])
+  expect(selectItems(['legal-1'])).toEqual([
+    'legal-1',
+    'record-dialog-legal-1',
+    'record-single-legal-1',
+  ])
   expect(selectItems(['tasks-1', 'tasks-2'])).toEqual([
     'tasks-1',
     'record-dialog-tasks-1',
@@ -78,6 +82,7 @@ test('selects blocks once, each with its companions', () => {
   expect(selectItems(['record-dialog-legal-1', 'legal-1'])).toEqual([
     'record-dialog-legal-1',
     'legal-1',
+    'record-single-legal-1',
   ])
 })
 test('installs each finance block with the record dialogs of its records', () => {
