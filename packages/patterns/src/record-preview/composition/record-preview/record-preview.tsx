@@ -2,7 +2,6 @@
 
 import { ArrowsOutSimpleIcon, XIcon } from '@phosphor-icons/react'
 import { Button } from '@tc96/primitives/button'
-import { StateSurface } from '@tc96/patterns/state-surface/composition/state-surface/state-surface'
 import {
   Sheet,
   SheetClose,
@@ -17,42 +16,8 @@ import type * as React from 'react'
 import { useRef } from 'react'
 import { RecordPreviewAction } from '../../components/record-preview-action'
 import { RecordPreviewMoreMenu } from '../../components/record-preview-more-menu'
-import type { RecordPreviewProps, RecordPreviewStatusLabels } from '../../core'
-
-function RecordPreviewStatusBody({
-  labels,
-  onRetry,
-  status,
-}: Readonly<{
-  labels: RecordPreviewStatusLabels
-  onRetry?: () => void
-  status: 'error' | 'not-found'
-}>): React.ReactElement {
-  if (status === 'error') {
-    return (
-      <StateSurface
-        actions={
-          onRetry ? (
-            <Button onClick={onRetry} size="sm" variant="outline">
-              {labels.retry}
-            </Button>
-          ) : undefined
-        }
-        description={labels.errorDescription}
-        kind="error"
-        title={labels.errorTitle}
-      />
-    )
-  }
-
-  return (
-    <StateSurface
-      description={labels.notFoundDescription}
-      kind="not-found"
-      title={labels.notFoundTitle}
-    />
-  )
-}
+import { RecordPreviewStatusBody } from '../../components/record-preview-status-body'
+import type { RecordPreviewProps } from '../../core'
 
 /** A modal sheet on the right that previews a record: the title, a description, the more, open and close actions, a scrolling panel and an optional footer. It owns no data; the consumer controls `open` and passes the content as `children`. */
 export function RecordPreview({

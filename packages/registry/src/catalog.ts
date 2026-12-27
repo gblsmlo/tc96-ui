@@ -53,6 +53,13 @@ export const blockCatalog = {
     description:
       'One row per release, with its date and a badge per kind of change.',
   },
+  'customer-conversation-1': {
+    category: 'application',
+    title: 'Customer Support Inbox',
+    description:
+      'Conversations with customers from every channel in views, the open one with replies and private notes, and the contact in a fixed panel of tabs.',
+    domain: 'support',
+  },
   'flow-1': {
     category: 'application',
     title: 'Automation Workflow Editor',
