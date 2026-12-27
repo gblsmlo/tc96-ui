@@ -100,6 +100,9 @@ export const itemCompanions: Partial<Record<ItemName, ItemName[]>> = {
   'legal-1': ['record-dialog-legal-1', 'record-single-legal-1'],
   'record-single-contacts-1': ['crm-widget-8'],
   'record-single-contacts-2': ['crm-widget-8'],
+  'record-single-crm-2': ['crm-widget-8'],
+  'record-single-crm-3': ['crm-widget-8'],
+  'record-single-crm-4': ['crm-widget-9'],
   'tasks-1': ['record-dialog-tasks-1'],
   'tasks-2': ['record-dialog-tasks-1'],
 }

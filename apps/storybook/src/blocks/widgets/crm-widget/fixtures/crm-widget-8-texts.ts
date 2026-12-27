@@ -9,6 +9,7 @@ const labels: CrmWidget8Labels = {
   calls: 'Ligações',
   chart: 'Interações por mês',
   clearFilters: 'Limpar filtros',
+  email: 'E-mail',
   empty: 'Nenhuma interação',
   errorTitle: 'Não foi possível carregar o relacionamento',
   filter: 'Filtrar interações',
@@ -16,8 +17,10 @@ const labels: CrmWidget8Labels = {
   loading: 'Carregando o relacionamento',
   meetings: 'Reuniões',
   messages: 'Mensagens',
+  phone: 'Ligar',
   stats: 'Resumo',
   tasks: 'Tarefas',
+  whatsapp: 'WhatsApp',
 }
 
 export const crmWidget8PtBr = { labels }

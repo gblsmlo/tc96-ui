@@ -74,7 +74,7 @@
       "parent": "Widget",
       "child": "Button",
       "slot": "children",
-      "cardinality": "one"
+      "cardinality": "many"
     },
     {
       "parent": "Widget",
