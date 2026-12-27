@@ -309,3 +309,103 @@ test('each change by the user gives the values, on a step before the last', asyn
   })
   expect(onValuesChange).toHaveBeenCalledTimes(1)
 })
+
+const sectioned = defineRecordDialog({
+  defaults: ['reference', 'folder'],
+  headline: { title: { label: 'Title' } },
+  key: 'sectioned',
+  properties: [
+    { id: 'reference', kind: 'text', label: 'Reference' },
+    { id: 'folder', kind: 'text', label: 'Folder' },
+  ],
+  sections: [
+    { id: 'main', label: 'Main', properties: ['reference', 'number'] },
+    { id: 'place', label: 'Place', properties: ['warning', 'folder'] },
+  ],
+  slots: [{ id: 'number', label: 'Number' }, { id: 'warning' }],
+  texts,
+})
+
+test('sections show together, with their slots in place', async () => {
+  await show({
+    schema: sectioned,
+    slots: { number: <input aria-label="Number" /> },
+  })
+
+  expect(
+    screen
+      .getAllByRole('heading', { level: 2 })
+      .map(({ textContent }) => textContent),
+  ).toEqual(['New document', 'Main', 'Place'])
+  expect(screen.queryByRole('textbox', { name: 'Number' })).not.toBeNull()
+  expect(document.querySelector('[data-slot="record-dialog-slot"]')).toBeNull()
+})
+
+const typeTitle = (value: string) =>
+  act(async () => {
+    fireEvent.change(screen.getByRole('textbox', { name: 'Title' }), {
+      target: { value },
+    })
+  })
+
+const titleText = () =>
+  (screen.getByRole('textbox', { name: 'Title' }) as HTMLInputElement).value
+
+test('values from the app fill their fields and keep what was typed', async () => {
+  const onValuesChange = mock()
+  const onCreate = mock()
+  const props = { onCreate, onValuesChange, schema: sectioned }
+  const rerender = await show(props)
+  await typeTitle('Lease ')
+  expect(onValuesChange.mock.calls.at(-1)?.[0].title).toBe('Lease ')
+
+  await rerender({ ...props, values: { title: 'Lease ' } })
+  expect(titleText()).toBe('Lease ')
+
+  await rerender({
+    ...props,
+    values: { reference: 'LA-2041', title: 'Lease ' },
+  })
+  expect(screen.queryByDisplayValue('LA-2041')).not.toBeNull()
+  expect(onValuesChange).toHaveBeenCalledTimes(1)
+
+  await submit()
+  expect(onCreate.mock.calls[0]?.[0]).toMatchObject({
+    reference: 'LA-2041',
+    title: 'Lease',
+  })
+})
+
+test('a change made while saving is refused', async () => {
+  let fail!: (error: Error) => void
+  await show({
+    onCreate: () =>
+      new Promise<void>((_, reject) => {
+        fail = reject
+      }),
+  })
+  await typeTitle('Lease')
+  await submit()
+  await typeTitle('Other')
+  expect(titleText()).toBe('Lease')
+
+  await act(async () => fail(new Error('Refused')))
+  await typeTitle('Other')
+  expect(titleText()).toBe('Other')
+})
+
+test('the notice comes before the headline and the ancestors before the title', async () => {
+  await show({
+    notice: <p>Nothing to import</p>,
+    titleAncestor: ['Documents', 'Leases'],
+  })
+  const text = screen.getByRole('dialog').textContent ?? ''
+
+  expect(text).toContain('DocumentsLeasesNew document')
+  expect(
+    screen
+      .getByText('Nothing to import')
+      .compareDocumentPosition(screen.getByRole('textbox', { name: 'Title' })) &
+      Node.DOCUMENT_POSITION_FOLLOWING,
+  ).toBeTruthy()
+})

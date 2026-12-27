@@ -11,6 +11,7 @@ import type {
 import type { PropertyVariant } from '../properties/shared/property-surface'
 import type {
   RecordDialogDefinition,
+  RecordDialogSlotIdOf,
   RecordDialogTexts,
   RecordDialogValue,
 } from './lib/record-dialog-schema'
@@ -64,8 +65,8 @@ export interface RecordDialogProps {
   submittingLabel?: string
   /** Sets the title, which names the dialog. */
   title: ReactNode
-  /** Sets a muted ancestor before a chevron, as `ancestor › title`; without it only the title shows. */
-  titleAncestor?: string
+  /** Sets a muted ancestor before a chevron, as `ancestor › title`, or a trail of them; without it only the title shows. */
+  titleAncestor?: string | readonly string[]
 }
 
 export interface RecordDialogHeadlineProps {
@@ -152,6 +153,8 @@ export interface RecordDialogFormProps<
   icons?: RecordPropertyIconMap
   /** Sets the body: `inline` puts the values side by side under the headline, `row` gives each property a labeled row, `bar` puts the values in a bar between the headline and `children`. The property icon sits inside the value, never beside the label. Defaults to `inline`. */
   layout?: RecordDialogFormLayout
+  /** Renders content over the headline, such as why an import found nothing. */
+  notice?: ReactNode
   /** Sets the start of the footer, before the previous button and the create-more switch, such as a button that goes back to the screen that opened the form. */
   footerStart?: ReactNode
   /** BCP 47 locale of the dates. */
@@ -160,7 +163,7 @@ export interface RecordDialogFormProps<
   onCreate: (values: RecordDialogValue<S>) => void | Promise<void>
   /** Called with `false` when the dialog asks to close. */
   onOpenChange: (open: boolean) => void
-  /** Called with all the current values after each change by the user, on any step, such as to load what the picked contract needs. New `defaultValues` do not call it. */
+  /** Called with all the current values after each change by the user, on any step, such as to load what the picked contract needs. The texts are as typed; `onCreate` gets them trimmed. New `defaultValues` or `values` do not call it. */
   onValuesChange?: (values: RecordDialogValue<S>) => void
   /** Called with the shown property ids when the user adds or removes one, so the app can store the choice. */
   onVisibleChange?: (visible: readonly RecordPropertyIdOf<S>[]) => void
@@ -174,6 +177,8 @@ export interface RecordDialogFormProps<
   >
   /** Sets the schema written with `defineRecordDialog`. */
   schema: S
+  /** Sets the content of each slot of the schema, by slot id; a slot without content does not show. */
+  slots?: Readonly<Partial<Record<RecordDialogSlotIdOf<S>, ReactNode>>>
   /** Controls the width of the popup: 448px, 672px or 896px, with a 544px minimum height for `"large"`. */
   size?: RecordDialogSize
   /** Disables the submit from the current values, for a rule the schema cannot describe, such as an amount that is not fully divided yet. */
@@ -190,8 +195,10 @@ export interface RecordDialogFormProps<
   validate?: (
     values: RecordDialogValue<S>,
   ) => Readonly<Partial<Record<RecordPropertyIdOf<S>, string>>> | null
-  /** Sets a muted ancestor before the title, as `ancestor › title`. */
-  titleAncestor?: string
+  /** Sets a muted ancestor before the title, as `ancestor › title`, or a trail of them. */
+  titleAncestor?: string | readonly string[]
+  /** Sets values from the app while the dialog is open, such as what a lookup found: each time one changes, its field takes it and the rest of the form stays. Give back what `onValuesChange` reports to control the whole form. */
+  values?: Partial<RecordDialogValue<S>>
   /** Sets the look of the property values; without it, the schema's `variant`, else `badge`. */
   variant?: PropertyVariant
 }
@@ -211,6 +218,8 @@ export {
   type RecordDialogMoneyTitleField,
   type RecordDialogProperty,
   type RecordDialogSchema,
+  type RecordDialogSlot,
+  type RecordDialogSlotIdOf,
   type RecordDialogTextField,
   type RecordDialogTexts,
   type RecordDialogTitleField,

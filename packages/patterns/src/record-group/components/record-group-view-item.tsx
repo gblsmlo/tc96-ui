@@ -92,7 +92,7 @@ function ItemActions({
   )
 }
 
-function ItemMeta({ badge, text }: Readonly<RecordGroupListItem>) {
+function ItemMeta({ badge, text, textTitle }: Readonly<RecordGroupListItem>) {
   return (
     <span className="flex min-w-0 items-center justify-end gap-2">
       {badge ? (
@@ -100,7 +100,7 @@ function ItemMeta({ badge, text }: Readonly<RecordGroupListItem>) {
           {badge.label}
         </RecordStatusBadge>
       ) : null}
-      {text ? <RecordGroupMutedText text={text} /> : null}
+      {text ? <RecordGroupMutedText text={text} title={textTitle} /> : null}
     </span>
   )
 }
@@ -118,7 +118,7 @@ function ItemLeading({
   onCheckedChange?: (checked: boolean) => void
   schema: RecordGroupListDefinition
 }>) {
-  const { checkDisabled, checked, pending, person, title } = item
+  const { checkDisabled, checked, pending, person } = item
   const Icon = resolveRecordGroupIcon(item.icon ?? schema.icon, icons)
 
   if (pending)
@@ -131,7 +131,7 @@ function ItemLeading({
     return (
       <span className="relative z-10 flex size-6 items-center justify-center">
         <Checkbox
-          aria-label={`${checkLabel}: ${title}`}
+          aria-label={`${checkLabel}: ${item.actionsName ?? item.title}`}
           checked={checked}
           disabled={checkDisabled || !onCheckedChange}
           onCheckedChange={(next) => onCheckedChange?.(next)}
@@ -227,7 +227,7 @@ export function RecordGroupViewItem({
           <ItemActions
             actions={actions}
             disabled={item.pending}
-            itemTitle={title}
+            itemTitle={item.actionsName ?? title}
             menuLabel={actionsLabel}
             onAction={(actionId, ...chosen) =>
               onItemAction(id, actionId, ...chosen)

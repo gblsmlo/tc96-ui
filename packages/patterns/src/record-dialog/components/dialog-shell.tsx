@@ -11,7 +11,7 @@ import {
   DialogTitle,
 } from '@tc96/primitives/dialog'
 import { cn } from '@tc96/utils'
-import { type ReactNode, useState } from 'react'
+import { Fragment, type ReactNode, useState } from 'react'
 import type { RecordDialogBodyWidth, RecordDialogSize } from '../core'
 import { recordDialogReadableColumn } from '../lib/variants'
 import { DialogError } from './dialog-error'
@@ -50,25 +50,33 @@ interface DialogShellProps {
   size?: RecordDialogSize
   stretchBody?: boolean
   title: ReactNode
-  titleAncestor?: string
+  titleAncestor?: string | readonly string[]
 }
 
 function TitleTrail({
   ancestor,
   children,
-}: Readonly<{ ancestor?: string; children: ReactNode }>) {
-  if (!ancestor) return children
+}: Readonly<{
+  ancestor?: string | readonly string[]
+  children: ReactNode
+}>) {
+  const ancestors = [ancestor ?? []].flat().filter(Boolean)
+  if (ancestors.length === 0) return children
 
   return (
     <div
       className="flex min-w-0 items-center gap-1.5 text-sm"
       data-slot="dialog-title-trail"
     >
-      <span className="shrink-0 text-muted-foreground">{ancestor}</span>
-      <CaretRightIcon
-        aria-hidden="true"
-        className="size-4 shrink-0 text-muted-foreground"
-      />
+      {ancestors.map((name) => (
+        <Fragment key={name}>
+          <span className="shrink-0 text-muted-foreground">{name}</span>
+          <CaretRightIcon
+            aria-hidden="true"
+            className="size-4 shrink-0 text-muted-foreground"
+          />
+        </Fragment>
+      ))}
       {children}
     </div>
   )

@@ -2,7 +2,7 @@
 
 import { formatAmount } from '@tc96/core/helpers/format'
 import { Button } from '@tc96/primitives/button'
-import { useEffect, useRef, useState } from 'react'
+import { type ReactNode, useEffect, useRef, useState } from 'react'
 import {
   type RecordPropertyRawValue,
   RecordPropertyValue,
@@ -29,7 +29,9 @@ import {
   defaultRecordDialogValue,
   formatRecordDialogStepCount,
   type RecordDialogDefinition,
+  type RecordDialogGroup,
   type RecordDialogProperty,
+  type RecordDialogSlot,
   type RecordDialogValue,
   recordDialogMenuProperties,
   recordDialogStepProperties,
@@ -56,7 +58,11 @@ type Draft = Record<string, RecordPropertyRawValue>
 const trimmed = (value: RecordPropertyRawValue | undefined) =>
   typeof value === 'string' ? value.trim() : value
 
-function valuesOf(schema: RecordDialogDefinition, draft: Draft): Draft {
+function valuesOf(
+  schema: RecordDialogDefinition,
+  draft: Draft,
+  { trim = true }: { trim?: boolean } = {},
+): Draft {
   const empty = defaultRecordDialogValue(schema) as Draft
   const values: Draft = { ...draft }
   for (const property of schema.properties) {
@@ -64,7 +70,7 @@ function valuesOf(schema: RecordDialogDefinition, draft: Draft): Draft {
       values[property.id] = empty[property.id] ?? null
     }
   }
-  if (!schema.headline) return values
+  if (!schema.headline || !trim) return values
   if ('description' in draft)
     values.description = trimmed(draft.description) ?? ''
   if (schema.headline.title.kind !== 'money')
@@ -96,6 +102,7 @@ export function RecordDialogForm<S extends RecordDialogDefinition>({
   icons,
   layout = 'inline',
   locale,
+  notice,
   onCreate,
   onOpenChange,
   onValuesChange,
@@ -104,6 +111,7 @@ export function RecordDialogForm<S extends RecordDialogDefinition>({
   options,
   schema,
   size,
+  slots,
   submitDisabled,
   submitOnModEnter = true,
   texts: textsProp,
@@ -111,6 +119,7 @@ export function RecordDialogForm<S extends RecordDialogDefinition>({
   titleAncestor,
   today,
   validate,
+  values: valuesProp,
   variant = schema.variant ?? 'badge',
 }: Readonly<RecordDialogFormProps<S>>) {
   const { headline } = schema
@@ -151,9 +160,13 @@ export function RecordDialogForm<S extends RecordDialogDefinition>({
   const [createMore, setCreateMore] = useState(false)
   const [confirmingDiscard, setConfirmingDiscard] = useState(false)
   const saved = useRef(false)
+  const saving = useRef(false)
+  const given = useRef(valuesProp)
+  const givenKey = JSON.stringify(valuesProp ?? null)
 
   useEffect(() => {
     seed.current = { defaultValues, schema }
+    given.current = valuesProp
   })
 
   useEffect(() => {
@@ -168,6 +181,19 @@ export function RecordDialogForm<S extends RecordDialogDefinition>({
     resetDraft(draftOf(seed.current.schema, seed.current.defaultValues))
   }, [open, seedKey, resetDraft])
 
+  useEffect(() => {
+    if (!open) return
+    const patch = Object.fromEntries(
+      Object.entries((given.current ?? {}) as Draft).filter(
+        ([id, value]) =>
+          JSON.stringify(latest.current[id]) !== JSON.stringify(value),
+      ),
+    )
+    if (Object.keys(patch).length === 0) return
+    if (titleKey in patch) setTypedTitle(null)
+    update(patch)
+  }, [open, givenKey, latest, titleKey, update])
+
   const reset = () => {
     resetDraft(draftOf(schema, defaultValues))
     setErrorMessage(null)
@@ -181,8 +207,13 @@ export function RecordDialogForm<S extends RecordDialogDefinition>({
     valuesOf(schema, latest.current) as unknown as RecordDialogValue<S>
 
   const change = (patch: Draft) => {
+    if (saving.current) return
     update(patch)
-    onValuesChange?.(currentValues())
+    onValuesChange?.(
+      valuesOf(schema, latest.current, {
+        trim: false,
+      }) as unknown as RecordDialogValue<S>,
+    )
   }
 
   const issuesOf = (
@@ -214,13 +245,16 @@ export function RecordDialogForm<S extends RecordDialogDefinition>({
     onVisibleChange?.(next as readonly RecordPropertyIdOf<S>[])
   }
 
-  const grouped = steps.length > 0
+  const { sections } = schema
+  const grouped = steps.length > 0 || sections !== undefined
   const currentGroup = steps[Math.min(step, steps.length - 1)]
-  const lastStep = !grouped || step >= steps.length - 1
+  const lastStep = step >= steps.length - 1
   const shown = (
     currentGroup
       ? recordDialogStepProperties(schema, currentGroup)
-      : visibleRecordDialogProperties(schema, visible)
+      : sections
+        ? schema.properties
+        : visibleRecordDialogProperties(schema, visible)
   ).filter((property) => isRecordPropertyVisible(property, draft))
   const draftIssues = issuesOf(shown, draft)
   const shownIssues = Object.fromEntries(
@@ -274,7 +308,7 @@ export function RecordDialogForm<S extends RecordDialogDefinition>({
       : null
   }
 
-  const headlineNode = headline ? (
+  const headlineFields = headline ? (
     <div className="grid gap-1">
       <RecordDialogHeadline
         description={
@@ -296,6 +330,7 @@ export function RecordDialogForm<S extends RecordDialogDefinition>({
         onTitleChange={(title) => {
           setTitleError(null)
           if (!moneyTitle) return change({ title })
+          if (saving.current) return
           setTypedTitle(title)
           change({ [titleKey]: parseTitle(title) })
         }}
@@ -314,6 +349,15 @@ export function RecordDialogForm<S extends RecordDialogDefinition>({
       ) : null}
     </div>
   ) : undefined
+
+  const headlineNode = notice ? (
+    <div className="grid gap-4">
+      {notice}
+      {headlineFields}
+    </div>
+  ) : (
+    headlineFields
+  )
 
   const propertyValue = (property: RecordDialogProperty) => (
     <RecordPropertyValue
@@ -383,6 +427,40 @@ export function RecordDialogForm<S extends RecordDialogDefinition>({
     )
   }
 
+  const slotRow = ({ id, label }: RecordDialogSlot) => {
+    const content = (
+      slots as Readonly<Record<string, ReactNode>> | undefined
+    )?.[id]
+    if (content === undefined || content === null || content === false)
+      return []
+    return label ? (
+      <RecordGroupRow key={id} label={label}>
+        {content}
+      </RecordGroupRow>
+    ) : (
+      <div data-slot="record-dialog-slot" key={id}>
+        {content}
+      </div>
+    )
+  }
+
+  const rowsOf = (group: RecordDialogGroup) =>
+    group.properties.flatMap((id) => {
+      const property = shown.find((item) => item.id === id)
+      if (property) return row(property)
+      const slot = schema.slots?.find((item) => item.id === id)
+      return slot ? slotRow(slot) : []
+    })
+
+  const groupNode = (group: RecordDialogGroup) => {
+    const rows = rowsOf(group)
+    return rows.length > 0 ? (
+      <RecordGroup collapsible={false} key={group.id} title={group.label}>
+        {rows}
+      </RecordGroup>
+    ) : null
+  }
+
   const values = shown.map((property) => (
     <div className="contents" key={property.id}>
       {propertyValue(property)}
@@ -390,7 +468,7 @@ export function RecordDialogForm<S extends RecordDialogDefinition>({
   ))
 
   const previousButton =
-    grouped && step > 0 && texts.previous ? (
+    step > 0 && texts.previous ? (
       <Button
         onClick={() => {
           setAttempted(false)
@@ -414,7 +492,7 @@ export function RecordDialogForm<S extends RecordDialogDefinition>({
     ) : undefined
 
   const body = (() => {
-    if (schema.properties.length === 0)
+    if (schema.properties.length === 0 && !grouped)
       return headlineNode ? <RecordDialogInlineShell headline={lead} /> : lead
     if (layout === 'bar') {
       return (
@@ -434,16 +512,16 @@ export function RecordDialogForm<S extends RecordDialogDefinition>({
     if (currentGroup) {
       return (
         <RecordDialogRowShell headline={lead}>
-          {currentGroup.properties.length > 0 ? (
-            <RecordGroup
-              collapsible={false}
-              key={currentGroup.id}
-              title={currentGroup.label}
-            >
-              {shown.map(row)}
-            </RecordGroup>
-          ) : null}
+          {groupNode(currentGroup)}
           {lastStep ? extra : null}
+        </RecordDialogRowShell>
+      )
+    }
+    if (sections) {
+      return (
+        <RecordDialogRowShell headline={lead}>
+          {sections.map(groupNode)}
+          {extra}
         </RecordDialogRowShell>
       )
     }
@@ -531,6 +609,7 @@ export function RecordDialogForm<S extends RecordDialogDefinition>({
             setAttempted(true)
             return false
           }
+          saving.current = true
           try {
             await onCreate(values as unknown as RecordDialogValue<S>)
           } catch (error) {
@@ -540,6 +619,8 @@ export function RecordDialogForm<S extends RecordDialogDefinition>({
                 : (texts.saveFailed ?? null),
             )
             return false
+          } finally {
+            saving.current = false
           }
           if (createMore) reset()
           else saved.current = true
