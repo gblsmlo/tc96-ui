@@ -12,9 +12,10 @@ import {
   type PressableProps,
   View,
 } from 'react-native'
+import { LabelText } from '../../internal/label-text'
+import { StretchContext } from '../../internal/stretch-context'
 import { TextClassContext } from '../../internal/text-class-context'
 import { touchInset } from '../../internal/touch-inset'
-import { Text } from '../text/text'
 
 export const buttonVariants = cva(
   'shrink-0 flex-row items-center justify-center self-start rounded-lg border',
@@ -85,7 +86,7 @@ export interface ButtonProps
 }
 
 /**
- * A button for an action. The area that answers a touch is at least 44 points high at every size, up to the edges of the parent view.
+ * A button for an action. The area that answers a touch is at least 44 points high at every size, unless a parent clips it.
  * With `loading`, a spinner covers the content, the width does not change and presses are ignored.
  * A button that holds only an icon needs `aria-label`.
  */
@@ -98,12 +99,15 @@ export function Button({
   variant = 'default',
   ...props
 }: ButtonProps): React.ReactElement {
+  const stretch = React.useContext(StretchContext)
+
   return (
     <TextClassContext.Provider value={labelClasses[variant]}>
       <Pressable
         accessibilityState={{ busy: loading, disabled: disabled || loading }}
         className={cn(
           buttonVariants({ size, variant }),
+          stretch && 'self-stretch',
           disabled && 'opacity-64',
           className,
         )}
@@ -118,20 +122,7 @@ export function Button({
             loading && 'opacity-0',
           )}
         >
-          {React.Children.map(children, (child) =>
-            typeof child === 'string' || typeof child === 'number' ? (
-              <Text
-                foreground="inherit"
-                numberOfLines={1}
-                size={size === 'xl' ? 'lg' : 'base'}
-                weight="medium"
-              >
-                {child}
-              </Text>
-            ) : (
-              child
-            ),
-          )}
+          <LabelText size={size === 'xl' ? 'lg' : 'base'}>{children}</LabelText>
         </View>
         {loading && (
           <ActivityIndicator

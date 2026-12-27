@@ -144,9 +144,10 @@ A fase é feita na branch `feat/native`, com um PR por etapa contra ela; `feat/n
 | Lote | Componentes | Por quê |
 | --- | --- | --- |
 | 1 | Field, Alert, Spinner, Empty | as duas telas mobile os desenham à mão |
-| 2 (proposed) | Select, AlertDialog, Badge, Tabs, ToggleGroup | a web usa Select nos três projetos; os outros quatro, só no `tagarella` |
+| 2 | Select, AlertDialog, Badge, Tabs, ToggleGroup | a web usa Select nos três projetos; os outros quatro, só no `tagarella` |
 | 3 (proposed) | os demais | a web de nenhum dos três os importa; entram quando um app pedir |
 
+- O lote 2 não trouxe dependência: Select e AlertDialog abrem no `Modal` do React Native, sem o portal que o rn-primitives exige do app.
 - Table, Stack e Toolbar ficam de fora, mesmo usados na web: a lista mobile usa `FlatList`, e `View` com classes faz o papel dos outros dois.
 - Uma página por componente na documentação, em `apps/docs/content/docs/native/`. O Storybook para React Native veio para a fase 5 (ADR 0035).
 

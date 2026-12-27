@@ -1,0 +1,46 @@
+---
+title: Select
+description: Uma escolha em uma lista que abre na borda de baixo, no React Native.
+---
+
+# Select
+
+```tsx
+import {
+  Field,
+  FieldLabel,
+  Select,
+  SelectItem,
+  SelectPopup,
+  SelectTrigger,
+  SelectValue,
+} from '@tc96/ui/native'
+
+const themes = { light: 'Light', dark: 'Dark' }
+
+<Field>
+  <FieldLabel>Theme</FieldLabel>
+  <Select items={themes} onValueChange={setTheme} value={theme}>
+    <SelectTrigger>
+      <SelectValue placeholder="Choose a theme" />
+    </SelectTrigger>
+    <SelectPopup>
+      <SelectItem value="light">{themes.light}</SelectItem>
+      <SelectItem value="dark">{themes.dark}</SelectItem>
+    </SelectPopup>
+  </Select>
+</Field>
+```
+
+| Prop de `Select` | O que faz |
+| --- | --- |
+| `items` | o texto de cada valor, em objeto ou em lista de `{ label, value }` |
+| `value`, `defaultValue` | o valor escolhido; `null` é nenhum |
+| `onValueChange` | recebe o novo valor, só quando ele muda |
+| `disabled` | impede de abrir a lista |
+
+- Sem `items`, o botão mostra o valor cru.
+- Sem `Field`, dê o nome com `aria-label` em `SelectTrigger`.
+- Escolher uma opção, tocar fora ou usar o botão de voltar fecha a lista.
+- Não há seleção múltipla nem grupos de opções, que existem na web.
+- Precisa das [margens da tela](./index#margens-da-tela).
