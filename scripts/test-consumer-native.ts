@@ -133,11 +133,13 @@ import {
   WizardNext,
 } from '@tc96/ui/native'
 import {
+  ShellFloatingTabs,
   ShellScreen,
   ShellStack,
   ShellTabs,
   ShellTheme,
   shellSheetOptions,
+  useShellBarHeight,
 } from '@tc96/ui/native/router'
 import { nativeThemes } from '@tc96/ui/native/themes'
 import { registerRootComponent } from 'expo'
@@ -264,6 +266,23 @@ const routes: Record<string, () => React.ReactNode> = {
     </ShellScreen>
   ),
   './(home)/new.tsx': () => <Text>New</Text>,
+  './floating/_layout.tsx': () => (
+    <ShellFloatingTabs
+      tabs={[
+        {
+          icon: ({ color, size }) => (
+            <View style={{ backgroundColor: color, height: size, width: size }} />
+          ),
+          label: 'List',
+          name: 'index',
+        },
+      ]}
+    />
+  ),
+  './floating/index.tsx': () => {
+    const paddingBottom = useShellBarHeight()
+    return <View style={{ paddingBottom }} />
+  },
 }
 const context = Object.assign((id: string) => ({ default: routes[id] }), {
   id: 'routes',
@@ -308,6 +327,7 @@ for (const platform of ['android', 'ios']) {
     ['a class of the alert', bundle.includes('"bg-warning/4":[{entries:')],
     ['a class of a pattern', bundle.includes('"flex-initial":[{entries:')],
     ['a class of the dialog', bundle.includes('"pb-safe-or-4":[{entries:')],
+    ['a class of the shell', bundle.includes('"min-h-13":[{entries:')],
     ['the default theme', bundle.includes('"--color-popover":')],
   ] as const)
     if (!found) throw new Error(`The ${platform} bundle is missing ${what}`)

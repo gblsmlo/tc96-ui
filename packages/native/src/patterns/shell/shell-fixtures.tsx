@@ -1,4 +1,5 @@
 import { ExpoRoot, router, Stack, useLocalSearchParams } from 'expo-router'
+import { SymbolView, type SymbolViewProps } from 'expo-symbols'
 import { useState } from 'react'
 import { FlatList, View } from 'react-native'
 import { Uniwind, useUniwind } from 'uniwind'
@@ -14,6 +15,10 @@ import {
   SettingsSectionHeader,
   SettingsSectionTitle,
 } from '../settings'
+import {
+  type ShellFloatingTabIcon,
+  ShellFloatingTabs,
+} from './shell-floating-tabs'
 import { ShellScreen } from './shell-screen'
 import { ShellStack, shellSheetOptions } from './shell-stack'
 import { ShellTabs } from './shell-tabs'
@@ -54,14 +59,14 @@ const newTaskButton = () => (
   </Button>
 )
 
-const TasksStack = ({ largeTitle = false }) => (
+const TasksStack = ({ largeTitle = false, sheet = true }) => (
   <ShellStack largeTitle={largeTitle}>
     <Stack.Screen
       name="index"
       options={{ headerRight: newTaskButton, title: 'Tasks' }}
     />
     <Stack.Screen name="tasks/[id]" options={{ title: 'Task' }} />
-    <Stack.Screen name="new" options={shellSheetOptions} />
+    {sheet ? <Stack.Screen name="new" options={shellSheetOptions} /> : null}
   </ShellStack>
 )
 
@@ -189,6 +194,49 @@ export const tabsRoutes = {
     '_layout.tsx': () => <TasksStack />,
     'index.tsx': TasksScreen,
     ...taskScreens,
+  }),
+}
+
+const symbol = (name: SymbolViewProps['name']) =>
+  function TabIcon({ color, size }: ShellFloatingTabIcon) {
+    return <SymbolView name={name} size={size} tintColor={color} />
+  }
+
+/** The bar floats over two tabs; the sheet opens from the stack around them. */
+export const floatingTabsRoutes = {
+  './_layout.tsx': () => (
+    <ShellTheme>
+      <ShellStack>
+        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+        <Stack.Screen name="new" options={shellSheetOptions} />
+      </ShellStack>
+    </ShellTheme>
+  ),
+  './new.tsx': NewTaskSheet,
+  ...inFolder('(tabs)/', {
+    '_layout.tsx': () => (
+      <ShellFloatingTabs
+        tabs={[
+          {
+            badge: '3',
+            icon: symbol({ android: 'checklist', ios: 'checklist' }),
+            label: 'Tasks',
+            name: '(tasks)',
+          },
+          {
+            icon: symbol({ android: 'settings', ios: 'gearshape' }),
+            label: 'Settings',
+            name: 'settings',
+          },
+        ]}
+      />
+    ),
+    'settings.tsx': SettingsScreen,
+  }),
+  ...inFolder('(tabs)/(tasks)/', {
+    '_layout.tsx': () => <TasksStack sheet={false} />,
+    'index.tsx': TasksScreen,
+    'tasks/[id].tsx': TaskScreen,
   }),
 }
 

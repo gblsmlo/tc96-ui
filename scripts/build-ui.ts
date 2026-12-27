@@ -98,7 +98,13 @@ await build({
   inputOptions: {
     checks: { moduleLevelDirective: false, bundlerTimings: false },
   },
-  outputOptions: { chunkFileNames: 'chunks/[name]-[hash].js' },
+  outputOptions: {
+    // Uniwind reads class names only from the folder of native/theme.css.
+    chunkFileNames: ({ moduleIds }) =>
+      moduleIds.some((id) => id.includes('/packages/native/'))
+        ? 'native/chunks/[name]-[hash].js'
+        : 'chunks/[name]-[hash].js',
+  },
   plugins: [useClient],
 })
 

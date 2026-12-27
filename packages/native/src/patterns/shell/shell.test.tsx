@@ -1,12 +1,20 @@
 import { afterEach, describe, expect, jest, test } from '@jest/globals'
-import { fireEvent, render, screen } from '@testing-library/react-native'
-import { Platform, Text } from 'react-native'
 import {
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+} from '@testing-library/react-native'
+import { Platform, StyleSheet, Text } from 'react-native'
+import {
+  floatingTabsRoutes,
   largeTitleRoutes,
   RouterApp,
   stackOnlyRoutes,
   tabsRoutes,
 } from './shell-fixtures'
+import { useShellBarHeight } from './shell-bar-space'
+import { ShellFloatingTabs } from './shell-floating-tabs'
 import { ShellScreen } from './shell-screen'
 
 // Jest runs without the Uniwind build, so no variable has a value: each one answers with its own name.
@@ -60,6 +68,70 @@ describe('ShellTabs', () => {
     })
     expect(settings).toMatchObject({ title: 'Settings' })
     expect(settings?.badgeValue).toBeUndefined()
+  })
+})
+
+describe('ShellFloatingTabs', () => {
+  const contentPadding = () =>
+    StyleSheet.flatten(native('RCTScrollView')[0]?.props.contentContainerStyle)
+      ?.paddingBottom
+  const measureBar = () =>
+    fireEvent(screen.getAllByRole('tab')[0]!.parent!, 'layout', {
+      nativeEvent: { layout: { height: 62, width: 340, x: 0, y: 0 } },
+    })
+
+  test('marks the open tab and opens the other', async () => {
+    await render(<RouterApp routes={floatingTabsRoutes} />)
+    expect(screen.getByRole('tab', { name: /Tasks/ })).toBeSelected()
+    await fireEvent.press(screen.getByRole('tab', { name: 'Settings' }))
+    expect(screen.getByRole('tab', { name: 'Settings' })).toBeSelected()
+    expect(screen.getByRole('switch', { name: 'Dark theme' })).toBeTruthy()
+  })
+
+  test('the open tab goes back to its first screen when pressed', async () => {
+    await render(<RouterApp routes={floatingTabsRoutes} />)
+    await fireEvent.press(screen.getByText('Task 2'))
+    expect(screen.getByText('Due on Friday.')).toBeTruthy()
+    await fireEvent.press(screen.getByRole('tab', { name: /Tasks/ }))
+    await waitFor(() => expect(screen.queryByText('Due on Friday.')).toBeNull())
+  })
+
+  test('the last row of the screen scrolls clear of the bar', async () => {
+    await render(<RouterApp routes={floatingTabsRoutes} />)
+    expect(contentPadding()).toBeUndefined()
+    await measureBar()
+    expect(contentPadding()).toBe(16 + 62 + 16)
+  })
+
+  test('tells a list the height of the bar, and 0 while it is hidden', async () => {
+    const Home = () => <Text>{`Bar: ${useShellBarHeight()}`}</Text>
+    const routes = (hidden: boolean) => ({
+      './_layout.tsx': () => (
+        <ShellFloatingTabs
+          hidden={hidden}
+          tabs={[{ icon: () => null, label: 'Home', name: 'index' }]}
+        />
+      ),
+      './index.tsx': Home,
+    })
+    const { unmount } = await render(<RouterApp routes={routes(false)} />)
+    await measureBar()
+    expect(screen.getByText('Bar: 78')).toBeTruthy()
+    await unmount()
+    await render(<RouterApp routes={routes(true)} />)
+    expect(screen.queryAllByRole('tab')).toHaveLength(0)
+    expect(screen.getByText('Bar: 0')).toBeTruthy()
+  })
+
+  test('the sheet opens outside the tabs, over the bar', async () => {
+    await render(<RouterApp routes={floatingTabsRoutes} />)
+    await measureBar()
+    await fireEvent.press(screen.getByText('New'))
+    const [sheet] = native('RNSModalScreen')
+    expect(sheet?.props.stackPresentation).toBe('formSheet')
+    expect(
+      sheet?.parent?.queryAll((node) => node.props.role === 'tablist'),
+    ).toHaveLength(1)
   })
 })
 
