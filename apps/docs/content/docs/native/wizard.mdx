@@ -1,0 +1,29 @@
+---
+title: Wizard
+description: Uma tarefa em passos, no React Native.
+---
+
+# Wizard
+
+```tsx
+import { Button, Wizard, WizardFooter, WizardNext, WizardPrevious } from '@tc96/ui/native'
+
+<Wizard label="Steps to add a song" onValueChange={setStep} steps={steps} value={step}>
+  {step === 'song' ? <SongFields /> : <Review />}
+  <WizardFooter>
+    <WizardPrevious>Back</WizardPrevious>
+    {step === 'review' ? <Button onPress={save}>Add song</Button> : <WizardNext>Next</WizardNext>}
+  </WizardFooter>
+</Wizard>
+```
+
+| Prop | O que faz |
+| --- | --- |
+| `steps` | `{ title, value }` em ordem, com `description` e `disabled` opcionais |
+| `value`, `onValueChange` | o passo atual e o passo que a pessoa pediu |
+| `label` | o nome da barra de passos |
+
+- No celular, os passos são uma barra com uma parte para cada um; só o título do passo atual aparece. Na web, todos aparecem.
+- Tocar em uma parte vai direto ao passo. `disabled` impede esse salto, mas não os botões.
+- Para segurar a pessoa em um passo inválido, não mude `value`. Na web, quem faz isso é `event.preventDefault()`.
+- Depois de mudar, o leitor de tela vai para o título do novo passo.
