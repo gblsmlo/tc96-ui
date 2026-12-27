@@ -41,7 +41,7 @@ const lightColors = (tone: Tone): ThemeColors => ({
     card: tone.card,
     'card-foreground': tone.foreground,
     'card-shadow':
-      '0 1px 2px 0 color-mix(in oklab, var(--shadow-color) 4%, transparent), 0 1px 4px -1px color-mix(in oklab, var(--shadow-color) 5%, transparent)',
+      '0 1px 2px 0 color-mix(in oklab, var(--shadow-color) 5%, transparent)',
   },
   popover: {
     popover: tone.popover,
