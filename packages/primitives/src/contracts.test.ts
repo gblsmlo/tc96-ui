@@ -1,5 +1,39 @@
 import { describe, expect, expectTypeOf, test } from 'bun:test'
 import {
+  type AlertDialogContractProps,
+  type AlertDialogPartName,
+  alertDialogPartNames,
+} from '@tc96/core/contracts/alert-dialog'
+import {
+  type BadgeContractProps,
+  type BadgeSize,
+  type BadgeVariant,
+  badgeSizeNames,
+  badgeVariantNames,
+} from '@tc96/core/contracts/badge'
+import {
+  type SelectPartName,
+  type SelectSize,
+  type SelectTriggerContractProps,
+  selectPartNames,
+} from '@tc96/core/contracts/select'
+import {
+  type TabsContractProps,
+  type TabsListContractProps,
+  type TabsPartName,
+  tabsPartNames,
+} from '@tc96/core/contracts/tabs'
+import {
+  type ToggleGroupContractProps,
+  type ToggleGroupPartName,
+  toggleGroupPartNames,
+} from '@tc96/core/contracts/toggle-group'
+import * as alertDialog from '@tc96/primitives/alert-dialog'
+import { type BadgeProps, badgeVariants } from '@tc96/primitives/badge'
+import * as select from '@tc96/primitives/select'
+import * as tabs from '@tc96/primitives/tabs'
+import * as toggleGroup from '@tc96/primitives/toggle-group'
+import {
   type AlertContractProps,
   type AlertPartName,
   type AlertVariant,
@@ -255,5 +289,87 @@ describe('Spinner contract', () => {
       NonNullable<SpinnerProps['size']>
     >().toEqualTypeOf<SpinnerSize>()
     expectTypeOf<SpinnerContractProps>().toExtend<SpinnerProps>()
+  })
+})
+
+describe('Badge contract', () => {
+  test('the web badge styles every contract name', () => {
+    expectEveryNameStyled(badgeVariantNames, (variant) =>
+      badgeVariants({ variant: variant as BadgeVariant }),
+    )
+    expectEveryNameStyled(badgeSizeNames, (size) =>
+      badgeVariants({ size: size as BadgeSize }),
+    )
+  })
+
+  test('the web props accept exactly the contract names', () => {
+    expectTypeOf<
+      NonNullable<BadgeProps['variant']>
+    >().toEqualTypeOf<BadgeVariant>()
+    expectTypeOf<NonNullable<BadgeProps['size']>>().toEqualTypeOf<BadgeSize>()
+    expectTypeOf<BadgeContractProps>().toExtend<BadgeProps>()
+  })
+})
+
+describe('AlertDialog contract', () => {
+  test('the web dialog exports every contract part', () => {
+    const webParts: Record<AlertDialogPartName, unknown> = alertDialog
+    for (const part of alertDialogPartNames)
+      expect(typeof webParts[part]).toBe('function')
+  })
+
+  test('the web props accept the contract props', () => {
+    expectTypeOf<AlertDialogContractProps>().toExtend<
+      Parameters<typeof alertDialog.AlertDialog>[0]
+    >()
+  })
+})
+
+describe('Select contract', () => {
+  test('the web select exports every contract part', () => {
+    const webParts: Record<SelectPartName, unknown> = select
+    for (const part of selectPartNames)
+      expect(typeof webParts[part]).toBe('function')
+  })
+
+  test('the web trigger accepts exactly the contract sizes', () => {
+    type TriggerProps = Parameters<typeof select.SelectTrigger>[0]
+    expectTypeOf<
+      NonNullable<TriggerProps['size']>
+    >().toEqualTypeOf<SelectSize>()
+    expectTypeOf<SelectTriggerContractProps>().toExtend<TriggerProps>()
+  })
+})
+
+describe('Tabs contract', () => {
+  test('the web tabs export every contract part', () => {
+    const webParts: Record<TabsPartName, unknown> = tabs
+    for (const part of tabsPartNames)
+      expect(typeof webParts[part]).toBe('function')
+  })
+
+  test('the web props accept the contract props', () => {
+    expectTypeOf<TabsContractProps>().toExtend<
+      Parameters<typeof tabs.Tabs>[0]
+    >()
+    expectTypeOf<TabsListContractProps>().toExtend<tabs.TabsListProps>()
+    expectTypeOf<
+      Required<TabsListContractProps>['size']
+    >().toEqualTypeOf<tabs.TabsSize>()
+    expectTypeOf<
+      Required<TabsListContractProps>['variant']
+    >().toEqualTypeOf<tabs.TabsVariant>()
+  })
+})
+
+describe('ToggleGroup contract', () => {
+  test('the web group exports every contract part', () => {
+    const webParts: Record<ToggleGroupPartName, unknown> = toggleGroup
+    for (const part of toggleGroupPartNames)
+      expect(typeof webParts[part]).toBe('function')
+  })
+
+  test('the web props accept the contract props', () => {
+    expectTypeOf<ToggleGroupContractProps>().toExtend<toggleGroup.ToggleGroupProps>()
   })
 })
