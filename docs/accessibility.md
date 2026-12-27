@@ -305,7 +305,7 @@ O viewport do `AnchoredToastProvider` se chama `Anchored notifications`, porque 
 
 ### `chats-panel`
 
-Contraste: a hora e a prévia lida usam `muted-foreground`, que sobre a linha selecionada no painel do `card` ficava em 4,46:1 no escuro; na linha selecionada ou com hover elas passam a `accent-foreground/72`, com 5,48:1 (claro) e 7,67:1 (escuro) no painel e 5,66:1 e 8,15:1 em `plain`, e o nome fica em 12,53:1 e 13,38:1.
+Contraste: a hora e a prévia lida usam `muted-foreground`, que sobre a linha selecionada no painel do `card` ficava em 4,46:1 no escuro; na linha selecionada ou com hover elas passam a `accent-foreground/72`, com 5,66:1 (claro) e 8,15:1 (escuro) em `plain`. No `card`, que desde 2026-12-27 é o `Card` do tema, medido no Twincan: 5,81:1 e 7,76:1 na linha selecionada, o nome dela em 13,91:1 e 13,64:1, e `muted-foreground` fora da seleção em 5,73:1 e 5,07:1.
 
 ### `wizard`
 
