@@ -98,6 +98,21 @@ describe('RecordDialog', () => {
     expect(onOpenChange).not.toHaveBeenCalled()
   })
 
+  test('the switch to create another keeps it open, from its label too', async () => {
+    const onOpenChange = jest.fn()
+    await render(
+      <TaskDialog {...recordDialogArgs} onOpenChange={onOpenChange} open />,
+    )
+    await fireEvent.press(screen.getByText('Create another'))
+    expect(
+      screen.getByRole('switch', { name: 'Create another' }).props.value,
+    ).toBe(true)
+    await fireEvent.changeText(screen.getByLabelText('Title'), 'Practice')
+    await fireEvent.press(button('Save'))
+    expect(onOpenChange).not.toHaveBeenCalled()
+    expect(screen.getByLabelText('Title').props.value).toBe('')
+  })
+
   test('a save that ends after the dialog closed changes nothing', async () => {
     const { promise, settle } = deferred()
     const onOpenChange = jest.fn()

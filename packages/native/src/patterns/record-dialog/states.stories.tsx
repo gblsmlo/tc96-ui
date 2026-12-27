@@ -21,5 +21,5 @@ export const Failed: Story = {
   },
 }
 
-/** The person creates one record after another; an accepted save keeps the dialog open. */
-export const StaysOpen: Story = { args: { keepOpenOnSuccess: true } }
+/** The person creates one record after another; the switch at the end is on, and an accepted save keeps the dialog open. */
+export const CreatesAnother: Story = { args: { keepOpenOnSuccess: true } }

@@ -6,6 +6,7 @@ import { SelectProperty } from '../select-property'
 import { RecordGroupRow } from '../record-group'
 import {
   RecordDialog,
+  RecordDialogCreateMore,
   RecordDialogHeadline,
   type RecordDialogProps,
 } from './record-dialog'
@@ -27,13 +28,16 @@ export const slowly = (accepted: boolean) => () =>
   })
 
 export const TaskDialog = ({
+  keepOpenOnSuccess = false,
   onOpenChange,
+  onSubmit,
   open: initial,
   ...props
 }: RecordDialogProps) => {
   const [open, setOpen] = useState(initial)
   const [title, setTitle] = useState('')
   const [description, setDescription] = useState('')
+  const [createMore, setCreateMore] = useState(keepOpenOnSuccess)
   const [status, setStatus] = useState<string | null>('todo')
 
   return (
@@ -41,9 +45,15 @@ export const TaskDialog = ({
       <Button onPress={() => setOpen(true)}>New task</Button>
       <RecordDialog
         {...props}
+        keepOpenOnSuccess={createMore}
         onOpenChange={(next) => {
           setOpen(next)
           onOpenChange(next)
+        }}
+        onSubmit={async () => {
+          const accepted = await onSubmit()
+          if (accepted) setTitle('')
+          return accepted
         }}
         open={open}
         submitDisabled={title.trim() === ''}
@@ -75,6 +85,11 @@ export const TaskDialog = ({
             <Input />
           </Field>
         ))}
+        <RecordDialogCreateMore
+          checked={createMore}
+          label="Create another"
+          onCheckedChange={setCreateMore}
+        />
       </RecordDialog>
     </>
   )
