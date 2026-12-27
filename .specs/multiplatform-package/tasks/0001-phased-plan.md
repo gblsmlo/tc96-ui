@@ -127,12 +127,12 @@ Feito em 2026-12-21, por delegação do dono (D15 no ADR):
 
 ### Fase 5 — Piloto `native`
 
-- Entrada `native` com Button, Text, Input, Checkbox e Card, sobre rn-primitives e Uniwind.
+- Entrada `native` com Button, Text, Input, Checkbox e Card, sobre Uniwind; só o Checkbox usa o rn-primitives.
 - `apps/storybook-native`: Storybook para React Native em Expo SDK 58, com os mesmos tokens ([ADR 0035](../../adr/0035-native-pilot-baseline.md)).
 - Jest com `@react-native/jest-preset` e React Native Testing Library, só para `native`.
 - Regra de lint: `native` não importa `web` (INV-2).
 
-Gate: os cinco componentes rodam no app de teste. O dono decide entre Uniwind e `StyleSheet` depois de Button e Text (ADR 0035).
+Gate: os cinco componentes rodam no Storybook nativo. O dono escolheu o Uniwind depois de Button e Text (ADR 0035).
 
 A fase é feita na branch `feat/native`, com um PR por etapa contra ela; `feat/native` entra em `main` só quando a fase termina (dono, 2026-12-27).
 
