@@ -128,7 +128,7 @@ Feito em 2026-12-21, por delegação do dono (D15 no ADR):
 ### Fase 5 — Piloto `native`
 
 - Entrada `native` com Button, Text, Input, Checkbox e Card, sobre rn-primitives e Uniwind.
-- App Expo SDK 58 de teste, com os mesmos tokens ([ADR 0035](../../adr/0035-native-pilot-baseline.md)).
+- `apps/storybook-native`: Storybook para React Native em Expo SDK 58, com os mesmos tokens ([ADR 0035](../../adr/0035-native-pilot-baseline.md)).
 - Jest com `@react-native/jest-preset` e React Native Testing Library, só para `native`.
 - Regra de lint: `native` não importa `web` (INV-2).
 
@@ -139,7 +139,7 @@ A fase é feita na branch `feat/native`, com um PR por etapa contra ela; `feat/n
 ### Fase 6 — Expansão do `native`
 
 - Os demais componentes, pelos que os apps mobile usam primeiro.
-- Storybook para React Native e uma página por componente na documentação.
+- Uma página por componente na documentação. O Storybook para React Native veio para a fase 5 (ADR 0035).
 
 Gate: cada componente `native` tem teste e história.
 
