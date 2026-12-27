@@ -72,12 +72,12 @@ function ItemActions({
 function ItemMeta({ badge, text }: Readonly<RecordGroupListItem>) {
   return (
     <span className="flex min-w-0 items-center justify-end gap-2">
-      {text ? <RecordGroupMutedText text={text} /> : null}
       {badge ? (
         <RecordStatusBadge color={recordGroupToneColor(badge.tone)}>
           {badge.label}
         </RecordStatusBadge>
       ) : null}
+      {text ? <RecordGroupMutedText text={text} /> : null}
     </span>
   )
 }

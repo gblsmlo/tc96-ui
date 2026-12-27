@@ -135,7 +135,7 @@ export function ChatActivities({
                 <IconFrame
                   color={type.tone && propertyToneColor[type.tone]}
                   shape="rounded"
-                  size="xs"
+                  size="sm"
                 >
                   {type.icon}
                 </IconFrame>
