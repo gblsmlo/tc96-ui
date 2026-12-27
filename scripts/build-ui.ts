@@ -26,7 +26,7 @@ const root = resolve('.')
 const output = join(root, uiDist)
 const exampleStyles = 'apps/example/packages/ui/src/styles.css'
 // Only an app that imports the native entry needs these (ADR 0035).
-const nativePeers = ['react-native', 'uniwind']
+const nativePeers = ['@rn-primitives/checkbox', 'react-native', 'uniwind']
 const peers = [
   'react',
   'react-dom',
