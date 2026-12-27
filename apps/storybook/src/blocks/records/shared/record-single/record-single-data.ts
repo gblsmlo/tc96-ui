@@ -36,7 +36,7 @@ export const fees = {
 
 export const money = {
   open: 595000,
-  overdue: { label: 'R$ 850,00', text: 'há 8 dias', tone: 'danger' },
+  overdue: { label: 'R$ 850,00', status: 'error', text: 'há 8 dias' },
   received: 255000,
   successFee: 852000,
 } as const
@@ -54,7 +54,7 @@ export const installments = [
   '10/05/2027',
 ].map((day, index) => ({
   badge:
-    index === 3 ? ({ label: 'Vencida', tone: 'danger' } as const) : undefined,
+    index === 3 ? ({ label: 'Vencida', status: 'error' } as const) : undefined,
   id: `installment-${index + 1}`,
   section: index < 3 ? 'paid' : 'open',
   text: `${day} · R$ 850,00`,

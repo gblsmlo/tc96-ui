@@ -1,4 +1,4 @@
-import { viewSettingsLabels } from '../../../../config/vocabulary.ts'
+import { viewSettingsLabels } from '../../../config/vocabulary.ts'
 import type { RecordGroupViewLabels } from '@tc96/patterns/record-group/core'
 
 export const recordGroupLabels: RecordGroupViewLabels = {

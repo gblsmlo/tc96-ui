@@ -20,7 +20,6 @@ export type {
   RecordGroupVariant,
   RecordGroupViewLabels,
   RecordGroupViewProps,
-  RecordStatusBadgeProps,
 } from './core'
 export {
   defineRecordGroup,

@@ -1,15 +1,26 @@
 import { defaultDateLocale } from '@tc96/core/helpers/date'
-import { statusTextColor } from '@tc96/primitives/lib/vocabulary'
+import type { StatusCategory } from '@tc96/primitives/lib/vocabulary'
 import { cn } from '@tc96/utils'
 import type { ReactElement } from 'react'
-import { RecordStatusBadge } from '../../../record-group/composition/record-status-badge/record-status-badge'
+import { StatusBadge } from '../../../status-badge/components/status-badge'
+import type { StatusType } from '../../../status-badge/core'
 import type {
   ActivityConnectorStatusProps,
   ActivityDefinition,
 } from '../../core'
 import { resolveConnectorState } from '../../lib/activity-schema'
 
-/** The state of a connector action: a `RecordStatusBadge` whose label and tone come from the schema and the vocabulary, and beside it the detail on one truncated line with the whole text in `title`. */
+const statusTypes: Readonly<Record<StatusCategory, StatusType>> = {
+  backlog: 'plan',
+  blocked: 'error',
+  canceled: 'default',
+  done: 'success',
+  'in-progress': 'run',
+  'in-review': 'warning',
+  todo: 'plan',
+}
+
+/** The state of a connector action: a `StatusBadge` whose label and type come from the schema and the vocabulary, and beside it the detail on one truncated line with the whole text in `title`. */
 export function ActivityConnectorStatus<D extends ActivityDefinition>({
   className,
   detail,
@@ -27,9 +38,7 @@ export function ActivityConnectorStatus<D extends ActivityDefinition>({
       data-state={state}
       {...props}
     >
-      <RecordStatusBadge color={statusTextColor(category)}>
-        {label}
-      </RecordStatusBadge>
+      <StatusBadge status={statusTypes[category]}>{label}</StatusBadge>
       {detail ? (
         <span
           className="min-w-0 truncate text-muted-foreground"

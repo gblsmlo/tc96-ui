@@ -251,11 +251,13 @@
     "PropertyTone",
     "PropertyVariant",
     "RecordDateProperty",
+    "RecordEmailProperty",
     "RecordFilesProperty",
     "RecordMoneyProperty",
     "RecordNumberProperty",
     "RecordPeopleProperty",
     "RecordPersonProperty",
+    "RecordPhoneProperty",
     "RecordPropertiesChangeDetails",
     "RecordPropertiesDefinition",
     "RecordPropertiesOf",
@@ -534,8 +536,6 @@
     "RecordGroupView",
     "RecordGroupViewLabels",
     "RecordGroupViewProps",
-    "RecordStatusBadge",
-    "RecordStatusBadgeProps",
     "defaultRecordGroupViewLabels",
     "defineRecordGroup"
   ],
@@ -1876,6 +1876,7 @@
     "RecordDialogTitleField",
     "RecordDialogValue",
     "RecordDraft",
+    "RecordEmailProperty",
     "RecordFilesProperty",
     "RecordGroup",
     "RecordGroupAction",
@@ -1925,6 +1926,7 @@
     "RecordNumberProperty",
     "RecordPeopleProperty",
     "RecordPersonProperty",
+    "RecordPhoneProperty",
     "RecordPreview",
     "RecordPreviewBody",
     "RecordPreviewBodyProps",
@@ -1985,8 +1987,6 @@
     "RecordScheduleProperty",
     "RecordSelectProperty",
     "RecordStatus",
-    "RecordStatusBadge",
-    "RecordStatusBadgeProps",
     "RecordStatusItem",
     "RecordStatusItemProps",
     "RecordStatusList",
@@ -3277,44 +3277,6 @@
     "recordDialogTasks2Schema",
     "resolveRecordDialogTaskDisplayLabels"
   ],
-  "block:record-group-1": [
-    "RecordGroup1",
-    "RecordGroup1DetailsSchema",
-    "RecordGroup1FinanceSchema",
-    "RecordGroup1IndicatorsSchema",
-    "RecordGroup1InfoSchema",
-    "RecordGroup1LeadSchema",
-    "RecordGroup1PropertiesSchema",
-    "RecordGroup1Props",
-    "RecordGroup1ScheduleSchema",
-    "recordGroup1DetailsSchema",
-    "recordGroup1FinanceSchema",
-    "recordGroup1IndicatorsSchema",
-    "recordGroup1InfoSchema",
-    "recordGroup1LeadSchema",
-    "recordGroup1PropertiesSchema",
-    "recordGroup1ScheduleSchema"
-  ],
-  "block:record-group-2": [
-    "RecordGroup2",
-    "RecordGroup2ActivitySchema",
-    "RecordGroup2AutomationSchema",
-    "RecordGroup2DocumentsSchema",
-    "RecordGroup2FinanceSchema",
-    "RecordGroup2LeadSchema",
-    "RecordGroup2Props",
-    "recordGroup2ActivitySchema",
-    "recordGroup2AutomationSchema",
-    "recordGroup2DocumentsSchema",
-    "recordGroup2FinanceSchema",
-    "recordGroup2LeadSchema"
-  ],
-  "block:record-group-3": [
-    "RecordGroup3",
-    "RecordGroup3MetricsSchema",
-    "RecordGroup3Props",
-    "recordGroup3MetricsSchema"
-  ],
   "block:record-preview-1": [
     "RecordPreview1",
     "RecordPreview1DetailsSchema",
@@ -3379,6 +3341,44 @@
     "RecordPropertiesProjects1Props",
     "RecordPropertiesProjects1Schema",
     "recordPropertiesProjects1Schema"
+  ],
+  "block:record-single-contacts-1": [
+    "RecordSingleContacts1",
+    "RecordSingleContacts1Props",
+    "RecordSingleContacts1Schemas",
+    "RecordSingleContacts1View",
+    "recordSingleContacts1Schemas"
+  ],
+  "block:record-single-contacts-2": [
+    "RecordSingleContacts2",
+    "RecordSingleContacts2Props",
+    "RecordSingleContacts2Schemas",
+    "RecordSingleContacts2View",
+    "recordSingleContacts2Schemas"
+  ],
+  "block:record-single-leads-1": [
+    "RecordSingleLeads1",
+    "RecordSingleLeads1Props",
+    "RecordSingleLeads1Schemas",
+    "RecordSingleLeads1View",
+    "recordSingleLeads1Schemas"
+  ],
+  "block:record-single-legal-1": [
+    "RecordSingleLegal1",
+    "RecordSingleLegal1Decision",
+    "RecordSingleLegal1Labels",
+    "RecordSingleLegal1Props",
+    "RecordSingleLegal1Publication",
+    "RecordSingleLegal1Schemas",
+    "RecordSingleLegal1View",
+    "recordSingleLegal1Schemas"
+  ],
+  "block:record-single-tasks-1": [
+    "RecordSingleTasks1",
+    "RecordSingleTasks1Props",
+    "RecordSingleTasks1Schemas",
+    "RecordSingleTasks1Subtasks",
+    "recordSingleTasks1Schemas"
   ],
   "block:record-summary-1": [
     "RecordSummary1",

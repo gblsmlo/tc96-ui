@@ -188,6 +188,49 @@ describe('list items', () => {
     ).toBe(false)
   })
 
+  test('the badge of an item and of a field is a StatusBadge', () => {
+    render(
+      <>
+        <RecordGroupView
+          schema={listSchema}
+          value={[{ ...invoice, badge: { label: 'Overdue', status: 'error' } }]}
+        />
+        <RecordGroupView
+          schema={defineRecordGroup({
+            display: 'fields',
+            fields: [{ id: 'health', kind: 'badge', label: 'Health' }],
+            title: 'Signature',
+          })}
+          value={{ health: { label: 'On track', status: 'success' } }}
+        />
+      </>,
+    )
+
+    expect(screen.getByText('Overdue').dataset.status).toBe('error')
+    expect(screen.getByText('On track').dataset.status).toBe('success')
+  })
+
+  test.each(['download', 'edit', 'pay', 'remove'])(
+    'the %s icon needs no icons prop',
+    (icon) => {
+      const onItemAction = mock()
+      render(
+        <RecordGroupView
+          onItemAction={onItemAction}
+          schema={defineRecordGroup({
+            actions: [{ icon, id: 'run', label: 'Run' }],
+            display: 'list',
+            title: 'Records',
+          })}
+          value={[invoice]}
+        />,
+      )
+      fireEvent.click(screen.getByRole('button', { name: 'Run: Invoice 118' }))
+
+      expect(onItemAction).toHaveBeenCalledWith('invoice', 'run')
+    },
+  )
+
   test('the destructive action comes last, after a separator', async () => {
     render(
       <RecordGroupView

@@ -43,7 +43,7 @@ export const person = {
     companies: [],
     contracts: [
       {
-        badge: { label: 'Ativo', tone: 'success' },
+        badge: { label: 'Ativo', status: 'success' },
         id: 'fees',
         text: '08/09/2026',
         title: 'Honorários 2026/031',
@@ -57,7 +57,7 @@ export const person = {
     installments,
     leads: [
       {
-        badge: { label: 'Ganho', tone: 'success' },
+        badge: { label: 'Ganho', status: 'success' },
         id: 'card',
         text: '08/09/2026',
         title: 'Cobrança no cartão',

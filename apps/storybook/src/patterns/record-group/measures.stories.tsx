@@ -16,6 +16,7 @@ import {
   ContractRows,
   contractMetricsSchema,
   contractMetricsValue,
+  historyFooter,
   longInstallmentTitle,
   RecordGroupCanvas,
   recordGroupArgs,
@@ -114,6 +115,7 @@ export const StartActionsSitBesideTheTitle = meta.story({
 })
 
 export const FooterSitsBelowTheRows = meta.story({
+  args: { footer: historyFooter },
   play: async ({ canvas }) => {
     const lastRow = canvas.getAllByRole('definition').at(-1) as HTMLElement
 

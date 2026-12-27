@@ -5,7 +5,6 @@ import type {
   RecordPreviewTabsDefinition,
   RecordPreviewViewProps,
 } from '@tc96/patterns/record-preview/core'
-import { recordGroupActionIcons } from '../shared/record-group/icons'
 import { recordGroupLabels } from '../shared/record-group/labels'
 import { recordPreviewLabels } from '../shared/labels'
 import { recordPreviewTabIcons } from './tab-icons'
@@ -26,7 +25,7 @@ export function RecordPreview2<S extends RecordPreviewTabsDefinition>({
     <RecordPreviewView
       {...props}
       groupLabels={{ ...recordGroupLabels, ...groupLabels }}
-      icons={{ ...recordGroupActionIcons, ...recordPreviewTabIcons, ...icons }}
+      icons={{ ...recordPreviewTabIcons, ...icons }}
       labels={{ ...recordPreviewLabels, ...labels }}
       locale={locale}
     />

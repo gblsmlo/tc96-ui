@@ -30,7 +30,7 @@
       "from": "@tc96/patterns"
     },
     {
-      "id": "RecordStatusBadge",
+      "id": "StatusBadge",
       "from": "@tc96/patterns"
     },
     {
@@ -85,7 +85,7 @@
     },
     {
       "parent": "RecordGroupItem",
-      "child": "RecordStatusBadge",
+      "child": "StatusBadge",
       "slot": "meta",
       "cardinality": "one"
     },

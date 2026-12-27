@@ -606,23 +606,6 @@ export const blockCatalog = {
       'Creates a task, with the properties side by side under the title.',
     domain: 'tasks',
   },
-  'record-group-1': {
-    category: 'records',
-    title: 'Record Fields Group',
-    description: 'A group of a record as rows of label and value.',
-  },
-  'record-group-2': {
-    category: 'records',
-    title: 'Record Items Group',
-    description:
-      'A group of a record as a list of items, each with icon, text and badge.',
-  },
-  'record-group-3': {
-    category: 'records',
-    title: 'Record Metrics Group',
-    description:
-      'A group of a record as tiles of metrics, with target and progress.',
-  },
   'record-preview-1': {
     category: 'records',
     title: 'Stacked Record Preview',

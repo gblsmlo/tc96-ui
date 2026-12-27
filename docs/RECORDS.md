@@ -48,10 +48,10 @@ source that `tc96 add` copies ([blocks.md](foundations/blocks.md), § 1).
 | a ready record of the catalog fits, or is a good start | the block, with its schema | the installed copy |
 | the block is installed and the app has another record | the same block, with a schema of the app in `schema` | both |
 
-- Installing a block is not a step to use a pattern. `RecordGroup1`,
-  `RecordGroup2`, `RecordGroup3`, `RecordPreview1` and `RecordPreview2` are thin
-  wrappers: they add default texts and, where there are item actions, their
-  icons.
+- Installing a block is not a step to use a pattern. `RecordPreview1`
+  and `RecordPreview2` are thin wrappers that add default texts.
+- `RecordGroup` has no block. Its ready schemas are in
+  [RECORD_GROUP_SCHEMAS.md](RECORD_GROUP_SCHEMAS.md), to copy into the app.
 - One block serves many records. Another record is another schema, not another
   copy of the block.
 - What to change first in an installed block is `BLOCK-16`: its props, then the
@@ -159,12 +159,23 @@ export function MatterGroup({
 }
 ```
 
+- The item action icons `download`, `edit`, `pay` and `remove` need no `icons`
+  prop.
+- Thirteen schemas to start from are in
+  [RECORD_GROUP_SCHEMAS.md](RECORD_GROUP_SCHEMAS.md).
+- The filter sits in the header, before the add button. A schema brings it with
+  `filters` or `sortOptions`; by hand, put a `RecordGroupFilter` in `actions`.
+- The menu of a row (`…`) lists the `actions` of the schema, with
+  `onItemAction`; by hand, put a `RecordGroupActionMenu` in `trailing`.
 - A field with the value `null` shows as empty. A field missing from `value`
   has no row.
 - A field takes the kinds `badge`, `date`, `dateTime`, `email`, `money`,
   `number`, `people`, `person`, `phone`, `schedule`, `select`, `tags`, `text`
   and `toggle`. A dialog and `defineRecordProperties` take the same, with
   `files` and without `badge` and `dateTime`.
+- A badge, in a `badge` field or in a list item, takes a `label` and the `status`
+  of `StatusBadge`: `default`, `plan`, `run`, `success`, `warning` or `error`.
+  It takes no color.
 - `money` is in cents, or `null`. `email` and `phone` hold one value, a string
   or `null`; the phone is in E.164 (`+5511987654321`).
 - A `select` with a long list takes `searchable: true`.
@@ -353,7 +364,7 @@ Take the first row that solves the case.
 | a list item has a checkbox, an avatar or work in progress | `checked`, `person` or `pending` in the item |
 | an item action chooses one value, such as a status | `options` in the action, `actionValues` in the item |
 | a list has parts with a title | `sections` in the schema, `section` in the item |
-| a list loads more, or ends with a message | `footer` in `RecordGroupView` |
+| a list loads more, or ends with a message | `footer` in `RecordGroupView`; its button is `variant="secondary"` |
 | files in a group | the group has no such kind: use a `slot` in a preview, or compose a `RecordGroupRow` with `FilesProperty` |
 | a list item of a preview opens a route of the app's router | leave `href` out and navigate in `onItemOpen`; for a real link, mount a `RecordGroupView` with `renderLink` in a `slot` |
 | a row no kind covers, such as a number checked against a court | a `slot`: `{ kind: 'slot', id, label }` in the fields of a group, `slots` in the schema of a dialog, and the node in the `slots` prop |

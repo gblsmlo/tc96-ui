@@ -1,11 +1,14 @@
 import {
   CalendarDotsIcon,
   CurrencyDollarIcon,
+  DotsThreeIcon,
   HashIcon,
+  PencilSimpleIcon,
   PercentIcon,
   PlusIcon,
   ReceiptIcon,
   ShapesIcon,
+  TrashIcon,
 } from '@phosphor-icons/react'
 import type { Decorator } from '@storybook/react-vite'
 import {
@@ -14,6 +17,7 @@ import {
   type PropertyOption,
   RecordGroup,
   RecordGroupAction,
+  RecordGroupActionMenu,
   RecordGroupFilter,
   type RecordGroupFilterValues,
   RecordGroupItem,
@@ -24,8 +28,8 @@ import {
   type RecordGroupRowAlign,
   type RecordGroupValue,
   type RecordGroupVariant,
-  RecordStatusBadge,
   SelectProperty,
+  StatusBadge,
   TextProperty,
 } from '@tc96/patterns'
 import { Button } from '@tc96/primitives/button'
@@ -79,32 +83,96 @@ export function ContractRows({
   )
 }
 
-export function ContractInstallments() {
+const contractInstallments = [
+  { id: 'first', status: 'paid', title: 'Installment 1' },
+  { id: 'second', status: 'scheduled', title: 'Installment 2' },
+  { id: 'third', status: 'scheduled', title: 'Installment 3' },
+] as const
+
+const installmentStatuses = {
+  paid: { label: 'Paid', status: 'success' },
+  scheduled: { label: 'Scheduled', status: 'plan' },
+} as const
+
+export function InstallmentsListGroup({
+  onAdd,
+  onItemAction,
+  ...props
+}: Readonly<
+  RecordGroupProps & {
+    onAdd?: () => void
+    onItemAction?: (itemId: string, actionId: string) => void
+  }
+>) {
+  const [filterValues, setFilterValues] = useState<RecordGroupFilterValues>({})
+  const statuses = filterValues.status ?? []
+  const shown = contractInstallments.filter(
+    ({ status }) => statuses.length === 0 || statuses.includes(status),
+  )
+
   return (
-    <>
-      <RecordGroupItem
-        href="#/installments/first"
-        leading={<ReceiptIcon aria-hidden />}
-        meta={
-          <RecordStatusBadge color="var(--success-foreground)">
-            Paid
-          </RecordStatusBadge>
-        }
-        title="Installment 1"
-      />
-      <RecordGroupItem
-        href="#/installments/second"
-        leading={<ReceiptIcon aria-hidden />}
-        meta={<RecordStatusBadge>Scheduled</RecordStatusBadge>}
-        title="Installment 2"
-      />
-      <RecordGroupItem
-        href="#/installments/third"
-        leading={<ReceiptIcon aria-hidden />}
-        meta={<RecordStatusBadge>Scheduled</RecordStatusBadge>}
-        title="Installment 3"
-      />
-    </>
+    <RecordGroup
+      {...props}
+      actions={
+        <>
+          <RecordGroupFilter
+            clearLabel={enVocabularyLabels.viewSettings.clearFilters}
+            filterLabel="Filters"
+            filters={[
+              {
+                allLabel: 'All statuses',
+                id: 'status',
+                label: enVocabularyLabels.property.status,
+                options: [
+                  { label: 'Paid', value: 'paid' },
+                  { label: 'Scheduled', value: 'scheduled' },
+                ],
+              },
+            ]}
+            filterValues={filterValues}
+            label="Filter"
+            onFilterValuesChange={setFilterValues}
+          />
+          <RecordGroupAction
+            icon={PlusIcon}
+            label="Add installment"
+            onClick={() => onAdd?.()}
+          />
+        </>
+      }
+      count={shown.length}
+    >
+      {shown.map(({ id, status, title }) => (
+        <RecordGroupItem
+          href={`#/installments/${id}`}
+          key={id}
+          leading={<ReceiptIcon aria-hidden />}
+          meta={
+            <StatusBadge status={installmentStatuses[status].status}>
+              {installmentStatuses[status].label}
+            </StatusBadge>
+          }
+          title={title}
+          trailing={
+            <RecordGroupActionMenu
+              icon={DotsThreeIcon}
+              items={[
+                { icon: PencilSimpleIcon, id: 'edit', label: 'Edit' },
+                { type: 'separator' },
+                {
+                  destructive: true,
+                  icon: TrashIcon,
+                  id: 'remove',
+                  label: 'Delete',
+                },
+              ]}
+              label={`Actions: ${title}`}
+              onSelect={(actionId) => onItemAction?.(id, actionId)}
+            />
+          }
+        />
+      ))}
+    </RecordGroup>
   )
 }
 
@@ -132,10 +200,11 @@ export function ContractMetrics() {
   )
 }
 
+export const historyFooter = <Button variant="secondary">View history</Button>
+
 export const recordGroupArgs = {
   actions: <RecordGroupAction icon={PlusIcon} label="Add property" />,
   children: <ContractRows />,
-  footer: <Button variant="ghost">View history</Button>,
   title: 'Contract',
 } satisfies RecordGroupProps
 
@@ -181,14 +250,14 @@ export const linkedRecordsSchema = defineRecordGroup({
 export const linkedRecordsValue: RecordGroupValue<typeof linkedRecordsSchema> =
   [
     {
-      badge: { label: 'Signed', tone: 'success' },
+      badge: { label: 'Signed', status: 'success' },
       href: '#contract-2026',
       id: 'contract',
       text: 'Oct 2',
       title: 'Service agreement 2026',
     },
     {
-      badge: { label: 'Overdue', tone: 'danger' },
+      badge: { label: 'Overdue', status: 'error' },
       href: '#invoice-118',
       icon: 'charge',
       id: 'invoice',
@@ -264,7 +333,7 @@ export const signatureSchema = defineRecordGroup({
 
 export const signatureValue: RecordGroupValue<typeof signatureSchema> = {
   createdAt: '2026-11-23T01:34:00.000Z',
-  health: { label: 'On track', text: 'due in 2 weeks', tone: 'success' },
+  health: { label: 'On track', status: 'success', text: 'due in 2 weeks' },
   reminders: ['10', '30'],
   signing: { day: '2026-11-30', endTime: '01:00', startTime: '00:00' },
 }
@@ -415,16 +484,12 @@ export function StatusBadgesGroup({
       <RecordGroupItem
         href="#/installments/first"
         leading={<ReceiptIcon aria-hidden />}
-        meta={
-          <RecordStatusBadge color="var(--success-foreground)">
-            Paid
-          </RecordStatusBadge>
-        }
+        meta={<StatusBadge status="success">Paid</StatusBadge>}
         title="Installment 1"
       />
       <RecordGroupItem
         leading={<ReceiptIcon aria-hidden />}
-        meta={<RecordStatusBadge>Scheduled</RecordStatusBadge>}
+        meta={<StatusBadge status="plan">Scheduled</StatusBadge>}
         title="Installment 2"
       />
     </RecordGroup>
