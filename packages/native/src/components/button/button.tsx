@@ -13,6 +13,7 @@ import {
   View,
 } from 'react-native'
 import { TextClassContext } from '../../internal/text-class-context'
+import { touchInset } from '../../internal/touch-inset'
 import { Text } from '../text/text'
 
 export const buttonVariants = cva(
@@ -76,8 +77,6 @@ const heights: Record<ButtonSize, number> = {
   xl: 44,
 }
 
-const minimumTarget = 44
-
 export interface ButtonProps
   extends ButtonContractProps, Omit<PressableProps, 'children' | 'disabled'> {
   /** A string becomes the label. Beside an icon, use `Text` with `foreground="inherit"`. */
@@ -86,7 +85,7 @@ export interface ButtonProps
 }
 
 /**
- * A button for an action. The area that answers a touch is at least 44 points high at every size.
+ * A button for an action. The area that answers a touch is at least 44 points high at every size, up to the edges of the parent view.
  * With `loading`, a spinner covers the content, the width does not change and presses are ignored.
  * A button that holds only an icon needs `aria-label`.
  */
@@ -99,8 +98,6 @@ export function Button({
   variant = 'default',
   ...props
 }: ButtonProps): React.ReactElement {
-  const inset = (minimumTarget - heights[size]) / 2
-
   return (
     <TextClassContext.Provider value={labelClasses[variant]}>
       <Pressable
@@ -110,7 +107,7 @@ export function Button({
           disabled && 'opacity-64',
           className,
         )}
-        hitSlop={inset}
+        hitSlop={touchInset(heights[size])}
         role="button"
         {...props}
         disabled={disabled || loading}

@@ -13,7 +13,9 @@
 - The props of a component extend its contract in `@tc96/core/contracts/*`, and its variant classes are typed by the contract names.
 - It imports only `utils` and `core`: no web layer, React DOM or Base UI (`bun run lint`, INV-2).
 - A control gives its text color through `TextClassContext`, since React Native text inherits no color from a view.
-- A control answers touches over at least 44 points.
+- A control answers touches over at least 44 points (`src/internal/touch-inset.ts`). React Native cuts that area at the edges of the parent view, so the row around a small control needs the height.
+- `invalid` marks a wrong value: React Native has no `aria-invalid`.
+- A card part finds its neighbours among the direct children of `Card`.
 - Class names are written whole: Uniwind reads them from the built JavaScript.
 
 ## Verify
@@ -24,4 +26,4 @@ bun run native:typecheck
 bun run test:consumer:native
 ```
 
-Jest runs without Uniwind, so a test sees `className`, not the final style. The look is checked on a phone with `bun run storybook:native`.
+Jest runs without Uniwind, so a test sees `className`, not the final style. The look is checked on a phone with `bun run storybook:native`. Restart it after adding a component: a running server shows the new component without its styles.
