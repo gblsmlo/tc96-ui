@@ -1,5 +1,15 @@
 # @tc96/ui
 
+## 0.37.0
+
+### Minor Changes
+
+- ba3ef61: The record schemas take every property kind of a contact and an amount. `defineRecordGroup` accepts `money` (in cents), `number`, `toggle`, `email` and `phone` fields, and `defineRecordDialog` and `defineRecordProperties` accept `email` and `phone`; each `email` or `phone` holds one value, a string or `null`. A `select` with `searchable`, in the schemas and in `SelectProperty`, opens its list with a search field. A group's `text` field with `multiline` shows the whole text under its label, and `RecordDialogForm` takes a `footerStart`. The entry form of `EmailProperty` and `PhoneProperty` no longer submits a form around the field, and hides "Add another" when it takes a single entry.
+
+### Patch Changes
+
+- ba3ef61: In a `RecordGroupView` list and in the activities of the chat start blocks, the status badge comes before the text, such as a date; the activities draw their icon in a small `IconFrame`.
+
 ## 0.36.0
 
 ### Minor Changes
