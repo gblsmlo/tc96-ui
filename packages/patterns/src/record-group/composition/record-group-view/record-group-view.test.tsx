@@ -117,6 +117,21 @@ describe('list items', () => {
     expect(onItemOpen).toHaveBeenCalledWith('invoice')
   })
 
+  test('a plain icon has no frame and takes the color of the tone', () => {
+    const { container } = render(
+      <RecordGroupView
+        schema={{ ...listSchema, icon: 'contract', iconVariant: 'plain' }}
+        value={[{ ...invoice, tone: 'success' }]}
+      />,
+    )
+
+    expect(container.querySelector('[data-slot=icon-frame]')).toBeNull()
+    expect(
+      container.querySelector<SVGElement>('[data-slot=record-group-item] svg')
+        ?.style.color,
+    ).toBe('var(--success-foreground)')
+  })
+
   test('with actions, the title still opens the item', () => {
     const onItemOpen = mock()
     render(

@@ -1,7 +1,9 @@
 'use client'
 
 import { CaretDownIcon } from '@phosphor-icons/react'
+import { Badge } from '@tc96/primitives/badge'
 import { CollapsibleTrigger } from '@tc96/primitives/collapsible'
+import { Text } from '@tc96/primitives/text'
 import { cn } from '@tc96/utils'
 import type { ReactElement } from 'react'
 import type {
@@ -19,7 +21,7 @@ import {
 
 interface RecordGroupHeaderProps extends Pick<
   RecordGroupProps,
-  'actions' | 'actionsOnHover' | 'count' | 'title'
+  'actions' | 'actionsOnHover' | 'chevron' | 'count' | 'title'
 > {
   actionsAlign: RecordGroupActionsAlign
   collapsible: boolean
@@ -31,6 +33,7 @@ export function RecordGroupHeader({
   actions,
   actionsAlign,
   actionsOnHover,
+  chevron = 'end',
   collapsible,
   count,
   title,
@@ -42,17 +45,33 @@ export function RecordGroupHeader({
   if (!hasTitle && !hasActions) return null
 
   const name = (
-    <>
-      <span className="min-w-0 break-words text-start">{title}</span>
+    <span className="flex min-w-0 items-center gap-2">
+      <Text
+        align="start"
+        className="min-w-0 break-words"
+        foreground="inherit"
+        size="sm"
+        weight="medium"
+      >
+        {title}
+      </Text>
       {isShown(count) ? (
-        <span
-          className="shrink-0 font-normal text-muted-foreground tabular-nums"
+        <Badge
+          className="tabular-nums"
           data-slot="record-group-count"
+          variant="secondary"
         >
           {count}
-        </span>
+        </Badge>
       ) : null}
-    </>
+    </span>
+  )
+
+  const caret = (
+    <CaretDownIcon
+      aria-hidden="true"
+      className="size-4 shrink-0 -rotate-90 transition-transform group-data-panel-open/trigger:rotate-0"
+    />
   )
 
   return (
@@ -64,9 +83,7 @@ export function RecordGroupHeader({
       {hasTitle ? (
         <h2
           className={
-            collapsible
-              ? 'min-w-0 font-medium text-sm'
-              : cn('font-medium text-sm', recordGroupTitleVariants({ variant }))
+            collapsible ? 'min-w-0' : recordGroupTitleVariants({ variant })
           }
           id={titleId}
         >
@@ -74,11 +91,9 @@ export function RecordGroupHeader({
             <CollapsibleTrigger
               className={recordGroupTriggerVariants({ variant })}
             >
+              {chevron === 'start' ? caret : null}
               {name}
-              <CaretDownIcon
-                aria-hidden="true"
-                className="size-4 shrink-0 -rotate-90 transition-transform group-data-panel-open/trigger:rotate-0"
-              />
+              {chevron === 'end' ? caret : null}
             </CollapsibleTrigger>
           ) : (
             name

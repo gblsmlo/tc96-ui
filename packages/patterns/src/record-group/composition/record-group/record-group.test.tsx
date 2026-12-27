@@ -44,6 +44,15 @@ describe('name and role', () => {
     expect(screen.queryByRole('region', { name: 'Contract 4' })).not.toBeNull()
   })
 
+  test('the chevron goes before the title with start', () => {
+    render(group({ chevron: 'start' }))
+    expect(trigger().firstElementChild?.tagName.toLowerCase()).toBe('svg')
+
+    cleanup()
+    render(group())
+    expect(trigger().lastElementChild?.tagName.toLowerCase()).toBe('svg')
+  })
+
   test('not collapsible: the rows show and there is no trigger', () => {
     render(group({ collapsible: false }))
 

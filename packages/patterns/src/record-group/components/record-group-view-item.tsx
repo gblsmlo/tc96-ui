@@ -150,12 +150,11 @@ function ItemLeading({
       />
     )
   if (!Icon) return null
+  const color = recordGroupToneColor(item.tone)
+  if (schema.iconVariant === 'plain')
+    return <Icon aria-hidden="true" style={{ color }} />
   return (
-    <IconFrame
-      color={recordGroupToneColor(item.tone)}
-      shape="rounded"
-      size="sm"
-    >
+    <IconFrame color={color} shape="rounded" size="sm">
       <Icon aria-hidden="true" />
     </IconFrame>
   )

@@ -208,6 +208,8 @@ export interface RecordGroupFieldsDefinition extends RecordGroupDefinitionBase {
 export interface RecordGroupListDefinition extends RecordGroupDefinitionBase {
   readonly display: 'list'
   readonly icon?: RecordGroupIconName
+  /** `plain` draws the icon of the items with no frame, in the color of their `tone`. Defaults to `frame`. */
+  readonly iconVariant?: 'frame' | 'plain'
   readonly actions?: readonly RecordGroupItemActionDefinition[]
   /** Subgroups of the items, in order; an item joins one by its `section`, and one with no items does not show. */
   readonly sections?: readonly RecordGroupListSectionDefinition[]

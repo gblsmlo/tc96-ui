@@ -32,13 +32,15 @@ export interface RecordGroupProps {
   actionsAlign?: RecordGroupActionsAlign
   /** Shows `actions` only while the group is hovered or focused or their menu is open. A touch screen always shows them. */
   actionsOnHover?: boolean
+  /** Places the chevron after the title and its count (`"end"`, the default) or before the title (`"start"`). */
+  chevron?: 'end' | 'start'
   /** Sets the rows of the group, rendered inside the collapsible body. */
   children?: ReactNode
   /** Adds classes to the section. */
   className?: string
   /** When false, the group has no trigger or chevron and stays open; `open`, `defaultOpen` and `onOpenChange` are ignored. */
   collapsible?: boolean
-  /** Renders a count after the title, hidden while `loading`. */
+  /** Renders a count in a neutral badge after the title, hidden while `loading`. */
   count?: ReactNode
   /** Sets whether an uncontrolled group starts open. */
   defaultOpen?: boolean
