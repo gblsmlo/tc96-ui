@@ -2,6 +2,7 @@
   "expo": {
     "name": "tc96 native",
     "slug": "tc96-storybook-native",
+    "scheme": "tc96-storybook-native",
     "platforms": ["ios", "android"],
     "userInterfaceStyle": "automatic"
   }
