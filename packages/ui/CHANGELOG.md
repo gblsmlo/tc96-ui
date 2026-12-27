@@ -1,5 +1,16 @@
 # @tc96/ui
 
+## 0.38.0
+
+### Minor Changes
+
+- 4691d5f: `SettingsFields` takes `errors` (the refusal of a field, in place of its description) and `disabled` (every field or the ones it names). An input field of the schema takes `inputMode` and `unit`, and a select field takes `placeholder`, which lets its value be `null`.
+
+### Patch Changes
+
+- 9b9111d: `PhoneInput`, `PhoneProperty` and the `phone` kind of the record schemas keep every digit of a number typed fast. Two keys with no pause between them could lose a digit and keep the field rendering without end.
+- 6655041: Mod+Enter submits a `RecordDialog` while the focus is on a button of its footer. It did nothing there, such as after a click on the button of the next step.
+
 ## 0.37.0
 
 ### Minor Changes
