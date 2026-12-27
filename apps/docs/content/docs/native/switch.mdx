@@ -1,0 +1,23 @@
+---
+title: Switch
+description: O controle de ligar e desligar da plataforma, no React Native.
+---
+
+# Switch
+
+```tsx
+import { Switch } from '@tc96/ui/native'
+
+<Switch aria-label="Reminders" checked={reminders} onCheckedChange={setReminders} />
+```
+
+| Prop | O que faz |
+| --- | --- |
+| `checked`, `defaultChecked` | se está ligado |
+| `onCheckedChange` | recebe o novo estado |
+| `disabled` | impede a troca |
+
+- É o controle do iOS e do Android, com as cores do tema: o tamanho e o movimento são os da plataforma.
+- Use para algo que muda na hora. Em um formulário que se salva no fim, use [`Checkbox`](./checkbox).
+- Dentro de um [`Field`](./field), o rótulo dá nome a ele e também o liga e desliga.
+- Não há aparência de valor inválido, que existe na web.
