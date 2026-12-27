@@ -99,6 +99,7 @@ Where each runs:
 | `@tc96/ui` is the published package; the CLI installs blocks and themes | [ADR 0016](.specs/adr/0016-multiplatform-package.md), [Installation contract](docs/architecture/installation-contract.md) |
 | `@tc96/ui` and `@tc96/cli` share one version and one release | [ADR 0034](.specs/adr/0034-one-version.md) |
 | The versions, the peers and the order of the `native` pilot | [ADR 0035](.specs/adr/0035-native-pilot-baseline.md) |
+| The shell of the `native` layer, on Expo Router and in its own entry | [ADR 0036](.specs/adr/0036-native-shell-on-expo-router.md) |
 | Test levels | [Testing](docs/foundations/testing.md); this project's: [docs/TESTING.md](docs/TESTING.md) |
 | Accessibility target | [Accessibility](docs/foundations/accessibility.md) |
 | Performance indicators | [Performance](docs/foundations/performance.md) |

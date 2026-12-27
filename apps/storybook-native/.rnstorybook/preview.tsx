@@ -4,11 +4,14 @@ import { ThemeBar } from './theme-bar'
 
 const preview: Preview = {
   decorators: [
-    (Story) => (
-      <ThemeBar>
+    (Story, { parameters }) =>
+      parameters.noSafeArea ? (
         <Story />
-      </ThemeBar>
-    ),
+      ) : (
+        <ThemeBar>
+          <Story />
+        </ThemeBar>
+      ),
   ],
 }
 

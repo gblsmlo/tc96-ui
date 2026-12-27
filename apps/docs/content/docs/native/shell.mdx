@@ -1,0 +1,138 @@
+---
+title: Shell
+description: As abas, o cabeçalho e as telas do sistema nas cores do tema, no React Native.
+---
+
+# Shell
+
+A navegação é a do [Expo Router](https://docs.expo.dev/router/introduction/), que
+usa as abas e a pilha de telas do iOS e do Android. As rotas ficam no app; o shell
+dá as cores e o espaço. Precisa do Expo SDK 58 ou mais novo:
+
+```bash
+bunx expo install expo-router react-native-screens
+```
+
+`src/app/_layout.tsx`:
+
+```tsx
+import { ShellTabs, ShellTheme } from '@tc96/ui/native/router'
+
+export default function RootLayout() {
+  return (
+    <ShellTheme>
+      <ShellTabs
+        tabs={[
+          { icon: { md: 'checklist', sf: 'checklist' }, label: 'Tasks', name: '(tasks)' },
+          { icon: { md: 'settings', sf: 'gearshape' }, label: 'Settings', name: 'settings' },
+        ]}
+      />
+    </ShellTheme>
+  )
+}
+```
+
+`src/app/(tasks)/_layout.tsx`:
+
+```tsx
+import { ShellStack, shellSheetOptions } from '@tc96/ui/native/router'
+import { Stack } from 'expo-router'
+
+export default function TasksLayout() {
+  return (
+    <ShellStack>
+      <Stack.Screen name="index" options={{ title: 'Tasks' }} />
+      <Stack.Screen name="new" options={shellSheetOptions} />
+    </ShellStack>
+  )
+}
+```
+
+`src/app/(tasks)/index.tsx`:
+
+```tsx
+import { ShellScreen } from '@tc96/ui/native/router'
+
+export default function TasksRoute() {
+  return (
+    <ShellScreen onRefresh={reload} refreshing={loading}>
+      <Tasks />
+    </ShellScreen>
+  )
+}
+```
+
+## ShellTheme
+
+- Passa as cores do tema à navegação e ajusta o texto da barra de status. Use uma vez, no layout da raiz.
+
+## ShellTabs
+
+| Prop | O que faz |
+| --- | --- |
+| `tabs` | de duas a cinco abas, com `name` (a rota), `label`, `icon` e `badge` opcional |
+| `hidden` | esconde a barra |
+| `minimizeBehavior` | recolhe a barra com a rolagem, no iOS 26 ou mais novo |
+| `backBehavior` | para onde o botão de voltar do Android leva |
+
+- `sf` é o ícone do iOS e `md` o do Android. O `md` pede o pacote `expo-symbols`. Para usar uma imagem nos dois, passe `src`.
+- Mudar a lista de abas com o app aberto reinicia a navegação.
+
+## ShellFloatingTabs
+
+A mesma lista de abas, em uma barra que flutua sobre o conteúdo e é igual no iOS e no
+Android. `ShellTabs` continua sendo a escolha para ter a barra do sistema.
+
+`src/app/(tabs)/_layout.tsx`:
+
+```tsx
+import { ShellFloatingTabs } from '@tc96/ui/native/router'
+import { SymbolView } from 'expo-symbols'
+
+export default function TabsLayout() {
+  return (
+    <ShellFloatingTabs
+      tabs={[
+        {
+          icon: ({ color, size }) => (
+            <SymbolView
+              name={{ android: 'checklist', ios: 'checklist' }}
+              size={size}
+              tintColor={color}
+            />
+          ),
+          label: 'Tasks',
+          name: '(tasks)',
+        },
+      ]}
+    />
+  )
+}
+```
+
+| Prop | O que faz |
+| --- | --- |
+| `tabs` | de duas a cinco abas, com `name`, `label`, `badge` opcional e `icon`, uma função que recebe `color`, `selected` e `size` |
+| `hidden` | tira a barra |
+| `backBehavior` | para onde o botão de voltar do Android leva |
+
+- `ShellScreen` já deixa livre o espaço da barra. Em uma lista com rolagem própria, some `useShellBarHeight()` ao `paddingBottom` do conteúdo dela.
+- Ponha as telas com `shellSheetOptions` em um `ShellStack` em volta das abas, no layout da raiz. Dentro de uma aba, a barra cobre a folha no Android.
+
+## ShellStack
+
+| Prop | O que faz |
+| --- | --- |
+| `largeTitle` | o título começa grande e diminui com a rolagem, no iOS |
+| `screenOptions` | as opções do `Stack` do Expo Router, que valem sobre as do shell |
+
+- `shellSheetOptions` abre uma tela como folha, da altura do conteúdo. O Android não desenha cabeçalho na folha: ponha o título no conteúdo, e não use `flex-1` nele.
+
+## ShellScreen
+
+| Prop | O que faz |
+| --- | --- |
+| `className` | classes do conteúdo, como o espaço entre as partes |
+| `onRefresh`, `refreshing` | puxar a tela para carregar de novo |
+| `scroll` | `false` para um conteúdo com rolagem própria, como `FlatList`; ele começa sem margem interna |
+| `topInset` | põe o conteúdo abaixo da barra de status, em uma tela sem cabeçalho |

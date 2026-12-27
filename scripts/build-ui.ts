@@ -25,8 +25,14 @@ import {
 const root = resolve('.')
 const output = join(root, uiDist)
 const exampleStyles = 'apps/example/packages/ui/src/styles.css'
-// Only an app that imports the native entry needs these (ADR 0035).
-const nativePeers = ['@rn-primitives/checkbox', 'react-native', 'uniwind']
+// Only an app that imports a native entry needs these (ADR 0035, ADR 0036).
+const nativePeers = [
+  '@rn-primitives/checkbox',
+  'expo-router',
+  'react-native',
+  'react-native-screens',
+  'uniwind',
+]
 const peers = [
   'react',
   'react-dom',
@@ -92,7 +98,13 @@ await build({
   inputOptions: {
     checks: { moduleLevelDirective: false, bundlerTimings: false },
   },
-  outputOptions: { chunkFileNames: 'chunks/[name]-[hash].js' },
+  outputOptions: {
+    // Uniwind reads class names only from the folder of native/theme.css.
+    chunkFileNames: ({ moduleIds }) =>
+      moduleIds.some((id) => id.includes('/packages/native/'))
+        ? 'native/chunks/[name]-[hash].js'
+        : 'chunks/[name]-[hash].js',
+  },
   plugins: [useClient],
 })
 

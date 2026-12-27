@@ -28,8 +28,13 @@ await json(join(root, 'package.json'), {
     ...pick([
       '@rn-primitives/checkbox',
       'expo',
+      'expo-constants',
+      'expo-linking',
+      'expo-router',
       'react',
       'react-native',
+      'react-native-safe-area-context',
+      'react-native-screens',
       'tailwindcss',
       'uniwind',
     ]),
@@ -127,8 +132,18 @@ import {
   WizardFooter,
   WizardNext,
 } from '@tc96/ui/native'
+import {
+  ShellFloatingTabs,
+  ShellScreen,
+  ShellStack,
+  ShellTabs,
+  ShellTheme,
+  shellSheetOptions,
+  useShellBarHeight,
+} from '@tc96/ui/native/router'
 import { nativeThemes } from '@tc96/ui/native/themes'
 import { registerRootComponent } from 'expo'
+import { ExpoRoot, Stack } from 'expo-router'
 import { View } from 'react-native'
 import { Uniwind } from 'uniwind'
 
@@ -232,7 +247,50 @@ function App() {
   )
 }
 
-registerRootComponent(App)
+const routes: Record<string, () => React.ReactNode> = {
+  './_layout.tsx': () => (
+    <ShellTheme>
+      <ShellTabs
+        tabs={[{ icon: { sf: 'house' }, label: 'Home', name: '(home)' }]}
+      />
+    </ShellTheme>
+  ),
+  './(home)/_layout.tsx': () => (
+    <ShellStack>
+      <Stack.Screen name="new" options={shellSheetOptions} />
+    </ShellStack>
+  ),
+  './(home)/index.tsx': () => (
+    <ShellScreen>
+      <App />
+    </ShellScreen>
+  ),
+  './(home)/new.tsx': () => <Text>New</Text>,
+  './floating/_layout.tsx': () => (
+    <ShellFloatingTabs
+      tabs={[
+        {
+          icon: ({ color, size }) => (
+            <View style={{ backgroundColor: color, height: size, width: size }} />
+          ),
+          label: 'List',
+          name: 'index',
+        },
+      ]}
+    />
+  ),
+  './floating/index.tsx': () => {
+    const paddingBottom = useShellBarHeight()
+    return <View style={{ paddingBottom }} />
+  },
+}
+const context = Object.assign((id: string) => ({ default: routes[id] }), {
+  id: 'routes',
+  keys: () => Object.keys(routes),
+  resolve: (id: string) => id,
+})
+
+registerRootComponent(() => <ExpoRoot context={context} location="/" />)
 `,
 )
 
@@ -269,6 +327,7 @@ for (const platform of ['android', 'ios']) {
     ['a class of the alert', bundle.includes('"bg-warning/4":[{entries:')],
     ['a class of a pattern', bundle.includes('"flex-initial":[{entries:')],
     ['a class of the dialog', bundle.includes('"pb-safe-or-4":[{entries:')],
+    ['a class of the shell', bundle.includes('"min-h-13":[{entries:')],
     ['the default theme', bundle.includes('"--color-popover":')],
   ] as const)
     if (!found) throw new Error(`The ${platform} bundle is missing ${what}`)
