@@ -70,6 +70,8 @@ export interface ActivityHeaderProps extends Omit<
 > {
   /** Actions at the end of the header, such as `ActivityFilter`. */
   children?: ReactNode
+  /** Turns the title into the trigger of the `Collapsible` around the header, with a chevron before it. */
+  collapsible?: boolean
   /** Renders a muted count after the title. */
   count?: ReactNode
   /** Sets the heading that names the `Activity` region. */
@@ -202,12 +204,16 @@ export interface ActivityFeedProps<D extends ActivityDefinition> {
   className?: string
   /** Sets the surface of the comments; the schema's `comment.variant`, then `"plain"`. */
   commentVariant?: ActivityCommentVariant
+  /** Shows and hides everything under the header from the title, with a chevron before it. The actions of the header stay. */
+  collapsible?: boolean
   /** Lets each day be shown and hidden from its heading, every day starting open. */
   collapsibleGroups?: boolean
   /** Renders the composer after the last day, usually an `ActivityComposer`. */
   composer?: ReactNode
   /** Renders a muted count after the title. */
   count?: ReactNode
+  /** Starts a `collapsible` feed open. Defaults to `true`. */
+  defaultOpen?: boolean
   /** Starts the value when the feed keeps its own; the schema defaults otherwise. */
   defaultValue?: ActivityValue<D>
   /** The entries to draw, already filtered and sorted by the consumer; the pattern never does either. */

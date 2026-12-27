@@ -3,13 +3,15 @@
 import { defaultDateLocale } from '@tc96/core/helpers/date'
 import { Badge } from '@tc96/primitives/badge'
 import { Button } from '@tc96/primitives/button'
+import { Collapsible, CollapsiblePanel } from '@tc96/primitives/collapsible'
 import { Skeleton } from '@tc96/primitives/skeleton'
 import { cn } from '@tc96/utils'
-import { type ReactElement, useRef } from 'react'
+import { type ReactElement, useRef, useState } from 'react'
 import {
   formatCollectionText,
   pluralCollectionText,
 } from '../../../collection/lib/resolve-collection-texts'
+import { recordGroupPanelClassName } from '../../../record-group/lib/variants'
 import { ActivityEntryItem } from '../../components/activity-entry-item'
 import { ActivityUpdates } from '../../components/activity-updates'
 import type {
@@ -34,14 +36,16 @@ import { ActivityItem } from '../activity-item/activity-item'
 
 const loadingRows = ['first', 'second', 'third'] as const
 
-/** The whole feed of a record from a schema, the entries and a value: the header with the title, the count and the filter popover, one `ActivityGroup` per day in the order received, an `ActivityItem` per entry and the composer. With `seenAt` what is new has its own group and a count after the title, and with `foldUpdates` the updates between comments take one line. It never filters or sorts: the consumer applies the value it receives to the entries it passes. It is controlled with `value`, or keeps its own value from `defaultValue`. */
+/** The whole feed of a record from a schema, the entries and a value: the header with the title, the count and the filter popover, one `ActivityGroup` per day in the order received, an `ActivityItem` per entry and the composer. With `seenAt` what is new has its own group and a count after the title, and with `foldUpdates` the updates between comments take one line. With `collapsible` the title shows and hides everything under the header, and what was being written stays. It never filters or sorts: the consumer applies the value it receives to the entries it passes. It is controlled with `value`, or keeps its own value from `defaultValue`. */
 export function ActivityFeed<D extends ActivityDefinition>({
   actions,
   className,
+  collapsible = false,
   collapsibleGroups = false,
   commentVariant,
   composer,
   count,
+  defaultOpen = true,
   defaultValue,
   entries,
   foldUpdates = false,
@@ -64,6 +68,7 @@ export function ActivityFeed<D extends ActivityDefinition>({
   viewerId,
 }: Readonly<ActivityFeedProps<D>>): ReactElement {
   const root = useRef<HTMLElement>(null)
+  const [open, setOpen] = useState(defaultOpen)
   const now = useActivityNow(nowProp)
   const [value, setValue] = useActivityValue(
     schema,
@@ -145,49 +150,47 @@ export function ActivityFeed<D extends ActivityDefinition>({
       </Badge>
     ) : null
 
-  return (
-    <Activity
-      aria-busy={loading || undefined}
-      className={cn('outline-none', className)}
-      ref={root}
-      tabIndex={onMarkRead ? -1 : undefined}
-      variant={variant}
+  const header = (
+    <ActivityHeader
+      collapsible={collapsible}
+      count={
+        unreadBadge ? (
+          <span className="flex items-center gap-2">
+            {count}
+            {unreadBadge}
+          </span>
+        ) : (
+          count
+        )
+      }
+      title={labels.title}
     >
-      <ActivityHeader
-        count={
-          unreadBadge ? (
-            <span className="flex items-center gap-2">
-              {count}
-              {unreadBadge}
-            </span>
-          ) : (
-            count
-          )
-        }
-        title={labels.title}
-      >
-        {actions}
-        {unreadCount > 0 && onMarkRead && labels.markRead ? (
-          <Button
-            onClick={() => {
-              // The button leaves with the last unread entry, and the focus would leave with it.
-              root.current?.focus({ preventScroll: true })
-              onMarkRead()
-            }}
-            size="sm"
-            variant="ghost"
-          >
-            {labels.markRead}
-          </Button>
-        ) : null}
-        <ActivityFilter
-          icons={icons}
-          onValueChange={setValue}
-          people={people}
-          schema={schema}
-          value={value}
-        />
-      </ActivityHeader>
+      {actions}
+      {unreadCount > 0 && onMarkRead && labels.markRead ? (
+        <Button
+          onClick={() => {
+            // The button leaves with the last unread entry, and the focus would leave with it.
+            root.current?.focus({ preventScroll: true })
+            onMarkRead()
+          }}
+          size="sm"
+          variant="ghost"
+        >
+          {labels.markRead}
+        </Button>
+      ) : null}
+      <ActivityFilter
+        icons={icons}
+        onValueChange={setValue}
+        people={people}
+        schema={schema}
+        value={value}
+      />
+    </ActivityHeader>
+  )
+
+  const body = (
+    <>
       {renderDays(before)}
       {unread.length > 0 ? (
         <ActivityGroup data-unread="" label={labels.unread}>
@@ -219,6 +222,34 @@ export function ActivityFeed<D extends ActivityDefinition>({
         </p>
       ) : null}
       {composer}
+    </>
+  )
+
+  return (
+    <Activity
+      aria-busy={loading || undefined}
+      className={cn('outline-none', className)}
+      ref={root}
+      tabIndex={onMarkRead ? -1 : undefined}
+      variant={variant}
+    >
+      {collapsible ? (
+        <Collapsible onOpenChange={setOpen} open={open}>
+          {header}
+          <CollapsiblePanel
+            className={recordGroupPanelClassName('plain')}
+            inert={!open}
+            keepMounted
+          >
+            <div className="flex flex-col gap-4 pt-4 pb-1">{body}</div>
+          </CollapsiblePanel>
+        </Collapsible>
+      ) : (
+        <>
+          {header}
+          {body}
+        </>
+      )}
     </Activity>
   )
 }
