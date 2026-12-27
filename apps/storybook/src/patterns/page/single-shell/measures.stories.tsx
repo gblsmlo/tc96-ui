@@ -37,7 +37,7 @@ export const SidebarStartsAtTheTopOfThePage = meta.story({
 
     await expect(sidebar.top).toBe(header.top)
     await expect(header.right).toBeLessThanOrEqual(sidebar.left)
-    await expect(body.right).toBeLessThanOrEqual(sidebar.left)
+    await expect(sidebar.left - body.right).toBe(40)
     await expect(header.bottom).toBeLessThanOrEqual(body.top)
   },
 })

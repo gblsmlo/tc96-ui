@@ -26,7 +26,7 @@ export interface SingleShellProps {
 
 /**
  * The page of one record: a header, the body and an optional sidebar, inside a centered container.
- * The container takes 80% of its parent, between 72rem and 90rem, and the body stays at most `max-w-2xl` wide so its lines stay readable.
+ * The container takes 80% of its parent, between 73.5rem and 90rem, and the body stays at most `max-w-2xl` wide so its lines stay readable, at least 40px from the sidebar.
  * Mount it in the app shell with `padded={false}`. With `scrollArea={false}` the body and the sidebar scroll and the header stays; with the default scroll area the whole page scrolls.
  */
 export function SingleShell({
@@ -42,12 +42,13 @@ export function SingleShell({
   return (
     <div
       className={cn(
-        'mx-auto flex min-h-0 w-full max-w-[clamp(72rem,80%,90rem)] flex-1 flex-col px-4 py-4 md:px-6 lg:px-10',
+        'mx-auto flex min-h-0 w-full max-w-[clamp(73.5rem,80%,90rem)] flex-1 flex-col px-4 py-4 md:px-6 lg:px-10',
         className,
       )}
       data-slot="single-shell"
     >
       <PageFrame
+        className="gap-x-10"
         footer={footer}
         header={<div className="flex flex-col gap-4">{header}</div>}
         headerSpan={headerSpan}
