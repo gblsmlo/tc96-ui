@@ -23,8 +23,8 @@ The runtime and the language every workspace runs on.
 | TypeScript | 6.0.3 | root `devDependencies` | — |
 | `@types/bun` | 1.3.14 | root `devDependencies` | Bun is 1.5.0; the types are not at the same version |
 | `@types/node` | 24.3.0 | root `devDependencies` | Node types for `scripts/` and the build |
-| `@types/react` | 19.1.11 | root `devDependencies` | matches React 19.1.1 |
-| `@types/react-dom` | 19.1.7 | root `devDependencies` | matches React 19.1.1 |
+| `@types/react` | 19.3.0 | root `devDependencies` | matches React 19.3.0 |
+| `@types/react-dom` | 19.3.0 | root `devDependencies` | matches React 19.3.0 |
 
 CI runs Node 24 (`node-version` in `.github/workflows/*.yml` and `.nvmrc`).
 Local runs use Node 26.11.1.
@@ -89,9 +89,9 @@ use; its guide says when to reach for it. `es-toolkit`, `ts-pattern` and
 
 | Library | Version | Kind of dependency | Guide |
 |---|---|---|---|
-| react | 19.1.1 | root `devDependencies`; peer of `@tc96/ui` | [stack/react/react-feature-folder.md](stack/react/react-feature-folder.md) |
-| react-dom | 19.1.1 | root `devDependencies`; peer of `@tc96/ui` | — |
-| react-is | 19.1.1 | root `devDependencies` | — |
+| react | 19.3.0 | root `devDependencies`; peer of `@tc96/ui` | [stack/react/react-feature-folder.md](stack/react/react-feature-folder.md) |
+| react-dom | 19.3.0 | root `devDependencies`; peer of `@tc96/ui` | — |
+| react-is | 19.3.0 | root `devDependencies` | — |
 | `@base-ui/react` | 1.8.0 | root `devDependencies`; peer of `@tc96/ui` | — |
 | `@daypicker/react` | 10.0.2 | root `devDependencies` | — |
 | react-phone-number-input | 3.4.18 | root `devDependencies` | — |
@@ -124,17 +124,18 @@ use; its guide says when to reach for it. `es-toolkit`, `ts-pattern` and
 
 `@tc96/ui` is published to npm. `packages/ui/package.json` declares no
 `peerDependencies`; `scripts/build-ui.ts` writes them into `dist/ui/package.json`
-from the bundled workspace packages, which pin them exactly.
+from the bundled workspace packages, which pin them exactly, except React.
 
 | Peer | Range | Required |
 |---|---|---|
-| react | 19.1.1 | yes |
-| react-dom | 19.1.1 | yes |
+| react | ^19.1.1 | yes |
+| react-dom | ^19.1.1 | yes |
 | `@base-ui/react` | 1.8.0 | yes |
 | `@thesvg/icons` | 3.4.1 | only when the built code imports it |
 | react-native | >=0.81 | no, optional |
 
-A consumer needs React 19.1.1 exactly, not a range.
+A consumer may use any React 19 from 19.1.1 on. The repository develops and
+tests on 19.3.0 ([decision 0006](decisions/0006-react-19-3-and-a-peer-range.md)).
 
 ## Rule
 
