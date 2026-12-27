@@ -108,6 +108,14 @@ export interface RecordGroupScheduleField extends RecordGroupFieldBase {
   readonly kind: 'schedule'
 }
 
+/** A row whose content comes from the `slots` prop, for what no kind shows; without `label` it takes the whole width. It holds no value. */
+export interface RecordGroupSlotField {
+  readonly kind: 'slot'
+  readonly id: string
+  readonly label?: string
+  readonly icon?: RecordGroupIconName
+}
+
 export type RecordGroupField =
   | RecordGroupBadgeField
   | RecordGroupDateField
@@ -120,6 +128,7 @@ export type RecordGroupField =
   | RecordGroupPhoneField
   | RecordGroupScheduleField
   | RecordGroupSelectField
+  | RecordGroupSlotField
   | RecordGroupTagsField
   | RecordGroupTextField
   | RecordGroupToggleField
@@ -239,11 +248,15 @@ export interface RecordGroupListItem {
   readonly id: string
   readonly title: string
   readonly text?: string
+  /** The full form of `text`, shown when the pointer rests on it, such as the exact time of "2 days ago". */
+  readonly textTitle?: string
   readonly icon?: RecordGroupIconName
   readonly tone?: RecordGroupTone
   readonly badge?: { readonly label: string; readonly tone?: RecordGroupTone }
   readonly href?: string
   readonly actions?: readonly string[]
+  /** Names the item in its checkbox and its actions, in place of the title, when two items share one. */
+  readonly actionsName?: string
   /** The chosen option of each action with `options`, by action id. */
   readonly actionValues?: Readonly<Record<string, string | null>>
   /** Shows the avatar of a person in place of the icon. */
@@ -307,13 +320,20 @@ export type RecordGroupActionIdOf<D> = D extends {
     : never
   : never
 
-export type RecordGroupFieldsValue<D> = {
-  readonly [
-    F in FieldsOf<D> as F extends {
-      readonly id: infer Id extends string
-    }
+export type RecordGroupSlotIdOf<D> =
+  FieldsOf<D> extends infer F
+    ? F extends { readonly kind: 'slot'; readonly id: infer Id extends string }
       ? Id
       : never
+    : never
+
+export type RecordGroupFieldsValue<D> = {
+  readonly [
+    F in FieldsOf<D> as F extends { readonly kind: 'slot' }
+      ? never
+      : F extends { readonly id: infer Id extends string }
+        ? Id
+        : never
   ]?: RecordGroupFieldValueOf<F>
 }
 

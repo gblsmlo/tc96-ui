@@ -422,3 +422,54 @@ describe('list rows with a state', () => {
     expect(screen.queryByRole('button', { name: 'Load more' })).not.toBeNull()
   })
 })
+
+test('a slot field shows its content, in a row or alone, and none without it', () => {
+  const schema = defineRecordGroup({
+    display: 'fields',
+    fields: [
+      { id: 'number', kind: 'slot', label: 'Number' },
+      { id: 'warning', kind: 'slot' },
+      { id: 'court', kind: 'slot', label: 'Court' },
+    ],
+    title: 'Case',
+  })
+  render(
+    <RecordGroupView
+      schema={schema}
+      slots={{ number: <b>0005000</b>, warning: <p>Not found</p> }}
+      value={{}}
+    />,
+  )
+
+  expect(screen.queryByText('0005000')).not.toBeNull()
+  expect(
+    screen.getByText('Not found').closest('[data-slot="record-group-slot"]'),
+  ).not.toBeNull()
+  expect(screen.queryByText('Court')).toBeNull()
+})
+
+test.each([
+  ['the given total', { count: 120 }, '120'],
+  ['no count', { count: false as const }, ''],
+  ['no count for a failed list', { error: 'Could not load', value: [] }, ''],
+])('the title takes %s', (_, props, count) => {
+  render(<RecordGroupView schema={listSchema} value={[invoice]} {...props} />)
+
+  expect(screen.getByRole('heading', { level: 2 }).textContent).toBe(
+    `Records${count}`,
+  )
+})
+
+test('an item names its controls with actionsName', () => {
+  render(
+    <RecordGroupView
+      onItemAction={() => undefined}
+      schema={actionsSchema}
+      value={[{ ...invoice, actionsName: 'Invoice 118, October' }]}
+    />,
+  )
+
+  expect(
+    screen.queryByRole('button', { name: 'Actions: Invoice 118, October' }),
+  ).not.toBeNull()
+})

@@ -153,17 +153,21 @@ export type RecordPreviewGroupProps<
 > = Pick<
   RecordGroupViewProps<G>,
   | 'actionsAlign'
+  | 'count'
   | 'error'
   | 'filterValues'
+  | 'footer'
   | 'onAdd'
   | 'onFilterValuesChange'
   | 'onItemAction'
+  | 'onItemCheckedChange'
   | 'onItemOpen'
   | 'onOpenChange'
   | 'onSortChange'
   | 'onViewAll'
   | 'open'
   | 'options'
+  | 'slots'
   | 'sortValue'
 >
 

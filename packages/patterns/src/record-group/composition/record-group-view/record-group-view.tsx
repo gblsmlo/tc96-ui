@@ -1,6 +1,6 @@
 'use client'
 
-import type { ReactElement } from 'react'
+import type { ReactElement, ReactNode } from 'react'
 import {
   hasRecordGroupViewActions,
   RecordGroupViewActions,
@@ -20,6 +20,7 @@ import {
   type RecordGroupMetricValue,
   type RecordGroupRawFieldValue,
 } from '../../lib/record-group-schema'
+import { isShown } from '../../lib/is-shown'
 import { defaultRecordGroupViewLabels } from '../../lib/view'
 import { RecordGroup } from '../record-group/record-group'
 import { RecordGroupSubgroup } from '../record-group-subgroup/record-group-subgroup'
@@ -102,7 +103,11 @@ export function RecordGroupView<S extends RecordGroupDefinition>(
     ...props.labels,
     ...schema.labels,
   }
-  const size = countRecordGroupValue(schema, value)
+  const slots = (props.slots ?? {}) as Readonly<Record<string, ReactNode>>
+  const size =
+    countRecordGroupValue(schema, value) +
+    Object.values(slots).filter(isShown).length
+  const listCount = props.error && size === 0 ? undefined : size
   const hasEntries = size > 0 || (loading && schema.display === 'fields')
   const filtered = countActiveRecordGroupFilters(filterValues) > 0
 
@@ -126,7 +131,11 @@ export function RecordGroupView<S extends RecordGroupDefinition>(
       actionsAlign={props.actionsAlign}
       className={props.className}
       collapsible={props.collapsible}
-      count={schema.display === 'list' ? size : undefined}
+      count={
+        schema.display !== 'list' || props.count === false
+          ? undefined
+          : (props.count ?? listCount)
+      }
       defaultOpen={props.defaultOpen}
       empty={!loading && size === 0}
       emptyLabel={filtered ? labels.noMatches : labels.empty}

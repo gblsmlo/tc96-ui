@@ -356,6 +356,11 @@ Take the first row that solves the case.
 | a list loads more, or ends with a message | `footer` in `RecordGroupView` |
 | files in a group | the group has no such kind: use a `slot` in a preview, or compose a `RecordGroupRow` with `FilesProperty` |
 | a list item of a preview opens a route of the app's router | leave `href` out and navigate in `onItemOpen`; for a real link, mount a `RecordGroupView` with `renderLink` in a `slot` |
+| a row no kind covers, such as a number checked against a court | a `slot`: `{ kind: 'slot', id, label }` in the fields of a group, `slots` in the schema of a dialog, and the node in the `slots` prop |
+| a dialog shows titled groups on one screen | `sections` in the schema, in place of `groups` |
+| the app fills fields while the person types, such as a lookup | `values` and `onValuesChange` in `RecordDialogForm` |
+| a message over the first field of a dialog | `notice` in `RecordDialogForm` |
+| a list shows only part of its items | `count` in `RecordGroupView` |
 | a button at the start of a dialog's footer, such as Back | `footerStart` in `RecordDialogForm` |
 | content that is not a value, such as rich text or an upload | a `slot` in a preview, `children` in a dialog |
 | a look or an option the pattern lacks | open an issue for the pattern; a `className` that restyles its parts breaks with the next version |

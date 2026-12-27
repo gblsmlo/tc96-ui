@@ -15,6 +15,7 @@ import type {
   RecordGroupDefinition,
   RecordGroupFieldIdOf,
   RecordGroupIconName,
+  RecordGroupSlotIdOf,
   RecordGroupValue,
 } from './lib/record-group-schema'
 
@@ -278,6 +279,8 @@ export interface RecordGroupViewProps<
   className?: string
   /** When false, the group has no trigger and stays open. */
   collapsible?: boolean
+  /** Replaces the count of a list, such as the total when only one page is loaded; `false` hides it. */
+  count?: number | false
   /** Sets whether an uncontrolled group starts open. */
   defaultOpen?: boolean
   /** Texts of the property displays of a `fields` schema, by display. */
@@ -334,6 +337,8 @@ export interface RecordGroupViewProps<
   renderLink?: (href: string) => ReactElement
   /** The group to render, built with `defineRecordGroup`. */
   schema: S
+  /** Sets the content of each `slot` field, by field id; a field without content does not show. */
+  slots?: Readonly<Partial<Record<RecordGroupSlotIdOf<S>, ReactNode>>>
   /** Sets the selected sort option. */
   sortValue?: string
   /** IANA time zone of the dates; the viewer's zone by default. */
@@ -386,6 +391,8 @@ export {
   type RecordGroupSchemaLabels,
   type RecordGroupSchemaOption,
   type RecordGroupSelectField,
+  type RecordGroupSlotField,
+  type RecordGroupSlotIdOf,
   type RecordGroupTagsField,
   type RecordGroupTextField,
   type RecordGroupToggleField,
