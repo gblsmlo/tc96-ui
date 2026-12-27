@@ -45,6 +45,8 @@ export interface SchedulePropertyLabels {
 }
 
 export interface SelectPropertyLabels {
+  /** Command under a searchable list that creates an option. */
+  create?: string
   empty: string
   emptyOption: string
   fallback: string
@@ -220,6 +222,7 @@ export const defaultPropertyLabels: PropertyLabels = {
     yearly: 'Yearly',
   },
   select: {
+    create: 'Create new',
     empty: 'No options found.',
     emptyOption: 'None',
     fallback: '—',
@@ -356,6 +359,7 @@ export const ptBRPropertyLabels = {
     yearly: 'Anualmente',
   },
   select: {
+    create: 'Criar',
     empty: 'Nenhuma opção encontrada.',
     emptyOption: 'Nenhum',
     fallback: '—',
