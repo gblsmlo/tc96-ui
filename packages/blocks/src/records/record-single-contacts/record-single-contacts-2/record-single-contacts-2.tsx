@@ -8,7 +8,6 @@ import { Text } from '@tc96/primitives/text'
 import { defaultRecordSingleLabels } from '../../shared/record-single/labels'
 import { recordSingleParts } from '../../shared/record-single/parts'
 import { RecordSingleActivity } from '../../shared/record-single/record-single-activity'
-import { RecordSingleAlertGroup } from '../../shared/record-single/record-single-alert-group'
 import { RecordSingleAttention } from '../../shared/record-single/record-single-attention'
 import { RecordSingleDocuments } from '../../shared/record-single/record-single-documents'
 import { RecordSingleError } from '../../shared/record-single/record-single-error'
@@ -20,7 +19,7 @@ import {
 import type { RecordSingleContacts2Props } from './types'
 
 /**
- * The page of one company. It has, under a line, the people who answer for the company, its contracts and its leads, what waits for the user and the latest activity, with the money and the documents closed in the sidebar over the address. More activities load in place through `onActivityLoadMore`. It never fetches; `pending`, then `error`, take precedence.
+ * The page of one company. It has, under a line, the people who answer for the company, its leads, what waits for the user and the activity, newest first, with only what is new counted in its title and its filters, grouping and sort in the menu of its header, with `summary` first in the sidebar, then the address and the documents closed. More activities load in place through `onActivityLoadMore`. It never fetches; `pending`, then `error`, take precedence.
  */
 export function RecordSingleContacts2({
   schemas: schemasProp,
@@ -30,12 +29,12 @@ export function RecordSingleContacts2({
     recordSingleContacts2Schemas) as RecordSingleContacts2Schemas
   const {
     activities = [],
-    alerts,
     className,
     description,
     onComment,
     onReply,
     pending = false,
+    summary,
     title,
     viewer,
   } = props
@@ -70,22 +69,12 @@ export function RecordSingleContacts2({
       header={heading}
       sidebar={
         <div className="flex flex-col gap-2">
-          <RecordSingleAlertGroup
-            alert={alerts?.money}
-            title={schemas.groups.money.title}
-          >
-            <RecordGroupView
-              {...group('money')}
-              collapsible={false}
-              schema={{ ...schemas.groups.money, title: '' }}
-              variant="plain"
-            />
-          </RecordSingleAlertGroup>
+          {summary}
+          <RecordGroupView {...group('address')} />
           <RecordSingleDocuments
             {...group('documents')}
             viewAllLabel={labels.viewAll}
           />
-          <RecordGroupView {...group('address')} />
           <RecordGroupView {...group('record')} defaultOpen={false} />
         </div>
       }
@@ -98,15 +87,16 @@ export function RecordSingleContacts2({
         </Text>
       ) : null}
       <RecordGroupView {...group('people')} />
-      <RecordGroupView {...group('contracts')} />
       <RecordGroupView {...group('leads')} />
       <div className="flex flex-col gap-4 pt-4">
         <RecordSingleAttention {...attention} labels={labels} />
         <RecordSingleActivity
           {...feed}
           collapsible
+          count={undefined}
           defaultOpen={false}
           entries={activities}
+          foldUpdates={false}
           labels={labels}
           onComment={onComment}
           onReply={onReply}

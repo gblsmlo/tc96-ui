@@ -3356,6 +3356,8 @@
   ],
   "block:record-single-contacts-1": [
     "RecordSingleContacts1",
+    "RecordSingleContacts1Labels",
+    "RecordSingleContacts1Notes",
     "RecordSingleContacts1Props",
     "RecordSingleContacts1Schemas",
     "recordSingleContacts1Schemas"
@@ -3366,11 +3368,11 @@
     "RecordSingleContacts2Schemas",
     "recordSingleContacts2Schemas"
   ],
-  "block:record-single-leads-1": [
-    "RecordSingleLeads1",
-    "RecordSingleLeads1Props",
-    "RecordSingleLeads1Schemas",
-    "recordSingleLeads1Schemas"
+  "block:record-single-crm-1": [
+    "RecordSingleCrm1",
+    "RecordSingleCrm1Props",
+    "RecordSingleCrm1Schemas",
+    "recordSingleCrm1Schemas"
   ],
   "block:record-single-legal-1": [
     "RecordSingleLegal1",

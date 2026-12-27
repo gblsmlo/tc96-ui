@@ -6,14 +6,14 @@ import {
 } from '@tc96/primitives/lib/vocabulary'
 import {
   documentsSchema,
+  emailActivitySchema,
   recordInfoSchema,
-  recordSingleActivitySchema,
 } from '../../shared/record-single/schemas'
 
 const empty = emptyValueLabels.display
 
-export const recordSingleLeads1Schemas = {
-  activity: recordSingleActivitySchema,
+export const recordSingleCrm1Schemas = {
+  activity: emailActivitySchema,
   groups: {
     contact: defineRecordGroup({
       add: {},
@@ -31,7 +31,7 @@ export const recordSingleLeads1Schemas = {
       display: 'fields',
       fields: [
         {
-          icon: 'lead',
+          icon: 'schedule',
           id: 'arrivedAt',
           kind: 'dateTime',
           label: 'Arrived',
@@ -77,16 +77,16 @@ export const recordSingleLeads1Schemas = {
       labels: { loading: 'Loading referral and campaign' },
       title: 'Referral and campaign',
     }),
-    outcome: defineRecordGroup({
+    related: defineRecordGroup({
       add: {},
       display: 'list',
-      icon: 'contract',
+      icon: 'link',
       labels: {
-        add: 'New contract or case',
-        empty: 'No contract and no case. They appear when the lead is won.',
-        loading: 'Loading contract and case',
+        add: 'New related record',
+        empty: 'No related records yet',
+        loading: 'Loading related records',
       },
-      title: 'Contract and case',
+      title: 'Related records',
     }),
     record: recordInfoSchema,
   },
@@ -124,4 +124,4 @@ export const recordSingleLeads1Schemas = {
   }),
 }
 
-export type RecordSingleLeads1Schemas = typeof recordSingleLeads1Schemas
+export type RecordSingleCrm1Schemas = typeof recordSingleCrm1Schemas

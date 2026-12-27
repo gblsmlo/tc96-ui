@@ -1,3 +1,4 @@
+import { ptBRPropertyLabels } from '../../../patterns/properties/properties-labels.ts'
 import type { RecordPropertyDisplayLabels } from '@tc96/patterns/properties/composition/record-property-value/record-property-value'
 import type { RecordPropertiesLabels } from '@tc96/patterns/record-properties/core'
 
@@ -18,7 +19,11 @@ export const recordPropertiesDisplayLabels = {
     loading: 'Carregando pessoas…',
     remove: 'Remover',
   },
-  select: { emptyOption: 'Nenhum', fallback: '—' },
+  select: {
+    ...ptBRPropertyLabels.select,
+    emptyOption: 'Nenhum',
+    fallback: '—',
+  },
   tags: {
     add: 'Adicionar tag',
     count: (count: number) => `${count} ${count === 1 ? 'tag' : 'tags'}`,

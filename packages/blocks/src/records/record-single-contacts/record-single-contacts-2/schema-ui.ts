@@ -3,22 +3,28 @@ import { defineRecordGroup } from '@tc96/patterns/record-group/core'
 import { propertyLabels } from '@tc96/primitives/lib/vocabulary'
 import {
   addressSchema,
-  contractsSchema,
   documentsSchema,
-  leadsSchema,
-  moneySchema,
+  emailActivitySchema,
   recordInfoSchema,
-  recordSingleActivitySchema,
 } from '../../shared/record-single/schemas'
 
 export const recordSingleContacts2Schemas = {
-  activity: recordSingleActivitySchema,
+  activity: emailActivitySchema,
   groups: {
     address: addressSchema,
-    contracts: contractsSchema,
     documents: documentsSchema,
-    leads: leadsSchema,
-    money: moneySchema,
+    leads: defineRecordGroup({
+      add: {},
+      display: 'list',
+      icon: 'lead',
+      iconVariant: 'plain',
+      labels: {
+        add: 'New lead',
+        empty: 'No leads yet',
+        loading: 'Loading leads',
+      },
+      title: 'Leads',
+    }),
     people: defineRecordGroup({
       add: {},
       display: 'list',

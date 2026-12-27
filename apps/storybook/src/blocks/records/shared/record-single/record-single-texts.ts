@@ -38,3 +38,15 @@ export const recordSingleSchemaTexts = {
   'activity.labels.unreadCount.other': '{count} novas',
   USD: 'BRL',
 }
+
+/** The texts of `emailActivitySchema`, over the ones every page has. */
+export const emailActivityTexts = {
+  ...recordSingleSchemaTexts,
+  Activity: 'Atividades',
+  'activity.connectorStates.0.label': 'Sem resposta',
+  'activity.connectorStates.1.label': 'Respondido',
+  Changes: 'Mudanças',
+  Emails: 'E-mails',
+  'Filter, group and sort': 'Filtrar, agrupar e ordenar',
+  'Group by': 'Agrupar por',
+}

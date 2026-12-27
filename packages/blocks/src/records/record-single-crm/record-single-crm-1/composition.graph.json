@@ -1,10 +1,10 @@
 {
-  "block": "records/record-single-leads/record-single-leads-1",
+  "block": "records/record-single-crm/record-single-crm-1",
   "domains": ["saas"],
   "nodes": [
     {
-      "id": "RecordSingleLeads1",
-      "from": "@tc96/blocks/records/record-single-leads/record-single-leads-1"
+      "id": "RecordSingleCrm1",
+      "from": "@tc96/blocks/records/record-single-crm/record-single-crm-1"
     },
     {
       "id": "StateSurface",
@@ -69,7 +69,7 @@
   ],
   "edges": [
     {
-      "parent": "RecordSingleLeads1",
+      "parent": "RecordSingleCrm1",
       "child": "StateSurface",
       "slot": "children",
       "cardinality": "one"
@@ -81,7 +81,7 @@
       "cardinality": "one"
     },
     {
-      "parent": "RecordSingleLeads1",
+      "parent": "RecordSingleCrm1",
       "child": "SingleShell",
       "slot": "children",
       "cardinality": "one"
@@ -177,5 +177,5 @@
       "cardinality": "many"
     }
   ],
-  "reference": "blocks-records-leads-single--record-single-leads-1"
+  "reference": "blocks-records-crm-single--record-single-crm-1"
 }

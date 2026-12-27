@@ -129,12 +129,6 @@
       "cardinality": "one"
     },
     {
-      "parent": "RecordGroup",
-      "child": "RecordGroupView",
-      "slot": "children",
-      "cardinality": "one"
-    },
-    {
       "parent": "SingleShell",
       "child": "RecordGroupView",
       "slot": "sidebar",
