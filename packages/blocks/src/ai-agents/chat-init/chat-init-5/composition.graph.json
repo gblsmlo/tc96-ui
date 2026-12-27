@@ -43,8 +43,12 @@
       "from": "@tc96/patterns"
     },
     {
-      "id": "Badge",
-      "from": "@tc96/primitives/badge"
+      "id": "StatusBadge",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "IconFrame",
+      "from": "@tc96/primitives/icon-frame"
     }
   ],
   "edges": [
@@ -104,7 +108,13 @@
     },
     {
       "parent": "ChatInit5",
-      "child": "Badge",
+      "child": "StatusBadge",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "ChatInit5",
+      "child": "IconFrame",
       "slot": "children",
       "cardinality": "many"
     }

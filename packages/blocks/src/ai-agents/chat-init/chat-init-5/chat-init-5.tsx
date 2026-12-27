@@ -7,11 +7,12 @@ import { ChatStart } from '../shared/chat-start'
 import { defaultChatInit5Labels } from './labels'
 import type { ChatInit5Props } from './types'
 
-/** First screen of a chat that is also the inbox of the person: a title and the composer, the actions of the platform under it and then what reached the person, conversations included, with a filter at the end of the title. Controlled: the app creates the conversation in `onSend`, marks an activity in `onUnreadChange` and applies the menu in `onActivityAction`. */
+/** First screen of a chat that is also the inbox of the person, with the composer near the middle of the screen: a title and the composer, the actions of the platform under it and then what reached the person, each activity with its kind in a frame and its status as a badge, and a filter at the end of the title. Controlled: the app creates the conversation in `onSend`, marks an activity in `onUnreadChange` and applies the menu in `onActivityAction`. */
 export function ChatInit5({
   actions,
   activities,
   activityActions,
+  activityStatuses,
   activityTypes,
   className,
   error,
@@ -32,7 +33,7 @@ export function ChatInit5({
       {...options}
       actions={actions}
       actionsLabel={labels.actions}
-      className={cn('pt-[max(--spacing(10),18svh)]', className)}
+      className={cn('pt-[max(--spacing(10),32svh)]', className)}
       labels={labels}
       slot="chat-init-5"
     >
@@ -40,6 +41,7 @@ export function ChatInit5({
         <ChatActivities
           activities={activities}
           activityActions={activityActions}
+          activityStatuses={activityStatuses}
           activityTypes={activityTypes}
           error={error}
           labels={labels}

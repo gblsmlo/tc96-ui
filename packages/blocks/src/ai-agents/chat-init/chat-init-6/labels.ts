@@ -8,7 +8,12 @@ export const defaultChatInit6Labels: ChatInit6Labels = {
   ...defaultChatStartLabels,
   ...defaultChatActivitiesLabels,
   actions: 'Actions',
-  allStatuses: 'All statuses',
-  readState: 'Read state',
-  status: 'Status',
+  addDeadlines: 'Add to chat',
+  deadlinesAdded: 'Added to chat',
+  deadlinesErrorTitle: 'Could not load the deadlines of today',
+  deadlinesTitle: (count) =>
+    count === 1
+      ? '1 deadline expires today'
+      : `${count} deadlines expire today`,
+  viewDeadlines: 'View deadlines',
 }

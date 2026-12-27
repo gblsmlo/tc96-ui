@@ -12,9 +12,9 @@ import { Popover, PopoverPopup, PopoverTrigger } from '@tc96/primitives/popover'
 import { type RenderLink, renderAnchor } from '@tc96/primitives/render-anchor'
 import { type ReactElement, useRef } from 'react'
 import type {
-  ChatInit7Deadline,
-  ChatInit7DeadlinesOptions,
-  ChatInit7Labels,
+  ChatInit6Deadline,
+  ChatInit6DeadlinesOptions,
+  ChatInit6Labels,
 } from './types'
 
 const DueIcon = propertyIcons.due
@@ -31,7 +31,7 @@ function DeadlineTime({
   locale,
   now = new Date(),
   timeZone,
-}: Readonly<DeadlineTimeOptions & Pick<ChatInit7Deadline, 'dueAt'>>) {
+}: Readonly<DeadlineTimeOptions & Pick<ChatInit6Deadline, 'dueAt'>>) {
   const date = parseIsoDate(dueAt)
   if (!date) return null
   return (
@@ -46,16 +46,16 @@ function DeadlineTime({
   )
 }
 
-export interface ChatInit7DeadlinesProps
-  extends ChatInit7DeadlinesOptions, DeadlineTimeOptions {
+export interface ChatInit6DeadlinesProps
+  extends ChatInit6DeadlinesOptions, DeadlineTimeOptions {
   /** Every deadline is already in the composer. */
   added: boolean
-  labels: ChatInit7Labels
+  labels: ChatInit6Labels
   renderLink?: RenderLink | undefined
 }
 
 /** The alert of the deadlines that expire today, in one line: how many, a popover with the list and a button that adds them to the chat. It cannot be dismissed: it leaves when the app stops passing the deadlines. */
-export function ChatInit7Deadlines({
+export function ChatInit6Deadlines({
   added,
   deadlines,
   deadlinesError = false,
@@ -64,7 +64,7 @@ export function ChatInit7Deadlines({
   onDeadlinesRetry,
   renderLink = renderAnchor,
   ...time
-}: Readonly<ChatInit7DeadlinesProps>): ReactElement | null {
+}: Readonly<ChatInit6DeadlinesProps>): ReactElement | null {
   const alertRef = useRef<HTMLDivElement>(null)
 
   if (deadlinesError)

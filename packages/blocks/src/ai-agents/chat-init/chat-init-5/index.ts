@@ -3,6 +3,7 @@ export type {
   ChatInit5Action,
   ChatInit5Activity,
   ChatInit5ActivityAction,
+  ChatInit5ActivityStatus,
   ChatInit5ActivityType,
   ChatInit5Labels,
   ChatInit5Props,

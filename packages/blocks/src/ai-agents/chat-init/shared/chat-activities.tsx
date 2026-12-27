@@ -10,7 +10,6 @@ import { RecordGroupFilter } from '@tc96/patterns/record-group/composition/recor
 import { RecordGroupItem } from '@tc96/patterns/record-group/composition/record-group-item/record-group-item'
 import type { RecordGroupFilterValues } from '@tc96/patterns/record-group/core'
 import { StatusBadge } from '@tc96/patterns/status-badge/components/status-badge'
-import { Badge } from '@tc96/primitives/badge'
 import { IconFrame } from '@tc96/primitives/icon-frame'
 import { propertyIcons } from '@tc96/primitives/lib/vocabulary'
 import { renderAnchor } from '@tc96/primitives/render-anchor'
@@ -22,28 +21,21 @@ import type {
   ChatActivitiesLabels,
   ChatActivitiesOptions,
   ChatActivity,
-  ChatActivityStatus,
 } from './chat-activities-types'
 
 const readActionId = 'read'
 
 export interface ChatActivitiesProps extends ChatActivitiesOptions {
-  /** Where an activity can stand. With it the row shows its status as a badge, the filter lists the statuses, and an unread title is bold instead of having its own badge. */
-  activityStatuses?: readonly ChatActivityStatus[]
-  /** Puts the icon of each kind in a frame. */
-  framed?: boolean
-  /** Texts of the list. */
-  labels: ChatActivitiesLabels & { allStatuses?: string; status?: string }
+  labels: ChatActivitiesLabels
 }
 
-/** What reached the person, one row per activity with its kind, its time and its menu, and a filter by kind and by read state. Keeps only the filter. Renders nothing without an activity. */
+/** What reached the person, one row per activity with its kind in a frame, its status, its time and its menu, and a filter by kind, by status and by read state. The title of an unread one is bold. Keeps only the filter. Renders nothing without an activity. */
 export function ChatActivities({
   activities,
   activityActions = [],
   activityStatuses,
   activityTypes,
   error = false,
-  framed = false,
   labels,
   locale,
   now = new Date(),
@@ -100,20 +92,16 @@ export function ChatActivities({
                 value: id,
               })),
             },
-            ...(activityStatuses
-              ? [
-                  {
-                    allLabel: labels.allStatuses ?? '',
-                    icon: propertyIcons.status,
-                    id: 'status',
-                    label: labels.status ?? '',
-                    options: activityStatuses.map(({ id, label }) => ({
-                      label,
-                      value: id,
-                    })),
-                  },
-                ]
-              : []),
+            {
+              allLabel: labels.allStatuses,
+              icon: propertyIcons.status,
+              id: 'status',
+              label: labels.status,
+              options: activityStatuses.map(({ id, label }) => ({
+                label,
+                value: id,
+              })),
+            },
             {
               allLabel: labels.allReadStates,
               icon: EnvelopeSimpleIcon,
@@ -137,13 +125,13 @@ export function ChatActivities({
         const createdAt = parseIsoDate(activity.createdAt)
         const menu = menuOf(activity)
         const type = activityTypes.find(({ id }) => id === activity.typeId)
-        const status = activityStatuses?.find(
+        const status = activityStatuses.find(
           ({ id }) => id === activity.statusId,
         )
         return (
           <RecordGroupItem
             leading={
-              framed && type?.icon ? (
+              type?.icon ? (
                 <IconFrame
                   color={type.tone && propertyToneColor[type.tone]}
                   shape="rounded"
@@ -151,9 +139,7 @@ export function ChatActivities({
                 >
                   {type.icon}
                 </IconFrame>
-              ) : (
-                type?.icon
-              )
+              ) : undefined
             }
             meta={
               <>
@@ -161,11 +147,6 @@ export function ChatActivities({
                   <StatusBadge className="sm:me-2" status={status.type}>
                     {status.label}
                   </StatusBadge>
-                ) : null}
-                {activity.unread && !activityStatuses ? (
-                  <Badge className="sm:me-2" variant="secondary">
-                    {labels.unread}
-                  </Badge>
                 ) : null}
                 {createdAt ? (
                   <time className="max-sm:hidden" dateTime={activity.createdAt}>
@@ -176,7 +157,7 @@ export function ChatActivities({
             }
             render={renderLink(activity.href)}
             title={
-              activity.unread && activityStatuses ? (
+              activity.unread ? (
                 <strong className="font-semibold">
                   {activity.title}
                   <span className="sr-only">, {labels.unread}</span>

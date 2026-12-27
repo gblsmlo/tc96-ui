@@ -87,7 +87,6 @@ export const itemCompanions: Partial<Record<ItemName, ItemName[]>> = {
   'chat-init-4': ['chat-conversation-1'],
   'chat-init-5': ['chat-conversation-1'],
   'chat-init-6': ['chat-conversation-1'],
-  'chat-init-7': ['chat-conversation-1'],
   'finance-1': [
     'record-dialog-finance-1',
     'record-dialog-finance-2',

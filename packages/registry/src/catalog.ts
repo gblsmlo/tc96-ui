@@ -1264,15 +1264,9 @@ export const blockCatalog = {
     category: 'ai-agents',
     title: 'Chat Start With Inbox',
     description:
-      'The first screen of a chat that is also an inbox: actions under the composer, then approvals, mentions, tasks and conversations, with a filter.',
+      'The first screen of a chat that is also an inbox: approvals, mentions, tasks and conversations under the composer, each with its status, and a filter.',
   },
   'chat-init-6': {
-    category: 'ai-agents',
-    title: 'Chat Start With Statuses',
-    description:
-      'The first screen of a chat with the composer near the middle and an inbox under it, where each activity shows its status and the filter lists them.',
-  },
-  'chat-init-7': {
     category: 'ai-agents',
     title: 'Legal Chat Start With Deadlines',
     description:

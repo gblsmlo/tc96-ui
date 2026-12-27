@@ -3,6 +3,7 @@ import type {
   ChatActivitiesLabels,
   ChatActivitiesOptions,
   ChatActivity,
+  ChatActivityStatus,
   ChatActivityType,
 } from '../shared/chat-activities-types'
 import type {
@@ -13,8 +14,9 @@ import type {
 
 export type ChatInit5Action = ChatAction
 export type ChatInit5ActivityAction = RecordGroupActionMenuItem
-export type ChatInit5ActivityType = Omit<ChatActivityType, 'tone'>
-export type ChatInit5Activity = Omit<ChatActivity, 'statusId'>
+export type ChatInit5ActivityType = ChatActivityType
+export type ChatInit5ActivityStatus = ChatActivityStatus
+export type ChatInit5Activity = ChatActivity
 
 /** Texts of `ChatInit5`; every key has an English default. */
 export interface ChatInit5Labels extends ChatStartLabels, ChatActivitiesLabels {

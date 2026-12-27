@@ -4931,6 +4931,7 @@
     "ChatInit5Action",
     "ChatInit5Activity",
     "ChatInit5ActivityAction",
+    "ChatInit5ActivityStatus",
     "ChatInit5ActivityType",
     "ChatInit5Labels",
     "ChatInit5Props"
@@ -4942,19 +4943,9 @@
     "ChatInit6ActivityAction",
     "ChatInit6ActivityStatus",
     "ChatInit6ActivityType",
+    "ChatInit6Deadline",
     "ChatInit6Labels",
     "ChatInit6Props"
-  ],
-  "block:chat-init-7": [
-    "ChatInit7",
-    "ChatInit7Action",
-    "ChatInit7Activity",
-    "ChatInit7ActivityAction",
-    "ChatInit7ActivityStatus",
-    "ChatInit7ActivityType",
-    "ChatInit7Deadline",
-    "ChatInit7Labels",
-    "ChatInit7Props"
   ],
   "block:blog-section-1": [
     "BlogSection1",

@@ -5,6 +5,7 @@ export type {
   ChatInit6ActivityAction,
   ChatInit6ActivityStatus,
   ChatInit6ActivityType,
+  ChatInit6Deadline,
   ChatInit6Labels,
   ChatInit6Props,
 } from './types'

@@ -1,6 +1,6 @@
 {
   "block": "ai-agents/chat-init/chat-init-6",
-  "domains": ["shared"],
+  "domains": ["lawtech"],
   "nodes": [
     {
       "id": "ChatInit6",
@@ -49,9 +49,27 @@
     {
       "id": "IconFrame",
       "from": "@tc96/primitives/icon-frame"
+    },
+    {
+      "id": "Alert",
+      "from": "@tc96/primitives/alert"
+    },
+    {
+      "id": "Popover",
+      "from": "@tc96/primitives/popover"
+    },
+    {
+      "id": "List",
+      "from": "@tc96/patterns"
     }
   ],
   "edges": [
+    {
+      "parent": "ChatInit6",
+      "child": "Alert",
+      "slot": "children",
+      "cardinality": "one"
+    },
     {
       "parent": "ChatInit6",
       "child": "Composer",
@@ -115,6 +133,18 @@
     {
       "parent": "ChatInit6",
       "child": "IconFrame",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "ChatInit6",
+      "child": "Popover",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "ChatInit6",
+      "child": "List",
       "slot": "children",
       "cardinality": "many"
     }

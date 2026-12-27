@@ -23,10 +23,6 @@ import {
   ChatInit6 as ChatInit6Block,
   type ChatInit6Props,
 } from '@tc96/blocks/ai-agents/chat-init/chat-init-6'
-import {
-  ChatInit7 as ChatInit7Block,
-  type ChatInit7Props,
-} from '@tc96/blocks/ai-agents/chat-init/chat-init-7'
 import { useState } from 'react'
 import { fn } from 'storybook/test'
 import { metaComponent } from '../../../test-utils/meta-component.ts'
@@ -50,15 +46,10 @@ import {
   activities,
   activityActions,
   activityNow,
+  activityStatuses,
   activityTypes,
 } from './fixtures/chat-init-5.tsx'
 import { chatInit5PtBr } from './fixtures/chat-init-5-texts.ts'
-import {
-  activitiesWithStatus,
-  activityStatuses,
-  activityTypesWithTone,
-} from './fixtures/chat-init-6.tsx'
-import { chatInit6PtBr } from './fixtures/chat-init-6-texts.ts'
 import {
   deadlineChips,
   deadlinesOfToday,
@@ -66,8 +57,8 @@ import {
   legalActivities,
   legalActivityTypes,
   legalNow,
-} from './fixtures/chat-init-7.tsx'
-import { chatInit7PtBr } from './fixtures/chat-init-7-texts.ts'
+} from './fixtures/chat-init-6.tsx'
+import { chatInit6PtBr } from './fixtures/chat-init-6-texts.ts'
 
 const meta = {
   args: {
@@ -94,7 +85,6 @@ const meta = {
     ChatInit4: metaComponent<ChatInit4Props>(ChatInit4Block),
     ChatInit5: metaComponent<ChatInit5Props>(ChatInit5Block),
     ChatInit6: metaComponent<ChatInit6Props>(ChatInit6Block),
-    ChatInit7: metaComponent<ChatInit7Props>(ChatInit7Block),
   },
   tags: ['!autodocs'],
   title: 'Blocks/AI & Agents/Chat Init',
@@ -161,6 +151,7 @@ export const ChatInit5: StoryObj<ChatInit5Props> = {
     actions: platformActions,
     activities,
     activityActions,
+    activityStatuses,
     activityTypes,
     connectors: startConnectors,
     locale: 'pt-BR',
@@ -177,26 +168,6 @@ export const ChatInit5: StoryObj<ChatInit5Props> = {
 export const ChatInit6: StoryObj<ChatInit6Props> = {
   args: {
     ...chatInit6PtBr,
-    actions: platformActions,
-    activities: activitiesWithStatus,
-    activityActions,
-    activityStatuses,
-    activityTypes: activityTypesWithTone,
-    connectors: startConnectors,
-    locale: 'pt-BR',
-    now: activityNow,
-    onActivityAction: fn(),
-    onConnectorChange: fn(),
-    onRetry: fn(),
-    onUnreadChange: fn(),
-  },
-  name: 'ChatInit6',
-  render: (args) => <StatusActivityScreen {...args} />,
-}
-
-export const ChatInit7: StoryObj<ChatInit7Props> = {
-  args: {
-    ...chatInit7PtBr,
     actions: legalActions,
     activities: legalActivities,
     activityActions,
@@ -214,7 +185,7 @@ export const ChatInit7: StoryObj<ChatInit7Props> = {
     onUnreadChange: fn(),
     timeZone: 'America/Sao_Paulo',
   },
-  name: 'ChatInit7',
+  name: 'ChatInit6',
   render: (args) => <DeadlineScreen {...args} />,
 }
 
@@ -361,21 +332,11 @@ function ActivityScreen(props: ChatInit5Props) {
   )
 }
 
-function StatusActivityScreen(props: ChatInit6Props) {
-  return (
-    <ChatInit6Block
-      {...props}
-      {...useComposerOptions(props)}
-      {...useActivities(props)}
-    />
-  )
-}
-
-function DeadlineScreen({ onDeadlinesAdd, ...props }: ChatInit7Props) {
+function DeadlineScreen({ onDeadlinesAdd, ...props }: ChatInit6Props) {
   const composer = useComposerOptions(props)
   const [addedIds, setAddedIds] = useState<string[]>([])
   return (
-    <ChatInit7Block
+    <ChatInit6Block
       {...props}
       {...composer}
       {...useActivities(props)}

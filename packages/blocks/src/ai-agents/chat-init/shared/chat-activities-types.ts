@@ -41,6 +41,7 @@ export interface ChatActivitiesLabels {
   activities: string
   activityActions: (title: string) => string
   allReadStates: string
+  allStatuses: string
   allTypes: string
   clearFilters: string
   errorTitle: string
@@ -54,6 +55,7 @@ export interface ChatActivitiesLabels {
   retry: string
   showLess: string
   showMore: string
+  status: string
   type: string
   unread: string
 }
@@ -64,6 +66,8 @@ export interface ChatActivitiesOptions {
   activities: readonly ChatActivity[]
   /** More entries for the menu of each activity, such as archive. */
   activityActions?: readonly RecordGroupActionMenuItem[] | undefined
+  /** Where an activity can stand, in the order the filter lists them. */
+  activityStatuses: readonly ChatActivityStatus[]
   /** The kinds of activity, in the order the filter lists them. */
   activityTypes: readonly ChatActivityType[]
   /** The activities could not be loaded; the composer stays usable. */
