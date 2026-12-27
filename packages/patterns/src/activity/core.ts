@@ -250,7 +250,7 @@ export interface ActivityFeedProps<D extends ActivityDefinition> {
   entryActions?: (
     entry: ActivityEntry<D>,
   ) => readonly RecordGroupActionMenuItem[] | undefined
-  /** Folds two or more updates in a row into one line that opens in place, named by `labels.updates`. Comments and failed connector actions never fold. */
+  /** Folds two or more updates in a row into one line that opens in place, named by `labels.updates`. Comments, failed connector actions and the ones with a `body` never fold. */
   foldUpdates?: boolean
   /** Renders content after the last entry and before the composer, such as a "see all" button; it hides with the entries and while `loading`. */
   footer?: ReactNode

@@ -189,6 +189,8 @@ export interface ActivityCommentEntry extends ActivityEntryBase {
 export interface ActivityConnectorEntry<
   D = ActivityDefinition,
 > extends ActivityEntryBase {
+  /** The whole text of what the connector brought, such as a publication, under the state; its line breaks are kept. */
+  readonly body?: string
   readonly connector: ConnectorIdOf<D>
   readonly detail?: string
   readonly kind: 'connector'

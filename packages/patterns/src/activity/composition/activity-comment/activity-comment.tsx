@@ -3,6 +3,7 @@
 import { Card } from '@tc96/primitives/card'
 import { cn } from '@tc96/utils'
 import { type ReactElement, useId } from 'react'
+import { ActivityBody } from '../../components/activity-body'
 import type { ActivityCommentProps } from '../../core'
 import { ActivitySentence } from '../activity-sentence/activity-sentence'
 
@@ -52,12 +53,7 @@ export function ActivityComment({
             time={time}
             verb={verb}
           />
-          <div
-            className="mt-1 rounded-lg border bg-card p-3 text-card-foreground text-sm"
-            data-slot="activity-comment-body"
-          >
-            {children}
-          </div>
+          <ActivityBody slot="activity-comment-body">{children}</ActivityBody>
         </>
       )}
     </article>

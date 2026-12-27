@@ -254,6 +254,33 @@ test('a connector shows its brand in the frame, and its icon without one', () =>
   expect(frameOf()?.querySelector('svg')).not.toBeNull()
 })
 
+test('a connector shows its body under the state, and nothing without one', () => {
+  const bodyOf = (body?: string) =>
+    render(
+      <ActivityFeed
+        entries={[
+          {
+            at: today,
+            body,
+            connector: 'gmail',
+            id: 'mail',
+            kind: 'connector',
+            state: 'sent',
+            verb: 'enviou',
+          },
+        ]}
+        locale="pt-BR"
+        now={now}
+        schema={schema}
+      />,
+    ).querySelector('[data-slot="activity-connector-body"]')
+
+  expect(bodyOf('Vistos.\n\nIntimem-se.')?.textContent).toBe(
+    'Vistos.\n\nIntimem-se.',
+  )
+  expect(bodyOf()).toBeNull()
+})
+
 const unreadSchema = defineActivity({
   ...schema,
   labels: {

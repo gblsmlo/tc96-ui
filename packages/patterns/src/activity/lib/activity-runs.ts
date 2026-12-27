@@ -8,11 +8,12 @@ function isUpdate(schema: ActivityDefinition, entry: ActivityEntry): boolean {
   if (entry.kind === 'comment') return false
   return !(
     entry.kind === 'connector' &&
-    resolveConnectorState(schema, entry.state).category === 'blocked'
+    (entry.body !== undefined ||
+      resolveConnectorState(schema, entry.state).category === 'blocked')
   )
 }
 
-/** Splits entries into runs, in the order received: the updates in a row share one, and each comment and each failed connector action has its own. */
+/** Splits entries into runs, in the order received: the updates in a row share one, and each comment, each failed connector action and each one with a `body` has its own. */
 export function splitActivityRuns<D extends ActivityDefinition>(
   schema: D,
   entries: readonly ActivityEntry<D>[],

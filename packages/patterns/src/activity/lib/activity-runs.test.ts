@@ -58,6 +58,15 @@ describe('splitActivityRuns', () => {
     ])
     expect(runs.map(idsOf)).toEqual([['a', 'b'], ['c'], ['d'], ['e'], ['f']])
   })
+
+  test('leaves a connector with a body alone', () => {
+    const runs = splitActivityRuns(schema, [
+      action('a', at(1)),
+      { ...mail('b', at(2), 'sent'), body: 'The whole text' },
+      action('c', at(3)),
+    ])
+    expect(runs.map(idsOf)).toEqual([['a'], ['b'], ['c']])
+  })
 })
 
 describe('activityActorLabels', () => {

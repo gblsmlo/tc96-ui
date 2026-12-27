@@ -156,6 +156,7 @@ interface ActivityConnectorEntry extends ActivityEntryBase {
   object?: string
   state: ConnectorStateIdOf<S>
   detail?: string       // a linha truncada, com o texto inteiro no title
+  body?: string         // o texto inteiro, como uma publicação, abaixo do estado
 }
 ```
 

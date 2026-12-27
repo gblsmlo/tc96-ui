@@ -21,6 +21,7 @@ import {
   type ActivityIconMap,
   resolveActivityIcon,
 } from '../lib/activity-icons'
+import { ActivityBody } from './activity-body'
 import { ActivityBrandImage } from './activity-brand'
 import { ActivityEntryActions } from './activity-entry-actions'
 
@@ -211,6 +212,11 @@ export function ActivityEntryItem<D extends ActivityDefinition>({
           schema={schema}
           state={entry.state}
         />
+        {entry.body ? (
+          <ActivityBody slot="activity-connector-body">
+            <p className="whitespace-pre-line">{entry.body}</p>
+          </ActivityBody>
+        ) : null}
       </ActivityItem>
     )
   }
