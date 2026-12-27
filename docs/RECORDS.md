@@ -168,6 +168,8 @@ export function MatterGroup({
 - `money` is in cents, or `null`. `email` and `phone` hold one value, a string
   or `null`; the phone is in E.164 (`+5511987654321`).
 - A `select` with a long list takes `searchable: true`.
+- A `text` of a group with `multiline: true` shows the whole text under its
+  label, with its line breaks. It is read-only.
 - Without `onValueChange` the whole group is read-only. `readOnly` in a field
   locks that field.
 
@@ -349,5 +351,6 @@ Take the first row that solves the case.
 | a field exists for some records | in a group, leave it out of `value`; in a dialog, use `visibleWhen` when another property decides it, or build the schema in a function when the app decides it |
 | files in a group | the group has no such kind: use a `slot` in a preview, or compose a `RecordGroupRow` with `FilesProperty` |
 | a list item of a preview opens a route of the app's router | leave `href` out and navigate in `onItemOpen`; for a real link, mount a `RecordGroupView` with `renderLink` in a `slot` |
+| a button at the start of a dialog's footer, such as Back | `footerStart` in `RecordDialogForm` |
 | content that is not a value, such as rich text or an upload | a `slot` in a preview, `children` in a dialog |
 | a look or an option the pattern lacks | open an issue for the pattern; a `className` that restyles its parts breaks with the next version |

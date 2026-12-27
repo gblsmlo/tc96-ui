@@ -68,6 +68,8 @@ export interface RecordGroupDateField extends RecordGroupFieldBase {
 export interface RecordGroupTextField extends RecordGroupFieldBase {
   readonly kind: 'text'
   readonly copyable?: boolean
+  /** Shows the whole text under the label, wrapped and with its line breaks; it is read-only. */
+  readonly multiline?: boolean
 }
 
 export interface RecordGroupEmailField extends RecordGroupFieldBase {

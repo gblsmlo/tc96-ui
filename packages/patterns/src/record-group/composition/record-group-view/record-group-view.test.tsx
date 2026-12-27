@@ -316,3 +316,23 @@ describe('contact, amount and switch fields', () => {
     )
   })
 })
+
+test('a multiline text keeps its line breaks and takes no edit', () => {
+  render(
+    <RecordGroupView
+      onValueChange={() => undefined}
+      open
+      schema={defineRecordGroup({
+        display: 'fields',
+        fields: [{ id: 'body', kind: 'text', label: 'Body', multiline: true }],
+        title: 'Publication',
+      })}
+      value={{ body: 'First line\nSecond line' }}
+    />,
+  )
+
+  expect(screen.getByRole('definition').textContent).toBe(
+    'First line\nSecond line',
+  )
+  expect(screen.queryByRole('textbox')).toBeNull()
+})
