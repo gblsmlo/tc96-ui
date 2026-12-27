@@ -1,10 +1,7 @@
 import type { CrmWidget9Props } from '@tc96/blocks/widgets/crm-widget/crm-widget-9'
-import { fn } from 'storybook/test'
 
-export const crmWidget9Args = {
+export const crmWidget9Data = {
   alert: { label: 'Fechamento atrasado' },
-  onAdvance: fn(),
-  onWin: fn(),
   stage: 'proposal',
   stages: [
     { id: 'new', label: 'Novo' },
@@ -18,4 +15,4 @@ export const crmWidget9Args = {
     { id: 'close', label: 'Atraso', value: '3 dias' },
   ],
   title: 'Andamento',
-} satisfies CrmWidget9Props
+} satisfies Partial<CrmWidget9Props>
