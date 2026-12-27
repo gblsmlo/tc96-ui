@@ -58,6 +58,14 @@ test('the header names the group and counts the completed items', () => {
   expect(heading?.textContent).toContain('1 of 2 completed')
 })
 
+test('the chevron follows the title, or comes before it', () => {
+  const chevronIsFirst = (props?: Partial<ChecklistGroupProps>) =>
+    draw(props).querySelector('h2 button')?.firstElementChild?.tagName === 'svg'
+
+  expect(chevronIsFirst()).toBe(false)
+  expect(chevronIsFirst({ chevron: 'start' })).toBe(true)
+})
+
 test('an empty group with the add button hides the list', () => {
   const root = draw({ emptyState: 'add-button', items: [] })
 

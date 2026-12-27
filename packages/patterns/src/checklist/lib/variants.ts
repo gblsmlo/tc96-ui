@@ -112,7 +112,7 @@ export const checklistListVariants = cva(
     variants: {
       variant: {
         card: null,
-        plain: 'gap-y-0.5',
+        plain: 'gap-y-[var(--record-group-row-gap,calc(var(--spacing)*0.5))]',
       },
     },
   },
