@@ -25,7 +25,7 @@ are in the `core.ts` of each pattern; the behavior and its reasons are in the
 | The person wants to | Pattern | Surface |
 |---|---|---|
 | read or edit values of a record in place | `RecordGroup` | a section of a page, a sidebar or a preview |
-| look at a record without leaving the list | `RecordPreview` | a modal sheet on the right, made of groups |
+| look at a record without leaving the list | `RecordPreview` | a modal sheet on the right, made of groups; `RecordPreviewContent` puts the same groups in a panel that stays on the page |
 | create a record, or edit it and save at the end | `RecordDialog` | a dialog with a form and a submit button |
 
 - `RecordPreview` contains `RecordGroup`: each `group` section of its schema is a
@@ -64,7 +64,7 @@ Each pattern has two levels. Start with the schema.
 | Pattern | From a schema | Parts to compose by hand |
 |---|---|---|
 | `RecordGroup` | `defineRecordGroup` and `RecordGroupView` | `RecordGroup`, `RecordGroupRow`, `RecordGroupItem`, `RecordGroupMetrics` |
-| `RecordPreview` | `defineRecordPreview` and `RecordPreviewView` | `RecordPreview`, `RecordPreviewBody`, `RecordPreviewCover` |
+| `RecordPreview` | `defineRecordPreview` and `RecordPreviewView`, or `RecordPreviewContent` without the sheet | `RecordPreview`, `RecordPreviewBody`, `RecordPreviewCover` |
 | `RecordDialog` | `defineRecordDialog` and `RecordDialogForm` | `RecordDialog`, `RecordDialogHeadline`, the body shells, `useRecordDraft` |
 
 Compose by hand when the content is not a list of values, such as the chat

@@ -1,28 +1,14 @@
 'use client'
 
-import {
-  SegmentedControl,
-  SegmentedControlItem,
-} from '@tc96/primitives/segmented-control'
-import { Tabs, TabsPanel, TabsPrimitive } from '@tc96/primitives/tabs'
 import type { ReactElement } from 'react'
-import {
-  RecordPreviewSections,
-  type RecordPreviewSectionsShared,
-} from '../../components/record-preview-sections'
 import type {
   RecordPreviewViewLabels,
   RecordPreviewViewProps,
 } from '../../core'
-import type {
-  RecordPreviewDefinition,
-  RecordPreviewGroupIdOf,
-  RecordPreviewTabIdOf,
-  RecordPreviewValue,
-} from '../../lib/record-preview-schema'
-import { resolveRecordGroupIcon } from '../../../record-group/lib/view'
+import type { RecordPreviewDefinition } from '../../lib/record-preview-schema'
 import { defaultRecordPreviewViewLabels } from '../../lib/view'
 import { RecordPreview } from '../record-preview/record-preview'
+import { RecordPreviewContent } from '../record-preview-content/record-preview-content'
 
 /** A `RecordPreview` built from a schema made with `defineRecordPreview` and a value: `groups` stacks its sections in one column, `tabs` splits them into tabs. A `group` section renders a `RecordGroupView` (a `card` by default) with its slice of the value, and a `slot` section renders the node passed in `slots`. While `status` is `"loading"` every group keeps its labels and shows skeletons; a `null` value with `status` `"ready"` shows the not found state. */
 export function RecordPreviewView<S extends RecordPreviewDefinition>(
@@ -30,7 +16,6 @@ export function RecordPreviewView<S extends RecordPreviewDefinition>(
 ): ReactElement {
   const {
     className,
-    defaultTab,
     description,
     finalFocus,
     footer,
@@ -40,12 +25,9 @@ export function RecordPreviewView<S extends RecordPreviewDefinition>(
     onMoreAction,
     onOpenChange,
     onRetry,
-    onTabChange,
-    onValueChange,
     open,
     schema,
     status = 'ready',
-    tab,
     title,
     value,
   } = props
@@ -62,30 +44,6 @@ export function RecordPreviewView<S extends RecordPreviewDefinition>(
         ? 'not-found'
         : status
   const ready = shownStatus === 'ready' && !loading
-  const record = (value ?? {}) as Readonly<
-    Record<string, RecordPreviewSectionsShared['value'][string]>
-  >
-
-  const shared: RecordPreviewSectionsShared = {
-    calendarLocale: props.calendarLocale,
-    displayLabels: props.displayLabels,
-    groupLabels: props.groupLabels,
-    groups: props.groups as RecordPreviewSectionsShared['groups'],
-    icons: props.icons,
-    loading,
-    locale: props.locale,
-    onGroupChange: onValueChange
-      ? (group, next, field) =>
-          onValueChange({ ...record, [group]: next } as RecordPreviewValue<S>, {
-            field,
-            group: group as RecordPreviewGroupIdOf<S>,
-          })
-      : undefined,
-    slots: props.slots as RecordPreviewSectionsShared['slots'],
-    timeZone: props.timeZone,
-    value: record,
-    variant: props.variant ?? 'card',
-  }
 
   return (
     <RecordPreview
@@ -111,48 +69,25 @@ export function RecordPreviewView<S extends RecordPreviewDefinition>(
       statusLabels={labels}
       title={title ?? labels.fallbackTitle}
     >
-      {schema.display === 'groups' ? (
-        <RecordPreviewSections {...shared} sections={schema.sections} />
-      ) : (
-        <Tabs
-          className="gap-4"
-          defaultValue={defaultTab ?? schema.tabs[0]?.id}
-          onValueChange={(next) =>
-            onTabChange?.(next as RecordPreviewTabIdOf<S>)
-          }
-          value={tab}
-        >
-          <TabsPrimitive.List
-            aria-label={labels.tabs}
-            render={<SegmentedControl className="w-full" />}
-          >
-            {schema.tabs.map((entry) => {
-              const Icon = resolveRecordGroupIcon(entry.icon, props.icons)
-              return (
-                <TabsPrimitive.Tab
-                  key={entry.id}
-                  render={(tabProps, state) => (
-                    <SegmentedControlItem
-                      {...tabProps}
-                      className="flex-1 text-foreground"
-                      data-checked={state.active ? '' : undefined}
-                    />
-                  )}
-                  value={entry.id}
-                >
-                  {Icon ? <Icon aria-hidden /> : null}
-                  {entry.label}
-                </TabsPrimitive.Tab>
-              )
-            })}
-          </TabsPrimitive.List>
-          {schema.tabs.map((entry) => (
-            <TabsPanel key={entry.id} value={entry.id}>
-              <RecordPreviewSections {...shared} sections={entry.sections} />
-            </TabsPanel>
-          ))}
-        </Tabs>
-      )}
+      <RecordPreviewContent
+        calendarLocale={props.calendarLocale}
+        defaultTab={props.defaultTab}
+        displayLabels={props.displayLabels}
+        groupLabels={props.groupLabels}
+        groups={props.groups}
+        icons={props.icons}
+        labels={labelsProp}
+        locale={props.locale}
+        onTabChange={props.onTabChange}
+        onValueChange={props.onValueChange}
+        schema={schema}
+        slots={props.slots}
+        status={status}
+        tab={props.tab}
+        timeZone={props.timeZone}
+        value={value}
+        variant={props.variant}
+      />
     </RecordPreview>
   )
 }

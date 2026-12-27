@@ -1,6 +1,7 @@
 export * from './composition/index'
 export type {
   RecordPreviewBodyProps,
+  RecordPreviewContentProps,
   RecordPreviewCoverProps,
   RecordPreviewExpand,
   RecordPreviewGroupProps,
