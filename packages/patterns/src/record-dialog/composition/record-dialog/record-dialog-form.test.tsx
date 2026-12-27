@@ -413,3 +413,16 @@ test('the notice comes before the headline and the ancestors before the title', 
       Node.DOCUMENT_POSITION_FOLLOWING,
   ).toBeTruthy()
 })
+
+test('Mod+Enter submits while the focus is on the submit button', async () => {
+  const onCreate = mock()
+  await show({ defaultValues: { title: 'Lease' }, onCreate })
+  await act(async () => {
+    fireEvent.keyDown(screen.getByRole('button', { name: /^Create/ }), {
+      key: 'Enter',
+      metaKey: true,
+    })
+  })
+
+  expect(onCreate).toHaveBeenCalledTimes(1)
+})

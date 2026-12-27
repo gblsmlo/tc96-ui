@@ -11,7 +11,12 @@ import {
   DialogTitle,
 } from '@tc96/primitives/dialog'
 import { cn } from '@tc96/utils'
-import { Fragment, type ReactNode, useState } from 'react'
+import {
+  Fragment,
+  type KeyboardEventHandler,
+  type ReactNode,
+  useState,
+} from 'react'
 import type { RecordDialogBodyWidth, RecordDialogSize } from '../core'
 import { recordDialogReadableColumn } from '../lib/variants'
 import { DialogError } from './dialog-error'
@@ -44,6 +49,7 @@ interface DialogShellProps {
   footerStart?: ReactNode
   footerStatus?: ReactNode
   formHost?: ReactNode
+  onFooterKeyDown?: KeyboardEventHandler<HTMLDivElement>
   onOpenChange: (open: boolean) => void
   open: boolean
   pending?: boolean
@@ -95,6 +101,7 @@ export function DialogShell({
   footerStart,
   footerStatus,
   formHost,
+  onFooterKeyDown,
   onOpenChange,
   open,
   pending,
@@ -203,7 +210,7 @@ export function DialogShell({
         ) : null}
         {errorMessage ? <DialogError>{errorMessage}</DialogError> : null}
         {footerContent ? (
-          <DialogFooter className="sm:items-center">
+          <DialogFooter className="sm:items-center" onKeyDown={onFooterKeyDown}>
             {footerContent}
           </DialogFooter>
         ) : null}
