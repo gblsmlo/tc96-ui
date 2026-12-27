@@ -15,6 +15,12 @@
     "spinner",
     "tabs",
     "text",
-    "toggle-group"
+    "toggle-group",
+    "---Patterns---",
+    "list",
+    "record-dialog",
+    "record-group",
+    "select-property",
+    "state-surface"
   ]
 }

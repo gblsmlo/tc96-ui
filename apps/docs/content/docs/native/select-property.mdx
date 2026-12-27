@@ -1,0 +1,34 @@
+---
+title: SelectProperty
+description: O valor de uma propriedade que se troca em uma lista, no React Native.
+---
+
+# SelectProperty
+
+```tsx
+import { RecordGroupRow, SelectProperty } from '@tc96/ui/native'
+
+<RecordGroupRow label="Status">
+  <SelectProperty
+    ariaLabel="Status"
+    onValueChange={setStatus}
+    options={[
+      { label: 'To do', value: 'todo' },
+      { label: 'Done', value: 'done' },
+    ]}
+    value={status}
+  />
+</RecordGroupRow>
+```
+
+| Prop | O que faz |
+| --- | --- |
+| `ariaLabel` | o nome da propriedade, para o leitor de tela |
+| `options` | `{ label, value }`, com `icon` e `disabled` opcionais |
+| `value`, `onValueChange` | o valor; `null` é nenhum |
+| `emptyLabel` | acrescenta uma opção que limpa o valor |
+| `placeholder` | o texto quando não há valor |
+| `readOnly`, `disabled` | só mostra o valor, ou impede a troca |
+
+- Em um formulário com rótulo visível, use [`Select`](./select).
+- Precisa das [margens da tela](./index#margens-da-tela).

@@ -1,0 +1,29 @@
+---
+title: RecordGroup
+description: Uma parte de um registro, com título e linhas de nome e valor, no React Native.
+---
+
+# RecordGroup
+
+```tsx
+import { RecordGroup, RecordGroupRow } from '@tc96/ui/native'
+
+<RecordGroup title="Properties">
+  <RecordGroupRow label="Owner">Ana Souza</RecordGroupRow>
+  <RecordGroupRow label="Created">Dec 27</RecordGroupRow>
+</RecordGroup>
+```
+
+| Prop de `RecordGroup` | O que faz |
+| --- | --- |
+| `title`, `count`, `actions` | o cabeçalho; as ações continuam visíveis com o grupo fechado |
+| `open`, `defaultOpen`, `onOpenChange` | se o grupo está aberto |
+| `collapsible` | com `false`, fica sempre aberto e o título é um cabeçalho |
+| `loading`, `loadingLabel` | troca os valores por barras e mostra um `Spinner` com esse nome |
+| `empty`, `emptyLabel`, `error` | sem linhas, ou com falha ao carregar |
+| `variant` | `plain` (padrão), `card` ou `inset` |
+
+- Sem controle do app, um grupo vazio começa fechado e abre quando ganha linhas.
+- Em `RecordGroupRow`, `align="between"` leva o valor para o fim da linha.
+- Um valor em texto é lido junto com o nome. Um controle, como [`SelectProperty`](./select-property), é lido à parte.
+- Itens, métricas, filtros e grupos por schema existem só na web.
