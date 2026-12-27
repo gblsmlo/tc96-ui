@@ -4,9 +4,8 @@ import { propertyLabels } from '@tc96/primitives/lib/vocabulary'
 import {
   documentsSchema,
   emailActivitySchema,
-  recordInfoSchema,
 } from '../../shared/record-single/schemas'
-import { companyGroupSchema } from '../shared/schemas'
+import { companyGroupSchema, crmRecordInfoSchema } from '../shared/schemas'
 
 export const recordSingleCrm4Schemas = {
   activity: emailActivitySchema,
@@ -24,7 +23,7 @@ export const recordSingleCrm4Schemas = {
       title: 'Main contact',
     }),
     documents: documentsSchema,
-    record: recordInfoSchema,
+    record: crmRecordInfoSchema,
   },
   properties: defineRecordProperties({
     properties: [

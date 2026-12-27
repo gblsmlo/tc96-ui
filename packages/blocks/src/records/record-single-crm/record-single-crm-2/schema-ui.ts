@@ -5,9 +5,11 @@ import {
   addressSchema,
   documentsSchema,
   emailActivitySchema,
-  recordInfoSchema,
 } from '../../shared/record-single/schemas'
-import { opportunitiesGroupSchema } from '../shared/schemas'
+import {
+  crmRecordInfoSchema,
+  opportunitiesGroupSchema,
+} from '../shared/schemas'
 
 export const recordSingleCrm2Schemas = {
   activity: emailActivitySchema,
@@ -26,22 +28,22 @@ export const recordSingleCrm2Schemas = {
       },
       title: 'People',
     }),
-    record: recordInfoSchema,
+    record: crmRecordInfoSchema,
   },
   properties: defineRecordProperties({
     properties: [
-      {
-        icon: 'person',
-        id: 'owner',
-        kind: 'person',
-        label: propertyLabels.owner,
-      },
       {
         copyable: true,
         icon: 'link',
         id: 'website',
         kind: 'text',
         label: 'Website',
+      },
+      {
+        icon: 'person',
+        id: 'owner',
+        kind: 'person',
+        label: propertyLabels.owner,
       },
       {
         currency: 'USD',

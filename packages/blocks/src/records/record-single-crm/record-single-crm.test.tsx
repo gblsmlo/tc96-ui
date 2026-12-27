@@ -5,6 +5,7 @@ await import('../../../test/dom')
 const { cleanup, fireEvent, render, screen } =
   await import('@testing-library/react')
 
+const { RecordSingleCrm2 } = await import('./record-single-crm-2')
 const { RecordSingleCrm4 } = await import('./record-single-crm-4')
 
 afterEach(cleanup)
@@ -63,4 +64,24 @@ test('the summary comes before the activity in the body, and first in the sideba
       Node.DOCUMENT_POSITION_FOLLOWING,
   ).toBeTruthy()
   expect(sidebar?.contains(inSidebar ?? null)).toBe(true)
+})
+
+test('the company relates its people before its opportunities', () => {
+  render(
+    <RecordSingleCrm2
+      groups={{
+        opportunities: [{ id: 'plan', title: 'Annual plan' }],
+        people: [{ id: 'ana', title: 'Ana' }],
+      }}
+      title="Example Foods"
+    />,
+  )
+  const [people, opportunities] = ['Ana', 'Annual plan'].map((name) =>
+    screen.getByText(name),
+  )
+
+  expect(
+    (people?.compareDocumentPosition(opportunities ?? document.body) ?? 0) &
+      Node.DOCUMENT_POSITION_FOLLOWING,
+  ).toBeTruthy()
 })

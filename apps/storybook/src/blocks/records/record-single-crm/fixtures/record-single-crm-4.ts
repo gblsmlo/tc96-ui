@@ -1,5 +1,6 @@
 import type { RecordSingleCrm4Props } from '@tc96/blocks/records/record-single-crm/record-single-crm-4'
 import { opportunityNotes } from './crm-notes.ts'
+import type { CrmPage } from './crm-page-api.ts'
 import {
   bruno,
   marina,
@@ -113,4 +114,5 @@ export const crm4Record = {
   },
   subtitle: 'Exemplo Alimentos',
   title: 'Plano anual de gestão',
-} satisfies RecordSingleCrm4Props
+  daysInStage: 5,
+} satisfies CrmPage

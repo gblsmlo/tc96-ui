@@ -52,6 +52,7 @@ export const nextMeeting = {
 
 export const recordInfo = {
   createdAt: '2026-10-05T12:00:00.000Z',
+  createdBy: 'Marina Costa',
   updatedAt: '2026-11-18T13:10:00.000Z',
 }
 

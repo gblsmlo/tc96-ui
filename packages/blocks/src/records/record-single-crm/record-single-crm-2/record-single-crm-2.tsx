@@ -20,7 +20,7 @@ import {
 import type { RecordSingleCrm2Props } from './types'
 
 /**
- * The page of one company as an account of sales, which answers how the account is. It has who the company is and its properties, what waits for the user and the activity, with `summary` first in the sidebar, or before the activity when the page is narrow, then the opportunities, the people and the address, with the documents closed. Under the properties goes the free text about the record (`notes`). It never fetches; `pending`, then `error`, take precedence.
+ * The page of one company as an account of sales, which answers how the account is. It has who the company is and its properties, what waits for the user and the activity, with `summary` first in the sidebar, or before the activity when the page is narrow, then the people, the opportunities and the address, with the documents closed. Under the properties goes the free text about the record (`notes`). It never fetches; `pending`, then `error`, take precedence.
  */
 export function RecordSingleCrm2({
   schemas: schemasProp,
@@ -78,8 +78,8 @@ export function RecordSingleCrm2({
       sidebar={
         <div className="flex flex-col gap-2">
           <CrmRecordSummary place="sidebar">{summary}</CrmRecordSummary>
-          <RecordGroupView {...group('opportunities')} />
           <RecordGroupView {...group('people')} />
+          <RecordGroupView {...group('opportunities')} />
           <RecordGroupView {...group('address')} />
           <RecordSingleDocuments
             {...group('documents')}

@@ -1,4 +1,5 @@
 import type { RecordSingleCrm2Props } from '@tc96/blocks/records/record-single-crm/record-single-crm-2'
+import type { CrmPage } from './crm-page-api.ts'
 import { companyNotes } from './crm-notes.ts'
 import {
   bruno,
@@ -105,5 +106,22 @@ export const crm2Record = {
   },
   propertyOptions: { owner: owners },
   subtitle: 'Indústria de alimentos · São Paulo, SP',
+  summary: {
+    email: 'contato@exemplo.com.br',
+    periods: [
+      { calls: 1, label: '12/10', meetings: 0, messages: 3, tasks: 1 },
+      { calls: 2, label: '19/10', meetings: 1, messages: 2, tasks: 1 },
+      { calls: 1, label: '26/10', meetings: 0, messages: 4, tasks: 0 },
+      { calls: 2, label: '02/11', meetings: 1, messages: 5, tasks: 2 },
+      { calls: 1, label: '09/11', meetings: 1, messages: 4, tasks: 1 },
+      { calls: 2, label: '16/11', meetings: 0, messages: 6, tasks: 2 },
+    ],
+    phone: '+551155550100',
+    stats: [
+      { id: 'open', label: 'Em aberto', value: 'R$ 66 mil' },
+      { id: 'lastContact', label: 'Último contato', value: 'Hoje' },
+    ],
+    whatsapp: '+551155550100',
+  },
   title: 'Exemplo Alimentos',
-} satisfies RecordSingleCrm2Props
+} satisfies CrmPage

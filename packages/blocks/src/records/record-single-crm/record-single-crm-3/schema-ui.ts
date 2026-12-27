@@ -2,22 +2,23 @@ import { defineRecordProperties } from '@tc96/patterns/properties/core'
 import {
   documentsSchema,
   emailActivitySchema,
-  recordInfoSchema,
 } from '../../shared/record-single/schemas'
-import { opportunitiesGroupSchema } from '../shared/schemas'
+import {
+  crmRecordInfoSchema,
+  opportunitiesGroupSchema,
+} from '../shared/schemas'
 
 export const recordSingleCrm3Schemas = {
   activity: emailActivitySchema,
   groups: {
     documents: documentsSchema,
     opportunities: opportunitiesGroupSchema,
-    record: recordInfoSchema,
+    record: crmRecordInfoSchema,
   },
   properties: defineRecordProperties({
     properties: [
       { icon: 'email', id: 'email', kind: 'email', label: 'Email' },
       { icon: 'phone', id: 'phone', kind: 'phone', label: 'Phone' },
-      { icon: 'type', id: 'jobTitle', kind: 'text', label: 'Job title' },
       {
         allowEmpty: true,
         icon: 'company',
@@ -27,6 +28,7 @@ export const recordSingleCrm3Schemas = {
         placeholder: 'No linked company',
         searchable: true,
       },
+      { icon: 'type', id: 'jobTitle', kind: 'text', label: 'Job title' },
       {
         copyable: true,
         icon: 'link',
