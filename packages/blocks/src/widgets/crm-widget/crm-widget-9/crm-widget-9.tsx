@@ -49,7 +49,7 @@ export function CrmWidget9({
       data-widget="opportunity-progress"
       {...props}
       action={badge}
-      density="medium"
+      density="compact"
       empty={current < 0 ? labels.empty : undefined}
       labels={labels}
       skeleton={<CrmWidget9Skeleton />}
