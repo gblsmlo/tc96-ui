@@ -1,0 +1,21 @@
+import type { Meta, StoryObj } from '@storybook/react-native'
+import { Input } from './input'
+import { LabeledInput } from './input-fixtures'
+
+const meta = {
+  title: 'Primitives/Input/Layouts',
+  component: Input,
+  render: (args) => <LabeledInput {...args} />,
+} satisfies Meta<typeof Input>
+
+export default meta
+
+type Story = StoryObj<typeof meta>
+
+/** When the value is longer than the field: it scrolls inside the input. */
+export const LongValue: Story = {
+  args: {
+    className: 'w-40',
+    defaultValue: 'ana.souza.finance.team@example.com',
+  },
+}
