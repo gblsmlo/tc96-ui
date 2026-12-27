@@ -793,6 +793,13 @@ export const blockCatalog = {
     description:
       'A card with one contact centered as a profile, an actions menu, a strip of figures, the deals with their amounts and a button to send a proposal.',
   },
+  'crm-widget-8': {
+    category: 'widgets',
+    domain: 'crm',
+    title: 'Contact Relationship Widget',
+    description:
+      'A card for the page of a contact, without repeating who the contact is: the interactions by period and kind in a chart with a filter, a strip of figures, the deals with their amounts and a button to send a proposal.',
+  },
   'delivery-widget-1': {
     category: 'widgets',
     title: 'Delivery Widget',

@@ -12,6 +12,7 @@ const { CrmWidget4 } = await import('./crm-widget-4')
 const { CrmWidget5 } = await import('./crm-widget-5')
 const { CrmWidget6 } = await import('./crm-widget-6')
 const { CrmWidget7 } = await import('./crm-widget-7')
+const { CrmWidget8 } = await import('./crm-widget-8')
 
 afterEach(cleanup)
 
@@ -226,6 +227,46 @@ test('the menu of the profile contact needs its actions and their handler', asyn
   expect(onActionSelect).toHaveBeenCalledWith('open')
 })
 
+test('the relationship shows the chosen kinds, or every kind without a choice', async () => {
+  const onKindFilterChange = mock()
+  const props = {
+    onAction: () => {},
+    periods: [{ calls: 2, label: 'May', meetings: 1, messages: 5, tasks: 0 }],
+    title: 'Relationship',
+  }
+  const { rerender } = render(<CrmWidget8 {...props} />)
+  const card = screen.getByRole('region', { name: 'Relationship' })
+  const legend = () =>
+    [...card.querySelectorAll('[data-series]')].map((kind) => kind.textContent)
+  expect(legend()).toEqual(['Calls', 'Messages', 'Meetings', 'Tasks'])
+  expect(
+    screen.queryByRole('button', { name: 'Filter interactions' }),
+  ).toBeNull()
+
+  rerender(
+    <CrmWidget8
+      {...props}
+      kindFilter={['tasks', 'calls']}
+      onKindFilterChange={onKindFilterChange}
+    />,
+  )
+  expect(legend()).toEqual(['Calls', 'Tasks'])
+  fireEvent.click(
+    screen.getByRole('button', { name: 'Filter interactions, 2 selected' }),
+  )
+  fireEvent.click(
+    await screen.findByRole('menuitemcheckbox', { name: 'Messages' }),
+  )
+  expect(onKindFilterChange).toHaveBeenLastCalledWith([
+    'calls',
+    'messages',
+    'tasks',
+  ])
+
+  rerender(<CrmWidget8 {...props} kindFilter={['tasks']} />)
+  expect(screen.getByText('No interactions')).toBeTruthy()
+})
+
 test('the button of a contact reports its action', () => {
   const onAction = mock()
   render(
@@ -261,6 +302,12 @@ test.each([
   [
     'CrmWidget7',
     (state: object) => <CrmWidget7 onAction={() => {}} {...state} />,
+  ],
+  [
+    'CrmWidget8',
+    (state: object) => (
+      <CrmWidget8 onAction={() => {}} periods={[]} title="Title" {...state} />
+    ),
   ],
 ])('%s shows its loading state, then its error with a retry', (_, block) => {
   const onRetry = mock()
