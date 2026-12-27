@@ -60,6 +60,13 @@ export const blockCatalog = {
       'Conversations with customers from every channel in views, the open one with replies and private notes, and the contact in a fixed panel of tabs.',
     domain: 'support',
   },
+  'customer-conversation-2': {
+    category: 'application',
+    title: 'Customer Support Inbox With Collapsible Panels',
+    description:
+      'The support inbox with a button on each side of the header that hides or shows the conversations and the contact details, so the open conversation takes the space.',
+    domain: 'support',
+  },
   'flow-1': {
     category: 'application',
     title: 'Automation Workflow Editor',

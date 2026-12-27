@@ -8,9 +8,9 @@ import type { ReactElement } from 'react'
 import { ContactAvatar } from './contact-avatar'
 import { type ConversationDates, messageTime } from './dates'
 import type {
-  CustomerConversation1Contact,
-  CustomerConversation1Labels,
-  CustomerConversation1Message,
+  ConversationContact,
+  ConversationLabels,
+  ConversationEntry,
 } from './types'
 
 /** One entry of the timeline: a message of the customer, a reply, a private note or an event. */
@@ -21,12 +21,12 @@ export function ConversationMessage({
   labels,
   message,
 }: Readonly<{
-  contact: CustomerConversation1Contact
+  contact: ConversationContact
   dates: ConversationDates
   /** The entry before it is of the same kind and author. */
   grouped: boolean
-  labels: CustomerConversation1Labels
-  message: CustomerConversation1Message
+  labels: ConversationLabels
+  message: ConversationEntry
 }>): ReactElement {
   const time = (
     <time dateTime={message.at}>{messageTime(message.at, dates)}</time>

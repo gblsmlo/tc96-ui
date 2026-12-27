@@ -2,9 +2,9 @@ import {
   stateLabels,
   viewSettingsLabels,
 } from '@tc96/primitives/lib/vocabulary'
-import type { CustomerConversation1Labels } from './types'
+import type { ConversationLabels } from './types'
 
-export const defaultCustomerConversation1Labels: CustomerConversation1Labels = {
+export const defaultConversationLabels: ConversationLabels = {
   clearFilters: viewSettingsLabels.clearFilters,
   closed: stateLabels.closed,
   closeList: 'Close conversations',

@@ -2415,6 +2415,25 @@
     "customerConversation1Channels",
     "customerConversation1Schema"
   ],
+  "block:customer-conversation-2": [
+    "CustomerConversation2",
+    "CustomerConversation2AgentMessage",
+    "CustomerConversation2Channel",
+    "CustomerConversation2Contact",
+    "CustomerConversation2Conversation",
+    "CustomerConversation2CustomerMessage",
+    "CustomerConversation2Delivery",
+    "CustomerConversation2Event",
+    "CustomerConversation2Labels",
+    "CustomerConversation2Message",
+    "CustomerConversation2Mode",
+    "CustomerConversation2Note",
+    "CustomerConversation2Props",
+    "CustomerConversation2Schema",
+    "CustomerConversation2View",
+    "customerConversation2Channels",
+    "customerConversation2Schema"
+  ],
   "block:flow-1": [
     "AssistantMessage",
     "AssistantSuggestion",

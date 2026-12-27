@@ -20,24 +20,24 @@ import { Text } from '@tc96/primitives/text'
 import { TogglePrimitive } from '@tc96/primitives/toggle'
 import { ToggleGroupPrimitive } from '@tc96/primitives/toggle-group'
 import type { ReactElement } from 'react'
-import type { CustomerConversation1Channel } from './channels'
+import type { ConversationChannel } from './channels'
 import { ContactAvatar } from './contact-avatar'
 import { type ConversationDates, rowTime } from './dates'
 import type {
-  CustomerConversation1Conversation,
-  CustomerConversation1Labels,
-  CustomerConversation1Props,
-  CustomerConversation1View,
+  ConversationSummary,
+  ConversationLabels,
+  ConversationInboxProps,
+  ConversationView,
 } from './types'
 
 const views = [
   'mine',
   'unassigned',
   'all',
-] as const satisfies readonly CustomerConversation1View[]
+] as const satisfies readonly ConversationView[]
 
 export type ConversationListProps = Pick<
-  CustomerConversation1Props,
+  ConversationInboxProps,
   | 'conversations'
   | 'conversationsError'
   | 'conversationsPending'
@@ -54,13 +54,13 @@ export type ConversationListProps = Pick<
   | 'viewCounts'
 > & {
   activeId?: string
-  channels: Readonly<Record<string, CustomerConversation1Channel>>
+  channels: Readonly<Record<string, ConversationChannel>>
   dates: ConversationDates
-  labels: CustomerConversation1Labels
+  labels: ConversationLabels
 }
 
 /** The views with their counts and the filter of the list. */
-export function ConversationListControls({
+function ConversationListControls({
   filters = [],
   filterValues,
   labels,
@@ -78,7 +78,7 @@ export function ConversationListControls({
         aria-label={labels.view}
         className="flex-1"
         onValueChange={(next) => {
-          const [chosen] = next as CustomerConversation1View[]
+          const [chosen] = next as ConversationView[]
           if (chosen) onViewChange(chosen)
         }}
         render={<SegmentedControl size="sm" />}
@@ -126,8 +126,8 @@ function LastMessage({
   conversation,
   labels,
 }: Readonly<{
-  conversation: CustomerConversation1Conversation
-  labels: CustomerConversation1Labels
+  conversation: ConversationSummary
+  labels: ConversationLabels
 }>): ReactElement {
   const { kind, text } = conversation.lastMessage
   const [tag, ...others] = conversation.tags ?? []
@@ -164,7 +164,7 @@ function LastMessage({
 }
 
 /** The rows of the list, or its loading, error or empty state. */
-export function ConversationList({
+function ConversationRows({
   activeId,
   channels,
   conversations,
@@ -234,5 +234,19 @@ export function ConversationList({
         )
       })}
     </ChatsPanelList>
+  )
+}
+
+/** The conversations with their views and filter, for a panel or a sheet. */
+export function ConversationList(
+  props: Readonly<ConversationListProps>,
+): ReactElement {
+  return (
+    <>
+      <ConversationListControls {...props} />
+      <div className="-mx-2 pt-2">
+        <ConversationRows {...props} />
+      </div>
+    </>
   )
 }

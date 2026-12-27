@@ -1,13 +1,13 @@
 import { getInitials } from '@tc96/core/helpers/initials'
 import { Avatar, AvatarFallback, AvatarImage } from '@tc96/primitives/avatar'
 import type { ComponentProps, ReactElement } from 'react'
-import type { CustomerConversation1Contact } from './types'
+import type { ConversationContact } from './types'
 
 export function ContactAvatar({
   contact,
   size,
 }: Readonly<{
-  contact: CustomerConversation1Contact
+  contact: ConversationContact
   size?: ComponentProps<typeof Avatar>['size']
 }>): ReactElement {
   return (

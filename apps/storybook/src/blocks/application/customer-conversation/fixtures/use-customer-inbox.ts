@@ -34,11 +34,13 @@ const ask = async <T>(
   return response.json()
 }
 
+type InboxProps = Omit<CustomerConversation1Props, 'labels'>
+
 /** The inbox over its endpoints: each change shows before the answer, and the answer is what stays. */
-export function useCustomerInbox(
-  args: CustomerConversation1Props,
+export function useCustomerInbox<P extends InboxProps>(
+  args: P,
   firstId: string,
-): CustomerConversation1Props {
+) {
   const client = useQueryClient()
   const [activeId, setActiveId] = useState<string | undefined>(firstId)
   const [filterValues, setFilterValues] = useState(args.filterValues ?? {})
@@ -204,5 +206,5 @@ export function useCustomerInbox(
     sortValue: sort,
     view,
     viewCounts: list.data?.counts,
-  }
+  } satisfies InboxProps
 }

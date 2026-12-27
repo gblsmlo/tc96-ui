@@ -1,4 +1,8 @@
-import { ChatTextIcon, CloudWarningIcon } from '@phosphor-icons/react'
+import {
+  ChatsIcon,
+  ChatTextIcon,
+  CloudWarningIcon,
+} from '@phosphor-icons/react'
 import { ChatConversation } from '@tc96/patterns/chat/conversation/chat-conversation'
 import { ChatDatePill } from '@tc96/patterns/chat/conversation/chat-date-pill'
 import {
@@ -10,23 +14,34 @@ import { Button } from '@tc96/primitives/button'
 import { Container } from '@tc96/primitives/container'
 import { Stack } from '@tc96/primitives/stack'
 import type { ReactElement } from 'react'
-import { ConversationComposer } from './customer-conversation-1-composer'
-import { ConversationMessage } from './customer-conversation-1-message'
+import { ConversationComposer } from './conversation-composer'
+import { ConversationMessage } from './conversation-message'
 import { type ConversationDates, messageDay } from './dates'
 import type {
-  CustomerConversation1Contact,
-  CustomerConversation1Labels,
-  CustomerConversation1Message,
-  CustomerConversation1Mode,
+  ConversationContact,
+  ConversationLabels,
+  ConversationEntry,
+  ConversationMode,
 } from './types'
+
+export interface ConversationThreadProps {
+  contact?: ConversationContact
+  dates: ConversationDates
+  error: boolean
+  labels: ConversationLabels
+  messages: readonly ConversationEntry[]
+  onRetry?: () => void
+  onSend: (text: string, mode: ConversationMode) => void
+  pending: boolean
+}
 
 interface Day {
   label: string
-  messages: CustomerConversation1Message[]
+  messages: ConversationEntry[]
 }
 
 function daysOf(
-  messages: readonly CustomerConversation1Message[],
+  messages: readonly ConversationEntry[],
   dates: ConversationDates,
 ): Day[] {
   const days: Day[] = []
@@ -39,12 +54,12 @@ function daysOf(
   return days
 }
 
-const authorOf = (message: CustomerConversation1Message) =>
+const authorOf = (message: ConversationEntry) =>
   'author' in message ? message.author : undefined
 
 const continues = (
-  message: CustomerConversation1Message,
-  previous: CustomerConversation1Message | undefined,
+  message: ConversationEntry,
+  previous: ConversationEntry | undefined,
 ) => message.kind === previous?.kind && authorOf(message) === authorOf(previous)
 
 /** The timeline of the open conversation with the composer docked under it. */
@@ -57,16 +72,7 @@ export function ConversationThread({
   onRetry,
   onSend,
   pending,
-}: Readonly<{
-  contact?: CustomerConversation1Contact
-  dates: ConversationDates
-  error: boolean
-  labels: CustomerConversation1Labels
-  messages: readonly CustomerConversation1Message[]
-  onRetry?: () => void
-  onSend: (text: string, mode: CustomerConversation1Mode) => void
-  pending: boolean
-}>): ReactElement {
+}: Readonly<ConversationThreadProps>): ReactElement {
   const scroll = useChatScroll({ itemCount: messages.length })
   const showMessages = !pending && !error && messages.length > 0
 
@@ -143,5 +149,20 @@ export function ConversationThread({
         </div>
       )}
     </>
+  )
+}
+
+/** What the space of the thread says while no conversation is open. */
+export function ConversationThreadEmpty({
+  labels,
+}: Readonly<{ labels: ConversationLabels }>): ReactElement {
+  return (
+    <div className="flex min-h-0 flex-1 flex-col justify-center">
+      <ChatEmptyState
+        description={labels.selectDescription}
+        icon={<ChatsIcon aria-hidden="true" />}
+        title={labels.selectTitle}
+      />
+    </div>
   )
 }
