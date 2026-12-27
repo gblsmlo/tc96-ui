@@ -1,13 +1,11 @@
 import { Avatar, AvatarFallback, AvatarImage } from '@tc96/primitives/avatar'
-import { formatAmount } from '@tc96/core/helpers/format'
 import { getInitials } from '@tc96/core/helpers/initials'
-import { IconFrame } from '@tc96/primitives/icon-frame'
-import { StatList } from '@tc96/patterns/widgets/shared/stat-list'
 import { Widget } from '@tc96/patterns/widgets/shared/widget'
 import { cn } from '@tc96/utils'
 import { type ReactNode, useId } from 'react'
 import { widgetLoadState } from '../../shared/load-state'
 import { ContactDealsSkeleton } from './contact-deals-skeleton'
+import { ContactFigures } from './contact-figures'
 import type {
   ContactDealsAlign,
   ContactDealsLabels,
@@ -22,14 +20,14 @@ export function ContactDealsCard({
   contact,
   contactBadge,
   contactMenu,
-  currency = 'BRL',
+  currency,
   error,
-  items = [],
+  items,
   labels,
-  locale = 'en-US',
+  locale,
   onRetry,
   pending,
-  stats = [],
+  stats,
 }: Readonly<
   ContactDealsProps & {
     /** Control under the list. */
@@ -113,40 +111,13 @@ export function ContactDealsCard({
             </div>
           ) : null}
         </div>
-        {stats.length > 0 ? (
-          <StatList
-            align="center"
-            aria-label={labels.stats}
-            stats={stats}
-            variant="muted"
-          />
-        ) : null}
-        {items.length > 0 ? (
-          <ul aria-label={labels.items} className="grid divide-y divide-dashed">
-            {items.map((item) => (
-              <li
-                className="flex items-center gap-3 py-3 first:pt-0 last:pb-0"
-                data-item={item.id}
-                key={item.id}
-              >
-                <IconFrame color={item.color} shape="rounded" size="sm">
-                  {item.icon}
-                </IconFrame>
-                <span className="min-w-0 flex-1 truncate text-sm">
-                  {item.label}
-                </span>
-                <span className="font-medium text-sm tabular-nums">
-                  {formatAmount(item.amount, {
-                    currency: item.currency ?? currency,
-                    locale,
-                    maximumFractionDigits: 0,
-                    style: 'currency',
-                  })}
-                </span>
-              </li>
-            ))}
-          </ul>
-        ) : null}
+        <ContactFigures
+          currency={currency}
+          items={items}
+          labels={labels}
+          locale={locale}
+          stats={stats}
+        />
         {action}
       </div>
     </Widget>

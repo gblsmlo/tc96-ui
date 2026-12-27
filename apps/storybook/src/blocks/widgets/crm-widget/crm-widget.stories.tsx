@@ -7,6 +7,7 @@ import { CrmWidget4 as CrmWidget4Block } from '@tc96/blocks/widgets/crm-widget/c
 import { CrmWidget5 as CrmWidget5Block } from '@tc96/blocks/widgets/crm-widget/crm-widget-5'
 import { CrmWidget6 as CrmWidget6Block } from '@tc96/blocks/widgets/crm-widget/crm-widget-6'
 import { CrmWidget7 as CrmWidget7Block } from '@tc96/blocks/widgets/crm-widget/crm-widget-7'
+import { CrmWidget8 as CrmWidget8Block } from '@tc96/blocks/widgets/crm-widget/crm-widget-8'
 import { crmWidget1PtBr } from './fixtures/crm-widget-1-texts.ts'
 import { crmWidget2PtBr } from './fixtures/crm-widget-2-texts.ts'
 import { crmWidget3PtBr } from './fixtures/crm-widget-3-texts.ts'
@@ -14,11 +15,14 @@ import { crmWidget4PtBr } from './fixtures/crm-widget-4-texts.ts'
 import { crmWidget5PtBr } from './fixtures/crm-widget-5-texts.ts'
 import { crmWidget6PtBr } from './fixtures/crm-widget-6-texts.ts'
 import { crmWidget7PtBr } from './fixtures/crm-widget-7-texts.ts'
+import { crmWidget8PtBr } from './fixtures/crm-widget-8-texts.ts'
 import { contact, items, stats } from './fixtures/crm-widget-5.tsx'
 import { crmWidget1Args } from './fixtures/crm-widget-1.tsx'
 import { crmWidget2Args } from './fixtures/crm-widget-2.tsx'
 import { crmWidget3Args } from './fixtures/crm-widget-3.tsx'
 import { crmWidget4Args } from './fixtures/crm-widget-4.tsx'
+import { crmWidget8Args } from './fixtures/crm-widget-8.tsx'
+import { StatefulCrmWidget8 } from './fixtures/crm-widget-8-story.tsx'
 
 const meta = {
   component: CrmWidget1Block,
@@ -37,6 +41,7 @@ const meta = {
     CrmWidget5: CrmWidget5Block,
     CrmWidget6: CrmWidget6Block,
     CrmWidget7: CrmWidget7Block,
+    CrmWidget8: CrmWidget8Block,
   },
   title: 'Blocks/Widgets/CRM',
 } satisfies Meta<typeof CrmWidget1Block>
@@ -107,5 +112,13 @@ export const CrmWidget7: StoryObj<typeof CrmWidget7Block> = {
   name: 'CrmWidget7',
   render: (args) => (
     <CrmWidget7Block {...crmWidget7PtBr} locale="pt-BR" {...args} />
+  ),
+}
+
+export const CrmWidget8: StoryObj<typeof CrmWidget8Block> = {
+  args: crmWidget8Args,
+  name: 'CrmWidget8',
+  render: (args) => (
+    <StatefulCrmWidget8 {...crmWidget8PtBr} locale="pt-BR" {...args} />
   ),
 }
