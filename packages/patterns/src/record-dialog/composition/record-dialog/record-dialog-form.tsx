@@ -160,7 +160,7 @@ export function RecordDialogForm<S extends RecordDialogDefinition>({
   const [createMore, setCreateMore] = useState(false)
   const [confirmingDiscard, setConfirmingDiscard] = useState(false)
   const saved = useRef(false)
-  const saving = useRef(false)
+  const [saving, setSaving] = useState(false)
   const given = useRef(valuesProp)
   const givenKey = JSON.stringify(valuesProp ?? null)
 
@@ -207,7 +207,7 @@ export function RecordDialogForm<S extends RecordDialogDefinition>({
     valuesOf(schema, latest.current) as unknown as RecordDialogValue<S>
 
   const change = (patch: Draft) => {
-    if (saving.current) return
+    if (saving) return
     update(patch)
     onValuesChange?.(
       valuesOf(schema, latest.current, {
@@ -330,10 +330,10 @@ export function RecordDialogForm<S extends RecordDialogDefinition>({
         onTitleChange={(title) => {
           setTitleError(null)
           if (!moneyTitle) return change({ title })
-          if (saving.current) return
           setTypedTitle(title)
           change({ [titleKey]: parseTitle(title) })
         }}
+        readOnly={saving}
         title={shownTitle}
         titleInputMode={moneyTitle ? 'decimal' : undefined}
         titleLabel={headline.title.label}
@@ -368,6 +368,7 @@ export function RecordDialogForm<S extends RecordDialogDefinition>({
       onValueChange={(value) => change({ [property.id]: value })}
       options={(options as RuntimeOptions | undefined)?.[property.id]}
       property={property}
+      readOnly={saving}
       showEmptyLabel={texts.emptyValue ?? true}
       showIcon
       timeZone={timeZone}
@@ -609,7 +610,7 @@ export function RecordDialogForm<S extends RecordDialogDefinition>({
             setAttempted(true)
             return false
           }
-          saving.current = true
+          setSaving(true)
           try {
             await onCreate(values as unknown as RecordDialogValue<S>)
           } catch (error) {
@@ -620,7 +621,7 @@ export function RecordDialogForm<S extends RecordDialogDefinition>({
             )
             return false
           } finally {
-            saving.current = false
+            setSaving(false)
           }
           if (createMore) reset()
           else saved.current = true

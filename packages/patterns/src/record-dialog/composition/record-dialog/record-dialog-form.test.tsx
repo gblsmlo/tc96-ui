@@ -376,22 +376,26 @@ test('values from the app fill their fields and keep what was typed', async () =
   })
 })
 
-test('a change made while saving is refused', async () => {
+test('the form is read-only while it saves', async () => {
   let fail!: (error: Error) => void
   await show({
+    defaultValues: { reference: 'LA-2041', title: 'Lease' },
     onCreate: () =>
       new Promise<void>((_, reject) => {
         fail = reject
       }),
   })
-  await typeTitle('Lease')
+  const editable = () =>
+    screen
+      .queryAllByRole<HTMLInputElement>('textbox')
+      .filter(({ disabled, readOnly }) => !disabled && !readOnly).length
+  const before = editable()
   await submit()
-  await typeTitle('Other')
-  expect(titleText()).toBe('Lease')
+  expect(before).toBeGreaterThan(0)
+  expect(editable()).toBe(0)
 
   await act(async () => fail(new Error('Refused')))
-  await typeTitle('Other')
-  expect(titleText()).toBe('Other')
+  expect(editable()).toBe(before)
 })
 
 test('the notice comes before the headline and the ancestors before the title', async () => {

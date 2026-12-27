@@ -84,6 +84,8 @@ export interface RecordDialogHeadlineProps {
   onTitleBlur?: () => void
   /** Called on every change of the title. */
   onTitleChange: (title: string) => void
+  /** When true, the title and the description show their text and take no change. */
+  readOnly?: boolean
   /** Sets the value of the title field. */
   title: string
   /** Sets the hidden label of the title field, whose `name` is `title`. */
