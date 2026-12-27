@@ -90,6 +90,7 @@ import {
   CardPanel,
   CardTitle,
   Checkbox,
+  CheckboxCard,
   Empty,
   EmptyTitle,
   Field,
@@ -101,20 +102,29 @@ import {
   RecordDialogHeadline,
   RecordGroup,
   RecordGroupRow,
+  RecordStatusItem,
+  RecordStatusList,
+  SearchInput,
   Select,
   SelectItem,
   SelectPopup,
   SelectProperty,
   SelectTrigger,
   SelectValue,
+  SettingsRow,
+  SettingsSection,
   Spinner,
   StateSurface,
+  StatusBadge,
   Tabs,
   TabsList,
   TabsTab,
   Text,
   ToggleGroup,
   ToggleGroupItem,
+  Wizard,
+  WizardFooter,
+  WizardNext,
 } from '@tc96/ui/native'
 import { nativeThemes } from '@tc96/ui/native/themes'
 import { registerRootComponent } from 'expo'
@@ -146,6 +156,25 @@ function App() {
       </Alert>
       <Spinner aria-label="Loading" />
       <Badge variant="success">Active</Badge>
+      <StatusBadge status="run">Running</StatusBadge>
+      <CheckboxCard onCheckedChange={(on) => !on} title="Remind me" />
+      <SearchInput aria-label="Search" />
+      <SettingsSection>
+        <SettingsRow title="Version" />
+      </SettingsSection>
+      <RecordStatusList label="Songs">
+        <RecordStatusItem status="done" title="Song" />
+      </RecordStatusList>
+      <Wizard
+        label="Steps"
+        onValueChange={(value) => value.length}
+        steps={[{ title: 'Song', value: 'song' }]}
+        value="song"
+      >
+        <WizardFooter>
+          <WizardNext>Next</WizardNext>
+        </WizardFooter>
+      </Wizard>
       <StateSurface description="Add one." kind="empty" title="No tasks" />
       <List onPress={() => {}} title="Task" />
       <RecordGroup title="Properties">
