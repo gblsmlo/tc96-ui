@@ -5,6 +5,7 @@ import {
   ArchiveIcon,
   ArrowRightIcon,
   ArrowsLeftRightIcon,
+  BuildingsIcon,
   CircleIcon,
   MegaphoneIcon,
   TagIcon,
@@ -14,11 +15,12 @@ import { defineCollectionParts } from '@tc96/patterns/collection/parts'
 import { propertyIcons } from '@tc96/primitives/lib/vocabulary'
 import {
   CrmLeadsBoardNotice,
+  CrmLeadsCloseDateCell,
   CrmLeadsColumnHeader,
+  CrmLeadsCompanyCell,
   CrmLeadsContactCell,
   CrmLeadsDeadlineCell,
   CrmLeadsKanbanCard,
-  CrmLeadsKindCell,
   CrmLeadsListRow,
   CrmLeadsNextActionCell,
   CrmLeadsOriginCell,
@@ -36,7 +38,7 @@ export const crm2Parts = defineCollectionParts<
 >(crm2Definition, {
   cells: {
     title: CrmLeadsTitleCell,
-    kind: CrmLeadsKindCell,
+    company: CrmLeadsCompanyCell,
     contact: CrmLeadsContactCell,
     stage: CrmLeadsStageCell,
     origin: CrmLeadsOriginCell,
@@ -44,13 +46,15 @@ export const crm2Parts = defineCollectionParts<
     value: CrmLeadsValueCell,
     nextAction: CrmLeadsNextActionCell,
     nextActionAt: CrmLeadsDeadlineCell,
+    closeDate: CrmLeadsCloseDateCell,
   },
   icons: {
     archive: ArchiveIcon,
     archived: ArchiveIcon,
     contact: AddressBookIcon,
     date: propertyIcons.date,
-    kind: propertyIcons.type,
+    closeDate: propertyIcons.due,
+    company: BuildingsIcon,
     move: ArrowsLeftRightIcon,
     nextAction: ArrowRightIcon,
     origin: MegaphoneIcon,

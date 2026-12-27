@@ -176,7 +176,7 @@ A block you already installed keeps working: nothing in your repository changes.
 | `card-8` | `productivity-widget-6` |
 | `card-9` | `delivery-widget-1` |
 | `chat-1` | `chat-conversation-1` |
-| `crm` | `crm-1`, `crm-2` |
+| `crm` | `crm-1`, `crm-2`, `crm-4` |
 | `crm-3` | `crm-2` |
 | `document-1` | `documents-1` |
 | `document-2` | `documents-2` |
@@ -238,8 +238,10 @@ A block you already installed keeps working: nothing in your repository changes.
 - The dashboards take `lowerIsBetter` in each item of `kpis`, not `trend`, and their labels have `firstPage`, `lastPage` and `trend`, not `pageOf`.
 - `modules-1` is `dashboard-4` on `Collection`, without the metric cards: put them above it, each one a `Widget` with `Amount` and `TrendIndicator`. A module has `startsOn`, `endsOn` and a fixed list of `status`, and its search, filter, order and page follow the contract of the other data blocks.
 - Every data block pages with 10, 20 or 50 rows and starts at 20, except `documents-2` (12, 24 and 48) and `revenue-2` (no pages). `crm-1`, `crm-2`, `inventory-1`, `legal-1` to `legal-7`, `revenue-1` and the `tasks` context of `projects` no longer take `pageSize`: read `state.pageSize` and fetch that many. A saved state with another size keeps it until the person picks one.
-- `crm-1` is now the contacts, people and companies together: each record takes `kind`, `stageId`, `ownerId` and `relatedCounts`, and the block takes `stages`, `owners` and `tags` instead of `catalogs`. It opens on the All view (`view` is `null`), draws a table and a board by stage instead of a list, and lost `search` and the `search` event. Its `key` is `crm-contacts`, not `crm-people`.
-- `crm-2` is now the leads, `crm-3` before: `Crm3`, `crm3Definition` and `crm3Parts` are `Crm2`, `crm2Definition` and `crm2Parts`. The companies block that had the name left the catalog, because `crm-1` lists the companies too, in its Companies view; the industry of a company, its Set industry action and the search have no replacement there. A copy of it already installed does not change.
+- `crm-1` is the people only, in a table. A record takes `company`, `jobTitle` and `linkedin`, and no longer `kind`, `stageId`, `ownerId`, `summary` or `relatedCounts`; the block takes only `tags`, not `stages` or `owners`. The board by stage, the People and Companies views, the Stage filter and the events `move`, `createRelated` and `viewRelated` left it: a sale moves through stages in `crm-2`. The types `Crm1PartsOptions`, `CrmContactsKind`, `CrmContactsRelated`, `CrmContactsRelatedKind`, `CrmContactsStage` and `CrmContactsVariant` and the list `crmContactsVariants` left with them. Its `key` is `crm-people`, not `crm-contacts`, so a saved state of the old list is not read by the new one.
+- The companies of `crm-1` are in `crm-4`, a table with the website, owner, industry and address. Send there the records that had `kind: 'company'`, with `ownerId`, and pass `owners`, `sectors` and `tags`. The owner and the industry change in the row, as an `edit` of `ownerId` or `sectorId`, or for the selected companies, as the `owner` and `sector` actions.
+- `crm-2` is the leads, `crm-3` before: `Crm3`, `crm3Definition` and `crm3Parts` are `Crm2`, `crm2Definition` and `crm2Parts`. A lead no longer takes `kind` and must take `company` and `closeDate`, both of which can be `null`: `contact` is only the main contact, so move the name of the company out of it. The columns `kind` and the texts `person` and `company` left. It has a table, between the board and the list, and a `close-date` sort, which the server must accept.
+- To move data: split each contact by `kind`, the people to `crm-1` and the companies to `crm-4`, and fill `company` in each lead. An installed copy of these blocks does not change until you install it again.
 - Every layout of a data block keeps its own grouping: a table with none has none again after the board. `state.groupBy` is the grouping of the layout on screen and `state.layoutGroupBy` keeps the others, so store both with the state.
 - The search of the data blocks reports `search` on submit and when emptied, not on every keystroke.
 - `document-editor-4` has no replay button: `replay` left its labels and the `room` it takes. The room of `createLocalRoom` still has `replay()`.
