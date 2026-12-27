@@ -6,7 +6,8 @@ import {
   propertyLabels,
 } from '@tc96/primitives/lib/vocabulary'
 import {
-  activityLabelsSchema,
+  activityViewLabelsSchema,
+  activityViewSchema,
   documentsSchema,
   moneyFields,
   recordInfoSchema,
@@ -16,7 +17,7 @@ const empty = emptyValueLabels.display
 
 export const recordSingleLegal1Schemas = {
   activity: defineActivity({
-    comment: { variant: 'plain' },
+    ...activityViewSchema,
     connectors: [
       { icon: 'publication', id: 'publications', label: 'Court gazette' },
     ],
@@ -24,39 +25,14 @@ export const recordSingleLegal1Schemas = {
       { category: 'blocked', id: 'undecided', label: 'Not decided' },
       { category: 'done', id: 'decided', label: 'Decided' },
     ],
-    filters: [
-      { allLabel: 'All', id: 'kind', label: propertyLabels.type },
-      { allLabel: 'All', id: 'actor', label: 'Who' },
-    ],
-    groupBy: {
-      default: 'none',
-      label: 'Group by',
-      options: [
-        { label: 'None', value: 'none' },
-        { label: 'Day', value: 'day' },
-        { label: 'Person', value: 'actor' },
-        { label: propertyLabels.type, value: 'kind' },
-      ],
-    },
     labels: {
-      ...activityLabelsSchema,
-      filter: 'Filter, group and sort',
-      filterSection: 'Filter',
+      ...activityViewLabelsSchema,
       kind: {
         action: 'Court events and changes',
         comment: 'Comments',
         connector: 'Publications',
       },
     },
-    sort: {
-      default: 'newest',
-      label: 'Sort',
-      options: [
-        { label: 'Newest', value: 'newest' },
-        { label: 'Oldest', value: 'oldest' },
-      ],
-    },
-    version: 1,
   }),
   groups: {
     documents: documentsSchema,

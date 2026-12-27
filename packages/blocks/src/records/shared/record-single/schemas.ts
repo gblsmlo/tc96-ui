@@ -23,11 +23,56 @@ export const activityLabelsSchema = {
   updates: '{count} updates by {actors}',
 } as const
 
-export const recordSingleActivitySchema = defineActivity({
+/** The filters, the grouping and the sort of an activity whose header menu has all three. */
+export const activityViewSchema = {
   comment: { variant: 'plain' },
-  filters: [{ allLabel: 'All', id: 'actor', label: 'Who' }],
-  labels: activityLabelsSchema,
+  filters: [
+    { allLabel: 'All', id: 'kind', label: propertyLabels.type },
+    { allLabel: 'All', id: 'actor', label: 'Who' },
+  ],
+  groupBy: {
+    default: 'none',
+    label: 'Group by',
+    options: [
+      { label: 'None', value: 'none' },
+      { label: 'Day', value: 'day' },
+      { label: 'Person', value: 'actor' },
+      { label: propertyLabels.type, value: 'kind' },
+    ],
+  },
+  sort: {
+    default: 'newest',
+    label: 'Sort',
+    options: [
+      { label: 'Newest', value: 'newest' },
+      { label: 'Oldest', value: 'oldest' },
+    ],
+  },
   version: 1,
+} as const
+
+export const activityViewLabelsSchema = {
+  ...activityLabelsSchema,
+  filter: 'Filter, group and sort',
+  filterSection: 'Filter',
+} as const
+
+/** The activity of a record that the team and its e-mails share, newest first. */
+export const emailActivitySchema = defineActivity({
+  ...activityViewSchema,
+  connectors: [{ icon: 'email', id: 'email', label: 'Email' }],
+  connectorStates: [
+    { category: 'blocked', id: 'unanswered', label: 'Not answered' },
+    { category: 'done', id: 'answered', label: 'Answered' },
+  ],
+  labels: {
+    ...activityViewLabelsSchema,
+    kind: {
+      action: 'Changes',
+      comment: 'Comments',
+      connector: 'Emails',
+    },
+  },
 })
 
 export const documentsSchema = defineRecordGroup({
@@ -82,39 +127,6 @@ export const moneyFields = [
     readOnly: true,
   },
 ] as const
-
-export const moneySchema = defineRecordGroup({
-  display: 'fields',
-  fields: moneyFields,
-  labels: { empty: 'No amounts yet', loading: 'Loading amounts' },
-  title: 'Money',
-})
-
-export const contractsSchema = defineRecordGroup({
-  add: {},
-  display: 'list',
-  icon: 'contract',
-  iconVariant: 'plain',
-  labels: {
-    add: 'New contract',
-    empty: 'No contracts yet',
-    loading: 'Loading contracts',
-  },
-  title: 'Contracts',
-})
-
-export const leadsSchema = defineRecordGroup({
-  add: {},
-  display: 'list',
-  icon: 'lead',
-  iconVariant: 'plain',
-  labels: {
-    add: 'New lead',
-    empty: 'No leads yet',
-    loading: 'Loading leads',
-  },
-  title: 'Leads',
-})
 
 export const addressSchema = defineRecordGroup({
   display: 'fields',

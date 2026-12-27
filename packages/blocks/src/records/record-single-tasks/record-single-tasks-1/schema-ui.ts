@@ -2,8 +2,8 @@ import { defineRecordProperties } from '@tc96/patterns/properties/core'
 import { propertyLabels } from '@tc96/primitives/lib/vocabulary'
 import {
   documentsSchema,
+  emailActivitySchema,
   recordInfoSchema,
-  recordSingleActivitySchema,
 } from '../../shared/record-single/schemas'
 import {
   prioritySchemaOptions,
@@ -11,7 +11,7 @@ import {
 } from '../../shared/record-properties/options'
 
 export const recordSingleTasks1Schemas = {
-  activity: recordSingleActivitySchema,
+  activity: emailActivitySchema,
   groups: { documents: documentsSchema, record: recordInfoSchema },
   properties: defineRecordProperties({
     properties: [

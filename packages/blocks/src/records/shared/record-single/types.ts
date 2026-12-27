@@ -83,12 +83,6 @@ export interface RecordSingleAttentionItem {
   tone?: 'danger' | 'warning'
 }
 
-/** A warning beside the title of a group in the sidebar. */
-export interface RecordSingleAlert {
-  label: string
-  tone: 'danger' | 'warning'
-}
-
 /** The person who writes the comments. */
 export interface RecordSingleViewer {
   /** The id of the person in the activity; what they did is never new to them. */

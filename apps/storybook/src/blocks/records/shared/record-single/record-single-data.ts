@@ -42,8 +42,6 @@ export const money = {
   successFee: 852000,
 } as const
 
-export const overdueAlert = { label: '1 vencida', tone: 'danger' } as const
-
 export const overdueAttention = {
   actions: [
     { icon: 'amount', id: 'open', label: 'Ver parcela' },

@@ -3,16 +3,17 @@
 import { SingleShell } from '@tc96/patterns/page/composition/single-shell/single-shell'
 import { RecordGroupView } from '@tc96/patterns/record-group/composition/record-group-view/record-group-view'
 import { RecordProperties } from '@tc96/patterns/record-properties/composition/record-properties/record-properties'
+import { RichTextEditor } from '@tc96/patterns/rich-text-editor/rich-text-editor'
 import { Separator } from '@tc96/primitives/separator'
-import { Text } from '@tc96/primitives/text'
-import { defaultRecordSingleLabels } from '../../shared/record-single/labels'
+import { Skeleton } from '@tc96/primitives/skeleton'
 import { recordSingleParts } from '../../shared/record-single/parts'
 import { RecordSingleActivity } from '../../shared/record-single/record-single-activity'
-import { RecordSingleAlertGroup } from '../../shared/record-single/record-single-alert-group'
 import { RecordSingleAttention } from '../../shared/record-single/record-single-attention'
 import { RecordSingleDocuments } from '../../shared/record-single/record-single-documents'
 import { RecordSingleError } from '../../shared/record-single/record-single-error'
 import { RecordSingleTitle } from '../../shared/record-single/record-single-header'
+import { CompanyProperty } from './company-property'
+import { defaultRecordSingleContacts1Labels } from './labels'
 import {
   type RecordSingleContacts1Schemas,
   recordSingleContacts1Schemas,
@@ -20,7 +21,7 @@ import {
 import type { RecordSingleContacts1Props } from './types'
 
 /**
- * The page of one person. It has, under a line, the contracts and the leads of the person, what waits for the user and the latest activity, with the money and the documents closed in the sidebar over the companies and the address. More activities load in place through `onActivityLoadMore`. It never fetches; `pending`, then `error`, take precedence.
+ * The page of one person. It has, under a line, the free text about the person (`notes`), what waits for the user and the activity, newest first, with only what is new counted in its title and its filters, grouping and sort in the menu of its header, with `summary` first in the sidebar, then the address, the campaigns the person took part in, each with its result, and the documents closed. The company is a property the user chooses in a list, with a link icon after it when `companyHref` gives its page. More activities load in place through `onActivityLoadMore`. It never fetches; `pending`, then `error`, take precedence.
  */
 export function RecordSingleContacts1({
   schemas: schemasProp,
@@ -30,16 +31,17 @@ export function RecordSingleContacts1({
     recordSingleContacts1Schemas) as RecordSingleContacts1Schemas
   const {
     activities = [],
-    alerts,
     className,
-    description,
+    companyHref,
+    notes,
     onComment,
     onReply,
     pending = false,
+    summary,
     title,
     viewer,
   } = props
-  const labels = { ...defaultRecordSingleLabels, ...props.labels }
+  const labels = { ...defaultRecordSingleContacts1Labels, ...props.labels }
 
   if (props.error && !pending) {
     return (
@@ -56,6 +58,11 @@ export function RecordSingleContacts1({
     propertiesLabel: labels.properties,
   })
 
+  const company = props.properties?.company
+  const companies = props.propertyOptions?.company
+  const companyName =
+    companies?.find(({ value }) => value === company)?.label ?? ''
+
   const heading = (
     <RecordSingleTitle
       loadingLabel={labels.loading}
@@ -70,43 +77,59 @@ export function RecordSingleContacts1({
       header={heading}
       sidebar={
         <div className="flex flex-col gap-2">
-          <RecordSingleAlertGroup
-            alert={alerts?.money}
-            title={schemas.groups.money.title}
-          >
-            <RecordGroupView
-              {...group('money')}
-              collapsible={false}
-              schema={{ ...schemas.groups.money, title: '' }}
-              variant="plain"
-            />
-          </RecordSingleAlertGroup>
+          {summary}
+          <RecordGroupView {...group('address')} />
+          <RecordGroupView {...group('campaigns')} />
           <RecordSingleDocuments
             {...group('documents')}
             viewAllLabel={labels.viewAll}
           />
-          <RecordGroupView {...group('companies')} />
-          <RecordGroupView {...group('address')} />
           <RecordGroupView {...group('record')} defaultOpen={false} />
         </div>
       }
     >
-      <RecordProperties {...properties} />
+      <RecordProperties
+        {...properties}
+        render={{
+          company: ({ onValueChange, property, value }) => (
+            <CompanyProperty
+              href={company ? companyHref?.(company) : undefined}
+              icons={properties.icons}
+              labels={properties.displayLabels}
+              linkLabel={labels.openCompany(companyName)}
+              locale={properties.locale}
+              onValueChange={
+                properties.onValueChange ? onValueChange : undefined
+              }
+              options={companies}
+              property={property}
+              renderLink={props.renderLink}
+              value={value}
+            />
+          ),
+        }}
+      />
       <Separator />
-      {description && !pending ? (
-        <Text leading="relaxed" render={<p />}>
-          {description}
-        </Text>
-      ) : null}
-      <RecordGroupView {...group('contracts')} />
-      <RecordGroupView {...group('leads')} />
+      {pending ? (
+        <Skeleton className="h-24 w-full" />
+      ) : (
+        <RichTextEditor
+          aria-label="Notes"
+          placeholder="Write about this person, or type '/' for blocks"
+          {...notes}
+          locale={feed.locale}
+          readOnly={!notes?.onValueChange}
+        />
+      )}
       <div className="flex flex-col gap-4 pt-4">
         <RecordSingleAttention {...attention} labels={labels} />
         <RecordSingleActivity
           {...feed}
           collapsible
+          count={undefined}
           defaultOpen={false}
           entries={activities}
+          foldUpdates={false}
           labels={labels}
           onComment={onComment}
           onReply={onReply}

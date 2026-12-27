@@ -14,6 +14,7 @@ import { type ComponentType, useState } from 'react'
 import { fn } from 'storybook/test'
 import { marina, now, people, viewer } from './record-single-data.ts'
 import { recordSinglePtBr } from './record-single-texts.ts'
+import { useRecordActivity } from './use-record-activity.ts'
 
 export const recordSingleArgs = {
   ...recordSinglePtBr,
@@ -195,11 +196,15 @@ export function RecordSingleCanvas<P extends object>({
   )
 }
 
-/** Mounts a record page with its state. */
+/** Mounts a record page with its state and the activity of `record` from the mocked server. */
 export function StatefulRecordSingle<P extends object>({
   args,
   block,
-}: Readonly<{ args: P; block: ComponentType<P> }>) {
-  const props = useRecordSingle(args as unknown as PageArgs)
+  record,
+}: Readonly<{ args: P; block: ComponentType<P>; record: string }>) {
+  const props = useRecordActivity(
+    record,
+    useRecordSingle(args as unknown as PageArgs),
+  )
   return <RecordSingleCanvas block={block} props={props} />
 }
