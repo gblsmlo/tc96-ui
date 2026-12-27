@@ -68,8 +68,8 @@
   "peerDependencies": {
     "@base-ui/react": "1.8.0",
     "@thesvg/icons": "3.4.1",
-    "react": "19.1.1",
-    "react-dom": "19.1.1"
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1"
   },
   "devDependencies": {
     "@testing-library/react": "16.3.0",

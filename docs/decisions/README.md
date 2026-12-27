@@ -15,3 +15,4 @@ never edited after it is accepted; a later one supersedes it.
 | [0002](0002-no-bdd-and-no-capability-layer.md) | This repo does not adopt BDD or a business capability layer | accepted | 2026-12-21 |
 | [0004](0004-tanstack-router-in-template-apps.md) | The template apps use TanStack Router, TanStack Query and MSW | superseded | 2026-12-22 |
 | [0005](0005-view-state-in-the-data-flow.md) | The Data Flow foundation covers the view state of a collection | accepted | 2026-12-26 |
+| [0006](0006-react-19-3-and-a-peer-range.md) | The repository runs on React 19.3.0 and `@tc96/ui` accepts React `^19.1.1` | accepted | 2026-12-27 |

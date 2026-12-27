@@ -1,0 +1,43 @@
+# 0035. O piloto `native` usa Expo 58, decide o Uniwind depois de Button e Text e declara as bibliotecas nativas como peers opcionais
+
+- **Status:** Accepted (dono, na conversa de 2026-12-27)
+- **Date:** 2026-12-27
+- **Origin:** retomada da fase 5 do [ADR 0016](0016-multiplatform-package.md), parada desde 2026-12-21
+- **Amends:** [ADR 0016](0016-multiplatform-package.md), em D5 (versões e momento da escolha do Uniwind) e D7 (peers opcionais)
+
+## Context
+
+| Força | Fonte |
+| --- | --- |
+| Os três apps mobile do dono usam Expo 58.1.5, React Native 0.88.2 e React 19.3.0; o ADR 0016 fala em Expo SDK 54 | `apps/mobile/package.json` de `tc96-mono`, `finple` e `tagarella`, 2026-12-26 |
+| O ADR 0016 escolhe entre Uniwind e `StyleSheet` só depois dos cinco componentes | fase 5 do [plano](../multiplatform-package/tasks/0001-phased-plan.md) |
+| O build põe todo pacote importado e que não é peer em `dependencies`, então um app web instalaria as bibliotecas nativas | `scripts/build-ui.ts` |
+| O rn-primitives tem Checkbox, mas não tem Button, Input, Text nem Card | [rn-primitives](https://rnprimitives.com) |
+| Os temas usam `var()`, `--alpha()`, `color-mix` e `oklch` | `presetTokens` de `packages/themes` |
+
+## Decision
+
+**Axis that decided it:** compatibilidade com os apps que vão usar a entrada.
+
+- O piloto é desenvolvido e testado em Expo 58 e React Native 0.88. O peer `react-native` continua `>=0.81`, sem teste nas versões anteriores à 0.88.
+- O dono escolhe entre Uniwind e `StyleSheet` depois de Button e Text, antes de Input, Checkbox e Card.
+- `uniwind` e `@rn-primitives/*` são peers opcionais de `@tc96/ui`, como o `react-native`.
+- Só o Checkbox usa o rn-primitives; os outros quatro usam os componentes do React Native.
+- O build gera as cores dos temas já resolvidas para a entrada `native`, num formato que serve ao Uniwind e ao `StyleSheet`.
+- A conferência visual é no aparelho do dono, com o Expo Go.
+- A fase é feita na branch `feat/native`, que entra em `main` só quando a fase termina.
+
+A versão do React está na [decisão 0006](../../docs/decisions/0006-react-19-3-and-a-peer-range.md).
+
+## Alternatives
+
+| Alternative | Why it was discarded |
+| --- | --- |
+| Manter o Expo SDK 54 | Nenhum app do dono o usa |
+| Escolher o Uniwind depois dos cinco componentes | Se ele reprovar, os cinco são refeitos |
+| `uniwind` e `@rn-primitives/*` em `dependencies` | Todo app web os instalaria |
+
+## Consequences
+
+- **Gains:** o piloto roda nas versões dos apps que vão usá-lo; a escolha do estilo custa no máximo dois componentes refeitos.
+- **Costs:** o app nativo instala os peers à mão; `feat/native` precisa receber a `main` enquanto a fase durar.

@@ -26,8 +26,8 @@
     "yjs": "13.6.33"
   },
   "peerDependencies": {
-    "react": "19.1.1",
-    "react-dom": "19.1.1"
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1"
   },
   "scripts": {
     "typecheck": "tsc --noEmit -p .",

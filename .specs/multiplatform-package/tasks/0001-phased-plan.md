@@ -128,11 +128,13 @@ Feito em 2026-12-21, por delegação do dono (D15 no ADR):
 ### Fase 5 — Piloto `native`
 
 - Entrada `native` com Button, Text, Input, Checkbox e Card, sobre rn-primitives e Uniwind.
-- App Expo SDK 54 de teste, com os mesmos tokens.
+- App Expo SDK 58 de teste, com os mesmos tokens ([ADR 0035](../../adr/0035-native-pilot-baseline.md)).
 - Jest com `@react-native/jest-preset` e React Native Testing Library, só para `native`.
 - Regra de lint: `native` não importa `web` (INV-2).
 
-Gate: os cinco componentes rodam no app de teste; o dono decide entre Uniwind e `StyleSheet`.
+Gate: os cinco componentes rodam no app de teste. O dono decide entre Uniwind e `StyleSheet` depois de Button e Text (ADR 0035).
+
+A fase é feita na branch `feat/native`, com um PR por etapa contra ela; `feat/native` entra em `main` só quando a fase termina (dono, 2026-12-27).
 
 ### Fase 6 — Expansão do `native`
 
