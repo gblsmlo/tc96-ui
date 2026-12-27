@@ -5,11 +5,6 @@ import { RecordGroupActionMenu } from '@tc96/patterns/record-group/composition/r
 import { RecordGroupItem } from '@tc96/patterns/record-group/composition/record-group-item/record-group-item'
 import type { RecordSingleAttentionItem, RecordSingleLabels } from './types'
 
-const toneClassName = {
-  danger: 'text-destructive-foreground',
-  warning: 'text-warning-foreground',
-}
-
 interface RecordSingleAttentionProps {
   actionsLabel: string
   icons: Readonly<Record<string, PropertyIcon>>
@@ -37,19 +32,12 @@ export function RecordSingleAttention({
       count={pending > 0 ? labels.attentionCount(pending) : undefined}
       title={labels.attention}
     >
-      {items.map(({ actions = [], icon, id, meta, title, tone }) => {
+      {items.map(({ actions = [], icon, id, meta, title }) => {
         const Icon = icon ? icons[icon] : undefined
         return (
           <RecordGroupItem
             key={id}
-            leading={
-              Icon ? (
-                <Icon
-                  aria-hidden="true"
-                  className={tone ? toneClassName[tone] : undefined}
-                />
-              ) : undefined
-            }
+            leading={Icon ? <Icon aria-hidden="true" /> : undefined}
             meta={meta}
             onClick={onSelect ? () => onSelect(id) : undefined}
             title={title}

@@ -1,6 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { RecordSingleLeads1 as RecordSingleLeads1Block } from '@tc96/blocks/records/record-single-leads/record-single-leads-1'
-import { fn } from 'storybook/test'
 import {
   recordSingleArgs,
   recordSingleArgTypes,
@@ -24,7 +23,6 @@ export const RecordSingleLeads1: StoryObj<typeof RecordSingleLeads1Block> = {
   args: {
     ...recordSingleArgs,
     ...lead,
-    onViewChange: fn(),
     schemas: recordSingleLeads1SchemasPtBr,
   },
   argTypes: recordSingleArgTypes,

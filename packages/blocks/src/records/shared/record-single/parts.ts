@@ -2,10 +2,7 @@ import type {
   ActivityFeedProps,
   ActivityIconMap,
 } from '@tc96/patterns/activity/core'
-import type {
-  RecordGroupListItem,
-  RecordGroupViewProps,
-} from '@tc96/patterns/record-group/core'
+import type { RecordGroupViewProps } from '@tc96/patterns/record-group/core'
 import type { RecordPropertiesProps } from '@tc96/patterns/record-properties/core'
 import {
   defaultRecordPropertiesLocale,
@@ -25,7 +22,7 @@ type GroupProps<
   Id extends RecordSingleGroupIdOf<S>,
 > = RecordGroupViewProps<S['groups'][Id]>
 
-/** The props the patterns of a page share, from the props of the page: `attention` for `RecordSingleAttention`, `feed` for `ActivityFeed`, `properties` for `RecordProperties` and `group(id)` for a `RecordGroupView`. */
+/** The props the patterns of a page share, from the props of the page: `attention` for `RecordSingleAttention`, `feed` for `RecordSingleActivity`, `properties` for `RecordProperties` and `group(id)` for a `RecordGroupView`. */
 export function recordSingleParts<S extends RecordSingleSchemas>(
   schemas: S,
   page: Readonly<
@@ -35,6 +32,7 @@ export function recordSingleParts<S extends RecordSingleSchemas>(
   const {
     groups = {} as RecordSingleGroupsValue<S>,
     locale = defaultRecordPropertiesLocale,
+    onActivityEntryRead,
     onAdd,
     onGroupsChange,
     onItemCheckedChange,
@@ -61,15 +59,24 @@ export function recordSingleParts<S extends RecordSingleSchemas>(
     count: pending ? undefined : page.activityCount,
     icons: icons as ActivityIconMap,
     loading: pending,
+    loadingMore: page.activityLoadingMore,
     locale,
     now: page.now,
+    onLoadMore: page.onActivityLoadMore,
+    onMarkEntryRead: onActivityEntryRead
+      ? ({ id }) => onActivityEntryRead(id)
+      : undefined,
     onMarkRead: page.onActivityRead,
     onValueChange: page.onActivityValueChange,
     people: page.people,
+    readIds: page.activityReadIds,
     seenAt: page.activitySeenAt,
     timeZone,
     value: page.activityValue,
-  } satisfies Partial<ActivityFeedProps<S['activity']>>
+  } satisfies Partial<ActivityFeedProps<S['activity']>> & {
+    loadingMore?: boolean
+    onLoadMore?: () => void
+  }
 
   const properties: RecordPropertiesProps<S['properties']> = {
     ariaLabel: page.propertiesLabel,
@@ -125,7 +132,3 @@ export function recordSingleParts<S extends RecordSingleSchemas>(
 
   return { attention, feed, group, icons, properties }
 }
-
-/** The items of the agenda that are still to come. */
-export const upcomingItems = (items: readonly RecordGroupListItem[] = []) =>
-  items.filter(({ section }) => section !== 'done')

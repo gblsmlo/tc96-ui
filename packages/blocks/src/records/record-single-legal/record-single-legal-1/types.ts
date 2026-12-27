@@ -1,14 +1,10 @@
 import type { RecordGroupBadgeValue } from '@tc96/patterns/record-group/core'
 import type {
   RecordSingleLabels,
+  RecordSingleProps,
   RecordSingleTranslation,
-  RecordSingleViewsProps,
 } from '../../shared/record-single/types'
 import type { RecordSingleLegal1Schemas } from './schema-ui'
-
-/** The pages of a lawsuit. */
-export type RecordSingleLegal1View =
-  'activity' | 'agenda' | 'documents' | 'money' | 'overview'
 
 /** What a publication becomes. */
 export type RecordSingleLegal1Decision =
@@ -32,7 +28,9 @@ export interface RecordSingleLegal1Publication {
 
 /** The texts of `RecordSingleLegal1`, with English defaults. */
 export interface RecordSingleLegal1Labels extends RecordSingleLabels {
-  /** Text of the button of a publication with no decision, on the overview. */
+  /** Text of the button that closes the open publication. */
+  closePublication: string
+  /** Text of the command of a publication with no decision. */
   decide: string
   /** Title of the group with the decisions. */
   decision: string
@@ -40,18 +38,19 @@ export interface RecordSingleLegal1Labels extends RecordSingleLabels {
   decisions: Readonly<Record<RecordSingleLegal1Decision, string>>
   /** Title of the group with the text of the publication. */
   publicationText: string
-  /** Text of the button that opens a publication. */
+  /** Text of the command that opens a publication. */
   read: string
-  /** Text of that button while its publication is open. */
+  /** Text of that command while its publication is open. */
   reading: string
 }
 
 /** Props of `RecordSingleLegal1`. */
-export interface RecordSingleLegal1Props extends RecordSingleViewsProps<
+export interface RecordSingleLegal1Props extends RecordSingleProps<
   RecordSingleLegal1Schemas,
-  RecordSingleLegal1View,
   RecordSingleLegal1Labels
 > {
+  /** Called by the button that closes the open publication; without it the button is not rendered. */
+  onPublicationClose?: () => void
   /** Called when the user says what the open publication becomes. */
   onPublicationDecide?: (
     id: string,
@@ -59,7 +58,7 @@ export interface RecordSingleLegal1Props extends RecordSingleViewsProps<
   ) => void
   /** Called with the publication the user wants to read; without it no publication opens. */
   onPublicationOpen?: (id: string) => void
-  /** The publication open beside the activity. */
+  /** The publication open at the top of the sidebar. */
   publication?: RecordSingleLegal1Publication
   /** Whether the text of the publication is still loading. */
   publicationPending?: boolean

@@ -15,14 +15,13 @@ export const recordSingleLabels: RecordSingleLabels = {
   errorDescription: 'Tente de novo em instantes.',
   errorTitle: 'Não foi possível carregar o registro',
   loading: 'Carregando registro',
+  loadMore: 'Ver mais',
   mention: 'Mencionar pessoa',
-  overview: 'Visão geral',
   properties: 'Propriedades',
   replyPlaceholder: 'Escreva uma resposta',
   replyTo: (name) => `Responder a ${name}`,
   retry: 'Tentar novamente',
   viewAll: 'Ver tudo',
-  views: 'Páginas do registro',
 }
 
 export const recordSinglePtBr = {
@@ -34,9 +33,8 @@ export const recordSinglePtBr = {
 }
 
 export const recordSingleSchemaTexts = {
+  'activity.labels.entryActions': 'Ações',
   'activity.labels.unreadCount.one': '{count} nova',
   'activity.labels.unreadCount.other': '{count} novas',
-  Paid: 'Pagas',
   USD: 'BRL',
-  Upcoming: 'Próximos',
 }

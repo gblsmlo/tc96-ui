@@ -12,14 +12,13 @@ export const defaultRecordSingleLabels: RecordSingleLabels = {
   errorDescription: 'Try again in a moment.',
   errorTitle: 'Could not load the record',
   loading: 'Loading record',
+  loadMore: 'See more',
   mention: 'Mention a person',
-  overview: 'Overview',
   properties: 'Properties',
   replyPlaceholder: 'Write a reply',
   replyTo: (name) => `Reply to ${name}`,
   retry: 'Try again',
   viewAll: 'View all',
-  views: 'Record pages',
 }
 
 export const defaultRecordSingleGroupLabels: RecordGroupViewLabels = {

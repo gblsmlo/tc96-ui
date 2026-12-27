@@ -2,14 +2,11 @@ import type {
   RecordSingleLegal1Props,
   RecordSingleLegal1Publication,
 } from '@tc96/blocks/records/record-single-legal/record-single-legal-1'
+import { legalRecordGroups } from '../../shared/record-group/legal-record-groups.ts'
 import {
   bruno,
-  fees,
-  installments,
   marina,
-  money,
   options,
-  overdueAlert,
   overdueAttention,
   owners,
 } from '../../shared/record-single/record-single-data.ts'
@@ -132,10 +129,6 @@ const activities: RecordSingleLegal1Props['activities'] = [
 export const lawsuit = {
   activities,
   activitySeenAt: '2026-11-16T20:00:00.000Z',
-  alerts: {
-    activity: { label: '1 sem decisão', tone: 'warning' },
-    money: overdueAlert,
-  },
   attention: [
     {
       actions: [
@@ -167,118 +160,7 @@ export const lawsuit = {
   description:
     'Cliente contesta 11 cobranças de um seguro que não contratou. O banco juntou um contrato com assinatura que ela não reconhece. Pedido: devolução em dobro e dano moral.',
   groupOptions: {},
-  groups: {
-    accountability: [],
-    agenda: [
-      {
-        badge: { label: '3 dias úteis', status: 'warning' },
-        icon: 'deadline',
-        id: 'reply',
-        section: 'upcoming',
-        text: '24/11',
-        title: 'Réplica',
-      },
-      {
-        checked: false,
-        id: 'statement',
-        section: 'upcoming',
-        text: '19/11',
-        title: 'Pedir extrato atualizado à cliente',
-      },
-      {
-        icon: 'schedule',
-        id: 'hearing',
-        section: 'upcoming',
-        text: '09/12, 14:00',
-        title: 'Audiência de conciliação',
-      },
-      {
-        checked: true,
-        id: 'notice',
-        section: 'done',
-        text: '17/11',
-        title: 'Avisar a cliente sobre a réplica',
-      },
-      {
-        checked: true,
-        id: 'officer',
-        section: 'done',
-        text: '02/10',
-        title: 'Pagar a diligência do oficial',
-      },
-      {
-        checked: true,
-        id: 'costs',
-        section: 'done',
-        text: '10/09',
-        title: 'Pagar as custas iniciais',
-      },
-    ],
-    documents: [
-      {
-        id: 'defense',
-        text: '26/10/2026',
-        title: 'Contestação do banco.pdf',
-      },
-      { id: 'petition', text: '10/09/2026', title: 'Petição inicial.pdf' },
-      {
-        id: 'receipt',
-        text: '10/09/2026',
-        title: 'Comprovante das custas.pdf',
-      },
-      { id: 'card', text: '08/09/2026', title: 'Contrato do cartão.pdf' },
-      { id: 'proxy', text: '08/09/2026', title: 'Procuração.pdf' },
-    ],
-    expenses: [
-      { id: 'costs', text: 'R$ 426,00', title: 'Custas iniciais' },
-      { id: 'officer', text: 'R$ 105,00', title: 'Diligência do oficial' },
-    ],
-    fees,
-    installments,
-    lawsuit: {
-      actionClass: 'Procedimento comum cível',
-      claimAmount: 2840000,
-      court: 'TJSP',
-      division: '3ª Vara Cível',
-      instance: 'first',
-      justice: 'state',
-      number: '9990002-37.2026.8.26.9999',
-      subject: 'Dano moral',
-      venue: 'Santo Amaro',
-    },
-    money: { ...money, expenses: 53100, refundable: 10500 },
-    parties: [
-      {
-        badge: { label: 'Cliente' },
-        id: 'helena',
-        text: 'Autora',
-        title: 'Helena Siqueira',
-      },
-      {
-        icon: 'company',
-        id: 'bank',
-        text: 'Réu',
-        title: 'Banco Exemplo S.A.',
-      },
-      {
-        icon: 'lawyer',
-        id: 'rui',
-        text: 'Advogado do réu',
-        title: 'Rui Tavares',
-      },
-      {
-        icon: 'appeal',
-        id: 'appeal',
-        text: '2º grau',
-        title: 'Agravo de instrumento',
-      },
-    ],
-    record: {
-      createdAt: '2026-09-10T17:00:00.000Z',
-      updatedAt: '2026-11-17T18:20:00.000Z',
-    },
-    refund: { refundable: 10500, refunded: 42600, total: 53100 },
-  },
+  groups: legalRecordGroups,
   properties: {
     contract: 'Honorários 2026/031',
     defendant: 'Banco Exemplo S.A.',

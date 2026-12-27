@@ -173,6 +173,12 @@
       "child": "Button",
       "slot": "children",
       "cardinality": "one"
+    },
+    {
+      "parent": "ActivityFeed",
+      "child": "Button",
+      "slot": "footer",
+      "cardinality": "one"
     }
   ],
   "reference": "blocks-records-tasks-single--record-single-tasks-1"

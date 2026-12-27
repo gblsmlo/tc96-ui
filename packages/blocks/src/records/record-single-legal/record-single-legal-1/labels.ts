@@ -3,6 +3,7 @@ import type { RecordSingleLegal1Labels } from './types'
 
 export const defaultRecordSingleLegal1Labels: RecordSingleLegal1Labels = {
   ...defaultRecordSingleLabels,
+  closePublication: 'Close',
   decide: 'Decide',
   decision: 'Decide',
   decisions: {

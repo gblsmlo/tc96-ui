@@ -1,11 +1,12 @@
 import type { ArgTypes } from '@storybook/react-vite'
 import type {
   RecordSingleSchemas,
-  RecordSingleViewsProps,
+  RecordSingleProps,
 } from '@tc96/blocks/records/shared/record-single/types'
 import {
   type ActivityEntry,
   type ActivityValue,
+  defaultActivityValue,
   type RecordGroupListItem,
 } from '@tc96/patterns'
 import { ScrollArea } from '@tc96/primitives/scroll-area'
@@ -17,6 +18,8 @@ import { recordSinglePtBr } from './record-single-texts.ts'
 export const recordSingleArgs = {
   ...recordSinglePtBr,
   now,
+  onActivityEntryRead: fn(),
+  onActivityLoadMore: fn(),
   onActivityRead: fn(),
   onActivityValueChange: fn(),
   onAdd: fn(),
@@ -47,7 +50,11 @@ export const recordSingleParameters = {
   layout: 'fullscreen' as const,
 }
 
-export type PageArgs = RecordSingleViewsProps<RecordSingleSchemas, string>
+export type PageArgs = RecordSingleProps<RecordSingleSchemas> & {
+  readonly schemas?: RecordSingleSchemas
+}
+
+const activitiesPerLoad = 5
 
 const applyFilters = (
   entries: readonly ActivityEntry[],
@@ -62,24 +69,48 @@ const applyFilters = (
           filters.actor.includes(entry.actor.id))),
   )
 
-/** Keeps in state what an app would keep in its data and in the address. A row of `attention`, and the `open` command of its menu, opens the view of the same id. */
+const applySort = (
+  entries: readonly ActivityEntry[],
+  { sort }: ActivityValue,
+) => (sort === 'newest' ? [...entries].reverse() : entries)
+
+/** Keeps in state what an app would keep in its data, and gives the activities five at a time, from the newest. */
 export function useRecordSingle(args: PageArgs): PageArgs {
   const [activities, setActivities] = useState(() =>
     [...(args.activities ?? [])].sort((a, b) => a.at.localeCompare(b.at)),
   )
+  const [readIds, setReadIds] = useState(args.activityReadIds ?? [])
   const [seenAt, setSeenAt] = useState(args.activitySeenAt)
-  const [value, setValue] = useState<ActivityValue>({ filters: {} })
+  const [value, setValue] = useState<ActivityValue>(() =>
+    args.schemas
+      ? defaultActivityValue(args.schemas.activity)
+      : { filters: {} },
+  )
   const [groups, setGroups] = useState(args.groups)
   const [properties, setProperties] = useState(args.properties)
-  const [view, setView] = useState(args.view ?? 'overview')
+  const [loaded, setLoaded] = useState(activitiesPerLoad)
+
+  const visible = applyFilters(activities, value)
 
   return {
     ...args,
-    activities: applyFilters(activities, value),
+    activities: applySort(visible.slice(-loaded), value),
     activityCount: activities.length,
+    activityReadIds: readIds,
     activitySeenAt: seenAt,
     activityValue: value,
     groups,
+    onActivityEntryRead: (id) => {
+      setReadIds((current) => [...current, id])
+      args.onActivityEntryRead?.(id)
+    },
+    onActivityLoadMore:
+      visible.length > loaded
+        ? () => {
+            setLoaded(loaded + activitiesPerLoad)
+            args.onActivityLoadMore?.()
+          }
+        : undefined,
     onActivityRead: () => {
       setSeenAt(now.toISOString())
       args.onActivityRead?.()
@@ -87,14 +118,6 @@ export function useRecordSingle(args: PageArgs): PageArgs {
     onActivityValueChange: (next) => {
       setValue(next)
       args.onActivityValueChange?.(next)
-    },
-    onAttentionAction: (id, action) => {
-      if (action === 'open') setView(id)
-      args.onAttentionAction?.(id, action)
-    },
-    onAttentionSelect: (id) => {
-      setView(id)
-      args.onAttentionSelect?.(id)
     },
     onComment: (body) => {
       setActivities((current) => [
@@ -154,13 +177,7 @@ export function useRecordSingle(args: PageArgs): PageArgs {
       )
       return args.onReply?.(commentId, body)
     },
-    onViewChange: (next) => {
-      setView(next)
-      args.onViewChange?.(next)
-    },
     properties,
-    recentActivities: applyFilters(activities, value).slice(-5),
-    view,
   }
 }
 

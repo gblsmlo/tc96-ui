@@ -1,8 +1,6 @@
 import type { RecordSingleContacts1Props } from '@tc96/blocks/records/record-single-contacts/record-single-contacts-1'
 import {
   bruno,
-  fees,
-  installments,
   marina,
   money,
   options,
@@ -53,8 +51,6 @@ export const person = {
       { id: 'id', text: '08/09/2026', title: 'RG e CPF.pdf' },
       { id: 'proxy', text: '08/09/2026', title: 'Procuração.pdf' },
     ],
-    fees,
-    installments,
     leads: [
       {
         badge: { label: 'Ganho', status: 'success' },

@@ -38,7 +38,7 @@ const decided: Record<RecordSingleLegal1Decision, string> = {
 }
 
 function Lawsuit(args: Readonly<RecordSingleLegal1Props>) {
-  const [opened, setOpened] = useState(args.publication?.id ?? 'evidence')
+  const [opened, setOpened] = useState(args.publication?.id)
   const [decision, setDecision] = useState<RecordSingleLegal1Decision>()
   const page = useRecordSingle(args as unknown as PageArgs)
   const settle = (entries: PageArgs['activities']) =>
@@ -55,14 +55,22 @@ function Lawsuit(args: Readonly<RecordSingleLegal1Props>) {
       props={{
         ...page,
         activities: settle(page.activities),
-        alerts: decision ? { money: args.alerts?.money } : args.alerts,
         attention: decision
           ? args.attention?.filter(({ id }) => id !== 'activity')
           : args.attention,
         onAttentionAction: (id: string, action: string) => {
           if (action in decided && id === 'activity')
             setDecision(action as RecordSingleLegal1Decision)
+          if (action === 'open' && id === 'activity') setOpened('evidence')
           page.onAttentionAction?.(id, action)
+        },
+        onAttentionSelect: (id: string) => {
+          if (id === 'activity') setOpened('evidence')
+          page.onAttentionSelect?.(id)
+        },
+        onPublicationClose: () => {
+          setOpened(undefined)
+          args.onPublicationClose?.()
         },
         onPublicationDecide: (id: string, next: RecordSingleLegal1Decision) => {
           setDecision(next)
@@ -76,7 +84,6 @@ function Lawsuit(args: Readonly<RecordSingleLegal1Props>) {
           decision && publication?.id === 'evidence'
             ? { ...publication, status: { label: decided[decision] } }
             : publication,
-        recentActivities: settle(page.recentActivities),
       }}
     />
   )
@@ -87,9 +94,9 @@ export const RecordSingleLegal1: StoryObj<typeof RecordSingleLegal1Block> = {
     ...recordSingleArgs,
     ...lawsuit,
     labels: recordSingleLegal1Labels,
+    onPublicationClose: fn(),
     onPublicationDecide: fn(),
     onPublicationOpen: fn(),
-    onViewChange: fn(),
     schemas: recordSingleLegal1SchemasPtBr,
   },
   argTypes: recordSingleArgTypes,

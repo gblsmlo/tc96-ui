@@ -1,7 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { RecordSingleContacts1 as RecordSingleContacts1Block } from '@tc96/blocks/records/record-single-contacts/record-single-contacts-1'
 import { RecordSingleContacts2 as RecordSingleContacts2Block } from '@tc96/blocks/records/record-single-contacts/record-single-contacts-2'
-import { fn } from 'storybook/test'
 import {
   recordSingleArgs,
   recordSingleArgTypes,
@@ -30,7 +29,6 @@ export const RecordSingleContacts1: StoryObj<
   args: {
     ...recordSingleArgs,
     ...person,
-    onViewChange: fn(),
     schemas: recordSingleContacts1SchemasPtBr,
   },
   argTypes: recordSingleArgTypes,
@@ -46,7 +44,6 @@ export const RecordSingleContacts2: StoryObj<
   args: {
     ...recordSingleArgs,
     ...company,
-    onViewChange: fn(),
     schemas: recordSingleContacts2SchemasPtBr,
   },
   argTypes: recordSingleArgTypes,
