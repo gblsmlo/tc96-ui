@@ -27,4 +27,6 @@ export const recordPropertiesDisplayLabels = {
     remove: 'Remover tag',
   },
   text: { copy: 'Copiar', fallback: 'Não informado' },
-} satisfies Required<Omit<RecordPropertyDisplayLabels, 'schedule'>>
+} satisfies Required<
+  Omit<RecordPropertyDisplayLabels, 'email' | 'phone' | 'schedule'>
+>
