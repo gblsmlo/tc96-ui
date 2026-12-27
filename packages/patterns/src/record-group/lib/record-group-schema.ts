@@ -1,3 +1,5 @@
+import type { PhoneCountryCode } from '../../properties/display/phone-input/countries'
+
 export type RecordGroupIconName = string
 
 export type RecordGroupTone =
@@ -33,6 +35,8 @@ interface RecordGroupFieldWithOptions extends RecordGroupFieldBase {
 export interface RecordGroupSelectField extends RecordGroupFieldWithOptions {
   readonly kind: 'select'
   readonly allowEmpty?: boolean
+  /** Opens the list with a search field; for a long list. */
+  readonly searchable?: boolean
 }
 
 export interface RecordGroupPersonField extends RecordGroupFieldWithOptions {
@@ -64,6 +68,32 @@ export interface RecordGroupDateField extends RecordGroupFieldBase {
 export interface RecordGroupTextField extends RecordGroupFieldBase {
   readonly kind: 'text'
   readonly copyable?: boolean
+  /** Shows the whole text under the label, wrapped and with its line breaks; it is read-only. */
+  readonly multiline?: boolean
+}
+
+export interface RecordGroupEmailField extends RecordGroupFieldBase {
+  readonly kind: 'email'
+}
+
+export interface RecordGroupPhoneField extends RecordGroupFieldBase {
+  readonly kind: 'phone'
+  readonly defaultCountry?: PhoneCountryCode
+}
+
+export interface RecordGroupMoneyField extends RecordGroupFieldBase {
+  readonly kind: 'money'
+  readonly allowNegative?: boolean
+  readonly currency?: string
+}
+
+export interface RecordGroupNumberField extends RecordGroupFieldBase {
+  readonly kind: 'number'
+  readonly allowNegative?: boolean
+}
+
+export interface RecordGroupToggleField extends RecordGroupFieldBase {
+  readonly kind: 'toggle'
 }
 
 export interface RecordGroupBadgeField extends RecordGroupFieldBase {
@@ -78,16 +108,30 @@ export interface RecordGroupScheduleField extends RecordGroupFieldBase {
   readonly kind: 'schedule'
 }
 
+/** A row whose content comes from the `slots` prop, for what no kind shows; without `label` it takes the whole width. It holds no value. */
+export interface RecordGroupSlotField {
+  readonly kind: 'slot'
+  readonly id: string
+  readonly label?: string
+  readonly icon?: RecordGroupIconName
+}
+
 export type RecordGroupField =
   | RecordGroupBadgeField
   | RecordGroupDateField
   | RecordGroupDateTimeField
+  | RecordGroupEmailField
+  | RecordGroupMoneyField
+  | RecordGroupNumberField
   | RecordGroupPeopleField
   | RecordGroupPersonField
+  | RecordGroupPhoneField
   | RecordGroupScheduleField
   | RecordGroupSelectField
+  | RecordGroupSlotField
   | RecordGroupTagsField
   | RecordGroupTextField
+  | RecordGroupToggleField
 
 export type RecordGroupFieldKind = RecordGroupField['kind']
 
@@ -101,6 +145,7 @@ export interface RecordGroupAddItemDefinition {
   readonly id: string
   readonly label: string
   readonly icon?: RecordGroupIconName
+  readonly disabled?: boolean
 }
 
 export interface RecordGroupAddSeparatorDefinition {
@@ -112,6 +157,13 @@ export interface RecordGroupItemActionDefinition {
   readonly label: string
   readonly icon?: RecordGroupIconName
   readonly destructive?: boolean
+  /** Makes the action a submenu with one choice; the item gives the chosen one in `actionValues`. */
+  readonly options?: readonly RecordGroupSchemaOption[]
+}
+
+export interface RecordGroupListSectionDefinition {
+  readonly id: string
+  readonly label: string
 }
 
 export interface RecordGroupFilterDefinition {
@@ -128,6 +180,7 @@ export interface RecordGroupSchemaLabels {
   readonly filter?: string
   readonly filters?: string
   readonly itemActions?: string
+  readonly itemCheck?: string
   readonly loading?: string
   readonly noMatches?: string
   readonly sort?: string
@@ -156,6 +209,8 @@ export interface RecordGroupListDefinition extends RecordGroupDefinitionBase {
   readonly display: 'list'
   readonly icon?: RecordGroupIconName
   readonly actions?: readonly RecordGroupItemActionDefinition[]
+  /** Subgroups of the items, in order; an item joins one by its `section`, and one with no items does not show. */
+  readonly sections?: readonly RecordGroupListSectionDefinition[]
 }
 
 export interface RecordGroupMetricsDefinition extends RecordGroupDefinitionBase {
@@ -193,11 +248,27 @@ export interface RecordGroupListItem {
   readonly id: string
   readonly title: string
   readonly text?: string
+  /** The full form of `text`, shown when the pointer rests on it, such as the exact time of "2 days ago". */
+  readonly textTitle?: string
   readonly icon?: RecordGroupIconName
   readonly tone?: RecordGroupTone
   readonly badge?: { readonly label: string; readonly tone?: RecordGroupTone }
   readonly href?: string
   readonly actions?: readonly string[]
+  /** Names the item in its checkbox and its actions, in place of the title, when two items share one. */
+  readonly actionsName?: string
+  /** The chosen option of each action with `options`, by action id. */
+  readonly actionValues?: Readonly<Record<string, string | null>>
+  /** Shows the avatar of a person in place of the icon. */
+  readonly person?: { readonly name: string; readonly imageUrl?: string }
+  /** Shows a checkbox in place of the icon; a checked item has its title struck through. */
+  readonly checked?: boolean
+  /** Locks the checkbox of this item. */
+  readonly checkDisabled?: boolean
+  /** Shows a spinner in place of the icon and locks the checkbox and the actions. */
+  readonly pending?: boolean
+  /** The id of the schema section that holds the item. */
+  readonly section?: string
 }
 
 export interface RecordGroupMetricValue {
@@ -220,7 +291,11 @@ export type RecordGroupFieldValueOf<F> = F extends { readonly kind: 'badge' }
       ? readonly OptionValueOf<F>[]
       : F extends { readonly kind: 'person' | 'select' }
         ? OptionValueOf<F> | null
-        : string | null
+        : F extends { readonly kind: 'money' | 'number' }
+          ? number | null
+          : F extends { readonly kind: 'toggle' }
+            ? boolean
+            : string | null
 
 type FieldsOf<D> = D extends { readonly fields: readonly (infer F)[] }
   ? F
@@ -237,13 +312,28 @@ export type RecordGroupFieldIdOf<D> =
       : never
     : never
 
-export type RecordGroupFieldsValue<D> = {
-  readonly [
-    F in FieldsOf<D> as F extends {
-      readonly id: infer Id extends string
-    }
+export type RecordGroupActionIdOf<D> = D extends {
+  readonly actions: readonly (infer A)[]
+}
+  ? A extends { readonly id: infer Id extends string }
+    ? Id
+    : never
+  : never
+
+export type RecordGroupSlotIdOf<D> =
+  FieldsOf<D> extends infer F
+    ? F extends { readonly kind: 'slot'; readonly id: infer Id extends string }
       ? Id
       : never
+    : never
+
+export type RecordGroupFieldsValue<D> = {
+  readonly [
+    F in FieldsOf<D> as F extends { readonly kind: 'slot' }
+      ? never
+      : F extends { readonly id: infer Id extends string }
+        ? Id
+        : never
   ]?: RecordGroupFieldValueOf<F>
 }
 
@@ -266,6 +356,8 @@ export type RecordGroupValue<D> = D extends { readonly display: 'fields' }
 export type RecordGroupRawFieldValue =
   | RecordGroupBadgeValue
   | RecordGroupScheduleValue
+  | boolean
+  | number
   | string
   | null
   | readonly string[]
@@ -302,6 +394,10 @@ function validate(schema: RecordGroupDefinition) {
     assertUnique(
       (schema.actions ?? []).map((action) => action.id),
       'item action',
+    )
+    assertUnique(
+      (schema.sections ?? []).map((section) => section.id),
+      'section',
     )
   }
   if (schema.display === 'metrics') {

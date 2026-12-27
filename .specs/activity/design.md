@@ -239,3 +239,13 @@ O desenho segue os artboards do canvas: `Main` (feed `plain` com dois dias, come
 2. [GAP: idioma dos rótulos padrão. Proposta: o schema exige `labels.title`, `labels.filter` e `labels.empty` e não há texto padrão no pattern (regra do `RecordGroupFilter`); só os rótulos de estado caem no vocabulário — decides: dono]
 3. [GAP: nome do componente composto: `ActivityFeed` (proposta) convive com o widget `ActivityFeedWidget`; a alternativa é `ActivityView` — decides: dono]
 4. [GAP: ícones dos conectores. Proposta: `activityIcons` em `@tc96/primitives/lib/vocabulary` com nomes genéricos (`email`, `calendar`, `whatsapp`, `webhook`, `automation`, `comment`) sobre ícones do Phosphor; logos de marca, se o consumidor quiser, vão pela prop `icons` — decides: dono]
+
+## 12. Conversa (dono, 2026-12-27)
+
+O dono escolheu a versão A de três propostas para o rodapé do single, com o filtro no cabeçalho e a contagem ao lado do título.
+
+- `seenAt` abre o grupo `labels.unread` com o que outras pessoas e conectores fizeram depois da última visita; `viewerId` tira da conta o que quem lê fez. A contagem é um `Badge` neutro (`secondary`) ao lado do título, e as ações ficam no fim do cabeçalho: marcar como lidas e depois o filtro.
+- O grupo `labels.unread` reúne dias diferentes, por isso o `ActivityTime` dentro dele mostra o dia.
+- `foldUpdates` junta duas ou mais atualizações seguidas em uma linha que abre no lugar. Comentário e ação de conector que falhou nunca entram nela.
+- `renderReply` desenha o campo da resposta dentro da conversa do comentário, e `pending` troca a hora por `labels.sending`.
+- Tudo é opcional: sem essas props e rótulos o feed é o de antes. O pattern continua sem filtrar, ordenar ou buscar.

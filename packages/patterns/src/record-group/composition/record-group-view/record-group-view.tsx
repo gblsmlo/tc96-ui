@@ -1,6 +1,6 @@
 'use client'
 
-import type { ReactElement } from 'react'
+import type { ReactElement, ReactNode } from 'react'
 import {
   hasRecordGroupViewActions,
   RecordGroupViewActions,
@@ -20,8 +20,10 @@ import {
   type RecordGroupMetricValue,
   type RecordGroupRawFieldValue,
 } from '../../lib/record-group-schema'
+import { isShown } from '../../lib/is-shown'
 import { defaultRecordGroupViewLabels } from '../../lib/view'
 import { RecordGroup } from '../record-group/record-group'
+import { RecordGroupSubgroup } from '../record-group-subgroup/record-group-subgroup'
 
 type ById<T> = Readonly<Record<string, T | undefined>>
 
@@ -49,21 +51,48 @@ function Entries({
       />
     )
 
-  return ((value ?? []) as readonly RecordGroupListItem[]).map((item) => (
+  const items = (value ?? []) as readonly RecordGroupListItem[]
+  const sections = schema.sections ?? []
+  const sectionIds = new Set(sections.map((section) => section.id))
+  const row = (item: RecordGroupListItem) => (
     <RecordGroupViewItem
+      actionOptions={props.options}
       actionsLabel={labels.itemActions}
+      checkLabel={labels.itemCheck ?? defaultRecordGroupViewLabels.itemCheck}
       icons={icons}
       item={item}
       key={item.id}
       onItemAction={props.onItemAction}
+      onItemCheckedChange={props.onItemCheckedChange}
       onItemOpen={props.onItemOpen}
       renderLink={props.renderLink}
       schema={schema}
     />
-  ))
+  )
+
+  return (
+    <>
+      {items
+        .filter(({ section }) => !section || !sectionIds.has(section))
+        .map(row)}
+      {sections.map(({ id, label }) => {
+        const own = items.filter((item) => item.section === id)
+        return own.length > 0 ? (
+          <RecordGroupSubgroup
+            count={own.length}
+            defaultOpen
+            key={id}
+            title={label}
+          >
+            {own.map(row)}
+          </RecordGroupSubgroup>
+        ) : null
+      })}
+    </>
+  )
 }
 
-/** A `RecordGroup` built from a schema made with `defineRecordGroup` and a value: `fields` renders one `RecordGroupRow` per field with the property display of its `kind` (or a `RecordStatusBadge` for `badge`), `list` one `RecordGroupItem` per entry with an icon, a title, a text and a badge, and `metrics` one `RecordGroupMetric` per metric. The count, the empty and no matches texts, the filter and the header actions come from the schema and the handlers passed. */
+/** A `RecordGroup` built from a schema made with `defineRecordGroup` and a value: `fields` renders one `RecordGroupRow` per field with the property display of its `kind` (or a `RecordStatusBadge` for `badge`), `list` one `RecordGroupItem` per entry with an icon, a title, a badge and a text, and `metrics` one `RecordGroupMetric` per metric. The count, the empty and no matches texts, the filter and the header actions come from the schema and the handlers passed. */
 export function RecordGroupView<S extends RecordGroupDefinition>(
   props: Readonly<RecordGroupViewProps<S>>,
 ): ReactElement {
@@ -74,7 +103,11 @@ export function RecordGroupView<S extends RecordGroupDefinition>(
     ...props.labels,
     ...schema.labels,
   }
-  const size = countRecordGroupValue(schema, value)
+  const slots = (props.slots ?? {}) as Readonly<Record<string, ReactNode>>
+  const size =
+    countRecordGroupValue(schema, value) +
+    Object.values(slots).filter(isShown).length
+  const listCount = props.error && size === 0 ? undefined : size
   const hasEntries = size > 0 || (loading && schema.display === 'fields')
   const filtered = countActiveRecordGroupFilters(filterValues) > 0
 
@@ -98,11 +131,16 @@ export function RecordGroupView<S extends RecordGroupDefinition>(
       actionsAlign={props.actionsAlign}
       className={props.className}
       collapsible={props.collapsible}
-      count={schema.display === 'list' ? size : undefined}
+      count={
+        schema.display !== 'list' || props.count === false
+          ? undefined
+          : (props.count ?? listCount)
+      }
       defaultOpen={props.defaultOpen}
       empty={!loading && size === 0}
       emptyLabel={filtered ? labels.noMatches : labels.empty}
       error={props.error}
+      footer={props.footer}
       loading={loading}
       loadingLabel={labels.loading}
       onOpenChange={props.onOpenChange}

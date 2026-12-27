@@ -18,12 +18,18 @@ export interface SettingsSwitchField extends SettingsFieldBase {
 
 export interface SettingsInputField extends SettingsFieldBase {
   readonly control: 'input'
+  /** The keyboard a touch device opens. */
+  readonly inputMode?: 'decimal' | 'email' | 'numeric' | 'text' | 'url'
   readonly placeholder?: string
+  /** The unit after the input, such as "days". */
+  readonly unit?: string
 }
 
 export interface SettingsSelectField extends SettingsFieldBase {
   readonly control: 'select'
   readonly options: readonly SettingsSchemaOption[]
+  /** The text of a select with no value yet; only with it may the value be `null`. */
+  readonly placeholder?: string
 }
 
 export interface SettingsSlotField {
@@ -71,7 +77,9 @@ export type SettingsFieldValue<F> = F extends { readonly control: 'switch' }
         readonly control: 'select'
         readonly options: readonly { readonly value: infer V }[]
       }
-    ? V
+    ? F extends { readonly placeholder: string }
+      ? V | null
+      : V
     : F extends { readonly control: 'input' }
       ? string
       : never
@@ -122,7 +130,10 @@ function isFieldValue(field: SettingsValueField, value: unknown): boolean {
     case 'input':
       return typeof value === 'string'
     case 'select':
-      return field.options.some((option) => option.value === value)
+      return (
+        (value === null && field.placeholder !== undefined) ||
+        field.options.some((option) => option.value === value)
+      )
   }
 }
 

@@ -15,6 +15,7 @@ export function RecordDialogHeadline({
   onDescriptionChange,
   onTitleBlur,
   onTitleChange,
+  readOnly = false,
   title,
   titleInputMode,
   titleLabel,
@@ -31,6 +32,7 @@ export function RecordDialogHeadline({
           onBlur={onTitleBlur}
           onChange={(event) => onTitleChange(event.target.value)}
           placeholder={titlePlaceholder}
+          readOnly={readOnly}
           unstyled
           value={title}
         />
@@ -48,6 +50,7 @@ export function RecordDialogHeadline({
                 : undefined
             }
             placeholder={descriptionPlaceholder}
+            readOnly={readOnly}
             unstyled
             value={description}
           />

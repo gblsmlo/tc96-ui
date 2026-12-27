@@ -1,3 +1,4 @@
+import type { PhoneCountryCode } from '../display/phone-input/countries'
 import {
   emptyScheduleValue,
   type ScheduleValue,
@@ -48,6 +49,8 @@ interface RecordPropertyWithOptions extends RecordPropertyBase {
 export interface RecordSelectProperty extends RecordPropertyWithOptions {
   readonly kind: 'select'
   readonly allowEmpty?: boolean
+  /** Opens the list with a search field; for a long list. */
+  readonly searchable?: boolean
 }
 
 export interface RecordPersonProperty extends RecordPropertyWithOptions {
@@ -76,6 +79,15 @@ export interface RecordTextProperty extends RecordPropertyBase {
   readonly kind: 'text'
   readonly copyable?: boolean
   readonly pattern?: string
+}
+
+export interface RecordEmailProperty extends RecordPropertyBase {
+  readonly kind: 'email'
+}
+
+export interface RecordPhoneProperty extends RecordPropertyBase {
+  readonly kind: 'phone'
+  readonly defaultCountry?: PhoneCountryCode
 }
 
 export interface RecordMoneyProperty extends RecordPropertyBase {
@@ -108,11 +120,13 @@ export interface RecordScheduleProperty extends RecordPropertyBase {
 
 export type RecordProperty =
   | RecordDateProperty
+  | RecordEmailProperty
   | RecordFilesProperty
   | RecordMoneyProperty
   | RecordNumberProperty
   | RecordPeopleProperty
   | RecordPersonProperty
+  | RecordPhoneProperty
   | RecordScheduleProperty
   | RecordSelectProperty
   | RecordTagsProperty

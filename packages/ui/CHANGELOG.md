@@ -1,5 +1,31 @@
 # @tc96/ui
 
+## 0.38.0
+
+### Minor Changes
+
+- 4691d5f: `SettingsFields` takes `errors` (the refusal of a field, in place of its description) and `disabled` (every field or the ones it names). An input field of the schema takes `inputMode` and `unit`, and a select field takes `placeholder`, which lets its value be `null`.
+
+### Patch Changes
+
+- 9b9111d: `PhoneInput`, `PhoneProperty` and the `phone` kind of the record schemas keep every digit of a number typed fast. Two keys with no pause between them could lose a digit and keep the field rendering without end.
+- 6655041: Mod+Enter submits a `RecordDialog` while the focus is on a button of its footer. It did nothing there, such as after a click on the button of the next step.
+
+## 0.37.0
+
+### Minor Changes
+
+- 222c504: `RecordDialogForm` takes `onValuesChange`, called with the current values after each change by the user, on any step.
+- 8cfdc58: The items of a `RecordGroupView` list take a checkbox (`checked`, `onItemCheckedChange`), an avatar (`person`), a `pending` state and a `section`, with `sections` in the schema. An item action takes `options` and becomes a submenu with one choice, given to `onItemAction` as a third argument; an item of `RecordGroupActionMenu` takes the same `options`, `value` and `disabled`. `RecordGroupView` takes a `footer`.
+- ba3ef61: The record schemas take every property kind of a contact and an amount. `defineRecordGroup` accepts `money` (in cents), `number`, `toggle`, `email` and `phone` fields, and `defineRecordDialog` and `defineRecordProperties` accept `email` and `phone`; each `email` or `phone` holds one value, a string or `null`. A `select` with `searchable`, in the schemas and in `SelectProperty`, opens its list with a search field. A group's `text` field with `multiline` shows the whole text under its label, and `RecordDialogForm` takes a `footerStart`. The entry form of `EmailProperty` and `PhoneProperty` no longer submits a form around the field, and hides "Add another" when it takes a single entry.
+- d1faf41: The record schemas take custom rows: a `slot` field in `defineRecordGroup` and `slots` in `defineRecordDialog`, with the content in the `slots` prop. A dialog schema takes `sections`, titled groups on one screen. `RecordDialogForm` takes `values`, to fill fields while the person types, and `notice`, over the headline, and is read-only while it saves; `titleAncestor` takes a trail of names. `RecordGroupView` takes a `count`, and its list items an `actionsName` and a `textTitle`. A `RecordPreviewView` group takes `count`, `footer`, `slots` and `onItemCheckedChange`.
+
+### Patch Changes
+
+- be22b40: `formatDateRange` always writes plain spaces around the dash. Node and the browser wrote different ones, so a page with a date range, such as the week of the calendar, failed to hydrate.
+- 222c504: `RecordDialogForm` keeps the current step when `defaultValues` change while it is open, such as when picking a contract fills other fields. It went back to the first step.
+- ba3ef61: In a `RecordGroupView` list and in the activities of the chat start blocks, the status badge comes before the text, such as a date; the activities draw their icon in a small `IconFrame`.
+
 ## 0.36.0
 
 ### Minor Changes

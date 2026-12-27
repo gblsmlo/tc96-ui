@@ -180,6 +180,9 @@ export function formatDate(
   )
 }
 
+// Node and browsers ship different ICU data: some put a thin space around the dash and some a plain one, which breaks hydration.
+const thinSpaces = /[\u2009\u202F]/g
+
 /**
  * Formats the span between two days or two instants, joining the parts they
  * share: `Jun 19 – 24`, `19 – 24 de jun.`.
@@ -212,7 +215,9 @@ export function formatDateRange(
   return getDateFormatter(format, {
     ...options,
     timeZone: start.timeZone,
-  }).formatRange(start.date, end.date)
+  })
+    .formatRange(start.date, end.date)
+    .replace(thinSpaces, ' ')
 }
 
 /**

@@ -29,13 +29,16 @@ export const recordPropertiesDisplayLabels = {
     remove: 'Remove tag',
   },
   text: { copy: 'Copy', fallback: 'Not provided' },
-} satisfies Required<Omit<RecordPropertyDisplayLabels, 'schedule'>>
+} satisfies Required<
+  Omit<RecordPropertyDisplayLabels, 'email' | 'phone' | 'schedule'>
+>
 
 export function resolveRecordPropertiesDisplayLabels(
   labels?: RecordPropertyDisplayLabels,
 ): RecordPropertyDisplayLabels {
   const base = recordPropertiesDisplayLabels
   return {
+    ...labels,
     date: { ...base.date, ...labels?.date },
     files: { ...base.files, ...labels?.files },
     people: { ...base.people, ...labels?.people },

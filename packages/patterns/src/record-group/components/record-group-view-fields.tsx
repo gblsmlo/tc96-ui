@@ -8,6 +8,7 @@ import {
 import { DateProperty } from '../../properties/display/date/date-property'
 import { TextProperty } from '../../properties/display/text/text-property'
 import type { RecordProperty } from '../../properties/lib/record-properties-schema'
+import type { ReactNode } from 'react'
 import { RecordGroupRow } from '../composition/record-group-row/record-group-row'
 import { RecordStatusBadge } from '../composition/record-status-badge/record-status-badge'
 import type { RecordGroupViewProps } from '../core'
@@ -18,8 +19,10 @@ import type {
   RecordGroupRawFieldValue,
   RecordGroupScheduleValue,
 } from '../lib/record-group-schema'
+import { isShown } from '../lib/is-shown'
 import { recordGroupToneColor } from '../lib/view'
 import { recordGroupIconElement } from './record-group-icon-element'
+import { RecordGroupLongText } from './record-group-long-text'
 import { RecordGroupMutedText } from './record-group-muted-text'
 import { RecordGroupTimeSlot } from './record-group-time-slot'
 
@@ -51,7 +54,7 @@ function FieldValue({
   value,
   onChange,
 }: Readonly<{
-  field: RecordGroupField
+  field: Exclude<RecordGroupField, { kind: 'slot' }>
   icons: Icons
   props: RecordGroupViewProps
   value: RecordGroupRawFieldValue | undefined
@@ -160,30 +163,67 @@ export function RecordGroupViewFields({
   schema,
   value,
 }: FieldsProps) {
-  const fields = loading
-    ? schema.fields
-    : schema.fields.filter((field) => value[field.id] !== undefined)
+  const slots = props.slots as Readonly<Record<string, ReactNode>> | undefined
+  const fields = schema.fields.filter((field) =>
+    field.kind === 'slot'
+      ? isShown(slots?.[field.id])
+      : loading || value[field.id] !== undefined,
+  )
   const change = props.onValueChange as
     ((next: unknown, details: { id: string }) => void) | undefined
 
-  return fields.map((field) => (
-    <RecordGroupRow
-      align={schema.align}
-      key={field.id}
-      label={field.label}
-      leading={recordGroupIconElement(field.icon, icons)}
-    >
-      <FieldValue
-        field={field}
-        icons={icons}
-        onChange={
-          change && !field.readOnly
-            ? (next) => change({ ...value, [field.id]: next }, { id: field.id })
-            : undefined
-        }
-        props={props}
-        value={value[field.id]}
-      />
-    </RecordGroupRow>
-  ))
+  return fields.map((field) => {
+    const leading = recordGroupIconElement(field.icon, icons)
+    if (field.kind === 'slot') {
+      const content = slots?.[field.id]
+      return field.label ? (
+        <RecordGroupRow
+          align={schema.align}
+          key={field.id}
+          label={field.label}
+          leading={leading}
+        >
+          {content}
+        </RecordGroupRow>
+      ) : (
+        <div data-slot="record-group-slot" key={field.id}>
+          {content}
+        </div>
+      )
+    }
+    if (field.kind === 'text' && field.multiline) {
+      const text = value[field.id]
+      return (
+        <RecordGroupLongText
+          key={field.id}
+          label={field.label}
+          leading={leading}
+          placeholder={field.placeholder}
+          text={typeof text === 'string' ? text : null}
+        />
+      )
+    }
+
+    return (
+      <RecordGroupRow
+        align={schema.align}
+        key={field.id}
+        label={field.label}
+        leading={leading}
+      >
+        <FieldValue
+          field={field}
+          icons={icons}
+          onChange={
+            change && !field.readOnly
+              ? (next) =>
+                  change({ ...value, [field.id]: next }, { id: field.id })
+              : undefined
+          }
+          props={props}
+          value={value[field.id]}
+        />
+      </RecordGroupRow>
+    )
+  })
 }

@@ -212,6 +212,8 @@ export interface ActivityFeedProps<D extends ActivityDefinition> {
   defaultValue?: ActivityValue<D>
   /** The entries to draw, already filtered and sorted by the consumer; the pattern never does either. */
   entries: readonly ActivityEntry<D>[]
+  /** Folds two or more updates in a row into one line that opens in place, named by `labels.updates`. Comments and failed connector actions never fold. */
+  foldUpdates?: boolean
   /** Phosphor icons by the names the schema uses, taking precedence over the vocabulary. */
   icons?: ActivityIconMap
   /** Marks the feed busy and, without entries, draws placeholder rows. */
@@ -220,6 +222,8 @@ export interface ActivityFeedProps<D extends ActivityDefinition> {
   locale?: string
   /** The reference instant of the days and the relative times. Without it the clock is read on every render and the feed refreshes once a minute; a server render or a story passes it, because the two clocks differ. */
   now?: Date
+  /** Called by the button that marks everything as read, shown while something is unread; needs `labels.markRead`. */
+  onMarkRead?: () => void
   /** Called with the whole next value when the user changes a filter or the sort. */
   onValueChange?: (next: ActivityValue<D>) => void
   /** The people of the record, one option each in the `actor` filter. */
@@ -228,14 +232,20 @@ export interface ActivityFeedProps<D extends ActivityDefinition> {
   renderBody?: (entry: ActivityCommentEntry) => ReactNode
   /** Renders the leading of an entry, such as a checkbox; `undefined` keeps the avatar or the icon. */
   renderLeading?: (entry: ActivityEntry<D>) => ReactNode
+  /** Renders the last row of the thread of a comment, an `ActivityItem` with the field of the answer; `undefined` leaves the thread as it is. */
+  renderReply?: (entry: ActivityCommentEntry) => ReactNode
   /** Renders the buttons of an entry, aligned to its first line; in a `card` comment they go to the comment header. */
   renderTrailing?: (entry: ActivityEntry<D>) => ReactNode
   /** The activity schema: labels, connectors, states, filters and sort. */
   schema: D
+  /** The instant of the last visit, in ISO 8601. What came after it goes to a group named by `labels.unread`, with the count after the title. */
+  seenAt?: string
   /** The IANA time zone that decides what day it is; the viewer's by default. */
   timeZone?: string
   /** The whole value; makes the feed controlled. */
   value?: ActivityValue<D>
   /** Sets the surface of the feed: `"plain"` or `"card"`. */
   variant?: ActivityVariant
+  /** The id of the person who reads the feed; what they did is never unread. */
+  viewerId?: string
 }

@@ -3,6 +3,7 @@ import type { ReactNode } from 'react'
 import type {
   AnySettingsSchema,
   SettingsChangeDetails,
+  SettingsFieldIdOf,
   SettingsIconName,
   SettingsSlotIdOf,
   SettingsValue,
@@ -37,11 +38,15 @@ export type SettingsIconMap = Readonly<Record<SettingsIconName, PhosphorIcon>>
 
 export interface SettingsFieldsProps<S extends AnySettingsSchema> {
   className?: string
+  /** `true` disables every field; a list, the fields it names. */
+  disabled?: boolean | readonly SettingsFieldIdOf<S>[]
+  /** The refusal of a field, by field id: it takes the place of the description, is announced and marks the control invalid. The input keeps the refused text. */
+  errors?: { readonly [Id in SettingsFieldIdOf<S>]?: ReactNode }
   /** Initial value when the component keeps its own; defaults to the schema defaults. */
   defaultValue?: SettingsValue<S>
   /** Phosphor icons by the names the schema uses, taking precedence over the vocabulary's `propertyIcons`; an unknown name renders no icon. */
   icons?: SettingsIconMap
-  /** Called only when a field's value differs from the current one: a switch or a select at once, an input on blur or Enter (Escape restores it). */
+  /** Called only when a field's value differs from the current one, or when a refused field goes back to it: a switch or a select at once, an input on blur or Enter (Escape restores it). */
   onValueChange?: (
     next: SettingsValue<S>,
     details: SettingsChangeDetails<S>,
