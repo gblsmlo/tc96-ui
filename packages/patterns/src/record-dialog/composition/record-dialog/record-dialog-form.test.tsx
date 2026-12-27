@@ -266,3 +266,21 @@ test('the start of the footer comes before the create-more switch', async () => 
     ) & Node.DOCUMENT_POSITION_FOLLOWING,
   ).toBeTruthy()
 })
+
+test('new starting values fill the fields and keep the current step', async () => {
+  const rerender = await show({
+    children: ({ reference }) => <p>{String(reference)}</p>,
+    schema: stepped,
+  })
+  await submit()
+  const text = () => screen.getByRole('dialog').textContent
+  expect(text()).toContain('2 of 2')
+
+  await rerender({
+    children: ({ reference }) => <p>{String(reference)}</p>,
+    defaultValues: { reference: 'LA-2041' },
+    schema: stepped,
+  })
+  expect(text()).toContain('2 of 2')
+  expect(text()).toContain('LA-2041')
+})

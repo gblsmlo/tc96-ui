@@ -156,9 +156,12 @@ export function RecordDialogForm<S extends RecordDialogDefinition>({
   })
 
   useEffect(() => {
+    if (open) setStep(0)
+  }, [open])
+
+  useEffect(() => {
     if (!open) return
     saved.current = false
-    setStep(0)
     setAttempted(false)
     setTypedTitle(null)
     resetDraft(draftOf(seed.current.schema, seed.current.defaultValues))
