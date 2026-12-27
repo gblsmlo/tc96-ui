@@ -30,6 +30,7 @@ export function RecordGroup({
   actions,
   actionsAlign = 'between',
   actionsOnHover = false,
+  chevron,
   children,
   className,
   collapsible = true,
@@ -69,6 +70,7 @@ export function RecordGroup({
       actions={actions}
       actionsAlign={actionsAlign}
       actionsOnHover={actionsOnHover}
+      chevron={chevron}
       collapsible={collapsible}
       count={loading ? undefined : count}
       title={title}
