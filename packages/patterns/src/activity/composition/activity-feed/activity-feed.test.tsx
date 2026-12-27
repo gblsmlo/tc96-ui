@@ -212,3 +212,29 @@ test('a comment on its way says so, and its thread takes the row of an answer', 
     root.querySelector('[data-slot="activity-replies"]')?.textContent,
   ).toBe('Resposta')
 })
+
+test('a collapsible feed closes from its title and keeps what was written', () => {
+  mount(
+    <ActivityFeed
+      collapsible
+      composer={<input aria-label="Comentário" />}
+      entries={entries}
+      locale="pt-BR"
+      now={now}
+      schema={schema}
+      timeZone={timeZone}
+    />,
+  )
+
+  const title = screen.getByRole('button', { name: 'Atividade' })
+  expect(title.firstElementChild?.tagName.toLowerCase()).toBe('svg')
+  expect(title.getAttribute('aria-expanded')).toBe('true')
+  fireEvent.change(screen.getByRole('textbox'), { target: { value: 'Oi' } })
+
+  fireEvent.click(title)
+  expect(title.getAttribute('aria-expanded')).toBe('false')
+  expect(screen.getByRole('button', { name: 'Filtrar' })).toBeDefined()
+
+  fireEvent.click(title)
+  expect(screen.getByRole<HTMLInputElement>('textbox').value).toBe('Oi')
+})
