@@ -140,6 +140,7 @@ from the bundled workspace packages, which pin them exactly, except React.
 | `@thesvg/icons` | 3.4.1 | only when the built code imports it |
 | react-native | >=0.81 | only for the `native` entry |
 | uniwind | ^1.14.1 | only for the `native` entry |
+| `@rn-primitives/checkbox` | ^1.5.2 | only for the `native` entry |
 
 A consumer may use any React 19 from 19.1.1 on. The repository develops and
 tests on 19.3.0 ([decision 0006](decisions/0006-react-19-3-and-a-peer-range.md)).

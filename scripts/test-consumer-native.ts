@@ -25,7 +25,14 @@ await json(join(root, 'package.json'), {
   main: 'index.tsx',
   dependencies: {
     '@tc96/ui': `file:${tarball}`,
-    ...pick(['expo', 'react', 'react-native', 'tailwindcss', 'uniwind']),
+    ...pick([
+      '@rn-primitives/checkbox',
+      'expo',
+      'react',
+      'react-native',
+      'tailwindcss',
+      'uniwind',
+    ]),
   },
   devDependencies: pick(['@types/react', 'typescript']),
 })
@@ -70,7 +77,16 @@ await writeFile(
 await writeFile(
   join(root, 'index.tsx'),
   `import './global.css'
-import { Button, Text } from '@tc96/ui/native'
+import {
+  Button,
+  Card,
+  CardHeader,
+  CardPanel,
+  CardTitle,
+  Checkbox,
+  Input,
+  Text,
+} from '@tc96/ui/native'
 import { nativeThemes } from '@tc96/ui/native/themes'
 import { registerRootComponent } from 'expo'
 import { View } from 'react-native'
@@ -83,6 +99,15 @@ function App() {
   return (
     <View className="flex-1 bg-background">
       <Text size="3xl">Consumer app</Text>
+      <Card>
+        <CardHeader>
+          <CardTitle>Profile</CardTitle>
+        </CardHeader>
+        <CardPanel>
+          <Input aria-label="Email" invalid size="lg" />
+          <Checkbox aria-label="Send me updates" defaultChecked />
+        </CardPanel>
+      </Card>
       <Button loading variant="destructive-outline">Save</Button>
     </View>
   )
@@ -119,6 +144,9 @@ for (const platform of ['android', 'ios']) {
   for (const [what, found] of [
     ['a class of the button', bundle.includes('"bg-popover":[{entries:')],
     ['a class of the text', bundle.includes('"text-3xl":[{entries:')],
+    ['a class of the input', bundle.includes('"focus:border-ring":[{entries:')],
+    ['a class of the checkbox', bundle.includes('"size-4.5":[{entries:')],
+    ['a class of the card', bundle.includes('"bg-card":[{entries:')],
     ['the default theme', bundle.includes('"--color-popover":')],
   ] as const)
     if (!found) throw new Error(`The ${platform} bundle is missing ${what}`)

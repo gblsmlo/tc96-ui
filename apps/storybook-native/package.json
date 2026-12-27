@@ -8,6 +8,7 @@
     "typecheck": "sb-rn-get-stories && tsc --noEmit"
   },
   "dependencies": {
+    "@rn-primitives/checkbox": "1.5.2",
     "@storybook/react-native": "11.0.1",
     "@storybook/react-native-ui-lite": "11.0.1",
     "@tc96/native": "workspace:*",
