@@ -2,6 +2,7 @@ import type { RecordSingleCrm3Props } from '@tc96/blocks/records/record-single-c
 import { avatarUrl } from '../../../../test-utils/avatar-url.ts'
 import { bruno, marina } from '../../shared/record-single/record-single-data.ts'
 import { personNotes } from './crm-notes.ts'
+import type { CrmPage } from './crm-page-api.ts'
 import {
   moreActions,
   nextMeeting,
@@ -69,8 +70,6 @@ export const crm3Record = {
   },
   imageUrl: avatarUrl('Marta Vilela'),
   moreActions,
-  companyHref: (company) =>
-    company === 'exemplo-alimentos' ? 'https://exemplo.com.br' : undefined,
   properties: {
     company: 'exemplo-alimentos',
     email: 'marta@exemplo.com.br',
@@ -85,5 +84,23 @@ export const crm3Record = {
     ],
   },
   subtitle: 'Decide a compra · São Paulo, SP · contato desde out. 2026',
+  summary: {
+    email: 'marta@exemplo.com.br',
+    periods: [
+      { calls: 0, label: '12/10', meetings: 0, messages: 2, tasks: 0 },
+      { calls: 1, label: '19/10', meetings: 1, messages: 1, tasks: 1 },
+      { calls: 0, label: '26/10', meetings: 0, messages: 3, tasks: 0 },
+      { calls: 1, label: '02/11', meetings: 1, messages: 3, tasks: 1 },
+      { calls: 1, label: '09/11', meetings: 0, messages: 2, tasks: 0 },
+      { calls: 1, label: '16/11', meetings: 0, messages: 4, tasks: 1 },
+    ],
+    phone: '+551155550188',
+    stats: [
+      { id: 'opportunities', label: 'Em aberto', value: '2' },
+      { id: 'lastContact', label: 'Último contato', value: 'Hoje' },
+    ],
+    whatsapp: '+551155550188',
+  },
   title: 'Marta Vilela',
-} satisfies RecordSingleCrm3Props
+  websites: { 'exemplo-alimentos': 'https://exemplo.com.br' },
+} satisfies CrmPage

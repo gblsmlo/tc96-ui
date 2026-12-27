@@ -3,7 +3,6 @@ import { RecordSingleCrm1 as RecordSingleCrm1Block } from '@tc96/blocks/records/
 import { RecordSingleCrm2 as RecordSingleCrm2Block } from '@tc96/blocks/records/record-single-crm/record-single-crm-2'
 import { RecordSingleCrm3 as RecordSingleCrm3Block } from '@tc96/blocks/records/record-single-crm/record-single-crm-3'
 import { RecordSingleCrm4 as RecordSingleCrm4Block } from '@tc96/blocks/records/record-single-crm/record-single-crm-4'
-import { StatefulCrmWidget8 } from '../../widgets/crm-widget/fixtures/crm-widget-8-story.tsx'
 import { fn } from 'storybook/test'
 import { recordActivityStory } from '../shared/record-single/record-activity-story.ts'
 import {
@@ -12,11 +11,15 @@ import {
   recordSingleParameters,
   StatefulRecordSingle,
 } from '../shared/record-single/record-single-story.tsx'
+import { crmNotes } from './fixtures/crm-notes.ts'
+import { crmPageStory } from './fixtures/crm-page-api.ts'
+import {
+  StoredCompanyPage,
+  StoredOpportunityPage,
+  StoredPersonPage,
+} from './fixtures/crm-page-story.tsx'
 import { crmSeenAt } from './fixtures/crm-record-data.ts'
 import { crmLabels } from './fixtures/crm-record-texts.ts'
-import { accountSummary } from './fixtures/crm-summary.tsx'
-import { StatefulSalesContact } from './fixtures/sales-contact-story.tsx'
-import { StatefulOpportunity } from './fixtures/opportunity-story.tsx'
 import {
   crmActivities,
   crmActivitySeenAt,
@@ -76,39 +79,30 @@ const crmArgTypes = {
 } as const
 
 export const RecordSingleCrm2: StoryObj<typeof RecordSingleCrm2Block> = {
-  ...recordActivityStory('account', {
+  ...crmPageStory('exemplo-alimentos', crm2Record, {
     entries: crm2Activities,
     seenAt: crmSeenAt,
   }),
   args: {
     ...crmArgs,
-    ...crm2Record,
+    notes: crmNotes("Escreva sobre esta empresa ou digite '/' para blocos"),
+    title: crm2Record.title,
     schemas: recordSingleCrm2SchemasPtBr,
   },
   argTypes: crmArgTypes,
   name: 'RecordSingleCrm2',
-  render: (args) => (
-    <StatefulRecordSingle
-      args={{
-        ...args,
-        summary: (
-          <StatefulCrmWidget8 {...accountSummary} pending={args.pending} />
-        ),
-      }}
-      block={RecordSingleCrm2Block}
-      record="account"
-    />
-  ),
+  render: (args) => <StoredCompanyPage {...args} />,
 }
 
 export const RecordSingleCrm3: StoryObj<typeof RecordSingleCrm3Block> = {
-  ...recordActivityStory('sales-contact', {
+  ...crmPageStory('marta-vilela', crm3Record, {
     entries: crm3Activities,
     seenAt: crmSeenAt,
   }),
   args: {
     ...crmArgs,
-    ...crm3Record,
+    notes: crmNotes("Escreva sobre esta pessoa ou digite '/' para blocos"),
+    title: crm3Record.title,
     labels: {
       ...crmLabels,
       newCompany: 'Nova empresa',
@@ -119,21 +113,24 @@ export const RecordSingleCrm3: StoryObj<typeof RecordSingleCrm3Block> = {
   },
   argTypes: crmArgTypes,
   name: 'RecordSingleCrm3',
-  render: (args) => <StatefulSalesContact {...args} />,
+  render: (args) => <StoredPersonPage {...args} />,
 }
 
 export const RecordSingleCrm4: StoryObj<typeof RecordSingleCrm4Block> = {
-  ...recordActivityStory('opportunity', {
+  ...crmPageStory('plano-anual', crm4Record, {
     entries: crm4Activities,
     seenAt: crmSeenAt,
   }),
   args: {
     ...crmArgs,
-    ...crm4Record,
+    notes: crmNotes(
+      "Escreva sobre esta oportunidade ou digite '/' para blocos",
+    ),
+    title: crm4Record.title,
     onNextStepAdd: fn(),
     schemas: recordSingleCrm4SchemasPtBr,
   },
   argTypes: crmArgTypes,
   name: 'RecordSingleCrm4',
-  render: (args) => <StatefulOpportunity {...args} />,
+  render: (args) => <StoredOpportunityPage {...args} />,
 }
