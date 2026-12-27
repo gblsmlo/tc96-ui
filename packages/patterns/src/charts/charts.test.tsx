@@ -101,3 +101,11 @@ test('ChartLegend writes a value only for the series that has one', () => {
     'Stores',
   ])
 })
+
+test('ChartLegend keeps one line only when asked', () => {
+  const layoutOf = (element: ReactElement) =>
+    draw(element).querySelector('ul')?.dataset.layout
+
+  expect(layoutOf(<ChartLegend items={[]} />)).toBe('wrap')
+  expect(layoutOf(<ChartLegend items={[]} layout="row" />)).toBe('row')
+})
