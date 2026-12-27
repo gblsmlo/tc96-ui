@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 import {
+  floatingTabsRoutes,
   largeTitleRoutes,
   listRoutes,
   RouterApp,
@@ -19,6 +20,9 @@ type Story = StoryObj<typeof meta>
 
 /** When the app has one place only: a stack with no tab bar. */
 export const StackOnly: Story = {}
+
+/** When the tab bar floats over the content, the same on iOS and Android. */
+export const FloatingTabs: Story = { args: { routes: floatingTabsRoutes } }
 
 /** When the title leads the screen: it shrinks as the content scrolls, on iOS. */
 export const LargeTitle: Story = { args: { routes: largeTitleRoutes } }

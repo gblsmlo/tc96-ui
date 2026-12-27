@@ -1,7 +1,10 @@
 import { cn } from '@tc96/utils'
-import type * as React from 'react'
+import * as React from 'react'
 import { Platform, RefreshControl, ScrollView, View } from 'react-native'
 import { SafeAreaView } from 'react-native-screens/experimental'
+import { ShellBarSpaceContext } from './shell-bar-space'
+
+const contentPadding = 16
 
 export interface ShellScreenProps {
   children: React.ReactNode
@@ -28,9 +31,11 @@ export function ShellScreen({
   testID,
   topInset = false,
 }: ShellScreenProps): React.ReactElement {
+  const bar = React.useContext(ShellBarSpaceContext)
+  const ios = Platform.OS === 'ios'
   const safe = (content: React.ReactNode, id?: string) => (
     <SafeAreaView
-      edges={{ bottom: true, top: topInset }}
+      edges={{ bottom: !bar, top: topInset }}
       insetType="system"
       style={{ flex: 1 }}
       testID={id}
@@ -49,6 +54,11 @@ export function ShellScreen({
       automaticallyAdjustKeyboardInsets
       className="flex-1 bg-background"
       contentContainerClassName={cn('grow gap-4 p-4', className)}
+      contentContainerStyle={
+        bar && {
+          paddingBottom: contentPadding + bar.height - (ios ? bar.inset : 0),
+        }
+      }
       contentInsetAdjustmentBehavior="automatic"
       keyboardShouldPersistTaps="handled"
       refreshControl={
@@ -68,5 +78,5 @@ export function ShellScreen({
     </ScrollView>
   )
   // iOS adds the space of the bars to the scroll view itself, which has to be the first view of the screen for that.
-  return Platform.OS === 'ios' ? content : safe(content)
+  return ios ? content : safe(content)
 }

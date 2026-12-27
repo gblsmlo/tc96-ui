@@ -4,5 +4,10 @@ require('expo-modules-core/src/polyfill/dangerous-internal').installExpoGlobalPo
 // No native module exists here: each one answers with an object that does nothing.
 globalThis.expo.modules = new Proxy(
   {},
-  { get: () => ({ addListener: () => ({ remove() {} }) }) },
+  {
+    get: () => ({
+      addListener: () => ({ remove() {} }),
+      getVerticalBarEdge: () => null,
+    }),
+  },
 )
