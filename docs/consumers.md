@@ -10,7 +10,7 @@ A consumer is the repository that uses tc96 ui. The ui components and the patter
 - [The contract of every piece](#the-contract-of-every-piece)
 - [Blocks](#blocks)
 
-For the commands and their options, see [CLI](./cli.md). If your repository has ui components or patterns copied by an older `tc96 add`, see [Migrate to the package](./migrate-to-package.md).
+To show or edit one record, and to choose between the package and a block for it, see [Record patterns](./RECORDS.md). For the commands and their options, see [CLI](./cli.md). If your repository has ui components or patterns copied by an older `tc96 add`, see [Migrate to the package](./migrate-to-package.md).
 
 ## Requirements
 

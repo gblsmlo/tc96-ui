@@ -123,6 +123,7 @@ Run both theme projects, one at a time: contrast differs per theme, and the key 
 
 ## Pointers
 
+- When to use it, and in which layer: `docs/RECORDS.md`.
 - Public API: `index.ts` and the `record-dialog` entry of `docs/architecture/public-api-exports.json`; props and defaults are in `core.ts`.
 - Stories: every group renders `RecordDialogForm` from a `defineRecordDialog` schema; `States` and part of `Measures` compose `RecordDialog` by hand.
 - Accessibility: `docs/accessibility.md`, Registros de contraste (`RecordDialog`).

@@ -1,0 +1,353 @@
+# Record patterns
+
+- Status: verified
+- Applies to: `RecordGroup`, `RecordPreview` and `RecordDialog` in `packages/patterns`, the blocks of `packages/blocks` that use them, and the apps that install `@tc96/ui`
+
+How to choose and use the three patterns that show or edit one record. The props
+are in the `core.ts` of each pattern; the behavior and its reasons are in the
+`AGENTS.md` of each pattern folder.
+
+## Contents
+
+1. Which pattern to use
+2. Pattern as a dependency, or block
+3. Schema, or parts composed by hand
+4. Where each layer uses them
+5. Where a schema lives
+6. RecordGroup
+7. RecordPreview
+8. RecordDialog
+9. Texts, options and handlers
+10. When the schema does not cover a case
+
+## 1. Which pattern to use
+
+| The person wants to | Pattern | Surface |
+|---|---|---|
+| read or edit values of a record in place | `RecordGroup` | a section of a page, a sidebar or a preview |
+| look at a record without leaving the list | `RecordPreview` | a modal sheet on the right, made of groups |
+| create a record, or edit it and save at the end | `RecordDialog` | a dialog with a form and a submit button |
+
+- `RecordPreview` contains `RecordGroup`: each `group` section of its schema is a
+  record group schema.
+- `RecordDialog` has a schema of its own. It shares the property displays with
+  `RecordGroup`, not the schema: a dialog has a draft, validation and steps.
+- `RecordGroup` and `RecordPreview` report each change when it happens, through
+  `onValueChange`. `RecordDialog` reports once, on submit, through `onCreate`.
+- A confirmation before a destructive action is an `AlertDialog`, not a
+  `RecordDialog`.
+
+## 2. Pattern as a dependency, or block
+
+The three patterns come from the npm package. The blocks built on them are
+source that `tc96 add` copies ([blocks.md](foundations/blocks.md), § 1).
+
+| Situation | Use | Import |
+|---|---|---|
+| the app has its own fields for the record | the pattern, with a schema of the app | `@tc96/ui/web` |
+| a ready record of the catalog fits, or is a good start | the block, with its schema | the installed copy |
+| the block is installed and the app has another record | the same block, with a schema of the app in `schema` | both |
+
+- Installing a block is not a step to use a pattern. `RecordGroup1`,
+  `RecordGroup2`, `RecordGroup3`, `RecordPreview1` and `RecordPreview2` are thin
+  wrappers: they add default texts and, where there are item actions, their
+  icons.
+- One block serves many records. Another record is another schema, not another
+  copy of the block.
+- What to change first in an installed block is `BLOCK-16`: its props, then the
+  schema it accepts, then the copied file.
+
+## 3. Schema, or parts composed by hand
+
+Each pattern has two levels. Start with the schema.
+
+| Pattern | From a schema | Parts to compose by hand |
+|---|---|---|
+| `RecordGroup` | `defineRecordGroup` and `RecordGroupView` | `RecordGroup`, `RecordGroupRow`, `RecordGroupItem`, `RecordGroupMetrics` |
+| `RecordPreview` | `defineRecordPreview` and `RecordPreviewView` | `RecordPreview`, `RecordPreviewBody`, `RecordPreviewCover` |
+| `RecordDialog` | `defineRecordDialog` and `RecordDialogForm` | `RecordDialog`, `RecordDialogHeadline`, the body shells, `useRecordDraft` |
+
+Compose by hand when the content is not a list of values, such as the chat
+history of `ChatConversation2` or the questions of `RecordDialogFinance8`. § 10
+lists what to try before that.
+
+## 4. Where each layer uses them
+
+| Layer | What it does with them | Example |
+|---|---|---|
+| Patterns | another pattern mounts the parts, with no domain | `RecordPreviewView` mounts `RecordGroupView`; `RecordDialogForm` mounts `RecordGroupRow`; the Kanban of `Collection` opens a `RecordDialog` for a sub-record; `FlowInspector` is a `RecordPreview` |
+| Blocks | a block adds an entity: a schema, texts and mock data | `RecordPreview1`, `RecordDialogTasks1`; `SettingsCatalog4` opens a `RecordDialog` |
+| App | the app adds its schemas, its data, permissions and saving | a feature folder with its own preview schema |
+
+- Inside this repository, patterns and blocks import the file of the part
+  (`@tc96/patterns/record-group/composition/…`), so a registry item ships what
+  it uses. The CLI rewrites that path to `@tc96/ui/web` in the installed copy.
+- An app imports from `@tc96/ui/web`.
+- A block that needs something the pattern lacks takes it to the pattern
+  (`BLOCK-15`).
+
+## 5. Where a schema lives
+
+A schema is data: labels, field kinds, icon names and fixed options. It holds no
+component, no function and no record.
+
+| Schema of | Lives in |
+|---|---|
+| a block | `<name>-schema-ui.ts` beside the block, or in the `shared` folder of its group or category (`BLOCK-19`) |
+| an app | the feature that owns the record, such as `features/matters/config/matter-preview.ts` |
+| a group that several records of an app repeat, such as ID and dates | one shared file of the app, used by each preview |
+
+An app keeps its schemas out of the installed block folder, so that
+`tc96 add --overwrite` replaces the block and leaves the schemas alone.
+
+## 6. RecordGroup
+
+`display` sets the shape of the group and of its `value`.
+
+| `display` | Shows | `value` |
+|---|---|---|
+| `fields` | rows of label and value | an object by field id |
+| `list` | items with icon, title, badge and text, in this order | an array of items |
+| `metrics` | tiles with a number, a target and a progress | an object by metric id |
+
+```tsx
+import {
+  defineRecordGroup,
+  RecordGroupView,
+  type RecordGroupValue,
+} from '@tc96/ui/web'
+
+export const matterGroupSchema = defineRecordGroup({
+  display: 'fields',
+  title: 'Properties',
+  fields: [
+    {
+      id: 'phase',
+      kind: 'select',
+      label: 'Phase',
+      icon: 'status',
+      options: [
+        { label: 'Open', value: 'open' },
+        { label: 'Closed', value: 'closed' },
+      ],
+    },
+    { id: 'owner', kind: 'person', label: 'Owner', icon: 'person' },
+    { id: 'dueAt', kind: 'date', label: 'Due date', icon: 'due' },
+  ],
+})
+
+export type MatterGroupValue = RecordGroupValue<typeof matterGroupSchema>
+
+export function MatterGroup({
+  members,
+  onChange,
+  value,
+}: {
+  members: readonly { label: string; value: string }[]
+  onChange?: (next: MatterGroupValue) => void
+  value: MatterGroupValue
+}) {
+  return (
+    <RecordGroupView
+      onValueChange={onChange}
+      options={{ owner: members }}
+      schema={matterGroupSchema}
+      value={value}
+      variant="card"
+    />
+  )
+}
+```
+
+- A field with the value `null` shows as empty. A field missing from `value`
+  has no row.
+- A field takes the kinds `badge`, `date`, `dateTime`, `email`, `money`,
+  `number`, `people`, `person`, `phone`, `schedule`, `select`, `tags`, `text`
+  and `toggle`. A dialog and `defineRecordProperties` take the same, with
+  `files` and without `badge` and `dateTime`.
+- `money` is in cents, or `null`. `email` and `phone` hold one value, a string
+  or `null`; the phone is in E.164 (`+5511987654321`).
+- A `select` with a long list takes `searchable: true`.
+- Without `onValueChange` the whole group is read-only. `readOnly` in a field
+  locks that field.
+
+## 7. RecordPreview
+
+A preview schema stacks sections (`display: 'groups'`) or splits them into tabs
+(`display: 'tabs'`). A section is a `group`, with a record group schema, or a
+`slot`, a place for a node of the app.
+
+```tsx
+import {
+  defineRecordPreview,
+  RecordPreviewView,
+  type RecordPreviewValue,
+} from '@tc96/ui/web'
+import type { ReactNode } from 'react'
+import { matterGroupSchema } from './matter-group'
+
+export const matterPreviewSchema = defineRecordPreview({
+  display: 'groups',
+  sections: [
+    { id: 'properties', kind: 'group', group: matterGroupSchema },
+    { id: 'notes', kind: 'slot' },
+  ],
+})
+
+export type MatterPreviewValue = RecordPreviewValue<typeof matterPreviewSchema>
+
+export function MatterPreview({
+  loading,
+  members,
+  notes,
+  onChange,
+  onClose,
+  open,
+  title,
+  value,
+}: {
+  loading: boolean
+  members: readonly { label: string; value: string }[]
+  notes: ReactNode
+  onChange: (next: MatterPreviewValue) => void
+  onClose: () => void
+  open: boolean
+  title: string
+  value: MatterPreviewValue | null
+}) {
+  return (
+    <RecordPreviewView
+      groups={{ properties: { options: { owner: members } } }}
+      onOpenChange={(next) => {
+        if (!next) onClose()
+      }}
+      onValueChange={onChange}
+      open={open}
+      schema={matterPreviewSchema}
+      slots={{ notes }}
+      status={loading ? 'loading' : 'ready'}
+      title={title}
+      value={value}
+    />
+  )
+}
+```
+
+- `value`, `groups` and `slots` are keyed by section id. The second argument of
+  `onValueChange` names the group and the field that changed.
+- `status` covers loading, error and not found. A `null` value with the status
+  `ready` shows as not found.
+- Decisions that stay in view, such as approve and reject, go in `footer`. Other
+  commands go in `moreActions`, and opening the full page in `onExpand`.
+- The group schema of a preview also works on the full page, in a
+  `RecordGroupView`.
+
+## 8. RecordDialog
+
+A dialog schema has an optional `headline` (title and description), the
+`properties`, the ones shown first in `defaults`, and the `texts`.
+
+```tsx
+import {
+  defineRecordDialog,
+  RecordDialogForm,
+  type RecordDialogValue,
+} from '@tc96/ui/web'
+
+export const matterDialogSchema = defineRecordDialog({
+  key: 'matters',
+  headline: {
+    title: { label: 'Matter name', placeholder: 'Untitled', required: true },
+  },
+  properties: [
+    { id: 'owner', kind: 'person', label: 'Owner', icon: 'person' },
+    { id: 'feeCents', kind: 'money', label: 'Fee', currency: 'USD' },
+  ],
+  defaults: ['owner', 'feeCents'],
+  texts: {
+    cancel: 'Cancel',
+    saveFailed: 'Could not save the matter.',
+    submit: 'Create matter',
+    title: 'New matter',
+  },
+})
+
+export type MatterDialogValue = RecordDialogValue<typeof matterDialogSchema>
+
+export function MatterDialog({
+  matter,
+  members,
+  onOpenChange,
+  onSave,
+  open,
+}: {
+  matter?: MatterDialogValue
+  members: readonly { label: string; value: string }[]
+  onOpenChange: (open: boolean) => void
+  onSave: (values: MatterDialogValue) => Promise<void>
+  open: boolean
+}) {
+  return (
+    <RecordDialogForm
+      defaultValues={matter}
+      layout="row"
+      onCreate={onSave}
+      onOpenChange={onOpenChange}
+      open={open}
+      options={{ owner: members }}
+      schema={matterDialogSchema}
+      texts={
+        matter ? { submit: 'Save changes', title: 'Edit matter' } : undefined
+      }
+    />
+  )
+}
+```
+
+- Creating and editing are the same dialog. To edit, pass the record in
+  `defaultValues` and the other texts in `texts`; `onCreate` receives the values
+  in both cases.
+- When `onCreate` resolves, the dialog closes. When it rejects, the dialog stays
+  open with the values and shows the message of the error, or `saveFailed` when
+  the error has none.
+- `layout` places the values: `inline` side by side, `row` one per line, `bar`
+  between the headline and `children`.
+- `groups` in the schema turns a long form into steps. A rule across fields goes
+  in `validate`.
+- To add, change or remove properties of a block's dialog, extend its schema with
+  `extendRecordDialog` and pass the result in `schema`.
+
+## 9. Texts, options and handlers
+
+| What | RecordGroup | RecordPreview | RecordDialog |
+|---|---|---|---|
+| name of the group, field or section | the schema | the schema of each group | the schema |
+| texts around the content | `labels` | `labels`, and `groupLabels` for the groups | `texts` in the schema or in the prop |
+| texts inside a value, such as a date picker | `displayLabels` | `displayLabels` | `displayLabels` |
+| language of dates and numbers | `locale` | `locale` | `locale` |
+| options from the server: people, tags, phases | `options`, by field | `groups.<section>.options` | `options`, by property |
+| add, filter, view all, open an item | a handler of the view | a handler in `groups.<section>` | none |
+
+- Options in the prop win over the options in the schema. Fixed options, such as
+  a status, stay in the schema.
+- In `labels`, the schema wins over the prop. In `texts`, the prop wins over the
+  schema.
+- An add, a view all or an item action appears when its handler is passed.
+- The labels of statuses, priorities and properties are in the vocabulary, with
+  the Portuguese ones in `ptBRVocabularyLabels`
+  ([migrate-to-package.md](migrate-to-package.md#12-texts-in-english)).
+- None of the three fetches or saves. The app passes the data and handles the
+  events.
+
+## 10. When the schema does not cover a case
+
+Take the first row that solves the case.
+
+| Case | What to do |
+|---|---|
+| a field is locked for some records, by permission or state | build the schema in a function that receives the rights and sets `readOnly` |
+| a field exists for some records | in a group, leave it out of `value`; in a dialog, use `visibleWhen` when another property decides it, or build the schema in a function when the app decides it |
+| files in a group | the group has no such kind: use a `slot` in a preview, or compose a `RecordGroupRow` with `FilesProperty` |
+| a list item of a preview opens a route of the app's router | leave `href` out and navigate in `onItemOpen`; for a real link, mount a `RecordGroupView` with `renderLink` in a `slot` |
+| content that is not a value, such as rich text or an upload | a `slot` in a preview, `children` in a dialog |
+| a look or an option the pattern lacks | open an issue for the pattern; a `className` that restyles its parts breaks with the next version |

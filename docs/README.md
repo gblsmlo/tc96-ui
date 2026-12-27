@@ -155,6 +155,7 @@ docs/
 ├── TESTING.md             # levels in use, by unit; registries
 ├── STORYBOOK.md           # story groups in use; registries
 ├── BLOCKS.md              # prefix of each block group; exceptions
+├── RECORDS.md             # RecordGroup, RecordPreview, RecordDialog: which one, schema or parts
 ├── QUALITY_SCORE.md       # scale, dimensions; scoreboard, gaps, history
 ├── SECURITY.md            # topics in use; registries
 ├── RELIABILITY.md         # practices in use; registries
