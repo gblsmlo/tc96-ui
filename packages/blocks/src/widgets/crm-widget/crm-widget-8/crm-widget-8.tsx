@@ -1,6 +1,12 @@
 'use client'
 
-import { ChatCircleIcon, FunnelSimpleIcon } from '@phosphor-icons/react'
+import {
+  ChatCircleIcon,
+  EnvelopeSimpleIcon,
+  FunnelSimpleIcon,
+  PhoneIcon,
+  WhatsappLogoIcon,
+} from '@phosphor-icons/react'
 import { formatAmount } from '@tc96/core/helpers/format'
 import { BarChart } from '@tc96/patterns/charts/bar-chart'
 import { ChartLegend } from '@tc96/patterns/charts/chart-legend'
@@ -18,6 +24,7 @@ import {
 } from '@tc96/primitives/menu'
 import type { ReactElement } from 'react'
 import { ContactFigures } from '../shared/contact-figures'
+import { whatsappHref } from '../shared/whatsapp-href'
 import { CrmWidget8Skeleton } from './crm-widget-8-skeleton'
 import { defaultCrmWidget8Labels } from './labels'
 import type { CrmWidget8Kind, CrmWidget8Period, CrmWidget8Props } from './types'
@@ -31,10 +38,11 @@ const kinds: readonly { color: string; id: CrmWidget8Kind }[] = [
 
 const periodLabel = (period: CrmWidget8Period) => period.label
 
-/** Card for the page of one contact, without the contact itself: a stacked bar chart of the interactions by period and kind (calls, messages, meetings and tasks) with a filter of kinds in the header, then a stats strip, the deals with their amounts and a button under them. The app owns `kindFilter`. */
+/** Card for the page of one contact, without the contact itself: a stacked bar chart of the interactions by period and kind (calls, messages, meetings and tasks) with a filter of kinds in the header, then a stats strip, the deals with their amounts and a button under them, with one icon link beside it per channel passed (`phone`, `whatsapp`, `email`). The app owns `kindFilter`. */
 export function CrmWidget8({
   actionIcon = <ChatCircleIcon />,
   currency,
+  email,
   error,
   height = 160,
   items,
@@ -46,8 +54,10 @@ export function CrmWidget8({
   onRetry,
   pending,
   periods,
+  phone,
   stats,
   title,
+  whatsapp,
   ...props
 }: Readonly<CrmWidget8Props>): ReactElement {
   const labels = { ...defaultCrmWidget8Labels, ...labelsProp }
@@ -63,6 +73,26 @@ export function CrmWidget8({
   const hasInteractions = periods.some((period) =>
     series.some((kind) => kind.value(period) > 0),
   )
+
+  const channels = [
+    phone
+      ? { href: `tel:${phone}`, icon: PhoneIcon, id: 'phone' as const }
+      : null,
+    whatsapp
+      ? {
+          href: whatsappHref(whatsapp),
+          icon: WhatsappLogoIcon,
+          id: 'whatsapp' as const,
+        }
+      : null,
+    email
+      ? {
+          href: `mailto:${email}`,
+          icon: EnvelopeSimpleIcon,
+          id: 'email' as const,
+        }
+      : null,
+  ].filter((channel) => channel !== null)
 
   return (
     <Widget
@@ -159,10 +189,32 @@ export function CrmWidget8({
         locale={locale}
         stats={stats}
       />
-      <Button onClick={onAction}>
-        {actionIcon}
-        {labels.action}
-      </Button>
+      <div className="flex gap-2">
+        <Button className="min-w-0 flex-1" onClick={onAction}>
+          {actionIcon}
+          {labels.action}
+        </Button>
+        {channels.map((channel) => (
+          <Button
+            aria-label={labels[channel.id]}
+            data-channel={channel.id}
+            key={channel.id}
+            render={
+              <a
+                href={channel.href}
+                {...(channel.id === 'whatsapp'
+                  ? { rel: 'noreferrer', target: '_blank' }
+                  : {})}
+              />
+            }
+            size="icon"
+            title={labels[channel.id]}
+            variant="secondary"
+          >
+            <channel.icon aria-hidden="true" />
+          </Button>
+        ))}
+      </div>
     </Widget>
   )
 }

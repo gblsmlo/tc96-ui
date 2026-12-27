@@ -13,6 +13,8 @@ const { CrmWidget5 } = await import('./crm-widget-5')
 const { CrmWidget6 } = await import('./crm-widget-6')
 const { CrmWidget7 } = await import('./crm-widget-7')
 const { CrmWidget8 } = await import('./crm-widget-8')
+const { CrmWidget9 } = await import('./crm-widget-9')
+const { defaultCrmWidget9Labels } = await import('./crm-widget-9/labels')
 
 afterEach(cleanup)
 
@@ -267,6 +269,74 @@ test('the relationship shows the chosen kinds, or every kind without a choice', 
   expect(screen.getByText('No interactions')).toBeTruthy()
 })
 
+test('the relationship card links only to the channels it receives', () => {
+  const props = { onAction: () => {}, periods: [], title: 'Relationship' }
+  const { rerender } = render(
+    <CrmWidget8
+      {...props}
+      email="ana@acme.com"
+      phone="+14155550132"
+      whatsapp="+1 415 555 0132"
+    />,
+  )
+  expect(
+    screen
+      .getAllByRole('link')
+      .map((link) => [
+        link.getAttribute('aria-label'),
+        link.getAttribute('href'),
+      ]),
+  ).toEqual([
+    ['Call', 'tel:+14155550132'],
+    ['WhatsApp', 'https://wa.me/14155550132'],
+    ['Email', 'mailto:ana@acme.com'],
+  ])
+
+  rerender(<CrmWidget8 {...props} />)
+  expect(screen.queryByRole('link')).toBeNull()
+})
+
+const stages = [
+  { id: 'new', label: 'New' },
+  { id: 'proposal', label: 'Proposal' },
+]
+
+test('an opportunity moves to the next stage, and is won in the last one', () => {
+  const onAdvance = mock()
+  const onWin = mock()
+  const props = { onAdvance, onWin, stages, title: 'Progress' }
+  const { rerender } = render(<CrmWidget9 {...props} stage="new" />)
+  expect(screen.getByText('Stage 1 of 2')).toBeTruthy()
+  fireEvent.click(screen.getByRole('button', { name: 'Move to Proposal' }))
+  expect(onAdvance).toHaveBeenCalledWith('proposal')
+
+  rerender(<CrmWidget9 {...props} stage="proposal" />)
+  fireEvent.click(screen.getByRole('button', { name: 'Mark as won' }))
+  expect(onWin).toHaveBeenCalledTimes(1)
+})
+
+test('a stage that is not in the pipeline shows the empty text', () => {
+  render(<CrmWidget9 stage="gone" stages={stages} title="Progress" />)
+  expect(screen.getByText(defaultCrmWidget9Labels.empty)).toBeTruthy()
+  expect(screen.queryByRole('list')).toBeNull()
+})
+
+test('a closed opportunity shows its result in place of the alert, with no button', () => {
+  render(
+    <CrmWidget9
+      alert={{ label: 'Late' }}
+      onAdvance={() => {}}
+      outcome="lost"
+      stage="new"
+      stages={stages}
+      title="Progress"
+    />,
+  )
+  expect(screen.getByText('Lost')).toBeTruthy()
+  expect(screen.queryByText('Late')).toBeNull()
+  expect(screen.queryByRole('button')).toBeNull()
+})
+
 test('the button of a contact reports its action', () => {
   const onAction = mock()
   render(
@@ -307,6 +377,12 @@ test.each([
     'CrmWidget8',
     (state: object) => (
       <CrmWidget8 onAction={() => {}} periods={[]} title="Title" {...state} />
+    ),
+  ],
+  [
+    'CrmWidget9',
+    (state: object) => (
+      <CrmWidget9 stage="new" stages={stages} title="Title" {...state} />
     ),
   ],
 ])('%s shows its loading state, then its error with a retry', (_, block) => {

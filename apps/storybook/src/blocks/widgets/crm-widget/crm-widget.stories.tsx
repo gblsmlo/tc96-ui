@@ -8,6 +8,7 @@ import { CrmWidget5 as CrmWidget5Block } from '@tc96/blocks/widgets/crm-widget/c
 import { CrmWidget6 as CrmWidget6Block } from '@tc96/blocks/widgets/crm-widget/crm-widget-6'
 import { CrmWidget7 as CrmWidget7Block } from '@tc96/blocks/widgets/crm-widget/crm-widget-7'
 import { CrmWidget8 as CrmWidget8Block } from '@tc96/blocks/widgets/crm-widget/crm-widget-8'
+import { CrmWidget9 as CrmWidget9Block } from '@tc96/blocks/widgets/crm-widget/crm-widget-9'
 import { crmWidget1PtBr } from './fixtures/crm-widget-1-texts.ts'
 import { crmWidget2PtBr } from './fixtures/crm-widget-2-texts.ts'
 import { crmWidget3PtBr } from './fixtures/crm-widget-3-texts.ts'
@@ -16,6 +17,7 @@ import { crmWidget5PtBr } from './fixtures/crm-widget-5-texts.ts'
 import { crmWidget6PtBr } from './fixtures/crm-widget-6-texts.ts'
 import { crmWidget7PtBr } from './fixtures/crm-widget-7-texts.ts'
 import { crmWidget8PtBr } from './fixtures/crm-widget-8-texts.ts'
+import { crmWidget9PtBr } from './fixtures/crm-widget-9-texts.ts'
 import { contact, items, stats } from './fixtures/crm-widget-5.tsx'
 import { crmWidget1Args } from './fixtures/crm-widget-1.tsx'
 import { crmWidget2Args } from './fixtures/crm-widget-2.tsx'
@@ -23,6 +25,7 @@ import { crmWidget3Args } from './fixtures/crm-widget-3.tsx'
 import { crmWidget4Args } from './fixtures/crm-widget-4.tsx'
 import { crmWidget8Args } from './fixtures/crm-widget-8.tsx'
 import { StatefulCrmWidget8 } from './fixtures/crm-widget-8-story.tsx'
+import { crmWidget9Args } from './fixtures/crm-widget-9.ts'
 
 const meta = {
   component: CrmWidget1Block,
@@ -42,6 +45,7 @@ const meta = {
     CrmWidget6: CrmWidget6Block,
     CrmWidget7: CrmWidget7Block,
     CrmWidget8: CrmWidget8Block,
+    CrmWidget9: CrmWidget9Block,
   },
   title: 'Blocks/Widgets/CRM',
 } satisfies Meta<typeof CrmWidget1Block>
@@ -121,4 +125,10 @@ export const CrmWidget8: StoryObj<typeof CrmWidget8Block> = {
   render: (args) => (
     <StatefulCrmWidget8 {...crmWidget8PtBr} locale="pt-BR" {...args} />
   ),
+}
+
+export const CrmWidget9: StoryObj<typeof CrmWidget9Block> = {
+  args: crmWidget9Args,
+  name: 'CrmWidget9',
+  render: (args) => <CrmWidget9Block {...crmWidget9PtBr} {...args} />,
 }

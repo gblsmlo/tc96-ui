@@ -6,13 +6,13 @@ import { RecordProperties } from '@tc96/patterns/record-properties/composition/r
 import { RichTextEditor } from '@tc96/patterns/rich-text-editor/rich-text-editor'
 import { Separator } from '@tc96/primitives/separator'
 import { Skeleton } from '@tc96/primitives/skeleton'
+import { CompanyProperty } from '../../shared/record-single/company-property'
 import { recordSingleParts } from '../../shared/record-single/parts'
 import { RecordSingleActivity } from '../../shared/record-single/record-single-activity'
 import { RecordSingleAttention } from '../../shared/record-single/record-single-attention'
 import { RecordSingleDocuments } from '../../shared/record-single/record-single-documents'
 import { RecordSingleError } from '../../shared/record-single/record-single-error'
 import { RecordSingleTitle } from '../../shared/record-single/record-single-header'
-import { CompanyProperty } from './company-property'
 import { defaultRecordSingleContacts1Labels } from './labels'
 import {
   type RecordSingleContacts1Schemas,
