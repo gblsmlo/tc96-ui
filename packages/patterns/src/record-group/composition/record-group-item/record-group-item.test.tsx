@@ -73,3 +73,19 @@ test('a trailing control sits outside the link and its name', () => {
     false,
   )
 })
+
+test('active marks the link of the current page', () => {
+  render(
+    <>
+      <RecordGroupItem active href="#/first" title="First" />
+      <RecordGroupItem href="#/second" title="Second" />
+    </>,
+  )
+
+  expect(
+    screen.getByRole('link', { name: 'First' }).getAttribute('aria-current'),
+  ).toBe('page')
+  expect(
+    screen.getByRole('link', { name: 'Second' }).hasAttribute('aria-current'),
+  ).toBe(false)
+})

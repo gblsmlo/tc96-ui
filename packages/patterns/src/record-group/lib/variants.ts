@@ -5,7 +5,15 @@ import type { RecordGroupActionsAlign, RecordGroupVariant } from '../core'
 export const recordGroupClassName = (
   variant: RecordGroupVariant,
   className?: string,
-) => cn('flex flex-col', variant === 'inset' && 'gap-1', className)
+) =>
+  cn(
+    'group/record-group flex flex-col',
+    variant === 'inset' && 'gap-1',
+    className,
+  )
+
+export const recordGroupActionsOnHoverClassName =
+  'pointer-fine:opacity-0 group-focus-within/record-group:opacity-100 group-hover/record-group:opacity-100 has-data-popup-open:opacity-100'
 
 export const recordGroupShellClassName =
   'bg-muted/72 p-3 shadow-none before:hidden'

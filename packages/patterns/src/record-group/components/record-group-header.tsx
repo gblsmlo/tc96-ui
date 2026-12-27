@@ -11,6 +11,7 @@ import type {
 } from '../core'
 import { isShown } from '../lib/is-shown'
 import {
+  recordGroupActionsOnHoverClassName,
   recordGroupHeaderClassName,
   recordGroupTitleVariants,
   recordGroupTriggerVariants,
@@ -18,7 +19,7 @@ import {
 
 interface RecordGroupHeaderProps extends Pick<
   RecordGroupProps,
-  'actions' | 'count' | 'title'
+  'actions' | 'actionsOnHover' | 'count' | 'title'
 > {
   actionsAlign: RecordGroupActionsAlign
   collapsible: boolean
@@ -29,6 +30,7 @@ interface RecordGroupHeaderProps extends Pick<
 export function RecordGroupHeader({
   actions,
   actionsAlign,
+  actionsOnHover,
   collapsible,
   count,
   title,
@@ -85,7 +87,10 @@ export function RecordGroupHeader({
       ) : null}
       {hasActions ? (
         <div
-          className="flex shrink-0 items-center gap-1"
+          className={cn(
+            'flex shrink-0 items-center gap-1',
+            actionsOnHover && recordGroupActionsOnHoverClassName,
+          )}
           data-slot="record-group-actions"
         >
           {actions}

@@ -28,6 +28,8 @@ export interface RecordGroupProps {
   actions?: ReactNode
   /** Places `actions` at the end of the header (`"between"`) or right after the title (`"start"`). */
   actionsAlign?: RecordGroupActionsAlign
+  /** Shows `actions` only while the group is hovered or focused or their menu is open. A touch screen always shows them. */
+  actionsOnHover?: boolean
   /** Sets the rows of the group, rendered inside the collapsible body. */
   children?: ReactNode
   /** Adds classes to the section. */
@@ -142,6 +144,8 @@ export interface RecordGroupFilterProps {
 }
 
 export interface RecordGroupItemProps {
+  /** Marks the row of the page the person is on: it keeps the background and its link gets `aria-current="page"`. */
+  active?: boolean
   /** Adds classes to the row. */
   className?: string
   /** Makes the title a link that covers the row. */
@@ -158,6 +162,8 @@ export interface RecordGroupItemProps {
   title: ReactNode
   /** Renders controls after `meta`, above the link of the row; each carries its own accessible name. */
   trailing?: ReactNode
+  /** Shows `trailing` only while the row is hovered or focused or its menu is open. A touch screen always shows it. */
+  trailingOnHover?: boolean
 }
 
 export interface RecordStatusBadgeProps {
