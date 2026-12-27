@@ -52,29 +52,6 @@ export const lead = {
     origin: { campaign: options(['Golpe do Pix']) },
   },
   groups: {
-    agenda: [
-      {
-        badge: { label: 'Hoje', status: 'warning' },
-        checked: false,
-        id: 'statement',
-        section: 'upcoming',
-        title: 'Cobrar o extrato do banco',
-      },
-      {
-        icon: 'schedule',
-        id: 'meeting',
-        section: 'upcoming',
-        text: '19/11, 10:00',
-        title: 'Consulta',
-      },
-      {
-        checked: false,
-        id: 'documents',
-        section: 'upcoming',
-        text: '19/11',
-        title: 'Explicar os documentos da consulta',
-      },
-    ],
     contact: [
       { id: 'joaquim', text: '(11) 5555-0142', title: 'Joaquim Nogueira' },
     ],

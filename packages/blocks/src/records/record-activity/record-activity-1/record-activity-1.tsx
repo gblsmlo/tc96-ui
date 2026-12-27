@@ -1,10 +1,8 @@
 import { PaperclipIcon } from '@phosphor-icons/react'
-import { Avatar, AvatarFallback, AvatarImage } from '@tc96/primitives/avatar'
 import { Badge } from '@tc96/primitives/badge'
 import { Button } from '@tc96/primitives/button'
 import { ActivityGroup } from '@tc96/patterns/activity/composition/activity-group/activity-group'
 import { ActivityItem } from '@tc96/patterns/activity/composition/activity-item/activity-item'
-import { getInitials } from '@tc96/core/helpers/initials'
 import { StateSurface } from '@tc96/patterns/state-surface/composition/state-surface/state-surface'
 import { cn } from '@tc96/utils'
 import { defaultRecordActivity1Labels } from './labels'
@@ -62,14 +60,7 @@ export function RecordActivity1({
             <ActivityItem
               kind="action"
               key={event.id}
-              leading={
-                <Avatar>
-                  {event.avatarSrc ? (
-                    <AvatarImage alt="" src={event.avatarSrc} />
-                  ) : null}
-                  <AvatarFallback>{getInitials(event.actor)}</AvatarFallback>
-                </Avatar>
-              }
+              person={{ imageUrl: event.avatarSrc, label: event.actor }}
             >
               <div className="grid gap-2 pt-1" data-event={event.id}>
                 <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-sm">

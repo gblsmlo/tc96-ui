@@ -1,14 +1,9 @@
-import type { RecordGroupBadgeValue } from '@tc96/patterns/record-group/core'
 import type {
   RecordSingleLabels,
+  RecordSingleProps,
   RecordSingleTranslation,
-  RecordSingleViewsProps,
 } from '../../shared/record-single/types'
 import type { RecordSingleLegal1Schemas } from './schema-ui'
-
-/** The pages of a lawsuit. */
-export type RecordSingleLegal1View =
-  'activity' | 'agenda' | 'documents' | 'money' | 'overview'
 
 /** What a publication becomes. */
 export type RecordSingleLegal1Decision =
@@ -16,52 +11,47 @@ export type RecordSingleLegal1Decision =
 
 /** A publication of the court gazette, open for reading. */
 export interface RecordSingleLegal1Publication {
+  /** Whether something was decided about it, which leaves only the button that closes the dialog. */
+  decided?: boolean
   /** Where it was published. */
   division?: string
   /** The id of its entry in the activity. */
   id: string
   /** The day it was published, as `YYYY-MM-DD`. */
   publishedAt: string
-  /** What was decided about it, or that nothing was. */
-  status: RecordGroupBadgeValue
-  /** The whole text, one item per paragraph. */
-  text: readonly string[]
+  /** The whole text, with its line breaks. */
+  text: string
   /** What it asks for. */
   title: string
 }
 
 /** The texts of `RecordSingleLegal1`, with English defaults. */
 export interface RecordSingleLegal1Labels extends RecordSingleLabels {
-  /** Text of the button of a publication with no decision, on the overview. */
-  decide: string
-  /** Title of the group with the decisions. */
-  decision: string
-  /** Text of the button of each decision. */
+  /** Text of the button that leaves the open publication with no decision. */
+  cancelPublication: string
+  /** Name of the button that closes the open publication, and its text when nothing is left to decide. */
+  closePublication: string
+  /** Text of the command of each decision: all in the menu of the entry, `deadline` in the dialog too. */
   decisions: Readonly<Record<RecordSingleLegal1Decision, string>>
-  /** Title of the group with the text of the publication. */
-  publicationText: string
-  /** Text of the button that opens a publication. */
-  read: string
-  /** Text of that button while its publication is open. */
-  reading: string
+  /** Name of the kind of record, before the title of the dialog. */
+  publication: string
 }
 
 /** Props of `RecordSingleLegal1`. */
-export interface RecordSingleLegal1Props extends RecordSingleViewsProps<
+export interface RecordSingleLegal1Props extends RecordSingleProps<
   RecordSingleLegal1Schemas,
-  RecordSingleLegal1View,
   RecordSingleLegal1Labels
 > {
-  /** Called when the user says what the open publication becomes. */
+  /** Called when the dialog of the publication asks to close, after a decision included; clear `publication` in it. */
+  onPublicationClose?: () => void
+  /** Called when the user says what a publication becomes, in the menu of its entry, or creates its deadline in the dialog; without it there are no decisions. */
   onPublicationDecide?: (
     id: string,
     decision: RecordSingleLegal1Decision,
   ) => void
-  /** Called with the publication the user wants to read; without it no publication opens. */
-  onPublicationOpen?: (id: string) => void
-  /** The publication open beside the activity. */
+  /** The publication open in the dialog, such as the one of the row chosen in `onAttentionSelect`. */
   publication?: RecordSingleLegal1Publication
-  /** Whether the text of the publication is still loading. */
+  /** Whether the text of the publication is still loading, which opens the dialog with placeholders. */
   publicationPending?: boolean
   /** The schemas with the texts of the app; the texts are in English by default. */
   schemas?: RecordSingleTranslation<RecordSingleLegal1Schemas>

@@ -7,10 +7,7 @@ import {
 } from '@tc96/primitives/lib/vocabulary'
 import {
   activityLabelsSchema,
-  agendaSchema,
   documentsSchema,
-  feesSchema,
-  installmentsSchema,
   moneyFields,
   recordInfoSchema,
 } from '../../shared/record-single/schemas'
@@ -31,41 +28,38 @@ export const recordSingleLegal1Schemas = {
       { allLabel: 'All', id: 'kind', label: propertyLabels.type },
       { allLabel: 'All', id: 'actor', label: 'Who' },
     ],
+    groupBy: {
+      default: 'none',
+      label: 'Group by',
+      options: [
+        { label: 'None', value: 'none' },
+        { label: 'Day', value: 'day' },
+        { label: 'Person', value: 'actor' },
+        { label: propertyLabels.type, value: 'kind' },
+      ],
+    },
     labels: {
       ...activityLabelsSchema,
+      filter: 'Filter, group and sort',
+      filterSection: 'Filter',
       kind: {
         action: 'Court events and changes',
         comment: 'Comments',
         connector: 'Publications',
       },
     },
+    sort: {
+      default: 'newest',
+      label: 'Sort',
+      options: [
+        { label: 'Newest', value: 'newest' },
+        { label: 'Oldest', value: 'oldest' },
+      ],
+    },
     version: 1,
   }),
   groups: {
-    accountability: defineRecordGroup({
-      display: 'list',
-      icon: 'amount',
-      labels: {
-        empty: 'No court payout registered',
-        loading: 'Loading accountability',
-      },
-      title: 'Client accountability',
-    }),
-    agenda: agendaSchema,
     documents: documentsSchema,
-    expenses: defineRecordGroup({
-      add: {},
-      display: 'list',
-      icon: 'feeType',
-      labels: {
-        add: 'New expense',
-        empty: 'No expenses yet',
-        loading: 'Loading expenses',
-      },
-      title: 'Expenses',
-    }),
-    fees: feesSchema,
-    installments: installmentsSchema,
     lawsuit: defineRecordGroup({
       display: 'fields',
       fields: [
@@ -180,6 +174,7 @@ export const recordSingleLegal1Schemas = {
       add: {},
       display: 'list',
       icon: 'person',
+      iconVariant: 'plain',
       labels: {
         add: 'New party or appeal',
         empty: 'No parties yet',
@@ -188,34 +183,6 @@ export const recordSingleLegal1Schemas = {
       title: 'Parties and appeals',
     }),
     record: recordInfoSchema,
-    refund: defineRecordGroup({
-      display: 'fields',
-      fields: [
-        {
-          currency: 'USD',
-          id: 'refunded',
-          kind: 'money',
-          label: 'Refunded',
-          readOnly: true,
-        },
-        {
-          currency: 'USD',
-          id: 'refundable',
-          kind: 'money',
-          label: 'To refund',
-          readOnly: true,
-        },
-        {
-          currency: 'USD',
-          id: 'total',
-          kind: 'money',
-          label: 'Total',
-          readOnly: true,
-        },
-      ],
-      labels: { empty: 'Nothing to refund', loading: 'Loading refund' },
-      title: 'Expense refund',
-    }),
   },
   properties: defineRecordProperties({
     properties: [
@@ -259,28 +226,6 @@ export const recordSingleLegal1Schemas = {
         label: propertyLabels.tags,
       },
     ],
-  }),
-  publication: defineRecordGroup({
-    display: 'fields',
-    fields: [
-      { id: 'status', kind: 'badge', label: propertyLabels.status },
-      {
-        icon: 'date',
-        id: 'publishedAt',
-        kind: 'date',
-        label: 'Published on',
-        readOnly: true,
-      },
-      {
-        icon: 'courtDivision',
-        id: 'division',
-        kind: 'text',
-        label: 'Court division',
-        readOnly: true,
-      },
-    ],
-    labels: { loading: 'Loading publication' },
-    title: 'Publication',
   }),
 }
 

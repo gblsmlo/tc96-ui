@@ -5,8 +5,6 @@ import {
   addressSchema,
   contractsSchema,
   documentsSchema,
-  feesSchema,
-  installmentsSchema,
   leadsSchema,
   moneySchema,
   recordInfoSchema,
@@ -19,8 +17,6 @@ export const recordSingleContacts2Schemas = {
     address: addressSchema,
     contracts: contractsSchema,
     documents: documentsSchema,
-    fees: feesSchema,
-    installments: installmentsSchema,
     leads: leadsSchema,
     money: moneySchema,
     people: defineRecordGroup({

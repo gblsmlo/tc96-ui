@@ -15,32 +15,20 @@
       "from": "@tc96/primitives/button"
     },
     {
-      "id": "Tabs",
-      "from": "@tc96/primitives/tabs"
-    },
-    {
       "id": "SingleShell",
       "from": "@tc96/patterns"
-    },
-    {
-      "id": "TabsList",
-      "from": "@tc96/primitives/tabs"
-    },
-    {
-      "id": "TabsPanel",
-      "from": "@tc96/primitives/tabs"
     },
     {
       "id": "RecordGroupView",
       "from": "@tc96/patterns"
     },
     {
-      "id": "ActivityFeed",
+      "id": "RecordDialog",
       "from": "@tc96/patterns"
     },
     {
-      "id": "Badge",
-      "from": "@tc96/primitives/badge"
+      "id": "ActivityFeed",
+      "from": "@tc96/patterns"
     },
     {
       "id": "Text",
@@ -71,10 +59,6 @@
       "from": "@tc96/patterns"
     },
     {
-      "id": "RecordGroupAction",
-      "from": "@tc96/patterns"
-    },
-    {
       "id": "ActivityComposer",
       "from": "@tc96/patterns"
     },
@@ -99,48 +83,6 @@
       "child": "Button",
       "slot": "actions",
       "cardinality": "one"
-    },
-    {
-      "parent": "RecordSingleLegal1",
-      "child": "Tabs",
-      "slot": "children",
-      "cardinality": "one"
-    },
-    {
-      "parent": "Tabs",
-      "child": "SingleShell",
-      "slot": "children",
-      "cardinality": "one"
-    },
-    {
-      "parent": "SingleShell",
-      "child": "TabsList",
-      "slot": "header",
-      "cardinality": "one"
-    },
-    {
-      "parent": "SingleShell",
-      "child": "TabsPanel",
-      "slot": "children",
-      "cardinality": "one"
-    },
-    {
-      "parent": "TabsPanel",
-      "child": "RecordGroupView",
-      "slot": "children",
-      "cardinality": "many"
-    },
-    {
-      "parent": "TabsPanel",
-      "child": "ActivityFeed",
-      "slot": "children",
-      "cardinality": "one"
-    },
-    {
-      "parent": "TabsList",
-      "child": "Badge",
-      "slot": "children",
-      "cardinality": "many"
     },
     {
       "parent": "RecordSingleLegal1",
@@ -191,16 +133,10 @@
       "cardinality": "one"
     },
     {
-      "parent": "RecordGroup",
-      "child": "RecordGroupAction",
-      "slot": "actions",
-      "cardinality": "one"
-    },
-    {
-      "parent": "RecordGroup",
-      "child": "RecordGroupView",
-      "slot": "children",
-      "cardinality": "one"
+      "parent": "RecordGroupView",
+      "child": "Button",
+      "slot": "footer",
+      "cardinality": "many"
     },
     {
       "parent": "SingleShell",
@@ -241,8 +177,26 @@
     {
       "parent": "ActivityFeed",
       "child": "Button",
-      "slot": "actions",
+      "slot": "footer",
       "cardinality": "one"
+    },
+    {
+      "parent": "SingleShell",
+      "child": "RecordDialog",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "RecordDialog",
+      "child": "Text",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "RecordDialog",
+      "child": "Skeleton",
+      "slot": "children",
+      "cardinality": "many"
     }
   ],
   "reference": "blocks-records-legal-single--record-single-legal-1"

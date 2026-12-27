@@ -4,6 +4,7 @@ import { DotsThreeIcon } from '@phosphor-icons/react'
 import { Checkbox } from '@tc96/primitives/checkbox'
 import { IconFrame } from '@tc96/primitives/icon-frame'
 import { Spinner } from '@tc96/primitives/spinner'
+import { cn } from '@tc96/utils'
 import type { ReactElement } from 'react'
 import {
   PersonAvatar,
@@ -18,6 +19,7 @@ import type {
   RecordGroupListItem,
 } from '../lib/record-group-schema'
 import { StatusBadge } from '../../status-badge/components/status-badge'
+import { rowActionMenuItems } from '../lib/action-menu-items'
 import { recordGroupToneColor, resolveRecordGroupIcon } from '../lib/view'
 import { RecordGroupMutedText } from './record-group-muted-text'
 
@@ -72,20 +74,11 @@ function ItemActions({
       />
     )
 
-  const safe = actions.filter((action) => !action.destructive)
-  const destructive = actions.filter((action) => action.destructive)
-
   return (
     <RecordGroupActionMenu
       disabled={disabled}
       icon={DotsThreeIcon}
-      items={[
-        ...safe,
-        ...(safe.length > 0 && destructive.length > 0
-          ? [{ type: 'separator' } as const]
-          : []),
-        ...destructive,
-      ]}
+      items={rowActionMenuItems(actions)}
       label={`${menuLabel}: ${itemTitle}`}
       onSelect={onAction}
     />
@@ -118,16 +111,23 @@ function ItemLeading({
 }>) {
   const { checkDisabled, checked, pending, person } = item
   const Icon = resolveRecordGroupIcon(item.icon ?? schema.icon, icons)
+  const plain = schema.iconVariant === 'plain'
+  const slotSize = plain ? 'size-4' : 'size-6'
 
   if (pending)
     return (
-      <span className="flex size-6 items-center justify-center">
+      <span className={cn('flex items-center justify-center', slotSize)}>
         <Spinner />
       </span>
     )
   if (checked !== undefined)
     return (
-      <span className="relative z-10 flex size-6 items-center justify-center">
+      <span
+        className={cn(
+          'relative z-10 flex items-center justify-center',
+          slotSize,
+        )}
+      >
         <Checkbox
           aria-label={`${checkLabel}: ${item.actionsName ?? item.title}`}
           checked={checked}
@@ -149,8 +149,7 @@ function ItemLeading({
     )
   if (!Icon) return null
   const color = recordGroupToneColor(item.tone)
-  if (schema.iconVariant === 'plain')
-    return <Icon aria-hidden="true" style={{ color }} />
+  if (plain) return <Icon aria-hidden="true" style={{ color }} />
   return (
     <IconFrame color={color} shape="rounded" size="sm">
       <Icon aria-hidden="true" />

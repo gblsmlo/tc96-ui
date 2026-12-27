@@ -1,8 +1,6 @@
 import type { RecordSingleContacts2Props } from '@tc96/blocks/records/record-single-contacts/record-single-contacts-2'
 import {
   bruno,
-  fees,
-  installments,
   marina,
   money,
   options,
@@ -60,8 +58,6 @@ export const company = {
       { id: 'bylaws', text: '08/09/2026', title: 'Contrato social.pdf' },
       { id: 'proxy', text: '08/09/2026', title: 'Procuração.pdf' },
     ],
-    fees,
-    installments,
     leads: [
       {
         badge: { label: 'Em aberto', status: 'run' },

@@ -14,7 +14,7 @@ import {
   recordSingleParameters,
   useRecordSingle,
 } from '../shared/record-single/record-single-story.tsx'
-import { lawsuit, publications } from './fixtures/record-single-legal-1.ts'
+import { evidence, lawsuit } from './fixtures/record-single-legal-1.ts'
 import {
   recordSingleLegal1Labels,
   recordSingleLegal1SchemasPtBr,
@@ -30,24 +30,23 @@ const meta = {
 
 export default meta
 
-const decided: Record<RecordSingleLegal1Decision, string> = {
-  deadline: 'Virou prazo',
-  hearing: 'Virou audiência',
-  history: 'Só histórico',
-  task: 'Virou tarefa',
-}
+const decisions: readonly string[] = [
+  'deadline',
+  'hearing',
+  'history',
+  'task',
+] satisfies RecordSingleLegal1Decision[]
 
 function Lawsuit(args: Readonly<RecordSingleLegal1Props>) {
-  const [opened, setOpened] = useState(args.publication?.id ?? 'evidence')
-  const [decision, setDecision] = useState<RecordSingleLegal1Decision>()
+  const [open, setOpen] = useState(false)
+  const [decided, setDecided] = useState(false)
   const page = useRecordSingle(args as unknown as PageArgs)
   const settle = (entries: PageArgs['activities']) =>
     entries?.map((entry) =>
-      decision && entry.id === 'evidence' && entry.kind === 'connector'
+      decided && entry.id === 'evidence' && entry.kind === 'connector'
         ? ({ ...entry, state: 'decided' } as never)
         : entry,
     )
-  const publication = publications.find(({ id }) => id === opened)
 
   return (
     <RecordSingleCanvas
@@ -55,28 +54,27 @@ function Lawsuit(args: Readonly<RecordSingleLegal1Props>) {
       props={{
         ...page,
         activities: settle(page.activities),
-        alerts: decision ? { money: args.alerts?.money } : args.alerts,
-        attention: decision
+        attention: decided
           ? args.attention?.filter(({ id }) => id !== 'activity')
           : args.attention,
         onAttentionAction: (id: string, action: string) => {
-          if (action in decided && id === 'activity')
-            setDecision(action as RecordSingleLegal1Decision)
+          if (id === 'activity' && decisions.includes(action)) setDecided(true)
+          if (id === 'activity' && action === 'open') setOpen(true)
           page.onAttentionAction?.(id, action)
         },
+        onAttentionSelect: (id: string) => {
+          if (id === 'activity') setOpen(true)
+          page.onAttentionSelect?.(id)
+        },
+        onPublicationClose: () => {
+          setOpen(false)
+          args.onPublicationClose?.()
+        },
         onPublicationDecide: (id: string, next: RecordSingleLegal1Decision) => {
-          setDecision(next)
+          setDecided(true)
           args.onPublicationDecide?.(id, next)
         },
-        onPublicationOpen: (id: string) => {
-          setOpened(id)
-          args.onPublicationOpen?.(id)
-        },
-        publication:
-          decision && publication?.id === 'evidence'
-            ? { ...publication, status: { label: decided[decision] } }
-            : publication,
-        recentActivities: settle(page.recentActivities),
+        publication: open ? evidence : undefined,
       }}
     />
   )
@@ -87,9 +85,8 @@ export const RecordSingleLegal1: StoryObj<typeof RecordSingleLegal1Block> = {
     ...recordSingleArgs,
     ...lawsuit,
     labels: recordSingleLegal1Labels,
+    onPublicationClose: fn(),
     onPublicationDecide: fn(),
-    onPublicationOpen: fn(),
-    onViewChange: fn(),
     schemas: recordSingleLegal1SchemasPtBr,
   },
   argTypes: recordSingleArgTypes,

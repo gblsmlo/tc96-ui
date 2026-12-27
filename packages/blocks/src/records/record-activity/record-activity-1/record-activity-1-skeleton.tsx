@@ -6,10 +6,7 @@ import type { ReactNode } from 'react'
 
 function SkeletonEvent({ children }: Readonly<{ children?: ReactNode }>) {
   return (
-    <ActivityItem
-      kind="action"
-      leading={<Skeleton className="size-8 rounded-full" />}
-    >
+    <ActivityItem icon={<Skeleton className="size-4" />} kind="action">
       <div className="grid gap-2 pt-1">
         <Skeleton className="h-4 w-2/3" />
         <Skeleton className="h-3 w-1/4" />

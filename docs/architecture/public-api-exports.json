@@ -3,6 +3,8 @@
     "Activity",
     "ActivityActionEntry",
     "ActivityActor",
+    "ActivityBrand",
+    "ActivityBrandMap",
     "ActivityComment",
     "ActivityCommentEntry",
     "ActivityCommentProps",
@@ -19,6 +21,7 @@
     "ActivityDay",
     "ActivityDefinition",
     "ActivityEntry",
+    "ActivityEntryActionDetails",
     "ActivityFeed",
     "ActivityFeedProps",
     "ActivityFilter",
@@ -29,6 +32,9 @@
     "ActivityFilterProps",
     "ActivityFilterValues",
     "ActivityGroup",
+    "ActivityGroupBy",
+    "ActivityGroupByDefinition",
+    "ActivityGroupByOption",
     "ActivityGroupOptions",
     "ActivityGroupProps",
     "ActivityHeader",
@@ -1028,6 +1034,8 @@
     "Activity",
     "ActivityActionEntry",
     "ActivityActor",
+    "ActivityBrand",
+    "ActivityBrandMap",
     "ActivityComment",
     "ActivityCommentEntry",
     "ActivityCommentProps",
@@ -1044,6 +1052,7 @@
     "ActivityDay",
     "ActivityDefinition",
     "ActivityEntry",
+    "ActivityEntryActionDetails",
     "ActivityFeed",
     "ActivityFeedProps",
     "ActivityFilter",
@@ -1054,6 +1063,9 @@
     "ActivityFilterProps",
     "ActivityFilterValues",
     "ActivityGroup",
+    "ActivityGroupBy",
+    "ActivityGroupByDefinition",
+    "ActivityGroupByOption",
     "ActivityGroupOptions",
     "ActivityGroupProps",
     "ActivityHeader",
@@ -3346,21 +3358,18 @@
     "RecordSingleContacts1",
     "RecordSingleContacts1Props",
     "RecordSingleContacts1Schemas",
-    "RecordSingleContacts1View",
     "recordSingleContacts1Schemas"
   ],
   "block:record-single-contacts-2": [
     "RecordSingleContacts2",
     "RecordSingleContacts2Props",
     "RecordSingleContacts2Schemas",
-    "RecordSingleContacts2View",
     "recordSingleContacts2Schemas"
   ],
   "block:record-single-leads-1": [
     "RecordSingleLeads1",
     "RecordSingleLeads1Props",
     "RecordSingleLeads1Schemas",
-    "RecordSingleLeads1View",
     "recordSingleLeads1Schemas"
   ],
   "block:record-single-legal-1": [
@@ -3370,7 +3379,6 @@
     "RecordSingleLegal1Props",
     "RecordSingleLegal1Publication",
     "RecordSingleLegal1Schemas",
-    "RecordSingleLegal1View",
     "recordSingleLegal1Schemas"
   ],
   "block:record-single-tasks-1": [

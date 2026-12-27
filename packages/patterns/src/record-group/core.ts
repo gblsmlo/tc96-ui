@@ -1,6 +1,6 @@
 import type { DayPickerLocale } from '@daypicker/react'
 import type { ButtonProps } from '@tc96/primitives/button'
-import type { MouseEvent, ReactElement, ReactNode } from 'react'
+import type { MouseEvent, ReactElement, ReactNode, Ref } from 'react'
 import type {
   ViewSettingsFilter,
   ViewSettingsFilterValues,
@@ -131,6 +131,10 @@ export interface RecordGroupActionMenuProps {
   label: string
   /** Called with the `id` of the chosen item, and with the option chosen in an item with `options`. */
   onSelect: (id: string, value?: string) => void
+  /** Calls `onSelect` after the menu closed, for commands that move the focus, to a field for example: an open menu takes it back. */
+  selectOnClose?: boolean
+  /** Gives the button that opens the menu, to return the focus to it. */
+  triggerRef?: Ref<HTMLButtonElement>
 }
 
 export type RecordGroupFilterOption = ViewSettingsOption

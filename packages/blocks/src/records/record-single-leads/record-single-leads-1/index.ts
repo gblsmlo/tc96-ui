@@ -3,4 +3,4 @@ export {
   type RecordSingleLeads1Schemas,
   recordSingleLeads1Schemas,
 } from './schema-ui'
-export type { RecordSingleLeads1Props, RecordSingleLeads1View } from './types'
+export type { RecordSingleLeads1Props } from './types'

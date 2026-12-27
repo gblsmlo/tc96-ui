@@ -8,5 +8,4 @@ export type {
   RecordSingleLegal1Labels,
   RecordSingleLegal1Props,
   RecordSingleLegal1Publication,
-  RecordSingleLegal1View,
 } from './types'

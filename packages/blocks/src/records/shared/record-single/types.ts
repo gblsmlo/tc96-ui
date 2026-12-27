@@ -79,11 +79,11 @@ export interface RecordSingleAttentionItem {
   meta?: string
   /** What waits. */
   title: string
-  /** Colors the icon and counts the row as pending; a row without it only informs. */
+  /** Counts the row as pending; a row without it only informs. */
   tone?: 'danger' | 'warning'
 }
 
-/** A warning beside the name of a view and of its group in the sidebar. */
+/** A warning beside the title of a group in the sidebar. */
 export interface RecordSingleAlert {
   label: string
   tone: 'danger' | 'warning'
@@ -117,10 +117,10 @@ export interface RecordSingleLabels {
   errorTitle: string
   /** Announced while the record loads. */
   loading: string
+  /** Text of the button that loads more activities. */
+  loadMore: string
   /** Accessible name of the button that mentions a person. */
   mention: string
-  /** Name of the first tab. */
-  overview: string
   /** Accessible name of the properties. */
   properties: string
   /** Placeholder of the field of an answer. */
@@ -129,10 +129,8 @@ export interface RecordSingleLabels {
   replyTo: (name: string) => string
   /** Text of the retry button. */
   retry: string
-  /** Text of the button that opens the page of a theme. */
+  /** Text of the button that shows every document. */
   viewAll: string
-  /** Accessible name of the tabs. */
-  views: string
 }
 
 /** Props every record page has. */
@@ -140,13 +138,17 @@ export interface RecordSingleProps<
   S extends RecordSingleSchemas,
   Labels extends RecordSingleLabels = RecordSingleLabels,
 > {
-  /** The activity, in the order it was written and filtered by the app from `activityValue`. */
+  /** The activity loaded so far, filtered and sorted by the app from `activityValue`; in the order it was written when the schema has no sort. */
   activities?: readonly ActivityEntry<S['activity']>[]
   /** How many activities the record has. */
   activityCount?: number
-  /** The instant of the last visit, in ISO 8601: what other people did after it goes to a group of its own. */
+  /** Whether more activities are on their way; the button that asked for them waits. */
+  activityLoadingMore?: boolean
+  /** The ids of the new activities already read one by one. */
+  activityReadIds?: readonly string[]
+  /** The instant of the last visit, in ISO 8601: what other people did after it is new, and the title counts it. */
   activitySeenAt?: string
-  /** The filters of the activity. */
+  /** The filters, the grouping and the sort of the activity. */
   activityValue?: ActivityValue<S['activity']>
   /** What waits for the user, most urgent first; empty, the group does not show. */
   attention?: readonly RecordSingleAttentionItem[]
@@ -172,9 +174,13 @@ export interface RecordSingleProps<
   locale?: string
   /** Reference instant of the relative dates; the clock by default. */
   now?: Date
-  /** Called by the button that marks the activity as read; without it the button is not rendered. */
+  /** Called with the id of a new activity by the command of its menu that marks it as read; without it the command is not rendered. */
+  onActivityEntryRead?: (id: string) => void
+  /** Called by the button after the last activity; the app adds the next ones to `activities`. Without it, as when there are no more, the button is not rendered. */
+  onActivityLoadMore?: () => void
+  /** Called by the command of the header menu that marks the whole activity as read; without it the command is not rendered. */
   onActivityRead?: () => void
-  /** Called with the whole next value when a filter of the activity changes. */
+  /** Called with the whole next value when a filter, the grouping or the sort of the activity changes. */
   onActivityValueChange?: (next: ActivityValue<S['activity']>) => void
   /** Called with the group, and with the type when its schema lists types; without it no group has an add button. */
   onAdd?: (group: RecordSingleGroupIdOf<S>, itemId?: string) => void
@@ -222,22 +228,4 @@ export interface RecordSingleProps<
   title?: string
   /** Who writes the comments. */
   viewer?: RecordSingleViewer
-}
-
-/** Props of a record page with one page per theme. */
-export interface RecordSingleViewsProps<
-  S extends RecordSingleSchemas,
-  View extends string,
-  Labels extends RecordSingleLabels = RecordSingleLabels,
-> extends RecordSingleProps<S, Labels> {
-  /** A warning on the tab of a view, in place of its count. */
-  alerts?: Readonly<Partial<Record<View, RecordSingleAlert>>>
-  /** The total of a view, when the app sends only a part of it. */
-  counts?: Readonly<Partial<Record<View, number>>>
-  /** Called with the view the user asks for; the app keeps it in the address. */
-  onViewChange?: (view: View) => void
-  /** The latest activities, in the order they were written, for the overview, filtered by the app from `activityValue`. */
-  recentActivities?: readonly ActivityEntry<S['activity']>[]
-  /** The page on screen: the overview or one theme. Defaults to `overview`. */
-  view?: View
 }

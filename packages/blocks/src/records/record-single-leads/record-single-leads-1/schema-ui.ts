@@ -5,7 +5,6 @@ import {
   propertyLabels,
 } from '@tc96/primitives/lib/vocabulary'
 import {
-  agendaSchema,
   documentsSchema,
   recordInfoSchema,
   recordSingleActivitySchema,
@@ -16,7 +15,6 @@ const empty = emptyValueLabels.display
 export const recordSingleLeads1Schemas = {
   activity: recordSingleActivitySchema,
   groups: {
-    agenda: agendaSchema,
     contact: defineRecordGroup({
       add: {},
       display: 'list',

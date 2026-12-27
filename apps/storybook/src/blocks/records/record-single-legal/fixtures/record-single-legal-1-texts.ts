@@ -11,20 +11,19 @@ import {
 export const recordSingleLegal1SchemasPtBr = toPtBr(recordSingleLegal1Schemas, {
   ...recordSingleSchemaTexts,
   Activity: 'Atividades',
-  Refunded: 'Reembolsado',
+  'Filter, group and sort': 'Filtrar, agrupar e ordenar',
+  'Group by': 'Agrupar por',
 })
 
 export const recordSingleLegal1Labels: RecordSingleLegal1Labels = {
   ...recordSingleLabels,
-  decide: 'Decidir',
-  decision: 'Decidir',
+  cancelPublication: 'Cancelar',
+  closePublication: 'Fechar',
   decisions: {
     deadline: 'Criar prazo',
     hearing: 'Marcar audiência',
     history: 'Só histórico',
     task: 'Criar tarefa',
   },
-  publicationText: 'Texto completo',
-  read: 'Ler',
-  reading: 'Lendo',
+  publication: 'Publicação',
 }

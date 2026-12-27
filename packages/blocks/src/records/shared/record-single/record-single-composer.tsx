@@ -8,7 +8,6 @@ import {
   ComposerActions,
   ComposerInput,
   ComposerItem,
-  type ComposerLayout,
   ComposerList,
   ComposerPopup,
   ComposerSubmit,
@@ -25,7 +24,6 @@ interface RecordSingleComposerProps {
   inputRef?: Ref<HTMLDivElement>
   label: string
   labels: RecordSingleLabels
-  layout?: ComposerLayout
   onSend: (body: string) => Promise<unknown> | void
   /** Who can be mentioned; empty, the field has no mention button. */
   people: readonly ActivityPerson[]
@@ -37,7 +35,6 @@ export function RecordSingleComposer({
   inputRef,
   label,
   labels,
-  layout,
   onSend,
   people,
   placeholder,
@@ -61,7 +58,6 @@ export function RecordSingleComposer({
   return (
     <div className="flex flex-col gap-2">
       <Composer
-        layout={layout}
         onSubmit={(value) => void submit(value)}
         onValueChange={setDraft}
         triggers={[
@@ -99,7 +95,7 @@ export function RecordSingleComposer({
           <ComposerActionGroup align="end">
             <ComposerSubmit
               render={
-                <Button aria-label={labels.commentSubmit} size="icon-sm">
+                <Button aria-label={labels.commentSubmit} size="icon">
                   <ArrowUpIcon aria-hidden="true" />
                 </Button>
               }
