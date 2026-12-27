@@ -32,7 +32,13 @@ async function checkUi(root: string, names: string[]) {
     throw new Error('@tc96/ui must have no root entry')
   if (!manifest.sideEffects?.includes('*.css'))
     throw new Error('@tc96/ui must declare its CSS as side effects')
-  for (const name of ['@rn-primitives/checkbox', 'react-native', 'uniwind'])
+  for (const name of [
+    '@rn-primitives/checkbox',
+    'expo-router',
+    'react-native',
+    'react-native-screens',
+    'uniwind',
+  ])
     if (!manifest.peerDependenciesMeta?.[name]?.optional)
       throw new Error(`${name} must be an optional peer of @tc96/ui`)
   for (const target of Object.values(manifest.exports).flatMap((value) =>
@@ -60,7 +66,9 @@ async function checkUi(root: string, names: string[]) {
   if (fromCore.length)
     throw new Error(`@tc96/ui/core imports ${fromCore.join(', ')}`)
   const fromNative = (await importsOf('native/index.js')).filter((name) =>
-    /^(react-dom|@base-ui\/react)(\/|$)/.test(name),
+    /^(react-dom|@base-ui\/react|expo-router|react-native-screens)(\/|$)/.test(
+      name,
+    ),
   )
   if (fromNative.length)
     throw new Error(`@tc96/ui/native imports ${fromNative.join(', ')}`)

@@ -9,6 +9,7 @@
     "./core": "./src/core/index.ts",
     "./tokens": "./src/tokens/index.ts",
     "./native": "./src/native/index.ts",
+    "./native/router": "./src/native/router.ts",
     "./native/themes": "./src/native/themes.ts"
   },
   "scripts": {
