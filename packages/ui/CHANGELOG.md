@@ -1,5 +1,59 @@
 # @tc96/ui
 
+## 0.39.0
+
+### Minor Changes
+
+- ab36ed0: `ActivityFeed` takes `collapsible` and `defaultOpen`: its title, with a chevron before it, shows and hides everything under the header, and `ActivityHeader` takes `collapsible` for a feed composed by hand. `RecordGroup` takes `chevron="start"` to draw its chevron before the title.
+- da17b57: A connector entry of `ActivityFeed` takes `body`, the whole text of what the connector brought, such as a court publication. It shows under the state with its line breaks kept, and `foldUpdates` never folds an entry that has one.
+- 038fa78: `ActivityFeed` reads as a conversation: `seenAt` counts what is new beside the title. `onMarkRead` is the command of the header menu that clears it, before "Clear filters", and `onMarkEntryRead`, with `readIds`, the command in the `…` menu of each new entry; `foldUpdates` folds the updates between comments into one line. `viewerId` leaves out what the reader did, `renderReply` draws the field of an answer inside its thread, and a comment takes `pending` while it is being sent. The texts come from the new labels `unreadCount`, `markRead`, `markEntryRead`, `updates` and `sending`.
+- da17b57: **Breaking.** A row of `ActivityFeed` has one `…` menu and one icon:
+  - `renderTrailing` left: pass the commands in `entryActions` and handle them in `onEntryAction`, with the name of the menu in `labels.entryActions`. `details.trigger` gives the button back, to return the focus to it.
+  - `renderLeading` left, and `ActivityItem` takes `icon` or `person` in place of `leading`: an icon is drawn in a rounded `IconFrame` of size `xs`, a person as an `Avatar` of the same 24px, with `imageUrl` or the initials. A row has no input. The leading track of `ActivityItem` and `ActivityComposer` is 24px in place of 32px, so pass the avatar of the composer in 24px.
+  - `brands` draws the brand of a connector, an `@thesvg/icons` module by connector id, in the frame of its rows.
+
+  `RecordGroupActionMenu` takes `triggerRef` and `selectOnClose`, which calls `onSelect` after the menu closed. In the blocks, the actions of an activity row are in its menu and the comment field of the record pages has the format of the default `Composer`.
+- da17b57: `ActivityFeed` groups its entries by day, person or kind, or shows one list. The schema takes `groupBy` (`label`, `options` and `default`), the header menu offers the options beside the sort, with `none` first and a line under it, and `ActivityValue` carries the choice in `groupBy`. Without it the feed stays grouped by day.
+- da17b57: `ActivityFeed` is drawn in the shell of `RecordGroup`, and `ActivityHeader` with its header: the same title, surface and collapse. The `count` is a neutral badge inside the title, so it is part of the name of the region, and in the feed it hides while `loading`. The entries, the days and the composer do not change.
+
+  `ActivityFeed` takes `footer`, after the last entry and before the composer: "View all" of the record pages goes there, out of the header.
+- dda8a1b: `ChatsPanel` in `card` and `inset` takes the surface of `RecordGroup` and `Widget`: the `Card` with its fill, border and shadow, in place of the flat muted panel.
+- f82f8d3: `ChecklistGroup` takes `chevron="start"` to draw its chevron before the title, as `RecordGroup` does, and its rows keep the gap of the rows of a record group (4px, 2px before).
+
+  `record-single-tasks-1` follows `record-single-legal-1`: the sub-tasks sit in the same column as "Now" and the activity, with the same spacing and the chevron before the title, and the activity counts only what is new, newest first and with no folded updates, with its filters, grouping and sort in the menu of its header. Pass `activities` filtered and sorted from `activityValue`; its schema also accepts e-mails (`kind: 'connector'`). `record-single-crm-1`, `record-single-contacts-1` and `record-single-contacts-2` draw the same activity.
+- 26c748b: **Breaking.** The lists of the CRM are one per kind of record:
+  - `crm-1` is the people only, in a table with their company, job title and LinkedIn. `kind`, `stageId`, `ownerId`, `summary` and `relatedCounts` left the record, `stages` and `owners` left the props, and the board by stage left the block. Its `key` is `crm-people`.
+  - `crm-2`, the leads, has a table and shows the company, the main contact and the expected close. A lead takes `company` and `closeDate`, and no longer `kind`.
+  - `crm-4` is new: the companies in a table, with their website, owner, industry and address.
+
+  The migration is in section 10 of `docs/migrate-to-package.md`. Installed copies do not change.
+
+  The pages `record-single-crm-2` to `record-single-crm-4` show who created the record (`createdBy`), and the page of the company lists its people before its opportunities.
+- 40efdd1: `crm-widget-8` is the card for the page of a contact: a chart of the calls, messages, meetings and tasks by period, with a filter of kinds in the header, takes the place of the photo, name and email of `crm-widget-7`, over the same figures, deals and button. `phone`, `whatsapp` and `email` each add an icon link beside the button. `ChartLegend` takes `layout="row"` to stay on one line.
+- 1f10b1f: `RecordGroup` shows the count beside its title in a neutral `Badge` in place of muted text. `RecordGroupView` and the header of the Flow step library follow it.
+
+  The actions of `ActivityHeader` take a line of their own when they do not fit beside the title.
+- b1b2f6e: `RecordGroupView` and `RecordPreviewView` bring the icons of the item actions `download`, `edit`, `pay` and `remove`, with no `icons` prop.
+
+  The blocks `record-group-1`, `record-group-2` and `record-group-3` left the catalog: use `RecordGroupView` with a schema. Their schemas are in `docs/RECORD_GROUP_SCHEMAS.md`, ready to copy. Installed copies do not change.
+
+  The "See more" button of `chat-init` blocks and of `settings-module-1` is `secondary`.
+
+  A badge of `RecordGroupView`, in a list item or a `badge` field, is a `StatusBadge` and takes `status` in place of `tone`. `RecordStatusBadge` left the package: use `StatusBadge`. The state of a connector in the activity and the logs of the Flow inspector use it too.
+
+  `StatusBadge` has a lighter background and a text with more contrast in every status but `default`, and `plan` takes the color of a task not started, `--muted-foreground`, in place of an outline.
+- 1f10b1f: A `list` schema of `RecordGroup` takes `iconVariant: 'plain'`, which draws the icon of the items with no frame, in the color of their `tone`; a checkbox or a spinner in its place takes the same width. Every list of the `record-single-*` blocks uses it.
+- b25fd27: `RecordGroup` (`card` and `inset`), `Activity` `card` and `Widget` share one surface: the `Card` with its fill, border and shadow. The group is no longer a muted panel, its padding is 16px and its title is semibold. `Widget` shows its border, and with `density="compact"` its title is 14px. `RecordGroupMetric` is filled with `--muted`.
+
+  `--card-shadow` is lighter in the light mode of every preset: `0 1px 2px 0` at 5%.
+- 51cd2ac: Five blocks draw the page of one record on `SingleShell`: `record-single-legal-1` (lawsuit), `record-single-crm-1` (a CRM record, such as a lead or a deal), `record-single-contacts-1` (person), `record-single-contacts-2` (company) and `record-single-tasks-1`. Each record is one screen: it shows the properties and, under a line, the content of the record, what waits for the user, with the recommended commands in a menu, and the latest activity, closed at first, and documents and money stay closed in the sidebar. The button of the documents shows all of them in place. The activity reads as a conversation: what is new since `activitySeenAt` is counted in the title and marked as read from the header menu (`onActivityRead`) or from the menu of an entry (`onActivityEntryRead`, `activityReadIds`), updates do not fold and `onReply` answers a comment inside its thread. `activities` is what was loaded so far, and `onActivityLoadMore`, with `activityLoadingMore`, is the button after the last one that asks for more. In the lawsuit the court and the team share one activity, newest first and with no folded updates, whose title counts only what is new and whose header menu groups and sorts it, and a publication shows its whole text there, with what it can become (`onPublicationDecide`) in its menu; `publication` opens the same text in a `RecordDialog` that creates its deadline. In the two contact pages `summary` is the first item of the sidebar, over the address: it takes a card such as `CrmWidget8`, with the interactions, the closed contracts and what was billed, which the page does not repeat, and `tc96 add` installs `crm-widget-8` with them. The page of a person takes a free text in `notes`, drawn by `RichTextEditor`, and lists the campaigns of the person, each with its result, in the sidebar; the company is a property chosen in a list, and `companyHref` adds a link icon after it to the page of the company. `tc96 add legal-1` also installs `record-single-legal-1`.
+- f4bbdea: Three blocks draw the pages of a sale on `SingleShell`: `record-single-crm-2` (the company you sell to), `record-single-crm-3` (the person you sell to) and `record-single-crm-4` (the opportunity). Each one opens with who the record is and a menu for the whole record (`moreActions`), then the properties, what waits for the user and the activity, with `summary` first in the sidebar over the records it relates to, or before the activity when the page is narrower than 56rem. The opportunity shows its loss reason only when `outcome` is `lost`, and warns through `onNextStepAdd` when it is open and has no next step. The three take `notes`, a rich text under the properties, and `RecordGroupView` takes `chevron`. The company of `record-single-crm-3` is a property: its list changes it or creates one (`onCompanyCreate`), and a link icon opens its website (`companyHref`). A `searchable` `SelectProperty` and `RecordPropertyValue` take `onCreate`, a command under the list that receives the searched text. `crm-widget-9` is the card for that page: the stage of the opportunity in the pipeline, figures and a button that moves it to the next stage or wins it. `tc96 add` installs the card of each page with it.
+- 998a8a6: `SingleShell` keeps 40px between the body and the sidebar, in place of 16px, and its container starts at 73.5rem so the body keeps its 42rem.
+
+### Patch Changes
+
+- 19674c8: A `dark` area inside a light page takes the dark palette of the active preset. `Widget` with `tone="inverted"` showed the Twincan colors under every other preset.
+
 ## 0.38.0
 
 ### Minor Changes
