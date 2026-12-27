@@ -1,0 +1,28 @@
+---
+title: Text
+description: Texto na escala do tema, no React Native.
+---
+
+# Text
+
+```tsx
+import { Text } from '@tc96/ui/native'
+
+<Text role="heading" size="2xl" weight="bold">Tasks</Text>
+<Text foreground="muted" size="sm">Three are open.</Text>
+```
+
+| Prop | Valores | Padrão |
+| --- | --- | --- |
+| `size` | `xs`, `sm`, `base`, `lg`, `xl`, de `2xl` a `8xl` | `base` |
+| `weight` | de `thin` a `black` | `normal` |
+| `foreground` | `base`, `muted`, `destructive`, `inherit` | `base` |
+| `align` | `start`, `center`, `end`, `left`, `right`, `justify` | — |
+| `leading` | `none`, `tight`, `snug`, `normal`, `relaxed`, `loose` | — |
+| `tracking` | de `tighter` a `widest` | — |
+| `family` | `sans`, `heading`, `mono` | `sans` |
+| `truncate` | `boolean` | `false` |
+
+- `foreground="inherit"` usa a cor do elemento em volta, como um `Button`.
+- `left` e `right` se invertem em idiomas da direita para a esquerda.
+- `heading` usa a mesma fonte de `sans`: as fontes ficam com o app.

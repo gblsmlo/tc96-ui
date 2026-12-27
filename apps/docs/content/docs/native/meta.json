@@ -1,0 +1,15 @@
+{
+  "title": "React Native",
+  "pages": [
+    "index",
+    "alert",
+    "button",
+    "card",
+    "checkbox",
+    "empty",
+    "field",
+    "input",
+    "spinner",
+    "text"
+  ]
+}

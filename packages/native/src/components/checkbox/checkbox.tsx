@@ -3,6 +3,7 @@ import type { CheckboxContractProps } from '@tc96/core/contracts/checkbox'
 import { cn } from '@tc96/utils'
 import * as React from 'react'
 import { View } from 'react-native'
+import { useFieldControl } from '../../internal/field-context'
 import { touchInset } from '../../internal/touch-inset'
 
 export interface CheckboxProps
@@ -23,7 +24,7 @@ export interface CheckboxProps
 }
 
 /**
- * A square toggle with a check, or a dash with `indeterminate`. Name it with `aria-label`.
+ * A square toggle with a check, or a dash with `indeterminate`. Inside a `Field` it takes its name, its hint and the disabled and invalid states from it; elsewhere, name it with `aria-label`.
  * The area that answers a touch is at least 44 points, up to the edges of the parent view.
  * `indeterminate` stays on after a press: the caller turns it off.
  */
@@ -31,20 +32,29 @@ export function Checkbox({
   checked: controlled,
   className,
   defaultChecked = false,
-  disabled = false,
+  disabled: ownDisabled,
   indeterminate = false,
-  invalid = false,
+  invalid: ownInvalid,
   onCheckedChange,
   ...props
 }: CheckboxProps): React.ReactElement {
   const [uncontrolled, setUncontrolled] = React.useState(defaultChecked)
   const checked = controlled ?? uncontrolled
+  const change = (next: boolean) => {
+    setUncontrolled(next)
+    onCheckedChange?.(next)
+  }
+  const field = useFieldControl(() => change(!checked))
+  const disabled = ownDisabled ?? field.disabled
+  const invalid = ownInvalid ?? field.invalid
   const filled = checked && !indeterminate
   const state = indeterminate ? 'mixed' : checked
 
   return (
     <CheckboxPrimitive.Root
+      accessibilityHint={field.hint}
       accessibilityState={{ checked: state, disabled }}
+      aria-label={field.label}
       className={cn(
         'size-4.5 shrink-0 items-center justify-center rounded-[4px] border',
         filled
@@ -59,10 +69,7 @@ export function Checkbox({
       aria-checked={state}
       checked={checked}
       disabled={disabled}
-      onCheckedChange={(next) => {
-        setUncontrolled(next)
-        onCheckedChange?.(next)
-      }}
+      onCheckedChange={change}
     >
       {indeterminate ? (
         <View className="h-0.5 w-2 rounded-full bg-foreground" />

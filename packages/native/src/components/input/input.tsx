@@ -1,8 +1,9 @@
 import type { InputContractProps, InputSize } from '@tc96/core/contracts/input'
 import { cn } from '@tc96/utils'
 import { cva } from 'class-variance-authority'
-import type * as React from 'react'
+import * as React from 'react'
 import { TextInput, type TextInputProps } from 'react-native'
+import { useFieldControl } from '../../internal/field-context'
 import { touchInset } from '../../internal/touch-inset'
 
 export const inputVariants = cva(
@@ -36,24 +37,35 @@ export interface InputProps
   className?: string
   /** Draws the border of a wrong value. React Native has no invalid state for screen readers, so show the reason as text too. */
   invalid?: boolean
-  ref?: React.ComponentProps<typeof TextInput>['ref']
+  ref?: React.Ref<TextInputInstance>
 }
 
+type TextInputInstance = React.ComponentRef<typeof TextInput>
+
 /**
- * A single-line text field. Pair it with a visible label and repeat the label in `aria-label`.
+ * A single-line text field. Inside a `Field` it takes its name, its hint and the disabled and invalid states from it; elsewhere, name it with `aria-label`.
  * `onChangeText` receives the typed value.
  */
 export function Input({
   accessibilityState,
   className,
-  disabled = false,
-  invalid = false,
+  disabled: ownDisabled,
+  invalid: ownInvalid,
+  ref,
   size = 'default',
   ...props
 }: InputProps): React.ReactElement {
+  const input = React.useRef<TextInputInstance>(null)
+  React.useImperativeHandle(ref, () => input.current as TextInputInstance)
+  const field = useFieldControl(() => input.current?.focus())
+  const disabled = ownDisabled ?? field.disabled
+  const invalid = ownInvalid ?? field.invalid
+
   return (
     <TextInput
+      accessibilityHint={field.hint}
       accessibilityState={{ ...accessibilityState, disabled }}
+      aria-label={field.label}
       className={cn(
         inputVariants({ invalid, size }),
         disabled && 'opacity-64',
@@ -63,6 +75,7 @@ export function Input({
       placeholderTextColorClassName="accent-muted-foreground/72"
       {...props}
       editable={!disabled}
+      ref={input}
     />
   )
 }

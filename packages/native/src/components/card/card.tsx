@@ -1,6 +1,7 @@
 import { cn } from '@tc96/utils'
 import * as React from 'react'
 import { View, type ViewProps } from 'react-native'
+import { isPart } from '../../internal/parts'
 import { TextClassContext } from '../../internal/text-class-context'
 import { Text, type TextProps } from '../text/text'
 
@@ -22,8 +23,7 @@ export interface CardProps extends ViewProps {
 
 const partsOf = (children: React.ReactNode, part: React.ElementType) =>
   React.Children.toArray(children).filter(
-    (child): child is React.ReactElement<CardProps> =>
-      React.isValidElement(child) && child.type === part,
+    (child): child is React.ReactElement<CardProps> => isPart(child, part),
   )
 
 const draws = (border: 'border-b' | 'border-t', className = '') =>
@@ -71,8 +71,7 @@ export function CardHeader({
 }: CardProps): React.ReactElement {
   const { hasPanel } = React.useContext(CardLayoutContext)
   const items = React.Children.toArray(children)
-  const isAction = (child: React.ReactNode) =>
-    React.isValidElement(child) && child.type === CardAction
+  const isAction = (child: React.ReactNode) => isPart(child, CardAction)
 
   return (
     <View

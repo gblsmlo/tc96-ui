@@ -1,0 +1,28 @@
+---
+title: Checkbox
+description: Uma caixa de marcar, com estado parcial, no React Native.
+---
+
+# Checkbox
+
+```tsx
+import { Checkbox, Field, FieldLabel } from '@tc96/ui/native'
+
+<Field>
+  <FieldLabel>
+    <Checkbox checked={accepted} onCheckedChange={setAccepted} />
+    Accept terms
+  </FieldLabel>
+</Field>
+```
+
+| Prop | O que faz |
+| --- | --- |
+| `checked`, `defaultChecked` | marcada, controlada pelo app ou só no início |
+| `indeterminate` | mostra um traço; o app o desliga |
+| `disabled` | ignora o toque |
+| `invalid` | mostra a borda de valor recusado |
+| `onCheckedChange` | recebe o novo valor |
+
+- Dentro de `FieldLabel`, a linha inteira marca a caixa.
+- Sem `Field`, dê o nome com `aria-label`.

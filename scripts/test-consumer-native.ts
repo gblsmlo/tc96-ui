@@ -78,13 +78,21 @@ await writeFile(
   join(root, 'index.tsx'),
   `import './global.css'
 import {
+  Alert,
+  AlertTitle,
   Button,
   Card,
   CardHeader,
   CardPanel,
   CardTitle,
   Checkbox,
+  Empty,
+  EmptyTitle,
+  Field,
+  FieldError,
+  FieldLabel,
   Input,
+  Spinner,
   Text,
 } from '@tc96/ui/native'
 import { nativeThemes } from '@tc96/ui/native/themes'
@@ -104,10 +112,21 @@ function App() {
           <CardTitle>Profile</CardTitle>
         </CardHeader>
         <CardPanel>
-          <Input aria-label="Email" invalid size="lg" />
+          <Field invalid>
+            <FieldLabel>Email</FieldLabel>
+            <Input size="lg" />
+            <FieldError>Enter a valid email.</FieldError>
+          </Field>
           <Checkbox aria-label="Send me updates" defaultChecked />
         </CardPanel>
       </Card>
+      <Alert variant="warning">
+        <AlertTitle>Storage almost full</AlertTitle>
+      </Alert>
+      <Spinner aria-label="Loading" />
+      <Empty>
+        <EmptyTitle>No items yet</EmptyTitle>
+      </Empty>
       <Button loading variant="destructive-outline">Save</Button>
     </View>
   )
@@ -147,6 +166,7 @@ for (const platform of ['android', 'ios']) {
     ['a class of the input', bundle.includes('"focus:border-ring":[{entries:')],
     ['a class of the checkbox', bundle.includes('"size-4.5":[{entries:')],
     ['a class of the card', bundle.includes('"bg-card":[{entries:')],
+    ['a class of the alert', bundle.includes('"bg-warning/4":[{entries:')],
     ['the default theme', bundle.includes('"--color-popover":')],
   ] as const)
     if (!found) throw new Error(`The ${platform} bundle is missing ${what}`)
