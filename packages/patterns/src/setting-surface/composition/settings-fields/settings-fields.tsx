@@ -11,11 +11,13 @@ import {
   SelectValue,
 } from '@tc96/primitives/select'
 import { Switch } from '@tc96/primitives/switch'
+import { Text } from '@tc96/primitives/text'
 import { cn } from '@tc96/utils'
 import {
   type ReactElement,
   type ReactNode,
   useEffect,
+  useId,
   useRef,
   useState,
 } from 'react'
@@ -46,13 +48,21 @@ function resolveIcon(
     : undefined
 }
 
+interface ControlState {
+  describedBy: string | undefined
+  disabled: boolean
+  invalid: boolean
+}
+
 function SettingsInputControl({
   field,
   onCommit,
+  state,
   value,
 }: Readonly<{
   field: SettingsInputField
   onCommit: (next: string) => void
+  state: ControlState
   value: string
 }>) {
   const [draft, setDraft] = useState(value)
@@ -62,10 +72,14 @@ function SettingsInputControl({
     setDraft(value)
   }
 
-  return (
+  const input = (
     <Input
-      aria-label={field.title}
-      className="w-56"
+      aria-describedby={state.describedBy}
+      aria-invalid={state.invalid || undefined}
+      aria-label={field.unit ? `${field.title} (${field.unit})` : field.title}
+      className={field.unit ? 'w-24' : 'w-56'}
+      disabled={state.disabled}
+      inputMode={field.inputMode}
       onBlur={() => onCommit(draft)}
       onChange={(event) => setDraft(event.currentTarget.value)}
       onKeyDown={(event) => {
@@ -76,27 +90,46 @@ function SettingsInputControl({
       value={draft}
     />
   )
+  if (!field.unit) return input
+  return (
+    <>
+      {input}
+      <Text
+        foreground="muted"
+        render={<span aria-hidden="true">{field.unit}</span>}
+        size="sm"
+      />
+    </>
+  )
 }
 
 function SettingsSelectControl({
   field,
   onCommit,
+  state,
   value,
 }: Readonly<{
   field: SettingsSelectField
   onCommit: (next: string) => void
-  value: string
+  state: ControlState
+  value: string | null
 }>) {
   return (
     <Select
+      disabled={state.disabled}
       items={field.options}
       onValueChange={(next) => {
         if (typeof next === 'string') onCommit(next)
       }}
       value={value}
     >
-      <SelectTrigger aria-label={field.title} className="w-44">
-        <SelectValue />
+      <SelectTrigger
+        aria-describedby={state.describedBy}
+        aria-invalid={state.invalid || undefined}
+        aria-label={field.title}
+        className="w-44"
+      >
+        <SelectValue placeholder={field.placeholder} />
       </SelectTrigger>
       <SelectPopup listProps={{ 'aria-label': field.title }}>
         {field.options.map((option) => (
@@ -112,14 +145,18 @@ function SettingsSelectControl({
 function renderControl(
   field: SettingsValueField,
   value: unknown,
+  state: ControlState,
   onCommit: (next: boolean | string) => void,
 ): ReactElement {
   switch (field.control) {
     case 'switch':
       return (
         <Switch
+          aria-describedby={state.describedBy}
+          aria-invalid={state.invalid || undefined}
           aria-label={field.title}
           checked={value === true}
+          disabled={state.disabled}
           onCheckedChange={onCommit}
         />
       )
@@ -128,6 +165,7 @@ function renderControl(
         <SettingsInputControl
           field={field}
           onCommit={onCommit}
+          state={state}
           value={typeof value === 'string' ? value : ''}
         />
       )
@@ -136,7 +174,8 @@ function renderControl(
         <SettingsSelectControl
           field={field}
           onCommit={onCommit}
-          value={typeof value === 'string' ? value : ''}
+          state={state}
+          value={typeof value === 'string' ? value : null}
         />
       )
   }
@@ -148,19 +187,23 @@ function renderControl(
  * or select). A `slot` field is an empty place in the list: it renders the
  * consumer's content from `slots`, such as a list of `SettingsCollapsed` groups,
  * with no row around it. `onValueChange` fires only when a field's value
- * differs from the current one, so it can save on change. The card and the
+ * differs from the current one, so it can save on change; what the save refuses
+ * comes back in `errors`. The card and the
  * section header stay outside: place it inside a `SettingsSection` when the
  * screen needs them.
  */
 export function SettingsFields<S extends AnySettingsSchema>({
   className,
   defaultValue,
+  disabled = false,
+  errors,
   icons,
   onValueChange,
   schema,
   slots,
   value: controlledValue,
 }: Readonly<SettingsFieldsProps<S>>): ReactElement {
+  const fieldsId = useId()
   const isControlled = controlledValue !== undefined
   const [uncontrolledValue, setUncontrolledValue] = useState<SettingsValue<S>>(
     () => defaultValue ?? defaultSettingsValue(schema),
@@ -181,6 +224,13 @@ export function SettingsFields<S extends AnySettingsSchema>({
   }
 
   const values = current as Readonly<Record<string, unknown>>
+  const refusals = (errors ?? {}) as Readonly<
+    Record<string, ReactNode | undefined>
+  >
+  const isDisabled = (id: string) =>
+    typeof disabled === 'boolean'
+      ? disabled
+      : (disabled as readonly string[]).includes(id)
   const slotContent = (slots ?? {}) as Readonly<
     Record<string, ReactNode | undefined>
   >
@@ -205,10 +255,30 @@ export function SettingsFields<S extends AnySettingsSchema>({
           )
         }
         const Icon = resolveIcon(field.icon, icons)
+        const refusal = refusals[field.id] || undefined
+        const descriptionId = `${fieldsId}-${field.id}`
+        const state = {
+          describedBy: refusal || field.description ? descriptionId : undefined,
+          disabled: isDisabled(field.id),
+          invalid: refusal !== undefined,
+        }
         return (
           <SettingsRow
-            description={field.description}
-            trailing={renderControl(field, values[field.id], (next) =>
+            description={
+              refusal ? (
+                <span
+                  className="text-destructive-foreground"
+                  data-slot="settings-fields-error"
+                  id={descriptionId}
+                  role="alert"
+                >
+                  {refusal}
+                </span>
+              ) : field.description ? (
+                <span id={descriptionId}>{field.description}</span>
+              ) : undefined
+            }
+            trailing={renderControl(field, values[field.id], state, (next) =>
               commit(field.id as SettingsFieldIdOf<S>, next),
             )}
             key={field.id}

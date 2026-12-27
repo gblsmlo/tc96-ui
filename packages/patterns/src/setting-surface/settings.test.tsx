@@ -153,3 +153,84 @@ test('an item with no content is named and has nothing to press', async () => {
 
   expect(within(group).queryByRole('button')).toBeNull()
 })
+
+const reimbursement = defineSettings({
+  defaults: { base: null, days: '' },
+  fields: [
+    {
+      control: 'select',
+      id: 'base',
+      options: [{ label: 'Gross', value: 'gross' }],
+      placeholder: 'Pick a base',
+      title: 'Base',
+    },
+    {
+      control: 'input',
+      description: 'Days until the refund.',
+      id: 'days',
+      inputMode: 'numeric',
+      title: 'Refund',
+      unit: 'days',
+    },
+  ],
+})
+
+test('a refused field announces the refusal in place of its description', async () => {
+  await draw(
+    <SettingsFields
+      errors={{ days: 'Type a whole number.' }}
+      schema={reimbursement}
+    />,
+  )
+  const days = screen.getByRole('textbox', { name: 'Refund (days)' })
+
+  expect(screen.getByRole('alert').textContent).toBe('Type a whole number.')
+  expect(screen.queryByText('Days until the refund.')).toBeNull()
+  expect(days.getAttribute('aria-invalid')).toBe('true')
+  expect(days.getAttribute('aria-describedby')).toBe(
+    screen.getByRole('alert').id,
+  )
+})
+
+test('a refused input keeps the text the person typed', async () => {
+  const onValueChange = mock()
+  const fields = (errors?: { days: string }) => (
+    <SettingsFields
+      errors={errors}
+      onValueChange={onValueChange}
+      schema={reimbursement}
+      value={reimbursement.defaults}
+    />
+  )
+  const view = render(fields())
+  const days = screen.getByRole<HTMLInputElement>('textbox', {
+    name: 'Refund (days)',
+  })
+  await act(async () => fireEvent.change(days, { target: { value: 'ten' } }))
+  await act(async () => fireEvent.blur(days))
+  await act(async () => view.rerender(fields({ days: 'Refused.' })))
+
+  expect(onValueChange).toHaveBeenCalledWith(
+    { base: null, days: 'ten' },
+    { id: 'days' },
+  )
+  expect(days.value).toBe('ten')
+})
+
+test('disabled takes every field or the ones it names', async () => {
+  const view = render(
+    <SettingsFields disabled={['days']} schema={reimbursement} />,
+  )
+  const days = screen.getByRole<HTMLInputElement>('textbox', {
+    name: 'Refund (days)',
+  })
+  const isBaseDisabled = () =>
+    screen.getByRole('combobox', { name: 'Base' }).hasAttribute('disabled')
+
+  expect(days.disabled).toBe(true)
+  expect(isBaseDisabled()).toBe(false)
+  await act(async () =>
+    view.rerender(<SettingsFields disabled schema={reimbursement} />),
+  )
+  expect(isBaseDisabled()).toBe(true)
+})
