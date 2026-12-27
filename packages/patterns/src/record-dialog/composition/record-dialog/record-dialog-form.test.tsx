@@ -266,3 +266,46 @@ test('the start of the footer comes before the create-more switch', async () => 
     ) & Node.DOCUMENT_POSITION_FOLLOWING,
   ).toBeTruthy()
 })
+
+test('new starting values fill the fields and keep the current step', async () => {
+  const rerender = await show({
+    children: ({ reference }) => <p>{String(reference)}</p>,
+    schema: stepped,
+  })
+  await submit()
+  const text = () => screen.getByRole('dialog').textContent
+  expect(text()).toContain('2 of 2')
+
+  await rerender({
+    children: ({ reference }) => <p>{String(reference)}</p>,
+    defaultValues: { reference: 'LA-2041' },
+    schema: stepped,
+  })
+  expect(text()).toContain('2 of 2')
+  expect(text()).toContain('LA-2041')
+})
+
+const headlined = { ...stepped, headline: { title: { label: 'Title' } } }
+
+test('each change by the user gives the values, on a step before the last', async () => {
+  const onValuesChange = mock()
+  const rerender = await show({ onValuesChange, schema: headlined })
+  await act(async () => {
+    fireEvent.change(screen.getByRole('textbox', { name: 'Title' }), {
+      target: { value: 'Lease' },
+    })
+  })
+  expect(screen.getByRole('dialog').textContent).toContain('1 of 2')
+  expect(onValuesChange).toHaveBeenLastCalledWith({
+    description: '',
+    reference: null,
+    title: 'Lease',
+  })
+
+  await rerender({
+    defaultValues: { title: 'Lease 2' },
+    onValuesChange,
+    schema: headlined,
+  })
+  expect(onValuesChange).toHaveBeenCalledTimes(1)
+})

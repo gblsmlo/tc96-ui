@@ -98,6 +98,7 @@ export function RecordDialogForm<S extends RecordDialogDefinition>({
   locale,
   onCreate,
   onOpenChange,
+  onValuesChange,
   onVisibleChange,
   open,
   options,
@@ -156,9 +157,12 @@ export function RecordDialogForm<S extends RecordDialogDefinition>({
   })
 
   useEffect(() => {
+    if (open) setStep(0)
+  }, [open])
+
+  useEffect(() => {
     if (!open) return
     saved.current = false
-    setStep(0)
     setAttempted(false)
     setTypedTitle(null)
     resetDraft(draftOf(seed.current.schema, seed.current.defaultValues))
@@ -175,6 +179,11 @@ export function RecordDialogForm<S extends RecordDialogDefinition>({
 
   const currentValues = () =>
     valuesOf(schema, latest.current) as unknown as RecordDialogValue<S>
+
+  const change = (patch: Draft) => {
+    update(patch)
+    onValuesChange?.(currentValues())
+  }
 
   const issuesOf = (
     properties: readonly RecordDialogProperty[],
@@ -274,7 +283,7 @@ export function RecordDialogForm<S extends RecordDialogDefinition>({
         descriptionLabel={headline.description?.label}
         descriptionMinHeight
         descriptionPlaceholder={headline.description?.placeholder}
-        onDescriptionChange={(description) => update({ description })}
+        onDescriptionChange={(description) => change({ description })}
         onTitleBlur={
           moneyTitle
             ? () => {
@@ -286,9 +295,9 @@ export function RecordDialogForm<S extends RecordDialogDefinition>({
         }
         onTitleChange={(title) => {
           setTitleError(null)
-          if (!moneyTitle) return update({ title })
+          if (!moneyTitle) return change({ title })
           setTypedTitle(title)
-          update({ [titleKey]: parseTitle(title) })
+          change({ [titleKey]: parseTitle(title) })
         }}
         title={shownTitle}
         titleInputMode={moneyTitle ? 'decimal' : undefined}
@@ -312,7 +321,7 @@ export function RecordDialogForm<S extends RecordDialogDefinition>({
       icons={icons}
       labels={displayLabels}
       locale={locale}
-      onValueChange={(value) => update({ [property.id]: value })}
+      onValueChange={(value) => change({ [property.id]: value })}
       options={(options as RuntimeOptions | undefined)?.[property.id]}
       property={property}
       showEmptyLabel={texts.emptyValue ?? true}

@@ -160,6 +160,8 @@ export interface RecordDialogFormProps<
   onCreate: (values: RecordDialogValue<S>) => void | Promise<void>
   /** Called with `false` when the dialog asks to close. */
   onOpenChange: (open: boolean) => void
+  /** Called with all the current values after each change by the user, on any step, such as to load what the picked contract needs. New `defaultValues` do not call it. */
+  onValuesChange?: (values: RecordDialogValue<S>) => void
   /** Called with the shown property ids when the user adds or removes one, so the app can store the choice. */
   onVisibleChange?: (visible: readonly RecordPropertyIdOf<S>[]) => void
   /** Controls whether the dialog is open. */
