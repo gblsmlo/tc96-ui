@@ -1,3 +1,5 @@
+import type { PhoneCountryCode } from '../../properties/display/phone-input/countries'
+
 export type RecordGroupIconName = string
 
 export type RecordGroupTone =
@@ -33,6 +35,8 @@ interface RecordGroupFieldWithOptions extends RecordGroupFieldBase {
 export interface RecordGroupSelectField extends RecordGroupFieldWithOptions {
   readonly kind: 'select'
   readonly allowEmpty?: boolean
+  /** Opens the list with a search field; for a long list. */
+  readonly searchable?: boolean
 }
 
 export interface RecordGroupPersonField extends RecordGroupFieldWithOptions {
@@ -64,6 +68,32 @@ export interface RecordGroupDateField extends RecordGroupFieldBase {
 export interface RecordGroupTextField extends RecordGroupFieldBase {
   readonly kind: 'text'
   readonly copyable?: boolean
+  /** Shows the whole text under the label, wrapped and with its line breaks; it is read-only. */
+  readonly multiline?: boolean
+}
+
+export interface RecordGroupEmailField extends RecordGroupFieldBase {
+  readonly kind: 'email'
+}
+
+export interface RecordGroupPhoneField extends RecordGroupFieldBase {
+  readonly kind: 'phone'
+  readonly defaultCountry?: PhoneCountryCode
+}
+
+export interface RecordGroupMoneyField extends RecordGroupFieldBase {
+  readonly kind: 'money'
+  readonly allowNegative?: boolean
+  readonly currency?: string
+}
+
+export interface RecordGroupNumberField extends RecordGroupFieldBase {
+  readonly kind: 'number'
+  readonly allowNegative?: boolean
+}
+
+export interface RecordGroupToggleField extends RecordGroupFieldBase {
+  readonly kind: 'toggle'
 }
 
 export interface RecordGroupBadgeField extends RecordGroupFieldBase {
@@ -82,12 +112,17 @@ export type RecordGroupField =
   | RecordGroupBadgeField
   | RecordGroupDateField
   | RecordGroupDateTimeField
+  | RecordGroupEmailField
+  | RecordGroupMoneyField
+  | RecordGroupNumberField
   | RecordGroupPeopleField
   | RecordGroupPersonField
+  | RecordGroupPhoneField
   | RecordGroupScheduleField
   | RecordGroupSelectField
   | RecordGroupTagsField
   | RecordGroupTextField
+  | RecordGroupToggleField
 
 export type RecordGroupFieldKind = RecordGroupField['kind']
 
@@ -220,7 +255,11 @@ export type RecordGroupFieldValueOf<F> = F extends { readonly kind: 'badge' }
       ? readonly OptionValueOf<F>[]
       : F extends { readonly kind: 'person' | 'select' }
         ? OptionValueOf<F> | null
-        : string | null
+        : F extends { readonly kind: 'money' | 'number' }
+          ? number | null
+          : F extends { readonly kind: 'toggle' }
+            ? boolean
+            : string | null
 
 type FieldsOf<D> = D extends { readonly fields: readonly (infer F)[] }
   ? F
@@ -266,6 +305,8 @@ export type RecordGroupValue<D> = D extends { readonly display: 'fields' }
 export type RecordGroupRawFieldValue =
   | RecordGroupBadgeValue
   | RecordGroupScheduleValue
+  | boolean
+  | number
   | string
   | null
   | readonly string[]

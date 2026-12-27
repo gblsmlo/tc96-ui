@@ -152,6 +152,8 @@ export interface RecordDialogFormProps<
   icons?: RecordPropertyIconMap
   /** Sets the body: `inline` puts the values side by side under the headline, `row` gives each property a labeled row, `bar` puts the values in a bar between the headline and `children`. The property icon sits inside the value, never beside the label. Defaults to `inline`. */
   layout?: RecordDialogFormLayout
+  /** Sets the start of the footer, before the previous button and the create-more switch, such as a button that goes back to the screen that opened the form. */
+  footerStart?: ReactNode
   /** BCP 47 locale of the dates. */
   locale?: string
   /** Called with the values when the user submits a valid title; a rejection shows its message in the dialog and keeps the values. */

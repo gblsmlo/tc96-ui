@@ -63,7 +63,7 @@ function Entries({
   ))
 }
 
-/** A `RecordGroup` built from a schema made with `defineRecordGroup` and a value: `fields` renders one `RecordGroupRow` per field with the property display of its `kind` (or a `RecordStatusBadge` for `badge`), `list` one `RecordGroupItem` per entry with an icon, a title, a text and a badge, and `metrics` one `RecordGroupMetric` per metric. The count, the empty and no matches texts, the filter and the header actions come from the schema and the handlers passed. */
+/** A `RecordGroup` built from a schema made with `defineRecordGroup` and a value: `fields` renders one `RecordGroupRow` per field with the property display of its `kind` (or a `RecordStatusBadge` for `badge`), `list` one `RecordGroupItem` per entry with an icon, a title, a badge and a text, and `metrics` one `RecordGroupMetric` per metric. The count, the empty and no matches texts, the filter and the header actions come from the schema and the handlers passed. */
 export function RecordGroupView<S extends RecordGroupDefinition>(
   props: Readonly<RecordGroupViewProps<S>>,
 ): ReactElement {

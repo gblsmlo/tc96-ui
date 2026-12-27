@@ -20,6 +20,7 @@ import type {
 } from '../lib/record-group-schema'
 import { recordGroupToneColor } from '../lib/view'
 import { recordGroupIconElement } from './record-group-icon-element'
+import { RecordGroupLongText } from './record-group-long-text'
 import { RecordGroupMutedText } from './record-group-muted-text'
 import { RecordGroupTimeSlot } from './record-group-time-slot'
 
@@ -166,24 +167,41 @@ export function RecordGroupViewFields({
   const change = props.onValueChange as
     ((next: unknown, details: { id: string }) => void) | undefined
 
-  return fields.map((field) => (
-    <RecordGroupRow
-      align={schema.align}
-      key={field.id}
-      label={field.label}
-      leading={recordGroupIconElement(field.icon, icons)}
-    >
-      <FieldValue
-        field={field}
-        icons={icons}
-        onChange={
-          change && !field.readOnly
-            ? (next) => change({ ...value, [field.id]: next }, { id: field.id })
-            : undefined
-        }
-        props={props}
-        value={value[field.id]}
-      />
-    </RecordGroupRow>
-  ))
+  return fields.map((field) => {
+    const leading = recordGroupIconElement(field.icon, icons)
+    if (field.kind === 'text' && field.multiline) {
+      const text = value[field.id]
+      return (
+        <RecordGroupLongText
+          key={field.id}
+          label={field.label}
+          leading={leading}
+          placeholder={field.placeholder}
+          text={typeof text === 'string' ? text : null}
+        />
+      )
+    }
+
+    return (
+      <RecordGroupRow
+        align={schema.align}
+        key={field.id}
+        label={field.label}
+        leading={leading}
+      >
+        <FieldValue
+          field={field}
+          icons={icons}
+          onChange={
+            change && !field.readOnly
+              ? (next) =>
+                  change({ ...value, [field.id]: next }, { id: field.id })
+              : undefined
+          }
+          props={props}
+          value={value[field.id]}
+        />
+      </RecordGroupRow>
+    )
+  })
 }

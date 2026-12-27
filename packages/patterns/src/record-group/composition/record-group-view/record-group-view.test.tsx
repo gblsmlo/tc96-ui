@@ -265,3 +265,74 @@ test('fields show the schedule, the read-only date time and the count label', ()
   expect(screen.queryByRole('textbox')).toBeNull()
   expect(screen.queryByText('2 reminders')).not.toBeNull()
 })
+
+describe('contact, amount and switch fields', () => {
+  const feesSchema = defineRecordGroup({
+    display: 'fields',
+    fields: [
+      { currency: 'USD', id: 'fee', kind: 'money', label: 'Fee' },
+      { id: 'hours', kind: 'number', label: 'Hours' },
+      { id: 'recurring', kind: 'toggle', label: 'Recurring' },
+      { id: 'phone', kind: 'phone', label: 'Phone' },
+      { id: 'email', kind: 'email', label: 'Email' },
+    ],
+    title: 'Fees',
+  })
+  const fees = {
+    email: 'ana@acme.test',
+    fee: 125_000,
+    hours: 12,
+    phone: '+5511987654321',
+    recurring: false,
+  }
+
+  test('each shows its value', () => {
+    render(<RecordGroupView open schema={feesSchema} value={fees} />)
+
+    for (const text of [
+      '$1,250.00',
+      '12',
+      '+55 11 98765 4321',
+      'ana@acme.test',
+    ])
+      expect(screen.getByText(text)).toBeDefined()
+  })
+
+  test('a change gives the whole value and names the field', () => {
+    const onValueChange = mock()
+    render(
+      <RecordGroupView
+        onValueChange={onValueChange}
+        open
+        schema={feesSchema}
+        value={fees}
+      />,
+    )
+    fireEvent.click(screen.getByRole('switch', { name: 'Recurring' }))
+
+    expect(onValueChange).toHaveBeenCalledWith(
+      { ...fees, recurring: true },
+      { id: 'recurring' },
+    )
+  })
+})
+
+test('a multiline text keeps its line breaks and takes no edit', () => {
+  render(
+    <RecordGroupView
+      onValueChange={() => undefined}
+      open
+      schema={defineRecordGroup({
+        display: 'fields',
+        fields: [{ id: 'body', kind: 'text', label: 'Body', multiline: true }],
+        title: 'Publication',
+      })}
+      value={{ body: 'First line\nSecond line' }}
+    />,
+  )
+
+  expect(screen.getByRole('definition').textContent).toBe(
+    'First line\nSecond line',
+  )
+  expect(screen.queryByRole('textbox')).toBeNull()
+})

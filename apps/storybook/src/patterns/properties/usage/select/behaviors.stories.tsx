@@ -191,3 +191,31 @@ export const EmptyOptionLastsUntilTheValueChangesOutside = meta.story({
     await expect(trigger).toHaveAttribute('data-empty', 'true')
   },
 })
+
+export const SearchNarrowsTheListAndPicks = meta.story({
+  args: {
+    labels: { empty: 'Nenhum tipo encontrado.', search: 'Buscar tipo' },
+    options,
+    searchable: true,
+  },
+  play: async ({ args, canvas }) => {
+    const trigger = canvas.getByRole('combobox', { name: 'Tipo: Ligação' })
+    await userEvent.click(trigger)
+    const search = await screen.findByRole('combobox', { name: 'Buscar tipo' })
+
+    await userEvent.type(search, 'xyz')
+    await expect(screen.queryByRole('option')).toBeNull()
+    await expect(screen.getByText('Nenhum tipo encontrado.')).toBeVisible()
+
+    await userEvent.clear(search)
+    await userEvent.type(search, 'reuniao')
+    await expect(
+      screen.getAllByRole('option').map((option) => option.textContent),
+    ).toEqual(['Reunião'])
+    await userEvent.keyboard('{Enter}')
+    await listClosed()
+
+    await expect(args.onValueChange).toHaveBeenCalledOnce()
+    await expect(args.onValueChange).toHaveBeenCalledWith('meeting')
+  },
+})
