@@ -84,7 +84,9 @@ function SettingsInputControl({
       onChange={(event) => setDraft(event.currentTarget.value)}
       onKeyDown={(event) => {
         if (event.key === 'Enter') onCommit(draft)
-        if (event.key === 'Escape') setDraft(value)
+        if (event.key !== 'Escape') return
+        setDraft(value)
+        if (state.invalid) onCommit(value)
       }}
       placeholder={field.placeholder}
       value={draft}
@@ -214,9 +216,12 @@ export function SettingsFields<S extends AnySettingsSchema>({
     latest.current = current
   })
 
+  const refusals = (errors ?? {}) as Readonly<
+    Record<string, ReactNode | undefined>
+  >
   const commit = (id: SettingsFieldIdOf<S>, next: boolean | string) => {
     const previous = (latest.current as Readonly<Record<string, unknown>>)[id]
-    if (Object.is(previous, next)) return
+    if (Object.is(previous, next) && !refusals[id]) return
     const nextValue = setSettingsField(schema, latest.current, id, next)
     latest.current = nextValue
     if (!isControlled) setUncontrolledValue(nextValue)
@@ -224,9 +229,6 @@ export function SettingsFields<S extends AnySettingsSchema>({
   }
 
   const values = current as Readonly<Record<string, unknown>>
-  const refusals = (errors ?? {}) as Readonly<
-    Record<string, ReactNode | undefined>
-  >
   const isDisabled = (id: string) =>
     typeof disabled === 'boolean'
       ? disabled

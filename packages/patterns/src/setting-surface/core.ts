@@ -46,7 +46,7 @@ export interface SettingsFieldsProps<S extends AnySettingsSchema> {
   defaultValue?: SettingsValue<S>
   /** Phosphor icons by the names the schema uses, taking precedence over the vocabulary's `propertyIcons`; an unknown name renders no icon. */
   icons?: SettingsIconMap
-  /** Called only when a field's value differs from the current one: a switch or a select at once, an input on blur or Enter (Escape restores it). */
+  /** Called only when a field's value differs from the current one, or when a refused field goes back to it: a switch or a select at once, an input on blur or Enter (Escape restores it). */
   onValueChange?: (
     next: SettingsValue<S>,
     details: SettingsChangeDetails<S>,

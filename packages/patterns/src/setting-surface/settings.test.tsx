@@ -234,3 +234,26 @@ test('disabled takes every field or the ones it names', async () => {
   )
   expect(isBaseDisabled()).toBe(true)
 })
+
+test('a refused field reports going back to its value, so the refusal can go', async () => {
+  const onValueChange = mock()
+  await draw(
+    <SettingsFields
+      errors={{ days: 'Refused.' }}
+      onValueChange={onValueChange}
+      schema={reimbursement}
+      value={reimbursement.defaults}
+    />,
+  )
+  const days = screen.getByRole<HTMLInputElement>('textbox', {
+    name: 'Refund (days)',
+  })
+  await act(async () => fireEvent.change(days, { target: { value: 'ten' } }))
+  await act(async () => fireEvent.keyDown(days, { key: 'Escape' }))
+
+  expect(days.value).toBe('')
+  expect(onValueChange).toHaveBeenCalledTimes(1)
+  expect(onValueChange).toHaveBeenCalledWith(reimbursement.defaults, {
+    id: 'days',
+  })
+})
