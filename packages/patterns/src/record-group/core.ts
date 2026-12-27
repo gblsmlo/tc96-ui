@@ -11,6 +11,7 @@ import type { PersonPropertyOption } from '../properties/display/person/person-o
 import type { PropertyIcon } from '../properties/shared/property-catalog'
 import type { SchedulePropertyLabels } from '../properties/shared/property-labels'
 import type {
+  RecordGroupActionIdOf,
   RecordGroupDefinition,
   RecordGroupFieldIdOf,
   RecordGroupIconName,
@@ -85,6 +86,15 @@ export interface RecordGroupActionProps extends Omit<
   label: string
 }
 
+export interface RecordGroupActionMenuOption {
+  /** Renders an icon before the label. */
+  icon?: PropertyIcon
+  /** Sets the text of the option. */
+  label: string
+  /** Identifies the option in `onSelect`. */
+  value: string
+}
+
 export interface RecordGroupActionMenuItem {
   /** Marks a command that deletes or cannot be undone. */
   destructive?: boolean
@@ -94,6 +104,12 @@ export interface RecordGroupActionMenuItem {
   id: string
   /** Sets the text of the item. */
   label: string
+  /** Locks the item, which stays in the menu. */
+  disabled?: boolean
+  /** Makes the item a submenu where one option is chosen. */
+  options?: readonly RecordGroupActionMenuOption[]
+  /** Sets the chosen option of `options`. */
+  value?: string | null
 }
 
 export interface RecordGroupActionMenuSeparator {
@@ -110,8 +126,8 @@ export interface RecordGroupActionMenuProps {
   items: readonly (RecordGroupActionMenuItem | RecordGroupActionMenuSeparator)[]
   /** Names the button and the menu. */
   label: string
-  /** Called with the `id` of the chosen item. */
-  onSelect: (id: string) => void
+  /** Called with the `id` of the chosen item, and with the option chosen in an item with `options`. */
+  onSelect: (id: string, value?: string) => void
 }
 
 export type RecordGroupFilterOption = ViewSettingsOption
@@ -241,6 +257,8 @@ export interface RecordGroupViewLabels {
   filters: string
   /** Names the actions menu of a list item, followed by the item title. */
   itemActions: string
+  /** Names the checkbox of a list item, followed by the item title. */
+  itemCheck?: string
   /** Names the status announced while `loading`. */
   loading: string
   /** Shows when the active filters leave nothing to list. */
@@ -264,10 +282,12 @@ export interface RecordGroupViewProps<
   defaultOpen?: boolean
   /** Texts of the property displays of a `fields` schema, by display. */
   displayLabels?: RecordGroupDisplayLabels
-  /** Renders an alert in place of the entries. */
+  /** Renders an alert above the entries, or in their place when there are none. */
   error?: string
   /** Selected filter values, by filter id of the schema. */
   filterValues?: RecordGroupFilterValues
+  /** Renders content at the end of the body, such as a button that loads more items or the totals of a list; it hides while `loading`. */
+  footer?: ReactNode
   /** Adds names to the icon names the vocabulary resolves; a name without a match renders no icon. */
   icons?: Readonly<Record<RecordGroupIconName, PropertyIcon>>
   /** Overrides the default English texts; the `labels` of the schema win over this prop. */
@@ -282,8 +302,10 @@ export interface RecordGroupViewProps<
   onAdd?: (itemId?: string) => void
   /** Called with the next filter values; the filter renders only when the schema has filters or sort options. */
   onFilterValuesChange?: (values: RecordGroupFilterValues) => void
-  /** Called with the id of a list item and of the action chosen on it; without it no item action renders. */
-  onItemAction?: (itemId: string, actionId: string) => void
+  /** Called with the id of a list item and of the action chosen on it, and with the option chosen in an action with `options`; without it no item action renders. */
+  onItemAction?: (itemId: string, actionId: string, value?: string) => void
+  /** Called with the id of a list item and the next state of its checkbox; without it the checkboxes are read-only. */
+  onItemCheckedChange?: (itemId: string, checked: boolean) => void
   /** Called with the id of a list item that has no `href`; without it such an item is not a button. */
   onItemOpen?: (itemId: string) => void
   /** Called when the group asks to open or close. */
@@ -299,9 +321,14 @@ export interface RecordGroupViewProps<
   onViewAll?: () => void
   /** Controls whether the group is open. */
   open?: boolean
-  /** Options that come from the server, by field id; they win over the options of the schema. */
+  /** Options that come from the server, by field id or by the id of an item action; they win over the options of the schema. */
   options?: Readonly<
-    Partial<Record<RecordGroupFieldIdOf<S>, readonly PersonPropertyOption[]>>
+    Partial<
+      Record<
+        RecordGroupActionIdOf<S> | RecordGroupFieldIdOf<S>,
+        readonly PersonPropertyOption[]
+      >
+    >
   >
   /** Renders the element of a list item with `href`; an `a` by default. */
   renderLink?: (href: string) => ReactElement
@@ -320,6 +347,7 @@ export interface RecordGroupViewProps<
 export {
   countRecordGroupValue,
   defineRecordGroup,
+  type RecordGroupActionIdOf,
   type RecordGroupAddItemDefinition,
   type RecordGroupAddSeparatorDefinition,
   type RecordGroupAppearance,
@@ -342,6 +370,7 @@ export {
   type RecordGroupItemActionDefinition,
   type RecordGroupListDefinition,
   type RecordGroupListItem,
+  type RecordGroupListSectionDefinition,
   type RecordGroupMetricDefinition,
   type RecordGroupMetricsDefinition,
   type RecordGroupMetricsValue,

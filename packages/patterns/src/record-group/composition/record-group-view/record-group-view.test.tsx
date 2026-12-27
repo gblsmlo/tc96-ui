@@ -336,3 +336,89 @@ test('a multiline text keeps its line breaks and takes no edit', () => {
   )
   expect(screen.queryByRole('textbox')).toBeNull()
 })
+
+describe('list rows with a state', () => {
+  test('the checkbox reports the item and strikes the checked one', () => {
+    const onItemCheckedChange = mock()
+    render(
+      <RecordGroupView
+        onItemCheckedChange={onItemCheckedChange}
+        onItemOpen={() => undefined}
+        schema={listSchema}
+        value={[
+          { ...invoice, checked: false },
+          { checkDisabled: true, checked: true, id: 'paid', title: 'Paid' },
+        ]}
+      />,
+    )
+    const open = screen.getByRole('checkbox', { name: 'Complete: Invoice 118' })
+    const done = screen.getByRole('checkbox', { name: 'Complete: Paid' })
+    fireEvent.click(open)
+
+    expect(onItemCheckedChange).toHaveBeenCalledTimes(1)
+    expect(onItemCheckedChange).toHaveBeenCalledWith('invoice', true)
+    expect(done.getAttribute('aria-disabled')).toBe('true')
+    expect(screen.getByText('Paid').className).toContain('line-through')
+    expect(screen.getByText('Invoice 118').className).not.toContain(
+      'line-through',
+    )
+  })
+
+  test('a pending item locks its actions', () => {
+    render(
+      <RecordGroupView
+        onItemAction={() => undefined}
+        schema={actionsSchema}
+        value={[{ ...invoice, pending: true }]}
+      />,
+    )
+
+    expect(
+      screen
+        .getByRole('button', { name: 'Actions: Invoice 118' })
+        .hasAttribute('disabled'),
+    ).toBe(true)
+  })
+
+  test('sections hold their items after the loose ones, and an empty one is left out', () => {
+    render(
+      <RecordGroupView
+        schema={{
+          ...listSchema,
+          sections: [
+            { id: 'parties', label: 'Parties' },
+            { id: 'appeals', label: 'Appeals' },
+          ],
+        }}
+        value={[
+          { id: 'ada', section: 'parties', title: 'Ada' },
+          invoice,
+          { id: 'acme', section: 'parties', title: 'Acme' },
+        ]}
+      />,
+    )
+
+    expect(
+      screen
+        .getAllByRole('heading', { level: 3 })
+        .map(({ textContent }) => textContent),
+    ).toEqual(['Parties2'])
+    expect(
+      [
+        ...document.querySelectorAll('[data-slot="record-group-item-title"]'),
+      ].map(({ textContent }) => textContent),
+    ).toEqual(['Invoice 118', 'Ada', 'Acme'])
+  })
+
+  test('the footer follows the items', () => {
+    render(
+      <RecordGroupView
+        footer={<button type="button">Load more</button>}
+        schema={listSchema}
+        value={[invoice]}
+      />,
+    )
+
+    expect(screen.queryByRole('button', { name: 'Load more' })).not.toBeNull()
+  })
+})

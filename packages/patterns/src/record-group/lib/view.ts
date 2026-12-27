@@ -6,13 +6,14 @@ import type {
   RecordGroupTone,
 } from './record-group-schema'
 
-export const defaultRecordGroupViewLabels: RecordGroupViewLabels = {
+export const defaultRecordGroupViewLabels: Required<RecordGroupViewLabels> = {
   add: 'Add',
   clearFilters: 'Clear filters',
   empty: 'Nothing here yet',
   filter: 'Filter',
   filters: 'Filters',
   itemActions: 'Actions',
+  itemCheck: 'Complete',
   loading: 'Loading',
   noMatches: 'Nothing matches the filters',
   sort: 'Sort',

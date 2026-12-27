@@ -206,6 +206,31 @@ export const linkedRecordsValue: RecordGroupValue<typeof linkedRecordsSchema> =
     },
   ]
 
+export const todoSchema = defineRecordGroup({
+  actions: [
+    {
+      id: 'queue',
+      label: 'Move to',
+      options: [
+        { label: 'This week', value: 'week' },
+        { label: 'Later', value: 'later' },
+      ],
+    },
+  ],
+  display: 'list',
+  title: 'To do',
+})
+
+export const todoValue: RecordGroupValue<typeof todoSchema> = [
+  {
+    actionValues: { queue: 'later' },
+    checked: false,
+    href: '#draft',
+    id: 'draft',
+    title: 'Review the draft',
+  },
+]
+
 export const singleActionSchema = defineRecordGroup({
   actions: [{ icon: 'link', id: 'copy', label: 'Copy link' }],
   display: 'list',
