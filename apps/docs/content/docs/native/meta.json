@@ -17,10 +17,16 @@
     "text",
     "toggle-group",
     "---Patterns---",
+    "checkbox-card",
     "list",
     "record-dialog",
     "record-group",
+    "search-input",
     "select-property",
-    "state-surface"
+    "settings",
+    "state-surface",
+    "status-badge",
+    "status-list",
+    "wizard"
   ]
 }

@@ -164,7 +164,7 @@ Gate: cada componente `native` tem teste, história e página.
 | --- | --- | --- |
 | 1 | StateSurface, List | a lista de tarefas mobile desenha à mão o erro, o vazio e a linha |
 | 1 | RecordGroup, SelectProperty, RecordDialog | a web dos três os importa |
-| 2 (proposed) | StatusBadge, CheckboxCard, SettingsSection e SettingsRow, StatusList, SearchInput, Wizard | encaixam, mas nenhum dos três apps os importa direto |
+| 2 | StatusBadge, CheckboxCard, SettingsSection e SettingsRow, StatusList, SearchInput, Wizard | encaixam, mas nenhum dos três apps os importa direto (dono, 2026-12-27) |
 | 3 (proposed) | Checklist, Chat, Composer, Activity | encaixam em parte e pedem desenho próprio; entram quando um app pedir |
 
 Ficam de fora (proposed):
@@ -178,6 +178,12 @@ Decisões do lote 1:
 - `RecordDialog` ocupa a tela e tem os botões no topo. No Android, os eventos do teclado vêm da janela do app, e não da janela do `Modal` (`ReactRootView.java:934-977`, React Native 0.88.2), então nada garante um rodapé acima do teclado.
 - Não há ícone padrão: uma biblioteca de ícones pediria `react-native-svg`, uma dependência nova.
 - `RecordDialogCreateMore` ficou de fora: pede `Switch`, que o `native` ainda não tem.
+
+Decisões do lote 2:
+
+- `Wizard` mostra os passos em uma barra e só o título do atual: a lista de passos da web ocuparia a tela.
+- `Wizard` não tem o `event.preventDefault()` da web: quem segura a pessoa em um passo é o `value` controlado.
+- `SettingsSection` ficou sem os campos por schema e sem o grupo que abre e fecha.
 
 Gate: cada pattern `native` tem teste, história e página.
 

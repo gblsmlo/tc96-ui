@@ -14,7 +14,8 @@
 - The props of a component extend its contract in `@tc96/core/contracts/*`, and its variant classes are typed by the contract names.
 - A pattern imports components, `internal/` and other patterns; a component never imports a pattern (`bun run lint`).
 - A form that opens over the screen keeps its buttons at the top, as `RecordDialog` does: on Android the keyboard events come from the window of the app, not from the one of the `Modal`.
-- An icon comes from the caller: the package has no icon library.
+- An icon comes from the caller: the package has no icon library. A few signs, such as the check of `Checkbox`, are drawn with borders.
+- A list with lines between its rows uses `Divided` (`src/internal/divided.tsx`), since React Native has no `divide-y`.
 - It imports only `utils` and `core`: no web layer, React DOM or Base UI (`bun run lint`, INV-2).
 - A control gives its text color through `TextClassContext`, since React Native text inherits no color from a view.
 - A control answers touches over at least 44 points (`src/internal/touch-inset.ts`). A parent that clips its children, such as one with `overflow-hidden` or a scroll view, cuts that area.
