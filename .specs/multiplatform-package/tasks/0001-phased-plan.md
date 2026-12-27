@@ -18,7 +18,7 @@ inputs: .specs/adr/0016-multiplatform-package.md (Accepted); docs/architecture/t
 | `README.md` | apresenta o tc96 como código copiado, não dependência (`:24`, `:36`) |
 | `packages/ui/package.json` | até 2026-12-21, a casca de symlinks e o `ui.manifest.json`; desde a fase 3, o pacote publicado `@tc96/ui` |
 
-Sete fases, de 0 a 6. Uma fase só começa quando o gate das fases de que ela depende passou. A divisão das variantes dos primitivos em arquivo próprio fica fora deste plano, por decisão do dono (2026-12-20). Gates e dependências além da Fase 0 são (proposed).
+Oito fases, de 0 a 7. Uma fase só começa quando o gate das fases de que ela depende passou. A divisão das variantes dos primitivos em arquivo próprio fica fora deste plano, por decisão do dono (2026-12-20). Gates e dependências além da Fase 0 são (proposed).
 
 ### Visão geral
 
@@ -31,6 +31,7 @@ Sete fases, de 0 a 6. Uma fase só começa quando o gate das fases de que ela de
 | 4 | Consumidores e CLI no modelo de pacote; documentação reescrita | 3 | D1 |
 | 5 | Piloto `native` | 3 | D5, D9 |
 | 6 | Expansão do `native` | 5 | D5 |
+| 7 | Patterns no `native` | 6 | D5 |
 
 As Fases 1 e 2 podem correr em paralelo: uma mexe em `packages/themes`, a outra no código sem React. As Fases 4 e 5 também, depois da 3.
 
@@ -152,6 +153,33 @@ A fase é feita na branch `feat/native`, com um PR por etapa contra ela; `feat/n
 - Uma página por componente na documentação, em `apps/docs/content/docs/native/`. O Storybook para React Native veio para a fase 5 (ADR 0035).
 
 Gate: cada componente `native` tem teste, história e página.
+
+### Fase 7 — Patterns no `native`
+
+- Só os patterns que se encaixam no celular (dono, 2026-12-27). Ficam em `packages/native/src/patterns/` e saem em `@tc96/ui/native`.
+- Encaixa o que cabe em uma coluna, funciona só com o toque e não pede dependência nova.
+- Fonte da ordem, lida em 2026-12-27: o que a web de `tc96-mono`, `finple` e `tagarella` importa, e o que as telas mobile dos três desenham à mão.
+
+| Lote | Patterns | Por quê |
+| --- | --- | --- |
+| 1 | StateSurface, List | a lista de tarefas mobile desenha à mão o erro, o vazio e a linha |
+| 1 | RecordGroup, SelectProperty, RecordDialog | a web dos três os importa |
+| 2 (proposed) | StatusBadge, CheckboxCard, SettingsSection e SettingsRow, StatusList, SearchInput, Wizard | encaixam, mas nenhum dos três apps os importa direto |
+| 3 (proposed) | Checklist, Chat, Composer, Activity | encaixam em parte e pedem desenho próprio; entram quando um app pedir |
+
+Ficam de fora (proposed):
+
+- `app-shell`, `navbar`, `page`, `side-panel`, `header-shared`, `layout-shared` e `record-preview`: no celular, a moldura e a troca de tela são do navegador do app.
+- `data-table`, `data-grid`, `kanban`, `gallery`, `calendar-view`, `flow`, `command` e as barras de `collection`: pedem tela larga, arrastar ou teclado.
+- `charts`, `widgets` e `rich-text-editor`: pedem dependência nativa nova.
+
+Decisões do lote 1:
+
+- `RecordDialog` ocupa a tela e tem os botões no topo. No Android, os eventos do teclado vêm da janela do app, e não da janela do `Modal` (`ReactRootView.java:934-977`, React Native 0.88.2), então nada garante um rodapé acima do teclado.
+- Não há ícone padrão: uma biblioteca de ícones pediria `react-native-svg`, uma dependência nova.
+- `RecordDialogCreateMore` ficou de fora: pede `Switch`, que o `native` ainda não tem.
+
+Gate: cada pattern `native` tem teste, história e página.
 
 ### Documentação
 
