@@ -7,7 +7,7 @@ import { recordGroupShellClassName } from '../../../record-group/lib/variants'
 import type { ActivityProps } from '../../core'
 import { ActivityTitleContext } from '../../store/activity-title'
 
-/** The root of the feed: a `section` named by the `h2` of its `ActivityHeader`, or by `aria-label`. `plain` has no frame and no gutter; `card` is a flat muted panel on the COSS `Card`. */
+/** The root of the feed: a `section` named by the `h2` of its `ActivityHeader`, or by `aria-label`. `plain` has no frame and no gutter; `card` is the COSS `Card`, in the shell of `RecordGroup`. */
 export function Activity({
   'aria-label': ariaLabel,
   children,

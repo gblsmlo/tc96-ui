@@ -62,7 +62,7 @@ export function RecordGroupHeader({
         className="min-w-0 break-words"
         foreground="inherit"
         size="sm"
-        weight="medium"
+        weight="semibold"
       >
         {title}
       </Text>

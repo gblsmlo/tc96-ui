@@ -66,7 +66,7 @@ export {
 } from './lib/activity-schema'
 
 export interface ActivityProps extends ComponentProps<'section'> {
-  /** Sets the surface: `"plain"` has no frame and no gutter, `"card"` is a flat muted panel. */
+  /** Sets the surface: `"plain"` has no frame and no gutter, `"card"` is the surface of a `Card`. */
   variant?: ActivityVariant
 }
 
