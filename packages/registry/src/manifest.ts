@@ -33,6 +33,7 @@ export const patternNames = [
   'list',
   'charts',
   'page',
+  'side-panel',
   'app-shell',
   'navbar',
 ] as const
@@ -67,6 +68,7 @@ export const patternSources: Record<PatternName, string> = {
   'chat-conversation': 'chat/conversation',
   list: 'list',
   page: 'page',
+  'side-panel': 'side-panel',
   'app-shell': 'app-shell',
   navbar: 'navbar',
 }

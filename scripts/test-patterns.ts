@@ -35,6 +35,7 @@ for (const path of [
   'rich-text-editor',
   'search-input',
   'setting-surface',
+  'side-panel',
   'state-surface',
   'status-list',
   'widgets',

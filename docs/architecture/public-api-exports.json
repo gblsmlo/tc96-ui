@@ -902,6 +902,13 @@
     "chartColor"
   ],
   "page": ["PageFrame", "PageFrameProps", "SingleShell", "SingleShellProps"],
+  "side-panel": [
+    "SidePanel",
+    "SidePanelProps",
+    "SidePanelResize",
+    "SidePanelSide",
+    "SidePanelVariant"
+  ],
   "app-shell": [
     "AppShell",
     "AppShellBackButton",
@@ -2078,6 +2085,11 @@
     "ShellUsage",
     "ShellUser",
     "ShellWorkspace",
+    "SidePanel",
+    "SidePanelProps",
+    "SidePanelResize",
+    "SidePanelSide",
+    "SidePanelVariant",
     "SingleShell",
     "SingleShellProps",
     "SlashMenuBlock",
