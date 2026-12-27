@@ -17,6 +17,8 @@
       "@tc96/primitives/hooks/*": ["./packages/primitives/src/hooks/*"],
       "@tc96/primitives/lib/*": ["./packages/primitives/src/lib/*"],
       "@tc96/primitives/*": ["./packages/primitives/src/components/*"],
+      "@tc96/native": ["./packages/native/src/index.ts"],
+      "@tc96/native/themes": ["./packages/native/src/themes-entry.ts"],
       "@tc96/patterns": ["./packages/patterns/src/index.ts"],
       "@tc96/patterns/*": ["./packages/patterns/src/*"],
       "@tc96/blocks/*": ["./packages/blocks/src/*"]
