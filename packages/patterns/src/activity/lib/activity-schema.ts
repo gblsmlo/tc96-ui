@@ -40,7 +40,17 @@ export interface ActivityLabels {
   readonly filter: string
   readonly filterSection?: string
   readonly kind?: { readonly [K in ActivityKind]: string }
+  /** Names the button that marks everything as read. */
+  readonly markRead?: string
+  /** Takes the place of the time in a comment on its way to the server. */
+  readonly sending?: string
   readonly title: string
+  /** Names the group of what is new since the last visit. */
+  readonly unread?: string
+  /** The badge after the title; `{count}` is how many are new. */
+  readonly unreadCount?: { readonly one: string; readonly other: string }
+  /** Names a run of folded updates, always two or more; `{count}` is how many and `{actors}` who made them. */
+  readonly updates?: string
 }
 
 export interface ActivityConnectorDefinition {
@@ -151,6 +161,8 @@ export interface ActivityCommentEntry extends ActivityEntryBase {
   readonly body: string
   readonly edited?: boolean
   readonly kind: 'comment'
+  /** Shows `labels.sending` in place of the time, while the server has not confirmed the comment. */
+  readonly pending?: boolean
   /** Answers to this comment, oldest first, drawn under it; one level only, so the replies of a reply are ignored. */
   readonly replies?: readonly ActivityCommentEntry[]
   readonly verb?: string
