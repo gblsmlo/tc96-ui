@@ -1,5 +1,11 @@
 # @tc96/ui
 
+## 0.37.1
+
+### Patch Changes
+
+- 6655041: Mod+Enter submits a `RecordDialog` while the focus is on a button of its footer. It did nothing there, such as after a click on the button of the next step.
+
 ## 0.37.0
 
 ### Minor Changes
