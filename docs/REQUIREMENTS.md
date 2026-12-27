@@ -125,6 +125,8 @@ use; its guide says when to reach for it. `es-toolkit`, `ts-pattern` and
 | react-native | 0.88.2 | `packages/native`, `apps/storybook-native`; optional peer of `@tc96/ui` | [ADR 0035](../.specs/adr/0035-native-pilot-baseline.md) |
 | expo | 58.1.5 | `apps/storybook-native` | [ADR 0035](../.specs/adr/0035-native-pilot-baseline.md) |
 | uniwind | 1.14.1 | `packages/native`, `apps/storybook-native`; optional peer of `@tc96/ui` | [ADR 0035](../.specs/adr/0035-native-pilot-baseline.md) |
+| expo-router | 58.1.2 | `packages/native`, `apps/storybook-native`; optional peer of `@tc96/ui` | [ADR 0036](../.specs/adr/0036-native-shell-on-expo-router.md) |
+| react-native-screens | 4.31.0 | `packages/native`, `apps/storybook-native`; optional peer of `@tc96/ui` | [ADR 0036](../.specs/adr/0036-native-shell-on-expo-router.md) |
 
 ## Consumers
 

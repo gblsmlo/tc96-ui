@@ -18,7 +18,7 @@ inputs: .specs/adr/0016-multiplatform-package.md (Accepted); docs/architecture/t
 | `README.md` | apresenta o tc96 como código copiado, não dependência (`:24`, `:36`) |
 | `packages/ui/package.json` | até 2026-12-21, a casca de symlinks e o `ui.manifest.json`; desde a fase 3, o pacote publicado `@tc96/ui` |
 
-Oito fases, de 0 a 7. Uma fase só começa quando o gate das fases de que ela depende passou. A divisão das variantes dos primitivos em arquivo próprio fica fora deste plano, por decisão do dono (2026-12-20). Gates e dependências além da Fase 0 são (proposed).
+Nove fases, de 0 a 8. Uma fase só começa quando o gate das fases de que ela depende passou. A divisão das variantes dos primitivos em arquivo próprio fica fora deste plano, por decisão do dono (2026-12-20). Gates e dependências além da Fase 0 são (proposed).
 
 ### Visão geral
 
@@ -32,6 +32,7 @@ Oito fases, de 0 a 7. Uma fase só começa quando o gate das fases de que ela de
 | 5 | Piloto `native` | 3 | D5, D9 |
 | 6 | Expansão do `native` | 5 | D5 |
 | 7 | Patterns no `native` | 6 | D5 |
+| 8 | Shell e navegação no `native` | 7 | D5 |
 
 As Fases 1 e 2 podem correr em paralelo: uma mexe em `packages/themes`, a outra no código sem React. As Fases 4 e 5 também, depois da 3.
 
@@ -170,7 +171,7 @@ Gate: cada componente `native` tem teste, história e página.
 
 Ficam de fora (proposed):
 
-- `app-shell`, `navbar`, `page`, `side-panel`, `header-shared`, `layout-shared` e `record-preview`: no celular, a moldura e a troca de tela são do navegador do app.
+- `navbar`, `page`, `side-panel`, `header-shared`, `layout-shared` e `record-preview`: no celular, a moldura e a troca de tela são do navegador do app.
 - `data-table`, `data-grid`, `kanban`, `gallery`, `calendar-view`, `flow`, `command` e as barras de `collection`: pedem tela larga, arrastar ou teclado.
 - `charts`, `widgets` e `rich-text-editor`: pedem dependência nativa nova.
 
@@ -187,6 +188,18 @@ Decisões do lote 2:
 - `SettingsSection` ficou sem os campos por schema e sem o grupo que abre e fecha.
 
 Gate: cada pattern `native` tem teste, história e página.
+
+### Fase 8 — Shell e navegação no `native`
+
+- A moldura do app com a navegação do sistema, pelo Expo Router (dono, 2026-12-27; [ADR 0036](../../adr/0036-native-shell-on-expo-router.md)). Sai em `@tc96/ui/native/router`.
+
+| Lote | Patterns | Por quê |
+| --- | --- | --- |
+| 1 | ShellTheme, ShellTabs, ShellStack, ShellScreen | os três apps já usam o Expo Router, com uma pilha de telas sem as cores do tema |
+
+- As histórias rodam um app do Expo Router em memória, com o `ExpoRoot`, sem uma pasta de rotas.
+
+Gate: abas, pilha, folha e tela conferidas no celular, nos dois temas.
 
 ### Documentação
 
