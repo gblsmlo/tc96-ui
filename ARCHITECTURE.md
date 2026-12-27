@@ -17,6 +17,7 @@ A layer may import only the layers on its right. The allowed imports are the `im
 | `ui` (primitives) | `packages/primitives` | `utils`, `core` |
 | `patterns` | `packages/patterns` | primitives, `utils`, `core` |
 | `blocks` | `packages/blocks` | patterns, primitives, `utils`, `core` |
+| `native` | `packages/native` | `utils`, `core` |
 | `tokens` | `packages/tokens` | nothing |
 | `themes` | `packages/themes` | `tokens` |
 | `registry` | `packages/registry` | `themes` |
@@ -27,8 +28,9 @@ utils, core  →  primitives  →  patterns  →  blocks
 
 Facts that complete the direction (`bunfig.toml`):
 
-- `@tc96/ui` is the published facade and sits outside this chain. Its three entries are layers of their own: `tokens` imports only `themes`; `core` imports only `core` and `themes`; `web` imports only primitives and patterns. No workspace imports `@tc96/ui`: any such import fails.
+- `@tc96/ui` is the published facade and sits outside this chain. Its four entries are layers of their own: `tokens` imports only `themes`; `core` imports only `core` and `themes`; `web` imports only primitives and patterns; `native` imports only `native`. No workspace imports `@tc96/ui`: any such import fails.
 - `utils`, `core` and the `tokens` and `core` entries of `@tc96/ui` are React-free; React, Base UI and React Native imports fail there.
+- `native` holds the React Native components and imports no web layer, React DOM or Base UI ([ADR 0035](.specs/adr/0035-native-pilot-baseline.md)).
 - `@xyflow/react` is imported only inside `packages/patterns/src/flow/canvas`.
 - The import graph of the linted files has no cycle. Side-effect imports (`import './x'`), type-only imports and cycles closed by `import()` are not reported.
 
@@ -45,6 +47,7 @@ No script checks these either: theme overrides on COSS components and `compositi
 Consumers sit above the layers and are never imported by them:
 
 - `apps/storybook` imports the layers from source to develop and test them.
+- `apps/storybook-native` shows the stories of `packages/native` on a phone.
 - `apps/example` imports `@tc96/ui`. The consumer tests copy it, install the packed `@tc96/ui` and the packed `@tc96/cli`, and run `tc96 add` in the copy (`apps/example/README.md`).
 - `apps/docs` is the docs site and imports no workspace package.
 
@@ -57,29 +60,31 @@ Consumers sit above the layers and are never imported by them:
 | Layer import direction, React-free layers, `@xyflow/react` only in `patterns/flow/canvas`, no import of `@tc96/ui`, no DOM module in the `core` entry of `@tc96/ui`, no cycle, no `@/` alias | `bun lint`, `bunfig.toml` | `bun run lint:ci` |
 | `core` compiles without DOM types | `packages/core/tsconfig.core.json` | `bun run core:check` |
 | Types of the packages and scripts | `tsc --noEmit` on `tsconfig.json` | `bun run typecheck` |
+| Types of `native`, its stories and its Storybook, without DOM types | `packages/native/tsconfig.json`, `apps/storybook-native/tsconfig.json` | `bun run native:typecheck` |
 | The primitives folder and `ui.manifest.json` list the same files | `scripts/check-coss.ts` | `bun run ui-registry:check` |
 | Status, priority, property labels and icons come from the vocabulary | `scripts/check-vocabulary.ts`, `scripts/vocabulary-exceptions.json` | `bun run vocabulary:check` |
 | Dates are formatted only by `formatDate` of `@tc96/core/helpers/date` | `scripts/check-dates.ts`, `scripts/date-exceptions.json` | `bun run dates:check` |
 | A data domain block is a React-free definition, a parts map and a thin component that mounts `Collection` | `scripts/check-domains.ts`, `scripts/domain-exceptions.json` | `bun run domains:check` |
 | The name, number, folder, story, graph and imports of a block follow `BLOCK-*` | `scripts/check-blocks.ts`, `scripts/block-exceptions.json` | `bun run blocks:check` |
 | Agent skills name no Storybook, need no checkout, link to existing files and have valid frontmatter | `scripts/check-skills.ts` | `bun run skills:check` |
-| The generated theme CSS of `apps/example` matches the presets | `packages/themes/scripts/build-themes.ts --check` | `bun run themes:check` |
+| The generated themes of `apps/example` and `packages/native` match the presets | `packages/themes/scripts/build-themes.ts --check` | `bun run themes:check` |
 | Public exports of the patterns and blocks, and the export keys of `@tc96/ui`, do not shrink against the recorded baselines | `scripts/verify-public-api.ts`, `docs/architecture/public-api-exports.json`, `docs/architecture/ui-package-exports.json` | `bun run public-api:check` |
 | The `dist/cli` tarball holds the expected files and depends on no private package | `scripts/pack-check.ts` | `bun run pack:check` |
 | The `dist/ui` tarball holds only built files, has no root entry, and its `core` entry imports no package | `scripts/pack-check.ts ui` | `bun run ui:pack:check` |
 | The packed `@tc96/ui` installs, typechecks and bundles in an app outside the repository | `scripts/test-consumer-package.ts` | `bun run test:consumer:package` |
+| The packed `@tc96/ui/native` typechecks and bundles in an Expo app outside the repository | `scripts/test-consumer-native.ts` | `bun run test:consumer:native` |
 | The packed CLI installs every block in the example consumer and refuses primitives and patterns | `scripts/test-consumer-registry.ts` | `bun run test:consumer:registry` |
-| Unit tests of each layer | `bun test --isolate` | `bun run test` |
+| Unit tests of each layer | `bun test --isolate`; Jest in `packages/native` | `bun run test` |
 | Formatting | `bun fmt`, `bunfig.toml` | `bun run format:check` |
 | Lint: `scripts`, `packages/*/src`, `packages/themes/scripts` | `bun lint`, `bunfig.toml` | `bun run lint:ci` |
 
 Where each runs:
 
-- Pre-push hook: `bun run ci:static` (`lefthook.yml` extends `node_modules/@tc96/ci-kit/hooks/lefthook.yml`). It runs `ui-registry:check`, `vocabulary:check`, `dates:check`, `domains:check`, `blocks:check`, `skills:check`, `themes:check`, `core:check` and `typecheck`. The `ci:affected` step only echoes a skip message.
+- Pre-push hook: `bun run ci:static` (`lefthook.yml` extends `node_modules/@tc96/ci-kit/hooks/lefthook.yml`). It runs `ui-registry:check`, `vocabulary:check`, `dates:check`, `domains:check`, `blocks:check`, `skills:check`, `themes:check`, `core:check`, `typecheck` and `native:typecheck`. The `ci:affected` step only echoes a skip message.
 - Pre-commit hook: `bun run ci:staged`, which formats and lints the staged files.
-- `.github/workflows/tooling.yml`, job `static`, on every pull request: `ui-registry:check`, `core:check`, `typecheck`, `format:check`, `lint:ci`, `storybook:typecheck`, `storybook:lint`, `build`, `ui:build` and `public-api:check`. Job `package`: `test:consumer:package` and `ui:pack:check`.
+- `.github/workflows/tooling.yml`, job `static`, on every pull request: `ui-registry:check`, `core:check`, `typecheck`, `native:typecheck`, `format:check`, `lint:ci`, `storybook:typecheck`, `storybook:lint`, `build`, `ui:build` and `public-api:check`. Job `package`: `test:consumer:package`, `test:consumer:native` and `ui:pack:check`.
 - `.github/workflows/tooling.yml`, job `release`, on a `chore/release-*` branch or by hand: `build`, `test:consumer:registry`, `test:consumer:ssr`, `bench:views` and `pack:check`.
-- `.github/workflows/unit.yml`, every pull request: `test:helpers`, `test:primitives`, `test:patterns`, `test:blocks` and `test:registry`. `test:themes` is not in it.
+- `.github/workflows/unit.yml`, every pull request: `test:helpers`, `test:primitives`, `test:patterns`, `test:blocks`, `test:registry` and `test:native`. `test:themes` is not in it.
 - `.github/workflows/storybook.yml`: the story tests and the Storybook and docs builds, only on a `chore/release-*` branch or by hand.
 - `.github/workflows/publish.yml`, on a push to `main` that changes `packages/ui/package.json` or by hand: the publish gates of both packages (`typecheck`, `test`, `public-api:check`, `test:consumer:package`, `pack:check` and `ui:pack:check`).
 - `vocabulary:check`, `dates:check`, `domains:check`, `blocks:check`, `skills:check` and `themes:check` run in the pre-push hook and in `bun run check`, and in no workflow.

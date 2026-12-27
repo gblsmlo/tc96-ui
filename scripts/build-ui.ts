@@ -25,7 +25,15 @@ import {
 const root = resolve('.')
 const output = join(root, uiDist)
 const exampleStyles = 'apps/example/packages/ui/src/styles.css'
-const peers = ['react', 'react-dom', '@base-ui/react', '@thesvg/icons']
+// Only an app that imports the native entry needs these (ADR 0035).
+const nativePeers = ['react-native', 'uniwind']
+const peers = [
+  'react',
+  'react-dom',
+  '@base-ui/react',
+  '@thesvg/icons',
+  ...nativePeers,
+]
 
 // A bundled chunk loses the directives of the modules inside it, so a chunk
 // that holds a client module is marked as client again for React Server
@@ -146,9 +154,11 @@ await writeFile(
       dependencies: pick([...imported].filter((name) => !peers.includes(name))),
       peerDependencies: {
         ...pick(peers.filter((name) => imported.has(name))),
-        'react-native': '>=0.81',
+        ...pick([...nativePeers]),
       },
-      peerDependenciesMeta: { 'react-native': { optional: true } },
+      peerDependenciesMeta: Object.fromEntries(
+        nativePeers.map((name) => [name, { optional: true }]),
+      ),
     },
     null,
     2,
@@ -193,7 +203,7 @@ await writeFile(
 tailwind(join(scratch, 'tokens.css'), join(output, 'tokens.css'))
 await writeFile(
   join(output, 'web/styles.input.css'),
-  `@import "tailwindcss";\n@import "./theme.css";\n\n${presetCss(resolvePreset(defaultPreset, defaultPreset), 'root')}\n`,
+  `@import "tailwindcss";\n@import "./theme.css";\n@source not "../../../packages/native";\n@source not "../../../apps/storybook-native";\n\n${presetCss(resolvePreset(defaultPreset, defaultPreset), 'root')}\n`,
 )
 tailwind(join(output, 'web/styles.input.css'), join(output, 'web/styles.css'))
 await rm(join(output, 'web/styles.input.css'))
@@ -205,6 +215,11 @@ for (const file of ['tokens.css', 'web/styles.css']) {
     `${header(file === 'tokens.css' ? 'every preset as CSS variables, the default also on :root' : 'precompiled styles for apps without Tailwind')}${await readFile(path, 'utf8')}`,
   )
 }
+
+await writeFile(
+  join(output, 'native/theme.css'),
+  await readFile('packages/native/src/theme.css'),
+)
 
 await writeFile(join(output, 'LICENSE'), await readFile('LICENSE'))
 await writeFile(
