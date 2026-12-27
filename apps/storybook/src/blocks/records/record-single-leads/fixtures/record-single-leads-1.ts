@@ -54,7 +54,7 @@ export const lead = {
   groups: {
     agenda: [
       {
-        badge: { label: 'Hoje', tone: 'warning' },
+        badge: { label: 'Hoje', status: 'warning' },
         checked: false,
         id: 'statement',
         section: 'upcoming',

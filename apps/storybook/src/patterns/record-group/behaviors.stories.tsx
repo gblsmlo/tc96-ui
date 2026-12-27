@@ -15,6 +15,7 @@ import {
   ComposedFilter,
   ContractRows,
   EditableRowsGroup,
+  historyFooter,
   linkedRecordsSchema,
   linkedRecordsValue,
   RecordGroupCanvas,
@@ -99,7 +100,7 @@ const closeMenus = async (user: User) => {
 }
 
 export const TitleClosesAndReopensTheGroup = meta.story({
-  args: { onOpenChange: fn() },
+  args: { footer: historyFooter, onOpenChange: fn() },
   play: async ({ args, canvas, userEvent }) => {
     await closeGroup(canvas, userEvent)
     await expect(titleOf(canvas)).toHaveAttribute('aria-expanded', 'false')
@@ -367,6 +368,7 @@ export const ScheduleReportsAnAllDayChange = meta.story({
 })
 
 export const FooterCannotBeFocusedWhileClosing = meta.story({
+  args: { footer: historyFooter },
   play: async ({ canvas, userEvent }) => {
     const footer = canvas.getByRole('button', { name: 'View history' })
     footer.focus()

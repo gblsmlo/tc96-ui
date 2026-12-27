@@ -171,7 +171,7 @@ export interface RecordGroupItemProps {
   href?: string
   /** Renders an icon before the title. */
   leading?: ReactNode
-  /** Renders text at the end of the row that describes it, such as a date, an amount or a `RecordStatusBadge`; it opens the row like the title does. */
+  /** Renders text at the end of the row that describes it, such as a date, an amount or a `StatusBadge`; it opens the row like the title does. */
   meta?: ReactNode
   /** Called when the row opens; without `href` or `render` the title is a button that covers the row. */
   onClick?: (event: MouseEvent<HTMLElement>) => void
@@ -183,15 +183,6 @@ export interface RecordGroupItemProps {
   trailing?: ReactNode
   /** Shows `trailing` only while the row is hovered or focused or its menu is open. A touch screen always shows it. */
   trailingOnHover?: boolean
-}
-
-export interface RecordStatusBadgeProps {
-  /** Sets the text of the badge. */
-  children: ReactNode
-  /** Adds classes to the badge. */
-  className?: string
-  /** Sets a custom color; without it the badge is neutral. */
-  color?: string
 }
 
 export interface RecordGroupSubgroupProps {

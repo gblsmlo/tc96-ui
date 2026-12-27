@@ -253,6 +253,7 @@ A block you already installed keeps working: nothing in your repository changes.
 - `finance-widget-8` (Asset Value Widget) left the catalog with no new name: one value with its change is a stat, not a widget. Build it as a `Widget` with `Amount` and `TrendIndicator` ([One widget surface](#14-one-widget-surface)). The numbers `finance-widget-9` and `-10` keep their names. Installed copies do not change.
 - `tasks-1` is now the tasks as a table and a board, and `tasks-2` as a list and a board. Both take the same props, show the sub-tasks of `subtasks` in every layout and have a toggle to complete each task in the table and the list; on the board, a task changes status by moving its card. The table that was in `tasks-2` is in `tasks-1`: `Tasks2`, `tasks2Definition` and `tasks2Parts` are `Tasks1`, `tasks1Definition` and `tasks1Parts` there. The list that was in `tasks-1` is in `tasks-2`. The view switcher has no icon. A stored state that names a layout the block no longer has starts from its default. Installed copies do not change.
 - `tasks-3` (Unassigned Tasks) left the catalog with no new name. `tasks-1` and `tasks-2` show a task with no one on it, but not the people who could take it, nor the `propose` and `withdraw` events. Installed copies do not change.
+- `record-group-1`, `record-group-2` and `record-group-3` left the catalog with no new name: use `RecordGroupView` of `@tc96/ui` with a schema. The schemas they brought are in [RECORD_GROUP_SCHEMAS.md](RECORD_GROUP_SCHEMAS.md), ready to copy, and the action icons `download`, `edit`, `pay` and `remove` come with the component. Two default texts differ: pass `labels={{ filters: 'Filtered by', viewAll: 'See all' }}` to keep the ones of the blocks. Installed copies do not change.
 - `view-settings-1` to `view-settings-5` left the catalog with no new name: the display menu is the `ViewSettings` pattern of `@tc96/ui`. Build `-1`, `-2` and `-4` with `ViewSettingsMenu` and a schema (no `modes` for the first, an `icon` or `appearance` in each option for the last), `-3` with `ViewSettings` and `modeLayout="stacked"`, and `-5` with `ViewSettingsMenuButton` and `ViewSettingsRadioMenu`. `Patterns/ViewSettings/Layouts` in Storybook shows the last three. A data block on `Collection` already draws the menu from its definition. Installed copies do not change.
 - The settings blocks set no maximum width: put them in a `PageFrame` with `container`, or in a `Container`. `settings-integration-8` is a table with no pages: `pageSize`, `pageSizeOptions`, `calls` and the labels `pagination` and `rowsPerPage` are gone. `settings-integration-1` has no alert (`failingTitle`, `failingDescription`) and `settings-account-4` saves the e-mail on blur or Enter (`emailSave`). Installed copies do not change.
 
@@ -364,6 +365,20 @@ import { FinanceWidget1 } from '@tc96/blocks/finance/widget/finance-widget-1'
 - `skeleton` is optional. `Widget` sets no width: its container decides it.
 - From `MetricWidget`: `label` is `title`, or your own text named by `aria-labelledby` in a narrow column; `trailing` is `action`, which needs `title`, or `actions` for a menu; `change`, `changeFormat` and `trendLabels` are `value`, `format` and `labels` of `TrendIndicator`; `lowerIsBetter` goes on `TrendIndicator`.
 - `WidgetPeriodToggle` now draws the `SegmentedControl`. It is still a group of buttons with `aria-pressed`, so a test that finds them by the `button` role does not change.
+
+## 15. One status badge
+
+The badge at the end of a row of `RecordGroup` and in a `badge` field is a `StatusBadge`. It takes `status`, not `tone` or a color, and `RecordStatusBadge` left `@tc96/ui`.
+
+| Before | Now |
+| --- | --- |
+| `tone: 'danger'` in a badge | `status: 'error'` |
+| `tone: 'info'` in a badge | `status: 'run'` for work in progress; no `status` for a text that is not a status |
+| `tone: 'neutral'` in a badge | `status: 'default'`, or none |
+| `tone: 'success'`, `tone: 'warning'` in a badge | `status: 'success'`, `status: 'warning'` |
+| `<RecordStatusBadge color="var(--success-foreground)">` | `<StatusBadge status="success">` |
+
+Every status but `default` shows its icon. The `tone` of a list item stays: it colors the icon at the start of the row.
 
 ## Checklist
 

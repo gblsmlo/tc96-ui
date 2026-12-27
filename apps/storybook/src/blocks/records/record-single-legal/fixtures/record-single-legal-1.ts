@@ -29,7 +29,7 @@ export const publications: readonly RecordSingleLegal1Publication[] = [
     division: '3ª Vara Cível, TJSP',
     id: 'evidence',
     publishedAt: '2026-11-17',
-    status: { label: 'Sem decisão', tone: 'warning' },
+    status: { label: 'Sem decisão', status: 'warning' },
     text: [
       parties,
       'Vistos. Especifiquem as partes, no prazo de 5 dias, as provas que pretendem produzir, dizendo o que cada uma vai demonstrar. Sem manifestação, o processo será julgado no estado em que se encontra. Intimem-se.',
@@ -171,7 +171,7 @@ export const lawsuit = {
     accountability: [],
     agenda: [
       {
-        badge: { label: '3 dias úteis', tone: 'warning' },
+        badge: { label: '3 dias úteis', status: 'warning' },
         icon: 'deadline',
         id: 'reply',
         section: 'upcoming',
@@ -249,7 +249,7 @@ export const lawsuit = {
     money: { ...money, expenses: 53100, refundable: 10500 },
     parties: [
       {
-        badge: { label: 'Cliente', tone: 'info' },
+        badge: { label: 'Cliente' },
         id: 'helena',
         text: 'Autora',
         title: 'Helena Siqueira',

@@ -1,3 +1,9 @@
+import {
+  CheckCircleIcon,
+  DownloadSimpleIcon,
+  PencilSimpleIcon,
+  TrashIcon,
+} from '@phosphor-icons/react'
 import { propertyIcons } from '@tc96/primitives/lib/vocabulary'
 import type { PropertyIcon } from '../../properties/shared/property-catalog'
 import type { RecordGroupViewLabels } from '../core'
@@ -31,13 +37,19 @@ const toneColors: Readonly<Record<RecordGroupTone, string | undefined>> = {
 export const recordGroupToneColor = (tone: RecordGroupTone | undefined) =>
   tone ? toneColors[tone] : undefined
 
+const defaultIcons: Readonly<Record<string, PropertyIcon>> = {
+  ...propertyIcons,
+  download: DownloadSimpleIcon,
+  edit: PencilSimpleIcon,
+  pay: CheckCircleIcon,
+  remove: TrashIcon,
+}
+
 export function resolveRecordGroupIcon(
   name: RecordGroupIconName | undefined,
   icons: Readonly<Record<string, PropertyIcon>> | undefined,
 ): PropertyIcon | undefined {
   if (name === undefined) return undefined
   if (icons && Object.hasOwn(icons, name)) return icons[name]
-  return Object.hasOwn(propertyIcons, name)
-    ? propertyIcons[name as keyof typeof propertyIcons]
-    : undefined
+  return Object.hasOwn(defaultIcons, name) ? defaultIcons[name] : undefined
 }

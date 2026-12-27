@@ -1,6 +1,6 @@
 import type { RecordSingleLabels } from '@tc96/blocks/records/shared/record-single/types'
 import { ptBRPropertyLabels } from '../../../../patterns/properties/properties-labels.ts'
-import { recordGroupLabels } from '../../record-group/fixtures/record-group-texts.ts'
+import { recordGroupLabels } from '../record-group-texts.ts'
 import { recordPropertiesDisplayLabels } from '../record-properties-texts.ts'
 
 export const recordSingleLabels: RecordSingleLabels = {

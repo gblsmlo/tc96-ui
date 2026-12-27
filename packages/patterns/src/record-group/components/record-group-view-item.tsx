@@ -12,12 +12,12 @@ import {
 import { RecordGroupAction } from '../composition/record-group-action/record-group-action'
 import { RecordGroupActionMenu } from '../composition/record-group-action-menu/record-group-action-menu'
 import { RecordGroupItem } from '../composition/record-group-item/record-group-item'
-import { RecordStatusBadge } from '../composition/record-status-badge/record-status-badge'
 import type { RecordGroupActionMenuItem, RecordGroupViewProps } from '../core'
 import type {
   RecordGroupListDefinition,
   RecordGroupListItem,
 } from '../lib/record-group-schema'
+import { StatusBadge } from '../../status-badge/components/status-badge'
 import { recordGroupToneColor, resolveRecordGroupIcon } from '../lib/view'
 import { RecordGroupMutedText } from './record-group-muted-text'
 
@@ -96,9 +96,7 @@ function ItemMeta({ badge, text, textTitle }: Readonly<RecordGroupListItem>) {
   return (
     <span className="flex min-w-0 items-center justify-end gap-2">
       {badge ? (
-        <RecordStatusBadge color={recordGroupToneColor(badge.tone)}>
-          {badge.label}
-        </RecordStatusBadge>
+        <StatusBadge status={badge.status}>{badge.label}</StatusBadge>
       ) : null}
       {text ? <RecordGroupMutedText text={text} title={textTitle} /> : null}
     </span>

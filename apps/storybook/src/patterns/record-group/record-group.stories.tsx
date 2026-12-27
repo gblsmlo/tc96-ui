@@ -9,7 +9,6 @@ import {
   RecordGroupRow,
   RecordGroupSubgroup,
   RecordGroupView,
-  RecordStatusBadge,
 } from '@tc96/patterns'
 import preview from '../../../.storybook/preview'
 import { RecordGroupCanvas, recordGroupArgs } from './record-group-fixtures'
@@ -28,7 +27,6 @@ const meta = preview.meta({
     RecordGroupRow,
     RecordGroupSubgroup,
     RecordGroupView,
-    RecordStatusBadge,
   },
   tags: ['autodocs'],
   title: 'Patterns/RecordGroup',

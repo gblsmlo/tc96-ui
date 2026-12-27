@@ -50,7 +50,7 @@ export const company = {
     },
     contracts: [
       {
-        badge: { label: 'Ativo', tone: 'success' },
+        badge: { label: 'Ativo', status: 'success' },
         id: 'advisory',
         text: '08/09/2026',
         title: 'Consultivo mensal 2026/018',
@@ -64,7 +64,7 @@ export const company = {
     installments,
     leads: [
       {
-        badge: { label: 'Em aberto', tone: 'info' },
+        badge: { label: 'Em aberto', status: 'run' },
         id: 'supplier',
         text: '12/11/2026',
         title: 'Rescisão com fornecedor',
@@ -73,7 +73,7 @@ export const company = {
     money,
     people: [
       {
-        badge: { label: 'Principal', tone: 'info' },
+        badge: { label: 'Principal' },
         id: 'caio',
         text: 'Sócio',
         title: 'Caio Ferraz',

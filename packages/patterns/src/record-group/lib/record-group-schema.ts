@@ -1,3 +1,4 @@
+import type { StatusType } from '../../status-badge/core'
 import type { PhoneCountryCode } from '../../properties/display/phone-input/countries'
 
 export type RecordGroupIconName = string
@@ -235,7 +236,8 @@ export type RecordGroupSchema<
 
 export interface RecordGroupBadgeValue {
   readonly label: string
-  readonly tone?: RecordGroupTone
+  /** What the status means; sets the color and the icon of the `StatusBadge`. */
+  readonly status?: StatusType
   readonly text?: string
 }
 
@@ -254,7 +256,7 @@ export interface RecordGroupListItem {
   readonly textTitle?: string
   readonly icon?: RecordGroupIconName
   readonly tone?: RecordGroupTone
-  readonly badge?: { readonly label: string; readonly tone?: RecordGroupTone }
+  readonly badge?: Omit<RecordGroupBadgeValue, 'text'>
   readonly href?: string
   readonly actions?: readonly string[]
   /** Names the item in its checkbox and its actions, in place of the title, when two items share one. */
