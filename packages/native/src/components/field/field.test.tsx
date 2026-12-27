@@ -5,6 +5,7 @@ import * as React from 'react'
 import { TextInput } from 'react-native'
 import { Checkbox } from '../checkbox'
 import { Input } from '../input'
+import { Select, SelectTrigger } from '../select'
 import * as field from './field'
 
 const { Field, FieldDescription, FieldError, FieldLabel } = field
@@ -109,5 +110,28 @@ describe('Field', () => {
     )
     await fireEvent.press(screen.getByText('Accept terms'))
     expect(onCheckedChange).not.toHaveBeenCalled()
+  })
+
+  test('the label of a control that is disabled on its own does nothing', async () => {
+    const onCheckedChange = jest.fn()
+    const onOpenChange = jest.fn()
+    await render(
+      <>
+        <Field>
+          <FieldLabel>Terms</FieldLabel>
+          <Checkbox disabled onCheckedChange={onCheckedChange} />
+        </Field>
+        <Field>
+          <FieldLabel>Status</FieldLabel>
+          <Select disabled onOpenChange={onOpenChange}>
+            <SelectTrigger />
+          </Select>
+        </Field>
+      </>,
+    )
+    await fireEvent.press(screen.getByText('Terms'))
+    await fireEvent.press(screen.getByText('Status'))
+    expect(onCheckedChange).not.toHaveBeenCalled()
+    expect(onOpenChange).not.toHaveBeenCalled()
   })
 })

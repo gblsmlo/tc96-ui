@@ -116,6 +116,7 @@ import {
   Spinner,
   StateSurface,
   StatusBadge,
+  Switch,
   Tabs,
   TabsList,
   TabsTab,
@@ -159,6 +160,7 @@ function App() {
       <StatusBadge status="run">Running</StatusBadge>
       <CheckboxCard onCheckedChange={(on) => !on} title="Remind me" />
       <SearchInput aria-label="Search" />
+      <Switch aria-label="Reminders" onCheckedChange={(on) => !on} />
       <SettingsSection>
         <SettingsRow title="Version" />
       </SettingsSection>

@@ -146,7 +146,8 @@ A fase é feita na branch `feat/native`, com um PR por etapa contra ela; `feat/n
 | --- | --- | --- |
 | 1 | Field, Alert, Spinner, Empty | as duas telas mobile os desenham à mão |
 | 2 | Select, AlertDialog, Badge, Tabs, ToggleGroup | a web usa Select nos três projetos; os outros quatro, só no `tagarella` |
-| 3 (proposed) | os demais | a web de nenhum dos três os importa; entram quando um app pedir |
+| 3 | Switch | as configurações e o `RecordDialogCreateMore` da fase 7 pedem um (dono, 2026-12-27) |
+| 4 (proposed) | os demais | a web de nenhum dos três os importa; entram quando um app pedir |
 
 - O lote 2 não trouxe dependência: Select e AlertDialog abrem no `Modal` do React Native, sem o portal que o rn-primitives exige do app.
 - Table, Stack e Toolbar ficam de fora, mesmo usados na web: a lista mobile usa `FlatList`, e `View` com classes faz o papel dos outros dois.
@@ -177,7 +178,7 @@ Decisões do lote 1:
 
 - `RecordDialog` ocupa a tela e tem os botões no topo. No Android, os eventos do teclado vêm da janela do app, e não da janela do `Modal` (`ReactRootView.java:934-977`, React Native 0.88.2), então nada garante um rodapé acima do teclado.
 - Não há ícone padrão: uma biblioteca de ícones pediria `react-native-svg`, uma dependência nova.
-- `RecordDialogCreateMore` ficou de fora: pede `Switch`, que o `native` ainda não tem.
+- `RecordDialogCreateMore` entrou depois, com o `Switch`.
 
 Decisões do lote 2:
 

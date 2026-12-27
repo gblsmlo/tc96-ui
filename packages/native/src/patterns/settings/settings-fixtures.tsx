@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Button } from '../../components/button'
+import { Switch } from '../../components/switch'
 import { Text } from '../../components/text'
 import { SelectProperty } from '../select-property'
 import {
@@ -64,6 +65,10 @@ export const AppSettings = ({
       description="The colors of the whole app."
       title="Theme"
       trailing={<ThemeControl />}
+    />
+    <SettingsRow
+      title="Reminders"
+      trailing={<Switch aria-label="Reminders" />}
     />
     <SettingsRow
       title="Language"

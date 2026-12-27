@@ -57,4 +57,20 @@ describe('CheckboxCard', () => {
     await fireEvent.press(screen.getByText('Reminders'))
     expect(onCheckedChange.mock.calls).toEqual([[true]])
   })
+
+  test('disabled ignores the label of its field too', async () => {
+    const onCheckedChange = jest.fn()
+    await render(
+      <Field>
+        <FieldLabel>Reminders</FieldLabel>
+        <CheckboxCard
+          {...checkboxCardArgs}
+          disabled
+          onCheckedChange={onCheckedChange}
+        />
+      </Field>,
+    )
+    await fireEvent.press(screen.getByText('Reminders'))
+    expect(onCheckedChange).not.toHaveBeenCalled()
+  })
 })

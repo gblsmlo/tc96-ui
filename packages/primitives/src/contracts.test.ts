@@ -17,6 +17,7 @@ import {
   type SelectTriggerContractProps,
   selectPartNames,
 } from '@tc96/core/contracts/select'
+import type { SwitchContractProps } from '@tc96/core/contracts/switch'
 import {
   type TabsContractProps,
   type TabsListContractProps,
@@ -31,6 +32,7 @@ import {
 import * as alertDialog from '@tc96/primitives/alert-dialog'
 import { type BadgeProps, badgeVariants } from '@tc96/primitives/badge'
 import * as select from '@tc96/primitives/select'
+import { Switch } from '@tc96/primitives/switch'
 import * as tabs from '@tc96/primitives/tabs'
 import * as toggleGroup from '@tc96/primitives/toggle-group'
 import {
@@ -371,5 +373,11 @@ describe('ToggleGroup contract', () => {
 
   test('the web props accept the contract props', () => {
     expectTypeOf<ToggleGroupContractProps>().toExtend<toggleGroup.ToggleGroupProps>()
+  })
+})
+
+describe('Switch contract', () => {
+  test('the web props accept the contract props', () => {
+    expectTypeOf<SwitchContractProps>().toExtend<Parameters<typeof Switch>[0]>()
   })
 })

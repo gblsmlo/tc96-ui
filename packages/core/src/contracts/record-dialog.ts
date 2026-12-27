@@ -1,6 +1,7 @@
 export const recordDialogPartNames = [
   'RecordDialog',
   'RecordDialogHeadline',
+  'RecordDialogCreateMore',
 ] as const
 export type RecordDialogPartName = (typeof recordDialogPartNames)[number]
 
@@ -24,4 +25,11 @@ export interface RecordDialogHeadlineContractProps {
   titleInputMode?: 'decimal' | 'text'
   titleLabel: string
   titlePlaceholder?: string
+}
+
+export interface RecordDialogCreateMoreContractProps {
+  checked: boolean
+  disabled?: boolean
+  label: string
+  onCheckedChange: (checked: boolean) => void
 }

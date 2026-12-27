@@ -44,8 +44,8 @@ export function Checkbox({
     setUncontrolled(next)
     onCheckedChange?.(next)
   }
-  const field = useFieldControl(() => change(!checked))
-  const disabled = ownDisabled ?? field.disabled
+  const field = useFieldControl(() => change(!checked), ownDisabled)
+  const { disabled } = field
   const invalid = ownInvalid ?? field.invalid
   const filled = checked && !indeterminate
   const state = indeterminate ? 'mixed' : checked
