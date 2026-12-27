@@ -79,7 +79,11 @@ await writeFile(
   `import './global.css'
 import {
   Alert,
+  AlertDialog,
+  AlertDialogPopup,
+  AlertDialogTitle,
   AlertTitle,
+  Badge,
   Button,
   Card,
   CardHeader,
@@ -92,8 +96,18 @@ import {
   FieldError,
   FieldLabel,
   Input,
+  Select,
+  SelectItem,
+  SelectPopup,
+  SelectTrigger,
+  SelectValue,
   Spinner,
+  Tabs,
+  TabsList,
+  TabsTab,
   Text,
+  ToggleGroup,
+  ToggleGroupItem,
 } from '@tc96/ui/native'
 import { nativeThemes } from '@tc96/ui/native/themes'
 import { registerRootComponent } from 'expo'
@@ -124,6 +138,28 @@ function App() {
         <AlertTitle>Storage almost full</AlertTitle>
       </Alert>
       <Spinner aria-label="Loading" />
+      <Badge variant="success">Active</Badge>
+      <Tabs defaultValue="one">
+        <TabsList aria-label="Mode">
+          <TabsTab value="one">One</TabsTab>
+        </TabsList>
+      </Tabs>
+      <ToggleGroup aria-label="Speed" defaultValue={['1']}>
+        <ToggleGroupItem value="1">1</ToggleGroupItem>
+      </ToggleGroup>
+      <Select items={{ dark: 'Dark' }} onValueChange={(value) => value.length}>
+        <SelectTrigger aria-label="Theme">
+          <SelectValue placeholder="Choose" />
+        </SelectTrigger>
+        <SelectPopup>
+          <SelectItem value="dark">Dark</SelectItem>
+        </SelectPopup>
+      </Select>
+      <AlertDialog>
+        <AlertDialogPopup>
+          <AlertDialogTitle>Remove?</AlertDialogTitle>
+        </AlertDialogPopup>
+      </AlertDialog>
       <Empty>
         <EmptyTitle>No items yet</EmptyTitle>
       </Empty>
@@ -167,6 +203,7 @@ for (const platform of ['android', 'ios']) {
     ['a class of the checkbox', bundle.includes('"size-4.5":[{entries:')],
     ['a class of the card', bundle.includes('"bg-card":[{entries:')],
     ['a class of the alert', bundle.includes('"bg-warning/4":[{entries:')],
+    ['a class of the dialog', bundle.includes('"pb-safe-or-4":[{entries:')],
     ['the default theme', bundle.includes('"--color-popover":')],
   ] as const)
     if (!found) throw new Error(`The ${platform} bundle is missing ${what}`)

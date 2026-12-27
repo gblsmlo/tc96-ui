@@ -25,7 +25,7 @@ export interface CheckboxProps
 
 /**
  * A square toggle with a check, or a dash with `indeterminate`. Inside a `Field` it takes its name, its hint and the disabled and invalid states from it; elsewhere, name it with `aria-label`.
- * The area that answers a touch is at least 44 points, up to the edges of the parent view.
+ * The area that answers a touch is at least 44 points, unless a parent clips it.
  * `indeterminate` stays on after a press: the caller turns it off.
  */
 export function Checkbox({
