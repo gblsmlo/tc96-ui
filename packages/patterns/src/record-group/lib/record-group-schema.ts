@@ -136,6 +136,7 @@ export interface RecordGroupAddItemDefinition {
   readonly id: string
   readonly label: string
   readonly icon?: RecordGroupIconName
+  readonly disabled?: boolean
 }
 
 export interface RecordGroupAddSeparatorDefinition {
@@ -147,6 +148,13 @@ export interface RecordGroupItemActionDefinition {
   readonly label: string
   readonly icon?: RecordGroupIconName
   readonly destructive?: boolean
+  /** Makes the action a submenu with one choice; the item gives the chosen one in `actionValues`. */
+  readonly options?: readonly RecordGroupSchemaOption[]
+}
+
+export interface RecordGroupListSectionDefinition {
+  readonly id: string
+  readonly label: string
 }
 
 export interface RecordGroupFilterDefinition {
@@ -163,6 +171,7 @@ export interface RecordGroupSchemaLabels {
   readonly filter?: string
   readonly filters?: string
   readonly itemActions?: string
+  readonly itemCheck?: string
   readonly loading?: string
   readonly noMatches?: string
   readonly sort?: string
@@ -191,6 +200,8 @@ export interface RecordGroupListDefinition extends RecordGroupDefinitionBase {
   readonly display: 'list'
   readonly icon?: RecordGroupIconName
   readonly actions?: readonly RecordGroupItemActionDefinition[]
+  /** Subgroups of the items, in order; an item joins one by its `section`, and one with no items does not show. */
+  readonly sections?: readonly RecordGroupListSectionDefinition[]
 }
 
 export interface RecordGroupMetricsDefinition extends RecordGroupDefinitionBase {
@@ -233,6 +244,18 @@ export interface RecordGroupListItem {
   readonly badge?: { readonly label: string; readonly tone?: RecordGroupTone }
   readonly href?: string
   readonly actions?: readonly string[]
+  /** The chosen option of each action with `options`, by action id. */
+  readonly actionValues?: Readonly<Record<string, string | null>>
+  /** Shows the avatar of a person in place of the icon. */
+  readonly person?: { readonly name: string; readonly imageUrl?: string }
+  /** Shows a checkbox in place of the icon; a checked item has its title struck through. */
+  readonly checked?: boolean
+  /** Locks the checkbox of this item. */
+  readonly checkDisabled?: boolean
+  /** Shows a spinner in place of the icon and locks the checkbox and the actions. */
+  readonly pending?: boolean
+  /** The id of the schema section that holds the item. */
+  readonly section?: string
 }
 
 export interface RecordGroupMetricValue {
@@ -275,6 +298,14 @@ export type RecordGroupFieldIdOf<D> =
       ? Id
       : never
     : never
+
+export type RecordGroupActionIdOf<D> = D extends {
+  readonly actions: readonly (infer A)[]
+}
+  ? A extends { readonly id: infer Id extends string }
+    ? Id
+    : never
+  : never
 
 export type RecordGroupFieldsValue<D> = {
   readonly [
@@ -343,6 +374,10 @@ function validate(schema: RecordGroupDefinition) {
     assertUnique(
       (schema.actions ?? []).map((action) => action.id),
       'item action',
+    )
+    assertUnique(
+      (schema.sections ?? []).map((section) => section.id),
+      'section',
     )
   }
   if (schema.display === 'metrics') {

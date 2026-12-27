@@ -328,6 +328,7 @@ export function MatterDialog({
 | texts inside a value, such as a date picker | `displayLabels` | `displayLabels` | `displayLabels` |
 | language of dates and numbers | `locale` | `locale` | `locale` |
 | options from the server: people, tags, phases | `options`, by field | `groups.<section>.options` | `options`, by property |
+| options of an item action | `options`, by action | `groups.<section>.options` | none |
 | add, filter, view all, open an item | a handler of the view | a handler in `groups.<section>` | none |
 
 - Options in the prop win over the options in the schema. Fixed options, such as
@@ -349,6 +350,10 @@ Take the first row that solves the case.
 |---|---|
 | a field is locked for some records, by permission or state | build the schema in a function that receives the rights and sets `readOnly` |
 | a field exists for some records | in a group, leave it out of `value`; in a dialog, use `visibleWhen` when another property decides it, or build the schema in a function when the app decides it |
+| a list item has a checkbox, an avatar or work in progress | `checked`, `person` or `pending` in the item |
+| an item action chooses one value, such as a status | `options` in the action, `actionValues` in the item |
+| a list has parts with a title | `sections` in the schema, `section` in the item |
+| a list loads more, or ends with a message | `footer` in `RecordGroupView` |
 | files in a group | the group has no such kind: use a `slot` in a preview, or compose a `RecordGroupRow` with `FilesProperty` |
 | a list item of a preview opens a route of the app's router | leave `href` out and navigate in `onItemOpen`; for a real link, mount a `RecordGroupView` with `renderLink` in a `slot` |
 | a button at the start of a dialog's footer, such as Back | `footerStart` in `RecordDialogForm` |
