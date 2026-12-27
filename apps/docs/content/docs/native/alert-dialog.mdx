@@ -1,0 +1,46 @@
+---
+title: AlertDialog
+description: Uma pergunta que espera resposta antes de seguir, no React Native.
+---
+
+# AlertDialog
+
+Use em ações que apagam algo ou não têm volta. Para uma mensagem sem resposta, use
+[`Alert`](./alert).
+
+```tsx
+import {
+  AlertDialog,
+  AlertDialogClose,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogPopup,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+  Button,
+} from '@tc96/ui/native'
+
+<AlertDialog>
+  <AlertDialogTrigger render={<Button variant="destructive-outline" />}>
+    Remove song
+  </AlertDialogTrigger>
+  <AlertDialogPopup>
+    <AlertDialogHeader>
+      <AlertDialogTitle>Remove this song?</AlertDialogTitle>
+      <AlertDialogDescription>You cannot undo this.</AlertDialogDescription>
+    </AlertDialogHeader>
+    <AlertDialogFooter>
+      <AlertDialogClose render={<Button variant="ghost" />}>Keep it</AlertDialogClose>
+      <AlertDialogClose onPress={remove} render={<Button variant="destructive" />}>
+        Remove
+      </AlertDialogClose>
+    </AlertDialogFooter>
+  </AlertDialogPopup>
+</AlertDialog>
+```
+
+- A janela fica presa na borda de baixo da tela. Tocar fora não a fecha; o botão de voltar do Android fecha.
+- No rodapé, a primeira resposta fica embaixo, mais perto do polegar.
+- Para manter a janela aberta durante o trabalho, controle `open` e use um `Button` comum.
+- Precisa das [margens da tela](./index#margens-da-tela).

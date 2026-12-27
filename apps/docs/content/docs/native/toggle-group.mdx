@@ -1,0 +1,31 @@
+---
+title: ToggleGroup
+description: Botões que ficam pressionados, um ou vários, no React Native.
+---
+
+# ToggleGroup
+
+```tsx
+import { ToggleGroup, ToggleGroupItem } from '@tc96/ui/native'
+
+<ToggleGroup
+  aria-label="Speed"
+  onValueChange={([chosen]) => chosen && setSpeed(chosen)}
+  value={[speed]}
+  variant="outline"
+>
+  <ToggleGroupItem value="0.5">0.5×</ToggleGroupItem>
+  <ToggleGroupItem value="1">1×</ToggleGroupItem>
+</ToggleGroup>
+```
+
+| Prop | Valores | Padrão |
+| --- | --- | --- |
+| `variant` | `default`, `outline` | `default` |
+| `size` | `sm`, `default`, `lg` | `default` |
+| `multiple` | `boolean` | `false` |
+| `disabled` | `boolean` | `false` |
+
+- `value` é sempre uma lista, mesmo com um item só.
+- Tocar no item pressionado o solta, e a lista fica vazia. Para manter sempre um, ignore a lista vazia, como no exemplo.
+- Um item só com ícone precisa de `aria-label`.
