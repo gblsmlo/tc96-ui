@@ -57,8 +57,8 @@ export function Input({
 }: InputProps): React.ReactElement {
   const input = React.useRef<TextInputInstance>(null)
   React.useImperativeHandle(ref, () => input.current as TextInputInstance)
-  const field = useFieldControl(() => input.current?.focus())
-  const disabled = ownDisabled ?? field.disabled
+  const field = useFieldControl(() => input.current?.focus(), ownDisabled)
+  const { disabled } = field
   const invalid = ownInvalid ?? field.invalid
 
   return (
