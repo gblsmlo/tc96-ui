@@ -248,3 +248,21 @@ test('a rule across properties holds the step and names its row', async () => {
   expect(screen.getByRole('alert').textContent).toBe('Pick a reference.')
   expect(screen.getByRole('dialog').textContent).toContain('1 of 2')
 })
+
+test('the start of the footer comes before the create-more switch', async () => {
+  await show({
+    footerStart: <button type="button">Back</button>,
+    schema: {
+      ...schema,
+      createMore: true,
+      texts: { ...texts, createMore: 'Create more' },
+    },
+  })
+  const back = screen.getByRole('button', { name: 'Back' })
+
+  expect(
+    back.compareDocumentPosition(
+      screen.getByRole('switch', { name: 'Create more' }),
+    ) & Node.DOCUMENT_POSITION_FOLLOWING,
+  ).toBeTruthy()
+})

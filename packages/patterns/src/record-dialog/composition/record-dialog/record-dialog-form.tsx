@@ -92,6 +92,7 @@ export function RecordDialogForm<S extends RecordDialogDefinition>({
   defaultVisible,
   dirty = false,
   displayLabels,
+  footerStart,
   icons,
   layout = 'inline',
   locale,
@@ -464,8 +465,9 @@ export function RecordDialogForm<S extends RecordDialogDefinition>({
         description={texts.description}
         errorMessage={errorMessage}
         footerStart={
-          previousButton || createMoreSwitch ? (
+          footerStart || previousButton || createMoreSwitch ? (
             <>
+              {footerStart}
               {previousButton}
               {createMoreSwitch}
             </>
