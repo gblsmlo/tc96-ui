@@ -24,6 +24,7 @@ export interface ActivityEntryItemProps<D extends ActivityDefinition> {
   now: Date
   renderBody?: (entry: ActivityCommentEntry) => ReactNode
   renderLeading?: (entry: ActivityEntry<D>) => ReactNode
+  renderReply?: (entry: ActivityCommentEntry) => ReactNode
   renderTrailing?: (entry: ActivityEntry<D>) => ReactNode
   schema: D
   timeZone?: string
@@ -37,6 +38,7 @@ export function ActivityEntryItem<D extends ActivityDefinition>({
   now,
   renderBody,
   renderLeading,
+  renderReply,
   renderTrailing,
   schema,
   timeZone,
@@ -98,6 +100,7 @@ export function ActivityEntryItem<D extends ActivityDefinition>({
 
   if (entry.kind === 'comment') {
     const isCard = commentVariant === 'card'
+    const reply = renderReply?.(entry)
     const edited =
       entry.edited && schema.labels.edited ? (
         <span className="text-muted-foreground text-xs">
@@ -110,14 +113,14 @@ export function ActivityEntryItem<D extends ActivityDefinition>({
         kind="comment"
         leading={leadingOf()}
         replies={
-          entry.replies?.length ? (
+          entry.replies?.length || reply ? (
             <ActivityReplies>
-              {entry.replies.map((reply) => (
+              {entry.replies?.map((answer) => (
                 <ActivityEntryItem
                   commentVariant={commentVariant}
-                  entry={{ ...reply, replies: undefined }}
+                  entry={{ ...answer, replies: undefined }}
                   icons={icons}
-                  key={reply.id}
+                  key={answer.id}
                   locale={locale}
                   now={now}
                   renderBody={renderBody}
@@ -127,6 +130,7 @@ export function ActivityEntryItem<D extends ActivityDefinition>({
                   timeZone={timeZone}
                 />
               ))}
+              {reply}
             </ActivityReplies>
           ) : undefined
         }
@@ -136,10 +140,16 @@ export function ActivityEntryItem<D extends ActivityDefinition>({
           actions={isCard ? trailing : undefined}
           actor={entry.actor.label}
           time={
-            <>
-              {time}
-              {edited ? <> {edited}</> : null}
-            </>
+            entry.pending && schema.labels.sending ? (
+              <span className="text-muted-foreground text-xs">
+                {schema.labels.sending}
+              </span>
+            ) : (
+              <>
+                {time}
+                {edited ? <> {edited}</> : null}
+              </>
+            )
           }
           variant={commentVariant}
           verb={entry.verb ?? schema.labels.commented}
