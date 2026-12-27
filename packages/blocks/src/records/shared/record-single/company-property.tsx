@@ -4,12 +4,12 @@ import {
   type RecordPropertyValueProps,
 } from '@tc96/patterns/properties/composition/record-property-value/record-property-value'
 import { type ComponentProps, cloneElement, type ReactElement } from 'react'
-import type { RecordSingleContacts1Props } from './types'
+import type { RecordSingleProps, RecordSingleSchemas } from './types'
 
 interface CompanyPropertyProps extends RecordPropertyValueProps {
   href?: string
   linkLabel: string
-  renderLink?: RecordSingleContacts1Props['renderLink']
+  renderLink?: RecordSingleProps<RecordSingleSchemas>['renderLink']
 }
 
 /** The select of the company, whose name opens the list, with its page behind a link icon at the end. An `http` address opens in a new tab. */

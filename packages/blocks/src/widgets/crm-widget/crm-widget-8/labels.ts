@@ -8,6 +8,7 @@ export const defaultCrmWidget8Labels: CrmWidget8Labels = {
   calls: 'Calls',
   chart: 'Interactions by period',
   clearFilters: 'Clear filters',
+  email: 'Email',
   empty: 'No interactions',
   errorTitle: 'Could not load the relationship',
   filter: 'Filter interactions',
@@ -15,6 +16,8 @@ export const defaultCrmWidget8Labels: CrmWidget8Labels = {
   loading: 'Loading the relationship',
   meetings: 'Meetings',
   messages: 'Messages',
+  phone: 'Call',
   stats: 'Summary',
   tasks: 'Tasks',
+  whatsapp: 'WhatsApp',
 }

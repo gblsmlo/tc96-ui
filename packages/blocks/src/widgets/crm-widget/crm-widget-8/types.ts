@@ -32,6 +32,8 @@ export interface CrmWidget8Labels extends WidgetLoadLabels {
   chart: string
   /** Command that shows every kind again. */
   clearFilters: string
+  /** Name of the link that writes an email. */
+  email: string
   /** Text shown in place of the chart when there are no interactions. */
   empty: ReactNode
   /** Accessible name of the filter button. */
@@ -40,9 +42,13 @@ export interface CrmWidget8Labels extends WidgetLoadLabels {
   items: string
   meetings: string
   messages: string
+  /** Name of the link that calls. */
+  phone: string
   /** Accessible name of the strip of figures. */
   stats: string
   tasks: string
+  /** Name of the link that opens the conversation on WhatsApp. */
+  whatsapp: string
 }
 
 /** Props of `CrmWidget8`. */
@@ -53,6 +59,8 @@ export interface CrmWidget8Props
     WidgetLoadProps {
   /** Icon of the button. Defaults to a chat bubble. */
   actionIcon?: ReactNode
+  /** Address the email link writes to; without it there is no link. */
+  email?: string
   /** Chart height in pixels. Defaults to 160. */
   height?: number
   /** Kinds the chart shows; every kind when empty. */
@@ -65,6 +73,10 @@ export interface CrmWidget8Props
   onKindFilterChange?: (kinds: CrmWidget8Kind[]) => void
   /** Periods in chart order. */
   periods: readonly CrmWidget8Period[]
+  /** Number the call link dials; without it there is no link. */
+  phone?: string
   /** Card heading; also names the card region. */
   title: ReactNode
+  /** Number the WhatsApp link opens, with the country code; without it there is no link. */
+  whatsapp?: string
 }
