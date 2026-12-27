@@ -97,7 +97,7 @@ export const itemCompanions: Partial<Record<ItemName, ItemName[]>> = {
   'finance-3': ['record-dialog-finance-6'],
   'finance-4': ['record-dialog-finance-5'],
   'finance-5': ['record-dialog-finance-4'],
-  'legal-1': ['record-dialog-legal-1'],
+  'legal-1': ['record-dialog-legal-1', 'record-single-legal-1'],
   'tasks-1': ['record-dialog-tasks-1'],
   'tasks-2': ['record-dialog-tasks-1'],
 }

@@ -1,0 +1,233 @@
+{
+  "block": "records/record-single-leads/record-single-leads-1",
+  "domains": ["saas"],
+  "nodes": [
+    {
+      "id": "RecordSingleLeads1",
+      "from": "@tc96/blocks/records/record-single-leads/record-single-leads-1"
+    },
+    {
+      "id": "StateSurface",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "Button",
+      "from": "@tc96/primitives/button"
+    },
+    {
+      "id": "Tabs",
+      "from": "@tc96/primitives/tabs"
+    },
+    {
+      "id": "SingleShell",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "TabsList",
+      "from": "@tc96/primitives/tabs"
+    },
+    {
+      "id": "TabsPanel",
+      "from": "@tc96/primitives/tabs"
+    },
+    {
+      "id": "RecordGroupView",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "ActivityFeed",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "Badge",
+      "from": "@tc96/primitives/badge"
+    },
+    {
+      "id": "Text",
+      "from": "@tc96/primitives/text"
+    },
+    {
+      "id": "Skeleton",
+      "from": "@tc96/primitives/skeleton"
+    },
+    {
+      "id": "Separator",
+      "from": "@tc96/primitives/separator"
+    },
+    {
+      "id": "RecordProperties",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "RecordGroup",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "RecordGroupItem",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "RecordGroupActionMenu",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "ActivityComposer",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "Avatar",
+      "from": "@tc96/primitives/avatar"
+    },
+    {
+      "id": "Composer",
+      "from": "@tc96/patterns"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "RecordSingleLeads1",
+      "child": "StateSurface",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "StateSurface",
+      "child": "Button",
+      "slot": "actions",
+      "cardinality": "one"
+    },
+    {
+      "parent": "RecordSingleLeads1",
+      "child": "Tabs",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Tabs",
+      "child": "SingleShell",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SingleShell",
+      "child": "TabsList",
+      "slot": "header",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SingleShell",
+      "child": "TabsPanel",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "TabsPanel",
+      "child": "RecordGroupView",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "TabsPanel",
+      "child": "ActivityFeed",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "TabsList",
+      "child": "Badge",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "RecordSingleLeads1",
+      "child": "SingleShell",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SingleShell",
+      "child": "Text",
+      "slot": "header",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SingleShell",
+      "child": "Skeleton",
+      "slot": "header",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SingleShell",
+      "child": "RecordProperties",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SingleShell",
+      "child": "Separator",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SingleShell",
+      "child": "RecordGroup",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "RecordGroup",
+      "child": "RecordGroupItem",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "RecordGroupItem",
+      "child": "RecordGroupActionMenu",
+      "slot": "trailing",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SingleShell",
+      "child": "RecordGroupView",
+      "slot": "sidebar",
+      "cardinality": "many"
+    },
+    {
+      "parent": "SingleShell",
+      "child": "ActivityFeed",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "ActivityFeed",
+      "child": "ActivityComposer",
+      "slot": "composer",
+      "cardinality": "one"
+    },
+    {
+      "parent": "ActivityComposer",
+      "child": "Avatar",
+      "slot": "leading",
+      "cardinality": "one"
+    },
+    {
+      "parent": "ActivityComposer",
+      "child": "Composer",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Composer",
+      "child": "Button",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "ActivityFeed",
+      "child": "Button",
+      "slot": "actions",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-records-leads-single--record-single-leads-1"
+}

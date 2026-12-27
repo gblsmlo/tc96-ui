@@ -682,6 +682,41 @@ export const blockCatalog = {
       'The properties of a project, as plain values to read and edit.',
     domain: 'projects',
   },
+  'record-single-contacts-1': {
+    category: 'records',
+    title: 'Person Page',
+    description:
+      'The page of one person: contracts, leads and activity, with money, documents and companies in the sidebar.',
+    domain: 'crm',
+  },
+  'record-single-contacts-2': {
+    category: 'records',
+    title: 'Company Page',
+    description:
+      'The page of one company: its people, contracts, leads and activity, with money and documents in the sidebar.',
+    domain: 'crm',
+  },
+  'record-single-leads-1': {
+    category: 'records',
+    title: 'Lead Page',
+    description:
+      'The page of one lead: what waits for an answer and its activity, with documents and origin in the sidebar.',
+    domain: 'crm',
+  },
+  'record-single-legal-1': {
+    category: 'records',
+    title: 'Lawsuit Page',
+    description:
+      'The page of one lawsuit: what waits for a decision and one activity for the court and the team, with a page to read each publication.',
+    domain: 'legal',
+  },
+  'record-single-tasks-1': {
+    category: 'records',
+    title: 'Task Page',
+    description:
+      'The page of one task on a single screen: properties, sub-tasks and activity with comments, with documents in the sidebar.',
+    domain: 'tasks',
+  },
   'record-summary-1': {
     category: 'records',
     title: 'Record Summary',

@@ -97,7 +97,7 @@ The `blocks` alias only needs to resolve when you install a block. When `helpers
 
 ## Blocks
 
-197 blocks. A block is installed and then edited. It lands in `blocks/<category>/<group>/<block>`, where the group is its name without the number, and is imported from its own folder:
+202 blocks. A block is installed and then edited. It lands in `blocks/<category>/<group>/<block>`, where the group is its name without the number, and is imported from its own folder:
 
 ```bash
 npx @tc96/cli add login-1 jobs-1
@@ -161,6 +161,10 @@ import { Jobs1 } from '@tc96/blocks/application/jobs/jobs-1'
 - `record-properties-leads-1` Lead Properties
 - `record-properties-legal-1` Legal Case Properties
 - `record-properties-projects-1` Project Properties
+- `record-single-contacts-1` Person Page · `record-single-contacts-2` Company Page
+- `record-single-leads-1` Lead Page
+- `record-single-legal-1` Lawsuit Page
+- `record-single-tasks-1` Task Page
 - `record-summary-1` Record Summary
 
 ### Dashboards (6)
