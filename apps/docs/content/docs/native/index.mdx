@@ -1,0 +1,41 @@
+---
+title: React Native
+description: Os componentes de @tc96/ui/native, para Expo e React Native.
+---
+
+# React Native
+
+`@tc96/ui/native` é um piloto e pode mudar em qualquer versão. Precisa do React
+Native 0.81 ou mais novo e do [Uniwind](https://docs.uniwind.dev), e é testado no
+Expo SDK 58.
+
+```bash
+bun add @tc96/ui uniwind tailwindcss @rn-primitives/checkbox
+```
+
+No CSS que o `cssEntryFile` do `withUniwindConfig` aponta:
+
+```css
+@import "tailwindcss";
+@import "uniwind";
+@import "@tc96/ui/native/theme.css";
+```
+
+## Trocar o tema
+
+```tsx
+import { nativeThemes } from '@tc96/ui/native/themes'
+import { Uniwind } from 'uniwind'
+
+Uniwind.updateCSSVariables('light', nativeThemes.finple.light)
+Uniwind.updateCSSVariables('dark', nativeThemes.finple.dark)
+```
+
+O tema traz as cores e os raios. As fontes ficam com o app, que carrega as suas.
+
+## O que muda em relação à web
+
+- O texto fica sempre dentro de `Text` ou de uma parte que já o usa, como `CardTitle`.
+- `Input` e `Checkbox` recebem `invalid`, porque o React Native não tem `aria-invalid`.
+- A área de toque chega a 44 pontos, mas não passa da borda do elemento em volta.
+- Mensagens que surgem na tela são anunciadas sozinhas só no Android.
