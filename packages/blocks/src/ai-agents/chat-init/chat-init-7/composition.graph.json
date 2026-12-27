@@ -1,0 +1,153 @@
+{
+  "block": "ai-agents/chat-init/chat-init-7",
+  "domains": ["lawtech"],
+  "nodes": [
+    {
+      "id": "ChatInit7",
+      "from": "@tc96/blocks/ai-agents/chat-init/chat-init-7"
+    },
+    {
+      "id": "Composer",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "Menu",
+      "from": "@tc96/primitives/menu"
+    },
+    {
+      "id": "Button",
+      "from": "@tc96/primitives/button"
+    },
+    {
+      "id": "RecordGroup",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "RecordGroupItem",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "RecordGroupActionMenu",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "Skeleton",
+      "from": "@tc96/primitives/skeleton"
+    },
+    {
+      "id": "ScrollArea",
+      "from": "@tc96/primitives/scroll-area"
+    },
+    {
+      "id": "RecordGroupFilter",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "StatusBadge",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "IconFrame",
+      "from": "@tc96/primitives/icon-frame"
+    },
+    {
+      "id": "Alert",
+      "from": "@tc96/primitives/alert"
+    },
+    {
+      "id": "Popover",
+      "from": "@tc96/primitives/popover"
+    },
+    {
+      "id": "List",
+      "from": "@tc96/patterns"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "ChatInit7",
+      "child": "Alert",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "ChatInit7",
+      "child": "Composer",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "ChatInit7",
+      "child": "Menu",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "ChatInit7",
+      "child": "Button",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "ChatInit7",
+      "child": "RecordGroup",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "ChatInit7",
+      "child": "RecordGroupItem",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "ChatInit7",
+      "child": "RecordGroupActionMenu",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "ChatInit7",
+      "child": "Skeleton",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "ChatInit7",
+      "child": "ScrollArea",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "ChatInit7",
+      "child": "RecordGroupFilter",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "ChatInit7",
+      "child": "StatusBadge",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "ChatInit7",
+      "child": "IconFrame",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "ChatInit7",
+      "child": "Popover",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "ChatInit7",
+      "child": "List",
+      "slot": "children",
+      "cardinality": "many"
+    }
+  ],
+  "reference": "blocks-ai-agents-chat-init--chat-init-7"
+}

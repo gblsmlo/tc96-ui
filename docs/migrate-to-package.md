@@ -165,7 +165,7 @@ A block you already installed keeps working: nothing in your repository changes.
 
 | Old name | New name |
 | --- | --- |
-| `ai-chat-1` | `chat-1` |
+| `ai-chat-1` | `chat-conversation-1` |
 | `card-1` | `record-summary-1` |
 | `card-2` | `settings-integration-6` |
 | `card-3` | `team-widget-1` |
@@ -175,6 +175,7 @@ A block you already installed keeps working: nothing in your repository changes.
 | `card-7` | `crm-widget-5` |
 | `card-8` | `productivity-widget-6` |
 | `card-9` | `delivery-widget-1` |
+| `chat-1` | `chat-conversation-1` |
 | `crm` | `crm-1`, `crm-2` |
 | `crm-3` | `crm-2` |
 | `document-1` | `documents-1` |

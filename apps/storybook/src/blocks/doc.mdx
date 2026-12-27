@@ -147,12 +147,29 @@ React Flow ships its own stylesheet, which you import once in your global CSS ne
 
 Both blocks are controlled. You pass `steps`, `connections`, `stepTypes`, `icons`, `selectedStepId`, `run`, `logs` and `assistant`, and receive `onStepAdd`, `onStepChange`, `onStepDelete`, `onStepsChange`, `onConnect`, `onSelectedStepChange` and `onRun`. History, execution, persistence and every id are yours; the block keeps only the open inspector, its mode and tab, the assistant and the grid snapping.
 
-### AI & Agents / Chat
+### AI & Agents / Chat Init
 
-A copilot conversation on the COSS `chat` parts and `Composer`, in `Blocks/AI & Agents/Chat`, installed under `ai-agents/chat/`.
+The first screens of a platform that opens on a chat, on the COSS `Composer`, in `Blocks/AI & Agents/Chat Init`, installed under `ai-agents/chat-init/`.
 
 | Block | Install | What it is |
 | --- | --- | --- |
-| **[Chat1](?path=/story/blocks-ai-agents-chat--chat-1)** | `npx @tc96/cli add chat-1` | transcript with reasoning, code and sources, starter prompts, composer with chips, attach, web search, extended thinking, model and voice |
+| **[ChatInit1](?path=/story/blocks-ai-agents-chat-init--chat-init-1)** | `npx @tc96/cli add chat-init-1` | home where the person starts: greeting, composer, the history of `chat-init-4`, or suggestions for someone with none |
+| **[ChatInit2](?path=/story/blocks-ai-agents-chat-init--chat-init-2)** | `npx @tc96/cli add chat-init-2` | first screen with nothing but the question: title and composer |
+| **[ChatInit3](?path=/story/blocks-ai-agents-chat-init--chat-init-3)** | `npx @tc96/cli add chat-init-3` | `chat-init-2` with the actions of the platform under the composer; picking one writes its `prompt` in the composer, for the person to complete and send |
+| **[ChatInit4](?path=/story/blocks-ai-agents-chat-init--chat-init-4)** | `npx @tc96/cli add chat-init-4` | `chat-init-3` with the history under the actions: one row per conversation, with its day and its menu; the first five show, the others open in a scroll area |
+| **[ChatInit5](?path=/story/blocks-ai-agents-chat-init--chat-init-5)** | `npx @tc96/cli add chat-init-5` | `chat-init-3` with the inbox of the person under the actions: approvals, mentions, tasks, finished runs and conversations in one list, read or unread, with a filter by type and status |
+| **[ChatInit6](?path=/story/blocks-ai-agents-chat-init--chat-init-6)** | `npx @tc96/cli add chat-init-6` | `chat-init-5` with the composer near the middle of the screen, the icon of each activity in an `IconFrame` and its status in a `StatusBadge`; the filter also lists the statuses |
+| **[ChatInit7](?path=/story/blocks-ai-agents-chat-init--chat-init-7)** | `npx @tc96/cli add chat-init-7` | the first screen of the chat of a law firm: `chat-init-6` with an alert of one line at the top for the deadlines that expire today: a popover lists them with the hour and a button adds them to the composer |
 
-The block never calls a model: you pass `messages`, grow the last answer while it streams, set `responding` and receive `onSend`, `onStop` and the answer actions.
+No block calls a model. `onSend` gives you the text: create the conversation and navigate to the page that shows `chat-conversation-1`.
+
+### AI & Agents / Chat Conversation
+
+A copilot conversation, on the COSS `chat` parts and `Composer`, in `Blocks/AI & Agents/Chat Conversation`, installed under `ai-agents/chat-conversation/`.
+
+| Block | Install | What it is |
+| --- | --- | --- |
+| **[ChatConversation1](?path=/story/blocks-ai-agents-chat-conversation--chat-conversation-1)** | `npx @tc96/cli add chat-conversation-1` | transcript with the name and avatar of the agent that answers, the steps it ran, code and sources, starter prompts, composer with chips, attach, web search, extended thinking, model and voice |
+| **[ChatConversation2](?path=/story/blocks-ai-agents-chat-conversation--chat-conversation-2)** | `npx @tc96/cli add chat-conversation-2` | a page for the content of the app shell: `chat-conversation-1` in a `PageFrame`, with a side panel the person can resize, that starts a conversation, links to the pages around it, and lists the others, pinned first, then by date, folder or status; on a phone the panel opens in a sheet; `newChat` takes `chat-init-4`, installed with it |
+
+The blocks do not call a model. You pass `messages`, grow the last answer while it streams, set `responding` and receive `onSend`, `onStop` and the answer actions.

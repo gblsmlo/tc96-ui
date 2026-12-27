@@ -97,7 +97,7 @@ The `blocks` alias only needs to resolve when you install a block. When `helpers
 
 ## Blocks
 
-190 blocks. A block is installed and then edited. It lands in `blocks/<category>/<group>/<block>`, where the group is its name without the number, and is imported from its own folder:
+198 blocks. A block is installed and then edited. It lands in `blocks/<category>/<group>/<block>`, where the group is its name without the number, and is imported from its own folder:
 
 ```bash
 npx @tc96/cli add login-1 jobs-1
@@ -201,9 +201,10 @@ import { Jobs1 } from '@tc96/blocks/application/jobs/jobs-1'
 - `tasks-1` Task Table And Board · `tasks-2` Task List And Board
 - `team-1` Team Members · `team-2` Team Workload
 
-### AI & Agents (1)
+### AI & Agents (9)
 
-- `chat-1` Copilot Conversation
+- `chat-conversation-1` Copilot Conversation · `chat-conversation-2` Copilot Conversation With Chats
+- `chat-init-1` Chat Home · `chat-init-2` Chat Start · `chat-init-3` Chat Start With Actions · `chat-init-4` Chat Start With History · `chat-init-5` Chat Start With Inbox · `chat-init-6` Chat Start With Statuses · `chat-init-7` Legal Chat Start With Deadlines
 
 ### Marketing (4)
 
