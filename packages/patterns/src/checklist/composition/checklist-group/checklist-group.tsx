@@ -16,6 +16,7 @@ export function ChecklistGroup({
   addLabel = 'Add steps',
   ariaLabel,
   authorOptions = [],
+  chevron,
   className,
   creating = false,
   density = 'md',
@@ -76,6 +77,7 @@ export function ChecklistGroup({
           addLabel={addLabel}
           authorOptions={authorOptions}
           autoFocusDraft={composing}
+          chevron={chevron}
           creating={creating}
           density={density}
           filter={filter}
