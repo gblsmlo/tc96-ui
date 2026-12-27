@@ -21,6 +21,7 @@ import {
   resolvePropertyLabels,
   type SelectPropertyLabels,
 } from '../../shared/property-labels'
+import { PropertySearchableSelectShell } from '../../shared/property-searchable-select-shell'
 import {
   PropertySelectShell,
   propertySelectItemClassName,
@@ -53,8 +54,17 @@ interface SelectPropertyBaseProps {
 }
 
 export type SelectPropertyItems =
-  | { groups?: undefined; options: readonly PropertyOption[] }
-  | { groups: readonly SelectPropertyGroup[]; options?: undefined }
+  | {
+      groups?: undefined
+      options: readonly PropertyOption[]
+      /** Opens the list with a search field; for a long list. */
+      searchable?: boolean
+    }
+  | {
+      groups: readonly SelectPropertyGroup[]
+      options?: undefined
+      searchable?: undefined
+    }
 
 export type SelectPropertyProps = SelectPropertyBaseProps & SelectPropertyItems
 
@@ -72,6 +82,7 @@ export function SelectProperty({
   options,
   placeholder,
   readOnly = false,
+  searchable = false,
   value,
   variant = 'badge',
 }: Readonly<SelectPropertyProps>) {
@@ -112,6 +123,46 @@ export function SelectProperty({
   const accessibleLabel = absent ? ariaLabel : `${ariaLabel}: ${currentLabel}`
   const items = emptyOption ? [emptyOption, ...catalog] : catalog
 
+  const chosen = selectedOption ?? (explicitEmpty ? emptyOption : null)
+  const editable = isEditable({ action, onValueChange, readOnly })
+  const choose = (option: PropertyOption | null) => {
+    if (!option) return
+    const next = option.value === '' ? null : option.value
+    setChosenEmpty(next === null)
+    if (next === value) return
+    emitChange({ action, onValueChange }, next, { previousValue: value })
+  }
+  const renderValue = () => (
+    <SelectPropertyContent
+      fallbackIcon={icon}
+      label={currentLabel}
+      option={chosen ?? undefined}
+    />
+  )
+
+  if (searchable && editable) {
+    return (
+      <PropertySearchableSelectShell
+        ariaLabel={accessibleLabel}
+        className={className}
+        disabled={disabled}
+        dropdownPlacement={dropdownPlacement}
+        emptyLabel={labels.empty}
+        items={items}
+        listLabel={ariaLabel}
+        muted={absent}
+        onValueChange={choose}
+        renderOption={(option) => (
+          <SelectPropertyContent label={option.label} option={option} />
+        )}
+        renderValue={renderValue}
+        searchLabel={labels.search}
+        value={chosen}
+        variant={variant}
+      />
+    )
+  }
+
   return (
     <PropertySelectShell
       ariaLabel={accessibleLabel}
@@ -122,23 +173,11 @@ export function SelectProperty({
       itemToStringLabel={(option) => option.label}
       itemToStringValue={(option) => option.value}
       muted={absent}
-      onValueChange={(option) => {
-        if (!option) return
-        const next = option.value === '' ? null : option.value
-        setChosenEmpty(next === null)
-        if (next === value) return
-        emitChange({ action, onValueChange }, next, { previousValue: value })
-      }}
-      readOnly={!isEditable({ action, onValueChange, readOnly })}
+      onValueChange={choose}
+      readOnly={!editable}
       variant={variant}
-      renderValue={() => (
-        <SelectPropertyContent
-          fallbackIcon={icon}
-          label={currentLabel}
-          option={selectedOption ?? (explicitEmpty ? emptyOption : undefined)}
-        />
-      )}
-      value={selectedOption ?? (explicitEmpty ? emptyOption : null)}
+      renderValue={renderValue}
+      value={chosen}
     >
       {emptyOption ? (
         <SelectItem className={propertySelectItemClassName} value={emptyOption}>
