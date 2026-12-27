@@ -182,7 +182,7 @@ const actorIdOf = (entry: ActivityStoryEntry) =>
       ? entry.actor.connector
       : entry.actor.id
 
-function applyValue(
+export function applyValue(
   items: readonly ActivityStoryEntry[],
   value: ActivityValue<ActivitySchema>,
 ): readonly ActivityStoryEntry[] {

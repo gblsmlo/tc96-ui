@@ -45,6 +45,12 @@ export interface RecordDialogGroup {
   readonly properties: readonly string[]
 }
 
+/** A row whose content comes from the `slots` prop, for what no property kind edits; without `label` it takes the whole width. It holds no value. */
+export interface RecordDialogSlot {
+  readonly id: string
+  readonly label?: string
+}
+
 export interface RecordDialogTexts {
   readonly title: string
   readonly submit: string
@@ -73,7 +79,12 @@ export interface RecordDialogDefinition {
   readonly headline?: RecordDialogHeadlineFields
   readonly properties: readonly RecordDialogProperty[]
   readonly defaults: readonly string[]
+  /** Steps, one group each. */
   readonly groups?: readonly RecordDialogGroup[]
+  /** Titled groups on one screen, in place of steps. */
+  readonly sections?: readonly RecordDialogGroup[]
+  /** Rows of custom content; each sits in a group or a section, by its id. */
+  readonly slots?: readonly RecordDialogSlot[]
   readonly createMore?: boolean
   readonly texts: RecordDialogTexts
   readonly variant?: PropertyVariant
@@ -123,10 +134,16 @@ function validateGroups(
   groups: readonly RecordDialogGroup[],
 ) {
   if (groups.length === 0) fail('groups is empty')
-  if (groups.length > 1 && !(schema.texts.next && schema.texts.previous)) {
+  if (
+    !schema.sections &&
+    groups.length > 1 &&
+    !(schema.texts.next && schema.texts.previous)
+  ) {
     fail('groups need texts.next and texts.previous')
   }
-  const ids = new Set(schema.properties.map((property) => property.id))
+  const ids = new Set(
+    [...schema.properties, ...(schema.slots ?? [])].map(({ id }) => id),
+  )
   const groupIds = new Set<string>()
   const placed = new Set<string>()
   for (const [index, group] of groups.entries()) {
@@ -161,14 +178,22 @@ function validate(schema: RecordDialogDefinition) {
       'a discard confirmation needs discardTitle, discardConfirm and discardCancel',
     )
   }
+  if (schema.groups && schema.sections) fail('groups and sections together')
+  const placement = schema.groups ?? schema.sections
+  if (schema.slots?.length && !placement) fail('slots need groups or sections')
+  for (const slot of schema.slots ?? []) {
+    if (schema.properties.some(({ id }) => id === slot.id)) {
+      fail(`"${slot.id}" is a property and a slot`)
+    }
+  }
   if (
-    !schema.groups &&
+    !placement &&
     schema.properties.length > schema.defaults.length &&
     !schema.texts.moreProperties
   ) {
     fail('properties outside defaults need texts.moreProperties')
   }
-  if (schema.groups) validateGroups(schema, schema.groups)
+  if (placement) validateGroups(schema, placement)
   const title = schema.headline?.title
   const amountId = title?.kind === 'money' ? title.id : null
   if (
@@ -203,6 +228,14 @@ function validate(schema: RecordDialogDefinition) {
     seen.add(id)
   }
 }
+
+export type RecordDialogSlotIdOf<D> = D extends {
+  readonly slots: readonly (infer T)[]
+}
+  ? T extends { readonly id: infer Id extends string }
+    ? Id
+    : never
+  : never
 
 export function defineRecordDialog<const D extends RecordDialogDefinition>(
   schema: D,

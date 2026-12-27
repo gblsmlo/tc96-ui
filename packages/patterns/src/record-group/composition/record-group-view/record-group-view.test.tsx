@@ -265,3 +265,211 @@ test('fields show the schedule, the read-only date time and the count label', ()
   expect(screen.queryByRole('textbox')).toBeNull()
   expect(screen.queryByText('2 reminders')).not.toBeNull()
 })
+
+describe('contact, amount and switch fields', () => {
+  const feesSchema = defineRecordGroup({
+    display: 'fields',
+    fields: [
+      { currency: 'USD', id: 'fee', kind: 'money', label: 'Fee' },
+      { id: 'hours', kind: 'number', label: 'Hours' },
+      { id: 'recurring', kind: 'toggle', label: 'Recurring' },
+      { id: 'phone', kind: 'phone', label: 'Phone' },
+      { id: 'email', kind: 'email', label: 'Email' },
+    ],
+    title: 'Fees',
+  })
+  const fees = {
+    email: 'ana@acme.test',
+    fee: 125_000,
+    hours: 12,
+    phone: '+5511987654321',
+    recurring: false,
+  }
+
+  test('each shows its value', () => {
+    render(<RecordGroupView open schema={feesSchema} value={fees} />)
+
+    for (const text of [
+      '$1,250.00',
+      '12',
+      '+55 11 98765 4321',
+      'ana@acme.test',
+    ])
+      expect(screen.getByText(text)).toBeDefined()
+  })
+
+  test('a change gives the whole value and names the field', () => {
+    const onValueChange = mock()
+    render(
+      <RecordGroupView
+        onValueChange={onValueChange}
+        open
+        schema={feesSchema}
+        value={fees}
+      />,
+    )
+    fireEvent.click(screen.getByRole('switch', { name: 'Recurring' }))
+
+    expect(onValueChange).toHaveBeenCalledWith(
+      { ...fees, recurring: true },
+      { id: 'recurring' },
+    )
+  })
+})
+
+test('a multiline text keeps its line breaks and takes no edit', () => {
+  render(
+    <RecordGroupView
+      onValueChange={() => undefined}
+      open
+      schema={defineRecordGroup({
+        display: 'fields',
+        fields: [{ id: 'body', kind: 'text', label: 'Body', multiline: true }],
+        title: 'Publication',
+      })}
+      value={{ body: 'First line\nSecond line' }}
+    />,
+  )
+
+  expect(screen.getByRole('definition').textContent).toBe(
+    'First line\nSecond line',
+  )
+  expect(screen.queryByRole('textbox')).toBeNull()
+})
+
+describe('list rows with a state', () => {
+  test('the checkbox reports the item and strikes the checked one', () => {
+    const onItemCheckedChange = mock()
+    render(
+      <RecordGroupView
+        onItemCheckedChange={onItemCheckedChange}
+        onItemOpen={() => undefined}
+        schema={listSchema}
+        value={[
+          { ...invoice, checked: false },
+          { checkDisabled: true, checked: true, id: 'paid', title: 'Paid' },
+        ]}
+      />,
+    )
+    const open = screen.getByRole('checkbox', { name: 'Complete: Invoice 118' })
+    const done = screen.getByRole('checkbox', { name: 'Complete: Paid' })
+    fireEvent.click(open)
+
+    expect(onItemCheckedChange).toHaveBeenCalledTimes(1)
+    expect(onItemCheckedChange).toHaveBeenCalledWith('invoice', true)
+    expect(done.getAttribute('aria-disabled')).toBe('true')
+    expect(screen.getByText('Paid').className).toContain('line-through')
+    expect(screen.getByText('Invoice 118').className).not.toContain(
+      'line-through',
+    )
+  })
+
+  test('a pending item locks its actions', () => {
+    render(
+      <RecordGroupView
+        onItemAction={() => undefined}
+        schema={actionsSchema}
+        value={[{ ...invoice, pending: true }]}
+      />,
+    )
+
+    expect(
+      screen
+        .getByRole('button', { name: 'Actions: Invoice 118' })
+        .hasAttribute('disabled'),
+    ).toBe(true)
+  })
+
+  test('sections hold their items after the loose ones, and an empty one is left out', () => {
+    render(
+      <RecordGroupView
+        schema={{
+          ...listSchema,
+          sections: [
+            { id: 'parties', label: 'Parties' },
+            { id: 'appeals', label: 'Appeals' },
+          ],
+        }}
+        value={[
+          { id: 'ada', section: 'parties', title: 'Ada' },
+          invoice,
+          { id: 'acme', section: 'parties', title: 'Acme' },
+        ]}
+      />,
+    )
+
+    expect(
+      screen
+        .getAllByRole('heading', { level: 3 })
+        .map(({ textContent }) => textContent),
+    ).toEqual(['Parties2'])
+    expect(
+      [
+        ...document.querySelectorAll('[data-slot="record-group-item-title"]'),
+      ].map(({ textContent }) => textContent),
+    ).toEqual(['Invoice 118', 'Ada', 'Acme'])
+  })
+
+  test('the footer follows the items', () => {
+    render(
+      <RecordGroupView
+        footer={<button type="button">Load more</button>}
+        schema={listSchema}
+        value={[invoice]}
+      />,
+    )
+
+    expect(screen.queryByRole('button', { name: 'Load more' })).not.toBeNull()
+  })
+})
+
+test('a slot field shows its content, in a row or alone, and none without it', () => {
+  const schema = defineRecordGroup({
+    display: 'fields',
+    fields: [
+      { id: 'number', kind: 'slot', label: 'Number' },
+      { id: 'warning', kind: 'slot' },
+      { id: 'court', kind: 'slot', label: 'Court' },
+    ],
+    title: 'Case',
+  })
+  render(
+    <RecordGroupView
+      schema={schema}
+      slots={{ number: <b>0005000</b>, warning: <p>Not found</p> }}
+      value={{}}
+    />,
+  )
+
+  expect(screen.queryByText('0005000')).not.toBeNull()
+  expect(
+    screen.getByText('Not found').closest('[data-slot="record-group-slot"]'),
+  ).not.toBeNull()
+  expect(screen.queryByText('Court')).toBeNull()
+})
+
+test.each([
+  ['the given total', { count: 120 }, '120'],
+  ['no count', { count: false as const }, ''],
+  ['no count for a failed list', { error: 'Could not load', value: [] }, ''],
+])('the title takes %s', (_, props, count) => {
+  render(<RecordGroupView schema={listSchema} value={[invoice]} {...props} />)
+
+  expect(screen.getByRole('heading', { level: 2 }).textContent).toBe(
+    `Records${count}`,
+  )
+})
+
+test('an item names its controls with actionsName', () => {
+  render(
+    <RecordGroupView
+      onItemAction={() => undefined}
+      schema={actionsSchema}
+      value={[{ ...invoice, actionsName: 'Invoice 118, October' }]}
+    />,
+  )
+
+  expect(
+    screen.queryByRole('button', { name: 'Actions: Invoice 118, October' }),
+  ).not.toBeNull()
+})

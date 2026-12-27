@@ -12,7 +12,7 @@ export type RecordGroup2Props<
   S extends RecordGroupListDefinition = RecordGroupListDefinition,
 > = RecordGroupViewProps<S>
 
-/** A record group built from a `display: 'list'` schema made with `defineRecordGroup`, rendered as list: one row per item with an icon, a title, a muted text and a toned badge, a link with `href` or a button with `onItemOpen`, and the schema's item actions at the end of the row with `onItemAction` (one action with an icon is a button, more are a menu). The schemas sit next to it (`<category>-schema-ui.ts`, the files to edit). Texts are English by default; `labels` and `locale` override them. It holds no state: values arrive through `value` and leave through the handlers. */
+/** A record group built from a `display: 'list'` schema made with `defineRecordGroup`, rendered as list: one row per item with an icon, a title, a toned badge and a muted text, a link with `href` or a button with `onItemOpen`, and the schema's item actions at the end of the row with `onItemAction` (one action with an icon is a button, more are a menu). The schemas sit next to it (`<category>-schema-ui.ts`, the files to edit). Texts are English by default; `labels` and `locale` override them. It holds no state: values arrive through `value` and leave through the handlers. */
 export function RecordGroup2<S extends RecordGroupListDefinition>({
   icons,
   labels,

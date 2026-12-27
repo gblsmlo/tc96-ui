@@ -75,12 +75,12 @@ export function RecordDialog({
     void run(() => onSubmit(event), submitHadFocus ? submitRef.current : null)
   }
 
-  const handleKeyDown = (event: KeyboardEvent<HTMLFormElement>) => {
+  const handleKeyDown = (event: KeyboardEvent<HTMLElement>) => {
     if (!submitOnModEnter || event.key !== 'Enter') return
     if (!event.metaKey && !event.ctrlKey) return
     event.preventDefault()
     if (pending || submitDisabled) return
-    event.currentTarget.requestSubmit()
+    formRef.current?.requestSubmit()
   }
 
   const form = (
@@ -153,6 +153,10 @@ export function RecordDialog({
       footerStart={footerStart}
       footerStatus={footerStatus}
       formHost={children ? undefined : form}
+      onFooterKeyDown={(event) => {
+        if (!event.currentTarget.contains(event.target as Node)) return
+        handleKeyDown(event)
+      }}
       onOpenChange={onOpenChange}
       open={open}
       pending={pending}

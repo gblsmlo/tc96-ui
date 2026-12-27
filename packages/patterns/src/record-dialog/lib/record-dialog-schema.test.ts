@@ -143,6 +143,33 @@ describe('defineRecordDialog', () => {
     ).toThrow('group "review" is empty and not the last')
   })
 
+  test('places slots in sections, never beside steps', () => {
+    const properties = [{ id: 'day', kind: 'date', label: 'Day' }] as const
+    const base = {
+      defaults: ['day'],
+      key: 'slots',
+      properties,
+      slots: [{ id: 'number' }],
+      texts: { submit: 'Save', title: 'New' },
+    }
+    const section = { id: 'main', label: 'Main', properties: ['day', 'number'] }
+    expect(() =>
+      defineRecordDialog({ ...base, sections: [section] }),
+    ).not.toThrow()
+    expect(() => defineRecordDialog(base)).toThrow(
+      'slots need groups or sections',
+    )
+    expect(() =>
+      defineRecordDialog({
+        ...base,
+        sections: [{ ...section, properties: ['day'] }],
+      }),
+    ).toThrow('"number" is in no group')
+    expect(() =>
+      defineRecordDialog({ ...base, groups: [section], sections: [section] }),
+    ).toThrow('groups and sections together')
+  })
+
   test('throws on steps without the next and previous labels', () => {
     expect(() =>
       defineRecordDialog({

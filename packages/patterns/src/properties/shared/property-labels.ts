@@ -45,8 +45,10 @@ export interface SchedulePropertyLabels {
 }
 
 export interface SelectPropertyLabels {
+  empty: string
   emptyOption: string
   fallback: string
+  search: string
 }
 
 export interface TextPropertyLabels {
@@ -217,7 +219,12 @@ export const defaultPropertyLabels: PropertyLabels = {
     weekly: 'Weekly',
     yearly: 'Yearly',
   },
-  select: { emptyOption: 'None', fallback: '—' },
+  select: {
+    empty: 'No options found.',
+    emptyOption: 'None',
+    fallback: '—',
+    search: 'Search',
+  },
   tags: {
     add: 'Add tag',
     count: (count) => `${count} ${count === 1 ? 'Tag' : 'Tags'}`,
@@ -348,7 +355,12 @@ export const ptBRPropertyLabels = {
     weekly: 'Semanalmente',
     yearly: 'Anualmente',
   },
-  select: { emptyOption: 'Nenhum', fallback: '—' },
+  select: {
+    empty: 'Nenhuma opção encontrada.',
+    emptyOption: 'Nenhum',
+    fallback: '—',
+    search: 'Buscar',
+  },
   tags: {
     add: 'Adicionar tag',
     count: (count) => `${count} ${count === 1 ? 'Tag' : 'Tags'}`,

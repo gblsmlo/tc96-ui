@@ -15,11 +15,13 @@ import {
 } from '@tc96/primitives/lib/vocabulary'
 import { calendarLocaleOf } from '../../lib/calendar-locale'
 import { DateProperty } from '../../display/date/date-property'
+import { EmailProperty } from '../../display/email/email-property'
 import { FilesProperty } from '../../display/files/files-property'
 import { NumberProperty } from '../../display/number/number-property'
 import { PeopleProperty } from '../../display/people/people-property'
 import type { PersonPropertyOption } from '../../display/person/person-option-content'
 import { PersonProperty } from '../../display/person/person-property'
+import { PhoneProperty } from '../../display/phone/phone-property'
 import { ScheduleProperty } from '../../display/schedule/schedule-property'
 import {
   emptyScheduleValue,
@@ -38,8 +40,10 @@ import type {
 import type { PropertyIcon } from '../../shared/property-catalog'
 import type {
   DatePropertyLabels,
+  EmailPropertyLabels,
   FilesPropertyLabels,
   PeoplePropertyLabels,
+  PhonePropertyLabels,
   SchedulePropertyLabels,
   SelectPropertyLabels,
   TagsPropertyLabels,
@@ -62,8 +66,10 @@ export type RecordPropertyRawValue =
 
 export interface RecordPropertyDisplayLabels {
   date?: Partial<DatePropertyLabels>
+  email?: Partial<EmailPropertyLabels>
   files?: Partial<FilesPropertyLabels>
   people?: Partial<PeoplePropertyLabels>
+  phone?: Partial<PhonePropertyLabels>
   schedule?: Partial<SchedulePropertyLabels>
   select?: Partial<SelectPropertyLabels>
   tags?: Partial<TagsPropertyLabels>
@@ -265,6 +271,33 @@ export function RecordPropertyValue({
     )
   }
 
+  if (property.kind === 'email' || property.kind === 'phone') {
+    const entry = asString(value)
+    const single = {
+      ariaLabel,
+      display: 'trigger',
+      onValueChange: change
+        ? (next: readonly string[]) => change(next[0] ?? null)
+        : undefined,
+      placeholder,
+      readOnly: !change,
+      value: entry ? [entry] : [],
+      variant,
+    } as const
+    return property.kind === 'email' ? (
+      <EmailProperty
+        {...single}
+        labels={{ ...labels?.email, entries: [ariaLabel] }}
+      />
+    ) : (
+      <PhoneProperty
+        {...single}
+        defaultCountry={property.defaultCountry}
+        labels={{ ...labels?.phone, entries: [ariaLabel] }}
+      />
+    )
+  }
+
   if (property.kind === 'toggle') {
     return (
       <ToggleProperty
@@ -340,6 +373,7 @@ export function RecordPropertyValue({
           options={options}
           placeholder={placeholder}
           readOnly={!change}
+          searchable={property.searchable}
           value={asString(value)}
           variant={variant}
         />

@@ -24,7 +24,8 @@ import {
 } from '@tc96/primitives/input-group'
 import type React from 'react'
 import type { ComponentRef } from 'react'
-import { useCallback, useMemo, useRef, useState } from 'react'
+import { useCallback, useMemo, useReducer, useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
 import PhoneNumberInput from 'react-phone-number-input/input-max'
 import {
   defaultPropertyLabels,
@@ -112,6 +113,15 @@ export function PhoneInput({
     [filter],
   )
 
+  const [, renderNow] = useReducer((count: number) => count + 1, 0)
+  // react-phone-number-input reports the number from an effect, and swaps two
+  // numbers without end when the next key renders together with the number of
+  // the key before: the value has to render before the browser gives that key.
+  const changeNumber = (next: string | undefined) => {
+    onValueChange(next ?? null)
+    queueMicrotask(() => flushSync(renderNow))
+  }
+
   const selectCountry = (next: PhoneCountry | null) => {
     if (!next || next.code === country.code) return
     setChosenCountry(next.code)
@@ -187,7 +197,7 @@ export function PhoneInput({
         inputComponent={PhoneNumberField}
         name={name}
         onBlur={onBlur}
-        onChange={(next) => onValueChange(next ?? null)}
+        onChange={changeNumber}
         onKeyDown={onKeyDown}
         placeholder={placeholder}
         readOnly={readOnly}

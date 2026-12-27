@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, spyOn, test } from 'bun:test'
 import {
   addDays,
   addMonths,
@@ -188,6 +188,21 @@ describe('formatDateRange', () => {
         { locale: 'en-US', timeZone: 'America/Sao_Paulo' },
       ),
     ).toBe('Jun 18 – Jul 1')
+  })
+
+  test('writes plain spaces when the runtime puts thin ones around the dash', () => {
+    const range = spyOn(
+      Intl.DateTimeFormat.prototype,
+      'formatRange',
+    ).mockReturnValue('Jun 19\u2009–\u200924')
+    const text = formatDateRange(
+      { day: 19, month: 6, year: 2026 },
+      { day: 24, month: 6, year: 2026 },
+      'day',
+    )
+    range.mockRestore()
+
+    expect(text).toBe('Jun 19 – 24')
   })
 })
 

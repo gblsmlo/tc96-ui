@@ -73,5 +73,6 @@ The stories are in `apps/storybook/src/patterns/record-preview/`, a file per gro
 
 ## Pointers
 
+- When to use it, and in which layer: `docs/RECORDS.md`.
 - Public API: `index.ts` and the `record-preview` entry of `docs/architecture/public-api-exports.json`. Props are in `core.ts`.
 - Decisions and the break note: `docs/architecture/tc96-ui.md`; contrast: `docs/accessibility.md`.

@@ -6,6 +6,7 @@ import {
   type RecordDialogMoneyTitleField,
   type RecordDialogProperty,
   type RecordDialogSchema,
+  type RecordDialogSlot,
   type RecordDialogTextField,
   type RecordDialogTexts,
 } from './record-dialog-schema'
@@ -24,6 +25,8 @@ export interface RecordDialogExtension<
 > {
   readonly add?: {
     readonly properties?: A
+    /** New rows of custom content; `change.groups` or `change.sections` places them. */
+    readonly slots?: readonly RecordDialogSlot[]
     /** The step that receives the added properties no added group lists; defaults to the last step with properties. */
     readonly group?: string
     /** New steps, placed after the schema's steps and before a closing step with no properties (a preview). */
@@ -32,6 +35,7 @@ export interface RecordDialogExtension<
   readonly change?: {
     readonly defaults?: readonly string[]
     readonly groups?: readonly RecordDialogGroup[]
+    readonly sections?: readonly RecordDialogGroup[]
     readonly headline?: Partial<RecordDialogHeadlineFields>
     readonly properties?: { readonly [id: string]: RecordDialogPropertyPatch }
     readonly texts?: Partial<RecordDialogTexts>
@@ -158,10 +162,15 @@ export function extendRecordDialog<
       ? { ...schema.headline, ...change.headline }
       : schema.headline
   const groups = change?.groups ?? groupsAfter(schema.groups, removed, add)
+  const sections =
+    change?.sections ?? groupsAfter(schema.sections, removed, add)
+  const slots = [...(schema.slots ?? []), ...(add?.slots ?? [])]
   return defineRecordDialog({
     ...schema,
     ...(headline ? { headline } : {}),
     ...(groups ? { groups } : {}),
+    ...(sections ? { sections } : {}),
+    ...(slots.length > 0 ? { slots } : {}),
     defaults:
       change?.defaults ?? schema.defaults.filter((id) => !removed.has(id)),
     properties,

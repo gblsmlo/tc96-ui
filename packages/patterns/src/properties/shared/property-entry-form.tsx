@@ -46,6 +46,8 @@ export function PropertyEntryForm({
   const entryLabels = labels.entries
   const submit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
+    // React bubbles through the portal: a dialog around the field would submit too.
+    event.stopPropagation()
     onSave()
   }
 
@@ -104,17 +106,24 @@ export function PropertyEntryForm({
           </p>
         ) : null}
         <div className="flex items-center justify-between gap-2">
+          {entryLabels.length > 1 ? (
+            <Button
+              disabled={!canAddAnother}
+              onClick={onAdd}
+              size="sm"
+              type="button"
+              variant="ghost"
+            >
+              <PlusIcon aria-hidden="true" />
+              {labels.addAnother}
+            </Button>
+          ) : null}
           <Button
-            disabled={!canAddAnother}
-            onClick={onAdd}
+            className="ms-auto"
             size="sm"
-            type="button"
-            variant="ghost"
+            type="submit"
+            variant="secondary"
           >
-            <PlusIcon aria-hidden="true" />
-            {labels.addAnother}
-          </Button>
-          <Button size="sm" type="submit" variant="secondary">
             {labels.save}
           </Button>
         </div>

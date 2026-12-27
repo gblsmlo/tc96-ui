@@ -23,12 +23,15 @@ import {
   signatureValue,
   singleActionSchema,
   singleActionValue,
+  todoSchema,
+  todoValue,
 } from './record-group-fixtures'
 
 type BehaviorsArgs = RecordGroupProps & {
   onAdd?: (id?: string) => void
   onFilterValuesChange?: (values: RecordGroupFilterValues) => void
-  onItemAction?: (itemId: string, actionId: string) => void
+  onItemAction?: (itemId: string, actionId: string, value?: string) => void
+  onItemCheckedChange?: (itemId: string, checked: boolean) => void
   onSortChange?: (value: string) => void
   onValueChange?: (next: unknown, details: { id: string }) => void
 }
@@ -275,6 +278,46 @@ export const ItemMenuReportsTheItemAndTheAction = meta.story({
     await userEvent.click(menu.getByRole('menuitem', { name: 'Unlink' }))
     await waitFor(() => expect(screen.queryByRole('menu')).toBeNull())
     await expect(args.onItemAction).toHaveBeenCalledWith('invoice', 'unlink')
+  },
+})
+
+export const RowReportsItsCheckboxAndTheChosenOption = meta.story({
+  args: { onItemAction: fn(), onItemCheckedChange: fn() },
+  render: ({ onItemAction, onItemCheckedChange }) => (
+    <RecordGroupView
+      onItemAction={onItemAction}
+      onItemCheckedChange={onItemCheckedChange}
+      schema={todoSchema}
+      value={todoValue}
+    />
+  ),
+  play: async ({ args, canvas, userEvent }) => {
+    await userEvent.click(
+      canvas.getByRole('checkbox', { name: 'Complete: Review the draft' }),
+    )
+    await expect(args.onItemCheckedChange).toHaveBeenCalledWith('draft', true)
+
+    const menu = await openMenu(
+      userEvent,
+      canvas.getByRole('button', { name: 'Actions: Review the draft' }),
+    )
+    const choices = await openSubmenu(
+      userEvent,
+      menu.getByRole('menuitem', { name: 'Move to' }),
+      'This week',
+    )
+    await expect(
+      choices.getByRole('menuitemradio', { name: 'Later' }),
+    ).toBeChecked()
+    await userEvent.click(
+      choices.getByRole('menuitemradio', { name: 'This week' }),
+    )
+    await expect(args.onItemAction).toHaveBeenCalledWith(
+      'draft',
+      'queue',
+      'week',
+    )
+    await waitFor(() => expect(screen.queryByRole('menu')).toBeNull())
   },
 })
 
