@@ -196,3 +196,32 @@ describe('setSettingsField', () => {
     expect(value).toEqual(schema.defaults)
   })
 })
+
+describe('a select with a placeholder', () => {
+  const unset = defineSettings({
+    defaults: { base: null },
+    fields: [
+      {
+        control: 'select',
+        id: 'base',
+        options: [{ label: 'Gross', value: 'gross' }],
+        placeholder: 'Pick a base',
+        title: 'Base',
+      },
+    ],
+  })
+
+  test('may have no value, and restores it', () => {
+    expect(restoreSettingsValue(unset, { base: null })).toEqual({ base: null })
+    expect(restoreSettingsValue(unset, { base: 'gone' })).toEqual({
+      base: null,
+    })
+  })
+
+  test('without the placeholder, no value is refused', () => {
+    const { placeholder: _, ...field } = unset.fields[0]
+    expect(() =>
+      defineSettings({ defaults: { base: null }, fields: [field] } as never),
+    ).toThrow('invalid value for "base"')
+  })
+})
