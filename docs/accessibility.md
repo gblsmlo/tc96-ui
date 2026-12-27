@@ -193,7 +193,7 @@ O gatilho da agregação no rodapé é um `Button` `ghost`, com `bg-accent` no h
 
 ### `Inbox`
 
-Vencimento em tom de atenção no bloco `Blocks/Data/Inbox`, medido em 2026-12-09 nas cores computadas da story `Inbox` (texto 4,5:1). Na linha selecionada, `--warning-foreground` puro fica em 4,41:1 sobre o fundo da seleção no claro e reprova no axe; ali o texto passa a ser `--warning-foreground` misturado a 90% com `--foreground`, como no `RecordStatusBadge`, sem mudar token. Claro: 4,82:1 em repouso e 4,97:1 na linha selecionada. Escuro: 10,15:1 e 9,54:1. O tom de erro (`--destructive-foreground`) não muda: 6,15:1 e 5,63:1 no claro, 6,05:1 e 5,47:1 no escuro.
+Vencimento em tom de atenção no bloco `Blocks/Data/Inbox`, medido em 2026-12-09 nas cores computadas da story `Inbox` (texto 4,5:1). Na linha selecionada, `--warning-foreground` puro fica em 4,41:1 sobre o fundo da seleção no claro e reprova no axe; ali o texto passa a ser `--warning-foreground` misturado a 90% com `--foreground`, sem mudar token. Claro: 4,82:1 em repouso e 4,97:1 na linha selecionada. Escuro: 10,15:1 e 9,54:1. O tom de erro (`--destructive-foreground`) não muda: 6,15:1 e 5,63:1 no claro, 6,05:1 e 5,47:1 no escuro.
 
 ### `Documents1`
 
@@ -219,7 +219,7 @@ Invólucro de `card` e `inset`: contraste medido nas cores computadas da story `
 
 Métricas (`RecordGroupMetrics`): contraste medido na story `Usages/Indicators` (hoje o bloco `Blocks/Records/Record Group/Metrics/RecordGroupMetrics1`, com o mesmo conteúdo) sobre o `card` do tema do exemplo: rótulo e `target` (`muted-foreground`) 5,73:1 no claro e 5,07:1 no escuro; indicador do `Meter` (`primary`) 15,17:1 e 11,00:1 contra o card.
 
-`RecordStatusBadge`: o texto é `color` misturado a 90% com `--foreground` sobre o fundo de `color` a 8%, sem mudar token. Com `--warning-foreground` no claro, calculado sobre o `background` do tema: 4,95:1 (4,31:1 com a cor pura, medido pelo axe na usage `Versions`, hoje o bloco `RecordGroupDocuments2`). As stories `Finance …` de `Patterns/RecordGroup/Layouts`, o bloco `RecordGroupDocuments2` e a story `StatusBadgeKeepsOneHeightInEveryVariant` de `Patterns/RecordGroup/Measures` passam no axe no claro e no escuro; as demais razões não foram medidas.
+`StatusBadge` substituiu o `RecordStatusBadge` no Record Group em 2026-12-27; o fundo é a cor do status a 4% (8% no escuro) e o texto é a cor misturada a 60% com `--foreground`. Medido em 2026-12-27 nos 53 presets, sobre a página e o card: no Twincan o mínimo é 7,5:1; 8 de 530 combinações ficam abaixo de 4,5:1, em `kodama-grove`, `doom-64`, `bubblegum` e `retro-arcade`. As stories de `Patterns/RecordGroup` passam no axe.
 
 `actionsAlign`: contraste medido no botão `ghost` da versão apagada: texto 14,52:1 no claro e 16,03:1 no escuro; no hover (`bg-accent` sobre o fundo) 13,30:1 e 14,49:1; anel de foco 4,54:1 e 3,69:1.
 
