@@ -1,5 +1,14 @@
 # @tc96/ui
 
+## 0.36.0
+
+### Minor Changes
+
+- 40fd4f1: `ChatConversation` fades its own content at the edges instead of drawing a gradient of the popover color, so it looks the same on any surface. `ChatMessage` takes `avatarAlign="author"`, which lines the avatar up with the author of an answer that has no bubble.
+- **Breaking, in `tc96 add`:** the block `chat-1` is now `chat-conversation-1`. Installed copies do not change. New blocks: `chat-conversation-2`, a conversation with a side panel of the others, and `chat-init-1` to `chat-init-6`, the first screen of a chat.
+- 40fd4f1: `RecordGroup` takes `actionsOnHover`, and `RecordGroupItem` takes `trailingOnHover` and `active`: the controls show only while the group or the row is hovered or focused, or while their menu is open, and a touch screen always shows them. `active` marks the row of the current page.
+- 40fd4f1: `SidePanel` is a new pattern: a panel beside the content that leaves the content usable. `variant="fixed"` takes a column with a line before the content, and `variant="floating"` hovers over it. With `resize`, the person changes the width by dragging the edge or with the arrows, Home and End. The panel shares `title`, `description`, `footer`, `closeLabel`, `open` and `onOpenChange` with `RecordPreview`.
+
 ## 0.35.0
 
 ### Minor Changes
