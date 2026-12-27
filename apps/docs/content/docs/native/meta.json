@@ -3,13 +3,18 @@
   "pages": [
     "index",
     "alert",
+    "alert-dialog",
+    "badge",
     "button",
     "card",
     "checkbox",
     "empty",
     "field",
     "input",
+    "select",
     "spinner",
-    "text"
+    "tabs",
+    "text",
+    "toggle-group"
   ]
 }

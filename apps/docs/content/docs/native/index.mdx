@@ -33,9 +33,23 @@ Uniwind.updateCSSVariables('dark', nativeThemes.finple.dark)
 
 O tema traz as cores e os raios. As fontes ficam com o app, que carrega as suas.
 
+## Margens da tela
+
+`Select` e `AlertDialog` abrem na borda de baixo. Para não ficarem sob a barra do
+sistema, o app informa as margens ao Uniwind, com o `react-native-safe-area-context`:
+
+```tsx
+import { SafeAreaListener } from 'react-native-safe-area-context'
+import { Uniwind } from 'uniwind'
+
+<SafeAreaListener onChange={({ insets }) => Uniwind.updateInsets(insets)}>
+  <App />
+</SafeAreaListener>
+```
+
 ## O que muda em relação à web
 
 - O texto fica sempre dentro de `Text` ou de uma parte que já o usa, como `CardTitle`.
 - `Input` e `Checkbox` recebem `invalid`, porque o React Native não tem `aria-invalid`.
-- A área de toque chega a 44 pontos, mas não passa da borda do elemento em volta.
+- A área de toque chega a 44 pontos, a menos que um elemento em volta corte o conteúdo, como uma lista com rolagem.
 - Mensagens que surgem na tela são anunciadas sozinhas só no Android.
