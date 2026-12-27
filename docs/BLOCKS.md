@@ -82,6 +82,10 @@ follows `BLOCK-10`.
 layout, by decision of the owner (2026-12-26). `tasks-1` takes back a number that
 had left the catalog the same day, against `BLOCK-08`.
 
+`customer-conversation-1` (fixed panels) and `customer-conversation-2` (panels
+that hide) also differ only in layout, against `BLOCK-10`, by decision of the
+owner (2026-12-27).
+
 ## Skills
 
 To write or audit a block in this repository, use the `block-catalog` skill

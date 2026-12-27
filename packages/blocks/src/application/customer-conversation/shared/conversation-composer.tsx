@@ -21,20 +21,14 @@ import {
   MenuTrigger,
 } from '@tc96/primitives/menu'
 import { type ReactElement, useState } from 'react'
-import type {
-  CustomerConversation1Labels,
-  CustomerConversation1Mode,
-} from './types'
+import type { ConversationLabels, ConversationMode } from './types'
 
-const modes = [
-  'reply',
-  'note',
-] as const satisfies readonly CustomerConversation1Mode[]
+const modes = ['reply', 'note'] as const satisfies readonly ConversationMode[]
 
 const modeIcons = {
   note: LockSimpleIcon,
   reply: ArrowBendUpLeftIcon,
-} as const satisfies Record<CustomerConversation1Mode, unknown>
+} as const satisfies Record<ConversationMode, unknown>
 
 /** Writes a reply to the customer or a note for the team. Each mode keeps its own draft, so a note never turns into a reply. */
 export function ConversationComposer({
@@ -43,12 +37,12 @@ export function ConversationComposer({
   onSend,
 }: Readonly<{
   disabled: boolean
-  labels: CustomerConversation1Labels
-  onSend: (text: string, mode: CustomerConversation1Mode) => void
+  labels: ConversationLabels
+  onSend: (text: string, mode: ConversationMode) => void
 }>): ReactElement {
-  const [mode, setMode] = useState<CustomerConversation1Mode>('reply')
+  const [mode, setMode] = useState<ConversationMode>('reply')
   const [drafts, setDrafts] = useState<
-    Readonly<Record<CustomerConversation1Mode, ComposerValue>>
+    Readonly<Record<ConversationMode, ComposerValue>>
   >({ note: [], reply: [] })
   const setDraft = (draft: ComposerValue) =>
     setDrafts((current) => ({ ...current, [mode]: draft }))
@@ -87,9 +81,7 @@ export function ConversationComposer({
             <MenuPopup align="start" side="top">
               <MenuRadioGroup
                 aria-label={labels.mode}
-                onValueChange={(next) =>
-                  setMode(next as CustomerConversation1Mode)
-                }
+                onValueChange={(next) => setMode(next as ConversationMode)}
                 value={mode}
               >
                 {modes.map((id) => {
