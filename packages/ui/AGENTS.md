@@ -29,7 +29,7 @@
 - `src/native` imports only `@tc96/native` (`bun run lint`, layer `package-native`), and nothing `native/index.js` loads imports React DOM or Base UI (`ui:pack:check`, INV-2). `bun run native:typecheck` compiles it; the root `typecheck` leaves it out.
 - No workspace package imports `@tc96/ui`; `bun run lint` rejects it.
 - Removing or renaming an entry is a breaking change: `public-api:check` fails until `docs/architecture/ui-package-exports.json` is recorded again (`bun run public-api:check --record`), and the changeset is a major.
-- The published `package.json` names no `@tc96/*` package; `react`, `react-dom`, `@base-ui/react` and `@thesvg/icons` are peers, `react-native` and `uniwind` optional peers.
+- The published `package.json` names no `@tc96/*` package; `react`, `react-dom`, `@base-ui/react` and `@thesvg/icons` are peers, `react-native`, `uniwind` and `@rn-primitives/checkbox` optional peers.
 
 ## Verify
 
