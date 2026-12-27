@@ -77,6 +77,9 @@ What checks and gates the code; how each runs is in
 | Vitest | ^4.1.10 | `apps/storybook/package.json` | — |
 | jsdom | 26.1.0 | root `devDependencies` | — |
 | `@testing-library/react` | 16.3.0 | root `devDependencies` | — |
+| Jest | 30.5.2 | `packages/native/package.json` | — |
+| `@testing-library/react-native` | 14.1.1 | `packages/native/package.json` | — |
+| `@storybook/react-native` | 11.0.1 | `apps/storybook-native/package.json` | — |
 
 `lefthook.yml` extends the hooks of `@tc96/ci-kit`; they call `ci:staged`,
 `ci:static` and `ci:affected` from `package.json`.
@@ -119,6 +122,9 @@ use; its guide says when to reach for it. `es-toolkit`, `ts-pattern` and
 | `@phosphor-icons/react` | 2.1.10 | root `devDependencies` | — |
 | `@thesvg/icons` | 3.4.1 | root `devDependencies`; `packages/blocks`; peer of `@tc96/ui` | — |
 | zod | 4.4.3 | root `devDependencies` | — |
+| react-native | 0.88.2 | `packages/native`, `apps/storybook-native`; optional peer of `@tc96/ui` | [ADR 0035](../.specs/adr/0035-native-pilot-baseline.md) |
+| expo | 58.1.5 | `apps/storybook-native` | [ADR 0035](../.specs/adr/0035-native-pilot-baseline.md) |
+| uniwind | 1.14.1 | `packages/native`, `apps/storybook-native`; optional peer of `@tc96/ui` | [ADR 0035](../.specs/adr/0035-native-pilot-baseline.md) |
 
 ## Consumers
 
@@ -132,7 +138,8 @@ from the bundled workspace packages, which pin them exactly, except React.
 | react-dom | ^19.1.1 | yes |
 | `@base-ui/react` | 1.8.0 | yes |
 | `@thesvg/icons` | 3.4.1 | only when the built code imports it |
-| react-native | >=0.81 | no, optional |
+| react-native | >=0.81 | only for the `native` entry |
+| uniwind | ^1.14.1 | only for the `native` entry |
 
 A consumer may use any React 19 from 19.1.1 on. The repository develops and
 tests on 19.3.0 ([decision 0006](decisions/0006-react-19-3-and-a-peer-range.md)).
