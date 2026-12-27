@@ -134,14 +134,23 @@ Feito em 2026-12-21, por delegação do dono (D15 no ADR):
 
 Gate: os cinco componentes rodam no Storybook nativo. O dono escolheu o Uniwind depois de Button e Text (ADR 0035).
 
-A fase é feita na branch `feat/native`, com um PR por etapa contra ela; `feat/native` entra em `main` só quando a fase termina (dono, 2026-12-27).
+A fase é feita na branch `feat/native`, com um PR por etapa contra ela; `feat/native` entra em `main` só quando a última fase do `native` termina (dono, 2026-12-27).
 
 ### Fase 6 — Expansão do `native`
 
 - Os demais componentes, pelos que os apps mobile usam primeiro.
-- Uma página por componente na documentação. O Storybook para React Native veio para a fase 5 (ADR 0035).
+- Fonte da ordem, lida em 2026-12-27: `tc96-mono`, `finple` e `tagarella` têm as mesmas duas telas mobile, login e lista de tarefas; o segundo lote sai do que a versão web dos três importa.
 
-Gate: cada componente `native` tem teste e história.
+| Lote | Componentes | Por quê |
+| --- | --- | --- |
+| 1 | Field, Alert, Spinner, Empty | as duas telas mobile os desenham à mão |
+| 2 (proposed) | Select, AlertDialog, Badge, Tabs, ToggleGroup | a web usa Select nos três projetos; os outros quatro, só no `tagarella` |
+| 3 (proposed) | os demais | a web de nenhum dos três os importa; entram quando um app pedir |
+
+- Table, Stack e Toolbar ficam de fora, mesmo usados na web: a lista mobile usa `FlatList`, e `View` com classes faz o papel dos outros dois.
+- Uma página por componente na documentação, em `apps/docs/content/docs/native/`. O Storybook para React Native veio para a fase 5 (ADR 0035).
+
+Gate: cada componente `native` tem teste, história e página.
 
 ### Documentação
 

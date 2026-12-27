@@ -28,7 +28,7 @@
 - O app do piloto é um Storybook para React Native, `apps/storybook-native`, em Expo 58 e na interface leve (`@storybook/react-native-ui-lite`), que dispensa `reanimated` e `gesture-handler`. Ele vem da fase 6 para o piloto (dono, 2026-12-27). As stories ficam ao lado de cada componente, em `packages/native`.
 - `bun run test:consumer:native` prova o pacote publicado num app Expo fora do repositório.
 - A conferência visual é no aparelho do dono, com o Expo Go.
-- A fase é feita na branch `feat/native`, que entra em `main` só quando a fase termina.
+- As fases do `native` são feitas na branch `feat/native`, que entra em `main` só quando a última termina (dono, 2026-12-27).
 
 A versão do React está na [decisão 0006](../../docs/decisions/0006-react-19-3-and-a-peer-range.md).
 
@@ -46,4 +46,4 @@ A versão do React está na [decisão 0006](../../docs/decisions/0006-react-19-3
 ## Consequences
 
 - **Gains:** o piloto roda nas versões dos apps que vão usá-lo; as classes seguem os nomes da web.
-- **Costs:** os testes automáticos rodam sem o Uniwind e não veem o visual final; a instalação do repositório passa a trazer o Expo e o React Native; o app nativo instala os peers à mão; `feat/native` precisa receber a `main` enquanto a fase durar.
+- **Costs:** os testes automáticos rodam sem o Uniwind e não veem o visual final; a instalação do repositório passa a trazer o Expo e o React Native; o app nativo instala os peers à mão; `feat/native` precisa receber a `main` enquanto as fases durarem.
