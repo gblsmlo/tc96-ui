@@ -521,8 +521,10 @@ export function RecordDialogForm<S extends RecordDialogDefinition>({
     if (sections) {
       return (
         <RecordDialogRowShell headline={lead}>
-          {sections.map(groupNode)}
-          {extra}
+          <div className="grid gap-4">
+            {sections.map(groupNode)}
+            {extra}
+          </div>
         </RecordDialogRowShell>
       )
     }
