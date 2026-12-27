@@ -25,6 +25,8 @@ export interface ChartLegendProps extends Omit<
 > {
   /** Entries, in series order. */
   items: readonly ChartLegendItem[]
+  /** `wrap` starts a new line when there is no room; `row` keeps one line across the full width and cuts the names that do not fit. Defaults to `wrap`. */
+  layout?: 'row' | 'wrap'
 }
 
 function Swatch({
@@ -59,21 +61,32 @@ function Swatch({
 export function ChartLegend({
   className,
   items,
+  layout = 'wrap',
   ...props
 }: Readonly<ChartLegendProps>) {
   return (
     <ul
       className={cn(
-        'm-0 flex list-none flex-wrap gap-x-4 gap-y-1.5 p-0 text-muted-foreground text-xs',
+        'm-0 flex list-none p-0 text-muted-foreground text-xs',
+        layout === 'row'
+          ? 'justify-between gap-x-2'
+          : 'flex-wrap gap-x-4 gap-y-1.5',
         className,
       )}
+      data-layout={layout}
       data-slot="chart-legend"
       {...props}
     >
       {items.map(({ color, id, label, marker = 'solid', value }) => (
-        <li className="flex items-center gap-1.5" data-series={id} key={id}>
+        <li
+          className="flex min-w-0 items-center gap-1.5"
+          data-series={id}
+          key={id}
+        >
           <Swatch color={color} marker={marker} />
-          <span>{label}</span>
+          <span className={layout === 'row' ? 'truncate' : undefined}>
+            {label}
+          </span>
           {value === undefined ? null : (
             <span className="font-medium text-foreground tabular-nums">
               {value}
