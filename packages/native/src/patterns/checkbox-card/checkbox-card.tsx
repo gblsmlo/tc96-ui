@@ -3,7 +3,7 @@ import type * as React from 'react'
 import { Pressable, View } from 'react-native'
 import { Checkbox, type CheckboxProps } from '../../components/checkbox'
 import { Text } from '../../components/text'
-import { useFieldControl } from '../../internal/field-context'
+import { FieldContext, useFieldControl } from '../../internal/field-context'
 import { useControlled } from '../../internal/use-controlled'
 
 export interface CheckboxCardProps extends Pick<
@@ -40,8 +40,8 @@ export function CheckboxCard({
     onCheckedChange,
   )
   const toggle = () => change(!checked)
-  const field = useFieldControl(toggle)
-  const disabled = ownDisabled ?? field.disabled
+  const field = useFieldControl(toggle, ownDisabled)
+  const { disabled } = field
 
   return (
     <Pressable
@@ -62,13 +62,15 @@ export function CheckboxCard({
       onPress={toggle}
     >
       <View aria-hidden className="pt-px" pointerEvents="none">
-        <Checkbox
-          checked={checked}
-          disabled={false}
-          indeterminate={indeterminate}
-          invalid={invalid}
-          onCheckedChange={toggle}
-        />
+        <FieldContext.Provider value={undefined}>
+          <Checkbox
+            checked={checked}
+            disabled={false}
+            indeterminate={indeterminate}
+            invalid={invalid ?? field.invalid}
+            onCheckedChange={toggle}
+          />
+        </FieldContext.Provider>
       </View>
       <View className="flex-1 gap-1">
         <Text size="sm" weight="medium">

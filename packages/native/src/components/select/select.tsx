@@ -130,8 +130,8 @@ export function SelectTrigger({
   ...props
 }: SelectTriggerProps): React.ReactElement {
   const select = React.useContext(SelectContext)
-  const field = useFieldControl(() => select.setOpen(true))
-  const disabled = select.disabled ?? field.disabled
+  const field = useFieldControl(() => select.setOpen(true), select.disabled)
+  const { disabled } = field
   const invalid = ownInvalid ?? field.invalid
   const name = props['aria-label'] ?? field.label
 

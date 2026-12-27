@@ -19,12 +19,13 @@ export const FieldContext = React.createContext<FieldState | undefined>(
  * What the `Field` around a control gives it. The label and the messages go to the control as text,
  * since React Native links a label to a control by id only on Android.
  */
-export function useFieldControl(activate: () => void) {
+export function useFieldControl(activate: () => void, ownDisabled?: boolean) {
   const field = React.useContext(FieldContext)
   const target = field?.activate
+  const disabled = ownDisabled ?? field?.disabled ?? false
 
   React.useEffect(() => {
-    if (!target) return
+    if (!target || disabled) return
     target.current = activate
     return () => {
       target.current = undefined
@@ -32,7 +33,7 @@ export function useFieldControl(activate: () => void) {
   })
 
   return {
-    disabled: field?.disabled ?? false,
+    disabled,
     hint: field?.texts.error ?? field?.texts.description,
     invalid: field?.invalid ?? false,
     label: field?.texts.label,
