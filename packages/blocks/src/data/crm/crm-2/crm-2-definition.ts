@@ -7,8 +7,7 @@ import {
   crmLeadsOrigins,
   crmLeadsSorts,
 } from './crm-2-options'
-import type { CrmRelatedKind } from '../shared/types'
-import type { CrmLeadRow } from './types'
+import type { CrmLeadRow, CrmLeadsRelatedKind } from './types'
 
 const fieldLabels = {
   stage: 'Stage',
@@ -27,15 +26,17 @@ export const crm2Definition = defineCollection({
     kanban: {
       groupBy: 'stage',
       fields: [
-        { id: 'kind' },
+        { id: 'company' },
+        { id: 'value' },
+        { id: 'closeDate' },
         { id: 'nextAction' },
         { id: 'nextActionAt' },
-        { id: 'value' },
       ],
     },
+    datatable: true,
     list: {
       fields: [
-        { id: 'kind', width: 'w-20' },
+        { id: 'company', width: 'w-40' },
         { id: 'contact', width: 'w-40' },
         { id: 'stage', width: 'w-44' },
         { id: 'origin', width: 'w-32' },
@@ -48,14 +49,15 @@ export const crm2Definition = defineCollection({
   views: { all: true, saved: true },
   columns: [
     { id: 'title', size: 280, loading: 'text' },
-    { id: 'kind', size: 120, loading: 'text', icon: 'kind' },
-    { id: 'contact', size: 220, loading: 'text', icon: 'contact' },
-    { id: 'stage', size: 170, loading: 'badge', icon: 'stage' },
-    { id: 'origin', size: 160, loading: 'text', icon: 'origin' },
+    { id: 'stage', size: 180, loading: 'badge', icon: 'stage' },
+    { id: 'value', size: 130, loading: 'text', icon: 'value' },
+    { id: 'closeDate', size: 140, loading: 'text', icon: 'closeDate' },
+    { id: 'company', size: 200, loading: 'text', icon: 'company' },
+    { id: 'contact', size: 180, loading: 'text', icon: 'contact' },
     { id: 'owner', size: 170, loading: 'avatar', icon: 'owner' },
-    { id: 'value', size: 140, loading: 'text', icon: 'value' },
-    { id: 'nextAction', size: 220, loading: 'text', icon: 'nextAction' },
+    { id: 'nextAction', size: 240, loading: 'text', icon: 'nextAction' },
     { id: 'nextActionAt', size: 140, loading: 'text', icon: 'date' },
+    { id: 'origin', size: 160, loading: 'text', icon: 'origin' },
   ],
   sorts: crmLeadsSorts,
   filters: {
@@ -97,8 +99,8 @@ export const crm2Definition = defineCollection({
   edits: ['stageId', 'origin', 'ownerId'],
   events: {
     createInStage: collectionType<string>(),
-    createRelated: collectionType<{ id: string; kind: CrmRelatedKind }>(),
-    viewRelated: collectionType<{ id: string; kind: CrmRelatedKind }>(),
+    createRelated: collectionType<{ id: string; kind: CrmLeadsRelatedKind }>(),
+    viewRelated: collectionType<{ id: string; kind: CrmLeadsRelatedKind }>(),
   },
   create: {},
   pagination: true,
@@ -110,8 +112,9 @@ export const crm2Definition = defineCollection({
     columns: {
       ...fieldLabels,
       title: 'Lead',
-      kind: 'Type',
-      contact: 'Contact',
+      company: 'Company',
+      contact: 'Main contact',
+      closeDate: 'Close date',
       value: 'Amount',
       nextAction: 'Next action',
       nextActionAt: 'Due date',
@@ -120,6 +123,7 @@ export const crm2Definition = defineCollection({
       created: 'Creation',
       updated: 'Updated',
       'next-action': 'Next action',
+      'close-date': 'Close date',
       value: 'Amount',
     },
     filters: { ...fieldLabels, tags: 'Tags', archived: 'Archived' },
@@ -157,7 +161,6 @@ export const crm2Definition = defineCollection({
     boardHasMore:
       'Some stages show only the first leads. Filter or use the list to see the rest.',
     comments: 'Comments of {label}: {count}',
-    company: 'Company',
     create: 'New record',
     createComment: 'Create comment',
     createDocument: 'Create document',
@@ -170,12 +173,13 @@ export const crm2Definition = defineCollection({
     errorDescription: 'Check your connection and try again.',
     errorTitle: 'Could not list the leads',
     loading: 'Loading leads',
+    noCloseDate: '—',
+    noCompany: '—',
     noContact: '—',
     noDeadline: '—',
     noNextAction: 'No next action',
     noValue: 'No value',
     pagination: 'Leads pagination',
-    person: 'Person',
     savedViews: {
       create: 'Save view',
       modified: '{label} (edited)',

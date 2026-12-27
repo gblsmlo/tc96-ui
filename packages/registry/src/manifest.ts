@@ -120,7 +120,7 @@ export const replacedItems: Record<string, BlockName[]> = {
     'legal-6',
     'legal-7',
   ],
-  crm: ['crm-1', 'crm-2'],
+  crm: ['crm-1', 'crm-2', 'crm-4'],
   'crm-3': ['crm-2'],
   finance: ['finance-1', 'finance-2', 'finance-3', 'finance-4', 'finance-5'],
   inventory: ['inventory-1'],

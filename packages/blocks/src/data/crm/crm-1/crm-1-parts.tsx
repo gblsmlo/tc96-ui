@@ -3,47 +3,44 @@
 import {
   ArchiveIcon,
   BoxArrowUpIcon,
-  CircleIcon,
+  BriefcaseIcon,
+  BuildingsIcon,
   HandshakeIcon,
   TagIcon,
 } from '@phosphor-icons/react'
 import { defineCollectionParts } from '@tc96/patterns/collection/parts'
 import { propertyIcons } from '@tc96/primitives/lib/vocabulary'
 import {
+  Crm1CompanyCell,
   Crm1DocumentCell,
   Crm1EmailCell,
-  Crm1KanbanCard,
-  Crm1KindCell,
+  Crm1JobTitleCell,
+  Crm1LinkedinCell,
   Crm1NameCell,
   Crm1PhoneCell,
-  Crm1StageCell,
 } from './crm-1-cells'
 import { crm1Definition } from './crm-1-definition'
-import type { Crm1PartsOptions } from './types'
 
-export const crm1Parts = defineCollectionParts<
-  typeof crm1Definition,
-  Crm1PartsOptions
->(crm1Definition, {
+export const crm1Parts = defineCollectionParts(crm1Definition, {
   cells: {
     name: Crm1NameCell,
-    kind: Crm1KindCell,
-    stage: Crm1StageCell,
     email: Crm1EmailCell,
+    company: Crm1CompanyCell,
     phone: Crm1PhoneCell,
+    jobTitle: Crm1JobTitleCell,
+    linkedin: Crm1LinkedinCell,
     document: Crm1DocumentCell,
   },
   icons: {
     archive: ArchiveIcon,
     archived: ArchiveIcon,
+    company: BuildingsIcon,
     email: propertyIcons.email,
-    kind: propertyIcons.type,
+    jobTitle: BriefcaseIcon,
     lead: HandshakeIcon,
+    link: propertyIcons.link,
     phone: propertyIcons.phone,
-    stage: CircleIcon,
     tags: TagIcon,
     unarchive: BoxArrowUpIcon,
   },
-  options: { owners: [], stages: [] },
-  records: { kanban: Crm1KanbanCard },
 })

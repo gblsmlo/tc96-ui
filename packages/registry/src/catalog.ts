@@ -1070,16 +1070,23 @@ export const blockCatalog = {
   },
   'crm-1': {
     category: 'data',
-    title: 'Contacts',
+    title: 'People',
     description:
-      'The people and companies of the CRM as a table or a board by stage.',
+      'The people of the CRM as a table, with their company, job title and how to reach them.',
     domain: 'crm',
   },
   'crm-2': {
     category: 'data',
     title: 'Leads',
     description:
-      'The leads as a board by stage, owner or source, or as a list.',
+      'The leads as a board by stage, owner or source, as a table or as a list, with the company, the amount and the expected close.',
+    domain: 'crm',
+  },
+  'crm-4': {
+    category: 'data',
+    title: 'Companies',
+    description:
+      'The companies of the CRM as a table, with their website, owner, industry and address.',
     domain: 'crm',
   },
   'documents-1': {

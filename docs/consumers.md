@@ -97,7 +97,7 @@ The `blocks` alias only needs to resolve when you install a block. When `helpers
 
 ## Blocks
 
-204 blocks. A block is installed and then edited. It lands in `blocks/<category>/<group>/<block>`, where the group is its name without the number, and is imported from its own folder:
+205 blocks. A block is installed and then edited. It lands in `blocks/<category>/<group>/<block>`, where the group is its name without the number, and is imported from its own folder:
 
 ```bash
 npx @tc96/cli add login-1 jobs-1
@@ -187,10 +187,10 @@ import { Jobs1 } from '@tc96/blocks/application/jobs/jobs-1'
 - `revenue-widget-1` Sales Ranking Widget
 - `team-widget-1` Profile Widget
 
-### Data (32)
+### Data (33)
 
 - `calendar-1` Calendar
-- `crm-1` Contacts · `crm-2` Leads
+- `crm-1` People · `crm-2` Leads · `crm-4` Companies
 - `documents-1` Document Library · `documents-2` Document Gallery
 - `finance-1` Finance Entries · `finance-2` Receivables · `finance-3` Bank Statement · `finance-4` Payment History · `finance-5` Client Money · `finance-6` Card Installments
 - `inbox-1` Notification Inbox
