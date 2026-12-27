@@ -20,7 +20,7 @@ Every import names its platform; there is no root entry.
 | `@tc96/ui/web/patterns` | every pattern; `@tc96/ui/web/patterns/<name>` imports one, such as `calendar-view` or `chat/conversation` |
 | `@tc96/ui/web/styles.css` | precompiled CSS for apps without Tailwind, with the default preset |
 | `@tc96/ui/web/theme.css` | for apps that run Tailwind v4: theme, variants and the package sources |
-| `@tc96/ui/native` | React Native components, a pilot: `Alert`, `AlertDialog`, `Badge`, `Button`, `Card`, `Checkbox`, `Empty`, `Field`, `Input`, `Select`, `Spinner`, `Tabs`, `Text` and `ToggleGroup`, and the patterns `List`, `RecordDialog`, `RecordGroup`, `SelectProperty` and `StateSurface` |
+| `@tc96/ui/native` | React Native components, a pilot: `Alert`, `AlertDialog`, `Badge`, `Button`, `Card`, `Checkbox`, `Empty`, `Field`, `Input`, `Select`, `Spinner`, `Tabs`, `Text` and `ToggleGroup`, and the patterns `CheckboxCard`, `List`, `RecordDialog`, `RecordGroup`, `RecordStatusList`, `SearchInput`, `SelectProperty`, `SettingsSection`, `StateSurface`, `StatusBadge` and `Wizard` |
 | `@tc96/ui/native/theme.css` | the default preset for Uniwind, light and dark, and the package sources |
 | `@tc96/ui/native/themes` | `nativeThemes`: every preset with final values, to change the theme at run time |
 
