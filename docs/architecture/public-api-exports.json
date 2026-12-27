@@ -902,6 +902,13 @@
     "chartColor"
   ],
   "page": ["PageFrame", "PageFrameProps", "SingleShell", "SingleShellProps"],
+  "side-panel": [
+    "SidePanel",
+    "SidePanelProps",
+    "SidePanelResize",
+    "SidePanelSide",
+    "SidePanelVariant"
+  ],
   "app-shell": [
     "AppShell",
     "AppShellBackButton",
@@ -2078,6 +2085,11 @@
     "ShellUsage",
     "ShellUser",
     "ShellWorkspace",
+    "SidePanel",
+    "SidePanelProps",
+    "SidePanelResize",
+    "SidePanelSide",
+    "SidePanelVariant",
     "SingleShell",
     "SingleShellProps",
     "SlashMenuBlock",
@@ -4853,22 +4865,87 @@
     "team2Parts",
     "workloadLevels"
   ],
-  "block:chat-1": [
-    "Chat1",
-    "Chat1AssistantMessage",
-    "Chat1AttachAction",
-    "Chat1Chip",
-    "Chat1ChipKind",
-    "Chat1Code",
-    "Chat1Feedback",
-    "Chat1Labels",
-    "Chat1Message",
-    "Chat1Model",
-    "Chat1Props",
-    "Chat1Reasoning",
-    "Chat1Source",
-    "Chat1Starter",
-    "Chat1UserMessage"
+  "block:chat-conversation-1": [
+    "ChatConversation1",
+    "ChatConversation1Agent",
+    "ChatConversation1AssistantMessage",
+    "ChatConversation1AttachAction",
+    "ChatConversation1Chip",
+    "ChatConversation1ChipKind",
+    "ChatConversation1Code",
+    "ChatConversation1Feedback",
+    "ChatConversation1Labels",
+    "ChatConversation1Message",
+    "ChatConversation1Model",
+    "ChatConversation1Props",
+    "ChatConversation1Run",
+    "ChatConversation1Source",
+    "ChatConversation1Starter",
+    "ChatConversation1Step",
+    "ChatConversation1StepKind",
+    "ChatConversation1UserMessage"
+  ],
+  "block:chat-conversation-2": [
+    "ChatConversation2",
+    "ChatConversation2Agent",
+    "ChatConversation2Chat",
+    "ChatConversation2ChatAction",
+    "ChatConversation2Group",
+    "ChatConversation2GroupBy",
+    "ChatConversation2Labels",
+    "ChatConversation2Link",
+    "ChatConversation2Message",
+    "ChatConversation2Props",
+    "ChatConversation2Starter"
+  ],
+  "block:chat-init-1": [
+    "ChatInit1",
+    "ChatInit1Conversation",
+    "ChatInit1ConversationAction",
+    "ChatInit1Labels",
+    "ChatInit1Props",
+    "ChatInit1Suggestion"
+  ],
+  "block:chat-init-2": [
+    "ChatInit2",
+    "ChatInit2Connector",
+    "ChatInit2Labels",
+    "ChatInit2Props"
+  ],
+  "block:chat-init-3": [
+    "ChatInit3",
+    "ChatInit3Action",
+    "ChatInit3Labels",
+    "ChatInit3Props"
+  ],
+  "block:chat-init-4": [
+    "ChatInit4",
+    "ChatInit4Action",
+    "ChatInit4Conversation",
+    "ChatInit4ConversationAction",
+    "ChatInit4Labels",
+    "ChatInit4Props"
+  ],
+  "block:chat-init-5": [
+    "ChatInit5",
+    "ChatInit5Action",
+    "ChatInit5Activity",
+    "ChatInit5ActivityAction",
+    "ChatInit5ActivityStatus",
+    "ChatInit5ActivityType",
+    "ChatInit5Labels",
+    "ChatInit5Props"
+  ],
+  "block:chat-init-6": [
+    "ChatInit6",
+    "ChatInit6Action",
+    "ChatInit6Activity",
+    "ChatInit6ActivityAction",
+    "ChatInit6ActivityStatus",
+    "ChatInit6ActivityType",
+    "ChatInit6Deadline",
+    "ChatInit6Labels",
+    "ChatInit6Props"
   ],
   "block:blog-section-1": [
     "BlogSection1",

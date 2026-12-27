@@ -1,0 +1,43 @@
+{
+  "block": "ai-agents/chat-init/chat-init-2",
+  "domains": ["shared"],
+  "nodes": [
+    {
+      "id": "ChatInit2",
+      "from": "@tc96/blocks/ai-agents/chat-init/chat-init-2"
+    },
+    {
+      "id": "Composer",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "Menu",
+      "from": "@tc96/primitives/menu"
+    },
+    {
+      "id": "Button",
+      "from": "@tc96/primitives/button"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "ChatInit2",
+      "child": "Composer",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "ChatInit2",
+      "child": "Menu",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "ChatInit2",
+      "child": "Button",
+      "slot": "children",
+      "cardinality": "many"
+    }
+  ],
+  "reference": "blocks-ai-agents-chat-init--chat-init-2"
+}

@@ -1,0 +1,273 @@
+{
+  "block": "ai-agents/chat-conversation/chat-conversation-2",
+  "domains": ["shared"],
+  "nodes": [
+    {
+      "id": "ChatConversation2",
+      "from": "@tc96/blocks/ai-agents/chat-conversation/chat-conversation-2"
+    },
+    {
+      "id": "SidePanel",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "Composer",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "ChatConversation",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "ChatMessage",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "ChatTypingIndicator",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "ChatEmptyState",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "Tabs",
+      "from": "@tc96/primitives/tabs"
+    },
+    {
+      "id": "Collapsible",
+      "from": "@tc96/primitives/collapsible"
+    },
+    {
+      "id": "Avatar",
+      "from": "@tc96/primitives/avatar"
+    },
+    {
+      "id": "Menu",
+      "from": "@tc96/primitives/menu"
+    },
+    {
+      "id": "Toggle",
+      "from": "@tc96/primitives/toggle"
+    },
+    {
+      "id": "Button",
+      "from": "@tc96/primitives/button"
+    },
+    {
+      "id": "ChatLoadingState",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "List",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "Card",
+      "from": "@tc96/primitives/card"
+    },
+    {
+      "id": "Badge",
+      "from": "@tc96/primitives/badge"
+    },
+    {
+      "id": "ScrollArea",
+      "from": "@tc96/primitives/scroll-area"
+    },
+    {
+      "id": "Container",
+      "from": "@tc96/primitives/container"
+    },
+    {
+      "id": "Stack",
+      "from": "@tc96/primitives/stack"
+    },
+    {
+      "id": "Text",
+      "from": "@tc96/primitives/text"
+    },
+    {
+      "id": "PageFrame",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "Sheet",
+      "from": "@tc96/primitives/sheet"
+    },
+    {
+      "id": "RecordGroup",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "RecordGroupItem",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "RecordGroupAction",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "RecordGroupActionMenu",
+      "from": "@tc96/patterns"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "ChatConversation2",
+      "child": "SidePanel",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "ChatConversation2",
+      "child": "Composer",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "ChatConversation2",
+      "child": "ChatConversation",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "ChatConversation2",
+      "child": "ChatMessage",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "ChatConversation2",
+      "child": "ChatTypingIndicator",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "ChatConversation2",
+      "child": "ChatEmptyState",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "ChatConversation2",
+      "child": "Tabs",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "ChatConversation2",
+      "child": "Collapsible",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "ChatConversation2",
+      "child": "Avatar",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "ChatConversation2",
+      "child": "Menu",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "ChatConversation2",
+      "child": "Toggle",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "ChatConversation2",
+      "child": "Button",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "ChatConversation2",
+      "child": "ChatLoadingState",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "ChatConversation2",
+      "child": "List",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "ChatConversation2",
+      "child": "Card",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "ChatConversation2",
+      "child": "Badge",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "ChatConversation2",
+      "child": "ScrollArea",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "ChatConversation2",
+      "child": "Container",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "ChatConversation2",
+      "child": "Stack",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "ChatConversation2",
+      "child": "Text",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "ChatConversation2",
+      "child": "PageFrame",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "ChatConversation2",
+      "child": "Sheet",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "ChatConversation2",
+      "child": "RecordGroup",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "ChatConversation2",
+      "child": "RecordGroupItem",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "ChatConversation2",
+      "child": "RecordGroupAction",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "ChatConversation2",
+      "child": "RecordGroupActionMenu",
+      "slot": "children",
+      "cardinality": "many"
+    }
+  ],
+  "reference": "blocks-ai-agents-chat-conversation--chat-conversation-2"
+}

@@ -1224,11 +1224,54 @@ export const blockCatalog = {
       'The people of a team by load: this week against their capacity, the next weeks, time off and tasks with no estimate.',
     domain: 'team',
   },
-  'chat-1': {
+  'chat-conversation-1': {
     category: 'ai-agents',
     title: 'Copilot Conversation',
     description:
-      'A conversation with sources and reasoning, and a composer with context and model.',
+      'A conversation with sources and the steps each agent ran, and a composer with context and model.',
+  },
+  'chat-conversation-2': {
+    category: 'ai-agents',
+    title: 'Copilot Conversation With Chats',
+    description:
+      'A page with a conversation and a side panel of the others, pinned or grouped by date, folder or status.',
+  },
+  'chat-init-1': {
+    category: 'ai-agents',
+    title: 'Chat Home',
+    description:
+      'The first page of a chat app: a composer that starts a conversation, and the recent ones to resume.',
+  },
+  'chat-init-2': {
+    category: 'ai-agents',
+    title: 'Chat Start',
+    description:
+      'The first screen of a chat with nothing but the question: a title and the composer.',
+  },
+  'chat-init-3': {
+    category: 'ai-agents',
+    title: 'Chat Start With Actions',
+    description:
+      'The first screen of a chat that also starts the work of the platform: actions such as noting an expense, under the composer.',
+  },
+  'chat-init-4': {
+    category: 'ai-agents',
+    title: 'Chat Start With History',
+    description:
+      'The first screen of a chat people come back to: actions under the composer, then the history with the day and a menu per conversation.',
+  },
+  'chat-init-5': {
+    category: 'ai-agents',
+    title: 'Chat Start With Inbox',
+    description:
+      'The first screen of a chat that is also an inbox: approvals, mentions, tasks and conversations under the composer, each with its status, and a filter.',
+  },
+  'chat-init-6': {
+    category: 'ai-agents',
+    title: 'Legal Chat Start With Deadlines',
+    description:
+      'The first screen of the chat of a law firm, with one line at the top for the deadlines that expire today, to see them or add them to the chat.',
+    domain: 'legal',
   },
   'blog-section-1': {
     category: 'marketing',

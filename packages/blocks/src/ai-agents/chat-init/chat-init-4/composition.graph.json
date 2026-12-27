@@ -1,0 +1,93 @@
+{
+  "block": "ai-agents/chat-init/chat-init-4",
+  "domains": ["shared"],
+  "nodes": [
+    {
+      "id": "ChatInit4",
+      "from": "@tc96/blocks/ai-agents/chat-init/chat-init-4"
+    },
+    {
+      "id": "Composer",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "Menu",
+      "from": "@tc96/primitives/menu"
+    },
+    {
+      "id": "Button",
+      "from": "@tc96/primitives/button"
+    },
+    {
+      "id": "RecordGroup",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "RecordGroupItem",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "RecordGroupActionMenu",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "Skeleton",
+      "from": "@tc96/primitives/skeleton"
+    },
+    {
+      "id": "ScrollArea",
+      "from": "@tc96/primitives/scroll-area"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "ChatInit4",
+      "child": "Composer",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "ChatInit4",
+      "child": "Menu",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "ChatInit4",
+      "child": "Button",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "ChatInit4",
+      "child": "RecordGroup",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "ChatInit4",
+      "child": "RecordGroupItem",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "ChatInit4",
+      "child": "RecordGroupActionMenu",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "ChatInit4",
+      "child": "Skeleton",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "ChatInit4",
+      "child": "ScrollArea",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-ai-agents-chat-init--chat-init-4"
+}

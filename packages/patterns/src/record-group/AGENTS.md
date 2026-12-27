@@ -85,6 +85,8 @@ Items:
 - `meta` describes the row and is never a control: a date, an amount, a `RecordStatusBadge`. The control of the title is named by the title and described by `meta` through `aria-describedby`; `RecordGroupLink` had put both in the name, and an item with actions the title only.
 - The item never knows its control: the control carries its own accessible name (`ariaLabel`, `aria-label`), as `SettingsRow` does.
 - The end of a row holds, in this order, the text (a date, an amount, a duration) and a `RecordStatusBadge` in `meta`, then the three-dots menu in `trailing`.
+- `actionsOnHover` of `RecordGroup` hides the commands of the header until the group is hovered or focused, for a page with many groups that share one menu.
+- `active` and `trailingOnHover` of `RecordGroupItem` are for a list of links to pages, such as the conversations of `chat-conversation-2`: the active row keeps the hover background and its link carries `aria-current="page"`; the controls stay visible on a touch screen, and with focus or an open menu.
 - `leading` of `RecordGroupItem` sizes only a direct `svg` child (`[&>svg]:size-4`), so a `Checkbox` or an `IconFrame` in `leading` keeps its own icon size.
 
 Subgroups:

@@ -14,13 +14,17 @@ import {
 const titleClassName = 'min-w-0 flex-1 truncate'
 
 function ItemControl({
+  active,
   href,
   metaId,
   onClick,
   render,
   title,
 }: Readonly<
-  Pick<RecordGroupItemProps, 'href' | 'onClick' | 'render' | 'title'> & {
+  Pick<
+    RecordGroupItemProps,
+    'active' | 'href' | 'onClick' | 'render' | 'title'
+  > & {
     metaId?: string
   }
 >) {
@@ -29,6 +33,7 @@ function ItemControl({
   return useRender({
     defaultTagName: isButton ? 'button' : 'a',
     props: {
+      'aria-current': active ? 'page' : undefined,
       'aria-describedby': metaId,
       children: title,
       className: cn(
@@ -46,6 +51,7 @@ function ItemControl({
 
 /** A list row: an icon, a title, a text and controls at the end. With `href`, `onClick` or `render` the title is a link or a button that covers the row, and the controls of `trailing` stay usable above it. */
 export function RecordGroupItem({
+  active = false,
   className,
   href,
   leading,
@@ -54,6 +60,7 @@ export function RecordGroupItem({
   render,
   title,
   trailing,
+  trailingOnHover = false,
 }: Readonly<RecordGroupItemProps>): ReactElement {
   const metaId = `record-group-item-meta-${useId()}`
   const hasMeta = isShown(meta)
@@ -64,12 +71,13 @@ export function RecordGroupItem({
   return (
     <div
       className={cn(
-        'relative flex min-w-0 items-center gap-2 text-sm',
+        'group/record-group-item relative flex min-w-0 items-center gap-2 text-sm',
         recordGroupRowHeightClassName,
         opens
           ? cn(
               'rounded-md transition-colors hover:bg-accent',
               recordGroupItemOffsetClassName,
+              active && 'bg-accent',
             )
           : recordGroupRowPaddingClassName,
         className,
@@ -83,6 +91,7 @@ export function RecordGroupItem({
       ) : null}
       {opens ? (
         <ItemControl
+          active={active}
           href={href}
           metaId={hasMeta ? metaId : undefined}
           onClick={onClick}
@@ -107,7 +116,11 @@ export function RecordGroupItem({
           ) : null}
           {hasTrailing ? (
             <div
-              className="relative flex min-w-0 items-center justify-end gap-1"
+              className={cn(
+                'relative flex min-w-0 items-center justify-end gap-1',
+                trailingOnHover &&
+                  'pointer-fine:opacity-0 group-focus-within/record-group-item:opacity-100 group-hover/record-group-item:opacity-100 has-data-popup-open:opacity-100',
+              )}
               data-slot="record-group-item-trailing"
             >
               {trailing}

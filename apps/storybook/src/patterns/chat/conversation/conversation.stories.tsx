@@ -87,7 +87,7 @@ const docs = {
     },
     {
       description:
-        'One incoming or outgoing row. `side` and `children` are required; `author`, `avatar`, `actions`, `reactions` and `footer` are slots. `grouped` hides the repeated author and avatar, `bubble={false}` renders the children without a bubble, and a string child renders through `ChatMessageText`.',
+        'One incoming or outgoing row. `side` and `children` are required; `author`, `avatar`, `actions`, `reactions` and `footer` are slots. `avatarAlign="author"` lines the avatar up with the author instead of the content, `grouped` hides the repeated author and avatar, `bubble={false}` renders the children without a bubble, and a string child renders through `ChatMessageText`.',
       name: 'ChatMessage',
     },
     {

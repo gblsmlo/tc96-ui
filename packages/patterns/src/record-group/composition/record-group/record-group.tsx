@@ -29,6 +29,7 @@ function Surface({
 export function RecordGroup({
   actions,
   actionsAlign = 'between',
+  actionsOnHover = false,
   children,
   className,
   collapsible = true,
@@ -67,6 +68,7 @@ export function RecordGroup({
     <RecordGroupHeader
       actions={actions}
       actionsAlign={actionsAlign}
+      actionsOnHover={actionsOnHover}
       collapsible={collapsible}
       count={loading ? undefined : count}
       title={title}
