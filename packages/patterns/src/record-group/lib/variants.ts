@@ -15,8 +15,7 @@ export const recordGroupClassName = (
 export const recordGroupActionsOnHoverClassName =
   'pointer-fine:opacity-0 group-focus-within/record-group:opacity-100 group-hover/record-group:opacity-100 has-data-popup-open:opacity-100'
 
-export const recordGroupShellClassName =
-  'bg-muted/72 p-3 shadow-none before:hidden'
+export const recordGroupShellClassName = 'p-4'
 
 const recordGroupHeaderVariants = cva('flex min-h-7 items-center gap-2', {
   defaultVariants: { actionsAlign: 'between' },
@@ -33,7 +32,7 @@ export const recordGroupHeaderClassName = (
 
 const recordGroupTitleVariantConfig = {
   defaultVariants: { variant: 'plain' },
-  variants: { variant: { card: 'px-1', inset: 'px-1', plain: '' } },
+  variants: { variant: { card: '', inset: 'px-1', plain: '' } },
 } as const
 
 export const recordGroupTitleVariants = cva(
@@ -59,7 +58,7 @@ export const recordGroupItemOffsetClassName =
   '-mx-[var(--record-group-hover-offset,0px)] w-[calc(100%+var(--record-group-hover-offset,0px)*2)] px-[calc(var(--record-group-row-padding,0px)+var(--record-group-hover-offset,0px))]'
 
 const recordGroupRoomyRows =
-  'px-1 [--record-group-row-height:calc(var(--spacing)*8)]'
+  '[--record-group-row-height:calc(var(--spacing)*8)]'
 
 const recordGroupHoverOffset =
   '[--record-group-hover-offset:calc(var(--spacing)*2)]'
@@ -139,4 +138,4 @@ export const recordGroupRowValueVariants = cva(
 )
 
 export const recordGroupMetricShellClassName =
-  'h-full gap-2 border-0 p-3 shadow-none before:hidden'
+  'h-full gap-2 border-0 bg-muted p-3 shadow-none'

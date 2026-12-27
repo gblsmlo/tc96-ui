@@ -21,3 +21,10 @@ export const widgetTextClassName = {
   statValue: 'font-medium text-lg tabular-nums',
   caption: 'text-muted-foreground text-xs',
 } as const
+
+/** Classes of the title of a widget, by density. */
+export const widgetTitleClassName: Record<CardDensity, string> = {
+  compact: 'font-semibold text-sm',
+  medium: widgetTextClassName.title,
+  comfortable: widgetTextClassName.title,
+}

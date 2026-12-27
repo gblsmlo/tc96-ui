@@ -215,7 +215,7 @@ export function Widget({
       </CardFrame>
     ) : (
       <Card
-        className={cn('border-transparent', 'min-w-0', className)}
+        className={cn('min-w-0', className)}
         density={density}
         {...rootProps}
         {...props}
@@ -223,6 +223,7 @@ export function Widget({
         {hasTitle ? (
           <WidgetHeader
             action={controls}
+            density={density}
             description={description}
             title={title}
             titleId={titleId}

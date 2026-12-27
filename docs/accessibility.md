@@ -215,9 +215,9 @@ Itens que abrem e subgrupos (`RecordGroupItem`, `RecordGroupSubgroup`): contrast
 
 Variante `inset`: contraste medido sobre o `card` do tema (alfa do hover composto sobre o card): claro, título 15,17:1, ícone 5,73:1, valor da propriedade em `plain` 15,17:1, nome do link 15,17:1 e 13,91:1 sobre o hover, `meta` 5,73:1 e 5,25:1, anel 4,74:1; escuro, nome 15,23:1 e 13,67:1, `meta` 5,07:1 e 4,55:1 sobre o hover, o par de menor margem, e anel 3,50:1.
 
-Invólucro de `card` e `inset`: contraste medido nas cores computadas da story `Card`, com o fundo do invólucro composto sobre o `background` do tema: claro, rótulo (`muted-foreground`) 5,16:1, valor e título (`foreground`) 13,66:1; escuro, rótulo 4,94:1, valor e título 14,84:1.
+Invólucro de `card` e `inset`: o `Card` do tema desde 2026-12-27, medido no Twincan sobre o `card`: claro, rótulo (`muted-foreground`) 5,73:1, valor e título (`foreground`) 15,17:1; escuro, rótulo 5,07:1, valor e título 15,23:1.
 
-Métricas (`RecordGroupMetrics`): contraste medido na story `Usages/Indicators` (hoje o bloco `Blocks/Records/Record Group/Metrics/RecordGroupMetrics1`, com o mesmo conteúdo) sobre o `card` do tema do exemplo: rótulo e `target` (`muted-foreground`) 5,73:1 no claro e 5,07:1 no escuro; indicador do `Meter` (`primary`) 15,17:1 e 11,00:1 contra o card.
+Métricas (`RecordGroupMetrics`): contraste medido em 2026-12-27 no Twincan, com o `muted` do bloco composto sobre o `card`: rótulo e `target` (`muted-foreground`) 5,25:1 no claro e 4,54:1 no escuro, o par de menor margem; valor (`card-foreground`) 13,91:1 e 13,64:1; indicador (`primary`) 13,91:1 e 13,64:1 contra o bloco.
 
 `StatusBadge` substituiu o `RecordStatusBadge` no Record Group em 2026-12-27; o fundo é a cor do status a 4% (8% no escuro) e o texto é a cor misturada a 60% com `--foreground`. Medido em 2026-12-27 nos 53 presets, sobre a página e o card: no Twincan o mínimo é 7,5:1; 8 de 530 combinações ficam abaixo de 4,5:1, em `kodama-grove`, `doom-64`, `bubblegum` e `retro-arcade`. As stories de `Patterns/RecordGroup` passam no axe.
 
