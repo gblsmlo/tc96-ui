@@ -6,7 +6,6 @@ import {
   ClockCounterClockwiseIcon,
 } from '@phosphor-icons/react'
 import { Button } from '@tc96/primitives/button'
-import { IconFrame } from '@tc96/primitives/icon-frame'
 import { type ReactElement, type ReactNode, useState } from 'react'
 import { ActivityItem } from '../composition/activity-item/activity-item'
 
@@ -26,12 +25,8 @@ export function ActivityUpdates({
     <>
       <ActivityItem
         data-updates=""
+        icon={<ClockCounterClockwiseIcon />}
         kind="action"
-        leading={
-          <IconFrame shape="circle" size="sm">
-            <ClockCounterClockwiseIcon />
-          </IconFrame>
-        }
       >
         <div className="flex h-8 items-center">
           <Button

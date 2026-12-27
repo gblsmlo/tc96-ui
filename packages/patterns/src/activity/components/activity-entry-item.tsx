@@ -1,5 +1,6 @@
 'use client'
 
+import { CheckIcon } from '@phosphor-icons/react'
 import type { ReactElement, ReactNode } from 'react'
 import { ActivityComment } from '../composition/activity-comment/activity-comment'
 import { ActivityConnectorStatus } from '../composition/activity-connector-status/activity-connector-status'
@@ -8,38 +9,65 @@ import { ActivityReplies } from '../composition/activity-replies/activity-replie
 import { ActivitySentence } from '../composition/activity-sentence/activity-sentence'
 import { ActivityTime } from '../composition/activity-time/activity-time'
 import type {
+  ActivityBrandMap,
   ActivityCommentEntry,
   ActivityCommentVariant,
   ActivityDefinition,
   ActivityEntry,
+  ActivityFeedProps,
+  ConnectorIdOf,
 } from '../core'
-import type { ActivityIconMap } from '../lib/activity-icons'
-import { ActivityLeading } from './activity-leading'
+import {
+  type ActivityIconMap,
+  resolveActivityIcon,
+} from '../lib/activity-icons'
+import { ActivityBrandImage } from './activity-brand'
+import { ActivityEntryActions } from './activity-entry-actions'
+
+const markReadAction = 'activity:mark-read'
 
 export interface ActivityEntryItemProps<D extends ActivityDefinition> {
+  brands?: ActivityBrandMap<D>
   commentVariant: ActivityCommentVariant
   entry: ActivityEntry<D>
+  entryActions?: ActivityFeedProps<D>['entryActions']
   icons?: ActivityIconMap
   locale: string
   now: Date
+  onEntryAction?: ActivityFeedProps<D>['onEntryAction']
+  onMarkRead?: () => void
   renderBody?: (entry: ActivityCommentEntry) => ReactNode
-  renderLeading?: (entry: ActivityEntry<D>) => ReactNode
   renderReply?: (entry: ActivityCommentEntry) => ReactNode
-  renderTrailing?: (entry: ActivityEntry<D>) => ReactNode
   schema: D
   timeZone?: string
 }
 
+const entryName = <D extends ActivityDefinition>(
+  entry: ActivityEntry<D>,
+  actor: string,
+  commented: string | undefined,
+) =>
+  (entry.kind === 'comment'
+    ? [actor, entry.verb ?? commented]
+    : entry.kind === 'connector'
+      ? [actor, entry.verb, entry.object]
+      : [actor, entry.verb, entry.subject, entry.preposition, entry.object]
+  )
+    .filter(Boolean)
+    .join(' ')
+
 export function ActivityEntryItem<D extends ActivityDefinition>({
+  brands,
   commentVariant,
   entry,
+  entryActions,
   icons,
   locale,
   now,
+  onEntryAction,
+  onMarkRead,
   renderBody,
-  renderLeading,
   renderReply,
-  renderTrailing,
   schema,
   timeZone,
 }: Readonly<ActivityEntryItemProps<D>>): ReactElement {
@@ -52,51 +80,57 @@ export function ActivityEntryItem<D extends ActivityDefinition>({
     <ActivityTime at={entry.at} locale={locale} now={now} timeZone={timeZone} />
   )
 
-  const leadingOf = (): ReactNode => {
-    const custom = renderLeading?.(entry)
-    if (custom !== undefined) return custom
-    if (entry.kind === 'connector') {
-      return (
-        <ActivityLeading
-          icon={connectorIcon(entry.connector)}
-          icons={icons}
-          label={connectorLabel(entry.connector)}
-          person={false}
-        />
-      )
-    }
+  const iconName = (): string | undefined => {
+    if (entry.kind === 'connector') return connectorIcon(entry.connector)
     const { actor } = entry
-    if (actor.kind === 'person') {
-      return (
-        <ActivityLeading
-          icons={icons}
-          imageUrl={actor.imageUrl}
-          label={actor.label}
-          person
-        />
-      )
-    }
-    if (actor.kind === 'system') {
-      return (
-        <ActivityLeading
-          icon={actor.icon ?? 'automation'}
-          icons={icons}
-          label={actor.label}
-          person={false}
-        />
-      )
-    }
-    return (
-      <ActivityLeading
-        icon={connectorIcon(actor.connector)}
-        icons={icons}
-        label={connectorLabel(actor.connector)}
-        person={false}
-      />
-    )
+    if (actor.kind === 'person') return undefined
+    if (actor.kind === 'system') return actor.icon ?? 'automation'
+    return connectorIcon(actor.connector)
   }
+  const person =
+    entry.kind !== 'connector' && entry.actor.kind === 'person'
+      ? entry.actor
+      : undefined
+  const Icon = resolveActivityIcon(iconName(), icons)
+  const connectorId: ConnectorIdOf<D> | undefined =
+    entry.kind === 'connector'
+      ? entry.connector
+      : entry.actor.kind === 'connector'
+        ? entry.actor.connector
+        : undefined
+  const brand = connectorId ? brands?.[connectorId] : undefined
+  const icon = brand ? (
+    <ActivityBrandImage brand={brand} />
+  ) : Icon ? (
+    <Icon />
+  ) : null
 
-  const trailing = renderTrailing?.(entry)
+  const actorLabel =
+    entry.kind === 'connector'
+      ? connectorLabel(entry.connector)
+      : entry.actor.kind === 'connector'
+        ? connectorLabel(entry.actor.connector)
+        : entry.actor.label
+
+  const { entryActions: actionsLabel, markEntryRead } = schema.labels
+  const actions = [
+    ...(onEntryAction ? (entryActions?.(entry) ?? []) : []),
+    ...(onMarkRead && markEntryRead
+      ? [{ icon: CheckIcon, id: markReadAction, label: markEntryRead }]
+      : []),
+  ]
+  const trailing =
+    actionsLabel && actions.length > 0 ? (
+      <ActivityEntryActions
+        actions={actions}
+        label={`${actionsLabel}: ${entryName(entry, actorLabel, schema.labels.commented)}`}
+        onAction={(actionId, details) =>
+          actionId === markReadAction
+            ? onMarkRead?.()
+            : onEntryAction?.(entry, actionId, details)
+        }
+      />
+    ) : undefined
 
   if (entry.kind === 'comment') {
     const isCard = commentVariant === 'card'
@@ -111,21 +145,23 @@ export function ActivityEntryItem<D extends ActivityDefinition>({
       <ActivityItem
         framed={isCard}
         kind="comment"
-        leading={leadingOf()}
+        icon={icon}
+        person={person}
         replies={
           entry.replies?.length || reply ? (
             <ActivityReplies>
               {entry.replies?.map((answer) => (
                 <ActivityEntryItem
+                  brands={brands}
                   commentVariant={commentVariant}
                   entry={{ ...answer, replies: undefined }}
+                  entryActions={entryActions}
                   icons={icons}
                   key={answer.id}
                   locale={locale}
                   now={now}
+                  onEntryAction={onEntryAction}
                   renderBody={renderBody}
-                  renderLeading={renderLeading}
-                  renderTrailing={renderTrailing}
                   schema={schema}
                   timeZone={timeZone}
                 />
@@ -162,9 +198,9 @@ export function ActivityEntryItem<D extends ActivityDefinition>({
 
   if (entry.kind === 'connector') {
     return (
-      <ActivityItem kind="connector" leading={leadingOf()} trailing={trailing}>
+      <ActivityItem kind="connector" icon={icon} trailing={trailing}>
         <ActivitySentence
-          actor={connectorLabel(entry.connector)}
+          actor={actorLabel}
           object={entry.object}
           time={time}
           verb={entry.verb}
@@ -179,13 +215,8 @@ export function ActivityEntryItem<D extends ActivityDefinition>({
     )
   }
 
-  const actorLabel =
-    entry.actor.kind === 'connector'
-      ? connectorLabel(entry.actor.connector)
-      : entry.actor.label
-
   return (
-    <ActivityItem kind="action" leading={leadingOf()} trailing={trailing}>
+    <ActivityItem kind="action" icon={icon} person={person} trailing={trailing}>
       <ActivitySentence
         actor={actorLabel}
         object={entry.object}

@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test'
 import {
   activityActorLabels,
   splitActivityRuns,
-  splitUnreadActivities,
+  unreadActivityIds,
 } from './activity-runs'
 import { type ActivityEntry, defineActivity } from './activity-schema'
 
@@ -72,7 +72,7 @@ describe('activityActorLabels', () => {
   })
 })
 
-describe('splitUnreadActivities', () => {
+describe('unreadActivityIds', () => {
   const entries = [
     comment('old', at(1)),
     action('mine-before', at(3)),
@@ -82,27 +82,21 @@ describe('splitUnreadActivities', () => {
     action('mine-after', at(7)),
   ]
 
-  test('counts only what others did after the last visit', () => {
-    const split = splitUnreadActivities(entries, at(2), 'ana')
-    expect(idsOf(split.before)).toEqual(['old', 'mine-before'])
-    expect(idsOf(split.unread)).toEqual(['new', 'mine-between', 'newest'])
-    expect(idsOf(split.after)).toEqual(['mine-after'])
-    expect(split.count).toBe(2)
+  test('gives only what others did after the last visit', () => {
+    expect([...unreadActivityIds(entries, at(2), 'ana')]).toEqual([
+      'new',
+      'newest',
+    ])
   })
 
-  test('keeps the order received when the newest come first', () => {
-    const split = splitUnreadActivities([...entries].reverse(), at(2), 'ana')
-    expect(idsOf(split.before)).toEqual(['mine-after'])
-    expect(idsOf(split.unread)).toEqual(['newest', 'mine-between', 'new'])
-    expect(idsOf(split.after)).toEqual(['mine-before', 'old'])
+  test('leaves out what was read one by one', () => {
+    expect([...unreadActivityIds(entries, at(2), 'ana', ['newest'])]).toEqual([
+      'new',
+    ])
   })
 
   test('has nothing unread without a last visit or after it', () => {
-    for (const seenAt of [undefined, at(8)]) {
-      const split = splitUnreadActivities(entries, seenAt, 'ana')
-      expect(split.before).toBe(entries)
-      expect(split.unread).toEqual([])
-      expect(split.count).toBe(0)
-    }
+    for (const seenAt of [undefined, at(8)])
+      expect(unreadActivityIds(entries, seenAt, 'ana').size).toBe(0)
   })
 })

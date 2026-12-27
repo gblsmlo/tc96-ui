@@ -33,7 +33,7 @@ export const EveryRowStartsAtTheSameLeadingTrack = meta.story({
     await expect(rows).toHaveLength(entries.length)
     for (const row of rows) {
       const leading = boxOf(partOf(row, 'leading'))
-      await expect(leading.width).toBe(32)
+      await expect(leading.width).toBe(24)
       await expect(leading.height).toBe(32)
       await expect(
         Math.round(boxOf(partOf(row, 'content')).left - leading.right),

@@ -1,5 +1,7 @@
 import type { useRender } from '@base-ui/react/use-render'
+import type { IconModule } from '@thesvg/icons'
 import type { ComponentProps, ReactNode } from 'react'
+import type { RecordGroupActionMenuItem } from '../record-group/core'
 import type { ActivityIconMap } from './lib/activity-icons'
 import type {
   ActivityCommentEntry,
@@ -10,6 +12,7 @@ import type {
   ActivityPerson,
   ActivityValue,
   ActivityVariant,
+  ConnectorIdOf,
   ConnectorStateIdOf,
 } from './lib/activity-schema'
 
@@ -30,6 +33,9 @@ export type {
   ActivityFilterId,
   ActivityFilterOption,
   ActivityFilterValues,
+  ActivityGroupBy,
+  ActivityGroupByDefinition,
+  ActivityGroupByOption,
   ActivityGroupOptions,
   ActivityIconName,
   ActivityKind,
@@ -72,7 +78,7 @@ export interface ActivityHeaderProps extends Omit<
   children?: ReactNode
   /** Turns the title into the trigger of the `Collapsible` around the header, with a chevron before it. */
   collapsible?: boolean
-  /** Renders a muted count after the title. */
+  /** Renders a count in a neutral badge after the title. */
   count?: ReactNode
   /** Sets the heading that names the `Activity` region. */
   title: ReactNode
@@ -83,12 +89,16 @@ export interface ActivityFilterProps<D extends ActivityDefinition> {
   className?: string
   /** Phosphor icons by the names the schema uses, taking precedence over the vocabulary. */
   icons?: ActivityIconMap
+  /** Adds the command that marks everything as read, before the one that clears the filters; needs `labels.markRead`. */
+  onMarkRead?: () => void
   /** Called with the whole next value. */
   onValueChange: (next: ActivityValue<D>) => void
   /** The people of the record, one option each in the `actor` filter. */
   people?: readonly ActivityPerson[]
-  /** The activity schema; the filters, the sort and the labels come from it. */
+  /** The activity schema; the filters, the grouping, the sort and the labels come from it. */
   schema: D
+  /** How many entries are new; the command that marks them as read is disabled at `0`, the default. */
+  unreadCount?: number
   /** The whole value, as `ActivityFeed` takes it. */
   value: ActivityValue<D>
 }
@@ -110,11 +120,13 @@ export interface ActivityItemProps extends Omit<
   kind: ActivityKind
   /** Drops the leading 4px and starts the rail 4px later, to center it on the 40px header of a `card` comment; the content then spans the trailing column. */
   framed?: boolean
-  /** Fills the 32px leading track: an `Avatar`, an `IconFrame` or an input. */
-  leading?: ReactNode
-  /** The thread under the content, usually an `ActivityReplies`; it spans the content and trailing columns, so a reply's buttons line up with the comment's. */
+  /** The icon of the row, drawn in a 24px rounded `IconFrame`. */
+  icon?: ReactNode
+  /** Who acted, drawn as a 24px `Avatar` in place of the icon: the photo, or the initials without one. */
+  person?: Pick<ActivityPerson, 'imageUrl' | 'label'>
+  /** The thread under the content, usually an `ActivityReplies`; it spans the content and trailing columns, so a reply's menu lines up with the comment's. */
   replies?: ReactNode
-  /** Fills the trailing column, aligned to the first line: buttons or a menu. Without it the content spans the trailing column. */
+  /** Fills the trailing column, aligned to the first line: one menu with the commands of the row. Without it the content spans the trailing column. */
   trailing?: ReactNode
 }
 
@@ -154,7 +166,7 @@ export interface ActivityCommentProps extends Omit<
   ComponentProps<'article'>,
   'title'
 > {
-  /** The buttons of the comment: in `card` they sit in the header, since the row keeps no trailing. Ignored in `plain`, where they belong to the row's `trailing`. */
+  /** The menu of the comment: in `card` it sits in the header, since the row keeps no trailing. Ignored in `plain`, where it belongs to the row's `trailing`. */
   actions?: ReactNode
   /** Who wrote it. */
   actor: ReactNode
@@ -193,24 +205,40 @@ export interface ActivityComposerQuoteProps extends ComponentProps<'div'> {
 }
 
 export interface ActivityComposerProps extends useRender.ComponentProps<'div'> {
-  /** Fills the 32px leading track with the avatar of who writes. */
+  /** Fills the 24px leading track with the avatar of who writes, an `<Avatar size="sm">`. */
   leading?: ReactNode
 }
 
+export interface ActivityEntryActionDetails {
+  /** The button of the menu, to return the focus to it. */
+  trigger: HTMLElement | null
+  /** The option chosen, for a command with `options`. */
+  value?: string
+}
+
+/** The brand of a connector, an `@thesvg/icons` module; only its `svg` is read. */
+export type ActivityBrand = Pick<IconModule, 'svg'>
+
+export type ActivityBrandMap<D extends ActivityDefinition> = Readonly<
+  Partial<Record<ConnectorIdOf<D>, ActivityBrand>>
+>
+
 export interface ActivityFeedProps<D extends ActivityDefinition> {
-  /** Renders extra header actions, such as a "see all" button, at the end of the header and before the filter. */
+  /** Renders extra header actions at the end of the header and before the filter. A button that shows more goes in `footer`. */
   actions?: ReactNode
+  /** The brands of the connectors by their id, drawn in the frame of their rows; a connector without one keeps its `icon`. */
+  brands?: ActivityBrandMap<D>
   /** Adds classes to the root. */
   className?: string
   /** Sets the surface of the comments; the schema's `comment.variant`, then `"plain"`. */
   commentVariant?: ActivityCommentVariant
   /** Shows and hides everything under the header from the title, with a chevron before it. The actions of the header stay. */
   collapsible?: boolean
-  /** Lets each day be shown and hidden from its heading, every day starting open. */
+  /** Lets each group be shown and hidden from its heading, every group starting open. */
   collapsibleGroups?: boolean
   /** Renders the composer after the last day, usually an `ActivityComposer`. */
   composer?: ReactNode
-  /** Renders a muted count after the title. */
+  /** Renders a count in a neutral badge after the title, hidden while `loading`. */
   count?: ReactNode
   /** Starts a `collapsible` feed open. Defaults to `true`. */
   defaultOpen?: boolean
@@ -218,8 +246,14 @@ export interface ActivityFeedProps<D extends ActivityDefinition> {
   defaultValue?: ActivityValue<D>
   /** The entries to draw, already filtered and sorted by the consumer; the pattern never does either. */
   entries: readonly ActivityEntry<D>[]
+  /** Lists the commands of an entry, drawn as one `…` menu at the end of its first line, or in the header of a `card` comment; needs `onEntryAction` and `labels.entryActions`. */
+  entryActions?: (
+    entry: ActivityEntry<D>,
+  ) => readonly RecordGroupActionMenuItem[] | undefined
   /** Folds two or more updates in a row into one line that opens in place, named by `labels.updates`. Comments and failed connector actions never fold. */
   foldUpdates?: boolean
+  /** Renders content after the last entry and before the composer, such as a "see all" button; it hides with the entries and while `loading`. */
+  footer?: ReactNode
   /** Phosphor icons by the names the schema uses, taking precedence over the vocabulary. */
   icons?: ActivityIconMap
   /** Marks the feed busy and, without entries, draws placeholder rows. */
@@ -228,23 +262,29 @@ export interface ActivityFeedProps<D extends ActivityDefinition> {
   locale?: string
   /** The reference instant of the days and the relative times. Without it the clock is read on every render and the feed refreshes once a minute; a server render or a story passes it, because the two clocks differ. */
   now?: Date
-  /** Called by the button that marks everything as read, shown while something is unread; needs `labels.markRead`. */
+  /** Called with the entry and the id of the command chosen in its menu. */
+  onEntryAction?: (
+    entry: ActivityEntry<D>,
+    actionId: string,
+    details: ActivityEntryActionDetails,
+  ) => void
+  /** Called with a new entry by the command that marks it as read, the last of its `…` menu before the destructive ones; needs `labels.markEntryRead` and `labels.entryActions`. */
+  onMarkEntryRead?: (entry: ActivityEntry<D>) => void
+  /** Called by the command of the header menu that marks everything as read; needs `labels.markRead`. */
   onMarkRead?: () => void
-  /** Called with the whole next value when the user changes a filter or the sort. */
+  /** Called with the whole next value when the user changes a filter, the grouping or the sort. */
   onValueChange?: (next: ActivityValue<D>) => void
   /** The people of the record, one option each in the `actor` filter. */
   people?: readonly ActivityPerson[]
+  /** The ids of the entries after `seenAt` that were read one by one. */
+  readIds?: readonly string[]
   /** Renders the body of a comment in place of its `body` text, for rich content and attachments. */
   renderBody?: (entry: ActivityCommentEntry) => ReactNode
-  /** Renders the leading of an entry, such as a checkbox; `undefined` keeps the avatar or the icon. */
-  renderLeading?: (entry: ActivityEntry<D>) => ReactNode
   /** Renders the last row of the thread of a comment, an `ActivityItem` with the field of the answer; `undefined` leaves the thread as it is. */
   renderReply?: (entry: ActivityCommentEntry) => ReactNode
-  /** Renders the buttons of an entry, aligned to its first line; in a `card` comment they go to the comment header. */
-  renderTrailing?: (entry: ActivityEntry<D>) => ReactNode
-  /** The activity schema: labels, connectors, states, filters and sort. */
+  /** The activity schema: labels, connectors, states, filters, grouping and sort. */
   schema: D
-  /** The instant of the last visit, in ISO 8601. What came after it goes to a group named by `labels.unread`, with the count after the title. */
+  /** The instant of the last visit, in ISO 8601. How many entries came after it is a badge after the title, named by `labels.unreadCount`. */
   seenAt?: string
   /** The IANA time zone that decides what day it is; the viewer's by default. */
   timeZone?: string

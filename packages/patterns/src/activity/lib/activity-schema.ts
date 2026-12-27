@@ -30,6 +30,9 @@ export type ActivityCommentVariant = 'card' | 'plain'
 
 export type ActivityFilterId = 'actor' | 'connector' | 'kind'
 
+/** How the feed divides its entries: by calendar day, by who did it, by kind, or in one list. */
+export type ActivityGroupBy = 'actor' | 'day' | 'kind' | 'none'
+
 export type ActivityIconName = string
 
 export interface ActivityLabels {
@@ -37,16 +40,18 @@ export interface ActivityLabels {
   readonly commented?: string
   readonly edited?: string
   readonly empty: string
+  /** Names the menu of an entry, before what the entry says. */
+  readonly entryActions?: string
   readonly filter: string
   readonly filterSection?: string
   readonly kind?: { readonly [K in ActivityKind]: string }
-  /** Names the button that marks everything as read. */
+  /** Names the command of the menu of a new entry that marks it as read. */
+  readonly markEntryRead?: string
+  /** Names the command of the header menu that marks everything as read. */
   readonly markRead?: string
   /** Takes the place of the time in a comment on its way to the server. */
   readonly sending?: string
   readonly title: string
-  /** Names the group of what is new since the last visit. */
-  readonly unread?: string
   /** The badge after the title; `{count}` is how many are new. */
   readonly unreadCount?: { readonly one: string; readonly other: string }
   /** Names a run of folded updates, always two or more; `{count}` is how many and `{actors}` who made them. */
@@ -83,11 +88,24 @@ export interface ActivitySortDefinition {
   readonly options: readonly ActivitySortOption[]
 }
 
+export interface ActivityGroupByOption {
+  readonly label: string
+  readonly value: ActivityGroupBy
+}
+
+export interface ActivityGroupByDefinition {
+  readonly default: ActivityGroupBy
+  readonly label: string
+  readonly options: readonly ActivityGroupByOption[]
+}
+
 export interface ActivityDefinition {
   readonly comment?: { readonly variant: ActivityCommentVariant }
   readonly connectors?: readonly ActivityConnectorDefinition[]
   readonly connectorStates?: readonly ActivityConnectorStateDefinition[]
   readonly filters?: readonly ActivityFilterDefinition[]
+  /** The groupings the header menu offers; without it the feed is grouped by day. */
+  readonly groupBy?: ActivityGroupByDefinition
   readonly labels: ActivityLabels
   readonly sort?: ActivitySortDefinition
   readonly version: number
@@ -190,6 +208,8 @@ export interface ActivityFilterValues<D = ActivityDefinition> {
 
 export interface ActivityValue<D = ActivityDefinition> {
   readonly filters: ActivityFilterValues<D>
+  /** Without it the feed takes the default of the schema, then `day`. */
+  readonly groupBy?: ActivityGroupBy
   readonly sort?: SortValueOf<D>
 }
 
@@ -226,6 +246,8 @@ export interface ActivityGroupOptions {
 }
 
 const filterIds: readonly ActivityFilterId[] = ['kind', 'actor', 'connector']
+
+const groupBys: readonly ActivityGroupBy[] = ['day', 'actor', 'kind', 'none']
 
 const relativeDayOffsets: readonly number[] = [-1, 0, 1]
 
@@ -275,6 +297,20 @@ function validateDefinition(schema: ActivityDefinition) {
       fail(`sort.default "${sort.default}" is not an option`)
     }
   }
+  const { groupBy } = schema
+  if (groupBy) {
+    const values = groupBy.options.map(({ value }) => value)
+    const unknown = values.find((value) => !groupBys.includes(value))
+    if (unknown) fail(`unknown grouping "${unknown}"`)
+    const groupByDuplicate = findDuplicate(values)
+    if (groupByDuplicate) fail(`duplicate grouping "${groupByDuplicate}"`)
+    if (!values.includes(groupBy.default)) {
+      fail(`groupBy.default "${groupBy.default}" is not an option`)
+    }
+    if (values.includes('kind') && !schema.labels.kind) {
+      fail('the "kind" grouping needs labels.kind')
+    }
+  }
 }
 
 function isCategoryOrState(value: string): boolean {
@@ -305,16 +341,18 @@ export function defineActivity(schema: ActivityDefinition): ActivityDefinition {
   return schema
 }
 
-/** Returns the starting value of a schema: no filter selected and the schema's default sort. */
+/** Returns the starting value of a schema: no filter selected and the schema's default grouping and sort. */
 export function defaultActivityValue<D extends ActivityDefinition>(
   schema: D,
 ): ActivityValue<D>
 export function defaultActivityValue(
   schema: ActivityDefinition,
 ): ActivityValue {
-  return schema.sort
-    ? { filters: {}, sort: schema.sort.default }
-    : { filters: {} }
+  return {
+    filters: {},
+    ...(schema.groupBy ? { groupBy: schema.groupBy.default } : {}),
+    ...(schema.sort ? { sort: schema.sort.default } : {}),
+  }
 }
 
 /** Counts the selected filter values of every filter. */
@@ -326,14 +364,12 @@ export function countActiveActivityFilters(value: ActivityValue): number {
   return (actor?.length ?? 0) + (connector?.length ?? 0) + (kind?.length ?? 0)
 }
 
-/** Empties every filter and keeps the sort. */
+/** Empties every filter and keeps the grouping and the sort. */
 export function clearActivityFilters<D extends ActivityDefinition>(
   value: ActivityValue<D>,
 ): ActivityValue<D>
 export function clearActivityFilters(value: ActivityValue): ActivityValue {
-  return value.sort === undefined
-    ? { filters: {} }
-    : { filters: {}, sort: value.sort }
+  return { ...value, filters: {} }
 }
 
 /**

@@ -11,7 +11,7 @@
   - o pattern nunca filtra nem ordena: o consumidor recebe o valor e passa as entradas já filtradas e ordenadas;
   - o comentário tem a própria variante, `plain` (padrão) ou `card`, independente da variante do feed; a prop fica no comentário. Só comentários de pessoas usam `card`; ações da plataforma e de conectores são sempre linha;
   - o estado de um conector é um `Badge` com tom e rótulo do vocabulário (o pattern não declara tom) e uma linha de detalhe truncada com o texto inteiro no `title`;
-  - geometria da linha: grade `32px minmax(0,1fr) auto`, 12px entre colunas, 20px entre linhas, rail de 1px centrado na trilha de 32px; cabeçalho com no mínimo 32px, centrado no leading; trailing com 32px de altura, alinhado à primeira linha;
+  - geometria da linha: grade `24px minmax(0,1fr) auto`, 12px entre colunas, 20px entre linhas, rail de 1px centrado na trilha de 24px; cabeçalho com no mínimo 32px, centrado no leading; trailing com 32px de altura, alinhado à primeira linha;
   - tipografia só 12/16 e 14/20; espaçamento na escala de 4px; ícones de 16px em `IconFrame` e botões, 14px em badges e anexos;
   - `ActivityTimeline` sai do catálogo; os widgets que o usam passam a usar `Activity`. As outras sobreposições (`blocks/application/timeline`, os blocks `record-group/activity`, as pastas vazias `blocks/application/activity/*`) ficam como estão.
 
@@ -115,6 +115,7 @@ const schema = defineActivity({
 - `icon` é um nome resolvido primeiro pela prop `icons` e depois por um mapa novo `activityIcons` em `@tc96/primitives/lib/vocabulary` (`automation`, `calendar`, `comment`, `email`, `webhook`, `whatsapp`), nomes genéricos, sem marca (proposed). Um nome desconhecido não desenha ícone, como no View Settings.
 - `filters` é uma lista fechada de três ids (`kind`, `actor`, `connector`); cada um aparece só se estiver no schema. As opções de `kind` saem de `labels.kind`; as de `connector`, de `connectors`; as de `actor` vêm em tempo de execução pela prop `people` (as pessoas do registro), porque derivá-las das entradas filtradas apagaria opções.
 - `sort` é opcional; sem ele, o submenu de ordenação não aparece.
+- `groupBy` é opcional (dono, 2026-12-27): `{ label, options, default }`, com `day`, `actor`, `kind` e `none` como lista fechada; `none` é a primeira opção do submenu, com um separador depois dela, e é o padrão da story e do `record-single-legal-1`; `kind` usa os rótulos de `labels.kind`. Sem ele o feed é agrupado por dia e o submenu não aparece. Fora do agrupamento por dia, cada hora mostra o dia.
 - `comment.variant` é o padrão do `ActivityFeed`; cada `ActivityComment` aceita a própria prop.
 - O tipo do valor e os ids de conector e estado saem do schema, sem conversão (o mesmo `const` genérico de `defineViewSettings`).
 
@@ -165,12 +166,13 @@ As entradas são dados; nada de `ReactNode` em `core.ts`. O que é de React (lea
 ```ts
 interface ActivityValue<S> {
   filters: { kind?: readonly ActivityKind[]; actor?: readonly string[]; connector?: readonly ConnectorIdOf<S>[] }
+  groupBy?: ActivityGroupBy   // 'actor' | 'day' | 'kind' | 'none'
   sort?: SortValueOf<S>
 }
 
-defaultActivityValue(schema): ActivityValue<S>              // filtros vazios, sort = schema.sort.default
+defaultActivityValue(schema): ActivityValue<S>              // filtros vazios, groupBy e sort do schema
 countActiveActivityFilters(value): number                    // soma dos valores marcados, como countActiveRecordGroupFilters
-clearActivityFilters(value): ActivityValue<S>                // filtros vazios, mantém sort
+clearActivityFilters(value): ActivityValue<S>                // filtros vazios, mantém groupBy e sort
 resolveConnectorState(schema, stateId, locale?): { category: StatusCategory; label: string }
 resolveActivityFilters(schema, { people }): ViewSettingsFilter[]   // as opções de cada submenu
 groupActivitiesByDay(entries, { locale, timeZone, now }): ActivityDay[]
@@ -184,19 +186,19 @@ groupActivitiesByDay(entries, { locale, timeZone, now }): ActivityDay[]
 
 | Parte | Contrato |
 | --- | --- |
-| `ActivityFeed` (proposed) | `schema`, `entries`, `value`/`defaultValue`/`onValueChange`, `people`, `now`, `locale`, `timeZone`, `icons`, `variant`, `commentVariant`, `count`, `loading`, `renderLeading?(entry)`, `renderTrailing?(entry)`, `renderBody?(entry)`, `composer`. Desenha `Activity` > `ActivityHeader` (título, `count`, `ActivityFilter`) > um `ActivityGroup` por dia > um `ActivityItem` por entrada; sem entradas, o texto `labels.empty`. Controlado ou não controlado, com o aviso de desenvolvimento do View Settings. |
+| `ActivityFeed` (proposed) | `schema`, `entries`, `value`/`defaultValue`/`onValueChange`, `people`, `now`, `locale`, `timeZone`, `icons`, `variant`, `commentVariant`, `count`, `loading`, `brands`, `entryActions?(entry)` com `onEntryAction`, `renderBody?(entry)`, `composer`. Desenha `Activity` > `ActivityHeader` (título, `count`, `ActivityFilter`) > um `ActivityGroup` por dia, pessoa ou tipo (`groupBy`) > um `ActivityItem` por entrada; sem entradas, o texto `labels.empty`. Controlado ou não controlado, com o aviso de desenvolvimento do View Settings. |
 | `Activity` | a raiz, uma `section` nomeada pelo título; `variant: 'plain' \| 'card'` (padrão `plain`); `data-slot="activity"`, `data-variant`. |
-| `ActivityHeader` | título (`h2`), contagem muted `tabular-nums` e um slot de ações; altura 32px. |
-| `ActivityFilter` | o popover do `RecordGroupFilter`: gatilho ghost `icon-sm`, que vira `sm` com a contagem e o nome `label (n)`; seção de filtros, separador, submenu de ordenação, separador, "Limpar filtros" (mantém o menu aberto, desabilitado com contagem zero). Controlado pelo `ActivityValue`. |
+| `ActivityHeader` | o cabeçalho do `RecordGroup` (`record-group/components/record-group-header.tsx`): título (`h2`), contagem em `Badge` neutro e um slot de ações. |
+| `ActivityFilter` | o popover do `RecordGroupFilter`: gatilho ghost `icon-sm`, que vira `sm` com a contagem e o nome `label (n)`; seção de filtros, separador, submenus de agrupamento e de ordenação, separador, `labels.markRead` (com `onMarkRead`, desabilitado sem novas), "Limpar filtros" (mantém o menu aberto, desabilitado com contagem zero). Controlado pelo `ActivityValue`. |
 | `ActivityGroup` | um dia: rótulo 12/16 muted e uma `ol` nomeada pelo rótulo; `label` opcional (os widgets usam um grupo sem rótulo). |
-| `ActivityItem` | o `li`: grade `32px minmax(0,1fr) auto`, `gap-x-3`, `pb-5` (0 na última), rail `before:` de 1px em `start-4`, de 40px abaixo do topo até 8px antes do fim, e nenhum na última linha (`not-last:`, em vez de uma prop `last`; proposed). Props `kind`, `leading`, `trailing`, `children`; `data-slot="activity-item"`, `data-kind`. |
+| `ActivityItem` | o `li`: grade `24px minmax(0,1fr) auto`, `gap-x-3`, `pb-5` (0 na última), rail `before:` de 1px no centro da trilha, de 36px abaixo do topo até 4px antes do fim, e nenhum na última linha (`not-last:`, em vez de uma prop `last`; proposed). Props `kind`, `icon` (em um `IconFrame` `xs` arredondado) ou `person` (um `Avatar` de 24px), `trailing`, `children`; `data-slot="activity-item"`, `data-kind`. |
 | `ActivitySentence` | `actor`, `verb`, `subject`, `preposition`, `object` e `time` (um `ActivityTime` no fim da frase), no formato do `RecordGroupActivity1`. |
 | `ActivityTime` | `<time dateTime>` 12/16 muted `tabular-nums`: no mesmo dia, `formatRelativeTime(at, now)`; em outro dia, `formatDate(at, 'time')`; `title` com `formatDate(at, 'dateTimeLong')`. |
-| `ActivityComment` | `variant: 'plain' \| 'card'` (padrão `plain`). `plain`: cabeçalho na linha e o corpo numa superfície própria com borda, 4px abaixo. `card`: `Card` do COSS nas colunas de conteúdo e trailing, cabeçalho de 40px com autor, hora e ações, corpo com `p-3`; o avatar fica fora, na trilha de 32px, 4px abaixo, e o rail começa 4px depois. |
+| `ActivityComment` | `variant: 'plain' \| 'card'` (padrão `plain`). `plain`: cabeçalho na linha e o corpo numa superfície própria com borda, 4px abaixo. `card`: `Card` do COSS nas colunas de conteúdo e trailing, cabeçalho de 40px com autor, hora e ações, corpo com `p-3`; o avatar fica fora, na trilha de 24px, 4px abaixo, e o rail começa 4px depois. |
 | `ActivityConnectorStatus` | `state` resolvido pelo schema: `RecordStatusBadge` com `color = statusTextColor(category)` e o rótulo; ao lado, `detail` em uma linha truncada, com o texto inteiro no `title`. |
-| `ActivityComposer` | uma linha `32px minmax(0,1fr)` com o avatar de quem escreve e os filhos (campo e ações); borda superior e `pt-3`; não tem `form` nem envio próprio (proposed: o consumidor passa o `form` como raiz por `render`). |
+| `ActivityComposer` | uma linha `24px minmax(0,1fr)` com o avatar de quem escreve e os filhos (campo e ações); borda superior e `pt-3`; não tem `form` nem envio próprio (proposed: o consumidor passa o `form` como raiz por `render`). |
 
-Leadings: avatar de pessoa `Avatar` de 32px; sistema e conector `IconFrame` `sm` `circle` com ícone de 16px; um input (checkbox) centrado na trilha. O trailing é `self-start`, 32px de altura, `gap-1`.
+Leading das linhas: pessoa, um `Avatar` `sm` (24px) com a foto ou as iniciais; sistema e conector, um `IconFrame` `xs` `rounded` (24px) com ícone de 16px; sem input; no composer, um `Avatar` de 24px. O trailing é `self-start`, 32px de altura, `gap-1`.
 
 ## 6. Invariantes
 
@@ -227,7 +229,7 @@ Leadings: avatar de pessoa `Avatar` de 32px; sistema e conector `IconFrame` `sm`
 - Contraste: medir no `Twincan` o badge de cada categoria sobre o fundo e sobre o painel `card` (`bg-muted/72`), com atenção ao `warning` (a mistura de 90% do `RecordStatusBadge`), o texto muted da frase e da hora sobre o painel, e registrar em `docs/accessibility.md`.
 - Override: o `Card` do painel `card` com `bg-muted/72` entra em `scripts/override-exceptions.json`, como a entrada do record group.
 - Docs: um `activity.stories.tsx` com a página `Doc` gerada, JSDoc nas partes e props públicas, `composition.graph.json` com a story de referência autocontida, `AGENTS.md` do pattern no formato de `properties/AGENTS.md`.
-- Testes: `bun test` para `lib/activity-schema.ts`; `play` no Storybook para o popover, a contagem, "Limpar filtros", as variantes e a geometria (trilha de 32px, trailing alinhado à primeira linha, rail). Escopo `activity` em `scripts/scopes.json`.
+- Testes: `bun test` para `lib/activity-schema.ts`; `play` no Storybook para o popover, a contagem, "Limpar filtros", as variantes e a geometria (trilha de 24px, trailing alinhado à primeira linha, rail). Escopo `activity` em `scripts/scopes.json`.
 
 ## 10. UX
 
@@ -244,8 +246,7 @@ O desenho segue os artboards do canvas: `Main` (feed `plain` com dois dias, come
 
 O dono escolheu a versão A de três propostas para o rodapé do single, com o filtro no cabeçalho e a contagem ao lado do título.
 
-- `seenAt` abre o grupo `labels.unread` com o que outras pessoas e conectores fizeram depois da última visita; `viewerId` tira da conta o que quem lê fez. A contagem é um `Badge` neutro (`secondary`) ao lado do título, e as ações ficam no fim do cabeçalho: marcar como lidas e depois o filtro.
-- O grupo `labels.unread` reúne dias diferentes, por isso o `ActivityTime` dentro dele mostra o dia.
+- `seenAt` conta o que outras pessoas e conectores fizeram depois da última visita, sem separar essas entradas em um grupo (dono, 2026-12-27); `viewerId` tira da conta o que quem lê fez. A contagem é um `Badge` neutro (`secondary`) ao lado do título, e marcar todas como lidas fica no menu do cabeçalho. Cada entrada nova tem `labels.markEntryRead` no menu `…`, com `onMarkEntryRead` e `readIds` (dono, 2026-12-27).
 - `foldUpdates` junta duas ou mais atualizações seguidas em uma linha que abre no lugar. Comentário e ação de conector que falhou nunca entram nela.
 - `renderReply` desenha o campo da resposta dentro da conversa do comentário, e `pending` troca a hora por `labels.sending`.
 - Tudo é opcional: sem essas props e rótulos o feed é o de antes. O pattern continua sem filtrar, ordenar ou buscar.

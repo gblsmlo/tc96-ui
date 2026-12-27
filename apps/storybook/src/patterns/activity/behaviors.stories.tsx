@@ -25,7 +25,7 @@ const filterButton = (
 const openFilter = async (
   canvas: ReturnType<typeof within>,
   userEvent: { click: (element: Element) => Promise<void> },
-  name: string | RegExp = 'Filtrar e ordenar',
+  name: string | RegExp = 'Filtrar, agrupar e ordenar',
 ) => {
   await userEvent.click(canvas.getByRole('button', { name }))
   const menu = await screen.findByRole('menu', { name })
@@ -80,7 +80,9 @@ export const KindFilterShowsOnlyComments = meta.story({
 
 export const FilterCountNamesTheTrigger = meta.story({
   play: async ({ canvas, userEvent }) => {
-    await expect(filterButton(canvas, 'Filtrar e ordenar')).toBeVisible()
+    await expect(
+      filterButton(canvas, 'Filtrar, agrupar e ordenar'),
+    ).toBeVisible()
     const popup = await openFilter(canvas, userEvent)
     const kind = await openSubmenu(popup, userEvent, 'Tipo', {
       name: 'Comentários',
@@ -88,7 +90,9 @@ export const FilterCountNamesTheTrigger = meta.story({
     })
     fireEvent.click(kind.getByRole('menuitemcheckbox', { name: 'Comentários' }))
     fireEvent.click(kind.getByRole('menuitemcheckbox', { name: 'Conectores' }))
-    await expect(filterButton(canvas, 'Filtrar e ordenar (2)')).toBeVisible()
+    await expect(
+      filterButton(canvas, 'Filtrar, agrupar e ordenar (2)'),
+    ).toBeVisible()
     await userEvent.keyboard('{Escape}{Escape}')
     await waitFor(() => expect(screen.queryByRole('menu')).toBeNull())
     await expect(screen.queryByRole('menu')).toBeNull()
@@ -107,11 +111,17 @@ export const ClearFiltersKeepsTheMenuOpen = meta.story({
     />
   ),
   play: async ({ canvas, userEvent }) => {
-    const popup = await openFilter(canvas, userEvent, 'Filtrar e ordenar (2)')
+    const popup = await openFilter(
+      canvas,
+      userEvent,
+      'Filtrar, agrupar e ordenar (2)',
+    )
     const clear = popup.getByRole('menuitem', { name: 'Limpar filtros' })
     await expect(clear).not.toHaveAttribute('aria-disabled', 'true')
     await userEvent.click(clear)
-    await expect(filterButton(canvas, 'Filtrar e ordenar')).toBeVisible()
+    await expect(
+      filterButton(canvas, 'Filtrar, agrupar e ordenar'),
+    ).toBeVisible()
     await expect(screen.getByRole('menu')).toBeVisible()
     await expect(
       popup.getByRole('menuitem', { name: 'Limpar filtros' }),
@@ -122,6 +132,12 @@ export const ClearFiltersKeepsTheMenuOpen = meta.story({
 })
 
 export const OldestSortPutsYesterdayFirst = meta.story({
+  render: (args) => (
+    <FilterableFeed
+      {...args}
+      initialValue={{ filters: {}, groupBy: 'day', sort: 'newest' }}
+    />
+  ),
   play: async ({ canvas, userEvent }) => {
     await expect(dayHeadings(canvas)).toEqual(['Hoje', 'Ontem'])
     const popup = await openFilter(canvas, userEvent)
@@ -143,6 +159,12 @@ export const OldestSortPutsYesterdayFirst = meta.story({
 
 export const CollapsibleDayHidesItsEntries = meta.story({
   args: { collapsibleGroups: true },
+  render: (args) => (
+    <FilterableFeed
+      {...args}
+      initialValue={{ filters: {}, groupBy: 'day', sort: 'newest' }}
+    />
+  ),
   play: async ({ canvas, userEvent }) => {
     const today = canvas.getByRole('button', { name: 'Hoje' })
     await expect(today).toHaveAttribute('aria-expanded', 'true')
@@ -163,14 +185,18 @@ export const RemoveTakesTheQuoteOutOfTheComposer = meta.story({
       canvas.getByRole('article', { name: 'Rafael Souza' }),
     ).toBeVisible()
     await userEvent.click(
-      canvas.getByRole('button', { name: 'Responder a Rafael Souza' }),
+      canvas.getByRole('button', { name: 'Ações: Rafael Souza respondeu' }),
     )
-    await expect(
-      canvas.getAllByText('Revisado. Pode protocolar.'),
-    ).toHaveLength(2)
-    await expect(
-      canvas.getByRole('textbox', { name: 'Comentário' }),
-    ).toHaveFocus()
+    await userEvent.click(
+      await screen.findByRole('menuitem', { name: 'Responder' }),
+    )
+    await waitFor(() =>
+      expect(canvas.getAllByText('Revisado. Pode protocolar.')).toHaveLength(2),
+    )
+    await waitFor(() => expect(screen.queryByRole('menu')).toBeNull())
+    await waitFor(() =>
+      expect(canvas.getByRole('textbox', { name: 'Comentário' })).toHaveFocus(),
+    )
     await userEvent.click(
       canvas.getByRole('button', { name: 'Remover citação' }),
     )
