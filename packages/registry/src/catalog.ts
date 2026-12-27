@@ -686,6 +686,27 @@ export const blockCatalog = {
       'The page of one CRM record, such as a lead or a deal: what waits for an answer and its activity, with documents, related records and origin in the sidebar.',
     domain: 'crm',
   },
+  'record-single-crm-2': {
+    category: 'records',
+    title: 'Sales Account Page',
+    description:
+      'The page of a company you sell to: the state of the account, its opportunities and its people, with what comes next and the activity. For the page of a client, with its leads and contracts, use the company page of the contacts.',
+    domain: 'crm',
+  },
+  'record-single-crm-3': {
+    category: 'records',
+    title: 'Sales Contact Page',
+    description:
+      'The page of a person you sell to: how to reach them, their job and company, and the opportunities they are the main contact of. For notes and campaigns of a person, use the person page of the contacts.',
+    domain: 'crm',
+  },
+  'record-single-crm-4': {
+    category: 'records',
+    title: 'Opportunity Page',
+    description:
+      'The page of one opportunity: stage, amount, expected close and, when lost, the reason, with the main contact and the company at hand and a warning when there is no next step.',
+    domain: 'crm',
+  },
   'record-single-legal-1': {
     category: 'records',
     title: 'Lawsuit Page',
@@ -799,6 +820,13 @@ export const blockCatalog = {
     title: 'Contact Relationship Widget',
     description:
       'A card for the page of a contact, without repeating who the contact is: the interactions by period and kind in a chart with a filter, a strip of figures, the deals with their amounts and a button to send a proposal.',
+  },
+  'crm-widget-9': {
+    category: 'widgets',
+    domain: 'crm',
+    title: 'Opportunity Progress Widget',
+    description:
+      'A card with where one opportunity is in the pipeline: the current stage, a bar with one segment per stage, a strip of figures and a button that moves it to the next stage or wins it.',
   },
   'delivery-widget-1': {
     category: 'widgets',

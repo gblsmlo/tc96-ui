@@ -6,6 +6,9 @@ const ContractIcon = propertyIcons.contract
 const AmountIcon = propertyIcons.amount
 
 export const crmWidget8Args = {
+  email: 'marta@exemplo.com.br',
+  phone: '+551155550188',
+  whatsapp: '+551155550188',
   items: [
     {
       amount: 18600,
