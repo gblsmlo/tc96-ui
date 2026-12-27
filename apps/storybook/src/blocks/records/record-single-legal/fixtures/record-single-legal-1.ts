@@ -21,32 +21,25 @@ const court = {
 const parties =
   'Processo 9990002-37.2026.8.26.9999. Procedimento comum cível. Autora: Helena Siqueira. Réu: Banco Exemplo S.A.'
 
-export const publications: readonly RecordSingleLegal1Publication[] = [
-  {
-    division: '3ª Vara Cível, TJSP',
-    id: 'evidence',
-    publishedAt: '2026-11-17',
-    status: { label: 'Sem decisão', status: 'warning' },
-    text: [
-      parties,
-      'Vistos. Especifiquem as partes, no prazo de 5 dias, as provas que pretendem produzir, dizendo o que cada uma vai demonstrar. Sem manifestação, o processo será julgado no estado em que se encontra. Intimem-se.',
-      'Advogados: Marina Costa e Rui Tavares.',
-    ],
-    title: 'Especificação de provas',
-  },
-  {
-    division: '3ª Vara Cível, TJSP',
-    id: 'reply',
-    publishedAt: '2026-10-29',
-    status: { label: 'Virou prazo', text: 'Réplica · 24/11' },
-    text: [
-      parties,
-      'Manifeste-se a parte autora, no prazo de 15 dias, sobre a contestação e os documentos juntados. Intime-se.',
-      'Advogada: Marina Costa.',
-    ],
-    title: 'Intimação para réplica',
-  },
-]
+const evidenceText = `${parties}
+
+Vistos. Especifiquem as partes, no prazo de 5 dias, as provas que pretendem produzir, dizendo o que cada uma vai demonstrar. Sem manifestação, o processo será julgado no estado em que se encontra. Intimem-se.
+
+Advogados: Marina Costa e Rui Tavares.`
+
+const replyText = `${parties}
+
+Manifeste-se a parte autora, no prazo de 15 dias, sobre a contestação e os documentos juntados. Intime-se.
+
+Advogada: Marina Costa.`
+
+export const evidence: RecordSingleLegal1Publication = {
+  division: '3ª Vara Cível, TJSP',
+  id: 'evidence',
+  publishedAt: '2026-11-17',
+  text: evidenceText,
+  title: 'Especificação de provas',
+}
 
 const activities: RecordSingleLegal1Props['activities'] = [
   {
@@ -58,6 +51,7 @@ const activities: RecordSingleLegal1Props['activities'] = [
   },
   {
     at: '2026-11-17T11:00:00.000Z',
+    body: evidenceText,
     connector: 'publications',
     id: 'evidence',
     kind: 'connector',
@@ -93,6 +87,7 @@ const activities: RecordSingleLegal1Props['activities'] = [
   },
   {
     at: '2026-10-29T11:00:00.000Z',
+    body: replyText,
     connector: 'publications',
     id: 'reply',
     kind: 'connector',

@@ -23,6 +23,10 @@
       "from": "@tc96/patterns"
     },
     {
+      "id": "RecordDialog",
+      "from": "@tc96/patterns"
+    },
+    {
       "id": "ActivityFeed",
       "from": "@tc96/patterns"
     },
@@ -175,6 +179,24 @@
       "child": "Button",
       "slot": "footer",
       "cardinality": "one"
+    },
+    {
+      "parent": "SingleShell",
+      "child": "RecordDialog",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "RecordDialog",
+      "child": "Text",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "RecordDialog",
+      "child": "Skeleton",
+      "slot": "children",
+      "cardinality": "many"
     }
   ],
   "reference": "blocks-records-legal-single--record-single-legal-1"

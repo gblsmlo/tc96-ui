@@ -227,28 +227,6 @@ export const recordSingleLegal1Schemas = {
       },
     ],
   }),
-  publication: defineRecordGroup({
-    display: 'fields',
-    fields: [
-      { id: 'status', kind: 'badge', label: propertyLabels.status },
-      {
-        icon: 'date',
-        id: 'publishedAt',
-        kind: 'date',
-        label: 'Published on',
-        readOnly: true,
-      },
-      {
-        icon: 'courtDivision',
-        id: 'division',
-        kind: 'text',
-        label: 'Court division',
-        readOnly: true,
-      },
-    ],
-    labels: { loading: 'Loading publication' },
-    title: 'Publication',
-  }),
 }
 
 export type RecordSingleLegal1Schemas = typeof recordSingleLegal1Schemas

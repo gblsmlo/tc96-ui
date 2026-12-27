@@ -17,16 +17,13 @@ export const recordSingleLegal1SchemasPtBr = toPtBr(recordSingleLegal1Schemas, {
 
 export const recordSingleLegal1Labels: RecordSingleLegal1Labels = {
   ...recordSingleLabels,
+  cancelPublication: 'Cancelar',
   closePublication: 'Fechar',
-  decide: 'Decidir',
-  decision: 'Decidir',
   decisions: {
     deadline: 'Criar prazo',
     hearing: 'Marcar audiência',
     history: 'Só histórico',
     task: 'Criar tarefa',
   },
-  publicationText: 'Texto completo',
-  read: 'Ler',
-  reading: 'Lendo',
+  publication: 'Publicação',
 }
