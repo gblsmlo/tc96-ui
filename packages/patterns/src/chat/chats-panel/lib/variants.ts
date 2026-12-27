@@ -7,8 +7,7 @@ export const chatsPanelClassName = (
   className?: string,
 ) => cn('flex min-h-0 flex-col', variant === 'inset' && 'gap-1', className)
 
-export const chatsPanelShellClassName =
-  'min-h-0 flex-1 overflow-hidden bg-muted/72 shadow-none before:hidden'
+export const chatsPanelShellClassName = 'min-h-0 flex-1 overflow-hidden'
 
 export const chatsPanelHeaderClassName =
   'flex min-h-12 shrink-0 items-center gap-2 ps-4 pe-2'
