@@ -1,5 +1,6 @@
 import type {
   RecordDialogContractProps,
+  RecordDialogCreateMoreContractProps,
   RecordDialogHeadlineContractProps,
 } from '@tc96/core/contracts/record-dialog'
 import type * as React from 'react'
@@ -7,12 +8,14 @@ import {
   KeyboardAvoidingView,
   Modal,
   Platform,
+  Pressable,
   ScrollView,
   TextInput,
   View,
 } from 'react-native'
 import { Alert, AlertTitle } from '../../components/alert'
 import { Button } from '../../components/button'
+import { Switch } from '../../components/switch'
 import { Text } from '../../components/text'
 import { useSettledAction } from './use-settled-action'
 
@@ -158,5 +161,35 @@ export function RecordDialogHeadline({
         />
       )}
     </View>
+  )
+}
+
+export type RecordDialogCreateMoreProps = RecordDialogCreateMoreContractProps
+
+/** A row with a switch, after the fields, that keeps the dialog open to create the next record. Pass its value to `keepOpenOnSuccess` too. */
+export function RecordDialogCreateMore({
+  checked,
+  disabled = false,
+  label,
+  onCheckedChange,
+}: RecordDialogCreateMoreProps): React.ReactElement {
+  return (
+    <Pressable
+      accessible={false}
+      className="min-h-11 flex-row items-center justify-between gap-3"
+      disabled={disabled}
+      onPress={() => onCheckedChange(!checked)}
+    >
+      <Text className="shrink" size="sm">
+        {label}
+      </Text>
+      <Switch
+        aria-label={label}
+        checked={checked}
+        className="self-center"
+        disabled={disabled}
+        onCheckedChange={onCheckedChange}
+      />
+    </Pressable>
   )
 }
