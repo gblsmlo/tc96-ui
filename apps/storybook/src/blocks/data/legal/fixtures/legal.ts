@@ -1,10 +1,13 @@
 import type {
+  Legal1Stat,
+  Legal1Stats,
   LegalClient,
   LegalContract,
   LegalDeadline,
   LegalDeadlineView,
   LegalFee,
   LegalMatter,
+  LegalMatterPending,
   LegalMatterView,
   LegalMonitoring,
   LegalMonitoringView,
@@ -655,3 +658,43 @@ export const matterSavedViews: readonly StoredCollectionView[] = [
     settings: { filters: { stage: ['instrucao', 'sentenca'] } },
   },
 ]
+
+const matterIdsOf = (numbers: readonly (string | null)[]) =>
+  matters
+    .filter(
+      ({ archived, number }) =>
+        !archived && number !== null && numbers.includes(number),
+    )
+    .map(({ id }) => id)
+
+/** The matters behind each number: the list filtered by one shows as many as the number says. */
+export const pendingMatterIds: Readonly<
+  Record<LegalMatterPending, readonly string[]>
+> = {
+  hearings: ['proc-501', 'proc-502', 'proc-508'],
+  overdue: matterIdsOf(
+    deadlines
+      .filter(({ status }) => status === 'missed')
+      .map(({ number }) => number),
+  ),
+  publications: matterIdsOf(publications.map(({ number }) => number)),
+}
+
+const pendingStat = (pending: LegalMatterPending): Legal1Stat => {
+  const ids = pendingMatterIds[pending]
+  if (ids.length === 0) return { count: 0 }
+  return {
+    count: ids.length,
+    href: ids.length === 1 ? `/lawsuits/${ids[0]}` : `?pending=${pending}`,
+  }
+}
+
+export const matterStats: Legal1Stats = {
+  hearings: pendingStat('hearings'),
+  overdue: pendingStat('overdue'),
+  publications: pendingStat('publications'),
+  total: {
+    count: matters.filter(({ archived }) => !archived).length,
+    href: '?',
+  },
+}

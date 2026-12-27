@@ -37,6 +37,7 @@ import {
   fees,
   firmClients,
   matterCounts,
+  matterStats,
   matters,
   monitoringCounts,
   monitorings,
@@ -45,6 +46,7 @@ import {
   publications,
   tags,
 } from './fixtures/legal.ts'
+import { Legal1Screen } from './fixtures/legal-1-screen.tsx'
 import { CollectionScreen } from '../shared/collection-screen.tsx'
 import { storedStory } from '../shared/stored-story.ts'
 import {
@@ -87,11 +89,12 @@ type Story = StoryObj<typeof meta>
 
 export const Legal1: Story = {
   ...storedStory(mattersResource),
+  args: { stats: matterStats },
   name: 'Legal1',
   render: (args) => (
     <CollectionScreen
       {...args}
-      block={Legal1Block}
+      block={Legal1Screen}
       resource={mattersResource}
     />
   ),

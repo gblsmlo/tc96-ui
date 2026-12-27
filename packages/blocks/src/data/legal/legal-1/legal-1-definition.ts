@@ -6,6 +6,7 @@ import { legalSortLabels, legalTerms, legalTexts } from '../shared/legal-labels'
 import {
   legalArchivedChoices,
   legalMatterViews,
+  legalPendingChoices,
   legalPoles,
   legalSituationChoices,
 } from '../shared/legal-options'
@@ -48,6 +49,7 @@ export const legal1Definition = defineCollection({
   ],
   sorts: ['recent', 'title', 'phase', 'owner'],
   filters: {
+    pending: { options: legalPendingChoices, icon: 'daysLeft' },
     stage: { options: 'phases', multiple: true, icon: 'phase' },
     owner: { options: 'people', icon: 'person' },
     pole: { options: legalPoles, icon: 'pole' },
@@ -123,6 +125,7 @@ export const legal1Definition = defineCollection({
       archived: 'Archived',
       client: legalTerms.client,
       owner: legalTerms.owner,
+      pending: 'Pending item',
       pole: 'Side',
       situation: legalTerms.situation,
       stage: legalTerms.phase,
@@ -130,6 +133,11 @@ export const legal1Definition = defineCollection({
     },
     options: {
       archived: { include: 'Include archived', only: 'Archived only' },
+      pending: {
+        hearings: 'Hearing this week',
+        overdue: 'Overdue deadline',
+        publications: 'Publication to decide on',
+      },
       pole: {
         defendant: 'Defendant side',
         plaintiff: 'Plaintiff side',
@@ -141,6 +149,7 @@ export const legal1Definition = defineCollection({
       archived: 'Hide archived',
       client: 'All',
       owner: 'All',
+      pending: 'All',
       pole: 'All',
       situation: 'Active',
       stage: 'All',
@@ -186,6 +195,19 @@ export const legal1Definition = defineCollection({
     pagination: 'Lawsuits pagination',
     selectAll: 'Select all lawsuits',
     selectionActions: 'Actions for the selected lawsuits',
+    stats: {
+      errorDescription: 'Check your connection and try again.',
+      errorTitle: 'Could not load the summary',
+      labels: {
+        hearings: 'Hearings this week',
+        overdue: 'Overdue deadlines',
+        publications: 'Publications to decide on',
+        total: 'Lawsuits and matters',
+      },
+      loading: 'Loading the summary',
+      retry: 'Try again',
+      title: 'Lawsuits summary',
+    },
     tagPicker: {
       add: 'Add tag',
       count: { one: '{count} tag', other: '{count} tags' },

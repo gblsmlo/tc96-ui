@@ -19,7 +19,7 @@ type ShownStateInput<D extends CollectionDefinition> = Pick<
   'defaultState' | 'definition' | 'onStateChange' | 'records' | 'state'
 >
 
-/** Mirrors the state on screen: the view and the selected records decide which stages a block offers. Pass the returned `onStateChange` to `Collection`. */
+/** Mirrors the state on screen: the view and the selected records decide which stages a block offers, and the filters which number is current. Pass the returned `onStateChange` to `Collection`. */
 export function useLegalShownState<D extends CollectionDefinition>({
   defaultState,
   definition,
@@ -31,7 +31,8 @@ export function useLegalShownState<D extends CollectionDefinition>({
     ...initialCollectionState(definition as CollectionDefinition),
     ...(defaultState as Partial<CollectionState> | undefined),
   }))
-  const { selectedIds, view } = (state as CollectionState | undefined) ?? seen
+  const { filters, selectedIds, view } =
+    (state as CollectionState | undefined) ?? seen
   const selected = useMemo(
     () =>
       (records as readonly { id: string }[]).filter((record) =>
@@ -45,5 +46,5 @@ export function useLegalShownState<D extends CollectionDefinition>({
     setSeen(next as CollectionState)
     onStateChange?.(next, change)
   }
-  return { onStateChange: reportState, selected, view }
+  return { filters, onStateChange: reportState, selected, view }
 }

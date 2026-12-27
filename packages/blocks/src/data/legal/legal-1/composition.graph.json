@@ -7,6 +7,26 @@
       "from": "@tc96/blocks/data/legal/legal-1"
     },
     {
+      "id": "PageFrame",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "Widget",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "Amount",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "IconFrame",
+      "from": "@tc96/primitives/icon-frame"
+    },
+    {
+      "id": "Alert",
+      "from": "@tc96/primitives/alert"
+    },
+    {
       "id": "Collection",
       "from": "@tc96/patterns"
     },
@@ -38,6 +58,36 @@
   "edges": [
     {
       "parent": "Legal1",
+      "child": "PageFrame",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "PageFrame",
+      "child": "Widget",
+      "slot": "header",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Widget",
+      "child": "Amount",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Widget",
+      "child": "IconFrame",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "PageFrame",
+      "child": "Alert",
+      "slot": "header",
+      "cardinality": "one"
+    },
+    {
+      "parent": "PageFrame",
       "child": "Collection",
       "slot": "children",
       "cardinality": "one"

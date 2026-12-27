@@ -12,6 +12,7 @@ import type {
   LegalFeeStatus,
   LegalMatter,
   LegalMatterKind,
+  LegalMatterPending,
   LegalMatterView,
   LegalMonitoring,
   LegalMonitoringState,
@@ -50,6 +51,12 @@ export const legalArchivedChoices = [
   'include',
   'only',
 ] as const satisfies readonly LegalArchived[]
+
+export const legalPendingChoices = [
+  'overdue',
+  'publications',
+  'hearings',
+] as const satisfies readonly LegalMatterPending[]
 
 export const legalDeadlineStatuses = [
   'proposed',

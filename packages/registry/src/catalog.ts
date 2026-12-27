@@ -1100,7 +1100,7 @@ export const blockCatalog = {
     category: 'data',
     title: 'Lawsuits And Cases',
     description:
-      'The matters of an office as a table or a board by phase, type or owner.',
+      'The matters of an office as a table or a board by phase, type or owner, with its numbers above.',
     domain: 'legal',
   },
   'legal-2': {

@@ -66,6 +66,9 @@ export interface LegalMatter extends LegalRecordBase {
   tagIds: string[]
 }
 
+/** What a matter waits for: an overdue deadline, a publication to decide on or a hearing this week. */
+export type LegalMatterPending = 'hearings' | 'overdue' | 'publications'
+
 export type LegalMatterView = 'all' | 'lawsuit' | 'matter'
 
 export type LegalDeadlineStatus =

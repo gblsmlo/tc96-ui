@@ -4,6 +4,7 @@ import type {
   LegalDeadline,
   LegalFee,
   LegalMatter,
+  LegalMatterPending,
   LegalMonitoring,
   LegalPublication,
 } from '@tc96/blocks/data/legal/legal-1'
@@ -27,6 +28,7 @@ import {
   matterSavedViews,
   matters,
   monitorings,
+  pendingMatterIds,
   phases,
   publications,
 } from './legal.ts'
@@ -53,8 +55,11 @@ export const mattersResource: CollectionResource<LegalMatter> = {
   groups: { kind: ['lawsuit', 'matter'], owner: ownerIds, stage: phaseIds },
   inView: ({ kind }, { view }) =>
     view === null || view === 'all' || kind === view,
-  matches: (_matter, filter, value) =>
-    filter === 'situation' ? value === 'all' : undefined,
+  matches: ({ id }, filter, value) => {
+    if (filter === 'pending')
+      return pendingMatterIds[value as LegalMatterPending].includes(id)
+    return filter === 'situation' ? value === 'all' : undefined
+  },
   path: '/api/legal/matters',
   records: matters,
   views: matterSavedViews,
