@@ -3374,6 +3374,27 @@
     "RecordSingleCrm1Schemas",
     "recordSingleCrm1Schemas"
   ],
+  "block:record-single-crm-2": [
+    "RecordSingleCrm2",
+    "RecordSingleCrm2Labels",
+    "RecordSingleCrm2Props",
+    "RecordSingleCrm2Schemas",
+    "recordSingleCrm2Schemas"
+  ],
+  "block:record-single-crm-3": [
+    "RecordSingleCrm3",
+    "RecordSingleCrm3Labels",
+    "RecordSingleCrm3Props",
+    "RecordSingleCrm3Schemas",
+    "recordSingleCrm3Schemas"
+  ],
+  "block:record-single-crm-4": [
+    "RecordSingleCrm4",
+    "RecordSingleCrm4Labels",
+    "RecordSingleCrm4Props",
+    "RecordSingleCrm4Schemas",
+    "recordSingleCrm4Schemas"
+  ],
   "block:record-single-legal-1": [
     "RecordSingleLegal1",
     "RecordSingleLegal1Decision",
@@ -3539,6 +3560,23 @@
     "CrmWidget7Labels",
     "CrmWidget7Props",
     "CrmWidget7Stat"
+  ],
+  "block:crm-widget-8": [
+    "CrmWidget8",
+    "CrmWidget8Item",
+    "CrmWidget8Kind",
+    "CrmWidget8Labels",
+    "CrmWidget8Period",
+    "CrmWidget8Props",
+    "CrmWidget8Stat"
+  ],
+  "block:crm-widget-9": [
+    "CrmWidget9",
+    "CrmWidget9Labels",
+    "CrmWidget9Outcome",
+    "CrmWidget9Props",
+    "CrmWidget9Stage",
+    "CrmWidget9Stat"
   ],
   "block:delivery-widget-1": [
     "DeliveryWidget1",
@@ -3788,25 +3826,18 @@
   ],
   "block:crm-1": [
     "Crm1",
-    "Crm1PartsOptions",
     "Crm1Props",
     "CrmBlockProps",
     "CrmContactsArchived",
-    "CrmContactsKind",
     "CrmContactsLeadStatus",
     "CrmContactsOption",
     "CrmContactsRecord",
-    "CrmContactsRelated",
-    "CrmContactsRelatedKind",
     "CrmContactsSort",
-    "CrmContactsStage",
-    "CrmContactsVariant",
     "crm1Definition",
     "crm1Parts",
     "crmContactsArchivedChoices",
     "crmContactsLeadStatuses",
-    "crmContactsSorts",
-    "crmContactsVariants"
+    "crmContactsSorts"
   ],
   "block:crm-2": [
     "Crm2",
@@ -3820,6 +3851,8 @@
     "CrmLeadsOrigin",
     "CrmLeadsPartsOptions",
     "CrmLeadsPerson",
+    "CrmLeadsRelatedCounts",
+    "CrmLeadsRelatedKind",
     "CrmLeadsSort",
     "CrmLeadsStage",
     "CrmLeadsStatus",
@@ -3834,6 +3867,20 @@
     "crmLeadsCatalogsOf",
     "crmLeadsOrigins",
     "crmLeadsSorts"
+  ],
+  "block:crm-4": [
+    "Crm4",
+    "Crm4Props",
+    "CrmBlockProps",
+    "CrmCompaniesArchived",
+    "CrmCompaniesOption",
+    "CrmCompaniesPerson",
+    "CrmCompaniesRecord",
+    "CrmCompaniesSort",
+    "crm4Definition",
+    "crm4Parts",
+    "crmCompaniesArchivedChoices",
+    "crmCompaniesSorts"
   ],
   "block:documents-1": [
     "Documents1",
