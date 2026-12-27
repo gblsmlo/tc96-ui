@@ -196,6 +196,7 @@ Gate: cada pattern `native` tem teste, história e página.
 | Lote | Patterns | Por quê |
 | --- | --- | --- |
 | 1 | ShellTheme, ShellTabs, ShellStack, ShellScreen | os três apps já usam o Expo Router, com uma pilha de telas sem as cores do tema |
+| 1 | ShellFloatingTabs | barra de abas que flutua sobre o conteúdo, igual nos dois sistemas (dono, 2026-12-27) |
 
 - As histórias rodam um app do Expo Router em memória, com o `ExpoRoot`, sem uma pasta de rotas.
 

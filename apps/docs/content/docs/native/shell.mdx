@@ -78,6 +78,47 @@ export default function TasksRoute() {
 - `sf` é o ícone do iOS e `md` o do Android. O `md` pede o pacote `expo-symbols`. Para usar uma imagem nos dois, passe `src`.
 - Mudar a lista de abas com o app aberto reinicia a navegação.
 
+## ShellFloatingTabs
+
+A mesma lista de abas, em uma barra que flutua sobre o conteúdo e é igual no iOS e no
+Android. `ShellTabs` continua sendo a escolha para ter a barra do sistema.
+
+`src/app/(tabs)/_layout.tsx`:
+
+```tsx
+import { ShellFloatingTabs } from '@tc96/ui/native/router'
+import { SymbolView } from 'expo-symbols'
+
+export default function TabsLayout() {
+  return (
+    <ShellFloatingTabs
+      tabs={[
+        {
+          icon: ({ color, size }) => (
+            <SymbolView
+              name={{ android: 'checklist', ios: 'checklist' }}
+              size={size}
+              tintColor={color}
+            />
+          ),
+          label: 'Tasks',
+          name: '(tasks)',
+        },
+      ]}
+    />
+  )
+}
+```
+
+| Prop | O que faz |
+| --- | --- |
+| `tabs` | de duas a cinco abas, com `name`, `label`, `badge` opcional e `icon`, uma função que recebe `color`, `selected` e `size` |
+| `hidden` | tira a barra |
+| `backBehavior` | para onde o botão de voltar do Android leva |
+
+- `ShellScreen` já deixa livre o espaço da barra. Em uma lista com rolagem própria, some `useShellBarHeight()` ao `paddingBottom` do conteúdo dela.
+- Ponha as telas com `shellSheetOptions` em um `ShellStack` em volta das abas, no layout da raiz. Dentro de uma aba, a barra cobre a folha no Android.
+
 ## ShellStack
 
 | Prop | O que faz |
