@@ -96,12 +96,19 @@ import {
   FieldError,
   FieldLabel,
   Input,
+  List,
+  RecordDialog,
+  RecordDialogHeadline,
+  RecordGroup,
+  RecordGroupRow,
   Select,
   SelectItem,
   SelectPopup,
+  SelectProperty,
   SelectTrigger,
   SelectValue,
   Spinner,
+  StateSurface,
   Tabs,
   TabsList,
   TabsTab,
@@ -139,6 +146,32 @@ function App() {
       </Alert>
       <Spinner aria-label="Loading" />
       <Badge variant="success">Active</Badge>
+      <StateSurface description="Add one." kind="empty" title="No tasks" />
+      <List onPress={() => {}} title="Task" />
+      <RecordGroup title="Properties">
+        <RecordGroupRow label="Status">
+          <SelectProperty
+            ariaLabel="Status"
+            onValueChange={(value) => value?.length}
+            options={[{ label: 'Done', value: 'done' }]}
+            value="done"
+          />
+        </RecordGroupRow>
+      </RecordGroup>
+      <RecordDialog
+        cancelLabel="Cancel"
+        onOpenChange={() => {}}
+        onSubmit={() => true}
+        open={false}
+        submitLabel="Save"
+        title="New task"
+      >
+        <RecordDialogHeadline
+          onTitleChange={() => {}}
+          title=""
+          titleLabel="Title"
+        />
+      </RecordDialog>
       <Tabs defaultValue="one">
         <TabsList aria-label="Mode">
           <TabsTab value="one">One</TabsTab>
@@ -203,6 +236,7 @@ for (const platform of ['android', 'ios']) {
     ['a class of the checkbox', bundle.includes('"size-4.5":[{entries:')],
     ['a class of the card', bundle.includes('"bg-card":[{entries:')],
     ['a class of the alert', bundle.includes('"bg-warning/4":[{entries:')],
+    ['a class of a pattern', bundle.includes('"flex-initial":[{entries:')],
     ['a class of the dialog', bundle.includes('"pb-safe-or-4":[{entries:')],
     ['the default theme', bundle.includes('"--color-popover":')],
   ] as const)
