@@ -18,4 +18,11 @@ describe('StatusBadge', () => {
     }
     expect(looks.size).toBe(statusBadgeStatusNames.length)
   })
+
+  test('gives the color of the status to the name', async () => {
+    await render(<StatusBadge status="error">Failed</StatusBadge>)
+    expect(screen.getByText('Failed').props.className).toContain(
+      '--color-destructive-foreground',
+    )
+  })
 })
