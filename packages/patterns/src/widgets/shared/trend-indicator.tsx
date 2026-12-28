@@ -63,9 +63,9 @@ const icons = {
 } as const
 
 const trendTones = {
-  down: 'text-destructive-foreground',
+  down: 'text-[color-mix(in_srgb,var(--destructive-foreground)_90%,var(--foreground))]',
   flat: 'text-muted-foreground',
-  up: 'text-success-foreground',
+  up: 'text-[color-mix(in_srgb,var(--success-foreground)_90%,var(--foreground))]',
 } as const
 
 /** Arrow and figure, in colored text with no background, showing whether a value went up, down or stayed flat. */
