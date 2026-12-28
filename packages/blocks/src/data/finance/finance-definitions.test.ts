@@ -23,8 +23,23 @@ import { finance5Definition } from './finance-5/finance-5-definition'
 import { finance5Parts } from './finance-5/finance-5-parts'
 import { finance6Definition } from './finance-6/finance-6-definition'
 import { finance6Parts } from './finance-6/finance-6-parts'
+import { finance7Definition } from './finance-7/finance-7-definition'
+import { finance7Parts } from './finance-7/finance-7-parts'
+import { finance8Definition } from './finance-8/finance-8-definition'
+import { finance8Parts } from './finance-8/finance-8-parts'
+import { finance9Definition } from './finance-9/finance-9-definition'
+import { finance9Parts } from './finance-9/finance-9-parts'
+import { finance10Definition } from './finance-10/finance-10-definition'
+import { finance10Parts } from './finance-10/finance-10-parts'
+import { finance11Definition } from './finance-11/finance-11-definition'
+import { finance11Parts } from './finance-11/finance-11-parts'
+import { finance12Definition } from './finance-12/finance-12-definition'
+import { finance12Parts } from './finance-12/finance-12-parts'
+import { finance13Definition } from './finance-13/finance-13-definition'
+import { finance13Parts } from './finance-13/finance-13-parts'
 import {
   financeAccountTypeLabels,
+  financeInvoiceStateLabels,
   financePaymentMethodLabels,
   financeStateLabels,
   financeTerms,
@@ -37,6 +52,13 @@ const definitions = {
   'finance-4': finance4Definition,
   'finance-5': finance5Definition,
   'finance-6': finance6Definition,
+  'finance-7': finance7Definition,
+  'finance-8': finance8Definition,
+  'finance-9': finance9Definition,
+  'finance-10': finance10Definition,
+  'finance-11': finance11Definition,
+  'finance-12': finance12Definition,
+  'finance-13': finance13Definition,
 } as const
 
 const partsOf = {
@@ -46,6 +68,13 @@ const partsOf = {
   'finance-4': finance4Parts,
   'finance-5': finance5Parts,
   'finance-6': finance6Parts,
+  'finance-7': finance7Parts,
+  'finance-8': finance8Parts,
+  'finance-9': finance9Parts,
+  'finance-10': finance10Parts,
+  'finance-11': finance11Parts,
+  'finance-12': finance12Parts,
+  'finance-13': finance13Parts,
 } as const
 
 type FinanceBlock = keyof typeof definitions
@@ -189,6 +218,12 @@ describe('finance definitions', () => {
       pending: stateLabels.pending,
       refunded: stateLabels.refunded,
       renegotiated: stateLabels.renegotiated,
+    })
+    expect(widen(financeInvoiceStateLabels)).toMatchObject({
+      closed: stateLabels.closed,
+      open: stateLabels.open,
+      overdue: stateLabels.overdue,
+      paid: stateLabels.paid,
     })
     expect(widen(financeAccountTypeLabels)).toEqual(accountTypeLabels)
     expect(widen(financePaymentMethodLabels)).toEqual(paymentMethodLabels)

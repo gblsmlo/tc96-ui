@@ -1,0 +1,53 @@
+{
+  "block": "data/finance/finance-11",
+  "domains": ["fintech"],
+  "nodes": [
+    {
+      "id": "Finance11",
+      "from": "@tc96/blocks/data/finance/finance-11"
+    },
+    {
+      "id": "Collection",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "Card",
+      "from": "@tc96/primitives/card"
+    },
+    {
+      "id": "Meter",
+      "from": "@tc96/primitives/meter"
+    },
+    {
+      "id": "StatusBadge",
+      "from": "@tc96/patterns"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "Finance11",
+      "child": "Collection",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Collection",
+      "child": "Card",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Card",
+      "child": "Meter",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Card",
+      "child": "StatusBadge",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-data-finance--finance-11"
+}

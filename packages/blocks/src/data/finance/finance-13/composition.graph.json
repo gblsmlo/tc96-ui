@@ -1,0 +1,83 @@
+{
+  "block": "data/finance/finance-13",
+  "domains": ["fintech"],
+  "nodes": [
+    {
+      "id": "Finance13",
+      "from": "@tc96/blocks/data/finance/finance-13"
+    },
+    {
+      "id": "Collection",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "KanbanCard",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "SelectProperty",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "PersonProperty",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "DateProperty",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "IconLabelProperty",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "ToggleGroup",
+      "from": "@tc96/primitives/toggle-group"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "Finance13",
+      "child": "Collection",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Collection",
+      "child": "KanbanCard",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Collection",
+      "child": "SelectProperty",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Collection",
+      "child": "PersonProperty",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Collection",
+      "child": "DateProperty",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Collection",
+      "child": "IconLabelProperty",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Collection",
+      "child": "ToggleGroup",
+      "slot": "children",
+      "cardinality": "many"
+    }
+  ],
+  "reference": "blocks-data-finance--finance-13"
+}

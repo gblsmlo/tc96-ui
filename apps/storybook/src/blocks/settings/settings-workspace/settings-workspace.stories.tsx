@@ -1,12 +1,15 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { SettingsWorkspace1 as SettingsWorkspace1Block } from '@tc96/blocks/settings/settings-workspace/settings-workspace-1'
 import { SettingsWorkspace2 as SettingsWorkspace2Block } from '@tc96/blocks/settings/settings-workspace/settings-workspace-2'
+import { SettingsWorkspace3 as SettingsWorkspace3Block } from '@tc96/blocks/settings/settings-workspace/settings-workspace-3'
 import { type ComponentProps, useState } from 'react'
 import { fn } from 'storybook/test'
 import { timeZones, workspace } from '../fixtures/settings-workspace-1.ts'
 import { roles, seats, team } from '../fixtures/settings-workspace-2.ts'
 import { settingsWorkspace1PtBr } from './fixtures/settings-workspace-1-texts.ts'
 import { settingsWorkspace2PtBr } from './fixtures/settings-workspace-2-texts.ts'
+import { settingsWorkspace3Data } from './fixtures/settings-workspace-3.ts'
+import { settingsWorkspace3PtBr } from './fixtures/settings-workspace-3-texts.ts'
 import { withSettingsPage } from '../shared/settings-page.tsx'
 
 const meta = {
@@ -25,7 +28,10 @@ const meta = {
   component: SettingsWorkspace1Block,
   decorators: [withSettingsPage],
   parameters: { layout: 'padded' },
-  subcomponents: { SettingsWorkspace2: SettingsWorkspace2Block },
+  subcomponents: {
+    SettingsWorkspace2: SettingsWorkspace2Block,
+    SettingsWorkspace3: SettingsWorkspace3Block,
+  },
   tags: ['!autodocs'],
   title: 'Blocks/Settings/Workspace',
 } satisfies Meta<typeof SettingsWorkspace1Block>
@@ -51,6 +57,36 @@ function Team(props: Readonly<ComponentProps<typeof SettingsWorkspace2Block>>) {
   )
 }
 
+function HomeAndPrivate() {
+  const [workspaces, setWorkspaces] = useState(
+    settingsWorkspace3Data.workspaces,
+  )
+  const [defaultWorkspaceId, setDefaultWorkspaceId] = useState(
+    settingsWorkspace3Data.defaultWorkspaceId,
+  )
+
+  return (
+    <SettingsWorkspace3Block
+      {...settingsWorkspace3PtBr}
+      defaultWorkspaceId={defaultWorkspaceId}
+      locale="pt-BR"
+      onCreate={() => undefined}
+      onMonthStartDayChange={(id, monthStartDay) =>
+        setWorkspaces((current) =>
+          current.map((workspace) =>
+            workspace.id === id ? { ...workspace, monthStartDay } : workspace,
+          ),
+        )
+      }
+      onWorkspaceAction={(id, action) => {
+        if (action === 'make-default') setDefaultWorkspaceId(id)
+      }}
+      organization={settingsWorkspace3Data.organization}
+      workspaces={workspaces}
+    />
+  )
+}
+
 type Story = StoryObj<typeof meta>
 
 export const SettingsWorkspace1: Story = {
@@ -72,4 +108,10 @@ export const SettingsWorkspace2: Story = {
       seats={seats}
     />
   ),
+}
+
+export const SettingsWorkspace3: Story = {
+  name: 'SettingsWorkspace3',
+  parameters: { controls: { disable: true } },
+  render: () => <HomeAndPrivate />,
 }

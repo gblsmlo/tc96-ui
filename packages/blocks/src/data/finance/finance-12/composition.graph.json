@@ -1,0 +1,63 @@
+{
+  "block": "data/finance/finance-12",
+  "domains": ["fintech"],
+  "nodes": [
+    {
+      "id": "Finance12",
+      "from": "@tc96/blocks/data/finance/finance-12"
+    },
+    {
+      "id": "Collection",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "TrendIndicator",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "Meter",
+      "from": "@tc96/primitives/meter"
+    },
+    {
+      "id": "ToolbarButton",
+      "from": "@tc96/primitives/toolbar"
+    },
+    {
+      "id": "Button",
+      "from": "@tc96/primitives/button"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "Finance12",
+      "child": "Collection",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Collection",
+      "child": "TrendIndicator",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Collection",
+      "child": "Meter",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Finance12",
+      "child": "ToolbarButton",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Finance12",
+      "child": "Button",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-data-finance--finance-12"
+}
