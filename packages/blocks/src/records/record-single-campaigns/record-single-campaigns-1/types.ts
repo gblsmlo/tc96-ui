@@ -1,4 +1,5 @@
 import type { RecordGroupBadgeValue } from '@tc96/patterns/record-group/core'
+import type { ReactNode } from 'react'
 import type {
   RecordSingleLabels,
   RecordSingleProps,
@@ -30,4 +31,6 @@ export interface RecordSingleCampaigns1Props extends RecordSingleProps<
   adSets?: readonly RecordSingleCampaigns1AdSet[]
   /** The schemas with the texts of the app; the texts are in English by default. */
   schemas?: RecordSingleTranslation<RecordSingleCampaigns1Schemas>
+  /** First in the sidebar: what the campaign brought and what it cost, such as `CampaignWidget1`. */
+  summary?: ReactNode
 }

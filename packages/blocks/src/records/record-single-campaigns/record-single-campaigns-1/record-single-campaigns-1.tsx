@@ -19,7 +19,7 @@ import {
 import type { RecordSingleCampaigns1Props } from './types'
 
 /**
- * The page of one campaign. Under its status, platform, objective and period it has the numbers (leads, signed contracts, conversion, spend and costs, already worked out), the ad sets of `adSets` each with the ads of `groups.ads` that name it in `section`, the lead forms, what waits for the user and the activity; the sidebar has the details, the budget, the destination and the record. A field with no key in its group does not show, so a campaign sends either the page address or the form of its destination. `onAdd` tells the group and, in `ads`, whether an ad set or an ad. It never fetches; `pending`, then `error`, take precedence.
+ * The page of one campaign. Under its status, platform, objective and period it has the ad sets of `adSets` each with the ads of `groups.ads` that name it in `section`, the lead forms, what waits for the user and the activity; the sidebar has `summary` first, then the details, the budget, the destination and the record. A field with no key in its group does not show, so a campaign sends either the page address or the form of its destination. `onAdd` tells the group and, in `ads`, whether an ad set or an ad. It never fetches; `pending`, then `error`, take precedence.
  */
 export function RecordSingleCampaigns1({
   schemas: schemasProp,
@@ -35,6 +35,7 @@ export function RecordSingleCampaigns1({
     onComment,
     onReply,
     pending = false,
+    summary,
     title,
     viewer,
   } = props
@@ -71,6 +72,7 @@ export function RecordSingleCampaigns1({
       }
       sidebar={
         <div className="flex flex-col gap-2">
+          {summary}
           <RecordGroupView {...group('details')} />
           <RecordGroupView {...group('budget')} />
           <RecordGroupView {...group('destination')} />
@@ -85,7 +87,6 @@ export function RecordSingleCampaigns1({
           {description}
         </Text>
       ) : null}
-      <RecordGroupView {...group('metrics')} />
       <CampaignAdSets
         {...group('ads')}
         adSets={adSets}
