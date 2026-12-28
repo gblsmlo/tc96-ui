@@ -65,6 +65,10 @@
     {
       "id": "Composer",
       "from": "@tc96/patterns"
+    },
+    {
+      "id": "SingleShellSections",
+      "from": "@tc96/patterns"
     }
   ],
   "edges": [
@@ -175,6 +179,12 @@
       "child": "Button",
       "slot": "footer",
       "cardinality": "many"
+    },
+    {
+      "parent": "SingleShell",
+      "child": "SingleShellSections",
+      "slot": "children",
+      "cardinality": "one"
     }
   ],
   "reference": "blocks-records-crm-single--record-single-crm-1"
