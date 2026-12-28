@@ -1,0 +1,163 @@
+{
+  "block": "records/record-single-agents/record-single-agents-1",
+  "domains": ["saas"],
+  "nodes": [
+    {
+      "id": "RecordSingleAgents1",
+      "from": "@tc96/blocks/records/record-single-agents/record-single-agents-1"
+    },
+    {
+      "id": "StateSurface",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "SingleShell",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "SingleShellSections",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "RecordProperties",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "RecordGroupView",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "RecordGroupActionMenu",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "ActivityFeed",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "Avatar",
+      "from": "@tc96/primitives/avatar"
+    },
+    {
+      "id": "Button",
+      "from": "@tc96/primitives/button"
+    },
+    {
+      "id": "Separator",
+      "from": "@tc96/primitives/separator"
+    },
+    {
+      "id": "Skeleton",
+      "from": "@tc96/primitives/skeleton"
+    },
+    {
+      "id": "Text",
+      "from": "@tc96/primitives/text"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "RecordSingleAgents1",
+      "child": "StateSurface",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "StateSurface",
+      "child": "Button",
+      "slot": "actions",
+      "cardinality": "one"
+    },
+    {
+      "parent": "RecordSingleAgents1",
+      "child": "SingleShell",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SingleShell",
+      "child": "Avatar",
+      "slot": "header",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SingleShell",
+      "child": "Text",
+      "slot": "header",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SingleShell",
+      "child": "Skeleton",
+      "slot": "header",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SingleShell",
+      "child": "RecordGroupActionMenu",
+      "slot": "header",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SingleShell",
+      "child": "Button",
+      "slot": "header",
+      "cardinality": "many"
+    },
+    {
+      "parent": "SingleShell",
+      "child": "RecordProperties",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SingleShell",
+      "child": "Separator",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SingleShell",
+      "child": "Text",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SingleShell",
+      "child": "Skeleton",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SingleShell",
+      "child": "SingleShellSections",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SingleShellSections",
+      "child": "RecordGroupView",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SingleShellSections",
+      "child": "ActivityFeed",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "ActivityFeed",
+      "child": "Button",
+      "slot": "footer",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SingleShell",
+      "child": "RecordGroupView",
+      "slot": "sidebar",
+      "cardinality": "many"
+    }
+  ],
+  "reference": "blocks-records-agents--record-single-agents-1"
+}

@@ -1,3 +1,4 @@
+import { stateLabels } from '@tc96/core/vocabulary'
 import {
   collectionType,
   defineCollection,
@@ -119,7 +120,7 @@ export const campaigns3Definition = defineCollection({
       status: {
         draft: 'Draft',
         active: 'Active',
-        paused: 'Paused',
+        paused: stateLabels.paused,
         ended: 'Ended',
         archived: 'Archived',
       },

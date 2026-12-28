@@ -1,0 +1,219 @@
+{
+  "block": "dashboards/agent-dashboard/agent-dashboard-1",
+  "domains": ["agents"],
+  "nodes": [
+    {
+      "id": "AgentDashboard1",
+      "from": "@tc96/blocks/dashboards/agent-dashboard/agent-dashboard-1"
+    },
+    {
+      "id": "StateSurface",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "Widget",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "TrendIndicator",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "Sparkline",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "Amount",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "BarChart",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "DonutChart",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "ChartLegend",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "StatusBadge",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "Table",
+      "from": "@tc96/primitives/table"
+    },
+    {
+      "id": "TableHeader",
+      "from": "@tc96/primitives/table"
+    },
+    {
+      "id": "TableRow",
+      "from": "@tc96/primitives/table"
+    },
+    {
+      "id": "TableHead",
+      "from": "@tc96/primitives/table"
+    },
+    {
+      "id": "TableBody",
+      "from": "@tc96/primitives/table"
+    },
+    {
+      "id": "TableCell",
+      "from": "@tc96/primitives/table"
+    },
+    {
+      "id": "Button",
+      "from": "@tc96/primitives/button"
+    },
+    {
+      "id": "Avatar",
+      "from": "@tc96/primitives/avatar"
+    },
+    {
+      "id": "AvatarImage",
+      "from": "@tc96/primitives/avatar"
+    },
+    {
+      "id": "AvatarFallback",
+      "from": "@tc96/primitives/avatar"
+    },
+    {
+      "id": "Progress",
+      "from": "@tc96/primitives/progress"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "AgentDashboard1",
+      "child": "StateSurface",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "AgentDashboard1",
+      "child": "Widget",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Widget",
+      "child": "Amount",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Widget",
+      "child": "TrendIndicator",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Widget",
+      "child": "Sparkline",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Widget",
+      "child": "BarChart",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Widget",
+      "child": "DonutChart",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Widget",
+      "child": "ChartLegend",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Widget",
+      "child": "Table",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Table",
+      "child": "TableHeader",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "TableHeader",
+      "child": "TableRow",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "TableRow",
+      "child": "TableHead",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "TableHead",
+      "child": "Button",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Table",
+      "child": "TableBody",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "TableBody",
+      "child": "TableRow",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "TableRow",
+      "child": "TableCell",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "TableCell",
+      "child": "Avatar",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Avatar",
+      "child": "AvatarImage",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Avatar",
+      "child": "AvatarFallback",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "TableCell",
+      "child": "StatusBadge",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "TableCell",
+      "child": "Progress",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-dashboards-agent--agent-dashboard-1"
+}

@@ -25,7 +25,7 @@ true:
 | Marketing | `marketing` | a public page: hero, pricing, blog |
 | Auth | `auth` | getting into the app |
 | Settings | `settings` | changing how the app or the account works |
-| AI & Agents | `ai-agents` | talking to an AI or following an agent |
+| AI & Agents | `ai-agents` | talking to an AI, or following or organizing agents |
 | Dashboards | `dashboards` | watching one area of the business, as a whole page |
 | Widgets | `widgets` | reading one subject at a glance, as a card of a dashboard |
 | Records | `records` | creating, editing or reading one record |
