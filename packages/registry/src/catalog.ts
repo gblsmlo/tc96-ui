@@ -14,6 +14,7 @@ export type BlockCategory = keyof typeof blockCategories
 
 /** The business subjects that gather blocks of several categories. */
 export const blockDomains = [
+  'agents',
   'calendar',
   'crm',
   'documents',
@@ -258,6 +259,69 @@ export const blockCatalog = {
     title: 'Account Access Settings',
     description:
       'The e-mail, the open sessions and the account actions, such as deleting it.',
+  },
+  'settings-agent-1': {
+    category: 'settings',
+    title: 'Agent Identity Settings',
+    description:
+      'The avatar upload, name and description of an AI agent, and its conversation starters in order, each with a menu.',
+    domain: 'agents',
+  },
+  'settings-agent-2': {
+    category: 'settings',
+    title: 'Agent Execution Settings',
+    description:
+      'The runtime and the model of an AI agent in selects, and how many tasks it runs at the same time.',
+    domain: 'agents',
+  },
+  'settings-agent-3': {
+    category: 'settings',
+    title: 'Agent Access Settings',
+    description:
+      'The visibility of an AI agent, and the people and teams that use it, each with a role.',
+    domain: 'agents',
+  },
+  'settings-agent-4': {
+    category: 'settings',
+    title: 'Agent Environment Settings',
+    description:
+      'A table of the environment variables of an AI agent, with secrets masked until revealed and a copy button.',
+    domain: 'agents',
+  },
+  'settings-agent-5': {
+    category: 'settings',
+    title: 'Agent Argument Settings',
+    description:
+      'The arguments an AI agent starts with, in order, and the resulting command, read-only.',
+    domain: 'agents',
+  },
+  'settings-agent-6': {
+    category: 'settings',
+    title: 'Agent Capability Settings',
+    description:
+      'What an AI agent can do by itself, such as search the web or run code, each with a switch and an approval mode.',
+    domain: 'agents',
+  },
+  'settings-agent-7': {
+    category: 'settings',
+    title: 'Agent Skill Settings',
+    description:
+      'The skills of an AI agent with their source and version, each with a switch and a menu to update or remove it.',
+    domain: 'agents',
+  },
+  'settings-agent-8': {
+    category: 'settings',
+    title: 'Agent MCP Server Settings',
+    description:
+      'The MCP servers of one AI agent with their transport, connection status and number of tools, each with a switch.',
+    domain: 'agents',
+  },
+  'settings-agent-9': {
+    category: 'settings',
+    title: 'Agent App Settings',
+    description:
+      'The connected apps of the workspace that an AI agent may use, each with a permission level and a switch.',
+    domain: 'agents',
   },
   'settings-catalog-1': {
     category: 'settings',
@@ -707,6 +771,13 @@ export const blockCatalog = {
       'The properties of a project, as plain values to read and edit.',
     domain: 'projects',
   },
+  'record-single-agents-1': {
+    category: 'records',
+    title: 'Agent Page',
+    description:
+      'The page of one AI agent: what it does, the starters that begin a conversation and its recent runs, with how it executes and its skills, MCP servers and apps in the sidebar.',
+    domain: 'agents',
+  },
   'record-single-campaigns-1': {
     category: 'records',
     title: 'Campaign Page',
@@ -796,6 +867,13 @@ export const blockCatalog = {
     title: 'Record Summary',
     description:
       'The main facts of a record as a grid of tiles, each with an optional badge, avatar stack or icon.',
+  },
+  'agent-dashboard-1': {
+    category: 'dashboards',
+    title: 'Agent Analytics Dashboard',
+    description:
+      'KPIs of the runs of every AI agent, runs per day by status, cost per model and a sortable table of agents.',
+    domain: 'agents',
   },
   'crm-dashboard-1': {
     category: 'dashboards',
@@ -1145,6 +1223,20 @@ export const blockCatalog = {
     description:
       'A card with one person: role, availability, up to three stats and the message and follow buttons.',
   },
+  'agents-1': {
+    category: 'data',
+    title: 'All Agents',
+    description:
+      'Every AI agent of the workspace as a table for who administers them, with status, runtime, model, owner and success rate, and actions to pause or archive the selection.',
+    domain: 'agents',
+  },
+  'agents-2': {
+    category: 'data',
+    title: 'My Agents',
+    description:
+      'The AI agents of one person as a gallery, those they created and those shared with them, each with a pin and a button that starts a conversation.',
+    domain: 'agents',
+  },
   'calendar-1': {
     category: 'data',
     title: 'Calendar',
@@ -1335,6 +1427,13 @@ export const blockCatalog = {
     description: 'Accounts grouped by region, with a subtotal per group.',
     domain: 'revenue',
   },
+  'runtimes-1': {
+    category: 'data',
+    title: 'All Runtimes',
+    description:
+      'The machines and sandboxes where agents execute, in a table with status, bound agents, running tasks against the limit and last heartbeat.',
+    domain: 'agents',
+  },
   'support-1': {
     category: 'data',
     title: 'Support Tickets',
@@ -1374,6 +1473,13 @@ export const blockCatalog = {
     description:
       'The people of a team by load: this week against their capacity, the next weeks, time off and tasks with no estimate.',
     domain: 'team',
+  },
+  'agent-teams-1': {
+    category: 'ai-agents',
+    title: 'Agent Teams',
+    description:
+      'The teams of AI agents as cards: what each team does, its lead, the other agents with their role and the active runs.',
+    domain: 'agents',
   },
   'chat-conversation-1': {
     category: 'ai-agents',

@@ -112,13 +112,17 @@ export type DefaultDomainState =
   | 'expired'
   | 'failed'
   | 'filed'
+  | 'idle'
   | 'inactive'
   | 'lost'
   | 'noAction'
   | 'off'
+  | 'offline'
+  | 'online'
   | 'open'
   | 'overdue'
   | 'paid'
+  | 'paused'
   | 'pending'
   | 'proposed'
   | 'prospect'
@@ -126,6 +130,7 @@ export type DefaultDomainState =
   | 'reconciled'
   | 'refunded'
   | 'renegotiated'
+  | 'running'
   | 'signed'
   | 'won'
 
@@ -175,13 +180,17 @@ export const domainStateCategory = {
   expired: 'blocked',
   failed: 'blocked',
   filed: 'done',
+  idle: 'backlog',
   inactive: 'canceled',
   lost: 'blocked',
   noAction: 'canceled',
   off: 'canceled',
+  offline: 'canceled',
+  online: 'done',
   open: 'todo',
   overdue: 'blocked',
   paid: 'done',
+  paused: 'todo',
   pending: 'todo',
   proposed: 'backlog',
   prospect: 'backlog',
@@ -189,6 +198,7 @@ export const domainStateCategory = {
   reconciled: 'done',
   refunded: 'canceled',
   renegotiated: 'in-review',
+  running: 'in-progress',
   signed: 'done',
   won: 'done',
 } as const satisfies Record<DomainState, StatusCategory>
@@ -660,13 +670,17 @@ export const ptBRVocabularyLabels: VocabularyLabels = {
     expired: 'Expirado',
     failed: 'Falhou',
     filed: 'Protocolado',
+    idle: 'Ocioso',
     inactive: 'Inativo',
     lost: 'Perdido',
     noAction: 'Sem providência',
     off: 'Desligado',
+    offline: 'Offline',
+    online: 'Online',
     open: 'Em aberto',
     overdue: 'Vencido',
     paid: 'Pago',
+    paused: 'Pausado',
     pending: 'Pendente',
     proposed: 'Proposto',
     prospect: 'Prospecto',
@@ -674,6 +688,7 @@ export const ptBRVocabularyLabels: VocabularyLabels = {
     reconciled: 'Conciliada',
     refunded: 'Estornado',
     renegotiated: 'Renegociado',
+    running: 'Em execução',
     signed: 'Assinado',
     won: 'Ganho',
   },
@@ -896,13 +911,17 @@ export const enVocabularyLabels: VocabularyLabels = {
     expired: 'Expired',
     failed: 'Failed',
     filed: 'Filed',
+    idle: 'Idle',
     inactive: 'Inactive',
     lost: 'Lost',
     noAction: 'No action',
     off: 'Off',
+    offline: 'Offline',
+    online: 'Online',
     open: 'Open',
     overdue: 'Overdue',
     paid: 'Paid',
+    paused: 'Paused',
     pending: 'Pending',
     proposed: 'Proposed',
     prospect: 'Prospect',
@@ -910,6 +929,7 @@ export const enVocabularyLabels: VocabularyLabels = {
     reconciled: 'Reconciled',
     refunded: 'Refunded',
     renegotiated: 'Renegotiated',
+    running: 'Running',
     signed: 'Signed',
     won: 'Won',
   },
