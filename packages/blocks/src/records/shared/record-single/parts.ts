@@ -35,6 +35,7 @@ export function recordSingleParts<S extends RecordSingleSchemas>(
     onActivityEntryRead,
     onAdd,
     onGroupsChange,
+    onItemAction,
     onItemCheckedChange,
     onItemOpen,
     pending = false,
@@ -104,6 +105,10 @@ export function recordSingleParts<S extends RecordSingleSchemas>(
         onAdd && schema?.add
           ? (itemId?: string) => onAdd(id, itemId)
           : undefined,
+      onItemAction: onItemAction
+        ? (item: string, action: string, value?: string) =>
+            onItemAction(id, item, action, value)
+        : undefined,
       onItemCheckedChange: onItemCheckedChange
         ? (item: string, checked: boolean) =>
             onItemCheckedChange(id, item, checked)

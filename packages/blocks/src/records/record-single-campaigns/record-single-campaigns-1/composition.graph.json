@@ -43,22 +43,6 @@
       "from": "@tc96/patterns"
     },
     {
-      "id": "RecordGroup",
-      "from": "@tc96/patterns"
-    },
-    {
-      "id": "RecordGroupSubgroup",
-      "from": "@tc96/patterns"
-    },
-    {
-      "id": "RecordGroupItem",
-      "from": "@tc96/patterns"
-    },
-    {
-      "id": "RecordGroupActionMenu",
-      "from": "@tc96/patterns"
-    },
-    {
       "id": "ActivityComposer",
       "from": "@tc96/patterns"
     },
@@ -71,7 +55,7 @@
       "from": "@tc96/patterns"
     },
     {
-      "id": "StatusBadge",
+      "id": "SingleShellSections",
       "from": "@tc96/patterns"
     }
   ],
@@ -120,48 +104,6 @@
     },
     {
       "parent": "SingleShell",
-      "child": "RecordGroup",
-      "slot": "children",
-      "cardinality": "many"
-    },
-    {
-      "parent": "RecordGroup",
-      "child": "RecordGroupActionMenu",
-      "slot": "actions",
-      "cardinality": "one"
-    },
-    {
-      "parent": "RecordGroup",
-      "child": "RecordGroupSubgroup",
-      "slot": "children",
-      "cardinality": "many"
-    },
-    {
-      "parent": "RecordGroupSubgroup",
-      "child": "StatusBadge",
-      "slot": "meta",
-      "cardinality": "one"
-    },
-    {
-      "parent": "RecordGroupSubgroup",
-      "child": "RecordGroupItem",
-      "slot": "children",
-      "cardinality": "many"
-    },
-    {
-      "parent": "RecordGroup",
-      "child": "RecordGroupItem",
-      "slot": "children",
-      "cardinality": "many"
-    },
-    {
-      "parent": "RecordGroupItem",
-      "child": "RecordGroupActionMenu",
-      "slot": "trailing",
-      "cardinality": "one"
-    },
-    {
-      "parent": "SingleShell",
       "child": "RecordGroupView",
       "slot": "sidebar",
       "cardinality": "many"
@@ -206,6 +148,12 @@
       "parent": "ActivityFeed",
       "child": "Button",
       "slot": "footer",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SingleShell",
+      "child": "SingleShellSections",
+      "slot": "children",
       "cardinality": "one"
     }
   ],
