@@ -147,6 +147,16 @@ React Flow ships its own stylesheet, which you import once in your global CSS ne
 
 Both blocks are controlled. You pass `steps`, `connections`, `stepTypes`, `icons`, `selectedStepId`, `run`, `logs` and `assistant`, and receive `onStepAdd`, `onStepChange`, `onStepDelete`, `onStepsChange`, `onConnect`, `onSelectedStepChange` and `onRun`. History, execution, persistence and every id are yours; the block keeps only the open inspector, its mode and tab, the assistant and the grid snapping.
 
+### AI & Agents / Agent Teams
+
+The teams of agents of a workspace, in `Blocks/AI & Agents/Agent Teams`, installed under `ai-agents/agent-teams/`.
+
+| Block | Install | What it is |
+| --- | --- | --- |
+| **[AgentTeams1](?path=/story/blocks-ai-agents-agent-teams--agent-teams-1)** | `npx @tc96/cli add agent-teams-1` | one card per team: its name and purpose, the lead, the other agents with their role, the active runs and a menu; a button creates a team |
+
+The block is controlled. You pass `teams` and receive `onOpenTeam`, `onCreateTeam`, `onEditTeam` and `onDeleteTeam`; a control with no callback is not drawn.
+
 ### AI & Agents / Chat Init
 
 The first screens of a platform that opens on a chat, on the COSS `Composer`, in `Blocks/AI & Agents/Chat Init`, installed under `ai-agents/chat-init/`.

@@ -129,8 +129,9 @@ import { Jobs1 } from '@tc96/blocks/application/jobs/jobs-1'
 - `reset-password-1` Reset Password · `reset-password-2` Reset Password With Expiry · `reset-password-6` Split Reset Password
 - `signup-1` Card Sign Up · `signup-2` Minimal Sign Up · `signup-3` Trial Sign Up · `signup-6` Split Sign Up
 
-### Settings (33)
+### Settings (42)
 
+- `settings-agent-1` Agent Identity Settings · `settings-agent-2` Agent Execution Settings · `settings-agent-3` Agent Access Settings · `settings-agent-4` Agent Environment Settings · `settings-agent-5` Agent Argument Settings · `settings-agent-6` Agent Capability Settings · `settings-agent-7` Agent Skill Settings · `settings-agent-8` Agent MCP Server Settings · `settings-agent-9` Agent App Settings
 - `settings-account-1` Profile Settings · `settings-account-2` Billing Plan Settings · `settings-account-3` Invoice Settings · `settings-account-4` Account Access Settings
 - `settings-catalog-1` Tag Settings · `settings-catalog-2` SLA Settings · `settings-catalog-3` Automation Rule Settings · `settings-catalog-4` Pipeline Stage Settings · `settings-catalog-5` Project Status Settings · `settings-catalog-6` Next Action Settings · `settings-catalog-7` Loss Reason Settings · `settings-catalog-8` Bank Account Settings · `settings-catalog-9` Finance Category Settings · `settings-catalog-10` Cost Center Settings
 - `settings-integration-1` Webhook Settings · `settings-integration-2` Connected App Settings · `settings-integration-3` API Key Settings · `settings-integration-4` Connections By Type Settings · `settings-integration-5` Integration Event Settings · `settings-integration-6` Integration Gallery Settings · `settings-integration-7` Connector Catalog Settings · `settings-integration-8` API Integration Settings · `settings-integration-9` Connection Switch Settings
@@ -141,7 +142,7 @@ import { Jobs1 } from '@tc96/blocks/application/jobs/jobs-1'
 - `settings-security-1` Privacy Settings
 - `settings-workspace-1` Workspace Settings · `settings-workspace-2` Member Settings · `settings-workspace-3` Home And Private Workspace Settings
 
-### Records (54)
+### Records (55)
 
 - `document-editor-1` Document Editor · `document-editor-2` Wiki Page Editor · `document-editor-3` Contract Review Editor · `document-editor-4` Collaborative Editor · `document-editor-5` AI Writing Assistant Editor
 - `record-activity-1` Record Activity
@@ -162,6 +163,7 @@ import { Jobs1 } from '@tc96/blocks/application/jobs/jobs-1'
 - `record-properties-leads-1` Lead Properties
 - `record-properties-legal-1` Legal Case Properties
 - `record-properties-projects-1` Project Properties
+- `record-single-agents-1` Agent Page
 - `record-single-campaigns-1` Campaign Page
 - `record-single-contacts-1` Person Page · `record-single-contacts-2` Company Page
 - `record-single-crm-1` CRM Record Page · `record-single-crm-2` Sales Account Page · `record-single-crm-3` Sales Contact Page · `record-single-crm-4` Opportunity Page
@@ -170,8 +172,9 @@ import { Jobs1 } from '@tc96/blocks/application/jobs/jobs-1'
 - `record-single-tasks-1` Task Page
 - `record-summary-1` Record Summary
 
-### Dashboards (6)
+### Dashboards (7)
 
+- `agent-dashboard-1` Agent Analytics Dashboard
 - `crm-dashboard-1` CRM Summary Dashboard
 - `finance-dashboard-1` Finance Dashboard · `finance-dashboard-2` Personal Finance Report Dashboard
 - `fulfillment-dashboard-1` Fulfillment Exceptions Dashboard
@@ -192,8 +195,9 @@ import { Jobs1 } from '@tc96/blocks/application/jobs/jobs-1'
 - `revenue-widget-1` Sales Ranking Widget
 - `team-widget-1` Profile Widget
 
-### Data (34)
+### Data (37)
 
+- `agents-1` All Agents · `agents-2` My Agents
 - `calendar-1` Calendar
 - `crm-1` People · `crm-2` Leads · `crm-4` Companies
 - `documents-1` Document Library · `documents-2` Document Gallery
@@ -205,12 +209,14 @@ import { Jobs1 } from '@tc96/blocks/application/jobs/jobs-1'
 - `projects` Project Tasks
 - `modules-1` Module Tracker
 - `revenue-1` Renewals · `revenue-2` Revenue By Region
+- `runtimes-1` All Runtimes
 - `support-1` Support Tickets · `support-2` Routing Rules
 - `tasks-1` Task Table And Board · `tasks-2` Task List And Board
 - `team-1` Team Members · `team-2` Team Workload
 
-### AI & Agents (8)
+### AI & Agents (9)
 
+- `agent-teams-1` Agent Teams
 - `chat-conversation-1` Copilot Conversation · `chat-conversation-2` Copilot Conversation With Chats
 - `chat-init-1` Chat Home · `chat-init-2` Chat Start · `chat-init-3` Chat Start With Actions · `chat-init-4` Chat Start With History · `chat-init-5` Chat Start With Inbox · `chat-init-6` Legal Chat Start With Deadlines
 

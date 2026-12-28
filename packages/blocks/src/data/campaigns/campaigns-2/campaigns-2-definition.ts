@@ -1,3 +1,4 @@
+import { stateLabels } from '@tc96/core/vocabulary'
 import {
   collectionType,
   defineCollection,
@@ -28,7 +29,7 @@ const columnLabels = {
 
 const statusLabels = {
   active: 'Active',
-  paused: 'Paused',
+  paused: stateLabels.paused,
   'in-process': 'In process',
   'with-issues': 'With issues',
   archived: 'Archived',

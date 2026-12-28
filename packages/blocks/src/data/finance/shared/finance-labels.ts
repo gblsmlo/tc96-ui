@@ -41,6 +41,7 @@ export const financeStateLabels = {
   open: 'Open',
   overdue: 'Overdue',
   paid: 'Paid',
+  paused: 'Paused',
   pending: 'Pending',
   refunded: 'Refunded',
   renegotiated: 'Renegotiated',

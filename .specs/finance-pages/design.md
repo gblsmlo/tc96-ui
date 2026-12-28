@@ -102,7 +102,7 @@ Where a block left the two tables above, and why.
 | `finance-8` | Pay, edit and archive are in the row menu. `closesOn` and `dueOn` are days of the invoice to act on, not days of the month | A gallery card reports only open, edit and events; a day of the month would need the clock |
 | `finance-9` | Choosing and paying an invoice are the events `invoice` and `pay` of `onAction`. Shared or private is a select in the row. "Upcoming" and "Partly paid" are texts of the block | Every gesture of a finance block is one `onAction`; the vocabulary has no future and no partial state |
 | `finance-10` | The parent category is a text under the name, in one flat list. The save bar is a copy of the one of `inventory-1` | Sorting and paging stay on one list; a block cannot import another |
-| `finance-11` | The house is an entry of the `owners` catalog. The states are texts of the block | The owner filter lists it like a person; the vocabulary has no state of a goal |
+| `finance-11` | The house is an entry of the `owners` catalog. On time, late and reached are texts of the block | The owner filter lists it like a person; of the states of a goal the vocabulary has only paused |
 | `finance-12` | Value, return and share of a holding and the subtotal of a class arrive ready. Buy and sell are options of `create` | The block gets one page |
 | `finance-13` | A board and a table, no list. `waitingDays` and `waitedEnough` arrive ready. Home or private is a filter | No clock in the block |
 | `finance-widget-17` | The amounts are in major units, like the other finance widgets, not in cents | The group |
@@ -202,7 +202,7 @@ and the changeset. Subagents write the blocks, each in its own folders:
 | G | audit of the existing blocks, read only | `block-catalog` skill, audit mode |
 
 Proof, by the `block-catalog` skill § 4, run on the whole tree on 2026-12-28:
-`blocks:check` (229 blocks), `vocabulary:check`, `dates:check`,
+`blocks:check` (244 blocks after the merge of `main`), `vocabulary:check`, `dates:check`,
 `domains:check`, `test:registry` (90 tests), `test:blocks` (420 tests),
 `typecheck`, `storybook:typecheck`, the stories of the five groups in the light
 theme (38 tests), `ui:build`, `build:registry`, `public-api:check` and `test:consumer:registry`
@@ -256,8 +256,8 @@ Two things did not:
   bond under Other. Adding checking, savings, wallet and investment is a change
   of the vocabulary in `packages/primitives`.
 - The states the vocabulary lacks and the new blocks write themselves: future
-  and partly paid of an invoice (`finance-8`, `-9`), and on time, late, reached
-  and paused of a goal (`finance-11`).
+  and partly paid of an invoice (`finance-8`, `-9`), and on time, late and
+  reached of a goal (`finance-11`; paused comes from the vocabulary).
 - `finance-10`: a line used exactly in full, such as the rent, reads "Near the
   limit" by AC-11. A third state, used in full, would end that.
 - `settings-workspace-3`: by AC-16 a private workspace follows the day saved in

@@ -2,7 +2,11 @@ import {
   collectionType,
   defineCollection,
 } from '@tc96/patterns/collection/core'
-import { financeTerms, financeTexts } from '../shared/finance-labels'
+import {
+  financeStateLabels,
+  financeTerms,
+  financeTexts,
+} from '../shared/finance-labels'
 import { savingsGoalStates } from './goal-values'
 import type { SavingsGoalRow } from './types'
 
@@ -105,7 +109,7 @@ export const finance11Definition = defineCollection({
       state: {
         late: 'Behind',
         on_time: 'On track',
-        paused: 'Paused',
+        paused: financeStateLabels.paused,
         reached: 'Reached',
       },
     },

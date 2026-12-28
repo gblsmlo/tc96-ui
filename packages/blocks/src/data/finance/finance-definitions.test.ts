@@ -215,6 +215,7 @@ describe('finance definitions', () => {
       open: stateLabels.open,
       overdue: stateLabels.overdue,
       paid: stateLabels.paid,
+      paused: stateLabels.paused,
       pending: stateLabels.pending,
       refunded: stateLabels.refunded,
       renegotiated: stateLabels.renegotiated,

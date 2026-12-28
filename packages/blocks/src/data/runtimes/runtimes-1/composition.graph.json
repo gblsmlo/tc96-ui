@@ -1,0 +1,63 @@
+{
+  "block": "data/runtimes/runtimes-1",
+  "domains": ["saas"],
+  "nodes": [
+    {
+      "id": "Runtimes1",
+      "from": "@tc96/blocks/data/runtimes/runtimes-1"
+    },
+    {
+      "id": "Collection",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "AvatarGroup",
+      "from": "@tc96/primitives/avatar"
+    },
+    {
+      "id": "Avatar",
+      "from": "@tc96/primitives/avatar"
+    },
+    {
+      "id": "AvatarGroupCount",
+      "from": "@tc96/primitives/avatar"
+    },
+    {
+      "id": "ProgressRing",
+      "from": "@tc96/patterns"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "Runtimes1",
+      "child": "Collection",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Runtimes1",
+      "child": "AvatarGroup",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "AvatarGroup",
+      "child": "Avatar",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "AvatarGroup",
+      "child": "AvatarGroupCount",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Runtimes1",
+      "child": "ProgressRing",
+      "slot": "children",
+      "cardinality": "many"
+    }
+  ],
+  "reference": "blocks-data-runtimes--runtimes-1"
+}

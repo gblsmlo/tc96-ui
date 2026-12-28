@@ -11,7 +11,7 @@ Local accessibility and usability decisions for the badge. The repo-wide rules (
 
 ## Keyboard and focus
 
-- A `span` badge is not focusable. A link or button badge is, and shows a 2px `--ring` ring with a 1px `--background` offset on `:focus-visible` (`--ring` measures 4.53:1 on `background` in light, recorded in `docs/accessibility.md`, `record-preview`).
+- A `span` badge is not focusable. A link or button badge is, and shows a 2px `--ring` ring with a 1px `--background` offset on `:focus-visible` (its ratio on `background` is in `docs/accessibility.md`, Tons atuais do `Twincan`).
 
 ## Contrast
 
@@ -26,7 +26,7 @@ Local accessibility and usability decisions for the badge. The repo-wide rules (
 | `success` | 4.77:1 | 7.04:1 |
 | `warning` | 4.53:1 | 7.53:1 |
 
-Every pair passes 4.5:1 on the page `background`. `warning` in light is 0.03 above the line, and the `text-xs` warning badges of the CRM widgets measure 4.36:1 (an axe exception in `docs/accessibility.md`). The tinted variants (`error`, `info`, `success`, `warning`) are measured on `background`; on another surface, measure again. Color never carries the status alone: the badge text names it.
+Every pair passes 4.5:1 on the page `background`. `warning` in light is 0.03 above the line, and the `text-xs` warning badges of the CRM widgets measured 4.36:1. The tinted variants (`error`, `info`, `success`, `warning`) are measured on `background`; on another surface, measure again. Color never carries the status alone: the badge text names it.
 
 ## Pointer and touch
 
