@@ -6,6 +6,7 @@ import {
   SettingsSectionTitle,
 } from '@tc96/patterns/setting-surface/composition/settings-section/settings-section-header'
 import { StateSurface } from '@tc96/patterns/state-surface/composition/state-surface/state-surface'
+import { IconFrame } from '@tc96/primitives/icon-frame'
 import { Switch } from '@tc96/primitives/switch'
 import { cn } from '@tc96/utils'
 import { settingsLoadState } from '../../shared/settings-load-state'
@@ -17,8 +18,9 @@ import type { SettingsAgent6Props } from './types'
 /**
  * Capabilities of an agent: one row per capability with a switch, and while it
  * is on, a select with its approval mode. Composes `SettingsSection`,
- * `SettingsRow` and `StateSurface` with `Select` and `Switch`. It takes prepared
- * data, calls the handlers and never fetches, filters or stores anything.
+ * `SettingsRow` and `StateSurface` with `IconFrame`, `Select` and `Switch`. It
+ * takes prepared data, calls the handlers and never fetches, filters or stores
+ * anything.
  */
 export function SettingsAgent6({
   error,
@@ -88,7 +90,13 @@ export function SettingsAgent6({
               >
                 <SettingsRow
                   description={description}
-                  leading={Icon ? <Icon aria-hidden="true" /> : undefined}
+                  leading={
+                    Icon ? (
+                      <IconFrame size="sm">
+                        <Icon aria-hidden="true" />
+                      </IconFrame>
+                    ) : undefined
+                  }
                   title={title}
                 />
               </SettingsAgentChoiceRow>
