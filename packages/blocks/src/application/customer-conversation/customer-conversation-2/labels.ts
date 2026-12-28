@@ -5,8 +5,8 @@ export const defaultCustomerConversation2Labels: Omit<
   CustomerConversation2Labels,
   keyof ConversationLabels
 > = {
-  hideDetails: 'Hide details',
-  hideList: 'Hide conversations',
-  showDetails: 'Show details',
-  showList: 'Show conversations',
+  collapseDetails: 'Collapse details',
+  collapseList: 'Collapse conversations',
+  expandDetails: 'Expand details',
+  expandList: 'Expand conversations',
 }

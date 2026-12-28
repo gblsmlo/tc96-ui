@@ -3,10 +3,10 @@ import { customerConversation1PtBr } from './customer-conversation-1-texts.ts'
 
 const labels: CustomerConversation2Labels = {
   ...customerConversation1PtBr.labels,
-  hideDetails: 'Ocultar detalhes',
-  hideList: 'Ocultar conversas',
-  showDetails: 'Mostrar detalhes',
-  showList: 'Mostrar conversas',
+  collapseDetails: 'Recolher detalhes',
+  collapseList: 'Recolher conversas',
+  expandDetails: 'Expandir detalhes',
+  expandList: 'Expandir conversas',
 }
 
 export const customerConversation2PtBr = {

@@ -107,6 +107,10 @@
       "from": "@tc96/primitives/avatar"
     },
     {
+      "id": "Tooltip",
+      "from": "@tc96/primitives/tooltip"
+    },
+    {
       "id": "Skeleton",
       "from": "@tc96/primitives/skeleton"
     },
@@ -271,6 +275,12 @@
     {
       "parent": "CustomerConversation2",
       "child": "Avatar",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "CustomerConversation2",
+      "child": "Tooltip",
       "slot": "children",
       "cardinality": "many"
     },

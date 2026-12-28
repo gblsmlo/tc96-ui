@@ -9,9 +9,11 @@ import { Button } from '@tc96/primitives/button'
 import { Skeleton } from '@tc96/primitives/skeleton'
 import { Stack } from '@tc96/primitives/stack'
 import { Text } from '@tc96/primitives/text'
+import { cn } from '@tc96/utils'
 import type { ReactElement, ReactNode } from 'react'
 import type { ConversationChannel } from './channels'
 import { ContactAvatar } from './contact-avatar'
+import { IconButton } from './icon-button'
 import type {
   ConversationSummary,
   ConversationLabels,
@@ -21,9 +23,12 @@ import type {
 /** The row over the thread: who the conversation is with, then its commands. */
 export function ConversationHeader({
   children,
+  narrowOnly = false,
   pending = false,
 }: Readonly<{
   children: ReactNode
+  /** Hides the row where the list has a column of its own, when it holds nothing but the way to the list. */
+  narrowOnly?: boolean
   /** Only a skeleton is inside, so the row says nothing to assistive technology. */
   pending?: boolean
 }>): ReactElement {
@@ -31,7 +36,10 @@ export function ConversationHeader({
     <Stack
       align="center"
       aria-hidden={pending || undefined}
-      className="shrink-0 border-b px-4 py-3"
+      className={cn(
+        'shrink-0 border-b px-4 py-3',
+        narrowOnly && '@4xl/page-frame:hidden',
+      )}
       direction="row"
       gap="3"
       render={pending ? undefined : <header />}
@@ -71,7 +79,12 @@ export function ConversationIdentity({
     <>
       <ContactAvatar contact={contact} size="lg" />
       <div className="min-w-0 flex-1">
-        <Stack align="center" direction="row">
+        <Stack
+          align="center"
+          className="gap-y-0 @lg/page-frame:flex-nowrap"
+          direction="row"
+          wrap
+        >
           <Text
             id={titleId}
             render={<h2 />}
@@ -120,6 +133,14 @@ export function ConversationCommands({
   onClosedChange,
   onMoreAction,
 }: Readonly<ConversationCommandsProps>): ReactElement {
+  const ClosingIcon = closed ? ArrowCounterClockwiseIcon : CheckIcon
+  const closingLabel = closed ? labels.reopen : labels.resolve
+  const closing = {
+    disabled,
+    onClick: () => onClosedChange?.(!closed),
+    variant: closed ? 'outline' : 'default',
+  } as const
+
   return (
     <>
       {onMoreAction ? (
@@ -132,19 +153,24 @@ export function ConversationCommands({
         />
       ) : null}
       {onClosedChange ? (
-        <Button
-          disabled={disabled}
-          onClick={() => onClosedChange(!closed)}
-          size="sm"
-          variant={closed ? 'outline' : 'default'}
-        >
-          {closed ? (
-            <ArrowCounterClockwiseIcon aria-hidden="true" />
-          ) : (
-            <CheckIcon aria-hidden="true" />
-          )}
-          {closed ? labels.reopen : labels.resolve}
-        </Button>
+        <>
+          <IconButton
+            {...closing}
+            className="@lg/page-frame:hidden"
+            label={closingLabel}
+            size="icon-sm"
+          >
+            <ClosingIcon aria-hidden="true" />
+          </IconButton>
+          <Button
+            {...closing}
+            className="hidden @lg/page-frame:inline-flex"
+            size="sm"
+          >
+            <ClosingIcon aria-hidden="true" />
+            {closingLabel}
+          </Button>
+        </>
       ) : null}
     </>
   )

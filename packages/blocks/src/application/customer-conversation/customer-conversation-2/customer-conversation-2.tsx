@@ -21,18 +21,21 @@ import {
 } from '../shared/conversation-thread'
 import { useConversationInbox } from '../shared/use-conversation-inbox'
 import type { CustomerConversation2Schema } from './contact-schema-ui'
+import { ConversationDock } from './conversation-dock'
+import { DetailsRail } from './details-rail'
 import { defaultCustomerConversation2Labels } from './labels'
 import { PanelToggle } from './panel-toggle'
 import type { CustomerConversation2Props } from './types'
+import { usePanelOpen } from './use-panel-open'
 
-/** The inbox of a team that answers customers on several channels, with panels the person can put away: a button at the start of the header hides the conversations and one at its end hides the details, so the open conversation takes the space. Each panel keeps its width for when it returns. A page for the content of an app shell: in a narrow space the same places open the list in a sheet and the details in a modal preview. Controlled: the app owns the conversations, the messages and the details, and saves each change, the open panels included. */
+/** The inbox of a team that answers customers on several channels, with panels that collapse: a button at the start of the header leaves the conversations as a floating dock of avatars, and one at its end leaves the details as a rail with the icon of each tab. The dock and the rail still open a conversation and a tab, and bring their panel back at the width it had. A page for the content of an app shell: in a narrow space the same places of the header open the list in a sheet and the details in a modal preview. Controlled: the app owns the conversations, the messages and the details, and saves each change, the expanded panels included. */
 export function CustomerConversation2<
   S extends RecordPreviewDefinition = CustomerConversation2Schema,
 >({
   defaultDetailsOpen = true,
   defaultListOpen = true,
-  detailsOpen: detailsOpenProp,
-  listOpen: listOpenProp,
+  detailsOpen,
+  listOpen,
   onDetailsOpenChange,
   onListOpenChange,
   ...props
@@ -49,15 +52,21 @@ export function CustomerConversation2<
     thread,
     titleId,
   } = useConversationInbox(props)
-  const toggleLabels = {
+  const panelLabels = {
     ...defaultCustomerConversation2Labels,
     ...props.labels,
   }
-  const [localDetailsOpen, setLocalDetailsOpen] = useState(defaultDetailsOpen)
-  const [localListOpen, setLocalListOpen] = useState(defaultListOpen)
+  const detailsState = usePanelOpen({
+    defaultOpen: defaultDetailsOpen,
+    onOpenChange: onDetailsOpenChange,
+    open: detailsOpen,
+  })
+  const listState = usePanelOpen({
+    defaultOpen: defaultListOpen,
+    onOpenChange: onListOpenChange,
+    open: listOpen,
+  })
   const [previewOpen, setPreviewOpen] = useState(false)
-  const detailsOpen = detailsOpenProp ?? localDetailsOpen
-  const listOpen = listOpenProp ?? localListOpen
   const hasDetails = Boolean(conversation || pending)
 
   return (
@@ -66,31 +75,38 @@ export function CustomerConversation2<
         <SidePanel
           {...listPanel}
           className="hidden @4xl/page-frame:flex"
-          open={listOpen}
+          open={listState.open}
         >
           <ConversationList {...list} />
         </SidePanel>
+        {listState.open ? null : (
+          <ConversationDock
+            expandLabel={panelLabels.expandList}
+            list={list}
+            panel={listState}
+          />
+        )}
         <section
           aria-labelledby={conversation ? titleId : undefined}
           className="flex min-h-0 min-w-0 flex-1 flex-col pb-4"
         >
-          <ConversationHeader>
-            <PanelToggle
-              aria-expanded={listOpen}
-              className="hidden @4xl/page-frame:inline-flex"
-              label={listOpen ? toggleLabels.hideList : toggleLabels.showList}
-              onClick={() => {
-                setLocalListOpen(!listOpen)
-                onListOpenChange?.(!listOpen)
-              }}
-              side="left"
-            />
+          <ConversationHeader narrowOnly={!hasDetails && !listState.open}>
+            {listState.open ? (
+              <PanelToggle
+                aria-expanded
+                className="hidden @4xl/page-frame:inline-flex"
+                label={panelLabels.collapseList}
+                onClick={listState.onToggle}
+                ref={listState.controlRef}
+                side="left"
+              />
+            ) : null}
             <ConversationListSheet
               list={list}
               render={
                 <PanelToggle
                   className="@4xl/page-frame:hidden"
-                  label={toggleLabels.showList}
+                  label={labels.title}
                   side="left"
                 />
               }
@@ -113,25 +129,21 @@ export function CustomerConversation2<
                 gap="1"
               >
                 {conversation ? <ConversationCommands {...commands} /> : null}
-                <PanelToggle
-                  aria-expanded={detailsOpen}
-                  className="hidden @6xl/page-frame:inline-flex"
-                  label={
-                    detailsOpen
-                      ? toggleLabels.hideDetails
-                      : toggleLabels.showDetails
-                  }
-                  onClick={() => {
-                    setLocalDetailsOpen(!detailsOpen)
-                    onDetailsOpenChange?.(!detailsOpen)
-                  }}
-                  side="right"
-                />
+                {detailsState.open ? (
+                  <PanelToggle
+                    aria-expanded
+                    className="hidden @6xl/page-frame:inline-flex"
+                    label={panelLabels.collapseDetails}
+                    onClick={detailsState.onToggle}
+                    ref={detailsState.controlRef}
+                    side="right"
+                  />
+                ) : null}
                 <PanelToggle
                   aria-expanded={previewOpen}
                   aria-haspopup="dialog"
                   className="@6xl/page-frame:hidden"
-                  label={toggleLabels.showDetails}
+                  label={labels.details}
                   onClick={() => setPreviewOpen(true)}
                   side="right"
                 />
@@ -148,10 +160,18 @@ export function CustomerConversation2<
           <SidePanel
             {...detailsPanel}
             className="hidden @6xl/page-frame:flex"
-            open={detailsOpen}
+            open={detailsState.open}
           >
             <RecordPreviewContent {...preview} />
           </SidePanel>
+        ) : null}
+        {hasDetails && !detailsState.open ? (
+          <DetailsRail
+            expandLabel={panelLabels.expandDetails}
+            label={labels.details}
+            panel={detailsState}
+            preview={preview}
+          />
         ) : null}
         <RecordPreviewView
           {...preview}
