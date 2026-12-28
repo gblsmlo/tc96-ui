@@ -59,7 +59,7 @@ export function RecordGroupHeader({
     <span className="flex min-w-0 items-center gap-2">
       <Text
         align="start"
-        className="min-w-0 break-words"
+        className="min-w-0 break-words text-[0.9375rem]/5 tracking-[-0.005em]"
         foreground="inherit"
         size="sm"
         weight="semibold"

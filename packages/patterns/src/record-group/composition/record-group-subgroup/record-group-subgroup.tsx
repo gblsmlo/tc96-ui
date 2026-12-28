@@ -10,6 +10,7 @@ import { cn } from '@tc96/utils'
 import type { ReactElement } from 'react'
 import type { RecordGroupSubgroupProps } from '../../core'
 import {
+  recordGroupContentToneClassName,
   recordGroupRowGapClassName,
   recordGroupRowHeightClassName,
   recordGroupRowPaddingClassName,
@@ -35,7 +36,12 @@ export function RecordGroupSubgroup({
       onOpenChange={(next) => onOpenChange?.(next)}
       open={open}
     >
-      <h3 className="min-w-0 font-normal text-sm">
+      <h3
+        className={cn(
+          'min-w-0 font-normal text-sm',
+          recordGroupContentToneClassName,
+        )}
+      >
         <CollapsibleTrigger
           className={cn(
             'group/trigger flex w-full min-w-0 items-center gap-1 rounded-md py-1 text-start outline-none focus-visible:ring-2 focus-visible:ring-ring',

@@ -107,6 +107,13 @@ Contraste dos presets, medido em 2026-10-21 nas cores computadas de cada preset 
 | `sidebar` × `background` | 1,10 | 1,12 |
 | `card` × `background` | 1,04 | 1,12 |
 
+**2026-12-28, tom do conteúdo do `RecordGroup`** (80% de `foreground` misturado com `muted-foreground`: título do item, título do subgrupo e valor da linha), medido no `Twincan`; mínimo 4,5:1.
+
+| Par | Claro | Escuro |
+| --- | --- | --- |
+| Tom do conteúdo sobre `background` | 10,74 | 11,57 |
+| Tom do conteúdo sobre `card` | 11,22 | 10,36 |
+
 Os presets de origem tweakcn entraram como publicados, e o par abaixo do limite é do preset: nota para o consumidor que adotar um deles. Os mais comuns, contando presets com falha em pelo menos um modo: texto branco sobre `destructive` em 35 dos 42 (o `destructive` do tweakcn é quase sempre `oklch(0.6368 0.2078 25.33)`, 3,76:1), `muted-foreground` sobre `muted` em 27, `primary-foreground` sobre `primary` em 24 (25 no sidebar) e `sidebar-ring` em 21. Só T3 Chat passa em tudo, nos dois modos.
 
 | Preset | Claro | Escuro |

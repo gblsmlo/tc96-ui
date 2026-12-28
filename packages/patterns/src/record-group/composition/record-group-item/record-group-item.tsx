@@ -6,12 +6,16 @@ import { type ReactElement, useId } from 'react'
 import type { RecordGroupItemProps } from '../../core'
 import { isShown } from '../../lib/is-shown'
 import {
+  recordGroupContentToneClassName,
   recordGroupItemOffsetClassName,
   recordGroupRowHeightClassName,
   recordGroupRowPaddingClassName,
 } from '../../lib/variants'
 
-const titleClassName = 'min-w-0 flex-1 truncate'
+const titleClassName = cn(
+  'min-w-0 flex-1 truncate',
+  recordGroupContentToneClassName,
+)
 
 function ItemControl({
   active,

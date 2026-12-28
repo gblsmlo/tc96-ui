@@ -120,8 +120,12 @@ export const recordGroupRowLabelVariants = cva(
   },
 )
 
+/** The tone of what the group holds (item titles, subgroup titles and row values): one step under the group title, above the muted text. */
+export const recordGroupContentToneClassName =
+  'text-[color-mix(in_srgb,var(--foreground)_80%,var(--muted-foreground))]'
+
 export const recordGroupRowValueVariants = cva(
-  `${recordGroupRowHeightClassName} flex min-w-0 items-center py-[calc((var(--record-group-row-height,calc(var(--spacing)*8))-1.625rem)/2)] text-sm`,
+  `${recordGroupRowHeightClassName} flex min-w-0 items-center py-[calc((var(--record-group-row-height,calc(var(--spacing)*8))-1.625rem)/2)] text-sm ${recordGroupContentToneClassName}`,
   {
     defaultVariants: { align: 'start', leading: false },
     variants: {
