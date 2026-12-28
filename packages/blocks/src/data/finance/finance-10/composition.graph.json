@@ -1,0 +1,79 @@
+{
+  "block": "data/finance/finance-10",
+  "domains": ["fintech"],
+  "nodes": [
+    {
+      "id": "Finance10",
+      "from": "@tc96/blocks/data/finance/finance-10"
+    },
+    {
+      "id": "Collection",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "Widget",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "StatList",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "StatusBadge",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "Meter",
+      "from": "@tc96/primitives/meter"
+    },
+    {
+      "id": "Button",
+      "from": "@tc96/primitives/button"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "Finance10",
+      "child": "Collection",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Collection",
+      "child": "Widget",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Widget",
+      "child": "StatList",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Widget",
+      "child": "Meter",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Collection",
+      "child": "Meter",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Collection",
+      "child": "StatusBadge",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Collection",
+      "child": "Button",
+      "slot": "children",
+      "cardinality": "many"
+    }
+  ],
+  "reference": "blocks-data-finance--finance-10"
+}

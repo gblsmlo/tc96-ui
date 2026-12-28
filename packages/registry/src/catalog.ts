@@ -472,6 +472,13 @@ export const blockCatalog = {
     title: 'Theme Picker Settings',
     description: 'The light or dark mode and a grouped select of color themes.',
   },
+  'settings-preference-4': {
+    category: 'settings',
+    title: 'Money Preference Settings',
+    description:
+      'The currency, the day the month starts, the first day of the week and how an amount and a date are written, each with a sample.',
+    domain: 'finance',
+  },
   'settings-role-permission-1': {
     category: 'settings',
     title: 'Role Permission Settings',
@@ -495,6 +502,13 @@ export const blockCatalog = {
     description:
       'Members with their role, pending invitations and the seats in use.',
     domain: 'team',
+  },
+  'settings-workspace-3': {
+    category: 'settings',
+    title: 'Home And Private Workspace Settings',
+    description:
+      'The workspaces of an organization: the home a family shares and the private one of each person, with who takes part, the day the month starts and how the home splits its expenses.',
+    domain: 'finance',
   },
   'document-editor-1': {
     category: 'records',
@@ -889,6 +903,13 @@ export const blockCatalog = {
       'Balance, cash flow by month, income and expense by category, receivables and client money.',
     domain: 'finance',
   },
+  'finance-dashboard-2': {
+    category: 'dashboards',
+    title: 'Personal Finance Report Dashboard',
+    description:
+      'Income, expenses and what was saved in a period, the months side by side, the expenses by category against the period before and the largest expenses.',
+    domain: 'finance',
+  },
   'fulfillment-dashboard-1': {
     category: 'dashboards',
     title: 'Fulfillment Exceptions Dashboard',
@@ -1105,6 +1126,13 @@ export const blockCatalog = {
       'A card that asks about one expense at a time, its category and whether it is shared.',
     domain: 'finance',
   },
+  'finance-widget-17': {
+    category: 'widgets',
+    title: 'Purchase Decision Widget',
+    description:
+      'A card with one wish: its price against the free money, the months of saving that pay for it, what it delays in the goals, the votes of the house and the buttons that decide.',
+    domain: 'finance',
+  },
   'gamification-widget-1': {
     category: 'widgets',
     title: 'Achievements Widget',
@@ -1317,6 +1345,55 @@ export const blockCatalog = {
     title: 'Card Installments',
     description:
       'The purchases in installments and what they still owe, under the load of the next months, which also tries a new purchase.',
+    domain: 'finance',
+  },
+  'finance-7': {
+    category: 'data',
+    title: 'Account Balances',
+    description:
+      'The accounts grouped by type, each with the balance now and the one expected at the end of the month, a subtotal per type and the total.',
+    domain: 'finance',
+  },
+  'finance-8': {
+    category: 'data',
+    title: 'Credit Cards',
+    description:
+      'The credit cards, each with the limit in use and the one left, the open invoice and its closing and due days.',
+    domain: 'finance',
+  },
+  'finance-9': {
+    category: 'data',
+    title: 'Card Invoice',
+    description:
+      'The purchases of one invoice of a card, under the invoices of the card by month with the total and the state of each, and the payment of the chosen one.',
+    domain: 'finance',
+  },
+  'finance-10': {
+    category: 'data',
+    title: 'Monthly Budget',
+    description:
+      'The categories of a month with what was planned, spent and left, the planned amount edited in place and saved together.',
+    domain: 'finance',
+  },
+  'finance-11': {
+    category: 'data',
+    title: 'Savings Goals',
+    description:
+      'The goals with what is saved, what is left, the date and the amount a month that reaches it on time.',
+    domain: 'finance',
+  },
+  'finance-12': {
+    category: 'data',
+    title: 'Investment Holdings',
+    description:
+      'The assets of a portfolio grouped by class, with quantity, average price, value now, return and share of the total.',
+    domain: 'finance',
+  },
+  'finance-13': {
+    category: 'data',
+    title: 'Purchase Wishlist',
+    description:
+      'The things a person or a house wants to buy by stage of the decision, with the price, who wants it, the votes and when the free money pays for it.',
     domain: 'finance',
   },
   'inbox-1': {

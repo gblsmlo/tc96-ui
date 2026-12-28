@@ -21,6 +21,7 @@ const { FinanceWidget14 } = await import('./finance-widget-14')
 const { settleUp } = await import('./finance-widget-14/settle-up')
 const { FinanceWidget15 } = await import('./finance-widget-15')
 const { FinanceWidget16 } = await import('./finance-widget-16')
+const { FinanceWidget17 } = await import('./finance-widget-17')
 
 afterEach(cleanup)
 
@@ -433,6 +434,74 @@ test('an answer carries the category and brings the next expense', () => {
     [{ categoryId: 'home', id: 'b', shared: false }],
   ])
   expect(screen.getByText('Everything is sorted')).toBeTruthy()
+})
+
+test('a wish says what is missing or what stays free, and decides only with a callback', () => {
+  const onBuy = mock()
+  const { rerender } = render(
+    <FinanceWidget17
+      delay={{ goal: 'Trip', months: 2 }}
+      free={1200}
+      name="Sofa"
+      price={3400}
+      saving={{ monthly: 500, months: 1 }}
+      title="Buy it now?"
+    />,
+  )
+  expect(screen.getByText('$2,200 above the free money')).toBeTruthy()
+  expect(screen.getByRole('meter').getAttribute('aria-valuetext')).toBe(
+    '$1,200',
+  )
+  expect(
+    screen.getAllByRole('definition').map((stat) => stat.textContent),
+  ).toEqual(['1 month', '2 months'])
+  expect(screen.queryByRole('button')).toBeNull()
+
+  rerender(
+    <FinanceWidget17
+      free={4000}
+      name="Sofa"
+      onBuy={onBuy}
+      price={3400}
+      title="Buy it now?"
+    />,
+  )
+  expect(
+    screen.getByText('The free money pays for it and $600 stays free'),
+  ).toBeTruthy()
+  expect(
+    screen.getAllByRole('button').map((button) => button.textContent),
+  ).toEqual(['Buy now'])
+  fireEvent.click(screen.getByRole('button', { name: 'Buy now' }))
+  expect(onBuy).toHaveBeenCalledTimes(1)
+})
+
+test('the person on screen votes from their own row and takes the vote back', () => {
+  const onVote = mock()
+  render(
+    <FinanceWidget17
+      free={1200}
+      name="Sofa"
+      onVote={onVote}
+      price={3400}
+      title="Buy it now?"
+      voterId="ana"
+      voters={[
+        { id: 'ana', label: 'Ana', vote: 'for' },
+        { id: 'bia', label: 'Bia', vote: 'against' },
+        { id: 'caio', label: 'Caio', vote: null },
+      ]}
+    />,
+  )
+  const [ana, bia, caio] = within(
+    screen.getByRole('list', { name: 'Votes of the house' }),
+  ).getAllByRole('listitem')
+  expect(within(ana as HTMLElement).getAllByRole('button')).toHaveLength(2)
+  expect(bia?.textContent).toBe('BBiaAgainst')
+  expect(caio?.textContent).toBe('CCaioHas not voted')
+  fireEvent.click(screen.getByRole('button', { name: 'Against' }))
+  fireEvent.click(screen.getByRole('button', { name: 'For' }))
+  expect(onVote.mock.calls).toEqual([['against'], [null]])
 })
 
 test('the frame of an icon takes the primary color, unless the category has its own', () => {

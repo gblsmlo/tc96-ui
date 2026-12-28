@@ -1,0 +1,171 @@
+{
+  "block": "dashboards/finance-dashboard/finance-dashboard-2",
+  "domains": ["fintech"],
+  "nodes": [
+    {
+      "id": "FinanceDashboard2",
+      "from": "@tc96/blocks/dashboards/finance-dashboard/finance-dashboard-2"
+    },
+    {
+      "id": "StateSurface",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "Widget",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "Amount",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "TrendIndicator",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "ComboChart",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "ChartLegend",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "CategoryBarChart",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "Button",
+      "from": "@tc96/primitives/button"
+    },
+    {
+      "id": "Table",
+      "from": "@tc96/primitives/table"
+    },
+    {
+      "id": "TableHeader",
+      "from": "@tc96/primitives/table"
+    },
+    {
+      "id": "TableRow",
+      "from": "@tc96/primitives/table"
+    },
+    {
+      "id": "TableHead",
+      "from": "@tc96/primitives/table"
+    },
+    {
+      "id": "TableBody",
+      "from": "@tc96/primitives/table"
+    },
+    {
+      "id": "TableCell",
+      "from": "@tc96/primitives/table"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "FinanceDashboard2",
+      "child": "StateSurface",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "FinanceDashboard2",
+      "child": "Widget",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Widget",
+      "child": "Amount",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Widget",
+      "child": "TrendIndicator",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Widget",
+      "child": "ComboChart",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Widget",
+      "child": "ChartLegend",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Widget",
+      "child": "Button",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Widget",
+      "child": "CategoryBarChart",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Widget",
+      "child": "Table",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Table",
+      "child": "TableHeader",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "TableHeader",
+      "child": "TableRow",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "TableRow",
+      "child": "TableHead",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Table",
+      "child": "TableBody",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "TableBody",
+      "child": "TableRow",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "TableRow",
+      "child": "TableCell",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "TableCell",
+      "child": "Button",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "TableCell",
+      "child": "TrendIndicator",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-dashboards-finance--finance-dashboard-2"
+}

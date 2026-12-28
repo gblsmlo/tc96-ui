@@ -75,3 +75,112 @@ test('it shows loading, then the error with a retry, then the empty state', () =
   rerender(<FinanceDashboard1 {...none} />)
   expect(screen.getByText('No entries in the period')).toBeTruthy()
 })
+
+const { FinanceDashboard2 } = await import('./finance-dashboard-2')
+
+const nothing = { categories: [], largestExpenses: [], months: [] }
+
+test('a rise of the expenses reads as worse, and a total with no change says so', () => {
+  const { container } = render(
+    <FinanceDashboard2
+      {...nothing}
+      totals={{
+        expenses: { cents: 500_000, change: 0.1 },
+        income: { cents: 900_000, change: 0.1 },
+        saved: { cents: 400_000, change: 0 },
+        savingsRate: { ratio: null },
+      }}
+    />,
+  )
+  const card = (id: string) => container.querySelector(`[data-total="${id}"]`)
+
+  expect(card('income')?.textContent).toContain('Better than the period before')
+  expect(card('expenses')?.textContent).toContain(
+    'Worse than the period before',
+  )
+  expect(
+    card('expenses')
+      ?.querySelector('[data-slot="trend-indicator"]')
+      ?.getAttribute('data-direction'),
+  ).toBe('up')
+  expect(card('saved')?.textContent).toContain('Same as the period before')
+  expect(card('savingsRate')?.textContent).toBe(
+    'Savings rateNo dataNothing to compare with',
+  )
+})
+
+test('a category, an expense and the export are buttons only with their callbacks', () => {
+  const onCategoryOpen = mock()
+  const onExpenseOpen = mock()
+  const onExport = mock()
+  const data = {
+    ...nothing,
+    categories: [
+      { cents: 120_000, id: 'market', name: 'Groceries', previousCents: 0 },
+    ],
+    largestExpenses: [
+      {
+        amountCents: 80_000,
+        category: 'Groceries',
+        date: '2026-12-05',
+        id: 'e1',
+        title: 'Monthly shopping',
+      },
+    ],
+  }
+  const { rerender } = render(<FinanceDashboard2 {...data} />)
+  expect(screen.queryAllByRole('button')).toEqual([])
+  expect(screen.getByText('Groceries · 12/05/2026')).toBeTruthy()
+
+  rerender(
+    <FinanceDashboard2
+      {...data}
+      onCategoryOpen={onCategoryOpen}
+      onExpenseOpen={onExpenseOpen}
+      onExport={onExport}
+    />,
+  )
+  fireEvent.click(
+    screen.getByRole('button', { name: 'Open the expenses of Groceries' }),
+  )
+  fireEvent.click(
+    screen.getByRole('button', { name: 'Open the expense Monthly shopping' }),
+  )
+  fireEvent.click(screen.getByRole('button', { name: 'Export' }))
+  expect(onCategoryOpen.mock.calls).toEqual([['market']])
+  expect(onExpenseOpen.mock.calls).toEqual([['e1']])
+  expect(onExport).toHaveBeenCalledTimes(1)
+})
+
+test('the report shows loading, then the error with a retry, then the empty state', () => {
+  const onExport = mock()
+  const onRetry = mock()
+  const { container, rerender } = render(
+    <FinanceDashboard2
+      {...nothing}
+      error
+      onExport={onExport}
+      onRetry={onRetry}
+      pending
+    />,
+  )
+  expect(container.querySelector('[aria-busy="true"]')).not.toBeNull()
+  expect(screen.queryByRole('button', { name: 'Try again' })).toBeNull()
+
+  rerender(
+    <FinanceDashboard2
+      {...nothing}
+      error
+      onExport={onExport}
+      onRetry={onRetry}
+    />,
+  )
+  fireEvent.click(screen.getByRole('button', { name: 'Try again' }))
+  expect(onRetry).toHaveBeenCalledTimes(1)
+  expect(screen.queryByText('Nothing in this period')).toBeNull()
+  expect(screen.queryByRole('button', { name: 'Export' })).toBeNull()
+
+  rerender(<FinanceDashboard2 {...nothing} onExport={onExport} />)
+  expect(screen.getByText('Nothing in this period')).toBeTruthy()
+  expect(screen.queryByRole('button', { name: 'Export' })).toBeNull()
+})

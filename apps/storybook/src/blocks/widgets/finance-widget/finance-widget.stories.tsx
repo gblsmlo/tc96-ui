@@ -17,6 +17,7 @@ import { FinanceWidget13 as FinanceWidget13Block } from '@tc96/blocks/widgets/fi
 import { FinanceWidget14 as FinanceWidget14Block } from '@tc96/blocks/widgets/finance-widget/finance-widget-14'
 import { FinanceWidget15 as FinanceWidget15Block } from '@tc96/blocks/widgets/finance-widget/finance-widget-15'
 import { FinanceWidget16 as FinanceWidget16Block } from '@tc96/blocks/widgets/finance-widget/finance-widget-16'
+import { FinanceWidget17 as FinanceWidget17Block } from '@tc96/blocks/widgets/finance-widget/finance-widget-17'
 import { financeWidget1PtBr } from './fixtures/finance-widget-1-texts.ts'
 import { financeWidget2PtBr } from './fixtures/finance-widget-2-texts.ts'
 import { financeWidget3PtBr } from './fixtures/finance-widget-3-texts.ts'
@@ -38,6 +39,8 @@ import { financeWidget15Args } from './fixtures/finance-widget-15.ts'
 import { financeWidget15PtBr } from './fixtures/finance-widget-15-texts.ts'
 import { financeWidget16Args } from './fixtures/finance-widget-16.tsx'
 import { financeWidget16PtBr } from './fixtures/finance-widget-16-texts.ts'
+import { financeWidget17Args } from './fixtures/finance-widget-17.ts'
+import { financeWidget17PtBr } from './fixtures/finance-widget-17-texts.ts'
 import { movers } from './fixtures/finance-widget-7.ts'
 import { financeWidget1Args } from './fixtures/finance-widget-1.tsx'
 import { financeWidget2Args } from './fixtures/finance-widget-2.tsx'
@@ -84,6 +87,7 @@ const meta = {
     FinanceWidget14: FinanceWidget14Block,
     FinanceWidget15: FinanceWidget15Block,
     FinanceWidget16: FinanceWidget16Block,
+    FinanceWidget17: FinanceWidget17Block,
   },
   title: 'Blocks/Widgets/Finance',
 } satisfies Meta<typeof FinanceWidget1Block>
@@ -225,4 +229,17 @@ export const FinanceWidget16: StoryObj<typeof FinanceWidget16Block> = {
   args: { ...financeWidget16Args, onAnswer: fn() },
   name: 'FinanceWidget16',
   render: (args) => <FinanceWidget16Block {...financeWidget16PtBr} {...args} />,
+}
+
+export const FinanceWidget17: StoryObj<typeof FinanceWidget17Block> = {
+  args: {
+    ...financeWidget17Args,
+    onBuy: fn(),
+    onDrop: fn(),
+    onTurnIntoGoal: fn(),
+    onVote: fn(),
+    onWait: fn(),
+  },
+  name: 'FinanceWidget17',
+  render: (args) => <FinanceWidget17Block {...financeWidget17PtBr} {...args} />,
 }

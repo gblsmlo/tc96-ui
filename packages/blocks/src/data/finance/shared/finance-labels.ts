@@ -1,3 +1,4 @@
+import type { FinanceInvoiceState } from './finance-invoices'
 import type {
   FinanceAccountType,
   FinanceChargeStatus,
@@ -40,6 +41,7 @@ export const financeStateLabels = {
   open: 'Open',
   overdue: 'Overdue',
   paid: 'Paid',
+  paused: 'Paused',
   pending: 'Pending',
   refunded: 'Refunded',
   renegotiated: 'Renegotiated',
@@ -124,3 +126,26 @@ export const financeLabels = {
   statementKinds: Record<FinanceStatementLineKind, string>
   types: Record<FinanceEntryType, string>
 }
+
+/** The property labels and the priority labels of the wishlist (`finance-13`), repeated from the vocabulary. */
+export const financeWishTerms = {
+  priorities: {
+    urgent: 'Urgent',
+    high: 'High',
+    medium: 'Medium',
+    low: 'Low',
+    none: 'No priority',
+  },
+  priority: 'Priority',
+  stage: 'Stage',
+} as const
+
+/** The states of a card invoice (`finance-8`, `finance-9`). Open, closed, paid and overdue repeat the vocabulary; an invoice not yet open and one paid in part have no word there. */
+export const financeInvoiceStateLabels = {
+  closed: 'Closed',
+  future: 'Upcoming',
+  open: financeStateLabels.open,
+  overdue: financeStateLabels.overdue,
+  paid: financeStateLabels.paid,
+  partial: 'Partly paid',
+} as const satisfies Record<FinanceInvoiceState, string>
