@@ -52,6 +52,7 @@ export const recordSingleParameters = {
 }
 
 export type PageArgs = RecordSingleProps<RecordSingleSchemas> & {
+  readonly onTitleChange?: (title: string) => void
   readonly schemas?: RecordSingleSchemas
 }
 
@@ -89,6 +90,7 @@ export function useRecordSingle(args: PageArgs): PageArgs {
   )
   const [groups, setGroups] = useState(args.groups)
   const [properties, setProperties] = useState(args.properties)
+  const [title, setTitle] = useState(args.title)
   const [loaded, setLoaded] = useState(activitiesPerLoad)
 
   const visible = applyFilters(activities, value)
@@ -178,7 +180,14 @@ export function useRecordSingle(args: PageArgs): PageArgs {
       )
       return args.onReply?.(commentId, body)
     },
+    onTitleChange: args.onTitleChange
+      ? (next) => {
+          setTitle(next)
+          args.onTitleChange?.(next)
+        }
+      : undefined,
     properties,
+    title: args.onTitleChange ? title : args.title,
   }
 }
 

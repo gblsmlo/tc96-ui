@@ -47,6 +47,10 @@
       "from": "@tc96/patterns"
     },
     {
+      "id": "RichTextEditor",
+      "from": "@tc96/patterns"
+    },
+    {
       "id": "RecordGroupItem",
       "from": "@tc96/patterns"
     },
@@ -179,6 +183,18 @@
       "child": "Button",
       "slot": "footer",
       "cardinality": "many"
+    },
+    {
+      "parent": "SingleShell",
+      "child": "RichTextEditor",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SingleShell",
+      "child": "Skeleton",
+      "slot": "children",
+      "cardinality": "one"
     },
     {
       "parent": "SingleShell",
