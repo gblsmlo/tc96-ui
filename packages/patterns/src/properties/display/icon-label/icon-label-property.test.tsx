@@ -82,11 +82,13 @@ test('trailing content waits for hover on a plain value and always shows on a ba
   expect(
     surface().querySelector('[data-slot="property-trailing"] button'),
   ).not.toBeNull()
+  expect(surface().hasAttribute('data-hover-reveal')).toBe(true)
   cleanup()
 
   const view = draw(<IconLabelProperty label="Manual" trailing={remove} />)
   expect(view.getByRole('button', { name: 'Remove' })).toBeDefined()
   expect(surface().querySelector('[data-slot="property-trailing"]')).toBeNull()
+  expect(surface().hasAttribute('data-hover-reveal')).toBe(false)
 })
 
 test('a rendered button or link keeps its role and takes the name', () => {

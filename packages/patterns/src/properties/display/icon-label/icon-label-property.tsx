@@ -49,6 +49,9 @@ export function IconLabelProperty({
           : undefined
       }
       className={cn('max-w-full', trailing && 'group/property', className)}
+      data-hover-reveal={
+        trailing && trailingVisibility === 'hover' ? '' : undefined
+      }
       muted={muted}
       render={render}
       {...(trailing && ariaLabel ? { role: 'group' } : {})}

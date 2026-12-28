@@ -5,6 +5,7 @@ import { TableCell, TableRow } from '@tc96/primitives/table'
 import { cn } from '@tc96/utils'
 import { memo } from 'react'
 import { interactiveDescendants } from '../layout-shared/lib/interactive-descendants'
+import { openFromPlainArea } from '../layout-shared/lib/open-from-plain-area'
 import { columnAlignClass } from './data-table-align'
 import { GROUP_LABEL_INSET_CLASS } from './data-table-col-group'
 import type { DataTableFeatures, DataTableTable } from './data-table-features'
@@ -42,6 +43,16 @@ function DataTableRowView<TData extends RowData>({
       }
       data-interactive={onRowOpen ? '' : undefined}
       data-state={selected ? 'selected' : undefined}
+      onClick={
+        onRowOpen
+          ? (event) =>
+              openFromPlainArea(
+                event,
+                'tr',
+                '[data-slot="data-table-row-trigger"]',
+              )
+          : undefined
+      }
     >
       {row.getVisibleCells().map((cell, position) => (
         <TableCell
