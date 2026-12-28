@@ -47,12 +47,12 @@ export const crm4Definition = defineCollection({
       when: { archived: false },
     },
     archive: {
-      on: ['row', 'selection'],
+      on: 'selection',
       icon: 'archive',
       when: { archived: false },
     },
     unarchive: {
-      on: ['row', 'selection'],
+      on: 'selection',
       icon: 'unarchive',
       when: { archived: true },
     },

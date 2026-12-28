@@ -91,7 +91,7 @@ export const crm2Definition = defineCollection({
       when: { editable: true },
     },
     archive: {
-      on: ['row', 'selection'],
+      on: 'selection',
       icon: 'archive',
       when: { editable: true, archived: false },
     },
