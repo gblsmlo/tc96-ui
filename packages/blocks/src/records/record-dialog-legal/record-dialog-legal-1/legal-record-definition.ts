@@ -17,6 +17,8 @@ export interface RecordDialogLegal1Row {
   mask?: 'number'
   needsValidNumber?: boolean
   required?: boolean
+  /** When true, the value is part of the line that sums up the section. */
+  summary?: boolean
   visibleWith?: RecordDialogLegal1FieldId
 }
 

@@ -21,7 +21,7 @@ export const defaultRecordDialogLegal1Labels: RecordDialogLegal1Labels = {
     },
     division: { fallback: 'Add court division', label: 'Court division' },
     instance: { fallback: 'Choose instance', label: 'Instance' },
-    monitor: { fallback: '', label: 'Monitor at the court' },
+    monitor: { fallback: '', label: 'Court monitoring' },
     number: { fallback: 'Add number', label: 'Number' },
     owner: { fallback: 'Choose owner', label: propertyLabels.owner },
     phase: { fallback: 'Choose phase', label: 'Phase' },
@@ -39,6 +39,7 @@ export const defaultRecordDialogLegal1Labels: RecordDialogLegal1Labels = {
       submit: 'Create lawsuit',
       submitEdit: 'Save',
       titleAncestor: 'Lawsuits',
+      titlePlaceholder: 'Give the lawsuit a title',
     },
     matter: {
       createTitle: 'New matter',
@@ -47,6 +48,7 @@ export const defaultRecordDialogLegal1Labels: RecordDialogLegal1Labels = {
       submit: 'Create matter',
       submitEdit: 'Save',
       titleAncestor: 'Matters',
+      titlePlaceholder: 'Give the matter a title',
     },
     number: {
       createTitle: 'New lawsuit',
@@ -55,6 +57,7 @@ export const defaultRecordDialogLegal1Labels: RecordDialogLegal1Labels = {
       submit: 'Create lawsuit',
       submitEdit: 'Save',
       titleAncestor: 'Lawsuits',
+      titlePlaceholder: 'Give the lawsuit a title',
     },
     oab: {
       createTitle: 'Search by OAB',
@@ -158,19 +161,19 @@ export const defaultRecordDialogLegal1Labels: RecordDialogLegal1Labels = {
   poles: { defendant: 'Defendant', plaintiff: 'Plaintiff' },
   sections: {
     lawsuit: {
-      description: 'Number, action and where the lawsuit runs.',
+      description: 'Number, action and where the lawsuit runs',
       title: 'Lawsuit',
     },
     matter: {
-      description: 'Contract, owner and phase of the matter.',
+      description: 'Contract, owner and phase of the matter',
       title: 'Matter',
     },
     office: {
-      description: 'Who follows the lawsuit at the firm.',
+      description: 'Who follows the lawsuit at the firm',
       title: 'Firm',
     },
     party: {
-      description: 'Who takes part in the lawsuit and on which side.',
+      description: 'No parties yet',
       title: 'Parties',
     },
   },
@@ -181,9 +184,6 @@ export const defaultRecordDialogLegal1Labels: RecordDialogLegal1Labels = {
     names: { datajud: 'DataJud', djen: 'DJEN', tribunal: 'Court' },
     states: { done: statusLabels.done, searching: 'Searching…' },
   },
-  statusDone: 'Completed',
-  statusPending: 'Pending',
-  statusProgress: 'In progress',
 }
 
 export function resolveRecordDialogLegal1Labels(

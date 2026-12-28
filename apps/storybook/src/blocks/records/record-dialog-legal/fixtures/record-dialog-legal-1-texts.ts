@@ -22,7 +22,7 @@ const labels: RecordDialogLegal1Labels = {
     },
     division: { fallback: 'Adicionar vara', label: 'Vara' },
     instance: { fallback: 'Escolher instância', label: 'Instância' },
-    monitor: { fallback: '', label: 'Monitorar no tribunal' },
+    monitor: { fallback: '', label: 'Monitoramento' },
     number: { fallback: 'Adicionar número', label: 'Número' },
     owner: { fallback: 'Escolher responsável', label: propertyLabels.owner },
     phase: { fallback: 'Escolher fase', label: 'Fase' },
@@ -40,6 +40,7 @@ const labels: RecordDialogLegal1Labels = {
       submit: 'Criar processo',
       submitEdit: 'Salvar',
       titleAncestor: 'Processos',
+      titlePlaceholder: 'Dê um título ao processo',
     },
     matter: {
       createTitle: 'Novo caso',
@@ -48,6 +49,7 @@ const labels: RecordDialogLegal1Labels = {
       submit: 'Criar caso',
       submitEdit: 'Salvar',
       titleAncestor: 'Casos',
+      titlePlaceholder: 'Dê um título ao caso',
     },
     number: {
       createTitle: 'Novo processo',
@@ -56,6 +58,7 @@ const labels: RecordDialogLegal1Labels = {
       submit: 'Criar processo',
       submitEdit: 'Salvar',
       titleAncestor: 'Processos',
+      titlePlaceholder: 'Dê um título ao processo',
     },
     oab: {
       createTitle: 'Buscar por OAB',
@@ -159,19 +162,19 @@ const labels: RecordDialogLegal1Labels = {
   poles: { defendant: 'Réu', plaintiff: 'Autor' },
   sections: {
     lawsuit: {
-      description: 'Número, ação e onde o processo corre.',
+      description: 'Número, ação e onde o processo corre',
       title: 'Processo',
     },
     matter: {
-      description: 'Contrato, responsável e fase do caso.',
+      description: 'Contrato, responsável e fase do caso',
       title: 'Caso',
     },
     office: {
-      description: 'Quem acompanha o processo no escritório.',
+      description: 'Quem acompanha o processo no escritório',
       title: 'Escritório',
     },
     party: {
-      description: 'Quem participa do processo e em qual polo.',
+      description: 'Nenhuma parte ainda',
       title: 'Partes',
     },
   },
@@ -182,9 +185,6 @@ const labels: RecordDialogLegal1Labels = {
     names: { datajud: 'DataJud', djen: 'DJEN', tribunal: 'Tribunal' },
     states: { done: statusLabels.done, searching: 'Buscando…' },
   },
-  statusDone: 'Concluída',
-  statusPending: 'Pendente',
-  statusProgress: 'Em andamento',
 }
 
 export const recordDialogLegal1PtBr = { labels }

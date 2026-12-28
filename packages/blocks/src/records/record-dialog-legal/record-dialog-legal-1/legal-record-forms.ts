@@ -25,6 +25,7 @@ const number: RecordDialogLegal1Row = {
   icon: HashIcon,
   id: 'number',
   mask: 'number',
+  summary: true,
 }
 
 const contract: RecordDialogLegal1Row = {
@@ -32,6 +33,7 @@ const contract: RecordDialogLegal1Row = {
   control: 'select',
   icon: FileTextIcon,
   id: 'contract',
+  summary: true,
 }
 
 const owner: RecordDialogLegal1Row = {
@@ -40,6 +42,7 @@ const owner: RecordDialogLegal1Row = {
   icon: UserIcon,
   id: 'owner',
   required: true,
+  summary: true,
 }
 
 const lawsuitRows: readonly RecordDialogLegal1Row[] = [
@@ -48,6 +51,7 @@ const lawsuitRows: readonly RecordDialogLegal1Row[] = [
     control: 'select',
     icon: ScalesIcon,
     id: 'action',
+    summary: true,
   },
   {
     catalog: 'subjects',
@@ -66,6 +70,7 @@ const lawsuitRows: readonly RecordDialogLegal1Row[] = [
     control: 'creatable',
     icon: BuildingsIcon,
     id: 'division',
+    summary: true,
   },
   {
     catalog: 'instances',
@@ -86,6 +91,7 @@ const office: RecordDialogLegal1Section = {
       icon: FlagIcon,
       id: 'phase',
       required: true,
+      summary: true,
     },
     contract,
     {
@@ -114,12 +120,14 @@ export const legalMatterRecordDialog: RecordDialogLegal1Definition = {
             control: 'person',
             icon: AddressBookIcon,
             id: 'client',
+            summary: true,
           },
           {
             catalog: 'poles',
             control: 'select',
             icon: ScalesIcon,
             id: 'pole',
+            summary: true,
             visibleWith: 'client',
           },
         ],
@@ -141,6 +149,7 @@ export const legalMatterRecordDialog: RecordDialogLegal1Definition = {
             icon: FlagIcon,
             id: 'phase',
             required: true,
+            summary: true,
           },
         ],
       },
@@ -153,7 +162,12 @@ export const legalMatterRecordDialog: RecordDialogLegal1Definition = {
         id: 'lawsuit',
         rows: [
           number,
-          { control: 'text', icon: BankIcon, id: 'tribunal' },
+          {
+            control: 'text',
+            icon: BankIcon,
+            id: 'tribunal',
+            summary: true,
+          },
           ...lawsuitRows,
         ],
       },

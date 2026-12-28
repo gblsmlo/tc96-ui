@@ -122,6 +122,7 @@ export interface RecordDialogLegal1Text {
 }
 
 export interface RecordDialogLegal1SectionText {
+  /** Shown under the title until a row of the section has something to sum up. */
   description: string
   title: string
 }
@@ -133,6 +134,8 @@ export interface RecordDialogLegal1FormText {
   submit: string
   submitEdit: string
   titleAncestor: string
+  /** Asks for the title in the empty headline; without it the text is `fields.title.fallback`. */
+  titlePlaceholder?: string
 }
 
 export interface RecordDialogLegal1OriginText {
@@ -210,9 +213,6 @@ export interface RecordDialogLegal1Labels {
     names: Record<RecordDialogLegal1LookupSourceId, string>
     states: Record<'searching' | 'done', string>
   }
-  statusDone: string
-  statusPending: string
-  statusProgress: string
   creatable: {
     create: (value: string) => string
     createEmpty: string

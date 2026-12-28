@@ -145,7 +145,9 @@ export function LegalRecordForm({
           onTitleChange={(title) => update({ title })}
           title={String(draft.title ?? '')}
           titleLabel={labels.fields.title.label}
-          titlePlaceholder={labels.fields.title.fallback}
+          titlePlaceholder={
+            text.titlePlaceholder ?? labels.fields.title.fallback
+          }
         />
         {definition.sources && lookup ? (
           <LegalRecordSources labels={labels} sources={lookup.sources} />
