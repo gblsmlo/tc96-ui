@@ -1,3 +1,4 @@
+import { stateLabels } from '@tc96/core/vocabulary'
 import {
   collectionType,
   defineCollection,
@@ -68,7 +69,11 @@ export const team1Definition = defineCollection({
     organizeBy: 'Display',
     pagination: 'Table pagination',
     pausedMembers: 'Show paused members',
-    presence: { away: 'Away', offline: 'Offline', online: 'Online' },
+    presence: {
+      away: 'Away',
+      offline: stateLabels.offline,
+      online: stateLabels.online,
+    },
     priorities: {
       high: 'High',
       low: 'Low',

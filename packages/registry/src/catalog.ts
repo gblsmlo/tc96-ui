@@ -14,6 +14,7 @@ export type BlockCategory = keyof typeof blockCategories
 
 /** The business subjects that gather blocks of several categories. */
 export const blockDomains = [
+  'agents',
   'calendar',
   'crm',
   'documents',
