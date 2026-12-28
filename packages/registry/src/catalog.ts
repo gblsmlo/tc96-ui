@@ -479,6 +479,34 @@ export const blockCatalog = {
     description: 'Creates an event, with one labeled row per property.',
     domain: 'calendar',
   },
+  'record-dialog-campaigns-1': {
+    category: 'records',
+    title: 'Campaign Dialog',
+    description:
+      'Creates a campaign in three steps: identification, period and budget, and destination.',
+    domain: 'marketing',
+  },
+  'record-dialog-campaigns-2': {
+    category: 'records',
+    title: 'Ad Set Dialog',
+    description:
+      'Creates an ad set of a campaign, with its own period and an optional budget.',
+    domain: 'marketing',
+  },
+  'record-dialog-campaigns-3': {
+    category: 'records',
+    title: 'Ad Dialog',
+    description:
+      'Creates an ad inside an ad set, with its status and the address it opens.',
+    domain: 'marketing',
+  },
+  'record-dialog-campaigns-4': {
+    category: 'records',
+    title: 'Lead Form Dialog',
+    description:
+      'Adds a lead form to a campaign: an own form, one on another site or the native one of the platform.',
+    domain: 'marketing',
+  },
   'record-dialog-contacts-1': {
     category: 'records',
     title: 'Contact Dialog',
@@ -678,6 +706,13 @@ export const blockCatalog = {
     description:
       'The properties of a project, as plain values to read and edit.',
     domain: 'projects',
+  },
+  'record-single-campaigns-1': {
+    category: 'records',
+    title: 'Campaign Page',
+    description:
+      'The page of one campaign: its numbers, ad sets with their ads, lead forms and activity, with the budget and destination in the sidebar.',
+    domain: 'marketing',
   },
   'record-single-contacts-1': {
     category: 'records',
@@ -1229,6 +1264,13 @@ export const blockCatalog = {
     title: 'Meta Ads Structure',
     description:
       'The campaigns of a Meta ad account with their ad sets and ads, each level with its own settings and metrics.',
+    domain: 'marketing',
+  },
+  'campaigns-3': {
+    category: 'data',
+    title: 'Campaign Leads And Contracts',
+    description:
+      'The campaigns of a business on any platform, with status, period, budget and the leads and signed contracts each one brought.',
     domain: 'marketing',
   },
   projects: {
