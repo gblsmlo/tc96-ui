@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, jest, test } from '@jest/globals'
 import { fireEvent, render, screen } from '@testing-library/react-native'
-import { FlatList, View } from 'react-native'
+import { FlatList, StyleSheet, View } from 'react-native'
 import { ChatConversation } from './chat-conversation'
 import { Conversation, messages } from './chat-fixtures'
 import { ChatMessage } from './chat-message'
@@ -46,6 +46,26 @@ describe('ChatConversation', () => {
     expect(scrollToOffset).toHaveBeenCalledWith({ animated: true, offset: 0 })
     await scrollTo(0)
     expect(jump()).toBeNull()
+  })
+
+  test('keeps what a message draws in its order', async () => {
+    await render(
+      <ChatConversation
+        jumpLabel="Latest"
+        keyExtractor={(id) => id}
+        label="Chat"
+        messages={['a']}
+        renderMessage={() => (
+          <>
+            <View testID="day" />
+            <View testID="message" />
+          </>
+        )}
+      />,
+    )
+    const row = screen.getByTestId('day').parent
+    expect(row).toBe(screen.getByTestId('message').parent)
+    expect(StyleSheet.flatten(row?.props.style)?.flexDirection).toBeUndefined()
   })
 
   test('gives each message the one before it', async () => {

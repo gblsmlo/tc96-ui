@@ -84,9 +84,10 @@ export function ChatConversation<Message>({
               setAway(nativeEvent.contentOffset.y > nearLatest)
             }
             ref={list}
-            renderItem={({ index, item }) =>
-              renderMessage(item, newestFirst[index + 1])
-            }
+            // An inverted list reverses what a row draws, unless one view holds it all.
+            renderItem={({ index, item }) => (
+              <View>{renderMessage(item, newestFirst[index + 1])}</View>
+            )}
           />
         )}
         {away && messages.length > 0 ? (
@@ -95,7 +96,7 @@ export function ChatConversation<Message>({
             pointerEvents="box-none"
           >
             <Button
-              className="self-center rounded-full shadow-md"
+              className="self-center"
               onPress={() =>
                 list.current?.scrollToOffset({ animated: true, offset: 0 })
               }

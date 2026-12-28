@@ -6,8 +6,8 @@ import { Button } from '../../components/button'
 
 const SendArrow = () => (
   <View className="size-4 items-center">
-    <View className="absolute top-0.5 h-3 w-0.5 rounded-full bg-primary-foreground" />
-    <View className="absolute top-1 size-2 rotate-45 border-primary-foreground border-t-2 border-l-2" />
+    <View className="absolute top-0.5 h-3 border-primary-foreground border-l-[1.5px]" />
+    <View className="absolute top-1 size-2 rotate-45 border-primary-foreground border-t-[1.5px] border-l-[1.5px]" />
   </View>
 )
 
@@ -65,9 +65,9 @@ export function Composer({
   return (
     <View
       className={cn(
-        'flex-row items-end gap-1 rounded-2xl border bg-background p-1 dark:bg-input/32',
+        'flex-row items-end gap-2 rounded-xl border bg-background p-[7px] shadow-(shadow:--input-shadow) dark:bg-input/32',
         focused ? 'border-ring' : 'border-input',
-        disabled && 'opacity-64',
+        disabled && 'opacity-64 shadow-none',
         className,
       )}
     >
@@ -76,7 +76,7 @@ export function Composer({
       ) : null}
       <TextInput
         accessibilityState={{ ...accessibilityState, disabled }}
-        className="max-h-30 min-h-9 flex-1 px-2 py-2 text-[16px] text-foreground"
+        className="max-h-30 min-h-9 flex-1 px-1 py-2 text-[16px] text-foreground"
         placeholderTextColorClassName="accent-muted-foreground/72"
         textAlignVertical="center"
         {...props}
@@ -95,7 +95,7 @@ export function Composer({
       />
       <Button
         aria-label={submitLabel}
-        className="rounded-full"
+        className="self-end"
         disabled={disabled || submitDisabled || (!allowEmpty && !text)}
         onPress={() => onSubmit(text)}
         size="icon"
