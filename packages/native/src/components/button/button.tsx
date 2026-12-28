@@ -37,10 +37,11 @@ export const buttonVariants = cva(
         destructive:
           'border-destructive bg-destructive active:bg-destructive/90',
         'destructive-outline':
-          'border-input bg-popover active:border-destructive/32 active:bg-destructive/4',
+          'border-input bg-popover shadow-(shadow:--input-shadow) active:border-destructive/32 active:bg-destructive/4 active:shadow-none',
         ghost: 'border-transparent active:bg-accent',
         link: 'border-transparent px-0',
-        outline: 'border-input bg-popover active:bg-accent',
+        outline:
+          'border-input bg-popover shadow-(shadow:--input-shadow) active:bg-accent active:shadow-none',
         secondary: 'border-transparent bg-secondary active:bg-secondary/80',
       } satisfies Record<ButtonVariant, string>,
     },

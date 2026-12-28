@@ -74,7 +74,7 @@ export function SelectProperty({
       <SelectTrigger
         aria-label={ariaLabel}
         className={cn(
-          'w-auto shrink justify-start self-center border-transparent bg-secondary active:bg-secondary/80 dark:bg-secondary',
+          'w-auto shrink justify-start self-center rounded-md border-transparent bg-secondary shadow-none active:bg-secondary/80 dark:bg-secondary',
           className,
         )}
         size="sm"
@@ -84,6 +84,7 @@ export function SelectProperty({
           className="flex-initial"
           placeholder={placeholder}
           size="sm"
+          weight="medium"
         />
       </SelectTrigger>
       <SelectPopup>

@@ -6,13 +6,15 @@ import type {
 import { cn } from '@tc96/utils'
 import * as React from 'react'
 import { Pressable, View, type ViewProps } from 'react-native'
+import { Badge } from '../../components/badge'
 import { Spinner } from '../../components/spinner'
 import { Text } from '../../components/text'
 import { LabelText } from '../../internal/label-text'
 
 const LoadingContext = React.createContext(false)
 
-const surface = 'rounded-lg border border-border bg-muted/72 p-3'
+const surface =
+  'rounded-lg border border-border bg-card px-4 py-2 shadow-(shadow:--card-shadow)'
 
 const rootClasses: Record<RecordGroupContractVariant, string> = {
   card: surface,
@@ -89,14 +91,14 @@ export function RecordGroup({
         className="shrink"
         role={canClose ? undefined : 'heading'}
         size="sm"
-        weight="medium"
+        weight="semibold"
       >
         {title}
       </Text>
       {count === undefined || loading ? null : (
-        <Text foreground="muted" size="sm">
+        <Badge className="self-center" variant="secondary">
           {count}
-        </Text>
+        </Badge>
       )}
     </>
   )
@@ -117,20 +119,20 @@ export function RecordGroup({
           {title === undefined ? null : canClose ? (
             <Pressable
               accessibilityState={{ expanded: open }}
-              className="min-h-11 shrink flex-row items-center gap-1.5 active:opacity-64"
+              className="min-h-11 shrink flex-row items-center gap-2 active:opacity-64"
               onPress={() => setOpen(!open)}
               role="button"
             >
               {name}
               <View
                 className={cn(
-                  'ml-1 size-2 border-muted-foreground border-r-2 border-b-2',
+                  'size-2 border-muted-foreground border-r-[1.5px] border-b-[1.5px]',
                   open ? '-mt-1 rotate-45' : '-rotate-45',
                 )}
               />
             </Pressable>
           ) : (
-            <View className="shrink flex-row items-center gap-1.5">{name}</View>
+            <View className="shrink flex-row items-center gap-2">{name}</View>
           )}
           <View className="shrink-0 flex-row items-center gap-1">
             {loading && loadingLabel ? (
@@ -196,12 +198,12 @@ export function RecordGroupRow({
   return (
     <View
       accessible={isText || loading}
-      className={cn('min-h-11 flex-row items-center gap-2', className)}
+      className={cn('flex-row items-start gap-2', className)}
       {...props}
     >
       <View
         className={cn(
-          'flex-row items-center gap-2',
+          'min-h-11 flex-row items-center gap-2',
           align === 'start' ? 'w-28' : 'shrink',
         )}
       >
@@ -212,26 +214,33 @@ export function RecordGroupRow({
       </View>
       <View
         className={cn(
-          'flex-1 flex-row items-center',
-          align === 'between' && 'justify-end',
+          'min-h-11 flex-1 justify-center',
+          isText && !loading && 'py-3',
         )}
       >
-        {loading ? (
-          <View className="h-4 w-24 rounded-sm bg-muted-foreground/16" />
-        ) : isText ? (
-          <LabelText
-            align={align === 'between' ? 'end' : 'start'}
-            className="shrink"
-            foreground="base"
-            numberOfLines={undefined}
-            size="sm"
-            weight="normal"
-          >
-            {React.Children.toArray(children).join('')}
-          </LabelText>
-        ) : (
-          children
-        )}
+        <View
+          className={cn(
+            'flex-row items-center',
+            align === 'between' && 'justify-end',
+          )}
+        >
+          {loading ? (
+            <View className="h-4 w-24 rounded-sm bg-muted" />
+          ) : isText ? (
+            <LabelText
+              align={align === 'between' ? 'end' : 'start'}
+              className="shrink"
+              foreground="base"
+              numberOfLines={undefined}
+              size="sm"
+              weight="normal"
+            >
+              {React.Children.toArray(children).join('')}
+            </LabelText>
+          ) : (
+            children
+          )}
+        </View>
       </View>
     </View>
   )

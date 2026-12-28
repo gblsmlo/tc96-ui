@@ -57,9 +57,9 @@ export function Switch({
       <NativeSwitch
         accessibilityHint={field.hint}
         aria-label={field.label}
-        ios_backgroundColorClassName="accent-input"
+        ios_backgroundColorClassName="accent-switch-track"
         thumbColorClassName="accent-background"
-        trackColorOffClassName="accent-input"
+        trackColorOffClassName="accent-switch-track"
         trackColorOnClassName="accent-primary"
         {...props}
         disabled={disabled}

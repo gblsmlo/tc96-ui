@@ -2,7 +2,7 @@ import { Button } from '../../components/button'
 import { Text } from '../../components/text'
 
 export const surfaceIcon = (
-  <Text leading="none" size="2xl">
+  <Text foreground="inherit" leading="none" size="2xl">
     ☰
   </Text>
 )

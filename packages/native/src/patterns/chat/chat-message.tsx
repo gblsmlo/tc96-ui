@@ -49,14 +49,20 @@ export function ChatMessage({
   const own = side === 'outgoing'
   const pressable = Boolean(onPress ?? onLongPress)
   const isText = typeof children === 'string'
-  const body = isText ? <Text size="base">{children}</Text> : children
+  const body = isText ? (
+    <Text className="leading-[22px]" size="sm">
+      {children}
+    </Text>
+  ) : (
+    children
+  )
 
   return (
     <View
       className={cn('flex-row gap-2', grouped ? 'pt-1' : 'pt-4', className)}
     >
       {!own && person ? (
-        <View className="w-8">
+        <View className={cn('w-8', author && 'pt-5')}>
           {grouped ? null : <PersonMark person={person} />}
         </View>
       ) : null}
