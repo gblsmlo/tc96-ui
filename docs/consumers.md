@@ -141,11 +141,12 @@ import { Jobs1 } from '@tc96/blocks/application/jobs/jobs-1'
 - `settings-security-1` Privacy Settings
 - `settings-workspace-1` Workspace Settings · `settings-workspace-2` Member Settings
 
-### Records (44)
+### Records (49)
 
 - `document-editor-1` Document Editor · `document-editor-2` Wiki Page Editor · `document-editor-3` Contract Review Editor · `document-editor-4` Collaborative Editor · `document-editor-5` AI Writing Assistant Editor
 - `record-activity-1` Record Activity
 - `record-dialog-calendar-1` Calendar Event Dialog
+- `record-dialog-campaigns-1` Campaign Dialog · `record-dialog-campaigns-2` Ad Set Dialog · `record-dialog-campaigns-3` Ad Dialog · `record-dialog-campaigns-4` Lead Form Dialog
 - `record-dialog-contacts-1` Contact Dialog
 - `record-dialog-documents-1` Note Dialog · `record-dialog-documents-2` Page Dialog · `record-dialog-documents-3` Weblink Dialog
 - `record-dialog-finance-1` Finance Entry Dialog · `record-dialog-finance-2` Case Expense Dialog · `record-dialog-finance-3` Court Payout Dialog · `record-dialog-finance-4` Client Money Dialog · `record-dialog-finance-5` Payment Dialog · `record-dialog-finance-6` Statement Adjustment Dialog · `record-dialog-finance-7` Account Transfer Dialog · `record-dialog-finance-8` Quick Expense Dialog · `record-dialog-finance-9` House Agreement Dialog
@@ -161,6 +162,7 @@ import { Jobs1 } from '@tc96/blocks/application/jobs/jobs-1'
 - `record-properties-leads-1` Lead Properties
 - `record-properties-legal-1` Legal Case Properties
 - `record-properties-projects-1` Project Properties
+- `record-single-campaigns-1` Campaign Page
 - `record-single-contacts-1` Person Page · `record-single-contacts-2` Company Page
 - `record-single-crm-1` CRM Record Page · `record-single-crm-2` Sales Account Page · `record-single-crm-3` Sales Contact Page · `record-single-crm-4` Opportunity Page
 - `record-single-legal-1` Lawsuit Page
@@ -188,7 +190,7 @@ import { Jobs1 } from '@tc96/blocks/application/jobs/jobs-1'
 - `revenue-widget-1` Sales Ranking Widget
 - `team-widget-1` Profile Widget
 
-### Data (33)
+### Data (34)
 
 - `calendar-1` Calendar
 - `crm-1` People · `crm-2` Leads · `crm-4` Companies
@@ -197,7 +199,7 @@ import { Jobs1 } from '@tc96/blocks/application/jobs/jobs-1'
 - `inbox-1` Notification Inbox
 - `inventory-1` Product Inventory
 - `legal-1` Lawsuits And Cases · `legal-2` Legal Deadlines · `legal-3` Court Publications · `legal-4` Court Monitoring · `legal-5` Legal Contracts · `legal-6` Legal Fees · `legal-7` Legal Clients
-- `campaigns-1` Campaign Performance · `campaigns-2` Meta Ads Structure
+- `campaigns-1` Campaign Performance · `campaigns-2` Meta Ads Structure · `campaigns-3` Campaign Leads And Contracts
 - `projects` Project Tasks
 - `modules-1` Module Tracker
 - `revenue-1` Renewals · `revenue-2` Revenue By Region
