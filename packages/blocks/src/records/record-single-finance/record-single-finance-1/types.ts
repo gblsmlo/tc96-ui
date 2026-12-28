@@ -23,6 +23,17 @@ export type RecordSingleFinance1PropertyAccess = {
   ]?: PropertyAccess
 }
 
+/** The groups whose header can have an add button. */
+export type RecordSingleFinance1AddableGroup = 'case' | 'client' | 'documents'
+
+/** The contract an entry belongs to. */
+export interface RecordSingleFinance1Contract {
+  /** Where the contract opens; without it the title is only text. */
+  href?: string
+  /** Number or name of the contract. */
+  title: string
+}
+
 /** Props of `RecordSingleFinance1`. */
 export interface RecordSingleFinance1Props
   extends
@@ -35,6 +46,10 @@ export interface RecordSingleFinance1Props
     >,
     Omit<RecordSingleHeadingProps, 'imageUrl'>,
     RecordSingleNotesProps {
+  /** The groups that show their add button when the page has `onAdd`, such as only `documents` where the client and the case are read-only; every one by default. */
+  addableGroups?: readonly RecordSingleFinance1AddableGroup[]
+  /** The contract of the entry, in the last row of the group of the charge; without it and without a charge the group does not show. */
+  contract?: RecordSingleFinance1Contract
   /** Called with the group, the item and the command chosen in the menu at the end of its row: `installments` has `settle`, `contact`, `issueCharge`, `reissueCharge`, `receipt` and `reverse`, and `documents` has `download`, `rename`, `pin`, `unpin` and `delete`. The `actions` of an item list the ones it has; without this callback no row has a menu. */
   onItemAction?: (
     group: 'documents' | 'installments',

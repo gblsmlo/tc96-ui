@@ -1,7 +1,7 @@
 import {
-  CheckCircleIcon,
   DotsThreeIcon,
   DownloadSimpleIcon,
+  EnvelopeSimpleIcon,
   FileTextIcon,
   PlusIcon,
 } from '@phosphor-icons/react'
@@ -17,16 +17,18 @@ import {
   RecordSingleFinance3,
   type RecordSingleFinance3Props,
 } from '@tc96/blocks/records/record-single-finance/record-single-finance-3'
-import { FinanceWidget3 } from '@tc96/blocks/widgets/finance-widget/finance-widget-3'
+import { recordSingleIcons } from '@tc96/blocks/records/shared/record-single/icons'
 import { FinanceWidget4 } from '@tc96/blocks/widgets/finance-widget/finance-widget-4'
 import { FinanceWidget9 } from '@tc96/blocks/widgets/finance-widget/finance-widget-9'
 import { formatAmount } from '@tc96/core/helpers/format'
 import { RecordGroupActionMenu } from '@tc96/patterns/record-group/composition/record-group-action-menu/record-group-action-menu'
 import { StatList } from '@tc96/patterns/widgets/shared/stat-list'
+import { Widget } from '@tc96/patterns/widgets/shared/widget'
+import { widgetTextClassName } from '@tc96/patterns/widgets/shared/widget-scale'
 import { Button } from '@tc96/primitives/button'
 import { directionAppearance } from '@tc96/primitives/lib/vocabulary'
+import { Separator } from '@tc96/primitives/separator'
 import { useState } from 'react'
-import { financeWidget3PtBr } from '../../../widgets/finance-widget/fixtures/finance-widget-3-texts.ts'
 import { financeWidget4PtBr } from '../../../widgets/finance-widget/fixtures/finance-widget-4-texts.ts'
 import { financeWidget9PtBr } from '../../../widgets/finance-widget/fixtures/finance-widget-9-texts.ts'
 import {
@@ -35,17 +37,22 @@ import {
   useRecordSingle,
 } from '../../shared/record-single/record-single-story.tsx'
 import { useRecordActivity } from '../../shared/record-single/use-record-activity.ts'
+import { FeesWidget } from './fees-widget.tsx'
 import { amountFormat, contractNumber } from './finance-record-data.ts'
 import {
-  contractStatuses,
+  feesSummary,
   installmentsOf,
-  movementsOf,
+  paidValues,
+  settlementActivity,
 } from './record-single-finance-1.ts'
+import { PaymentReferences } from './payment-references.tsx'
 import { paymentSplit, refund } from './record-single-finance-2.ts'
 import { balanceHistory } from './record-single-finance-3.ts'
 import { recordSingleFinance3SchemasPtBr } from './record-single-finance-3-texts.ts'
 
 const { movements } = recordSingleFinance3SchemasPtBr.groups
+
+const { boleto: BoletoIcon, pix: PixIcon } = recordSingleIcons
 
 const movementIcons = {
   received: directionAppearance.in.icon,
@@ -53,7 +60,6 @@ const movementIcons = {
 }
 
 const contractActions = [
-  { icon: CheckCircleIcon, id: 'settle', label: 'Registrar pagamento' },
   {
     icon: FileTextIcon,
     id: 'contract',
@@ -62,8 +68,31 @@ const contractActions = [
   { icon: DownloadSimpleIcon, id: 'export', label: 'Exportar parcelas' },
 ]
 
+const recalculateAction = {
+  icon: recordSingleIcons.reissue,
+  id: 'recalculate',
+  label: 'Recalcular encargos',
+}
+
+const receivedActions = [
+  { icon: EnvelopeSimpleIcon, id: 'receipt', label: 'Enviar recibo' },
+  { icon: DownloadSimpleIcon, id: 'export', label: 'Exportar comprovante' },
+]
+
 const useFinancePage = (record: string, args: object) =>
   useRecordActivity(record, useRecordSingle(args as PageArgs))
+
+const withActivity = (
+  { activities = [], activityValue }: PageArgs,
+  activity: ReturnType<typeof settlementActivity>,
+) => {
+  const people = activityValue?.filters.actor ?? []
+  if (people.length > 0 && !people.includes(activity.actor.id))
+    return activities
+  return activityValue?.sort === 'oldest'
+    ? [...activities, activity]
+    : [activity, ...activities]
+}
 
 const changeProperties = (page: PageArgs, changes: object) =>
   page.onPropertiesChange?.(
@@ -71,22 +100,81 @@ const changeProperties = (page: PageArgs, changes: object) =>
     { id: 'status' } as never,
   )
 
+function FeesCommands({
+  onCharge,
+  onPay,
+  onUpdate,
+  updated,
+}: Readonly<{
+  onCharge: (method: 'boleto' | 'pix') => void
+  onPay: () => void
+  onUpdate: () => void
+  updated: boolean
+}>) {
+  return (
+    <div className="flex flex-wrap gap-1.5 sm:gap-2">
+      <Button className="flex-auto max-sm:px-2" onClick={onPay} size="sm">
+        Registrar pagamento
+      </Button>
+      {updated ? (
+        <>
+          <Button
+            aria-label="Gerar boleto"
+            className="flex-auto max-sm:px-2"
+            onClick={() => onCharge('boleto')}
+            size="sm"
+            variant="secondary"
+          >
+            <BoletoIcon aria-hidden="true" className="max-sm:hidden" />
+            Boleto
+          </Button>
+          <Button
+            aria-label="Cobrar por Pix"
+            className="flex-auto max-sm:px-2"
+            onClick={() => onCharge('pix')}
+            size="sm"
+            variant="secondary"
+          >
+            <PixIcon aria-hidden="true" className="max-sm:hidden" />
+            Pix
+          </Button>
+        </>
+      ) : (
+        <Button
+          className="flex-auto max-sm:px-2"
+          onClick={onUpdate}
+          size="sm"
+          variant="secondary"
+        >
+          Atualizar encargos
+        </Button>
+      )}
+    </div>
+  )
+}
+
 export function EntryPage(args: Readonly<RecordSingleFinance1Props>) {
   const page = useFinancePage('entry', args)
   const [title, setTitle] = useState(args.title)
   const settled = page.properties?.status === 'settled'
-  const pay = () => changeProperties(page, { status: 'settled' })
+  const [updated, setUpdated] = useState(false)
+  const pay = () =>
+    changeProperties(page, { status: 'settled', ...paidValues(updated) })
 
   return (
     <RecordSingleCanvas
       block={RecordSingleFinance1}
       props={{
         ...page,
-        attention: settled ? [] : page.attention,
+        activities: settled
+          ? withActivity(page, settlementActivity(updated))
+          : page.activities,
+        attention: page.attention?.filter(
+          ({ id }) => id !== 'overdue' || !settled,
+        ),
         groups: {
           ...page.groups,
           installments: installmentsOf(settled),
-          movements: movementsOf(settled),
         },
         onAttentionAction: (id: string, action: string) => {
           if (action === 'pay') pay()
@@ -102,32 +190,33 @@ export function EntryPage(args: Readonly<RecordSingleFinance1Props>) {
         },
         title,
         summary: (
-          <FinanceWidget3
+          <FeesWidget
+            {...feesSummary(settled, updated)}
             action={
               page.pending ? undefined : (
                 <RecordGroupActionMenu
                   icon={DotsThreeIcon}
-                  items={contractActions.filter(
-                    ({ id }) => id !== 'settle' || !settled,
-                  )}
+                  items={
+                    updated && !settled
+                      ? [recalculateAction, ...contractActions]
+                      : contractActions
+                  }
                   label="Opções dos honorários"
-                  onSelect={(id) => {
-                    if (id === 'settle') pay()
-                    args.onMoreAction?.(id)
-                  }}
+                  onSelect={(id) => args.onMoreAction?.(id)}
                 />
               )
             }
-            format={amountFormat}
-            labels={{
-              ...financeWidget3PtBr.labels,
-              count: (count) =>
-                count === 1 ? '1 parcela' : `${count} parcelas`,
-              total: 'no contrato',
-            }}
+            footer={
+              settled ? undefined : (
+                <FeesCommands
+                  onCharge={(method) => args.onMoreAction?.(method)}
+                  onPay={pay}
+                  onUpdate={() => setUpdated(true)}
+                  updated={updated}
+                />
+              )
+            }
             pending={page.pending}
-            statuses={contractStatuses(settled)}
-            title="Honorários"
           />
         ),
       }}
@@ -153,16 +242,20 @@ export function PaymentPage(args: Readonly<RecordSingleFinance2Props>) {
           if (id === 'refund') changeProperties(page, { status: 'refunded' })
           args.onMoreAction?.(id)
         },
-        summary: refunded ? undefined : (
+        summary: refunded ? (
+          <Widget title="Referente a">
+            <PaymentReferences />
+          </Widget>
+        ) : (
           <FinanceWidget4
             action={
               page.pending ? undefined : (
-                <Button
-                  onClick={() => args.onMoreAction?.('receipt')}
-                  size="sm"
-                >
-                  Enviar recibo
-                </Button>
+                <RecordGroupActionMenu
+                  icon={DotsThreeIcon}
+                  items={receivedActions}
+                  label="Opções do valor recebido"
+                  onSelect={(id) => args.onMoreAction?.(id)}
+                />
               )
             }
             labels={financeWidget4PtBr.labels}
@@ -188,6 +281,11 @@ export function PaymentPage(args: Readonly<RecordSingleFinance2Props>) {
                 },
               ]}
             />
+            <Separator />
+            <div className="grid gap-1">
+              <p className={widgetTextClassName.label}>Referente a</p>
+              <PaymentReferences />
+            </div>
           </FinanceWidget4>
         ),
       }}

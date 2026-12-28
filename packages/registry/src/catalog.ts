@@ -725,14 +725,14 @@ export const blockCatalog = {
     category: 'records',
     title: 'Finance Entry Page',
     description:
-      'The page of one entry, an income, an expense or a transfer: its state, amount, due date and account, with the installments, the charge, the discount and the movements when the entry has them.',
+      'The page of one entry, an income, an expense or a transfer: its state, amount, due date and account, with the installments, the charge, the contract and the discount when the entry has them.',
     domain: 'finance',
   },
   'record-single-finance-2': {
     category: 'records',
     title: 'Payment Page',
     description:
-      'The page of one payment: whether it went through, the entries it pays, the data of the transaction, the refund when there is one and the events of the payment provider in the activity.',
+      'The page of one payment: whether it went through, the data of the transaction, the refund when there is one and the events of the payment provider in the activity.',
     domain: 'finance',
   },
   'record-single-finance-3': {

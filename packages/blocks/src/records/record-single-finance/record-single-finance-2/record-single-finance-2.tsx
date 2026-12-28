@@ -24,7 +24,7 @@ import {
 import type { RecordSingleFinance2Props } from './types'
 
 /**
- * The page of one payment, which answers whether it went through and what it paid. It has the state, the amount, the date and the method, the free text about it (`notes`), what waits for the user and the activity with the events of the payment provider, with `summary` first in the sidebar, or before the activity when the page is narrow, then the client, the entries it pays, closed, the data of the transaction, the refund, only when there is one, and the documents, closed. A failed state is shown and never offered, since the provider decides it. Refunds go in `moreActions`. It never fetches; `pending`, then `error`, take precedence.
+ * The page of one payment, which answers whether it went through. What it paid, the entries and their contract, goes in `summary`. It has the state, the amount, the date and the method, the free text about it (`notes`), what waits for the user and the activity with the events of the payment provider, with `summary` first in the sidebar, or before the activity when the page is narrow, then the client, the data of the transaction, the refund, only when there is one, and the documents, closed. A failed state is shown and never offered, since the provider decides it. Refunds go in `moreActions`. It never fetches; `pending`, then `error`, take precedence.
  */
 export function RecordSingleFinance2({
   schemas: schemasProp,
@@ -87,11 +87,14 @@ export function RecordSingleFinance2({
       sidebar={
         <div className="flex flex-col gap-2">
           <RecordSingleSummary place="sidebar">{summary}</RecordSingleSummary>
-          <RecordGroupView {...group('client')} count={false} />
-          <RecordGroupView {...group('entries')} defaultOpen={false} />
-          <RecordGroupView {...group('transaction')} />
+          <RecordGroupView
+            {...group('client')}
+            count={false}
+            defaultOpen={false}
+          />
+          <RecordGroupView {...group('transaction')} defaultOpen={false} />
           {props.groups?.refund && !pending ? (
-            <RecordGroupView {...group('refund')} />
+            <RecordGroupView {...group('refund')} defaultOpen={false} />
           ) : null}
           <RecordSingleDocuments
             {...group('documents')}

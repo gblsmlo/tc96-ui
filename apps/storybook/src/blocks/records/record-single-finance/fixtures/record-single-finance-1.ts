@@ -1,9 +1,12 @@
 import type { RecordSingleFinance1Props } from '@tc96/blocks/records/record-single-finance/record-single-finance-1'
+import { formatAmount } from '@tc96/core/helpers/format'
 import { bruno, marina } from '../../shared/record-single/record-single-data.ts'
 import {
+  amountFormat,
   caseItem,
   clientItems,
-  contract,
+  contractLink,
+  contractNumber,
   copyLink,
   financeNotes,
   propertyOptions,
@@ -25,7 +28,7 @@ export const entryActivities: NonNullable<
     at: '2026-11-12T12:00:00.000Z',
     id: 'reversal',
     kind: 'action',
-    object: 'o pagamento de R$ 850,00',
+    object: 'o Pix de R$ 850,00, devolvido pelo banco',
     verb: 'estornou',
   },
   {
@@ -33,7 +36,7 @@ export const entryActivities: NonNullable<
     at: '2026-11-10T17:00:00.000Z',
     id: 'settlement',
     kind: 'action',
-    object: 'o pagamento de R$ 850,00',
+    object: 'o pagamento de R$ 850,00 em Itaú PJ',
     verb: 'registrou',
   },
   {
@@ -94,64 +97,65 @@ export const installmentsOf = (settled: boolean) =>
     }
   })
 
-export const movementsOf = (settled: boolean) => [
-  ...(settled
-    ? [
-        {
-          icon: 'moneyIn',
-          id: 'second-settlement',
-          text: 'R$ 850,00 · 18/11',
-          title: 'Quitação em Itaú PJ',
-        },
-      ]
-    : []),
-  {
-    icon: 'refund',
-    id: 'reversal',
-    text: 'R$ 850,00 · 12/11',
-    title: 'Estorno: Pix devolvido',
-  },
-  {
-    icon: 'moneyIn',
-    id: 'settlement',
-    text: 'R$ 850,00 · 10/11',
-    title: 'Quitação em Itaú PJ',
-  },
+const lateCharges = [
+  { detail: '2%', id: 'fine', label: 'Multa', value: 17 },
+  { detail: '1% ao mês', id: 'interest', label: 'Juros', value: 2.27 },
+  { detail: 'IPCA', id: 'correction', label: 'Correção', value: 1.13 },
 ]
 
-export const contractStatuses = (settled: boolean) => {
+const lateTotal = lateCharges.reduce((sum, { value }) => sum + value, 0)
+
+export const amountDue = (updated: boolean) =>
+  installmentAmount + (updated ? lateTotal : 0)
+
+export const paidValues = (updated: boolean) =>
+  updated
+    ? {
+        paidAmount: Math.round(amountDue(true) * 100),
+        paidDifference: Math.round(lateTotal * 100),
+      }
+    : {}
+
+export const settlementActivity = (updated: boolean) => ({
+  actor: marina,
+  at: '2026-11-18T14:00:00.000Z',
+  id: 'second-settlement',
+  kind: 'action' as const,
+  object: `o pagamento de ${formatAmount(amountDue(updated), amountFormat)} em Itaú PJ`,
+  verb: 'registrou',
+})
+
+const feesOf = (count: number) => ({
+  count,
+  value: count * installmentAmount,
+})
+
+export const feesSummary = (settled: boolean, updated: boolean) => {
   const received = settled ? current : paidCount
-  const upcoming = installmentCount - current
-  return [
-    {
-      count: received,
-      id: 'received',
-      label: 'Recebido',
-      tone: 'success' as const,
-      value: received * installmentAmount,
+  const late = updated && !settled
+
+  return {
+    headline: {
+      label: settled ? 'a receber em 10/12' : 'vencidos há 8 dias',
+      value: amountDue(late),
     },
-    ...(settled
-      ? []
-      : [
+    lateCharges: late
+      ? [
           {
-            count: 1,
-            id: 'overdue',
-            label: 'Vencido',
-            tone: 'destructive' as const,
+            id: 'installment',
+            label: `Parcela ${current}`,
             value: installmentAmount,
           },
-        ]),
-    {
-      count: upcoming,
-      id: 'upcoming',
-      label: 'A vencer',
-      tone: 'info' as const,
-      value: upcoming * installmentAmount,
-    },
-  ]
+          ...lateCharges,
+        ]
+      : [],
+    received: feesOf(received),
+    remaining: feesOf(installmentCount - received),
+  }
 }
 
 export const entry = {
+  contract: { href: contractLink.href, title: contractNumber },
   attention: [
     {
       actions: [
@@ -164,6 +168,14 @@ export const entry = {
       meta: 'Helena prometeu pagar até 20/11',
       title: 'Cobrar a parcela vencida há 8 dias',
       tone: 'danger',
+    },
+    {
+      actions: [{ icon: 'moneyOut', id: 'payout', label: 'Registrar repasse' }],
+      icon: 'moneyOut',
+      id: 'payout',
+      meta: 'Até 24/11',
+      title: 'Repassar R$ 9.100,00 do alvará à cliente',
+      tone: 'warning',
     },
   ],
   notes: financeNotes([
@@ -186,13 +198,21 @@ export const entry = {
         title: 'Contrato de honorários.pdf',
       },
     ],
+    expected: [
+      { id: 'success', text: 'Após a sentença', title: 'Êxito de 30%' },
+      { id: 'defeated', text: 'Se o banco perder', title: 'Sucumbência' },
+    ],
     installments: installmentsOf(false),
-    movements: movementsOf(false),
     record: recordInfo,
   },
   moreActions: [
     copyLink,
-    { destructive: true, id: 'cancel', label: 'Cancelar lançamento' },
+    {
+      destructive: true,
+      icon: 'cancel',
+      id: 'cancel',
+      label: 'Cancelar lançamento',
+    },
   ],
   properties: {
     account: 'Itaú PJ',
@@ -211,6 +231,5 @@ export const entry = {
     status: 'overdue',
   },
   propertyOptions,
-  subtitle: contract,
   title: 'Parcela 4 dos honorários de Helena Siqueira',
 } satisfies RecordSingleFinance1Props

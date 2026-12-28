@@ -9,7 +9,11 @@ export const recordSingleFinance1SchemasPtBr = toPtBr(
   recordSingleFinance1Schemas,
   {
     ...financeTexts,
+    'Charge and contract': 'Cobrança e contrato',
     Collect: 'Cobrar',
+    'Expected fees': 'Honorários esperados',
+    'Loading expected fees': 'Carregando honorários esperados',
+    'Nothing expected': 'Nenhum honorário esperado',
     'Failed on': 'Falhou em',
     'Loading charge': 'Carregando cobrança',
     'Reverse payment': 'Estornar pagamento',
@@ -18,10 +22,8 @@ export const recordSingleFinance1SchemasPtBr = toPtBr(
     'Amount paid': 'Valor pago',
     Difference: 'Diferença',
     Discount: 'Desconto',
+    'No discount': 'Sem desconto',
     'Discount reason': 'Motivo do desconto',
-    'Loading movements': 'Carregando movimentações',
-    Movements: 'Movimentações',
-    'No movements yet': 'Nenhuma movimentação ainda',
   },
 )
 

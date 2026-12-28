@@ -2,7 +2,7 @@ import type { RecordSingleFinance2Props } from '@tc96/blocks/records/record-sing
 import { marina } from '../../shared/record-single/record-single-data.ts'
 import {
   clientItems,
-  contract,
+  contractLink,
   copyLink,
   financeNotes,
   propertyOptions,
@@ -50,6 +50,16 @@ export const paymentActivities: NonNullable<
 
 export const paymentSplit = { fee: 27.2, net: 822.8 }
 
+export const paymentReferences = [
+  {
+    href: '/financeiro/lancamentos/3',
+    icon: 'charge',
+    id: 'installment-3',
+    title: 'Parcela 3 de 10',
+  },
+  { ...contractLink, icon: 'contract' },
+] as const
+
 export const refund = {
   amount: 85000,
   reason: 'Pedido da cliente',
@@ -74,15 +84,6 @@ export const payment = {
     client: clientItems,
     documents: [
       { id: 'receipt', text: '13/10/2026', title: 'Recibo de outubro.pdf' },
-    ],
-    entries: [
-      {
-        badge: { label: 'Pago', status: 'success' },
-        href: '/financeiro/lancamentos/3',
-        id: 'installment-3',
-        text: contract,
-        title: 'Parcela 3 de 10',
-      },
     ],
     record: { ...recordInfo, createdAt: '2026-10-10T14:36:00.000Z' },
     transaction: {

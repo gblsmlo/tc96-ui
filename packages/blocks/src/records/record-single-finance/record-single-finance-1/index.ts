@@ -4,6 +4,8 @@ export {
   recordSingleFinance1Schemas,
 } from './schema-ui'
 export type {
+  RecordSingleFinance1AddableGroup,
+  RecordSingleFinance1Contract,
   RecordSingleFinance1Labels,
   RecordSingleFinance1PropertyAccess,
   RecordSingleFinance1Props,

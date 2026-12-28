@@ -52,9 +52,10 @@ export const recordSingleFinance1Schemas = {
           readOnly: true,
         },
         { id: 'failedOn', kind: 'date', label: 'Failed on', readOnly: true },
+        { id: 'contract', kind: 'slot', label: propertyLabels.contract },
       ],
       labels: { loading: 'Loading charge' },
-      title: propertyLabels.charge,
+      title: 'Charge and contract',
     }),
     client: clientGroupSchema,
     documents: defineRecordGroup({
@@ -66,6 +67,16 @@ export const recordSingleFinance1Schemas = {
         { icon: 'unpin', id: 'unpin', label: 'Unpin' },
         { destructive: true, icon: 'delete', id: 'delete', label: 'Delete' },
       ],
+    }),
+    expected: defineRecordGroup({
+      display: 'list',
+      icon: 'amount',
+      iconVariant: 'plain',
+      labels: {
+        empty: 'Nothing expected',
+        loading: 'Loading expected fees',
+      },
+      title: 'Expected fees',
     }),
     installments: defineRecordGroup({
       actions: [
@@ -89,16 +100,6 @@ export const recordSingleFinance1Schemas = {
         loading: 'Loading installments',
       },
       title: 'Installments',
-    }),
-    movements: defineRecordGroup({
-      display: 'list',
-      icon: 'transfer',
-      iconVariant: 'plain',
-      labels: {
-        empty: 'No movements yet',
-        loading: 'Loading movements',
-      },
-      title: 'Movements',
     }),
     record: authoredRecordInfoSchema,
   },
@@ -157,6 +158,7 @@ export const recordSingleFinance1Schemas = {
         id: 'discount',
         kind: 'money',
         label: 'Discount',
+        placeholder: empty('Discount'),
       },
       {
         icon: 'reason',
@@ -203,6 +205,7 @@ export const recordSingleFinance1Schemas = {
         label: accountRoleLabels.counterpart(propertyLabels.account),
       },
       {
+        allowEmpty: true,
         icon: 'category',
         id: 'category',
         kind: 'select',

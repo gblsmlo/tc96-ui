@@ -76,7 +76,7 @@ export function RecordSingleFinance3({
       sidebar={
         <div className="flex flex-col gap-2">
           <RecordSingleSummary place="sidebar">{summary}</RecordSingleSummary>
-          <RecordGroupView {...group('cases')} />
+          <RecordGroupView {...group('cases')} defaultOpen={false} />
           <RecordGroupView {...group('movements')} defaultOpen={false} />
           <RecordSingleDocuments
             {...group('documents')}

@@ -28,6 +28,7 @@ import {
   TrophyIcon,
   UserFocusIcon,
   WarningCircleIcon,
+  XCircleIcon,
 } from '@phosphor-icons/react'
 import type { PropertyIcon } from '@tc96/patterns/properties/core'
 import {
@@ -43,6 +44,7 @@ export const recordSingleIcons: Readonly<Record<string, PropertyIcon>> = {
   answered: CalendarCheckIcon,
   appeal: StackIcon,
   campaign: MegaphoneIcon,
+  cancel: XCircleIcon,
   company: BuildingsIcon,
   contact: ChatCircleIcon,
   court: BankIcon,

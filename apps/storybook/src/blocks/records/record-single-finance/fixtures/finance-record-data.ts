@@ -17,7 +17,11 @@ export const financeSeenAt = '2026-11-18T10:00:00.000Z'
 
 export const contractNumber = '2026/031'
 
-export const contract = `Honorários ${contractNumber}`
+export const contractLink = {
+  href: '/contratos/2026-031',
+  id: 'contract-2026-031',
+  title: `Contrato ${contractNumber}`,
+}
 
 export const clientItems = [
   {

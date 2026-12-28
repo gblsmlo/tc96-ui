@@ -36,18 +36,6 @@ export const recordSingleFinance2Schemas = {
   groups: {
     client: clientGroupSchema,
     documents: documentsSchema,
-    entries: defineRecordGroup({
-      add: {},
-      display: 'list',
-      icon: 'charge',
-      iconVariant: 'plain',
-      labels: {
-        add: 'Link an entry',
-        empty: 'No linked entry',
-        loading: 'Loading entries',
-      },
-      title: 'Entries of this payment',
-    }),
     record: authoredRecordInfoSchema,
     refund: defineRecordGroup({
       display: 'fields',
