@@ -1,5 +1,8 @@
 import type { ThemePreset } from '../schema/theme'
 
+const FG_LIGHT =
+  'color-mix(in srgb, var(--color-stone-800) 60%, var(--color-stone-700))'
+
 export const twincan = {
   name: 'twincan',
   title: 'Twincan',
@@ -16,36 +19,36 @@ export const twincan = {
   },
   light: {
     primary: {
-      primary: 'var(--color-stone-800)',
+      primary: 'var(--color-stone-700)',
       'primary-foreground': 'var(--color-stone-50)',
     },
     secondary: {
-      secondary: '--alpha(var(--color-black) / 4%)',
-      'secondary-foreground': 'var(--color-stone-800)',
+      secondary: '--alpha(var(--color-stone-900) / 5%)',
+      'secondary-foreground': FG_LIGHT,
     },
     accent: {
-      accent: '--alpha(var(--color-black) / 4%)',
-      'accent-foreground': 'var(--color-stone-800)',
+      accent: '--alpha(var(--color-stone-900) / 5%)',
+      'accent-foreground': FG_LIGHT,
     },
     base: {
       background: 'var(--color-stone-50)',
-      foreground: 'var(--color-stone-800)',
+      foreground: FG_LIGHT,
       'shadow-color': 'var(--color-stone-950)',
     },
     card: {
       card: 'var(--color-white)',
-      'card-foreground': 'var(--color-stone-800)',
+      'card-foreground': FG_LIGHT,
       'card-shadow':
         '0 1px 2px 0 color-mix(in oklab, var(--shadow-color) 5%, transparent)',
     },
     popover: {
       popover: 'var(--color-white)',
-      'popover-foreground': 'var(--color-stone-800)',
+      'popover-foreground': FG_LIGHT,
       'popover-shadow':
         '0 2px 4px -1px color-mix(in oklab, var(--shadow-color) 6%, transparent), 0 12px 24px -6px color-mix(in oklab, var(--shadow-color) 16%, transparent)',
     },
     muted: {
-      muted: '--alpha(var(--color-black) / 4%)',
+      muted: '--alpha(var(--color-stone-900) / 5%)',
       'muted-foreground':
         'color-mix(in srgb, var(--color-stone-500) 90%, var(--color-black))',
     },
@@ -54,9 +57,9 @@ export const twincan = {
       'destructive-foreground': 'var(--color-red-700)',
     },
     'border-input': {
-      border: '--alpha(var(--color-black) / 8%)',
-      input: '--alpha(var(--color-black) / 10%)',
-      ring: 'var(--color-neutral-500)',
+      border: '--alpha(var(--color-stone-900) / 9%)',
+      input: '--alpha(var(--color-stone-900) / 12%)',
+      ring: 'var(--color-stone-500)',
       'input-shadow':
         '0 1px 2px 0 color-mix(in oklab, var(--shadow-color) 4%, transparent), 0 1px 4px -1px color-mix(in oklab, var(--shadow-color) 5%, transparent)',
     },
@@ -70,15 +73,15 @@ export const twincan = {
         '0 1px 2px 0 color-mix(in oklab, var(--shadow-color) 4%, transparent), 0 1px 4px -1px color-mix(in oklab, var(--shadow-color) 5%, transparent)',
     },
     sidebar: {
-      sidebar: 'var(--color-stone-50)',
-      'sidebar-foreground':
-        'color-mix(in srgb, var(--color-stone-800) 64%, var(--sidebar))',
-      'sidebar-primary': 'var(--color-stone-800)',
+      sidebar:
+        'color-mix(in srgb, var(--color-stone-100) 60%, var(--color-stone-200))',
+      'sidebar-foreground': 'var(--color-stone-600)',
+      'sidebar-primary': 'var(--color-stone-700)',
       'sidebar-primary-foreground': 'var(--color-stone-50)',
-      'sidebar-accent': '--alpha(var(--color-black) / 4%)',
+      'sidebar-accent': '--alpha(var(--color-stone-900) / 7%)',
       'sidebar-accent-foreground': 'var(--color-stone-800)',
-      'sidebar-border': '--alpha(var(--color-black) / 6%)',
-      'sidebar-ring': 'var(--color-stone-400)',
+      'sidebar-border': '--alpha(var(--color-stone-900) / 9%)',
+      'sidebar-ring': 'var(--color-stone-500)',
       'sidebar-shadow':
         '0 1px 2px 0 color-mix(in oklab, var(--shadow-color) 6%, transparent), 0 2px 6px -1px color-mix(in oklab, var(--shadow-color) 8%, transparent)',
     },
@@ -101,47 +104,47 @@ export const twincan = {
   },
   dark: {
     primary: {
-      primary: 'var(--color-stone-100)',
-      'primary-foreground': 'var(--color-stone-800)',
+      primary: 'var(--color-stone-200)',
+      'primary-foreground': 'var(--color-stone-900)',
     },
     secondary: {
-      secondary: '--alpha(var(--color-white) / 4%)',
-      'secondary-foreground': 'var(--color-stone-100)',
+      secondary: '--alpha(var(--color-stone-100) / 6%)',
+      'secondary-foreground': 'var(--color-stone-200)',
     },
     accent: {
-      accent: '--alpha(var(--color-white) / 4%)',
-      'accent-foreground': 'var(--color-stone-100)',
+      accent: '--alpha(var(--color-stone-100) / 6%)',
+      'accent-foreground': 'var(--color-stone-200)',
     },
     base: {
-      background: 'var(--color-stone-900)',
-      foreground: 'var(--color-stone-100)',
+      background:
+        'color-mix(in srgb, var(--color-stone-900) 60%, var(--color-stone-800))',
+      foreground: 'var(--color-stone-200)',
       'shadow-color': 'var(--color-black)',
     },
     card: {
-      card: 'color-mix(in srgb, var(--background) 98%, var(--color-white))',
-      'card-foreground': 'var(--color-stone-100)',
+      card: 'color-mix(in srgb, var(--background) 96%, var(--color-white))',
+      'card-foreground': 'var(--color-stone-200)',
       'card-shadow':
         '0 1px 2px 0 color-mix(in oklab, var(--shadow-color) 25%, transparent), 0 2px 8px -2px color-mix(in oklab, var(--shadow-color) 25%, transparent)',
     },
     popover: {
-      popover: 'color-mix(in srgb, var(--background) 98%, var(--color-white))',
-      'popover-foreground': 'var(--color-stone-100)',
+      popover: 'color-mix(in srgb, var(--background) 96%, var(--color-white))',
+      'popover-foreground': 'var(--color-stone-200)',
       'popover-shadow':
         '0 2px 6px -2px color-mix(in oklab, var(--shadow-color) 25%, transparent), 0 12px 24px -6px color-mix(in oklab, var(--shadow-color) 40%, transparent)',
     },
     muted: {
-      muted: '--alpha(var(--color-white) / 4%)',
-      'muted-foreground':
-        'color-mix(in srgb, var(--color-stone-500) 80%, var(--color-white))',
+      muted: '--alpha(var(--color-stone-100) / 6%)',
+      'muted-foreground': 'var(--color-stone-400)',
     },
     destructive: {
       destructive: 'var(--color-red-600)',
       'destructive-foreground': 'var(--color-red-400)',
     },
     'border-input': {
-      border: '--alpha(var(--color-white) / 6%)',
-      input: '--alpha(var(--color-white) / 8%)',
-      ring: 'var(--color-neutral-500)',
+      border: '--alpha(var(--color-stone-100) / 8%)',
+      input: '--alpha(var(--color-stone-100) / 11%)',
+      ring: 'var(--color-stone-400)',
       'input-shadow':
         '0 1px 2px 0 color-mix(in oklab, var(--shadow-color) 25%, transparent), 0 2px 8px -2px color-mix(in oklab, var(--shadow-color) 25%, transparent)',
     },
@@ -155,13 +158,14 @@ export const twincan = {
         '0 1px 2px 0 color-mix(in oklab, var(--shadow-color) 25%, transparent), 0 2px 8px -2px color-mix(in oklab, var(--shadow-color) 25%, transparent)',
     },
     sidebar: {
-      sidebar: 'var(--color-stone-950)',
-      'sidebar-foreground': 'var(--color-stone-100)',
-      'sidebar-primary': 'var(--color-stone-100)',
-      'sidebar-primary-foreground': 'var(--color-stone-800)',
-      'sidebar-accent': 'var(--color-stone-900)',
+      sidebar:
+        'color-mix(in srgb, var(--color-stone-950) 40%, var(--color-stone-900))',
+      'sidebar-foreground': 'var(--color-stone-400)',
+      'sidebar-primary': 'var(--color-stone-200)',
+      'sidebar-primary-foreground': 'var(--color-stone-900)',
+      'sidebar-accent': '--alpha(var(--color-stone-100) / 7%)',
       'sidebar-accent-foreground': 'var(--color-stone-100)',
-      'sidebar-border': '--alpha(var(--color-white) / 5%)',
+      'sidebar-border': '--alpha(var(--color-stone-100) / 7%)',
       'sidebar-ring': 'var(--color-stone-400)',
       'sidebar-shadow':
         '0 1px 2px 0 color-mix(in oklab, var(--shadow-color) 40%, transparent), 0 4px 12px -2px color-mix(in oklab, var(--shadow-color) 40%, transparent)',
@@ -180,7 +184,7 @@ export const twincan = {
     },
     component: {
       'switch-track': '--alpha(var(--color-white) / 38%)',
-      code: 'color-mix(in srgb, var(--background) 98%, var(--color-white))',
+      code: 'color-mix(in srgb, var(--background) 96%, var(--color-white))',
     },
   },
 } satisfies ThemePreset

@@ -59,7 +59,7 @@ Scoping by data-theme-preset lets several themes render on the same page. At run
 ## Contrast
 
 - axe checks every story with the default preset, in light and dark.
-- A contrast failure is fixed where the element meets its surface, never by changing a token value.
+- A contrast failure is fixed where the element meets its surface, never by changing a token value. A redesign of the default theme decided by the owner is not such a fix ([ADR 0035](../.specs/adr/0035-twincan-tones.md)).
 - Some tweakcn presets fall below WCAG. docs/accessibility.md records each preset's contrast.
 
 The plan replaces this with one kit of components per preset, rendered once in light and dark, that fails any preset below WCAG 2.2 unless the pair is a recorded exception. A decision record will make that change.

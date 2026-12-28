@@ -35,6 +35,7 @@ Import direction: `composition/` → `components/`, `lib/` and `core.ts`; `compo
 - `RecordPreviewCover` renders the image only with `src`, in a 16:9 box, and `fallback` in a fixed 112px box otherwise. It takes its attributes after its own, so a block replaces `data-slot` and adds `data-*`.
 - The footer renders only with `footer`, in a COSS `SheetFooter` outside the scrolling panel. The pattern never confirms a destructive action; confirmation belongs to the consumer.
 - The header has exactly three actions, in this order: more (`DotsThreeIcon`, a menu aligned to the end), open (`ArrowsOutSimpleIcon`, with its label in a tooltip) and close (`XIcon`). The icons are the pattern's, decided by the owner on 2026-11-28: a consumer passes only `more` (`actions`, `label`, `onAction(id)`) and `expand` (`label`, `onClick`), never a node or an icon. More renders only with at least one action, open only with `expand`, and their wrapper only when one of them does; a disabled more action stays in the menu and is not called.
+- The panel paints `background`, not the COSS `popover`, so a card inside keeps the step it has on the page (owner, 2026-12-28; ADR 0035). `className` merges after it.
 - `side="right"` and `variant="inset"` are COSS props, not overrides, and `className` goes to the popup. There is no size prop; the width is the COSS one.
 - Default copy does not exist: every label is a prop, `statusLabels` included.
 - `RecordPreview` has no loading state (decided by the owner on 2026-11-28: the loading feedback belongs to `RecordGroup`); its `status` is `'ready'`, `'error'` or `'not-found'`. While it is not `'ready'`, more, open and `footer` do not render and the panel replaces `children` with the `StateSurface` of kind `error` (with a retry button only when `onRetry` is passed) or `not-found`. The types require `statusLabels` whenever `status` is not `'ready'`. 
@@ -59,7 +60,7 @@ Schema (`RecordPreviewView` and `RecordPreviewContent`):
 | `data-slot="record-preview-slot"`, `data-section` | the wrapper of the node of a `slot` section of a schema, with its section id; it renders only when the node is not `null` or `undefined` and the record is not loading |
 
 - `data-slot` names on the popup, panel, footer and title are left to COSS (`sheet-popup`, `sheet-panel`, `sheet-footer`, `sheet-title`).
-- The tab items take `text-foreground` over the COSS `text-muted-foreground/96` (4.31:1 in dark inside the sheet). No other class overrides COSS.
+- The tab items take `text-foreground` over the COSS `text-muted-foreground/96` (4.31:1 in dark inside the sheet), and the popup takes `bg-background` over the COSS `bg-popover` (Invariants). No other class overrides COSS.
 - Colors come from theme tokens. Measured contrast is in `docs/accessibility.md`.
 
 ## Verify

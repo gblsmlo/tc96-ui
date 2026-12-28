@@ -12,6 +12,7 @@ import {
   SheetPopup,
   SheetTitle,
 } from '@tc96/primitives/sheet'
+import { cn } from '@tc96/utils'
 import type * as React from 'react'
 import { useRef } from 'react'
 import { RecordPreviewAction } from '../../components/record-preview-action'
@@ -45,7 +46,7 @@ export function RecordPreview({
   return (
     <Sheet onOpenChange={onOpenChange} open={open}>
       <SheetPopup
-        className={className}
+        className={cn('bg-background', className)}
         finalFocus={finalFocus}
         initialFocus={popupRef}
         ref={popupRef}
