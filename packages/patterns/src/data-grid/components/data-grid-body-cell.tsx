@@ -49,7 +49,9 @@ function DataGridBodyCellView<TData extends RowData>({
       aria-colindex={columnIndex + 1}
       aria-selected={isSelected}
       className={cn(
-        'flex min-w-0 items-center overflow-hidden border-e outline-none last:border-e-0 data-[pinned]:bg-background data-[selected=true]:bg-primary/10 data-[focused=true]:ring-1 data-[focused=true]:ring-inset data-[focused=true]:ring-ring',
+        'flex min-w-0 items-center overflow-hidden border-e outline-none last:border-e-0 data-[pinned]:bg-background data-[focused=true]:ring-1 data-[focused=true]:ring-inset data-[focused=true]:ring-ring',
+        'data-[selected=true]:bg-[color-mix(in_srgb,var(--background),var(--color-black)_4%)] dark:data-[selected=true]:bg-[color-mix(in_srgb,var(--background),var(--color-white)_4%)]',
+        'group-data-[state=selected]:data-[selected=true]:bg-[color-mix(in_srgb,var(--background),var(--color-black)_8%)] dark:group-data-[state=selected]:data-[selected=true]:bg-[color-mix(in_srgb,var(--background),var(--color-white)_8%)]',
         CELL_INSET_CLASS,
         CELL_DENSITY[density],
         isTitle && 'font-medium',

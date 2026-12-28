@@ -67,7 +67,7 @@ function DataGridRowView<TData extends RowData>({
       aria-rowindex={ariaRowIndex}
       aria-selected={rowSelectable ? selected : undefined}
       className={cn(
-        'group flex w-full border-b transition-colors last:border-b-0 hover:bg-accent/40 data-[state=selected]:bg-primary/10',
+        'group flex w-full border-b transition-colors last:border-b-0 hover:bg-accent/40 data-[state=selected]:bg-[color-mix(in_srgb,var(--background),var(--color-black)_4%)] dark:data-[state=selected]:bg-[color-mix(in_srgb,var(--background),var(--color-white)_4%)]',
         ROW_DENSITY[density],
         virtualStyle && 'absolute start-0 top-0',
         rowReorder &&

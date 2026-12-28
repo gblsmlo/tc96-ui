@@ -124,6 +124,8 @@ ARIA and layout:
 
 ## Styling
 
+A selected row and a selected cell paint the selected background of `TableRow` (`--background` with 4% of black, or of white in dark), and a selected cell in a selected row 8%, so it still shows. `bg-primary/10` was too strong: muted and error text fell below 4.5:1 on it in dark (#513).
+
 | Attribute | Where |
 | --- | --- |
 | `data-state="selected"` | row |
