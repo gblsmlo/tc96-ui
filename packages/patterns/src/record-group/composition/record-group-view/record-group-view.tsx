@@ -59,6 +59,7 @@ function Entries({
       actionOptions={props.options}
       actionsLabel={labels.itemActions}
       checkLabel={labels.itemCheck ?? defaultRecordGroupViewLabels.itemCheck}
+      emptyLabel={labels.itemEmpty ?? defaultRecordGroupViewLabels.itemEmpty}
       icons={icons}
       item={item}
       key={item.id}
@@ -92,7 +93,7 @@ function Entries({
   )
 }
 
-/** A `RecordGroup` built from a schema made with `defineRecordGroup` and a value: `fields` renders one `RecordGroupRow` per field with the property display of its `kind` (or a `RecordStatusBadge` for `badge`), `list` one `RecordGroupItem` per entry with an icon, a title, a badge and a text, and `metrics` one `RecordGroupMetric` per metric. The count, the empty and no matches texts, the filter and the header actions come from the schema and the handlers passed. */
+/** A `RecordGroup` built from a schema made with `defineRecordGroup` and a value: `fields` renders one `RecordGroupRow` per field with the property display of its `kind` (or a `StatusBadge` for `badge`), `list` one `RecordGroupItem` per entry with an icon, a title, a badge and a text (or one `RecordGroupCollapsibleItem` for an entry with `items`), and `metrics` one `RecordGroupMetric` per metric. The count, the empty and no matches texts, the filter and the header actions come from the schema and the handlers passed. */
 export function RecordGroupView<S extends RecordGroupDefinition>(
   props: Readonly<RecordGroupViewProps<S>>,
 ): ReactElement {
@@ -146,6 +147,7 @@ export function RecordGroupView<S extends RecordGroupDefinition>(
       onOpenChange={props.onOpenChange}
       open={props.open}
       title={schema.title}
+      chevron={props.chevron}
       variant={props.variant}
     >
       {hasEntries ? (

@@ -19,10 +19,6 @@
       "from": "@tc96/patterns"
     },
     {
-      "id": "Avatar",
-      "from": "@tc96/primitives/avatar"
-    },
-    {
       "id": "Badge",
       "from": "@tc96/primitives/badge"
     },
@@ -55,12 +51,6 @@
       "child": "ActivityItem",
       "slot": "children",
       "cardinality": "many"
-    },
-    {
-      "parent": "ActivityItem",
-      "child": "Avatar",
-      "slot": "leading",
-      "cardinality": "one"
     },
     {
       "parent": "ActivityItem",

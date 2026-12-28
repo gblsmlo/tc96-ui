@@ -53,6 +53,20 @@ export const blockCatalog = {
     description:
       'One row per release, with its date and a badge per kind of change.',
   },
+  'customer-conversation-1': {
+    category: 'application',
+    title: 'Customer Support Inbox',
+    description:
+      'Conversations with customers from every channel in views, the open one with replies and private notes, and the contact in a fixed panel of tabs.',
+    domain: 'support',
+  },
+  'customer-conversation-2': {
+    category: 'application',
+    title: 'Customer Support Inbox With Collapsible Panels',
+    description:
+      'The support inbox with panels that collapse: the conversations to a floating dock of avatars and the contact details to a rail of icons, so the open conversation takes the space.',
+    domain: 'support',
+  },
   'flow-1': {
     category: 'application',
     title: 'Automation Workflow Editor',
@@ -465,6 +479,34 @@ export const blockCatalog = {
     description: 'Creates an event, with one labeled row per property.',
     domain: 'calendar',
   },
+  'record-dialog-campaigns-1': {
+    category: 'records',
+    title: 'Campaign Dialog',
+    description:
+      'Creates a campaign in three steps: identification, period and budget, and destination.',
+    domain: 'marketing',
+  },
+  'record-dialog-campaigns-2': {
+    category: 'records',
+    title: 'Ad Set Dialog',
+    description:
+      'Creates an ad set of a campaign, with its own period and an optional budget.',
+    domain: 'marketing',
+  },
+  'record-dialog-campaigns-3': {
+    category: 'records',
+    title: 'Ad Dialog',
+    description:
+      'Creates an ad inside an ad set, with its status and the address it opens.',
+    domain: 'marketing',
+  },
+  'record-dialog-campaigns-4': {
+    category: 'records',
+    title: 'Lead Form Dialog',
+    description:
+      'Adds a lead form to a campaign: an own form, one on another site or the native one of the platform.',
+    domain: 'marketing',
+  },
   'record-dialog-contacts-1': {
     category: 'records',
     title: 'Contact Dialog',
@@ -606,23 +648,6 @@ export const blockCatalog = {
       'Creates a task, with the properties side by side under the title.',
     domain: 'tasks',
   },
-  'record-group-1': {
-    category: 'records',
-    title: 'Record Fields Group',
-    description: 'A group of a record as rows of label and value.',
-  },
-  'record-group-2': {
-    category: 'records',
-    title: 'Record Items Group',
-    description:
-      'A group of a record as a list of items, each with icon, text and badge.',
-  },
-  'record-group-3': {
-    category: 'records',
-    title: 'Record Metrics Group',
-    description:
-      'A group of a record as tiles of metrics, with target and progress.',
-  },
   'record-preview-1': {
     category: 'records',
     title: 'Stacked Record Preview',
@@ -682,6 +707,90 @@ export const blockCatalog = {
       'The properties of a project, as plain values to read and edit.',
     domain: 'projects',
   },
+  'record-single-campaigns-1': {
+    category: 'records',
+    title: 'Campaign Page',
+    description:
+      'The page of one campaign: its structure (ad sets with their ads, and lead forms) and activity, with a card of its numbers, the budget and the destination in the sidebar.',
+    domain: 'marketing',
+  },
+  'record-single-contacts-1': {
+    category: 'records',
+    title: 'Person Page',
+    description:
+      'The page of one person: a rich text about them and the activity, with a profile card, the address, campaigns and documents in the sidebar.',
+    domain: 'crm',
+  },
+  'record-single-contacts-2': {
+    category: 'records',
+    title: 'Company Page',
+    description:
+      'The page of one company: its people, leads and activity, with a profile card, the address and documents in the sidebar.',
+    domain: 'crm',
+  },
+  'record-single-crm-1': {
+    category: 'records',
+    title: 'CRM Record Page',
+    description:
+      'The page of one CRM record, such as a lead or a deal: what waits for an answer and its activity, with documents, related records and origin in the sidebar.',
+    domain: 'crm',
+  },
+  'record-single-crm-2': {
+    category: 'records',
+    title: 'Sales Account Page',
+    description:
+      'The page of a company you sell to: the state of the account, its opportunities and its people, with what comes next and the activity. For the page of a client, with its leads and contracts, use the company page of the contacts.',
+    domain: 'crm',
+  },
+  'record-single-crm-3': {
+    category: 'records',
+    title: 'Sales Contact Page',
+    description:
+      'The page of a person you sell to: how to reach them, their job and company, and the opportunities they are the main contact of. For notes and campaigns of a person, use the person page of the contacts.',
+    domain: 'crm',
+  },
+  'record-single-crm-4': {
+    category: 'records',
+    title: 'Opportunity Page',
+    description:
+      'The page of one opportunity: stage, amount, expected close and, when lost, the reason, with the main contact and the company at hand and a warning when there is no next step.',
+    domain: 'crm',
+  },
+  'record-single-finance-1': {
+    category: 'records',
+    title: 'Finance Entry Page',
+    description:
+      'The page of one entry, an income, an expense or a transfer: its state, amount, due date and account, with the installments, the charge, the contract and the discount when the entry has them.',
+    domain: 'finance',
+  },
+  'record-single-finance-2': {
+    category: 'records',
+    title: 'Payment Page',
+    description:
+      'The page of one payment: whether it went through, the data of the transaction, the refund when there is one and the events of the payment provider in the activity.',
+    domain: 'finance',
+  },
+  'record-single-finance-3': {
+    category: 'records',
+    title: 'Client Money Page',
+    description:
+      'The page of the money held for one client: the movements in and out, the cases it belongs to and where to pay the client.',
+    domain: 'finance',
+  },
+  'record-single-legal-1': {
+    category: 'records',
+    title: 'Lawsuit Page',
+    description:
+      'The page of one lawsuit: what waits for a decision and one activity for the court and the team, with a page to read each publication.',
+    domain: 'legal',
+  },
+  'record-single-tasks-1': {
+    category: 'records',
+    title: 'Task Page',
+    description:
+      'The page of one task on a single screen: properties, sub-tasks and activity with comments, with documents in the sidebar.',
+    domain: 'tasks',
+  },
   'record-summary-1': {
     category: 'records',
     title: 'Record Summary',
@@ -729,6 +838,20 @@ export const blockCatalog = {
       'KPIs, a supply forecast, a queue of actions and a crew table with coverage progress.',
     domain: 'team',
   },
+  'campaign-widget-1': {
+    category: 'widgets',
+    title: 'Campaign Numbers Widget',
+    description:
+      'A card with what one campaign brought and what it cost: leads, signed contracts and conversion, over the amount spent and the cost of each lead and contract.',
+    domain: 'marketing',
+  },
+  'campaign-widget-2': {
+    category: 'widgets',
+    title: 'Campaign Number Cards',
+    description:
+      'A card with what one campaign brought and what it cost as six tiles, one with an icon per number and two per row.',
+    domain: 'marketing',
+  },
   'crm-widget-1': {
     category: 'widgets',
     title: 'Recent Activity Widget',
@@ -774,6 +897,20 @@ export const blockCatalog = {
     title: 'Contact Profile Widget',
     description:
       'A card with one contact centered as a profile, an actions menu, a strip of figures, the deals with their amounts and a button to send a proposal.',
+  },
+  'crm-widget-8': {
+    category: 'widgets',
+    domain: 'crm',
+    title: 'Contact Relationship Widget',
+    description:
+      'A card for the page of a contact, without repeating who the contact is: the interactions by period and kind in a chart with a filter, a strip of figures, the deals with their amounts and a button to send a proposal.',
+  },
+  'crm-widget-9': {
+    category: 'widgets',
+    domain: 'crm',
+    title: 'Opportunity Progress Widget',
+    description:
+      'A card with where one opportunity is in the pipeline: the current stage, a bar with one segment per stage, a strip of figures and a button that moves it to the next stage or wins it.',
   },
   'delivery-widget-1': {
     category: 'widgets',
@@ -1017,16 +1154,23 @@ export const blockCatalog = {
   },
   'crm-1': {
     category: 'data',
-    title: 'Contacts',
+    title: 'People',
     description:
-      'The people and companies of the CRM as a table or a board by stage.',
+      'The people of the CRM as a table, with their company, job title and how to reach them.',
     domain: 'crm',
   },
   'crm-2': {
     category: 'data',
     title: 'Leads',
     description:
-      'The leads as a board by stage, owner or source, or as a list.',
+      'The leads as a board by stage, owner or source, as a table or as a list, with the company, the amount and the expected close.',
+    domain: 'crm',
+  },
+  'crm-4': {
+    category: 'data',
+    title: 'Companies',
+    description:
+      'The companies of the CRM as a table, with their website, owner, industry and address.',
     domain: 'crm',
   },
   'documents-1': {
@@ -1155,6 +1299,13 @@ export const blockCatalog = {
     title: 'Meta Ads Structure',
     description:
       'The campaigns of a Meta ad account with their ad sets and ads, each level with its own settings and metrics.',
+    domain: 'marketing',
+  },
+  'campaigns-3': {
+    category: 'data',
+    title: 'Campaign Leads And Contracts',
+    description:
+      'The campaigns of a business on any platform, with status, period, budget and the leads and signed contracts each one brought.',
     domain: 'marketing',
   },
   projects: {

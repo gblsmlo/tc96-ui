@@ -247,6 +247,30 @@ export interface RecordPreviewViewProps<
   variant?: RecordGroupVariant
 }
 
+export type RecordPreviewContentProps<
+  S extends RecordPreviewDefinition = RecordPreviewDefinition,
+> = Pick<
+  RecordPreviewViewProps<S>,
+  | 'calendarLocale'
+  | 'defaultTab'
+  | 'displayLabels'
+  | 'groupLabels'
+  | 'groups'
+  | 'icons'
+  | 'labels'
+  | 'locale'
+  | 'onRetry'
+  | 'onTabChange'
+  | 'onValueChange'
+  | 'schema'
+  | 'slots'
+  | 'status'
+  | 'tab'
+  | 'timeZone'
+  | 'value'
+  | 'variant'
+>
+
 export {
   defineRecordPreview,
   type RecordPreviewDefinition,

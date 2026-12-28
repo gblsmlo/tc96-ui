@@ -1,14 +1,14 @@
 'use client'
 
-import { cn } from '@tc96/utils'
 import { type ReactElement, useContext, useEffect } from 'react'
+import { RecordGroupHeader } from '../../../record-group/components/record-group-header'
 import type { ActivityHeaderProps } from '../../core'
 import { ActivityTitleContext } from '../../store/activity-title'
 
-/** The header of the feed: the title as an `h2` that names the `Activity` region, a muted count and the actions at the end. It is 32px high. */
+/** The header of the feed: the title as an `h2` that names the `Activity` region, its count in a badge and the actions at the end, drawn as the header of a `RecordGroup`. The actions take a line of their own when they do not fit. With `collapsible` the title is the button that shows and hides the `CollapsiblePanel` of the `Collapsible` around it. */
 export function ActivityHeader({
   children,
-  className,
+  collapsible = false,
   count,
   title,
   ...props
@@ -22,30 +22,17 @@ export function ActivityHeader({
   }, [setTitleMounted])
 
   return (
-    <div
-      className={cn('flex min-h-8 items-center gap-2', className)}
+    <RecordGroupHeader
+      actions={children}
+      chevron="start"
+      collapsible={collapsible}
+      count={count}
       data-slot="activity-header"
+      title={title}
+      titleId={titleStore?.id}
+      variant="plain"
+      wrap
       {...props}
-    >
-      <h2 className="font-medium text-sm" id={titleStore?.id}>
-        {title}
-      </h2>
-      {count !== undefined && count !== null ? (
-        <span
-          className="text-muted-foreground text-xs tabular-nums"
-          data-slot="activity-count"
-        >
-          {count}
-        </span>
-      ) : null}
-      {children ? (
-        <div
-          className="ms-auto flex items-center gap-1"
-          data-slot="activity-header-actions"
-        >
-          {children}
-        </div>
-      ) : null}
-    </div>
+    />
   )
 }

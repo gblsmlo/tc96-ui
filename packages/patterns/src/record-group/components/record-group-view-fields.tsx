@@ -10,7 +10,6 @@ import { TextProperty } from '../../properties/display/text/text-property'
 import type { RecordProperty } from '../../properties/lib/record-properties-schema'
 import type { ReactNode } from 'react'
 import { RecordGroupRow } from '../composition/record-group-row/record-group-row'
-import { RecordStatusBadge } from '../composition/record-status-badge/record-status-badge'
 import type { RecordGroupViewProps } from '../core'
 import type {
   RecordGroupBadgeValue,
@@ -20,7 +19,7 @@ import type {
   RecordGroupScheduleValue,
 } from '../lib/record-group-schema'
 import { isShown } from '../lib/is-shown'
-import { recordGroupToneColor } from '../lib/view'
+import { StatusBadge } from '../../status-badge/components/status-badge'
 import { recordGroupIconElement } from './record-group-icon-element'
 import { RecordGroupLongText } from './record-group-long-text'
 import { RecordGroupMutedText } from './record-group-muted-text'
@@ -28,12 +27,14 @@ import { RecordGroupTimeSlot } from './record-group-time-slot'
 
 type Icons = RecordGroupViewProps['icons']
 
-function BadgeAndText({ label, text, tone }: Readonly<RecordGroupBadgeValue>) {
+function BadgeAndText({
+  label,
+  status,
+  text,
+}: Readonly<RecordGroupBadgeValue>) {
   return (
     <span className="flex min-w-0 items-center gap-2">
-      <RecordStatusBadge color={recordGroupToneColor(tone)}>
-        {label}
-      </RecordStatusBadge>
+      <StatusBadge status={status}>{label}</StatusBadge>
       {text ? <RecordGroupMutedText text={text} /> : null}
     </span>
   )

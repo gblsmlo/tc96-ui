@@ -8,6 +8,7 @@ import type {
   CrmWidget5Item,
   CrmWidget5Stat,
 } from '@tc96/blocks/widgets/crm-widget/crm-widget-5'
+import type { ReactElement } from 'react'
 import { avatarUrl } from '../../../../test-utils/avatar-url.ts'
 
 export const contact: CrmWidget5Contact = {
@@ -22,25 +23,31 @@ export const stats: CrmWidget5Stat[] = [
   { id: 'fund', label: 'Fundo total', value: 'R$ 415 mi' },
 ]
 
-export const items: CrmWidget5Item[] = [
+export const items: Omit<CrmWidget5Item, 'icon'>[] = [
   {
     amount: 7840000,
-    icon: <ChartBarIcon />,
     id: 'northline',
     label: 'Northline Ventures',
   },
   {
     amount: 3260000,
     color: 'var(--color-violet-500)',
-    icon: <WalletIcon />,
     id: 'bluepeak',
     label: 'Bluepeak Capital',
   },
   {
     amount: 1180000,
     color: 'var(--color-amber-500)',
-    icon: <CurrencyDollarIcon />,
     id: 'everfield',
     label: 'Everfield Equity',
   },
 ]
+
+const itemIcons: Readonly<Record<string, ReactElement>> = {
+  bluepeak: <WalletIcon />,
+  everfield: <CurrencyDollarIcon />,
+  northline: <ChartBarIcon />,
+}
+
+export const withItemIcons = (found: readonly CrmWidget5Item[] = []) =>
+  found.map((item) => ({ ...item, icon: itemIcons[item.id] }))

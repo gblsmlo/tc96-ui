@@ -1,6 +1,6 @@
 import type { DayPickerLocale } from '@daypicker/react'
 import type { ButtonProps } from '@tc96/primitives/button'
-import type { MouseEvent, ReactElement, ReactNode } from 'react'
+import type { MouseEvent, ReactElement, ReactNode, Ref } from 'react'
 import type {
   ViewSettingsFilter,
   ViewSettingsFilterValues,
@@ -32,13 +32,15 @@ export interface RecordGroupProps {
   actionsAlign?: RecordGroupActionsAlign
   /** Shows `actions` only while the group is hovered or focused or their menu is open. A touch screen always shows them. */
   actionsOnHover?: boolean
+  /** Places the chevron after the title and its count (`"end"`, the default) or before the title (`"start"`). */
+  chevron?: 'end' | 'start'
   /** Sets the rows of the group, rendered inside the collapsible body. */
   children?: ReactNode
   /** Adds classes to the section. */
   className?: string
   /** When false, the group has no trigger or chevron and stays open; `open`, `defaultOpen` and `onOpenChange` are ignored. */
   collapsible?: boolean
-  /** Renders a count after the title, hidden while `loading`. */
+  /** Renders a count in a neutral badge after the title, hidden while `loading`. */
   count?: ReactNode
   /** Sets whether an uncontrolled group starts open. */
   defaultOpen?: boolean
@@ -129,6 +131,10 @@ export interface RecordGroupActionMenuProps {
   label: string
   /** Called with the `id` of the chosen item, and with the option chosen in an item with `options`. */
   onSelect: (id: string, value?: string) => void
+  /** Calls `onSelect` after the menu closed, for commands that move the focus, to a field for example: an open menu takes it back. */
+  selectOnClose?: boolean
+  /** Gives the button that opens the menu, to return the focus to it. */
+  triggerRef?: Ref<HTMLButtonElement>
 }
 
 export type RecordGroupFilterOption = ViewSettingsOption
@@ -169,7 +175,7 @@ export interface RecordGroupItemProps {
   href?: string
   /** Renders an icon before the title. */
   leading?: ReactNode
-  /** Renders text at the end of the row that describes it, such as a date, an amount or a `RecordStatusBadge`; it opens the row like the title does. */
+  /** Renders text at the end of the row that describes it, such as a date, an amount or a `StatusBadge`; it opens the row like the title does. */
   meta?: ReactNode
   /** Called when the row opens; without `href` or `render` the title is a button that covers the row. */
   onClick?: (event: MouseEvent<HTMLElement>) => void
@@ -183,13 +189,23 @@ export interface RecordGroupItemProps {
   trailingOnHover?: boolean
 }
 
-export interface RecordStatusBadgeProps {
-  /** Sets the text of the badge. */
-  children: ReactNode
-  /** Adds classes to the badge. */
+export interface RecordGroupCollapsibleItemProps {
+  /** Sets the sub-items, one `RecordGroupItem` each. */
+  children?: ReactNode
+  /** Adds classes to the item. */
   className?: string
-  /** Sets a custom color; without it the badge is neutral. */
-  color?: string
+  /** Sets whether an uncontrolled item starts open; it starts closed by default. */
+  defaultOpen?: boolean
+  /** Renders text at the end of the row that describes it: a `StatusBadge`, then a date or an amount. */
+  meta?: ReactNode
+  /** Called when the item asks to open or close. */
+  onOpenChange?: (open: boolean) => void
+  /** Controls whether the item is open. */
+  open?: boolean
+  /** Sets the subject of the row, the button that opens and closes the sub-items. */
+  title: ReactNode
+  /** Renders controls after `meta`; each carries its own accessible name and does not fold the item. */
+  trailing?: ReactNode
 }
 
 export interface RecordGroupSubgroupProps {
@@ -260,6 +276,8 @@ export interface RecordGroupViewLabels {
   itemActions: string
   /** Names the checkbox of a list item, followed by the item title. */
   itemCheck?: string
+  /** Shows inside a list item whose `items` is empty. */
+  itemEmpty?: string
   /** Names the status announced while `loading`. */
   loading: string
   /** Shows when the active filters leave nothing to list. */
@@ -279,6 +297,8 @@ export interface RecordGroupViewProps<
   className?: string
   /** When false, the group has no trigger and stays open. */
   collapsible?: boolean
+  /** Places the chevron after the title (`"end"`, the default) or before it (`"start"`). */
+  chevron?: 'end' | 'start'
   /** Replaces the count of a list, such as the total when only one page is loaded; `false` hides it. */
   count?: number | false
   /** Sets whether an uncontrolled group starts open. */

@@ -1,0 +1,53 @@
+{
+  "block": "data/crm/crm-4",
+  "domains": ["saas"],
+  "nodes": [
+    {
+      "id": "Crm4",
+      "from": "@tc96/blocks/data/crm/crm-4"
+    },
+    {
+      "id": "Collection",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "TextProperty",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "PersonProperty",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "SelectProperty",
+      "from": "@tc96/patterns"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "Crm4",
+      "child": "Collection",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Crm4",
+      "child": "TextProperty",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Crm4",
+      "child": "PersonProperty",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Crm4",
+      "child": "SelectProperty",
+      "slot": "children",
+      "cardinality": "many"
+    }
+  ],
+  "reference": "blocks-data-crm--crm-4"
+}

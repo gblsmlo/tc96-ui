@@ -193,7 +193,7 @@ O gatilho da agregação no rodapé é um `Button` `ghost`, com `bg-accent` no h
 
 ### `Inbox`
 
-Vencimento em tom de atenção no bloco `Blocks/Data/Inbox`, medido em 2026-12-09 nas cores computadas da story `Inbox` (texto 4,5:1). Na linha selecionada, `--warning-foreground` puro fica em 4,41:1 sobre o fundo da seleção no claro e reprova no axe; ali o texto passa a ser `--warning-foreground` misturado a 90% com `--foreground`, como no `RecordStatusBadge`, sem mudar token. Claro: 4,82:1 em repouso e 4,97:1 na linha selecionada. Escuro: 10,15:1 e 9,54:1. O tom de erro (`--destructive-foreground`) não muda: 6,15:1 e 5,63:1 no claro, 6,05:1 e 5,47:1 no escuro.
+Vencimento em tom de atenção no bloco `Blocks/Data/Inbox`, medido em 2026-12-09 nas cores computadas da story `Inbox` (texto 4,5:1). Na linha selecionada, `--warning-foreground` puro fica em 4,41:1 sobre o fundo da seleção no claro e reprova no axe; ali o texto passa a ser `--warning-foreground` misturado a 90% com `--foreground`, sem mudar token. Claro: 4,82:1 em repouso e 4,97:1 na linha selecionada. Escuro: 10,15:1 e 9,54:1. O tom de erro (`--destructive-foreground`) não muda: 6,15:1 e 5,63:1 no claro, 6,05:1 e 5,47:1 no escuro.
 
 ### `Documents1`
 
@@ -215,11 +215,11 @@ Itens que abrem e subgrupos (`RecordGroupItem`, `RecordGroupSubgroup`): contrast
 
 Variante `inset`: contraste medido sobre o `card` do tema (alfa do hover composto sobre o card): claro, título 15,17:1, ícone 5,73:1, valor da propriedade em `plain` 15,17:1, nome do link 15,17:1 e 13,91:1 sobre o hover, `meta` 5,73:1 e 5,25:1, anel 4,74:1; escuro, nome 15,23:1 e 13,67:1, `meta` 5,07:1 e 4,55:1 sobre o hover, o par de menor margem, e anel 3,50:1.
 
-Invólucro de `card` e `inset`: contraste medido nas cores computadas da story `Card`, com o fundo do invólucro composto sobre o `background` do tema: claro, rótulo (`muted-foreground`) 5,16:1, valor e título (`foreground`) 13,66:1; escuro, rótulo 4,94:1, valor e título 14,84:1.
+Invólucro de `card` e `inset`: o `Card` do tema desde 2026-12-27, medido no Twincan sobre o `card`: claro, rótulo (`muted-foreground`) 5,73:1, valor e título (`foreground`) 15,17:1; escuro, rótulo 5,07:1, valor e título 15,23:1.
 
-Métricas (`RecordGroupMetrics`): contraste medido na story `Usages/Indicators` (hoje o bloco `Blocks/Records/Record Group/Metrics/RecordGroupMetrics1`, com o mesmo conteúdo) sobre o `card` do tema do exemplo: rótulo e `target` (`muted-foreground`) 5,73:1 no claro e 5,07:1 no escuro; indicador do `Meter` (`primary`) 15,17:1 e 11,00:1 contra o card.
+Métricas (`RecordGroupMetrics`): contraste medido em 2026-12-27 no Twincan, com o `muted` do bloco composto sobre o `card`: rótulo e `target` (`muted-foreground`) 5,25:1 no claro e 4,54:1 no escuro, o par de menor margem; valor (`card-foreground`) 13,91:1 e 13,64:1; indicador (`primary`) 13,91:1 e 13,64:1 contra o bloco.
 
-`RecordStatusBadge`: o texto é `color` misturado a 90% com `--foreground` sobre o fundo de `color` a 8%, sem mudar token. Com `--warning-foreground` no claro, calculado sobre o `background` do tema: 4,95:1 (4,31:1 com a cor pura, medido pelo axe na usage `Versions`, hoje o bloco `RecordGroupDocuments2`). As stories `Finance …` de `Patterns/RecordGroup/Layouts`, o bloco `RecordGroupDocuments2` e a story `StatusBadgeKeepsOneHeightInEveryVariant` de `Patterns/RecordGroup/Measures` passam no axe no claro e no escuro; as demais razões não foram medidas.
+`StatusBadge` substituiu o `RecordStatusBadge` no Record Group em 2026-12-27; o fundo é a cor do status a 4% (8% no escuro) e o texto é a cor misturada a 60% com `--foreground`. Medido em 2026-12-27 nos 53 presets, sobre a página e o card: no Twincan o mínimo é 7,5:1; 8 de 530 combinações ficam abaixo de 4,5:1, em `kodama-grove`, `doom-64`, `bubblegum` e `retro-arcade`. As stories de `Patterns/RecordGroup` passam no axe.
 
 `actionsAlign`: contraste medido no botão `ghost` da versão apagada: texto 14,52:1 no claro e 16,03:1 no escuro; no hover (`bg-accent` sobre o fundo) 13,30:1 e 14,49:1; anel de foco 4,54:1 e 3,69:1.
 
@@ -305,7 +305,7 @@ O viewport do `AnchoredToastProvider` se chama `Anchored notifications`, porque 
 
 ### `chats-panel`
 
-Contraste: a hora e a prévia lida usam `muted-foreground`, que sobre a linha selecionada no painel do `card` ficava em 4,46:1 no escuro; na linha selecionada ou com hover elas passam a `accent-foreground/72`, com 5,48:1 (claro) e 7,67:1 (escuro) no painel e 5,66:1 e 8,15:1 em `plain`, e o nome fica em 12,53:1 e 13,38:1.
+Contraste: a hora e a prévia lida usam `muted-foreground`, que sobre a linha selecionada no painel do `card` ficava em 4,46:1 no escuro; na linha selecionada ou com hover elas passam a `accent-foreground/72`, com 5,66:1 (claro) e 8,15:1 (escuro) em `plain`. No `card`, que desde 2026-12-27 é o `Card` do tema, medido no Twincan: 5,81:1 e 7,76:1 na linha selecionada, o nome dela em 13,91:1 e 13,64:1, e `muted-foreground` fora da seleção em 5,73:1 e 5,07:1.
 
 ### `wizard`
 

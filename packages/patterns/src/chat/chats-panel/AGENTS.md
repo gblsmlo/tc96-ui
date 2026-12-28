@@ -57,10 +57,10 @@ Loading:
 | `data-slot="chats-panel-item-trigger"`, `chats-panel-item-avatar`, `chats-panel-item-channel`, `chats-panel-item-name`, `chats-panel-item-time`, `chats-panel-item-preview` | the interactive element and its parts |
 | `data-slot="chats-panel-skeleton"`, `chats-panel-item-skeleton`, `data-width` | the `output`, each row and each width-sized bar |
 
-- The shell copies the `RecordGroup` one: `Card` with `bg-muted/72 shadow-none before:hidden` (`chatsPanelShellClassName`), plus `min-h-0 flex-1 overflow-hidden` so the body scrolls inside it. The border and radius stay the `Card`'s.
+- The shell is the plain `Card`, with its fill, border and shadow, the same surface as `RecordGroup` and `Widget` (owner, 2026-12-27; before, a flat muted panel). `chatsPanelShellClassName` adds only `min-h-0 flex-1 overflow-hidden`, so the body scrolls inside it.
 - The header is `ps-4 pe-2` in every variant, so the title lines up with the avatars (list gutter `px-2` plus row `px-2`). The body is `px-2 pb-2` in `plain` and `card` and `p-2` in `inset`, where the body starts at the top edge of the panel.
-- The selected and hovered row is `bg-accent`. On it, the time and the read preview switch from `muted-foreground` to `accent-foreground/72` (`chatsPanelMutedTextClassName`, through `group/chats-panel-item`), because `muted-foreground` on the accent over the muted panel measured 4.46:1 in dark. The ratios are in `docs/architecture/tc96-ui.md`.
-- The unread `Badge` (`-end-1 -top-1`) and the channel mark (`-end-1 -bottom-1`, a `size-4` round `img` with `object-contain` on `bg-background`) carry `outline-2 outline-background`, which reads as a cut-out on the page; on the muted panel the ring is about 3% lighter than the surface.
+- The selected and hovered row is `bg-accent`. On it, the time and the read preview switch from `muted-foreground` to `accent-foreground/72` (`chatsPanelMutedTextClassName`, through `group/chats-panel-item`), because `muted-foreground` on the accent over the former muted panel measured 4.46:1 in dark. The ratios are in `docs/accessibility.md`.
+- The unread `Badge` (`-end-1 -top-1`) and the channel mark (`-end-1 -bottom-1`, a `size-4` round `img` with `object-contain` on `bg-background`) carry `outline-2 outline-background`, which reads as a cut-out on the page; on the card the ring takes the page color, close to the surface.
 - Width sizes are a `cva` axis (`chatsPanelSkeletonWidthVariants`): `sm` `w-16`, `md` `w-24`, `lg` `w-32`, `xl` `w-44`. The time bar is always `sm`.
 
 ## Verify

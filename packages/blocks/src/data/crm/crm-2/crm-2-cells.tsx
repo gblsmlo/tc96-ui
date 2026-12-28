@@ -15,11 +15,7 @@ import { DateProperty } from '@tc96/patterns/properties/display/date/date-proper
 import { TextProperty } from '@tc96/patterns/properties/display/text/text-property'
 import { DataCollectionListRow } from '../../shared/collection/data-collection-record-parts'
 import { DataOwner, DataSelect } from '../../shared/properties/data-properties'
-import {
-  CrmKanbanCard,
-  CrmPartyKindProperty,
-  useOnCrmCard,
-} from '../shared/crm-kanban-card'
+import { CrmKanbanCard, useOnCrmCard } from './crm-2-card'
 import type { crm2Definition } from './crm-2-definition'
 import {
   activeCrmLeadsStageOf,
@@ -44,18 +40,23 @@ export function CrmLeadsTitleCell({ record }: CrmLeadsCellProps) {
   return <span className="block truncate font-medium">{record.title}</span>
 }
 
-/** Renders whether a lead is a person or a company. */
-export function CrmLeadsKindCell({ labels, record, texts }: CrmLeadsCellProps) {
+/** Renders the company of a lead, or `texts.noCompany`. */
+export function CrmLeadsCompanyCell({
+  labels,
+  record,
+  texts,
+}: CrmLeadsCellProps) {
   return (
-    <CrmPartyKindProperty
-      ariaLabel={labels.columns.kind}
-      texts={texts}
-      value={record.kind}
+    <TextProperty
+      ariaLabel={labels.columns.company}
+      labels={{ fallback: texts.noCompany }}
+      value={record.company}
+      variant="plain"
     />
   )
 }
 
-/** Renders the contact of a lead, or `texts.noContact`. */
+/** Renders the main contact of a lead, or `texts.noContact`. */
 export function CrmLeadsContactCell({
   labels,
   record,
@@ -205,6 +206,34 @@ export function CrmLeadsNextActionCell({
   )
 }
 
+function LeadDate({
+  ariaLabel,
+  fallback,
+  overdue = false,
+  value,
+  ...format
+}: Readonly<{
+  ariaLabel: string
+  fallback: string
+  locale: string
+  overdue?: boolean
+  timeZone?: string
+  value: string | null
+}>) {
+  const onCard = useOnCrmCard()
+  return (
+    <DateProperty
+      {...format}
+      ariaLabel={ariaLabel}
+      className={onCard ? '[&_[data-slot=property-icon]]:hidden' : undefined}
+      isOverdue={value !== null && overdue}
+      labels={{ fallback }}
+      value={value}
+      variant="plain"
+    />
+  )
+}
+
 /** Renders the date of the next action, marked when overdue. */
 export function CrmLeadsDeadlineCell({
   labels,
@@ -213,17 +242,34 @@ export function CrmLeadsDeadlineCell({
   texts,
   timeZone,
 }: CrmLeadsCellProps) {
-  const onCard = useOnCrmCard()
   return (
-    <DateProperty
+    <LeadDate
       ariaLabel={labels.columns.nextActionAt}
-      className={onCard ? '[&_[data-slot=property-icon]]:hidden' : undefined}
-      isOverdue={Boolean(record.nextActionAt && record.nextActionOverdue)}
-      labels={{ fallback: texts.noDeadline }}
+      fallback={texts.noDeadline}
       locale={locale}
+      overdue={record.nextActionOverdue}
       timeZone={timeZone}
       value={record.nextActionAt}
-      variant="plain"
+    />
+  )
+}
+
+/** Renders the day the lead is expected to close, marked when it is late. */
+export function CrmLeadsCloseDateCell({
+  labels,
+  locale,
+  record,
+  texts,
+  timeZone,
+}: CrmLeadsCellProps) {
+  return (
+    <LeadDate
+      ariaLabel={labels.columns.closeDate}
+      fallback={texts.noCloseDate}
+      locale={locale}
+      overdue={record.closeDateOverdue}
+      timeZone={timeZone}
+      value={record.closeDate}
     />
   )
 }
@@ -259,7 +305,7 @@ export function CrmLeadsListRow({
   )
 }
 
-/** Renders a lead as the kanban card of the CRM blocks; a lead that may not be edited keeps its owner. */
+/** Renders a lead as the kanban card; a lead that may not be edited keeps its owner. */
 export function CrmLeadsKanbanCard({
   fields,
   labels,

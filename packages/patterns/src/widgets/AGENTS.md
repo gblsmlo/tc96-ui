@@ -31,7 +31,7 @@ Surface and regions:
 - `Widget` wraps its children in the panel: a caller writes no `CardHeader` or `CardPanel`.
 - The header exists only with `title`. It holds the title with the optional `description` under it (tested in both variants), `action`, then the ellipsis menu of `actions`; the three props are optional and the menu renders only with all of them (`actions` not empty), so a block passes its own optional props straight through; `actionsLabel` has no default.
 - A widget sets no width (owner, 2026-12-25): only `min-w-0`, so it shrinks with the column, and the container or the canvas decides how wide it is (tested). The consumer's `className` wins.
-- `density` is the only scale prop, default `comfortable`: it sets the inner space of the card and the gap between rows (`widget-scale.ts`).
+- `density` is the only scale prop, default `comfortable`: it sets the inner space of the card, the gap between rows and the size of the title in the `card` variant (`widget-scale.ts`): 14px in `compact`, the title of a `RecordGroup`, so both line up in one column (owner, 2026-12-27), and 16px in the others.
 - `tone="inverted"` wraps the widget in `<div className="dark contents">` and sets `data-tone` on the root; the dark palette comes from the consumer's theme, not from the pattern.
 
 Composition inside a widget:
@@ -66,7 +66,7 @@ No class is keyed on a `data-*` attribute (no `data-*:` or `group-data-*:` varia
 | `data-direction="up\|down\|flat"` | `[data-slot=trend-indicator]` |
 | `data-empty` | `[data-slot=progress-ring]` |
 
-- `Card` and `CardFrame` own border and shadow, and `Card` reads its radius from `--card-radius`. The `card` variant adds only `min-w-0` and `border-transparent`; the `frame` variant only `min-w-0`. The border is transparent, not `border-0`, so the fill area keeps its 1px inset and the `before:` highlight corner stays aligned. `border-transparent` is a neutral override. Borderless widgets separate from the page at about 1.04:1 light and 1.05:1 dark; that is a consumer token note (`--card` or shadow), not a pattern fix.
+- `Card` and `CardFrame` own border and shadow, and `Card` reads its radius from `--card-radius`. Both variants add only `min-w-0`. The `card` variant keeps the border of `Card` (owner, 2026-12-27; it was transparent before): `--card` and `--background` are both white in some presets, and the shadow alone does not draw the edge.
 - Text classes come from `widgetTextClassName`, and the main value from `widgetValueClassName`, one whole string per density: joining a size class after `leading-tight` through `cn` would drop the line height.
 - Colors only from theme tokens and the `--chart-1` to `--chart-5` variables, never palette classes. An item without `color` gets `var(--chart-${(index % 5) + 1})`.
 

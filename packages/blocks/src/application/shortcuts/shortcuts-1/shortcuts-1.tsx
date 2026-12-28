@@ -90,7 +90,7 @@ export function Shortcuts1({
         {shortcuts.map((shortcut) => (
           <li className="min-w-0" key={shortcut.id}>
             <Card
-              className="h-full min-w-0 border-transparent"
+              className="h-full min-w-0"
               data-shortcut={shortcut.id}
               render={<div />}
             >

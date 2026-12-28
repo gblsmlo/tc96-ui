@@ -2,9 +2,7 @@ import {
   ArrowBendUpLeftIcon,
   ArrowCounterClockwiseIcon,
   ArrowSquareOutIcon,
-  DotsThreeIcon,
   FileTextIcon,
-  PaperclipIcon,
 } from '@phosphor-icons/react'
 import type { Decorator } from '@storybook/react-vite'
 import {
@@ -18,23 +16,27 @@ import {
   type ActivityValue,
   defaultActivityValue,
   defineActivity,
+  type RecordGroupActionMenuItem,
 } from '@tc96/patterns'
-import { Avatar, AvatarFallback } from '@tc96/primitives/avatar'
-import { Button } from '@tc96/primitives/button'
-import { Checkbox } from '@tc96/primitives/checkbox'
-import { Textarea } from '@tc96/primitives/textarea'
-import { type ReactNode, useRef, useState } from 'react'
+import { Avatar, AvatarFallback, AvatarImage } from '@tc96/primitives/avatar'
+import { useRef, useState } from 'react'
+import gmail from '@thesvg/icons/gmail'
+import googleCalendar from '@thesvg/icons/google-calendar'
+import whatsapp from '@thesvg/icons/whatsapp'
+import { avatarUrl } from '../../test-utils/avatar-url.ts'
+import { CommentComposer } from './comment-composer.tsx'
 
 const schema = defineActivity({
   version: 1,
   labels: {
     title: 'Atividade',
-    filter: 'Filtrar e ordenar',
+    filter: 'Filtrar, agrupar e ordenar',
     filterSection: 'Filtrar',
     clearFilters: 'Limpar filtros',
     commented: 'comentou',
     edited: 'editado',
     empty: 'Nenhuma atividade',
+    entryActions: 'Ações',
     kind: { action: 'Ações', comment: 'Comentários', connector: 'Conectores' },
   },
   connectors: [
@@ -56,6 +58,16 @@ const schema = defineActivity({
     { id: 'actor', label: 'Pessoa', allLabel: 'Todas' },
     { id: 'connector', label: 'Conector', allLabel: 'Todos' },
   ],
+  groupBy: {
+    label: 'Agrupar por',
+    options: [
+      { value: 'none', label: 'Nenhum' },
+      { value: 'day', label: 'Dia' },
+      { value: 'actor', label: 'Pessoa' },
+      { value: 'kind', label: 'Tipo' },
+    ],
+    default: 'none',
+  },
   sort: {
     label: 'Ordenar',
     options: [
@@ -80,12 +92,14 @@ const people = [
 
 const marina = {
   id: 'marina',
+  imageUrl: avatarUrl('Marina Alves'),
   kind: 'person',
   label: 'Marina Alves',
 } as const
 
 const rafael = {
   id: 'rafael',
+  imageUrl: avatarUrl('Rafael Souza'),
   kind: 'person',
   label: 'Rafael Souza',
 } as const
@@ -182,7 +196,7 @@ const actorIdOf = (entry: ActivityStoryEntry) =>
       ? entry.actor.connector
       : entry.actor.id
 
-export function applyValue(
+function applyValue(
   items: readonly ActivityStoryEntry[],
   value: ActivityValue<ActivitySchema>,
 ): readonly ActivityStoryEntry[] {
@@ -234,57 +248,35 @@ function CommentBody({ entry }: Readonly<{ entry: ActivityCommentEntry }>) {
   )
 }
 
-const iconButton = (label: string, icon: ReactNode) => (
-  <Button aria-label={label} size="icon-sm" variant="ghost">
-    {icon}
-  </Button>
-)
-
-function trailingOf(entry: ActivityStoryEntry): ReactNode {
-  switch (entry.id) {
-    case 'comment':
-      return (
-        <>
-          {iconButton('Responder', <ArrowBendUpLeftIcon aria-hidden="true" />)}
-          {iconButton('Mais ações', <DotsThreeIcon aria-hidden="true" />)}
-        </>
-      )
-    case 'gmail':
-      return iconButton(
-        'Abrir no Gmail',
-        <ArrowSquareOutIcon aria-hidden="true" />,
-      )
-    case 'status':
-      return (
-        <Button size="sm" variant="outline">
-          Desfazer
-        </Button>
-      )
-    case 'calendar':
-      return (
-        <Button size="sm" variant="outline">
-          <ArrowCounterClockwiseIcon aria-hidden="true" />
-          Tentar de novo
-        </Button>
-      )
-    case 'whatsapp':
-      return (
-        <Button size="sm" variant="outline">
-          Cancelar
-        </Button>
-      )
-    default:
-      return undefined
-  }
+const replyAction = {
+  icon: ArrowBendUpLeftIcon,
+  id: 'reply',
+  label: 'Responder',
 }
 
-function leadingOf(entry: ActivityStoryEntry): ReactNode {
-  return entry.id === 'task' ? (
-    <Checkbox aria-label="Revisar petição inicial" defaultChecked />
-  ) : undefined
+const entryActions: Readonly<
+  Record<string, readonly RecordGroupActionMenuItem[]>
+> = {
+  calendar: [
+    { icon: ArrowCounterClockwiseIcon, id: 'retry', label: 'Tentar de novo' },
+  ],
+  comment: [
+    replyAction,
+    { destructive: true, id: 'remove', label: 'Excluir comentário' },
+  ],
+  gmail: [{ icon: ArrowSquareOutIcon, id: 'open', label: 'Abrir no Gmail' }],
+  status: [{ id: 'undo', label: 'Desfazer' }],
+  whatsapp: [{ id: 'cancel', label: 'Cancelar envio' }],
 }
+
+const actionsOf = (entry: ActivityStoryEntry) => entryActions[entry.id]
+
+const noop = () => undefined
+
+const brands = { gmail, 'google-calendar': googleCalendar, whatsapp }
 
 export const activityArgs = {
+  brands,
   entries,
   now,
   people,
@@ -312,12 +304,13 @@ export function FilterableFeed({
 
   return (
     <ActivityFeed
+      brands={brands}
       locale="pt-BR"
+      entryActions={actionsOf}
       now={now}
+      onEntryAction={noop}
       people={people}
       renderBody={(entry) => <CommentBody entry={entry} />}
-      renderLeading={leadingOf}
-      renderTrailing={trailingOf}
       schema={typedSchema}
       timeZone={timeZone}
       {...props}
@@ -351,33 +344,28 @@ const threadEntries: readonly ActivityStoryEntry[] = entries.map((entry) =>
 )
 
 const ComposerAvatar = () => (
-  <Avatar aria-hidden="true">
+  <Avatar aria-hidden="true" size="sm">
+    <AvatarImage alt="" src={rafael.imageUrl} />
     <AvatarFallback>RS</AvatarFallback>
   </Avatar>
 )
 
+const placeholder = 'Escreva um comentário. Use @ para mencionar.'
+
 export const commentComposer = (
-  <ActivityComposer
-    leading={<ComposerAvatar />}
-    render={<form onSubmit={(event) => event.preventDefault()} />}
-  >
-    <Textarea
-      aria-label="Comentário"
-      placeholder="Escreva um comentário. Use @ para mencionar."
-      rows={2}
+  <ActivityComposer leading={<ComposerAvatar />}>
+    <CommentComposer
+      attach
+      onSend={() => true}
+      people={people}
+      placeholder={placeholder}
     />
-    <div className="mt-2 flex items-center gap-1">
-      {iconButton('Anexar arquivo', <PaperclipIcon aria-hidden="true" />)}
-      <Button className="ms-auto" size="sm" type="submit">
-        Comentar
-      </Button>
-    </div>
   </ActivityComposer>
 )
 
 export function ThreadFeed() {
   const [quoted, setQuoted] = useState<ActivityCommentEntry>()
-  const field = useRef<HTMLTextAreaElement>(null)
+  const field = useRef<HTMLDivElement>(null)
   const quote = (entry: ActivityCommentEntry) => {
     setQuoted(entry)
     field.current?.focus()
@@ -386,17 +374,7 @@ export function ThreadFeed() {
     <FilterableFeed
       locale="pt-BR"
       composer={
-        <ActivityComposer
-          leading={<ComposerAvatar />}
-          render={
-            <form
-              onSubmit={(event) => {
-                event.preventDefault()
-                setQuoted(undefined)
-              }}
-            />
-          }
-        >
+        <ActivityComposer leading={<ComposerAvatar />}>
           {quoted ? (
             <ActivityComposerQuote
               actor={quoted.actor.label}
@@ -406,36 +384,24 @@ export function ThreadFeed() {
               {quoted.body}
             </ActivityComposerQuote>
           ) : null}
-          <Textarea
-            aria-label="Comentário"
-            placeholder="Escreva um comentário. Use @ para mencionar."
-            ref={field}
-            rows={2}
+          <CommentComposer
+            inputRef={field}
+            onSend={() => {
+              setQuoted(undefined)
+              return true
+            }}
+            people={people}
+            placeholder={placeholder}
           />
-          <div className="mt-2 flex items-center gap-1">
-            <Button className="ms-auto" size="sm" type="submit">
-              Comentar
-            </Button>
-          </div>
         </ActivityComposer>
       }
       entries={threadEntries}
-      renderBody={(entry) => (
-        <>
-          <CommentBody entry={entry} />
-          <button
-            aria-label={`Responder a ${entry.actor.label}`}
-            className="mt-1 inline-flex min-h-6 items-center font-medium text-muted-foreground text-xs underline-offset-4 outline-none hover:text-foreground hover:underline focus-visible:ring-2 focus-visible:ring-ring"
-            onClick={() => quote(entry)}
-            type="button"
-          >
-            Responder
-          </button>
-        </>
-      )}
-      renderTrailing={(entry) =>
-        entry.kind === 'comment' ? undefined : trailingOf(entry)
+      entryActions={(entry) =>
+        entry.kind === 'comment' ? [replyAction] : actionsOf(entry)
       }
+      onEntryAction={(entry) => {
+        if (entry.kind === 'comment') quote(entry)
+      }}
     />
   )
 }

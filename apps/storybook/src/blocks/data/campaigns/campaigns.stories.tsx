@@ -7,6 +7,10 @@ import {
   Campaigns2 as Campaigns2Block,
   type Campaigns2Props,
 } from '@tc96/blocks/data/campaigns/campaigns-2'
+import {
+  Campaigns3 as Campaigns3Block,
+  type Campaigns3Props,
+} from '@tc96/blocks/data/campaigns/campaigns-3'
 import { fn } from 'storybook/test'
 import { metaComponent } from '../../../test-utils/meta-component.ts'
 import { campaigns, pageSize } from './fixtures/campaigns.ts'
@@ -14,8 +18,11 @@ import { campaigns1DefinitionPtBr } from './fixtures/campaigns-1-definition-text
 import { CollectionScreen } from '../shared/collection-screen.tsx'
 import { storedStory } from '../shared/stored-story.ts'
 import { metaCampaigns } from './fixtures/campaigns-2.ts'
+import { marketingCampaigns } from './fixtures/campaigns-3.ts'
+import { Campaigns3Screen } from './fixtures/campaigns-3-screen.tsx'
 import {
   campaignsResource,
+  marketingCampaignsResource,
   metaCampaignsResource,
 } from './fixtures/campaigns-api.ts'
 
@@ -65,6 +72,7 @@ export function CampaignsScreen({ campaigns, page, state, onStateChange, onActio
   ),
   subcomponents: {
     Campaigns2: metaComponent<Campaigns2Props>(Campaigns2Block),
+    Campaigns3: metaComponent<Campaigns3Props>(Campaigns3Block),
   },
   title: 'Blocks/Data/Campaigns',
 } satisfies Meta<Campaigns1Props>
@@ -102,5 +110,18 @@ export const Campaigns2: StoryObj<Campaigns2Props> = {
       locale="pt-BR"
       resource={metaCampaignsResource}
     />
+  ),
+}
+
+export const Campaigns3: StoryObj<Campaigns3Props> = {
+  ...storedStory(marketingCampaignsResource),
+  args: {
+    onAction: fn(),
+    onStateChange: fn(),
+    records: marketingCampaigns,
+  },
+  name: 'Campaigns3',
+  render: ({ onAction, onStateChange }) => (
+    <Campaigns3Screen onAction={onAction} onStateChange={onStateChange} />
   ),
 }

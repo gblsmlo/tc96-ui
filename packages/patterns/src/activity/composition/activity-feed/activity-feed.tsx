@@ -2,14 +2,14 @@
 
 import { defaultDateLocale } from '@tc96/core/helpers/date'
 import { Badge } from '@tc96/primitives/badge'
-import { Button } from '@tc96/primitives/button'
 import { Skeleton } from '@tc96/primitives/skeleton'
 import { cn } from '@tc96/utils'
-import { type ReactElement, useRef } from 'react'
+import { type ReactElement, useRef, useState } from 'react'
 import {
   formatCollectionText,
   pluralCollectionText,
 } from '../../../collection/lib/resolve-collection-texts'
+import { RecordGroupShell } from '../../../record-group/components/record-group-shell'
 import { ActivityEntryItem } from '../../components/activity-entry-item'
 import { ActivityUpdates } from '../../components/activity-updates'
 import type {
@@ -22,40 +22,45 @@ import { useActivityValue } from '../../hooks/use-activity-value'
 import {
   activityActorLabels,
   splitActivityRuns,
-  splitUnreadActivities,
+  unreadActivityIds,
 } from '../../lib/activity-runs'
+import { groupActivitiesBy } from '../../lib/activity-groups'
 import { groupActivitiesByDay } from '../../lib/activity-schema'
 import { ActivityDayLabelContext } from '../../store/activity-title'
-import { Activity } from '../activity/activity'
 import { ActivityFilter } from '../activity-filter/activity-filter'
 import { ActivityGroup } from '../activity-group/activity-group'
-import { ActivityHeader } from '../activity-header/activity-header'
 import { ActivityItem } from '../activity-item/activity-item'
 
 const loadingRows = ['first', 'second', 'third'] as const
 
-/** The whole feed of a record from a schema, the entries and a value: the header with the title, the count and the filter popover, one `ActivityGroup` per day in the order received, an `ActivityItem` per entry and the composer. With `seenAt` what is new has its own group and a count after the title, and with `foldUpdates` the updates between comments take one line. It never filters or sorts: the consumer applies the value it receives to the entries it passes. It is controlled with `value`, or keeps its own value from `defaultValue`. */
+/** The whole feed of a record from a schema, the entries and a value: the shell of a `RecordGroup` with the title, the count and the filter popover, one `ActivityGroup` per day, person or kind (`groupBy` of the value) in the order received, an `ActivityItem` per entry and the composer. With `seenAt` what is new has a count after the title and, in the menus of the header and of its entries, the commands that mark it as read, and with `foldUpdates` the updates between comments take one line. With `collapsible` the title shows and hides everything under the header, and what was being written stays. It never filters or sorts: the consumer applies the value it receives to the entries it passes. It is controlled with `value`, or keeps its own value from `defaultValue`. */
 export function ActivityFeed<D extends ActivityDefinition>({
   actions,
+  brands,
   className,
+  collapsible = false,
   collapsibleGroups = false,
   commentVariant,
   composer,
   count,
+  defaultOpen = true,
   defaultValue,
   entries,
+  entryActions,
   foldUpdates = false,
+  footer,
   icons,
   loading = false,
   locale = defaultDateLocale,
   now: nowProp,
+  onEntryAction,
+  onMarkEntryRead,
   onMarkRead,
   onValueChange,
   people,
+  readIds,
   renderBody,
-  renderLeading,
   renderReply,
-  renderTrailing,
   schema,
   seenAt,
   timeZone,
@@ -64,6 +69,7 @@ export function ActivityFeed<D extends ActivityDefinition>({
   viewerId,
 }: Readonly<ActivityFeedProps<D>>): ReactElement {
   const root = useRef<HTMLElement>(null)
+  const [open, setOpen] = useState(defaultOpen)
   const now = useActivityNow(nowProp)
   const [value, setValue] = useActivityValue(
     schema,
@@ -72,31 +78,36 @@ export function ActivityFeed<D extends ActivityDefinition>({
     onValueChange,
   )
   const { labels } = schema
-  const {
-    after,
-    before,
-    count: unreadCount,
-    unread,
-  } = splitUnreadActivities(
-    entries,
-    labels.unread ? seenAt : undefined,
-    viewerId,
-  )
+  const groupBy = value.groupBy ?? schema.groupBy?.default ?? 'day'
+  const unreadIds = unreadActivityIds(entries, seenAt, viewerId, readIds)
+  const unreadCount = unreadIds.size
   const resolvedCommentVariant =
     commentVariant ?? schema.comment?.variant ?? 'plain'
 
+  const markEntryRead = (entry: ActivityEntry<D>) => {
+    // The menu leaves with its last command, and the focus would leave with it.
+    root.current?.focus({ preventScroll: true })
+    onMarkEntryRead?.(entry)
+  }
+
   const renderEntry = (entry: ActivityEntry<D>) => (
     <ActivityEntryItem
+      brands={brands}
       commentVariant={resolvedCommentVariant}
       entry={entry}
+      entryActions={entryActions}
       icons={icons}
       key={entry.id}
       locale={locale}
       now={now}
+      onEntryAction={onEntryAction}
+      onMarkRead={
+        onMarkEntryRead && unreadIds.has(entry.id)
+          ? () => markEntryRead(entry)
+          : undefined
+      }
       renderBody={renderBody}
-      renderLeading={renderLeading}
       renderReply={renderReply}
-      renderTrailing={renderTrailing}
       schema={schema}
       timeZone={timeZone}
     />
@@ -135,6 +146,28 @@ export function ActivityFeed<D extends ActivityDefinition>({
       </ActivityGroup>
     ))
 
+  const renderUndated = (list: readonly ActivityEntry<D>[]) => (
+    <ActivityDayLabelContext.Provider value={false}>
+      {renderEntries(list)}
+    </ActivityDayLabelContext.Provider>
+  )
+
+  const renderGroups = (list: readonly ActivityEntry<D>[]) => {
+    if (list.length === 0) return null
+    if (groupBy === 'day') return renderDays(list)
+    if (groupBy === 'none')
+      return <ActivityGroup>{renderEntries(list)}</ActivityGroup>
+    return groupActivitiesBy(schema, list, groupBy).map((group) => (
+      <ActivityGroup
+        collapsible={collapsibleGroups}
+        key={group.key}
+        label={group.label}
+      >
+        {renderUndated(group.entries)}
+      </ActivityGroup>
+    ))
+  }
+
   const unreadBadge =
     unreadCount > 0 && labels.unreadCount ? (
       <Badge variant="secondary">
@@ -145,80 +178,71 @@ export function ActivityFeed<D extends ActivityDefinition>({
       </Badge>
     ) : null
 
+  const headerActions = (
+    <>
+      {actions}
+      <ActivityFilter
+        icons={icons}
+        onMarkRead={onMarkRead}
+        onValueChange={setValue}
+        people={people}
+        schema={schema}
+        unreadCount={unreadCount}
+        value={value}
+      />
+    </>
+  )
+
   return (
-    <Activity
+    <RecordGroupShell
+      actions={headerActions}
       aria-busy={loading || undefined}
+      chevron="start"
       className={cn('outline-none', className)}
+      collapsible={collapsible}
+      count={loading ? undefined : count}
+      data-slot="activity"
+      keepMounted
+      meta={unreadBadge}
+      onOpenChange={setOpen}
+      open={open}
       ref={root}
-      tabIndex={onMarkRead ? -1 : undefined}
+      tabIndex={onMarkEntryRead ? -1 : undefined}
+      title={labels.title}
       variant={variant}
+      wrap
     >
-      <ActivityHeader
-        count={
-          unreadBadge ? (
-            <span className="flex items-center gap-2">
-              {count}
-              {unreadBadge}
-            </span>
-          ) : (
-            count
-          )
-        }
-        title={labels.title}
-      >
-        {actions}
-        {unreadCount > 0 && onMarkRead && labels.markRead ? (
-          <Button
-            onClick={() => {
-              // The button leaves with the last unread entry, and the focus would leave with it.
-              root.current?.focus({ preventScroll: true })
-              onMarkRead()
-            }}
-            size="sm"
-            variant="ghost"
-          >
-            {labels.markRead}
-          </Button>
+      <div className="flex flex-col gap-4 pt-4 pb-1">
+        {renderGroups(entries)}
+        {entries.length === 0 && loading ? (
+          <ActivityGroup>
+            {loadingRows.map((row) => (
+              <ActivityItem
+                aria-hidden="true"
+                key={row}
+                kind="action"
+                icon={<Skeleton className="size-4" />}
+              >
+                <div className="flex h-8 items-center">
+                  <Skeleton className="h-4 w-2/3" />
+                </div>
+              </ActivityItem>
+            ))}
+          </ActivityGroup>
         ) : null}
-        <ActivityFilter
-          icons={icons}
-          onValueChange={setValue}
-          people={people}
-          schema={schema}
-          value={value}
-        />
-      </ActivityHeader>
-      {renderDays(before)}
-      {unread.length > 0 ? (
-        <ActivityGroup data-unread="" label={labels.unread}>
-          <ActivityDayLabelContext.Provider value={false}>
-            {renderEntries(unread)}
-          </ActivityDayLabelContext.Provider>
-        </ActivityGroup>
-      ) : null}
-      {renderDays(after)}
-      {entries.length === 0 && loading ? (
-        <ActivityGroup>
-          {loadingRows.map((row) => (
-            <ActivityItem
-              aria-hidden="true"
-              key={row}
-              kind="action"
-              leading={<Skeleton className="size-8 rounded-full" />}
-            >
-              <div className="flex h-8 items-center">
-                <Skeleton className="h-4 w-2/3" />
-              </div>
-            </ActivityItem>
-          ))}
-        </ActivityGroup>
-      ) : null}
-      {entries.length === 0 && !loading ? (
-        <p className="text-muted-foreground text-sm" data-slot="activity-empty">
-          {labels.empty}
-        </p>
-      ) : null}
-      {composer}
-    </Activity>
+        {entries.length === 0 && !loading ? (
+          <p
+            className="text-muted-foreground text-sm"
+            data-slot="activity-empty"
+          >
+            {labels.empty}
+          </p>
+        ) : null}
+        {footer && !loading ? (
+          <div data-slot="activity-footer">{footer}</div>
+        ) : null}
+        {composer}
+      </div>
+    </RecordGroupShell>
   )
 }

@@ -44,7 +44,7 @@ Import direction: component → `series-chart.tsx` → `chart-host.tsx` → `lib
 - `Sparkline` without `ariaLabel` is `aria-hidden` and out of the tab order, because the number beside it says the same. With fewer than two points it renders nothing.
 - `BarChart` rounds the outer end of the whole stack only when `stacked`: TanStack Charts throws for `radius.stack: 'outer'` in a grouped layout.
 - `ScatterChart`: point area, not radius, grows with `size`: `sqrtRadiusScale` maps `sqrt(size)` linearly onto `radiusRange`. Equal sizes get the middle radius; negative sizes count as zero.
-- The legend is `ChartLegend`, beside the chart, so its text wraps and is read as a list. `ScatterChart` still draws the one of TanStack Charts.
+- The legend is `ChartLegend`, beside the chart, so its text wraps and is read as a list. `layout="row"` keeps it on one line, for a narrow card. `ScatterChart` still draws the one of TanStack Charts.
 
 ## Styling
 

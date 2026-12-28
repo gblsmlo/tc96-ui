@@ -7,6 +7,7 @@ import {
 } from '@tc96/patterns/collection/core'
 import { crm1Definition } from './crm-1/crm-1-definition'
 import { crm2Definition } from './crm-2/crm-2-definition'
+import { crm4Definition } from './crm-4/crm-4-definition'
 import {
   activeCrmLeadsStageOf,
   crmLeadRowOf,
@@ -16,9 +17,10 @@ import type { CrmLead, CrmLeadsStage } from './crm-2/types'
 
 const lead = (fields: Partial<CrmLead>): CrmLead => ({
   archived: false,
+  closeDate: null,
+  company: null,
   contact: null,
   id: 'l1',
-  kind: 'person',
   nextAction: null,
   nextActionAt: null,
   origin: 'website',
@@ -49,6 +51,9 @@ describe('crm definitions', () => {
       './crm-2/crm-2-definition.ts',
       './crm-2/crm-2-options.ts',
       './crm-2/types.ts',
+      './crm-4/crm-4-definition.ts',
+      './crm-4/crm-4-options.ts',
+      './crm-4/types.ts',
       './shared/types.ts',
     ]) {
       const source = readFileSync(new URL(file, import.meta.url), 'utf8')
@@ -62,26 +67,17 @@ describe('crm definitions', () => {
     const widen = (value: unknown): unknown => value
     const { columns, filters } = crm2Definition.labels
     expect(
-      widen([
-        columns.owner,
-        columns.stage,
-        columns.kind,
-        filters.tags,
-        columns.nextActionAt,
-      ]),
+      widen([columns.owner, columns.stage, filters.tags, columns.nextActionAt]),
     ).toEqual([
       propertyLabels.owner,
       propertyLabels.stage,
-      propertyLabels.type,
       propertyLabels.tags,
       propertyLabels.dueDate,
     ])
-    const { kind, stage } = crm1Definition.labels.columns
-    expect(widen(crm1Definition.texts.owner)).toBe(propertyLabels.owner)
-    expect(widen([kind, stage])).toEqual([
-      propertyLabels.type,
-      propertyLabels.stage,
-    ])
+    expect(widen(crm4Definition.labels.columns.owner)).toBe(
+      propertyLabels.owner,
+    )
+    expect(widen(crm4Definition.labels.filters.tags)).toBe(propertyLabels.tags)
     expect(widen(crm1Definition.labels.filters.tags)).toBe(propertyLabels.tags)
     expect(widen(crm1Definition.labels.options.lead)).toEqual({
       lost: stateLabels.lost,
@@ -90,15 +86,12 @@ describe('crm definitions', () => {
     })
   })
 
-  it('opens the contacts on the table with everyone and groups the board by stage', () => {
-    const start = initialCollectionState(crm1Definition)
-    expect(start.layout).toBe('datatable')
-    expect(start.view).toBeNull()
-    const board = nextCollectionState(crm1Definition, start, {
-      layout: 'kanban',
-      type: 'layout',
-    })
-    expect(board.groupBy).toBe('stage')
+  it('opens the people and the companies on a table with everyone', () => {
+    for (const definition of [crm1Definition, crm4Definition]) {
+      const start = initialCollectionState(definition)
+      expect(start.layout).toBe('datatable')
+      expect(start.view).toBeNull()
+    }
   })
 
   it('opens the leads on the board by stage and groups it by stage when entered without a grouping', () => {

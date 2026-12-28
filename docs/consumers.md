@@ -97,7 +97,7 @@ The `blocks` alias only needs to resolve when you install a block. When `helpers
 
 ## Blocks
 
-197 blocks. A block is installed and then edited. It lands in `blocks/<category>/<group>/<block>`, where the group is its name without the number, and is imported from its own folder:
+210 blocks. A block is installed and then edited. It lands in `blocks/<category>/<group>/<block>`, where the group is its name without the number, and is imported from its own folder:
 
 ```bash
 npx @tc96/cli add login-1 jobs-1
@@ -108,10 +108,11 @@ import { Login1 } from '@tc96/blocks/auth/login/login-1'
 import { Jobs1 } from '@tc96/blocks/application/jobs/jobs-1'
 ```
 
-### Application (9)
+### Application (11)
 
 - `approval-1` Approval Flow
 - `changelog-1` Version History
+- `customer-conversation-1` Customer Support Inbox · `customer-conversation-2` Customer Support Inbox With Collapsible Panels
 - `flow-1` Automation Workflow Editor · `flow-2` AI Agent Tree Builder
 - `jobs-1` Recommended Jobs
 - `onboarding-1` Account Setup
@@ -140,11 +141,12 @@ import { Jobs1 } from '@tc96/blocks/application/jobs/jobs-1'
 - `settings-security-1` Privacy Settings
 - `settings-workspace-1` Workspace Settings · `settings-workspace-2` Member Settings
 
-### Records (41)
+### Records (54)
 
 - `document-editor-1` Document Editor · `document-editor-2` Wiki Page Editor · `document-editor-3` Contract Review Editor · `document-editor-4` Collaborative Editor · `document-editor-5` AI Writing Assistant Editor
 - `record-activity-1` Record Activity
 - `record-dialog-calendar-1` Calendar Event Dialog
+- `record-dialog-campaigns-1` Campaign Dialog · `record-dialog-campaigns-2` Ad Set Dialog · `record-dialog-campaigns-3` Ad Dialog · `record-dialog-campaigns-4` Lead Form Dialog
 - `record-dialog-contacts-1` Contact Dialog
 - `record-dialog-documents-1` Note Dialog · `record-dialog-documents-2` Page Dialog · `record-dialog-documents-3` Weblink Dialog
 - `record-dialog-finance-1` Finance Entry Dialog · `record-dialog-finance-2` Case Expense Dialog · `record-dialog-finance-3` Court Payout Dialog · `record-dialog-finance-4` Client Money Dialog · `record-dialog-finance-5` Payment Dialog · `record-dialog-finance-6` Statement Adjustment Dialog · `record-dialog-finance-7` Account Transfer Dialog · `record-dialog-finance-8` Quick Expense Dialog · `record-dialog-finance-9` House Agreement Dialog
@@ -153,7 +155,6 @@ import { Jobs1 } from '@tc96/blocks/application/jobs/jobs-1'
 - `record-dialog-legal-1` Legal Matter Dialog
 - `record-dialog-projects-1` Project Dialog · `record-dialog-projects-2` Project Date Change Dialog
 - `record-dialog-tasks-1` Task Dialog With Rows · `record-dialog-tasks-2` Inline Task Dialog
-- `record-group-1` Record Fields Group · `record-group-2` Record Items Group · `record-group-3` Record Metrics Group
 - `record-preview-1` Stacked Record Preview · `record-preview-2` Tabbed Record Preview · `record-preview-3` Document Preview
 - `record-properties-calendar-1` Calendar Event Properties
 - `record-properties-contacts-1` Contact Properties
@@ -161,6 +162,12 @@ import { Jobs1 } from '@tc96/blocks/application/jobs/jobs-1'
 - `record-properties-leads-1` Lead Properties
 - `record-properties-legal-1` Legal Case Properties
 - `record-properties-projects-1` Project Properties
+- `record-single-campaigns-1` Campaign Page
+- `record-single-contacts-1` Person Page · `record-single-contacts-2` Company Page
+- `record-single-crm-1` CRM Record Page · `record-single-crm-2` Sales Account Page · `record-single-crm-3` Sales Contact Page · `record-single-crm-4` Opportunity Page
+- `record-single-finance-1` Finance Entry Page · `record-single-finance-2` Payment Page · `record-single-finance-3` Client Money Page
+- `record-single-legal-1` Lawsuit Page
+- `record-single-tasks-1` Task Page
 - `record-summary-1` Record Summary
 
 ### Dashboards (6)
@@ -172,9 +179,10 @@ import { Jobs1 } from '@tc96/blocks/application/jobs/jobs-1'
 - `revenue-dashboard-1` Retail Revenue Dashboard
 - `team-dashboard-1` Crew Coverage Dashboard
 
-### Widgets (42)
+### Widgets (46)
 
-- `crm-widget-1` Recent Activity Widget · `crm-widget-2` Contact Widget · `crm-widget-3` Deals Widget · `crm-widget-4` Pipeline Widget · `crm-widget-5` Contact Deals Widget · `crm-widget-6` Contact Proposal Widget · `crm-widget-7` Contact Profile Widget
+- `campaign-widget-1` Campaign Numbers Widget · `campaign-widget-2` Campaign Number Cards
+- `crm-widget-1` Recent Activity Widget · `crm-widget-2` Contact Widget · `crm-widget-3` Deals Widget · `crm-widget-4` Pipeline Widget · `crm-widget-5` Contact Deals Widget · `crm-widget-6` Contact Proposal Widget · `crm-widget-7` Contact Profile Widget · `crm-widget-8` Contact Relationship Widget · `crm-widget-9` Opportunity Progress Widget
 - `delivery-widget-1` Delivery Widget · `delivery-widget-2` Framed Delivery Widget
 - `finance-widget-1` Budget Widget · `finance-widget-2` Cash Flow Widget · `finance-widget-3` Invoice Status Widget · `finance-widget-4` Market Share Widget · `finance-widget-5` Risk Score Widget · `finance-widget-6` Transactions Widget · `finance-widget-7` Market Movers Widget · `finance-widget-9` Balance History Widget · `finance-widget-10` Asset List Widget · `finance-widget-11` Free to Spend Widget · `finance-widget-12` Month Split Widget · `finance-widget-13` Goal Plan Widget · `finance-widget-14` House Settlement Widget · `finance-widget-15` Allowances Widget · `finance-widget-16` Expense Sorting Widget
 - `gamification-widget-1` Achievements Widget · `gamification-widget-2` Level Widget · `gamification-widget-3` Progress Footer · `gamification-widget-4` Progress Strip · `gamification-widget-5` Quests Widget · `gamification-widget-6` Streak Widget
@@ -184,16 +192,16 @@ import { Jobs1 } from '@tc96/blocks/application/jobs/jobs-1'
 - `revenue-widget-1` Sales Ranking Widget
 - `team-widget-1` Profile Widget
 
-### Data (32)
+### Data (34)
 
 - `calendar-1` Calendar
-- `crm-1` Contacts · `crm-2` Leads
+- `crm-1` People · `crm-2` Leads · `crm-4` Companies
 - `documents-1` Document Library · `documents-2` Document Gallery
 - `finance-1` Finance Entries · `finance-2` Receivables · `finance-3` Bank Statement · `finance-4` Payment History · `finance-5` Client Money · `finance-6` Card Installments
 - `inbox-1` Notification Inbox
 - `inventory-1` Product Inventory
 - `legal-1` Lawsuits And Cases · `legal-2` Legal Deadlines · `legal-3` Court Publications · `legal-4` Court Monitoring · `legal-5` Legal Contracts · `legal-6` Legal Fees · `legal-7` Legal Clients
-- `campaigns-1` Campaign Performance · `campaigns-2` Meta Ads Structure
+- `campaigns-1` Campaign Performance · `campaigns-2` Meta Ads Structure · `campaigns-3` Campaign Leads And Contracts
 - `projects` Project Tasks
 - `modules-1` Module Tracker
 - `revenue-1` Renewals · `revenue-2` Revenue By Region

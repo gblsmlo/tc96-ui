@@ -1,6 +1,7 @@
 'use client'
 
-import { MagnifyingGlassIcon } from '@phosphor-icons/react'
+import { MagnifyingGlassIcon, PlusIcon } from '@phosphor-icons/react'
+import { Button } from '@tc96/primitives/button'
 import {
   Combobox,
   ComboboxEmpty,
@@ -12,7 +13,7 @@ import {
   ComboboxTrigger,
 } from '@tc96/primitives/combobox'
 import { cn } from '@tc96/utils'
-import type { ReactNode } from 'react'
+import { type ReactNode, useState } from 'react'
 import type { PropertySelectDropdownPlacement } from './property-catalog'
 import { propertySelectItemClassName } from './property-select-shell'
 import { PropertySurface, type PropertyVariant } from './property-surface'
@@ -30,9 +31,12 @@ export interface PropertySearchableSelectShellProps<
   searchLabel: string
   value: TOption | null
   className?: string
+  createLabel?: string
   disabled?: boolean
   dropdownPlacement?: PropertySelectDropdownPlacement
   muted?: boolean
+  /** Called with the searched text by the command under the list; without it there is no command. */
+  onCreate?: (search: string) => void
   variant?: PropertyVariant
 }
 
@@ -41,12 +45,14 @@ export function PropertySearchableSelectShell<
 >({
   ariaLabel,
   className,
+  createLabel,
   disabled = false,
   dropdownPlacement,
   emptyLabel,
   items,
   listLabel,
   muted = false,
+  onCreate,
   onValueChange,
   renderOption,
   renderValue,
@@ -54,6 +60,9 @@ export function PropertySearchableSelectShell<
   value,
   variant = 'badge',
 }: Readonly<PropertySearchableSelectShellProps<TOption>>) {
+  const [open, setOpen] = useState(false)
+  const [search, setSearch] = useState('')
+
   return (
     <Combobox<TOption>
       autoHighlight
@@ -61,7 +70,10 @@ export function PropertySearchableSelectShell<
       items={items}
       itemToStringLabel={(option) => option.label}
       itemToStringValue={(option) => option.value}
+      onInputValueChange={setSearch}
+      onOpenChange={setOpen}
       onValueChange={onValueChange}
+      open={open}
       value={value}
     >
       <ComboboxTrigger
@@ -103,6 +115,25 @@ export function PropertySearchableSelectShell<
             </ComboboxItem>
           )}
         </ComboboxList>
+        {onCreate ? (
+          <>
+            <ComboboxSeparator className="mx-0 my-0" />
+            <div className="p-1">
+              <Button
+                className="w-full justify-start"
+                onClick={() => {
+                  setOpen(false)
+                  onCreate(search.trim())
+                }}
+                size="sm"
+                variant="ghost"
+              >
+                <PlusIcon aria-hidden="true" />
+                {createLabel}
+              </Button>
+            </div>
+          </>
+        ) : null}
       </ComboboxPopup>
     </Combobox>
   )

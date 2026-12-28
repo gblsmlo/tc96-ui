@@ -8,11 +8,12 @@ function isUpdate(schema: ActivityDefinition, entry: ActivityEntry): boolean {
   if (entry.kind === 'comment') return false
   return !(
     entry.kind === 'connector' &&
-    resolveConnectorState(schema, entry.state).category === 'blocked'
+    (entry.body !== undefined ||
+      resolveConnectorState(schema, entry.state).category === 'blocked')
   )
 }
 
-/** Splits entries into runs, in the order received: the updates in a row share one, and each comment and each failed connector action has its own. */
+/** Splits entries into runs, in the order received: the updates in a row share one, and each comment, each failed connector action and each one with a `body` has its own. */
 export function splitActivityRuns<D extends ActivityDefinition>(
   schema: D,
   entries: readonly ActivityEntry<D>[],
@@ -57,41 +58,32 @@ export function activityActorLabels(
   return [...new Set(labels)]
 }
 
-export interface ActivitySplit<E> {
-  readonly after: readonly E[]
-  readonly before: readonly E[]
-  /** How many of `unread` someone else made. */
-  readonly count: number
-  readonly unread: readonly E[]
-}
-
-/** Cuts the unread entries out of the list, from the first to the last one made after `seenAt` by someone other than the viewer, so the order received holds in either sort. */
-export function splitUnreadActivities<D extends ActivityDefinition>(
+/** Gives the ids of what someone other than the viewer did after `seenAt`, without the ones in `readIds`. */
+export function unreadActivityIds<D extends ActivityDefinition>(
   entries: readonly ActivityEntry<D>[],
   seenAt: string | undefined,
   viewerId: string | undefined,
-): ActivitySplit<ActivityEntry<D>>
-export function splitUnreadActivities(
+  readIds?: readonly string[],
+): ReadonlySet<string>
+export function unreadActivityIds(
   entries: readonly ActivityEntry[],
   seenAt: string | undefined,
   viewerId: string | undefined,
-): ActivitySplit<ActivityEntry> {
+  readIds: readonly string[] = [],
+): ReadonlySet<string> {
   const seen = seenAt === undefined ? Number.NaN : Date.parse(seenAt)
-  const isUnread = (entry: ActivityEntry) =>
-    Date.parse(entry.at) > seen &&
-    !(
-      entry.kind !== 'connector' &&
-      entry.actor.kind === 'person' &&
-      entry.actor.id === viewerId
-    )
-  const first = entries.findIndex(isUnread)
-  if (first < 0) return { after: [], before: entries, count: 0, unread: [] }
-  const end = entries.length - [...entries].reverse().findIndex(isUnread)
-  const unread = entries.slice(first, end)
-  return {
-    after: entries.slice(end),
-    before: entries.slice(0, first),
-    count: unread.filter(isUnread).length,
-    unread,
-  }
+  return new Set(
+    entries
+      .filter(
+        (entry) =>
+          Date.parse(entry.at) > seen &&
+          !readIds.includes(entry.id) &&
+          !(
+            entry.kind !== 'connector' &&
+            entry.actor.kind === 'person' &&
+            entry.actor.id === viewerId
+          ),
+      )
+      .map(({ id }) => id),
+  )
 }

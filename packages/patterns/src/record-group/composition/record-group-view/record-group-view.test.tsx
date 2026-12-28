@@ -117,6 +117,47 @@ describe('list items', () => {
     expect(onItemOpen).toHaveBeenCalledWith('invoice')
   })
 
+  test('a plain icon has no frame and takes the color of the tone', () => {
+    const { container } = render(
+      <RecordGroupView
+        schema={{ ...listSchema, icon: 'contract', iconVariant: 'plain' }}
+        value={[{ ...invoice, tone: 'success' }]}
+      />,
+    )
+
+    expect(container.querySelector('[data-slot=icon-frame]')).toBeNull()
+    expect(
+      container.querySelector<SVGElement>('[data-slot=record-group-item] svg')
+        ?.style.color,
+    ).toBe('var(--success-foreground)')
+  })
+
+  test.each([
+    ['frame', 'size-6'],
+    ['plain', 'size-4'],
+  ] as const)(
+    'with a %s icon, a checkbox and a spinner take the width of the icon',
+    (iconVariant, size) => {
+      const { container } = render(
+        <RecordGroupView
+          schema={{ ...listSchema, icon: 'contract', iconVariant }}
+          value={[
+            { ...invoice, checked: false },
+            { ...invoice, id: 'sending', pending: true },
+          ]}
+        />,
+      )
+
+      expect(
+        container.querySelector('[data-slot=checkbox]')?.parentElement
+          ?.classList,
+      ).toContain(size)
+      expect(
+        container.querySelector('[role=status]')?.parentElement?.classList,
+      ).toContain(size)
+    },
+  )
+
   test('with actions, the title still opens the item', () => {
     const onItemOpen = mock()
     render(
@@ -172,6 +213,49 @@ describe('list items', () => {
         .contains(screen.getByRole('button', { name: 'Actions: Invoice 118' })),
     ).toBe(false)
   })
+
+  test('the badge of an item and of a field is a StatusBadge', () => {
+    render(
+      <>
+        <RecordGroupView
+          schema={listSchema}
+          value={[{ ...invoice, badge: { label: 'Overdue', status: 'error' } }]}
+        />
+        <RecordGroupView
+          schema={defineRecordGroup({
+            display: 'fields',
+            fields: [{ id: 'health', kind: 'badge', label: 'Health' }],
+            title: 'Signature',
+          })}
+          value={{ health: { label: 'On track', status: 'success' } }}
+        />
+      </>,
+    )
+
+    expect(screen.getByText('Overdue').dataset.status).toBe('error')
+    expect(screen.getByText('On track').dataset.status).toBe('success')
+  })
+
+  test.each(['download', 'edit', 'pay', 'remove'])(
+    'the %s icon needs no icons prop',
+    (icon) => {
+      const onItemAction = mock()
+      render(
+        <RecordGroupView
+          onItemAction={onItemAction}
+          schema={defineRecordGroup({
+            actions: [{ icon, id: 'run', label: 'Run' }],
+            display: 'list',
+            title: 'Records',
+          })}
+          value={[invoice]}
+        />,
+      )
+      fireEvent.click(screen.getByRole('button', { name: 'Run: Invoice 118' }))
+
+      expect(onItemAction).toHaveBeenCalledWith('invoice', 'run')
+    },
+  )
 
   test('the destructive action comes last, after a separator', async () => {
     render(
@@ -472,4 +556,55 @@ test('an item names its controls with actionsName', () => {
   expect(
     screen.queryByRole('button', { name: 'Actions: Invoice 118, October' }),
   ).not.toBeNull()
+})
+
+describe('sub-items', () => {
+  const adSet = {
+    badge: { label: 'Active', status: 'run' },
+    id: 'retirees',
+    items: [{ id: 'video', title: 'Video ad' }],
+    text: 'Since Nov 3',
+    title: 'Retirees',
+  } as const
+
+  test('an item with items folds them, and only a sub-item opens', () => {
+    const onItemOpen = mock()
+    render(
+      <RecordGroupView
+        onItemOpen={onItemOpen}
+        schema={listSchema}
+        value={[adSet]}
+      />,
+    )
+    expect(screen.queryByRole('button', { name: 'Video ad' })).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: 'Retirees' }))
+    expect(onItemOpen).not.toHaveBeenCalled()
+
+    fireEvent.click(screen.getByRole('button', { name: 'Video ad' }))
+    expect(onItemOpen).toHaveBeenCalledWith('video')
+  })
+
+  test('the badge comes before the text', () => {
+    const { container } = render(
+      <RecordGroupView schema={listSchema} value={[adSet]} />,
+    )
+
+    expect(
+      container.querySelector('[data-slot="record-group-item-meta"]')
+        ?.textContent,
+    ).toBe('ActiveSince Nov 3')
+  })
+
+  test('an item with no sub-item says so', () => {
+    render(
+      <RecordGroupView
+        labels={{ itemEmpty: 'No ads yet' }}
+        schema={listSchema}
+        value={[{ ...adSet, items: [] }]}
+      />,
+    )
+    fireEvent.click(screen.getByRole('button', { name: 'Retirees' }))
+
+    expect(screen.queryByText('No ads yet')).not.toBeNull()
+  })
 })

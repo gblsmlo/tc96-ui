@@ -91,7 +91,7 @@ const kebab = (text: string) =>
 /** The page of a group in the sidebar: the blocks of one record, a settings screen, a dashboard and a widget show only their subject. */
 const pageOf = (group: string) =>
   group.replace(
-    /^(?:record-(?:dialog|properties)|settings)-|-(?:dashboard|widget)$/,
+    /^(?:record-(?:dialog|properties|single)|settings)-|-(?:dashboard|widget)$/,
     '',
   )
 

@@ -10,7 +10,6 @@ import type {
 } from '@tc96/patterns/record-preview/core'
 import { cn } from '@tc96/utils'
 import type { ReactNode } from 'react'
-import { recordGroupActionIcons } from '../shared/record-group/icons'
 import { recordGroupLabels } from '../shared/record-group/labels'
 import { recordPreviewLabels } from '../shared/labels'
 
@@ -30,7 +29,6 @@ export type RecordPreview3Props<
 export function RecordPreview3<S extends RecordPreviewGroupsDefinition>({
   cover,
   groupLabels,
-  icons,
   labels,
   locale = 'en-US',
   slots,
@@ -40,7 +38,6 @@ export function RecordPreview3<S extends RecordPreviewGroupsDefinition>({
     <RecordPreviewView
       {...props}
       groupLabels={{ ...recordGroupLabels, ...groupLabels }}
-      icons={{ ...recordGroupActionIcons, ...icons }}
       labels={{ ...recordPreviewLabels, ...labels }}
       locale={locale}
       slots={

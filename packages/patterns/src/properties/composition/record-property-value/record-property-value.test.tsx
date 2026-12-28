@@ -179,3 +179,34 @@ test('a searchable select opens with a search field', async () => {
 
   expect(await screen.findByRole('combobox', { name: 'Search' })).toBeDefined()
 })
+
+test('a searchable select creates an option from the searched text', async () => {
+  const { properties } = defineRecordProperties({
+    properties: [
+      {
+        id: 'company',
+        kind: 'select',
+        label: 'Company',
+        options: [{ label: 'Acme', value: 'acme' }],
+        searchable: true,
+      },
+    ],
+  })
+  const created: string[] = []
+  render(
+    <RecordPropertyValue
+      labels={{ select: { create: 'New company' } }}
+      onCreate={(search) => created.push(search)}
+      onValueChange={() => undefined}
+      property={properties[0]}
+      value={null}
+    />,
+  )
+  fireEvent.click(screen.getByRole('combobox', { name: 'Company' }))
+  fireEvent.change(await screen.findByRole('combobox', { name: 'Search' }), {
+    target: { value: 'Globex' },
+  })
+  fireEvent.click(screen.getByRole('button', { name: 'New company' }))
+
+  expect(created).toEqual(['Globex'])
+})

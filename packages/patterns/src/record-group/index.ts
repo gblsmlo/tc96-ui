@@ -5,6 +5,7 @@ export type {
   RecordGroupActionMenuSeparator,
   RecordGroupActionProps,
   RecordGroupActionsAlign,
+  RecordGroupCollapsibleItemProps,
   RecordGroupDisplayLabels,
   RecordGroupFilterField,
   RecordGroupFilterOption,
@@ -20,7 +21,6 @@ export type {
   RecordGroupVariant,
   RecordGroupViewLabels,
   RecordGroupViewProps,
-  RecordStatusBadgeProps,
 } from './core'
 export {
   defineRecordGroup,
