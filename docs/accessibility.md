@@ -87,7 +87,25 @@ Medir e registrar contraste:
 
 ### Temas do exemplo
 
-Contraste dos presets, medido em 2026-10-21 nas cores computadas de cada preset no Storybook (convertidas para sRGB num canvas, com o alfa composto sobre a superfície; texto 4,5:1, anel e trilho do `Switch` 3:1). Pares: `foreground` sobre `background`; `muted-foreground` sobre `background`, `card` e `muted`; `card-foreground`, `popover-foreground`, `primary-foreground` e `secondary-foreground` sobre a própria superfície; `accent-foreground` sobre o `accent` em `popover`; `destructive-foreground` sobre `background` e `card`; texto branco sobre `destructive`; `info-`, `success-` e `warning-foreground` sobre `background`; os três pares de texto do sidebar; `ring` sobre `background`; `sidebar-ring` sobre `sidebar`; `switch-track` sobre `card`. As razões do `Twincan` batem com as já registradas neste documento, com um achado: `sidebar-ring` sobre `sidebar` no claro mede 2,48:1, abaixo de 3:1. Pela regra de contraste de 2026-10-17, o token do `Twincan` não muda; fica como nota para o consumidor.
+Contraste dos presets, medido em 2026-10-21 nas cores computadas de cada preset no Storybook (convertidas para sRGB num canvas, com o alfa composto sobre a superfície; texto 4,5:1, anel e trilho do `Switch` 3:1). Pares: `foreground` sobre `background`; `muted-foreground` sobre `background`, `card` e `muted`; `card-foreground`, `popover-foreground`, `primary-foreground` e `secondary-foreground` sobre a própria superfície; `accent-foreground` sobre o `accent` em `popover`; `destructive-foreground` sobre `background` e `card`; texto branco sobre `destructive`; `info-`, `success-` e `warning-foreground` sobre `background`; os três pares de texto do sidebar; `ring` sobre `background`; `sidebar-ring` sobre `sidebar`; `switch-track` sobre `card`. As razões do `Twincan` batem com as já registradas neste documento, com um achado: `sidebar-ring` sobre `sidebar` no claro mede 2,48:1, abaixo de 3:1. Pela regra de contraste de 2026-10-17, o token do `Twincan` não muda; fica como nota para o consumidor. O achado foi resolvido em 2026-12-28 (ADR 0035).
+
+**2026-12-28, novos tons do `Twincan`** ([ADR 0035](../.specs/adr/0035-twincan-tones.md)), medidos no navegador com o alfa composto sobre a superfície. As razões do `Twincan` citadas em entradas anteriores deste documento são de antes desta mudança.
+
+| Par | Claro | Escuro |
+| --- | --- | --- |
+| `foreground` / `background` | 12,51 | 13,20 |
+| `card-foreground` / `card` | 13,07 | 11,82 |
+| `primary-foreground` / `primary` | 9,85 | 13,93 |
+| `muted-foreground` sobre `background` | 5,48 | 6,41 |
+| `muted-foreground` sobre `card` | 5,73 | 5,74 |
+| `muted-foreground` sobre `muted` em `card` | 5,16 | 4,87 |
+| `sidebar-foreground` / `sidebar` | 6,64 | 7,15 |
+| Item ativo do sidebar | 11,49 | 14,36 |
+| `ring` sobre `card` | 4,79 | 5,74 |
+| `sidebar-ring` / `sidebar` | 4,16 (era 2,48; a falha registrada sai) | 7,15 |
+| `switch-track` / `card` | 3,49 | 3,17 |
+| `sidebar` × `background` | 1,10 | 1,12 |
+| `card` × `background` | 1,04 | 1,12 |
 
 Os presets de origem tweakcn entraram como publicados, e o par abaixo do limite é do preset: nota para o consumidor que adotar um deles. Os mais comuns, contando presets com falha em pelo menos um modo: texto branco sobre `destructive` em 35 dos 42 (o `destructive` do tweakcn é quase sempre `oklch(0.6368 0.2078 25.33)`, 3,76:1), `muted-foreground` sobre `muted` em 27, `primary-foreground` sobre `primary` em 24 (25 no sidebar) e `sidebar-ring` em 21. Só T3 Chat passa em tudo, nos dois modos.
 

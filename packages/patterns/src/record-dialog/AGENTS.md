@@ -35,6 +35,7 @@ Settling:
 
 Layout:
 
+- The popup paints `background`, not the COSS `popover`, so a card inside keeps the step it has on the page (owner, 2026-12-28; ADR 0035).
 - The submit sits outside the panel and points at the form with `form={id}`. Without `children` there is no panel, and an empty form still hosts the submit.
 - `stretchBody` replaces the COSS `DialogPanel`, which has no stretch support, with a shell-owned `div[data-slot=dialog-panel][data-stretch]`; the COSS scroll fade does not apply there. The default size then gets `sm:min-h-96` and `large` gets `sm:min-h-136`, so there is height to stretch. Without `stretchBody` every size follows its content, so a short body in a `large` popup leaves no empty band above the footer.
 - `bodyWidth="readable"` centers the form in a 672px column, not the panel, so the panel keeps scrolling at the popup's width. It is a prop, not a wrapper of one body, so every body in a `large` popup reuses it. The header's title group takes the same column, so the trail and the form start at one left edge.
@@ -104,6 +105,7 @@ Part slots: `record-dialog-form`, `record-dialog-cancel`, `record-dialog-submit`
 
 COSS overrides:
 
+- `DialogPopup` in `components/dialog-shell.tsx`: `bg-background` over `bg-popover` (Invariants, Layout).
 - `DialogTitle` in `components/dialog-shell.tsx`: `text-foreground`, so the title matches the muted ancestor in size and keeps the theme's text token.
 - The title `Input` and description `Textarea` of `RecordDialogHeadline` (the textarea classes live in `lib/variants.ts`): `placeholder:text-muted-foreground/60`, back to `muted-foreground` on focus. The fields are `unstyled`, so the placeholder is the only sign of an empty field and recedes until focus.
 - The key hint `Kbd` in `record-dialog.tsx`: `bg-primary-foreground/16 text-primary-foreground`, because the COSS `Kbd` pair is meant for `background` and `muted` and measured 2.69:1 (light) and 3.00:1 (dark) on the `primary` submit. Ratios in `docs/accessibility.md`, Registros de contraste (`RecordDialog`).

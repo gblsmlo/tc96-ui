@@ -11,25 +11,45 @@
     monospace;
   --font-heading: var(--font-sans);
   font-family: var(--font-sans);
-  --primary: var(--color-stone-800);
+  --primary: var(--color-stone-700);
   --primary-foreground: var(--color-stone-50);
-  --secondary: --alpha(var(--color-black) / 4%);
-  --secondary-foreground: var(--color-stone-800);
-  --accent: --alpha(var(--color-black) / 4%);
-  --accent-foreground: var(--color-stone-800);
+  --secondary: --alpha(var(--color-stone-900) / 5%);
+  --secondary-foreground: color-mix(
+    in srgb,
+    var(--color-stone-800) 60%,
+    var(--color-stone-700)
+  );
+  --accent: --alpha(var(--color-stone-900) / 5%);
+  --accent-foreground: color-mix(
+    in srgb,
+    var(--color-stone-800) 60%,
+    var(--color-stone-700)
+  );
   --background: var(--color-stone-50);
-  --foreground: var(--color-stone-800);
+  --foreground: color-mix(
+    in srgb,
+    var(--color-stone-800) 60%,
+    var(--color-stone-700)
+  );
   --shadow-color: var(--color-stone-950);
   --card: var(--color-white);
-  --card-foreground: var(--color-stone-800);
+  --card-foreground: color-mix(
+    in srgb,
+    var(--color-stone-800) 60%,
+    var(--color-stone-700)
+  );
   --card-shadow: 0 1px 2px 0
     color-mix(in oklab, var(--shadow-color) 5%, transparent);
   --popover: var(--color-white);
-  --popover-foreground: var(--color-stone-800);
+  --popover-foreground: color-mix(
+    in srgb,
+    var(--color-stone-800) 60%,
+    var(--color-stone-700)
+  );
   --popover-shadow:
     0 2px 4px -1px color-mix(in oklab, var(--shadow-color) 6%, transparent),
     0 12px 24px -6px color-mix(in oklab, var(--shadow-color) 16%, transparent);
-  --muted: --alpha(var(--color-black) / 4%);
+  --muted: --alpha(var(--color-stone-900) / 5%);
   --muted-foreground: color-mix(
     in srgb,
     var(--color-stone-500) 90%,
@@ -37,9 +57,9 @@
   );
   --destructive: var(--color-red-600);
   --destructive-foreground: var(--color-red-700);
-  --border: --alpha(var(--color-black) / 8%);
-  --input: --alpha(var(--color-black) / 10%);
-  --ring: var(--color-neutral-500);
+  --border: --alpha(var(--color-stone-900) / 9%);
+  --input: --alpha(var(--color-stone-900) / 12%);
+  --ring: var(--color-stone-500);
   --input-shadow:
     0 1px 2px 0 color-mix(in oklab, var(--shadow-color) 4%, transparent),
     0 1px 4px -1px color-mix(in oklab, var(--shadow-color) 5%, transparent);
@@ -51,18 +71,18 @@
   --chart-shadow:
     0 1px 2px 0 color-mix(in oklab, var(--shadow-color) 4%, transparent),
     0 1px 4px -1px color-mix(in oklab, var(--shadow-color) 5%, transparent);
-  --sidebar: var(--color-stone-50);
-  --sidebar-foreground: color-mix(
+  --sidebar: color-mix(
     in srgb,
-    var(--color-stone-800) 64%,
-    var(--sidebar)
+    var(--color-stone-100) 60%,
+    var(--color-stone-200)
   );
-  --sidebar-primary: var(--color-stone-800);
+  --sidebar-foreground: var(--color-stone-600);
+  --sidebar-primary: var(--color-stone-700);
   --sidebar-primary-foreground: var(--color-stone-50);
-  --sidebar-accent: --alpha(var(--color-black) / 4%);
+  --sidebar-accent: --alpha(var(--color-stone-900) / 7%);
   --sidebar-accent-foreground: var(--color-stone-800);
-  --sidebar-border: --alpha(var(--color-black) / 6%);
-  --sidebar-ring: var(--color-stone-400);
+  --sidebar-border: --alpha(var(--color-stone-900) / 9%);
+  --sidebar-ring: var(--color-stone-500);
   --sidebar-shadow:
     0 1px 2px 0 color-mix(in oklab, var(--shadow-color) 6%, transparent),
     0 2px 6px -1px color-mix(in oklab, var(--shadow-color) 8%, transparent);
@@ -83,36 +103,36 @@
 .dark,
 .dark [data-theme-preset='twincan'],
 [data-theme-preset='twincan'] .dark {
-  --primary: var(--color-stone-100);
-  --primary-foreground: var(--color-stone-800);
-  --secondary: --alpha(var(--color-white) / 4%);
-  --secondary-foreground: var(--color-stone-100);
-  --accent: --alpha(var(--color-white) / 4%);
-  --accent-foreground: var(--color-stone-100);
-  --background: var(--color-stone-900);
-  --foreground: var(--color-stone-100);
+  --primary: var(--color-stone-200);
+  --primary-foreground: var(--color-stone-900);
+  --secondary: --alpha(var(--color-stone-100) / 6%);
+  --secondary-foreground: var(--color-stone-200);
+  --accent: --alpha(var(--color-stone-100) / 6%);
+  --accent-foreground: var(--color-stone-200);
+  --background: color-mix(
+    in srgb,
+    var(--color-stone-900) 60%,
+    var(--color-stone-800)
+  );
+  --foreground: var(--color-stone-200);
   --shadow-color: var(--color-black);
-  --card: color-mix(in srgb, var(--background) 98%, var(--color-white));
-  --card-foreground: var(--color-stone-100);
+  --card: color-mix(in srgb, var(--background) 96%, var(--color-white));
+  --card-foreground: var(--color-stone-200);
   --card-shadow:
     0 1px 2px 0 color-mix(in oklab, var(--shadow-color) 25%, transparent),
     0 2px 8px -2px color-mix(in oklab, var(--shadow-color) 25%, transparent);
-  --popover: color-mix(in srgb, var(--background) 98%, var(--color-white));
-  --popover-foreground: var(--color-stone-100);
+  --popover: color-mix(in srgb, var(--background) 96%, var(--color-white));
+  --popover-foreground: var(--color-stone-200);
   --popover-shadow:
     0 2px 6px -2px color-mix(in oklab, var(--shadow-color) 25%, transparent),
     0 12px 24px -6px color-mix(in oklab, var(--shadow-color) 40%, transparent);
-  --muted: --alpha(var(--color-white) / 4%);
-  --muted-foreground: color-mix(
-    in srgb,
-    var(--color-stone-500) 80%,
-    var(--color-white)
-  );
+  --muted: --alpha(var(--color-stone-100) / 6%);
+  --muted-foreground: var(--color-stone-400);
   --destructive: var(--color-red-600);
   --destructive-foreground: var(--color-red-400);
-  --border: --alpha(var(--color-white) / 6%);
-  --input: --alpha(var(--color-white) / 8%);
-  --ring: var(--color-neutral-500);
+  --border: --alpha(var(--color-stone-100) / 8%);
+  --input: --alpha(var(--color-stone-100) / 11%);
+  --ring: var(--color-stone-400);
   --input-shadow:
     0 1px 2px 0 color-mix(in oklab, var(--shadow-color) 25%, transparent),
     0 2px 8px -2px color-mix(in oklab, var(--shadow-color) 25%, transparent);
@@ -124,13 +144,17 @@
   --chart-shadow:
     0 1px 2px 0 color-mix(in oklab, var(--shadow-color) 25%, transparent),
     0 2px 8px -2px color-mix(in oklab, var(--shadow-color) 25%, transparent);
-  --sidebar: var(--color-stone-950);
-  --sidebar-foreground: var(--color-stone-100);
-  --sidebar-primary: var(--color-stone-100);
-  --sidebar-primary-foreground: var(--color-stone-800);
-  --sidebar-accent: var(--color-stone-900);
+  --sidebar: color-mix(
+    in srgb,
+    var(--color-stone-950) 40%,
+    var(--color-stone-900)
+  );
+  --sidebar-foreground: var(--color-stone-400);
+  --sidebar-primary: var(--color-stone-200);
+  --sidebar-primary-foreground: var(--color-stone-900);
+  --sidebar-accent: --alpha(var(--color-stone-100) / 7%);
   --sidebar-accent-foreground: var(--color-stone-100);
-  --sidebar-border: --alpha(var(--color-white) / 5%);
+  --sidebar-border: --alpha(var(--color-stone-100) / 7%);
   --sidebar-ring: var(--color-stone-400);
   --sidebar-shadow:
     0 1px 2px 0 color-mix(in oklab, var(--shadow-color) 40%, transparent),
@@ -146,7 +170,7 @@
   --teal: var(--color-teal-500);
   --teal-foreground: var(--color-teal-500);
   --switch-track: --alpha(var(--color-white) / 38%);
-  --code: color-mix(in srgb, var(--background) 98%, var(--color-white));
+  --code: color-mix(in srgb, var(--background) 96%, var(--color-white));
 }
 
 :root[data-theme-preset='finple'],
@@ -1125,7 +1149,7 @@
   --teal: var(--color-teal-500);
   --teal-foreground: var(--color-teal-500);
   --switch-track: --alpha(var(--color-white) / 38%);
-  --code: color-mix(in srgb, var(--background) 98%, var(--color-white));
+  --code: color-mix(in srgb, var(--background) 96%, var(--color-white));
 }
 
 :root[data-theme-preset='neutral'],
@@ -1286,7 +1310,7 @@
   --teal: var(--color-teal-500);
   --teal-foreground: var(--color-teal-500);
   --switch-track: --alpha(var(--color-white) / 38%);
-  --code: color-mix(in srgb, var(--background) 98%, var(--color-white));
+  --code: color-mix(in srgb, var(--background) 96%, var(--color-white));
 }
 
 :root[data-theme-preset='slate'],
@@ -1443,7 +1467,7 @@
   --teal: var(--color-teal-500);
   --teal-foreground: var(--color-teal-500);
   --switch-track: --alpha(var(--color-white) / 38%);
-  --code: color-mix(in srgb, var(--background) 98%, var(--color-white));
+  --code: color-mix(in srgb, var(--background) 96%, var(--color-white));
 }
 
 :root[data-theme-preset='zinc'],
@@ -1600,7 +1624,7 @@
   --teal: var(--color-teal-500);
   --teal-foreground: var(--color-teal-500);
   --switch-track: --alpha(var(--color-white) / 38%);
-  --code: color-mix(in srgb, var(--background) 98%, var(--color-white));
+  --code: color-mix(in srgb, var(--background) 96%, var(--color-white));
 }
 
 :root[data-theme-preset='amber-minimal'],

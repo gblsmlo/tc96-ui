@@ -248,6 +248,8 @@ export function MatterPreview({
 
 - `value`, `groups` and `slots` are keyed by section id. The second argument of
   `onValueChange` names the group and the field that changed.
+- The panel of `RecordPreview` paints `background`, not `popover`, so a card
+  inside keeps the step it has on the page (owner, 2026-12-28; ADR 0035).
 - `status` covers loading, error and not found. A `null` value with the status
   `ready` shows as not found.
 - Decisions that stay in view, such as approve and reject, go in `footer`. Other
@@ -317,6 +319,8 @@ export function MatterDialog({
 }
 ```
 
+- The popup of `RecordDialog` paints `background`, not `popover`, so a card
+  inside keeps the step it has on the page (owner, 2026-12-28; ADR 0035).
 - Creating and editing are the same dialog. To edit, pass the record in
   `defaultValues` and the other texts in `texts`; `onCreate` receives the values
   in both cases.

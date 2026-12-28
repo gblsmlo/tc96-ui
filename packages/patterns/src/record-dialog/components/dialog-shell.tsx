@@ -163,6 +163,7 @@ export function DialogShell({
     <Dialog onOpenChange={handleOpenChange} open={open}>
       <DialogPopup
         className={cn(
+          'bg-background',
           SIZE_CLASS[size],
           stretchBody && STRETCH_MIN_HEIGHT[size],
           className,
