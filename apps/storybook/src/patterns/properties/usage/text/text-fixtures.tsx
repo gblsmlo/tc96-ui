@@ -29,7 +29,7 @@ export interface TextControls {
   labelsCopy: string
   labelsFallback: string
   labelsInputPlaceholder: string
-  trailingVisibility: TextTrailingVisibility
+  trailingVisibility?: TextTrailingVisibility
   value: string
   variant: PropertyVariant
 }
@@ -44,7 +44,6 @@ export const textArgs: TextControls = {
   labelsCopy: ptBRPropertyLabels.text.copy,
   labelsFallback: ptBRPropertyLabels.text.fallback,
   labelsInputPlaceholder: '',
-  trailingVisibility: 'always',
   value: 'Solicitação de documento',
   variant: 'badge',
 }
@@ -98,7 +97,7 @@ export const textArgTypes: Partial<ArgTypes<TextControls>> = {
   trailingVisibility: {
     control: 'inline-radio',
     description:
-      'The `trailingVisibility` of `TextProperty`; acts only with `copyable`.',
+      'The `trailingVisibility` of `TextProperty`; acts only with `copyable`. Unset, it is `hover` on `plain` and `always` on `badge`.',
     options: textTrailingVisibilities,
   },
   value: {

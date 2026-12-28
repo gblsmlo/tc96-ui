@@ -76,6 +76,19 @@ test('with trailing content the label names a group', () => {
   expect(within(group).getByRole('button', { name: 'Remove' })).toBeDefined()
 })
 
+test('trailing content waits for hover on a plain value and always shows on a badge', () => {
+  const remove = <button type="button">Remove</button>
+  draw(<IconLabelProperty label="Manual" trailing={remove} variant="plain" />)
+  expect(
+    surface().querySelector('[data-slot="property-trailing"] button'),
+  ).not.toBeNull()
+  cleanup()
+
+  const view = draw(<IconLabelProperty label="Manual" trailing={remove} />)
+  expect(view.getByRole('button', { name: 'Remove' })).toBeDefined()
+  expect(surface().querySelector('[data-slot="property-trailing"]')).toBeNull()
+})
+
 test('a rendered button or link keeps its role and takes the name', () => {
   const button = draw(
     <IconLabelProperty

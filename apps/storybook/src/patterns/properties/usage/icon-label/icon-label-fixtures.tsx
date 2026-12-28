@@ -25,7 +25,7 @@ export interface IconLabelControls {
   leading: boolean
   muted: boolean
   trailing: boolean
-  trailingVisibility: IconLabelTrailingVisibility
+  trailingVisibility?: IconLabelTrailingVisibility
   variant: PropertyVariant
 }
 
@@ -37,7 +37,6 @@ export const iconLabelArgs: IconLabelControls = {
   leading: false,
   muted: false,
   trailing: false,
-  trailingVisibility: 'always',
   variant: 'badge',
 }
 
@@ -77,7 +76,7 @@ export const iconLabelArgTypes: Partial<ArgTypes<IconLabelControls>> = {
   trailingVisibility: {
     control: 'inline-radio',
     description:
-      'The `trailingVisibility` of `IconLabelProperty`; acts only with `trailing`.',
+      'The `trailingVisibility` of `IconLabelProperty`; acts only with `trailing`. Unset, it is `hover` on `plain` and `always` on `badge`.',
     options: iconLabelTrailingVisibilities,
   },
   variant: {

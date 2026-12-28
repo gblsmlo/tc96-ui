@@ -1,9 +1,9 @@
 'use client'
 
-import { CopyIcon, PlusIcon } from '@phosphor-icons/react'
+import { CheckIcon, CopyIcon, PlusIcon } from '@phosphor-icons/react'
 import { copyToClipboard } from '@tc96/core/helpers/clipboard'
 import { cn } from '@tc96/utils'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import type { PropertyIcon } from '../../shared/property-catalog'
 import {
   defaultPropertyLabels,
@@ -14,11 +14,9 @@ import {
   PropertySurface,
   type PropertyVariant,
 } from '../../shared/property-surface'
+import type { PropertyTrailingVisibility } from '../../shared/property-trailing'
 import { EditableText } from '../editable-text/index'
-import {
-  IconLabelProperty,
-  type IconLabelPropertyTrailingVisibility,
-} from '../icon-label/icon-label-property'
+import { IconLabelProperty } from '../icon-label/icon-label-property'
 
 export type TextPropertyEditing = 'inline' | 'trigger'
 
@@ -32,9 +30,54 @@ export interface TextPropertyProps {
   icon?: PropertyIcon
   iconClassName?: string
   labels?: Partial<TextPropertyLabels>
-  trailingVisibility?: IconLabelPropertyTrailingVisibility
+  /** `hover` hides the copy button until the property is hovered or focused by keyboard; a touch screen always shows it. By default `hover` on `plain` and `always` on `badge`. */
+  trailingVisibility?: PropertyTrailingVisibility
   variant?: PropertyVariant
   onCommit?: (value: string | null) => void
+}
+
+const copiedFeedbackMs = 2000
+
+const copyIconClassName =
+  'col-start-1 row-start-1 size-4 transition-[opacity,scale] duration-normal ease-spring'
+
+function CopyButton({
+  label,
+  text,
+}: Readonly<{ label: string; text: string }>) {
+  const [copiedAt, setCopiedAt] = useState<number | null>(null)
+  const copied = copiedAt !== null
+
+  useEffect(() => {
+    if (copiedAt === null) return
+    const timeout = setTimeout(() => setCopiedAt(null), copiedFeedbackMs)
+    return () => clearTimeout(timeout)
+  }, [copiedAt])
+
+  return (
+    <button
+      aria-label={label}
+      className="grid h-full shrink-0 cursor-pointer place-items-center px-1.5 opacity-80 transition-[opacity,scale] duration-fast ease-out hover:opacity-100 active:scale-85"
+      data-copied={copied || undefined}
+      data-slot="text-property-copy"
+      onClick={() =>
+        void copyToClipboard(text)?.then(
+          () => setCopiedAt(Date.now()),
+          () => undefined,
+        )
+      }
+      type="button"
+    >
+      <CopyIcon
+        aria-hidden="true"
+        className={cn(copyIconClassName, copied && 'scale-50 opacity-0')}
+      />
+      <CheckIcon
+        aria-hidden="true"
+        className={cn(copyIconClassName, !copied && 'scale-50 opacity-0')}
+      />
+    </button>
+  )
 }
 
 export function TextProperty({
@@ -81,19 +124,6 @@ export function TextProperty({
     )
   }
 
-  const copyAffordance =
-    copiable && text ? (
-      <button
-        aria-label={labels.copy}
-        className="h-full shrink-0 cursor-pointer px-1.5 opacity-80 transition-opacity hover:opacity-100"
-        data-slot="text-property-copy"
-        onClick={() => void copyToClipboard(text)?.catch(() => undefined)}
-        type="button"
-      >
-        <CopyIcon aria-hidden="true" className="size-4" />
-      </button>
-    ) : null
-
   const label =
     editable && (editing === 'inline' || editingInline) ? (
       <EditableText
@@ -117,7 +147,11 @@ export function TextProperty({
       iconClassName={iconClassName}
       label={label}
       muted={!text}
-      trailing={copyAffordance}
+      trailing={
+        copiable && text ? (
+          <CopyButton key={text} label={labels.copy} text={text} />
+        ) : null
+      }
       trailingVisibility={trailingVisibility}
       variant={variant}
     />
