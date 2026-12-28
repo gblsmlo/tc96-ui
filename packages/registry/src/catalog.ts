@@ -711,7 +711,7 @@ export const blockCatalog = {
     category: 'records',
     title: 'Campaign Page',
     description:
-      'The page of one campaign: its ad sets with their ads, lead forms and activity, with a card of its numbers, the budget and the destination in the sidebar.',
+      'The page of one campaign: its structure (ad sets with their ads, and lead forms) and activity, with a card of its numbers, the budget and the destination in the sidebar.',
     domain: 'marketing',
   },
   'record-single-contacts-1': {
@@ -822,6 +822,13 @@ export const blockCatalog = {
     title: 'Campaign Numbers Widget',
     description:
       'A card with what one campaign brought and what it cost: leads, signed contracts and conversion, over the amount spent and the cost of each lead and contract.',
+    domain: 'marketing',
+  },
+  'campaign-widget-2': {
+    category: 'widgets',
+    title: 'Campaign Number Cards',
+    description:
+      'A card with what one campaign brought and what it cost as six tiles, one with an icon per number and two per row.',
     domain: 'marketing',
   },
   'crm-widget-1': {

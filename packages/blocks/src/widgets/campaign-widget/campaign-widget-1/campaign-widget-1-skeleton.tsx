@@ -5,9 +5,9 @@ export function CampaignWidget1Skeleton() {
   return (
     <div className="grid gap-3">
       <Skeleton className="h-18 w-full" />
-      <Skeleton className="h-5 w-full" />
-      <Skeleton className="h-5 w-full" />
-      <Skeleton className="h-5 w-full" />
+      <Skeleton className="h-6 w-full" />
+      <Skeleton className="h-6 w-full" />
+      <Skeleton className="h-6 w-full" />
     </div>
   )
 }
