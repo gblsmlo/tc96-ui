@@ -5,14 +5,14 @@ import { SingleShellSections } from '@tc96/patterns/page/composition/single-shel
 import { RecordGroupView } from '@tc96/patterns/record-group/composition/record-group-view/record-group-view'
 import { RecordProperties } from '@tc96/patterns/record-properties/composition/record-properties/record-properties'
 import { Separator } from '@tc96/primitives/separator'
-import { Text } from '@tc96/primitives/text'
-import { defaultRecordSingleLabels } from '../../shared/record-single/labels'
 import { recordSingleParts } from '../../shared/record-single/parts'
 import { RecordSingleActivity } from '../../shared/record-single/record-single-activity'
 import { RecordSingleAttention } from '../../shared/record-single/record-single-attention'
 import { RecordSingleDocuments } from '../../shared/record-single/record-single-documents'
 import { RecordSingleError } from '../../shared/record-single/record-single-error'
 import { RecordSingleTitle } from '../../shared/record-single/record-single-header'
+import { RecordSingleNotes } from '../../shared/record-single/record-single-notes'
+import { defaultRecordSingleContacts2Labels } from './labels'
 import {
   type RecordSingleContacts2Schemas,
   recordSingleContacts2Schemas,
@@ -20,7 +20,7 @@ import {
 import type { RecordSingleContacts2Props } from './types'
 
 /**
- * The page of one company. It has, under a line, the people who answer for the company, its leads, what waits for the user and the activity, newest first, with only what is new counted in its title and its filters, grouping and sort in the menu of its header, with `summary` first in the sidebar, then the address and the documents closed. More activities load in place through `onActivityLoadMore`. It never fetches; `pending`, then `error`, take precedence.
+ * The page of one company. It has, under a line, the free text about the company (`notes`), the people who answer for the company, its leads, what waits for the user and the activity, newest first, with only what is new counted in its title and its filters, grouping and sort in the menu of its header, with `summary` first in the sidebar, then the address and the documents closed. More activities load in place through `onActivityLoadMore`. It never fetches; `pending`, then `error`, take precedence.
  */
 export function RecordSingleContacts2({
   schemas: schemasProp,
@@ -31,7 +31,6 @@ export function RecordSingleContacts2({
   const {
     activities = [],
     className,
-    description,
     onComment,
     onReply,
     pending = false,
@@ -39,7 +38,7 @@ export function RecordSingleContacts2({
     title,
     viewer,
   } = props
-  const labels = { ...defaultRecordSingleLabels, ...props.labels }
+  const labels = { ...defaultRecordSingleContacts2Labels, ...props.labels }
 
   if (props.error && !pending) {
     return (
@@ -58,6 +57,11 @@ export function RecordSingleContacts2({
 
   const heading = (
     <RecordSingleTitle
+      editing={
+        props.onTitleChange
+          ? { label: labels.title, onChange: props.onTitleChange }
+          : undefined
+      }
       loadingLabel={labels.loading}
       pending={pending}
       title={title}
@@ -82,11 +86,11 @@ export function RecordSingleContacts2({
     >
       <RecordProperties {...properties} />
       <Separator />
-      {description && !pending ? (
-        <Text leading="relaxed" render={<p />}>
-          {description}
-        </Text>
-      ) : null}
+      <RecordSingleNotes
+        locale={feed.locale}
+        notes={props.notes}
+        pending={pending}
+      />
       <RecordGroupView {...group('people')} />
       <RecordGroupView {...group('leads')} />
       <SingleShellSections>

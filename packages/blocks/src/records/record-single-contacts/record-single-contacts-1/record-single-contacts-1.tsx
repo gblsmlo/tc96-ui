@@ -66,6 +66,11 @@ export function RecordSingleContacts1({
 
   const heading = (
     <RecordSingleTitle
+      editing={
+        props.onTitleChange
+          ? { label: labels.title, onChange: props.onTitleChange }
+          : undefined
+      }
       loadingLabel={labels.loading}
       pending={pending}
       title={title}

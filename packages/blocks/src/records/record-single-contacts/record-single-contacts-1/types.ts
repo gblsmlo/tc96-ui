@@ -16,6 +16,8 @@ export type RecordSingleContacts1Notes = Partial<
 export interface RecordSingleContacts1Labels extends RecordSingleLabels {
   /** Accessible name of the link icon after the company, from its name. */
   openCompany: (name: string) => string
+  /** Accessible name of the title when it can be edited. */
+  title: string
 }
 
 /** Props of `RecordSingleContacts1`. */
@@ -27,6 +29,8 @@ export interface RecordSingleContacts1Props extends Omit<
   companyHref?: (company: string) => string | undefined
   /** The free text about the person: `defaultValue` is read once, so the page takes a `key` per person, and `onValueChange` gives the new text; without it the text is read-only. */
   notes?: RecordSingleContacts1Notes
+  /** Called with the new title, never empty; without it the title is read-only. */
+  onTitleChange?: (title: string) => void
   /** The schemas with the texts of the app; the texts are in English by default. */
   schemas?: RecordSingleTranslation<RecordSingleContacts1Schemas>
   /** First in the sidebar: the relationship with the person, with the interactions, the closed contracts and what was billed, such as `CrmWidget8`. */

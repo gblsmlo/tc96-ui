@@ -1,4 +1,6 @@
 import type { RecordSingleContacts2Props } from '@tc96/blocks/records/record-single-contacts/record-single-contacts-2'
+import { fn } from 'storybook/test'
+import { richTextEditorPtBr } from '../../../../patterns/rich-text-editor/fixtures/rich-text-editor-texts.ts'
 import {
   bruno,
   marina,
@@ -103,6 +105,18 @@ export const companyActivities: NonNullable<
   },
 ]
 
+const notes: NonNullable<RecordSingleContacts2Props['notes']>['defaultValue'] =
+  [
+    {
+      children: [
+        { text: 'Padaria de bairro com duas lojas. Os contratos passam ' },
+        { bold: true, text: 'pelos dois sócios' },
+        { text: '.' },
+      ],
+      type: 'p',
+    },
+  ]
+
 export const company = {
   attention: [{ ...overdueAttention, meta: 'R$ 850,00' }],
   groups: {
@@ -138,6 +152,13 @@ export const company = {
       createdAt: '2026-09-01T12:00:00.000Z',
       updatedAt: '2026-11-18T12:50:00.000Z',
     },
+  },
+  notes: {
+    ...richTextEditorPtBr,
+    'aria-label': 'Anotações',
+    defaultValue: notes,
+    onValueChange: fn(),
+    placeholder: "Escreva sobre esta empresa ou digite '/' para blocos",
   },
   properties: {
     email: 'contato@padariaexemplo.com',

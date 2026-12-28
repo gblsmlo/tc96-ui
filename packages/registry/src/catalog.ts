@@ -796,7 +796,7 @@ export const blockCatalog = {
     category: 'records',
     title: 'Company Page',
     description:
-      'The page of one company: its people, leads and activity, with a profile card, the address and documents in the sidebar.',
+      'The page of one company: a rich text about it, its people, leads and activity, with a profile card, the address and documents in the sidebar.',
     domain: 'crm',
   },
   'record-single-crm-1': {
