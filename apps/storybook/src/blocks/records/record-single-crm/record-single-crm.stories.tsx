@@ -11,7 +11,7 @@ import {
   recordSingleParameters,
   StatefulRecordSingle,
 } from '../shared/record-single/record-single-story.tsx'
-import { crmNotes } from './fixtures/crm-notes.ts'
+import { crmNotes, leadNotes } from './fixtures/crm-notes.ts'
 import { crmPageStory } from './fixtures/crm-page-api.ts'
 import {
   StoredCompanyPage,
@@ -58,6 +58,11 @@ export const RecordSingleCrm1: StoryObj<typeof RecordSingleCrm1Block> = {
   args: {
     ...recordSingleArgs,
     ...crmRecord,
+    notes: {
+      ...crmNotes("Escreva sobre este registro ou digite '/' para blocos"),
+      defaultValue: leadNotes,
+      onValueChange: fn(),
+    },
     schemas: recordSingleCrm1SchemasPtBr,
   },
   argTypes: recordSingleArgTypes,
