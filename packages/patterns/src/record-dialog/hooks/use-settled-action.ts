@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import type { RecordDialogSettlement } from '../core'
 
+const FIELD = 'input, textarea, select'
+
 export function useSettledAction(open: boolean, onAccepted: () => void) {
   const [pending, setPending] = useState(false)
   const running = useRef(false)
@@ -29,8 +31,9 @@ export function useSettledAction(open: boolean, onAccepted: () => void) {
 
   useEffect(() => {
     if (pending) return
-    focusOnFailure.current?.focus()
+    const target = focusOnFailure.current
     focusOnFailure.current = null
+    if (!document.activeElement?.matches(FIELD)) target?.focus()
   }, [pending])
 
   const run = async (

@@ -3,6 +3,20 @@ import type {
   RecordDialogLegal1Option,
   RecordDialogLegal1Person,
 } from '@tc96/blocks/records/record-dialog-legal/record-dialog-legal-1'
+import type {
+  RecordDialogLegal2Count,
+  RecordDialogLegal2CountRequest,
+  RecordDialogLegal2Kind,
+  RecordDialogLegal2Lawsuit,
+  RecordDialogLegal2Publication,
+} from '@tc96/blocks/records/record-dialog-legal/record-dialog-legal-2'
+import {
+  addCalendarDays,
+  type CalendarDate,
+  calendarDateKey,
+  calendarDayOfWeek,
+  parseCalendarDateKey,
+} from '@tc96/core/helpers/calendar-date'
 
 export const recordDialogLegal1HeldNumber = '1000890-67.2024.5.02.0011'
 
@@ -84,3 +98,137 @@ export const recordDialogLegal1Lawyers: readonly RecordDialogLegal1OabLawyer[] =
     },
     { id: 'carla', name: 'Carla Menezes', oabNumber: '345678', uf: 'MG' },
   ]
+
+export const recordDialogLegal2Kinds: readonly RecordDialogLegal2Kind[] = [
+  { days: 15, id: 'answer', label: 'Contestação', regime: 'business' },
+  { days: 15, id: 'reply', label: 'Réplica', regime: 'business' },
+  { days: 15, id: 'appeal', label: 'Apelação', regime: 'business' },
+  {
+    days: 5,
+    id: 'clarification',
+    label: 'Embargos de declaração',
+    regime: 'business',
+  },
+]
+
+export const recordDialogLegal2Lawsuits: readonly RecordDialogLegal2Lawsuit[] =
+  [
+    {
+      court: 'TJSP',
+      id: 'collection',
+      number: '1000890-67.2024.8.26.0100',
+      title: 'Ação de cobrança contra Comercial Aurora Ltda',
+    },
+    {
+      activeDeadline: {
+        fatalDate: '2026-12-21',
+        name: 'Manifestação sobre documentos',
+      },
+      court: 'TJSP',
+      id: 'indemnity',
+      number: '1004412-15.2025.8.26.0002',
+      title: 'Ação de indenização',
+    },
+    {
+      court: 'TRF3',
+      id: 'review',
+      number: '5002277-31.2025.4.03.6100',
+      title: 'Revisão de contrato de financiamento contra a Caixa Demo',
+    },
+  ]
+
+export const recordDialogLegal2Publications: readonly RecordDialogLegal2Publication[] =
+  [
+    {
+      availableOn: '2026-12-28',
+      excerpt:
+        'Vistos. Cite-se a parte ré para, querendo, apresentar contestação no prazo legal de 15 dias úteis, sob pena de revelia. Defiro o pedido de juntada dos comprovantes de entrega indicados na petição inicial.',
+      id: 'decision',
+      lawsuitId: 'collection',
+      title: 'Decisão · TJSP',
+    },
+    {
+      availableOn: '2026-10-30',
+      excerpt:
+        'Manifeste-se a parte autora sobre os documentos juntados pela instituição financeira, no prazo de 15 dias.',
+      id: 'order',
+      lawsuitId: 'review',
+      title: 'Despacho · TRF3',
+    },
+  ]
+
+const holidays = new Set([
+  '2026-11-02',
+  '2026-11-15',
+  '2026-11-20',
+  '2027-02-08',
+  '2027-02-09',
+])
+
+const stoppedBy = (day: CalendarDate): string | null => {
+  const key = calendarDateKey(day)
+  if (key >= '2026-12-20' && key <= '2027-01-20') return 'Recesso forense'
+  if (holidays.has(key)) return 'Feriado nacional'
+  return calendarDayOfWeek(day) % 6 === 0 ? 'Fins de semana' : null
+}
+
+const nextOpenDay = (day: CalendarDate, step: 1 | -1): CalendarDate => {
+  const next = addCalendarDays(day, step)
+  return stoppedBy(next) ? nextOpenDay(next, step) : next
+}
+
+/** A small count for the story: business or calendar days, the court recess of one summer and its holidays. */
+export function recordDialogLegal2CountOf(
+  request: RecordDialogLegal2CountRequest,
+): RecordDialogLegal2Count {
+  const available = parseCalendarDateKey(request.availableOn)
+  const kind = recordDialogLegal2Kinds.find(({ id }) => id === request.kindId)
+  const { days, regime } = request.custom ?? kind ?? { days: 0, regime: null }
+  if (!available || !regime)
+    return {
+      message: 'Não há regra para este tipo.',
+      request,
+      status: 'refused',
+    }
+
+  const countedDays = request.doubled ? days * 2 : days
+  const published = nextOpenDay(available, 1)
+  let fatal = published
+  for (let left = countedDays; left > 0; left -= 1)
+    fatal =
+      regime === 'business' ? nextOpenDay(fatal, 1) : addCalendarDays(fatal, 1)
+  if (stoppedBy(fatal)) fatal = nextOpenDay(fatal, 1)
+
+  const internalOffsetDays = request.custom?.internalOffsetDays ?? 2
+  let internal = fatal
+  for (let left = internalOffsetDays; left > 0; left -= 1)
+    internal = nextOpenDay(internal, -1)
+
+  const publishedOn = calendarDateKey(published)
+  const fatalDate = calendarDateKey(fatal)
+  const skipped: { date: string; reason: string }[] = []
+  for (
+    let day = addCalendarDays(available, 1);
+    calendarDateKey(day) < fatalDate;
+    day = addCalendarDays(day, 1)
+  ) {
+    const reason = stoppedBy(day)
+    const date = calendarDateKey(day)
+    if (reason && (regime === 'business' || date < publishedOn))
+      skipped.push({ date, reason })
+  }
+
+  return {
+    dates: {
+      countedDays,
+      fatalDate,
+      internalDate: calendarDateKey(internal),
+      internalOffsetDays,
+      publishedOn,
+      regime,
+      skipped,
+    },
+    request,
+    status: 'counted',
+  }
+}

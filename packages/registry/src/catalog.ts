@@ -621,6 +621,13 @@ export const blockCatalog = {
       'Creates or edits a lawsuit or a case, by hand, by its number or by a bar number import.',
     domain: 'legal',
   },
+  'record-dialog-legal-2': {
+    category: 'records',
+    title: 'Legal Deadline Dialog',
+    description:
+      'Creates the deadline of a lawsuit from a publication or by itself, and shows how its dates were counted.',
+    domain: 'legal',
+  },
   'record-dialog-projects-1': {
     category: 'records',
     title: 'Project Dialog',

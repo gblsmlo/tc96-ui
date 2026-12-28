@@ -141,7 +141,7 @@ import { Jobs1 } from '@tc96/blocks/application/jobs/jobs-1'
 - `settings-security-1` Privacy Settings
 - `settings-workspace-1` Workspace Settings · `settings-workspace-2` Member Settings
 
-### Records (54)
+### Records (55)
 
 - `document-editor-1` Document Editor · `document-editor-2` Wiki Page Editor · `document-editor-3` Contract Review Editor · `document-editor-4` Collaborative Editor · `document-editor-5` AI Writing Assistant Editor
 - `record-activity-1` Record Activity
@@ -152,7 +152,7 @@ import { Jobs1 } from '@tc96/blocks/application/jobs/jobs-1'
 - `record-dialog-finance-1` Finance Entry Dialog · `record-dialog-finance-2` Case Expense Dialog · `record-dialog-finance-3` Court Payout Dialog · `record-dialog-finance-4` Client Money Dialog · `record-dialog-finance-5` Payment Dialog · `record-dialog-finance-6` Statement Adjustment Dialog · `record-dialog-finance-7` Account Transfer Dialog · `record-dialog-finance-8` Quick Expense Dialog · `record-dialog-finance-9` House Agreement Dialog
 - `record-dialog-goals-1` Savings Goal Dialog · `record-dialog-goals-2` Goal Contribution Split Dialog
 - `record-dialog-leads-1` Lead Dialog
-- `record-dialog-legal-1` Legal Matter Dialog
+- `record-dialog-legal-1` Legal Matter Dialog · `record-dialog-legal-2` Legal Deadline Dialog
 - `record-dialog-projects-1` Project Dialog · `record-dialog-projects-2` Project Date Change Dialog
 - `record-dialog-tasks-1` Task Dialog With Rows · `record-dialog-tasks-2` Inline Task Dialog
 - `record-preview-1` Stacked Record Preview · `record-preview-2` Tabbed Record Preview · `record-preview-3` Document Preview

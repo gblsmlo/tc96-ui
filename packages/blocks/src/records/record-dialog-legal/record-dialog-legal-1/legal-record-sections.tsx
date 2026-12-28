@@ -4,7 +4,6 @@ import {
   AccordionPanel,
   AccordionTrigger,
 } from '@tc96/primitives/accordion'
-import { Badge } from '@tc96/primitives/badge'
 import { IconFrame } from '@tc96/primitives/icon-frame'
 import { RecordGroup } from '@tc96/patterns/record-group/composition/record-group/record-group'
 import { RecordGroupRow } from '@tc96/patterns/record-group/composition/record-group-row/record-group-row'
@@ -14,7 +13,11 @@ import type {
 } from './legal-record-definition'
 import { LegalRecordControl } from './legal-record-controls'
 import { LegalRecordParties } from './legal-record-lookup'
-import { isFilled, type RecordDialogLegal1Catalogs } from './options'
+import {
+  catalogLabel,
+  isFilled,
+  type RecordDialogLegal1Catalogs,
+} from './options'
 import type {
   RecordDialogLegal1FieldId,
   RecordDialogLegal1Labels,
@@ -22,12 +25,6 @@ import type {
   RecordDialogLegal1Values,
 } from './types'
 import { recordDialogLegal1Variants } from './variants'
-
-const statusBadge = {
-  done: 'success',
-  pending: 'secondary',
-  progress: 'info',
-} as const
 
 const visibleRows = (
   section: RecordDialogLegal1Section,
@@ -37,19 +34,18 @@ const visibleRows = (
     (row) => !row.visibleWith || isFilled(values, row.visibleWith),
   )
 
-const sectionStatus = (
+const sectionSummary = (
   section: RecordDialogLegal1Section,
   values: RecordDialogLegal1Values,
-) => {
-  const rows = visibleRows(section, values)
-  const filled = section.custom
-    ? Number(values.parties.length > 0)
-    : rows.filter(({ id }) => isFilled(values, id)).length
-  const total = section.custom ? 1 : rows.length
-  if (filled === total) return 'done'
-  if (filled > 0) return 'progress'
-  return 'pending'
-}
+  catalogs: RecordDialogLegal1Catalogs,
+) =>
+  section.custom
+    ? values.parties.map(({ name }) => name)
+    : visibleRows(section, values)
+        .filter(({ id, summary }) => summary && isFilled(values, id))
+        .map(({ catalog, id }) =>
+          catalogLabel(catalog ? catalogs[catalog] : [], String(values[id])),
+        )
 
 interface LegalRecordSectionsProps {
   catalogs: RecordDialogLegal1Catalogs
@@ -76,8 +72,10 @@ export function LegalRecordSections({
 }: Readonly<LegalRecordSectionsProps>) {
   const row = (item: RecordDialogLegal1Row) => (
     <RecordGroupRow
+      emptyTone="muted"
       key={item.id}
       label={labels.fields[item.id].label}
+      labelWidth="wide"
       leading={<item.icon aria-hidden />}
     >
       <LegalRecordControl
@@ -123,17 +121,11 @@ export function LegalRecordSections({
   const [only] = sections
   if (sections.length === 1 && only) return content(only)
 
-  const statusLabel = {
-    done: labels.statusDone,
-    pending: labels.statusPending,
-    progress: labels.statusProgress,
-  }
-
   return (
     <Accordion defaultValue={[sections[0]?.id]}>
       {sections.map((section) => {
         const text = labels.sections[section.id]
-        const status = sectionStatus(section, values)
+        const summary = sectionSummary(section, values, catalogs)
 
         return (
           <AccordionItem key={section.id} value={section.id}>
@@ -146,15 +138,14 @@ export function LegalRecordSections({
                   <span>{text.title}</span>
                   <span
                     className={recordDialogLegal1Variants({
-                      part: 'description',
+                      part: 'summary',
                     })}
                   >
-                    {text.description}
+                    {summary.length > 0
+                      ? summary.join(' · ')
+                      : text.description}
                   </span>
                 </span>
-                <Badge variant={statusBadge[status]}>
-                  {statusLabel[status]}
-                </Badge>
               </span>
             </AccordionTrigger>
             <AccordionPanel>{content(section)}</AccordionPanel>

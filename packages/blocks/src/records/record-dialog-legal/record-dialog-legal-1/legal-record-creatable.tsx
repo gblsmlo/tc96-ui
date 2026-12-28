@@ -1,8 +1,4 @@
-import {
-  MagnifyingGlassIcon,
-  type Icon as PhosphorIcon,
-  PlusIcon,
-} from '@phosphor-icons/react'
+import { MagnifyingGlassIcon, PlusIcon } from '@phosphor-icons/react'
 import { Button } from '@tc96/primitives/button'
 import {
   Combobox,
@@ -26,7 +22,6 @@ const isSameItem = (a: string, b: string) =>
 
 interface LegalRecordCreatableProps {
   ariaLabel: string
-  icon: PhosphorIcon
   items: readonly string[]
   labels: RecordDialogLegal1Labels['creatable']
   onValueChange: (item: string | null) => void
@@ -37,7 +32,6 @@ interface LegalRecordCreatableProps {
 /** A combobox that lists the given items, plus the ones the user types, and reports the chosen one. Internal to `RecordDialogLegal1`. */
 export function LegalRecordCreatable({
   ariaLabel,
-  icon: Icon,
   items: catalog,
   labels,
   onValueChange,
@@ -84,10 +78,13 @@ export function LegalRecordCreatable({
       <ComboboxTrigger
         aria-label={value ? `${ariaLabel}: ${value}` : ariaLabel}
         render={
-          <PropertySurface muted={!value} render={<button type="button" />} />
+          <PropertySurface
+            muted={!value}
+            render={<button type="button" />}
+            variant="plain"
+          />
         }
       >
-        <Icon aria-hidden className="size-3.5" />
         <span className="truncate">{value ?? placeholder}</span>
       </ComboboxTrigger>
       <ComboboxPopup aria-label={ariaLabel} className="w-64">

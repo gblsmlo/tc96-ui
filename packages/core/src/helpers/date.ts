@@ -53,6 +53,7 @@ export const dateFormats = {
   },
   day: { day: 'numeric', month: 'short' },
   dayFull: { day: 'numeric', month: 'long', weekday: 'long' },
+  dayLong: { day: 'numeric', month: 'long' },
   dayNumeric: { day: '2-digit', month: '2-digit' },
   dayTime: {
     day: 'numeric',
@@ -67,6 +68,7 @@ export const dateFormats = {
   timeZoneOffset: { timeZoneName: 'shortOffset' },
   weekday: { weekday: 'short' },
   weekdayDay: { day: 'numeric', month: 'short', weekday: 'short' },
+  weekdayLong: { weekday: 'long' },
 } satisfies Record<string, Intl.DateTimeFormatOptions>
 
 export type DateFormat = keyof typeof dateFormats

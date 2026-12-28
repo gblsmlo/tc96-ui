@@ -58,7 +58,6 @@ export function LegalRecordControl({
     return (
       <LegalRecordCreatable
         ariaLabel={text.label}
-        icon={row.icon}
         items={options as readonly string[]}
         labels={labels.creatable}
         onValueChange={onChange}

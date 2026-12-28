@@ -115,6 +115,17 @@ export function resolveRecordDialogLegal1Form(
   return 'lawsuit'
 }
 
+/** The text of a picked value: the label of its option, or the value itself when it was typed. */
+export function catalogLabel(
+  catalog: RecordDialogLegal1Catalogs[keyof RecordDialogLegal1Catalogs],
+  value: string,
+): string {
+  const option = catalog.find(
+    (item) => typeof item !== 'string' && item.value === value,
+  )
+  return typeof option === 'object' ? option.label : value
+}
+
 export function isFilled(
   values: RecordDialogLegal1Values,
   id: RecordDialogLegal1FieldId | 'title',

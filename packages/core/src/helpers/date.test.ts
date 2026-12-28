@@ -94,6 +94,7 @@ describe('formatDate', () => {
     dateTimeNumeric: ['06/19/2026, 2:30 PM', '19/06/2026, 14:30'],
     day: ['Jun 19', '19 de jun.'],
     dayFull: ['Friday, June 19', 'sexta-feira, 19 de junho'],
+    dayLong: ['June 19', '19 de junho'],
     dayNumeric: ['06/19', '19/06'],
     dayTime: [/^Jun 19(?: at|,) 2:30 PM$/, '19 de jun., 14:30'],
     month: ['Jun 2026', 'jun. de 2026'],
@@ -104,6 +105,7 @@ describe('formatDate', () => {
     timeZoneOffset: ['GMT-3', /^(GMT-3|-3 GMT)$/],
     weekday: ['Fri', 'sex.'],
     weekdayDay: ['Fri, Jun 19', 'sex., 19 de jun.'],
+    weekdayLong: ['Friday', 'sexta-feira'],
   }
 
   for (const [format, [english, portuguese]] of Object.entries(expected))

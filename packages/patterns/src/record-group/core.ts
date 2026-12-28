@@ -66,6 +66,10 @@ export interface RecordGroupProps {
   variant?: RecordGroupVariant
 }
 
+export type RecordGroupRowEmptyTone = 'default' | 'muted'
+
+export type RecordGroupRowLabelWidth = 'default' | 'wide'
+
 export interface RecordGroupRowProps {
   /** Keeps the value next to a fixed-width label (`"start"`) or pushes it to the end of the row (`"between"`). */
   align?: RecordGroupRowAlign
@@ -73,8 +77,12 @@ export interface RecordGroupRowProps {
   children?: ReactNode
   /** Adds classes to the row. */
   className?: string
+  /** Sets the color of a property with no value yet: the one of the text, or the muted one of the label, for a form where most rows start empty. */
+  emptyTone?: RecordGroupRowEmptyTone
   /** Sets the label of the row. */
   label: ReactNode
+  /** Sets the width of the label with `align="start"`: 112px, or 152px for a group whose labels do not fit. Every row of a group takes the same one. */
+  labelWidth?: RecordGroupRowLabelWidth
   /** Renders an icon before the label. */
   leading?: ReactNode
 }
