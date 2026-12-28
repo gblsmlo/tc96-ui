@@ -13,6 +13,7 @@ export const crmLeadsSorts = [
   'created',
   'updated',
   'next-action',
+  'close-date',
   'value',
 ] as const satisfies readonly CrmLeadsSort[]
 

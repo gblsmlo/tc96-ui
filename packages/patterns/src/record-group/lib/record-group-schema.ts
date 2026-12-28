@@ -1,3 +1,4 @@
+import type { StatusType } from '../../status-badge/core'
 import type { PhoneCountryCode } from '../../properties/display/phone-input/countries'
 
 export type RecordGroupIconName = string
@@ -208,6 +209,8 @@ export interface RecordGroupFieldsDefinition extends RecordGroupDefinitionBase {
 export interface RecordGroupListDefinition extends RecordGroupDefinitionBase {
   readonly display: 'list'
   readonly icon?: RecordGroupIconName
+  /** `plain` draws the icon of the items with no frame, in the color of their `tone`. Defaults to `frame`. */
+  readonly iconVariant?: 'frame' | 'plain'
   readonly actions?: readonly RecordGroupItemActionDefinition[]
   /** Subgroups of the items, in order; an item joins one by its `section`, and one with no items does not show. */
   readonly sections?: readonly RecordGroupListSectionDefinition[]
@@ -233,7 +236,8 @@ export type RecordGroupSchema<
 
 export interface RecordGroupBadgeValue {
   readonly label: string
-  readonly tone?: RecordGroupTone
+  /** What the status means; sets the color and the icon of the `StatusBadge`. */
+  readonly status?: StatusType
   readonly text?: string
 }
 
@@ -252,7 +256,7 @@ export interface RecordGroupListItem {
   readonly textTitle?: string
   readonly icon?: RecordGroupIconName
   readonly tone?: RecordGroupTone
-  readonly badge?: { readonly label: string; readonly tone?: RecordGroupTone }
+  readonly badge?: Omit<RecordGroupBadgeValue, 'text'>
   readonly href?: string
   readonly actions?: readonly string[]
   /** Names the item in its checkbox and its actions, in place of the title, when two items share one. */
@@ -267,6 +271,8 @@ export interface RecordGroupListItem {
   readonly checkDisabled?: boolean
   /** Shows a spinner in place of the icon and locks the checkbox and the actions. */
   readonly pending?: boolean
+  /** Folds these items under this one, closed at first: its title opens them instead of the item, and a chevron takes the place of the icon, the avatar and the checkbox. An empty list shows `labels.itemEmpty`. */
+  readonly items?: readonly Omit<RecordGroupListItem, 'items' | 'section'>[]
   /** The id of the schema section that holds the item. */
   readonly section?: string
 }

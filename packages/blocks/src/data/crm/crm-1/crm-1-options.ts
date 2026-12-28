@@ -2,13 +2,7 @@ import type {
   CrmContactsArchived,
   CrmContactsLeadStatus,
   CrmContactsSort,
-  CrmContactsVariant,
 } from './types'
-
-export const crmContactsVariants = [
-  'people',
-  'companies',
-] as const satisfies readonly CrmContactsVariant[]
 
 export const crmContactsSorts = [
   'name',

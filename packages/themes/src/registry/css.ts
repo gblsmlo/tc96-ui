@@ -9,11 +9,12 @@ const zeroSpacing = new Set(['0', '0em', '0rem', '0px', 'normal'])
 const selectors = (name: string, scope: ThemeScope, isDefault: boolean) => {
   if (scope === 'root') return { light: ':root', dark: '.dark' }
   const attribute = `[data-theme-preset="${name}"]`
+  const nested = `.dark ${attribute},\n${attribute} .dark`
   return isDefault
-    ? { light: `:root,\n${attribute}`, dark: `.dark,\n.dark ${attribute}` }
+    ? { light: `:root,\n${attribute}`, dark: `.dark,\n${nested}` }
     : {
         light: `:root${attribute},\n${attribute}`,
-        dark: `.dark${attribute},\n.dark ${attribute}`,
+        dark: `.dark${attribute},\n${nested}`,
       }
 }
 

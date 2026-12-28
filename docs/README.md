@@ -156,6 +156,7 @@ docs/
 ├── STORYBOOK.md           # story groups in use; registries
 ├── BLOCKS.md              # prefix of each block group; exceptions
 ├── RECORDS.md             # RecordGroup, RecordPreview, RecordDialog: which one, schema or parts
+├── RECORD_GROUP_SCHEMAS.md # ready RecordGroup schemas to copy into an app
 ├── QUALITY_SCORE.md       # scale, dimensions; scoreboard, gaps, history
 ├── SECURITY.md            # topics in use; registries
 ├── RELIABILITY.md         # practices in use; registries

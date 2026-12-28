@@ -1,8 +1,14 @@
 import type { StatusCategory } from '@tc96/primitives/lib/vocabulary'
 import type { DataCollectionPerson } from '../../shared/collection/types'
-import type { CrmPartyKind, CrmRelatedCounts } from '../shared/types'
 
-export type CrmLeadsSort = 'created' | 'next-action' | 'updated' | 'value'
+export type CrmLeadsRelatedKind = 'comment' | 'document' | 'task'
+
+export type CrmLeadsRelatedCounts = Readonly<
+  Record<CrmLeadsRelatedKind, number>
+>
+
+export type CrmLeadsSort =
+  'close-date' | 'created' | 'next-action' | 'updated' | 'value'
 
 export type CrmLeadsOrigin =
   | 'event'
@@ -31,18 +37,23 @@ export interface CrmLeadsStage extends CrmLeadsOption {
 
 export interface CrmLead {
   archived: boolean
+  /** The day the lead is expected to close. */
+  closeDate: string | null
+  /** Marks the expected close as late. */
+  closeDateOverdue?: boolean
+  /** The name of the company that buys. */
+  company: string | null
+  /** The name of the main contact, the person who answers for the purchase. */
   contact: string | null
   editable?: boolean
   id: string
-  /** Whether the lead is a person or a company. */
-  kind: CrmPartyKind
   nextAction: string | null
   nextActionAt: string | null
   nextActionOverdue?: boolean
   origin: CrmLeadsOrigin
   ownerId: string | null
   /** How many comments, documents and tasks the lead has. */
-  relatedCounts: CrmRelatedCounts
+  relatedCounts: CrmLeadsRelatedCounts
   stageId: string
   status: CrmLeadsStatus
   /** What the lead is about, shown on the card in up to two lines. */

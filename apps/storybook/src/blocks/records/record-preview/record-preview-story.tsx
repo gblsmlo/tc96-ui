@@ -8,8 +8,8 @@ import {
   owners,
   propertiesValue,
   scheduleValue,
-} from '../record-group/record-group-values.ts'
-import { recordGroupLabels } from '../record-group/fixtures/record-group-texts.ts'
+} from './record-group-values.ts'
+import { recordGroupLabels } from '../shared/record-group-texts.ts'
 import { recordPreviewLabels } from './fixtures/record-preview-texts.ts'
 
 export const recordPreviewArgs = {

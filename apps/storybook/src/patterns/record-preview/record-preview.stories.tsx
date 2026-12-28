@@ -1,6 +1,7 @@
 import {
   RecordPreview,
   RecordPreviewBody,
+  RecordPreviewContent,
   RecordPreviewCover,
   RecordPreviewView,
 } from '@tc96/patterns'
@@ -14,7 +15,12 @@ const meta = preview.meta({
   args: recordPreviewArgs,
   component: RecordPreview,
   parameters: recordPreviewDocs,
-  subcomponents: { RecordPreviewBody, RecordPreviewCover, RecordPreviewView },
+  subcomponents: {
+    RecordPreviewBody,
+    RecordPreviewContent,
+    RecordPreviewCover,
+    RecordPreviewView,
+  },
   tags: ['autodocs'],
   title: 'Patterns/RecordPreview',
 })

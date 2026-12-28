@@ -1,5 +1,6 @@
 import {
   RecordPreview,
+  RecordPreviewContent,
   type RecordPreviewProps,
   RecordPreviewView,
 } from '@tc96/patterns'
@@ -15,6 +16,7 @@ import { previewValue, tabsPreviewSchema } from './record-preview-schemas.ts'
 type BehaviorsArgs = RecordPreviewProps & {
   onAction?: (id: string) => void
   onExpand?: () => void
+  onTab?: (id: string) => void
 }
 
 const meta = preview.type<{ args: BehaviorsArgs }>().meta({
@@ -135,6 +137,28 @@ export const PickingATabSwapsTheGroups = meta.story({
       open={open}
       schema={tabsPreviewSchema}
       title={title}
+      value={previewValue}
+    />
+  ),
+})
+
+export const PickingATabOfAFixedPanelSwapsTheGroups = meta.story({
+  args: { onTab: fn() },
+  play: async ({ args, canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('tab', { name: 'Files' }))
+    await expect(
+      await canvas.findByRole('region', { name: /^Files/ }),
+    ).toBeVisible()
+    await waitFor(() =>
+      expect(canvas.queryByRole('region', { name: 'Details' })).toBeNull(),
+    )
+    await expect(args.onTab).toHaveBeenCalledOnce()
+    await expect(args.onTab).toHaveBeenCalledWith('files')
+  },
+  render: ({ onTab }) => (
+    <RecordPreviewContent
+      onTabChange={onTab}
+      schema={tabsPreviewSchema}
       value={previewValue}
     />
   ),

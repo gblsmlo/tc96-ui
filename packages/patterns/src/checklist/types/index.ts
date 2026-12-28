@@ -1,6 +1,9 @@
 import type { ComponentPropsWithoutRef, ReactNode } from 'react'
 import type { PersonPropertyOption } from '../../properties/display/person/person-property'
-import type { RecordGroupFilterProps } from '../../record-group/core'
+import type {
+  RecordGroupFilterProps,
+  RecordGroupProps,
+} from '../../record-group/core'
 import type { ChecklistLabels } from '../lib/labels'
 import type { ChecklistDensity, ChecklistVariant } from '../lib/variants'
 
@@ -85,6 +88,8 @@ export interface ChecklistGroupProps
   actions?: ReactNode
   /** Text of the add button of `emptyState="add-button"` and label of the `+` action. */
   addLabel?: string
+  /** Places the chevron of the group header after the title and the count (`"end"`, the default) or before the title (`"start"`), as in `RecordGroup`. */
+  chevron?: RecordGroupProps['chevron']
   /** What an empty list shows: `draft` renders the group with its draft row; `add-button` shows only an add button, which opens the group with the draft focused, until there are items or the filter narrows them. */
   emptyState?: 'draft' | 'add-button'
   /** Filter rendered in the group header beside the add button. It filters nothing: the consumer filters `items`. */

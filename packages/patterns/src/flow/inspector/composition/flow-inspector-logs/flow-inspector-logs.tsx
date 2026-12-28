@@ -13,7 +13,7 @@ import {
 import { Button } from '@tc96/primitives/button'
 import { statusAppearance } from '@tc96/primitives/lib/vocabulary'
 import { cn } from '@tc96/utils'
-import type { FlowRunStatus } from '../../../canvas/core'
+import { type FlowRunStatus, flowStatusTypes } from '../../../canvas/core'
 import type { FlowLogEntry, FlowLogFilter } from '../../core'
 import { useFlowInspectorLabels } from '../../store/flow-inspector-context'
 import type { FlowInspectorLabels } from '../../types'
@@ -101,7 +101,7 @@ export function FlowInspectorLogs({
         value={entries.map((entry) => ({
           badge: {
             label: labels.statuses[entry.status],
-            tone: statusTones[entry.status],
+            status: flowStatusTypes[entry.status],
           },
           icon: entry.status,
           id: entry.id,

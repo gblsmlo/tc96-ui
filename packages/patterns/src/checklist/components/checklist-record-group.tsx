@@ -12,7 +12,10 @@ import {
 import { RecordGroup } from '../../record-group/composition/record-group/record-group'
 import { RecordGroupAction } from '../../record-group/composition/record-group-action/record-group-action'
 import { RecordGroupFilter } from '../../record-group/composition/record-group-filter/record-group-filter'
-import type { RecordGroupFilterProps } from '../../record-group/core'
+import type {
+  RecordGroupFilterProps,
+  RecordGroupProps,
+} from '../../record-group/core'
 import { ChecklistBody, type ChecklistBodyProps } from './checklist-body'
 import { ChecklistCount } from './checklist-count'
 
@@ -20,6 +23,7 @@ export function ChecklistRecordGroup({
   actions,
   addLabel,
   autoFocusDraft = false,
+  chevron,
   filter,
   showAddAction = true,
   title,
@@ -29,6 +33,7 @@ export function ChecklistRecordGroup({
     actions?: ReactNode
     addLabel: string
     autoFocusDraft?: boolean
+    chevron?: RecordGroupProps['chevron']
     filter?: RecordGroupFilterProps
     showAddAction?: boolean
     title: ReactNode
@@ -74,6 +79,7 @@ export function ChecklistRecordGroup({
           ) : null}
         </>
       }
+      chevron={chevron}
       onOpenChange={setOpen}
       open={open}
       title={

@@ -8,6 +8,7 @@
 | --- | --- |
 | `components/` | `PageScrollArea`, the scroll of the side panel and of the `SingleShell` body |
 | `composition/page-frame/` | `PageFrame`: a CSS grid with optional header and footer around the content, optional side panel; a column when narrow |
+| `composition/single-shell-sections/` | `SingleShellSections`: the groups that close the body of a `SingleShell` (what waits, the activity), 16px apart and 32px under the content (owner, 2026-12-27) |
 | `composition/single-shell/` | `SingleShell` on `PageFrame`: header, body and optional sidebar of one record, centered |
 
 Everything imported is a primitive (`scroll-area`) and `@tc96/utils`. No import into another pattern or a block.
@@ -30,12 +31,13 @@ Everything imported is a primitive (`scroll-area`) and `@tc96/utils`. No import 
 - `PageScrollArea` takes `-mx-2` and its content wrapper `px-2`: the visible content box does not move, and the 8px hover offset of `RecordGroupLink` and `Checklist` rows (`--record-group-hover-offset`, see `record-group/AGENTS.md`) paints inside the viewport. Without it the right 8px overflows the viewport and a horizontal scrollbar appears. The play `Complete Checklist Without Horizontal Scroll` guards it.
 - `SingleShell` holds one record and no collection, so its body scrolls through `PageScrollArea`: with `scrollArea={false}` in the shell the header stays on screen, with the shell's default scroll area the whole page scrolls.
 - `SingleShell` defaults `headerSpan` to `content`, unlike `PageFrame`, so the sidebar of a record starts at the top. It passes `sidebarWhenNarrow` on to `PageFrame`, which owns the default.
-- The `SingleShell` container is between 72rem and 90rem because 72rem holds the 42rem body, the 24rem sidebar, the gap and the padding.
+- `SingleShell` keeps 40px (`gap-x-10`, its page padding) between the body and the sidebar, and `PageFrame` keeps 16px (owner, 2026-12-27). A narrower body was measured and rejected: with 1024px of page the body already is below its maximum, so the space stayed at 16px. The gap is the minimum: a page wider than the container minimum leaves more.
+- The `SingleShell` container is between 73.5rem and 90rem because 73.5rem holds the 42rem body, the 24rem sidebar, the gap and the padding.
 
 ## Styling
 
 - Layout classes only: no color, border, radius or shadow. The look of the regions belongs to the consumer's content.
-- The only `data-slot` the pattern sets outside `PageFrame` is `single-shell`, on the `SingleShell` root.
+- The only `data-slot`s the pattern sets outside `PageFrame` are `single-shell`, on the `SingleShell` root, and `single-shell-sections`.
 
 ## Verify
 

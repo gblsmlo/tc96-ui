@@ -131,6 +131,33 @@ describe('defineActivity', () => {
     ).toThrow('unknown category "unknown"')
   })
 
+  test('throws on a grouping it cannot draw', () => {
+    const grouped = (
+      value: 'actor' | 'day' | 'kind' | 'none',
+      byDefault = value,
+    ): ActivityDefinition => ({
+      ...bare,
+      groupBy: {
+        default: byDefault,
+        label: 'Group by',
+        options: [{ label: 'Option', value }],
+      },
+    })
+    expect(() => defineActivity(grouped('week' as 'day'))).toThrow(
+      'unknown grouping "week"',
+    )
+    expect(() => defineActivity(grouped('day', 'actor'))).toThrow(
+      'groupBy.default "actor" is not an option',
+    )
+    expect(() => defineActivity(grouped('kind'))).toThrow(
+      'the "kind" grouping needs labels.kind',
+    )
+    expect(defaultActivityValue(defineActivity(grouped('actor')))).toEqual({
+      filters: {},
+      groupBy: 'actor',
+    })
+  })
+
   test('throws when the default sort is not an option', () => {
     expect(() =>
       defineActivity<ActivityDefinition>({

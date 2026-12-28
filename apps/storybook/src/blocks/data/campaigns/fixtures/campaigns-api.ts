@@ -5,9 +5,15 @@ import {
   metaCampaignStatuses,
   metaPlatforms,
 } from '@tc96/blocks/data/campaigns/campaigns-2'
+import type { MarketingCampaign } from '@tc96/blocks/data/campaigns/campaigns-3'
 import type { CollectionResource } from '../../shared/collection-resource.ts'
 import { campaigns1DefinitionPtBr } from './campaigns-1-definition-texts.ts'
 import { campaigns2DefinitionPtBr } from './campaigns-2-definition-texts.ts'
+import { campaigns3DefinitionPtBr } from './campaigns-3-definition-texts.ts'
+import {
+  marketingCampaigns,
+  marketingCampaignSavedViews,
+} from './campaigns-3.ts'
 import { metaCampaigns, metaCampaignSavedViews } from './campaigns-2.ts'
 import { campaignSavedViews, campaigns } from './campaigns.ts'
 
@@ -70,3 +76,25 @@ export const metaCampaignsResource: CollectionResource<MetaCampaign> = {
   },
   views: metaCampaignSavedViews,
 }
+
+const bulkStatus: Readonly<Record<string, MarketingCampaign['status']>> = {
+  archive: 'archived',
+  pause: 'paused',
+}
+
+export const marketingCampaignsResource: CollectionResource<MarketingCampaign> =
+  {
+    definition: campaigns3DefinitionPtBr,
+    fields: { campaign: 'name', period: 'startAt' },
+    path: '/api/campaigns-3',
+    records: marketingCampaigns,
+    reduce: (records, { action, ids }) => {
+      const status = action ? bulkStatus[action] : undefined
+      return status
+        ? records.map((campaign) =>
+            ids?.includes(campaign.id) ? { ...campaign, status } : campaign,
+          )
+        : undefined
+    },
+    views: marketingCampaignSavedViews,
+  }

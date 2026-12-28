@@ -176,7 +176,7 @@ A block you already installed keeps working: nothing in your repository changes.
 | `card-8` | `productivity-widget-6` |
 | `card-9` | `delivery-widget-1` |
 | `chat-1` | `chat-conversation-1` |
-| `crm` | `crm-1`, `crm-2` |
+| `crm` | `crm-1`, `crm-2`, `crm-4` |
 | `crm-3` | `crm-2` |
 | `document-1` | `documents-1` |
 | `document-2` | `documents-2` |
@@ -238,8 +238,10 @@ A block you already installed keeps working: nothing in your repository changes.
 - The dashboards take `lowerIsBetter` in each item of `kpis`, not `trend`, and their labels have `firstPage`, `lastPage` and `trend`, not `pageOf`.
 - `modules-1` is `dashboard-4` on `Collection`, without the metric cards: put them above it, each one a `Widget` with `Amount` and `TrendIndicator`. A module has `startsOn`, `endsOn` and a fixed list of `status`, and its search, filter, order and page follow the contract of the other data blocks.
 - Every data block pages with 10, 20 or 50 rows and starts at 20, except `documents-2` (12, 24 and 48) and `revenue-2` (no pages). `crm-1`, `crm-2`, `inventory-1`, `legal-1` to `legal-7`, `revenue-1` and the `tasks` context of `projects` no longer take `pageSize`: read `state.pageSize` and fetch that many. A saved state with another size keeps it until the person picks one.
-- `crm-1` is now the contacts, people and companies together: each record takes `kind`, `stageId`, `ownerId` and `relatedCounts`, and the block takes `stages`, `owners` and `tags` instead of `catalogs`. It opens on the All view (`view` is `null`), draws a table and a board by stage instead of a list, and lost `search` and the `search` event. Its `key` is `crm-contacts`, not `crm-people`.
-- `crm-2` is now the leads, `crm-3` before: `Crm3`, `crm3Definition` and `crm3Parts` are `Crm2`, `crm2Definition` and `crm2Parts`. The companies block that had the name left the catalog, because `crm-1` lists the companies too, in its Companies view; the industry of a company, its Set industry action and the search have no replacement there. A copy of it already installed does not change.
+- `crm-1` is the people only, in a table. A record takes `company`, `jobTitle` and `linkedin`, and no longer `kind`, `stageId`, `ownerId`, `summary` or `relatedCounts`; the block takes only `tags`, not `stages` or `owners`. The board by stage, the People and Companies views, the Stage filter and the events `move`, `createRelated` and `viewRelated` left it: a sale moves through stages in `crm-2`. The types `Crm1PartsOptions`, `CrmContactsKind`, `CrmContactsRelated`, `CrmContactsRelatedKind`, `CrmContactsStage` and `CrmContactsVariant` and the list `crmContactsVariants` left with them. Its `key` is `crm-people`, not `crm-contacts`, so a saved state of the old list is not read by the new one.
+- The companies of `crm-1` are in `crm-4`, a table with the website, owner, industry and address. Send there the records that had `kind: 'company'`, with `ownerId`, and pass `owners`, `sectors` and `tags`. The owner and the industry change in the row, as an `edit` of `ownerId` or `sectorId`, or for the selected companies, as the `owner` and `sector` actions.
+- `crm-2` is the leads, `crm-3` before: `Crm3`, `crm3Definition` and `crm3Parts` are `Crm2`, `crm2Definition` and `crm2Parts`. A lead no longer takes `kind` and must take `company` and `closeDate`, both of which can be `null`: `contact` is only the main contact, so move the name of the company out of it. The columns `kind` and the texts `person` and `company` left. It has a table, between the board and the list, and a `close-date` sort, which the server must accept.
+- To move data: split each contact by `kind`, the people to `crm-1` and the companies to `crm-4`, and fill `company` in each lead. An installed copy of these blocks does not change until you install it again.
 - Every layout of a data block keeps its own grouping: a table with none has none again after the board. `state.groupBy` is the grouping of the layout on screen and `state.layoutGroupBy` keeps the others, so store both with the state.
 - The search of the data blocks reports `search` on submit and when emptied, not on every keystroke.
 - `document-editor-4` has no replay button: `replay` left its labels and the `room` it takes. The room of `createLocalRoom` still has `replay()`.
@@ -253,6 +255,7 @@ A block you already installed keeps working: nothing in your repository changes.
 - `finance-widget-8` (Asset Value Widget) left the catalog with no new name: one value with its change is a stat, not a widget. Build it as a `Widget` with `Amount` and `TrendIndicator` ([One widget surface](#14-one-widget-surface)). The numbers `finance-widget-9` and `-10` keep their names. Installed copies do not change.
 - `tasks-1` is now the tasks as a table and a board, and `tasks-2` as a list and a board. Both take the same props, show the sub-tasks of `subtasks` in every layout and have a toggle to complete each task in the table and the list; on the board, a task changes status by moving its card. The table that was in `tasks-2` is in `tasks-1`: `Tasks2`, `tasks2Definition` and `tasks2Parts` are `Tasks1`, `tasks1Definition` and `tasks1Parts` there. The list that was in `tasks-1` is in `tasks-2`. The view switcher has no icon. A stored state that names a layout the block no longer has starts from its default. Installed copies do not change.
 - `tasks-3` (Unassigned Tasks) left the catalog with no new name. `tasks-1` and `tasks-2` show a task with no one on it, but not the people who could take it, nor the `propose` and `withdraw` events. Installed copies do not change.
+- `record-group-1`, `record-group-2` and `record-group-3` left the catalog with no new name: use `RecordGroupView` of `@tc96/ui` with a schema. The schemas they brought are in [RECORD_GROUP_SCHEMAS.md](RECORD_GROUP_SCHEMAS.md), ready to copy, and the action icons `download`, `edit`, `pay` and `remove` come with the component. Two default texts differ: pass `labels={{ filters: 'Filtered by', viewAll: 'See all' }}` to keep the ones of the blocks. Installed copies do not change.
 - `view-settings-1` to `view-settings-5` left the catalog with no new name: the display menu is the `ViewSettings` pattern of `@tc96/ui`. Build `-1`, `-2` and `-4` with `ViewSettingsMenu` and a schema (no `modes` for the first, an `icon` or `appearance` in each option for the last), `-3` with `ViewSettings` and `modeLayout="stacked"`, and `-5` with `ViewSettingsMenuButton` and `ViewSettingsRadioMenu`. `Patterns/ViewSettings/Layouts` in Storybook shows the last three. A data block on `Collection` already draws the menu from its definition. Installed copies do not change.
 - The settings blocks set no maximum width: put them in a `PageFrame` with `container`, or in a `Container`. `settings-integration-8` is a table with no pages: `pageSize`, `pageSizeOptions`, `calls` and the labels `pagination` and `rowsPerPage` are gone. `settings-integration-1` has no alert (`failingTitle`, `failingDescription`) and `settings-account-4` saves the e-mail on blur or Enter (`emailSave`). Installed copies do not change.
 
@@ -364,6 +367,20 @@ import { FinanceWidget1 } from '@tc96/blocks/finance/widget/finance-widget-1'
 - `skeleton` is optional. `Widget` sets no width: its container decides it.
 - From `MetricWidget`: `label` is `title`, or your own text named by `aria-labelledby` in a narrow column; `trailing` is `action`, which needs `title`, or `actions` for a menu; `change`, `changeFormat` and `trendLabels` are `value`, `format` and `labels` of `TrendIndicator`; `lowerIsBetter` goes on `TrendIndicator`.
 - `WidgetPeriodToggle` now draws the `SegmentedControl`. It is still a group of buttons with `aria-pressed`, so a test that finds them by the `button` role does not change.
+
+## 15. One status badge
+
+The badge at the end of a row of `RecordGroup` and in a `badge` field is a `StatusBadge`. It takes `status`, not `tone` or a color, and `RecordStatusBadge` left `@tc96/ui`.
+
+| Before | Now |
+| --- | --- |
+| `tone: 'danger'` in a badge | `status: 'error'` |
+| `tone: 'info'` in a badge | `status: 'run'` for work in progress; no `status` for a text that is not a status |
+| `tone: 'neutral'` in a badge | `status: 'default'`, or none |
+| `tone: 'success'`, `tone: 'warning'` in a badge | `status: 'success'`, `status: 'warning'` |
+| `<RecordStatusBadge color="var(--success-foreground)">` | `<StatusBadge status="success">` |
+
+Every status but `default` shows its icon. The `tone` of a list item stays: it colors the icon at the start of the row.
 
 ## Checklist
 

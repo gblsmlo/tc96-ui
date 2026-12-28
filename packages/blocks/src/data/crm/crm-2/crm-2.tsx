@@ -37,7 +37,7 @@ export type Crm2Props<D extends CollectionDefinition = typeof crm2Definition> =
 
 const noOptions: readonly CrmLeadsOption[] = []
 
-/** Leads: the pipeline as a board by Etapa, Owner or Origem, or as List. It builds the board catalogs from the leads on screen and drops a `move` to an inactive stage. Controlled: it never fetches, filters, sorts, pages or edits records; every gesture reaches `onStateChange` or `onAction`. */
+/** Leads: the pipeline as a board by Stage, Owner or Source, as Table or as List, each lead with the company that buys, its main contact, the amount and the expected close. It builds the board catalogs from the leads on screen and drops a `move` to an inactive stage. Controlled: it never fetches, filters, sorts, pages or edits records; every gesture reaches `onStateChange` or `onAction`. */
 export function Crm2<
   const D extends CollectionDefinition = typeof crm2Definition,
 >(props: Crm2Props<D>): ReactNode {

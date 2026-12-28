@@ -53,7 +53,7 @@ needed fails the check until it leaves the list.
 | Rule | What the script compares |
 |---|---|
 | `BLOCK-03` | no import of another block |
-| `BLOCK-05` | the group in words is the page of the sidebar; a record dialog, the properties of a record, a settings screen, a dashboard and a widget show only their subject |
+| `BLOCK-05` | the group in words is the page of the sidebar; a record dialog, the page of a record, the properties of a record, a settings screen, a dashboard and a widget show only their subject |
 | `BLOCK-07` | the name ends with a number |
 | `BLOCK-09` | component, props type, definition and parts, main file and story |
 | `BLOCK-24`, `BLOCK-25` | the folder, the story file and the page of the sidebar |
@@ -81,6 +81,13 @@ follows `BLOCK-10`.
 `tasks-1` (table and board) and `tasks-2` (list and board) also differ only in
 layout, by decision of the owner (2026-12-26). `tasks-1` takes back a number that
 had left the catalog the same day, against `BLOCK-08`.
+
+`customer-conversation-1` (fixed panels) and `customer-conversation-2` (panels
+that collapse) also differ only in layout, against `BLOCK-10`, by decision of the
+owner (2026-12-27).
+
+`campaign-widget-1` (a strip and rows) and `campaign-widget-2` (a tile per number) also
+differ only in layout, against `BLOCK-10`, by decision of the owner (2026-12-27).
 
 ## Skills
 

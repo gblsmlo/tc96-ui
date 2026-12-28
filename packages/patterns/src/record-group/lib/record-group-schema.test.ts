@@ -43,7 +43,7 @@ describe('defineRecordGroup', () => {
 
   test('types the value from the schema', () => {
     const value: RecordGroupValue<typeof fieldsSchema> = {
-      risk: { label: 'Above target', tone: 'danger' },
+      risk: { label: 'Above target', status: 'error' },
       status: 'open',
       tags: ['a'],
     }

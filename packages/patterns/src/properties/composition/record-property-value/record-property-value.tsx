@@ -92,6 +92,8 @@ export interface RecordPropertyValueProps {
   /** The calendar day (`2026-06-19`) a `notAfterToday` date stops at; without it the calendar has no limit. */
   today?: string
   variant?: PropertyVariant
+  /** Called with the searched text by the command that creates an option, under the list of a `searchable` select. */
+  onCreate?: (search: string) => void
   onValueChange?: (value: RecordPropertyRawValue) => void
 }
 
@@ -202,6 +204,7 @@ export function RecordPropertyValue({
   icons,
   labels,
   locale,
+  onCreate,
   onValueChange,
   options: runtimeOptions,
   property,
@@ -369,6 +372,7 @@ export function RecordPropertyValue({
           ariaLabel={ariaLabel}
           icon={icon}
           labels={labels?.select}
+          onCreate={onCreate}
           onValueChange={change}
           options={options}
           placeholder={placeholder}

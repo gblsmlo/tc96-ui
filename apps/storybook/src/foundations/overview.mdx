@@ -83,8 +83,7 @@ Every shadow is drawn in `--shadow-color`, a token per mode, so a theme can tint
 ```css
 :root {
   --shadow-color: var(--color-stone-950);
-  --card-shadow: 0 1px 2px 0 color-mix(in oklab, var(--shadow-color) 4%, transparent),
-    0 1px 4px -1px color-mix(in oklab, var(--shadow-color) 5%, transparent);
+  --card-shadow: 0 1px 2px 0 color-mix(in oklab, var(--shadow-color) 5%, transparent);
 }
 
 .dark {
@@ -94,7 +93,7 @@ Every shadow is drawn in `--shadow-color`, a token per mode, so a theme can tint
 }
 ```
 
-A shadow that reads on a light page disappears on a dark one, so the dark values are several times stronger. In Twincan, card, input and chart share one shadow, the popover floats higher and the sidebar sits between them.
+A shadow that reads on a light page disappears on a dark one, so the dark values are several times stronger. In Twincan, input and chart share one shadow, the card uses the same one in dark and a lighter one in light, the popover floats higher and the sidebar sits between them.
 
 The `shadow:` hint matters. With it, `cn` (`tailwind-merge`) knows the class is a shadow and replaces it when you pass `shadow-none`. A theme changes a surface without touching the Tailwind shadow scale:
 

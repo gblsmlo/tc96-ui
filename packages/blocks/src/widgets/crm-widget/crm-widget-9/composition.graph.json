@@ -1,0 +1,53 @@
+{
+  "block": "widgets/crm-widget/crm-widget-9",
+  "domains": ["saas"],
+  "nodes": [
+    {
+      "id": "CrmWidget9",
+      "from": "@tc96/blocks/widgets/crm-widget/crm-widget-9"
+    },
+    {
+      "id": "Widget",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "StatList",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "Badge",
+      "from": "@tc96/primitives/badge"
+    },
+    {
+      "id": "Button",
+      "from": "@tc96/primitives/button"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "CrmWidget9",
+      "child": "Widget",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Widget",
+      "child": "Badge",
+      "slot": "action",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Widget",
+      "child": "StatList",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Widget",
+      "child": "Button",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-widgets-crm--crm-widget-9"
+}

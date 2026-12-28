@@ -6,6 +6,10 @@
       "from": "@tc96/patterns"
     },
     {
+      "id": "RecordPreviewContent",
+      "from": "@tc96/patterns"
+    },
+    {
       "id": "RecordPreview",
       "from": "@tc96/patterns"
     },

@@ -11,14 +11,10 @@ import { type ReactElement, useId } from 'react'
 import { WidgetActivityEntries } from '@tc96/patterns/widgets/shared/widget-activity-entries'
 import { ExpandableList } from '../../shared/expandable-list'
 import { Widget } from '@tc96/patterns/widgets/shared/widget'
+import { whatsappHref } from '../shared/whatsapp-href'
 import { CrmWidget2Skeleton } from './crm-widget-2-skeleton'
 import { defaultCrmWidget2Labels } from './labels'
 import type { CrmWidget2Props } from './types'
-
-/** Builds the `wa.me` link of a phone number, keeping only its digits. */
-function whatsappHref(phone: string): string {
-  return `https://wa.me/${phone.replace(/\D/g, '')}`
-}
 
 /** Card with a contact summary, channel buttons and recent activity. */
 export function CrmWidget2({

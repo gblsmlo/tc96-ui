@@ -50,6 +50,8 @@ interface SelectPropertyBaseProps {
   placeholder?: string
   readOnly?: boolean
   variant?: PropertyVariant
+  /** Called with the searched text by the command that creates an option, under the list; needs `searchable`. */
+  onCreate?: (search: string) => void
   onValueChange?: (value: string | null) => void
 }
 
@@ -78,6 +80,7 @@ export function SelectProperty({
   groups,
   icon,
   labels: labelOverrides,
+  onCreate,
   onValueChange,
   options,
   placeholder,
@@ -145,12 +148,14 @@ export function SelectProperty({
       <PropertySearchableSelectShell
         ariaLabel={accessibleLabel}
         className={className}
+        createLabel={labels.create}
         disabled={disabled}
         dropdownPlacement={dropdownPlacement}
         emptyLabel={labels.empty}
         items={items}
         listLabel={ariaLabel}
         muted={absent}
+        onCreate={onCreate}
         onValueChange={choose}
         renderOption={(option) => (
           <SelectPropertyContent label={option.label} option={option} />
