@@ -205,7 +205,16 @@ Proof, by the `block-catalog` skill § 4, run on the whole tree on 2026-12-28:
 `blocks:check` (229 blocks), `vocabulary:check`, `dates:check`,
 `domains:check`, `test:registry` (90 tests), `test:blocks` (420 tests),
 `typecheck`, `storybook:typecheck`, the stories of the five groups in the light
-theme (38 tests), `ui:build`, `build:registry` and `public-api:check` pass.
+theme (38 tests), `ui:build`, `build:registry`, `public-api:check` and `test:consumer:registry`
+(229 blocks installed and type-checked against the packed `@tc96/ui`) pass.
+
+The owner said yes to the public names on 2026-12-28, and
+`bun run public-api:check --record` wrote them. The baseline was behind the
+catalog, so the same run also recorded eleven blocks added before this spec
+(`campaigns-3`, `campaign-widget-1` and `-2`, `record-dialog-campaigns-1` to
+`-4`, `record-single-campaigns-1`, `record-single-finance-1` to `-3`) and the
+names `RecordGroupCollapsibleItem`, `SingleShellSections` and
+`recordPreview1CampaignSchema` with their types. No name left the baseline.
 
 Two things did not:
 
@@ -234,8 +243,6 @@ Two things did not:
 
 ## 8. Open questions
 
-- Record the new public names in `docs/architecture/public-api-exports.json`
-  (`bun run public-api:check --record`): it needs the owner's yes.
 - Which items of § 5 the owner wants fixed, and in which release. R-1, R-2 and
   R-3 decide whether the Transactions page is a refactor of `finance-1` and its
   dialog or a new number of each.

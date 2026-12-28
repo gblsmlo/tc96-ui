@@ -509,6 +509,8 @@
     "RecordGroupActionProps",
     "RecordGroupActionsAlign",
     "RecordGroupBadgeValue",
+    "RecordGroupCollapsibleItem",
+    "RecordGroupCollapsibleItemProps",
     "RecordGroupDefinition",
     "RecordGroupDisplayLabels",
     "RecordGroupField",
@@ -909,7 +911,14 @@
     "SparklineProps",
     "chartColor"
   ],
-  "page": ["PageFrame", "PageFrameProps", "SingleShell", "SingleShellProps"],
+  "page": [
+    "PageFrame",
+    "PageFrameProps",
+    "SingleShell",
+    "SingleShellProps",
+    "SingleShellSections",
+    "SingleShellSectionsProps"
+  ],
   "side-panel": [
     "SidePanel",
     "SidePanelProps",
@@ -1901,6 +1910,8 @@
     "RecordGroupActionProps",
     "RecordGroupActionsAlign",
     "RecordGroupBadgeValue",
+    "RecordGroupCollapsibleItem",
+    "RecordGroupCollapsibleItemProps",
     "RecordGroupDefinition",
     "RecordGroupDisplayLabels",
     "RecordGroupField",
@@ -2108,6 +2119,8 @@
     "SidePanelVariant",
     "SingleShell",
     "SingleShellProps",
+    "SingleShellSections",
+    "SingleShellSectionsProps",
     "SlashMenuBlock",
     "SlashMenuOption",
     "SortRadioSubmenu",
@@ -2959,6 +2972,15 @@
     "SettingsPreference3Props",
     "SettingsPreference3ThemeGroup"
   ],
+  "block:settings-preference-4": [
+    "SettingsPreference4",
+    "SettingsPreference4AmountFormat",
+    "SettingsPreference4Currency",
+    "SettingsPreference4DateFormat",
+    "SettingsPreference4Labels",
+    "SettingsPreference4Props",
+    "SettingsPreference4WeekStart"
+  ],
   "block:settings-role-permission-1": [
     "SettingsRolePermission1",
     "SettingsRolePermission1Capability",
@@ -2989,6 +3011,18 @@
     "SettingsWorkspace2Props",
     "SettingsWorkspace2Role",
     "SettingsWorkspace2Seats"
+  ],
+  "block:settings-workspace-3": [
+    "SettingsWorkspace3",
+    "SettingsWorkspace3Action",
+    "SettingsWorkspace3Kind",
+    "SettingsWorkspace3Labels",
+    "SettingsWorkspace3Member",
+    "SettingsWorkspace3Organization",
+    "SettingsWorkspace3OrganizationKind",
+    "SettingsWorkspace3Props",
+    "SettingsWorkspace3SplitRule",
+    "SettingsWorkspace3Workspace"
   ],
   "block:document-editor-1": [
     "DocumentEditor1",
@@ -3076,6 +3110,38 @@
     "recordDialogCalendarDisplayLabels",
     "recordDialogCalendarSlotFromCalendar",
     "resolveRecordDialogCalendarDisplayLabels"
+  ],
+  "block:record-dialog-campaigns-1": [
+    "RecordDialogCampaigns1",
+    "RecordDialogCampaigns1Labels",
+    "RecordDialogCampaigns1Props",
+    "RecordDialogCampaigns1Schema",
+    "RecordDialogCampaigns1Values",
+    "defaultRecordDialogCampaigns1Labels",
+    "recordDialogCampaigns1Schema"
+  ],
+  "block:record-dialog-campaigns-2": [
+    "RecordDialogCampaigns2",
+    "RecordDialogCampaigns2Labels",
+    "RecordDialogCampaigns2Props",
+    "RecordDialogCampaigns2Schema",
+    "RecordDialogCampaigns2Values",
+    "defaultRecordDialogCampaigns2Labels",
+    "recordDialogCampaigns2Schema"
+  ],
+  "block:record-dialog-campaigns-3": [
+    "RecordDialogCampaigns3",
+    "RecordDialogCampaigns3Props",
+    "RecordDialogCampaigns3Schema",
+    "RecordDialogCampaigns3Values",
+    "recordDialogCampaigns3Schema"
+  ],
+  "block:record-dialog-campaigns-4": [
+    "RecordDialogCampaigns4",
+    "RecordDialogCampaigns4Props",
+    "RecordDialogCampaigns4Schema",
+    "RecordDialogCampaigns4Values",
+    "recordDialogCampaigns4Schema"
   ],
   "block:record-dialog-contacts-1": [
     "RecordDialogContacts1",
@@ -3333,11 +3399,13 @@
   ],
   "block:record-preview-1": [
     "RecordPreview1",
+    "RecordPreview1CampaignSchema",
     "RecordPreview1DetailsSchema",
     "RecordPreview1FinanceSchema",
     "RecordPreview1MatterSchema",
     "RecordPreview1Props",
     "RecordPreview1TaskSchema",
+    "recordPreview1CampaignSchema",
     "recordPreview1DetailsSchema",
     "recordPreview1FinanceSchema",
     "recordPreview1MatterSchema",
@@ -3396,6 +3464,12 @@
     "RecordPropertiesProjects1Schema",
     "recordPropertiesProjects1Schema"
   ],
+  "block:record-single-campaigns-1": [
+    "RecordSingleCampaigns1",
+    "RecordSingleCampaigns1Props",
+    "RecordSingleCampaigns1Schemas",
+    "recordSingleCampaigns1Schemas"
+  ],
   "block:record-single-contacts-1": [
     "RecordSingleContacts1",
     "RecordSingleContacts1Labels",
@@ -3436,6 +3510,30 @@
     "RecordSingleCrm4Props",
     "RecordSingleCrm4Schemas",
     "recordSingleCrm4Schemas"
+  ],
+  "block:record-single-finance-1": [
+    "RecordSingleFinance1",
+    "RecordSingleFinance1AddableGroup",
+    "RecordSingleFinance1Contract",
+    "RecordSingleFinance1Labels",
+    "RecordSingleFinance1PropertyAccess",
+    "RecordSingleFinance1Props",
+    "RecordSingleFinance1Schemas",
+    "recordSingleFinance1Schemas"
+  ],
+  "block:record-single-finance-2": [
+    "RecordSingleFinance2",
+    "RecordSingleFinance2Labels",
+    "RecordSingleFinance2Props",
+    "RecordSingleFinance2Schemas",
+    "recordSingleFinance2Schemas"
+  ],
+  "block:record-single-finance-3": [
+    "RecordSingleFinance3",
+    "RecordSingleFinance3Labels",
+    "RecordSingleFinance3Props",
+    "RecordSingleFinance3Schemas",
+    "recordSingleFinance3Schemas"
   ],
   "block:record-single-legal-1": [
     "RecordSingleLegal1",
@@ -3496,6 +3594,21 @@
     "FinanceDashboard1Receivables",
     "FinanceDashboard1TextIndicator"
   ],
+  "block:finance-dashboard-2": [
+    "FinanceDashboard2",
+    "FinanceDashboard2Amount",
+    "FinanceDashboard2Category",
+    "FinanceDashboard2CategorySummaryItem",
+    "FinanceDashboard2ChangeTone",
+    "FinanceDashboard2Expense",
+    "FinanceDashboard2Labels",
+    "FinanceDashboard2Month",
+    "FinanceDashboard2MonthSummaryItem",
+    "FinanceDashboard2Props",
+    "FinanceDashboard2Share",
+    "FinanceDashboard2TotalId",
+    "FinanceDashboard2Totals"
+  ],
   "block:fulfillment-dashboard-1": [
     "FulfillmentDashboard1",
     "FulfillmentDashboard1CapacityPoint",
@@ -3553,6 +3666,18 @@
     "TeamDashboard1Pagination",
     "TeamDashboard1Props",
     "TeamDashboard1QueueItem"
+  ],
+  "block:campaign-widget-1": [
+    "CampaignWidget1",
+    "CampaignWidget1Labels",
+    "CampaignWidget1Numbers",
+    "CampaignWidget1Props"
+  ],
+  "block:campaign-widget-2": [
+    "CampaignWidget2",
+    "CampaignWidget2Labels",
+    "CampaignWidget2Numbers",
+    "CampaignWidget2Props"
   ],
   "block:crm-widget-1": ["CrmWidget1", "CrmWidget1Labels", "CrmWidget1Props"],
   "block:crm-widget-2": [
@@ -3731,6 +3856,16 @@
     "FinanceWidget16Expense",
     "FinanceWidget16Labels",
     "FinanceWidget16Props"
+  ],
+  "block:finance-widget-17": [
+    "FinanceWidget17",
+    "FinanceWidget17Count",
+    "FinanceWidget17Delay",
+    "FinanceWidget17Labels",
+    "FinanceWidget17Props",
+    "FinanceWidget17Saving",
+    "FinanceWidget17Vote",
+    "FinanceWidget17Voter"
   ],
   "block:gamification-widget-1": [
     "GamificationWidget1",
@@ -4245,6 +4380,100 @@
     "InstallmentPurchase",
     "finance6Definition",
     "finance6Parts"
+  ],
+  "block:finance-7": [
+    "AccountBalance",
+    "AccountBalanceRow",
+    "AccountBalanceSum",
+    "AccountBalanceTotals",
+    "Finance7",
+    "Finance7PartsOptions",
+    "Finance7Props",
+    "finance7Definition",
+    "finance7Parts"
+  ],
+  "block:finance-8": [
+    "CreditCard",
+    "CreditCardRow",
+    "Finance8",
+    "Finance8Props",
+    "FinanceInvoiceState",
+    "FinancePerson",
+    "creditCardArchivedChoices",
+    "creditCardRowOf",
+    "finance8Definition",
+    "finance8Parts"
+  ],
+  "block:finance-9": [
+    "CardInvoice",
+    "CardPurchase",
+    "CardPurchaseScope",
+    "Finance9",
+    "Finance9PartsOptions",
+    "Finance9Props",
+    "FinanceCategory",
+    "FinanceInstallment",
+    "FinanceInvoiceState",
+    "FinancePerson",
+    "cardPurchaseScopes",
+    "finance9Definition",
+    "finance9Parts"
+  ],
+  "block:finance-10": [
+    "BudgetLine",
+    "BudgetMonth",
+    "BudgetRow",
+    "BudgetState",
+    "Finance10",
+    "Finance10CellProps",
+    "Finance10PartsOptions",
+    "Finance10Props",
+    "budgetLineOf",
+    "budgetRowOf",
+    "budgetShareOf",
+    "budgetStateOf",
+    "budgetWarnFrom",
+    "finance10Definition",
+    "finance10Parts"
+  ],
+  "block:finance-11": [
+    "Finance11",
+    "Finance11CellProps",
+    "Finance11Props",
+    "SavingsGoal",
+    "SavingsGoalRow",
+    "SavingsGoalState",
+    "finance11Definition",
+    "finance11Parts",
+    "savingsGoalRowOf",
+    "savingsGoalStates",
+    "savingsGoalStatusTypes"
+  ],
+  "block:finance-12": [
+    "Finance12",
+    "Finance12PartsOptions",
+    "Finance12Props",
+    "InvestmentClass",
+    "InvestmentHolding",
+    "InvestmentHoldingRow",
+    "finance12Definition",
+    "finance12Parts"
+  ],
+  "block:finance-13": [
+    "Finance13",
+    "Finance13Props",
+    "FinancePerson",
+    "PurchaseWish",
+    "PurchaseWishRow",
+    "PurchaseWishScope",
+    "PurchaseWishStage",
+    "PurchaseWishVote",
+    "finance13Definition",
+    "finance13Parts",
+    "purchaseWishPriorities",
+    "purchaseWishRowOf",
+    "purchaseWishScopes",
+    "purchaseWishStages"
   ],
   "block:inbox-1": [
     "Inbox1",
@@ -4762,6 +4991,25 @@
     "createCampaignFormat",
     "metaCampaignStatuses",
     "metaPlatforms"
+  ],
+  "block:campaigns-3": [
+    "CampaignFormat",
+    "CampaignPartsOptions",
+    "Campaigns3",
+    "Campaigns3Props",
+    "MarketingCampaign",
+    "MarketingCampaignBudget",
+    "MarketingCampaignCellProps",
+    "MarketingCampaignObjective",
+    "MarketingCampaignPlatform",
+    "MarketingCampaignStatus",
+    "campaigns3Definition",
+    "campaigns3Parts",
+    "createCampaignFormat",
+    "marketingCampaignObjectives",
+    "marketingCampaignPlatforms",
+    "marketingCampaignStatusAppearance",
+    "marketingCampaignStatuses"
   ],
   "block:projects": [
     "Projects",
