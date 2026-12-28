@@ -72,14 +72,14 @@ export const queue: TeamDashboard1QueueItem[] = [
   {
     description: 'Tarde sem conferente a partir das 14h',
     id: 'q1',
-    priority: { label: 'Alta', tone: 'error' },
+    priority: 'Alta',
     title: 'Cobrir turno da tarde',
   },
   {
     actionLabel: 'Aprovar',
     description: 'Duas horas extras para a equipe de expedição',
     id: 'q2',
-    priority: { label: 'Média', tone: 'warning' },
+    priority: 'Média',
     title: 'Aprovar hora extra',
   },
   {

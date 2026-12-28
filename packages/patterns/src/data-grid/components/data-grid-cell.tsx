@@ -2,7 +2,6 @@
 
 import { CheckIcon, MinusIcon } from '@phosphor-icons/react'
 import type { CellContext, RowData } from '@tanstack/react-table'
-import { Badge } from '@tc96/primitives/badge'
 import {
   Select,
   SelectItem,
@@ -16,6 +15,7 @@ import { CELL_ALIGN } from '../lib/constants'
 import type { DataGridFeatures } from '../lib/data-grid-features'
 import type { DataGridColumnMeta, DataGridSelectOption } from '../types'
 import { DataGridInputCell } from './data-grid-input-cell'
+import { DataGridValueBadge } from './data-grid-value-badge'
 
 const optionToLabel = (option: DataGridSelectOption) => option.label
 const optionToValue = (option: DataGridSelectOption) => option.value
@@ -94,10 +94,11 @@ export function DataGridCell<TData extends RowData>({
               }
               data-grid-select-trigger
               render={
-                <Badge
+                <DataGridValueBadge
                   className="max-w-full"
+                  meta={meta}
                   render={<button type="button" />}
-                  variant={meta.badgeVariant ?? 'secondary'}
+                  value={toStringValue(value)}
                 />
               }
             >
@@ -148,7 +149,9 @@ export function DataGridCell<TData extends RowData>({
           ?.label ?? toStringValue(value)
       return (
         <span className={cn('flex', align)}>
-          <Badge variant={meta.badgeVariant ?? 'secondary'}>{label}</Badge>
+          <DataGridValueBadge meta={meta} value={toStringValue(value)}>
+            {label}
+          </DataGridValueBadge>
         </span>
       )
     }

@@ -1,5 +1,5 @@
 import { ArrowDownIcon, ArrowUpIcon } from '@phosphor-icons/react'
-import { Badge } from '@tc96/primitives/badge'
+import { StatusBadge } from '@tc96/patterns/status-badge/components/status-badge'
 import { Button } from '@tc96/primitives/button'
 import { CategoryBarChart } from '@tc96/patterns/charts/category-bar-chart'
 import { ChartLegend } from '@tc96/patterns/charts/chart-legend'
@@ -284,9 +284,9 @@ export function RevenueDashboard1({
                       </TableCell>
                       <TableCell>{order.customer}</TableCell>
                       <TableCell>
-                        <Badge variant={order.status.tone ?? 'secondary'}>
+                        <StatusBadge status={order.status.tone}>
                           {order.status.label}
-                        </Badge>
+                        </StatusBadge>
                       </TableCell>
                       <TableCell>
                         <span className="text-muted-foreground">

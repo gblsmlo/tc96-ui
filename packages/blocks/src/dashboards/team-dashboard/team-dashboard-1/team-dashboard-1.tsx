@@ -1,5 +1,6 @@
 import { Avatar, AvatarFallback, AvatarImage } from '@tc96/primitives/avatar'
 import { Badge } from '@tc96/primitives/badge'
+import { StatusBadge } from '@tc96/patterns/status-badge/components/status-badge'
 import { Button } from '@tc96/primitives/button'
 import { getInitials } from '@tc96/core/helpers/initials'
 import { ChartLegend } from '@tc96/patterns/charts/chart-legend'
@@ -197,9 +198,7 @@ export function TeamDashboard1({
                             {item.title}
                           </span>
                           {item.priority ? (
-                            <Badge variant={item.priority.tone ?? 'secondary'}>
-                              {item.priority.label}
-                            </Badge>
+                            <Badge variant="outline">{item.priority}</Badge>
                           ) : null}
                         </div>
                         <span className="text-muted-foreground text-xs">
@@ -293,9 +292,9 @@ export function TeamDashboard1({
                         </div>
                       </TableCell>
                       <TableCell>
-                        <Badge variant={member.status.tone ?? 'secondary'}>
+                        <StatusBadge status={member.status.tone}>
                           {member.status.label}
-                        </Badge>
+                        </StatusBadge>
                       </TableCell>
                     </TableRow>
                   ))

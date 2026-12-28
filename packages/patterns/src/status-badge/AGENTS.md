@@ -12,7 +12,7 @@ The one place that decides how a status looks: a `Badge` of `primitives/badge` w
 
 ## Consumers
 
-`flow/canvas` (step node), `flow/inspector` (status and logs), `flow/step-library` (run card), `record-group` (the badge of a list item and of a `badge` field), `activity` (the state of a connector). An edit of a type changes all of them.
+`flow/canvas` (step node), `flow/inspector` (status and logs), `flow/step-library` (run card), `record-group` (the badge of a list item and of a `badge` field), `activity` (the state of a connector), `data-grid` (a value a column maps through `meta.statusTypes`). Blocks draw every status with it: `Badge` has no status color. An edit of a type changes all of them.
 
 ## Verify
 

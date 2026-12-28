@@ -1,5 +1,8 @@
+import type { StatusType } from '@tc96/patterns/status-badge/core'
+
+/** `outline` and `secondary` are for a category or a tag; the others are the types of a status. */
 export type CardBadgeTone =
-  'error' | 'info' | 'outline' | 'secondary' | 'success' | 'warning'
+  'outline' | 'secondary' | Exclude<StatusType, 'default'>
 
 export interface CardBadgeData {
   label: string

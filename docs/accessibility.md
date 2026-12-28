@@ -191,11 +191,11 @@ Sobre superfícies próprias: texto branco sobre `destructive` 4,77 nos dois mod
 Pares calculados abaixo do limite, que o axe das stories não vê porque dependem de hover ou de seleção:
 
 - **`Wizard`, hover da etapa, claro:** a descrição (`muted-foreground`) sobre `accent` sobre o `muted` do plano de trás fica em 4,42 com o wizard sobre `background`; sobre `card`, 4,63.
-- **`DataGrid`, linha selecionada (`bg-primary/10`):** `muted-foreground` fica em 4,37 no escuro sobre `card`; sobre `background` passa (4,62 no claro e 4,97 no escuro). Um texto de status na linha também cai: no claro, sobre `background`, `warning-foreground` 4,06 e `success-foreground` 4,33; no escuro, `destructive-foreground` 4,45 sobre `background` e 3,91 sobre `card`, e `info-foreground` 4,27 sobre `card`.
+- **`DataGrid`, linha selecionada (`bg-primary/10`):** `muted-foreground` fica em 4,37 no escuro sobre `card`; sobre `background` passa (4,62 no claro e 4,97 no escuro). Um texto solto na cor crua do status também cai abaixo de 4,5, até 3,91 (`destructive-foreground` no escuro sobre `card`): na linha selecionada, o status é um `StatusBadge`, cujo pior par ali é 5,25.
 
 ### `Button` `destructive`
 
-O variant pinta `text-white` sobre `bg-destructive` (`hover:bg-destructive/90`). O `--destructive` do `Twincan` é `red-600` nos dois modos, porque com `red-500` o rótulo ficava abaixo de 4,5:1. Texto destrutivo sobre superfície usa `text-destructive-foreground`, nunca `text-destructive`: nenhum valor de `--destructive` serve ao rótulo branco e ao texto sobre o fundo escuro ao mesmo tempo, porque o rótulo exige luminância relativa abaixo de 0,18 e o texto acima dela. O texto de erro, de alerta e do `Badge` e o asterisco obrigatório do `Editable` usam `destructive-foreground`. O asterisco é medido em `getComputedStyle(label, '::after').color`.
+O variant pinta `text-white` sobre `bg-destructive` (`hover:bg-destructive/90`). O `--destructive` do `Twincan` é `red-600` nos dois modos, porque com `red-500` o rótulo ficava abaixo de 4,5:1. Texto destrutivo sobre superfície usa `text-destructive-foreground`, nunca `text-destructive`: nenhum valor de `--destructive` serve ao rótulo branco e ao texto sobre o fundo escuro ao mesmo tempo, porque o rótulo exige luminância relativa abaixo de 0,18 e o texto acima dela. O texto de erro e de alerta e o asterisco obrigatório do `Editable` usam `destructive-foreground`. O asterisco é medido em `getComputedStyle(label, '::after').color`.
 
 ### `RecordDialog`
 
@@ -232,7 +232,7 @@ O `RecordPreview` pinta `bg-background` desde 2026-12-28 (ADR 0035), então vale
 - **Linha:** o rótulo usa `muted-foreground`, e o valor, o título do item e o do subgrupo usam 80% de `foreground` misturado com `muted-foreground`, numa classe de `record-group/lib/variants.ts`. No hover (`accent`) o rótulo é o par de menor margem: 4,93:1 no claro sobre `background` e 4,92:1 no escuro sobre `card`.
 - **`card` e `inset`:** o invólucro é o `Card` do tema, e valem os pares sobre `card`.
 - **Métricas (`RecordGroupMetrics`):** o bloco pinta `muted` sobre `card`; o rótulo e o `target` usam `muted-foreground`, e o valor usa `card-foreground`.
-- **`StatusBadge`:** o fundo é a cor do status a 4% (8% no escuro) e o texto é a cor misturada a 60% com `--foreground`. Medido em 2026-12-27 nos 53 presets, sobre a página e o card, 8 de 530 combinações ficaram abaixo de 4,5:1, em `kodama-grove`, `doom-64`, `bubblegum` e `retro-arcade`.
+- **`StatusBadge`:** o fundo é a cor do status a 4% (8% no escuro) e o texto é a cor misturada a 60% com `--foreground`. Medido em 2026-12-27 nos 53 presets, sobre a página e o card, 8 de 530 combinações ficaram abaixo de 4,5:1, em `kodama-grove`, `doom-64`, `bubblegum` e `retro-arcade`. Com os tons atuais do `Twincan` (calculado), o pior par fica em 6,76:1 na página ou no card, 6,53:1 na linha selecionada do `DataTable` e 5,25:1 na do `DataGrid`.
 - **`actionsAlign`:** o botão `ghost` usa `foreground`, também sobre o `accent` do hover.
 
 ### `settings`
@@ -282,7 +282,7 @@ As decisões do alert ficam em `packages/primitives/src/components/alert/ACCESSI
 
 ### `Badge`
 
-As decisões do badge ficam em `packages/primitives/src/components/badge/ACCESSIBILITY.md`. As razões de lá são de antes dos tons atuais do `Twincan`.
+As decisões do badge ficam em `packages/primitives/src/components/badge/ACCESSIBILITY.md`. O `Badge` não tem cor de status; um status é um `StatusBadge`. As razões de lá são de antes dos tons atuais do `Twincan`.
 
 ### `Menu`
 

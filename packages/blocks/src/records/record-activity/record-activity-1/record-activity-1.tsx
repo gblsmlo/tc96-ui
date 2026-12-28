@@ -1,5 +1,6 @@
 import { PaperclipIcon } from '@phosphor-icons/react'
 import { Badge } from '@tc96/primitives/badge'
+import { StatusBadge } from '@tc96/patterns/status-badge/components/status-badge'
 import { Button } from '@tc96/primitives/button'
 import { ActivityGroup } from '@tc96/patterns/activity/composition/activity-group/activity-group'
 import { ActivityItem } from '@tc96/patterns/activity/composition/activity-item/activity-item'
@@ -67,9 +68,9 @@ export function RecordActivity1({
                   <span className="font-medium">{event.actor}</span>
                   <span className="text-muted-foreground">{event.action}</span>
                   {event.status ? (
-                    <Badge variant={event.status.tone ?? 'secondary'}>
+                    <StatusBadge status={event.status.tone}>
                       {event.status.label}
-                    </Badge>
+                    </StatusBadge>
                   ) : null}
                 </div>
                 <p className="text-muted-foreground text-xs">{event.time}</p>

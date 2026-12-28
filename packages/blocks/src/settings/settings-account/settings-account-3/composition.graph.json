@@ -7,8 +7,8 @@
       "from": "@tc96/blocks/settings/settings-account/settings-account-3"
     },
     {
-      "id": "Badge",
-      "from": "@tc96/primitives/badge"
+      "id": "StatusBadge",
+      "from": "@tc96/patterns"
     },
     {
       "id": "Button",
@@ -38,7 +38,7 @@
   "edges": [
     {
       "parent": "TableRow",
-      "child": "Badge",
+      "child": "StatusBadge",
       "slot": "children",
       "cardinality": "many"
     },

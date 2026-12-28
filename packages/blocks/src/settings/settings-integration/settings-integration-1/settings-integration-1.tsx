@@ -1,4 +1,4 @@
-import { Badge } from '@tc96/primitives/badge'
+import { StatusBadge } from '@tc96/patterns/status-badge/components/status-badge'
 import { Button } from '@tc96/primitives/button'
 import { SettingsRow } from '@tc96/patterns/setting-surface/composition/settings-row/settings-row'
 import { SettingsSection } from '@tc96/patterns/setting-surface/composition/settings-section/settings-section'
@@ -40,7 +40,7 @@ function EndpointRow({
       trailing={
         <div className="flex items-center gap-3">
           {endpoint.failing ? (
-            <Badge variant="error">{labels.failing}</Badge>
+            <StatusBadge status="error">{labels.failing}</StatusBadge>
           ) : null}
           <Switch
             aria-label={labels.enable(endpoint.url)}

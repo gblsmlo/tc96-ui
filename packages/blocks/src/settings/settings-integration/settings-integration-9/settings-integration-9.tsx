@@ -1,4 +1,4 @@
-import { Badge } from '@tc96/primitives/badge'
+import { StatusBadge } from '@tc96/patterns/status-badge/components/status-badge'
 import { Button } from '@tc96/primitives/button'
 import { SettingsRow } from '@tc96/patterns/setting-surface/composition/settings-row/settings-row'
 import { SettingsSection } from '@tc96/patterns/setting-surface/composition/settings-section/settings-section'
@@ -23,7 +23,7 @@ import type {
   SettingsIntegration9Status,
 } from './types'
 
-const statusVariant = {
+const statusTypes = {
   error: 'error',
   review: 'warning',
 } as const satisfies Record<SettingsIntegration9Status, string>
@@ -47,9 +47,9 @@ function AppRow({
       trailing={
         <div className="flex flex-col items-end gap-2 sm:flex-row sm:items-center sm:gap-3">
           {app.status ? (
-            <Badge variant={statusVariant[app.status]}>
+            <StatusBadge status={statusTypes[app.status]}>
               {labels[app.status]}
-            </Badge>
+            </StatusBadge>
           ) : null}
           <div className="flex items-center gap-3">
             <Switch

@@ -1,4 +1,4 @@
-import { Badge } from '@tc96/primitives/badge'
+import { StatusBadge } from '@tc96/patterns/status-badge/components/status-badge'
 import { Button } from '@tc96/primitives/button'
 import { SettingsRow } from '@tc96/patterns/setting-surface/composition/settings-row/settings-row'
 import { SettingsSection } from '@tc96/patterns/setting-surface/composition/settings-section/settings-section'
@@ -33,9 +33,11 @@ function AppRow({ app, labels, onAction }: Readonly<AppRowProps>) {
       description={app.description}
       trailing={
         <div className="flex items-center gap-3">
-          <Badge variant={app.status === 'connected' ? 'success' : 'warning'}>
+          <StatusBadge
+            status={app.status === 'connected' ? 'success' : 'warning'}
+          >
             {app.status === 'connected' ? labels.connected : labels.review}
-          </Badge>
+          </StatusBadge>
           {onAction ? (
             <SettingsRowActions
               actions={[

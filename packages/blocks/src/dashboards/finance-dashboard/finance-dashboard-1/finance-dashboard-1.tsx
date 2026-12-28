@@ -1,4 +1,4 @@
-import { Badge } from '@tc96/primitives/badge'
+import { StatusBadge } from '@tc96/patterns/status-badge/components/status-badge'
 import { BarChart } from '@tc96/patterns/charts/bar-chart'
 import { CategoryBarChart } from '@tc96/patterns/charts/category-bar-chart'
 import { ChartLegend } from '@tc96/patterns/charts/chart-legend'
@@ -468,9 +468,9 @@ export function FinanceDashboard1({
                       >
                         {numbers.cents(entry.amountCents)}
                       </span>
-                      <Badge variant={entry.status.tone ?? 'secondary'}>
+                      <StatusBadge status={entry.status.tone}>
                         {entry.status.label}
-                      </Badge>
+                      </StatusBadge>
                     </>
                   ),
                 }))}

@@ -25,16 +25,10 @@ export const badgeVariants = cva(
           'bg-primary text-primary-foreground [button&,a&]:hover:bg-primary/90',
         destructive:
           'bg-destructive text-white [button&,a&]:hover:bg-destructive/90',
-        error:
-          'bg-destructive/8 text-destructive-foreground dark:bg-destructive/16',
-        info: 'bg-info/8 text-info-foreground dark:bg-info/16',
         outline:
           'border-input bg-background text-foreground dark:bg-input/32 [button&,a&]:hover:bg-accent/50 dark:[button&,a&]:hover:bg-input/48',
         secondary:
           'bg-secondary text-secondary-foreground [button&,a&]:hover:bg-secondary/90',
-        success: 'bg-success/8 text-success-foreground dark:bg-success/16',
-        warning:
-          'bg-warning/8 text-[color-mix(in_srgb,var(--warning-foreground),var(--color-black)_12%)] dark:bg-warning/16 dark:text-warning-foreground',
       },
     },
   },
@@ -42,8 +36,8 @@ export const badgeVariants = cva(
 
 export interface BadgeProps extends useRender.ComponentProps<'span'> {
   /**
-   * Background, text and border color. `primary`, `secondary` and `destructive` are filled, `outline` has an `--input` border,
-   * and `error`, `info`, `success` and `warning` tint the background and color the text with the status.
+   * Background, text and border color. `primary`, `secondary` and `destructive` are filled and `outline` has an `--input` border.
+   * No variant stands for a status: a status is a `StatusBadge`.
    */
   variant?: VariantProps<typeof badgeVariants>['variant']
   /** Height, text and icon: 20px with 12px text and icon, or 24px with 14px text and icon at `large`. */
@@ -51,7 +45,7 @@ export interface BadgeProps extends useRender.ComponentProps<'span'> {
 }
 
 /**
- * A short label next to the thing it describes: a status, a stage, a count, a plan.
+ * A short label next to the thing it describes: a category, a count, a plan. For a status, use `StatusBadge`.
  * Renders a `span` with no role, or the element passed in `render`; as an `a` or a `button` it gets a pointer cursor,
  * a focus ring and a 44px hit area on coarse pointers. An icon before the text is decorative: pass `aria-hidden="true"`.
  * It has no shape prop: a count is round with `className="rounded-full"`.

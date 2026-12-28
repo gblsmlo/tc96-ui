@@ -1,6 +1,6 @@
 'use client'
 
-import { Badge } from '@tc96/primitives/badge'
+import { StatusBadge } from '@tc96/patterns/status-badge/components/status-badge'
 import { createAmountFormatter } from '@tc96/core/helpers/format'
 import type { CollectionCatalogOption } from '@tc96/patterns/collection/parts'
 import type { PropertyOption } from '@tc96/patterns/properties/core'
@@ -171,9 +171,9 @@ export function LegalArchivedMark({
   label: string
 }>) {
   return (
-    <Badge className="shrink-0" variant="warning">
+    <StatusBadge className="shrink-0" status="warning">
       {label}
-    </Badge>
+    </StatusBadge>
   )
 }
 

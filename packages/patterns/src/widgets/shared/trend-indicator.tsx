@@ -1,5 +1,4 @@
 import { ArrowDownIcon, ArrowUpIcon, MinusIcon } from '@phosphor-icons/react'
-import { Badge } from '@tc96/primitives/badge'
 import {
   type AmountFormatOptions,
   formatAmount,
@@ -35,11 +34,6 @@ export interface TrendIndicatorProps {
   /** Colors a rise as bad and a fall as good. Defaults to `false`. */
   lowerIsBetter?: boolean
   /**
-   * `badge` uses the COSS Badge; `plain` is colored text, for charts. Defaults
-   * to `badge`.
-   */
-  variant?: 'badge' | 'plain'
-  /**
    * Signed change; its sign sets the direction and its absolute value is
    * shown.
    */
@@ -68,63 +62,37 @@ const icons = {
   up: ArrowUpIcon,
 } as const
 
-const badgeVariants = {
-  down: 'error',
-  flat: 'secondary',
-  up: 'success',
-} as const
-
-const plainTones = {
+const trendTones = {
   down: 'text-destructive-foreground',
   flat: 'text-muted-foreground',
   up: 'text-success-foreground',
 } as const
 
-/** Arrow and figure showing whether a value went up, down or stayed flat. */
+/** Arrow and figure, in colored text with no background, showing whether a value went up, down or stayed flat. */
 export function TrendIndicator({
   className,
   format = { style: 'percent' },
   labels = defaultLabels,
   lowerIsBetter = false,
-  variant = 'badge',
   value,
 }: Readonly<TrendIndicatorProps>): ReactElement {
   const direction = trendDirection(value)
   const toneDirection = trendDirection(lowerIsBetter ? -value : value)
   const Icon = icons[direction]
-  const content = (
-    <>
+
+  return (
+    <span
+      className={cn(
+        'inline-flex items-center gap-1 font-medium text-sm tabular-nums [&_svg]:size-3.5 [&_svg]:shrink-0',
+        trendTones[toneDirection],
+        className,
+      )}
+      data-direction={direction}
+      data-slot="trend-indicator"
+    >
       <Icon aria-hidden="true" />
       <span className="sr-only">{labels[direction]} </span>
       {formatAmount(Math.abs(value), format)}
-    </>
-  )
-
-  if (variant === 'plain') {
-    return (
-      <span
-        className={cn(
-          'inline-flex items-center gap-1 font-medium text-sm tabular-nums [&_svg]:size-3.5 [&_svg]:shrink-0',
-          plainTones[toneDirection],
-          className,
-        )}
-        data-direction={direction}
-        data-slot="trend-indicator"
-      >
-        {content}
-      </span>
-    )
-  }
-
-  return (
-    <Badge
-      className={cn('tabular-nums', className)}
-      data-direction={direction}
-      data-slot="trend-indicator"
-      size="large"
-      variant={badgeVariants[toneDirection]}
-    >
-      {content}
-    </Badge>
+    </span>
   )
 }

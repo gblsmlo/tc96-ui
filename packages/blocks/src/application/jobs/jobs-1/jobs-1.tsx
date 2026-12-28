@@ -13,12 +13,6 @@ import { Jobs1Skeleton } from './jobs-1-skeleton'
 import { defaultJobs1Labels } from './labels'
 import type { Jobs1Job, Jobs1Labels, Jobs1Props, Jobs1WorkMode } from './types'
 
-const workModeVariants = {
-  hybrid: 'info',
-  onsite: 'secondary',
-  remote: 'success',
-} as const satisfies Record<Jobs1WorkMode, string>
-
 interface JobCardProps {
   currency: string
   isSaved: boolean
@@ -78,7 +72,7 @@ function JobCard({
         ) : null}
       </div>
       <div className="flex flex-wrap items-center gap-2 text-sm">
-        <Badge size="large" variant={workModeVariants[job.workMode]}>
+        <Badge size="large" variant="secondary">
           {labels.workModes[job.workMode]}
         </Badge>
         <span className="text-muted-foreground">{job.location}</span>

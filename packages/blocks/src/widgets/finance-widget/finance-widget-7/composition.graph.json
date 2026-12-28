@@ -61,6 +61,10 @@
     {
       "id": "MenuCheckboxItem",
       "from": "@tc96/primitives/menu"
+    },
+    {
+      "id": "StatusBadge",
+      "from": "@tc96/patterns"
     }
   ],
   "edges": [
@@ -101,7 +105,7 @@
       "cardinality": "many"
     },
     {
-      "parent": "TableCell",
+      "parent": "MenuTrigger",
       "child": "Badge",
       "slot": "children",
       "cardinality": "one"
@@ -147,6 +151,12 @@
       "child": "MenuCheckboxItem",
       "slot": "children",
       "cardinality": "many"
+    },
+    {
+      "parent": "TableCell",
+      "child": "StatusBadge",
+      "slot": "children",
+      "cardinality": "one"
     }
   ],
   "reference": "blocks-widgets-finance--finance-widget-7"

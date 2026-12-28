@@ -138,7 +138,7 @@ export const dueSoon: FinanceDashboard1Entry[] = [
     href: '/financeiro/lancamentos/e1',
     id: 'e1',
     kind: 'Receita',
-    status: { label: 'Em aberto', tone: 'info' },
+    status: { label: 'Em aberto', tone: 'plan' },
   },
   {
     amountCents: -12_000,
@@ -156,7 +156,7 @@ export const dueSoon: FinanceDashboard1Entry[] = [
     href: '/financeiro/lancamentos/e3',
     id: 'e3',
     kind: 'Transferência',
-    status: { label: 'Em aberto', tone: 'info' },
+    status: { label: 'Em aberto', tone: 'plan' },
   },
 ]
 

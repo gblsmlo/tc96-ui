@@ -22,7 +22,7 @@ The blueprint of the badge and its single source of truth. `badgeVariants` (`bad
 
 ## Theme
 
-Tokens read: `--primary`, `--primary-foreground`, `--secondary`, `--secondary-foreground`, `--destructive`, `--destructive-foreground`, `--info`, `--info-foreground`, `--success`, `--success-foreground`, `--warning`, `--warning-foreground`, `--input`, `--background`, `--foreground`, `--accent`, `--ring`, `--radius-sm`. The ui manifest ships the status pairs: `--info`, `--success`, `--warning` as `blue-500`, `emerald-500`, `amber-500`; their `-foreground` as the `700` shade in light and the `400` shade in dark; `--destructive-foreground` as `red-700` and `red-400`.
+Tokens read: `--primary`, `--primary-foreground`, `--secondary`, `--secondary-foreground`, `--destructive`, `--input`, `--background`, `--foreground`, `--accent`, `--ring`, `--radius-sm`.
 
 No rule in the consumer's stylesheet targets the badge.
 
@@ -91,31 +91,3 @@ One part: `Badge` (`badge`), a `span` through Base UI `useRender`, or the elemen
 | --- | --- | --- |
 | `color` | `bg-destructive text-white` | |
 | `hover` | `[button&,a&]:hover:bg-destructive/90` | |
-
-### Variant `error`
-
-| Name | Selectors | Description |
-| --- | --- | --- |
-| `color` | `bg-destructive/8 text-destructive-foreground` | tinted background, strong text |
-| `dark` | `dark:bg-destructive/16` | |
-
-### Variant `info`
-
-| Name | Selectors | Description |
-| --- | --- | --- |
-| `color` | `bg-info/8 text-info-foreground` | |
-| `dark` | `dark:bg-info/16` | |
-
-### Variant `success`
-
-| Name | Selectors | Description |
-| --- | --- | --- |
-| `color` | `bg-success/8 text-success-foreground` | |
-| `dark` | `dark:bg-success/16` | |
-
-### Variant `warning`
-
-| Name | Selectors | Description |
-| --- | --- | --- |
-| `color` | `bg-warning/8 text-warning-foreground` | |
-| `dark` | `dark:bg-warning/16` | |

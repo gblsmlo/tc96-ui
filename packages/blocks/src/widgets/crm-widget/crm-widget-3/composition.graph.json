@@ -15,8 +15,8 @@
       "from": "@tc96/blocks/widgets/shared/expandable-list"
     },
     {
-      "id": "Badge",
-      "from": "@tc96/primitives/badge"
+      "id": "StatusBadge",
+      "from": "@tc96/patterns"
     }
   ],
   "edges": [
@@ -34,7 +34,7 @@
     },
     {
       "parent": "Widget",
-      "child": "Badge",
+      "child": "StatusBadge",
       "slot": "children",
       "cardinality": "one"
     }

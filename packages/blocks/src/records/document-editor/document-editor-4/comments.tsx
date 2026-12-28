@@ -4,7 +4,7 @@ import { ChatCenteredDotsIcon } from '@phosphor-icons/react'
 import { getCommentKey, getCommentKeyId, isCommentKey } from '@platejs/comment'
 import { CommentPlugin } from '@platejs/comment/react'
 import { Avatar, AvatarFallback } from '@tc96/primitives/avatar'
-import { Badge } from '@tc96/primitives/badge'
+import { StatusBadge } from '@tc96/patterns/status-badge/components/status-badge'
 import { Button } from '@tc96/primitives/button'
 import { formatDate } from '@tc96/core/helpers/date'
 import { getInitials } from '@tc96/core/helpers/initials'
@@ -425,9 +425,9 @@ function ThreadPanel({
     <div className="flex w-80 flex-col gap-3">
       <div className="flex items-start justify-between gap-2">
         <PopoverTitle className="text-sm">{labels.thread}</PopoverTitle>
-        <Badge variant={thread.resolved ? 'success' : 'info'}>
+        <StatusBadge status={thread.resolved ? 'success' : 'default'}>
           {thread.resolved ? labels.resolvedBadge : labels.open}
-        </Badge>
+        </StatusBadge>
       </div>
       <PopoverDescription className="sr-only">
         {thread.quote}
@@ -604,9 +604,11 @@ export function CommentsRail(): ReactElement {
                     </span>
                   ) : null}
                   <span className="flex flex-wrap items-center gap-1.5 text-xs">
-                    <Badge variant={thread.resolved ? 'success' : 'info'}>
+                    <StatusBadge
+                      status={thread.resolved ? 'success' : 'default'}
+                    >
                       {thread.resolved ? labels.resolvedBadge : labels.open}
-                    </Badge>
+                    </StatusBadge>
                     <span>{labels.replies(thread.messages.length)}</span>
                     {thread.anchored ? null : <span>{labels.unanchored}</span>}
                   </span>

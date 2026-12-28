@@ -1,9 +1,11 @@
+import type { StatusType } from '@tc96/patterns/status-badge/core'
+
 /** The status badge of an event. */
 export interface RecordActivity1Status {
   /** Text of the badge. */
   label: string
-  /** Badge tone; defaults to `secondary`. */
-  tone?: 'error' | 'info' | 'outline' | 'secondary' | 'success' | 'warning'
+  /** Color and icon of the `StatusBadge`; neutral when omitted. */
+  tone?: StatusType
 }
 
 /** An attachment chip under an event. */

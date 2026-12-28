@@ -91,8 +91,8 @@ export const environmentOptions: NavbarOptionGroup[] = [
   {
     label: 'Ambiente',
     options: [
-      { id: 'production', label: 'Produção', tone: 'success' },
-      { id: 'staging', label: 'Homologação', tone: 'warning' },
+      { id: 'production', label: 'Produção', tone: 'primary' },
+      { id: 'staging', label: 'Homologação', tone: 'outline' },
     ],
   },
 ]

@@ -343,3 +343,43 @@ describe('DataGridPagination', () => {
     expect(pageButtons(true)).toEqual([true, true, true, true])
   })
 })
+
+test('a value the column maps to a status is a StatusBadge, any other a Badge', () => {
+  for (const editable of [false, true]) {
+    const grid = drawGrid(undefined, {
+      columns: [
+        { accessorKey: 'name', header: 'Account' },
+        {
+          accessorKey: 'region',
+          header: 'Region',
+          meta: {
+            editable,
+            options: [
+              { label: 'Americas', value: 'Americas' },
+              { label: 'Europe', value: 'Europe' },
+            ],
+            statusTypes: { Europe: 'success' },
+            variant: editable ? 'select' : 'badge',
+          },
+        },
+      ],
+      onCellValueChange: () => {},
+    })
+    const badges = editable
+      ? [...grid.querySelectorAll('[data-grid-select-trigger]')]
+      : slots(grid, 'badge')
+
+    expect(attributes(badges, 'data-status')).toEqual([
+      null,
+      null,
+      null,
+      'success',
+    ])
+    expect(badges.map((badge) => badge.textContent)).toEqual([
+      'Americas',
+      'Americas',
+      'Americas',
+      'Europe',
+    ])
+  }
+})
