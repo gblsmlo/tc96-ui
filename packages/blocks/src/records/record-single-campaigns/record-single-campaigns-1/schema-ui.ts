@@ -19,42 +19,41 @@ import {
 export const recordSingleCampaigns1Schemas = {
   activity: emailActivitySchema,
   groups: {
-    ads: defineRecordGroup({
-      add: {
-        items: [
-          { id: 'adSet', label: 'New ad set' },
-          { id: 'ad', label: 'New ad' },
-        ],
-      },
-      display: 'list',
-      labels: {
-        add: 'Add ad set or ad',
-        empty: 'No ad sets yet',
-        loading: 'Loading ad sets',
-      },
-      title: 'Ad sets',
-    }),
     budget: campaignBudgetRecordGroupSchema,
     destination: campaignDestinationRecordGroupSchema,
     details: campaignDetailsRecordGroupSchema,
-    forms: defineRecordGroup({
-      add: {},
-      display: 'list',
-      icon: 'type',
-      iconVariant: 'plain',
-      labels: {
-        add: 'New form',
-        empty: 'No forms yet',
-        loading: 'Loading forms',
-      },
-      title: 'Forms',
-    }),
     record: defineRecordGroup({
       ...recordInfoSchema,
       fields: [
         ...recordInfoSchema.fields,
         { id: 'createdBy', kind: 'text', label: 'Created by', readOnly: true },
       ],
+    }),
+    structure: defineRecordGroup({
+      actions: [
+        { icon: 'edit', id: 'edit', label: 'Edit' },
+        { icon: 'duplicate', id: 'duplicate', label: 'Duplicate' },
+        { icon: 'activate', id: 'activate', label: 'Activate' },
+        { icon: 'pause', id: 'pause', label: 'Pause' },
+        { destructive: true, icon: 'archive', id: 'archive', label: 'Archive' },
+      ],
+      add: {
+        items: [
+          { id: 'adSet', label: 'New ad set' },
+          { id: 'ad', label: 'New ad' },
+          { id: 'form', label: 'New form' },
+        ],
+      },
+      display: 'list',
+      icon: 'ad',
+      iconVariant: 'plain',
+      labels: {
+        add: 'Add ad set, ad or form',
+        empty: 'No ad sets or forms yet',
+        itemEmpty: 'No ads yet',
+        loading: 'Loading structure',
+      },
+      title: 'Structure',
     }),
   },
   properties: defineRecordProperties({

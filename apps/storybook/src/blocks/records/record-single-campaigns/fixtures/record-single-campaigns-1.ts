@@ -40,84 +40,90 @@ export const campaignActivities: NonNullable<
   },
 ]
 
-const active = { label: 'Ativo', status: 'run' } as const
-const paused = { label: 'Pausado', status: 'default' } as const
-const draft = { label: 'Rascunho', status: 'plan' } as const
-const ended = { label: 'Encerrado', status: 'success' } as const
+const active = {
+  actions: ['edit', 'duplicate', 'pause', 'archive'],
+  badge: { label: 'Ativo', status: 'run' },
+} as const
+const paused = {
+  actions: ['edit', 'duplicate', 'activate', 'archive'],
+  badge: { label: 'Pausado', status: 'default' },
+} as const
+const draft = {
+  actions: ['edit', 'duplicate', 'activate', 'archive'],
+  badge: { label: 'Rascunho', status: 'plan' },
+} as const
+const ended = {
+  actions: ['duplicate', 'archive'],
+  badge: { label: 'Encerrado', status: 'success' },
+} as const
+const activeForm = { ...active, actions: ['edit', 'archive'] } as const
 
 export const campaign = {
-  adSets: [
-    {
-      badge: active,
-      id: 'set-1',
-      name: 'Aposentados 60+ · Salvador',
-      text: 'Desde 3 de nov.',
-    },
-    {
-      badge: paused,
-      id: 'set-2',
-      name: 'Servidores públicos · Bahia',
-      text: '3 – 14 de nov.',
-    },
-  ],
   description:
     'Leva quem tem desconto de cartão consignado no benefício para a avaliação gratuita do contrato.',
   groupOptions: { destination: { destinationFormId: leadFormChoices } },
   groups: {
-    ads: [
-      {
-        badge: active,
-        id: 'ad-1',
-        section: 'set-1',
-        title: 'Vídeo – Seu Antônio conta o caso',
-      },
-      {
-        badge: active,
-        id: 'ad-2',
-        section: 'set-1',
-        title: 'Carrossel – 3 sinais no extrato do INSS',
-      },
-      {
-        badge: ended,
-        id: 'ad-3',
-        section: 'set-1',
-        title: 'Foto – Escritório',
-      },
-      {
-        badge: paused,
-        id: 'ad-4',
-        section: 'set-2',
-        title: 'Vídeo – Contracheque do servidor',
-      },
-      {
-        badge: draft,
-        id: 'ad-5',
-        section: 'set-2',
-        title: 'Imagem – Quanto você já pagou?',
-      },
-    ],
     budget: { budgetCents: 10_000, budgetPeriod: 'daily' },
     destination: { destinationFormId: 'form-1', destinationKind: 'lead_form' },
     details: { code: 'consignado-meta-01', providerId: '120214589963310275' },
-    forms: [
-      {
-        badge: active,
-        id: 'form-1',
-        text: 'Formulário nativo da plataforma',
-        title: 'Avaliação de consignado',
-      },
-      {
-        badge: active,
-        id: 'form-2',
-        text: 'Site externo',
-        title: 'Fale com um advogado',
-      },
-    ],
     record: {
       createdAt: '2026-10-28T12:00:00.000Z',
       createdBy: 'Bruno Lima',
       updatedAt: '2026-11-18T12:30:00.000Z',
     },
+    structure: [
+      {
+        ...active,
+        id: 'set-1',
+        items: [
+          {
+            ...active,
+            id: 'ad-1',
+            title: 'Vídeo – Seu Antônio conta o caso',
+          },
+          {
+            ...active,
+            id: 'ad-2',
+            title: 'Carrossel – 3 sinais no extrato do INSS',
+          },
+          { ...ended, id: 'ad-3', title: 'Foto – Escritório' },
+        ],
+        text: 'Desde 3 de nov.',
+        title: 'Aposentados 60+ · Salvador',
+      },
+      {
+        ...paused,
+        id: 'set-2',
+        items: [
+          {
+            ...paused,
+            id: 'ad-4',
+            title: 'Vídeo – Contracheque do servidor',
+          },
+          {
+            ...draft,
+            id: 'ad-5',
+            title: 'Imagem – Quanto você já pagou?',
+          },
+        ],
+        text: '3 – 14 de nov.',
+        title: 'Servidores públicos · Bahia',
+      },
+      {
+        ...activeForm,
+        icon: 'form',
+        id: 'form-1',
+        text: 'Formulário nativo',
+        title: 'Avaliação de consignado',
+      },
+      {
+        ...activeForm,
+        icon: 'form',
+        id: 'form-2',
+        text: 'Formulário externo',
+        title: 'Fale com um advogado',
+      },
+    ],
   },
   properties: {
     endAt: '2026-12-20',
@@ -131,20 +137,18 @@ export const campaign = {
 
 /** A draft with no ad set and no form yet. */
 export const campaignWithoutLevels = {
-  adSets: [],
   groups: {
-    ads: [],
     budget: { budgetPeriod: null },
     destination: {
       destinationKind: 'landing_page',
       destinationUrl: 'https://exemplo.com.br/inventario',
     },
     details: { code: 'inventario-google-01', providerId: null },
-    forms: [],
     record: {
       createdAt: '2026-11-17T12:00:00.000Z',
       createdBy: 'Marina Costa',
     },
+    structure: [],
   },
   properties: {
     endAt: null,

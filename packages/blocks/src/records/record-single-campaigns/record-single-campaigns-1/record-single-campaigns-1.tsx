@@ -1,6 +1,7 @@
 'use client'
 
 import { SingleShell } from '@tc96/patterns/page/composition/single-shell/single-shell'
+import { SingleShellSections } from '@tc96/patterns/page/composition/single-shell-sections/single-shell-sections'
 import { RecordGroupView } from '@tc96/patterns/record-group/composition/record-group-view/record-group-view'
 import { RecordProperties } from '@tc96/patterns/record-properties/composition/record-properties/record-properties'
 import { Separator } from '@tc96/primitives/separator'
@@ -11,7 +12,6 @@ import { RecordSingleActivity } from '../../shared/record-single/record-single-a
 import { RecordSingleAttention } from '../../shared/record-single/record-single-attention'
 import { RecordSingleError } from '../../shared/record-single/record-single-error'
 import { RecordSingleTitle } from '../../shared/record-single/record-single-header'
-import { CampaignAdSets } from './campaign-ad-sets'
 import {
   type RecordSingleCampaigns1Schemas,
   recordSingleCampaigns1Schemas,
@@ -19,7 +19,7 @@ import {
 import type { RecordSingleCampaigns1Props } from './types'
 
 /**
- * The page of one campaign. Under its status, platform, objective and period it has the ad sets of `adSets` each with the ads of `groups.ads` that name it in `section`, the lead forms, what waits for the user and the activity; the sidebar has `summary` first, then the details, the budget, the destination and the record. A field with no key in its group does not show, so a campaign sends either the page address or the form of its destination. `onAdd` tells the group and, in `ads`, whether an ad set or an ad. It never fetches; `pending`, then `error`, take precedence.
+ * The page of one campaign. Under its status, platform, objective and period it has `groups.structure`, one list with the ad sets, each folding its ads (`items`), and the lead forms (`icon: 'form'`), what waits for the user and the activity; the sidebar has `summary` first, then the details, the budget, the destination and the record. A field with no key in its group does not show, so a campaign sends either the page address or the form of its destination. `onAdd` tells the group and, in `structure`, whether an ad set, an ad or a form. `onItemAction` gets the command of the menu of a row; the `actions` of the item name the ones its status allows. It never fetches; `pending`, then `error`, take precedence.
  */
 export function RecordSingleCampaigns1({
   schemas: schemasProp,
@@ -29,7 +29,6 @@ export function RecordSingleCampaigns1({
     recordSingleCampaigns1Schemas) as RecordSingleCampaigns1Schemas
   const {
     activities = [],
-    adSets = [],
     className,
     description,
     onComment,
@@ -41,7 +40,6 @@ export function RecordSingleCampaigns1({
   } = props
   const labels = {
     ...defaultRecordSingleLabels,
-    emptyAdSet: 'No ads yet',
     ...props.labels,
   }
 
@@ -87,13 +85,14 @@ export function RecordSingleCampaigns1({
           {description}
         </Text>
       ) : null}
-      <CampaignAdSets
-        {...group('ads')}
-        adSets={adSets}
-        emptyAdSet={labels.emptyAdSet}
-      />
-      <RecordGroupView {...group('forms')} />
-      <div className="flex flex-col gap-4 pt-4">
+      <SingleShellSections>
+        <RecordGroupView
+          {...group('structure')}
+          actionsAlign="start"
+          chevron="start"
+          count={false}
+          variant="plain"
+        />
         <RecordSingleAttention {...attention} labels={labels} />
         <RecordSingleActivity
           {...feed}
@@ -108,7 +107,7 @@ export function RecordSingleCampaigns1({
           schema={schemas.activity}
           viewer={viewer}
         />
-      </div>
+      </SingleShellSections>
     </SingleShell>
   )
 }
