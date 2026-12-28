@@ -47,3 +47,16 @@ export const opportunityNotes: CrmNotesValue = [
     type: 'p',
   },
 ]
+
+export const leadNotes: CrmNotesValue = [
+  {
+    children: [
+      {
+        text: 'Caiu em um golpe do Pix e quer o valor de volta. Falta ',
+      },
+      { bold: true, text: 'o extrato do banco' },
+      { text: ' para seguir com a contestação.' },
+    ],
+    type: 'p',
+  },
+]
