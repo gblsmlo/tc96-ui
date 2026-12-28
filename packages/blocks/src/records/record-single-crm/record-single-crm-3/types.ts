@@ -1,10 +1,13 @@
 import type { ReactNode } from 'react'
-import type { RecordSingleTranslation } from '../../shared/record-single/types'
-import type { CrmRecordLabels, CrmRecordProps } from '../shared/types'
+import type {
+  RecordSingleHeadingLabels,
+  RecordSingleTranslation,
+} from '../../shared/record-single/types'
+import type { CrmRecordProps } from '../shared/types'
 import type { RecordSingleCrm3Schemas } from './schema-ui'
 
 /** Texts of `RecordSingleCrm3`, with English defaults. */
-export interface RecordSingleCrm3Labels extends CrmRecordLabels {
+export interface RecordSingleCrm3Labels extends RecordSingleHeadingLabels {
   /** Command under the list of companies that creates one. */
   newCompany: string
   /** Accessible name of the link icon after the company, from its name. */

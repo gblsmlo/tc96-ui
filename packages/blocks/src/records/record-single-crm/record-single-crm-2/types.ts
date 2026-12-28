@@ -1,10 +1,13 @@
 import type { ReactNode } from 'react'
-import type { RecordSingleTranslation } from '../../shared/record-single/types'
-import type { CrmRecordLabels, CrmRecordProps } from '../shared/types'
+import type {
+  RecordSingleHeadingLabels,
+  RecordSingleTranslation,
+} from '../../shared/record-single/types'
+import type { CrmRecordProps } from '../shared/types'
 import type { RecordSingleCrm2Schemas } from './schema-ui'
 
 /** Texts of `RecordSingleCrm2`, with English defaults. */
-export type RecordSingleCrm2Labels = CrmRecordLabels
+export type RecordSingleCrm2Labels = RecordSingleHeadingLabels
 
 /** Props of `RecordSingleCrm2`. */
 export interface RecordSingleCrm2Props extends CrmRecordProps<RecordSingleCrm2Schemas> {

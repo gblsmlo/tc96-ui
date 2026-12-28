@@ -1,15 +1,15 @@
 import { RichTextEditor } from '@tc96/patterns/rich-text-editor/rich-text-editor'
 import { Skeleton } from '@tc96/primitives/skeleton'
-import type { CrmRecordNotesValue } from './types'
+import type { RecordSingleNotesValue } from './types'
 
 /** The free text about the record; without `notes` it renders nothing. */
-export function CrmRecordNotes({
+export function RecordSingleNotes({
   locale,
   notes,
   pending,
 }: Readonly<{
   locale: string
-  notes?: CrmRecordNotesValue
+  notes?: RecordSingleNotesValue
   pending: boolean
 }>) {
   if (!notes) return null

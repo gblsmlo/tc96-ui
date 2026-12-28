@@ -4,21 +4,29 @@ import type { PropertyIcon } from '@tc96/patterns/properties/core'
 import { RecordGroupActionMenu } from '@tc96/patterns/record-group/composition/record-group-action-menu/record-group-action-menu'
 import { Avatar, AvatarFallback, AvatarImage } from '@tc96/primitives/avatar'
 import { Text } from '@tc96/primitives/text'
-import { RecordSingleTitle } from '../../shared/record-single/record-single-header'
-import type { CrmRecordLabels, CrmRecordTitleProps } from './types'
+import {
+  RecordSingleTitle,
+  type RecordSingleTitleEditing,
+} from './record-single-header'
+import type {
+  RecordSingleHeadingLabels,
+  RecordSingleHeadingProps,
+} from './types'
 
-interface TitleProps extends CrmRecordTitleProps {
+interface HeadingProps extends RecordSingleHeadingProps {
   /** Shows the photo or the initials before the title. */
   avatar?: boolean
+  editing?: RecordSingleTitleEditing
   icons: Readonly<Record<string, PropertyIcon>>
-  labels: CrmRecordLabels
+  labels: RecordSingleHeadingLabels
   pending: boolean
   title?: string
 }
 
 /** The title of the record with its photo, the line that tells it apart and the menu of the whole record. */
-export function CrmRecordTitle({
+export function RecordSingleHeading({
   avatar = false,
+  editing,
   icons,
   imageUrl,
   labels,
@@ -27,9 +35,10 @@ export function CrmRecordTitle({
   pending,
   subtitle,
   title,
-}: Readonly<TitleProps>) {
+}: Readonly<HeadingProps>) {
   const heading = (
     <RecordSingleTitle
+      editing={editing}
       loadingLabel={labels.loading}
       pending={pending}
       title={title}

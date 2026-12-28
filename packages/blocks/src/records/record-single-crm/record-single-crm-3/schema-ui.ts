@@ -1,19 +1,17 @@
 import { defineRecordProperties } from '@tc96/patterns/properties/core'
 import {
+  authoredRecordInfoSchema,
   documentsSchema,
   emailActivitySchema,
 } from '../../shared/record-single/schemas'
-import {
-  crmRecordInfoSchema,
-  opportunitiesGroupSchema,
-} from '../shared/schemas'
+import { opportunitiesGroupSchema } from '../shared/schemas'
 
 export const recordSingleCrm3Schemas = {
   activity: emailActivitySchema,
   groups: {
     documents: documentsSchema,
     opportunities: opportunitiesGroupSchema,
-    record: crmRecordInfoSchema,
+    record: authoredRecordInfoSchema,
   },
   properties: defineRecordProperties({
     properties: [

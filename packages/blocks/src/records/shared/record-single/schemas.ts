@@ -103,6 +103,15 @@ export const recordInfoSchema = defineRecordGroup({
   title: 'Record',
 })
 
+/** `recordInfoSchema` with who created the record. */
+export const authoredRecordInfoSchema = defineRecordGroup({
+  ...recordInfoSchema,
+  fields: [
+    ...recordInfoSchema.fields,
+    { id: 'createdBy', kind: 'text', label: 'Created by', readOnly: true },
+  ],
+})
+
 export const moneyFields = [
   {
     currency: 'USD',
