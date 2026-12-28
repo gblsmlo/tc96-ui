@@ -69,6 +69,10 @@
     {
       "id": "Composer",
       "from": "@tc96/patterns"
+    },
+    {
+      "id": "SingleShellSections",
+      "from": "@tc96/patterns"
     }
   ],
   "edges": [
@@ -197,6 +201,12 @@
       "child": "Skeleton",
       "slot": "children",
       "cardinality": "many"
+    },
+    {
+      "parent": "SingleShell",
+      "child": "SingleShellSections",
+      "slot": "children",
+      "cardinality": "one"
     }
   ],
   "reference": "blocks-records-legal-single--record-single-legal-1"

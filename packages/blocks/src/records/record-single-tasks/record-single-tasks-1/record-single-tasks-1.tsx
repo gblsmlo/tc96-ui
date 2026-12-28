@@ -2,6 +2,7 @@
 
 import { ChecklistGroup } from '@tc96/patterns/checklist/composition/checklist-group/checklist-group'
 import { SingleShell } from '@tc96/patterns/page/composition/single-shell/single-shell'
+import { SingleShellSections } from '@tc96/patterns/page/composition/single-shell-sections/single-shell-sections'
 import { RecordGroupView } from '@tc96/patterns/record-group/composition/record-group-view/record-group-view'
 import { RecordProperties } from '@tc96/patterns/record-properties/composition/record-properties/record-properties'
 import { Separator } from '@tc96/primitives/separator'
@@ -81,7 +82,7 @@ export function RecordSingleTasks1({
           {description}
         </Text>
       ) : null}
-      <div className="flex flex-col gap-4 pt-4">
+      <SingleShellSections>
         {subtasks && !pending ? (
           <ChecklistGroup
             chevron="start"
@@ -105,7 +106,7 @@ export function RecordSingleTasks1({
           schema={schemas.activity}
           viewer={viewer}
         />
-      </div>
+      </SingleShellSections>
     </SingleShell>
   )
 }
