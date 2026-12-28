@@ -1,0 +1,23 @@
+---
+title: Button
+description: Um botão de ação, com estado de carregamento, no React Native.
+---
+
+# Button
+
+```tsx
+import { Button } from '@tc96/ui/native'
+
+<Button loading={pending} onPress={submit}>Sign in</Button>
+```
+
+| Prop | Valores | Padrão |
+| --- | --- | --- |
+| `variant` | `default`, `destructive`, `destructive-outline`, `ghost`, `link`, `outline`, `secondary` | `default` |
+| `size` | `sm`, `default`, `lg`, `xl`, `icon-sm`, `icon`, `icon-lg`, `icon-xl` | `default` |
+| `disabled` | `boolean` | `false` |
+| `loading` | `boolean` | `false` |
+
+- Com `loading`, o indicador cobre o texto, a largura não muda e o toque é ignorado.
+- Um botão só com ícone precisa de `aria-label`.
+- Ao lado de um ícone, use `Text` com `foreground="inherit"`.

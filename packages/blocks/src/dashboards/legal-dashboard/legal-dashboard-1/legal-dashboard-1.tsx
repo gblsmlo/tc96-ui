@@ -1,4 +1,5 @@
 import { Badge } from '@tc96/primitives/badge'
+import { StatusBadge } from '@tc96/patterns/status-badge/components/status-badge'
 import { BarChart } from '@tc96/patterns/charts/bar-chart'
 import { CategoryBarChart } from '@tc96/patterns/charts/category-bar-chart'
 import { StateSurface } from '@tc96/patterns/state-surface/composition/state-surface/state-surface'
@@ -24,11 +25,11 @@ import type {
   LegalDashboard1Urgency,
 } from './types'
 
-const urgencyVariants: Record<
+const urgencyStatus: Record<
   LegalDashboard1Urgency,
-  'error' | 'secondary' | 'warning'
+  'default' | 'error' | 'warning'
 > = {
-  later: 'secondary',
+  later: 'default',
   overdue: 'error',
   soon: 'warning',
   today: 'error',
@@ -187,12 +188,12 @@ export function LegalDashboard1({
                   id: deadline.id,
                   title: deadline.title,
                   trailing: (
-                    <Badge
+                    <StatusBadge
                       data-urgency={deadline.urgency}
-                      variant={urgencyVariants[deadline.urgency]}
+                      status={urgencyStatus[deadline.urgency]}
                     >
                       {deadline.daysLeft}
-                    </Badge>
+                    </StatusBadge>
                   ),
                 }))}
                 label={labels.deadlinesTitle}

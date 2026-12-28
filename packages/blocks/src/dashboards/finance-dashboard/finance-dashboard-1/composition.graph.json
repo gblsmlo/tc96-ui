@@ -45,6 +45,10 @@
     {
       "id": "CollectionPagination",
       "from": "@tc96/patterns"
+    },
+    {
+      "id": "StatusBadge",
+      "from": "@tc96/patterns"
     }
   ],
   "edges": [
@@ -110,7 +114,7 @@
     },
     {
       "parent": "FinanceDashboard1",
-      "child": "Badge",
+      "child": "StatusBadge",
       "slot": "children",
       "cardinality": "many"
     },

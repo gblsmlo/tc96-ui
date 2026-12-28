@@ -34,6 +34,7 @@ Rendering:
 - `useDataGrid` memoizes `meta` and wraps `onCellValueChange` in `useLatestCallback`, so an inline handler does not re-render cells; an inline `tableOptions.meta` does. `tableOptions` is spread last, so it overrides any hook option, `state` included; only `meta` is merged, with the grid's keys winning.
 - Cell handlers are one stable `CellInteractions` object attached on each cell, not delegated to the viewport: events from the portaled Select popup bubble through the React tree to the cell, and a DOM lookup at the viewport would lose them. `CellRegistry.identify` resolves the cell from the registered row and the cell's `data-column-id`.
 - `DataGridCell` passes the Select's `itemToStringLabel` and `itemToStringValue` as module constants: inline arrows made Base UI re-sync them in a layout effect and re-render the trigger in a second commit. `components/data-grid-select-cell.test.tsx` asserts one commit per focus move.
+- `DataGridValueBadge` draws the value of a `select` or `badge` cell: a `StatusBadge` for a value in `meta.statusTypes`, a `Badge` with `meta.badgeVariant` for any other. The select trigger passes it in `render`, so it forwards every prop.
 
 Focus and selection:
 
@@ -122,6 +123,8 @@ ARIA and layout:
 - The first navigable column (`labelColumnId` in the row context) is the title column: its body cells are `font-medium`, like the DataTable and ListView titles. The group row puts its label on that column (`column.getStart()` without `renderGroupCell`) and its toggle centered in the column before it, on the checkbox axis; with no column before it, the toggle opens the label.
 
 ## Styling
+
+A selected row and a selected cell paint the selected background of `TableRow` (`--background` with 4% of black, or of white in dark), and a selected cell in a selected row 8%, so it still shows. `bg-primary/10` was too strong: muted and error text fell below 4.5:1 on it in dark (#513).
 
 | Attribute | Where |
 | --- | --- |

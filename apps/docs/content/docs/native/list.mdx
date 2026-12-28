@@ -1,0 +1,33 @@
+---
+title: List
+description: Uma linha de lista com ícone, título e descrição, no React Native.
+---
+
+# List
+
+```tsx
+import { List, StatusBadge } from '@tc96/ui/native'
+import { FlatList } from 'react-native'
+
+<FlatList
+  data={tasks}
+  renderItem={({ item }) => (
+    <List
+      actions={<StatusBadge>{item.status}</StatusBadge>}
+      onPress={() => open(item.id)}
+      title={item.title}
+    />
+  )}
+/>
+```
+
+| Prop | O que faz |
+| --- | --- |
+| `title`, `description` | os textos; o título fica em uma linha e a descrição em até duas |
+| `icon`, `media` | um ícone em moldura de 32 pontos, ou uma imagem no lugar dela |
+| `leading`, `actions` | conteúdo no começo e no fim da linha |
+| `onPress`, `disabled` | a linha inteira vira um botão |
+| `variant` | `outline` (padrão) ou `plain`, sem borda |
+
+- Com `onPress`, não ponha outro botão em `actions`: o leitor de tela lê a linha como um botão só.
+- Para uma linha que leva a outra tela, passe também `role="link"`.

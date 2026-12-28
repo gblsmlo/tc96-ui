@@ -1,0 +1,28 @@
+---
+title: StateSurface
+description: A tela que aparece no lugar dos dados, no React Native.
+---
+
+# StateSurface
+
+```tsx
+import { Button, StateSurface } from '@tc96/ui/native'
+
+<StateSurface
+  actions={<Button onPress={reload} variant="outline">Try again</Button>}
+  description="Check your connection."
+  kind="error"
+  title="The tasks did not load"
+/>
+```
+
+| Prop | O que faz |
+| --- | --- |
+| `kind` | `empty`, `no-result`, `error`, `permission` ou `not-found`; define a cor e como o leitor de tela trata a mensagem |
+| `title`, `description` | os textos, lidos como uma mensagem só |
+| `icon` | um ícone em uma moldura; sem ele, não há moldura |
+| `actions` | botões abaixo do texto |
+
+- Diferente da web, não há ícone padrão: o app passa o seu.
+- Carregando não é um tipo: use [`Spinner`](./spinner).
+- Como `ListEmptyComponent` de uma lista, precisa de `flexGrow: 1` no `contentContainerStyle`.

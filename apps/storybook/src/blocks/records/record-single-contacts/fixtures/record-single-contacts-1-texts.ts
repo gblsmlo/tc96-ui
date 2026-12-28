@@ -20,4 +20,5 @@ export const recordSingleContacts1SchemasPtBr = toPtBr(
 export const recordSingleContacts1Labels: RecordSingleContacts1Labels = {
   ...recordSingleLabels,
   openCompany: (name) => `Abrir ${name}`,
+  title: 'Título',
 }

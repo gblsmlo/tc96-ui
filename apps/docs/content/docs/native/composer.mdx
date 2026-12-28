@@ -1,0 +1,37 @@
+---
+title: Composer
+description: O campo de escrever uma mensagem, que cresce com o texto, no React Native.
+---
+
+# Composer
+
+```tsx
+import { Composer } from '@tc96/ui/native'
+
+<Composer
+  aria-label="Message"
+  onSubmit={(text) => {
+    send(text)
+    setDraft('')
+  }}
+  onValueChange={setDraft}
+  placeholder="Write a message"
+  submitLabel="Send"
+  value={draft}
+/>
+```
+
+| Prop | O que faz |
+| --- | --- |
+| `value`, `onValueChange` | o texto, guardado pelo app |
+| `onSubmit` | recebe o texto sem espaços em volta; limpe o campo nele |
+| `submitLabel` | o nome do botão de enviar |
+| `submitIcon` | troca a seta do botão |
+| `actions` | botões antes do texto, como o de anexar |
+| `submitDisabled` | deixa escrever, mas não enviar |
+| `allowEmpty` | deixa enviar sem texto, como quando há um anexo |
+| `disabled` | para o campo e o botão |
+
+- A tecla de retorno cria uma linha. Só o botão envia.
+- O campo cresce até cinco linhas e depois rola.
+- As sugestões de `@` e `/` da web não existem aqui.

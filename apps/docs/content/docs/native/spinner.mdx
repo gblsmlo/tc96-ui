@@ -1,0 +1,20 @@
+---
+title: Spinner
+description: O indicador de carregamento da plataforma, no React Native.
+---
+
+# Spinner
+
+```tsx
+import { Spinner } from '@tc96/ui/native'
+
+<Spinner aria-label="Loading tasks" />
+```
+
+| Prop | Valores | Padrão |
+| --- | --- | --- |
+| `size` | `sm` (16), `default` (24), `lg` (32) | `default` |
+| `colorClassName` | uma classe `accent-*` | `accent-foreground` |
+
+- `aria-label` diz o que está carregando e é obrigatório.
+- Quando um texto ao lado já diz isso, use `aria-hidden` no lugar.

@@ -58,11 +58,13 @@ export const RecordSingleCrm1: StoryObj<typeof RecordSingleCrm1Block> = {
   args: {
     ...recordSingleArgs,
     ...crmRecord,
+    labels: { ...recordSingleArgs.labels, title: 'Título' },
     notes: {
       ...crmNotes("Escreva sobre este registro ou digite '/' para blocos"),
       defaultValue: leadNotes,
       onValueChange: fn(),
     },
+    onTitleChange: fn(),
     schemas: recordSingleCrm1SchemasPtBr,
   },
   argTypes: recordSingleArgTypes,

@@ -104,7 +104,7 @@ export function LegalRecordParties({
           <span className={recordDialogLegal1Variants({ part: 'partyName' })}>
             {party.name}
             {party.isNew ? (
-              <Badge variant="info">{labels.parties.newPerson}</Badge>
+              <Badge variant="secondary">{labels.parties.newPerson}</Badge>
             ) : null}
           </span>
           {party.lawyers.map((lawyer) => (

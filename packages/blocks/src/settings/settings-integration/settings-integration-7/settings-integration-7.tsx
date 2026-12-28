@@ -1,4 +1,4 @@
-import { Badge } from '@tc96/primitives/badge'
+import { StatusBadge } from '@tc96/patterns/status-badge/components/status-badge'
 import { Button } from '@tc96/primitives/button'
 import { SettingsRow } from '@tc96/patterns/setting-surface/composition/settings-row/settings-row'
 import { SettingsSection } from '@tc96/patterns/setting-surface/composition/settings-section/settings-section'
@@ -20,9 +20,9 @@ import type {
 } from './types'
 
 const statusBadge = {
-  available: { key: 'available', variant: 'secondary' },
-  connected: { key: 'connected', variant: 'success' },
-  preview: { key: 'preview', variant: 'outline' },
+  available: { key: 'available', status: 'default' },
+  connected: { key: 'connected', status: 'success' },
+  preview: { key: 'preview', status: 'plan' },
 } as const
 
 interface ConnectorRowProps {
@@ -39,7 +39,7 @@ function ConnectorRow({ app, labels, onAction }: Readonly<ConnectorRowProps>) {
       description={app.description}
       trailing={
         <div className="flex items-center gap-3">
-          <Badge variant={badge.variant}>{labels[badge.key]}</Badge>
+          <StatusBadge status={badge.status}>{labels[badge.key]}</StatusBadge>
           {onAction ? (
             <Button
               aria-label={labels.action(app.name, app.actionLabel)}

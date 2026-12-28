@@ -1,0 +1,22 @@
+---
+title: Input
+description: Um campo de texto de uma linha, no React Native.
+---
+
+# Input
+
+```tsx
+import { Input } from '@tc96/ui/native'
+
+<Input aria-label="Email" inputMode="email" onChangeText={setEmail} />
+```
+
+| Prop | Valores | Padrão |
+| --- | --- | --- |
+| `size` | `sm`, `default`, `lg` | `default` |
+| `disabled` | `boolean` | `false` |
+| `invalid` | `boolean` | `false` |
+
+- Aceita também as props do `TextInput`, como `secureTextEntry` e `autoComplete`.
+- Dentro de um [`Field`](./field), o nome e o erro vêm dele.
+- O `ref` é o do `TextInput`, para mover o foco.

@@ -8,12 +8,6 @@ import { defaultChangelog1Labels } from './labels'
 import { Changelog1Skeleton } from './changelog-1-skeleton'
 import type { Changelog1ChangeType, Changelog1Props } from './types'
 
-const tones = {
-  fix: 'warning',
-  improvement: 'info',
-  new: 'success',
-} as const satisfies Record<Changelog1ChangeType, string>
-
 function formatDay(value: string, locale: string) {
   const date = parseIsoDate(value)
   return date ? formatDate(date, 'day', { locale, timeZone: 'UTC' }) : value
@@ -100,7 +94,7 @@ export function Changelog1({
                       data-type={entry.type}
                       key={entry.id}
                     >
-                      <Badge variant={tones[entry.type]}>
+                      <Badge variant="secondary">
                         {labels.types[entry.type]}
                       </Badge>
                       <ul className="m-0 grid list-disc gap-1 pl-5 text-sm">

@@ -1,0 +1,46 @@
+---
+title: RecordDialog
+description: Uma tela para criar ou editar um registro, no React Native.
+---
+
+# RecordDialog
+
+```tsx
+import { Field, FieldLabel, Input, RecordDialog, RecordDialogHeadline } from '@tc96/ui/native'
+
+<RecordDialog
+  cancelLabel="Cancel"
+  errorMessage={failure}
+  onOpenChange={setOpen}
+  onSubmit={save}
+  open={open}
+  submitDisabled={title.trim() === ''}
+  submitLabel="Save"
+  submittingLabel="Saving"
+  title="New song"
+>
+  <RecordDialogHeadline
+    onTitleChange={setTitle}
+    title={title}
+    titleLabel="Title"
+    titlePlaceholder="Name of the song"
+  />
+  <Field>
+    <FieldLabel>Artist</FieldLabel>
+    <Input onChangeText={setArtist} value={artist} />
+  </Field>
+</RecordDialog>
+```
+
+| Prop | O que faz |
+| --- | --- |
+| `onSubmit` | salva; `true` aceita, e `false` ou um erro mantém a tela aberta |
+| `errorMessage` | o motivo da falha, acima dos campos |
+| `keepOpenOnSuccess` | continua aberta depois de salvar, para criar outro |
+| `submitDisabled` | impede de salvar |
+
+- Os botões ficam no topo, onde o teclado não os cobre. Na web, ficam no rodapé.
+- Enquanto salva, a tela não fecha.
+- Para a pessoa escolher se cria outro, ponha `RecordDialogCreateMore` depois dos campos, com `checked` no mesmo valor de `keepOpenOnSuccess`.
+- Os campos e seus valores são do app: com `keepOpenOnSuccess`, limpe-os depois de salvar.
+- Precisa das [margens da tela](./index#margens-da-tela).

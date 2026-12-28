@@ -1,4 +1,4 @@
-import { Badge } from '@tc96/primitives/badge'
+import { StatusBadge } from '@tc96/patterns/status-badge/components/status-badge'
 import { BarChart } from '@tc96/patterns/charts/bar-chart'
 import { ChartLegend } from '@tc96/patterns/charts/chart-legend'
 import { DonutChart } from '@tc96/patterns/charts/donut-chart'
@@ -259,9 +259,9 @@ export function FulfillmentDashboard1({
                         {labels.delay(formatter.value(exception.delayHours))}
                       </TableCell>
                       <TableCell>
-                        <Badge variant={exception.status.tone ?? 'secondary'}>
+                        <StatusBadge status={exception.status.tone}>
                           {exception.status.label}
-                        </Badge>
+                        </StatusBadge>
                       </TableCell>
                       {hasRowActions && rowActions && onRowAction ? (
                         <TableCell className="text-right">

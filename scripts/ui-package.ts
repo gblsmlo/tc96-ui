@@ -12,6 +12,7 @@ export const bundledPackages = [
   'utils',
   'primitives',
   'patterns',
+  'native',
   'themes',
   'tokens',
 ] as const
@@ -20,6 +21,7 @@ export const cssEntries = {
   './tokens.css': './tokens.css',
   './web/styles.css': './web/styles.css',
   './web/theme.css': './web/theme.css',
+  './native/theme.css': './native/theme.css',
 } as const
 
 /**
@@ -83,6 +85,9 @@ export function uiEntries(): Record<string, string> {
   return {
     'tokens/index': `${uiPackageRoot}/src/tokens/index.ts`,
     'core/index': `${uiPackageRoot}/src/core/index.ts`,
+    'native/index': `${uiPackageRoot}/src/native/index.ts`,
+    'native/router': `${uiPackageRoot}/src/native/router.ts`,
+    'native/themes': `${uiPackageRoot}/src/native/themes.ts`,
     'web/index': webBarrelPath,
     ...primitiveEntries(),
     ...patternEntries(),

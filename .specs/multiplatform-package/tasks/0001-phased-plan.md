@@ -18,7 +18,7 @@ inputs: .specs/adr/0016-multiplatform-package.md (Accepted); docs/architecture/t
 | `README.md` | apresenta o tc96 como código copiado, não dependência (`:24`, `:36`) |
 | `packages/ui/package.json` | até 2026-12-21, a casca de symlinks e o `ui.manifest.json`; desde a fase 3, o pacote publicado `@tc96/ui` |
 
-Sete fases, de 0 a 6. Uma fase só começa quando o gate das fases de que ela depende passou. A divisão das variantes dos primitivos em arquivo próprio fica fora deste plano, por decisão do dono (2026-12-20). Gates e dependências além da Fase 0 são (proposed).
+Nove fases, de 0 a 8. Uma fase só começa quando o gate das fases de que ela depende passou. A divisão das variantes dos primitivos em arquivo próprio fica fora deste plano, por decisão do dono (2026-12-20). Gates e dependências além da Fase 0 são (proposed).
 
 ### Visão geral
 
@@ -31,6 +31,8 @@ Sete fases, de 0 a 6. Uma fase só começa quando o gate das fases de que ela de
 | 4 | Consumidores e CLI no modelo de pacote; documentação reescrita | 3 | D1 |
 | 5 | Piloto `native` | 3 | D5, D9 |
 | 6 | Expansão do `native` | 5 | D5 |
+| 7 | Patterns no `native` | 6 | D5 |
+| 8 | Shell e navegação no `native` | 7 | D5 |
 
 As Fases 1 e 2 podem correr em paralelo: uma mexe em `packages/themes`, a outra no código sem React. As Fases 4 e 5 também, depois da 3.
 
@@ -127,19 +129,91 @@ Feito em 2026-12-21, por delegação do dono (D15 no ADR):
 
 ### Fase 5 — Piloto `native`
 
-- Entrada `native` com Button, Text, Input, Checkbox e Card, sobre rn-primitives e Uniwind.
-- App Expo SDK 54 de teste, com os mesmos tokens.
+- Entrada `native` com Button, Text, Input, Checkbox e Card, sobre Uniwind; só o Checkbox usa o rn-primitives.
+- `apps/storybook-native`: Storybook para React Native em Expo SDK 58, com os mesmos tokens ([ADR 0035](../../adr/0035-native-pilot-baseline.md)).
 - Jest com `@react-native/jest-preset` e React Native Testing Library, só para `native`.
 - Regra de lint: `native` não importa `web` (INV-2).
 
-Gate: os cinco componentes rodam no app de teste; o dono decide entre Uniwind e `StyleSheet`.
+Gate: os cinco componentes rodam no Storybook nativo. O dono escolheu o Uniwind depois de Button e Text (ADR 0035).
+
+A fase é feita na branch `feat/native`, com um PR por etapa contra ela; `feat/native` entra em `main` só quando a última fase do `native` termina (dono, 2026-12-27).
 
 ### Fase 6 — Expansão do `native`
 
 - Os demais componentes, pelos que os apps mobile usam primeiro.
-- Storybook para React Native e uma página por componente na documentação.
+- Fonte da ordem, lida em 2026-12-27: `tc96-mono`, `finple` e `tagarella` têm as mesmas duas telas mobile, login e lista de tarefas; o segundo lote sai do que a versão web dos três importa.
 
-Gate: cada componente `native` tem teste e história.
+| Lote | Componentes | Por quê |
+| --- | --- | --- |
+| 1 | Field, Alert, Spinner, Empty | as duas telas mobile os desenham à mão |
+| 2 | Select, AlertDialog, Badge, Tabs, ToggleGroup | a web usa Select nos três projetos; os outros quatro, só no `tagarella` |
+| 3 | Switch | as configurações e o `RecordDialogCreateMore` da fase 7 pedem um (dono, 2026-12-27) |
+| 4 (proposed) | os demais | a web de nenhum dos três os importa; entram quando um app pedir |
+
+- O lote 2 não trouxe dependência: Select e AlertDialog abrem no `Modal` do React Native, sem o portal que o rn-primitives exige do app.
+- Table, Stack e Toolbar ficam de fora, mesmo usados na web: a lista mobile usa `FlatList`, e `View` com classes faz o papel dos outros dois.
+- Uma página por componente na documentação, em `apps/docs/content/docs/native/`. O Storybook para React Native veio para a fase 5 (ADR 0035).
+
+Gate: cada componente `native` tem teste, história e página.
+
+### Fase 7 — Patterns no `native`
+
+- Só os patterns que se encaixam no celular (dono, 2026-12-27). Ficam em `packages/native/src/patterns/` e saem em `@tc96/ui/native`.
+- Encaixa o que cabe em uma coluna, funciona só com o toque e não pede dependência nova.
+- Fonte da ordem, lida em 2026-12-27: o que a web de `tc96-mono`, `finple` e `tagarella` importa, e o que as telas mobile dos três desenham à mão.
+
+| Lote | Patterns | Por quê |
+| --- | --- | --- |
+| 1 | StateSurface, List | a lista de tarefas mobile desenha à mão o erro, o vazio e a linha |
+| 1 | RecordGroup, SelectProperty, RecordDialog | a web dos três os importa |
+| 2 | StatusBadge, CheckboxCard, SettingsSection e SettingsRow, StatusList, SearchInput, Wizard | encaixam, mas nenhum dos três apps os importa direto (dono, 2026-12-27) |
+| 3 | Checklist, Activity, Composer, Chat | encaixam em parte e pedem desenho próprio; o dono pediu para terminar os patterns antes de `feat/native` entrar na `main` (2026-12-28) |
+
+Ficam de fora (proposed):
+
+- `navbar`, `page`, `side-panel`, `header-shared`, `layout-shared` e `record-preview`: no celular, a moldura e a troca de tela são do navegador do app.
+- `data-table`, `data-grid`, `kanban`, `gallery`, `calendar-view`, `flow`, `command` e as barras de `collection`: pedem tela larga, arrastar ou teclado.
+- `charts`, `widgets` e `rich-text-editor`: pedem dependência nativa nova.
+
+Decisões do lote 1:
+
+- `RecordDialog` ocupa a tela e tem os botões no topo. No Android, os eventos do teclado vêm da janela do app, e não da janela do `Modal` (`ReactRootView.java:934-977`, React Native 0.88.2), então nada garante um rodapé acima do teclado.
+- Não há ícone padrão: uma biblioteca de ícones pediria `react-native-svg`, uma dependência nova.
+- `RecordDialogCreateMore` entrou depois, com o `Switch`.
+
+Decisões do lote 2:
+
+- `Wizard` mostra os passos em uma barra e só o título do atual: a lista de passos da web ocuparia a tela.
+- `Wizard` não tem o `event.preventDefault()` da web: quem segura a pessoa em um passo é o `value` controlado.
+- `SettingsSection` ficou sem os campos por schema e sem o grupo que abre e fecha.
+
+Decisões do lote 3:
+
+- `Checklist` não arrasta nem edita o título na linha: `onItemPress` abre o item, e o app monta o texto do prazo e de quem faz em `detail`.
+- `Activity` tem as peças do feed, sem o schema, os filtros e o menu da web. A hora é um texto pronto, porque a web usa `Intl.RelativeTimeFormat`, e nada garante essa API no motor de JavaScript do celular.
+- `Composer` é uma peça só. A tecla de retorno cria uma linha, e só o botão envia; as sugestões de `@` e `/` ficam na web.
+- `Chat` é a conversa. O painel do assistente usa as mesmas peças com `bubble={false}`, e a lista de conversas é a `List`. Reações e resposta a uma mensagem ficam de fora.
+- `ChatConversation` mede a própria posição para ficar acima do teclado: o `KeyboardAvoidingView` do React Native mede dentro do pai e erra pela altura do cabeçalho.
+
+Gate: cada pattern `native` tem teste, história e página.
+
+Refinamento visual (dono, 2026-12-28), antes de a fase ir para a `main`: cada pattern comparado lado a lado com o da web, em espaçamento, organização e tokens.
+
+- `theme.css` e `themes.ts` ganham as sombras da web, com valores finais.
+- Fica diferente da web de propósito: linhas de 44 pontos para o toque, botões do `RecordDialog` no topo e a barra de progresso do `Wizard`.
+
+### Fase 8 — Shell e navegação no `native`
+
+- A moldura do app com a navegação do sistema, pelo Expo Router (dono, 2026-12-27; [ADR 0036](../../adr/0036-native-shell-on-expo-router.md)). Sai em `@tc96/ui/native/router`.
+
+| Lote | Patterns | Por quê |
+| --- | --- | --- |
+| 1 | ShellTheme, ShellTabs, ShellStack, ShellScreen | os três apps já usam o Expo Router, com uma pilha de telas sem as cores do tema |
+| 1 | ShellFloatingTabs | barra de abas que flutua sobre o conteúdo, igual nos dois sistemas (dono, 2026-12-27) |
+
+- As histórias rodam um app do Expo Router em memória, com o `ExpoRoot`, sem uma pasta de rotas.
+
+Gate: abas, pilha, folha e tela conferidas no celular, nos dois temas.
 
 ### Documentação
 

@@ -40,9 +40,7 @@ function ControlRow({
       trailing={
         <div className="flex items-center gap-3">
           {control.plan ? (
-            <Badge variant={control.plan === 'pro' ? 'info' : 'warning'}>
-              {labels[control.plan]}
-            </Badge>
+            <Badge variant="secondary">{labels[control.plan]}</Badge>
           ) : null}
           {isAction ? (
             onAction ? (

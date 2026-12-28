@@ -69,7 +69,7 @@ export const exceptions: FulfillmentDashboard1Exception[] = [
     id: 'e3',
     order: 'PED-48302',
     reason: 'Item avariado na separação',
-    status: { label: 'Em análise', tone: 'info' },
+    status: { label: 'Em análise', tone: 'run' },
   },
   {
     delayHours: 3.5,

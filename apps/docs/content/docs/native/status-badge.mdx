@@ -1,0 +1,25 @@
+---
+title: StatusBadge
+description: Um rótulo cuja cor vem do significado do estado, no React Native.
+---
+
+# StatusBadge
+
+```tsx
+import { StatusBadge } from '@tc96/ui/native'
+
+<StatusBadge status="success">Done</StatusBadge>
+```
+
+| `status` | Significado |
+| --- | --- |
+| `default` | neutro (padrão) |
+| `plan` | planejado, ainda não começou |
+| `run` | em andamento |
+| `success` | terminou bem |
+| `warning` | pede atenção |
+| `error` | falhou |
+
+- O texto é obrigatório na prática: a cor sozinha não diz nada ao leitor de tela.
+- Diferente da web, não há ícone padrão: passe o seu em `icon`.
+- Para um rótulo que não é um estado, use [`Badge`](./badge).

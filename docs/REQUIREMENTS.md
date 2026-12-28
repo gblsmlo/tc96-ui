@@ -23,8 +23,8 @@ The runtime and the language every workspace runs on.
 | TypeScript | 6.0.3 | root `devDependencies` | — |
 | `@types/bun` | 1.3.14 | root `devDependencies` | Bun is 1.5.0; the types are not at the same version |
 | `@types/node` | 24.3.0 | root `devDependencies` | Node types for `scripts/` and the build |
-| `@types/react` | 19.1.11 | root `devDependencies` | matches React 19.1.1 |
-| `@types/react-dom` | 19.1.7 | root `devDependencies` | matches React 19.1.1 |
+| `@types/react` | 19.3.0 | root `devDependencies` | matches React 19.3.0 |
+| `@types/react-dom` | 19.3.0 | root `devDependencies` | matches React 19.3.0 |
 
 CI runs Node 24 (`node-version` in `.github/workflows/*.yml` and `.nvmrc`).
 Local runs use Node 26.11.1.
@@ -77,6 +77,9 @@ What checks and gates the code; how each runs is in
 | Vitest | ^4.1.10 | `apps/storybook/package.json` | — |
 | jsdom | 26.1.0 | root `devDependencies` | — |
 | `@testing-library/react` | 16.3.0 | root `devDependencies` | — |
+| Jest | 30.5.2 | `packages/native/package.json` | — |
+| `@testing-library/react-native` | 14.1.1 | `packages/native/package.json` | — |
+| `@storybook/react-native` | 11.0.1 | `apps/storybook-native/package.json` | — |
 
 `lefthook.yml` extends the hooks of `@tc96/ci-kit`; they call `ci:staged`,
 `ci:static` and `ci:affected` from `package.json`.
@@ -89,9 +92,9 @@ use; its guide says when to reach for it. `es-toolkit`, `ts-pattern` and
 
 | Library | Version | Kind of dependency | Guide |
 |---|---|---|---|
-| react | 19.1.1 | root `devDependencies`; peer of `@tc96/ui` | [stack/react/react-feature-folder.md](stack/react/react-feature-folder.md) |
-| react-dom | 19.1.1 | root `devDependencies`; peer of `@tc96/ui` | — |
-| react-is | 19.1.1 | root `devDependencies` | — |
+| react | 19.3.0 | root `devDependencies`; peer of `@tc96/ui` | [stack/react/react-feature-folder.md](stack/react/react-feature-folder.md) |
+| react-dom | 19.3.0 | root `devDependencies`; peer of `@tc96/ui` | — |
+| react-is | 19.3.0 | root `devDependencies` | — |
 | `@base-ui/react` | 1.8.0 | root `devDependencies`; peer of `@tc96/ui` | — |
 | `@daypicker/react` | 10.0.2 | root `devDependencies` | — |
 | react-phone-number-input | 3.4.18 | root `devDependencies` | — |
@@ -119,22 +122,30 @@ use; its guide says when to reach for it. `es-toolkit`, `ts-pattern` and
 | `@phosphor-icons/react` | 2.1.10 | root `devDependencies` | — |
 | `@thesvg/icons` | 3.4.1 | root `devDependencies`; `packages/blocks`; peer of `@tc96/ui` | — |
 | zod | 4.4.3 | root `devDependencies` | — |
+| react-native | 0.88.2 | `packages/native`, `apps/storybook-native`; optional peer of `@tc96/ui` | [ADR 0035](../.specs/adr/0035-native-pilot-baseline.md) |
+| expo | 58.1.5 | `apps/storybook-native` | [ADR 0035](../.specs/adr/0035-native-pilot-baseline.md) |
+| uniwind | 1.14.1 | `packages/native`, `apps/storybook-native`; optional peer of `@tc96/ui` | [ADR 0035](../.specs/adr/0035-native-pilot-baseline.md) |
+| expo-router | 58.1.2 | `packages/native`, `apps/storybook-native`; optional peer of `@tc96/ui` | [ADR 0036](../.specs/adr/0036-native-shell-on-expo-router.md) |
+| react-native-screens | 4.31.0 | `packages/native`, `apps/storybook-native`; optional peer of `@tc96/ui` | [ADR 0036](../.specs/adr/0036-native-shell-on-expo-router.md) |
 
 ## Consumers
 
 `@tc96/ui` is published to npm. `packages/ui/package.json` declares no
 `peerDependencies`; `scripts/build-ui.ts` writes them into `dist/ui/package.json`
-from the bundled workspace packages, which pin them exactly.
+from the bundled workspace packages, which pin them exactly, except React.
 
 | Peer | Range | Required |
 |---|---|---|
-| react | 19.1.1 | yes |
-| react-dom | 19.1.1 | yes |
+| react | ^19.1.1 | yes |
+| react-dom | ^19.1.1 | yes |
 | `@base-ui/react` | 1.8.0 | yes |
 | `@thesvg/icons` | 3.4.1 | only when the built code imports it |
-| react-native | >=0.81 | no, optional |
+| react-native | >=0.81 | only for the `native` entry |
+| uniwind | ^1.14.1 | only for the `native` entry |
+| `@rn-primitives/checkbox` | ^1.5.2 | only for the `native` entry |
 
-A consumer needs React 19.1.1 exactly, not a range.
+A consumer may use any React 19 from 19.1.1 on. The repository develops and
+tests on 19.3.0 ([decision 0006](decisions/0006-react-19-3-and-a-peer-range.md)).
 
 ## Rule
 

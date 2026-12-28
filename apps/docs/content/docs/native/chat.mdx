@@ -1,0 +1,82 @@
+---
+title: Chat
+description: Uma conversa, com as mensagens e o campo acima do teclado, no React Native.
+---
+
+# Chat
+
+```tsx
+import {
+  ChatConversation,
+  ChatDatePill,
+  ChatMessage,
+  Composer,
+} from '@tc96/ui/native'
+import { ShellScreen } from '@tc96/ui/native/router'
+
+<ShellScreen scroll={false}>
+  <ChatConversation
+    composer={<Composer {...draft} />}
+    jumpLabel="Go to the latest"
+    keyExtractor={(message) => message.id}
+    label="Conversation with Ana"
+    messages={messages}
+    onReachStart={loadOlder}
+    renderMessage={(message, previous) => (
+      <>
+        {previous?.day === message.day ? null : (
+          <ChatDatePill>{message.day}</ChatDatePill>
+        )}
+        <ChatMessage
+          author={message.author}
+          footer={message.time}
+          grouped={previous?.authorId === message.authorId}
+          person={{ label: message.author }}
+          side={message.own ? 'outgoing' : 'incoming'}
+        >
+          {message.text}
+        </ChatMessage>
+      </>
+    )}
+  />
+</ShellScreen>
+```
+
+## ChatConversation
+
+| Prop | O que faz |
+| --- | --- |
+| `messages` | da mais antiga para a mais nova |
+| `renderMessage` | desenha uma mensagem; `previous` é a de cima, para agrupar ou marcar um dia novo |
+| `composer` | o campo, que fica acima do teclado |
+| `jumpLabel` | o texto do botão que volta para a mensagem mais nova |
+| `onReachStart` | chamado perto da mais antiga, para buscar as anteriores |
+| `empty` | o que aparece sem nenhuma mensagem |
+| `footer` | o que vem depois da última, como `ChatTypingIndicator` |
+
+- Começa na mensagem mais nova e desenha só as que estão perto da tela.
+- Ocupa todo o espaço do pai. Não a ponha dentro de uma área com rolagem.
+- Com `ShellFloatingTabs`, esconda a barra nesta tela: ela cobriria o campo.
+
+## ChatMessage
+
+| Prop | O que faz |
+| --- | --- |
+| `side` | `incoming` ou `outgoing` |
+| `author`, `person` | o nome e a foto, só em uma mensagem recebida |
+| `grouped` | continua a mensagem de cima: sem nome, sem foto e mais perto |
+| `footer` | uma linha abaixo, como a hora |
+| `onLongPress` | abre o que se pode fazer com a mensagem |
+| `bubble` | `false` tira o balão, para uma resposta longa |
+
+## As outras peças
+
+| Peça | O que faz |
+| --- | --- |
+| `ChatDatePill` | o dia das mensagens abaixo |
+| `ChatUnreadDivider` | onde começam as mensagens novas |
+| `ChatTypingIndicator` | três pontos e quem está escrevendo |
+| `ChatStatusBar` | uma barra sobre a conversa inteira, como a falta de conexão |
+
+- As reações, a resposta a uma mensagem e o painel do assistente da web não existem aqui.
+- Para a lista de conversas, use [`List`](/docs/native/list).

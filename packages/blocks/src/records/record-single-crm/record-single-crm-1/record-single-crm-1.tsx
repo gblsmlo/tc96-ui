@@ -5,7 +5,6 @@ import { SingleShellSections } from '@tc96/patterns/page/composition/single-shel
 import { RecordGroupView } from '@tc96/patterns/record-group/composition/record-group-view/record-group-view'
 import { RecordProperties } from '@tc96/patterns/record-properties/composition/record-properties/record-properties'
 import { Separator } from '@tc96/primitives/separator'
-import { defaultRecordSingleLabels } from '../../shared/record-single/labels'
 import { recordSingleParts } from '../../shared/record-single/parts'
 import { RecordSingleActivity } from '../../shared/record-single/record-single-activity'
 import { RecordSingleAttention } from '../../shared/record-single/record-single-attention'
@@ -13,6 +12,7 @@ import { RecordSingleDocuments } from '../../shared/record-single/record-single-
 import { RecordSingleError } from '../../shared/record-single/record-single-error'
 import { RecordSingleTitle } from '../../shared/record-single/record-single-header'
 import { RecordSingleNotes } from '../../shared/record-single/record-single-notes'
+import { defaultRecordSingleCrm1Labels } from './labels'
 import {
   type RecordSingleCrm1Schemas,
   recordSingleCrm1Schemas,
@@ -37,7 +37,7 @@ export function RecordSingleCrm1({
     title,
     viewer,
   } = props
-  const labels = { ...defaultRecordSingleLabels, ...props.labels }
+  const labels = { ...defaultRecordSingleCrm1Labels, ...props.labels }
 
   if (props.error && !pending) {
     return (
@@ -55,6 +55,11 @@ export function RecordSingleCrm1({
   })
   const heading = (
     <RecordSingleTitle
+      editing={
+        props.onTitleChange
+          ? { label: labels.title, onChange: props.onTitleChange }
+          : undefined
+      }
       loadingLabel={labels.loading}
       pending={pending}
       title={title}

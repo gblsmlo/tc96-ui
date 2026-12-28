@@ -32,9 +32,9 @@ Interface, in every layer (owner, 2026-12-28; the rule is this line):
 
 ## Commands
 - Install: `bun install`
-- Storybook: `bun run storybook` · Docs site: `bun run docs:dev`
-- Scoped tests: `bun run test:scope <pattern>`, or the script of the layer: `test:helpers`, `test:primitives`, `test:patterns`, `test:blocks`, `test:themes`, `test:registry`
-- Typecheck: `bun run typecheck` · Core without DOM: `bun run core:check`
+- Storybook: `bun run storybook` · React Native Storybook, on a phone: `bun run storybook:native` · Docs site: `bun run docs:dev`
+- Scoped tests: `bun run test:scope <pattern>`, or the script of the layer: `test:helpers`, `test:primitives`, `test:patterns`, `test:blocks`, `test:themes`, `test:registry`, `test:native` (Jest)
+- Typecheck: `bun run typecheck`, and `bun run native:typecheck` for React Native · Core without DOM: `bun run core:check`
 - Static checks: `bun run ci:static` · Full gate: `bun run check` (slow; CI runs its parts across `.github/workflows/`)
 - Consumer tests: `bun run test:consumer:registry`, `bun run test:consumer:ssr`
 - Never run plain `bun test` at the root. The scripts run unit tests with `bun test --isolate`, and patterns run folder by folder through `scripts/test-patterns.ts`.

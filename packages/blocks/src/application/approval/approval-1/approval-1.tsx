@@ -1,5 +1,5 @@
 import { Avatar, AvatarFallback, AvatarImage } from '@tc96/primitives/avatar'
-import { Badge } from '@tc96/primitives/badge'
+import { StatusBadge } from '@tc96/patterns/status-badge/components/status-badge'
 import { Button } from '@tc96/primitives/button'
 import { getInitials } from '@tc96/core/helpers/initials'
 import { StateSurface } from '@tc96/patterns/state-surface/composition/state-surface/state-surface'
@@ -10,14 +10,14 @@ import { defaultApproval1Labels } from './labels'
 import { Approval1Skeleton } from './approval-1-skeleton'
 import type { Approval1Props, Approval1Status } from './types'
 
-const statusVariants = {
+const statusTypes = {
   approved: 'success',
   pending: 'warning',
   rejected: 'error',
 } as const satisfies Record<Approval1Status, string>
 
 /**
- * A horizontal approval flow: one card per step with the owner, date and status `Badge`, and approve and reject buttons on the current step. Composes `ScrollArea` and the `StateSurface` pattern for the empty and error states. It never decides: the consumer applies the approval and passes the new steps.
+ * A horizontal approval flow: one card per step with the owner, date and `StatusBadge`, and approve and reject buttons on the current step. Composes `ScrollArea` and the `StateSurface` pattern for the empty and error states. It never decides: the consumer applies the approval and passes the new steps.
  */
 export function Approval1({
   className,
@@ -102,9 +102,9 @@ export function Approval1({
                     </span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <Badge variant={statusVariants[step.status]}>
+                    <StatusBadge status={statusTypes[step.status]}>
                       {labels.statuses[step.status]}
-                    </Badge>
+                    </StatusBadge>
                     {current ? (
                       <span className="font-medium text-primary text-xs">
                         {labels.currentStep}

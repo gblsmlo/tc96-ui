@@ -1,0 +1,25 @@
+---
+title: CheckboxCard
+description: Um cartão que é uma caixa de seleção inteira, no React Native.
+---
+
+# CheckboxCard
+
+```tsx
+import { CheckboxCard } from '@tc96/ui/native'
+
+<CheckboxCard
+  checked={reminders}
+  description="One message a week."
+  onCheckedChange={setReminders}
+  title="Remind me to practice"
+/>
+```
+
+| Prop | O que faz |
+| --- | --- |
+| `title`, `description` | os textos, que também dão nome à caixa |
+| `checked`, `defaultChecked`, `onCheckedChange` | o estado |
+| `indeterminate`, `disabled`, `invalid` | como no [`Checkbox`](./checkbox) |
+
+- O cartão inteiro responde ao toque.

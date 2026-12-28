@@ -1,20 +1,18 @@
-import { Badge } from '@tc96/primitives/badge'
+import { StatusBadge } from '@tc96/patterns/status-badge/components/status-badge'
 import { formatAmount } from '@tc96/core/helpers/format'
 import { cn } from '@tc96/utils'
 import type { ReactElement } from 'react'
 import { ExpandableList } from '../../shared/expandable-list'
 import type { WidgetTone } from '@tc96/patterns'
+import type { StatusType } from '@tc96/patterns/status-badge/core'
 import { Widget } from '@tc96/patterns/widgets/shared/widget'
 import { CrmWidget3Skeleton } from './crm-widget-3-skeleton'
 import { defaultCrmWidget3Labels } from './labels'
 import type { CrmWidget3Props, DealListItemProps, DealListProps } from './types'
 
-const stageVariants: Record<
-  WidgetTone,
-  'error' | 'info' | 'success' | 'warning'
-> = {
+const stageStatus: Record<WidgetTone, StatusType> = {
   destructive: 'error',
-  info: 'info',
+  info: 'run',
   success: 'success',
   warning: 'warning',
 }
@@ -68,13 +66,13 @@ export function DealListItem({
           {formatAmount(value, format)}
         </span>
         {stage ? (
-          <Badge
+          <StatusBadge
             data-slot="deal-stage"
             data-tone={stage.tone ?? 'info'}
-            variant={stageVariants[stage.tone ?? 'info']}
+            status={stageStatus[stage.tone ?? 'info']}
           >
             {stage.label}
-          </Badge>
+          </StatusBadge>
         ) : null}
       </div>
     </li>

@@ -103,6 +103,10 @@ export const itemCompanions: Partial<Record<ItemName, ItemName[]>> = {
   'finance-3': ['record-dialog-finance-6', 'record-single-finance-1'],
   'finance-4': ['record-dialog-finance-5', 'record-single-finance-2'],
   'finance-5': ['record-dialog-finance-4', 'record-single-finance-3'],
+  'finance-7': ['record-dialog-finance-7'],
+  'finance-8': ['finance-9'],
+  'finance-11': ['record-dialog-goals-1', 'record-dialog-goals-2'],
+  'finance-13': ['finance-widget-17'],
   'legal-1': ['record-dialog-legal-1', 'record-single-legal-1'],
   'record-single-campaigns-1': [
     'campaign-widget-1',
@@ -118,6 +122,7 @@ export const itemCompanions: Partial<Record<ItemName, ItemName[]>> = {
   'record-single-finance-1': ['finance-widget-3'],
   'record-single-finance-2': ['finance-widget-4'],
   'record-single-finance-3': ['finance-widget-9'],
+  'settings-workspace-3': ['record-dialog-finance-9'],
   'tasks-1': ['record-dialog-tasks-1'],
   'tasks-2': ['record-dialog-tasks-1'],
 }

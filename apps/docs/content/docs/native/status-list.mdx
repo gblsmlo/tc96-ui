@@ -1,0 +1,30 @@
+---
+title: RecordStatusList
+description: Uma lista de trabalhos em andamento, no React Native.
+---
+
+# RecordStatusList
+
+```tsx
+import { Button, RecordStatusItem, RecordStatusList } from '@tc96/ui/native'
+
+<RecordStatusList label="Songs to import">
+  <RecordStatusItem detail="42 lines" status="done" title="First song" />
+  <RecordStatusItem
+    action={<Button onPress={retry} size="sm" variant="outline">Try again</Button>}
+    announcement="Second song failed"
+    detail="The link did not open"
+    status="failed"
+    title="Second song"
+  />
+</RecordStatusList>
+```
+
+| Prop de `RecordStatusItem` | O que faz |
+| --- | --- |
+| `status` | `pending`, `running`, `done`, `skipped` ou `failed` |
+| `title`, `detail` | o nome do trabalho e o que o estado significa |
+| `announcement` | lido em voz alta quando o estado muda; sem ele, a mudança é silenciosa |
+| `action` | um botão no fim da linha |
+
+- Os itens são filhos diretos da lista, que desenha a linha entre eles.

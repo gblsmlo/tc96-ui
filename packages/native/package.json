@@ -1,0 +1,46 @@
+{
+  "name": "@tc96/native",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./router": "./src/router-entry.ts",
+    "./themes": "./src/themes-entry.ts",
+    "./theme.css": "./src/theme.css"
+  },
+  "dependencies": {
+    "@tc96/core": "workspace:*",
+    "@tc96/utils": "workspace:*",
+    "class-variance-authority": "0.7.1"
+  },
+  "peerDependencies": {
+    "@rn-primitives/checkbox": "^1.5.2",
+    "expo-router": ">=58",
+    "react": "^19.1.1",
+    "react-native": ">=0.81",
+    "react-native-screens": ">=4.30.1",
+    "uniwind": "^1.14.1"
+  },
+  "devDependencies": {
+    "@babel/core": "7.29.21",
+    "@babel/runtime": "7.29.20",
+    "@jest/globals": "30.5.2",
+    "@react-native/babel-preset": "0.88.2",
+    "@react-native/jest-preset": "0.88.2",
+    "@rn-primitives/checkbox": "1.5.2",
+    "@storybook/react-native": "11.0.1",
+    "@testing-library/react-native": "14.1.1",
+    "expo-modules-core": "58.2.4",
+    "expo-router": "58.1.2",
+    "expo-symbols": "58.0.5",
+    "jest": "30.5.2",
+    "react-native": "0.88.2",
+    "react-native-screens": "4.31.0",
+    "test-renderer": "1.3.4",
+    "uniwind": "1.14.1"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p .",
+    "test": "jest --maxWorkers=2"
+  }
+}

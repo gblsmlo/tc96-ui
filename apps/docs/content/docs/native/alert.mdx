@@ -1,0 +1,36 @@
+---
+title: Alert
+description: Um aviso no meio da tela, com ação opcional, no React Native.
+---
+
+# Alert
+
+`Alert` mostra algo que a pessoa precisa saber ou resolver agora.
+
+```tsx
+import {
+  Alert,
+  AlertAction,
+  AlertDescription,
+  AlertTitle,
+  Button,
+} from '@tc96/ui/native'
+
+<Alert variant="error">
+  <AlertTitle>Could not load the tasks</AlertTitle>
+  <AlertDescription>Check your connection.</AlertDescription>
+  <AlertAction>
+    <Button size="sm" onPress={reload}>Try again</Button>
+  </AlertAction>
+</Alert>
+```
+
+| Prop | Valores | Padrão |
+| --- | --- | --- |
+| `variant` | `default`, `error`, `info`, `success`, `warning` | `default` |
+| `role` | `alert`, `status` | `alert` |
+
+- As partes são filhas diretas de `Alert`. Qualquer outro filho direto é o ícone.
+- O leitor de tela lê o título e a descrição como uma mensagem só.
+- Use `role="status"` quando a mensagem já está na tela desde o início.
+- O Android anuncia o aviso quando ele aparece; o iOS não.

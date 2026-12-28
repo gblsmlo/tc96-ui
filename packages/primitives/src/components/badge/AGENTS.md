@@ -1,6 +1,6 @@
 # Badge
 
-A badge is a short label that sits next to the thing it describes: the status of a record, the stage of a deal, a count of unread items, the plan of a workspace. It reads as part of the surrounding text, holds a few words or a number, and can carry a small icon before the text. It is a `span` by default and becomes a link or a button when it has to be clicked, for example a filter chip or a "New" label that opens the changelog.
+A badge is a short label that sits next to the thing it describes: a category, a count of unread items, the plan of a workspace. A status is a `StatusBadge` (`packages/patterns/src/status-badge/`), not a `Badge`. It reads as part of the surrounding text, holds a few words or a number, and can carry a small icon before the text. It is a `span` by default and becomes a link or a button when it has to be clicked, for example a filter chip or a "New" label that opens the changelog.
 
 The component comes from COSS, built on the Base UI `useRender` hook, and is owned by this repo (ADR 0008): every change to how it looks starts in `TOKENS.md`, the blueprint, and is then copied into `badge.tsx`; a pattern never recreates or wraps the badge to restyle it (decision of 2026-11-19).
 
@@ -32,6 +32,7 @@ The component comes from COSS, built on the Base UI `useRender` hook, and is own
 - `TOKENS.md` and `badge.tsx` carry the same classes: the rows of a table, joined, hold exactly the classes of that `cva` string. An edit that touches one and not the other is incomplete, and `scripts/ui-tokens.test.ts` fails on it.
 - Every variant keeps a 1px border (`border-transparent` in the base), so badges of different variants line up at the same height.
 - The hover color, the pointer cursor and the 44px coarse hit area apply only when the badge renders as a `button` or an `a` (`[button&,a&]`); a `span` badge never looks clickable.
+- No variant carries a status color. `error`, `info`, `success` and `warning` left on 2026-12-28 (owner): `StatusBadge` is the one place that decides how a status looks, and the old tints fell below 4.5:1 on a selected row (#513). A category takes `secondary` or `outline`.
 - The filled variant on `--primary` is named `primary`, not the COSS `default`, and is the default variant (decision of 2026-11-20); `DataGridColumnMeta.badgeVariant` uses the same names.
 - Two sizes only, `default` and `large` (the COSS `lg`), with two heights: 20px and 24px at every width. No class of a size changes at a breakpoint, so height, text (12px, 14px) and icon (12px, 14px) stay fixed (decision of 2026-11-20). The COSS `sm` (10px text) is removed and must not come back. A count on an icon button uses `default`.
 - A count badge is round through the consumer's `className="rounded-full"`; `min-w-*` equal to `h-*` in every size keeps a one-digit count a circle.

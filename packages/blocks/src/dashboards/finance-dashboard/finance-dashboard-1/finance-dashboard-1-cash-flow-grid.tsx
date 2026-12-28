@@ -17,7 +17,7 @@ import type {
 } from './types'
 
 const columnVariants = {
-  current: 'info',
+  current: 'primary',
   forecast: 'outline',
   realized: 'secondary',
 } as const

@@ -1,0 +1,29 @@
+---
+title: Tabs
+description: Abas que trocam o conteúdo na mesma tela, no React Native.
+---
+
+# Tabs
+
+```tsx
+import { Tabs, TabsList, TabsPanel, TabsTab } from '@tc96/ui/native'
+
+<Tabs defaultValue="listen">
+  <TabsList aria-label="Mode">
+    <TabsTab value="listen">Listen</TabsTab>
+    <TabsTab value="gaps">Gaps</TabsTab>
+  </TabsList>
+  <TabsPanel value="listen">…</TabsPanel>
+  <TabsPanel value="gaps">…</TabsPanel>
+</Tabs>
+```
+
+| Prop de `TabsList` | Valores | Padrão |
+| --- | --- | --- |
+| `variant` | `default`, `underline` | `default` |
+| `size` | `sm`, `default`, `lg` | `default` |
+
+- Informe `defaultValue`, ou `value` com `onValueChange`: sem eles, nenhuma aba começa aberta.
+- Só o painel da aba aberta existe na tela; o estado dos outros se perde ao trocar.
+- `className="self-stretch"` na lista divide a largura entre as abas.
+- Para as abas principais do app, use as do navegador, como o Expo Router.

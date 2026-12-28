@@ -17,6 +17,7 @@ const required: Record<string, string[]> = {
     'tokens.css',
     'web/styles.css',
     'web/theme.css',
+    'native/theme.css',
   ],
 }
 const forbidden: Record<string, RegExp> = {
@@ -31,27 +32,46 @@ async function checkUi(root: string, names: string[]) {
     throw new Error('@tc96/ui must have no root entry')
   if (!manifest.sideEffects?.includes('*.css'))
     throw new Error('@tc96/ui must declare its CSS as side effects')
-  if (!manifest.peerDependenciesMeta?.['react-native']?.optional)
-    throw new Error('react-native must be an optional peer of @tc96/ui')
+  for (const name of [
+    '@rn-primitives/checkbox',
+    'expo-router',
+    'react-native',
+    'react-native-screens',
+    'uniwind',
+  ])
+    if (!manifest.peerDependenciesMeta?.[name]?.optional)
+      throw new Error(`${name} must be an optional peer of @tc96/ui`)
   for (const target of Object.values(manifest.exports).flatMap((value) =>
     typeof value === 'string' ? [value] : Object.values(value as object),
   ))
     if (!names.includes(String(target).replace(/^\.\//, '')))
       throw new Error(`@tc96/ui exports ${target}, which the tarball lacks`)
-  // INV-1 on the bundle: nothing the core entry loads imports a package.
-  const seen = new Set<string>()
-  const visit = async (file: string) => {
-    if (seen.has(file)) return
-    seen.add(file)
-    for (const { fileName } of ts.preProcessFile(
-      await readFile(join(root, file), 'utf8'),
-    ).importedFiles) {
-      if (!fileName.startsWith('.'))
-        throw new Error(`@tc96/ui/core reaches ${fileName} through ${file}`)
-      await visit(join(file, '..', fileName))
+  // INV-1 and INV-2 on the bundle: what an entry loads, shared chunks included.
+  const importsOf = async (entry: string) => {
+    const seen = new Set<string>()
+    const packages = new Set<string>()
+    const visit = async (file: string) => {
+      if (seen.has(file)) return
+      seen.add(file)
+      for (const { fileName } of ts.preProcessFile(
+        await readFile(join(root, file), 'utf8'),
+      ).importedFiles)
+        if (fileName.startsWith('.')) await visit(join(file, '..', fileName))
+        else packages.add(fileName)
     }
+    await visit(entry)
+    return [...packages]
   }
-  await visit('core/index.js')
+  const fromCore = await importsOf('core/index.js')
+  if (fromCore.length)
+    throw new Error(`@tc96/ui/core imports ${fromCore.join(', ')}`)
+  const fromNative = (await importsOf('native/index.js')).filter((name) =>
+    /^(react-dom|@base-ui\/react|expo-router|react-native-screens)(\/|$)/.test(
+      name,
+    ),
+  )
+  if (fromNative.length)
+    throw new Error(`@tc96/ui/native imports ${fromNative.join(', ')}`)
 }
 
 const reports = []

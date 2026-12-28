@@ -1,5 +1,5 @@
 import { DownloadSimpleIcon } from '@phosphor-icons/react'
-import { Badge } from '@tc96/primitives/badge'
+import { StatusBadge } from '@tc96/patterns/status-badge/components/status-badge'
 import { Button } from '@tc96/primitives/button'
 import { formatAmount } from '@tc96/core/helpers/format'
 import { SettingsSection } from '@tc96/patterns/setting-surface/composition/settings-section/settings-section'
@@ -26,7 +26,7 @@ import type {
   SettingsAccount3Props,
 } from './types'
 
-const statusVariant = {
+const statusTypes = {
   failed: 'error',
   paid: 'success',
   pending: 'warning',
@@ -94,9 +94,9 @@ export function SettingsAccount3({
                   <TableRow key={invoice.id}>
                     <TableCell>{invoice.date}</TableCell>
                     <TableCell>
-                      <Badge variant={statusVariant[invoice.status]}>
+                      <StatusBadge status={statusTypes[invoice.status]}>
                         {labels.statuses[invoice.status]}
-                      </Badge>
+                      </StatusBadge>
                     </TableCell>
                     <TableCell className="tabular-nums">
                       {formatAmount(invoice.amount, { currency, locale })}

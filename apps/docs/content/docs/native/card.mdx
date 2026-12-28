@@ -1,0 +1,37 @@
+---
+title: Card
+description: Uma superfície com borda que agrupa conteúdo, no React Native.
+---
+
+# Card
+
+```tsx
+import {
+  Card,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardPanel,
+  CardTitle,
+  Text,
+} from '@tc96/ui/native'
+
+<Card>
+  <CardHeader>
+    <CardTitle>Plan</CardTitle>
+    <CardDescription>Renews every month.</CardDescription>
+  </CardHeader>
+  <CardPanel>
+    <Text foreground="inherit">Ten projects.</Text>
+  </CardPanel>
+  <CardFooter>
+    <Text foreground="muted" size="sm">Next charge on the 5th.</Text>
+  </CardFooter>
+</Card>
+```
+
+- `CardHeader`, `CardPanel` e `CardFooter` são filhos diretos de `Card`: o espaço de cada um depende dos vizinhos.
+- `CardAction`, filho direto de `CardHeader`, fica ao lado do título.
+- Para separar as partes, use `border-b` no `CardHeader` e `border-t` no `CardFooter`.
+- `role="heading"` em `CardTitle` anuncia o título como cabeçalho.
+- Não há `density`, que existe na web.

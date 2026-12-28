@@ -1,5 +1,5 @@
 import { CheckIcon } from '@phosphor-icons/react'
-import { Badge } from '@tc96/primitives/badge'
+import { StatusBadge } from '@tc96/patterns/status-badge/components/status-badge'
 import { Gauge } from '@tc96/primitives/gauge'
 import { IconFrame } from '@tc96/primitives/icon-frame'
 import { cn } from '@tc96/utils'
@@ -89,7 +89,7 @@ export function GamificationWidget5({
                       {quest.label}
                     </p>
                     {quest.done ? (
-                      <Badge variant="success">{labels.done}</Badge>
+                      <StatusBadge status="success">{labels.done}</StatusBadge>
                     ) : quest.progress ? (
                       <span className="shrink-0 text-muted-foreground text-xs tabular-nums">
                         {quest.progress.current}/{quest.progress.target}

@@ -44,7 +44,7 @@ Composition inside a widget:
 Numbers:
 
 - Every number goes through `@tc96/core/helpers/format`. Percentages follow Intl semantics (`0.0934` is `9.34%`); with no `format` the tests render currency (`$48,250.75`). `Amount` dims the fraction only with `dimFraction`; what completes the main value goes in its `label`, on the same line, not in a line below (owner, 2026-12-25).
-- `TrendIndicator` derives the direction from the sign, renders `Math.abs(value)` and prefixes an `sr-only` label (`Up`, `Down`, `No change`).
+- `TrendIndicator` derives the direction from the sign, renders `Math.abs(value)` and prefixes an `sr-only` label (`Up`, `Down`, `No change`). The color is on the arrow and the text, with no background: a trend is not a status (owner, 2026-12-28). It is the status color mixed 90% with `--foreground`, because `destructive-foreground` alone is below 4.5:1 on `muted` over a card in dark.
 - Derived values are computed in render, never stored.
 
 Periods:

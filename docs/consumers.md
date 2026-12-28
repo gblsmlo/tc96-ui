@@ -140,10 +140,12 @@ import { Jobs1 } from '@tc96/blocks/application/jobs/jobs-1'
 - `settings-integration-1` Webhook Settings · `settings-integration-2` Connected App Settings · `settings-integration-3` API Key Settings · `settings-integration-4` Connections By Type Settings · `settings-integration-5` Integration Event Settings · `settings-integration-6` Integration Gallery Settings · `settings-integration-7` Connector Catalog Settings · `settings-integration-8` API Integration Settings · `settings-integration-9` Connection Switch Settings
 - `settings-module-1` Module Settings
 - `settings-notification-channel-1` Notification Channel Settings · `settings-notification-channel-2` Notification Toggle Settings
-- `settings-preference-1` Interface Preference Settings · `settings-preference-2` Language Preference Settings · `settings-preference-3` Theme Picker Settings
+- `settings-preference-1` Interface Preference Settings · `settings-preference-2` Language Preference Settings · `settings-preference-3` Theme Picker Settings · `settings-preference-4` Money Preference Settings
 - `settings-role-permission-1` Role Permission Settings
 - `settings-security-1` Privacy Settings · `settings-security-2` Sign-In Security Settings · `settings-security-3` Active Session Settings
 - `settings-workspace-1` Workspace Settings · `settings-workspace-2` Member Settings
+- `settings-security-1` Privacy Settings
+- `settings-workspace-1` Workspace Settings · `settings-workspace-2` Member Settings · `settings-workspace-3` Home And Private Workspace Settings
 
 ### Records (55)
 
@@ -179,7 +181,7 @@ import { Jobs1 } from '@tc96/blocks/application/jobs/jobs-1'
 
 - `agent-dashboard-1` Agent Analytics Dashboard
 - `crm-dashboard-1` CRM Summary Dashboard
-- `finance-dashboard-1` Finance Dashboard
+- `finance-dashboard-1` Finance Dashboard · `finance-dashboard-2` Personal Finance Report Dashboard
 - `fulfillment-dashboard-1` Fulfillment Exceptions Dashboard
 - `legal-dashboard-1` Legal Workload Dashboard
 - `revenue-dashboard-1` Retail Revenue Dashboard
@@ -190,7 +192,7 @@ import { Jobs1 } from '@tc96/blocks/application/jobs/jobs-1'
 - `campaign-widget-1` Campaign Numbers Widget · `campaign-widget-2` Campaign Number Cards
 - `crm-widget-1` Recent Activity Widget · `crm-widget-2` Contact Widget · `crm-widget-3` Deals Widget · `crm-widget-4` Pipeline Widget · `crm-widget-5` Contact Deals Widget · `crm-widget-6` Contact Proposal Widget · `crm-widget-7` Contact Profile Widget · `crm-widget-8` Contact Relationship Widget · `crm-widget-9` Opportunity Progress Widget
 - `delivery-widget-1` Delivery Widget · `delivery-widget-2` Framed Delivery Widget
-- `finance-widget-1` Budget Widget · `finance-widget-2` Cash Flow Widget · `finance-widget-3` Invoice Status Widget · `finance-widget-4` Market Share Widget · `finance-widget-5` Risk Score Widget · `finance-widget-6` Transactions Widget · `finance-widget-7` Market Movers Widget · `finance-widget-9` Balance History Widget · `finance-widget-10` Asset List Widget · `finance-widget-11` Free to Spend Widget · `finance-widget-12` Month Split Widget · `finance-widget-13` Goal Plan Widget · `finance-widget-14` House Settlement Widget · `finance-widget-15` Allowances Widget · `finance-widget-16` Expense Sorting Widget
+- `finance-widget-1` Budget Widget · `finance-widget-2` Cash Flow Widget · `finance-widget-3` Invoice Status Widget · `finance-widget-4` Market Share Widget · `finance-widget-5` Risk Score Widget · `finance-widget-6` Transactions Widget · `finance-widget-7` Market Movers Widget · `finance-widget-9` Balance History Widget · `finance-widget-10` Asset List Widget · `finance-widget-11` Free to Spend Widget · `finance-widget-12` Month Split Widget · `finance-widget-13` Goal Plan Widget · `finance-widget-14` House Settlement Widget · `finance-widget-15` Allowances Widget · `finance-widget-16` Expense Sorting Widget · `finance-widget-17` Purchase Decision Widget
 - `gamification-widget-1` Achievements Widget · `gamification-widget-2` Level Widget · `gamification-widget-3` Progress Footer · `gamification-widget-4` Progress Strip · `gamification-widget-5` Quests Widget · `gamification-widget-6` Streak Widget
 - `kpi-widget-1` Business Metrics Widget
 - `productivity-widget-1` Agenda Widget · `productivity-widget-2` Project Widget · `productivity-widget-3` Task Progress Widget · `productivity-widget-4` Upcoming Event Widget · `productivity-widget-5` World Clock Widget · `productivity-widget-6` Upcoming Meetings Widget · `productivity-widget-7` Framed Upcoming Meetings Widget
@@ -204,7 +206,7 @@ import { Jobs1 } from '@tc96/blocks/application/jobs/jobs-1'
 - `calendar-1` Calendar
 - `crm-1` People · `crm-2` Leads · `crm-4` Companies
 - `documents-1` Document Library · `documents-2` Document Gallery
-- `finance-1` Finance Entries · `finance-2` Receivables · `finance-3` Bank Statement · `finance-4` Payment History · `finance-5` Client Money · `finance-6` Card Installments
+- `finance-1` Finance Entries · `finance-2` Receivables · `finance-3` Bank Statement · `finance-4` Payment History · `finance-5` Client Money · `finance-6` Card Installments · `finance-7` Account Balances · `finance-8` Credit Cards · `finance-9` Card Invoice · `finance-10` Monthly Budget · `finance-11` Savings Goals · `finance-12` Investment Holdings · `finance-13` Purchase Wishlist
 - `inbox-1` Notification Inbox
 - `inventory-1` Product Inventory
 - `legal-1` Lawsuits And Cases · `legal-2` Legal Deadlines · `legal-3` Court Publications · `legal-4` Court Monitoring · `legal-5` Legal Contracts · `legal-6` Legal Fees · `legal-7` Legal Clients

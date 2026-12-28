@@ -1,0 +1,36 @@
+---
+title: Field
+description: Rótulo, descrição e erro ligados a um campo, no React Native.
+---
+
+# Field
+
+`Field` liga um `Input` ou um `Checkbox` ao rótulo, à descrição e ao erro.
+
+```tsx
+import {
+  Field,
+  FieldDescription,
+  FieldError,
+  FieldLabel,
+  Input,
+} from '@tc96/ui/native'
+
+<Field invalid={Boolean(error)}>
+  <FieldLabel>Email</FieldLabel>
+  <Input inputMode="email" onChangeText={setEmail} value={email} />
+  <FieldDescription>We never share it.</FieldDescription>
+  <FieldError>{error}</FieldError>
+</Field>
+```
+
+| Prop | O que faz |
+| --- | --- |
+| `invalid` | mostra `FieldError` e a borda de erro do campo |
+| `disabled` | desliga o campo e o rótulo |
+
+- O texto do rótulo vira o nome do campo no leitor de tela, no Android e no iOS.
+- O erro, ou a descrição quando não há erro, vira a dica do campo.
+- Tocar no rótulo foca o `Input` ou marca o `Checkbox`.
+- Cada `Field` leva um campo só, e o rótulo e as mensagens são texto simples.
+- A validação é do app: `Field` só mostra o resultado.

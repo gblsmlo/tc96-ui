@@ -1,0 +1,34 @@
+---
+title: Empty
+description: O estado vazio de uma lista ou região, no React Native.
+---
+
+# Empty
+
+```tsx
+import {
+  Empty,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyTitle,
+} from '@tc96/ui/native'
+import { FlatList } from 'react-native'
+
+<FlatList
+  contentContainerStyle={{ flexGrow: 1 }}
+  data={tasks}
+  renderItem={renderTask}
+  ListEmptyComponent={
+    <Empty>
+      <EmptyHeader>
+        <EmptyTitle>No tasks yet</EmptyTitle>
+        <EmptyDescription>Tasks you add show up here.</EmptyDescription>
+      </EmptyHeader>
+    </Empty>
+  }
+/>
+```
+
+- O `flexGrow: 1` deixa o `Empty` ocupar a altura livre da lista e ficar no centro.
+- `EmptyMedia` leva a imagem; com `variant="icon"`, o ícone ganha uma moldura.
+- `EmptyContent` leva os botões ou um campo.

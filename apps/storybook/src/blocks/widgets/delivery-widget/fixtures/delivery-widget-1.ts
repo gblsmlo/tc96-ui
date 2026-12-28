@@ -5,7 +5,7 @@ import type {
 
 export const delivery: DeliveryWidget1Delivery = {
   address: 'Av. Paulista, 1578 - São Paulo, SP',
-  addressTag: { label: 'Casa', tone: 'info' },
+  addressTag: { label: 'Casa' },
   duration: '37 min 23 s',
   notes:
     'O entregador confirmou a entrega na portaria principal; a foto foi anexada ao pedido.',

@@ -1,5 +1,12 @@
 {
   "extends": "./tsconfig.base.json",
   "include": ["packages/*/src", "scripts"],
-  "exclude": ["**/*.stories.*", "**/fixtures/**", "**/node_modules", "**/dist"]
+  "exclude": [
+    "packages/native",
+    "packages/ui/src/native",
+    "**/*.stories.*",
+    "**/fixtures/**",
+    "**/node_modules",
+    "**/dist"
+  ]
 }

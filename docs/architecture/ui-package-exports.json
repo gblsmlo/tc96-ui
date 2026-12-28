@@ -1,5 +1,9 @@
 [
   "./core",
+  "./native",
+  "./native/router",
+  "./native/theme.css",
+  "./native/themes",
   "./package.json",
   "./tokens",
   "./tokens.css",

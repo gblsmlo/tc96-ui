@@ -20,6 +20,10 @@ Every import names its platform; there is no root entry.
 | `@tc96/ui/web/patterns` | every pattern; `@tc96/ui/web/patterns/<name>` imports one, such as `calendar-view` or `chat/conversation` |
 | `@tc96/ui/web/styles.css` | precompiled CSS for apps without Tailwind, with the default preset |
 | `@tc96/ui/web/theme.css` | for apps that run Tailwind v4: theme, variants and the package sources |
+| `@tc96/ui/native` | React Native components, a pilot: `Alert`, `AlertDialog`, `Badge`, `Button`, `Card`, `Checkbox`, `Empty`, `Field`, `Input`, `Select`, `Spinner`, `Switch`, `Tabs`, `Text` and `ToggleGroup`, and the patterns `Activity`, `Chat`, `CheckboxCard`, `Checklist`, `Composer`, `List`, `RecordDialog`, `RecordGroup`, `RecordStatusList`, `SearchInput`, `SelectProperty`, `SettingsSection`, `StateSurface`, `StatusBadge` and `Wizard` |
+| `@tc96/ui/native/router` | the shell of an Expo Router app: `ShellTheme`, `ShellTabs`, `ShellFloatingTabs`, `ShellStack` and `ShellScreen`; it needs `expo-router` 58 and `react-native-screens` |
+| `@tc96/ui/native/theme.css` | the default preset for Uniwind, light and dark, and the package sources |
+| `@tc96/ui/native/themes` | `nativeThemes`: every preset with final values, to change the theme at run time |
 
 ## Styles
 
@@ -38,6 +42,43 @@ With Tailwind v4, in the app's stylesheet:
 ```
 
 Pick a preset with `data-theme-preset="<name>"` on any element; `.dark` switches to dark mode.
+
+## React Native
+
+The `native` entry is a pilot and may change in any release. It needs React Native 0.81 or newer and [Uniwind](https://docs.uniwind.dev), and is tested on Expo SDK 58:
+
+```bash
+bun add @tc96/ui uniwind tailwindcss @rn-primitives/checkbox
+```
+
+In the stylesheet that `cssEntryFile` of `withUniwindConfig` names:
+
+```css
+@import "tailwindcss";
+@import "uniwind";
+@import "@tc96/ui/native/theme.css";
+```
+
+```tsx
+import { Button, Text } from '@tc96/ui/native'
+import { nativeThemes } from '@tc96/ui/native/themes'
+import { Uniwind } from 'uniwind'
+
+Uniwind.updateCSSVariables('light', nativeThemes.finple.light)
+Uniwind.updateCSSVariables('dark', nativeThemes.finple.dark)
+```
+
+`Select` and `AlertDialog` open on the bottom edge of the screen, and `RecordDialog` covers it. Give Uniwind the insets, so they stay clear of the system bar:
+
+```tsx
+import { SafeAreaListener } from 'react-native-safe-area-context'
+
+<SafeAreaListener onChange={({ insets }) => Uniwind.updateInsets(insets)}>
+  <App />
+</SafeAreaListener>
+```
+
+Colors and radii come from the preset; its fonts do not, since an app loads its own.
 
 ## License
 
