@@ -6,14 +6,14 @@ description: Uma linha de lista com ícone, título e descrição, no React Nati
 # List
 
 ```tsx
-import { Badge, List } from '@tc96/ui/native'
+import { List, StatusBadge } from '@tc96/ui/native'
 import { FlatList } from 'react-native'
 
 <FlatList
   data={tasks}
   renderItem={({ item }) => (
     <List
-      actions={<Badge variant="secondary">{item.status}</Badge>}
+      actions={<StatusBadge>{item.status}</StatusBadge>}
       onPress={() => open(item.id)}
       title={item.title}
     />

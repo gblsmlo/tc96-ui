@@ -5,9 +5,9 @@ import { Badge, badgeVariants } from './badge'
 
 describe('Badge', () => {
   test('gives its label the color of the variant', async () => {
-    await render(<Badge variant="success">Active</Badge>)
+    await render(<Badge variant="secondary">Active</Badge>)
     expect(screen.getByText('Active').props.className).toContain(
-      'text-success-foreground',
+      'text-secondary-foreground',
     )
   })
 

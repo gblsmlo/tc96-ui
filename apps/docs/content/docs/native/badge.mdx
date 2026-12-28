@@ -1,6 +1,6 @@
 ---
 title: Badge
-description: Um rótulo curto de estado, etapa ou contagem, no React Native.
+description: Um rótulo curto de categoria ou contagem, no React Native.
 ---
 
 # Badge
@@ -8,13 +8,14 @@ description: Um rótulo curto de estado, etapa ou contagem, no React Native.
 ```tsx
 import { Badge } from '@tc96/ui/native'
 
-<Badge variant="success">Completed</Badge>
+<Badge variant="secondary">Design</Badge>
 ```
 
 | Prop | Valores | Padrão |
 | --- | --- | --- |
-| `variant` | `primary`, `secondary`, `outline`, `destructive`, `error`, `info`, `success`, `warning` | `primary` |
+| `variant` | `primary`, `secondary`, `outline`, `destructive` | `primary` |
 | `size` | `default`, `large` | `default` |
 
+- Um status é um [`StatusBadge`](/docs/native/status-badge).
 - Uma contagem fica redonda com `className="rounded-full"`.
 - `Badge` não responde ao toque.
