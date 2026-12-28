@@ -20,8 +20,8 @@ A validação de acessibilidade é das camadas 4 a 7. Nenhum script local de gat
 
 - Todo pattern funciona por teclado, mostra o foco e é lido por leitor de tela.
 - Contraste mínimo da WCAG 2.2: texto 4,5:1 (1.4.3); ícone, anel de foco e componente de interface 3:1 (1.4.11). Borda decorativa, que não identifica componente nem é objeto gráfico, não tem limite.
-- Todo par vale no claro e no escuro, no preset `Default` do tema do exemplo.
-- Contraste se corrige sem mudar valor de token: os valores de `:root` e `.dark` do tema ficam como estão, e `packages/ui` não é editado por contraste. Um par que falha é um elemento sobre uma superfície para a qual seus tokens não foram feitos, então a correção fica onde ele encontra a superfície:
+- Todo par vale no claro e no escuro, no preset `Twincan`, o padrão do tema do exemplo.
+- Contraste se corrige sem mudar valor de token: os valores de `:root` e `.dark` do tema ficam como estão, e `packages/ui` não é editado por contraste. Um par que falha é um elemento sobre uma superfície para a qual seus tokens não foram feitos, então a correção fica onde ele encontra a superfície. Um redesenho do tema padrão decidido pelo dono não é uma correção de contraste e pode mudar tokens ([ADR 0035](../.specs/adr/0035-twincan-tones.md)). A correção fica:
   - Num ponto: o elemento usa o foreground da superfície onde está, com opacidade quando precisa de tom (`bg-primary-foreground/16 text-primary-foreground` na dica do `RecordDialog`). Num componente do COSS isso é sobrescrita.
   - Global, quando um componente do COSS falha onde quer que apareça: uma regra no `styles.css` do exemplo restrita ao `data-slot` do componente (`[data-slot="switch"] { --input: var(--switch-track); }`), registrada como nota para o consumidor.
 - Nada só no hover: toda affordance que aparece no hover também aparece no foco (`group-focus-within`, `focus-visible`) e em `pointer-coarse`, porque `hover:` não dispara em toque.
@@ -60,7 +60,7 @@ Classes e tokens:
 Desenvolver:
 
 - `bun run storybook` e o painel a11y da story mostram as violações do axe. O "Run tests" da sidebar roda `play` e axe da story aberta.
-- Conferir a story no claro e no escuro pelo global `theme` da toolbar. Presets alternativos (pincel) servem para leitura visual; verificação, axe e razões usam o `Default`.
+- Conferir a story no claro e no escuro pelo global `theme` da toolbar. Presets alternativos (pincel) servem para leitura visual; verificação, axe e razões usam o `Twincan`.
 - O invólucro de uma story não tem fundo: a página herda `bg-background` e o contraste do card continua visível.
 
 Testar:
@@ -73,13 +73,12 @@ Medir e registrar contraste:
 
 - Cores computadas no navegador, convertidas para sRGB e com o alfa composto sobre a superfície efetiva, como faz o axe.
 - Ao refinar um pattern visual, auditar contraste (com as razões numéricas), espaçamento e composição, e conferir um screenshot claro e um escuro da story.
-- Toda correção registra as razões de antes e de agora, no claro e no escuro, em [Registros de contraste](#registros-de-contraste). Um preset novo registra o seu em [Temas do exemplo](#temas-do-exemplo).
+- Toda correção registra a decisão e o motivo em [Registros de contraste](#registros-de-contraste). A razão de um par de tokens do `Twincan` fica só em [Tons atuais do `Twincan`](#tons-atuais-do-twincan), para uma troca de tom atualizar um lugar. Um preset novo registra o seu em [Temas do exemplo](#temas-do-exemplo).
 
 ## Exceções
 
 - **Global: guardas de foco do Base UI.** `a11y.context.exclude` em `apps/storybook/.storybook/preview.ts` tira `[data-base-ui-focus-guard]` do axe em todas as stories. O `FloatingFocusManager` do Base UI cerca todo popup aberto ou fechando com dois `span` visualmente ocultos, `tabindex=0` sob `aria-hidden`, que seguram o Tab e devolvem o foco ao lugar certo; o axe os reprova em `aria-hidden-focus` sem saber que eles nunca ficam com o foco. Nenhuma story contorna isso por conta própria.
-- **Na story, contraste vindo do COSS sem alterações:**
-  - O texto do `Kbd` dentro de um `InputGroupAddon` no escuro (4,47:1, `#938d89` sobre `#2b2826`; o axe mediu em 2026-11-20), na story `CommandShortcut` de `Primitives/InputGroup/Usages`. A regra `color-contrast` só ignora o `kbd` dentro de `[data-slot="input-group-addon"]` com `data-theme="dark"`; no claro ele passa e continua verificado, como o resto da story nos dois temas.
+- **Contraste:** nenhuma story desliga a regra `color-contrast`.
 - **Conteúdo recarregando:** com `pending` e registros já na tela, eles ficam em `opacity-60` e sem clique, decisão do dono de 2026-12-05, e o texto atenuado fica abaixo de 4,5:1 enquanto a nova leitura não chega. Nenhuma story desenha esse estado; o teste é `packages/patterns/src/collection/composition/collection-layout-reloading.test.tsx`. A região `role="status"` (`aria-live="polite"`, só para leitor de tela) fica sempre montada ao lado do conteúdo e diz o `labels.loading` do bloco só enquanto recarrega; na primeira carga quem fala é o esqueleto.
 - Uma exceção nova entra aqui, com o motivo, antes de entrar na story.
 
@@ -87,25 +86,7 @@ Medir e registrar contraste:
 
 ### Temas do exemplo
 
-Contraste dos presets, medido em 2026-10-21 nas cores computadas de cada preset no Storybook (convertidas para sRGB num canvas, com o alfa composto sobre a superfície; texto 4,5:1, anel e trilho do `Switch` 3:1). Pares: `foreground` sobre `background`; `muted-foreground` sobre `background`, `card` e `muted`; `card-foreground`, `popover-foreground`, `primary-foreground` e `secondary-foreground` sobre a própria superfície; `accent-foreground` sobre o `accent` em `popover`; `destructive-foreground` sobre `background` e `card`; texto branco sobre `destructive`; `info-`, `success-` e `warning-foreground` sobre `background`; os três pares de texto do sidebar; `ring` sobre `background`; `sidebar-ring` sobre `sidebar`; `switch-track` sobre `card`. As razões do `Twincan` batem com as já registradas neste documento, com um achado: `sidebar-ring` sobre `sidebar` no claro mede 2,48:1, abaixo de 3:1. Pela regra de contraste de 2026-10-17, o token do `Twincan` não muda; fica como nota para o consumidor. O achado foi resolvido em 2026-12-28 (ADR 0035).
-
-**2026-12-28, novos tons do `Twincan`** ([ADR 0035](../.specs/adr/0035-twincan-tones.md)), medidos no navegador com o alfa composto sobre a superfície. As razões do `Twincan` citadas em entradas anteriores deste documento são de antes desta mudança.
-
-| Par | Claro | Escuro |
-| --- | --- | --- |
-| `foreground` / `background` | 12,51 | 13,20 |
-| `card-foreground` / `card` | 13,07 | 11,82 |
-| `primary-foreground` / `primary` | 9,85 | 13,93 |
-| `muted-foreground` sobre `background` | 5,48 | 6,41 |
-| `muted-foreground` sobre `card` | 5,73 | 5,74 |
-| `muted-foreground` sobre `muted` em `card` | 5,16 | 4,87 |
-| `sidebar-foreground` / `sidebar` | 6,64 | 7,15 |
-| Item ativo do sidebar | 11,49 | 14,36 |
-| `ring` sobre `card` | 4,79 | 5,74 |
-| `sidebar-ring` / `sidebar` | 4,16 (era 2,48; a falha registrada sai) | 7,15 |
-| `switch-track` / `card` | 3,49 | 3,17 |
-| `sidebar` × `background` | 1,10 | 1,12 |
-| `card` × `background` | 1,04 | 1,12 |
+Contraste dos presets, medido em 2026-10-21 nas cores computadas de cada preset no Storybook (convertidas para sRGB num canvas, com o alfa composto sobre a superfície; texto 4,5:1, anel e trilho do `Switch` 3:1). Pares: `foreground` sobre `background`; `muted-foreground` sobre `background`, `card` e `muted`; `card-foreground`, `popover-foreground`, `primary-foreground` e `secondary-foreground` sobre a própria superfície; `accent-foreground` sobre o `accent` em `popover`; `destructive-foreground` sobre `background` e `card`; texto branco sobre `destructive`; `info-`, `success-` e `warning-foreground` sobre `background`; os três pares de texto do sidebar; `ring` sobre `background`; `sidebar-ring` sobre `sidebar`; `switch-track` sobre `card`. O `Twincan` mudou depois dessa medição; os valores dele estão em [Tons atuais do `Twincan`](#tons-atuais-do-twincan).
 
 Os presets de origem tweakcn entraram como publicados, e o par abaixo do limite é do preset: nota para o consumidor que adotar um deles. Os mais comuns, contando presets com falha em pelo menos um modo: texto branco sobre `destructive` em 35 dos 42 (o `destructive` do tweakcn é quase sempre `oklch(0.6368 0.2078 25.33)`, 3,76:1), `muted-foreground` sobre `muted` em 27, `primary-foreground` sobre `primary` em 24 (25 no sidebar) e `sidebar-ring` em 21. Só T3 Chat passa em tudo, nos dois modos.
 
@@ -155,107 +136,115 @@ Os presets de origem tweakcn entraram como publicados, e o par abaixo do limite 
 | Vintage Paper | muted-foreground/muted 4,08; primary-foreground/primary 3,73; warning-foreground/background 4,46; sidebar-primary-foreground/sidebar-primary 3,73; sidebar-ring/sidebar 2,98 | destructive-foreground/card 4,35 |
 | Violet Bloom | accent-foreground/accent 4,27; white/destructive 3,85 | primary-foreground/primary 4,13; white/destructive 2,77; sidebar-accent-foreground/sidebar-accent 3,38; sidebar-primary-foreground/sidebar-primary 4,13 |
 
+### Tons atuais do `Twincan`
+
+Fonte única das razões do `Twincan`, com os tons de 2026-12-28 ([ADR 0035](../.specs/adr/0035-twincan-tones.md)). Uma razão do `Twincan` citada em outro doc com data anterior foi medida com os tons antigos e não vale mais.
+
+Medido no navegador, com o alfa composto sobre a superfície ([PR #1141](https://github.com/gblsmlo/tc96-ui/pull/1141)). O axe `color-contrast` passou, nessa data, em 210 stories, no claro e no escuro.
+
+| Par | Claro | Escuro |
+| --- | --- | --- |
+| `foreground` / `background` | 12,51 | 13,20 |
+| `card-foreground` / `card` | 13,07 | 11,82 |
+| `primary-foreground` / `primary` | 9,85 | 13,93 |
+| `muted-foreground` sobre `background` | 5,48 | 6,41 |
+| `muted-foreground` sobre `card` | 5,73 | 5,74 |
+| `muted-foreground` sobre `muted` em `card` | 5,16 | 4,87 |
+| `sidebar-foreground` / `sidebar` | 6,64 | 7,15 |
+| Item ativo do sidebar | 11,49 | 14,36 |
+| `ring` sobre `card` | 4,79 | 5,74 |
+| `sidebar-ring` / `sidebar` | 4,16 | 7,15 |
+| `switch-track` / `card` | 3,49 | 3,17 |
+| `sidebar` × `background` | 1,10 | 1,12 |
+| `card` × `background` | 1,04 | 1,12 |
+| Conteúdo do `RecordGroup` (80% de `foreground` com `muted-foreground`) sobre `background` | 10,74 | 11,57 |
+| Conteúdo do `RecordGroup` sobre `card` | 11,22 | 10,36 |
+
+Calculado em 2026-12-28 a partir de `packages/themes/src/presets/twincan.ts` e das cores do Tailwind 4.3.3, resolvidos e compostos no Chromium, sem abrir a story de cada componente. `popover` tem o mesmo valor de `card`. Cada célula traz a razão sobre `background` e, depois da barra, sobre `card`.
+
+| Par | Claro | Escuro | Limite |
+| --- | --- | --- | --- |
+| `foreground` sobre `accent`, `secondary` ou `muted` | 11,26 / 11,78 | 11,35 / 10,14 | 4,5 |
+| `muted-foreground` sobre `accent`, `secondary` ou `muted` | 4,93 / 5,16 | 5,51 / 4,92 | 4,5 |
+| `muted-foreground/96` sobre `muted` | 4,51 / 4,72 | 5,17 / 4,68 | 4,5 |
+| `accent-foreground/72` ou `foreground/72` sobre `accent` | 4,99 / 5,06 | 6,62 / 6,09 | 4,5 |
+| `foreground` sobre `border` (iniciais do `Avatar`) | 10,39 / 10,89 | 10,74 / 9,54 | 4,5 |
+| `muted-foreground` sobre `border` (`AvatarGroupCount`) | 4,55 / 4,77 | 5,21 / 4,63 | 4,5 |
+| `destructive-foreground` | 6,15 / 6,42 | 5,74 / 5,14 | 4,5 |
+| `destructive-foreground` sobre `destructive/8` (`/16` no escuro) | 5,34 / 5,59 | 5,28 / 4,80 | 4,5 |
+| `success-foreground` | 5,14 / 5,36 | 8,55 / 7,65 | 4,5 |
+| `success-foreground` sobre `success/8` (`/16` no escuro) | 4,77 / 4,99 | 6,64 / 5,92 | 4,5 |
+| `warning-foreground` | 4,82 / 5,03 | 9,62 / 8,61 | 4,5 |
+| `warning-foreground` sobre `warning/8` (`/16` no escuro) | 4,53 / 4,73 | 7,08 / 6,31 | 4,5 |
+| `info-foreground` | 6,54 / 6,83 | 6,28 / 5,62 | 4,5 |
+| `info-foreground` sobre `info/8` (`/16` no escuro) | 5,96 / 6,23 | 5,17 / 4,67 | 4,5 |
+| `purple-foreground` (ícone) | 6,99 / 7,30 | 5,81 / 5,20 | 3 |
+| `teal-foreground` (ícone) | 3,51 / 3,67 | 6,84 / 6,12 | 3 |
+| `destructive` (ícone) | 4,57 / 4,77 | 3,47 / 3,11 | 3 |
+| `destructive` (ícone) sobre `destructive/6` | 4,11 / 4,30 | 3,40 / 3,04 | 3 |
+| `primary` (gráfico) | 9,85 / 10,28 | 13,20 / 11,82 | 3 |
+| `ring` | 4,58 / 4,79 | 6,41 / 5,74 | 3 |
+| `border` (decorativa) | 1,20 / 1,20 | 1,23 / 1,24 | nenhum |
+
+Sobre superfícies próprias: texto branco sobre `destructive` 4,77 nos dois modos e, no hover (`destructive/90` sobre `background`), 4,54 no claro e 5,54 no escuro.
+
+Pares calculados abaixo do limite, que o axe das stories não vê porque dependem de hover ou de seleção:
+
+- **`Wizard`, hover da etapa, claro:** a descrição (`muted-foreground`) sobre `accent` sobre o `muted` do plano de trás fica em 4,42 com o wizard sobre `background`; sobre `card`, 4,63.
+- **`DataGrid`, linha selecionada (`bg-primary/10`):** `muted-foreground` fica em 4,37 no escuro sobre `card`; sobre `background` passa (4,62 no claro e 4,97 no escuro). Um texto de status na linha também cai: no claro, sobre `background`, `warning-foreground` 4,06 e `success-foreground` 4,33; no escuro, `destructive-foreground` 4,45 sobre `background` e 3,91 sobre `card`, e `info-foreground` 4,27 sobre `card`.
+
 ### `Button` `destructive`
 
-O variant pinta `text-white` sobre `bg-destructive` (`hover:bg-destructive/90`). O `--destructive` do tema do exemplo é `red-600` nos dois modos; com `red-500` o rótulo ficava abaixo de 4,5:1. Texto destrutivo sobre superfície usa `text-destructive-foreground`, nunca `text-destructive`: nenhum valor de `--destructive` dá 4,5:1 ao rótulo branco e ao texto sobre `stone-900` ao mesmo tempo, porque o rótulo exige luminância relativa abaixo de 0,18 e o texto acima de 0,2. Medido sobre o fundo da página:
-
-| Par | Com `red-500` | Atual |
-| --- | --- | --- |
-| Rótulo branco, repouso, claro | 3,82:1 | 4,77:1 |
-| Rótulo branco, hover e pressionado, claro | 3,54:1 | 4,55:1 |
-| Rótulo branco, repouso, escuro | 3,53:1 | 4,77:1 |
-| Rótulo branco, hover e pressionado, escuro | 4,14:1 | 5,54:1 |
-| `destructive-foreground` (`red-700`) sobre `destructive/8`, claro | 5,49:1 | 5,34:1 |
-| `destructive-foreground` (`red-400`) sobre `destructive/16`, escuro | 5,06:1 | 5,53:1 |
-| Asterisco obrigatório do `Editable` sobre `background`, claro | 3,66:1 (`text-destructive`) | 6,15:1 |
-| Asterisco obrigatório do `Editable` sobre `background`, escuro | 4,96:1 (`text-destructive`) | 6,05:1 |
-
-O texto de erro, de alerta e do `Badge` usa `destructive-foreground`, acima de 4,5:1 nos dois temas. O ícone de `state-surface` (`var(--destructive)`, gráfico) fica em 3,67:1 no escuro sobre `background`. O asterisco é medido em `getComputedStyle(label, '::after').color`.
+O variant pinta `text-white` sobre `bg-destructive` (`hover:bg-destructive/90`). O `--destructive` do `Twincan` é `red-600` nos dois modos, porque com `red-500` o rótulo ficava abaixo de 4,5:1. Texto destrutivo sobre superfície usa `text-destructive-foreground`, nunca `text-destructive`: nenhum valor de `--destructive` serve ao rótulo branco e ao texto sobre o fundo escuro ao mesmo tempo, porque o rótulo exige luminância relativa abaixo de 0,18 e o texto acima dela. O texto de erro, de alerta e do `Badge` e o asterisco obrigatório do `Editable` usam `destructive-foreground`. O asterisco é medido em `getComputedStyle(label, '::after').color`.
 
 ### `RecordDialog`
 
-Com `submitOnModEnter`, o botão de enviar mostra um `Kbd` (`⌘ ↵` ou `Ctrl ↵`) sobre `bg-primary`. O `Kbd` do COSS pinta `bg-muted text-muted-foreground`, par feito para `background` e `muted`; sobre `primary` a dica usa `bg-primary-foreground/16 text-primary-foreground` (`record-dialog-submit-hint`). Medido com o botão em foco na antiga story `Failed Submit`; hoje o axe confere a dica em `Patterns/RecordDialog`, `ModEnter`, nos dois temas; o hover é `bg-primary/90` sobre `popover`:
+Com `submitOnModEnter`, o botão de enviar mostra um `Kbd` (`⌘ ↵` ou `Ctrl ↵`) sobre `bg-primary`. O `Kbd` do COSS pinta `bg-muted text-muted-foreground`, par feito para `background` e `muted`, que reprova sobre `primary`; ali a dica usa `bg-primary-foreground/16 text-primary-foreground` (`record-dialog-submit-hint`). Calculado com os tons atuais do `Twincan`: 6,25:1 no claro e 10,09:1 no escuro em repouso, 4,93:1 e 8,46:1 no hover (`bg-primary/90` sobre `background`). O axe confere a dica em `Patterns/RecordDialog`, `ModEnter`, nos dois temas.
 
-| Par | Com o par do COSS | Atual |
-| --- | --- | --- |
-| Dica, repouso, claro | 2,69:1 | 8,81:1 |
-| Dica, hover, claro | 2,03:1 | 6,64:1 |
-| Dica, repouso, escuro | 3,00:1 | 10,22:1 |
-| Dica, hover, escuro | 2,50:1 | 8,52:1 |
-
-O rótulo do botão mede 14,52:1 no claro e 13,90:1 no escuro, 10,75:1 e 11,48:1 no hover. A tecla se distingue do botão por 1,65:1 e 1,36:1; ela é `aria-hidden` e decorativa, então fica fora do 3:1 de gráfico, e a dica não usa opacidade no texto. Nota para o consumidor: num tema com `primary`/`primary-foreground` perto de 4,5:1, a tecla de 16% leva a dica abaixo do mínimo; o ajuste é uma regra no `styles.css` restrita a `[data-slot="record-dialog-submit-hint"]`, sem mudar tokens.
+A tecla é `aria-hidden` e decorativa, então fica fora do 3:1 de gráfico, e a dica não usa opacidade no texto. Nota para o consumidor: num tema com `primary`/`primary-foreground` perto de 4,5:1, a tecla de 16% leva a dica abaixo do mínimo; o ajuste é uma regra no `styles.css` restrita a `[data-slot="record-dialog-submit-hint"]`, sem mudar tokens.
 
 ### `RichTextEditor`
 
-O Slate aplica `opacity: 0.333` inline no `span[data-slate-placeholder]`; o `renderPlaceholder` sobrescreve só a opacidade (`opacity: 1`), e o placeholder fica no `muted-foreground`. A story `Default` de `Patterns/Rich Text Editor` deixa o editor vazio para o axe checar o par.
-
-| Par | Com a opacidade do Slate | Atual |
-| --- | --- | --- |
-| Placeholder sobre o popup do `Dialog`, claro | 1,60:1 | 5,73:1 |
-| Placeholder sobre `background`, claro | 1,59:1 | 5,48:1 |
-| Placeholder sobre o popup do `Dialog`, escuro | 1,69:1 | 5,07:1 |
-| Placeholder sobre `background`, escuro | 1,70:1 | 5,34:1 |
+O Slate aplica `opacity: 0.333` inline no `span[data-slate-placeholder]`, e com ela o placeholder reprova nos dois temas; o `renderPlaceholder` sobrescreve só a opacidade (`opacity: 1`), e o placeholder fica no `muted-foreground`. A story `Default` de `Patterns/Rich Text Editor` deixa o editor vazio para o axe checar o par.
 
 ### `DataTable`
 
-O gatilho da agregação no rodapé é um `Button` `ghost`, com `bg-accent` no hover e no pressionado. O rótulo (`Contagem`, `Soma`) é `text-muted-foreground` em repouso e `text-accent-foreground/72` sobre o `accent` (`group-hover/aggregation`, `group-data-pressed/aggregation`). Medido na story `Controlled Aggregation Is Followed`:
-
-| Par | Só `muted-foreground` | Atual |
-| --- | --- | --- |
-| Rótulo, repouso, claro | 5,48:1 | 5,48:1 |
-| Rótulo, hover, claro | 4,79:1 | 5,55:1 |
-| Rótulo, depois de escolher no menu, claro | 5,02:1 | 5,63:1 |
-| Rótulo, repouso, escuro | 4,82:1 | 4,82:1 |
-| Rótulo, hover, escuro | 4,54:1 | 7,76:1 |
-| Rótulo, depois de escolher no menu, escuro | 4,29:1 | 7,41:1 |
+O gatilho da agregação no rodapé é um `Button` `ghost`, com `bg-accent` no hover e no pressionado. O rótulo (`Contagem`, `Soma`) é `text-muted-foreground` em repouso e `text-accent-foreground/72` sobre o `accent` (`group-hover/aggregation`, `group-data-pressed/aggregation`), para ter mais folga que o `muted-foreground` sobre o `accent`.
 
 ### `Inbox`
 
-Vencimento em tom de atenção no bloco `Blocks/Data/Inbox`, medido em 2026-12-09 nas cores computadas da story `Inbox` (texto 4,5:1). Na linha selecionada, `--warning-foreground` puro fica em 4,41:1 sobre o fundo da seleção no claro e reprova no axe; ali o texto passa a ser `--warning-foreground` misturado a 90% com `--foreground`, sem mudar token. Claro: 4,82:1 em repouso e 4,97:1 na linha selecionada. Escuro: 10,15:1 e 9,54:1. O tom de erro (`--destructive-foreground`) não muda: 6,15:1 e 5,63:1 no claro, 6,05:1 e 5,47:1 no escuro.
+Vencimento em tom de atenção no bloco `Blocks/Data/Inbox`: na linha selecionada, `--warning-foreground` puro reprovou no axe no claro; ali o texto passa a ser `--warning-foreground` misturado a 90% com `--foreground`, sem mudar token. O tom de erro (`--destructive-foreground`) não muda.
 
 ### `Documents1`
 
-Desde 2026-12-26 a tabela não tem a coluna Tipo: o tipo é o ícone num `IconFrame` antes do título, com o nome do tipo em texto só para leitores de tela. O que segue descreve a coluna de antes. O tipo em texto simples (coluna Tipo da tabela, `typeVariant` padrão) pinta só o ícone com o tom do tipo; o rótulo fica na cor do texto. Com o rótulo no tom, o `teal-foreground` do Weblink ficou em 3,51:1 sobre a linha com hover (`#009689` sobre `#fafaf9`, medido pelo axe em 2026-12-10), abaixo dos 4,5:1 de texto; o ícone precisa de 3:1 e o `teal-foreground` dá 3,66:1 sobre o fundo claro (calculado em `property-meta`), sem mudar o valor de nenhum token. A versão com badge não mudou. As 12 stories de `Blocks/Data/Documents` passam no axe no tema claro; o escuro não foi medido.
+O tipo do documento é um ícone num `IconFrame` antes do título, com o nome do tipo em texto só para leitores de tela. O tom do tipo pinta só o ícone: `teal-foreground` no claro passa do 3:1 de ícone e não chega aos 4,5:1 de texto.
 
 ### `state-surface`
 
-Contraste de `state-surface`, medido no navegador sobre o `--background` do tema de exemplo (texto 4,5:1, ícone 3:1). Claro: título 14,52:1, descrição 5,48:1. Escuro: título 16,03:1, descrição 5,35:1. Ícone sobre a moldura composta sobre o fundo (gráfico, 3:1): `text-foreground` sobre `bg-muted/60`, claro 13,80:1 e escuro 15,12:1; `var(--destructive)` sobre o fundo de 6%, claro 3,37:1 e escuro 4,68:1. A descrição em escuro (`text-muted-foreground` do `EmptyDescription` do COSS) depende do `--muted-foreground` escuro do tema: com 80% de `stone-500` mede 5,35:1; com 90% ficava em 4,44:1.
+O título usa `foreground`, a descrição `muted-foreground`, e o ícone `text-foreground` sobre `bg-muted/60` (calculado sobre `background`: 11,77:1 no claro e 12,12:1 no escuro) ou `var(--destructive)` sobre o fundo de 6%. O par de menor margem é o ícone `destructive` no escuro, 3,40:1 sobre `background` e 3,04:1 sobre `card`, para um limite de 3:1.
 
 ### `record-preview`
 
-Contraste de `record-preview`, calculado a partir dos tokens de `apps/example/packages/ui/src/styles.css` (oklch convertido para sRGB, alfa composto sobre `popover`; texto 4,5:1, ícone e anel 3:1). Claro: `popover-foreground` sobre `popover` 15,20:1; `muted-foreground` sobre `popover` 5,69:1; `foreground` sobre o rodapé (`muted/72` sobre `popover`) 14,27:1; `muted-foreground` sobre o rodapé 5,34:1; ícone ghost (`foreground` a 80% de opacidade) sobre `popover` 7,92:1 e sobre o hover (`accent` sobre `popover`) 7,49:1; anel `ring` sobre `popover` 4,73:1. Escuro: `popover-foreground` 15,27:1; `muted-foreground` sobre `popover` 5,10:1; `foreground` sobre o rodapé 14,13:1; `muted-foreground` sobre o rodapé 4,72:1; ícone ghost 10,16:1 sobre `popover` e 9,27:1 sobre o hover; anel 3,52:1. Nenhum par fica abaixo do limite. O `--ring` claro do tema é `neutral-500`: 4,73:1 sobre `popover` e 4,53:1 sobre `background` (com `neutral-400`, 2,59:1 e 2,48:1). O `--muted-foreground` escuro é 80% de `stone-500` com branco: 5,35:1 sobre `background`, 5,10:1 sobre `popover` e 4,72:1 sobre o rodapé (com 90%, 4,44:1, 4,22:1 e 3,91:1).
+O `RecordPreview` pinta `bg-background` desde 2026-12-28 (ADR 0035), então valem os pares sobre `background`. O rodapé pinta `muted/72`: `muted-foreground` sobre ele fica em 5,11:1 no claro e 5,74:1 no escuro (calculado).
 
 ### `record-group`
 
-Contraste de `record-group`, medido nas cores computadas das stories sobre o `background` do tema de `apps/example/packages/ui/src/styles.css` (alfa do hover composto sobre `background`; texto 4,5:1, ícone e anel 3:1). Claro: `muted-foreground` do rótulo da linha 5,48:1 e, sobre o hover, 5,03:1; `foreground` do valor e do título 14,52:1; chevron e ícone de `RecordGroupAction` (`foreground`) 14,52:1 e, sobre o hover do `Button` ghost (`accent`), 13,33:1; anel `ring` do gatilho 4,54:1. Escuro: rótulo 5,34:1 e, sobre o hover, 4,83:1; `foreground` 16,03:1; chevron e ícone 16,03:1 e 14,49:1 sobre o hover; anel 3,69:1. Nenhum par fica abaixo do limite. O rótulo é o par de menor margem (4,83:1 no escuro, sobre o hover), e o `muted-foreground` escuro continua sendo token do consumidor.
-
-Itens que abrem e subgrupos (`RecordGroupItem`, `RecordGroupSubgroup`): contraste medido nas cores computadas das stories sobre o `background` de `apps/example/packages/ui/src/styles.css` (alfa do hover composto sobre o fundo): claro, nome do link 14,52:1 e 13,33:1 sobre o hover, `meta` e ícone 5,48:1 e 5,03:1 sobre o hover, anel 4,54:1; escuro, título do subitem 16,03:1, `meta` 5,34:1, anel 3,69:1, e o link, nos mesmos tokens, 14,49:1 e 4,83:1 sobre o hover. São os mesmos pares de token do `RecordGroup` e nenhum fica abaixo do limite.
-
-Variante `inset`: contraste medido sobre o `card` do tema (alfa do hover composto sobre o card): claro, título 15,17:1, ícone 5,73:1, valor da propriedade em `plain` 15,17:1, nome do link 15,17:1 e 13,91:1 sobre o hover, `meta` 5,73:1 e 5,25:1, anel 4,74:1; escuro, nome 15,23:1 e 13,67:1, `meta` 5,07:1 e 4,55:1 sobre o hover, o par de menor margem, e anel 3,50:1.
-
-Invólucro de `card` e `inset`: o `Card` do tema desde 2026-12-27, medido no Twincan sobre o `card`: claro, rótulo (`muted-foreground`) 5,73:1, valor e título (`foreground`) 15,17:1; escuro, rótulo 5,07:1, valor e título 15,23:1.
-
-Métricas (`RecordGroupMetrics`): contraste medido em 2026-12-27 no Twincan, com o `muted` do bloco composto sobre o `card`: rótulo e `target` (`muted-foreground`) 5,25:1 no claro e 4,54:1 no escuro, o par de menor margem; valor (`card-foreground`) 13,91:1 e 13,64:1; indicador (`primary`) 13,91:1 e 13,64:1 contra o bloco.
-
-`StatusBadge` substituiu o `RecordStatusBadge` no Record Group em 2026-12-27; o fundo é a cor do status a 4% (8% no escuro) e o texto é a cor misturada a 60% com `--foreground`. Medido em 2026-12-27 nos 53 presets, sobre a página e o card: no Twincan o mínimo é 7,5:1; 8 de 530 combinações ficam abaixo de 4,5:1, em `kodama-grove`, `doom-64`, `bubblegum` e `retro-arcade`. As stories de `Patterns/RecordGroup` passam no axe.
-
-`actionsAlign`: contraste medido no botão `ghost` da versão apagada: texto 14,52:1 no claro e 16,03:1 no escuro; no hover (`bg-accent` sobre o fundo) 13,30:1 e 14,49:1; anel de foco 4,54:1 e 3,69:1.
+- **Linha:** o rótulo usa `muted-foreground`, e o valor, o título do item e o do subgrupo usam 80% de `foreground` misturado com `muted-foreground`, numa classe de `record-group/lib/variants.ts`. No hover (`accent`) o rótulo é o par de menor margem: 4,93:1 no claro sobre `background` e 4,92:1 no escuro sobre `card`.
+- **`card` e `inset`:** o invólucro é o `Card` do tema, e valem os pares sobre `card`.
+- **Métricas (`RecordGroupMetrics`):** o bloco pinta `muted` sobre `card`; o rótulo e o `target` usam `muted-foreground`, e o valor usa `card-foreground`.
+- **`StatusBadge`:** o fundo é a cor do status a 4% (8% no escuro) e o texto é a cor misturada a 60% com `--foreground`. Medido em 2026-12-27 nos 53 presets, sobre a página e o card, 8 de 530 combinações ficaram abaixo de 4,5:1, em `kodama-grove`, `doom-64`, `bubblegum` e `retro-arcade`.
+- **`actionsAlign`:** o botão `ghost` usa `foreground`, também sobre o `accent` do hover.
 
 ### `settings`
 
-Na vitrine de Project Statuses, medidos sobre o tema do exemplo: o título tem contraste de 14,52:1 no claro e 16,03:1 no escuro; a descrição, 5,48:1 e 5,34:1; os títulos e chevrons dos grupos sobre o cabeçalho translúcido, 5,49:1 e 4,89:1; os títulos dos itens, 15,17:1 e 15,23:1; as descrições dos itens, 5,73:1 e 5,07:1. Para os ícones dos status, com o fundo `bg-muted` composto sobre o card, o menor contraste é 4,04:1 no claro e 3,38:1 no escuro. Backlog e In Progress usam tons 700 no claro e 500 no escuro, porque os tons 500 ficavam em 1,96:1 e 1,75:1 no claro.
+As vitrines de `Patterns/Surfaces/Settings` em que este contraste foi medido (Project Statuses, Tags, Preferences e Automation) saíram do Storybook ([PR #711](https://github.com/gblsmlo/tc96-ui/pull/711)), e as medidas saíram com elas. O que continua valendo:
 
-Tags (`Patterns/Surfaces/Settings/Usages/Workspace/Tags`, story `Tags`): as bolinhas de cor são `aria-hidden` e usam tons 700 no claro e 500 no escuro (`bg-red-700 dark:bg-red-500`), como Backlog e In Progress em Project Statuses; o nome da tag carrega o significado. Contraste calculado a partir dos tokens do tema do exemplo (oklch convertido para sRGB; `card` branco no claro e `background` com 2% de branco no escuro; gráfico 3:1), não medido no navegador. Claro (700): red 6,42:1, orange 5,23:1, pink 5,89:1, blue 6,82:1, green 4,94:1, violet 7,29:1, yellow 4,92:1. Escuro (500): red 4,36:1, orange 5,76:1, pink 4,65:1, blue 4,43:1, green 7,49:1, violet 3,78:1, yellow 8,70:1. Nenhum par fica abaixo de 3:1. Os tons 500 no claro ficavam em 2,89:1 (orange), 2,22:1 (green) e 1,91:1 (yellow).
-
-Contraste de `settings`, medido nas cores computadas da story `Preferences` de `Patterns/Surfaces/Settings/Usages/Profile/Preferences` sobre o tema de `apps/example/packages/ui/src/styles.css` (alfa composto sobre `card`, e `card` sobre `background`; texto 4,5:1, gráfico 3:1). Claro: título da seção sobre o fundo 14,52:1, título da linha sobre o card 15,17:1, descrição 5,73:1, texto do `SelectTrigger` 14,52:1. Escuro: 16,03:1, 15,23:1, 5,07:1 e 14,15:1. Trilho do `Switch` desligado, sem mudança em `packages/ui`: o tema do exemplo redefine `--input` como `--switch-track` só em `[data-slot="switch"]` (45% de preto no claro, 38% de branco no escuro), então o `bg-input` do COSS lê o valor novo e as bordas de `Input` e `SelectTrigger` seguem em `--input` (1,26:1 sobre o card, inalteradas). Trilho sobre o card 3,36:1 no claro e 3,54:1 no escuro (antes 1,26:1), sobre o `background` 3,34:1 e 3,57:1, e polegar sobre o trilho 3,22:1 e 3,73:1 (antes 1,21:1 e 1,32:1), todos acima dos 3:1 de componente de interface; a borda do card (1,17:1 a 1,19:1) é decorativa.
-
-Contraste da story `Usages/Automation`, medido nas cores computadas sobre o tema de `apps/example/packages/ui/src/styles.css` (texto 4,5:1, gráfico 3:1). Claro: texto do `Badge` `outline` do valor Urgent 14,52:1 sobre o fundo e ícone do chip (`opacity-80` do `Badge`, composto) 7,65:1; ícone da ação (`foreground`) 15,17:1 sobre o card. Escuro: 14,18:1, 9,55:1 e 15,23:1. Nenhum par fica abaixo do limite.
+- **Trilho do `Switch` desligado:** o `bg-input` do COSS não chega a 3:1. O tema do exemplo redefine `--input` como `--switch-track` só em `[data-slot="switch"]` (45% de preto no claro, 38% de branco no escuro), e as bordas de `Input` e `SelectTrigger` seguem em `--input`.
+- **Bolinha ou ícone de cor crua do Tailwind:** tons 700 no claro e 500 no escuro (`bg-red-700 dark:bg-red-500`), porque vários tons 500 ficam abaixo de 3:1 sobre o card branco. A bolinha é `aria-hidden`, e o nome ao lado carrega o significado.
 
 ### `checklist`
 
-Contraste do texto sobre o `bg-card`, claro e escuro: `foreground` 15,20:1 e 15,27:1, `muted-foreground` 5,69:1 e 5,10:1 (antes, sobre a página, 14,56:1 e 5,45:1 no claro, 16,04:1 e 5,35:1 no escuro); no hover `bg-muted/60` da linha o par mais apertado, `muted-foreground` no escuro, fica em cerca de 4,55:1.
-
-Prazo dos itens: o prazo de cada item usa os tokens de texto do tema, `text-destructive-foreground` quando vencido e `text-warning-foreground` quando vence hoje (5,1:1 a 6,8:1 no claro, acima de 5,7:1 no escuro), no lugar de `text-destructive` e da cor crua `text-amber-500`, que ficavam em 3,6:1 e 2,0:1 sobre a página.
+O texto usa `foreground` e `muted-foreground` sobre `bg-card`. O prazo de cada item usa os tokens de texto do tema, `text-destructive-foreground` quando vencido e `text-warning-foreground` quando vence hoje, no lugar de `text-destructive` e da cor crua `text-amber-500`, que reprovavam no claro.
 
 ### `ScheduleProperty`
 
@@ -263,59 +252,55 @@ As stories de `Patterns/Properties/ScheduleProperty` passam no axe nos dois tema
 
 ### `PeopleProperty` e `TagsProperty`
 
-O `supportingLabel` de uma pessoa dentro do chip de `PeopleProperty` media 4,47:1 no escuro em `text-muted-foreground` sobre o `accent` do chip (`#938d89` sobre `#2b2826`, axe na story `Badge` de `PeopleProperty`). `text-foreground/64` foi testado e reprovou no claro (4,43:1, `#716e6d` sobre `#f0f0ef`); a correção, escolhida pelo dono, é `in-data-[slot=combobox-chip]:text-foreground/72` em `person-option-content.tsx`, só dentro do chip: 5,65:1 no claro e 7,68:1 no escuro. Fora do chip o rótulo segue em `muted-foreground`.
-
-O placeholder de um `TagsProperty` somente leitura e vazio, em `muted-foreground` sobre o badge `secondary`, mede 5,03:1 no claro e 4,83:1 no escuro.
+O `supportingLabel` de uma pessoa dentro do chip de `PeopleProperty` é `in-data-[slot=combobox-chip]:text-foreground/72` em `person-option-content.tsx`, escolha do dono: em `muted-foreground` sobre o `accent` do chip ele reprovou no escuro, e `text-foreground/64` reprovou no claro. Fora do chip o rótulo segue em `muted-foreground`. O placeholder de um `TagsProperty` somente leitura e vazio usa `muted-foreground` sobre o badge `secondary`.
 
 ### Placeholder de `PropertySurface`
 
-O placeholder de uma propriedade vazia (`data-empty="true"`, como "Não informado") era `text-muted-foreground` e media 4,36:1 no escuro sobre o shell `card` de um `RecordGroup` (`#938d89` sobre `#2c2a28`, axe em `Blocks/Records/Record Preview/RecordPreview1`, story `Details`, com o campo Profissão vazio), abaixo de 4,5:1. Decidido pelo dono em 2026-12-06: o placeholder passa a `text-foreground`, no badge e na superfície `plain`. Calculado com os tokens do `Twincan` sobre o mesmo fundo: 13,11:1 no escuro e 14,27:1 no claro (o fundo claro, `muted` a 72% sobre branco, é estimado; o escuro é o que o axe mediu). O placeholder deixa de se distinguir do valor pela cor no `Twincan`, em que `primary` e `foreground` são o mesmo stone; o que marca a ausência é o badge `outline` e o texto do placeholder.
+O placeholder de uma propriedade vazia (`data-empty="true"`, como "Não informado") usa `text-foreground`, no badge e na superfície `plain`, decisão do dono de 2026-12-06: em `text-muted-foreground` ele reprovou no escuro dentro de um `RecordGroup` em card. O que marca a ausência é o badge `outline` e o texto do placeholder, não a cor.
 
 ### Abas do `RecordPreviewView`
 
-As abas do `RecordPreviewView` passaram a ser um `SegmentedControl` (dono, 2026-12-06). O texto das abas inativas, `text-muted-foreground/96` do COSS sobre o `bg-muted` do controle dentro do sheet, media 4,31:1 no escuro (`#8f8985` sobre `#292725`, axe em `Blocks/Records/Record Preview/RecordPreview2`, story `Task`, texto de 14 px), abaixo de 4,5:1. Seguindo a decisão do placeholder acima, as abas usam `text-foreground`; o axe passa nos dois temas. A aba ativa continua marcada pelo indicador `background`/`input`.
+As abas do `RecordPreviewView` são um `SegmentedControl` (dono, 2026-12-06), e as inativas usam `text-foreground`: em `text-muted-foreground/96` sobre o `bg-muted` do controle elas reprovaram no escuro. A aba ativa continua marcada pelo indicador `background`/`input`.
 
 ### `PropertySurface` `plain` interativa
 
-O gatilho `plain` (um `button` ou `a`) pinta a caixa `secondary` no hover, no foco por teclado e com o popup aberto, com o texto em `secondary-foreground` (issue #424). Medido em 2026-11-21 numa coluna de propriedades `plain`, tema `Twincan`, com o `secondary` (4% de preto no claro, 4% de branco no escuro) composto sobre o `background`: 13,30:1 no claro e 14,49:1 no escuro. Na mesma medição o axe passou nos dois temas sem exceção, inclusive com o foco no gatilho. A caixa em si mede 1,09:1 (claro) e 1,11:1 (escuro) contra o fundo, como o `Badge` `secondary`; o indicador de foco continua sendo o anel `ring` de 2px.
+O gatilho `plain` (um `button` ou `a`) pinta a caixa `secondary` no hover, no foco por teclado e com o popup aberto, com o texto em `secondary-foreground` (issue #424). A caixa quase não se separa do fundo, como o `Badge` `secondary`; o indicador de foco é o anel `ring` de 2px.
 
 ### `widgets`
 
-Nota de token para o consumidor: sem borda, o widget se separa da página em 1,04:1 no claro e 1,05:1 no escuro (a borda antiga `border-border/80` media 1,15:1 e 1,14:1); a borda do card não é objeto gráfico nem identifica componente (WCAG 1.4.11 não se aplica, como a borda decorativa de 1,17:1 a 1,19:1 acima), então não há limiar, e uma separação mais forte é escolha do consumidor, por `--card` ou por sombra.
+Nota de token para o consumidor: sem borda, o widget se separa da página só pelo degrau de `card` sobre `background` (1,04:1 no claro e 1,12:1 no escuro). A borda do card não é objeto gráfico nem identifica componente (WCAG 1.4.11 não se aplica), então não há limiar, e uma separação mais forte é escolha do consumidor, por `--card` ou por sombra.
 
-O texto sobre o card mede `foreground` 15,20:1 (claro) e 15,27:1 (escuro) e `muted-foreground` 5,69:1 e 5,10:1.
+Os avatares sobrepostos usam o `AvatarGroup`, que os separa pelo recorte da máscara, sem anel.
 
-O bloco `crm-widget-2` envolve o avatar num elemento próprio com `border-input`, sem tocar no componente: a medida que pediu o anel (1,1:1 sobre o card) é do fallback antigo, `background` mais 4% de preto. O fallback atual é `bg-border text-foreground`, e os avatares sobrepostos usam o `AvatarGroup`, que os separa pelo recorte da máscara, sem anel.
+Preenchimentos gráficos são do tema do consumidor, e alguns ficam abaixo de 3:1 sobre o card (calculado com os tons atuais do `Twincan`): no claro `--chart-4` (1,72:1), `--chart-5` (2,13:1), `bg-success` (2,47:1) e `bg-warning` (2,13:1); no escuro `--chart-1` (2,17:1). Os demais `--chart-*`, `bg-destructive` e `bg-info` passam nos dois modos.
 
-Contraste medido no tema do Storybook (card branco sobre página `stone-50` no claro): os textos semânticos `success`, `destructive`, `info` e `warning` em `-foreground` ficam entre 5,1:1 e 6,8:1 no claro e acima de 5,7:1 no escuro; `muted-foreground` fica em 5,7:1 no claro e 4,2:1 no escuro (medido em 2026-10-03 sobre o fundo do tema do Storybook; sobre `bg-card`, a medição de 2026-10-12 dá 5,69:1 e 5,10:1 e vale no lugar desta para o texto sobre o card).
-
-Preenchimentos gráficos são do tema do consumidor e ficam abaixo de 3:1 em alguns pares: no claro `--chart-4` (1,7:1), `--chart-5` (2,2:1), `bg-success` (2,5:1) e `bg-warning` (2,2:1); no escuro `--chart-1` (2,4:1); `--chart-1` a `--chart-3`, `bg-destructive` e `bg-info` passam de 3:1 no claro e todos os `--chart-*` do escuro menos o primeiro passam.
-
-As cores de papel são `--warning-foreground` para sequência e medalhas e `--success-foreground` para missão concluída, ambas em `IconFrame` `color` com o fundo a 6%: medido no tema do Storybook, o ícone fica em 4,6:1 (chama) e 5,0:1 (check) no claro e 8,8:1 e 7,8:1 no escuro; nas pílulas `warning/15` e `success/15` o ícone fica em 4,5:1 e 4,8:1 no claro e 7,5:1 e 6,8:1 no escuro.
-
-O anel e o `Meter` usam `primary` (15:1 sobre o card); a trilha do anel e as bordas tracejadas são decorativas (1,1:1 e 1,3:1) e o valor segue em texto ou `sr-only`.
+As cores de papel são `--warning-foreground` para sequência e medalhas e `--success-foreground` para missão concluída, ambas em `IconFrame` `color` com o fundo a 6%. O anel e o `Meter` usam `primary`; a trilha do anel e as bordas tracejadas são decorativas, e o valor segue em texto ou `sr-only`.
 
 ### `Alert`
 
-As decisões e as medidas do alert ficam em `packages/primitives/src/components/alert/ACCESSIBILITY.md`.
+As decisões do alert ficam em `packages/primitives/src/components/alert/ACCESSIBILITY.md`. As razões de lá são de antes dos tons atuais do `Twincan`.
 
 ### `Badge`
 
-As decisões e as medidas do badge ficam em `packages/primitives/src/components/badge/ACCESSIBILITY.md`.
+As decisões do badge ficam em `packages/primitives/src/components/badge/ACCESSIBILITY.md`. As razões de lá são de antes dos tons atuais do `Twincan`.
 
 ### `Menu`
 
-As decisões e as medidas do menu ficam em `packages/primitives/src/components/menu/ACCESSIBILITY.md`.
+As decisões do menu ficam em `packages/primitives/src/components/menu/ACCESSIBILITY.md`. As razões de lá são de antes dos tons atuais do `Twincan`.
 
 ### `property-meta`
 
-Desde 2026-11-29 os ícones, tons e pesos abaixo vivem em `@tc96/primitives/lib/vocabulary` (`statusAppearance`, `priorityAppearance`), e `PropertyMetaIcon` os desenha; cada categoria de status voltou a ter o próprio formato, e os status de domínio dos blocks herdam o ícone e o tom da categoria para a qual apontam, então as razões medidas aqui valem para todos eles. As colunas de kanban e os pontos de status das stories usam o mesmo tom pelo `foreground` (`propertyToneColor`, `statusColor`). Onde a cor do status pinta texto (os badges de status dos layouts de `Patterns/RecordGroup`), vale `statusTextColor`: o `teal-foreground` de concluído fica em 3,66:1 sobre o fundo claro do badge (`#008b7f` sobre `#e6f2f0`, medido pelo axe em 2026-11-29), abaixo dos 4,5:1 de texto, então o texto de concluído usa `success-foreground`, sem mudar o valor de nenhum token; o ícone segue em `teal`.
+Os ícones, tons e pesos vivem em `@tc96/primitives/lib/vocabulary` (`statusAppearance`, `priorityAppearance`), e `PropertyMetaIcon` os desenha. Os status de domínio dos blocks herdam o ícone e o tom da categoria para a qual apontam. As colunas de kanban e os pontos de status usam o mesmo tom pelo `foreground` (`propertyToneColor`, `statusColor`).
 
-O tom `purple` (`--purple-foreground`) foi criado em 2026-11-25 (com o nome `complete`, renomeado no mesmo dia para descrever a cor) e pinta o status em andamento: `violet-700` no claro e `violet-400` no escuro, no mesmo desenho de `info` e `success` (500 no token base, 700 e 400 no foreground). Calculado sobre o `--popover` do `Twincan`, o ícone fica em 7,29:1 no claro e 5,84:1 no escuro; o `violet-500` puro ficaria em 4,40:1 e 3,78:1. O status concluído usa `CheckCircle` no peso regular no tom `teal` (`--teal-foreground`): `teal-600` no claro (3,66:1) e `teal-500` no escuro (6,87:1); o `teal-500` no claro ficaria em 2,42:1, abaixo do mínimo de 3:1 para ícones. e em revisão usa `warning-foreground` (5,05:1 e 9,70:1). As prioridades usam o peso `fill` do `CellSignal*`, com cor por nível: alta em `warning-foreground` (5,05:1 no claro e 9,70:1 no escuro), média em `info-foreground` (6,82:1 e 6,32:1) e baixa em `muted-foreground` (5,69:1 e 5,10:1); o peso regular desenha só as barras ativas, e em baixa isso são dois traços pequenos que não se viam; o `fill` desenha o triângulo inteiro com contorno e a parte ativa sólida. Valores calculados a partir dos tokens, não medidos no navegador.
+- **Texto na cor do status:** vale `statusTextColor`. O `teal-foreground` de concluído não chega a 4,5:1 no claro, então o texto usa `success-foreground`; o ícone segue em `teal`.
+- **Em andamento:** tom `purple`, `violet-700` no claro e `violet-400` no escuro.
+- **Concluído:** `CheckCircle` no tom `teal`, `teal-600` no claro e `teal-500` no escuro; o `teal-500` no claro ficaria abaixo do 3:1 de ícone.
+- **Em revisão:** `warning-foreground`.
+- **Prioridades:** `CellSignal*` no peso `fill`, alta em `warning-foreground`, média em `info-foreground` e baixa em `muted-foreground`. O peso regular desenha só as barras ativas, e em baixa isso são dois traços pequenos que não se viam; o `fill` desenha o triângulo inteiro com contorno e a parte ativa sólida.
 
 ### `ContextMenu`
 
-`packages/ui/src/components/context-menu.tsx` repete as decisões do `Menu` (check à direita, atalho `aria-hidden`, itens de 44px com ponteiro grosso, popup de 160px no mínimo com 8px de respiro), e as duas regras do tema (`apps/example/packages/ui/src/styles.css`) também alcançam os slots `context-menu-*`. Os pares são os mesmos do menu, sobre o mesmo `--popover`: contorno de foco 4,73:1 (claro) e 3,52:1 (escuro), atalho 5,73:1 e 5,10:1. Em `Primitives/ContextMenu/Behaviors`, `ShowsFocusOutlineFromKeyboard` confere o contorno no foco por teclado; o axe passa nos dois temas. A nota para o consumidor copiar as regras está em `apps/docs/content/docs/installation.mdx` (`Regras de tema do menu`).
+`packages/ui/src/components/context-menu.tsx` repete as decisões do `Menu` (check à direita, atalho `aria-hidden`, itens de 44px com ponteiro grosso, popup de 160px no mínimo com 8px de respiro), e as duas regras do tema (`apps/example/packages/ui/src/styles.css`) também alcançam os slots `context-menu-*`. Os pares são os mesmos do menu, sobre o mesmo `--popover`. Em `Primitives/ContextMenu/Behaviors`, `ShowsFocusOutlineFromKeyboard` confere o contorno no foco por teclado; o axe passa nos dois temas. A nota para o consumidor copiar as regras está em `apps/docs/content/docs/installation.mdx` (`Regras de tema do menu`).
 
 ### `Toast`
 
@@ -323,154 +308,63 @@ O viewport do `AnchoredToastProvider` se chama `Anchored notifications`, porque 
 
 ### `chats-panel`
 
-Contraste: a hora e a prévia lida usam `muted-foreground`, que sobre a linha selecionada no painel do `card` ficava em 4,46:1 no escuro; na linha selecionada ou com hover elas passam a `accent-foreground/72`, com 5,66:1 (claro) e 8,15:1 (escuro) em `plain`. No `card`, que desde 2026-12-27 é o `Card` do tema, medido no Twincan: 5,81:1 e 7,76:1 na linha selecionada, o nome dela em 13,91:1 e 13,64:1, e `muted-foreground` fora da seleção em 5,73:1 e 5,07:1.
+A hora e a prévia lida usam `muted-foreground`; na linha selecionada ou com hover elas passam a `accent-foreground/72`, porque o `muted-foreground` sobre o `accent` reprovou no escuro.
 
 ### `wizard`
 
-Contraste no plano de trás: título 13,30:1 (claro) e 18,11:1 (escuro), descrição em `muted-foreground` 5,02:1 e 6,03:1, e na linha com hover (`bg-accent`) 4,63:1 e 5,61:1.
+O plano de trás pinta `muted` no claro e `sidebar` no escuro. O título usa `foreground` e a descrição `muted-foreground`. No claro, a descrição na linha com hover fica abaixo do limite ([Tons atuais do `Twincan`](#tons-atuais-do-twincan)).
 
 ### `Avatar`
 
-Desde 2026-12-23 o `AvatarFallback` traz `text-foreground`. Antes as iniciais herdavam a cor do texto em volta, e dentro de um texto `muted` mediam 4,25:1 no escuro (`Dashboard4`).
-
-Iniciais: As iniciais medem 12,19:1 no claro e 13,69:1 no escuro sobre o fallback.
-
-`AvatarGroupCount`: o `+N` em `text-muted-foreground` sobre o `bg-border` do fallback, com 12px, mede 4,58:1 no claro e 4,54:1 no escuro (medido em 2026-11-20 no grupo com contador, hoje a story `Primitives/Avatar/Group Count`, tema `Twincan`, sobre a página). Passa de 4,5:1 por pouco: sobre outra superfície, medir de novo. O axe das stories de `Primitives/Avatar` passa nos dois temas.
+O `AvatarFallback` é `bg-border text-foreground`, porque as iniciais herdavam a cor do texto em volta e reprovavam dentro de um texto `muted`. O `+N` do `AvatarGroupCount` é `text-muted-foreground` sobre o mesmo `border` e passa de 4,5:1 por pouco no claro: sobre outra superfície, medir de novo.
 
 ### Gallery
 
-Story de documentos: Medido sobre `bg-card`, `foreground` fica em 15,20:1 no claro e 15,27:1 no escuro, e `muted-foreground` em 5,69:1 e 5,10:1; o ícone significativo herda `foreground` e tem 15,20:1 e 15,27:1.
+Na story de documentos, o texto usa `foreground` e `muted-foreground` sobre `bg-card`, e o ícone significativo herda `foreground`.
 
 ### App Shells
 
-Contraste (medido em 2026-10-21, `AppShell1/Default`): item ativo 13,3:1 (claro) e 16,03:1 (escuro); item comum, rótulo de grupo e contador 4,58:1 e 18,11:1; página atual do breadcrumb 14,52:1 e 16,03:1; link do breadcrumb 5,48:1 e 5,34:1. As iniciais do avatar no menu da conta herdavam o `sidebar-foreground` sobre o `bg-border` do fallback e mediam 3,83:1 no claro; o `AvatarFallback` recebe `text-foreground`, o par que ele tem no resto do app, e passa a 12,15:1 e 16,22:1. Desde 2026-11-22 o `AvatarFallback` vem de `@tc96/primitives/avatar` (o mesmo vale para `person-option-content.tsx`). O quadro do logo do workspace usa `bg-sidebar-primary text-sidebar-primary-foreground`, o par do sidebar, porque o `bg-muted` do `IconFrame` sumia sobre o `bg-sidebar` no escuro.
-
-Nível de settings: contraste medido em 2026-11-02 (`AppShell1/Settings`, tema `Twincan`): texto e ícone de "Voltar ao app" sobre `sidebar` 4,58:1 (claro) e 18,11:1 (escuro), o mesmo par do item comum.
-
-Badge no subitem: O badge do COSS troca de cor pelo `peer-*/menu-button`, que não alcança um filho do botão, e ficava em `sidebar-foreground` sobre o `sidebar-accent` do subitem ativo: 4,22:1 no claro (16,04:1 no escuro). Com `text-current`, o badge herda a cor do botão, como o de primeiro nível: 13,33:1 (claro) e 16,04:1 (escuro) no ativo, e 4,6:1 e 18,11:1 no subitem comum (medido em `AppShell1/SubItemBadge`, tema `Default`).
+- **Itens do sidebar:** o item comum, o rótulo de grupo, o contador e "Voltar ao app" usam `sidebar-foreground` sobre `sidebar`; o item ativo usa `sidebar-accent-foreground` sobre `sidebar-accent`.
+- **Avatar do menu da conta:** o `AvatarFallback` recebe `text-foreground`, porque o `sidebar-foreground` herdado reprovou no claro.
+- **Quadro do logo do workspace:** `bg-sidebar-primary text-sidebar-primary-foreground`, o par do sidebar, porque o `bg-muted` do `IconFrame` sumia sobre o `bg-sidebar` no escuro.
+- **Badge no subitem:** usa `text-current` para herdar a cor do botão, como o de primeiro nível. O badge do COSS troca de cor pelo `peer-*/menu-button`, que não alcança um filho do botão.
 
 ### Flow Inspector, `Alert` e `Toast` do COSS
 
-Contraste (medido em 2026-10-23, tema `Default`, cores do Tailwind 4.3.3 em sRGB e alfa composto sobre `background`):
+O ícone `success` e o ícone `warning` do COSS usam `--success` e `--warning`, que no claro não chegam a 3:1 (calculado sobre `background` com os tons atuais do `Twincan`: 2,37:1 e 2,04:1). A correção, sem mudar token:
 
-| Par | Claro | Escuro |
-| --- | --- | --- |
-| Valor (`foreground`) sobre `background` | 14,56:1 | 16,04:1 |
-| Rótulo, contagem e descrição (`muted-foreground`) sobre `background` | 5,45:1 | 5,35:1 |
-| `Badge` sucesso, texto sobre o fundo tingido | 4,78:1 | 7,04:1 |
-| `Badge` info | 5,96:1 | 5,52:1 |
-| `Badge` erro | 5,34:1 | 5,53:1 |
-| `Badge` aviso | 4,56:1 | 7,59:1 |
-| `Badge` outline | 14,56:1 | 15,05:1 |
-| Ícone de estado do log (sucesso, falha, em execução, ignorado), gráfico, sobre `background` | 5,14:1, 6,15:1, 6,54:1, 4,84:1 | 9,05:1, 6,05:1, 6,63:1, 10,19:1 |
-| Ícone de log não executado (`muted-foreground`) | 5,45:1 | 5,35:1 |
-| Texto do `Alert` (`foreground`, `muted-foreground`) sobre a superfície do alerta | 14,13:1, 5,29:1 | 15,08:1, 5,03:1 |
-| Ícone do `Alert` `warning` com `--warning`, antes | 1,99:1 | 7,66:1 |
-| Ícone do `Alert` `warning` com `--warning-foreground`, depois | 4,70:1 | 9,58:1 |
+- **Tema do exemplo:** uma regra do `styles.css` redefine `--success` como `--success-foreground` e `--warning` como `--warning-foreground` em `[data-slot="alert"]` e em `[data-slot="toast-icon"]`, o que cobre os toasts empilhados e os ancorados.
+- **Inspector:** aplica `[&>svg]:text-warning-foreground` no próprio `Alert`, para não depender dessa regra.
 
-O ícone do `Alert` `warning` do COSS usa `--warning`, que no claro não chega a 3:1; o inspector aplica `[&>svg]:text-warning-foreground` no `Alert`. Nenhum valor de token mudou, e o axe das oito stories passa no claro e no escuro.
-
-As decisões e as medidas do `Alert` em `Primitives/Alert`, com a regra do `styles.css` do exemplo que redefine `--success` como `--success-foreground` e `--warning` como `--warning-foreground` em `[data-slot="alert"]`, ficam em `packages/primitives/src/components/alert/ACCESSIBILITY.md`. Nota para o consumidor: sem essa regra no tema dele, os ícones de `success` e `warning` voltam a reprovar no claro, e por isso o inspector mantém a própria classe.
-
-Contraste do `Toast` em `Primitives/Toast`, medido em 2026-11-02 nas cores computadas dos toasts abertos sobre `popover` (texto 4,5:1, ícone 3:1). O ícone de estado usa os mesmos `--success` e `--warning`, e falha no claro do mesmo jeito; a mesma regra do `styles.css` passou a valer também em `[data-slot="toast-icon"]`, o que cobre os toasts empilhados e os ancorados. O ícone de `loading` é o `popover-foreground` com 80% de opacidade, e o texto não muda. A mesma nota para o consumidor vale aqui.
-
-| Par (claro / escuro) | Antes | Depois |
-| --- | --- | --- |
-| Ícone `success` | 2,47:1 / 6,72:1 | 5,36:1 / 8,57:1 |
-| Ícone `warning` | 2,13:1 / 7,78:1 | 5,03:1 / 9,65:1 |
-| Ícone `info` e `error` | 3,76:1, 4,77:1 / 4,42:1, 3,48:1 | sem mudança |
-| Título (`popover-foreground`) | 15,17:1 / 15,23:1 | sem mudança |
-| Descrição (`muted-foreground`) | 5,73:1 / 5,07:1 | sem mudança |
+Nota para o consumidor: sem essa regra no tema dele, os ícones de `success` e `warning` do `Alert` e do `Toast` voltam a reprovar no claro.
 
 ### Flow Canvas
 
-Contraste (medido em 2026-10-23, nos grafos `Lead Routing Workflow` e `Collections Agent Run`, que saíram do Storybook em 2026-12-24, tema `Default`; texto 4,5:1, gráfico 3:1):
-
-| Par | Claro | Escuro |
-| --- | --- | --- |
-| título do nó sobre `card` | 15,17:1 | 15,23:1 |
-| descrição e rodapé do nó (`muted-foreground`) | 5,73:1 | 5,07:1 |
-| badge `Sucesso` / `Falhou` | 14,52:1 / 4,77:1 (antes 4,99:1 / 5,59:1, `success` e `error`) | 14,15:1 / 4,77:1 (antes 6,63:1 / 5,30:1) |
-| rodapé de `Falhou` (`destructive-foreground`) | 6,42:1 | 5,75:1 |
-| badge `Não executado` / `Ignorado` | 14,52:1 / 13,91:1 | 14,15:1 / 13,67:1 |
-| rótulo da aresta | 14,52:1 | 14,97:1 |
-| iniciais do responsável (`text-foreground` sobre `border`) | 12,72:1 | 12,89:1 (antes 4,25:1 com `muted-foreground`, texto de 10 px, axe) |
-| aresta (gráfico) / aresta percorrida | 5,48:1 / 14,52:1 | 5,34:1 / 16,03:1 |
-| handle (gráfico) | 5,73:1 | 5,07:1 |
-| anel do nó selecionado (`ring-primary`) | 14,52:1 | 16,03:1 |
-| anel de foco (`ring`) | 4,54:1 | 3,69:1 |
-| nó do minimapa sobre o fundo do minimapa | 5,73:1 | 5,07:1 |
-| nível de zoom e botões dos controles | 15,17:1 e 13,19:1 | 14,15:1 e 12,11:1 |
-| link de atribuição | 5,48:1 (antes 2,73:1) | 5,34:1 |
-
-A borda do cartão do nó (`border`) mede 1,19:1 e 1,17:1: é moldura, a leitura do nó está no texto e no badge, e o nó selecionado e o foco têm os pares acima. Os pontos do fundo são decoração.
+- **Badges do nó:** `Falhou` é texto branco sobre `destructive`; os demais usam `foreground`. O rodapé de `Falhou` usa `destructive-foreground`.
+- **Iniciais do responsável:** `text-foreground` sobre `border`, porque em `muted-foreground` o texto de 10 px reprovou no escuro.
+- **Arestas e handles (gráfico, 3:1):** `muted-foreground`; a aresta percorrida e o anel do nó selecionado usam `primary`, e o foco usa `ring`.
+- **Link de atribuição:** `muted-foreground`, no lugar da cor da biblioteca, que reprovava no claro.
+- **Borda do cartão do nó e pontos do fundo:** decoração. A leitura do nó está no texto e no badge.
 
 ### Flow Step Library
 
-Contraste medido no Storybook (`Patterns/Flow/Step Library`, `Default`, com o cartão de execução em `failed`), pelo texto do elemento contra o fundo efetivo do ancestral:
+O texto usa `foreground` e `muted-foreground` sobre `card`, e o badge `Falhou` é texto branco sobre `destructive`. O indicador do progresso (`bg-primary`) contra a trilha (`bg-input`) fica em 8,01:1 no claro e 8,58:1 no escuro (calculado com os tons atuais do `Twincan`).
 
-| Elemento | Claro | Escuro | Limite |
-| --- | --- | --- | --- |
-| Título e nome do passo (`foreground`) | 15,17 | 15,23 | 4,5:1 |
-| Dica, rótulo do grupo, descrição do passo, descrição do cartão (`muted-foreground`) | 5,73 | 5,07 | 4,5:1 |
-| Badge `Falhou` (`destructive`, texto branco) | 4,77 | 4,77 | 4,5:1 |
-| Ícone do passo contra o quadro `IconFrame` | 13,91 | 13,64 | 3:1 |
-| Indicador do progresso contra a trilha (`bg-primary` contra `bg-input`) | 4,02 | 12,09 | 3:1 |
-| Trilha do progresso contra o cartão | 1,26 | 1,26 | 3:1 (não atende) |
-
-A trilha fica abaixo de 3:1 contra o cartão porque o token `input` é a superfície do campo, não a borda de um controle; o progresso é lido pelo indicador contra a trilha, que atende nos dois temas. Não há token alterado: a nota fica para o consumidor, que pode escurecer `--input` no seu tema se quiser a trilha mais marcada (regra de sobrescrita por `data-slot="progress-track"`, se a auditoria do consumidor pedir). As medidas foram tomadas com o tema `Twincan` do exemplo, esperando a transição de cor (500 ms do indicador) antes de ler.
+A trilha fica abaixo de 3:1 contra o cartão (1,28:1 e 1,38:1) porque o token `input` é a superfície do campo, não a borda de um controle; o progresso é lido pelo indicador contra a trilha. O consumidor que quiser a trilha mais marcada usa uma regra restrita a `[data-slot="progress-track"]`. Ao medir, esperar a transição de cor do indicador (500 ms).
 
 ### Chat Assistant
 
-Auditoria de contraste (2026-10-23, medida no Storybook com o tema `Twincan`; texto precisa de 4,5:1, gráficos de 3:1; nenhum valor de token foi mudado):
-
-| Par | Claro | Escuro |
-| --- | --- | --- |
-| título e saudação (`foreground` sobre o cartão) | 15,17 | 15,23 |
-| descrição, "Experimente perguntar", aviso fixo e hora (`muted-foreground` sobre o cartão) | 5,73 | 5,07 |
-| balão do assistente (`foreground` sobre `foreground/4`) | 14,06 | 13,67 |
-| balão do usuário (`foreground` sobre `foreground/12`) | 11,95 | 10,65 |
-| sugestão e ícones do cabeçalho e do compositor | 14,52 a 15,17 | 13,90 a 15,23 |
-| erro: texto da mensagem e botão Tentar de novo | 14,06 e 15,17 | 13,67 e 12,62 |
-| erro: ícone `destructive-foreground` (gráfico) | 5,95 | 5,16 |
-| placeholder do compositor antes (`muted-foreground/72`, COSS) | 3,08 | 3,15 |
-| placeholder do compositor depois (`placeholder:text-muted-foreground`) | 5,48 | 4,71 |
-
-O placeholder é o único par que falhava: o texto de orientação do compositor precisa de 4,5:1, e o ajuste entrou onde o elemento encontra a superfície, como sobrescrita, sem tocar `packages/ui`. O axe passa nos dois temas (`bunx vitest run --project=storybook --project=storybook-dark src/patterns/chat/assistant`). A posição flutuante sobre um canvas real só se prova no viewport (T5).
+O placeholder do compositor usa `placeholder:text-muted-foreground`, porque o `muted-foreground/72` do COSS reprovava nos dois temas; o ajuste é uma sobrescrita onde o elemento encontra a superfície, sem tocar `packages/ui`. O balão do assistente é `foreground` sobre `foreground/4`, o do usuário é `foreground` sobre `foreground/12`, e o ícone de erro usa `destructive-foreground`. A posição flutuante sobre um canvas real só se prova no viewport.
 
 ### Texto em `muted-foreground/72` (SegmentedControl, Tabs, Calendar, SelectButton, CommandShortcut)
 
-Contraste do texto inativo (2026-11-21, calculado a partir dos tokens do tema `Twincan` e conferido pelo axe nas stories; texto de 14 px precisa de 4,5:1; nenhum valor de token foi mudado):
+O `muted-foreground/72` do COSS não chega a 4,5:1 (calculado sobre `background` com os tons atuais do `Twincan`: 3,06:1 no claro e 3,97:1 no escuro). O ajuste entrou nos próprios componentes de `packages/ui`:
 
-| Par | Claro | Escuro |
-| --- | --- | --- |
-| texto inativo antes (`muted-foreground/72` sobre `bg-muted`) | 2,91 | 3,19 |
-| texto inativo depois (`muted-foreground/96` sobre `bg-muted`) | 4,59 | 4,57 |
-| texto inativo com `muted-foreground/95` (limite) | 4,50 | 4,51 |
-| dias da semana, números de semana e dias fora do mês do calendar antes (`/72` sobre `card`/`popover`; sobre `background`) | 3,14; 3,06 | 3,31; 3,41 |
-| os mesmos depois (`/96`) | 5,19; 4,98 | 4,81; 5,04 |
-| placeholder do `SelectButton` antes (`/72` sobre `background`; sobre `input/32` no escuro) | 3,06 | 3,28 |
-| placeholder do `SelectButton` depois (`/96`) | 4,98 | 4,75 |
-| `CommandShortcut` antes (`/72` sobre `popover`, 12 px; o axe mediu `#96908d` sobre `#ffffff` e `#736e6a` sobre `#201e1c`) | 3,14 | 3,29 |
-| `CommandShortcut` depois (`/96`) | 5,19 | 4,81 |
-| `CommandShortcut` na linha destacada com `/96` (sobre `accent`; o axe mediu `#8f8985` sobre `#292725` no escuro) | 4,78 | 4,31 |
-| `CommandShortcut` na linha destacada depois (`in-data-highlighted:text-muted-foreground`, 100%) | 5,20 | 4,57 |
-| texto inativo do `TabsList` dentro de um card com `/96` (`bg-muted` sobre `card`, a mesma cor do `accent`; o axe mediu `#8f8985` sobre `#292725` no escuro, em `Stats6`) | 4,78 | 4,31 |
-| texto inativo do `TabsList` depois (`text-muted-foreground`, 100%) | 5,20 | 4,57 |
-
-O ajuste entrou nos próprios componentes de `packages/ui`: a opacidade da cor passou de 72% para 96% no texto inativo do `SegmentedControl` e do `TabsList`, nos dias da semana, números de semana e dias fora do mês do `Calendar`, no placeholder do `SelectButton` e no `CommandShortcut` (2026-11-21). Na linha destacada do `Command` o fundo `accent` escurece o par no tema escuro, e o `CommandShortcut` passa a `muted-foreground` cheio (`in-data-highlighted:text-muted-foreground`). O `TabsList` passa a `muted-foreground` cheio em qualquer fundo (2026-12-22), porque o `bg-muted` dentro de um card dá o mesmo par. 96% tem folga sobre o limite de 95% no pior fundo (4,75:1). No `SegmentedControl` e no `Tabs` o hover passou a `text-foreground` para continuar visível. O dia desabilitado do calendar continua em 72%, porque controle desabilitado é isento. As exceções do axe dessas páginas, do `DatePicker`, das propriedades de data e agenda e dos widgets de produtividade saíram.
+- **96%:** dias da semana e números de semana do `Calendar`, placeholder do `SelectButton` e `CommandShortcut`. Sobre `muted` na página, no claro, a razão é 4,51:1: não há folga para baixar a opacidade.
+- **100%:** o texto inativo do `SegmentedControl` e do `TabsList`, os dias fora do mês do `Calendar` e o `CommandShortcut` na linha destacada (`in-data-highlighted:text-muted-foreground`), porque com 96% sobre `muted` ou `accent` dentro de um card o par reprovou no escuro.
+- **Hover:** no `SegmentedControl` e no `Tabs` passa a `text-foreground`, para continuar visível.
+- **72%:** só o dia desabilitado do calendar, porque controle desabilitado é isento.
 
 ### Editores de fluxo
 
-Contraste (medido em 2026-10-23 no Storybook, tema `Twincan`, pelo texto de cada nó de `flow-page` contra o fundo efetivo composto; texto 4,5:1, gráfico 3:1; nenhum token mudou):
-
-| Par | Claro | Escuro |
-| --- | --- | --- |
-| rótulo do formulário (`foreground` sobre o inspector) | 14,52 | 16,03 |
-| erro de nome (`FieldError`) | 6,15 | 6,05 |
-| breadcrumb, dica e rótulo de grupo da biblioteca, descrição do nó (`muted-foreground`) | 5,48 | 5,07 |
-| badge `Falhou` e `Falhou` do cartão da última execução (texto branco sobre `destructive`) | 4,77 | 4,77 |
-| menor texto de todo `flow-page`: `Default` do workflow (claro) e `Failed` do workflow (escuro) e do agent (claro) | 5,48 (`Failed`: 4,77) | 5,07 (`Failed`: 4,77) |
-| borda do campo inválido (gráfico) | 3,27 | 1,36 |
-
-A borda do campo inválido é do `Input` do COSS (`border-destructive/64` com foco): no escuro mede 1,36:1, abaixo de 3:1; o erro não depende dela, porque o texto do `FieldError` mede 6,05:1 e o campo leva `aria-invalid` e o foco, e o token `destructive` não muda. Ratios do canvas, da biblioteca, do inspector e do assistente estão nas seções de cada pattern. O axe passa nas 10 stories, nos dois temas (`bunx vitest run --project=storybook --project=storybook-dark src/application/flow`, 20 testes).
+O texto de `flow-page` usa os pares de `foreground` e `muted-foreground`, o erro de nome (`FieldError`) usa `destructive-foreground`, e o badge `Falhou` é texto branco sobre `destructive`. A borda do campo inválido é do `Input` do COSS (`border-destructive/36` em repouso e `/64` com foco) e fica abaixo de 3:1 no escuro mesmo com foco; o erro não depende dela, porque o campo leva `aria-invalid` e o texto do `FieldError` descreve o problema. Canvas, biblioteca, inspector e assistente estão nas seções de cada pattern.

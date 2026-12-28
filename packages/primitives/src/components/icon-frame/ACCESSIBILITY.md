@@ -10,7 +10,7 @@ Local accessibility and usability decisions for the icon frame. The repo-wide ru
 ## Contrast
 
 - The icon is a graphical object and needs 3:1 against what is behind it. With `variant="color"` and a `color`, the background is that color at 6% composed on the surface, so the icon contrast is close to the color on the surface itself; measure each new color on `background` and on `card`.
-- Measured pairs (`docs/accessibility.md`): `state-surface` `text-foreground` on `bg-muted/60` 13.80:1 light and 15.12:1 dark, `var(--destructive)` on its 6% tint 3.37:1 and 4.68:1; gamification `--warning-foreground` and `--success-foreground` in `color` frames 4.6:1 and 5.0:1 light, 8.8:1 and 7.8:1 dark.
+- The ratios of the pairs in use are in `docs/accessibility.md` (Tons atuais do `Twincan` and `state-surface`). `var(--destructive)` on its 6% tint has the smallest margin: 3.04:1 on `card` in dark (calculated).
 - Color never carries the meaning alone: the text beside the frame names the category or status.
 
 ## Pointer and touch
