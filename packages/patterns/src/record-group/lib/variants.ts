@@ -110,12 +110,17 @@ export const recordGroupRowVariants = cva(
 export const recordGroupRowLabelVariants = cva(
   `${recordGroupRowHeightClassName} flex items-center gap-2 text-muted-foreground text-sm`,
   {
-    defaultVariants: { align: 'start' },
+    compoundVariants: [
+      { align: 'start', class: 'w-28', width: 'default' },
+      { align: 'start', class: 'w-38', width: 'wide' },
+    ],
+    defaultVariants: { align: 'start', width: 'default' },
     variants: {
       align: {
         between: 'min-w-0 max-w-36',
-        start: 'w-28 shrink-0',
+        start: 'shrink-0',
       },
+      width: { default: '', wide: '' },
     },
   },
 )
@@ -123,11 +128,16 @@ export const recordGroupRowLabelVariants = cva(
 export const recordGroupRowValueVariants = cva(
   `${recordGroupRowHeightClassName} flex min-w-0 items-center py-[calc((var(--record-group-row-height,calc(var(--spacing)*8))-1.625rem)/2)] text-sm`,
   {
-    defaultVariants: { align: 'start', leading: false },
+    defaultVariants: { align: 'start', emptyTone: 'default', leading: false },
     variants: {
       align: {
         between: 'justify-end text-end',
         start: 'flex-1',
+      },
+      emptyTone: {
+        default: '',
+        muted:
+          '[&_[data-variant][data-empty=true]:not(:hover,:focus-visible,[data-popup-open])]:text-muted-foreground',
       },
       leading: {
         false: '',

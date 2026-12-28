@@ -16,7 +16,9 @@ export function RecordGroupRow({
   align = 'start',
   children,
   className,
+  emptyTone = 'default',
   label,
+  labelWidth = 'default',
   leading,
 }: Readonly<RecordGroupRowProps>): React.ReactElement {
   const loading = useRecordGroupLoading()
@@ -29,7 +31,7 @@ export function RecordGroupRow({
       data-slot="record-group-row"
     >
       <dt
-        className={recordGroupRowLabelVariants({ align })}
+        className={recordGroupRowLabelVariants({ align, width: labelWidth })}
         data-slot="record-group-row-label"
       >
         {leading ? (
@@ -43,6 +45,7 @@ export function RecordGroupRow({
         aria-busy={loading ? 'true' : undefined}
         className={recordGroupRowValueVariants({
           align,
+          emptyTone,
           leading: Boolean(leading),
         })}
         data-slot="record-group-row-value"

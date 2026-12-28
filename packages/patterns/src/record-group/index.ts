@@ -16,6 +16,8 @@ export type {
   RecordGroupMetricsProps,
   RecordGroupProps,
   RecordGroupRowAlign,
+  RecordGroupRowEmptyTone,
+  RecordGroupRowLabelWidth,
   RecordGroupRowProps,
   RecordGroupSubgroupProps,
   RecordGroupVariant,
