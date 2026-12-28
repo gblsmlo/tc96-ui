@@ -4,7 +4,6 @@ import {
   campaignBudgetRecordGroupSchema,
   campaignDestinationRecordGroupSchema,
   campaignDetailsRecordGroupSchema,
-  campaignMetricsRecordGroupSchema,
 } from '../../shared/record-group/campaign-schema-ui'
 import {
   campaignFieldLabels,
@@ -50,7 +49,6 @@ export const recordSingleCampaigns1Schemas = {
       },
       title: 'Forms',
     }),
-    metrics: campaignMetricsRecordGroupSchema,
     record: defineRecordGroup({
       ...recordInfoSchema,
       fields: [

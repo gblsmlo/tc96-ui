@@ -113,14 +113,6 @@ export const campaign = {
         title: 'Fale com um advogado',
       },
     ],
-    metrics: {
-      contracts: { value: 9 },
-      conversion: { value: '10,7%' },
-      costPerContract: { value: 'R$ 172,22' },
-      costPerLead: { value: 'R$ 18,45' },
-      leads: { value: 84 },
-      spend: { value: 'R$ 1.550,00' },
-    },
     record: {
       createdAt: '2026-10-28T12:00:00.000Z',
       createdBy: 'Bruno Lima',
@@ -137,7 +129,7 @@ export const campaign = {
   title: 'Revisão de consignado – Meta',
 } satisfies RecordSingleCampaigns1Props
 
-/** A draft with no ad set, no form and no number yet. */
+/** A draft with no ad set and no form yet. */
 export const campaignWithoutLevels = {
   adSets: [],
   groups: {
@@ -149,7 +141,6 @@ export const campaignWithoutLevels = {
     },
     details: { code: 'inventario-google-01', providerId: null },
     forms: [],
-    metrics: {},
     record: {
       createdAt: '2026-11-17T12:00:00.000Z',
       createdBy: 'Marina Costa',
