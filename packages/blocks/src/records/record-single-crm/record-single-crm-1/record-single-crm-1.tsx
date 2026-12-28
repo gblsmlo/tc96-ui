@@ -5,7 +5,6 @@ import { SingleShellSections } from '@tc96/patterns/page/composition/single-shel
 import { RecordGroupView } from '@tc96/patterns/record-group/composition/record-group-view/record-group-view'
 import { RecordProperties } from '@tc96/patterns/record-properties/composition/record-properties/record-properties'
 import { Separator } from '@tc96/primitives/separator'
-import { Text } from '@tc96/primitives/text'
 import { defaultRecordSingleLabels } from '../../shared/record-single/labels'
 import { recordSingleParts } from '../../shared/record-single/parts'
 import { RecordSingleActivity } from '../../shared/record-single/record-single-activity'
@@ -13,6 +12,7 @@ import { RecordSingleAttention } from '../../shared/record-single/record-single-
 import { RecordSingleDocuments } from '../../shared/record-single/record-single-documents'
 import { RecordSingleError } from '../../shared/record-single/record-single-error'
 import { RecordSingleTitle } from '../../shared/record-single/record-single-header'
+import { RecordSingleNotes } from '../../shared/record-single/record-single-notes'
 import {
   type RecordSingleCrm1Schemas,
   recordSingleCrm1Schemas,
@@ -20,7 +20,7 @@ import {
 import type { RecordSingleCrm1Props } from './types'
 
 /**
- * The page of one record of a CRM, such as a lead, a deal or an opportunity. It has the properties and, under a line, what the record is about, what waits for the user and the activity, with the documents closed in the sidebar and, under them, the records it relates to, who to call, where it came from and how long the first answer took. The activity is the one of the lawsuit: newest first, with only what is new counted in its title and its filters, grouping and sort in the menu of its header; more of it loads in place through `onActivityLoadMore`. It never fetches; `pending`, then `error`, take precedence.
+ * The page of one record of a CRM, such as a lead, a deal or an opportunity. It has the properties and, under a line, the free text about the record (`notes`), what waits for the user and the activity, with the documents closed in the sidebar and, under them, the records it relates to, who to call, where it came from and how long the first answer took. The activity is the one of the lawsuit: newest first, with only what is new counted in its title and its filters, grouping and sort in the menu of its header; more of it loads in place through `onActivityLoadMore`. It never fetches; `pending`, then `error`, take precedence.
  */
 export function RecordSingleCrm1({
   schemas: schemasProp,
@@ -31,7 +31,6 @@ export function RecordSingleCrm1({
   const {
     activities = [],
     className,
-    description,
     onComment,
     onReply,
     pending = false,
@@ -82,11 +81,11 @@ export function RecordSingleCrm1({
     >
       <RecordProperties {...properties} />
       <Separator />
-      {description && !pending ? (
-        <Text leading="relaxed" render={<p />}>
-          {description}
-        </Text>
-      ) : null}
+      <RecordSingleNotes
+        locale={feed.locale}
+        notes={props.notes}
+        pending={pending}
+      />
       <SingleShellSections>
         <RecordSingleAttention {...attention} labels={labels} />
         <RecordSingleActivity
