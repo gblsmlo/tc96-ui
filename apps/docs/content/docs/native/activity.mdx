@@ -1,0 +1,44 @@
+---
+title: Activity
+description: O que aconteceu em um registro, dia por dia, no React Native.
+---
+
+# Activity
+
+```tsx
+import {
+  ActivityComment,
+  ActivityGroup,
+  ActivityItem,
+  ActivitySentence,
+} from '@tc96/ui/native'
+
+<ActivityGroup label="Today">
+  <ActivityItem icon={<StatusIcon />}>
+    <ActivitySentence
+      actor="Rui Costa"
+      object="Done"
+      preposition="to"
+      subject="the status"
+      time="10:20"
+      verb="changed"
+    />
+  </ActivityItem>
+  <ActivityItem person={{ imageUrl, label: 'Ana Lima' }}>
+    <ActivityComment actor="Ana Lima" time="9:41" verb="commented">
+      The chorus is ready.
+    </ActivityComment>
+  </ActivityItem>
+</ActivityGroup>
+```
+
+| Peça | O que faz |
+| --- | --- |
+| `ActivityGroup` | um dia, com `label`; os itens são filhos diretos, e uma linha liga um ao outro |
+| `ActivityItem` | a foto ou as iniciais de `person`, ou um `icon`; `trailing` é um botão no fim da primeira linha, e `replies` são as respostas |
+| `ActivitySentence` | a frase do que aconteceu; a parte que falta não aparece |
+| `ActivityComment` | o que a pessoa escreveu; com `variant="card"`, o autor, a hora e `actions` ficam dentro da moldura |
+
+- Para as respostas, passe em `replies` um `ActivityGroup` sem `label`.
+- `time` é um texto pronto: o app escolhe o formato e o idioma.
+- Os filtros e a leitura por schema da web não existem aqui.

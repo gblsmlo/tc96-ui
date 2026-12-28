@@ -167,7 +167,7 @@ Gate: cada componente `native` tem teste, história e página.
 | 1 | StateSurface, List | a lista de tarefas mobile desenha à mão o erro, o vazio e a linha |
 | 1 | RecordGroup, SelectProperty, RecordDialog | a web dos três os importa |
 | 2 | StatusBadge, CheckboxCard, SettingsSection e SettingsRow, StatusList, SearchInput, Wizard | encaixam, mas nenhum dos três apps os importa direto (dono, 2026-12-27) |
-| 3 (proposed) | Checklist, Chat, Composer, Activity | encaixam em parte e pedem desenho próprio; entram quando um app pedir |
+| 3 | Checklist, Activity, Composer, Chat | encaixam em parte e pedem desenho próprio; o dono pediu para terminar os patterns antes de `feat/native` entrar na `main` (2026-12-28) |
 
 Ficam de fora (proposed):
 
@@ -186,6 +186,14 @@ Decisões do lote 2:
 - `Wizard` mostra os passos em uma barra e só o título do atual: a lista de passos da web ocuparia a tela.
 - `Wizard` não tem o `event.preventDefault()` da web: quem segura a pessoa em um passo é o `value` controlado.
 - `SettingsSection` ficou sem os campos por schema e sem o grupo que abre e fecha.
+
+Decisões do lote 3:
+
+- `Checklist` não arrasta nem edita o título na linha: `onItemPress` abre o item, e o app monta o texto do prazo e de quem faz em `detail`.
+- `Activity` tem as peças do feed, sem o schema, os filtros e o menu da web. A hora é um texto pronto, porque a web usa `Intl.RelativeTimeFormat`, e nada garante essa API no motor de JavaScript do celular.
+- `Composer` é uma peça só. A tecla de retorno cria uma linha, e só o botão envia; as sugestões de `@` e `/` ficam na web.
+- `Chat` é a conversa. O painel do assistente usa as mesmas peças com `bubble={false}`, e a lista de conversas é a `List`. Reações e resposta a uma mensagem ficam de fora.
+- `ChatConversation` mede a própria posição para ficar acima do teclado: o `KeyboardAvoidingView` do React Native mede dentro do pai e erra pela altura do cabeçalho.
 
 Gate: cada pattern `native` tem teste, história e página.
 
