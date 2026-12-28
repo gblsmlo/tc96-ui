@@ -25,6 +25,10 @@
     {
       "id": "Button",
       "from": "@tc96/primitives/button"
+    },
+    {
+      "id": "StatusBadge",
+      "from": "@tc96/patterns"
     }
   ],
   "edges": [
@@ -55,6 +59,12 @@
     {
       "parent": "ActivityItem",
       "child": "Badge",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "ActivityItem",
+      "child": "StatusBadge",
       "slot": "children",
       "cardinality": "many"
     }

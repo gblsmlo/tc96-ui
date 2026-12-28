@@ -3,11 +3,11 @@ import type {
   WidgetLoadLabels,
   WidgetLoadProps,
 } from '@tc96/patterns/widgets/shared/widget'
-import type { BadgeProps } from '@tc96/primitives/badge'
+import type { StatusType } from '@tc96/patterns/status-badge/core'
 
 export type RecordSummary1Accent =
   | {
-      badge: { label: string; tone?: BadgeProps['variant'] }
+      badge: { label: string; tone?: StatusType }
       kind: 'badge'
     }
   | { icon: ReactNode; kind: 'icon' }

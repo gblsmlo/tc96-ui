@@ -34,6 +34,7 @@ Rendering:
 - `useDataGrid` memoizes `meta` and wraps `onCellValueChange` in `useLatestCallback`, so an inline handler does not re-render cells; an inline `tableOptions.meta` does. `tableOptions` is spread last, so it overrides any hook option, `state` included; only `meta` is merged, with the grid's keys winning.
 - Cell handlers are one stable `CellInteractions` object attached on each cell, not delegated to the viewport: events from the portaled Select popup bubble through the React tree to the cell, and a DOM lookup at the viewport would lose them. `CellRegistry.identify` resolves the cell from the registered row and the cell's `data-column-id`.
 - `DataGridCell` passes the Select's `itemToStringLabel` and `itemToStringValue` as module constants: inline arrows made Base UI re-sync them in a layout effect and re-render the trigger in a second commit. `components/data-grid-select-cell.test.tsx` asserts one commit per focus move.
+- `DataGridValueBadge` draws the value of a `select` or `badge` cell: a `StatusBadge` for a value in `meta.statusTypes`, a `Badge` with `meta.badgeVariant` for any other. The select trigger passes it in `render`, so it forwards every prop.
 
 Focus and selection:
 

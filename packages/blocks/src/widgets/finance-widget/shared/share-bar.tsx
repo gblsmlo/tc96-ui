@@ -78,7 +78,6 @@ export function ShareBar({
                 <TrendIndicator
                   className="whitespace-nowrap pe-1"
                   value={segment.change}
-                  variant="plain"
                   {...(changeFormat ? { format: changeFormat } : {})}
                   {...(trendLabels ? { labels: trendLabels } : {})}
                 />

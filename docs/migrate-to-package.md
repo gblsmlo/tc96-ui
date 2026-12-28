@@ -380,6 +380,16 @@ The badge at the end of a row of `RecordGroup` and in a `badge` field is a `Stat
 | `tone: 'success'`, `tone: 'warning'` in a badge | `status: 'success'`, `status: 'warning'` |
 | `<RecordStatusBadge color="var(--success-foreground)">` | `<StatusBadge status="success">` |
 
+`Badge` lost the variants `error`, `info`, `success` and `warning`, and so did `badgeVariant` of a `DataGrid` column and `tone` of a `NavbarSwitcher` option:
+
+| Before | Now |
+| --- | --- |
+| `<Badge variant="error">`, `"success"`, `"warning"` on a status | `<StatusBadge status="error">`, `"success"`, `"warning"` |
+| `<Badge variant="info">` on a status | `<StatusBadge status="run">` for work in progress, `"plan"` before it starts |
+| any of the four on a category or a tag | `<Badge variant="secondary">` or `"outline"` |
+| `badgeVariant: 'success'` in the `meta` of a `DataGrid` column | `statusTypes: { paid: 'success', late: 'error' }`, one type per value |
+| `<TrendIndicator variant="plain">` or `"badge"` | `<TrendIndicator>`: colored arrow and text, with no background |
+
 Every status but `default` shows its icon. The `tone` of a list item stays: it colors the icon at the start of the row.
 
 ## Checklist

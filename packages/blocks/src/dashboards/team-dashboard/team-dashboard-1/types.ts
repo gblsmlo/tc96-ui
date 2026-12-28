@@ -27,7 +27,7 @@ export interface TeamDashboard1QueueItem {
   actionLabel?: string
   description: string
   id: string
-  priority?: DashboardBadgeData
+  priority?: string
   title: string
 }
 

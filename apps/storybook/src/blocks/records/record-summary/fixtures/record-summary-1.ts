@@ -4,7 +4,7 @@ import { propertyLabels } from '../../../../config/vocabulary.ts'
 export const facts: RecordSummary1Fact[] = [
   { id: 'owner', label: propertyLabels.owner, value: 'Marina Costa' },
   {
-    accent: { badge: { label: 'Em andamento', tone: 'info' }, kind: 'badge' },
+    accent: { badge: { label: 'Em andamento', tone: 'run' }, kind: 'badge' },
     id: 'status',
     label: propertyLabels.status,
     value: 'Implantação',

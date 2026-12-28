@@ -21,12 +21,8 @@ Local accessibility and usability decisions for the badge. The repo-wide rules (
 | `secondary` | 13.30:1 | 14.49:1 |
 | `outline` | 14.52:1 | 15.02:1 |
 | `destructive` (white on `--destructive`) | 4.77:1 | 4.77:1 |
-| `error` | 5.34:1 | 5.55:1 |
-| `info` | 5.96:1 | 5.52:1 |
-| `success` | 4.77:1 | 7.04:1 |
-| `warning` | 4.53:1 | 7.53:1 |
 
-Every pair passes 4.5:1 on the page `background`. `warning` in light is 0.03 above the line, and the `text-xs` warning badges of the CRM widgets measured 4.36:1. The tinted variants (`error`, `info`, `success`, `warning`) are measured on `background`; on another surface, measure again. Color never carries the status alone: the badge text names it.
+Every pair passes 4.5:1 on the page `background`; on another surface, measure again. A status is a `StatusBadge`, whose contrast is in `docs/accessibility.md`.
 
 ## Pointer and touch
 

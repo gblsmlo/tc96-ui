@@ -107,7 +107,7 @@ export const orders: RevenueDashboard1Order[] = [
     id: 'o3',
     number: '#10480',
     placedAt: '23 nov., 21:30',
-    status: { label: 'Enviado', tone: 'info' },
+    status: { label: 'Enviado', tone: 'run' },
     total: 74.5,
   },
   {

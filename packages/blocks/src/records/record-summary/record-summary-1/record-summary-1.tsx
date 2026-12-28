@@ -5,7 +5,7 @@ import {
   AvatarGroupCount,
   AvatarImage,
 } from '@tc96/primitives/avatar'
-import { Badge } from '@tc96/primitives/badge'
+import { StatusBadge } from '@tc96/patterns/status-badge/components/status-badge'
 import { IconFrame } from '@tc96/primitives/icon-frame'
 import { resolveInitials } from '@tc96/core/helpers/initials'
 import { Widget } from '@tc96/patterns/widgets/shared/widget'
@@ -23,9 +23,7 @@ function FactAccent({
 }: Readonly<{ accent: RecordSummary1Accent; label: string }>) {
   if (accent.kind === 'badge')
     return (
-      <Badge variant={accent.badge.tone ?? 'secondary'}>
-        {accent.badge.label}
-      </Badge>
+      <StatusBadge status={accent.badge.tone}>{accent.badge.label}</StatusBadge>
     )
   if (accent.kind === 'people') {
     const shown = accent.people.slice(0, 3)

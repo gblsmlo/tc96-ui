@@ -1,9 +1,9 @@
-export type DashboardTone =
-  'error' | 'info' | 'outline' | 'secondary' | 'success' | 'warning'
+import type { StatusType } from '@tc96/patterns/status-badge/core'
 
 export interface DashboardBadgeData {
   label: string
-  tone?: DashboardTone
+  /** Color and icon of the `StatusBadge`; neutral when omitted. */
+  tone?: StatusType
 }
 
 export type DashboardValueFormat = 'currency' | 'number' | 'percent'

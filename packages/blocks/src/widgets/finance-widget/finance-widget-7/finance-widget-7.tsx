@@ -1,5 +1,6 @@
 import { FunnelSimpleIcon } from '@phosphor-icons/react'
 import { Badge } from '@tc96/primitives/badge'
+import { StatusBadge } from '@tc96/patterns/status-badge/components/status-badge'
 import { formatAmount } from '@tc96/core/helpers/format'
 import { getInitials } from '@tc96/core/helpers/initials'
 import { IconFrame } from '@tc96/primitives/icon-frame'
@@ -32,7 +33,7 @@ import type { CSSProperties } from 'react'
 import { FinanceWidget7Skeleton } from './finance-widget-7-skeleton'
 import type { FinanceWidget7MoverStatus, FinanceWidget7Props } from './types'
 
-const statusVariant = {
+const statusTypes = {
   delayed: 'warning',
   halted: 'error',
   live: 'success',
@@ -165,9 +166,9 @@ export function FinanceWidget7({
                     </span>
                   </TableCell>
                   <TableCell>
-                    <Badge variant={statusVariant[mover.status]}>
+                    <StatusBadge status={statusTypes[mover.status]}>
                       {labels.statuses[mover.status]}
-                    </Badge>
+                    </StatusBadge>
                   </TableCell>
                   <TableCell className="text-end tabular-nums">
                     {formatAmount(mover.price, { currency, locale })}
@@ -176,7 +177,6 @@ export function FinanceWidget7({
                     <TrendIndicator
                       format={{ locale, style: 'percent' }}
                       value={mover.change}
-                      variant="plain"
                       {...(labels.trend ? { labels: labels.trend } : {})}
                     />
                   </TableCell>

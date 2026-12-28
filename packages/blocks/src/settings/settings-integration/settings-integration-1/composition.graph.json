@@ -7,8 +7,8 @@
       "from": "@tc96/blocks/settings/settings-integration/settings-integration-1"
     },
     {
-      "id": "Badge",
-      "from": "@tc96/primitives/badge"
+      "id": "StatusBadge",
+      "from": "@tc96/patterns"
     },
     {
       "id": "Button",
@@ -38,7 +38,7 @@
   "edges": [
     {
       "parent": "SettingsRow",
-      "child": "Badge",
+      "child": "StatusBadge",
       "slot": "trailing",
       "cardinality": "one"
     },

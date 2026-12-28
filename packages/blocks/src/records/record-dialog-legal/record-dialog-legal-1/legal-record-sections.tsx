@@ -4,7 +4,7 @@ import {
   AccordionPanel,
   AccordionTrigger,
 } from '@tc96/primitives/accordion'
-import { Badge } from '@tc96/primitives/badge'
+import { StatusBadge } from '@tc96/patterns/status-badge/components/status-badge'
 import { IconFrame } from '@tc96/primitives/icon-frame'
 import { RecordGroup } from '@tc96/patterns/record-group/composition/record-group/record-group'
 import { RecordGroupRow } from '@tc96/patterns/record-group/composition/record-group-row/record-group-row'
@@ -23,10 +23,10 @@ import type {
 } from './types'
 import { recordDialogLegal1Variants } from './variants'
 
-const statusBadge = {
+const statusTypes = {
   done: 'success',
-  pending: 'secondary',
-  progress: 'info',
+  pending: 'plan',
+  progress: 'run',
 } as const
 
 const visibleRows = (
@@ -152,9 +152,9 @@ export function LegalRecordSections({
                     {text.description}
                   </span>
                 </span>
-                <Badge variant={statusBadge[status]}>
+                <StatusBadge status={statusTypes[status]}>
                   {statusLabel[status]}
-                </Badge>
+                </StatusBadge>
               </span>
             </AccordionTrigger>
             <AccordionPanel>{content(section)}</AccordionPanel>

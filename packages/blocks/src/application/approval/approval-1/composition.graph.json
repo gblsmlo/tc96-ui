@@ -19,8 +19,8 @@
       "from": "@tc96/primitives/avatar"
     },
     {
-      "id": "Badge",
-      "from": "@tc96/primitives/badge"
+      "id": "StatusBadge",
+      "from": "@tc96/patterns"
     },
     {
       "id": "Button",
@@ -48,7 +48,7 @@
     },
     {
       "parent": "Approval1",
-      "child": "Badge",
+      "child": "StatusBadge",
       "slot": "children",
       "cardinality": "many"
     },

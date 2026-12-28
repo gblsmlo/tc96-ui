@@ -4,6 +4,7 @@ import type {
   RowMove,
 } from '../layout-shared/lib/row-reorder'
 import type { CellSkeletonShape } from '../layout-shared/types/cell-skeleton'
+import type { StatusType } from '../status-badge/core'
 
 /**
  * How `DataGridCell` renders a column. `custom` leaves the cell to the column
@@ -146,13 +147,11 @@ export interface DataGridColumnMeta extends ColumnWidthMeta {
    * `Badge` variant of the `select` and `badge` variants. Defaults to
    * `secondary`.
    */
-  badgeVariant?:
-    | 'primary'
-    | 'secondary'
-    | 'outline'
-    | 'destructive'
-    | 'success'
-    | 'warning'
-    | 'info'
-    | 'error'
+  badgeVariant?: 'primary' | 'secondary' | 'outline' | 'destructive'
+  /**
+   * The type of status of each value of the `select` and `badge` variants.
+   * A value in the map is drawn as a `StatusBadge`; any other keeps the
+   * `Badge` of `badgeVariant`.
+   */
+  statusTypes?: Readonly<Record<string, StatusType>>
 }

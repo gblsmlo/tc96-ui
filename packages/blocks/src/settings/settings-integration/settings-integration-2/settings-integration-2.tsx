@@ -1,4 +1,4 @@
-import { Badge } from '@tc96/primitives/badge'
+import { StatusBadge } from '@tc96/patterns/status-badge/components/status-badge'
 import { Button } from '@tc96/primitives/button'
 import { SettingsRow } from '@tc96/patterns/setting-surface/composition/settings-row/settings-row'
 import { SettingsSection } from '@tc96/patterns/setting-surface/composition/settings-section/settings-section'
@@ -20,9 +20,9 @@ import type {
 } from './types'
 
 const statusBadge = {
-  connected: { key: 'connected', variant: 'success' },
-  disconnected: { key: 'disconnected', variant: 'secondary' },
-  error: { key: 'error', variant: 'error' },
+  connected: { key: 'connected', status: 'success' },
+  disconnected: { key: 'disconnected', status: 'default' },
+  error: { key: 'error', status: 'error' },
 } as const
 
 interface AppRowProps {
@@ -45,7 +45,7 @@ function AppRow({
       description={app.description}
       trailing={
         <div className="flex items-center gap-3">
-          <Badge variant={badge.variant}>{labels[badge.key]}</Badge>
+          <StatusBadge status={badge.status}>{labels[badge.key]}</StatusBadge>
           {app.status === 'connected' ? (
             onDisconnect ? (
               <Button

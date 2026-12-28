@@ -35,8 +35,8 @@
       "from": "@tc96/primitives/table"
     },
     {
-      "id": "Badge",
-      "from": "@tc96/primitives/badge"
+      "id": "StatusBadge",
+      "from": "@tc96/patterns"
     },
     {
       "id": "Button",
@@ -120,7 +120,7 @@
     },
     {
       "parent": "TableCell",
-      "child": "Badge",
+      "child": "StatusBadge",
       "slot": "children",
       "cardinality": "many"
     },
