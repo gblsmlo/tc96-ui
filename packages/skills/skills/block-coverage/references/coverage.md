@@ -7,13 +7,23 @@ Coverage is the items covered divided by the items the blocks offer, over every 
 | Block | Items | Read from |
 | --- | --- | --- |
 | Data block | each layout, column, sort, filter, grouping, action, edit, event and view, and the create button, the saved preference and the pagination | `<block>-definition.ts` |
+| Data block, the screen itself | pending, and error with retry | `types.ts` |
 | Page of a record | each property, each field of a group shown as fields, each group shown as a list | `schema-ui.ts` |
 | Page of a record, the page itself | text, attention, activity, comments, answers, unread, activity view controls, load more, pending and error, and each slot such as `summary` | `types.ts` |
-| Dialog, preview or widget | each field, action and list its schema or props declare | `schema-ui.ts` or `types.ts` |
+| Dialog | each field, and one item for each mode the props declare: create, and edit with `values` | the schema, often in `records/shared/record-dialog/`, and `types.ts` |
+| Preview, widget or dashboard | each field, action, list and figure its schema or props declare | `schema-ui.ts` or `types.ts` |
 
-`survey.ts inventory` prints the items of a definition or a schema, and names each file whose shape it does not know, such as a preview: list those by reading. The items of the page itself come from reading the props: a prop that is only a label, a locale, a time zone or a `className` is not an item.
+`survey.ts inventory` prints the items of a definition or a schema. It does not read a `types.ts`, and it names each file whose shape it does not know, such as a preview: list those by reading. The items of the page itself come from reading the props: a prop that is only a label, a locale, a time zone or a `className` is not an item.
 
 Write the full list before counting anything as covered, and do not change it afterwards. When it must change (a new version of the block, an item counted twice), say so and count the start again with the new list, so both numbers use the same total.
+
+### Screens with no block
+
+They stay out of the total and are listed apart, each with the part of the app that draws it. Report them next to the number: a high coverage says nothing about them.
+
+### Items an accepted decision forbids
+
+They stay in the total, as not covered, with the link to the decision. Give also the ceiling, which is the most a screen can reach with them out: "17 of 23, ceiling 17". A target above the ceiling is for the owner to lower or to reopen the decision; do not change the list or the way of counting to reach it.
 
 ## When an item is covered
 
@@ -31,6 +41,7 @@ All of these are true:
 | The item was removed from the definition because the domain does not have it | no, with the reason |
 | The app added a column, field or action of its own | not in the total; listed apart as an addition |
 | Half of an item works, such as pending without error | no |
+| The app reads the data before the page opens, so a failure never reaches the block | no, with the reason; do not change how the app loads data to gain the item |
 
 ## The table
 

@@ -22,12 +22,20 @@ const definitionParts = {
   action: 'actions',
   edit: 'edits',
   event: 'events',
-  view: 'views',
 }
 
 const definitionFlags = ['create', 'savePreference', 'pagination']
 
+/** `items` names one view per id; the other keys turn a view on. */
+const viewsOf = (views: unknown) =>
+  isShape(views)
+    ? idsOf(views).flatMap((key) =>
+        key === 'items' ? idsOf(views.items) : [key],
+      )
+    : []
+
 const definitionItems = (definition: Shape) => [
+  ...new Set(viewsOf(definition.views).map((id) => `view ${id}`)),
   ...Object.entries(definitionParts).flatMap(([name, key]) =>
     idsOf(definition[key]).map((id) => `${name} ${id}`),
   ),
@@ -110,13 +118,14 @@ async function usage(root: string) {
   for (const file of files) {
     const source = await readFile(join(root, file), 'utf8')
     for (const { block, local } of importedBlocks(source)) {
-      const line = source
+      const tag = new RegExp(`<${local}(?![\\w.])`)
+      const lines = source
         .split('\n')
-        .findIndex((text) => new RegExp(`<${local}(?![\\w.])`).test(text))
-      if (line < 0) continue
+        .flatMap((text, index) => (tag.test(text) ? [index + 1] : []))
+      if (!lines.length) continue
       rendered.set(block, [
         ...(rendered.get(block) ?? []),
-        `${file}:${line + 1}`,
+        `${file}:${lines.join(',')}`,
       ])
     }
   }
