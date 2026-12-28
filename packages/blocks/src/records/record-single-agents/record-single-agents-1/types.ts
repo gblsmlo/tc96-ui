@@ -1,4 +1,5 @@
 import type { ConnectorIdOf } from '@tc96/patterns/activity/core'
+import type { RecordGroupListItem } from '@tc96/patterns/record-group/core'
 import type {
   RecordSingleGroupIdOf,
   RecordSingleGroupsValue,
@@ -8,9 +9,6 @@ import type {
   RecordSingleTranslation,
 } from '../../shared/record-single/types'
 import type { RecordSingleAgents1Schemas } from './schema-ui'
-
-/** What the agent is doing now. */
-export type RecordSingleAgents1Status = 'failed' | 'idle' | 'paused' | 'running'
 
 /** How a run is, or how it ended. */
 export type RecordSingleAgents1RunStatus =
@@ -35,6 +33,12 @@ export interface RecordSingleAgents1Run {
   /** What the run does, after what started it. */
   title: string
   trigger: RecordSingleAgents1RunTrigger
+}
+
+/** One app the agent may use. */
+export interface RecordSingleAgents1App extends RecordGroupListItem {
+  /** The logo, inline SVG markup such as an `@thesvg/icons` module; without it the icon of the group shows. */
+  logo?: { readonly svg: string }
 }
 
 /** Texts of `RecordSingleAgents1`, with English defaults. */
@@ -74,15 +78,21 @@ export interface RecordSingleAgents1Props
       | 'labels'
       | 'locale'
       | 'now'
+      | 'onPropertiesChange'
       | 'onRetry'
       | 'pending'
+      | 'properties'
+      | 'propertyOptions'
       | 'renderLink'
       | 'timeZone'
       | 'title'
     >,
     RecordSingleHeadingProps {
   /** The values of the groups of the sidebar, by group id; a missing group is empty. */
-  groups?: Omit<RecordSingleGroupsValue<RecordSingleAgents1Schemas>, 'starters'>
+  groups?: Omit<
+    RecordSingleGroupsValue<RecordSingleAgents1Schemas>,
+    'apps' | 'starters'
+  > & { readonly apps?: readonly RecordSingleAgents1App[] }
   /** Called by the add button of the skills, the MCP servers or the apps; without it no group has one. */
   onAdd?: (group: AgentGroupId) => void
   /** Called by the edit button; without it the button is not rendered. */
@@ -108,6 +118,4 @@ export interface RecordSingleAgents1Props
   schemas?: RecordSingleTranslation<RecordSingleAgents1Schemas>
   /** The sentences the agent offers to begin a conversation, each one different. */
   starters?: readonly string[]
-  /** What the agent is doing now. */
-  status?: RecordSingleAgents1Status
 }

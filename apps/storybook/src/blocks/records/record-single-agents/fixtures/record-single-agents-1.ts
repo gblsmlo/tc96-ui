@@ -1,4 +1,7 @@
 import type { RecordSingleAgents1Props } from '@tc96/blocks/records/record-single-agents/record-single-agents-1'
+import notionLogo from '@thesvg/icons/notion'
+import slackLogo from '@thesvg/icons/slack'
+import zendeskLogo from '@thesvg/icons/zendesk'
 import { avatarUrl } from '../../../../test-utils/avatar-url.ts'
 import { owners } from '../../shared/record-single/record-single-data.ts'
 
@@ -6,14 +9,6 @@ export const supportTriage = {
   description:
     'Lê cada ticket que chega ao suporte, define o assunto e a urgência, aplica as etiquetas e escreve a primeira resposta como rascunho. Uma pessoa revisa o texto antes do envio.',
   groupOptions: {
-    details: {
-      owner: owners,
-      team: [
-        { label: 'Atendimento ao cliente', value: 'support' },
-        { label: 'Operações', value: 'operations' },
-        { label: 'Produto', value: 'product' },
-      ],
-    },
     execution: {
       model: [
         { label: 'Claude Opus 5.6', value: 'claude-opus-5-6' },
@@ -28,15 +23,15 @@ export const supportTriage = {
   },
   groups: {
     apps: [
-      { id: 'zendesk', text: 'Leitura e escrita', title: 'Zendesk' },
-      { id: 'slack', text: 'Pergunta antes', title: 'Slack' },
-      { id: 'notion', text: 'Leitura', title: 'Notion' },
+      {
+        id: 'zendesk',
+        logo: zendeskLogo,
+        text: 'Leitura e escrita',
+        title: 'Zendesk',
+      },
+      { id: 'slack', logo: slackLogo, text: 'Pergunta antes', title: 'Slack' },
+      { id: 'notion', logo: notionLogo, text: 'Leitura', title: 'Notion' },
     ],
-    details: {
-      createdAt: '2026-08-03T13:20:00.000Z',
-      owner: 'marina',
-      team: 'support',
-    },
     execution: {
       concurrency: 4,
       model: 'claude-sonnet-5-6',
@@ -62,6 +57,20 @@ export const supportTriage = {
     { icon: 'duplicate', id: 'duplicate', label: 'Duplicar' },
     { destructive: true, icon: 'delete', id: 'delete', label: 'Excluir' },
   ],
+  properties: {
+    createdAt: '2026-08-03T13:20:00.000Z',
+    owner: 'marina',
+    status: 'running',
+    team: 'support',
+  },
+  propertyOptions: {
+    owner: owners,
+    team: [
+      { label: 'Atendimento ao cliente', value: 'support' },
+      { label: 'Operações', value: 'operations' },
+      { label: 'Produto', value: 'product' },
+    ],
+  },
   runs: [
     {
       at: '2026-11-18T13:58:00.000Z',
@@ -123,6 +132,5 @@ export const supportTriage = {
     'Escreva a primeira resposta para um ticket',
     'Encontre tickets duplicados sobre cobrança',
   ],
-  status: 'running',
   title: 'Support Triage',
 } satisfies RecordSingleAgents1Props

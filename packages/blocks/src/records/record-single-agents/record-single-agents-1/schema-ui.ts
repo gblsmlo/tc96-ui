@@ -46,34 +46,6 @@ export const recordSingleAgents1Schemas = {
       },
       title: 'Apps',
     }),
-    details: defineRecordGroup({
-      display: 'fields',
-      fields: [
-        {
-          icon: 'person',
-          id: 'owner',
-          kind: 'person',
-          label: propertyLabels.owner,
-        },
-        {
-          allowEmpty: true,
-          icon: 'team',
-          id: 'team',
-          kind: 'select',
-          label: 'Team',
-          placeholder: empty('Team'),
-        },
-        {
-          icon: 'date',
-          id: 'createdAt',
-          kind: 'dateTime',
-          label: propertyLabels.createdAt,
-          readOnly: true,
-        },
-      ],
-      labels: { loading: 'Loading details' },
-      title: 'Details',
-    }),
     execution: defineRecordGroup({
       display: 'fields',
       fields: [
@@ -132,6 +104,27 @@ export const recordSingleAgents1Schemas = {
         kind: 'select',
         label: propertyLabels.status,
         options: stateSchemaOptions(['idle', 'running', 'paused', 'failed']),
+        readOnly: true,
+      },
+      {
+        icon: 'person',
+        id: 'owner',
+        kind: 'person',
+        label: propertyLabels.owner,
+      },
+      {
+        allowEmpty: true,
+        icon: 'team',
+        id: 'team',
+        kind: 'select',
+        label: 'Team',
+        placeholder: empty('Team'),
+      },
+      {
+        icon: 'date',
+        id: 'createdAt',
+        kind: 'date',
+        label: propertyLabels.createdAt,
         readOnly: true,
       },
     ],

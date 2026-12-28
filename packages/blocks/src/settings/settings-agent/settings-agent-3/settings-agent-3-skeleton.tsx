@@ -6,5 +6,5 @@ import { SettingsRowsSkeleton } from '../../shared/settings-skeleton'
  * handlers.
  */
 export function SettingsAgent3Skeleton() {
-  return <SettingsRowsSkeleton count={1} end="select" start="icon" />
+  return <SettingsRowsSkeleton count={1} end="select" start="avatar" />
 }

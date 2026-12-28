@@ -29,6 +29,7 @@ export default meta
 
 function StatefulAgentPage(props: Readonly<RecordSingleAgents1Props>) {
   const [groups, setGroups] = useState(props.groups)
+  const [properties, setProperties] = useState(props.properties)
 
   return (
     <RecordSingleCanvas
@@ -41,6 +42,11 @@ function StatefulAgentPage(props: Readonly<RecordSingleAgents1Props>) {
             setGroups(next)
             props.onGroupsChange?.(next, details)
           },
+          onPropertiesChange: (next, details) => {
+            setProperties(next)
+            props.onPropertiesChange?.(next, details)
+          },
+          properties,
         } satisfies RecordSingleAgents1Props
       }
     />
@@ -58,6 +64,7 @@ export const RecordSingleAgents1: StoryObj<typeof RecordSingleAgents1Block> = {
     onGroupsChange: fn(),
     onItemOpen: fn(),
     onMoreAction: fn(),
+    onPropertiesChange: fn(),
     onRetry: fn(),
     onRunOpen: fn(),
     onRunsLoadMore: fn(),

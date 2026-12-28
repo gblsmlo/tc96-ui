@@ -4,10 +4,10 @@ export {
   recordSingleAgents1Schemas,
 } from './schema-ui'
 export type {
+  RecordSingleAgents1App,
   RecordSingleAgents1Labels,
   RecordSingleAgents1Props,
   RecordSingleAgents1Run,
   RecordSingleAgents1RunStatus,
   RecordSingleAgents1RunTrigger,
-  RecordSingleAgents1Status,
 } from './types'

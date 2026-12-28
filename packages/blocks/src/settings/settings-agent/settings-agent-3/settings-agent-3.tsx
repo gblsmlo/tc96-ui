@@ -164,7 +164,11 @@ export function SettingsAgent3({
                 ? labels.privateDescription
                 : labels.workspaceDescription
             }
-            leading={<VisibilityIcon aria-hidden="true" />}
+            leading={
+              <IconFrame size="sm">
+                <VisibilityIcon aria-hidden="true" />
+              </IconFrame>
+            }
             title={labels.visibility}
             trailing={
               onVisibilityChange ? (

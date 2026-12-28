@@ -36,7 +36,7 @@ from a block.
 
 ## Blocks
 
-Sixteen blocks in six new groups. The domain of all of them is `agents`.
+Fifteen blocks in six new groups. The domain of all of them is `agents`.
 
 | Asked | Block | Category | Title | Sidebar |
 |---|---|---|---|---|
@@ -91,10 +91,12 @@ and each card has a menu.
 
 ### `record-single-agents-1`
 
-The page of one agent, in the shape of `record-single-contacts-1`. In the body:
-the description, the conversation starters, each one starting a conversation,
-and the recent runs. In the sidebar: runtime, model, owner, team, skills, MCP
-servers and apps, in `RecordGroup`.
+The page of one agent, in the shape of `record-single-contacts-1`. Under the
+header, the record properties: status, owner, team and the day it was created.
+In the body: the description, the conversation starters, each one starting a
+conversation, and the recent runs. In the side panel, in `RecordGroup`: runtime,
+model and concurrency, the skills, the MCP servers, and the apps, each with its
+logo (owner, 2026-12-28).
 
 ### `agent-dashboard-1`
 

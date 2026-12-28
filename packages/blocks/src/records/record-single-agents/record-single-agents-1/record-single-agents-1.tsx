@@ -22,6 +22,7 @@ import { RecordSingleHeading } from '../../shared/record-single/record-single-he
 import type { RecordSingleProps } from '../../shared/record-single/types'
 import { recordSingleAgents1Icons } from './icons'
 import { defaultRecordSingleAgents1Labels } from './labels'
+import { RecordSingleAgents1Apps } from './record-single-agents-1-apps'
 import {
   type RecordSingleAgents1Schemas,
   recordSingleAgents1Schemas,
@@ -31,7 +32,7 @@ import type { RecordSingleAgents1Props } from './types'
 type SharedProps = RecordSingleProps<RecordSingleAgents1Schemas>
 
 /**
- * The page of one AI agent. The header has the avatar, the name, the status and the commands over the agent. The body has what the agent does, the conversation starters, each one a button that starts a conversation, and the recent runs, each with what started it, when, its status and how long it took. The sidebar has how it executes, who answers for it and its skills, MCP servers and apps. It never fetches; `pending`, then `error`, take precedence.
+ * The page of one AI agent. The header has the avatar, the name and the commands over the agent. The body has the status, who answers for it, its team and when it was created, then what the agent does, the conversation starters, each one a button that starts a conversation, and the recent runs, each with what started it, when, its status and how long it took. The sidebar has how it executes and its skills, MCP servers and apps, each app with its logo. It never fetches; `pending`, then `error`, take precedence.
  */
 export function RecordSingleAgents1({
   schemas: schemasProp,
@@ -50,7 +51,6 @@ export function RecordSingleAgents1({
     pending = false,
     runs = [],
     starters = [],
-    status = null,
   } = props
   const labels = { ...defaultRecordSingleAgents1Labels, ...props.labels }
 
@@ -72,7 +72,6 @@ export function RecordSingleAgents1({
     onAdd: props.onAdd as SharedProps['onAdd'],
     onGroupsChange: props.onGroupsChange as SharedProps['onGroupsChange'],
     onItemOpen: props.onItemOpen as SharedProps['onItemOpen'],
-    properties: { status },
     propertiesLabel: labels.properties,
   })
 
@@ -125,14 +124,16 @@ export function RecordSingleAgents1({
       sidebar={
         <div className="flex flex-col gap-2">
           <RecordGroupView {...group('execution')} />
-          <RecordGroupView {...group('details')} />
           <RecordGroupView {...group('skills')} />
           <RecordGroupView {...group('mcpServers')} />
-          <RecordGroupView {...group('apps')} />
+          <RecordSingleAgents1Apps
+            {...group('apps')}
+            apps={props.groups?.apps}
+          />
         </div>
       }
     >
-      <RecordProperties {...properties} variant="badge" />
+      <RecordProperties {...properties} labelIcons={false} variant="badge" />
       <Separator />
       {pending ? <Skeleton className="h-16 w-full" /> : null}
       {description && !pending ? (

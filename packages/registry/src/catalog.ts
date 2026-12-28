@@ -295,6 +295,34 @@ export const blockCatalog = {
       'The arguments an AI agent starts with, in order, and the resulting command, read-only.',
     domain: 'agents',
   },
+  'settings-agent-6': {
+    category: 'settings',
+    title: 'Agent Capability Settings',
+    description:
+      'What an AI agent can do by itself, such as search the web or run code, each with a switch and an approval mode.',
+    domain: 'agents',
+  },
+  'settings-agent-7': {
+    category: 'settings',
+    title: 'Agent Skill Settings',
+    description:
+      'The skills of an AI agent with their source and version, each with a switch and a menu to update or remove it.',
+    domain: 'agents',
+  },
+  'settings-agent-8': {
+    category: 'settings',
+    title: 'Agent MCP Server Settings',
+    description:
+      'The MCP servers of one AI agent with their transport, connection status and number of tools, each with a switch.',
+    domain: 'agents',
+  },
+  'settings-agent-9': {
+    category: 'settings',
+    title: 'Agent App Settings',
+    description:
+      'The connected apps of the workspace that an AI agent may use, each with a permission level and a switch.',
+    domain: 'agents',
+  },
   'settings-catalog-1': {
     category: 'settings',
     title: 'Tag Settings',
