@@ -197,6 +197,11 @@ Decisões do lote 3:
 
 Gate: cada pattern `native` tem teste, história e página.
 
+Refinamento visual (dono, 2026-12-28), antes de a fase ir para a `main`: cada pattern comparado lado a lado com o da web, em espaçamento, organização e tokens.
+
+- `theme.css` e `themes.ts` ganham as sombras da web, com valores finais.
+- Fica diferente da web de propósito: linhas de 44 pontos para o toque, botões do `RecordDialog` no topo e a barra de progresso do `Wizard`.
+
 ### Fase 8 — Shell e navegação no `native`
 
 - A moldura do app com a navegação do sistema, pelo Expo Router (dono, 2026-12-27; [ADR 0036](../../adr/0036-native-shell-on-expo-router.md)). Sai em `@tc96/ui/native/router`.

@@ -17,6 +17,8 @@
 - A form that opens over the screen keeps its buttons at the top, as `RecordDialog` does: on Android the keyboard events come from the window of the app, not from the one of the `Modal`.
 - An icon comes from the caller: the package has no icon library. A few signs, such as the check of `Checkbox`, are drawn with borders.
 - A list with lines between its rows uses `Divided` (`src/internal/divided.tsx`), since React Native has no `divide-y`.
+- A shadow comes from a token, `shadow-(shadow:--card-shadow)`, as on the web, and a control that is off or pressed has none.
+- An inverted list reverses the parts of a row, so `ChatConversation` puts each row in one view.
 - It imports only `utils` and `core`: no web layer, React DOM or Base UI (`bun run lint`, INV-2).
 - A control gives its text color through `TextClassContext`, since React Native text inherits no color from a view.
 - A control answers touches over at least 44 points (`src/internal/touch-inset.ts`). A parent that clips its children, such as one with `overflow-hidden` or a scroll view, cuts that area.
