@@ -83,6 +83,10 @@ await writeFile(
   join(root, 'index.tsx'),
   `import './global.css'
 import {
+  ActivityComment,
+  ActivityGroup,
+  ActivityItem,
+  ActivitySentence,
   Alert,
   AlertDialog,
   AlertDialogPopup,
@@ -94,8 +98,12 @@ import {
   CardHeader,
   CardPanel,
   CardTitle,
+  ChatConversation,
+  ChatMessage,
   Checkbox,
   CheckboxCard,
+  Checklist,
+  Composer,
   Empty,
   EmptyTitle,
   Field,
@@ -175,6 +183,21 @@ function App() {
       <StatusBadge status="run">Running</StatusBadge>
       <CheckboxCard onCheckedChange={(on) => !on} title="Remind me" />
       <SearchInput aria-label="Search" />
+      <Checklist
+        ariaLabel="Steps"
+        items={[{ completed: false, id: '1', title: 'Song' }]}
+        newItemPlaceholder="Add a step"
+        newItemTitle=""
+        onCreate={(title) => title.length}
+        onItemCompletionChange={(id) => id.length}
+        onNewItemTitleChange={(title) => title.length}
+      />
+      <ActivityGroup label="Today">
+        <ActivityItem person={{ label: 'Ana Lima' }}>
+          <ActivitySentence actor="Ana Lima" verb="commented" />
+          <ActivityComment actor="Ana Lima">Ready.</ActivityComment>
+        </ActivityItem>
+      </ActivityGroup>
       <Switch aria-label="Reminders" onCheckedChange={(on) => !on} />
       <SettingsSection>
         <SettingsRow title="Version" />
@@ -266,6 +289,26 @@ const routes: Record<string, () => React.ReactNode> = {
     </ShellScreen>
   ),
   './(home)/new.tsx': () => <Text>New</Text>,
+  './chat.tsx': () => (
+    <ChatConversation
+      composer={
+        <Composer
+          aria-label="Message"
+          onSubmit={(text) => text.length}
+          onValueChange={(text) => text.length}
+          submitLabel="Send"
+          value=""
+        />
+      }
+      jumpLabel="Latest"
+      keyExtractor={(message) => message.id}
+      label="Chat"
+      messages={[{ id: '1', text: 'Hello' }]}
+      renderMessage={({ text }) => (
+        <ChatMessage side="incoming">{text}</ChatMessage>
+      )}
+    />
+  ),
   './floating/_layout.tsx': () => (
     <ShellFloatingTabs
       tabs={[

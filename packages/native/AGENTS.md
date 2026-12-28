@@ -24,6 +24,7 @@
 - A container finds its parts among its direct children (`src/internal/parts.ts`), as `Card` and `Alert` do.
 - A form control calls `useFieldControl` (`src/internal/field-context.ts`), so a `Field` names it, gives it the error and reaches it from the label.
 - What opens over the screen is a `BottomSheet` (`src/internal/bottom-sheet.tsx`), on the `Modal` of React Native, and its last part ends in `pb-safe-or-*`.
+- A field at the bottom of a screen, such as the one of `ChatConversation`, stays above the keyboard with `useKeyboardOverlap` (`src/internal/use-keyboard-overlap.ts`): `KeyboardAvoidingView` is wrong under a header.
 - On iOS the scroll view is the first view of a screen: the platform adds the space of its bars to no other.
 - No component carries text of its own: a name such as the one of `Spinner` comes from the caller.
 - Each component and pattern has a page in `apps/docs/content/docs/native/`.
