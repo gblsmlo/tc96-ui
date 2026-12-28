@@ -17,6 +17,7 @@ import type {
   RecordGroupViewProps,
 } from '@tc96/patterns/record-group/core'
 import type { RecordPropertiesProps } from '@tc96/patterns/record-properties/core'
+import type { RichTextEditorProps } from '@tc96/patterns/rich-text-editor/rich-text-editor'
 
 /** What a record page draws: its properties, its groups by id and its activity. */
 export interface RecordSingleSchemas {
@@ -125,6 +126,41 @@ export interface RecordSingleLabels {
   retry: string
   /** Text of the button that shows every document. */
   viewAll: string
+}
+
+/** Texts of a page whose title has the menu of the whole record, with English defaults. */
+export interface RecordSingleHeadingLabels extends RecordSingleLabels {
+  /** Accessible name of the menu after the title. */
+  moreActions: string
+}
+
+/** A command of the menu after the title. */
+export interface RecordSingleAction extends RecordSingleAttentionAction {
+  /** Draws the command in the color of what cannot be undone. */
+  destructive?: boolean
+}
+
+/** Who or what the record is, and the commands over the whole record. */
+export interface RecordSingleHeadingProps {
+  /** The photo of the person or the logo of the company; without it the initials of the title show. */
+  imageUrl?: string
+  /** The commands of the menu after the title, such as archive. */
+  moreActions?: readonly RecordSingleAction[]
+  /** Called with the chosen command; without it the menu is not rendered. */
+  onMoreAction?: (id: string) => void
+  /** One line under the title that tells this record from another with the same name. */
+  subtitle?: string
+}
+
+/** The free text about the record and the texts of its editor, as `RichTextEditor` takes them. */
+export type RecordSingleNotesValue = Partial<
+  Omit<RichTextEditorProps, 'editor' | 'locale' | 'readOnly'>
+>
+
+/** The free text of a page that has it in place of `description`. */
+export interface RecordSingleNotesProps {
+  /** The free text about the record, under the properties: `defaultValue` is read once, so the page takes a `key` per record, and `onValueChange` gives the new text; without it the text is read-only. */
+  notes?: RecordSingleNotesValue
 }
 
 /** Props every record page has. */

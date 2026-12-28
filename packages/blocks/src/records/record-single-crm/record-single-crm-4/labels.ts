@@ -1,7 +1,7 @@
-import { defaultCrmRecordLabels } from '../shared/labels'
+import { defaultRecordSingleHeadingLabels } from '../../shared/record-single/labels'
 import type { RecordSingleCrm4Labels } from './types'
 
 export const defaultRecordSingleCrm4Labels: RecordSingleCrm4Labels = {
-  ...defaultCrmRecordLabels,
+  ...defaultRecordSingleHeadingLabels,
   noNextStep: 'No next step: create one',
 }

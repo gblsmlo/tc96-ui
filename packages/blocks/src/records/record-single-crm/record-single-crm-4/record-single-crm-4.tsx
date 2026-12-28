@@ -10,9 +10,9 @@ import { RecordSingleActivity } from '../../shared/record-single/record-single-a
 import { RecordSingleAttention } from '../../shared/record-single/record-single-attention'
 import { RecordSingleDocuments } from '../../shared/record-single/record-single-documents'
 import { RecordSingleError } from '../../shared/record-single/record-single-error'
-import { CrmRecordNotes } from '../shared/crm-record-notes'
-import { CrmRecordSummary } from '../shared/crm-record-summary'
-import { CrmRecordTitle } from '../shared/crm-record-title'
+import { RecordSingleSummary } from '../../shared/record-single/record-single-summary'
+import { RecordSingleHeading } from '../../shared/record-single/record-single-heading'
+import { RecordSingleNotes } from '../../shared/record-single/record-single-notes'
 import { defaultRecordSingleCrm4Labels } from './labels'
 import {
   type RecordSingleCrm4Schemas,
@@ -89,7 +89,7 @@ export function RecordSingleCrm4({
     <SingleShell
       className={className}
       header={
-        <CrmRecordTitle
+        <RecordSingleHeading
           icons={icons}
           labels={labels}
           moreActions={props.moreActions}
@@ -101,7 +101,7 @@ export function RecordSingleCrm4({
       }
       sidebar={
         <div className="flex flex-col gap-2">
-          <CrmRecordSummary place="sidebar">{summary}</CrmRecordSummary>
+          <RecordSingleSummary place="sidebar">{summary}</RecordSingleSummary>
           <RecordGroupView {...group('contact')} count={false} />
           <RecordGroupView {...group('company')} count={false} />
           <RecordSingleDocuments
@@ -114,14 +114,14 @@ export function RecordSingleCrm4({
     >
       <RecordProperties {...properties} schema={visibleProperties} />
       <Separator />
-      <CrmRecordNotes
+      <RecordSingleNotes
         locale={feed.locale}
         notes={props.notes}
         pending={pending}
       />
       <SingleShellSections>
         <RecordSingleAttention {...nextStep} labels={labels} />
-        <CrmRecordSummary place="body">{summary}</CrmRecordSummary>
+        <RecordSingleSummary place="body">{summary}</RecordSingleSummary>
         <RecordSingleActivity
           {...feed}
           collapsible

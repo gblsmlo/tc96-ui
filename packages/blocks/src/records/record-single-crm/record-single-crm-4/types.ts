@@ -1,10 +1,13 @@
 import type { ReactNode } from 'react'
-import type { RecordSingleTranslation } from '../../shared/record-single/types'
-import type { CrmRecordLabels, CrmRecordProps } from '../shared/types'
+import type {
+  RecordSingleHeadingLabels,
+  RecordSingleTranslation,
+} from '../../shared/record-single/types'
+import type { CrmRecordProps } from '../shared/types'
 import type { RecordSingleCrm4Schemas } from './schema-ui'
 
 /** Texts of `RecordSingleCrm4`, with English defaults. */
-export interface RecordSingleCrm4Labels extends CrmRecordLabels {
+export interface RecordSingleCrm4Labels extends RecordSingleHeadingLabels {
   /** The row that warns that an open opportunity has no next step, and creates one. */
   noNextStep: string
 }

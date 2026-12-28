@@ -1,5 +1,5 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query'
-import type { CrmRecordNotesValue } from '@tc96/blocks/records/record-single-crm/shared/types'
+import type { RecordSingleNotesValue } from '@tc96/blocks/records/shared/record-single/types'
 import type { PageArgs } from '../../shared/record-single/record-single-story.tsx'
 import { useRecordActivity } from '../../shared/record-single/use-record-activity.ts'
 import {
@@ -22,7 +22,7 @@ const ask = async (
   return response.json()
 }
 
-type CrmPageArgs = PageArgs & { readonly notes?: CrmRecordNotesValue }
+type CrmPageArgs = PageArgs & { readonly notes?: RecordSingleNotesValue }
 
 /** A page of the CRM over its endpoints: each change shows before the answer, and the answer is what stays. */
 export function useCrmPage(record: string, args: CrmPageArgs) {
@@ -72,7 +72,7 @@ export function useCrmPage(record: string, args: CrmPageArgs) {
     pending: args.pending || isPending,
   })
 
-  const written: CrmRecordNotesValue = {
+  const written: RecordSingleNotesValue = {
     ...args.notes,
     defaultValue: notes,
     onValueChange: (value) => {

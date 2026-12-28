@@ -2,10 +2,11 @@ import { defineRecordProperties } from '@tc96/patterns/properties/core'
 import { defineRecordGroup } from '@tc96/patterns/record-group/core'
 import { propertyLabels } from '@tc96/primitives/lib/vocabulary'
 import {
+  authoredRecordInfoSchema,
   documentsSchema,
   emailActivitySchema,
 } from '../../shared/record-single/schemas'
-import { companyGroupSchema, crmRecordInfoSchema } from '../shared/schemas'
+import { companyGroupSchema } from '../shared/schemas'
 
 export const recordSingleCrm4Schemas = {
   activity: emailActivitySchema,
@@ -23,7 +24,7 @@ export const recordSingleCrm4Schemas = {
       title: 'Main contact',
     }),
     documents: documentsSchema,
-    record: crmRecordInfoSchema,
+    record: authoredRecordInfoSchema,
   },
   properties: defineRecordProperties({
     properties: [

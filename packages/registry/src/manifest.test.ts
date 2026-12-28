@@ -85,15 +85,23 @@ test('selects blocks once, each with its companions', () => {
     'record-single-legal-1',
   ])
 })
-test('installs each finance block with the record dialogs of its records', () => {
+test('installs each finance block with the record dialogs and the page of its records', () => {
   expect(selectItems(['finance-3'])).toEqual([
     'finance-3',
     'record-dialog-finance-6',
+    'record-single-finance-1',
   ])
   const finance = ['1', '2', '3', '4', '5'].map((n) => `finance-${n}`)
   expect(
     selectItems(finance).filter((name) => name.startsWith('record-dialog-')),
   ).toHaveLength(7)
+  expect(
+    selectItems(finance).filter((name) => name.startsWith('record-single-')),
+  ).toEqual([
+    'record-single-finance-1',
+    'record-single-finance-2',
+    'record-single-finance-3',
+  ])
 })
 test('names only blocks as companions', () => {
   for (const [item, companions] of Object.entries(itemCompanions)) {

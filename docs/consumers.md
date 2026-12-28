@@ -97,7 +97,7 @@ The `blocks` alias only needs to resolve when you install a block. When `helpers
 
 ## Blocks
 
-207 blocks. A block is installed and then edited. It lands in `blocks/<category>/<group>/<block>`, where the group is its name without the number, and is imported from its own folder:
+210 blocks. A block is installed and then edited. It lands in `blocks/<category>/<group>/<block>`, where the group is its name without the number, and is imported from its own folder:
 
 ```bash
 npx @tc96/cli add login-1 jobs-1
@@ -141,7 +141,7 @@ import { Jobs1 } from '@tc96/blocks/application/jobs/jobs-1'
 - `settings-security-1` Privacy Settings
 - `settings-workspace-1` Workspace Settings · `settings-workspace-2` Member Settings
 
-### Records (49)
+### Records (54)
 
 - `document-editor-1` Document Editor · `document-editor-2` Wiki Page Editor · `document-editor-3` Contract Review Editor · `document-editor-4` Collaborative Editor · `document-editor-5` AI Writing Assistant Editor
 - `record-activity-1` Record Activity
@@ -165,6 +165,7 @@ import { Jobs1 } from '@tc96/blocks/application/jobs/jobs-1'
 - `record-single-campaigns-1` Campaign Page
 - `record-single-contacts-1` Person Page · `record-single-contacts-2` Company Page
 - `record-single-crm-1` CRM Record Page · `record-single-crm-2` Sales Account Page · `record-single-crm-3` Sales Contact Page · `record-single-crm-4` Opportunity Page
+- `record-single-finance-1` Finance Entry Page · `record-single-finance-2` Payment Page · `record-single-finance-3` Client Money Page
 - `record-single-legal-1` Lawsuit Page
 - `record-single-tasks-1` Task Page
 - `record-summary-1` Record Summary

@@ -10,10 +10,10 @@ import { RecordSingleActivity } from '../../shared/record-single/record-single-a
 import { RecordSingleAttention } from '../../shared/record-single/record-single-attention'
 import { RecordSingleDocuments } from '../../shared/record-single/record-single-documents'
 import { RecordSingleError } from '../../shared/record-single/record-single-error'
-import { CrmRecordNotes } from '../shared/crm-record-notes'
-import { CrmRecordSummary } from '../shared/crm-record-summary'
-import { CrmRecordTitle } from '../shared/crm-record-title'
-import { defaultCrmRecordLabels } from '../shared/labels'
+import { RecordSingleSummary } from '../../shared/record-single/record-single-summary'
+import { RecordSingleHeading } from '../../shared/record-single/record-single-heading'
+import { RecordSingleNotes } from '../../shared/record-single/record-single-notes'
+import { defaultRecordSingleHeadingLabels } from '../../shared/record-single/labels'
 import {
   type RecordSingleCrm2Schemas,
   recordSingleCrm2Schemas,
@@ -39,7 +39,7 @@ export function RecordSingleCrm2({
     title,
     viewer,
   } = props
-  const labels = { ...defaultCrmRecordLabels, ...props.labels }
+  const labels = { ...defaultRecordSingleHeadingLabels, ...props.labels }
 
   if (props.error && !pending) {
     return (
@@ -64,7 +64,7 @@ export function RecordSingleCrm2({
     <SingleShell
       className={className}
       header={
-        <CrmRecordTitle
+        <RecordSingleHeading
           avatar
           icons={icons}
           imageUrl={props.imageUrl}
@@ -78,7 +78,7 @@ export function RecordSingleCrm2({
       }
       sidebar={
         <div className="flex flex-col gap-2">
-          <CrmRecordSummary place="sidebar">{summary}</CrmRecordSummary>
+          <RecordSingleSummary place="sidebar">{summary}</RecordSingleSummary>
           <RecordGroupView {...group('people')} />
           <RecordGroupView {...group('opportunities')} />
           <RecordGroupView {...group('address')} />
@@ -92,14 +92,14 @@ export function RecordSingleCrm2({
     >
       <RecordProperties {...properties} />
       <Separator />
-      <CrmRecordNotes
+      <RecordSingleNotes
         locale={feed.locale}
         notes={props.notes}
         pending={pending}
       />
       <SingleShellSections>
         <RecordSingleAttention {...attention} labels={labels} />
-        <CrmRecordSummary place="body">{summary}</CrmRecordSummary>
+        <RecordSingleSummary place="body">{summary}</RecordSingleSummary>
         <RecordSingleActivity
           {...feed}
           collapsible

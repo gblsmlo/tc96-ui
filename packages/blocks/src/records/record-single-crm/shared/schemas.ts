@@ -1,5 +1,4 @@
 import { defineRecordGroup } from '@tc96/patterns/record-group/core'
-import { recordInfoSchema } from '../../shared/record-single/schemas'
 
 export const companyGroupSchema = defineRecordGroup({
   add: {},
@@ -24,12 +23,4 @@ export const opportunitiesGroupSchema = defineRecordGroup({
     loading: 'Loading opportunities',
   },
   title: 'Opportunities',
-})
-
-export const crmRecordInfoSchema = defineRecordGroup({
-  ...recordInfoSchema,
-  fields: [
-    ...recordInfoSchema.fields,
-    { id: 'createdBy', kind: 'text', label: 'Created by', readOnly: true },
-  ],
 })
