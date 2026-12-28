@@ -1,12 +1,8 @@
 export const badgeVariantNames = [
   'destructive',
-  'error',
-  'info',
   'outline',
   'primary',
   'secondary',
-  'success',
-  'warning',
 ] as const
 export type BadgeVariant = (typeof badgeVariantNames)[number]
 

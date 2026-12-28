@@ -58,7 +58,6 @@ function HoldingReturnCell({ locale, options, record, texts }: HoldingCell) {
         format={{ locale, style: 'percent' }}
         labels={{ down: texts.loss, flat: texts.noReturn, up: texts.gain }}
         value={record.returnRatio}
-        variant="plain"
       />
     </span>
   )

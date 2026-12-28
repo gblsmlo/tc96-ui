@@ -22,15 +22,3 @@ export const Outline: Story = { args: { variant: 'outline' } }
 
 /** For a label that warns of something deleted or blocked. */
 export const Destructive: Story = { args: { variant: 'destructive' } }
-
-/** For a status that failed. */
-export const ErrorVariant: Story = { args: { variant: 'error' } }
-
-/** For a neutral status. */
-export const Info: Story = { args: { variant: 'info' } }
-
-/** For a status that finished well. */
-export const Success: Story = { args: { variant: 'success' } }
-
-/** For a status that needs attention soon. */
-export const Warning: Story = { args: { variant: 'warning' } }

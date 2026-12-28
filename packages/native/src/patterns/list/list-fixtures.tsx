@@ -1,5 +1,5 @@
-import { Badge } from '../../components/badge'
 import { Text } from '../../components/text'
+import { StatusBadge } from '../status-badge'
 
 export const listIcon = (
   <Text leading="none" size="sm">
@@ -8,7 +8,7 @@ export const listIcon = (
 )
 
 export const listArgs = {
-  actions: <Badge variant="success">Done</Badge>,
+  actions: <StatusBadge status="success">Done</StatusBadge>,
   description: 'Added yesterday',
   icon: listIcon,
   title: 'Learn the chorus',

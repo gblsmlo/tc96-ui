@@ -179,7 +179,7 @@ function App() {
         <AlertTitle>Storage almost full</AlertTitle>
       </Alert>
       <Spinner aria-label="Loading" />
-      <Badge variant="success">Active</Badge>
+      <Badge variant="secondary">Active</Badge>
       <StatusBadge status="run">Running</StatusBadge>
       <CheckboxCard onCheckedChange={(on) => !on} title="Remind me" />
       <SearchInput aria-label="Search" />

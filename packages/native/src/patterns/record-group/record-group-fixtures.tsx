@@ -1,4 +1,3 @@
-import { Badge } from '../../components/badge'
 import { Button } from '../../components/button'
 import {
   RecordGroup,
@@ -6,6 +5,7 @@ import {
   RecordGroupRow,
   type RecordGroupRowProps,
 } from './record-group'
+import { StatusBadge } from '../status-badge'
 
 export interface TaskGroupProps extends RecordGroupProps {
   align?: RecordGroupRowProps['align']
@@ -19,7 +19,7 @@ export const TaskGroup = ({ align, children, ...props }: TaskGroupProps) => (
           Ana Souza
         </RecordGroupRow>
         <RecordGroupRow align={align} label="Status">
-          <Badge variant="success">Done</Badge>
+          <StatusBadge status="success">Done</StatusBadge>
         </RecordGroupRow>
         <RecordGroupRow align={align} label="Notes">
           Repeat the first verse until the words come without reading.

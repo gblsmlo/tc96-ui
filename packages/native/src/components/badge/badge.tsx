@@ -21,13 +21,9 @@ export const badgeVariants = cva(
       } satisfies Record<BadgeSize, string>,
       variant: {
         destructive: 'bg-destructive',
-        error: 'bg-destructive/8 dark:bg-destructive/16',
-        info: 'bg-info/8 dark:bg-info/16',
         outline: 'border-input bg-background dark:bg-input/32',
         primary: 'bg-primary',
         secondary: 'bg-secondary',
-        success: 'bg-success/8 dark:bg-success/16',
-        warning: 'bg-warning/8 dark:bg-warning/16',
       } satisfies Record<BadgeVariant, string>,
     },
   },
@@ -35,13 +31,9 @@ export const badgeVariants = cva(
 
 const labelClasses: Record<BadgeVariant, string> = {
   destructive: 'text-white',
-  error: 'text-destructive-foreground',
-  info: 'text-info-foreground',
   outline: 'text-foreground',
   primary: 'text-primary-foreground',
   secondary: 'text-secondary-foreground',
-  success: 'text-success-foreground',
-  warning: 'text-warning-foreground',
 }
 
 export interface BadgeProps extends BadgeContractProps, ViewProps {
@@ -49,7 +41,7 @@ export interface BadgeProps extends BadgeContractProps, ViewProps {
 }
 
 /**
- * A short label next to the thing it describes: a status, a stage, a count, a plan.
+ * A short label next to the thing it describes: a category, a count, a plan. A status is a `StatusBadge`.
  * A count is round with `className="rounded-full"`.
  */
 export function Badge({
