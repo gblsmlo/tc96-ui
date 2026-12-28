@@ -1,5 +1,13 @@
 # @tc96/ui
 
+## 0.41.0
+
+### Minor Changes
+
+- 1ae1b03: `campaigns-3` lists the campaigns of a business on any platform, with status, period, budget and the leads and signed contracts each one brought. `record-dialog-campaigns-1` to `record-dialog-campaigns-4` create a campaign, an ad set, an ad and a lead form, `record-single-campaigns-1` is the page of one campaign, with its numbers in the card `campaign-widget-1` (`campaign-widget-2` has a tile with an icon per number, two per row), and `record-preview-1` has a campaign schema, `recordPreview1CampaignSchema`.
+- 4691225: `RecordGroupCollapsibleItem` is a list row that folds its sub-items, closed at first, and an item of a `RecordGroupView` list takes them in `items`, with `labels.itemEmpty` for an empty one. `SingleShellSections` stacks the groups that close the body of a `SingleShell`, 32px under the content. The record pages take `onItemAction`, which gets the command chosen in the menu of a group item.
+- 6fa42ee: Three pages of one finance record, on the order of the other record pages. `record-single-finance-1` is an entry, from the lists of entries, receivables and statement lines: its state, amount, due date and account, with the installments, the charge and its contract, the counterpart account, the fee type, the reason of the discount and the paid amount with its difference only when the entry has them. `propertyAccess` locks or hides its properties one by one, `addableGroups` says which groups have an add button, `onTitleChange` makes the title a field and `onItemAction` gives each installment and each document a menu. `record-single-finance-2` is a payment: the transaction, the refund when there is one and the events of the payment provider in the activity. `record-single-finance-3` is the money held for one client: where to pay the client, who answers for it and its tags in the properties, and the cases and the movements in and out in the sidebar. The groups of the sidebar start closed. Each has `notes`, a rich text under the properties, and takes `summary`, first in the sidebar and before the activity in a narrow page, where the app mounts `finance-widget-3`, `finance-widget-4` and `finance-widget-9`. A state the app derives, overdue or failed, is shown and never offered.
+
 ## 0.40.0
 
 ### Minor Changes
