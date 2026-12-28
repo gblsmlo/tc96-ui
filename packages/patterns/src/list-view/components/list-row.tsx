@@ -11,10 +11,8 @@ import {
   type ReactNode,
   useContext,
 } from 'react'
-import {
-  interactiveControls,
-  interactiveDescendants,
-} from '../../layout-shared/lib/interactive-descendants'
+import { interactiveDescendants } from '../../layout-shared/lib/interactive-descendants'
+import { openFromPlainArea } from '../../layout-shared/lib/open-from-plain-area'
 import type { CollectionDensity } from '../../layout-shared/types/density'
 
 export const ListRowHeadingLevelContext = createContext<2 | 3>(3)
@@ -75,27 +73,12 @@ export type ListRowTitleProps = ComponentPropsWithoutRef<'h3'>
 export type ListRowOpenTriggerProps = ComponentPropsWithoutRef<'button'>
 export type ListRowTrailingProps = ComponentPropsWithoutRef<'div'>
 
-function openFromPlainArea(event: MouseEvent<HTMLDivElement>) {
-  const area = event.currentTarget
-  const target = event.target
-
-  if (
-    event.defaultPrevented ||
-    !(target instanceof Element) ||
-    !area.contains(target)
-  ) {
-    return
-  }
-
-  const control = target.closest(interactiveControls)
-
-  if (control && area.contains(control)) return
-
-  area
-    .closest('[data-slot="list-row"]')
-    ?.querySelector<HTMLButtonElement>('[data-slot="list-row-open-trigger"]')
-    ?.click()
-}
+const openListRow = (event: MouseEvent<HTMLDivElement>) =>
+  openFromPlainArea(
+    event,
+    '[data-slot="list-row"]',
+    '[data-slot="list-row-open-trigger"]',
+  )
 
 function PlainArea({
   className,
@@ -110,7 +93,7 @@ function PlainArea({
         interactiveDescendants,
         className,
       )}
-      onClick={onClick ?? openFromPlainArea}
+      onClick={onClick ?? openListRow}
       {...props}
     />
   )
