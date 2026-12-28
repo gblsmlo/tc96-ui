@@ -509,6 +509,8 @@
     "RecordGroupActionProps",
     "RecordGroupActionsAlign",
     "RecordGroupBadgeValue",
+    "RecordGroupCollapsibleItem",
+    "RecordGroupCollapsibleItemProps",
     "RecordGroupDefinition",
     "RecordGroupDisplayLabels",
     "RecordGroupField",
@@ -909,7 +911,14 @@
     "SparklineProps",
     "chartColor"
   ],
-  "page": ["PageFrame", "PageFrameProps", "SingleShell", "SingleShellProps"],
+  "page": [
+    "PageFrame",
+    "PageFrameProps",
+    "SingleShell",
+    "SingleShellProps",
+    "SingleShellSections",
+    "SingleShellSectionsProps"
+  ],
   "side-panel": [
     "SidePanel",
     "SidePanelProps",
@@ -1901,6 +1910,8 @@
     "RecordGroupActionProps",
     "RecordGroupActionsAlign",
     "RecordGroupBadgeValue",
+    "RecordGroupCollapsibleItem",
+    "RecordGroupCollapsibleItemProps",
     "RecordGroupDefinition",
     "RecordGroupDisplayLabels",
     "RecordGroupField",
@@ -2108,6 +2119,8 @@
     "SidePanelVariant",
     "SingleShell",
     "SingleShellProps",
+    "SingleShellSections",
+    "SingleShellSectionsProps",
     "SlashMenuBlock",
     "SlashMenuOption",
     "SortRadioSubmenu",
@@ -2772,6 +2785,22 @@
     "SettingsAccount4Labels",
     "SettingsAccount4Props"
   ],
+  "block:settings-account-5": [
+    "SettingsAccount5",
+    "SettingsAccount5AutoReload",
+    "SettingsAccount5Grant",
+    "SettingsAccount5Labels",
+    "SettingsAccount5Props"
+  ],
+  "block:settings-account-6": [
+    "SettingsAccount6",
+    "SettingsAccount6Day",
+    "SettingsAccount6Labels",
+    "SettingsAccount6Period",
+    "SettingsAccount6Props",
+    "SettingsAccount6Row",
+    "SettingsAccount6Series"
+  ],
   "block:settings-catalog-1": [
     "SettingsCatalog1",
     "SettingsCatalog1Action",
@@ -2973,6 +3002,24 @@
     "SettingsSecurity1Plan",
     "SettingsSecurity1Props"
   ],
+  "block:settings-security-2": [
+    "SettingsSecurity2",
+    "SettingsSecurity2Labels",
+    "SettingsSecurity2Method",
+    "SettingsSecurity2MethodAction",
+    "SettingsSecurity2MethodKind",
+    "SettingsSecurity2Passkey",
+    "SettingsSecurity2PasskeyAction",
+    "SettingsSecurity2Props",
+    "SettingsSecurity2RecoveryAction"
+  ],
+  "block:settings-security-3": [
+    "SettingsSecurity3",
+    "SettingsSecurity3Device",
+    "SettingsSecurity3Labels",
+    "SettingsSecurity3Props",
+    "SettingsSecurity3Session"
+  ],
   "block:settings-workspace-1": [
     "SettingsWorkspace1",
     "SettingsWorkspace1Labels",
@@ -3076,6 +3123,38 @@
     "recordDialogCalendarDisplayLabels",
     "recordDialogCalendarSlotFromCalendar",
     "resolveRecordDialogCalendarDisplayLabels"
+  ],
+  "block:record-dialog-campaigns-1": [
+    "RecordDialogCampaigns1",
+    "RecordDialogCampaigns1Labels",
+    "RecordDialogCampaigns1Props",
+    "RecordDialogCampaigns1Schema",
+    "RecordDialogCampaigns1Values",
+    "defaultRecordDialogCampaigns1Labels",
+    "recordDialogCampaigns1Schema"
+  ],
+  "block:record-dialog-campaigns-2": [
+    "RecordDialogCampaigns2",
+    "RecordDialogCampaigns2Labels",
+    "RecordDialogCampaigns2Props",
+    "RecordDialogCampaigns2Schema",
+    "RecordDialogCampaigns2Values",
+    "defaultRecordDialogCampaigns2Labels",
+    "recordDialogCampaigns2Schema"
+  ],
+  "block:record-dialog-campaigns-3": [
+    "RecordDialogCampaigns3",
+    "RecordDialogCampaigns3Props",
+    "RecordDialogCampaigns3Schema",
+    "RecordDialogCampaigns3Values",
+    "recordDialogCampaigns3Schema"
+  ],
+  "block:record-dialog-campaigns-4": [
+    "RecordDialogCampaigns4",
+    "RecordDialogCampaigns4Props",
+    "RecordDialogCampaigns4Schema",
+    "RecordDialogCampaigns4Values",
+    "recordDialogCampaigns4Schema"
   ],
   "block:record-dialog-contacts-1": [
     "RecordDialogContacts1",
@@ -3333,11 +3412,13 @@
   ],
   "block:record-preview-1": [
     "RecordPreview1",
+    "RecordPreview1CampaignSchema",
     "RecordPreview1DetailsSchema",
     "RecordPreview1FinanceSchema",
     "RecordPreview1MatterSchema",
     "RecordPreview1Props",
     "RecordPreview1TaskSchema",
+    "recordPreview1CampaignSchema",
     "recordPreview1DetailsSchema",
     "recordPreview1FinanceSchema",
     "recordPreview1MatterSchema",
@@ -3396,6 +3477,12 @@
     "RecordPropertiesProjects1Schema",
     "recordPropertiesProjects1Schema"
   ],
+  "block:record-single-campaigns-1": [
+    "RecordSingleCampaigns1",
+    "RecordSingleCampaigns1Props",
+    "RecordSingleCampaigns1Schemas",
+    "recordSingleCampaigns1Schemas"
+  ],
   "block:record-single-contacts-1": [
     "RecordSingleContacts1",
     "RecordSingleContacts1Labels",
@@ -3436,6 +3523,30 @@
     "RecordSingleCrm4Props",
     "RecordSingleCrm4Schemas",
     "recordSingleCrm4Schemas"
+  ],
+  "block:record-single-finance-1": [
+    "RecordSingleFinance1",
+    "RecordSingleFinance1AddableGroup",
+    "RecordSingleFinance1Contract",
+    "RecordSingleFinance1Labels",
+    "RecordSingleFinance1PropertyAccess",
+    "RecordSingleFinance1Props",
+    "RecordSingleFinance1Schemas",
+    "recordSingleFinance1Schemas"
+  ],
+  "block:record-single-finance-2": [
+    "RecordSingleFinance2",
+    "RecordSingleFinance2Labels",
+    "RecordSingleFinance2Props",
+    "RecordSingleFinance2Schemas",
+    "recordSingleFinance2Schemas"
+  ],
+  "block:record-single-finance-3": [
+    "RecordSingleFinance3",
+    "RecordSingleFinance3Labels",
+    "RecordSingleFinance3Props",
+    "RecordSingleFinance3Schemas",
+    "recordSingleFinance3Schemas"
   ],
   "block:record-single-legal-1": [
     "RecordSingleLegal1",
@@ -3553,6 +3664,18 @@
     "TeamDashboard1Pagination",
     "TeamDashboard1Props",
     "TeamDashboard1QueueItem"
+  ],
+  "block:campaign-widget-1": [
+    "CampaignWidget1",
+    "CampaignWidget1Labels",
+    "CampaignWidget1Numbers",
+    "CampaignWidget1Props"
+  ],
+  "block:campaign-widget-2": [
+    "CampaignWidget2",
+    "CampaignWidget2Labels",
+    "CampaignWidget2Numbers",
+    "CampaignWidget2Props"
   ],
   "block:crm-widget-1": ["CrmWidget1", "CrmWidget1Labels", "CrmWidget1Props"],
   "block:crm-widget-2": [
@@ -4762,6 +4885,25 @@
     "createCampaignFormat",
     "metaCampaignStatuses",
     "metaPlatforms"
+  ],
+  "block:campaigns-3": [
+    "CampaignFormat",
+    "CampaignPartsOptions",
+    "Campaigns3",
+    "Campaigns3Props",
+    "MarketingCampaign",
+    "MarketingCampaignBudget",
+    "MarketingCampaignCellProps",
+    "MarketingCampaignObjective",
+    "MarketingCampaignPlatform",
+    "MarketingCampaignStatus",
+    "campaigns3Definition",
+    "campaigns3Parts",
+    "createCampaignFormat",
+    "marketingCampaignObjectives",
+    "marketingCampaignPlatforms",
+    "marketingCampaignStatusAppearance",
+    "marketingCampaignStatuses"
   ],
   "block:projects": [
     "Projects",
