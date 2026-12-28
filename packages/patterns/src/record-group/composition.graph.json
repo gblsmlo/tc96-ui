@@ -18,6 +18,10 @@
       "from": "@tc96/patterns"
     },
     {
+      "id": "RecordGroupCollapsibleItem",
+      "from": "@tc96/patterns"
+    },
+    {
       "id": "RecordGroupSubgroup",
       "from": "@tc96/patterns"
     },
@@ -106,6 +110,18 @@
       "child": "RecordGroupFilter",
       "slot": "actions",
       "cardinality": "one"
+    },
+    {
+      "parent": "RecordGroup",
+      "child": "RecordGroupCollapsibleItem",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "RecordGroupCollapsibleItem",
+      "child": "RecordGroupItem",
+      "slot": "children",
+      "cardinality": "many"
     }
   ],
   "reference": "patterns-recordgroup--default"

@@ -189,6 +189,25 @@ export interface RecordGroupItemProps {
   trailingOnHover?: boolean
 }
 
+export interface RecordGroupCollapsibleItemProps {
+  /** Sets the sub-items, one `RecordGroupItem` each. */
+  children?: ReactNode
+  /** Adds classes to the item. */
+  className?: string
+  /** Sets whether an uncontrolled item starts open; it starts closed by default. */
+  defaultOpen?: boolean
+  /** Renders text at the end of the row that describes it: a `StatusBadge`, then a date or an amount. */
+  meta?: ReactNode
+  /** Called when the item asks to open or close. */
+  onOpenChange?: (open: boolean) => void
+  /** Controls whether the item is open. */
+  open?: boolean
+  /** Sets the subject of the row, the button that opens and closes the sub-items. */
+  title: ReactNode
+  /** Renders controls after `meta`; each carries its own accessible name and does not fold the item. */
+  trailing?: ReactNode
+}
+
 export interface RecordGroupSubgroupProps {
   /** Sets the content of the subgroup. */
   children?: ReactNode
@@ -257,6 +276,8 @@ export interface RecordGroupViewLabels {
   itemActions: string
   /** Names the checkbox of a list item, followed by the item title. */
   itemCheck?: string
+  /** Shows inside a list item whose `items` is empty. */
+  itemEmpty?: string
   /** Names the status announced while `loading`. */
   loading: string
   /** Shows when the active filters leave nothing to list. */

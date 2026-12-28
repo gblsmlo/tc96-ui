@@ -20,6 +20,7 @@ export const defaultRecordGroupViewLabels: Required<RecordGroupViewLabels> = {
   filters: 'Filters',
   itemActions: 'Actions',
   itemCheck: 'Complete',
+  itemEmpty: 'Nothing here yet',
   loading: 'Loading',
   noMatches: 'Nothing matches the filters',
   sort: 'Sort',

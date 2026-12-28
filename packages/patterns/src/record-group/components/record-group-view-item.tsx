@@ -12,6 +12,7 @@ import {
 } from '../../properties/display/person/person-option-content'
 import { RecordGroupAction } from '../composition/record-group-action/record-group-action'
 import { RecordGroupActionMenu } from '../composition/record-group-action-menu/record-group-action-menu'
+import { RecordGroupCollapsibleItem } from '../composition/record-group-collapsible-item/record-group-collapsible-item'
 import { RecordGroupItem } from '../composition/record-group-item/record-group-item'
 import type { RecordGroupActionMenuItem, RecordGroupViewProps } from '../core'
 import type {
@@ -20,6 +21,7 @@ import type {
 } from '../lib/record-group-schema'
 import { StatusBadge } from '../../status-badge/components/status-badge'
 import { rowActionMenuItems } from '../lib/action-menu-items'
+import { recordGroupRowHeightClassName } from '../lib/variants'
 import { recordGroupToneColor, resolveRecordGroupIcon } from '../lib/view'
 import { RecordGroupMutedText } from './record-group-muted-text'
 
@@ -164,29 +166,57 @@ interface RecordGroupViewItemProps extends Pick<
   actionOptions?: ActionOptions
   actionsLabel: string
   checkLabel: string
+  emptyLabel: string
   item: RecordGroupListItem
   schema: RecordGroupListDefinition
 }
 
-export function RecordGroupViewItem({
-  actionOptions,
-  actionsLabel,
-  checkLabel,
-  icons,
-  item,
-  onItemAction,
-  onItemCheckedChange,
-  onItemOpen,
-  renderLink,
-  schema,
-}: Readonly<RecordGroupViewItemProps>): ReactElement {
+export function RecordGroupViewItem(
+  props: Readonly<RecordGroupViewItemProps>,
+): ReactElement {
+  const { actionOptions, actionsLabel, checkLabel, emptyLabel, icons } = props
+  const { item, onItemAction, onItemCheckedChange, onItemOpen } = props
+  const { renderLink, schema } = props
   const hasIcon = resolveRecordGroupIcon(item.icon ?? schema.icon, icons)
   const hasLeading =
     hasIcon || item.pending || item.person || item.checked !== undefined
   const actions = onItemAction
     ? actionsOf(schema, item, icons, actionOptions)
     : []
-  const { href, id, title } = item
+  const { href, id, items, title } = item
+  const meta = item.text || item.badge ? <ItemMeta {...item} /> : undefined
+  const trailing =
+    onItemAction && actions.length > 0 ? (
+      <ItemActions
+        actions={actions}
+        disabled={item.pending}
+        itemTitle={item.actionsName ?? title}
+        menuLabel={actionsLabel}
+        onAction={(actionId, ...chosen) =>
+          onItemAction(id, actionId, ...chosen)
+        }
+      />
+    ) : undefined
+
+  if (items)
+    return (
+      <RecordGroupCollapsibleItem meta={meta} title={title} trailing={trailing}>
+        {items.length > 0 ? (
+          items.map((child) => (
+            <RecordGroupViewItem {...props} item={child} key={child.id} />
+          ))
+        ) : (
+          <p
+            className={cn(
+              'flex items-center text-muted-foreground text-sm',
+              recordGroupRowHeightClassName,
+            )}
+          >
+            {emptyLabel}
+          </p>
+        )}
+      </RecordGroupCollapsibleItem>
+    )
 
   return (
     <RecordGroupItem
@@ -206,7 +236,7 @@ export function RecordGroupViewItem({
           />
         ) : undefined
       }
-      meta={item.text || item.badge ? <ItemMeta {...item} /> : undefined}
+      meta={meta}
       onClick={
         onItemOpen && href === undefined ? () => onItemOpen(id) : undefined
       }
@@ -218,19 +248,7 @@ export function RecordGroupViewItem({
           title
         )
       }
-      trailing={
-        onItemAction && actions.length > 0 ? (
-          <ItemActions
-            actions={actions}
-            disabled={item.pending}
-            itemTitle={item.actionsName ?? title}
-            menuLabel={actionsLabel}
-            onAction={(actionId, ...chosen) =>
-              onItemAction(id, actionId, ...chosen)
-            }
-          />
-        ) : undefined
-      }
+      trailing={trailing}
     />
   )
 }
