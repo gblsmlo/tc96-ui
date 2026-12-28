@@ -1,0 +1,39 @@
+---
+title: Checklist
+description: Uma lista de itens para marcar, com um campo que cria o próximo, no React Native.
+---
+
+# Checklist
+
+```tsx
+import { Checklist } from '@tc96/ui/native'
+
+<Checklist
+  ariaLabel="Steps"
+  items={steps}
+  newItemPlaceholder="Add a step"
+  newItemTitle={draft}
+  onCreate={(title) => {
+    addStep(title)
+    setDraft('')
+  }}
+  onItemCompletionChange={markStep}
+  onNewItemTitleChange={setDraft}
+  title="Steps"
+/>
+```
+
+| Prop | O que faz |
+| --- | --- |
+| `items` | cada item tem `id`, `title`, `completed` e `detail` opcional, uma linha abaixo do título |
+| `newItemPlaceholder` | o texto do campo vazio, que também é o nome dele |
+| `newItemTitle`, `onNewItemTitleChange` | o texto do item novo, guardado pelo app |
+| `onCreate` | recebe o título sem espaços em volta; limpe o campo nele |
+| `creating` | enquanto o app salva, o campo não cria outro item |
+| `onItemPress` | abre o item ao tocar no título; sem ele, o toque marca o item |
+| `itemActions` | botões no fim de cada linha |
+| `variant` | `card` tem moldura; `plain` deixa a moldura para quem está em volta |
+| `readOnly` | não deixa marcar nem criar |
+
+- O campo continua aberto depois de criar, para escrever o próximo.
+- Não há arrastar para mudar a ordem, nem edição do título na linha, como na web.
