@@ -1,11 +1,11 @@
 import { defaultWidgetLoadLabels } from '../../shared/labels'
-import type { CampaignWidget1Labels } from './types'
+import type { CampaignNumbersLabels } from './types'
 
-export const defaultCampaignWidget1Labels: CampaignWidget1Labels = {
+export const defaultCampaignNumbersLabels: CampaignNumbersLabels = {
   ...defaultWidgetLoadLabels,
   contracts: 'Contracts',
   conversion: 'Conversion',
-  costPerContract: 'Cost per signed contract',
+  costPerContract: 'Cost per contract',
   costPerLead: 'Cost per lead',
   empty: 'No numbers yet',
   errorTitle: 'Could not load the numbers',

@@ -13,6 +13,10 @@
     {
       "id": "StatList",
       "from": "@tc96/patterns"
+    },
+    {
+      "id": "IconFrame",
+      "from": "@tc96/primitives/icon-frame"
     }
   ],
   "edges": [
@@ -27,6 +31,12 @@
       "child": "StatList",
       "slot": "children",
       "cardinality": "one"
+    },
+    {
+      "parent": "Widget",
+      "child": "IconFrame",
+      "slot": "children",
+      "cardinality": "many"
     }
   ],
   "reference": "blocks-widgets-campaign--campaign-widget-1"

@@ -1,6 +1,6 @@
 import type { CampaignWidget1Props } from '@tc96/blocks/widgets/campaign-widget/campaign-widget-1'
 
-export const campaignWidget1Args = {
+export const campaignNumbersArgs = {
   numbers: {
     contracts: 9,
     conversion: 0.107,

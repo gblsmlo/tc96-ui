@@ -86,6 +86,9 @@ had left the catalog the same day, against `BLOCK-08`.
 that collapse) also differ only in layout, against `BLOCK-10`, by decision of the
 owner (2026-12-27).
 
+`campaign-widget-1` (a strip and rows) and `campaign-widget-2` (a tile per number) also
+differ only in layout, against `BLOCK-10`, by decision of the owner (2026-12-27).
+
 ## Skills
 
 To write or audit a block in this repository, use the `block-catalog` skill

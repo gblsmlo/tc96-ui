@@ -1,0 +1,43 @@
+{
+  "block": "widgets/campaign-widget/campaign-widget-2",
+  "domains": ["saas"],
+  "nodes": [
+    {
+      "id": "CampaignWidget2",
+      "from": "@tc96/blocks/widgets/campaign-widget/campaign-widget-2"
+    },
+    {
+      "id": "Widget",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "RecordGroupMetrics",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "RecordGroupMetric",
+      "from": "@tc96/patterns"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "CampaignWidget2",
+      "child": "Widget",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Widget",
+      "child": "RecordGroupMetrics",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "RecordGroupMetrics",
+      "child": "RecordGroupMetric",
+      "slot": "children",
+      "cardinality": "many"
+    }
+  ],
+  "reference": "blocks-widgets-campaign--campaign-widget-2"
+}
