@@ -69,6 +69,10 @@
     {
       "id": "RichTextEditor",
       "from": "@tc96/patterns"
+    },
+    {
+      "id": "SingleShellSections",
+      "from": "@tc96/patterns"
     }
   ],
   "edges": [
@@ -190,6 +194,12 @@
       "parent": "SingleShell",
       "child": "RecordGroupActionMenu",
       "slot": "header",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SingleShell",
+      "child": "SingleShellSections",
+      "slot": "children",
       "cardinality": "one"
     }
   ],

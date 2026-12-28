@@ -353,7 +353,12 @@ test('a document and an installment have the commands they list', async () => {
   fireEvent.click(screen.getByRole('button', { name: 'Actions: Proof.pdf' }))
   expect(screen.queryByRole('menuitem', { name: 'Rename' })).toBeNull()
   fireEvent.click(await screen.findByRole('menuitem', { name: 'Delete' }))
-  expect(onItemAction).toHaveBeenCalledWith('documents', 'proof', 'delete')
+  expect(onItemAction).toHaveBeenCalledWith(
+    'documents',
+    'proof',
+    'delete',
+    undefined,
+  )
 
   fireEvent.click(screen.getByRole('button', { name: /Installments/ }))
   fireEvent.click(
@@ -362,7 +367,12 @@ test('a document and an installment have the commands they list', async () => {
   fireEvent.click(
     await screen.findByRole('menuitem', { name: 'Record payment' }),
   )
-  expect(onItemAction).toHaveBeenCalledWith('installments', 'first', 'settle')
+  expect(onItemAction).toHaveBeenCalledWith(
+    'installments',
+    'first',
+    'settle',
+    undefined,
+  )
 })
 
 test('an entry without documents to show has no group for them', () => {

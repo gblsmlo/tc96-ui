@@ -228,6 +228,13 @@ export interface RecordSingleProps<
       readonly group: RecordSingleGroupIdOf<S>
     },
   ) => void
+  /** Called with the command chosen in the menu of an item, from the `actions` of the group schema, narrowed by the `actions` of the item; without it no item has a menu. */
+  onItemAction?: (
+    group: RecordSingleGroupIdOf<S>,
+    id: string,
+    action: string,
+    value?: string,
+  ) => void
   /** Called when the checkbox of an item changes; without it the checkboxes are read-only. */
   onItemCheckedChange?: (
     group: RecordSingleGroupIdOf<S>,

@@ -50,12 +50,6 @@ export interface RecordSingleFinance1Props
   addableGroups?: readonly RecordSingleFinance1AddableGroup[]
   /** The contract of the entry, in the last row of the group of the charge; without it and without a charge the group does not show. */
   contract?: RecordSingleFinance1Contract
-  /** Called with the group, the item and the command chosen in the menu at the end of its row: `installments` has `settle`, `contact`, `issueCharge`, `reissueCharge`, `receipt` and `reverse`, and `documents` has `download`, `rename`, `pin`, `unpin` and `delete`. The `actions` of an item list the ones it has; without this callback no row has a menu. */
-  onItemAction?: (
-    group: 'documents' | 'installments',
-    id: string,
-    action: string,
-  ) => void
   /** Called with the new title, never empty; without it the title is read-only. */
   onTitleChange?: (title: string) => void
   /** Locks or hides properties of this entry one by one, such as the category of a transfer or the amount of a court release. */

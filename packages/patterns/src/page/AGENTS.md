@@ -8,6 +8,7 @@
 | --- | --- |
 | `components/` | `PageScrollArea`, the scroll of the side panel and of the `SingleShell` body |
 | `composition/page-frame/` | `PageFrame`: a CSS grid with optional header and footer around the content, optional side panel; a column when narrow |
+| `composition/single-shell-sections/` | `SingleShellSections`: the groups that close the body of a `SingleShell` (what waits, the activity), 16px apart and 32px under the content (owner, 2026-12-27) |
 | `composition/single-shell/` | `SingleShell` on `PageFrame`: header, body and optional sidebar of one record, centered |
 
 Everything imported is a primitive (`scroll-area`) and `@tc96/utils`. No import into another pattern or a block.
@@ -36,7 +37,7 @@ Everything imported is a primitive (`scroll-area`) and `@tc96/utils`. No import 
 ## Styling
 
 - Layout classes only: no color, border, radius or shadow. The look of the regions belongs to the consumer's content.
-- The only `data-slot` the pattern sets outside `PageFrame` is `single-shell`, on the `SingleShell` root.
+- The only `data-slot`s the pattern sets outside `PageFrame` are `single-shell`, on the `SingleShell` root, and `single-shell-sections`.
 
 ## Verify
 

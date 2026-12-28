@@ -5,6 +5,7 @@ export type {
   RecordGroupActionMenuSeparator,
   RecordGroupActionProps,
   RecordGroupActionsAlign,
+  RecordGroupCollapsibleItemProps,
   RecordGroupDisplayLabels,
   RecordGroupFilterField,
   RecordGroupFilterOption,

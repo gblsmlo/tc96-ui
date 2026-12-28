@@ -69,6 +69,10 @@
     {
       "id": "Composer",
       "from": "@tc96/patterns"
+    },
+    {
+      "id": "SingleShellSections",
+      "from": "@tc96/patterns"
     }
   ],
   "edges": [
@@ -178,6 +182,12 @@
       "parent": "ActivityFeed",
       "child": "Button",
       "slot": "footer",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SingleShell",
+      "child": "SingleShellSections",
+      "slot": "children",
       "cardinality": "one"
     }
   ],

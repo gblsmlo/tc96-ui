@@ -1,6 +1,7 @@
 'use client'
 
 import { SingleShell } from '@tc96/patterns/page/composition/single-shell/single-shell'
+import { SingleShellSections } from '@tc96/patterns/page/composition/single-shell-sections/single-shell-sections'
 import { RecordGroupView } from '@tc96/patterns/record-group/composition/record-group-view/record-group-view'
 import { RecordProperties } from '@tc96/patterns/record-properties/composition/record-properties/record-properties'
 import { Button } from '@tc96/primitives/button'
@@ -101,13 +102,9 @@ export function RecordSingleFinance1({
       optional: optionalProperties,
     },
   )
-  const { addableGroups, onItemAction } = props
+  const { addableGroups } = props
   const addOf = (id: RecordSingleFinance1AddableGroup) =>
     addableGroups && !addableGroups.includes(id) ? { onAdd: undefined } : {}
-  const itemActionOf = (id: 'documents' | 'installments') =>
-    onItemAction
-      ? (item: string, action: string) => onItemAction(id, item, action)
-      : undefined
 
   return (
     <SingleShell
@@ -162,17 +159,12 @@ export function RecordSingleFinance1({
             />
           ) : null}
           {props.groups?.installments && !pending ? (
-            <RecordGroupView
-              {...group('installments')}
-              defaultOpen={false}
-              onItemAction={itemActionOf('installments')}
-            />
+            <RecordGroupView {...group('installments')} defaultOpen={false} />
           ) : null}
           {props.groups?.documents && !pending ? (
             <RecordSingleDocuments
               {...group('documents')}
               {...addOf('documents')}
-              onItemAction={itemActionOf('documents')}
               viewAllLabel={labels.viewAll}
             />
           ) : null}
@@ -187,7 +179,7 @@ export function RecordSingleFinance1({
         notes={props.notes}
         pending={pending}
       />
-      <div className="flex flex-col gap-4 pt-4">
+      <SingleShellSections>
         <RecordSingleAttention {...attention} labels={labels} />
         <RecordSingleSummary place="body">{summary}</RecordSingleSummary>
         <RecordSingleActivity
@@ -203,7 +195,7 @@ export function RecordSingleFinance1({
           schema={schemas.activity}
           viewer={viewer}
         />
-      </div>
+      </SingleShellSections>
     </SingleShell>
   )
 }

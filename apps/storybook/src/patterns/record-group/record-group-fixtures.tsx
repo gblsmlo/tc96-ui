@@ -18,6 +18,7 @@ import {
   RecordGroup,
   RecordGroupAction,
   RecordGroupActionMenu,
+  RecordGroupCollapsibleItem,
   RecordGroupFilter,
   type RecordGroupFilterValues,
   RecordGroupItem,
@@ -198,6 +199,41 @@ export function ContractMetrics() {
       />
     </RecordGroupMetrics>
   )
+}
+
+const contracts = [
+  {
+    date: 'Since Oct 3',
+    id: 'services',
+    status: 'scheduled',
+    title: 'Services contract',
+  },
+  { date: 'Oct 1 – 14', id: 'license', status: 'paid', title: 'License' },
+] as const
+
+export function ContractSubItems() {
+  return contracts.map(({ date, id, status, title }) => (
+    <RecordGroupCollapsibleItem
+      key={id}
+      meta={
+        <span className="flex items-center gap-2">
+          <StatusBadge status={installmentStatuses[status].status}>
+            {installmentStatuses[status].label}
+          </StatusBadge>
+          {date}
+        </span>
+      }
+      title={title}
+    >
+      {contractInstallments.map((installment) => (
+        <RecordGroupItem
+          key={installment.id}
+          leading={<HashIcon aria-hidden />}
+          title={installment.title}
+        />
+      ))}
+    </RecordGroupCollapsibleItem>
+  ))
 }
 
 export const historyFooter = <Button variant="secondary">View history</Button>

@@ -73,6 +73,10 @@
     {
       "id": "RecordPropertyValue",
       "from": "@tc96/patterns"
+    },
+    {
+      "id": "SingleShellSections",
+      "from": "@tc96/patterns"
     }
   ],
   "edges": [
@@ -200,6 +204,12 @@
       "parent": "RecordProperties",
       "child": "RecordPropertyValue",
       "slot": "render",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SingleShell",
+      "child": "SingleShellSections",
+      "slot": "children",
       "cardinality": "one"
     }
   ],

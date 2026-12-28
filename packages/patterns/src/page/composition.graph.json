@@ -6,6 +6,10 @@
       "from": "@tc96/patterns"
     },
     {
+      "id": "SingleShellSections",
+      "from": "@tc96/patterns"
+    },
+    {
       "id": "PageFrame",
       "from": "@tc96/patterns"
     },
@@ -18,6 +22,12 @@
     {
       "parent": "SingleShell",
       "child": "PageFrame",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SingleShell",
+      "child": "SingleShellSections",
       "slot": "children",
       "cardinality": "one"
     },

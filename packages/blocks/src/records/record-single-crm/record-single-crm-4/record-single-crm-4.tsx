@@ -1,6 +1,7 @@
 'use client'
 
 import { SingleShell } from '@tc96/patterns/page/composition/single-shell/single-shell'
+import { SingleShellSections } from '@tc96/patterns/page/composition/single-shell-sections/single-shell-sections'
 import { RecordGroupView } from '@tc96/patterns/record-group/composition/record-group-view/record-group-view'
 import { RecordProperties } from '@tc96/patterns/record-properties/composition/record-properties/record-properties'
 import { Separator } from '@tc96/primitives/separator'
@@ -118,7 +119,7 @@ export function RecordSingleCrm4({
         notes={props.notes}
         pending={pending}
       />
-      <div className="flex flex-col gap-4 pt-4">
+      <SingleShellSections>
         <RecordSingleAttention {...nextStep} labels={labels} />
         <RecordSingleSummary place="body">{summary}</RecordSingleSummary>
         <RecordSingleActivity
@@ -134,7 +135,7 @@ export function RecordSingleCrm4({
           schema={schemas.activity}
           viewer={viewer}
         />
-      </div>
+      </SingleShellSections>
     </SingleShell>
   )
 }

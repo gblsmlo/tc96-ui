@@ -1,6 +1,6 @@
 # Record group pattern
 
-A controlled, collapsible group of rows for record surfaces: `RecordGroup` (the shell: a titled `section` with a `count`, an `actions` slot for its commands, the `loading`, `empty` and `error` states and a `footer`), `RecordGroupRow` (a label, an optional leading icon and a value), `RecordGroupItem` (a list row: an icon, a title, a text and controls, which opens as a link or a button), `RecordGroupSubgroup` (a collapsible subitem inside a group), `RecordGroupMetrics` and `RecordGroupMetric` (a grid of indicator tiles) `RecordGroupAction` (a command: an icon button, or a text button without `icon`), `RecordGroupActionMenu` (the same button opening a menu), `RecordGroupFilter` (the filter and sort popover, built from the `ViewSettings` parts) and `RecordGroupView`, which builds a whole group from a schema made with `defineRecordGroup` and a value (decided by the owner on 2026-12-06, after the view settings schema). The consumer passes the rows, the copy, the link targets and the collapse state when it wants to control it. The pattern never fetches, navigates, edits a value or ships CSS; its only state is the uncontrolled collapse.
+A controlled, collapsible group of rows for record surfaces: `RecordGroup` (the shell: a titled `section` with a `count`, an `actions` slot for its commands, the `loading`, `empty` and `error` states and a `footer`), `RecordGroupRow` (a label, an optional leading icon and a value), `RecordGroupItem` (a list row: an icon, a title, a text and controls, which opens as a link or a button), `RecordGroupCollapsibleItem` (a list row that folds its sub-items), `RecordGroupSubgroup` (a titled, collapsible part of a group), `RecordGroupMetrics` and `RecordGroupMetric` (a grid of indicator tiles) `RecordGroupAction` (a command: an icon button, or a text button without `icon`), `RecordGroupActionMenu` (the same button opening a menu), `RecordGroupFilter` (the filter and sort popover, built from the `ViewSettings` parts) and `RecordGroupView`, which builds a whole group from a schema made with `defineRecordGroup` and a value (decided by the owner on 2026-12-06, after the view settings schema). The consumer passes the rows, the copy, the link targets and the collapse state when it wants to control it. The pattern never fetches, navigates, edits a value or ships CSS; its only state is the uncontrolled collapse.
 
 ## Map
 
@@ -13,6 +13,7 @@ A controlled, collapsible group of rows for record surfaces: `RecordGroup` (the 
 | `composition/record-group-item/` | `RecordGroupItem` on Base UI `useRender` and its barrel |
 | `composition/record-group-metrics/` | `RecordGroupMetrics`, the tile grid, and its barrel |
 | `composition/record-group-metric/` | `RecordGroupMetric` on the COSS `Card` and the ui `Gauge` and its barrel |
+| `composition/record-group-collapsible-item/` | `RecordGroupCollapsibleItem`, a `RecordGroupItem` on the COSS `Collapsible`, and its barrel |
 | `composition/record-group-subgroup/` | `RecordGroupSubgroup` on the COSS `Collapsible` and its barrel |
 | `composition/record-group-filter/` | `RecordGroupFilter` on the COSS `Menu` and `Button`, and its barrel |
 | `composition/record-group-view/` | `RecordGroupView`, the schema renderer over the parts above, and its barrel |
@@ -90,6 +91,7 @@ Items:
 - `actionsOnHover` of `RecordGroup` hides the commands of the header until the group is hovered or focused, for a page with many groups that share one menu.
 - `active` and `trailingOnHover` of `RecordGroupItem` are for a list of links to pages, such as the conversations of `chat-conversation-2`: the active row keeps the hover background and its link carries `aria-current="page"`; the controls stay visible on a touch screen, and with focus or an open menu.
 - `leading` of `RecordGroupItem` sizes only a direct `svg` child (`[&>svg]:size-4`), so a `Checkbox` or an `IconFrame` in `leading` keeps its own icon size.
+- `RecordGroupCollapsibleItem` is for a record that holds others (an ad set and its ads; owner, 2026-12-27), and `RecordGroupSubgroup` for a named part of the group, such as a schema section. It is a `RecordGroupItem`, so it shares its row, hover and `meta`; the chevron takes the place of `leading`, the sub-items align under the title, it starts closed and it shows no count of them (owner, 2026-12-27). In a schema list it is an item with `items`.
 
 Subgroups:
 

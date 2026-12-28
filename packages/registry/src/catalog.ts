@@ -479,6 +479,34 @@ export const blockCatalog = {
     description: 'Creates an event, with one labeled row per property.',
     domain: 'calendar',
   },
+  'record-dialog-campaigns-1': {
+    category: 'records',
+    title: 'Campaign Dialog',
+    description:
+      'Creates a campaign in three steps: identification, period and budget, and destination.',
+    domain: 'marketing',
+  },
+  'record-dialog-campaigns-2': {
+    category: 'records',
+    title: 'Ad Set Dialog',
+    description:
+      'Creates an ad set of a campaign, with its own period and an optional budget.',
+    domain: 'marketing',
+  },
+  'record-dialog-campaigns-3': {
+    category: 'records',
+    title: 'Ad Dialog',
+    description:
+      'Creates an ad inside an ad set, with its status and the address it opens.',
+    domain: 'marketing',
+  },
+  'record-dialog-campaigns-4': {
+    category: 'records',
+    title: 'Lead Form Dialog',
+    description:
+      'Adds a lead form to a campaign: an own form, one on another site or the native one of the platform.',
+    domain: 'marketing',
+  },
   'record-dialog-contacts-1': {
     category: 'records',
     title: 'Contact Dialog',
@@ -679,6 +707,13 @@ export const blockCatalog = {
       'The properties of a project, as plain values to read and edit.',
     domain: 'projects',
   },
+  'record-single-campaigns-1': {
+    category: 'records',
+    title: 'Campaign Page',
+    description:
+      'The page of one campaign: its structure (ad sets with their ads, and lead forms) and activity, with a card of its numbers, the budget and the destination in the sidebar.',
+    domain: 'marketing',
+  },
   'record-single-contacts-1': {
     category: 'records',
     title: 'Person Page',
@@ -802,6 +837,20 @@ export const blockCatalog = {
     description:
       'KPIs, a supply forecast, a queue of actions and a crew table with coverage progress.',
     domain: 'team',
+  },
+  'campaign-widget-1': {
+    category: 'widgets',
+    title: 'Campaign Numbers Widget',
+    description:
+      'A card with what one campaign brought and what it cost: leads, signed contracts and conversion, over the amount spent and the cost of each lead and contract.',
+    domain: 'marketing',
+  },
+  'campaign-widget-2': {
+    category: 'widgets',
+    title: 'Campaign Number Cards',
+    description:
+      'A card with what one campaign brought and what it cost as six tiles, one with an icon per number and two per row.',
+    domain: 'marketing',
   },
   'crm-widget-1': {
     category: 'widgets',
@@ -1250,6 +1299,13 @@ export const blockCatalog = {
     title: 'Meta Ads Structure',
     description:
       'The campaigns of a Meta ad account with their ad sets and ads, each level with its own settings and metrics.',
+    domain: 'marketing',
+  },
+  'campaigns-3': {
+    category: 'data',
+    title: 'Campaign Leads And Contracts',
+    description:
+      'The campaigns of a business on any platform, with status, period, budget and the leads and signed contracts each one brought.',
     domain: 'marketing',
   },
   projects: {
