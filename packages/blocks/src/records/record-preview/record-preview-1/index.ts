@@ -1,4 +1,8 @@
 export {
+  type RecordPreview1CampaignSchema,
+  recordPreview1CampaignSchema,
+} from './campaign-schema-ui'
+export {
   type RecordPreview1DetailsSchema,
   recordPreview1DetailsSchema,
 } from './details-schema-ui'
