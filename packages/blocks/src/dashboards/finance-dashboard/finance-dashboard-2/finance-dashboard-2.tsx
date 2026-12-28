@@ -373,7 +373,6 @@ export function FinanceDashboard2({
                               labels={labels.trend}
                               lowerIsBetter
                               value={category.change}
-                              variant="plain"
                             />
                           )}
                         </TableCell>

@@ -23,8 +23,8 @@
       "from": "@tc96/primitives/button"
     },
     {
-      "id": "Badge",
-      "from": "@tc96/primitives/badge"
+      "id": "StatusBadge",
+      "from": "@tc96/patterns"
     }
   ],
   "edges": [
@@ -54,7 +54,7 @@
     },
     {
       "parent": "Collection",
-      "child": "Badge",
+      "child": "StatusBadge",
       "slot": "children",
       "cardinality": "many"
     }

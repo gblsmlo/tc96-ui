@@ -1,6 +1,6 @@
-import { WarningIcon, WarningOctagonIcon } from '@phosphor-icons/react'
 import { formatDate, parseDayOrInstant } from '@tc96/core/helpers/date'
 import type { CollectionCellProps } from '@tc96/patterns/collection/parts'
+import { StatusBadge } from '@tc96/patterns/status-badge/components/status-badge'
 import { Badge } from '@tc96/primitives/badge'
 import {
   Meter,
@@ -40,10 +40,7 @@ const limitUseText = ({ options, record, texts }: CreditCardCell): string =>
     .replace('{used}', options.formatAmount(record.usedCents))
     .replace('{limit}', options.formatAmount(record.limitCents))
 
-const levelBadge = {
-  near: { Icon: WarningIcon, variant: 'warning' },
-  over: { Icon: WarningOctagonIcon, variant: 'error' },
-} as const
+const levelStatus = { near: 'warning', over: 'error' } as const
 
 /** The mark of a card near or over its limit: its own icon and words, so the color is not what tells them apart. A card far from the limit has none. */
 function CreditCardLimitLevelMark({
@@ -56,17 +53,15 @@ function CreditCardLimitLevelMark({
   texts: CreditCardCell['texts']
 }>) {
   if (level === 'ok') return null
-  const { Icon, variant } = levelBadge[level]
   return (
-    <Badge
+    <StatusBadge
       className="shrink-0"
       data-level={level}
       data-slot="credit-card-limit-level"
-      variant={variant}
+      status={levelStatus[level]}
     >
-      <Icon aria-hidden="true" />
       {texts.limitLevels[level]}
-    </Badge>
+    </StatusBadge>
   )
 }
 

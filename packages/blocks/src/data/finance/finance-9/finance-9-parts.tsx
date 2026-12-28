@@ -3,7 +3,7 @@ import {
   type CollectionCellProps,
   defineCollectionParts,
 } from '@tc96/patterns/collection/parts'
-import { Badge } from '@tc96/primitives/badge'
+import { StatusBadge } from '@tc96/patterns/status-badge/components/status-badge'
 import { DataSelect } from '../../shared/properties/data-properties'
 import {
   financeDefaultOptions,
@@ -33,9 +33,9 @@ function PurchaseTitleCell({ record, texts }: PurchaseCell) {
     <span className="flex min-w-0 items-center gap-2">
       <span className="min-w-0 truncate font-medium">{record.title}</span>
       {record.disputed ? (
-        <Badge className="shrink-0" variant="warning">
+        <StatusBadge className="shrink-0" status="warning">
           {texts.disputed}
-        </Badge>
+        </StatusBadge>
       ) : null}
     </span>
   )
