@@ -2,6 +2,7 @@ import {
   RecordGroup,
   RecordGroupAction,
   RecordGroupActionMenu,
+  RecordGroupCollapsibleItem,
   RecordGroupFilter,
   RecordGroupItem,
   RecordGroupMetric,
@@ -20,6 +21,7 @@ const meta = preview.meta({
   subcomponents: {
     RecordGroupAction,
     RecordGroupActionMenu,
+    RecordGroupCollapsibleItem,
     RecordGroupFilter,
     RecordGroupItem,
     RecordGroupMetric,

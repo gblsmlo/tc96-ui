@@ -5,6 +5,7 @@ import {
   ContractMetrics,
   ContractRows,
   historyFooter,
+  ContractSubItems,
   InstallmentsListGroup,
   RecordGroupCanvas,
   recordGroupArgs,
@@ -30,6 +31,16 @@ export const List = meta.story({
     title: 'Installments',
   },
   render: (args) => <InstallmentsListGroup {...args} />,
+})
+
+/** For records that hold other records: each row folds its own, closed at first, with the status before the date. */
+export const ListWithSubItems = meta.story({
+  args: {
+    children: <ContractSubItems />,
+    chevron: 'start',
+    count: 2,
+    title: 'Contracts',
+  },
 })
 
 /** For figures the user compares at a glance. */

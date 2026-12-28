@@ -271,6 +271,8 @@ export interface RecordGroupListItem {
   readonly checkDisabled?: boolean
   /** Shows a spinner in place of the icon and locks the checkbox and the actions. */
   readonly pending?: boolean
+  /** Folds these items under this one, closed at first: its title opens them instead of the item, and a chevron takes the place of the icon, the avatar and the checkbox. An empty list shows `labels.itemEmpty`. */
+  readonly items?: readonly Omit<RecordGroupListItem, 'items' | 'section'>[]
   /** The id of the schema section that holds the item. */
   readonly section?: string
 }
