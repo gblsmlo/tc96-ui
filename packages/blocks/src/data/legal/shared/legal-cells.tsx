@@ -219,7 +219,6 @@ export function LegalNumberCell({
       className="tabular-nums"
       copyable
       labels={{ copy: texts.copyNumber, fallback: texts.noValue }}
-      trailingVisibility="always"
       value={record.number}
       variant="plain"
     />

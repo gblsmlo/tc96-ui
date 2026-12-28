@@ -8,8 +8,10 @@ import {
   type PropertySurfaceProps,
   type PropertyVariant,
 } from '../../shared/property-surface'
-
-export type IconLabelPropertyTrailingVisibility = 'always' | 'hover'
+import {
+  PropertyTrailing,
+  type PropertyTrailingVisibility,
+} from '../../shared/property-trailing'
 
 export interface IconLabelPropertyProps {
   label: ReactNode
@@ -21,7 +23,8 @@ export interface IconLabelPropertyProps {
   muted?: boolean
   render?: PropertySurfaceProps['render']
   trailing?: ReactNode
-  trailingVisibility?: IconLabelPropertyTrailingVisibility
+  /** `hover` hides `trailing` until the property is hovered or focused by keyboard; a touch screen always shows it. By default `hover` on `plain` and `always` on `badge`. */
+  trailingVisibility?: PropertyTrailingVisibility
   variant?: PropertyVariant
 }
 
@@ -35,11 +38,9 @@ export function IconLabelProperty({
   muted = false,
   render,
   trailing,
-  trailingVisibility = 'always',
   variant = 'badge',
+  trailingVisibility = variant === 'plain' ? 'hover' : 'always',
 }: Readonly<IconLabelPropertyProps>) {
-  const hidesTrailing = Boolean(trailing) && trailingVisibility === 'hover'
-
   return (
     <PropertySurface
       aria-label={
@@ -47,7 +48,7 @@ export function IconLabelProperty({
           ? `${ariaLabel}: ${typeof label === 'string' ? label : ''}`.trim()
           : undefined
       }
-      className={cn('max-w-full', hidesTrailing && 'group/property', className)}
+      className={cn('max-w-full', trailing && 'group/property', className)}
       muted={muted}
       render={render}
       {...(trailing && ariaLabel ? { role: 'group' } : {})}
@@ -62,16 +63,9 @@ export function IconLabelProperty({
         />
       ) : null}
       <span className="truncate">{label}</span>
-      {hidesTrailing ? (
-        <span
-          className="pointer-coarse:opacity-100 flex shrink-0 self-stretch items-center opacity-0 transition-opacity group-focus-within/property:opacity-100 group-hover/property:opacity-100"
-          data-slot="property-trailing"
-        >
-          {trailing}
-        </span>
-      ) : (
-        trailing
-      )}
+      <PropertyTrailing visibility={trailingVisibility}>
+        {trailing}
+      </PropertyTrailing>
     </PropertySurface>
   )
 }

@@ -1,9 +1,11 @@
-import { afterEach, expect, test } from 'bun:test'
+import { afterEach, expect, spyOn, test } from 'bun:test'
 import type { ReactElement } from 'react'
 
 await import('../../test/dom')
 
-const { cleanup, render, within } = await import('@testing-library/react')
+const { cleanup, fireEvent, render, waitFor, within } =
+  await import('@testing-library/react')
+const clipboard = await import('@tc96/core/helpers/clipboard')
 const { TextProperty } = await import('./text-property')
 
 afterEach(cleanup)
@@ -38,6 +40,28 @@ test('copy is a button inside the named group, and leaves with the value', () =>
   const empty = draw(<TextProperty {...text} copyable value="" />)
   expect(empty.getByText('No email')).toBeDefined()
   expect(empty.queryByRole('button')).toBeNull()
+})
+
+test('a copy is confirmed only when the clipboard takes it', async () => {
+  const write = spyOn(clipboard, 'copyToClipboard')
+  try {
+    const button = draw(<TextProperty {...text} copyable />).getByRole(
+      'button',
+      { name: 'Copy email' },
+    )
+
+    write.mockReturnValueOnce(Promise.reject(new Error('denied')))
+    fireEvent.click(button)
+    await Promise.resolve()
+    expect(button.hasAttribute('data-copied')).toBe(false)
+
+    write.mockReturnValueOnce(Promise.resolve())
+    fireEvent.click(button)
+    await waitFor(() => expect(button.dataset.copied).toBe('true'))
+    expect(write).toHaveBeenLastCalledWith('ana@example.com')
+  } finally {
+    write.mockRestore()
+  }
 })
 
 test('an empty value shows the fallback', () => {
