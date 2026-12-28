@@ -82,8 +82,12 @@ export function Wizard({
         previous,
       }}
     >
-      <View className={cn('gap-4', className)} {...props}>
-        <View aria-label={label} className="flex-row gap-1.5" role="tablist">
+      <View className={cn('gap-6', className)} {...props}>
+        <View
+          aria-label={label}
+          className="-my-2 flex-row gap-1.5"
+          role="tablist"
+        >
           {steps.map((step, position) => (
             <Pressable
               accessibilityState={{
@@ -108,7 +112,7 @@ export function Wizard({
         </View>
         {current ? (
           <View accessible className="gap-1" ref={heading} role="heading">
-            <Text family="heading" size="xl" weight="bold">
+            <Text family="heading" size="lg" weight="semibold">
               {current.title}
             </Text>
             {current.description ? (

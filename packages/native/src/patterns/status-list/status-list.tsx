@@ -67,7 +67,7 @@ export function RecordStatusItem({
   return (
     <View
       className={cn(
-        'min-h-11 flex-row items-center gap-3 px-3 py-1.5',
+        'min-h-10 flex-row items-center gap-3 px-3 py-1',
         status === 'failed' && 'bg-destructive/8 dark:bg-destructive/16',
         className,
       )}
@@ -76,7 +76,7 @@ export function RecordStatusItem({
     >
       <View accessible className="flex-1 flex-row gap-3">
         <StatusMark status={status} />
-        <View className="flex-1">
+        <View className="flex-1 flex-row flex-wrap gap-x-2">
           <Text size="sm" weight="medium">
             {title}
           </Text>

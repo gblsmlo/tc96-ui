@@ -108,7 +108,7 @@ export function ChatTypingIndicator({
     >
       <View
         aria-hidden
-        className="flex-row gap-1 rounded-2xl rounded-es-md bg-foreground/4 px-3 py-3.5"
+        className="flex-row gap-1 rounded-2xl rounded-es-md bg-muted/72 px-3 py-3.5"
       >
         {dots.map((dot) => (
           <Animated.View
@@ -149,16 +149,16 @@ export function ChatStatusBar({
   return (
     <View
       className={cn(
-        'flex-row items-center gap-3 border-border border-y bg-muted/72 px-4 py-2.5',
+        'flex-row items-center gap-3 border-border border-y bg-muted/72 px-5 py-2.5',
         className,
       )}
       {...props}
     >
-      <View accessible aria-live="polite" className="flex-1">
-        <Text size="sm" weight="medium">
+      <View accessible aria-live="polite" className="flex-1 gap-1">
+        <Text size="xs" weight="medium">
           {title}
         </Text>
-        <Text foreground="muted" size="sm">
+        <Text foreground="muted" size="xs">
           {description}
         </Text>
       </View>

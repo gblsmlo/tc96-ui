@@ -38,7 +38,7 @@ export function BottomSheet({
           <View
             accessibilityViewIsModal
             className={cn(
-              'max-h-4/5 overflow-hidden rounded-t-2xl border-border border-t bg-popover',
+              'max-h-4/5 overflow-hidden rounded-t-2xl border-border border-t bg-popover shadow-(shadow:--popover-shadow)',
               className,
             )}
             onAccessibilityEscape={onClose}

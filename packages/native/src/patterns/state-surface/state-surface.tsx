@@ -13,12 +13,13 @@ import {
   EmptyTitle,
 } from '../../components/empty'
 import { IconTile } from '../../internal/icon-tile'
+import { TextClassContext } from '../../internal/text-class-context'
 
 export interface StateSurfaceProps extends Omit<EmptyProps, 'children'> {
   /** Buttons in a row under the text. */
   actions?: React.ReactNode
   description: React.ReactNode
-  /** An icon, drawn in a frame above the title. Without it there is no frame. */
+  /** An icon, drawn in a frame above the title. Without it there is no frame. A `Text` with `foreground="inherit"` takes the color of the kind. */
   icon?: React.ReactNode
   /** Why the data is not there. It sets the role and the color of the frame. */
   kind: StateSurfaceContractKind
@@ -55,7 +56,13 @@ export function StateSurface({
                   : 'size-14 bg-muted/60'
               }
             >
-              {icon}
+              <TextClassContext.Provider
+                value={
+                  role === 'alert' ? 'text-destructive' : 'text-foreground'
+                }
+              >
+                {icon}
+              </TextClassContext.Provider>
             </IconTile>
           </EmptyMedia>
         ) : null}

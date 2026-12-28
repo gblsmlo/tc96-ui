@@ -8,10 +8,9 @@ import type * as React from 'react'
 import { Pressable, TextInput, View, type ViewProps } from 'react-native'
 import { Checkbox } from '../../components/checkbox'
 import { Text } from '../../components/text'
-import { Divided } from '../../internal/divided'
 
 const frameClasses: Record<ChecklistContractVariant, string> = {
-  card: 'rounded-lg border border-border bg-card px-3',
+  card: 'rounded-lg border border-border bg-card px-3 shadow-(shadow:--card-shadow)',
   plain: '',
 }
 
@@ -60,15 +59,17 @@ export function Checklist({
   return (
     <View className={cn('gap-2', className)} {...props}>
       {title ? (
-        <View className="flex-row items-center gap-1.5">
+        <View className="flex-row items-center gap-2">
           <Text className="shrink" role="heading" size="sm" weight="medium">
             {title}
           </Text>
           {items.length > 0 ? (
-            <Text
-              foreground="muted"
-              size="sm"
-            >{`${done}/${items.length}`}</Text>
+            <View className="rounded-full bg-muted px-1.5 py-0.5">
+              <Text
+                foreground="muted"
+                size="xs"
+              >{`${done}/${items.length}`}</Text>
+            </View>
           ) : null}
         </View>
       ) : null}
@@ -77,48 +78,43 @@ export function Checklist({
         className={frameClasses[variant]}
         role="list"
       >
-        <Divided>
-          {items.map((item) => (
-            <ChecklistRow
-              actions={itemActions?.(item)}
-              item={item}
-              key={item.id}
-              onCompletionChange={(completed) =>
-                onItemCompletionChange(item.id, completed)
-              }
-              onPress={onItemPress ? () => onItemPress(item) : undefined}
-              readOnly={readOnly}
+        {items.map((item) => (
+          <ChecklistRow
+            actions={itemActions?.(item)}
+            item={item}
+            key={item.id}
+            onCompletionChange={(completed) =>
+              onItemCompletionChange(item.id, completed)
+            }
+            onPress={onItemPress ? () => onItemPress(item) : undefined}
+            readOnly={readOnly}
+          />
+        ))}
+        {readOnly ? null : (
+          <View className="min-h-11 flex-row items-center gap-2">
+            <View
+              aria-hidden
+              className="size-4.5 rounded-[4px] border border-input bg-background opacity-64 dark:bg-input/32"
             />
-          ))}
-          {readOnly ? null : (
-            <View className="min-h-11 flex-row items-center gap-3">
-              <View
-                aria-hidden
-                className="size-4.5 items-center justify-center"
-              >
-                <View className="absolute h-0.5 w-3 rounded-full bg-muted-foreground" />
-                <View className="absolute h-3 w-0.5 rounded-full bg-muted-foreground" />
-              </View>
-              <TextInput
-                aria-label={newItemPlaceholder}
-                className={cn(
-                  'min-h-11 flex-1 py-0 text-[16px] text-foreground',
-                  creating && 'opacity-64',
-                )}
-                enterKeyHint="done"
-                onChangeText={onNewItemTitleChange}
-                onSubmitEditing={() => {
-                  const text = newItemTitle.trim()
-                  if (text && !creating) onCreate(text, false)
-                }}
-                placeholder={newItemPlaceholder}
-                placeholderTextColorClassName="accent-muted-foreground/72"
-                submitBehavior="submit"
-                value={newItemTitle}
-              />
-            </View>
-          )}
-        </Divided>
+            <TextInput
+              aria-label={newItemPlaceholder}
+              className={cn(
+                'min-h-11 flex-1 py-0 text-[16px] text-foreground',
+                creating && 'opacity-64',
+              )}
+              enterKeyHint="done"
+              onChangeText={onNewItemTitleChange}
+              onSubmitEditing={() => {
+                const text = newItemTitle.trim()
+                if (text && !creating) onCreate(text, false)
+              }}
+              placeholder={newItemPlaceholder}
+              placeholderTextColorClassName="accent-muted-foreground/72"
+              submitBehavior="submit"
+              value={newItemTitle}
+            />
+          </View>
+        )}
       </View>
     </View>
   )
@@ -142,7 +138,7 @@ function ChecklistRow({
   const opens = Boolean(onPress)
 
   return (
-    <View className="min-h-11 flex-row items-center gap-3" role="listitem">
+    <View className="min-h-11 flex-row items-center gap-2" role="listitem">
       <Checkbox
         aria-label={title}
         checked={completed}

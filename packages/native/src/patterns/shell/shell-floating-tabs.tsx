@@ -72,7 +72,7 @@ function FloatingBar({
       }}
     >
       <View
-        className="w-full max-w-md flex-row gap-1 rounded-2xl border border-border bg-popover p-1 shadow-lg"
+        className="w-full max-w-md flex-row gap-1 rounded-2xl border border-border bg-popover p-1 shadow-(shadow:--popover-shadow)"
         onLayout={({ nativeEvent }) => setBarHeight(nativeEvent.layout.height)}
         role="tablist"
       >

@@ -1,4 +1,4 @@
-import { colorTokens } from '@tc96/tokens'
+import { colorTokens, shadowTokens } from '@tc96/tokens'
 import palette from 'tailwindcss/colors'
 import { presetTokens, type ThemePreset } from '../src'
 
@@ -48,6 +48,15 @@ export function resolveColor(
     .join('')}`
 }
 
+/** A shadow with each of its colors as `#rrggbbaa`. */
+export const resolveShadow = (
+  value: string,
+  tokens: Record<string, string>,
+): string =>
+  value.replace(/(?:--alpha|[\w-]+)\((?:[^()]|\([^()]*\))*\)/g, (color) =>
+    resolveColor(color, tokens),
+  )
+
 /** `0.625rem` as the number of points a React Native style takes. */
 export function resolveLength(value: string): number {
   const [, amount, unit] = /^([\d.]+)(rem|px)$/.exec(value) ?? []
@@ -67,6 +76,12 @@ export function nativeTheme(
       colorTokens.map((token) => [
         `--color-${token}`,
         resolveColor(tokens[token] ?? '', tokens),
+      ]),
+    ),
+    ...Object.fromEntries(
+      shadowTokens.map((token) => [
+        `--${token}`,
+        resolveShadow(tokens[token] ?? 'none', tokens),
       ]),
     ),
     '--radius-sm': Math.max(radius - 4, 0),

@@ -1,6 +1,11 @@
 import { expect, test } from 'bun:test'
 import { defaultPreset, presets } from '../src'
-import { nativeTheme, resolveColor, resolveLength } from './native-theme'
+import {
+  nativeTheme,
+  resolveColor,
+  resolveLength,
+  resolveShadow,
+} from './native-theme'
 
 test('resolves a reference to the Tailwind palette and to another token', () => {
   expect(resolveColor('var(--color-white)', {})).toBe('#ffffff')
@@ -17,6 +22,15 @@ test('mixes two colors', () => {
   expect(
     resolveColor('color-mix(in srgb, #ffffff 50%, var(--color-black))', {}),
   ).toBe('#808080')
+})
+
+test('resolves the color of each layer of a shadow', () => {
+  expect(
+    resolveShadow(
+      '0 1px 2px 0 color-mix(in oklab, var(--shadow-color) 50%, transparent), 0 2px 4px -1px var(--shadow-color)',
+      { 'shadow-color': '#000000' },
+    ),
+  ).toBe('0 1px 2px 0 #00000080, 0 2px 4px -1px #000000')
 })
 
 test('refuses a token without a color', () => {
@@ -37,6 +51,7 @@ test('every preset has a final value for every variable in both modes', () => {
     for (const [name, value] of Object.entries({ ...light, ...dark }))
       if (name.startsWith('--color-'))
         expect(value).toMatch(/^#(?:[\da-f]{6}|[\da-f]{8})$/)
+      else if (name.endsWith('-shadow')) expect(value).not.toContain('(')
       else expect(value).toBeGreaterThanOrEqual(0)
   }
 })

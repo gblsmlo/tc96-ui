@@ -59,9 +59,9 @@ export function Checkbox({
         'size-4.5 shrink-0 items-center justify-center rounded-[4px] border',
         filled
           ? 'border-primary bg-primary'
-          : 'border-input bg-background dark:bg-input/32',
+          : 'border-input bg-background shadow-(shadow:--input-shadow) dark:bg-input/32',
         invalid && 'border-destructive/36',
-        disabled && 'opacity-64',
+        disabled && 'opacity-64 shadow-none',
         className,
       )}
       hitSlop={touchInset(18)}
