@@ -27,24 +27,24 @@ export type CustomerConversation2Note = ConversationNote
 export type CustomerConversation2View = ConversationView
 
 export interface CustomerConversation2Labels extends ConversationLabels {
-  hideDetails: string
-  hideList: string
-  showDetails: string
-  showList: string
+  collapseDetails: string
+  collapseList: string
+  expandDetails: string
+  expandList: string
 }
 
 export interface CustomerConversation2Props<
   S extends RecordPreviewDefinition = CustomerConversation2Schema,
 > extends Omit<ConversationInboxProps<S>, 'labels'> {
-  /** Whether the details start open, without `detailsOpen`. Defaults to `true`. */
+  /** Whether the details start expanded, without `detailsOpen`. Defaults to `true`. */
   defaultDetailsOpen?: boolean
-  /** Whether the list starts open, without `listOpen`. Defaults to `true`. */
+  /** Whether the list starts expanded, without `listOpen`. Defaults to `true`. */
   defaultListOpen?: boolean
-  /** Controls whether the details show beside the conversation; in a narrow space they open as a modal preview, which does not change it. */
+  /** Controls whether the details are expanded beside the conversation; with `false` a rail keeps the icon of each tab. In a narrow space they open as a modal preview, which does not change it. */
   detailsOpen?: boolean
   /** Overrides the default English texts. */
   labels?: Partial<CustomerConversation2Labels>
-  /** Controls whether the list shows beside the conversation; in a narrow space it opens in a sheet, which does not change it. */
+  /** Controls whether the list is expanded beside the conversation; with `false` a dock keeps the avatars. In a narrow space it opens in a sheet, which does not change it. */
   listOpen?: boolean
   /** Called with the next state of the details; save it and pass it back as `defaultDetailsOpen` or `detailsOpen`. */
   onDetailsOpenChange?: (open: boolean) => void

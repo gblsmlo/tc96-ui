@@ -83,7 +83,7 @@ layout, by decision of the owner (2026-12-26). `tasks-1` takes back a number tha
 had left the catalog the same day, against `BLOCK-08`.
 
 `customer-conversation-1` (fixed panels) and `customer-conversation-2` (panels
-that hide) also differ only in layout, against `BLOCK-10`, by decision of the
+that collapse) also differ only in layout, against `BLOCK-10`, by decision of the
 owner (2026-12-27).
 
 ## Skills

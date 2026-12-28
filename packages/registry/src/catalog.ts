@@ -64,7 +64,7 @@ export const blockCatalog = {
     category: 'application',
     title: 'Customer Support Inbox With Collapsible Panels',
     description:
-      'The support inbox with a button on each side of the header that hides or shows the conversations and the contact details, so the open conversation takes the space.',
+      'The support inbox with panels that collapse: the conversations to a floating dock of avatars and the contact details to a rail of icons, so the open conversation takes the space.',
     domain: 'support',
   },
   'flow-1': {
