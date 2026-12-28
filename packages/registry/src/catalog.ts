@@ -259,6 +259,18 @@ export const blockCatalog = {
     description:
       'The e-mail, the open sessions and the account actions, such as deleting it.',
   },
+  'settings-account-5': {
+    category: 'settings',
+    title: 'Credit Balance Settings',
+    description:
+      'The credit balance, auto-reload and the credit grants; unlike `settings-account-2`, it is about prepaid money, not the plan.',
+  },
+  'settings-account-6': {
+    category: 'settings',
+    title: 'Usage By Period Settings',
+    description:
+      'The cost of a billing period, by day and by product; unlike `settings-account-2`, it shows cost over time, not limits.',
+  },
   'settings-catalog-1': {
     category: 'settings',
     title: 'Tag Settings',
@@ -418,6 +430,18 @@ export const blockCatalog = {
     title: 'Privacy Settings',
     description:
       'Privacy controls in rows, each with a switch or an action button.',
+  },
+  'settings-security-2': {
+    category: 'settings',
+    title: 'Sign-In Security Settings',
+    description:
+      'The password, two-factor methods, recovery codes and passkeys of an account; unlike `settings-security-1`, its rows are sign-in methods, not privacy controls.',
+  },
+  'settings-security-3': {
+    category: 'settings',
+    title: 'Active Session Settings',
+    description:
+      'The devices signed in now, each with a revoke button; unlike `settings-security-2`, it lists sessions, not ways to sign in.',
   },
   'settings-workspace-1': {
     category: 'settings',

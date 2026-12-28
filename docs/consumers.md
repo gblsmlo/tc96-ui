@@ -97,7 +97,7 @@ The `blocks` alias only needs to resolve when you install a block. When `helpers
 
 ## Blocks
 
-210 blocks. A block is installed and then edited. It lands in `blocks/<category>/<group>/<block>`, where the group is its name without the number, and is imported from its own folder:
+222 blocks. A block is installed and then edited. It lands in `blocks/<category>/<group>/<block>`, where the group is its name without the number, and is imported from its own folder:
 
 ```bash
 npx @tc96/cli add login-1 jobs-1
@@ -129,16 +129,16 @@ import { Jobs1 } from '@tc96/blocks/application/jobs/jobs-1'
 - `reset-password-1` Reset Password · `reset-password-2` Reset Password With Expiry · `reset-password-6` Split Reset Password
 - `signup-1` Card Sign Up · `signup-2` Minimal Sign Up · `signup-3` Trial Sign Up · `signup-6` Split Sign Up
 
-### Settings (33)
+### Settings (37)
 
-- `settings-account-1` Profile Settings · `settings-account-2` Billing Plan Settings · `settings-account-3` Invoice Settings · `settings-account-4` Account Access Settings
+- `settings-account-1` Profile Settings · `settings-account-2` Billing Plan Settings · `settings-account-3` Invoice Settings · `settings-account-4` Account Access Settings · `settings-account-5` Credit Balance Settings · `settings-account-6` Usage By Period Settings
 - `settings-catalog-1` Tag Settings · `settings-catalog-2` SLA Settings · `settings-catalog-3` Automation Rule Settings · `settings-catalog-4` Pipeline Stage Settings · `settings-catalog-5` Project Status Settings · `settings-catalog-6` Next Action Settings · `settings-catalog-7` Loss Reason Settings · `settings-catalog-8` Bank Account Settings · `settings-catalog-9` Finance Category Settings · `settings-catalog-10` Cost Center Settings
 - `settings-integration-1` Webhook Settings · `settings-integration-2` Connected App Settings · `settings-integration-3` API Key Settings · `settings-integration-4` Connections By Type Settings · `settings-integration-5` Integration Event Settings · `settings-integration-6` Integration Gallery Settings · `settings-integration-7` Connector Catalog Settings · `settings-integration-8` API Integration Settings · `settings-integration-9` Connection Switch Settings
 - `settings-module-1` Module Settings
 - `settings-notification-channel-1` Notification Channel Settings · `settings-notification-channel-2` Notification Toggle Settings
 - `settings-preference-1` Interface Preference Settings · `settings-preference-2` Language Preference Settings · `settings-preference-3` Theme Picker Settings
 - `settings-role-permission-1` Role Permission Settings
-- `settings-security-1` Privacy Settings
+- `settings-security-1` Privacy Settings · `settings-security-2` Sign-In Security Settings · `settings-security-3` Active Session Settings
 - `settings-workspace-1` Workspace Settings · `settings-workspace-2` Member Settings
 
 ### Records (54)
