@@ -8,6 +8,7 @@ import { cn } from '@tc96/utils'
 import * as React from 'react'
 import { View, type ViewProps } from 'react-native'
 import { Text } from '../../components/text'
+import { isPart } from '../../internal/parts'
 import { PersonMark } from '../../internal/person-mark'
 
 const LastContext = React.createContext(true)
@@ -69,6 +70,12 @@ export function ActivityItem({
   ...props
 }: ActivityItemProps): React.ReactElement {
   const last = React.useContext(LastContext)
+  const framed = React.Children.toArray(children).some(
+    (child) =>
+      isPart(child, ActivityComment) &&
+      (child as React.ReactElement<ActivityCommentProps>).props.variant ===
+        'card',
+  )
 
   return (
     <View
@@ -79,16 +86,21 @@ export function ActivityItem({
       {last ? null : (
         <View
           aria-hidden
-          className="absolute start-[11.5px] top-9 bottom-1 w-px bg-border"
+          className={cn(
+            'absolute start-[11.5px] bottom-1 w-px bg-border',
+            framed ? 'top-10' : 'top-9',
+          )}
         />
       )}
-      <View className="h-8 w-6 items-center justify-center">
+      <View
+        className={cn('h-8 w-6 items-center justify-center', framed && 'mt-1')}
+      >
         {person ? (
           <PersonMark person={person} size="sm" />
         ) : (
           <View
             aria-hidden
-            className="size-6 items-center justify-center rounded-full bg-muted"
+            className="size-6 items-center justify-center rounded-sm bg-muted"
           >
             {icon}
           </View>
@@ -138,7 +150,10 @@ export function ActivitySentence({
         {parts.map(({ muted, name, text }, index) => (
           <React.Fragment key={name}>
             {index > 0 ? ' ' : null}
-            <Text foreground={muted ? 'muted' : 'base'} size="sm">
+            <Text
+              foreground={muted ? 'muted' : 'base'}
+              size={name === 'time' ? 'xs' : 'sm'}
+            >
               {text}
             </Text>
           </React.Fragment>
@@ -172,18 +187,28 @@ export function ActivityComment({
   const frame = 'rounded-lg border border-border bg-card'
 
   return (
-    <View className={cn(card && frame, className)} {...props}>
+    <View
+      className={cn(
+        card && [frame, 'shadow-(shadow:--card-shadow)'],
+        className,
+      )}
+      {...props}
+    >
       {card ? (
-        <View className="min-h-11 flex-row items-center gap-2 border-border border-b ps-3 pe-1">
-          <Text className="flex-1" size="sm" truncate>
-            <Text size="sm" weight="medium">
-              {actor}
-            </Text>
-            {time ? (
-              <Text foreground="muted" size="sm">{` · ${time}`}</Text>
-            ) : null}
+        <View className="min-h-10 flex-row items-center gap-2 border-border border-b ps-3 pe-1">
+          <Text className="shrink" size="sm" truncate weight="medium">
+            {actor}
           </Text>
-          {actions}
+          {time ? (
+            <Text foreground="muted" size="xs">
+              {time}
+            </Text>
+          ) : null}
+          {actions ? (
+            <View className="ms-auto flex-row items-center gap-1">
+              {actions}
+            </View>
+          ) : null}
         </View>
       ) : (
         <ActivitySentence actor={actor} time={time} verb={verb} />

@@ -70,7 +70,7 @@ export function RecordDialog({
     >
       <KeyboardAvoidingView
         behavior="padding"
-        className="flex-1 bg-background"
+        className="flex-1 bg-popover"
         enabled={Platform.OS === 'android'}
       >
         <View className="flex-row items-center gap-2 border-border border-b px-3 py-2 android:pt-safe-or-2">

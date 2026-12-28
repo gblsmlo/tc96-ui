@@ -53,7 +53,10 @@ export function Card({
     <TextClassContext.Provider value="text-card-foreground">
       <CardLayoutContext.Provider value={layout}>
         <View
-          className={cn('rounded-lg border border-border bg-card', className)}
+          className={cn(
+            'rounded-lg border border-border bg-card shadow-(shadow:--card-shadow)',
+            className,
+          )}
           {...props}
         >
           {children}

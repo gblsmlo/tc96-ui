@@ -142,12 +142,12 @@ export function SelectTrigger({
       // A name replaces the text inside, so the chosen option has to be the value.
       accessibilityValue={name ? { text: select.label } : undefined}
       className={cn(
-        'w-full flex-row items-center justify-between gap-2 rounded-lg border bg-background dark:bg-input/32',
+        'w-full flex-row items-center justify-between gap-2 rounded-lg border bg-background shadow-(shadow:--input-shadow) dark:bg-input/32',
         invalid
           ? 'border-destructive/36 active:border-destructive/64'
           : 'border-input active:border-ring',
         triggerSizes[size],
-        disabled && 'opacity-64',
+        disabled && 'opacity-64 shadow-none',
         className,
       )}
       hitSlop={touchInset(triggerHeights[size])}
@@ -161,7 +161,7 @@ export function SelectTrigger({
       }}
     >
       {children}
-      <View className="-mt-1 size-2 rotate-45 border-muted-foreground border-r-2 border-b-2" />
+      <View className="-mt-1 size-2 rotate-45 border-muted-foreground border-r-[1.5px] border-b-[1.5px]" />
     </Pressable>
   )
 }

@@ -1,20 +1,21 @@
 import type { InputSize } from '@tc96/core/contracts/input'
 import type { SearchInputContractProps } from '@tc96/core/contracts/search-input'
 import { cn } from '@tc96/utils'
-import type * as React from 'react'
+import * as React from 'react'
 import { View } from 'react-native'
 import { Input, type InputProps } from '../../components/input'
+import { FieldContext } from '../../internal/field-context'
 
 const insets: Record<InputSize, { icon: string; input: string }> = {
-  default: { icon: 'start-3', input: 'ps-9' },
-  lg: { icon: 'start-3', input: 'ps-9' },
-  sm: { icon: 'start-2.5', input: 'ps-8' },
+  default: { icon: 'start-3', input: 'ps-8.5' },
+  lg: { icon: 'start-3', input: 'ps-8.5' },
+  sm: { icon: 'start-2.5', input: 'ps-7.5' },
 }
 
 const Magnifier = () => (
   <View className="size-4">
-    <View className="size-3 rounded-full border-2 border-muted-foreground" />
-    <View className="absolute end-0 bottom-0.5 h-0.5 w-1.5 rotate-45 rounded-full bg-muted-foreground" />
+    <View className="size-3 rounded-full border-[1.5px] border-foreground/80" />
+    <View className="absolute start-[9.5px] top-[11.5px] w-1.5 rotate-45 border-foreground/80 border-t-[1.5px]" />
   </View>
 )
 
@@ -35,6 +36,8 @@ export function SearchInput({
   ...props
 }: SearchInputProps): React.ReactElement {
   const inset = insets[size]
+  const field = React.useContext(FieldContext)
+  const disabled = props.disabled ?? field?.disabled
 
   return (
     <View className="w-full justify-center">
@@ -54,7 +57,7 @@ export function SearchInput({
       />
       <View
         aria-hidden
-        className={cn('absolute', inset.icon)}
+        className={cn('absolute', inset.icon, disabled && 'opacity-64')}
         pointerEvents="none"
       >
         {icon}

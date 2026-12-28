@@ -23,7 +23,7 @@ describe('Activity', () => {
 
   test('a card puts the action in the header of the comment', async () => {
     await render(<Feed variant="card" />)
-    expect(screen.getByText('Ana Lima · 9:41')).toBeTruthy()
+    expect(screen.getByText('9:41')).toBeTruthy()
     expect(
       screen.getByRole('button', {
         name: 'More about the comment of Ana Lima',

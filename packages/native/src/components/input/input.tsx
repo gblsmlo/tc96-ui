@@ -8,7 +8,7 @@ import { touchInset } from '../../internal/touch-inset'
 
 export const inputVariants = cva(
   // `text-base` would also set a line height, which moves the text off center in a text input on iOS.
-  'w-full rounded-lg border bg-background py-0 text-[16px] text-foreground dark:bg-input/32',
+  'w-full rounded-lg border bg-background py-0 text-[16px] text-foreground shadow-(shadow:--input-shadow) dark:bg-input/32',
   {
     defaultVariants: { invalid: false, size: 'default' },
     variants: {
@@ -68,7 +68,7 @@ export function Input({
       aria-label={field.label}
       className={cn(
         inputVariants({ invalid, size }),
-        disabled && 'opacity-64',
+        disabled && 'opacity-64 shadow-none',
         className,
       )}
       hitSlop={touchInset(heights[size])}
