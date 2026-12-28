@@ -5,5 +5,5 @@ import { SettingsRowsSkeleton } from '../../shared/settings-skeleton'
  * shown while `pending` is true. It renders no data and no handlers.
  */
 export function SettingsAgent6Skeleton() {
-  return <SettingsRowsSkeleton count={6} end="switch" start="icon" />
+  return <SettingsRowsSkeleton count={6} end="switch" start="avatar" />
 }

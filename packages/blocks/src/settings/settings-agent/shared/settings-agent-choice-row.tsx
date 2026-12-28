@@ -29,7 +29,7 @@ export interface SettingsAgentChoiceRowProps {
 }
 
 const choiceInset = {
-  icon: 'ps-7',
+  icon: 'ps-11',
   logo: 'ps-14',
   none: 'ps-0',
 } as const satisfies Record<SettingsAgentChoiceRowProps['leading'], string>

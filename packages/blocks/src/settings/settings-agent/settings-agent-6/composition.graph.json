@@ -7,6 +7,10 @@
       "from": "@tc96/blocks/settings/settings-agent/settings-agent-6"
     },
     {
+      "id": "IconFrame",
+      "from": "@tc96/primitives/icon-frame"
+    },
+    {
       "id": "Select",
       "from": "@tc96/primitives/select"
     },
@@ -49,6 +53,12 @@
       "child": "SettingsRow",
       "slot": "children",
       "cardinality": "many"
+    },
+    {
+      "parent": "SettingsRow",
+      "child": "IconFrame",
+      "slot": "leading",
+      "cardinality": "one"
     },
     {
       "parent": "SettingsSection",
