@@ -1,5 +1,12 @@
 # @tc96/ui
 
+## 0.40.0
+
+### Minor Changes
+
+- 9a9faa7: `customer-conversation-1` is the inbox of a support team that answers customers on several channels: the conversations with their views, filter and sort, the open conversation with its messages, system events and private notes, a composer that replies or adds a note from a menu inside its box, and a fixed panel with the contact, the conversation and the previous conversations in tabs. Below 72rem the panel opens as the modal preview, and below 56rem the list opens in a sheet. `RecordPreviewContent` draws a `defineRecordPreview` schema, in tabs or groups, with no sheet, for a panel that stays beside the content; `RecordPreviewView` mounts it and keeps its props.
+- 58717cc: `customer-conversation-2` is the inbox of `customer-conversation-1` with panels that collapse. The conversations collapse to a floating dock with the avatar, the channel and the unread count of each one, which still opens them, and the details to a rail with the icon of each tab, which expands them on that tab. A button on each side of the header collapses its panel, and one in the dock or the rail brings it back at the width it had. `listOpen`, `defaultListOpen` and `onListOpenChange`, and the same three for `details`, let the app save the choice; without a value the block keeps it. Below 72rem the header opens the details as the modal preview, and below 56rem it opens the conversations in their sheet.
+
 ## 0.39.0
 
 ### Minor Changes
