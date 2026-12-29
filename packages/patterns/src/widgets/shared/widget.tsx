@@ -13,14 +13,15 @@ import { cn } from '@tc96/utils'
 import type { ComponentProps, ReactElement, ReactNode } from 'react'
 import { useId } from 'react'
 import type { WidgetSurfaceTone } from '../types'
-import { WidgetHeader } from './widget-header'
+import { WidgetBar } from './widget-bar'
+import { WidgetCenteredRow, WidgetHeader } from './widget-header'
 import { type WidgetAction, WidgetMenu } from './widget-menu'
 import { widgetGapClassName, widgetTextClassName } from './widget-scale'
 
 export type { WidgetAction }
 
-/** `card` keeps the header inside the card; `frame` puts it on a frame around the card. */
-export type WidgetVariant = 'card' | 'frame'
+/** `card` keeps the header inside the card; `frame` puts it on a frame around the card; `bar` is one line, 32px tall, with no header, for the header of an app. */
+export type WidgetVariant = 'bar' | 'card' | 'frame'
 
 /** Texts of the loading and error states of a `Widget`. */
 export interface WidgetLoadLabels {
@@ -53,6 +54,8 @@ export interface WidgetProps
   actions?: readonly WidgetAction[]
   /** Accessible name of the menu button. */
   actionsLabel?: string
+  /** Control shown in the middle of the header, such as the period on screen; needs `title`. In a narrow widget it moves to the end of the title, and `action` takes the row below. */
+  center?: ReactNode
   /** Muted text under the title; needs `title`. */
   description?: ReactNode
   /** Text shown in place of the content when there is nothing to list. */
@@ -67,7 +70,7 @@ export interface WidgetProps
   title?: ReactNode
   /** `inverted` renders the widget in the dark palette of the theme. Defaults to `default`. */
   tone?: WidgetSurfaceTone
-  /** Defaults to `card`. */
+  /** Defaults to `card`. A `bar` draws no header, so it is named with `aria-label`. */
   variant?: WidgetVariant
 }
 
@@ -89,6 +92,7 @@ export function Widget({
   actionsLabel,
   'aria-label': ariaLabel,
   'aria-labelledby': ariaLabelledBy,
+  center,
   children,
   className,
   density = 'comfortable',
@@ -108,7 +112,7 @@ export function Widget({
 }: Readonly<WidgetProps>): ReactElement {
   const titleId = useId()
   const labels = { ...defaultLabels, ...labelsProp }
-  const hasTitle = title !== undefined && title !== null
+  const hasTitle = variant !== 'bar' && title !== undefined && title !== null
   const stateName = pending
     ? labels.loading
     : error
@@ -127,25 +131,30 @@ export function Widget({
         onSelect={onActionSelect}
       />
     ) : null
-  const controls =
-    action || menu ? (
-      <div className="flex items-center gap-1">
-        {action}
-        {menu}
-      </div>
-    ) : null
-
   function content(): ReactNode {
     if (pending)
       return (
         <output
           aria-busy="true"
           aria-label={labels.loading}
-          className="block"
+          className={variant === 'bar' ? 'pe-2' : 'block'}
           data-slot="widget-skeleton"
         >
           {skeleton}
         </output>
+      )
+    if (error && variant === 'bar')
+      return (
+        <>
+          <span className="truncate pe-2 text-muted-foreground">
+            {labels.errorTitle}
+          </span>
+          {onRetry ? (
+            <Button onClick={onRetry} size="sm" type="button" variant="ghost">
+              {labels.retry}
+            </Button>
+          ) : null}
+        </>
       )
     if (error)
       return (
@@ -169,7 +178,13 @@ export function Widget({
       )
     if (empty !== undefined && empty !== null)
       return (
-        <p className={widgetTextClassName.label} data-slot="widget-empty">
+        <p
+          className={cn(
+            widgetTextClassName.label,
+            variant === 'bar' && 'truncate pe-2',
+          )}
+          data-slot="widget-empty"
+        >
           {empty}
         </p>
       )
@@ -194,21 +209,44 @@ export function Widget({
     render,
   }
 
+  const frameHeading = (
+    <>
+      <CardFrameTitle id={titleId}>{title}</CardFrameTitle>
+      {description ? (
+        <CardFrameDescription>{description}</CardFrameDescription>
+      ) : null}
+    </>
+  )
+
   const root =
-    variant === 'frame' ? (
+    variant === 'bar' ? (
+      <WidgetBar className={className} {...rootProps} {...props}>
+        {content()}
+      </WidgetBar>
+    ) : variant === 'frame' ? (
       <CardFrame
         className={cn('min-w-0', className)}
         data-density={density}
         {...rootProps}
         {...props}
       >
-        {hasTitle ? (
+        {hasTitle && center ? (
+          <CardFrameHeader className="grid-rows-1">
+            <WidgetCenteredRow action={action} center={center} menu={menu}>
+              {frameHeading}
+            </WidgetCenteredRow>
+          </CardFrameHeader>
+        ) : hasTitle ? (
           <CardFrameHeader>
-            <CardFrameTitle id={titleId}>{title}</CardFrameTitle>
-            {description ? (
-              <CardFrameDescription>{description}</CardFrameDescription>
+            {frameHeading}
+            {action || menu ? (
+              <CardFrameAction>
+                <div className="flex items-center gap-1">
+                  {action}
+                  {menu}
+                </div>
+              </CardFrameAction>
             ) : null}
-            {controls ? <CardFrameAction>{controls}</CardFrameAction> : null}
           </CardFrameHeader>
         ) : null}
         <Card density={density}>{panel}</Card>
@@ -222,9 +260,11 @@ export function Widget({
       >
         {hasTitle ? (
           <WidgetHeader
-            action={controls}
+            action={action}
+            center={center}
             density={density}
             description={description}
+            menu={menu}
             title={title}
             titleId={titleId}
           />

@@ -25,11 +25,12 @@ Import direction: `shared/` → `types/`. `shared/widget-activity-entries.tsx` a
 
 Surface and regions:
 
-- The surface is `Widget`, with the variants `card` (header inside the card) and `frame` (header on a `CardFrame`, body in an inner `Card`). Nothing themed lives in the pattern.
+- The surface is `Widget`, with the variants `card` (header inside the card), `frame` (header on a `CardFrame`, body in an inner `Card`) and `bar` (one line for the header of an app, never taller than 32px, with no header and no `Card`: it is named with `aria-label` and its states stay in the line; owner, 2026-12-28). Nothing themed lives in the pattern.
 - A widget is a `section` and a `region` named by its title (`aria-labelledby` pointing at a `useId()` title); tests query `getByRole('region', { name })`.
 - `Widget` shows one state at a time, in the order `pending`, `error`, `empty`, content (tested). The region is named by `aria-labelledby` when the caller passes it, else by the `title`, else by `aria-label`; while a state replaces the content, a caller's `aria-labelledby` would point at nothing, so the title names the card, or the state when there is no title. The retry button exists only with `onRetry`.
 - `Widget` wraps its children in the panel: a caller writes no `CardHeader` or `CardPanel`.
 - The header exists only with `title`. It holds the title with the optional `description` under it (tested in both variants), `action`, then the ellipsis menu of `actions`; the three props are optional and the menu renders only with all of them (`actions` not empty), so a block passes its own optional props straight through; `actionsLabel` has no default.
+- `center` puts a control, such as the period on screen, in the middle of the header, in `card` and `frame`. In a narrow widget it stays beside the title and `action` takes the row below, its controls sharing the width (owner, 2026-12-28).
 - A widget sets no width (owner, 2026-12-25): only `min-w-0`, so it shrinks with the column, and the container or the canvas decides how wide it is (tested). The consumer's `className` wins.
 - `density` is the only scale prop, default `comfortable`: it sets the inner space of the card, the gap between rows and the size of the title in the `card` variant (`widget-scale.ts`): 14px in `compact`, the title of a `RecordGroup`, so both line up in one column (owner, 2026-12-27), and 16px in the others.
 - `tone="inverted"` wraps the widget in `<div className="dark contents">` and sets `data-tone` on the root; the dark palette comes from the consumer's theme, not from the pattern.
@@ -62,7 +63,7 @@ No class is keyed on a `data-*` attribute (no `data-*:` or `group-data-*:` varia
 | Attribute | Where |
 | --- | --- |
 | `data-widget="<name>"` | the root of every card widget |
-| `data-variant="card\|frame"`, `data-tone="default\|inverted"`, `data-density` | the root of `Widget` |
+| `data-variant="bar\|card\|frame"`, `data-tone="default\|inverted"`, `data-density` | the root of `Widget` |
 | `data-direction="up\|down\|flat"` | `[data-slot=trend-indicator]` |
 | `data-empty` | `[data-slot=progress-ring]` |
 
@@ -83,5 +84,5 @@ What a prop gives (a role, a name, a text, a part present or absent, which of tw
 
 ## Pointers
 
-- Public API: `index.ts` and the `widgets` entry of `docs/architecture/public-api-exports.json`. Props and defaults are in each file. The registry ships every file the barrel reaches, so a new file must be imported from `shared/index.ts`; `WidgetHeader` and `WidgetMenu` stay internal until a reason is recorded in the architecture doc. Helpers with one caller (`trendDirection`) stay internal; `clampRatio` is public because the `modules-1` block imports it.
+- Public API: `index.ts` and the `widgets` entry of `docs/architecture/public-api-exports.json`. Props and defaults are in each file. The registry ships every file the barrel reaches, so a new file must be imported from `shared/index.ts`; `WidgetBar`, `WidgetHeader` and `WidgetMenu` stay internal until a reason is recorded in the architecture doc. Helpers with one caller (`trendDirection`) stay internal; `clampRatio` is public because the `modules-1` block imports it.
 - Decisions: `docs/architecture/tc96-ui.md`, sections "Estrutura interna dos patterns" (the `widgets/` paragraph: type scale, shell, `IconFrame` sizes; record new scale decisions there); accessibility: `docs/accessibility.md`, sections "Boas práticas" (the `text-[0.625rem]` rule) and "Registros de contraste" (`widgets`: measured ratios).

@@ -121,13 +121,14 @@ test('a widget is a region with the name the caller gives', () => {
   expect(widget.getAttribute('data-tone')).toBe('default')
 })
 
-test.each(['card', 'frame'] as const)(
+test.each(['bar', 'card', 'frame'] as const)(
   'a %s widget shows one state at a time: loading, error, empty, content',
   (variant) => {
     const widget = (props: object) => (
       <Widget
         labels={{ errorTitle: 'No deals loaded', loading: 'Loading deals' }}
         skeleton={<span data-slot="shape" />}
+        aria-label="Deals"
         title="Deals"
         variant={variant}
         {...props}
@@ -302,6 +303,51 @@ test.each(['card', 'frame'] as const)(
     expect(screen.queryByText('This quarter')).toBeNull()
   },
 )
+
+test.each(['card', 'frame'] as const)(
+  'a %s widget draws its center between the title and the action, never without a title',
+  (variant) => {
+    const widget = (props: object) => (
+      <Widget
+        action={<button type="button">Send</button>}
+        aria-label="Hours"
+        center={<span>Dec 7 – 13</span>}
+        variant={variant}
+        {...props}
+      />
+    )
+    const { container, rerender } = render(widget({ title: 'Hours' }))
+    expect(container.querySelector('[data-slot$="header"]')?.textContent).toBe(
+      'HoursDec 7 – 13Send',
+    )
+    expect(screen.getByRole('region', { name: 'Hours' })).toBeTruthy()
+
+    rerender(widget({}))
+    expect(screen.queryByText('Dec 7 – 13')).toBeNull()
+  },
+)
+
+test('a bar is a named line with no header and no card, and retries in place', () => {
+  const onRetry = mock()
+  const { container } = render(
+    <Widget
+      aria-label="Timer"
+      error
+      onRetry={onRetry}
+      title="Ignored"
+      variant="bar"
+    />,
+  )
+  const bar = screen.getByRole('region', { name: 'Timer' })
+  expect(bar.getAttribute('data-slot')).toBe('widget-bar')
+  expect(bar.getAttribute('data-variant')).toBe('bar')
+  expect(bar.classList).toContain('h-8')
+  expect(container.querySelector('[data-slot^="card"]')).toBeNull()
+  expect(screen.queryByText('Ignored')).toBeNull()
+
+  fireEvent.click(screen.getByRole('button', { name: 'Try again' }))
+  expect(onRetry).toHaveBeenCalledTimes(1)
+})
 
 test('a widget sets no width of its own, with or without a title', () => {
   const { rerender } = render(<Widget title="Deals" />)
