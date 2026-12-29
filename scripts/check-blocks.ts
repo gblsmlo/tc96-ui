@@ -71,6 +71,7 @@ const layouts = new Set([
   'table',
   'timeline',
   'dashboard',
+  'stats',
 ])
 const states = new Set(['empty', 'empty-state', 'error', 'loading', 'skeleton'])
 
@@ -88,10 +89,10 @@ const kebab = (text: string) =>
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, '-')
 
-/** The page of a group in the sidebar: the blocks of one record, a settings screen, a dashboard and a widget show only their subject. */
+/** The page of a group in the sidebar: the blocks of one record, a settings screen, a dashboard, a row of stats and a widget show only their subject. */
 const pageOf = (group: string) =>
   group.replace(
-    /^(?:record-(?:dialog|properties|single)|settings)-|-(?:dashboard|widget)$/,
+    /^(?:record-(?:dialog|properties|single)|settings)-|-(?:dashboard|stats|widget)$/,
     '',
   )
 

@@ -5,6 +5,7 @@ export const blockCategories = {
   settings: 'Settings',
   records: 'Records',
   dashboards: 'Dashboards',
+  stats: 'Stats',
   widgets: 'Widgets',
   data: 'Data',
   'ai-agents': 'AI & Agents',
@@ -932,6 +933,13 @@ export const blockCatalog = {
     title: 'Personal Finance Report Dashboard',
     description:
       'Income, expenses and what was saved in a period, the months side by side, the expenses by category against the period before and the largest expenses.',
+    domain: 'finance',
+  },
+  'finance-stats-1': {
+    category: 'stats',
+    title: 'Financial Summary Stats',
+    description:
+      'Four numbers in a row: the cash balance with its trend, what is to receive with the overdue part, the bills of the next days and the result of the month.',
     domain: 'finance',
   },
   'fulfillment-dashboard-1': {
