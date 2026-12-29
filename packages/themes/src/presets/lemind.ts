@@ -7,6 +7,10 @@ export const lemind = {
   title: 'Lemind',
   light: {
     ...stone.light,
+    base: {
+      ...stone.light.base,
+      background: 'var(--color-stone-50)',
+    },
     primary: {
       primary: '#6c584c',
       'primary-foreground': '#f0ead2',
@@ -20,6 +24,10 @@ export const lemind = {
     },
     sidebar: {
       ...stone.light.sidebar,
+      sidebar:
+        'color-mix(in srgb, var(--color-stone-100) 50%, var(--color-stone-200))',
+      'sidebar-foreground':
+        'color-mix(in srgb, var(--color-stone-800) 74%, var(--sidebar))',
       'sidebar-primary': '#6c584c',
       'sidebar-primary-foreground': '#f0ead2',
     },

@@ -1012,7 +1012,7 @@
   --secondary-foreground: var(--color-stone-800);
   --accent: --alpha(var(--color-black) / 4%);
   --accent-foreground: var(--color-stone-800);
-  --background: var(--color-white);
+  --background: var(--color-stone-50);
   --foreground: var(--color-stone-800);
   --shadow-color: var(--color-stone-950);
   --card: var(--color-white);
@@ -1046,10 +1046,14 @@
   --chart-shadow:
     0 1px 2px 0 color-mix(in oklab, var(--shadow-color) 4%, transparent),
     0 1px 4px -1px color-mix(in oklab, var(--shadow-color) 5%, transparent);
-  --sidebar: var(--color-stone-50);
+  --sidebar: color-mix(
+    in srgb,
+    var(--color-stone-100) 50%,
+    var(--color-stone-200)
+  );
   --sidebar-foreground: color-mix(
     in srgb,
-    var(--color-stone-800) 64%,
+    var(--color-stone-800) 74%,
     var(--sidebar)
   );
   --sidebar-primary: #6c584c;

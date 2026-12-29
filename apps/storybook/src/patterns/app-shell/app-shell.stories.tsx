@@ -25,6 +25,7 @@ import { fn } from 'storybook/test'
 import {
   accountArgs,
   breadcrumbs,
+  DashboardFrames,
   navigation,
   user,
   userActions,
@@ -60,7 +61,7 @@ const meta = preview.meta({
         <AppShellMain>
           <AppShellMainHeader breadcrumbs={breadcrumbs} />
           <AppShellMainBody>
-            <p>Conteúdo da página</p>
+            <DashboardFrames />
           </AppShellMainBody>
         </AppShellMain>
       </>
