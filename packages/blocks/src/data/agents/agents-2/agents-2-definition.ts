@@ -4,7 +4,7 @@ import {
   defineCollection,
 } from '@tc96/patterns/collection/core'
 import { agentStatuses, agentStatusLabels } from '../shared/agents-options'
-import type { MyAgent, MyAgentPin, MyAgentsView } from './types'
+import type { MyAgent, MyAgentsView } from './types'
 
 const views: readonly MyAgentsView[] = ['created', 'shared']
 
@@ -14,6 +14,7 @@ export const agents2Definition = defineCollection({
     type: collectionType<MyAgent>(),
     key: 'id',
     label: 'name',
+    pin: { field: 'pinned' },
   },
   layouts: {
     gallery: {
@@ -30,10 +31,7 @@ export const agents2Definition = defineCollection({
   ],
   sorts: ['recent', 'name'],
   filters: { status: { options: agentStatuses, icon: 'status' } },
-  events: {
-    pin: collectionType<MyAgentPin>(),
-    startConversation: collectionType<string>(),
-  },
+  events: { startConversation: collectionType<string>() },
   pagination: true,
   pageSizes: [10, 20, 50],
   savePreference: true,
@@ -68,7 +66,6 @@ export const agents2Definition = defineCollection({
     noConversation: 'No conversations yet',
     openRecord: 'Open agent {label}',
     pagination: 'Agents pagination',
-    pinRecord: 'Pin {label}',
     sharedBy: 'Shared by {name}',
     startConversation: 'Start conversation',
     startConversationWith: 'Start conversation with {label}',

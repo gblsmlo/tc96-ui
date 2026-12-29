@@ -18,6 +18,8 @@ export interface CalendarEntry {
   caption?: string | null
   completed?: boolean
   end: string | null
+  /** A favorite of the person: a star after the title in the list and the table, and the Favorites filter in every layout. */
+  favorite?: boolean
   id: string
   kind: CalendarKind
   location?: string | null

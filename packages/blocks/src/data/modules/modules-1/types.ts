@@ -8,7 +8,7 @@ export interface Module {
   domain: string
   /** The last day of the delivery window, as `YYYY-MM-DD`. */
   endsOn: string
-  /** Marks the name with a star, and the row menu offers to remove it. */
+  /** A favorite of the person: a star after the name and the Favorites filter. */
   favorite?: boolean
   id: string
   kind: string

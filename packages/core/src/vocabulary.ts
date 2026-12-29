@@ -452,6 +452,9 @@ export type CollectionLabelKey =
   | 'createSubRecordOne'
   | 'expandGroup'
   | 'expandRecord'
+  | 'favorite'
+  | 'favorited'
+  | 'favorites'
   | 'firstPage'
   | 'kanbanColumn'
   | 'lastPage'
@@ -464,6 +467,8 @@ export type CollectionLabelKey =
   | 'pageRange'
   | 'pageSize'
   | 'pagination'
+  | 'pin'
+  | 'pinned'
   | 'previousPage'
   | 'recordActions'
   | 'reorderCancel'
@@ -484,6 +489,8 @@ export type CollectionLabelKey =
   | 'subRecordDraft'
   | 'subRecordDraftCompleted'
   | 'toolbar'
+  | 'unfavorite'
+  | 'unpin'
   | 'viewSubRecords'
 
 export type CollectionCountLabelKey =
@@ -550,6 +557,9 @@ export const ptBRVocabularyLabels: VocabularyLabels = {
     createSubRecordOne: 'Selecione um só registro',
     expandGroup: 'Expandir {group}',
     expandRecord: 'Expandir {label}',
+    favorite: 'Adicionar aos favoritos',
+    favorited: 'Favorito',
+    favorites: 'Favoritos',
     firstPage: 'Primeira página',
     kanbanColumn: 'Coluna',
     lastPage: 'Última página',
@@ -562,6 +572,8 @@ export const ptBRVocabularyLabels: VocabularyLabels = {
     pageRange: '{first}–{last} de {total}',
     pageSize: 'Linhas por página',
     pagination: 'Paginação',
+    pin: 'Fixar',
+    pinned: 'Fixado',
     previousPage: 'Página anterior',
     recordActions: 'Ações de {label}',
     reorderCancel: 'Movimento de {label} cancelado.',
@@ -583,6 +595,8 @@ export const ptBRVocabularyLabels: VocabularyLabels = {
     subRecordDraftCompleted: 'Concluir novo item',
     subRecordsOf: 'Sub-registros de {label}',
     toolbar: 'Controles da coleção',
+    unfavorite: 'Remover dos favoritos',
+    unpin: 'Desafixar',
     viewSubRecords: 'Ver sub-registros',
   },
   collectionCount: {
@@ -792,6 +806,9 @@ export const enVocabularyLabels: VocabularyLabels = {
     createSubRecordOne: 'Select a single record',
     expandGroup: 'Expand {group}',
     expandRecord: 'Expand {label}',
+    favorite: 'Add to favorites',
+    favorited: 'Favorite',
+    favorites: 'Favorites',
     firstPage: 'First page',
     kanbanColumn: 'Column',
     lastPage: 'Last page',
@@ -804,6 +821,8 @@ export const enVocabularyLabels: VocabularyLabels = {
     pageRange: '{first}–{last} of {total}',
     pageSize: 'Rows per page',
     pagination: 'Pagination',
+    pin: 'Pin',
+    pinned: 'Pinned',
     previousPage: 'Previous page',
     recordActions: 'Actions for {label}',
     reorderCancel: 'Move of {label} canceled.',
@@ -825,6 +844,8 @@ export const enVocabularyLabels: VocabularyLabels = {
     subRecordDraftCompleted: 'Complete the new item',
     subRecordsOf: 'Sub-records of {label}',
     toolbar: 'Collection controls',
+    unfavorite: 'Remove from favorites',
+    unpin: 'Unpin',
     viewSubRecords: 'View sub-records',
   },
   collectionCount: {

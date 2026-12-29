@@ -35,8 +35,11 @@ describe('documents1Definition', () => {
     )
   })
 
-  it('keeps pinned records under the table header', () => {
-    expect(documents1Definition.record.stickyWhen).toEqual({ pinned: true })
+  it('pins a settled record by its `pinned` field', () => {
+    expect(documents1Definition.record.pin).toEqual({
+      field: 'pinned',
+      when: { settled: true },
+    })
   })
 
   it('runs every action from the selection bar, so the table has no row menu column', () => {
@@ -44,12 +47,11 @@ describe('documents1Definition', () => {
       expect<string | readonly string[]>(action.on).toBe('selection')
   })
 
-  it('keeps Download and Visibility under More actions and draws Pin and Unpin as one', () => {
+  it('keeps Download and Visibility under More actions', () => {
     const { actions } = documents1Definition
     const grouped = Object.entries(actions).flatMap(([id, action]) =>
       'menu' in action && action.menu === 'more' ? [id] : [],
     )
     expect(grouped).toEqual(['download', 'share'])
-    expect(actions.unpin).toMatchObject({ toggleOf: 'pin' })
   })
 })

@@ -67,7 +67,7 @@ export type DocumentsColumnId =
   'access' | 'createdAt' | 'createdBy' | 'name' | 'size' | 'type'
 
 export type DocumentsActionId =
-  'delete' | 'download' | 'open' | 'pin' | 'rename' | 'share' | 'unpin'
+  'delete' | 'download' | 'open' | 'rename' | 'share'
 
 export interface DocumentsPartsOptions {
   /** How the Tipo column renders: `plain` shows the icon and the label in the type tone, `badge` shows a badge. */

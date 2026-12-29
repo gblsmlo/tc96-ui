@@ -41,6 +41,8 @@ export const tasksDefinition = defineCollection({
     type: collectionType<TasksRow>(),
     key: 'id',
     label: 'title',
+    favorite: { field: 'favorite' },
+    pin: { field: 'pinned' },
     subRecords: {
       field: 'subtasks',
       hideable: true,

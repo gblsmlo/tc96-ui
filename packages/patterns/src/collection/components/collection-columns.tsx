@@ -46,6 +46,7 @@ export interface CreateCollectionColumnsOptions<
   icons: Readonly<Record<string, CollectionIcon | undefined>>
   options: TOptions
   locale: string
+  marksOf: (record: CollectionRow<D>) => ReactNode
   timeZone: string | undefined
   report: (action: CollectionAction<D>) => void
   rowMenuOf: ((record: CollectionRow<D>) => ReactNode) | undefined
@@ -62,6 +63,7 @@ export function createCollectionColumns<
   descriptions,
   icons,
   locale,
+  marksOf,
   onHeaderSort,
   options,
   report,
@@ -132,6 +134,7 @@ export function createCollectionColumns<
                 icons={icons}
                 labels={labels}
                 locale={locale}
+                marks={marksOf(row.original)}
                 options={options}
                 record={row.original}
                 report={report}

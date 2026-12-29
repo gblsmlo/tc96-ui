@@ -30,13 +30,14 @@ export type CalendarCellProps = CollectionCellProps<
 >
 
 /** The title with the entry's caption and, once done, Completed under it. */
-export function CalendarTitleCell({ record, texts }: CalendarCellProps) {
+export function CalendarTitleCell({ marks, record, texts }: CalendarCellProps) {
   return (
     <DataCollectionTitleCell
       caption={[
         ...(record.caption ? [record.caption] : []),
         ...(record.completed ? [texts.completedCaption] : []),
       ]}
+      marks={marks}
       title={record.title}
     />
   )

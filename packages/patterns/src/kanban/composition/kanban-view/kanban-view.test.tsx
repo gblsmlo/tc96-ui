@@ -81,6 +81,32 @@ describe('KanbanView', () => {
     expect(done?.textContent).toContain('No cards')
   })
 
+  test('draws the pinned cards first, in the part that stays at the top', () => {
+    const { columns } = drawBoard({
+      columns: [
+        {
+          cards: [{ id: 'task-1' }, { id: 'task-2' }],
+          count: 2,
+          id: 'todo',
+          title: 'Todo',
+        },
+      ],
+      getRecordPinned: ({ id }) => id === 'task-2',
+    })
+    const [todo] = columns
+    const pinned = todo?.querySelector(
+      '[data-slot="kanban-column-pinned-cards"]',
+    )
+
+    expect(pinned?.textContent).toBe('task-2')
+    expect(pinned?.className).toContain('sticky')
+    expect(
+      [...(todo?.querySelectorAll('[data-kanban-card-container]') ?? [])].map(
+        (card) => card.textContent,
+      ),
+    ).toEqual(['task-2', 'task-1'])
+  })
+
   test('leaves a hidden column out', () => {
     const { columns } = drawBoard({
       columns: [

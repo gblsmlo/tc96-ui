@@ -1,16 +1,17 @@
 import type {
   CollectionActionIds,
-  CollectionActionInput,
   CollectionActionState,
   CollectionCatalogOption,
   CollectionCatalogsOf,
   CollectionDefinition,
+  CollectionLayoutsInput,
   CollectionOptionsInput,
   CollectionRecordOf,
 } from '../types/definition'
 import { disabledFields } from './action-state'
-import { isAllowedBy } from './is-allowed-by'
+import { appliesTo } from './is-allowed-by'
 import { collectionOptionLabel } from './option-label'
+import { drawnOnRow } from './record-marks'
 import { choiceIdsOf } from './selection-actions'
 
 export interface CollectionRowAction<D> {
@@ -40,18 +41,13 @@ function rowChoiceIdsOf(
   return choiceIdsOf(choices, catalogs)
 }
 
-function drawnOnRow(action: CollectionActionInput): boolean {
-  const onRow =
-    typeof action.on === 'string'
-      ? action.on === 'row'
-      : action.on.includes('row')
-  return onRow
-}
-
 export function collectionHasRowActions(
   definition: CollectionDefinition,
+  layout?: keyof CollectionLayoutsInput,
 ): boolean {
-  return Object.values(definition.actions ?? {}).some(drawnOnRow)
+  return Object.values(definition.actions ?? {}).some((action) =>
+    drawnOnRow(action, definition, layout),
+  )
 }
 
 export function resolveCollectionRowActions<
@@ -61,6 +57,7 @@ export function resolveCollectionRowActions<
   record: CollectionRecordOf<D>,
   catalogs?: CollectionCatalogsOf<D>,
   stateOf?: (action: string) => CollectionActionState | undefined,
+  layout?: keyof CollectionLayoutsInput,
 ): readonly CollectionRowAction<D>[] {
   const input: CollectionDefinition = definition
   const added = (input as { __added?: { actions?: readonly string[] } }).__added
@@ -68,7 +65,8 @@ export function resolveCollectionRowActions<
   return Object.entries(input.actions ?? {})
     .filter(
       ([, action]) =>
-        drawnOnRow(action) && isAllowedBy(action.when, record as object),
+        drawnOnRow(action, input, layout) &&
+        appliesTo(action, record as object),
     )
     .map(([id, action]) => ({
       id,

@@ -10,6 +10,8 @@ import type {
   CollectionGroupIds,
   CollectionLayoutIds,
   CollectionLayoutsInput,
+  CollectionMarkActionIds,
+  CollectionMarkFilterIds,
   CollectionPageSizes,
   CollectionRecordOf,
   CollectionSortDirection,
@@ -32,7 +34,7 @@ export interface CollectionIds {
 export interface CollectionIdsOf<D> {
   action: CollectionActionIds<D>
   column: CollectionColumnIds<D>
-  filter: CollectionFilterIds<D>
+  filter: CollectionFilterIds<D> | CollectionMarkFilterIds<D>
   group: CollectionGroupIds<D>
   layout: CollectionLayoutIds<D>
   pageSize: [CollectionPageSizes<D>] extends [never]
@@ -122,7 +124,9 @@ export type CollectionAction<D> =
   | CollectionRecordAction<D>
   | {
       type: 'run'
-      action: Exclude<CollectionActionIds<D>, CollectionAddedActionIds<D>>
+      action:
+        | Exclude<CollectionActionIds<D>, CollectionAddedActionIds<D>>
+        | CollectionMarkActionIds<D>
       ids: readonly string[]
       choice?: string
     }

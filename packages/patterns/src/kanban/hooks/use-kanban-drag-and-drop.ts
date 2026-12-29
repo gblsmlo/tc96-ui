@@ -16,6 +16,7 @@ import type { KanbanCardMove, KanbanColumnData } from '../types'
 interface UseKanbanDragAndDropOptions<TCard> {
   columns: KanbanColumnData<TCard>[]
   getKey: (card: TCard) => string | number
+  getRecordPinned?: (card: TCard) => boolean
   onRecordMove?: (move: KanbanCardMove<TCard>) => boolean | Promise<boolean>
 }
 
@@ -30,6 +31,7 @@ interface PendingCardMove {
 export function useKanbanDragAndDrop<TCard>({
   columns,
   getKey,
+  getRecordPinned,
   onRecordMove,
 }: UseKanbanDragAndDropOptions<TCard>) {
   const [optimisticColumns, setOptimisticColumns] = useState<
@@ -114,8 +116,12 @@ export function useKanbanDragAndDrop<TCard>({
         // render. Entre colunas o no mudaria de pai por fora do React, que
         // depois falharia ao remove-lo (removeChild); por isso o plugin e
         // impedido e a troca de coluna passa pelo estado.
-        if (!sourceLocation || sourceLocation.columnId === targetColumnId)
+        if (!sourceLocation) return
+        if (sourceLocation.columnId === targetColumnId) {
+          // Um card fixado nao troca de lugar na propria coluna.
+          if (getRecordPinned?.(sourceLocation.card)) event.preventDefault()
           return
+        }
         event.preventDefault()
       } else if (targetType !== 'column') {
         return
@@ -129,7 +135,7 @@ export function useKanbanDragAndDrop<TCard>({
       if (projectedColumns !== visibleColumns)
         updateOptimisticColumns(projectedColumns)
     },
-    [getCardDragId, onRecordMove, updateOptimisticColumns],
+    [getCardDragId, getRecordPinned, onRecordMove, updateOptimisticColumns],
   )
 
   const handleDragEnd = useCallback(
@@ -155,7 +161,12 @@ export function useKanbanDragAndDrop<TCard>({
         getCardDragId,
       )
 
-      if (!move || !onRecordMove) {
+      const staysPinned =
+        move !== undefined &&
+        move.sourceColumnId === move.targetColumnId &&
+        getRecordPinned?.(move.card) === true
+
+      if (!move || !onRecordMove || staysPinned) {
         if (!pendingCardMoveRef.current) updateOptimisticColumns(null)
         return
       }
@@ -224,7 +235,7 @@ export function useKanbanDragAndDrop<TCard>({
         settleCardMove(false, true)
       }
     },
-    [getCardDragId, onRecordMove, updateOptimisticColumns],
+    [getCardDragId, getRecordPinned, onRecordMove, updateOptimisticColumns],
   )
 
   return {

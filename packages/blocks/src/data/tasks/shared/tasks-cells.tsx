@@ -103,6 +103,8 @@ export const TasksTitleCell: TasksCell = (props) => (
     leading={
       props.options.completable ? <TasksCompleteToggle {...props} /> : null
     }
+    trailing={props.marks}
+    trailingVisibility="always"
     variant="plain"
   />
 )

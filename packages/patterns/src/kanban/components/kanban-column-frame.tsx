@@ -232,6 +232,10 @@ export function KanbanColumnFrame<TCard>({
           fill
           scrollFade
           verticalScrollbarProps={{ className: 'mx-px' }}
+          viewportProps={{
+            className:
+              'has-data-[slot=kanban-column-pinned-cards]:mask-t-from-100%',
+          }}
         >
           <div
             ref={bodyRef}

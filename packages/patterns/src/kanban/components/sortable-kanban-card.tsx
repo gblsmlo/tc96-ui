@@ -56,6 +56,8 @@ interface SortableKanbanCardProps {
   dragLabel: string
   id: string
   index: number
+  /** Keeps the card in place in its column: no other card drops on it. */
+  pinned?: boolean
 }
 
 export function SortableKanbanCard({
@@ -64,11 +66,13 @@ export function SortableKanbanCard({
   dragLabel,
   id,
   index,
+  pinned = false,
 }: SortableKanbanCardProps) {
   const { handleRef, isDragSource, ref } = useSortable({
     accept: 'kanban-card',
     collisionDetector: pointerIntersection,
     data: { cardId: id, columnId, type: 'card' },
+    disabled: { droppable: pinned },
     group: columnId,
     id,
     index,

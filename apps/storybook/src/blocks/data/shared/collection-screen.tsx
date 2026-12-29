@@ -65,9 +65,13 @@ export function useCollectionScreen<TRecord extends CollectionRecord>(
   const { state } = storage
   const { filters, groupBy, layout, page, pageSize, sort, view } = state
   const whole = wholeLayouts.has(layout)
+  const { favorite, ...layoutFilters } = filters
   const query: CollectionQuery = {
+    // The favorites filter is offered in every layout, also where the others hide.
     filters:
-      definition.filterLayouts?.includes(layout) === false ? {} : filters,
+      definition.filterLayouts?.includes(layout) === false
+        ? { favorite }
+        : { favorite, ...layoutFilters },
     groupBy: whole ? null : groupBy,
     page: whole ? 1 : page,
     pageSize: whole ? null : pageSize,
