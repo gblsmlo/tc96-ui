@@ -28,14 +28,16 @@ import {
   useDataGrid,
 } from '@tc96/patterns'
 import { Button } from '@tc96/primitives/button'
+import { type ReactElement, useCallback, useMemo, useState } from 'react'
 import {
-  type ReactElement,
-  useCallback,
-  useEffect,
-  useMemo,
-  useState,
-} from 'react'
-import { sleep } from '../../test-utils/sleep'
+  LEDGER_PAGE_SIZE,
+  type Transaction,
+  useLedger,
+} from '../collection/fixtures/ledger.ts'
+import {
+  type TaskSource,
+  useMockedTasks,
+} from '../collection/fixtures/mocked-tasks.ts'
 import { actionBarPtBr } from '../action-bar/fixtures/action-bar-texts.ts'
 import {
   dataGridPaginationPtBr,
@@ -356,11 +358,14 @@ const assigneeName = (task: Task) =>
 export function TasksGrid({
   grouped = false,
   loading = false,
+  source,
 }: Readonly<{
   grouped?: boolean
   loading?: boolean
+  source?: TaskSource
 }>): ReactElement {
-  const { tasks, updateTask } = useTasks(initialTasks)
+  const local = useTasks(initialTasks)
+  const { tasks, updateTask } = source ?? local
   const columns = useMemo(() => createDataGridColumns(updateTask), [updateTask])
   const rows = useMemo(
     () => (grouped ? sortByAssignee(tasks) : tasks),
@@ -390,22 +395,10 @@ export function TasksGrid({
   )
 }
 
-export const LOAD_DELAY = 2000
-
 export function LoadingTasksGrid() {
-  const [loading, setLoading] = useState(true)
+  const { loading, ...source } = useMockedTasks()
 
-  useEffect(() => {
-    let active = true
-    sleep(LOAD_DELAY).then(() => {
-      if (active) setLoading(false)
-    })
-    return () => {
-      active = false
-    }
-  }, [])
-
-  return <TasksGrid loading={loading} />
+  return <TasksGrid loading={loading} source={source} />
 }
 
 interface RenewalRecord {
@@ -818,21 +811,6 @@ export function PageSizeGrid(): ReactElement {
   )
 }
 
-interface Transaction {
-  amount: number
-  id: string
-  memo: string
-}
-
-export const LEDGER_PAGE_SIZE = 25
-
-const transactionsFrom = (start: number, count: number): Transaction[] =>
-  Array.from({ length: count }, (_, index) => ({
-    amount: (start + index) * 10,
-    id: `tx-${start + index + 1}`,
-    memo: `Lançamento ${start + index + 1}`,
-  }))
-
 const ledgerColumns: DataGridColumnDef<Transaction>[] = [
   {
     accessorKey: 'memo',
@@ -863,32 +841,24 @@ export function LedgerGrid({
   onEndReached: () => void
   virtualize?: boolean
 }>) {
-  const [data, setData] = useState(() => transactionsFrom(0, initialCount))
-  const [loading, setLoading] = useState(false)
+  const { fetchNextPage, isFetchingNextPage, transactions } =
+    useLedger(initialCount)
   const { table } = useDataGrid<Transaction>({
     columns: ledgerColumns,
-    data,
+    data: transactions,
     getRowId: (transaction) => transaction.id,
   })
 
   const handleEndReached = () => {
     onEndReached()
-    if (!loadMore) return
-    setLoading(true)
-    sleep(150).then(() => {
-      setData((current) => [
-        ...current,
-        ...transactionsFrom(current.length, LEDGER_PAGE_SIZE),
-      ])
-      setLoading(false)
-    })
+    if (loadMore) fetchNextPage()
   }
 
   return (
     <DataGrid<Transaction>
       {...dataGridPtBr}
       aria-label="Extrato"
-      loadingMore={loadingMore || loading}
+      loadingMore={loadingMore || isFetchingNextPage}
       maxHeight={320}
       onEndReached={handleEndReached}
       table={table}

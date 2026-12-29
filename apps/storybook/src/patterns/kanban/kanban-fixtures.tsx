@@ -20,8 +20,7 @@ import {
   PersonProperty,
   projectCollection,
 } from '@tc96/patterns'
-import { useEffect, useState } from 'react'
-import { sleep } from '../../test-utils/sleep'
+import { useState } from 'react'
 import {
   kanbanColumnActionsPtBr,
   kanbanViewPtBr,
@@ -53,9 +52,9 @@ import {
   boardColumns,
   columnColorOptions,
   dealCardAnatomy,
-  LOAD_DELAY,
   taskCardAnatomy,
 } from './kanban-data.ts'
+import { useMockedRecords } from '../../mocks/mocked-records.ts'
 
 interface CardControls {
   description: boolean
@@ -196,6 +195,7 @@ export interface ComposedKanbanProps extends KanbanStoryArgs {
 
 export function ComposedKanban({
   addAction,
+  board,
   collapsed,
   description,
   dimmed,
@@ -215,7 +215,8 @@ export function ComposedKanban({
   selected,
   settingsAction,
 }: Readonly<ComposedKanbanProps>) {
-  const [columns, setColumns] = useState(boardColumns)
+  const local = useState(boardColumns)
+  const [columns, setColumns] = board ?? local
   const [collapsedIds, setCollapsedIds] = useState<readonly string[]>([])
   const firstColumnId = boardColumns[0]?.id
   const firstCardId = boardColumns[0]?.cards[0]?.id
@@ -406,38 +407,49 @@ export function DealKanban() {
   )
 }
 
-function useSimulatedLoading(enabled: boolean) {
-  const [loading, setLoading] = useState(enabled)
+export const boardPath = '/patterns/board'
 
-  useEffect(() => {
-    if (!enabled) return
-    let active = true
-    sleep(LOAD_DELAY).then(() => {
-      if (active) setLoading(false)
-    })
-    return () => {
-      active = false
-    }
-  }, [enabled])
+export const dealPath = '/patterns/deal'
 
-  return loading
-}
+const emptyBoard = boardColumns.map((column) => ({ ...column, cards: [] }))
 
 export function LoadingKanban() {
-  return <ComposedKanban {...kanbanArgs} loading={useSimulatedLoading(true)} />
+  const { loading, records, update } = useMockedRecords(boardPath, {
+    pending: emptyBoard,
+  })
+
+  return (
+    <ComposedKanban
+      {...kanbanArgs}
+      board={[
+        records,
+        (change) =>
+          update(typeof change === 'function' ? change : () => change),
+      ]}
+      loading={loading}
+    />
+  )
 }
 
 export function DealColumn({
   loadsFirst = false,
   onOpen,
 }: Readonly<{ loadsFirst?: boolean; onOpen: () => void }>) {
-  const loading = useSimulatedLoading(loadsFirst)
-  const [deal, setDeal] = useState(initialDeals[0] as Deal)
+  const {
+    loading,
+    records: deals,
+    update,
+  } = useMockedRecords<readonly Deal[]>(dealPath, {
+    initial: loadsFirst ? undefined : initialDeals.slice(0, 1),
+    pending: [],
+  })
+  const change = (values: Partial<Deal>) =>
+    update((current) => current.map((deal) => ({ ...deal, ...values })))
 
   return (
     <KanbanView<Deal>
       {...kanbanViewPtBr}
-      columns={[{ cards: [deal], count: 1, id: 'deals', title: 'Negócios' }]}
+      columns={[{ cards: deals, count: 1, id: 'deals', title: 'Negócios' }]}
       getKey={(current) => current.id}
       loading={loading}
       loadingAnatomy={dealCardAnatomy}
@@ -446,12 +458,8 @@ export function DealColumn({
         <DealCard
           deal={current}
           onOpen={onOpen}
-          onOwnerChange={(ownerId) =>
-            setDeal((previous) => ({ ...previous, ownerId }))
-          }
-          onStageChange={(stage) =>
-            setDeal((previous) => ({ ...previous, stage }))
-          }
+          onOwnerChange={(ownerId) => change({ ownerId })}
+          onStageChange={(stage) => change({ stage })}
         />
       )}
     />
