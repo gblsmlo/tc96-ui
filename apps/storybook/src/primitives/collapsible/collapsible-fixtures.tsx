@@ -115,3 +115,16 @@ export const NestedDetails = (props: ComponentProps<typeof Collapsible>) => (
     </CollapsiblePanel>
   </Collapsible>
 )
+
+export const DetailsInContainers = (
+  props: ComponentProps<typeof Collapsible>,
+) => (
+  <div className="flex flex-col items-start gap-6">
+    <div className="@container w-80">
+      <Details {...props} />
+    </div>
+    <div className="@container w-xl">
+      <Details {...props} />
+    </div>
+  </div>
+)
