@@ -604,3 +604,89 @@ describe('sub-records', () => {
     expect(screen.queryAllByText('1/1')).toHaveLength(0)
   })
 })
+
+describe('focus in a table cell', () => {
+  const definition = defineCollection({
+    ...base,
+    actions: { archive: { on: 'row' } },
+    labels: { ...base.labels, actions: { archive: 'Archive' } },
+    layouts: { datagrid: true, datatable: true },
+    record: { ...base.record, favorite: { field: 'done' } },
+  })
+  const starCells = {
+    ...cells,
+    title: ({
+      catalogs,
+      marks,
+      options,
+      record,
+    }: {
+      catalogs: { readonly note: string }
+      marks: ReactNode
+      options: { readonly mark: string }
+      record: Task
+    }) => (
+      <>
+        <button aria-label={`Star ${record.id}`} type="button">
+          {`${record.title} ${options.mark} ${catalogs.note}`}
+        </button>
+        {marks}
+      </>
+    ),
+  }
+
+  test.each(['datatable', 'datagrid'])(
+    'in the %s, what a save reloads leaves the focus on the control and draws the new values',
+    async (layout) => {
+      const collectionOf = (
+        records: readonly Task[],
+        mark: string,
+        note: string,
+      ) => (
+        <Loose
+          actionState={() => undefined}
+          catalogs={{ note }}
+          defaultState={{ layout }}
+          definition={definition}
+          onAction={() => undefined}
+          parts={{ cells: starCells, options: { mark } }}
+          records={records}
+        />
+      )
+      const { rerender } = render(collectionOf(tasks, 'one', 'before'))
+      const star = await screen.findByRole('button', { name: 'Star t1' })
+      const menu = screen.getByRole('button', {
+        name: /^Actions.*Launch the site/,
+      })
+      const save = (records: readonly Task[], mark: string, note: string) =>
+        act(async () => rerender(collectionOf(records, mark, note)))
+
+      act(() => star.focus())
+      await save(tasks, 'two', 'after')
+      expect(star.textContent).toBe('Launch the site two after')
+      expect(document.activeElement).toBe(star)
+
+      const renamed = tasks.map((task) => ({ ...task, title: 'Renamed' }))
+      await save(renamed, 'two', 'reloaded')
+      expect(star.textContent).toBe('Renamed two reloaded')
+      expect(document.activeElement).toBe(star)
+
+      act(() => menu.focus())
+      await save(tasks, 'three', 'again')
+      expect(menu.getAttribute('aria-label')).toMatch(/Launch the site/)
+      expect(document.activeElement).toBe(menu)
+
+      const favorite = star.parentElement?.querySelector(
+        '[data-slot="collection-favorite-mark"] button',
+      ) as HTMLElement
+      act(() => favorite.focus())
+      await save(
+        tasks.map((task) => ({ ...task, done: true })),
+        'three',
+        'again',
+      )
+      expect(favorite.getAttribute('aria-pressed')).toBe('true')
+      expect(document.activeElement).toBe(favorite)
+    },
+  )
+})

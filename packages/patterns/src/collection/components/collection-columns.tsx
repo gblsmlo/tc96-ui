@@ -1,6 +1,5 @@
 'use client'
 
-import type { ReactNode } from 'react'
 import { DataTableExpandToggle } from '../../data-table/data-table-expand-toggle'
 import type { DataTableColumnDef } from '../../data-table/data-table-features'
 import { createDataTableRowDragColumn } from '../../data-table/data-table-row-drag-column'
@@ -8,19 +7,13 @@ import { createDataTableSelectColumn } from '../../data-table/data-table-select-
 import { CollectionSortHeader } from '../../layout-shared/components/collection-sort-header'
 import type { CollectionColumnDescription } from '../lib/resolve-collection-columns'
 import { formatCollectionText } from '../lib/resolve-collection-texts'
+import { useCollectionCellContext } from '../store/collection-cell-context'
 import type {
   CollectionDefinition,
   CollectionRecordOf,
   CollectionTexts,
   CollectionTextsOf,
 } from '../types/definition'
-import type {
-  CollectionCatalogsOf,
-  CollectionCell,
-  CollectionCellProps,
-  CollectionIcon,
-} from '../types/parts'
-import type { CollectionAction } from '../types/state'
 
 export type CollectionRow<D> = CollectionRecordOf<D> & object
 
@@ -34,47 +27,44 @@ const columnsWithoutRecordData: readonly string[] = [
   'select',
 ]
 
+function CollectionColumnCell<D extends CollectionDefinition>({
+  columnId,
+  record,
+}: Readonly<{ columnId: string; record: CollectionRow<D> }>) {
+  const { cellProps, cells, marksOf } = useCollectionCellContext<D, unknown>()
+  const Cell = cells[columnId]
+  return Cell === undefined ? null : (
+    <Cell {...cellProps} marks={marksOf(record)} record={record} />
+  )
+}
+
+function CollectionRowMenuCell<D extends CollectionDefinition>({
+  record,
+}: Readonly<{ record: CollectionRow<D> }>) {
+  return useCollectionCellContext<D, unknown>().rowMenuOf?.(record)
+}
+
 export interface CreateCollectionColumnsOptions<
   D extends CollectionDefinition,
-  TOptions,
 > {
   definition: D
   descriptions: readonly CollectionColumnDescription[]
-  cells: Readonly<Record<string, CollectionCell<D, TOptions> | undefined>>
   texts: CollectionTextsOf<D>
-  catalogs: CollectionCatalogsOf<D>
-  icons: Readonly<Record<string, CollectionIcon | undefined>>
-  options: TOptions
-  locale: string
-  marksOf: (record: CollectionRow<D>) => ReactNode
-  timeZone: string | undefined
-  report: (action: CollectionAction<D>) => void
-  rowMenuOf: ((record: CollectionRow<D>) => ReactNode) | undefined
+  hasRowMenu: boolean
   onHeaderSort: (sortId: string) => void
 }
 
-export function createCollectionColumns<
-  D extends CollectionDefinition,
-  TOptions,
->({
-  catalogs,
-  cells,
+/** The table mounts each `cell` function as a component, so a new function remounts every cell and drops the focus inside it: a value that changes with the records is read from `CollectionCellContext`, never taken here. */
+export function createCollectionColumns<D extends CollectionDefinition>({
   definition,
   descriptions,
-  icons,
-  locale,
-  marksOf,
+  hasRowMenu,
   onHeaderSort,
-  options,
-  report,
-  rowMenuOf,
   texts,
-  timeZone,
-}: Readonly<CreateCollectionColumnsOptions<D, TOptions>>): DataTableColumnDef<
+}: Readonly<CreateCollectionColumnsOptions<D>>): DataTableColumnDef<
   CollectionRow<D>
 >[] {
   const resolved: CollectionTexts = texts
-  const labels = definition.labels as CollectionCellProps<D, TOptions>['labels']
   const drag = definition.reorder
     ? [
         createDataTableRowDragColumn<CollectionRow<D>>({
@@ -124,24 +114,14 @@ export function createCollectionColumns<
 
   const columns = descriptions.map(
     (description): DataTableColumnDef<CollectionRow<D>> => {
-      const Cell = cells[description.id]
       return {
         cell: ({ column, row, table }) => {
-          const content =
-            Cell === undefined ? null : (
-              <Cell
-                catalogs={catalogs}
-                icons={icons}
-                labels={labels}
-                locale={locale}
-                marks={marksOf(row.original)}
-                options={options}
-                record={row.original}
-                report={report}
-                texts={texts}
-                timeZone={timeZone}
-              />
-            )
+          const content = (
+            <CollectionColumnCell<D>
+              columnId={description.id}
+              record={row.original}
+            />
+          )
           const holdsTheTree =
             table.options.enableExpanding === true &&
             table
@@ -174,19 +154,18 @@ export function createCollectionColumns<
     },
   )
 
-  const rowMenu: DataTableColumnDef<CollectionRow<D>>[] =
-    rowMenuOf === undefined
-      ? []
-      : [
-          {
-            cell: ({ row }) => rowMenuOf(row.original),
-            enableHiding: false,
-            header: () => <span className="sr-only">{resolved.actions}</span>,
-            id: 'actions',
-            meta: { align: 'end', label: resolved.actions, skeleton: 'none' },
-            size: 56,
-          },
-        ]
+  const rowMenu: DataTableColumnDef<CollectionRow<D>>[] = !hasRowMenu
+    ? []
+    : [
+        {
+          cell: ({ row }) => <CollectionRowMenuCell<D> record={row.original} />,
+          enableHiding: false,
+          header: () => <span className="sr-only">{resolved.actions}</span>,
+          id: 'actions',
+          meta: { align: 'end', label: resolved.actions, skeleton: 'none' },
+          size: 56,
+        },
+      ]
 
   return [...drag, ...select, ...columns, ...rowMenu]
 }

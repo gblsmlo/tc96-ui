@@ -80,6 +80,10 @@ import {
   resolveCollectionRowActions,
 } from '../../lib/row-actions'
 import { hasMark, withRecordMarks } from '../../lib/record-marks'
+import {
+  CollectionCellContext,
+  type CollectionCellContextValue,
+} from '../../store/collection-cell-context'
 import { CollectionProvider } from '../../store/collection-provider'
 import type { CollectionRecords } from '../../types/collection'
 import type {
@@ -413,38 +417,17 @@ export function Collection<
       ) as CollectionChangeOf<D>,
     ),
   )
+  const hasRowMenu = rowMenuOf !== undefined
   const columns = useMemo(
     () =>
-      createCollectionColumns<D, TOptions>({
-        catalogs: catalogMap,
-        cells,
+      createCollectionColumns<D>({
         definition,
         descriptions,
-        icons,
-        locale,
-        marksOf,
+        hasRowMenu,
         onHeaderSort: sortByHeader,
-        options: options as TOptions,
-        report,
-        rowMenuOf,
         texts,
-        timeZone,
       }),
-    [
-      catalogMap,
-      cells,
-      definition,
-      descriptions,
-      icons,
-      locale,
-      marksOf,
-      options,
-      report,
-      rowMenuOf,
-      sortByHeader,
-      texts,
-      timeZone,
-    ],
+    [definition, descriptions, hasRowMenu, sortByHeader, texts],
   )
   const sorting = useMemo(() => {
     const sort = current.sort
@@ -724,6 +707,15 @@ export function Collection<
       timeZone,
     }),
     [catalogMap, icons, labels, locale, options, report, texts, timeZone],
+  )
+  const cellContext = useMemo(
+    (): CollectionCellContextValue<D, TOptions> => ({
+      cellProps,
+      cells,
+      marksOf,
+      rowMenuOf,
+    }),
+    [cellProps, cells, marksOf, rowMenuOf],
   )
   const [subRecordParent, setSubRecordParent] =
     useState<CollectionRow<D> | null>(null)
@@ -1235,143 +1227,156 @@ export function Collection<
                   drawnLayout === 'gallery' && '-m-2',
                 )}
               >
-                <CollectionLayoutOutlet
-                  collection={collection}
-                  datagrid={{
-                    ...tableLayout,
-                    table: table as unknown as DataGridTable<CollectionRow<D>>,
-                  }}
-                  datatable={{
-                    ...tableLayout,
-                    getRowCanOpen: (row) =>
-                      isAllowedBy(definition.record.openWhen, row.original),
-                    getRowSticky:
-                      stickyWhen || pin
-                        ? (record) =>
-                            isPinned(record) ||
-                            (stickyWhen !== undefined &&
-                              isAllowedBy(stickyWhen, record))
+                <CollectionCellContext value={cellContext}>
+                  <CollectionLayoutOutlet
+                    collection={collection}
+                    datagrid={{
+                      ...tableLayout,
+                      table: table as unknown as DataGridTable<
+                        CollectionRow<D>
+                      >,
+                    }}
+                    datatable={{
+                      ...tableLayout,
+                      getRowCanOpen: (row) =>
+                        isAllowedBy(definition.record.openWhen, row.original),
+                      getRowSticky:
+                        stickyWhen || pin
+                          ? (record) =>
+                              isPinned(record) ||
+                              (stickyWhen !== undefined &&
+                                isAllowedBy(stickyWhen, record))
+                          : undefined,
+                      getRowOpenLabel: (row) =>
+                        formatCollectionText(resolved.openRecord, {
+                          label: String(recordField(row.original, labelField)),
+                        }),
+                      onRowMove: reorderable
+                        ? ({ fromIndex, overRowId, rowId, toIndex }) =>
+                            onAction?.({
+                              fromIndex,
+                              id: rowId,
+                              overId: overRowId,
+                              toIndex,
+                              type: 'reorder',
+                            } as CollectionAction<D>)
                         : undefined,
-                    getRowOpenLabel: (row) =>
-                      formatCollectionText(resolved.openRecord, {
-                        label: String(recordField(row.original, labelField)),
-                      }),
-                    onRowMove: reorderable
-                      ? ({ fromIndex, overRowId, rowId, toIndex }) =>
-                          onAction?.({
-                            fromIndex,
-                            id: rowId,
-                            overId: overRowId,
-                            toIndex,
-                            type: 'reorder',
-                          } as CollectionAction<D>)
-                      : undefined,
-                    onRowOpen: onAction
-                      ? (row) =>
-                          onAction({
-                            id: String(recordField(row.original, keyField)),
-                            type: 'open',
-                          })
-                      : undefined,
-                    rowDragAnnouncements: reorderAnnouncements,
-                    table,
-                  }}
-                  calendar={
-                    calendar && renderers.calendar
-                      ? {
-                          ...calendar,
-                          labels: {
-                            allDay: resolved.allDay,
-                            moveRecord: moveLabelOf,
-                            showAll: (count, day) =>
-                              formatCollectionText(resolved.showAllRecords, {
-                                count,
-                                day,
-                              }),
-                            showMore: (count, day) =>
-                              formatCollectionText(
-                                pluralCollectionText(
-                                  resolved.showMoreRecords,
+                      onRowOpen: onAction
+                        ? (row) =>
+                            onAction({
+                              id: String(recordField(row.original, keyField)),
+                              type: 'open',
+                            })
+                        : undefined,
+                      rowDragAnnouncements: reorderAnnouncements,
+                      table,
+                    }}
+                    calendar={
+                      calendar && renderers.calendar
+                        ? {
+                            ...calendar,
+                            labels: {
+                              allDay: resolved.allDay,
+                              moveRecord: moveLabelOf,
+                              showAll: (count, day) =>
+                                formatCollectionText(resolved.showAllRecords, {
                                   count,
-                                  locale,
+                                  day,
+                                }),
+                              showMore: (count, day) =>
+                                formatCollectionText(
+                                  pluralCollectionText(
+                                    resolved.showMoreRecords,
+                                    count,
+                                    locale,
+                                  ),
+                                  { count, day },
                                 ),
-                                { count, day },
+                            },
+                            loadingLabel: resolved.loading,
+                            locale,
+                            onRecordReschedule: reschedules
+                              ? (change) => {
+                                  onAction({
+                                    event: 'reschedule',
+                                    payload: change,
+                                    type: 'event',
+                                  } as CollectionAction<D>)
+                                  return false
+                                }
+                              : undefined,
+                            renderRecord: renderers.calendar,
+                            timeZone: resolveTimeZone(timeZone),
+                          }
+                        : undefined
+                    }
+                    emptyMessage={emptyMessage}
+                    gallery={{
+                      columns: galleryColumns,
+                      ...(pin === undefined
+                        ? {}
+                        : { getRecordPinned: isPinned }),
+                      loadingAnatomy: galleryAnatomy,
+                      loadingCount: galleryColumns * GALLERY_LOADING_ROWS,
+                    }}
+                    kanban={{
+                      emptyGroupLabel: resolved.emptyColumn,
+                      getRecordMoveLabel: moveLabelOf,
+                      ...(pin === undefined
+                        ? {}
+                        : { getRecordPinned: isPinned }),
+                      mobileColumnLabel: resolved.kanbanColumn,
+                      ...moves,
+                      ...(renderKanbanGroup === undefined
+                        ? {}
+                        : { renderHeaderActions: renderKanbanGroup }),
+                    }}
+                    list={{
+                      collapsedGroupIds: listCollapsedGroupIds,
+                      emptyGroupLabel: resolved.emptyGroup,
+                      getGroupToggleLabel,
+                      ...(listHeader === undefined
+                        ? {}
+                        : { header: listHeader }),
+                      ...(listColumns === undefined
+                        ? {}
+                        : {
+                            columns: listColumns,
+                            loadingAnatomy: {
+                              action: false,
+                              fields: shownListFields.map(
+                                ({ size, width }) => ({
+                                  className: width,
+                                  width: width === undefined ? size : undefined,
+                                }),
                               ),
-                          },
-                          loadingLabel: resolved.loading,
-                          locale,
-                          onRecordReschedule: reschedules
-                            ? (change) => {
-                                onAction({
-                                  event: 'reschedule',
-                                  payload: change,
-                                  type: 'event',
-                                } as CollectionAction<D>)
-                                return false
-                              }
-                            : undefined,
-                          renderRecord: renderers.calendar,
-                          timeZone: resolveTimeZone(timeZone),
-                        }
-                      : undefined
-                  }
-                  emptyMessage={emptyMessage}
-                  gallery={{
-                    columns: galleryColumns,
-                    ...(pin === undefined ? {} : { getRecordPinned: isPinned }),
-                    loadingAnatomy: galleryAnatomy,
-                    loadingCount: galleryColumns * GALLERY_LOADING_ROWS,
-                  }}
-                  kanban={{
-                    emptyGroupLabel: resolved.emptyColumn,
-                    getRecordMoveLabel: moveLabelOf,
-                    ...(pin === undefined ? {} : { getRecordPinned: isPinned }),
-                    mobileColumnLabel: resolved.kanbanColumn,
-                    ...moves,
-                    ...(renderKanbanGroup === undefined
-                      ? {}
-                      : { renderHeaderActions: renderKanbanGroup }),
-                  }}
-                  list={{
-                    collapsedGroupIds: listCollapsedGroupIds,
-                    emptyGroupLabel: resolved.emptyGroup,
-                    getGroupToggleLabel,
-                    ...(listHeader === undefined ? {} : { header: listHeader }),
-                    ...(listColumns === undefined
-                      ? {}
-                      : {
-                          columns: listColumns,
-                          loadingAnatomy: {
-                            action: false,
-                            fields: shownListFields.map(({ size, width }) => ({
-                              className: width,
-                              width: width === undefined ? size : undefined,
-                            })),
-                            lines: 1 as const,
-                            media: selectable
-                              ? ('checkbox' as const)
-                              : ('none' as const),
-                            pills: 0,
-                          },
-                        }),
-                    ...(listColumns === undefined || listSelection === undefined
-                      ? {}
-                      : { selection: listSelection }),
-                    onCollapsedGroupIdsChange: changeCollapsedGroupIds,
-                    ...(subRecordsOf === undefined
-                      ? {}
-                      : {
-                          expandedIds: current.expandedIds,
-                          getExpandToggleLabel: toggleLabelOf,
-                          getSubRecords: subRecordsOf,
-                          onExpandedIdsChange: changeExpandedIds,
-                        }),
-                  }}
-                  loading={pending}
-                  renderGalleryRecord={renderers.gallery}
-                  renderKanbanRecord={renderers.kanban}
-                  renderListRecord={renderers.list}
-                />
+                              lines: 1 as const,
+                              media: selectable
+                                ? ('checkbox' as const)
+                                : ('none' as const),
+                              pills: 0,
+                            },
+                          }),
+                      ...(listColumns === undefined ||
+                      listSelection === undefined
+                        ? {}
+                        : { selection: listSelection }),
+                      onCollapsedGroupIdsChange: changeCollapsedGroupIds,
+                      ...(subRecordsOf === undefined
+                        ? {}
+                        : {
+                            expandedIds: current.expandedIds,
+                            getExpandToggleLabel: toggleLabelOf,
+                            getSubRecords: subRecordsOf,
+                            onExpandedIdsChange: changeExpandedIds,
+                          }),
+                    }}
+                    loading={pending}
+                    renderGalleryRecord={renderers.gallery}
+                    renderKanbanRecord={renderers.kanban}
+                    renderListRecord={renderers.list}
+                  />
+                </CollectionCellContext>
                 {drawnLayout === 'datatable' ||
                 drawnLayout === 'datagrid' ||
                 drawnLayout === 'gallery' ? null : (
