@@ -31,7 +31,6 @@ const meta = {
     onAction: fn(),
     onStateChange: fn(),
     pageCount: Math.ceil(records.length / pageSize),
-    pinnedRecords: records.filter((record) => record.pinned),
     records: records.slice(0, pageSize),
     savedViews,
     total: records.length,
