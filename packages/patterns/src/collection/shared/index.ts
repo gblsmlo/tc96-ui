@@ -2,8 +2,8 @@ export { EditableInputCell } from '../../layout-shared/components/editable-input
 export { projectCollection } from '../../layout-shared/lib/project-collection'
 export type { CollectionCompleteToggleProps } from './components/collection-complete-toggle'
 export { CollectionCompleteToggle } from './components/collection-complete-toggle'
-export type { CollectionFavoriteToggleProps } from './components/collection-favorite-toggle'
-export { CollectionFavoriteToggle } from './components/collection-favorite-toggle'
+export type { CollectionFavoriteMarkProps } from './components/collection-favorite-mark'
+export { CollectionFavoriteMark } from './components/collection-favorite-mark'
 export type {
   FilterCheckboxGroup,
   FilterCheckboxOption,
