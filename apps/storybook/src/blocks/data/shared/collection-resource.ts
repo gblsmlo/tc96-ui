@@ -164,7 +164,9 @@ const inView = <TRecord extends CollectionRecord>(
   query: CollectionQuery,
 ) =>
   (!(record as unknown as Fields).archived || isSet(query.filters.archived)) &&
-  (resource.inView?.(record, query) ?? true)
+  (query.view === 'favorite'
+    ? read(resource, record, 'favorite') === true
+    : (resource.inView?.(record, query) ?? true))
 
 /** The options a filter or a grouping declares, in order; empty when they come from a catalog. */
 const declaredOptions = (

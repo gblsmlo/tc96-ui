@@ -41,6 +41,7 @@ export type {
   CollectionLayoutsInput,
   CollectionMarkActionIds,
   CollectionMarkFilterIds,
+  CollectionMarkViewIds,
   CollectionMarkInput,
   CollectionMarkTexts,
   CollectionOptionsInput,

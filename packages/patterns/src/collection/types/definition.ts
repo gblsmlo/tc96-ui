@@ -34,9 +34,9 @@ export interface CollectionRecordInput {
   readonly key: string
   readonly label: string
   readonly openWhen?: CollectionWhen
-  /** Whether the record is a favorite of the person: adds the `favorite` and `unfavorite` actions and the `favorite` filter. */
+  /** Whether the record is a favorite of the person: adds the `favorite` and `unfavorite` actions and the favorites of the view switcher, or a `favorite` filter in a definition without another fixed view. */
   readonly favorite?: CollectionMarkInput
-  /** Whether the record is pinned: adds the `pin` and `unpin` actions, and keeps the record at the top of the `datatable` and of its kanban column while the others scroll. */
+  /** Whether the record is pinned: adds the `pin` and `unpin` actions, and keeps the record at the top of the `datatable`, of the `gallery` and of its kanban column while the others scroll. */
   readonly pin?: CollectionMarkInput
   /** Records that pass stay under the table header while the other rows scroll; drawn by the `datatable` layout only. */
   readonly stickyWhen?: CollectionWhen
@@ -348,17 +348,33 @@ export type CollectionMarkActionIds<D> =
   | (D extends { readonly record: { readonly pin: object } }
       ? 'pin' | 'unpin'
       : never)
-/** The filter `record.favorite` adds; its value is `'true'` while it is on. */
-export type CollectionMarkFilterIds<D> = D extends {
+type SwitcherViews =
+  { readonly all: true } | { readonly items: readonly [string, ...string[]] }
+/** The view `record.favorite` adds to the switcher, when the definition has another view to go back to. */
+export type CollectionMarkViewIds<D> = D extends {
   readonly record: infer R
+  readonly views: SwitcherViews
 }
   ? 'favorite' & keyof R
   : never
+/** The filter `record.favorite` adds to a definition without a switcher; its value is `'true'` while it is on. */
+export type CollectionMarkFilterIds<D> = D extends {
+  readonly views: SwitcherViews
+}
+  ? never
+  : D extends { readonly record: infer R }
+    ? 'favorite' & keyof R
+    : never
 export type CollectionViewIds<D> = D extends {
   readonly views?: { readonly items?: infer I }
 }
   ? IdsOfList<I>
   : never
+export type CollectionCountsOf<D> = {
+  readonly [
+    K in CollectionViewIds<D> | CollectionMarkViewIds<D> | 'all'
+  ]?: number
+}
 export type CollectionLayoutIds<D> = D extends { readonly layouts: infer L }
   ? keyof L & CollectionLayout
   : never

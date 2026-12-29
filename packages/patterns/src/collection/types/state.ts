@@ -12,6 +12,7 @@ import type {
   CollectionLayoutsInput,
   CollectionMarkActionIds,
   CollectionMarkFilterIds,
+  CollectionMarkViewIds,
   CollectionPageSizes,
   CollectionRecordOf,
   CollectionSortDirection,
@@ -41,7 +42,7 @@ export interface CollectionIdsOf<D> {
     ? null
     : CollectionPageSizes<D>
   sort: CollectionSortIds<D>
-  view: CollectionViewIds<D>
+  view: CollectionViewIds<D> | CollectionMarkViewIds<D>
 }
 
 export interface CollectionState<TIds extends CollectionIds = CollectionIds> {

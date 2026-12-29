@@ -85,7 +85,44 @@ describe('withRecordMarks', () => {
     expect(actions.unpin).toMatchObject({ toggleOf: 'pin' })
   })
 
-  test('adds the favorites filter and its label', () => {
+  test('adds the actions before the ones under More actions', () => {
+    const { actions = {} } = expand({
+      ...base,
+      actions: {
+        archive: { on: 'selection' },
+        share: { menu: 'more', on: 'selection' },
+        delete: { on: 'selection', tone: 'destructive' },
+      },
+    })
+    expect(Object.keys(actions)).toEqual([
+      'archive',
+      'favorite',
+      'unfavorite',
+      'pin',
+      'unpin',
+      'share',
+      'delete',
+    ])
+  })
+
+  test('adds the favorites as the last view of the switcher, and no filter', () => {
+    const { filters, labels, views } = expand({
+      ...base,
+      views: { all: true, items: ['mine'] },
+      labels: { ...base.labels, views: { all: 'All', mine: 'Mine' } },
+    })
+    expect(views).toEqual({ all: true, items: ['mine', 'favorite'] })
+    expect(labels.views?.favorite).toBe('Favorites')
+    expect(filters?.favorite).toBeUndefined()
+  })
+
+  test('keeps the favorites a filter when no other view would clear them', () => {
+    const { filters, views } = expand({ ...base, views: { saved: true } })
+    expect(views).toEqual({ saved: true })
+    expect(filters?.favorite?.options).toEqual(['true'])
+  })
+
+  test('without a switcher, adds the favorites filter and its label', () => {
     const { filters, labels } = expand(base)
     expect(filters?.favorite?.options).toEqual(['true'])
     expect(labels.filters?.favorite).toBe('Favorites')
@@ -95,7 +132,6 @@ describe('withRecordMarks', () => {
 describe('the marks in the menu of a record', () => {
   test('stay out of the rows when the records can be selected', () => {
     expect(menuOf(base, task, 'datatable')).toEqual([])
-    expect(menuOf(base, task, 'gallery')).toEqual([])
     expect(collectionHasRowActions(expand(base), 'datatable')).toBe(false)
   })
 
@@ -109,6 +145,15 @@ describe('the marks in the menu of a record', () => {
   test('follow the `when` of the mark', () => {
     expect(menuOf(base, { ...task, locked: true }, 'kanban')).toEqual([
       'favorite',
+    ])
+  })
+
+  test('are in the menu of a gallery card, with the actions of the selection', () => {
+    expect(menuOf(base, task, 'gallery')).toEqual([
+      'archive',
+      'favorite',
+      'pin',
+      'delete',
     ])
   })
 
@@ -137,4 +182,13 @@ test('an action of the definition cannot take the id of a mark', () => {
     labels: { ...base.labels, actions: { pin: 'Pin' } },
   }
   expect(() => defineCollection(taken as never)).toThrow()
+})
+
+test('a view of the definition cannot take the id of the favorites', () => {
+  const taken: CollectionDefinition = {
+    ...base,
+    views: { all: true, items: ['favorite'] },
+    labels: { ...base.labels, views: { all: 'All', favorite: 'Mine' } },
+  }
+  expect(() => defineCollection(taken as never)).toThrow(/views\.items/)
 })

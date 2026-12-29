@@ -86,7 +86,14 @@ function settingsSchema(definition: CollectionDefinition) {
       })
       .nullable()
       .catch(initial.sort),
-    view: oneOf([null, ...(definition.views?.items ?? [])], initial.view),
+    view: oneOf(
+      [
+        null,
+        ...(definition.views?.items ?? []),
+        ...(definition.record.favorite ? ['favorite'] : []),
+      ],
+      initial.view,
+    ),
     visibleColumns: z
       .array(z.string())
       .transform((ids) => columns.filter((id) => ids.includes(id)))
