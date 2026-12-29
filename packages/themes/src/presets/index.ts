@@ -24,6 +24,7 @@ import {
 } from './finple'
 import { graphite } from './graphite'
 import { kodamaGrove } from './kodama-grove'
+import { lemind } from './lemind'
 import { midnightBloom } from './midnight-bloom'
 import { mochaMousse } from './mocha-mousse'
 import { modernMinimal } from './modern-minimal'
@@ -65,6 +66,7 @@ export const presets: ThemePreset[] = [
   finpleLagoon,
   finpleOcean,
   finplePlum,
+  lemind,
   stone,
   neutral,
   slate,

@@ -7,6 +7,16 @@ export type NativeTheme = { light: NativeVariables; dark: NativeVariables }
 
 const rem = 16
 
+const tailwindTheme = await Bun.file(
+  Bun.resolveSync('tailwindcss/theme.css', import.meta.dir),
+).text()
+
+const shadowScale = new Map(
+  [...tailwindTheme.matchAll(/^\s*--(shadow-[\w-]+):\s*([^;]+);/gm)].map(
+    ([, name = '', shadow = '']) => [name, shadow],
+  ),
+)
+
 function paletteColor(name: string): string | undefined {
   const [, family = '', shade] = /^color-([a-z]+)(?:-(\d+))?$/.exec(name) ?? []
   const color = (palette as Record<string, string | Record<string, string>>)[
@@ -48,14 +58,19 @@ export function resolveColor(
     .join('')}`
 }
 
-/** A shadow with each of its colors as `#rrggbbaa`. */
+/** A shadow with each of its colors as `#rrggbbaa`. A reference to Tailwind's shadow scale becomes its value. */
 export const resolveShadow = (
   value: string,
   tokens: Record<string, string>,
 ): string =>
-  value.replace(/(?:--alpha|[\w-]+)\((?:[^()]|\([^()]*\))*\)/g, (color) =>
-    resolveColor(color, tokens),
-  )
+  value
+    .replace(
+      /var\(--(shadow-[\w-]+)\)/g,
+      (reference, name: string) => shadowScale.get(name) ?? reference,
+    )
+    .replace(/(?:--alpha|[\w-]+)\((?:[^()]|\([^()]*\))*\)/g, (color) =>
+      resolveColor(color, tokens),
+    )
 
 /** `0.625rem` as the number of points a React Native style takes. */
 export function resolveLength(value: string): number {
