@@ -44,7 +44,7 @@ function dayTone(amount: number): DayTone {
   return amount > 0 ? 'positive' : 'neutral'
 }
 
-/** Card with a month as a grid of days, each marked as positive or negative. A wide card writes the amount in every day and the result of the month beside the title; a narrow one shows the amount of the day a person picks. */
+/** Card with a month as a grid of days, each marked as positive or negative. */
 export function FinanceWidget18({
   className,
   days,

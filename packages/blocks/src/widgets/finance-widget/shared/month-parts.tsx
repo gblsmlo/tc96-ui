@@ -12,15 +12,11 @@ import { cn } from '@tc96/utils'
 import type { ReactElement, ReactNode } from 'react'
 import { type MonthGrid, monthsBeside } from './month'
 
-/** Texts of the arrows that change the month. */
 export interface MonthNavLabels {
-  /** Accessible name of the button that shows the next month. */
   nextMonth: string
-  /** Accessible name of the button that shows the month before. */
   previousMonth: string
 }
 
-/** The arrows that ask for the month before and the next one. */
 export function MonthNav({
   grid,
   labels,
@@ -53,7 +49,6 @@ export function MonthNav({
   )
 }
 
-/** The month and the year, announced when they change. */
 export function MonthName({
   dateOptions,
   grid,
@@ -65,7 +60,6 @@ export function MonthName({
   )
 }
 
-/** The title of the card and, in a wide one, an amount on the same line. `id` names the title alone, for the `aria-labelledby` of the card. */
 export function MonthTitle({
   amount,
   children,
@@ -73,12 +67,10 @@ export function MonthTitle({
   id,
   label,
 }: Readonly<{
-  /** Left out, the title stands alone. */
   amount?: number
   children: ReactNode
   format: AmountFormatOptions
   id: string
-  /** What the amount is, for screen readers. */
   label: ReactNode
 }>) {
   return (
@@ -101,7 +93,6 @@ export function MonthTitle({
   )
 }
 
-/** The short names of the weekdays, over their columns. */
 export function MonthWeekdays({
   dateOptions,
   grid,
@@ -122,14 +113,11 @@ export function MonthWeekdays({
 
 const skeletonDays = Array.from({ length: 35 }, (_, index) => `day-${index}`)
 
-/** Placeholder of the amount, when it shows, and of five weeks. */
 export function MonthSkeleton({
   dayClassName,
   showAmount,
 }: Readonly<{
-  /** Height of a day. */
   dayClassName: string
-  /** Whether the amount above the days shows. */
   showAmount: boolean
 }>) {
   return (

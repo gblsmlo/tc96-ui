@@ -15,10 +15,8 @@ import type {
   FinanceWidget19Display,
 } from './types'
 
-/** Bills a wide day has room for; past it, the last line counts the others. */
 const visibleBills = 2
 
-/** Dot of the color of a category. */
 function CategoryDot({ color }: Readonly<{ color: string }>) {
   return (
     <span
@@ -30,7 +28,6 @@ function CategoryDot({ color }: Readonly<{ color: string }>) {
   )
 }
 
-/** A day with bills: a button that opens them on hover, tap or Enter. */
 export function FinanceWidget19Day({
   bills,
   categoryOf,
@@ -39,14 +36,11 @@ export function FinanceWidget19Day({
   display,
   written,
 }: Readonly<{
-  /** Bills of the day; at least one. */
   bills: readonly FinanceWidget19Bill[]
-  /** The category of a bill, always with a color. */
   categoryOf: (bill: FinanceWidget19Bill) => Required<FinanceWidget19Category>
   date: CalendarDate
   dateOptions: DateFormatOptions
   display: FinanceWidget19Display
-  /** Writes an amount. */
   written: (amount: number) => string
 }>) {
   const fullDate = formatDate(date, 'dayFull', dateOptions)

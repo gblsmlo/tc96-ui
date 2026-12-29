@@ -22,7 +22,7 @@ import { FinanceWidget19Day } from './finance-widget-19-day'
 import { defaultFinanceWidget19Labels } from './labels'
 import type { FinanceWidget19Bill, FinanceWidget19Props } from './types'
 
-/** Card with the bills of a month on the days they are paid, each tied by color to the legend of its category. Hovering a day opens its bills. */
+/** Card with the bills of a month on the days they are paid, tied by color to a legend of categories. */
 export function FinanceWidget19({
   bills,
   categories,
