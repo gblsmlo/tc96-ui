@@ -1,5 +1,5 @@
 import { GalleryView } from '@tc96/patterns'
-import { expect } from 'storybook/test'
+import { expect, waitFor } from 'storybook/test'
 import preview from '../../../.storybook/preview'
 import { metaComponent } from '../../test-utils/meta-component'
 import { initialDocuments } from '../collection/fixtures/documents'
@@ -75,5 +75,22 @@ export const ScrollsInsideABoundedParent = meta.story({
     await expect(pager.getBoundingClientRect().top).toBeGreaterThanOrEqual(
       viewport.getBoundingClientRect().bottom,
     )
+  },
+})
+
+export const APinnedCardStaysWhileTheOthersScroll = meta.story({
+  render: () => <BoundedGallery pinnedId={initialDocuments[4]?.id} />,
+  play: async ({ canvasElement }) => {
+    const gallery = galleryIn(canvasElement)
+    const viewport = gallery.closest('[data-slot="scroll-area-viewport"]')
+    const [pinned, next] = gallery.children
+    if (!viewport || !pinned || !next) throw new Error('No card to measure.')
+    const topOf = (card: Element) => card.getBoundingClientRect().top
+    const before = { next: topOf(next), pinned: topOf(pinned) }
+    await expect(before.pinned).toBe(before.next)
+
+    viewport.scrollTop = 50
+    await waitFor(() => expect(topOf(next)).toBe(before.next - 50))
+    await expect(topOf(pinned)).toBe(before.pinned)
   },
 })

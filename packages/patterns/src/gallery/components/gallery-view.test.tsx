@@ -53,6 +53,21 @@ describe('GalleryView', () => {
     expect(gallery.hasAttribute('aria-busy')).toBe(false)
   })
 
+  test('a pinned record comes first, in its own part, and the others keep their order', () => {
+    const gallery = drawGallery([...films, { id: 'f3', title: 'Ran' }], {
+      getRecordPinned: ({ id }) => id === 'f1',
+    })
+
+    expect(
+      [...gallery.querySelectorAll('h2')].map((title) => title.textContent),
+    ).toEqual(['Alien', 'Stalker', 'Ran'])
+    expect(
+      [...gallery.querySelectorAll('[data-slot="gallery-pinned-card"]')].map(
+        (card) => card.textContent,
+      ),
+    ).toEqual(['Alien'])
+  })
+
   test('while loading it is busy and draws four named skeletons, no record', () => {
     const gallery = drawGallery(films, {
       loading: true,
