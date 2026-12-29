@@ -23,7 +23,7 @@
 - `destructive-foreground` is the COSS destructive text on a surface, not text on the destructive fill.
 - `fonts` lists only families Google Fonts serves (`onGoogleFonts`) that a stack names first.
 - Values may use Tailwind functions (`--alpha()`, `var(--color-*)`), which the consumer's Tailwind build resolves on the web and `scripts/native-theme.ts` resolves for React Native.
-- Shadows are surface tokens drawn in `--shadow-color` (base group, per mode) (`--card-shadow`, `--popover-shadow`, `--input-shadow`, `--sidebar-shadow`, `--chart-shadow`) read in `packages/primitives` as `shadow-(shadow:--card-shadow)` and so on. The `shadow:` hint lets the consumer's `tailwind-merge` replace it with `shadow-none`; a named utility (`shadow-card`) is not recognized as a shadow and would survive the merge. Tailwind compiles its own shadow scale into the class, so redefining `--shadow-xs` per theme has no effect. `--spacing` and `--tracking-*` stay out.
+- Shadows are surface tokens (`--card-shadow`, `--popover-shadow`, `--input-shadow`, `--sidebar-shadow`, `--chart-shadow`), drawn in `--shadow-color` (base group, per mode) except `--card-shadow`, an alias of Tailwind's `--shadow-xs` in both modes (owner, 2026-12-28), read in `packages/primitives` as `shadow-(shadow:--card-shadow)` and so on. The `shadow:` hint lets the consumer's `tailwind-merge` replace it with `shadow-none`; a named utility (`shadow-card`) is not recognized as a shadow and would survive the merge. Tailwind compiles its own shadow scale into the class, so redefining `--shadow-xs` per theme has no effect. `--spacing` and `--tracking-*` stay out.
 
 ## Verify
 

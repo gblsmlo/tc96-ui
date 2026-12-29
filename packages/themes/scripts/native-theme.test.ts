@@ -33,6 +33,10 @@ test('resolves the color of each layer of a shadow', () => {
   ).toBe('0 1px 2px 0 #00000080, 0 2px 4px -1px #000000')
 })
 
+test('resolves a reference to the Tailwind shadow scale', () => {
+  expect(resolveShadow('var(--shadow-xs)', {})).toBe('0 1px 2px 0 #0000000d')
+})
+
 test('refuses a token without a color', () => {
   expect(() => resolveColor('var(--missing)', {})).toThrow('--missing')
   expect(() => resolveColor('var(--a)', { a: 'var(--a)' })).toThrow('--a')

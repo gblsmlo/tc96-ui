@@ -49,7 +49,7 @@ export const nativeThemes: Record<string, NativeTheme> = {
       '--color-teal-foreground': '#009689',
       '--color-switch-track': '#00000073',
       '--color-code': '#ffffff',
-      '--card-shadow': '0 1px 2px 0 #0c0a090d',
+      '--card-shadow': '0 1px 2px 0 #0000000d',
       '--popover-shadow':
         '0 2px 4px -1px #0c0a090f, 0 12px 24px -6px #0c0a0929',
       '--input-shadow': '0 1px 2px 0 #0c0a090a, 0 1px 4px -1px #0c0a090d',
@@ -105,7 +105,7 @@ export const nativeThemes: Record<string, NativeTheme> = {
       '--color-teal-foreground': '#00bba7',
       '--color-switch-track': '#ffffff61',
       '--color-code': '#2a2725',
-      '--card-shadow': '0 1px 2px 0 #00000040, 0 2px 8px -2px #00000040',
+      '--card-shadow': '0 1px 2px 0 #0000000d',
       '--popover-shadow':
         '0 2px 6px -2px #00000040, 0 12px 24px -6px #00000066',
       '--input-shadow': '0 1px 2px 0 #00000040, 0 2px 8px -2px #00000040',
@@ -163,7 +163,7 @@ export const nativeThemes: Record<string, NativeTheme> = {
       '--color-teal-foreground': '#0b6670',
       '--color-switch-track': '#7c808d',
       '--color-code': '#ffffff',
-      '--card-shadow': '0 1px 2px 0 #1215240d',
+      '--card-shadow': '0 1px 2px 0 #0000000d',
       '--popover-shadow':
         '0 2px 4px -1px #1215240f, 0 12px 24px -6px #12152429',
       '--input-shadow': '0 1px 2px 0 #1215240a, 0 1px 4px -1px #1215240d',
@@ -219,7 +219,7 @@ export const nativeThemes: Record<string, NativeTheme> = {
       '--color-teal-foreground': '#6fcbd6',
       '--color-switch-track': '#7c808d',
       '--color-code': '#181b28',
-      '--card-shadow': '0 1px 2px 0 #00000040, 0 2px 8px -2px #00000040',
+      '--card-shadow': '0 1px 2px 0 #0000000d',
       '--popover-shadow':
         '0 2px 6px -2px #00000040, 0 12px 24px -6px #00000066',
       '--input-shadow': '0 1px 2px 0 #00000040, 0 2px 8px -2px #00000040',
@@ -277,7 +277,7 @@ export const nativeThemes: Record<string, NativeTheme> = {
       '--color-teal-foreground': '#0b6670',
       '--color-switch-track': '#7f8275',
       '--color-code': '#ffffff',
-      '--card-shadow': '0 1px 2px 0 #1518080d',
+      '--card-shadow': '0 1px 2px 0 #0000000d',
       '--popover-shadow':
         '0 2px 4px -1px #1518080f, 0 12px 24px -6px #15180829',
       '--input-shadow': '0 1px 2px 0 #1518080a, 0 1px 4px -1px #1518080d',
@@ -333,7 +333,7 @@ export const nativeThemes: Record<string, NativeTheme> = {
       '--color-teal-foreground': '#6fcbd6',
       '--color-switch-track': '#7f8275',
       '--color-code': '#1d1e17',
-      '--card-shadow': '0 1px 2px 0 #00000040, 0 2px 8px -2px #00000040',
+      '--card-shadow': '0 1px 2px 0 #0000000d',
       '--popover-shadow':
         '0 2px 6px -2px #00000040, 0 12px 24px -6px #00000066',
       '--input-shadow': '0 1px 2px 0 #00000040, 0 2px 8px -2px #00000040',
@@ -391,7 +391,7 @@ export const nativeThemes: Record<string, NativeTheme> = {
       '--color-teal-foreground': '#0b6670',
       '--color-switch-track': '#76847d',
       '--color-code': '#ffffff',
-      '--card-shadow': '0 1px 2px 0 #081a120d',
+      '--card-shadow': '0 1px 2px 0 #0000000d',
       '--popover-shadow':
         '0 2px 4px -1px #081a120f, 0 12px 24px -6px #081a1229',
       '--input-shadow': '0 1px 2px 0 #081a120a, 0 1px 4px -1px #081a120d',
@@ -447,7 +447,7 @@ export const nativeThemes: Record<string, NativeTheme> = {
       '--color-teal-foreground': '#6fcbd6',
       '--color-switch-track': '#76847d',
       '--color-code': '#18201b',
-      '--card-shadow': '0 1px 2px 0 #00000040, 0 2px 8px -2px #00000040',
+      '--card-shadow': '0 1px 2px 0 #0000000d',
       '--popover-shadow':
         '0 2px 6px -2px #00000040, 0 12px 24px -6px #00000066',
       '--input-shadow': '0 1px 2px 0 #00000040, 0 2px 8px -2px #00000040',
@@ -505,7 +505,7 @@ export const nativeThemes: Record<string, NativeTheme> = {
       '--color-teal-foreground': '#0b6670',
       '--color-switch-track': '#738485',
       '--color-code': '#ffffff',
-      '--card-shadow': '0 1px 2px 0 #031a1b0d',
+      '--card-shadow': '0 1px 2px 0 #0000000d',
       '--popover-shadow':
         '0 2px 4px -1px #031a1b0f, 0 12px 24px -6px #031a1b29',
       '--input-shadow': '0 1px 2px 0 #031a1b0a, 0 1px 4px -1px #031a1b0d',
@@ -561,7 +561,7 @@ export const nativeThemes: Record<string, NativeTheme> = {
       '--color-teal-foreground': '#6fcbd6',
       '--color-switch-track': '#738485',
       '--color-code': '#161f20',
-      '--card-shadow': '0 1px 2px 0 #00000040, 0 2px 8px -2px #00000040',
+      '--card-shadow': '0 1px 2px 0 #0000000d',
       '--popover-shadow':
         '0 2px 6px -2px #00000040, 0 12px 24px -6px #00000066',
       '--input-shadow': '0 1px 2px 0 #00000040, 0 2px 8px -2px #00000040',
@@ -619,7 +619,7 @@ export const nativeThemes: Record<string, NativeTheme> = {
       '--color-teal-foreground': '#0b6670',
       '--color-switch-track': '#76828b',
       '--color-code': '#ffffff',
-      '--card-shadow': '0 1px 2px 0 #0818220d',
+      '--card-shadow': '0 1px 2px 0 #0000000d',
       '--popover-shadow':
         '0 2px 4px -1px #0818220f, 0 12px 24px -6px #08182229',
       '--input-shadow': '0 1px 2px 0 #0818220a, 0 1px 4px -1px #0818220d',
@@ -675,7 +675,7 @@ export const nativeThemes: Record<string, NativeTheme> = {
       '--color-teal-foreground': '#6fcbd6',
       '--color-switch-track': '#76828b',
       '--color-code': '#151e25',
-      '--card-shadow': '0 1px 2px 0 #00000040, 0 2px 8px -2px #00000040',
+      '--card-shadow': '0 1px 2px 0 #0000000d',
       '--popover-shadow':
         '0 2px 6px -2px #00000040, 0 12px 24px -6px #00000066',
       '--input-shadow': '0 1px 2px 0 #00000040, 0 2px 8px -2px #00000040',
@@ -733,7 +733,7 @@ export const nativeThemes: Record<string, NativeTheme> = {
       '--color-teal-foreground': '#0b6670',
       '--color-switch-track': '#877c86',
       '--color-code': '#ffffff',
-      '--card-shadow': '0 1px 2px 0 #1e111c0d',
+      '--card-shadow': '0 1px 2px 0 #0000000d',
       '--popover-shadow':
         '0 2px 4px -1px #1e111c0f, 0 12px 24px -6px #1e111c29',
       '--input-shadow': '0 1px 2px 0 #1e111c0a, 0 1px 4px -1px #1e111c0d',
@@ -789,7 +789,7 @@ export const nativeThemes: Record<string, NativeTheme> = {
       '--color-teal-foreground': '#6fcbd6',
       '--color-switch-track': '#877c86',
       '--color-code': '#20181f',
-      '--card-shadow': '0 1px 2px 0 #00000040, 0 2px 8px -2px #00000040',
+      '--card-shadow': '0 1px 2px 0 #0000000d',
       '--popover-shadow':
         '0 2px 6px -2px #00000040, 0 12px 24px -6px #00000066',
       '--input-shadow': '0 1px 2px 0 #00000040, 0 2px 8px -2px #00000040',
@@ -847,7 +847,7 @@ export const nativeThemes: Record<string, NativeTheme> = {
       '--color-teal-foreground': '#009689',
       '--color-switch-track': '#00000073',
       '--color-code': '#ffffff',
-      '--card-shadow': '0 1px 2px 0 #0c0a090d',
+      '--card-shadow': '0 1px 2px 0 #0000000d',
       '--popover-shadow':
         '0 2px 4px -1px #0c0a090f, 0 12px 24px -6px #0c0a0929',
       '--input-shadow': '0 1px 2px 0 #0c0a090a, 0 1px 4px -1px #0c0a090d',
@@ -903,7 +903,7 @@ export const nativeThemes: Record<string, NativeTheme> = {
       '--color-teal-foreground': '#00bba7',
       '--color-switch-track': '#ffffff61',
       '--color-code': '#211f1e',
-      '--card-shadow': '0 1px 2px 0 #00000040, 0 2px 8px -2px #00000040',
+      '--card-shadow': '0 1px 2px 0 #0000000d',
       '--popover-shadow':
         '0 2px 6px -2px #00000040, 0 12px 24px -6px #00000066',
       '--input-shadow': '0 1px 2px 0 #00000040, 0 2px 8px -2px #00000040',
@@ -961,7 +961,7 @@ export const nativeThemes: Record<string, NativeTheme> = {
       '--color-teal-foreground': '#009689',
       '--color-switch-track': '#00000073',
       '--color-code': '#ffffff',
-      '--card-shadow': '0 1px 2px 0 #0c0a090d',
+      '--card-shadow': '0 1px 2px 0 #0000000d',
       '--popover-shadow':
         '0 2px 4px -1px #0c0a090f, 0 12px 24px -6px #0c0a0929',
       '--input-shadow': '0 1px 2px 0 #0c0a090a, 0 1px 4px -1px #0c0a090d',
@@ -1017,7 +1017,7 @@ export const nativeThemes: Record<string, NativeTheme> = {
       '--color-teal-foreground': '#00bba7',
       '--color-switch-track': '#ffffff61',
       '--color-code': '#211f1e',
-      '--card-shadow': '0 1px 2px 0 #00000040, 0 2px 8px -2px #00000040',
+      '--card-shadow': '0 1px 2px 0 #0000000d',
       '--popover-shadow':
         '0 2px 6px -2px #00000040, 0 12px 24px -6px #00000066',
       '--input-shadow': '0 1px 2px 0 #00000040, 0 2px 8px -2px #00000040',
@@ -1075,7 +1075,7 @@ export const nativeThemes: Record<string, NativeTheme> = {
       '--color-teal-foreground': '#009689',
       '--color-switch-track': '#00000073',
       '--color-code': '#ffffff',
-      '--card-shadow': '0 1px 2px 0 #0c0a090d',
+      '--card-shadow': '0 1px 2px 0 #0000000d',
       '--popover-shadow':
         '0 2px 4px -1px #0c0a090f, 0 12px 24px -6px #0c0a0929',
       '--input-shadow': '0 1px 2px 0 #0c0a090a, 0 1px 4px -1px #0c0a090d',
@@ -1131,7 +1131,7 @@ export const nativeThemes: Record<string, NativeTheme> = {
       '--color-teal-foreground': '#00bba7',
       '--color-switch-track': '#ffffff61',
       '--color-code': '#1f1f1f',
-      '--card-shadow': '0 1px 2px 0 #00000040, 0 2px 8px -2px #00000040',
+      '--card-shadow': '0 1px 2px 0 #0000000d',
       '--popover-shadow':
         '0 2px 6px -2px #00000040, 0 12px 24px -6px #00000066',
       '--input-shadow': '0 1px 2px 0 #00000040, 0 2px 8px -2px #00000040',
@@ -1189,7 +1189,7 @@ export const nativeThemes: Record<string, NativeTheme> = {
       '--color-teal-foreground': '#009689',
       '--color-switch-track': '#00000073',
       '--color-code': '#ffffff',
-      '--card-shadow': '0 1px 2px 0 #0c0a090d',
+      '--card-shadow': '0 1px 2px 0 #0000000d',
       '--popover-shadow':
         '0 2px 4px -1px #0c0a090f, 0 12px 24px -6px #0c0a0929',
       '--input-shadow': '0 1px 2px 0 #0c0a090a, 0 1px 4px -1px #0c0a090d',
@@ -1245,7 +1245,7 @@ export const nativeThemes: Record<string, NativeTheme> = {
       '--color-teal-foreground': '#00bba7',
       '--color-switch-track': '#ffffff61',
       '--color-code': '#191b2c',
-      '--card-shadow': '0 1px 2px 0 #00000040, 0 2px 8px -2px #00000040',
+      '--card-shadow': '0 1px 2px 0 #0000000d',
       '--popover-shadow':
         '0 2px 6px -2px #00000040, 0 12px 24px -6px #00000066',
       '--input-shadow': '0 1px 2px 0 #00000040, 0 2px 8px -2px #00000040',
@@ -1303,7 +1303,7 @@ export const nativeThemes: Record<string, NativeTheme> = {
       '--color-teal-foreground': '#009689',
       '--color-switch-track': '#00000073',
       '--color-code': '#ffffff',
-      '--card-shadow': '0 1px 2px 0 #0c0a090d',
+      '--card-shadow': '0 1px 2px 0 #0000000d',
       '--popover-shadow':
         '0 2px 4px -1px #0c0a090f, 0 12px 24px -6px #0c0a0929',
       '--input-shadow': '0 1px 2px 0 #0c0a090a, 0 1px 4px -1px #0c0a090d',
@@ -1359,7 +1359,7 @@ export const nativeThemes: Record<string, NativeTheme> = {
       '--color-teal-foreground': '#00bba7',
       '--color-switch-track': '#ffffff61',
       '--color-code': '#1e1e20',
-      '--card-shadow': '0 1px 2px 0 #00000040, 0 2px 8px -2px #00000040',
+      '--card-shadow': '0 1px 2px 0 #0000000d',
       '--popover-shadow':
         '0 2px 6px -2px #00000040, 0 12px 24px -6px #00000066',
       '--input-shadow': '0 1px 2px 0 #00000040, 0 2px 8px -2px #00000040',
@@ -1417,7 +1417,7 @@ export const nativeThemes: Record<string, NativeTheme> = {
       '--color-teal-foreground': '#009689',
       '--color-switch-track': '#00000073',
       '--color-code': '#ffffff',
-      '--card-shadow': '0 1px 2px 0 #0c0a090d',
+      '--card-shadow': '0 1px 2px 0 #0000000d',
       '--popover-shadow':
         '0 2px 4px -1px #0c0a090f, 0 12px 24px -6px #0c0a0929',
       '--input-shadow': '0 1px 2px 0 #0c0a090a, 0 1px 4px -1px #0c0a090d',
@@ -1473,7 +1473,7 @@ export const nativeThemes: Record<string, NativeTheme> = {
       '--color-teal-foreground': '#00bba7',
       '--color-switch-track': '#ffffff61',
       '--color-code': '#262626',
-      '--card-shadow': '0 1px 2px 0 #00000040, 0 2px 8px -2px #00000040',
+      '--card-shadow': '0 1px 2px 0 #0000000d',
       '--popover-shadow':
         '0 2px 6px -2px #00000040, 0 12px 24px -6px #00000066',
       '--input-shadow': '0 1px 2px 0 #00000040, 0 2px 8px -2px #00000040',
@@ -1531,7 +1531,7 @@ export const nativeThemes: Record<string, NativeTheme> = {
       '--color-teal-foreground': '#009689',
       '--color-switch-track': '#00000073',
       '--color-code': '#ffffff',
-      '--card-shadow': '0 1px 2px 0 #0c0a090d',
+      '--card-shadow': '0 1px 2px 0 #0000000d',
       '--popover-shadow':
         '0 2px 4px -1px #0c0a090f, 0 12px 24px -6px #0c0a0929',
       '--input-shadow': '0 1px 2px 0 #0c0a090a, 0 1px 4px -1px #0c0a090d',
@@ -1587,7 +1587,7 @@ export const nativeThemes: Record<string, NativeTheme> = {
       '--color-teal-foreground': '#00bba7',
       '--color-switch-track': '#ffffff61',
       '--color-code': '#232030',
-      '--card-shadow': '0 1px 2px 0 #00000040, 0 2px 8px -2px #00000040',
+      '--card-shadow': '0 1px 2px 0 #0000000d',
       '--popover-shadow':
         '0 2px 6px -2px #00000040, 0 12px 24px -6px #00000066',
       '--input-shadow': '0 1px 2px 0 #00000040, 0 2px 8px -2px #00000040',
@@ -1645,7 +1645,7 @@ export const nativeThemes: Record<string, NativeTheme> = {
       '--color-teal-foreground': '#009689',
       '--color-switch-track': '#00000073',
       '--color-code': '#ffffff',
-      '--card-shadow': '0 1px 2px 0 #0c0a090d',
+      '--card-shadow': '0 1px 2px 0 #0000000d',
       '--popover-shadow':
         '0 2px 4px -1px #0c0a090f, 0 12px 24px -6px #0c0a0929',
       '--input-shadow': '0 1px 2px 0 #0c0a090a, 0 1px 4px -1px #0c0a090d',
@@ -1701,7 +1701,7 @@ export const nativeThemes: Record<string, NativeTheme> = {
       '--color-teal-foreground': '#00bba7',
       '--color-switch-track': '#ffffff61',
       '--color-code': '#1e1b4b',
-      '--card-shadow': '0 1px 2px 0 #00000040, 0 2px 8px -2px #00000040',
+      '--card-shadow': '0 1px 2px 0 #0000000d',
       '--popover-shadow':
         '0 2px 6px -2px #00000040, 0 12px 24px -6px #00000066',
       '--input-shadow': '0 1px 2px 0 #00000040, 0 2px 8px -2px #00000040',
@@ -1759,7 +1759,7 @@ export const nativeThemes: Record<string, NativeTheme> = {
       '--color-teal-foreground': '#009689',
       '--color-switch-track': '#00000073',
       '--color-code': '#fdedc9',
-      '--card-shadow': '0 1px 2px 0 #0c0a090d',
+      '--card-shadow': '0 1px 2px 0 #0000000d',
       '--popover-shadow':
         '0 2px 4px -1px #0c0a090f, 0 12px 24px -6px #0c0a0929',
       '--input-shadow': '0 1px 2px 0 #0c0a090a, 0 1px 4px -1px #0c0a090d',
@@ -1815,7 +1815,7 @@ export const nativeThemes: Record<string, NativeTheme> = {
       '--color-teal-foreground': '#00bba7',
       '--color-switch-track': '#ffffff61',
       '--color-code': '#1c2e38',
-      '--card-shadow': '0 1px 2px 0 #00000040, 0 2px 8px -2px #00000040',
+      '--card-shadow': '0 1px 2px 0 #0000000d',
       '--popover-shadow':
         '0 2px 6px -2px #00000040, 0 12px 24px -6px #00000066',
       '--input-shadow': '0 1px 2px 0 #00000040, 0 2px 8px -2px #00000040',
@@ -1873,7 +1873,7 @@ export const nativeThemes: Record<string, NativeTheme> = {
       '--color-teal-foreground': '#009689',
       '--color-switch-track': '#00000073',
       '--color-code': '#fcfcfc',
-      '--card-shadow': '0 1px 2px 0 #0c0a090d',
+      '--card-shadow': '0 1px 2px 0 #0000000d',
       '--popover-shadow':
         '0 2px 4px -1px #0c0a090f, 0 12px 24px -6px #0c0a0929',
       '--input-shadow': '0 1px 2px 0 #0c0a090a, 0 1px 4px -1px #0c0a090d',
@@ -1929,7 +1929,7 @@ export const nativeThemes: Record<string, NativeTheme> = {
       '--color-teal-foreground': '#00bba7',
       '--color-switch-track': '#ffffff61',
       '--color-code': '#191919',
-      '--card-shadow': '0 1px 2px 0 #00000040, 0 2px 8px -2px #00000040',
+      '--card-shadow': '0 1px 2px 0 #0000000d',
       '--popover-shadow':
         '0 2px 6px -2px #00000040, 0 12px 24px -6px #00000066',
       '--input-shadow': '0 1px 2px 0 #00000040, 0 2px 8px -2px #00000040',
@@ -1987,7 +1987,7 @@ export const nativeThemes: Record<string, NativeTheme> = {
       '--color-teal-foreground': '#009689',
       '--color-switch-track': '#00000073',
       '--color-code': '#ffffff',
-      '--card-shadow': '0 1px 2px 0 #0c0a090d',
+      '--card-shadow': '0 1px 2px 0 #0000000d',
       '--popover-shadow':
         '0 2px 4px -1px #0c0a090f, 0 12px 24px -6px #0c0a0929',
       '--input-shadow': '0 1px 2px 0 #0c0a090a, 0 1px 4px -1px #0c0a090d',
@@ -2043,7 +2043,7 @@ export const nativeThemes: Record<string, NativeTheme> = {
       '--color-teal-foreground': '#00bba7',
       '--color-switch-track': '#ffffff61',
       '--color-code': '#2f3436',
-      '--card-shadow': '0 1px 2px 0 #00000040, 0 2px 8px -2px #00000040',
+      '--card-shadow': '0 1px 2px 0 #0000000d',
       '--popover-shadow':
         '0 2px 6px -2px #00000040, 0 12px 24px -6px #00000066',
       '--input-shadow': '0 1px 2px 0 #00000040, 0 2px 8px -2px #00000040',
@@ -2101,7 +2101,7 @@ export const nativeThemes: Record<string, NativeTheme> = {
       '--color-teal-foreground': '#009689',
       '--color-switch-track': '#00000073',
       '--color-code': '#ffffff',
-      '--card-shadow': '0 1px 2px 0 #0c0a090d',
+      '--card-shadow': '0 1px 2px 0 #0000000d',
       '--popover-shadow':
         '0 2px 4px -1px #0c0a090f, 0 12px 24px -6px #0c0a0929',
       '--input-shadow': '0 1px 2px 0 #0c0a090a, 0 1px 4px -1px #0c0a090d',
@@ -2157,7 +2157,7 @@ export const nativeThemes: Record<string, NativeTheme> = {
       '--color-teal-foreground': '#00bba7',
       '--color-switch-track': '#ffffff61',
       '--color-code': '#1e1e2e',
-      '--card-shadow': '0 1px 2px 0 #00000040, 0 2px 8px -2px #00000040',
+      '--card-shadow': '0 1px 2px 0 #0000000d',
       '--popover-shadow':
         '0 2px 6px -2px #00000040, 0 12px 24px -6px #00000066',
       '--input-shadow': '0 1px 2px 0 #00000040, 0 2px 8px -2px #00000040',
@@ -2215,7 +2215,7 @@ export const nativeThemes: Record<string, NativeTheme> = {
       '--color-teal-foreground': '#009689',
       '--color-switch-track': '#00000073',
       '--color-code': '#faf9f5',
-      '--card-shadow': '0 1px 2px 0 #0c0a090d',
+      '--card-shadow': '0 1px 2px 0 #0000000d',
       '--popover-shadow':
         '0 2px 4px -1px #0c0a090f, 0 12px 24px -6px #0c0a0929',
       '--input-shadow': '0 1px 2px 0 #0c0a090a, 0 1px 4px -1px #0c0a090d',
@@ -2271,7 +2271,7 @@ export const nativeThemes: Record<string, NativeTheme> = {
       '--color-teal-foreground': '#00bba7',
       '--color-switch-track': '#ffffff61',
       '--color-code': '#262624',
-      '--card-shadow': '0 1px 2px 0 #00000040, 0 2px 8px -2px #00000040',
+      '--card-shadow': '0 1px 2px 0 #0000000d',
       '--popover-shadow':
         '0 2px 6px -2px #00000040, 0 12px 24px -6px #00000066',
       '--input-shadow': '0 1px 2px 0 #00000040, 0 2px 8px -2px #00000040',
@@ -2329,7 +2329,7 @@ export const nativeThemes: Record<string, NativeTheme> = {
       '--color-teal-foreground': '#009689',
       '--color-switch-track': '#00000073',
       '--color-code': '#f5f5f4',
-      '--card-shadow': '0 1px 2px 0 #0c0a090d',
+      '--card-shadow': '0 1px 2px 0 #0000000d',
       '--popover-shadow':
         '0 2px 4px -1px #0c0a090f, 0 12px 24px -6px #0c0a0929',
       '--input-shadow': '0 1px 2px 0 #0c0a090a, 0 1px 4px -1px #0c0a090d',
@@ -2385,7 +2385,7 @@ export const nativeThemes: Record<string, NativeTheme> = {
       '--color-teal-foreground': '#00bba7',
       '--color-switch-track': '#ffffff61',
       '--color-code': '#2c2825',
-      '--card-shadow': '0 1px 2px 0 #00000040, 0 2px 8px -2px #00000040',
+      '--card-shadow': '0 1px 2px 0 #0000000d',
       '--popover-shadow':
         '0 2px 6px -2px #00000040, 0 12px 24px -6px #00000066',
       '--input-shadow': '0 1px 2px 0 #00000040, 0 2px 8px -2px #00000040',
@@ -2443,7 +2443,7 @@ export const nativeThemes: Record<string, NativeTheme> = {
       '--color-teal-foreground': '#009689',
       '--color-switch-track': '#00000073',
       '--color-code': '#ffffff',
-      '--card-shadow': '0 1px 2px 0 #0c0a090d',
+      '--card-shadow': '0 1px 2px 0 #0000000d',
       '--popover-shadow':
         '0 2px 4px -1px #0c0a090f, 0 12px 24px -6px #0c0a0929',
       '--input-shadow': '0 1px 2px 0 #0c0a090a, 0 1px 4px -1px #0c0a090d',
@@ -2499,7 +2499,7 @@ export const nativeThemes: Record<string, NativeTheme> = {
       '--color-teal-foreground': '#00bba7',
       '--color-switch-track': '#ffffff61',
       '--color-code': '#1e293b',
-      '--card-shadow': '0 1px 2px 0 #00000040, 0 2px 8px -2px #00000040',
+      '--card-shadow': '0 1px 2px 0 #0000000d',
       '--popover-shadow':
         '0 2px 6px -2px #00000040, 0 12px 24px -6px #00000066',
       '--input-shadow': '0 1px 2px 0 #00000040, 0 2px 8px -2px #00000040',
@@ -2557,7 +2557,7 @@ export const nativeThemes: Record<string, NativeTheme> = {
       '--color-teal-foreground': '#009689',
       '--color-switch-track': '#00000073',
       '--color-code': '#ffffff',
-      '--card-shadow': '0 1px 2px 0 #0c0a090d',
+      '--card-shadow': '0 1px 2px 0 #0000000d',
       '--popover-shadow':
         '0 2px 4px -1px #0c0a090f, 0 12px 24px -6px #0c0a0929',
       '--input-shadow': '0 1px 2px 0 #0c0a090a, 0 1px 4px -1px #0c0a090d',
@@ -2613,7 +2613,7 @@ export const nativeThemes: Record<string, NativeTheme> = {
       '--color-teal-foreground': '#00bba7',
       '--color-switch-track': '#ffffff61',
       '--color-code': '#1a1a2e',
-      '--card-shadow': '0 1px 2px 0 #00000040, 0 2px 8px -2px #00000040',
+      '--card-shadow': '0 1px 2px 0 #0000000d',
       '--popover-shadow':
         '0 2px 6px -2px #00000040, 0 12px 24px -6px #00000066',
       '--input-shadow': '0 1px 2px 0 #00000040, 0 2px 8px -2px #00000040',
@@ -2671,7 +2671,7 @@ export const nativeThemes: Record<string, NativeTheme> = {
       '--color-teal-foreground': '#009689',
       '--color-switch-track': '#00000073',
       '--color-code': '#ffffff',
-      '--card-shadow': '0 1px 2px 0 #0c0a090d',
+      '--card-shadow': '0 1px 2px 0 #0000000d',
       '--popover-shadow':
         '0 2px 4px -1px #0c0a090f, 0 12px 24px -6px #0c0a0929',
       '--input-shadow': '0 1px 2px 0 #0c0a090a, 0 1px 4px -1px #0c0a090d',
@@ -2727,7 +2727,7 @@ export const nativeThemes: Record<string, NativeTheme> = {
       '--color-teal-foreground': '#00bba7',
       '--color-switch-track': '#ffffff61',
       '--color-code': '#1e1e3f',
-      '--card-shadow': '0 1px 2px 0 #00000040, 0 2px 8px -2px #00000040',
+      '--card-shadow': '0 1px 2px 0 #0000000d',
       '--popover-shadow':
         '0 2px 6px -2px #00000040, 0 12px 24px -6px #00000066',
       '--input-shadow': '0 1px 2px 0 #00000040, 0 2px 8px -2px #00000040',
@@ -2785,7 +2785,7 @@ export const nativeThemes: Record<string, NativeTheme> = {
       '--color-teal-foreground': '#009689',
       '--color-switch-track': '#00000073',
       '--color-code': '#ffffff',
-      '--card-shadow': '0 1px 2px 0 #0c0a090d',
+      '--card-shadow': '0 1px 2px 0 #0000000d',
       '--popover-shadow':
         '0 2px 4px -1px #0c0a090f, 0 12px 24px -6px #0c0a0929',
       '--input-shadow': '0 1px 2px 0 #0c0a090a, 0 1px 4px -1px #0c0a090d',
@@ -2841,7 +2841,7 @@ export const nativeThemes: Record<string, NativeTheme> = {
       '--color-teal-foreground': '#00bba7',
       '--color-switch-track': '#ffffff61',
       '--color-code': '#121212',
-      '--card-shadow': '0 1px 2px 0 #00000040, 0 2px 8px -2px #00000040',
+      '--card-shadow': '0 1px 2px 0 #0000000d',
       '--popover-shadow':
         '0 2px 6px -2px #00000040, 0 12px 24px -6px #00000066',
       '--input-shadow': '0 1px 2px 0 #00000040, 0 2px 8px -2px #00000040',
@@ -2899,7 +2899,7 @@ export const nativeThemes: Record<string, NativeTheme> = {
       '--color-teal-foreground': '#009689',
       '--color-switch-track': '#00000073',
       '--color-code': '#b0b0b0',
-      '--card-shadow': '0 1px 2px 0 #0c0a090d',
+      '--card-shadow': '0 1px 2px 0 #0000000d',
       '--popover-shadow':
         '0 2px 4px -1px #0c0a090f, 0 12px 24px -6px #0c0a0929',
       '--input-shadow': '0 1px 2px 0 #0c0a090a, 0 1px 4px -1px #0c0a090d',
@@ -2955,7 +2955,7 @@ export const nativeThemes: Record<string, NativeTheme> = {
       '--color-teal-foreground': '#00bba7',
       '--color-switch-track': '#ffffff61',
       '--color-code': '#2a2a2a',
-      '--card-shadow': '0 1px 2px 0 #00000040, 0 2px 8px -2px #00000040',
+      '--card-shadow': '0 1px 2px 0 #0000000d',
       '--popover-shadow':
         '0 2px 6px -2px #00000040, 0 12px 24px -6px #00000066',
       '--input-shadow': '0 1px 2px 0 #00000040, 0 2px 8px -2px #00000040',
@@ -3013,7 +3013,7 @@ export const nativeThemes: Record<string, NativeTheme> = {
       '--color-teal-foreground': '#009689',
       '--color-switch-track': '#00000073',
       '--color-code': '#faf7f5',
-      '--card-shadow': '0 1px 2px 0 #0c0a090d',
+      '--card-shadow': '0 1px 2px 0 #0000000d',
       '--popover-shadow':
         '0 2px 4px -1px #0c0a090f, 0 12px 24px -6px #0c0a0929',
       '--input-shadow': '0 1px 2px 0 #0c0a090a, 0 1px 4px -1px #0c0a090d',
@@ -3069,7 +3069,7 @@ export const nativeThemes: Record<string, NativeTheme> = {
       '--color-teal-foreground': '#00bba7',
       '--color-switch-track': '#ffffff61',
       '--color-code': '#292524',
-      '--card-shadow': '0 1px 2px 0 #00000040, 0 2px 8px -2px #00000040',
+      '--card-shadow': '0 1px 2px 0 #0000000d',
       '--popover-shadow':
         '0 2px 6px -2px #00000040, 0 12px 24px -6px #00000066',
       '--input-shadow': '0 1px 2px 0 #00000040, 0 2px 8px -2px #00000040',
@@ -3127,7 +3127,7 @@ export const nativeThemes: Record<string, NativeTheme> = {
       '--color-teal-foreground': '#009689',
       '--color-switch-track': '#00000073',
       '--color-code': '#f5f5f5',
-      '--card-shadow': '0 1px 2px 0 #0c0a090d',
+      '--card-shadow': '0 1px 2px 0 #0000000d',
       '--popover-shadow':
         '0 2px 4px -1px #0c0a090f, 0 12px 24px -6px #0c0a0929',
       '--input-shadow': '0 1px 2px 0 #0c0a090a, 0 1px 4px -1px #0c0a090d',
@@ -3183,7 +3183,7 @@ export const nativeThemes: Record<string, NativeTheme> = {
       '--color-teal-foreground': '#00bba7',
       '--color-switch-track': '#ffffff61',
       '--color-code': '#202020',
-      '--card-shadow': '0 1px 2px 0 #00000040, 0 2px 8px -2px #00000040',
+      '--card-shadow': '0 1px 2px 0 #0000000d',
       '--popover-shadow':
         '0 2px 6px -2px #00000040, 0 12px 24px -6px #00000066',
       '--input-shadow': '0 1px 2px 0 #00000040, 0 2px 8px -2px #00000040',
@@ -3241,7 +3241,7 @@ export const nativeThemes: Record<string, NativeTheme> = {
       '--color-teal-foreground': '#009689',
       '--color-switch-track': '#00000073',
       '--color-code': '#e7dbbf',
-      '--card-shadow': '0 1px 2px 0 #0c0a090d',
+      '--card-shadow': '0 1px 2px 0 #0000000d',
       '--popover-shadow':
         '0 2px 4px -1px #0c0a090f, 0 12px 24px -6px #0c0a0929',
       '--input-shadow': '0 1px 2px 0 #0c0a090a, 0 1px 4px -1px #0c0a090d',
@@ -3297,7 +3297,7 @@ export const nativeThemes: Record<string, NativeTheme> = {
       '--color-teal-foreground': '#00bba7',
       '--color-switch-track': '#ffffff61',
       '--color-code': '#413c33',
-      '--card-shadow': '0 1px 2px 0 #00000040, 0 2px 8px -2px #00000040',
+      '--card-shadow': '0 1px 2px 0 #0000000d',
       '--popover-shadow':
         '0 2px 6px -2px #00000040, 0 12px 24px -6px #00000066',
       '--input-shadow': '0 1px 2px 0 #00000040, 0 2px 8px -2px #00000040',
@@ -3355,7 +3355,7 @@ export const nativeThemes: Record<string, NativeTheme> = {
       '--color-teal-foreground': '#009689',
       '--color-switch-track': '#00000073',
       '--color-code': '#ffffff',
-      '--card-shadow': '0 1px 2px 0 #0c0a090d',
+      '--card-shadow': '0 1px 2px 0 #0000000d',
       '--popover-shadow':
         '0 2px 4px -1px #0c0a090f, 0 12px 24px -6px #0c0a0929',
       '--input-shadow': '0 1px 2px 0 #0c0a090a, 0 1px 4px -1px #0c0a090d',
@@ -3411,7 +3411,7 @@ export const nativeThemes: Record<string, NativeTheme> = {
       '--color-teal-foreground': '#00bba7',
       '--color-switch-track': '#ffffff61',
       '--color-code': '#2f3436',
-      '--card-shadow': '0 1px 2px 0 #00000040, 0 2px 8px -2px #00000040',
+      '--card-shadow': '0 1px 2px 0 #0000000d',
       '--popover-shadow':
         '0 2px 6px -2px #00000040, 0 12px 24px -6px #00000066',
       '--input-shadow': '0 1px 2px 0 #00000040, 0 2px 8px -2px #00000040',
@@ -3469,7 +3469,7 @@ export const nativeThemes: Record<string, NativeTheme> = {
       '--color-teal-foreground': '#009689',
       '--color-switch-track': '#00000073',
       '--color-code': '#f1f0e5',
-      '--card-shadow': '0 1px 2px 0 #0c0a090d',
+      '--card-shadow': '0 1px 2px 0 #0000000d',
       '--popover-shadow':
         '0 2px 4px -1px #0c0a090f, 0 12px 24px -6px #0c0a0929',
       '--input-shadow': '0 1px 2px 0 #0c0a090a, 0 1px 4px -1px #0c0a090d',
@@ -3525,7 +3525,7 @@ export const nativeThemes: Record<string, NativeTheme> = {
       '--color-teal-foreground': '#00bba7',
       '--color-switch-track': '#ffffff61',
       '--color-code': '#3c332e',
-      '--card-shadow': '0 1px 2px 0 #00000040, 0 2px 8px -2px #00000040',
+      '--card-shadow': '0 1px 2px 0 #0000000d',
       '--popover-shadow':
         '0 2px 6px -2px #00000040, 0 12px 24px -6px #00000066',
       '--input-shadow': '0 1px 2px 0 #00000040, 0 2px 8px -2px #00000040',
@@ -3583,7 +3583,7 @@ export const nativeThemes: Record<string, NativeTheme> = {
       '--color-teal-foreground': '#009689',
       '--color-switch-track': '#00000073',
       '--color-code': '#ffffff',
-      '--card-shadow': '0 1px 2px 0 #0c0a090d',
+      '--card-shadow': '0 1px 2px 0 #0000000d',
       '--popover-shadow':
         '0 2px 4px -1px #0c0a090f, 0 12px 24px -6px #0c0a0929',
       '--input-shadow': '0 1px 2px 0 #0c0a090a, 0 1px 4px -1px #0c0a090d',
@@ -3639,7 +3639,7 @@ export const nativeThemes: Record<string, NativeTheme> = {
       '--color-teal-foreground': '#00bba7',
       '--color-switch-track': '#ffffff61',
       '--color-code': '#262626',
-      '--card-shadow': '0 1px 2px 0 #00000040, 0 2px 8px -2px #00000040',
+      '--card-shadow': '0 1px 2px 0 #0000000d',
       '--popover-shadow':
         '0 2px 6px -2px #00000040, 0 12px 24px -6px #00000066',
       '--input-shadow': '0 1px 2px 0 #00000040, 0 2px 8px -2px #00000040',
@@ -3697,7 +3697,7 @@ export const nativeThemes: Record<string, NativeTheme> = {
       '--color-teal-foreground': '#009689',
       '--color-switch-track': '#00000073',
       '--color-code': '#ffffff',
-      '--card-shadow': '0 1px 2px 0 #0c0a090d',
+      '--card-shadow': '0 1px 2px 0 #0000000d',
       '--popover-shadow':
         '0 2px 4px -1px #0c0a090f, 0 12px 24px -6px #0c0a0929',
       '--input-shadow': '0 1px 2px 0 #0c0a090a, 0 1px 4px -1px #0c0a090d',
@@ -3753,7 +3753,7 @@ export const nativeThemes: Record<string, NativeTheme> = {
       '--color-teal-foreground': '#00bba7',
       '--color-switch-track': '#ffffff61',
       '--color-code': '#191919',
-      '--card-shadow': '0 1px 2px 0 #00000040, 0 2px 8px -2px #00000040',
+      '--card-shadow': '0 1px 2px 0 #0000000d',
       '--popover-shadow':
         '0 2px 6px -2px #00000040, 0 12px 24px -6px #00000066',
       '--input-shadow': '0 1px 2px 0 #00000040, 0 2px 8px -2px #00000040',
@@ -3811,7 +3811,7 @@ export const nativeThemes: Record<string, NativeTheme> = {
       '--color-teal-foreground': '#009689',
       '--color-switch-track': '#00000073',
       '--color-code': '#f8f5f0',
-      '--card-shadow': '0 1px 2px 0 #0c0a090d',
+      '--card-shadow': '0 1px 2px 0 #0000000d',
       '--popover-shadow':
         '0 2px 4px -1px #0c0a090f, 0 12px 24px -6px #0c0a0929',
       '--input-shadow': '0 1px 2px 0 #0c0a090a, 0 1px 4px -1px #0c0a090d',
@@ -3867,7 +3867,7 @@ export const nativeThemes: Record<string, NativeTheme> = {
       '--color-teal-foreground': '#00bba7',
       '--color-switch-track': '#ffffff61',
       '--color-code': '#2d3a2e',
-      '--card-shadow': '0 1px 2px 0 #00000040, 0 2px 8px -2px #00000040',
+      '--card-shadow': '0 1px 2px 0 #0000000d',
       '--popover-shadow':
         '0 2px 6px -2px #00000040, 0 12px 24px -6px #00000066',
       '--input-shadow': '0 1px 2px 0 #00000040, 0 2px 8px -2px #00000040',
@@ -3925,7 +3925,7 @@ export const nativeThemes: Record<string, NativeTheme> = {
       '--color-teal-foreground': '#009689',
       '--color-switch-track': '#00000073',
       '--color-code': '#ffffff',
-      '--card-shadow': '0 1px 2px 0 #0c0a090d',
+      '--card-shadow': '0 1px 2px 0 #0000000d',
       '--popover-shadow':
         '0 2px 4px -1px #0c0a090f, 0 12px 24px -6px #0c0a0929',
       '--input-shadow': '0 1px 2px 0 #0c0a090a, 0 1px 4px -1px #0c0a090d',
@@ -3981,7 +3981,7 @@ export const nativeThemes: Record<string, NativeTheme> = {
       '--color-teal-foreground': '#00bba7',
       '--color-switch-track': '#ffffff61',
       '--color-code': '#333333',
-      '--card-shadow': '0 1px 2px 0 #00000040, 0 2px 8px -2px #00000040',
+      '--card-shadow': '0 1px 2px 0 #0000000d',
       '--popover-shadow':
         '0 2px 6px -2px #00000040, 0 12px 24px -6px #00000066',
       '--input-shadow': '0 1px 2px 0 #00000040, 0 2px 8px -2px #00000040',
@@ -4039,7 +4039,7 @@ export const nativeThemes: Record<string, NativeTheme> = {
       '--color-teal-foreground': '#009689',
       '--color-switch-track': '#00000073',
       '--color-code': '#ffffff',
-      '--card-shadow': '0 1px 2px 0 #0c0a090d',
+      '--card-shadow': '0 1px 2px 0 #0000000d',
       '--popover-shadow':
         '0 2px 4px -1px #0c0a090f, 0 12px 24px -6px #0c0a0929',
       '--input-shadow': '0 1px 2px 0 #0c0a090a, 0 1px 4px -1px #0c0a090d',
@@ -4095,7 +4095,7 @@ export const nativeThemes: Record<string, NativeTheme> = {
       '--color-teal-foreground': '#00bba7',
       '--color-switch-track': '#ffffff61',
       '--color-code': '#2f3436',
-      '--card-shadow': '0 1px 2px 0 #00000040, 0 2px 8px -2px #00000040',
+      '--card-shadow': '0 1px 2px 0 #0000000d',
       '--popover-shadow':
         '0 2px 6px -2px #00000040, 0 12px 24px -6px #00000066',
       '--input-shadow': '0 1px 2px 0 #00000040, 0 2px 8px -2px #00000040',
@@ -4153,7 +4153,7 @@ export const nativeThemes: Record<string, NativeTheme> = {
       '--color-teal-foreground': '#009689',
       '--color-switch-track': '#00000073',
       '--color-code': '#ffffff',
-      '--card-shadow': '0 1px 2px 0 #0c0a090d',
+      '--card-shadow': '0 1px 2px 0 #0000000d',
       '--popover-shadow':
         '0 2px 4px -1px #0c0a090f, 0 12px 24px -6px #0c0a0929',
       '--input-shadow': '0 1px 2px 0 #0c0a090a, 0 1px 4px -1px #0c0a090d',
@@ -4209,7 +4209,7 @@ export const nativeThemes: Record<string, NativeTheme> = {
       '--color-teal-foreground': '#00bba7',
       '--color-switch-track': '#ffffff61',
       '--color-code': '#333333',
-      '--card-shadow': '0 1px 2px 0 #00000040, 0 2px 8px -2px #00000040',
+      '--card-shadow': '0 1px 2px 0 #0000000d',
       '--popover-shadow':
         '0 2px 6px -2px #00000040, 0 12px 24px -6px #00000066',
       '--input-shadow': '0 1px 2px 0 #00000040, 0 2px 8px -2px #00000040',
@@ -4267,7 +4267,7 @@ export const nativeThemes: Record<string, NativeTheme> = {
       '--color-teal-foreground': '#009689',
       '--color-switch-track': '#00000073',
       '--color-code': '#ffffff',
-      '--card-shadow': '0 1px 2px 0 #0c0a090d',
+      '--card-shadow': '0 1px 2px 0 #0000000d',
       '--popover-shadow':
         '0 2px 4px -1px #0c0a090f, 0 12px 24px -6px #0c0a0929',
       '--input-shadow': '0 1px 2px 0 #0c0a090a, 0 1px 4px -1px #0c0a090d',
@@ -4323,7 +4323,7 @@ export const nativeThemes: Record<string, NativeTheme> = {
       '--color-teal-foreground': '#00bba7',
       '--color-switch-track': '#ffffff61',
       '--color-code': '#1e293b',
-      '--card-shadow': '0 1px 2px 0 #00000040, 0 2px 8px -2px #00000040',
+      '--card-shadow': '0 1px 2px 0 #0000000d',
       '--popover-shadow':
         '0 2px 6px -2px #00000040, 0 12px 24px -6px #00000066',
       '--input-shadow': '0 1px 2px 0 #00000040, 0 2px 8px -2px #00000040',
@@ -4381,7 +4381,7 @@ export const nativeThemes: Record<string, NativeTheme> = {
       '--color-teal-foreground': '#009689',
       '--color-switch-track': '#00000073',
       '--color-code': '#ffffff',
-      '--card-shadow': '0 1px 2px 0 #0c0a090d',
+      '--card-shadow': '0 1px 2px 0 #0000000d',
       '--popover-shadow':
         '0 2px 4px -1px #0c0a090f, 0 12px 24px -6px #0c0a0929',
       '--input-shadow': '0 1px 2px 0 #0c0a090a, 0 1px 4px -1px #0c0a090d',
@@ -4437,7 +4437,7 @@ export const nativeThemes: Record<string, NativeTheme> = {
       '--color-teal-foreground': '#00bba7',
       '--color-switch-track': '#ffffff61',
       '--color-code': '#2d2535',
-      '--card-shadow': '0 1px 2px 0 #00000040, 0 2px 8px -2px #00000040',
+      '--card-shadow': '0 1px 2px 0 #0000000d',
       '--popover-shadow':
         '0 2px 6px -2px #00000040, 0 12px 24px -6px #00000066',
       '--input-shadow': '0 1px 2px 0 #00000040, 0 2px 8px -2px #00000040',
@@ -4495,7 +4495,7 @@ export const nativeThemes: Record<string, NativeTheme> = {
       '--color-teal-foreground': '#009689',
       '--color-switch-track': '#00000073',
       '--color-code': '#f2f7f7',
-      '--card-shadow': '0 1px 2px 0 #0c0a090d',
+      '--card-shadow': '0 1px 2px 0 #0000000d',
       '--popover-shadow':
         '0 2px 4px -1px #0c0a090f, 0 12px 24px -6px #0c0a0929',
       '--input-shadow': '0 1px 2px 0 #0c0a090a, 0 1px 4px -1px #0c0a090d',
@@ -4551,7 +4551,7 @@ export const nativeThemes: Record<string, NativeTheme> = {
       '--color-teal-foreground': '#00bba7',
       '--color-switch-track': '#ffffff61',
       '--color-code': '#0c2025',
-      '--card-shadow': '0 1px 2px 0 #00000040, 0 2px 8px -2px #00000040',
+      '--card-shadow': '0 1px 2px 0 #0000000d',
       '--popover-shadow':
         '0 2px 6px -2px #00000040, 0 12px 24px -6px #00000066',
       '--input-shadow': '0 1px 2px 0 #00000040, 0 2px 8px -2px #00000040',
@@ -4609,7 +4609,7 @@ export const nativeThemes: Record<string, NativeTheme> = {
       '--color-teal-foreground': '#009689',
       '--color-switch-track': '#00000073',
       '--color-code': '#fff7fc',
-      '--card-shadow': '0 1px 2px 0 #0c0a090d',
+      '--card-shadow': '0 1px 2px 0 #0000000d',
       '--popover-shadow':
         '0 2px 4px -1px #0c0a090f, 0 12px 24px -6px #0c0a0929',
       '--input-shadow': '0 1px 2px 0 #0c0a090a, 0 1px 4px -1px #0c0a090d',
@@ -4665,7 +4665,7 @@ export const nativeThemes: Record<string, NativeTheme> = {
       '--color-teal-foreground': '#00bba7',
       '--color-switch-track': '#ffffff61',
       '--color-code': '#2a1435',
-      '--card-shadow': '0 1px 2px 0 #00000040, 0 2px 8px -2px #00000040',
+      '--card-shadow': '0 1px 2px 0 #0000000d',
       '--popover-shadow':
         '0 2px 6px -2px #00000040, 0 12px 24px -6px #00000066',
       '--input-shadow': '0 1px 2px 0 #00000040, 0 2px 8px -2px #00000040',
@@ -4723,7 +4723,7 @@ export const nativeThemes: Record<string, NativeTheme> = {
       '--color-teal-foreground': '#009689',
       '--color-switch-track': '#00000073',
       '--color-code': '#eee8d5',
-      '--card-shadow': '0 1px 2px 0 #0c0a090d',
+      '--card-shadow': '0 1px 2px 0 #0000000d',
       '--popover-shadow':
         '0 2px 4px -1px #0c0a090f, 0 12px 24px -6px #0c0a0929',
       '--input-shadow': '0 1px 2px 0 #0c0a090a, 0 1px 4px -1px #0c0a090d',
@@ -4779,7 +4779,7 @@ export const nativeThemes: Record<string, NativeTheme> = {
       '--color-teal-foreground': '#00bba7',
       '--color-switch-track': '#ffffff61',
       '--color-code': '#073642',
-      '--card-shadow': '0 1px 2px 0 #00000040, 0 2px 8px -2px #00000040',
+      '--card-shadow': '0 1px 2px 0 #0000000d',
       '--popover-shadow':
         '0 2px 6px -2px #00000040, 0 12px 24px -6px #00000066',
       '--input-shadow': '0 1px 2px 0 #00000040, 0 2px 8px -2px #00000040',
@@ -4837,7 +4837,7 @@ export const nativeThemes: Record<string, NativeTheme> = {
       '--color-teal-foreground': '#009689',
       '--color-switch-track': '#00000073',
       '--color-code': '#ffffff',
-      '--card-shadow': '0 1px 2px 0 #0c0a090d',
+      '--card-shadow': '0 1px 2px 0 #0000000d',
       '--popover-shadow':
         '0 2px 4px -1px #0c0a090f, 0 12px 24px -6px #0c0a0929',
       '--input-shadow': '0 1px 2px 0 #0c0a090a, 0 1px 4px -1px #0c0a090d',
@@ -4893,7 +4893,7 @@ export const nativeThemes: Record<string, NativeTheme> = {
       '--color-teal-foreground': '#00bba7',
       '--color-switch-track': '#ffffff61',
       '--color-code': '#121212',
-      '--card-shadow': '0 1px 2px 0 #00000040, 0 2px 8px -2px #00000040',
+      '--card-shadow': '0 1px 2px 0 #0000000d',
       '--popover-shadow':
         '0 2px 6px -2px #00000040, 0 12px 24px -6px #00000066',
       '--input-shadow': '0 1px 2px 0 #00000040, 0 2px 8px -2px #00000040',
@@ -4951,7 +4951,7 @@ export const nativeThemes: Record<string, NativeTheme> = {
       '--color-teal-foreground': '#009689',
       '--color-switch-track': '#00000073',
       '--color-code': '#ffffff',
-      '--card-shadow': '0 1px 2px 0 #0c0a090d',
+      '--card-shadow': '0 1px 2px 0 #0000000d',
       '--popover-shadow':
         '0 2px 4px -1px #0c0a090f, 0 12px 24px -6px #0c0a0929',
       '--input-shadow': '0 1px 2px 0 #0c0a090a, 0 1px 4px -1px #0c0a090d',
@@ -5007,7 +5007,7 @@ export const nativeThemes: Record<string, NativeTheme> = {
       '--color-teal-foreground': '#00bba7',
       '--color-switch-track': '#ffffff61',
       '--color-code': '#1a212b',
-      '--card-shadow': '0 1px 2px 0 #00000040, 0 2px 8px -2px #00000040',
+      '--card-shadow': '0 1px 2px 0 #0000000d',
       '--popover-shadow':
         '0 2px 6px -2px #00000040, 0 12px 24px -6px #00000066',
       '--input-shadow': '0 1px 2px 0 #00000040, 0 2px 8px -2px #00000040',
@@ -5065,7 +5065,7 @@ export const nativeThemes: Record<string, NativeTheme> = {
       '--color-teal-foreground': '#009689',
       '--color-switch-track': '#00000073',
       '--color-code': '#f8f4ee',
-      '--card-shadow': '0 1px 2px 0 #0c0a090d',
+      '--card-shadow': '0 1px 2px 0 #0000000d',
       '--popover-shadow':
         '0 2px 4px -1px #0c0a090f, 0 12px 24px -6px #0c0a0929',
       '--input-shadow': '0 1px 2px 0 #0c0a090a, 0 1px 4px -1px #0c0a090d',
@@ -5121,7 +5121,7 @@ export const nativeThemes: Record<string, NativeTheme> = {
       '--color-teal-foreground': '#00bba7',
       '--color-switch-track': '#ffffff61',
       '--color-code': '#292524',
-      '--card-shadow': '0 1px 2px 0 #00000040, 0 2px 8px -2px #00000040',
+      '--card-shadow': '0 1px 2px 0 #0000000d',
       '--popover-shadow':
         '0 2px 6px -2px #00000040, 0 12px 24px -6px #00000066',
       '--input-shadow': '0 1px 2px 0 #00000040, 0 2px 8px -2px #00000040',
@@ -5179,7 +5179,7 @@ export const nativeThemes: Record<string, NativeTheme> = {
       '--color-teal-foreground': '#009689',
       '--color-switch-track': '#00000073',
       '--color-code': '#e3eaf2',
-      '--card-shadow': '0 1px 2px 0 #0c0a090d',
+      '--card-shadow': '0 1px 2px 0 #0000000d',
       '--popover-shadow':
         '0 2px 4px -1px #0c0a090f, 0 12px 24px -6px #0c0a0929',
       '--input-shadow': '0 1px 2px 0 #0c0a090a, 0 1px 4px -1px #0c0a090d',
@@ -5235,7 +5235,7 @@ export const nativeThemes: Record<string, NativeTheme> = {
       '--color-teal-foreground': '#00bba7',
       '--color-switch-track': '#ffffff61',
       '--color-code': '#23243a',
-      '--card-shadow': '0 1px 2px 0 #00000040, 0 2px 8px -2px #00000040',
+      '--card-shadow': '0 1px 2px 0 #0000000d',
       '--popover-shadow':
         '0 2px 6px -2px #00000040, 0 12px 24px -6px #00000066',
       '--input-shadow': '0 1px 2px 0 #00000040, 0 2px 8px -2px #00000040',
@@ -5293,7 +5293,7 @@ export const nativeThemes: Record<string, NativeTheme> = {
       '--color-teal-foreground': '#009689',
       '--color-switch-track': '#00000073',
       '--color-code': '#ffffff',
-      '--card-shadow': '0 1px 2px 0 #0c0a090d',
+      '--card-shadow': '0 1px 2px 0 #0000000d',
       '--popover-shadow':
         '0 2px 4px -1px #0c0a090f, 0 12px 24px -6px #0c0a0929',
       '--input-shadow': '0 1px 2px 0 #0c0a090a, 0 1px 4px -1px #0c0a090d',
@@ -5349,7 +5349,7 @@ export const nativeThemes: Record<string, NativeTheme> = {
       '--color-teal-foreground': '#00bba7',
       '--color-switch-track': '#ffffff61',
       '--color-code': '#392f35',
-      '--card-shadow': '0 1px 2px 0 #00000040, 0 2px 8px -2px #00000040',
+      '--card-shadow': '0 1px 2px 0 #0000000d',
       '--popover-shadow':
         '0 2px 6px -2px #00000040, 0 12px 24px -6px #00000066',
       '--input-shadow': '0 1px 2px 0 #00000040, 0 2px 8px -2px #00000040',
@@ -5407,7 +5407,7 @@ export const nativeThemes: Record<string, NativeTheme> = {
       '--color-teal-foreground': '#009689',
       '--color-switch-track': '#00000073',
       '--color-code': '#fcfcfc',
-      '--card-shadow': '0 1px 2px 0 #0c0a090d',
+      '--card-shadow': '0 1px 2px 0 #0000000d',
       '--popover-shadow':
         '0 2px 4px -1px #0c0a090f, 0 12px 24px -6px #0c0a0929',
       '--input-shadow': '0 1px 2px 0 #0c0a090a, 0 1px 4px -1px #0c0a090d',
@@ -5463,7 +5463,7 @@ export const nativeThemes: Record<string, NativeTheme> = {
       '--color-teal-foreground': '#00bba7',
       '--color-switch-track': '#ffffff61',
       '--color-code': '#171717',
-      '--card-shadow': '0 1px 2px 0 #00000040, 0 2px 8px -2px #00000040',
+      '--card-shadow': '0 1px 2px 0 #0000000d',
       '--popover-shadow':
         '0 2px 6px -2px #00000040, 0 12px 24px -6px #00000066',
       '--input-shadow': '0 1px 2px 0 #00000040, 0 2px 8px -2px #00000040',
@@ -5521,7 +5521,7 @@ export const nativeThemes: Record<string, NativeTheme> = {
       '--color-teal-foreground': '#009689',
       '--color-switch-track': '#00000073',
       '--color-code': '#faf5fa',
-      '--card-shadow': '0 1px 2px 0 #0c0a090d',
+      '--card-shadow': '0 1px 2px 0 #0000000d',
       '--popover-shadow':
         '0 2px 4px -1px #0c0a090f, 0 12px 24px -6px #0c0a0929',
       '--input-shadow': '0 1px 2px 0 #0c0a090a, 0 1px 4px -1px #0c0a090d',
@@ -5577,7 +5577,7 @@ export const nativeThemes: Record<string, NativeTheme> = {
       '--color-teal-foreground': '#00bba7',
       '--color-switch-track': '#ffffff61',
       '--color-code': '#2c2632',
-      '--card-shadow': '0 1px 2px 0 #00000040, 0 2px 8px -2px #00000040',
+      '--card-shadow': '0 1px 2px 0 #0000000d',
       '--popover-shadow':
         '0 2px 6px -2px #00000040, 0 12px 24px -6px #00000066',
       '--input-shadow': '0 1px 2px 0 #00000040, 0 2px 8px -2px #00000040',
@@ -5635,7 +5635,7 @@ export const nativeThemes: Record<string, NativeTheme> = {
       '--color-teal-foreground': '#009689',
       '--color-switch-track': '#00000073',
       '--color-code': '#ffffff',
-      '--card-shadow': '0 1px 2px 0 #0c0a090d',
+      '--card-shadow': '0 1px 2px 0 #0000000d',
       '--popover-shadow':
         '0 2px 4px -1px #0c0a090f, 0 12px 24px -6px #0c0a0929',
       '--input-shadow': '0 1px 2px 0 #0c0a090a, 0 1px 4px -1px #0c0a090d',
@@ -5691,7 +5691,7 @@ export const nativeThemes: Record<string, NativeTheme> = {
       '--color-teal-foreground': '#00bba7',
       '--color-switch-track': '#ffffff61',
       '--color-code': '#2a3040',
-      '--card-shadow': '0 1px 2px 0 #00000040, 0 2px 8px -2px #00000040',
+      '--card-shadow': '0 1px 2px 0 #0000000d',
       '--popover-shadow':
         '0 2px 6px -2px #00000040, 0 12px 24px -6px #00000066',
       '--input-shadow': '0 1px 2px 0 #00000040, 0 2px 8px -2px #00000040',
@@ -5749,7 +5749,7 @@ export const nativeThemes: Record<string, NativeTheme> = {
       '--color-teal-foreground': '#009689',
       '--color-switch-track': '#00000073',
       '--color-code': '#f7f8f8',
-      '--card-shadow': '0 1px 2px 0 #0c0a090d',
+      '--card-shadow': '0 1px 2px 0 #0000000d',
       '--popover-shadow':
         '0 2px 4px -1px #0c0a090f, 0 12px 24px -6px #0c0a0929',
       '--input-shadow': '0 1px 2px 0 #0c0a090a, 0 1px 4px -1px #0c0a090d',
@@ -5805,7 +5805,7 @@ export const nativeThemes: Record<string, NativeTheme> = {
       '--color-teal-foreground': '#00bba7',
       '--color-switch-track': '#ffffff61',
       '--color-code': '#17181c',
-      '--card-shadow': '0 1px 2px 0 #00000040, 0 2px 8px -2px #00000040',
+      '--card-shadow': '0 1px 2px 0 #0000000d',
       '--popover-shadow':
         '0 2px 6px -2px #00000040, 0 12px 24px -6px #00000066',
       '--input-shadow': '0 1px 2px 0 #00000040, 0 2px 8px -2px #00000040',
@@ -5863,7 +5863,7 @@ export const nativeThemes: Record<string, NativeTheme> = {
       '--color-teal-foreground': '#009689',
       '--color-switch-track': '#00000073',
       '--color-code': '#ffffff',
-      '--card-shadow': '0 1px 2px 0 #0c0a090d',
+      '--card-shadow': '0 1px 2px 0 #0000000d',
       '--popover-shadow':
         '0 2px 4px -1px #0c0a090f, 0 12px 24px -6px #0c0a0929',
       '--input-shadow': '0 1px 2px 0 #0c0a090a, 0 1px 4px -1px #0c0a090d',
@@ -5919,7 +5919,7 @@ export const nativeThemes: Record<string, NativeTheme> = {
       '--color-teal-foreground': '#00bba7',
       '--color-switch-track': '#ffffff61',
       '--color-code': '#090909',
-      '--card-shadow': '0 1px 2px 0 #00000040, 0 2px 8px -2px #00000040',
+      '--card-shadow': '0 1px 2px 0 #0000000d',
       '--popover-shadow':
         '0 2px 6px -2px #00000040, 0 12px 24px -6px #00000066',
       '--input-shadow': '0 1px 2px 0 #00000040, 0 2px 8px -2px #00000040',
@@ -5977,7 +5977,7 @@ export const nativeThemes: Record<string, NativeTheme> = {
       '--color-teal-foreground': '#009689',
       '--color-switch-track': '#00000073',
       '--color-code': '#fffcf5',
-      '--card-shadow': '0 1px 2px 0 #0c0a090d',
+      '--card-shadow': '0 1px 2px 0 #0000000d',
       '--popover-shadow':
         '0 2px 4px -1px #0c0a090f, 0 12px 24px -6px #0c0a0929',
       '--input-shadow': '0 1px 2px 0 #0c0a090a, 0 1px 4px -1px #0c0a090d',
@@ -6033,7 +6033,7 @@ export const nativeThemes: Record<string, NativeTheme> = {
       '--color-teal-foreground': '#00bba7',
       '--color-switch-track': '#ffffff61',
       '--color-code': '#3a322c',
-      '--card-shadow': '0 1px 2px 0 #00000040, 0 2px 8px -2px #00000040',
+      '--card-shadow': '0 1px 2px 0 #0000000d',
       '--popover-shadow':
         '0 2px 6px -2px #00000040, 0 12px 24px -6px #00000066',
       '--input-shadow': '0 1px 2px 0 #00000040, 0 2px 8px -2px #00000040',
@@ -6091,7 +6091,7 @@ export const nativeThemes: Record<string, NativeTheme> = {
       '--color-teal-foreground': '#009689',
       '--color-switch-track': '#00000073',
       '--color-code': '#fdfdfd',
-      '--card-shadow': '0 1px 2px 0 #0c0a090d',
+      '--card-shadow': '0 1px 2px 0 #0000000d',
       '--popover-shadow':
         '0 2px 4px -1px #0c0a090f, 0 12px 24px -6px #0c0a0929',
       '--input-shadow': '0 1px 2px 0 #0c0a090a, 0 1px 4px -1px #0c0a090d',
@@ -6147,7 +6147,7 @@ export const nativeThemes: Record<string, NativeTheme> = {
       '--color-teal-foreground': '#00bba7',
       '--color-switch-track': '#ffffff61',
       '--color-code': '#222327',
-      '--card-shadow': '0 1px 2px 0 #00000040, 0 2px 8px -2px #00000040',
+      '--card-shadow': '0 1px 2px 0 #0000000d',
       '--popover-shadow':
         '0 2px 6px -2px #00000040, 0 12px 24px -6px #00000066',
       '--input-shadow': '0 1px 2px 0 #00000040, 0 2px 8px -2px #00000040',

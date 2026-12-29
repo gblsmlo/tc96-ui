@@ -43,7 +43,7 @@ The palette is Tailwind's default one; tc96-ui has no palette of its own yet. Th
 | sidebar | sidebar, sidebar-primary and sidebar-accent with their foregrounds; sidebar-border, sidebar-ring |
 | status | info, success, warning, purple, teal, each with its foreground |
 | component | switch-track, code |
-| shadow | card-shadow, popover-shadow, input-shadow, sidebar-shadow, chart-shadow, all drawn in shadow-color |
+| shadow | card-shadow, popover-shadow, input-shadow, sidebar-shadow, chart-shadow. card-shadow is an alias of Tailwind's shadow-xs; the others are drawn in shadow-color |
 | typography | font-sans, font-mono, font-heading, letter-spacing |
 | other | radius |
 
