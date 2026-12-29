@@ -271,6 +271,7 @@ export const blockCatalog = {
     title: 'Usage By Period Settings',
     description:
       'The cost of a billing period, by day and by product; unlike `settings-account-2`, it shows cost over time, not limits.',
+  },
   'settings-agent-1': {
     category: 'settings',
     title: 'Agent Identity Settings',
