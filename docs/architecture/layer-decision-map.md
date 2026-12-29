@@ -119,6 +119,7 @@ Regras de desempate, na ordem:
 | Contrato público | props do componente | `index.ts` no `public-api-exports.json` | `index.ts` no `public-api-exports.json` como `block:<nome>` | nenhum |
 | Pode importar | `utils` | `ui`, `helpers`, outro pattern por caminho | `ui`, `helpers`, patterns por arquivo | tudo |
 | Nunca importa | pattern, block | block | outro block | outra page, `AppShell` |
+| Regra de negócio | nenhuma | nenhuma | nenhuma: recebe o valor pronto (`BLOCK-28`) | do app |
 | Estado | só de interação | só de interação | só de interação (inspector aberto, aba) | os dados da tela e o que está aberto |
 | Textos (padrão em inglês; o consumidor troca cada um) | do consumidor | do consumidor ou `labels` | `labels`, schema ou definição (`BLOCK-14`) | do app |
 | Testes | `play` no Storybook | `play` mais `bun test` em `core.ts` e `lib/` | axe em cada story, sem `play` (`BLOCK-20`), e o teste do item no registry | testes do app, com axe |
