@@ -43,6 +43,10 @@ import {
   CollectionListFields,
   collectionListColumns,
 } from '../../components/collection-list-fields'
+import {
+  collectionMarkIcons,
+  collectionMarksOf,
+} from '../../components/collection-marks'
 import { CollectionRowMenu } from '../../components/collection-row-menu'
 import { CollectionSelectionBar } from '../../components/collection-selection-bar'
 import {
@@ -75,6 +79,7 @@ import {
   collectionHasRowActions,
   resolveCollectionRowActions,
 } from '../../lib/row-actions'
+import { hasMark, withRecordMarks } from '../../lib/record-marks'
 import {
   CollectionCellContext,
   type CollectionCellContextValue,
@@ -199,7 +204,7 @@ export function Collection<
     className,
     counts,
     defaultState,
-    definition,
+    definition: declared,
     error = false,
     filtered = false,
     locale = defaultDateLocale,
@@ -239,6 +244,15 @@ export function Collection<
     >
   }
 
+  const texts = useMemo(
+    () => resolveCollectionTexts(declared, locale),
+    [declared, locale],
+  )
+  const resolved: CollectionTexts = texts
+  const definition = useMemo(
+    () => withRecordMarks(declared, resolved),
+    [declared, resolved],
+  )
   const { apply, state } = useCollectionState<D>({
     defaultState,
     definition,
@@ -246,17 +260,20 @@ export function Collection<
     state: controlledState,
   })
   const current = state as unknown as CollectionState
-  const icons = partIcons ?? noIcons
+  const { favorite, pin } = definition.record
+  const marked = favorite !== undefined || pin !== undefined
+  const icons = useMemo(
+    () =>
+      marked
+        ? { ...collectionMarkIcons, ...partIcons }
+        : (partIcons ?? noIcons),
+    [marked, partIcons],
+  )
   const catalogMap = useMemo(
     () => catalogs ?? ({} as CollectionCatalogsOf<D>),
     [catalogs],
   )
 
-  const texts = useMemo(
-    () => resolveCollectionTexts(definition, locale),
-    [definition, locale],
-  )
-  const resolved: CollectionTexts = texts
   const descriptions = useMemo(
     () => resolveCollectionColumns(definition),
     [definition],
@@ -300,8 +317,16 @@ export function Collection<
       } as unknown as CollectionAction<D>)
     },
   )
+  const nextGroupBy = kanbanGroupBy(definition, current.layout, current.groupBy)
+  const preferences = useMemo(
+    () => ({ groupBy: nextGroupBy, layout: current.layout }),
+    [current.layout, nextGroupBy],
+  )
+  // The outlet keeps the current layout while the next one loads, so its grouping waits too.
+  const drawn = useDeferredValue(preferences)
+  const drawnLayout = drawn.layout
   const rowMenuOf = useMemo(() => {
-    if (!collectionHasRowActions(definition)) return undefined
+    if (!collectionHasRowActions(definition, drawnLayout)) return undefined
     return (record: CollectionRow<D>): ReactNode => {
       const actions = resolveCollectionRowActions(
         definition,
@@ -315,6 +340,7 @@ export function Collection<
                 records: [record],
                 scope: 'row',
               }),
+        drawnLayout,
       )
       if (actions.length === 0) return null
       const id = String(recordField(record, keyField))
@@ -333,12 +359,55 @@ export function Collection<
     actionState,
     catalogs,
     definition,
+    drawnLayout,
     icons,
     keyField,
     labelField,
     resolved.recordActions,
     runRowAction,
   ])
+  const recordInput = definition.record
+  const reportsActions = onAction !== undefined
+  const marksOf = useCallback(
+    (record: CollectionRow<D>): ReactNode => {
+      const action = hasMark(favorite, record) ? 'unfavorite' : 'favorite'
+      const blocked =
+        favorite !== undefined &&
+        actionState?.({
+          action: action as never,
+          records: [record],
+          scope: 'row',
+        }) !== undefined
+      return collectionMarksOf(
+        recordInput,
+        record,
+        drawnLayout,
+        resolved.marks,
+        reportsActions && !blocked
+          ? () =>
+              report({
+                action,
+                ids: [String(recordField(record, keyField))],
+                type: 'run',
+              } as unknown as CollectionAction<D>)
+          : undefined,
+      )
+    },
+    [
+      actionState,
+      drawnLayout,
+      favorite,
+      keyField,
+      recordInput,
+      report,
+      reportsActions,
+      resolved.marks,
+    ],
+  )
+  const isPinned = useCallback(
+    (record: CollectionRow<D>) => hasMark(pin, record),
+    [pin],
+  )
   const sortByHeader = useLatestCallback((sortId: string) =>
     apply(
       headerSortChange(
@@ -491,14 +560,6 @@ export function Collection<
     tableOptions: treeOptions,
   })
 
-  const nextGroupBy = kanbanGroupBy(definition, current.layout, current.groupBy)
-  const preferences = useMemo(
-    () => ({ groupBy: nextGroupBy, layout: current.layout }),
-    [current.layout, nextGroupBy],
-  )
-  // The outlet keeps the current layout while the next one loads, so its grouping waits too.
-  const drawn = useDeferredValue(preferences)
-  const drawnLayout = drawn.layout
   const groupBy = drawnLayout === current.layout ? nextGroupBy : drawn.groupBy
   const groupLabels = useMemo(
     () =>
@@ -651,9 +712,10 @@ export function Collection<
     (): CollectionCellContextValue<D, TOptions> => ({
       cellProps,
       cells,
+      marksOf,
       rowMenuOf,
     }),
-    [cellProps, cells, rowMenuOf],
+    [cellProps, cells, marksOf, rowMenuOf],
   )
   const [subRecordParent, setSubRecordParent] =
     useState<CollectionRow<D> | null>(null)
@@ -691,6 +753,7 @@ export function Collection<
       return Cell === undefined ? null : (
         <Cell
           {...cellProps}
+          marks={null}
           record={draftOf(values)}
           report={(action) => {
             if (action.type === 'edit') onChange(action.field, action.value)
@@ -720,7 +783,9 @@ export function Collection<
   const renderers = useMemo(() => {
     const cellOf = (record: CollectionRow<D>) => (id: string) => {
       const Cell = cells[id]
-      return Cell === undefined ? null : <Cell {...cellProps} record={record} />
+      return Cell === undefined ? null : (
+        <Cell {...cellProps} marks={marksOf(record)} record={record} />
+      )
     }
     const fieldsOf = {
       kanban: (record: CollectionRow<D>) => (
@@ -797,6 +862,7 @@ export function Collection<
       (
         Part: CollectionRecordRenderer<D, TOptions>,
         fieldsLayout?: keyof typeof fieldsOf,
+        selects = Boolean(definition.selection),
       ) =>
       (
         record: CollectionRow<D>,
@@ -815,16 +881,17 @@ export function Collection<
             icons={icons}
             labels={labels}
             locale={locale}
+            marks={marksOf(record)}
             options={options as TOptions}
             record={record}
             report={report}
             rowMenu={rowMenu}
-            selectable={onScreenIds.has(id)}
-            selected={selectedIds.has(id)}
+            selectable={selects && onScreenIds.has(id)}
+            selected={selects && selectedIds.has(id)}
             {...(fieldsLayout === 'kanban' && subRecordsOf !== undefined
               ? { subRecords: kanbanSubRecordsOf(record, id) }
               : {})}
-            {...(definition.selection
+            {...(selects
               ? {
                   onSelectedChange: (selected: boolean) =>
                     selectRecord(id, selected),
@@ -840,7 +907,9 @@ export function Collection<
       CollectionRecordRenderer<D, TOptions> | undefined
     return {
       calendar: calendarPart && renderWith(calendarPart),
-      gallery: recordParts?.gallery && renderWith(recordParts.gallery),
+      gallery:
+        recordParts?.gallery &&
+        renderWith(recordParts.gallery, undefined, false),
       kanban: recordParts?.kanban && renderWith(recordParts.kanban, 'kanban'),
       list: recordParts?.list && renderWith(recordParts.list, 'list'),
     }
@@ -858,6 +927,7 @@ export function Collection<
     labelField,
     labels,
     locale,
+    marksOf,
     onScreenIds,
     options,
     recordParts,
@@ -1170,9 +1240,13 @@ export function Collection<
                       ...tableLayout,
                       getRowCanOpen: (row) =>
                         isAllowedBy(definition.record.openWhen, row.original),
-                      getRowSticky: stickyWhen
-                        ? (record) => isAllowedBy(stickyWhen, record)
-                        : undefined,
+                      getRowSticky:
+                        stickyWhen || pin
+                          ? (record) =>
+                              isPinned(record) ||
+                              (stickyWhen !== undefined &&
+                                isAllowedBy(stickyWhen, record))
+                          : undefined,
                       getRowOpenLabel: (row) =>
                         formatCollectionText(resolved.openRecord, {
                           label: String(recordField(row.original, labelField)),
@@ -1239,12 +1313,18 @@ export function Collection<
                     emptyMessage={emptyMessage}
                     gallery={{
                       columns: galleryColumns,
+                      ...(pin === undefined
+                        ? {}
+                        : { getRecordPinned: isPinned }),
                       loadingAnatomy: galleryAnatomy,
                       loadingCount: galleryColumns * GALLERY_LOADING_ROWS,
                     }}
                     kanban={{
                       emptyGroupLabel: resolved.emptyColumn,
                       getRecordMoveLabel: moveLabelOf,
+                      ...(pin === undefined
+                        ? {}
+                        : { getRecordPinned: isPinned }),
                       mobileColumnLabel: resolved.kanbanColumn,
                       ...moves,
                       ...(renderKanbanGroup === undefined
@@ -1298,7 +1378,8 @@ export function Collection<
                   />
                 </CollectionCellContext>
                 {drawnLayout === 'datatable' ||
-                drawnLayout === 'datagrid' ? null : (
+                drawnLayout === 'datagrid' ||
+                drawnLayout === 'gallery' ? null : (
                   <SelectionActions
                     selectionActions={selectionBar}
                     slot="collection-selection-actions"

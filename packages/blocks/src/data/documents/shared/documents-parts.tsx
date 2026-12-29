@@ -8,8 +8,6 @@ import {
   ImageSquareIcon,
   NotepadIcon,
   PencilSimpleIcon,
-  PushPinIcon,
-  PushPinSlashIcon,
   SquaresFourIcon,
   TrashIcon,
   UserCircleIcon,
@@ -46,11 +44,9 @@ export const documentsIcons = {
   media: ImageSquareIcon,
   notes: NotepadIcon,
   open: ArrowSquareOutIcon,
-  pin: PushPinIcon,
   rename: PencilSimpleIcon,
   share: UsersIcon,
   type: FileTextIcon,
-  unpin: PushPinSlashIcon,
 } as const satisfies Record<
   DocumentsActionId | DocumentsView | 'all' | 'creator' | 'type',
   CollectionIcon

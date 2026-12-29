@@ -20,7 +20,6 @@ export const agents2DefinitionPtBr = toPtBr(agents2Definition, {
   'No conversations yet': 'Nenhuma conversa',
   'Open agent {label}': 'Abrir agente {label}',
   Paused: stateLabels.paused,
-  'Pin {label}': 'Fixar {label}',
   Running: stateLabels.running,
   'Shared by {name}': 'Compartilhado por {name}',
   'Shared with me': 'Compartilhados comigo',

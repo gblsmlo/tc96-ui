@@ -76,17 +76,14 @@ test('a row shows the progress, the window in days and the favorite', async () =
   expect(row.getByText('29/32 tasks')).toBeTruthy()
   expect(row.getByText('Apr 12 – 26')).toBeTruthy()
   expect(row.getByText('14-day window')).toBeTruthy()
-  expect(row.getByText('Favorite')).toBeTruthy()
+  expect(row.getByRole('img', { name: 'Favorite' })).toBeTruthy()
   expect(plain.getByText('0% ready')).toBeTruthy()
-  expect(plain.queryByText('Favorite')).toBeNull()
+  expect(plain.queryByRole('img', { name: 'Favorite' })).toBeNull()
 })
 
 test.each([
-  [
-    'API console',
-    ['Open module', 'Remove from favorites', 'Duplicate', 'Archive'],
-  ],
-  ['Docs portal', ['Add to favorites', 'Duplicate', 'Archive']],
+  ['API console', ['Open module', 'Duplicate', 'Archive']],
+  ['Docs portal', ['Duplicate', 'Archive']],
 ])('the menu of %s offers what applies to it', async (name, actions) => {
   render(<Modules1 records={[api, docs]} />)
   const row = await rowOf(name)

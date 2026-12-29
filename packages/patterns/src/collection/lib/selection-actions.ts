@@ -10,7 +10,7 @@ import type {
 } from '../types/definition'
 import type { CollectionState, CollectionStateOf } from '../types/state'
 import { disabledFields } from './action-state'
-import { isAllowedBy } from './is-allowed-by'
+import { appliesTo } from './is-allowed-by'
 import { collectionOptionLabel } from './option-label'
 
 export interface CollectionSelectionAction<D> {
@@ -80,9 +80,11 @@ export function resolveCollectionSelectionActions<
     offersSelection(action),
   )
   const runsOnNone = (id: string) => {
-    const when = input.actions?.[id]?.when
-    return !onScreen.some((selectedId) =>
-      isAllowedBy(when, recordsById.get(selectedId) as RecordFields),
+    const action = input.actions?.[id]
+    return !onScreen.some(
+      (selectedId) =>
+        action !== undefined &&
+        appliesTo(action, recordsById.get(selectedId) as RecordFields),
     )
   }
   const hidden = new Set(
@@ -98,7 +100,7 @@ export function resolveCollectionSelectionActions<
     .map(([id, action]) => {
       const ids = onScreen.filter((selectedId) => {
         const row = recordsById.get(selectedId)
-        return row !== undefined && isAllowedBy(action.when, row)
+        return row !== undefined && appliesTo(action, row)
       })
       const overMax = action.max !== undefined && onScreen.length > action.max
       const blocked = stateOf?.(

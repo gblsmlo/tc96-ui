@@ -34,7 +34,7 @@ export const documentsDefinition = defineCollection({
     key: 'id',
     label: 'name',
     openWhen: { settled: true },
-    stickyWhen: { pinned: true },
+    pin: { field: 'pinned', when: { settled: true } },
   },
   layouts: {
     datatable: true,
@@ -79,12 +79,6 @@ export const documentsDefinition = defineCollection({
       icon: 'download',
       when: { file: true, settled: true },
     },
-    pin: {
-      on: ['row', 'selection'],
-      icon: 'pin',
-      when: { settled: true, pinned: false },
-    },
-    unpin: { on: 'row', icon: 'unpin', when: { settled: true, pinned: true } },
     share: { on: 'row', icon: 'share', when: { settled: true } },
     delete: {
       on: ['row', 'selection'],
@@ -117,8 +111,6 @@ export const documentsDefinition = defineCollection({
       open: 'Open',
       rename: 'Rename',
       download: 'Download',
-      pin: 'Pin',
-      unpin: 'Unpin',
       share: 'Visibility',
       delete: 'Delete',
     },
@@ -150,7 +142,6 @@ export const documentsDefinition = defineCollection({
     noSize: '—',
     openRecord: 'Open {label}',
     pagination: 'Documents pagination',
-    pinned: 'Pinned',
     pinnedGroups: {
       pinned: 'Pinned',
       recent: 'Recent',
@@ -163,7 +154,6 @@ export const documentsDefinition = defineCollection({
     selectionActions: 'Actions for the selected documents',
     title: 'Documents',
     toolbar: 'Document controls',
-    unpinRecord: 'Unpin {label}',
     upload: 'Upload file',
     uploadFailed: 'The file was not uploaded',
     uploadProgress: 'Upload of {label}',

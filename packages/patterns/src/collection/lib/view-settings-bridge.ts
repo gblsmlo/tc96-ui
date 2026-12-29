@@ -12,10 +12,12 @@ import type {
 } from '../types/state'
 import { pickedCollectionSort } from './header-sort'
 import { kanbanGroupBy } from './kanban-group-by'
+import { favoriteFilterValue } from './record-marks'
 import {
   collectionDensities,
   collectionLayoutModes,
   collectionSettingsIds,
+  isFavoriteFilter,
   offersGroupBy,
   offersSortDirection,
   withLayoutModes,
@@ -74,9 +76,14 @@ export function collectionSettingsValue<const D extends CollectionDefinition>(
   }
   for (const [id, filter] of Object.entries(input.filters ?? {})) {
     const list = filterValueList(current.filters[id])
-    value[`${collectionSettingsIds.filterPrefix}${id}`] = filter.multiple
-      ? [...list]
-      : (list[0] ?? null)
+    value[`${collectionSettingsIds.filterPrefix}${id}`] = isFavoriteFilter(
+      input,
+      id,
+    )
+      ? list.length > 0
+      : filter.multiple
+        ? [...list]
+        : (list[0] ?? null)
   }
   const hideable = hideableColumnIds(input)
   if (hideable.length > 0) {
@@ -146,6 +153,13 @@ function filterChange(
   const spec = definition.filters?.[filter]
   if (spec === undefined) return null
 
+  if (isFavoriteFilter(definition, filter)) {
+    return {
+      type: 'filter',
+      filter,
+      value: next[itemId] === true ? favoriteFilterValue : null,
+    }
+  }
   if (spec.multiple) {
     const chosen = stringList(next[itemId])
     return {

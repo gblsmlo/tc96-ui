@@ -29,6 +29,7 @@ export const calendar1Definition = defineCollection({
     type: collectionType<CalendarRecord>(),
     key: 'id',
     label: 'title',
+    favorite: { field: 'favorite' },
   },
   layouts: {
     calendar: true,

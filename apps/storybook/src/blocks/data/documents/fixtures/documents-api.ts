@@ -24,19 +24,7 @@ const documentsResource = {
     (documentsViewTypes[view as DocumentsView] as readonly string[]).includes(
       documentsTypeOf(record),
     ),
-  propsOf: (stored) => ({
-    pinnedRecords: stored.filter(({ pinned }) => pinned),
-  }),
   records,
-  reduce: (stored, { action, ids }) =>
-    action === 'pin' || action === 'unpin'
-      ? stored.map((record) =>
-          ids?.includes(record.id)
-            ? { ...record, pinned: action === 'pin' }
-            : record,
-        )
-      : undefined,
-  sticky: ({ pinned }) => pinned,
   views: savedViews,
 } satisfies Omit<CollectionResource<DocumentsRecord>, 'definition' | 'path'>
 

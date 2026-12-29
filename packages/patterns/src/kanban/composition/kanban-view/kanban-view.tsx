@@ -23,6 +23,7 @@ import {
   KANBAN_STACK_CLASS,
   KANBAN_VIEW_CLASS,
 } from '../../lib/board-layout'
+import { pinnedFirst } from '../../lib/pinned-cards'
 import type {
   KanbanCardMove,
   KanbanColumnActions,
@@ -62,6 +63,8 @@ export interface KanbanViewProps<TCard = unknown>
   getRecordMoveLabel?: (label: string) => string
   /** Whether a card can be dragged while `onRecordMove` is set; a card it refuses has no drag handle. Defaults to every card. */
   getRecordCanMove?: (card: TCard) => boolean
+  /** Whether a card is pinned: it comes first in its column and stays there while the other cards scroll and move. It still drags to another column. */
+  getRecordPinned?: (card: TCard) => boolean
   /** Header actions of a column; `undefined` shows none. */
   getGroupActions?: (
     column: KanbanColumnData<TCard>,
@@ -97,6 +100,7 @@ export function KanbanView<TCard>({
   getRecordLabel,
   getRecordMoveLabel,
   getRecordCanMove,
+  getRecordPinned,
   getGroupActions,
   emptyGroupLabel,
   loading = false,
@@ -110,8 +114,12 @@ export function KanbanView<TCard>({
   renderHeaderActions,
 }: KanbanViewProps<TCard>) {
   const shownColumns = useMemo(
-    () => columns.filter((column) => !column.hidden),
-    [columns],
+    () =>
+      pinnedFirst(
+        columns.filter((column) => !column.hidden),
+        getRecordPinned,
+      ),
+    [columns, getRecordPinned],
   )
   const [activeColumnId, setActiveColumnId] = useActiveColumnId(shownColumns)
   const {
@@ -127,6 +135,7 @@ export function KanbanView<TCard>({
   } = useKanbanDragAndDrop({
     columns: shownColumns,
     getKey,
+    ...(getRecordPinned ? { getRecordPinned } : {}),
     ...(!loading && onRecordMove ? { onRecordMove } : {}),
   })
   const { isDragging: isBoardDragging, rootRef } = useHorizontalDragScroll()
@@ -163,6 +172,7 @@ export function KanbanView<TCard>({
     ...(getRecordLabel ? { getRecordLabel } : {}),
     ...(getRecordMoveLabel ? { getRecordMoveLabel } : {}),
     ...(getRecordCanMove ? { getRecordCanMove } : {}),
+    ...(getRecordPinned ? { getRecordPinned } : {}),
   }
   const showHorizontalScrollbar = cardDragEnabled && isBoardDragging
   const collapsible = Boolean(onCollapsedGroupIdsChange)

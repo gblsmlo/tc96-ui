@@ -67,13 +67,11 @@ export type DocumentsColumnId =
   'access' | 'createdAt' | 'createdBy' | 'name' | 'size' | 'type'
 
 export type DocumentsActionId =
-  'delete' | 'download' | 'open' | 'pin' | 'rename' | 'share' | 'unpin'
+  'delete' | 'download' | 'open' | 'rename' | 'share'
 
 export interface DocumentsPartsOptions {
   /** How the Tipo column renders: `plain` shows the icon and the label in the type tone, `badge` shows a badge. */
   readonly typeVariant: 'badge' | 'plain'
   /** File types the upload picker accepts, as an `accept` attribute value. */
   readonly uploadAccept?: string
-  /** The records of the pinned strip, drawn above the cards only while the layout is Gallery; `Documents1` fills it from its `pinnedRecords` prop. */
-  readonly pinnedRecords?: readonly DocumentsRecord[]
 }

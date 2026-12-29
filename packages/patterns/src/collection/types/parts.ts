@@ -11,14 +11,15 @@ import type {
   CollectionCatalogsLoadingOf,
   CollectionCatalogsOf,
   CollectionColumnIds,
+  CollectionCountsOf,
   CollectionDefinition,
   CollectionGroupIds,
   CollectionIconKeys,
   CollectionLayoutIds,
+  CollectionMarkActionIds,
   CollectionPageSizes,
   CollectionRecordOf,
   CollectionTextsOf,
-  CollectionViewIds,
   WidenText,
 } from './definition'
 import type {
@@ -52,6 +53,8 @@ export interface CollectionCellProps<D, TOptions = undefined> {
   locale: string
   timeZone?: string
   report: (action: CollectionRecordAction<D>) => void
+  /** The star that adds and removes a favorite and the pin of a pinned record, from `record.favorite` and `record.pin`; `null` without one. The cell or the renderer that draws the title places it after the title. A kanban card gets no star and a calendar entry gets `null`. */
+  marks: ReactNode
 }
 
 export interface CollectionRecordProps<
@@ -69,7 +72,7 @@ export interface CollectionRecordProps<
   selected: boolean
   /** `false` for a sub-record, which is not in `records` and cannot be selected: the renderer draws its checkbox disabled. */
   selectable: boolean
-  /** Set only when the definition sets `selection`: reports one `select` change with the next selected ids. */
+  /** Set only when the definition sets `selection`, and never in the gallery, which selects nothing: reports one `select` change with the next selected ids. */
   onSelectedChange?: (selected: boolean) => void
   visibleColumns: readonly string[]
 }
@@ -328,11 +331,11 @@ export type CollectionProps<
   catalogsLoading?: CollectionCatalogsLoadingOf<D>
   /** Called for each row action of a record and each selection action of the selected records; return `{ disabled: true, reason }` to keep the action in its menu disabled, with the reason under its label, instead of hiding it. Return `undefined` to leave it enabled. */
   actionState?(input: {
-    readonly action: CollectionActionIds<D>
+    readonly action: CollectionActionIds<D> | CollectionMarkActionIds<D>
     readonly scope: CollectionActionScope
     readonly records: readonly CollectionRecordOf<D>[]
   }): CollectionActionState | undefined
-  counts?: { readonly [K in CollectionViewIds<D> | 'all']?: number }
+  counts?: CollectionCountsOf<D>
   /** The saved views of the `saved` group, shown only when the definition sets `views.saved`; `icon` is a key of `parts.icons`. */
   savedViews?: readonly {
     readonly id: string

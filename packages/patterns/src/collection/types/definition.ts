@@ -22,11 +22,22 @@ export type CollectionOptionsInput =
       readonly map: { readonly [parent: string]: readonly string[] }
     }
 
+/** A boolean field of the record that the person turns on and off, one record at a time or on the selection. A record without the field counts as off. */
+export interface CollectionMarkInput {
+  readonly field: string
+  /** Records that pass can be marked and unmarked; the others keep their mark and get no action. */
+  readonly when?: CollectionWhen
+}
+
 export interface CollectionRecordInput {
   readonly type: CollectionType<unknown>
   readonly key: string
   readonly label: string
   readonly openWhen?: CollectionWhen
+  /** Whether the record is a favorite of the person: adds the `favorite` and `unfavorite` actions and the favorites of the view switcher, or a `favorite` filter in a definition without another fixed view. */
+  readonly favorite?: CollectionMarkInput
+  /** Whether the record is pinned: adds the `pin` and `unpin` actions, and keeps the record at the top of the `datatable`, of the `gallery` and of its kanban column while the others scroll. */
+  readonly pin?: CollectionMarkInput
   /** Records that pass stay under the table header while the other rows scroll; drawn by the `datatable` layout only. */
   readonly stickyWhen?: CollectionWhen
   readonly subRecords?: {
@@ -137,6 +148,16 @@ export interface CollectionReorderTexts {
   readonly start: string
 }
 
+export interface CollectionMarkTexts {
+  readonly favorite: string
+  readonly favorited: string
+  readonly favorites: string
+  readonly pin: string
+  readonly pinned: string
+  readonly unfavorite: string
+  readonly unpin: string
+}
+
 export interface CollectionPluralText {
   readonly one: string
   readonly other: string
@@ -176,6 +197,7 @@ export interface CollectionTexts {
   readonly lastPage: string
   readonly layouts: { readonly [L in CollectionLayout]: string }
   readonly loading: string
+  readonly marks: CollectionMarkTexts
   readonly moreActions: string
   readonly moveRecord: string
   readonly newSubRecord: string
@@ -318,11 +340,41 @@ export type CollectionPageSizes<D> = D extends {
 export type CollectionFilterIds<D> = KeysOf<D, 'filters'>
 export type CollectionGroupIds<D> = KeysOf<D, 'groupings'>
 export type CollectionActionIds<D> = KeysOf<D, 'actions'>
+/** The actions `record.favorite` and `record.pin` add, apart from the declared ones. */
+export type CollectionMarkActionIds<D> =
+  | (D extends { readonly record: { readonly favorite: object } }
+      ? 'favorite' | 'unfavorite'
+      : never)
+  | (D extends { readonly record: { readonly pin: object } }
+      ? 'pin' | 'unpin'
+      : never)
+type SwitcherViews =
+  { readonly all: true } | { readonly items: readonly [string, ...string[]] }
+/** The view `record.favorite` adds to the switcher, when the definition has another view to go back to. */
+export type CollectionMarkViewIds<D> = D extends {
+  readonly record: infer R
+  readonly views: SwitcherViews
+}
+  ? 'favorite' & keyof R
+  : never
+/** The filter `record.favorite` adds to a definition without a switcher; its value is `'true'` while it is on. */
+export type CollectionMarkFilterIds<D> = D extends {
+  readonly views: SwitcherViews
+}
+  ? never
+  : D extends { readonly record: infer R }
+    ? 'favorite' & keyof R
+    : never
 export type CollectionViewIds<D> = D extends {
   readonly views?: { readonly items?: infer I }
 }
   ? IdsOfList<I>
   : never
+export type CollectionCountsOf<D> = {
+  readonly [
+    K in CollectionViewIds<D> | CollectionMarkViewIds<D> | 'all'
+  ]?: number
+}
 export type CollectionLayoutIds<D> = D extends { readonly layouts: infer L }
   ? keyof L & CollectionLayout
   : never
@@ -384,7 +436,7 @@ export interface CollectionActionState {
 }
 
 export type CollectionActionStateOf<D> = (input: {
-  readonly action: CollectionActionIds<D>
+  readonly action: CollectionActionIds<D> | CollectionMarkActionIds<D>
   readonly scope: CollectionActionScope
   readonly records: readonly CollectionRecordOf<D>[]
 }) => CollectionActionState | undefined

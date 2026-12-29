@@ -12,12 +12,4 @@ export const modulesResource: CollectionResource<Module> = {
   },
   path: '/api/modules',
   records: modules,
-  reduce: (records, { action, ids }) =>
-    action === 'favorite' || action === 'unfavorite'
-      ? records.map((module) =>
-          ids?.includes(module.id)
-            ? { ...module, favorite: action === 'favorite' }
-            : module,
-        )
-      : undefined,
 }

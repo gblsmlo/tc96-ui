@@ -9,10 +9,11 @@ export interface CollectionCellContextValue<
   D extends CollectionDefinition,
   TOptions,
 > {
-  readonly cellProps: Omit<CollectionCellProps<D, TOptions>, 'record'>
+  readonly cellProps: Omit<CollectionCellProps<D, TOptions>, 'marks' | 'record'>
   readonly cells: Readonly<
     Record<string, CollectionCell<D, TOptions> | undefined>
   >
+  readonly marksOf: (record: CollectionRecordOf<D> & object) => ReactNode
   readonly rowMenuOf:
     ((record: CollectionRecordOf<D> & object) => ReactNode) | undefined
 }

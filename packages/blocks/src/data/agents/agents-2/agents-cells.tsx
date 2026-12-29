@@ -6,12 +6,13 @@ import type { agents2Definition } from './agents-2-definition'
 /** The props every cell of `agents2Parts` receives. */
 export type MyAgentCellProps = CollectionCellProps<typeof agents2Definition>
 
-/** The avatar and the name. */
-export function MyAgentNameCell({ record }: MyAgentCellProps) {
+/** The avatar and the name, with the marks of the record. */
+export function MyAgentNameCell({ marks, record }: MyAgentCellProps) {
   return (
     <span className="flex min-w-0 items-center gap-3">
       <AgentAvatar agent={record} />
       <span className="truncate font-medium">{record.name}</span>
+      {marks}
     </span>
   )
 }

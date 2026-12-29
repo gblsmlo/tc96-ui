@@ -18,10 +18,10 @@ import type {
 import { Action } from '../shared/components/collection-action'
 import type {
   CollectionCatalogsLoadingOf,
+  CollectionCountsOf,
   CollectionDefinition,
   CollectionTexts,
   CollectionTextsOf,
-  CollectionViewIds,
 } from '../types/definition'
 import type { CollectionCatalogsOf, CollectionIcon } from '../types/parts'
 import type {
@@ -42,7 +42,7 @@ export interface CollectionHeaderToolbarProps<D extends CollectionDefinition> {
   catalogs: CollectionCatalogsOf<D>
   catalogsLoading: CollectionCatalogsLoadingOf<D> | undefined
   pending: boolean
-  counts: { readonly [K in CollectionViewIds<D> | 'all']?: number } | undefined
+  counts: CollectionCountsOf<D> | undefined
   savedViews:
     | readonly {
         readonly id: string

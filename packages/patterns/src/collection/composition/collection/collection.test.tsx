@@ -611,21 +611,27 @@ describe('focus in a table cell', () => {
     actions: { archive: { on: 'row' } },
     labels: { ...base.labels, actions: { archive: 'Archive' } },
     layouts: { datagrid: true, datatable: true },
+    record: { ...base.record, favorite: { field: 'done' } },
   })
   const starCells = {
     ...cells,
     title: ({
       catalogs,
+      marks,
       options,
       record,
     }: {
       catalogs: { readonly note: string }
+      marks: ReactNode
       options: { readonly mark: string }
       record: Task
     }) => (
-      <button aria-label={`Star ${record.id}`} type="button">
-        {`${record.title} ${options.mark} ${catalogs.note}`}
-      </button>
+      <>
+        <button aria-label={`Star ${record.id}`} type="button">
+          {`${record.title} ${options.mark} ${catalogs.note}`}
+        </button>
+        {marks}
+      </>
     ),
   }
 
@@ -669,6 +675,18 @@ describe('focus in a table cell', () => {
       await save(tasks, 'three', 'again')
       expect(menu.getAttribute('aria-label')).toMatch(/Launch the site/)
       expect(document.activeElement).toBe(menu)
+
+      const favorite = star.parentElement?.querySelector(
+        '[data-slot="collection-favorite-mark"] button',
+      ) as HTMLElement
+      act(() => favorite.focus())
+      await save(
+        tasks.map((task) => ({ ...task, done: true })),
+        'three',
+        'again',
+      )
+      expect(favorite.getAttribute('aria-pressed')).toBe('true')
+      expect(document.activeElement).toBe(favorite)
     },
   )
 })

@@ -1,5 +1,6 @@
 import {
   KanbanCard,
+  KanbanCardAction,
   KanbanCardBody,
   KanbanCardDescription,
   KanbanCardField,
@@ -41,16 +42,22 @@ export function DataCollectionCaption({
 /** Renders the title value of a `DataCollection` record as a property display. Takes prepared values; it never fetches or edits them. */
 export function DataCollectionTitleCell({
   caption,
+  marks,
   title,
 }: Readonly<{
   /** Secondary text under the title. */
   caption?: readonly string[]
+  /** The `marks` a cell receives, after the title. */
+  marks?: ReactNode
   /** Title of the element. */
   title: string
 }>) {
   return (
     <span className="grid min-w-56 max-w-80 gap-0.5">
-      <span className="truncate font-medium">{title}</span>
+      <span className="flex min-w-0 items-center gap-1.5">
+        <span className="truncate font-medium">{title}</span>
+        {marks}
+      </span>
       {caption?.length ? (
         <span className="truncate text-muted-foreground tabular-nums">
           <DataCollectionCaption parts={caption} />
@@ -160,6 +167,10 @@ export interface DataCollectionKanbanCardProps {
   children?: ReactNode
   /** Content rendered at the bottom. */
   footer?: ReactNode
+  /** The `marks` a kanban renderer receives, after the title. */
+  marks?: ReactNode
+  /** The `rowMenu` a kanban renderer receives, at the end of the header. */
+  menu?: ReactNode
   /** Called with the record the user opens; rows and titles open only when set. */
   onOpen?: () => void
   /** The open label of the component. */
@@ -174,6 +185,8 @@ export function DataCollectionKanbanCard({
   children,
   fields = [],
   footer,
+  marks,
+  menu,
   onOpen,
   openLabel,
   title,
@@ -184,10 +197,14 @@ export function DataCollectionKanbanCard({
         <KanbanCardOpenTrigger aria-label={openLabel} onClick={onOpen} />
       ) : null}
       <KanbanCardHeader>
-        <KanbanCardTitle className="min-w-0 truncate">{title}</KanbanCardTitle>
+        <KanbanCardTitle className="flex min-w-0 items-center gap-1.5">
+          <span className="min-w-0 truncate">{title}</span>
+          {marks}
+        </KanbanCardTitle>
         <KanbanCardDescription className="truncate tabular-nums">
           <DataCollectionCaption parts={caption} />
         </KanbanCardDescription>
+        {menu ? <KanbanCardAction>{menu}</KanbanCardAction> : null}
       </KanbanCardHeader>
       <KanbanCardBody>
         {fields.map((field) => (

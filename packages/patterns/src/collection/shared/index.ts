@@ -4,6 +4,8 @@ export type { CollectionCompleteToggleProps } from './components/collection-comp
 export { CollectionCompleteToggle } from './components/collection-complete-toggle'
 export type { CollectionFavoriteMarkProps } from './components/collection-favorite-mark'
 export { CollectionFavoriteMark } from './components/collection-favorite-mark'
+export type { CollectionPinMarkProps } from './components/collection-pin-mark'
+export { CollectionPinMark } from './components/collection-pin-mark'
 export type {
   FilterCheckboxGroup,
   FilterCheckboxOption,

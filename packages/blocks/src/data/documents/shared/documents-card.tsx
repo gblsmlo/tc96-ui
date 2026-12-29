@@ -1,6 +1,5 @@
 'use client'
 
-import { PushPinIcon } from '@phosphor-icons/react'
 import type { CollectionRecordRenderer } from '@tc96/patterns/collection/parts'
 import {
   Card,
@@ -10,9 +9,6 @@ import {
   CardHeader,
   CardTitle,
 } from '@tc96/primitives/card'
-import { Checkbox } from '@tc96/primitives/checkbox'
-import { IconFrame } from '@tc96/primitives/icon-frame'
-import { Label } from '@tc96/primitives/label'
 import { DataCollectionCaption } from '../../shared/collection/data-collection-record-parts'
 import {
   DocumentsCreatedByCell,
@@ -30,25 +26,16 @@ const detailOf = (record: DocumentsRecord): string | null | undefined => {
   return record.excerpt
 }
 
-/** Renders a `Documents1` record as a gallery card: preview with the select box, title that opens it, row menu, caption and creator or upload state. */
+/** Renders a `Documents1` record as a gallery card: preview, title that opens it with its marks, row menu, caption and creator or upload state. */
 export const DocumentsCard: CollectionRecordRenderer<
   typeof documentsDefinition,
   DocumentsPartsOptions
 > = (props) => {
-  const {
-    onSelectedChange,
-    record,
-    report,
-    rowMenu,
-    selectable,
-    selected,
-    texts,
-  } = props
+  const { marks, record, report, rowMenu, texts } = props
   const detail = detailOf(record)
   return (
     <Card
       className="h-full min-h-52 overflow-hidden"
-      data-state={selected ? 'selected' : undefined}
       density="compact"
       render={<article aria-label={record.name} />}
     >
@@ -67,32 +54,10 @@ export const DocumentsCard: CollectionRecordRenderer<
         ) : (
           <DocumentsTypeIcon size="xl" type={record.type} />
         )}
-        {onSelectedChange ? (
-          <Label className="absolute start-2 top-2 z-10 flex size-8 items-center justify-center rounded-md bg-background">
-            <Checkbox
-              aria-label={texts.selectRecord.replace('{label}', record.name)}
-              checked={selected}
-              disabled={!selectable}
-              onCheckedChange={(checked) => onSelectedChange(checked === true)}
-            />
-          </Label>
-        ) : null}
-        {record.pinned ? (
-          <span
-            aria-label={texts.pinned}
-            className="absolute end-2 top-2 inline-flex"
-            data-slot="documents-pinned-badge"
-            role="img"
-          >
-            <IconFrame shape="circle" size="sm">
-              <PushPinIcon aria-hidden="true" weight="fill" />
-            </IconFrame>
-          </span>
-        ) : null}
       </div>
       <CardHeader className="gap-1">
         <CardTitle
-          className="flex min-w-0 items-center gap-1 text-sm leading-5"
+          className="flex min-w-0 items-center gap-1.5 text-sm leading-5"
           render={(heading) => <h3 {...heading} />}
         >
           {record.settled ? (
@@ -107,6 +72,7 @@ export const DocumentsCard: CollectionRecordRenderer<
           ) : (
             <span className="min-w-0 truncate">{record.name}</span>
           )}
+          {marks}
         </CardTitle>
         <CardDescription className="flex min-w-0 items-center gap-1 tabular-nums">
           <DocumentsSharedMark record={record} texts={texts} />

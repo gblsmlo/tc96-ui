@@ -1,13 +1,7 @@
 import { Collection } from '@tc96/patterns'
 import preview from '../../../.storybook/preview'
 import { metaComponent } from '../../test-utils/meta-component'
-import {
-  CollectionCanvas,
-  entries,
-  entryCatalogs,
-  layoutsParts,
-  layoutsView,
-} from './collection-fixtures'
+import { CollectionCanvas } from './collection-fixtures'
 import { EntriesCollection } from './fixtures/entries'
 import { SubRecordTasks } from './fixtures/sub-record-tasks'
 
@@ -29,18 +23,9 @@ export const List = meta.story({
   render: () => <EntriesCollection layout="list" />,
 })
 
-/** Records as cards in a grid. */
+/** Records as cards in a grid. A pinned card stays in place while the others scroll. */
 export const Gallery = meta.story({
-  render: () => (
-    <Collection
-      locale="pt-BR"
-      catalogs={entryCatalogs}
-      defaultState={{ layout: 'gallery' }}
-      definition={layoutsView}
-      parts={layoutsParts}
-      records={entries}
-    />
-  ),
+  render: () => <EntriesCollection layout="gallery" pageSize={50} />,
 })
 
 /** Records as cards in columns of the active grouping. */

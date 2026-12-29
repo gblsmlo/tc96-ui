@@ -10,10 +10,4 @@ export interface MyAgent extends AgentBase {
   sharedBy: DataPerson | null
 }
 
-/** The payload of the `pin` event: the agent and whether it becomes pinned. */
-export interface MyAgentPin {
-  id: string
-  pinned: boolean
-}
-
 export type MyAgentsView = 'created' | 'shared'

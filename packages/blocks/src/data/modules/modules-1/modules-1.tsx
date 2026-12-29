@@ -22,7 +22,7 @@ export type Modules1Props<
   search?: string
 }
 
-/** The modules of a product as a Table built on `Collection` with `modules1Definition` and `modules1Parts` by default: name with owner and address, progress by tasks, delivery window and status, with the search, the Status filter, Add module and the row menu, which also adds and removes a favorite. Controlled: it never fetches, filters, sorts or pages. A row opens only when its record sets `openable`. */
+/** The modules of a product as a Table built on `Collection` with `modules1Definition` and `modules1Parts` by default: name with owner and address, progress by tasks, delivery window and status, with the search, the Status filter, Add module, the row menu and the selection bar, which adds and removes favorites. Controlled: it never fetches, filters, sorts or pages. A row opens only when its record sets `openable`. */
 export function Modules1<
   const D extends CollectionDefinition = typeof modules1Definition,
 >(props: Modules1Props<D>): ReactNode {
@@ -37,7 +37,6 @@ export function Modules1<
     () =>
       records.map((record) => ({
         ...record,
-        favorite: record.favorite === true,
         openable: record.openable === true,
       })),
     [records],

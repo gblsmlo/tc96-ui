@@ -31,9 +31,11 @@ function CollectionColumnCell<D extends CollectionDefinition>({
   columnId,
   record,
 }: Readonly<{ columnId: string; record: CollectionRow<D> }>) {
-  const { cellProps, cells } = useCollectionCellContext<D, unknown>()
+  const { cellProps, cells, marksOf } = useCollectionCellContext<D, unknown>()
   const Cell = cells[columnId]
-  return Cell === undefined ? null : <Cell {...cellProps} record={record} />
+  return Cell === undefined ? null : (
+    <Cell {...cellProps} marks={marksOf(record)} record={record} />
+  )
 }
 
 function CollectionRowMenuCell<D extends CollectionDefinition>({

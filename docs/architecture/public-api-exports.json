@@ -137,10 +137,16 @@
     "CollectionLayoutsInput",
     "CollectionListFieldInput",
     "CollectionListLayoutInput",
+    "CollectionMarkActionIds",
+    "CollectionMarkFilterIds",
+    "CollectionMarkInput",
+    "CollectionMarkTexts",
     "CollectionOption",
     "CollectionOptionsInput",
     "CollectionParts",
     "CollectionPartsInput",
+    "CollectionPinMark",
+    "CollectionPinMarkProps",
     "CollectionPluralText",
     "CollectionProps",
     "CollectionRecordAction",
@@ -1340,6 +1346,10 @@
     "CollectionLayoutsInput",
     "CollectionListFieldInput",
     "CollectionListLayoutInput",
+    "CollectionMarkActionIds",
+    "CollectionMarkFilterIds",
+    "CollectionMarkInput",
+    "CollectionMarkTexts",
     "CollectionOption",
     "CollectionOptionsInput",
     "CollectionPagination",
@@ -1347,6 +1357,8 @@
     "CollectionPaginationTexts",
     "CollectionParts",
     "CollectionPartsInput",
+    "CollectionPinMark",
+    "CollectionPinMarkProps",
     "CollectionPluralText",
     "CollectionProps",
     "CollectionRecordAction",
@@ -2805,6 +2817,74 @@
     "SettingsAccount6Row",
     "SettingsAccount6Series"
   ],
+  "block:settings-agent-1": [
+    "SettingsAgent1",
+    "SettingsAgent1Labels",
+    "SettingsAgent1Props",
+    "SettingsAgent1Starter",
+    "SettingsAgent1StarterAction"
+  ],
+  "block:settings-agent-2": [
+    "SettingsAgent2",
+    "SettingsAgent2Errors",
+    "SettingsAgent2Labels",
+    "SettingsAgent2Option",
+    "SettingsAgent2Props"
+  ],
+  "block:settings-agent-3": [
+    "SettingsAgent3",
+    "SettingsAgent3Grant",
+    "SettingsAgent3GrantAction",
+    "SettingsAgent3Labels",
+    "SettingsAgent3Props",
+    "SettingsAgent3Role",
+    "SettingsAgent3Visibility"
+  ],
+  "block:settings-agent-4": [
+    "SettingsAgent4",
+    "SettingsAgent4Action",
+    "SettingsAgent4Labels",
+    "SettingsAgent4Props",
+    "SettingsAgent4Variable"
+  ],
+  "block:settings-agent-5": [
+    "SettingsAgent5",
+    "SettingsAgent5Argument",
+    "SettingsAgent5ArgumentAction",
+    "SettingsAgent5Labels",
+    "SettingsAgent5Props"
+  ],
+  "block:settings-agent-6": [
+    "SettingsAgent6",
+    "SettingsAgent6Approval",
+    "SettingsAgent6Capability",
+    "SettingsAgent6Labels",
+    "SettingsAgent6Props"
+  ],
+  "block:settings-agent-7": [
+    "SettingsAgent7",
+    "SettingsAgent7Action",
+    "SettingsAgent7Labels",
+    "SettingsAgent7Props",
+    "SettingsAgent7Skill",
+    "SettingsAgent7Source"
+  ],
+  "block:settings-agent-8": [
+    "SettingsAgent8",
+    "SettingsAgent8Action",
+    "SettingsAgent8Labels",
+    "SettingsAgent8Props",
+    "SettingsAgent8Server",
+    "SettingsAgent8Status",
+    "SettingsAgent8Transport"
+  ],
+  "block:settings-agent-9": [
+    "SettingsAgent9",
+    "SettingsAgent9App",
+    "SettingsAgent9Labels",
+    "SettingsAgent9Permission",
+    "SettingsAgent9Props"
+  ],
   "block:settings-catalog-1": [
     "SettingsCatalog1",
     "SettingsCatalog1Action",
@@ -3502,6 +3582,17 @@
     "RecordPropertiesProjects1Schema",
     "recordPropertiesProjects1Schema"
   ],
+  "block:record-single-agents-1": [
+    "RecordSingleAgents1",
+    "RecordSingleAgents1App",
+    "RecordSingleAgents1Labels",
+    "RecordSingleAgents1Props",
+    "RecordSingleAgents1Run",
+    "RecordSingleAgents1RunStatus",
+    "RecordSingleAgents1RunTrigger",
+    "RecordSingleAgents1Schemas",
+    "recordSingleAgents1Schemas"
+  ],
   "block:record-single-campaigns-1": [
     "RecordSingleCampaigns1",
     "RecordSingleCampaigns1Props",
@@ -3595,6 +3686,22 @@
     "RecordSummary1Fact",
     "RecordSummary1Labels",
     "RecordSummary1Props"
+  ],
+  "block:agent-dashboard-1": [
+    "AgentDashboard1",
+    "AgentDashboard1Agent",
+    "AgentDashboard1AgentStatus",
+    "AgentDashboard1Day",
+    "AgentDashboard1Kpi",
+    "AgentDashboard1Kpis",
+    "AgentDashboard1Labels",
+    "AgentDashboard1ModelCost",
+    "AgentDashboard1Props",
+    "AgentDashboard1RowAction",
+    "AgentDashboard1Sort",
+    "AgentDashboard1SortDirection",
+    "AgentDashboard1SortKey",
+    "AgentDashboard1SummaryItem"
   ],
   "block:crm-dashboard-1": [
     "CrmDashboard1",
@@ -4018,6 +4125,65 @@
     "TeamWidget1Props",
     "TeamWidget1Stat"
   ],
+  "block:timesheet-widget-1": [
+    "TimesheetProject",
+    "TimesheetWidget1",
+    "TimesheetWidget1Entry",
+    "TimesheetWidget1Labels",
+    "TimesheetWidget1Log",
+    "TimesheetWidget1NewEntry",
+    "TimesheetWidget1Props",
+    "TimesheetWidget1Timer"
+  ],
+  "block:timesheet-widget-2": [
+    "TimesheetProject",
+    "TimesheetWidget2",
+    "TimesheetWidget2Activity",
+    "TimesheetWidget2Change",
+    "TimesheetWidget2Labels",
+    "TimesheetWidget2Option",
+    "TimesheetWidget2Props"
+  ],
+  "block:timesheet-widget-3": [
+    "TimesheetWidget3",
+    "TimesheetWidget3Day",
+    "TimesheetWidget3Labels",
+    "TimesheetWidget3Props"
+  ],
+  "block:timesheet-widget-4": [
+    "TimesheetWidget4",
+    "TimesheetWidget4Labels",
+    "TimesheetWidget4Props",
+    "TimesheetWidget4Task"
+  ],
+  "block:agents-1": [
+    "Agent",
+    "AgentBase",
+    "AgentCellProps",
+    "AgentReference",
+    "AgentRow",
+    "AgentStatus",
+    "Agents1",
+    "Agents1Props",
+    "agentCatalogsOf",
+    "agentStatusAppearance",
+    "agentStatuses",
+    "agents1Definition",
+    "agents1Parts"
+  ],
+  "block:agents-2": [
+    "AgentBase",
+    "AgentStatus",
+    "Agents2",
+    "Agents2Props",
+    "MyAgent",
+    "MyAgentCellProps",
+    "MyAgentsView",
+    "agentStatusAppearance",
+    "agentStatuses",
+    "agents2Definition",
+    "agents2Parts"
+  ],
   "block:calendar-1": [
     "Calendar1",
     "Calendar1Props",
@@ -4108,8 +4274,6 @@
     "DocumentsKind",
     "DocumentsLinkRecord",
     "DocumentsPartsOptions",
-    "DocumentsPinned",
-    "DocumentsPinnedProps",
     "DocumentsRecord",
     "DocumentsRow",
     "DocumentsRowFields",
@@ -4141,8 +4305,6 @@
     "DocumentsKind",
     "DocumentsLinkRecord",
     "DocumentsPartsOptions",
-    "DocumentsPinned",
-    "DocumentsPinnedProps",
     "DocumentsRecord",
     "DocumentsRow",
     "DocumentsRowFields",
@@ -5143,6 +5305,17 @@
     "revenueRegionsHealthAppearance",
     "revenueRegionsHealthOrder"
   ],
+  "block:runtimes-1": [
+    "Runtime",
+    "RuntimeCellProps",
+    "RuntimeStatus",
+    "Runtimes1",
+    "Runtimes1Props",
+    "runtimeStatusAppearance",
+    "runtimeStatuses",
+    "runtimes1Definition",
+    "runtimes1Parts"
+  ],
   "block:support-1": [
     "Support1",
     "Support1Props",
@@ -5249,6 +5422,15 @@
     "team2Definition",
     "team2Parts",
     "workloadLevels"
+  ],
+  "block:agent-teams-1": [
+    "AgentTeams1",
+    "AgentTeams1Agent",
+    "AgentTeams1Labels",
+    "AgentTeams1Member",
+    "AgentTeams1Props",
+    "AgentTeams1State",
+    "AgentTeams1Team"
   ],
   "block:chat-conversation-1": [
     "ChatConversation1",

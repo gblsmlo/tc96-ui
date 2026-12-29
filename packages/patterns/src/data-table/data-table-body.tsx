@@ -48,8 +48,9 @@ export interface DataTableBodyProps<TData extends RowData> {
 }
 
 const defaultRowOpenLabel = 'Open record'
+// With `border-collapse`, Chrome paints no row group background on the pixel of a collapsed border, so the rows that scroll under showed through it above and below.
 const STICKY_BODY_CLASS =
-  'sticky top-(--scrollbar-inset-start) z-[9] bg-background [&_tr:last-child]:border-b'
+  'sticky top-(--scrollbar-inset-start) z-[9] bg-background after:pointer-events-none after:absolute after:inset-x-0 after:-top-px after:bottom-0 after:-z-10 after:border-border after:border-b after:bg-background [&_tr:last-child]:border-b'
 
 function splitStickyRows<TData extends RowData>(
   rows: readonly TableRowOf<TData>[],
