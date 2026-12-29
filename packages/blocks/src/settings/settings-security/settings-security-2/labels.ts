@@ -1,0 +1,36 @@
+import { defaultSettingsLoadLabels } from '../../shared/labels'
+import type { SettingsSecurity2Labels } from './types'
+
+export const defaultSettingsSecurity2Labels: SettingsSecurity2Labels = {
+  ...defaultSettingsLoadLabels,
+  errorTitle: 'Could not load the sign-in security',
+  loading: 'Loading sign-in security',
+  actions: (name) => `Actions for ${name}`,
+  addPasskey: 'Add passkey',
+  changePassword: 'Change password',
+  description: 'How you prove it is you when signing in.',
+  emptyDescription: 'Add one to sign in without typing a password.',
+  emptyTitle: 'No passkeys yet',
+  generateCodes: 'Generate new codes',
+  makePreferred: 'Make preferred',
+  passkeyAdded: (date) => `Added ${date}`,
+  passkeyLastUsed: (date) => `Last used ${date}`,
+  passkeyNeverUsed: 'Never used',
+  passkeysDescription: 'Sign in with your fingerprint, face or screen lock.',
+  passkeysTitle: 'Passkeys',
+  passwordChanged: (date) => `Last changed ${date}`,
+  passwordTitle: 'Password',
+  preferred: 'Preferred',
+  recoveryCodesLeft: (count) =>
+    `${count} ${count === 1 ? 'code' : 'codes'} left`,
+  recoveryCodesTitle: 'Recovery codes',
+  removeMethod: 'Remove',
+  removePasskey: 'Remove',
+  renamePasskey: 'Rename',
+  setUp: 'Set up',
+  setUpMethod: (name) => `Set up ${name}`,
+  title: 'Sign-in security',
+  twoFactorDescription: 'A second step after the password when you sign in.',
+  twoFactorTitle: 'Two-factor authentication',
+  viewCodes: 'View codes',
+}

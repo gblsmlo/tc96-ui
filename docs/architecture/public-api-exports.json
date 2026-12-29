@@ -2785,6 +2785,22 @@
     "SettingsAccount4Labels",
     "SettingsAccount4Props"
   ],
+  "block:settings-account-5": [
+    "SettingsAccount5",
+    "SettingsAccount5AutoReload",
+    "SettingsAccount5Grant",
+    "SettingsAccount5Labels",
+    "SettingsAccount5Props"
+  ],
+  "block:settings-account-6": [
+    "SettingsAccount6",
+    "SettingsAccount6Day",
+    "SettingsAccount6Labels",
+    "SettingsAccount6Period",
+    "SettingsAccount6Props",
+    "SettingsAccount6Row",
+    "SettingsAccount6Series"
+  ],
   "block:settings-catalog-1": [
     "SettingsCatalog1",
     "SettingsCatalog1Action",
@@ -2994,6 +3010,24 @@
     "SettingsSecurity1Labels",
     "SettingsSecurity1Plan",
     "SettingsSecurity1Props"
+  ],
+  "block:settings-security-2": [
+    "SettingsSecurity2",
+    "SettingsSecurity2Labels",
+    "SettingsSecurity2Method",
+    "SettingsSecurity2MethodAction",
+    "SettingsSecurity2MethodKind",
+    "SettingsSecurity2Passkey",
+    "SettingsSecurity2PasskeyAction",
+    "SettingsSecurity2Props",
+    "SettingsSecurity2RecoveryAction"
+  ],
+  "block:settings-security-3": [
+    "SettingsSecurity3",
+    "SettingsSecurity3Device",
+    "SettingsSecurity3Labels",
+    "SettingsSecurity3Props",
+    "SettingsSecurity3Session"
   ],
   "block:settings-workspace-1": [
     "SettingsWorkspace1",

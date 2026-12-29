@@ -27,6 +27,9 @@ Patterns and primitives (`docs/architecture/layer-decision-map.md`, `ARCHITECTUR
 Collections (`docs/foundations/data-flow.md`, `DF-16`):
 - A change goes to memory, then to local storage; saving sends it to the server.
 
+Interface, in every layer (owner, 2026-12-28; the rule is this line):
+- A screen says each fact once. Before adding a badge, a count, a label, a text or an icon, check that the title, the rows or a control beside it do not already say it: a section whose rows show which methods are set up takes no "On" badge in its title. The reader stops trusting which of two places is the true one, and each copy is one more thing to keep in step.
+
 ## Commands
 - Install: `bun install`
 - Storybook: `bun run storybook` · React Native Storybook, on a phone: `bun run storybook:native` · Docs site: `bun run docs:dev`

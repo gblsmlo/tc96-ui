@@ -97,7 +97,7 @@ The `blocks` alias only needs to resolve when you install a block. When `helpers
 
 ## Blocks
 
-210 blocks. A block is installed and then edited. It lands in `blocks/<category>/<group>/<block>`, where the group is its name without the number, and is imported from its own folder:
+222 blocks. A block is installed and then edited. It lands in `blocks/<category>/<group>/<block>`, where the group is its name without the number, and is imported from its own folder:
 
 ```bash
 npx @tc96/cli add login-1 jobs-1
@@ -129,6 +129,9 @@ import { Jobs1 } from '@tc96/blocks/application/jobs/jobs-1'
 - `reset-password-1` Reset Password · `reset-password-2` Reset Password With Expiry · `reset-password-6` Split Reset Password
 - `signup-1` Card Sign Up · `signup-2` Minimal Sign Up · `signup-3` Trial Sign Up · `signup-6` Split Sign Up
 
+### Settings (37)
+
+- `settings-account-1` Profile Settings · `settings-account-2` Billing Plan Settings · `settings-account-3` Invoice Settings · `settings-account-4` Account Access Settings · `settings-account-5` Credit Balance Settings · `settings-account-6` Usage By Period Settings
 ### Settings (42)
 
 - `settings-agent-1` Agent Identity Settings · `settings-agent-2` Agent Execution Settings · `settings-agent-3` Agent Access Settings · `settings-agent-4` Agent Environment Settings · `settings-agent-5` Agent Argument Settings · `settings-agent-6` Agent Capability Settings · `settings-agent-7` Agent Skill Settings · `settings-agent-8` Agent MCP Server Settings · `settings-agent-9` Agent App Settings
@@ -139,6 +142,8 @@ import { Jobs1 } from '@tc96/blocks/application/jobs/jobs-1'
 - `settings-notification-channel-1` Notification Channel Settings · `settings-notification-channel-2` Notification Toggle Settings
 - `settings-preference-1` Interface Preference Settings · `settings-preference-2` Language Preference Settings · `settings-preference-3` Theme Picker Settings · `settings-preference-4` Money Preference Settings
 - `settings-role-permission-1` Role Permission Settings
+- `settings-security-1` Privacy Settings · `settings-security-2` Sign-In Security Settings · `settings-security-3` Active Session Settings
+- `settings-workspace-1` Workspace Settings · `settings-workspace-2` Member Settings
 - `settings-security-1` Privacy Settings
 - `settings-workspace-1` Workspace Settings · `settings-workspace-2` Member Settings · `settings-workspace-3` Home And Private Workspace Settings
 
