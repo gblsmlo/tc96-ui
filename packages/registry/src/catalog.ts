@@ -1275,6 +1275,34 @@ export const blockCatalog = {
     description:
       'A card with one person: role, availability, up to three stats and the message and follow buttons.',
   },
+  'timesheet-widget-1': {
+    category: 'widgets',
+    domain: 'productivity',
+    title: 'Daily Timesheet Widget',
+    description:
+      'A card to log hours through the day, with a timer or a typed duration, one bar per day of the week and the entries of the selected day.',
+  },
+  'timesheet-widget-2': {
+    category: 'widgets',
+    domain: 'productivity',
+    title: 'Weekly Timesheet Widget',
+    description:
+      'The whole week as a grid, one row per activity and one column per day, to fill or review the hours at once and send them.',
+  },
+  'timesheet-widget-3': {
+    category: 'widgets',
+    domain: 'productivity',
+    title: 'Task Time Widget',
+    description:
+      'A small card for the page of a task, with the time it took against the estimate, a timer and the days with time.',
+  },
+  'timesheet-widget-4': {
+    category: 'widgets',
+    domain: 'productivity',
+    title: 'App Bar Timer Widget',
+    description:
+      'One short line for the bar of an app, with the task, the running time and the button that stops or resumes it.',
+  },
   'agents-1': {
     category: 'data',
     title: 'All Agents',

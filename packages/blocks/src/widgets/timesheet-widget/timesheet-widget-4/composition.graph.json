@@ -1,0 +1,23 @@
+{
+  "block": "widgets/timesheet-widget/timesheet-widget-4",
+  "domains": ["productivity"],
+  "nodes": [
+    {
+      "id": "TimesheetWidget4",
+      "from": "@tc96/blocks/widgets/timesheet-widget/timesheet-widget-4"
+    },
+    {
+      "id": "Button",
+      "from": "@tc96/primitives/button"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "TimesheetWidget4",
+      "child": "Button",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-widgets-timesheet--timesheet-widget-4"
+}

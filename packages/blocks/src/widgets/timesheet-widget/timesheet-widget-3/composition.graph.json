@@ -1,0 +1,53 @@
+{
+  "block": "widgets/timesheet-widget/timesheet-widget-3",
+  "domains": ["productivity"],
+  "nodes": [
+    {
+      "id": "TimesheetWidget3",
+      "from": "@tc96/blocks/widgets/timesheet-widget/timesheet-widget-3"
+    },
+    {
+      "id": "Widget",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "Meter",
+      "from": "@tc96/primitives/meter"
+    },
+    {
+      "id": "Input",
+      "from": "@tc96/primitives/input"
+    },
+    {
+      "id": "Button",
+      "from": "@tc96/primitives/button"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "TimesheetWidget3",
+      "child": "Widget",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Widget",
+      "child": "Meter",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Widget",
+      "child": "Input",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Widget",
+      "child": "Button",
+      "slot": "children",
+      "cardinality": "many"
+    }
+  ],
+  "reference": "blocks-widgets-timesheet--timesheet-widget-3"
+}

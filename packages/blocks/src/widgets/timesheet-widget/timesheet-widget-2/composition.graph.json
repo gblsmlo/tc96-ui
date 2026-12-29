@@ -1,0 +1,63 @@
+{
+  "block": "widgets/timesheet-widget/timesheet-widget-2",
+  "domains": ["productivity"],
+  "nodes": [
+    {
+      "id": "TimesheetWidget2",
+      "from": "@tc96/blocks/widgets/timesheet-widget/timesheet-widget-2"
+    },
+    {
+      "id": "Widget",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "Table",
+      "from": "@tc96/primitives/table"
+    },
+    {
+      "id": "Input",
+      "from": "@tc96/primitives/input"
+    },
+    {
+      "id": "Select",
+      "from": "@tc96/primitives/select"
+    },
+    {
+      "id": "Button",
+      "from": "@tc96/primitives/button"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "TimesheetWidget2",
+      "child": "Widget",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Widget",
+      "child": "Table",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Table",
+      "child": "Input",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Widget",
+      "child": "Select",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Widget",
+      "child": "Button",
+      "slot": "children",
+      "cardinality": "many"
+    }
+  ],
+  "reference": "blocks-widgets-timesheet--timesheet-widget-2"
+}

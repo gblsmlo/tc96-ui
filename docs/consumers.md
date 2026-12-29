@@ -97,7 +97,7 @@ The `blocks` alias only needs to resolve when you install a block. When `helpers
 
 ## Blocks
 
-222 blocks. A block is installed and then edited. It lands in `blocks/<category>/<group>/<block>`, where the group is its name without the number, and is imported from its own folder:
+252 blocks. A block is installed and then edited. It lands in `blocks/<category>/<group>/<block>`, where the group is its name without the number, and is imported from its own folder:
 
 ```bash
 npx @tc96/cli add login-1 jobs-1
@@ -187,7 +187,7 @@ import { Jobs1 } from '@tc96/blocks/application/jobs/jobs-1'
 - `revenue-dashboard-1` Retail Revenue Dashboard
 - `team-dashboard-1` Crew Coverage Dashboard
 
-### Widgets (46)
+### Widgets (51)
 
 - `campaign-widget-1` Campaign Numbers Widget · `campaign-widget-2` Campaign Number Cards
 - `crm-widget-1` Recent Activity Widget · `crm-widget-2` Contact Widget · `crm-widget-3` Deals Widget · `crm-widget-4` Pipeline Widget · `crm-widget-5` Contact Deals Widget · `crm-widget-6` Contact Proposal Widget · `crm-widget-7` Contact Profile Widget · `crm-widget-8` Contact Relationship Widget · `crm-widget-9` Opportunity Progress Widget
@@ -199,6 +199,7 @@ import { Jobs1 } from '@tc96/blocks/application/jobs/jobs-1'
 - `project-widget-1` Project Update Widget · `project-widget-2` Next Milestones Widget
 - `revenue-widget-1` Sales Ranking Widget
 - `team-widget-1` Profile Widget
+- `timesheet-widget-1` Daily Timesheet Widget · `timesheet-widget-2` Weekly Timesheet Widget · `timesheet-widget-3` Task Time Widget · `timesheet-widget-4` App Bar Timer Widget
 
 ### Data (37)
 
