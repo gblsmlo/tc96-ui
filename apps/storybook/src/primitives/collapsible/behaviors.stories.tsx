@@ -4,6 +4,7 @@ import preview from '../../../.storybook/preview'
 import {
   CollapsibleCanvas,
   Details,
+  DetailsInContainers,
   panelText,
   triggerLabel,
 } from './collapsible-fixtures.tsx'
@@ -151,5 +152,24 @@ export const DisabledIgnoresEnterAndSpace = meta.story({
     await userEvent.keyboard(' ')
     await expect(args.onOpenChange).not.toHaveBeenCalled()
     await expect(trigger).toHaveAttribute('aria-expanded', 'false')
+  },
+})
+
+export const CollapsesOnlyInANarrowContainer = meta.story({
+  args: { expandedFrom: 'lg' },
+  render: (args) => <DetailsInContainers {...args} />,
+  play: async ({ args, canvas, userEvent }) => {
+    const [narrow, wide] = canvas.getAllByText(panelText)
+    await expect(narrow).not.toBeVisible()
+    await expect(wide).toBeVisible()
+
+    const trigger = canvas.getByRole('button', { name: triggerLabel })
+    await expect(trigger).toHaveAttribute('aria-expanded', 'false')
+    await userEvent.click(trigger)
+    await expect(args.onOpenChange).toHaveBeenLastCalledWith(true, triggerPress)
+    await waitFor(() => expect(narrow).toBeVisible())
+    await userEvent.click(trigger)
+    await waitFor(() => expect(narrow).not.toBeVisible())
+    await expect(wide).toBeVisible()
   },
 })
