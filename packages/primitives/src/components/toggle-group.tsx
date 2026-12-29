@@ -22,8 +22,8 @@ export interface ToggleGroupProps
   extends ToggleGroupPrimitive.Props, VariantProps<typeof toggleVariants> {
   /** Visual style given to every item: `default` leaves a 2px gap, `outline` joins the items into one bordered strip. */
   variant?: 'default' | 'outline'
-  /** Size given to every item. */
-  size?: 'default' | 'lg' | 'sm'
+  /** Size given to every item; `auto` takes the size of what the item holds, such as a small chart over a label. */
+  size?: 'auto' | 'default' | 'lg' | 'sm'
 }
 
 /**
@@ -69,7 +69,7 @@ export interface ToggleGroupItemProps
   /** Visual style; the value set on the group wins. */
   variant?: 'default' | 'outline'
   /** Size; the value set on the group wins. */
-  size?: 'default' | 'lg' | 'sm'
+  size?: 'auto' | 'default' | 'lg' | 'sm'
 }
 
 /**

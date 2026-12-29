@@ -7,7 +7,7 @@ import type { VariantProps } from 'class-variance-authority'
 import type * as React from 'react'
 import { searchInputVariants } from '../lib/variants'
 
-export type SearchInputProps = InputProps &
+export type SearchInputProps = Omit<InputProps, 'variant'> &
   VariantProps<typeof searchInputVariants> & {
     /** The decorative icon at the start of the field. Defaults to a magnifying glass. */
     icon?: React.ReactNode

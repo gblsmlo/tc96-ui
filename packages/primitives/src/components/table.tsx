@@ -10,6 +10,8 @@ export type TableVariant = 'default' | 'card'
 export interface TableProps extends React.ComponentProps<'table'> {
   /** `"default"` draws row borders; `"card"` draws each cell as part of a rounded card, for use inside a `CardFrame`. */
   variant?: TableVariant
+  /** Surface of the rows in the `card` variant. `muted` sets them apart from the card the table sits in. */
+  tone?: 'default' | 'muted'
   /** Replaces the container element (a `div` by default), for example with a focusable `section` that scrolls. `className` and the other props still go to the `table`. */
   render?: useRender.ComponentProps<'div'>['render']
 }
@@ -23,6 +25,7 @@ export interface TableProps extends React.ComponentProps<'table'> {
 export function Table({
   className,
   variant = 'default',
+  tone = 'default',
   render,
   ...props
 }: TableProps): React.ReactElement {
@@ -31,6 +34,7 @@ export function Table({
       <table
         className={cn(
           'w-full caption-bottom in-data-[variant=card]:border-separate in-data-[variant=card]:border-spacing-0 text-sm',
+          tone === 'muted' && '[--card:var(--muted)]',
           className,
         )}
         data-slot="table"
