@@ -1882,10 +1882,14 @@ export const GalleryRowMenuRunsItsAction = meta.story({
     />
   ),
   play: async ({ args, canvasElement }) => {
-    await expect(rowMenu(canvasElement, 'e3')).toBeNull()
     const trigger = rowMenu(canvasElement, 'e1')
     if (!trigger) throw new globalThis.Error('Entry e1 has no row menu.')
     await userEvent.click(trigger)
+    await expect(
+      await screen.findByRole('menuitem', {
+        name: entriesView.labels.actions.open,
+      }),
+    ).toBeVisible()
     await userEvent.click(
       await screen.findByRole('menuitem', {
         name: entriesView.labels.actions.markRead,
@@ -2498,13 +2502,10 @@ export const SwitchingLayoutsKeepsTheStateAndTheSelection = meta.story({
       expect(galleryCards(canvasElement)).toHaveLength(entries.length),
     )
     await expect(listRows(canvasElement)).toHaveLength(0)
-    await expect(recordOf(galleryCards(canvasElement), 'e1')).toHaveAttribute(
-      'data-state',
-      'selected',
-    )
     await expect(
-      within(selectionBar(canvasElement) as HTMLElement).getByText(selected),
-    ).toBeVisible()
+      within(canvasElement).queryByRole('checkbox'),
+    ).not.toBeInTheDocument()
+    await expect(selectionBar(canvasElement)).toBeNull()
 
     clearReports(args)
     const menu = await openDisplay(canvasElement)

@@ -29,6 +29,7 @@ import {
   fromZonedDateTime,
   initialCollectionState,
   KanbanCard,
+  KanbanCardAction,
   KanbanCardDescription,
   KanbanCardHeader,
   KanbanCardOpenTrigger,
@@ -36,6 +37,7 @@ import {
   ListRow,
   ListRowBody,
   ListRowField,
+  ListRowHeader,
   ListRowLeading,
   ListRowOpenTrigger,
   ListRowSelect,
@@ -44,6 +46,13 @@ import {
   toZonedDateTime,
 } from '@tc96/patterns'
 import { Badge } from '@tc96/primitives/badge'
+import {
+  Card,
+  CardAction,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from '@tc96/primitives/card'
 import { Text } from '@tc96/primitives/text'
 import { ToggleGroup, ToggleGroupItem } from '@tc96/primitives/toggle-group'
 import { type ReactNode, useState } from 'react'
@@ -55,9 +64,11 @@ export interface Entry {
   archived?: boolean
   area: Area
   due: CalendarDate | null
+  favorite?: boolean
   id: string
   openable: boolean
   owner: string
+  pinned?: boolean
   read: boolean
   subtasks?: readonly Entry[]
   title: string
@@ -70,10 +81,16 @@ export const entriesCollection = defineCollection({
     move: {
       choices: 'areas',
       icon: 'move',
+      menu: 'more',
       on: ['row', 'selection'],
       when: { archived: false },
     },
-    markRead: { icon: 'markRead', on: 'selection', when: { read: false } },
+    markRead: {
+      icon: 'markRead',
+      menu: 'more',
+      on: 'selection',
+      when: { read: false },
+    },
     delete: { icon: 'delete', on: ['row', 'selection'], tone: 'destructive' },
   },
   columns: [
@@ -123,15 +140,18 @@ export const entriesCollection = defineCollection({
     calendar: true,
     datagrid: true,
     datatable: true,
+    gallery: true,
     kanban: { groupBy: 'area' },
     list: true,
   },
   pageSizes: [10, 20, 50],
   pagination: true,
   record: {
+    favorite: { field: 'favorite' },
     key: 'id',
     label: 'title',
     openWhen: { openable: true },
+    pin: { field: 'pinned', when: { openable: true } },
     subRecords: { field: 'subtasks', hideable: true },
     type: collectionType<Entry>(),
   },
@@ -156,11 +176,16 @@ export interface EntriesOptions {
 
 type EntryCellProps = Pick<
   CollectionCellProps<typeof entriesCollection, EntriesOptions>,
-  'catalogs' | 'locale' | 'record'
+  'catalogs' | 'locale' | 'marks' | 'record'
 >
 
-function TitleCell({ record }: EntryCellProps) {
-  return <span className="truncate font-medium">{record.title}</span>
+function TitleCell({ marks, record }: EntryCellProps) {
+  return (
+    <span className="flex min-w-0 items-center gap-1.5">
+      <span className="truncate font-medium">{record.title}</span>
+      {marks}
+    </span>
+  )
 }
 
 function AreaCell({ catalogs, record }: EntryCellProps) {
@@ -188,8 +213,10 @@ type EntryRecordProps = CollectionRecordProps<
 >
 
 function EntryKanbanCard({
+  marks,
   record,
   report,
+  rowMenu,
   selected,
   texts,
   visibleColumns,
@@ -197,10 +224,14 @@ function EntryKanbanCard({
   return (
     <KanbanCard interactive={record.openable} selected={selected}>
       <KanbanCardHeader>
-        <KanbanCardTitle>{record.title}</KanbanCardTitle>
+        <KanbanCardTitle className="flex min-w-0 items-center gap-1.5">
+          <span className="min-w-0 truncate">{record.title}</span>
+          {marks}
+        </KanbanCardTitle>
         {visibleColumns.includes('owner') ? (
           <KanbanCardDescription>{record.owner}</KanbanCardDescription>
         ) : null}
+        {rowMenu ? <KanbanCardAction>{rowMenu}</KanbanCardAction> : null}
       </KanbanCardHeader>
       {record.openable ? (
         <KanbanCardOpenTrigger
@@ -212,7 +243,44 @@ function EntryKanbanCard({
   )
 }
 
+function EntryCard({
+  marks,
+  record,
+  report,
+  rowMenu,
+  visibleColumns,
+}: EntryRecordProps) {
+  return (
+    <Card className="h-full" render={<article />}>
+      <CardHeader>
+        <CardTitle
+          className="flex min-w-0 items-center gap-1.5"
+          render={(heading) => <h2 {...heading} />}
+        >
+          {record.openable ? (
+            <ListRowOpenTrigger
+              onClick={() => report({ id: record.id, type: 'open' })}
+            >
+              {record.title}
+            </ListRowOpenTrigger>
+          ) : (
+            <span className="min-w-0 truncate">{record.title}</span>
+          )}
+          {marks}
+        </CardTitle>
+        {visibleColumns.includes('owner') ? (
+          <CardDescription>{record.owner}</CardDescription>
+        ) : null}
+        {rowMenu ? (
+          <CardAction className="relative z-10">{rowMenu}</CardAction>
+        ) : null}
+      </CardHeader>
+    </Card>
+  )
+}
+
 function EntryRow({
+  marks,
   onSelectedChange,
   record,
   report,
@@ -233,17 +301,20 @@ function EntryRow({
         </ListRowLeading>
       ) : null}
       <ListRowBody>
-        <ListRowTitle>
-          {record.openable ? (
-            <ListRowOpenTrigger
-              onClick={() => report({ id: record.id, type: 'open' })}
-            >
-              {record.title}
-            </ListRowOpenTrigger>
-          ) : (
-            record.title
-          )}
-        </ListRowTitle>
+        <ListRowHeader>
+          <ListRowTitle>
+            {record.openable ? (
+              <ListRowOpenTrigger
+                onClick={() => report({ id: record.id, type: 'open' })}
+              >
+                {record.title}
+              </ListRowOpenTrigger>
+            ) : (
+              record.title
+            )}
+          </ListRowTitle>
+          {marks}
+        </ListRowHeader>
       </ListRowBody>
       <ListRowTrailing>
         {visibleColumns.includes('owner') ? (
@@ -319,6 +390,7 @@ export const entriesCollectionParts = defineCollectionParts<
   options: { layout: 'datatable', onPeriodChange: () => {}, period: 'month' },
   records: {
     calendar: EntryCalendarChip,
+    gallery: EntryCard,
     kanban: EntryKanbanCard,
     list: EntryRow,
   },
@@ -388,9 +460,11 @@ export const entries: readonly Entry[] = titles.map((title, index) => {
     archived: index % 9 === 3,
     area,
     due: dayOf(index),
+    favorite: index % 7 === 2,
     id,
     openable: index % 9 !== 3,
     owner,
+    pinned: index === 4,
     read: index % 3 === 1,
     subtasks: subtaskTitles.slice(0, subtaskCount).map((subtask, sub) => ({
       area,
@@ -437,12 +511,36 @@ export const entryCounts = {
 const asList = (value: string | readonly string[] | undefined) =>
   value === undefined ? [] : typeof value === 'string' ? [value] : value
 
-function visibleEntries(state: EntriesState): readonly Entry[] {
+type EntryChanges = Readonly<Record<string, Partial<Entry>>>
+
+const changed = (entry: Entry, changes: EntryChanges): Entry => ({
+  ...entry,
+  ...changes[entry.id],
+  ...(entry.subtasks && {
+    subtasks: entry.subtasks.map((subtask) => changed(subtask, changes)),
+  }),
+})
+
+const markChanges = {
+  favorite: { favorite: true },
+  pin: { pinned: true },
+  unfavorite: { favorite: false },
+  unpin: { pinned: false },
+} as const satisfies Record<string, Partial<Entry>>
+
+const isMarkChange = (action: string): action is keyof typeof markChanges =>
+  action in markChanges
+
+function visibleEntries(
+  state: EntriesState,
+  records: readonly Entry[],
+): readonly Entry[] {
   const areaFilter = asList(state.filters.area)
   const ownerFilter = asList(state.filters.owner)
   const readFilter = asList(state.filters.read)
-  const kept = entries.filter(
+  const kept = records.filter(
     (entry) =>
+      (state.view !== 'favorite' || entry.favorite === true) &&
       (state.view !== 'unread' || !entry.read) &&
       (state.view !== 'late' || isLate(entry)) &&
       (areaFilter.length === 0 || areaFilter.includes(entry.area)) &&
@@ -452,9 +550,10 @@ function visibleEntries(state: EntriesState): readonly Entry[] {
   )
   const direction = state.sort?.direction === 'desc' ? -1 : 1
   const bySort = (a: Entry, b: Entry) =>
-    state.sort?.id === 'title'
+    Number(b.pinned ?? false) - Number(a.pinned ?? false) ||
+    (state.sort?.id === 'title'
       ? a.title.localeCompare(b.title) * direction
-      : (dueKey(a) - dueKey(b)) * direction
+      : (dueKey(a) - dueKey(b)) * direction)
   const groupBy = state.groupBy
   return [...kept].sort((a, b) =>
     groupBy === null
@@ -481,6 +580,7 @@ export interface EntriesCollectionProps {
   readonly error?: boolean
   readonly filtered?: boolean
   readonly layout?: EntriesState['layout']
+  readonly pageSize?: EntriesState['pageSize']
   readonly pending?: boolean
 }
 
@@ -489,23 +589,27 @@ export function EntriesCollection({
   error = false,
   filtered = false,
   layout = 'datatable',
+  pageSize: initialPageSize,
   pending = false,
 }: EntriesCollectionProps): ReactNode {
   const [state, setState] = useState<EntriesState>(() => ({
     ...initialCollectionState(entriesCollection),
     layout,
+    ...(initialPageSize === undefined ? {} : { pageSize: initialPageSize }),
   }))
   const [period, setPeriod] = useState<CalendarViewMode>('month')
-  const [moved, setMoved] = useState<Readonly<Record<string, Partial<Entry>>>>(
-    {},
-  )
+  const [changes, setChanges] = useState<EntryChanges>({})
   const [removed, setRemoved] = useState<readonly string[]>([])
-  const shown = empty
-    ? []
-    : visibleEntries(state)
-        .filter((entry) => !removed.includes(entry.id))
-        .map((entry) => ({ ...entry, ...moved[entry.id] }))
+  const stored = entries
+    .filter((entry) => !removed.includes(entry.id))
+    .map((entry) => changed(entry, changes))
+  const shown = empty ? [] : visibleEntries(state, stored)
   const paged = state.layout === 'kanban' || state.layout === 'calendar'
+  const change = (ids: readonly string[], next: Partial<Entry>) =>
+    setChanges((current) => ({
+      ...current,
+      ...Object.fromEntries(ids.map((id) => [id, { ...current[id], ...next }])),
+    }))
   const pageSize = state.pageSize ?? 10
   const pageCount = Math.max(1, Math.ceil(shown.length / pageSize))
   const page = Math.min(state.page, pageCount)
@@ -524,7 +628,10 @@ export function EntriesCollection({
           now: calendarAnchor,
         }}
         catalogs={entryCatalogs}
-        counts={entryCounts}
+        counts={{
+          ...entryCounts,
+          favorite: stored.filter((entry) => entry.favorite).length,
+        }}
         definition={entriesCollection}
         error={error}
         filtered={filtered}
@@ -537,28 +644,19 @@ export function EntriesCollection({
             action.action === 'move' &&
             action.choice !== undefined
           ) {
-            const area = action.choice as Area
-            setMoved((current) => ({
-              ...current,
-              ...Object.fromEntries(
-                action.ids.map((id) => [id, { ...current[id], area }]),
-              ),
-            }))
+            change(action.ids, { area: action.choice as Area })
+          }
+          if (action.type === 'run' && isMarkChange(action.action)) {
+            change(action.ids, markChanges[action.action])
           }
           if (action.type === 'move') {
-            setMoved((current) => ({
-              ...current,
-              [action.id]: { [action.groupBy]: action.to ?? undefined },
-            }))
+            change([action.id], { [action.groupBy]: action.to ?? undefined })
           }
           if (action.type === 'event') {
             const { recordKey, start } = action.payload
-            setMoved((current) => ({
-              ...current,
-              [String(recordKey)]: {
-                due: toZonedDateTime(start, entriesTimeZone).date,
-              },
-            }))
+            change([String(recordKey)], {
+              due: toZonedDateTime(start, entriesTimeZone).date,
+            })
           }
         }}
         onStateChange={(next) => setState(next)}

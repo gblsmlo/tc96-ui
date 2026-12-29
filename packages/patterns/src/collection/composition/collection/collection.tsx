@@ -363,10 +363,42 @@ export function Collection<
     runRowAction,
   ])
   const recordInput = definition.record
+  const reportsActions = onAction !== undefined
   const marksOf = useCallback(
-    (record: CollectionRow<D>): ReactNode =>
-      collectionMarksOf(recordInput, record, drawnLayout, resolved.marks),
-    [drawnLayout, recordInput, resolved.marks],
+    (record: CollectionRow<D>): ReactNode => {
+      const action = hasMark(favorite, record) ? 'unfavorite' : 'favorite'
+      const blocked =
+        favorite !== undefined &&
+        actionState?.({
+          action: action as never,
+          records: [record],
+          scope: 'row',
+        }) !== undefined
+      return collectionMarksOf(
+        recordInput,
+        record,
+        drawnLayout,
+        resolved.marks,
+        reportsActions && !blocked
+          ? () =>
+              report({
+                action,
+                ids: [String(recordField(record, keyField))],
+                type: 'run',
+              } as unknown as CollectionAction<D>)
+          : undefined,
+      )
+    },
+    [
+      actionState,
+      drawnLayout,
+      favorite,
+      keyField,
+      recordInput,
+      report,
+      reportsActions,
+      resolved.marks,
+    ],
   )
   const isPinned = useCallback(
     (record: CollectionRow<D>) => hasMark(pin, record),
@@ -838,6 +870,7 @@ export function Collection<
       (
         Part: CollectionRecordRenderer<D, TOptions>,
         fieldsLayout?: keyof typeof fieldsOf,
+        selects = Boolean(definition.selection),
       ) =>
       (
         record: CollectionRow<D>,
@@ -861,12 +894,12 @@ export function Collection<
             record={record}
             report={report}
             rowMenu={rowMenu}
-            selectable={onScreenIds.has(id)}
-            selected={selectedIds.has(id)}
+            selectable={selects && onScreenIds.has(id)}
+            selected={selects && selectedIds.has(id)}
             {...(fieldsLayout === 'kanban' && subRecordsOf !== undefined
               ? { subRecords: kanbanSubRecordsOf(record, id) }
               : {})}
-            {...(definition.selection
+            {...(selects
               ? {
                   onSelectedChange: (selected: boolean) =>
                     selectRecord(id, selected),
@@ -882,7 +915,9 @@ export function Collection<
       CollectionRecordRenderer<D, TOptions> | undefined
     return {
       calendar: calendarPart && renderWith(calendarPart),
-      gallery: recordParts?.gallery && renderWith(recordParts.gallery),
+      gallery:
+        recordParts?.gallery &&
+        renderWith(recordParts.gallery, undefined, false),
       kanban: recordParts?.kanban && renderWith(recordParts.kanban, 'kanban'),
       list: recordParts?.list && renderWith(recordParts.list, 'list'),
     }
@@ -1283,6 +1318,7 @@ export function Collection<
                   emptyMessage={emptyMessage}
                   gallery={{
                     columns: galleryColumns,
+                    ...(pin === undefined ? {} : { getRecordPinned: isPinned }),
                     loadingAnatomy: galleryAnatomy,
                     loadingCount: galleryColumns * GALLERY_LOADING_ROWS,
                   }}
@@ -1337,7 +1373,8 @@ export function Collection<
                   renderListRecord={renderers.list}
                 />
                 {drawnLayout === 'datatable' ||
-                drawnLayout === 'datagrid' ? null : (
+                drawnLayout === 'datagrid' ||
+                drawnLayout === 'gallery' ? null : (
                   <SelectionActions
                     selectionActions={selectionBar}
                     slot="collection-selection-actions"

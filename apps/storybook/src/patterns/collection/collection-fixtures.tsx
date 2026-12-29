@@ -209,13 +209,9 @@ export function EntryRow(props: EntryRecordProps) {
 }
 
 function EntryCard(props: EntryRecordProps) {
-  const { record, rowMenu, selected, visibleColumns } = props
+  const { record, rowMenu, visibleColumns } = props
   return (
-    <Card
-      className="h-full"
-      data-state={selected ? 'selected' : undefined}
-      render={<article />}
-    >
+    <Card className="h-full" render={<article />}>
       <CardHeader>
         <CardTitle render={(heading) => <h2 {...heading} />}>
           <EntryTitle {...props} />

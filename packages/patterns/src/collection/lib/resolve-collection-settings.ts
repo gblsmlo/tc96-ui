@@ -372,6 +372,9 @@ export function resolveCollectionSettings<const D extends CollectionDefinition>(
     (!sortIds.includes(id) || drawnLayouts[layout].sorts) &&
     (id !== collectionSettingsIds.density || drawnLayouts[layout].density) &&
     (id !== collectionSettingsIds.subRecords || drawnLayouts[layout].subRecords)
+  const hasFavoriteFilter =
+    input.record.favorite !== undefined &&
+    favoriteFilterId in (input.filters ?? {})
   const favoriteItemId = `${collectionSettingsIds.filterPrefix}${favoriteFilterId}`
   const overrides: ViewSettingsLayoutOverrideShape[] = modes.flatMap(
     (layout) => {
@@ -379,7 +382,7 @@ export function resolveCollectionSettings<const D extends CollectionDefinition>(
         (item) => !drawsItem(layout, item.id),
       )
       const hiddenFilters =
-        input.record.favorite === undefined || filtersOnLayout(input, layout)
+        !hasFavoriteFilter || filtersOnLayout(input, layout)
           ? []
           : filters.filter(({ id }) => id !== favoriteItemId)
       const hidden = [...hiddenDisplay, ...hiddenFilters]
@@ -387,7 +390,7 @@ export function resolveCollectionSettings<const D extends CollectionDefinition>(
         section.id === 'display'
           ? hiddenDisplay.length < display.length
           : section.id !== 'filters' ||
-            input.record.favorite !== undefined ||
+            hasFavoriteFilter ||
             filtersOnLayout(input, layout),
       )
       if (hidden.length === 0 && shownSections.length === sections.length) {

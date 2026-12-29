@@ -46,7 +46,7 @@ export function collectionHasRowActions(
   layout?: keyof CollectionLayoutsInput,
 ): boolean {
   return Object.values(definition.actions ?? {}).some((action) =>
-    drawnOnRow(action, definition, layout),
+    drawnOnRow(action, layout),
   )
 }
 
@@ -65,8 +65,7 @@ export function resolveCollectionRowActions<
   return Object.entries(input.actions ?? {})
     .filter(
       ([, action]) =>
-        drawnOnRow(action, input, layout) &&
-        appliesTo(action, record as object),
+        drawnOnRow(action, layout) && appliesTo(action, record as object),
     )
     .map(([id, action]) => ({
       id,

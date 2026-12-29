@@ -17,10 +17,10 @@ import {
   collectionSwitcherValue,
 } from '../lib/view-switcher-bridge'
 import type {
+  CollectionCountsOf,
   CollectionDefinition,
   CollectionTexts,
   CollectionTextsOf,
-  CollectionViewIds,
 } from '../types/definition'
 import type { CollectionIcon } from '../types/parts'
 import type {
@@ -37,7 +37,7 @@ export interface CollectionSwitcherProps<D extends CollectionDefinition> {
   texts: CollectionTextsOf<D>
   icons: Readonly<Record<string, CollectionIcon | undefined>>
   locale: string
-  counts: { readonly [K in CollectionViewIds<D> | 'all']?: number } | undefined
+  counts: CollectionCountsOf<D> | undefined
   savedViews:
     | readonly {
         readonly id: string

@@ -82,7 +82,7 @@ test('a table row shows the marks and is changed from the selection bar', async 
   const onAction = draw('datatable')
   const row = (await screen.findByText('Marked')).closest('tr')
   if (!row) throw new Error('No row.')
-  expect(within(row).getByRole('img', { name: 'Favorite' })).toBeTruthy()
+  expect(within(row).getByRole('button', { name: 'Favorite' })).toBeTruthy()
   expect(within(row).getByRole('img', { name: 'Pinned' })).toBeTruthy()
   expect(within(row).queryByRole('button', { name: /Actions/ })).toBeNull()
 
@@ -109,4 +109,41 @@ test('a kanban card shows only the pin and comes first in its column', async () 
   expect(first.closest('[data-slot="kanban-column-pinned-cards"]')).toBeTruthy()
   expect(within(first).getByRole('img', { name: 'Pinned' })).toBeTruthy()
   expect(within(first).queryByRole('img', { name: 'Favorite' })).toBeNull()
+  expect(within(first).queryByRole('button', { name: 'Favorite' })).toBeNull()
+})
+
+test.each([
+  ['Plain', 'favorite', 't1'],
+  ['Marked', 'unfavorite', 't2'],
+])('the star of the row %s reports %s', async (name, action, id) => {
+  const onAction = draw('datatable')
+  const row = (await screen.findByText(name)).closest('tr')
+  if (!row) throw new Error('No row.')
+  fireEvent.click(within(row).getByRole('button', { name: 'Favorite' }))
+  expect(onAction.mock.calls).toEqual([[{ action, ids: [id], type: 'run' }]])
+})
+
+test('the favorites are picked in the view switcher', async () => {
+  const onStateChange = mock()
+  const withViews = defineCollection({
+    ...definition,
+    views: { all: true },
+    labels: { ...definition.labels, views: { all: 'All tasks' } },
+  })
+  render(
+    <Collection
+      definition={withViews}
+      locale="en"
+      onStateChange={onStateChange}
+      parts={defineCollectionParts(withViews, parts)}
+      records={records}
+    />,
+  )
+  fireEvent.click(await screen.findByRole('button', { name: /All tasks/ }))
+  fireEvent.click(await screen.findByText('Favorites'))
+  await waitFor(() => expect(onStateChange).toHaveBeenCalledTimes(1))
+  expect(onStateChange.mock.calls[0]?.[1]).toEqual({
+    type: 'view',
+    view: 'favorite',
+  })
 })

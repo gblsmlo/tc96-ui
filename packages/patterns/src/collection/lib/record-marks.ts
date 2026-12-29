@@ -16,6 +16,7 @@ export const collectionMarkActionIds = {
   pin: ['pin', 'unpin'],
 } as const satisfies Record<CollectionMarkName, readonly [string, string]>
 
+export const favoriteViewId = 'favorite'
 export const favoriteFilterId = 'favorite'
 /** The one value the favorite filter takes; without it the filter is off. */
 export const favoriteFilterValue = 'true'
@@ -29,6 +30,17 @@ export function isMarkAction(
   action: CollectionActionInput,
 ): action is CollectionMarkAction {
   return 'mark' in action
+}
+
+/** Whether the favorites are a view of the switcher: only with another view to go back to. Without one they are a filter. */
+export function hasFavoriteView({
+  record,
+  views,
+}: CollectionDefinition): boolean {
+  return (
+    record.favorite !== undefined &&
+    (views?.all === true || (views?.items ?? []).length > 0)
+  )
 }
 
 /** Whether a record carries the mark. A missing field is off. */
@@ -60,12 +72,14 @@ function markActions(
   }
 }
 
-function beforeDestructive(
+function beforeMoreAndDestructive(
   actions: Readonly<Record<string, CollectionActionInput>>,
   added: Readonly<Record<string, CollectionActionInput>>,
 ): Record<string, CollectionActionInput> {
   const entries = Object.entries(actions)
-  const first = entries.findIndex(([, { tone }]) => tone === 'destructive')
+  const first = entries.findIndex(
+    ([, { menu, tone }]) => menu === 'more' || tone === 'destructive',
+  )
   const at = first < 0 ? entries.length : first
   return Object.fromEntries([
     ...entries.slice(0, at),
@@ -74,7 +88,7 @@ function beforeDestructive(
   ])
 }
 
-/** The definition with the actions and the filter its `record.favorite` and `record.pin` stand for, so every resolver reads them like the declared ones. */
+/** The definition with the actions and the view, or the filter, its `record.favorite` and `record.pin` stand for, so every resolver reads them like the declared ones. */
 export function withRecordMarks<const D extends CollectionDefinition>(
   definition: D,
   texts: CollectionTexts,
@@ -96,50 +110,54 @@ export function withRecordMarks<const D extends CollectionDefinition>(
     }),
     ...(pin && { pin: marks.pin, unpin: marks.unpin }),
   }
-  const favoriteFilter: Record<string, CollectionFilterInput> =
-    favorite === undefined
-      ? {}
-      : {
-          [favoriteFilterId]: {
-            icon: favoriteFilterId,
-            options: [favoriteFilterValue],
-          },
-        }
+  const asView = hasFavoriteView(input)
+  const asFilter = favorite !== undefined && !asView
+  const favoriteFilter: Record<string, CollectionFilterInput> = !asFilter
+    ? {}
+    : {
+        [favoriteFilterId]: {
+          icon: favoriteFilterId,
+          options: [favoriteFilterValue],
+        },
+      }
   const result: CollectionDefinition = {
     ...input,
-    actions: beforeDestructive(input.actions ?? {}, added),
-    ...(favorite && { filters: { ...input.filters, ...favoriteFilter } }),
+    actions: beforeMoreAndDestructive(input.actions ?? {}, added),
+    ...(asFilter && { filters: { ...input.filters, ...favoriteFilter } }),
+    ...(asView && {
+      views: {
+        ...input.views,
+        items: [...(input.views?.items ?? []), favoriteViewId],
+      },
+    }),
     labels: {
       ...input.labels,
       actions: { ...input.labels.actions, ...actionLabels },
-      ...(favorite && {
+      ...(asFilter && {
         filters: {
           ...input.labels.filters,
           [favoriteFilterId]: marks.favorites,
         },
+      }),
+      ...(asView && {
+        views: { ...input.labels.views, [favoriteViewId]: marks.favorites },
       }),
     },
   }
   return result as D
 }
 
-/** Whether the action is in the menu of a record in this layout. A mark goes to the selection bar where records can be selected: the menu takes it in the kanban, whose cards have no checkbox, in a gallery whose cards already have a menu, and in a collection without selection. The calendar never offers it. */
+/** Whether the action is in the menu of a record in this layout. A gallery selects nothing, so its cards offer every action, those of the selection included. A mark goes to the selection bar where records can be selected: the menu takes it in the kanban, whose cards have no checkbox, and in a collection without selection. The calendar never offers a mark. */
 export function drawnOnRow(
   action: CollectionActionInput,
-  definition: CollectionDefinition,
   layout: Layout | undefined,
 ): boolean {
+  if (layout === 'gallery') return true
   if (!isMarkAction(action)) {
     return typeof action.on === 'string'
       ? action.on === 'row'
       : action.on.includes('row')
   }
   if (layout === 'calendar') return false
-  if (action.on === 'row' || layout === 'kanban') return true
-  return (
-    layout === 'gallery' &&
-    Object.values(definition.actions ?? {}).some(
-      (other) => !isMarkAction(other) && drawnOnRow(other, definition, layout),
-    )
-  )
+  return action.on === 'row' || layout === 'kanban'
 }

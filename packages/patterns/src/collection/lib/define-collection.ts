@@ -4,7 +4,11 @@ import type {
   CollectionColumnInput,
   CollectionDefinition,
 } from '../types/definition'
-import { collectionMarkActionIds, favoriteFilterId } from './record-marks'
+import {
+  collectionMarkActionIds,
+  favoriteFilterId,
+  favoriteViewId,
+} from './record-marks'
 import { collectionHasRowActions } from './row-actions'
 
 function fail(member: string, reason: string): never {
@@ -120,6 +124,12 @@ function assertMarks(input: CollectionDefinition): void {
       `filters.${favoriteFilterId}`,
       'record.favorite already adds this filter',
     )
+  }
+  if (
+    input.record.favorite !== undefined &&
+    input.views?.items?.includes(favoriteViewId)
+  ) {
+    fail('views.items', 'record.favorite already adds the view "favorite"')
   }
 }
 
