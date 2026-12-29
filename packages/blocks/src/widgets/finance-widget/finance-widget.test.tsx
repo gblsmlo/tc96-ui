@@ -22,6 +22,8 @@ const { settleUp } = await import('./finance-widget-14/settle-up')
 const { FinanceWidget15 } = await import('./finance-widget-15')
 const { FinanceWidget16 } = await import('./finance-widget-16')
 const { FinanceWidget17 } = await import('./finance-widget-17')
+const { FinanceWidget18 } = await import('./finance-widget-18')
+const { FinanceWidget19 } = await import('./finance-widget-19')
 
 afterEach(cleanup)
 
@@ -528,4 +530,196 @@ test('the frame of an icon takes the primary color, unless the category has its 
     'var(--primary)',
     'red',
   ])
+})
+
+const dayResults = [
+  { amount: 500, date: '2026-12-01' },
+  { amount: -320, date: '2026-12-02' },
+  { amount: 0, date: '2026-12-03' },
+  { amount: -9999, date: '2026-11-30' },
+]
+
+test('each day says its result, and the ones of another month are left out', () => {
+  const { container } = render(
+    <FinanceWidget18 days={dayResults} month="2026-12" title="Days" />,
+  )
+  expect(container.querySelectorAll('[data-date]')).toHaveLength(31)
+  expect(
+    [...container.querySelectorAll('li[data-tone]')].map((day) => [
+      day.getAttribute('data-date'),
+      day.getAttribute('data-tone'),
+      day.querySelector('[data-slot="day-amount"]')?.lastChild?.textContent,
+    ]),
+  ).toEqual([
+    ['2026-12-01', 'positive', '+$500'],
+    ['2026-12-02', 'negative', '-$320'],
+    ['2026-12-03', 'neutral', '$0'],
+  ])
+  expect(
+    container.querySelector('[data-slot="month-result"]')?.textContent,
+  ).toBe('$180Net')
+})
+
+test('the first day sits under its weekday, for both starts of the week', () => {
+  const column = (container: HTMLElement) =>
+    container.querySelector<HTMLElement>('[data-date="2026-12-01"]')?.style
+      .gridColumnStart
+  const { container, rerender } = render(
+    <FinanceWidget18 days={dayResults} month="2026-12" title="Days" />,
+  )
+  expect(column(container)).toBe('3')
+  rerender(
+    <FinanceWidget18
+      days={dayResults}
+      month="2026-12"
+      title="Days"
+      weekStartsOn={1}
+    />,
+  )
+  expect(column(container)).toBe('2')
+})
+
+test('picking a day shows its amount, and picking it again takes it away', () => {
+  const { container } = render(
+    <FinanceWidget18 days={dayResults} month="2026-12" title="Days" />,
+  )
+  const result = () =>
+    container.querySelector('[data-slot="day-result"]')?.textContent
+  const day = screen.getByRole('button', {
+    name: 'Wednesday, December 2: -$320',
+  })
+  expect(result()).toBeUndefined()
+  fireEvent.click(day)
+  expect(result()).toBe('-$320Dec 2')
+  fireEvent.click(day)
+  expect(result()).toBeUndefined()
+})
+
+test('the arrows ask for the month beside, across the year, also with no days', () => {
+  const onMonthChange = mock()
+  const { rerender } = render(
+    <FinanceWidget18
+      days={[]}
+      month="2026-12"
+      onMonthChange={onMonthChange}
+      title="Days"
+    />,
+  )
+  expect(screen.getByText('No movements in this month')).toBeTruthy()
+  fireEvent.click(screen.getByRole('button', { name: 'Next month' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Previous month' }))
+  expect(onMonthChange.mock.calls).toEqual([['2027-01'], ['2026-11']])
+
+  rerender(<FinanceWidget18 days={[]} month="2026-12" title="Days" />)
+  expect(screen.queryByRole('button')).toBeNull()
+})
+
+test('the result of the month is optional and never enters the name of the card', () => {
+  const { container, rerender } = render(
+    <FinanceWidget18 days={dayResults} month="2026-12" title="Days" />,
+  )
+  const slot = (name: string) =>
+    container.querySelector(`[data-slot="${name}"]`)?.textContent
+  expect(slot('title-result')).toBe('Net $180')
+  expect(screen.getByRole('region', { name: 'Days' })).toBeTruthy()
+
+  rerender(
+    <FinanceWidget18
+      days={dayResults}
+      month="2026-12"
+      showNet={false}
+      title="Days"
+    />,
+  )
+  expect(slot('title-result')).toBeUndefined()
+  expect(slot('month-result')).toBeUndefined()
+  fireEvent.click(
+    screen.getByRole('button', { name: 'Wednesday, December 2: -$320' }),
+  )
+  expect(slot('day-result')).toBe('-$320Dec 2')
+})
+
+const billCalendar = {
+  bills: [
+    {
+      amount: 900,
+      categoryId: 'home',
+      date: '2026-12-05',
+      id: 'rent',
+      name: 'Rent',
+    },
+    {
+      amount: 100,
+      categoryId: 'home',
+      date: '2026-12-05',
+      id: 'fee',
+      name: 'Fee',
+    },
+    {
+      amount: 50,
+      categoryId: 'web',
+      date: '2026-12-05',
+      id: 'net',
+      name: 'Internet',
+    },
+    {
+      amount: 70,
+      categoryId: 'gym',
+      date: '2026-11-05',
+      id: 'gym',
+      name: 'Gym',
+    },
+  ],
+  categories: [
+    { id: 'home', label: 'Home' },
+    { id: 'web', label: 'Web' },
+    { id: 'gym', label: 'Gym' },
+  ],
+  month: '2026-12',
+  title: 'Bills',
+}
+
+test('a day has one dot per category, and the legend lists the ones of the month', () => {
+  const { container } = render(<FinanceWidget19 {...billCalendar} />)
+  const dots = container.querySelectorAll<HTMLElement>(
+    '[data-slot="day-dots"] [data-slot="category-dot"]',
+  )
+  expect([...dots].map((dot) => dot.style.backgroundColor)).toEqual([
+    'var(--chart-1)',
+    'var(--chart-2)',
+  ])
+  expect(
+    within(screen.getByRole('list', { name: 'Categories' }))
+      .getAllByRole('listitem')
+      .map((item) => item.textContent),
+  ).toEqual(['Home', 'Web'])
+  expect(
+    container.querySelector('[data-slot="month-total"]')?.textContent,
+  ).toBe('$1,050Total')
+})
+
+test('a day with more bills than it has room for counts the others, and dots write none', () => {
+  const { container, rerender } = render(<FinanceWidget19 {...billCalendar} />)
+  const written = () =>
+    container.querySelector('[data-slot="day-bills"]')?.textContent
+  expect(written()).toBe('Rent+2')
+  rerender(<FinanceWidget19 {...billCalendar} display="dots" />)
+  expect(written()).toBeUndefined()
+})
+
+test('a day opens its bills with their amounts and categories', async () => {
+  render(<FinanceWidget19 {...billCalendar} />)
+  fireEvent.click(
+    screen.getByRole('button', {
+      name: 'Saturday, December 5: Rent, Fee, Internet, $1,050',
+    }),
+  )
+  const popup = await screen.findByRole('dialog', {
+    name: 'Saturday, December 5',
+  })
+  expect(
+    within(popup)
+      .getAllByRole('listitem')
+      .map((bill) => bill.textContent),
+  ).toEqual(['Rent$900Home', 'Fee$100Home', 'Internet$50Web'])
 })

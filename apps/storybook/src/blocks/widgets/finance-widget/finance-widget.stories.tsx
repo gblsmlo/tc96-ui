@@ -18,6 +18,8 @@ import { FinanceWidget14 as FinanceWidget14Block } from '@tc96/blocks/widgets/fi
 import { FinanceWidget15 as FinanceWidget15Block } from '@tc96/blocks/widgets/finance-widget/finance-widget-15'
 import { FinanceWidget16 as FinanceWidget16Block } from '@tc96/blocks/widgets/finance-widget/finance-widget-16'
 import { FinanceWidget17 as FinanceWidget17Block } from '@tc96/blocks/widgets/finance-widget/finance-widget-17'
+import { FinanceWidget18 as FinanceWidget18Block } from '@tc96/blocks/widgets/finance-widget/finance-widget-18'
+import { FinanceWidget19 as FinanceWidget19Block } from '@tc96/blocks/widgets/finance-widget/finance-widget-19'
 import { financeWidget1PtBr } from './fixtures/finance-widget-1-texts.ts'
 import { financeWidget2PtBr } from './fixtures/finance-widget-2-texts.ts'
 import { financeWidget3PtBr } from './fixtures/finance-widget-3-texts.ts'
@@ -41,6 +43,10 @@ import { financeWidget16Args } from './fixtures/finance-widget-16.tsx'
 import { financeWidget16PtBr } from './fixtures/finance-widget-16-texts.ts'
 import { financeWidget17Args } from './fixtures/finance-widget-17.ts'
 import { financeWidget17PtBr } from './fixtures/finance-widget-17-texts.ts'
+import { financeWidget18Args } from './fixtures/finance-widget-18.ts'
+import { financeWidget18PtBr } from './fixtures/finance-widget-18-texts.ts'
+import { financeWidget19Args } from './fixtures/finance-widget-19.ts'
+import { financeWidget19PtBr } from './fixtures/finance-widget-19-texts.ts'
 import { movers } from './fixtures/finance-widget-7.ts'
 import { financeWidget1Args } from './fixtures/finance-widget-1.tsx'
 import { financeWidget2Args } from './fixtures/finance-widget-2.tsx'
@@ -62,9 +68,11 @@ const meta = {
     (Story, { parameters }) => (
       <div
         className={
-          parameters.wide
-            ? 'mx-auto w-full max-w-xl'
-            : 'mx-auto w-full max-w-md'
+          parameters.dashboard
+            ? 'mx-auto w-full max-w-7xl'
+            : parameters.wide
+              ? 'mx-auto w-full max-w-xl'
+              : 'mx-auto w-full max-w-md'
         }
       >
         <Story />
@@ -88,6 +96,8 @@ const meta = {
     FinanceWidget15: FinanceWidget15Block,
     FinanceWidget16: FinanceWidget16Block,
     FinanceWidget17: FinanceWidget17Block,
+    FinanceWidget18: FinanceWidget18Block,
+    FinanceWidget19: FinanceWidget19Block,
   },
   title: 'Blocks/Widgets/Finance',
 } satisfies Meta<typeof FinanceWidget1Block>
@@ -242,4 +252,62 @@ export const FinanceWidget17: StoryObj<typeof FinanceWidget17Block> = {
   },
   name: 'FinanceWidget17',
   render: (args) => <FinanceWidget17Block {...financeWidget17PtBr} {...args} />,
+}
+
+export const FinanceWidget18: StoryObj<typeof FinanceWidget18Block> = {
+  args: { ...financeWidget18Args, onMonthChange: fn(), showNet: true },
+  name: 'FinanceWidget18',
+  parameters: { dashboard: true },
+  render: function FinanceWidget18Story(args) {
+    const [month, setMonth] = useState(args.month)
+    const widget = {
+      ...financeWidget18PtBr,
+      ...args,
+      month,
+      onMonthChange: (next: string) => {
+        setMonth(next)
+        args.onMonthChange?.(next)
+      },
+    }
+
+    return (
+      <div className="grid items-start gap-4 xl:grid-cols-4">
+        <FinanceWidget18Block {...widget} className="xl:col-span-3" />
+        <FinanceWidget18Block {...widget} title="Dia a dia" />
+      </div>
+    )
+  },
+}
+
+export const FinanceWidget19: StoryObj<typeof FinanceWidget19Block> = {
+  args: {
+    ...financeWidget19Args,
+    display: 'bills',
+    onMonthChange: fn(),
+    showTotal: true,
+  },
+  argTypes: {
+    display: { control: 'inline-radio', options: ['bills', 'dots'] },
+  },
+  name: 'FinanceWidget19',
+  parameters: { dashboard: true },
+  render: function FinanceWidget19Story(args) {
+    const [month, setMonth] = useState(args.month)
+    const widget = {
+      ...financeWidget19PtBr,
+      ...args,
+      month,
+      onMonthChange: (next: string) => {
+        setMonth(next)
+        args.onMonthChange?.(next)
+      },
+    }
+
+    return (
+      <div className="grid items-start gap-4 xl:grid-cols-4">
+        <FinanceWidget19Block {...widget} className="xl:col-span-3" />
+        <FinanceWidget19Block {...widget} title="Contas do mês" />
+      </div>
+    )
+  },
 }
