@@ -4,12 +4,13 @@
 - Plan: [Tokens and foundations](../.specs/tokens-foundations/plan.md)
 - Applies: Design system · Foundations · Themes
 
-A theme, or preset, gives every token of [TOKENS.md](TOKENS.md) a value for light and for dark. It adds no token and no rule of its own. tc96-ui ships 53 presets in four kinds:
+A theme, or preset, gives every token of [TOKENS.md](TOKENS.md) a value for light and for dark. It adds no token and no rule of its own. tc96-ui ships 54 presets in four kinds:
 
 | Kind | Presets | Built from |
 |---|---|---|
 | Default | twincan | the tc96 design system; every other preset falls back to it |
 | Product | finple, finple-lime, finple-forest, finple-lagoon, finple-ocean, finple-plum | family finance, one tone each: Figtree, the same radius and shadows, red and amber kept for warnings; each defines every token |
+| Product | lemind | the Lemind app for law firms: the stone preset with a brown primary in light and a cream one in dark, and chart colors that go with them |
 | Grays | neutral, slate, stone, zinc | the Tailwind gray of the same name, on the design system core |
 | References | 42 presets | tweakcn themes, kept as references |
 
