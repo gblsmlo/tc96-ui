@@ -20,7 +20,7 @@ import {
   PersonProperty,
   projectCollection,
 } from '@tc96/patterns'
-import { useState } from 'react'
+import { type Dispatch, type SetStateAction, useState } from 'react'
 import {
   kanbanColumnActionsPtBr,
   kanbanViewPtBr,
@@ -185,7 +185,10 @@ export type AnswerMove = (
   move: KanbanCardMove<CollectionItem>,
 ) => boolean | Promise<boolean>
 
+type Board = KanbanColumnData<CollectionItem>[]
+
 export interface ComposedKanbanProps extends KanbanStoryArgs {
+  board?: readonly [Board, Dispatch<SetStateAction<Board>>]
   onCollapsedGroupIdsChange?: (groupIds: readonly string[]) => void
   onColorChange?: (columnId: string, color: string) => void
   onOpen?: () => void
@@ -411,7 +414,10 @@ export const boardPath = '/patterns/board'
 
 export const dealPath = '/patterns/deal'
 
-const emptyBoard = boardColumns.map((column) => ({ ...column, cards: [] }))
+const emptyBoard: Board = boardColumns.map((column) => ({
+  ...column,
+  cards: [],
+}))
 
 export function LoadingKanban() {
   const { loading, records, update } = useMockedRecords(boardPath, {
@@ -449,7 +455,9 @@ export function DealColumn({
   return (
     <KanbanView<Deal>
       {...kanbanViewPtBr}
-      columns={[{ cards: deals, count: 1, id: 'deals', title: 'Negócios' }]}
+      columns={[
+        { cards: [...deals], count: 1, id: 'deals', title: 'Negócios' },
+      ]}
       getKey={(current) => current.id}
       loading={loading}
       loadingAnatomy={dealCardAnatomy}

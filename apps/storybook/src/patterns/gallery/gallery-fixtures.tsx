@@ -29,6 +29,7 @@ import {
 } from '../collection/fixtures/document-renderers'
 import {
   createDocumentCollection,
+  type DocumentRecord,
   initialDocuments,
 } from '../collection/fixtures/documents'
 import { RecordsPager } from '../collection/fixtures/records-pager'
