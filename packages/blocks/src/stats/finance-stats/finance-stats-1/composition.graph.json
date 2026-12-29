@@ -49,6 +49,18 @@
     {
       "id": "MeterIndicator",
       "from": "@tc96/primitives/meter"
+    },
+    {
+      "id": "Collapsible",
+      "from": "@tc96/primitives/collapsible"
+    },
+    {
+      "id": "CollapsibleTrigger",
+      "from": "@tc96/primitives/collapsible"
+    },
+    {
+      "id": "CollapsiblePanel",
+      "from": "@tc96/primitives/collapsible"
     }
   ],
   "edges": [
@@ -59,31 +71,31 @@
       "cardinality": "many"
     },
     {
-      "parent": "Widget",
+      "parent": "Collapsible",
       "child": "Amount",
       "slot": "children",
       "cardinality": "one"
     },
     {
-      "parent": "Widget",
+      "parent": "Collapsible",
       "child": "IconFrame",
       "slot": "children",
       "cardinality": "one"
     },
     {
-      "parent": "Widget",
+      "parent": "Collapsible",
       "child": "TrendIndicator",
       "slot": "children",
       "cardinality": "one"
     },
     {
-      "parent": "Widget",
+      "parent": "CollapsiblePanel",
       "child": "Sparkline",
       "slot": "children",
       "cardinality": "one"
     },
     {
-      "parent": "Widget",
+      "parent": "CollapsiblePanel",
       "child": "Meter",
       "slot": "children",
       "cardinality": "many"
@@ -115,6 +127,24 @@
     {
       "parent": "MeterTrack",
       "child": "MeterIndicator",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Widget",
+      "child": "Collapsible",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Collapsible",
+      "child": "CollapsibleTrigger",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Collapsible",
+      "child": "CollapsiblePanel",
       "slot": "children",
       "cardinality": "one"
     }

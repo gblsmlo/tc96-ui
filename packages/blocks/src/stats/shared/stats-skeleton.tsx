@@ -1,9 +1,9 @@
 import { Widget } from '@tc96/patterns/widgets/shared/widget'
 import { Skeleton } from '@tc96/primitives/skeleton'
 
-const cards = ['cash', 'receivables', 'payables', 'result']
+const cards = ['first', 'second', 'third', 'fourth']
 
-export function FinanceStats1Skeleton({
+export function StatsSkeleton({
   className,
   label,
 }: Readonly<{ className: string; label: string }>) {
@@ -18,9 +18,9 @@ export function FinanceStats1Skeleton({
             </div>
             <Skeleton className="size-9 rounded-lg" />
           </div>
-          <div className="grid min-h-20 content-between gap-3">
+          <div className="grid gap-3">
             <Skeleton className="h-5 w-28" />
-            <Skeleton className="h-12" />
+            <Skeleton className="hidden h-12 @lg:block" />
           </div>
         </Widget>
       ))}

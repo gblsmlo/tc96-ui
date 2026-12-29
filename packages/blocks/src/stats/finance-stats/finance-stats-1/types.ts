@@ -1,10 +1,7 @@
 import type { AmountFormatOptions } from '@tc96/core/helpers/format'
 import type { TrendIndicatorLabels } from '@tc96/patterns/widgets/shared/trend-indicator'
-import type {
-  WidgetLoadLabels,
-  WidgetLoadProps,
-} from '@tc96/patterns/widgets/shared/widget'
-import type { ComponentProps, ReactNode } from 'react'
+import type { ReactNode } from 'react'
+import type { StatsLabels, StatsProps } from '../../shared/types'
 
 export interface FinanceStats1Cash {
   balance: number
@@ -39,23 +36,20 @@ export interface FinanceStats1Summary {
   result: FinanceStats1Result
 }
 
-export interface FinanceStats1Labels extends WidgetLoadLabels {
+export interface FinanceStats1Labels extends StatsLabels {
   cash: ReactNode
   cashChange: ReactNode
   dueToday: ReactNode
-  empty: ReactNode
   expenses: ReactNode
   income: ReactNode
   overdue: ReactNode
   payables: (days: number) => ReactNode
   receivables: ReactNode
   result: ReactNode
-  title: string
   trend: TrendIndicatorLabels
 }
 
-export interface FinanceStats1Props
-  extends Omit<ComponentProps<'div'>, 'children' | 'title'>, WidgetLoadProps {
+export interface FinanceStats1Props extends StatsProps {
   format?: AmountFormatOptions
   labels?: Partial<FinanceStats1Labels>
   summary?: FinanceStats1Summary

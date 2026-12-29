@@ -1,0 +1,113 @@
+{
+  "block": "stats/agents-stats/agents-stats-1",
+  "domains": ["agents"],
+  "nodes": [
+    {
+      "id": "AgentsStats1",
+      "from": "@tc96/blocks/stats/agents-stats/agents-stats-1"
+    },
+    {
+      "id": "Widget",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "Amount",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "IconFrame",
+      "from": "@tc96/primitives/icon-frame"
+    },
+    {
+      "id": "Sparkline",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "Meter",
+      "from": "@tc96/primitives/meter"
+    },
+    {
+      "id": "MeterTrack",
+      "from": "@tc96/primitives/meter"
+    },
+    {
+      "id": "MeterIndicator",
+      "from": "@tc96/primitives/meter"
+    },
+    {
+      "id": "Collapsible",
+      "from": "@tc96/primitives/collapsible"
+    },
+    {
+      "id": "CollapsibleTrigger",
+      "from": "@tc96/primitives/collapsible"
+    },
+    {
+      "id": "CollapsiblePanel",
+      "from": "@tc96/primitives/collapsible"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "AgentsStats1",
+      "child": "Widget",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Collapsible",
+      "child": "Amount",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Collapsible",
+      "child": "IconFrame",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "CollapsiblePanel",
+      "child": "Sparkline",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "CollapsiblePanel",
+      "child": "Meter",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Meter",
+      "child": "MeterTrack",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "MeterTrack",
+      "child": "MeterIndicator",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Widget",
+      "child": "Collapsible",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Collapsible",
+      "child": "CollapsibleTrigger",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Collapsible",
+      "child": "CollapsiblePanel",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-stats-agents--agents-stats-1"
+}
