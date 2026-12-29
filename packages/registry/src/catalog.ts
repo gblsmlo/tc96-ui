@@ -914,6 +914,13 @@ export const blockCatalog = {
       'KPIs of the runs of every AI agent, runs per day by status, cost per model and a sortable table of agents.',
     domain: 'agents',
   },
+  'agents-stats-1': {
+    category: 'stats',
+    title: 'Agent Operations Stats',
+    description:
+      'Four numbers in a row: the requests waiting for a person, the runs of today, the success rate with the days below the target and the cost of the month against the budget.',
+    domain: 'agents',
+  },
   'crm-dashboard-1': {
     category: 'dashboards',
     title: 'CRM Summary Dashboard',
@@ -953,6 +960,13 @@ export const blockCatalog = {
     title: 'Legal Workload Dashboard',
     description:
       'The queue by bucket, the due days and lists of appointments, deadlines and publications.',
+    domain: 'legal',
+  },
+  'legal-stats-1': {
+    category: 'stats',
+    title: 'Legal Workload Stats',
+    description:
+      'Four numbers in a row: the deadlines of the next business days, the publications to handle by waiting time, the hearings of the week and the active cases without a next action.',
     domain: 'legal',
   },
   'revenue-dashboard-1': {
