@@ -34,6 +34,7 @@ import {
   type AppShellUserMenuProps,
   AppShellWorkspaceSwitcher,
   type AppShellWorkspaceSwitcherProps,
+  PageFrame,
   type ShellAction,
   type ShellBreadcrumbItem,
   type ShellNavGroup,
@@ -43,6 +44,7 @@ import {
   type ShellUser,
   type ShellWorkspace,
 } from '@tc96/patterns'
+import { Card } from '@tc96/primitives/card'
 import type { ReactNode } from 'react'
 import { fn } from 'storybook/test'
 import { appShellPtBr } from './fixtures/app-shell-texts.ts'
@@ -182,6 +184,23 @@ export const notifications: ShellNotification[] = [
   { id: 'invite', time: 'ontem', title: 'Convite aceito' },
 ]
 
+export function DashboardFrames() {
+  return (
+    <PageFrame
+      header={
+        <div className="grid grid-cols-2 gap-4 @md/page-frame:grid-cols-4">
+          <Card className="h-32" />
+          <Card className="h-32" />
+          <Card className="h-32" />
+          <Card className="h-32" />
+        </div>
+      }
+    >
+      <Card className="min-h-64 flex-1" />
+    </PageFrame>
+  )
+}
+
 export interface ComposedShellProps
   extends
     Omit<AppShellProps, 'children' | 'layout'>,
@@ -201,7 +220,7 @@ export interface ComposedShellProps
 
 export function ComposedShell({
   align,
-  body = <p>Conteúdo da página</p>,
+  body = <DashboardFrames />,
   edgeToggle,
   navigation: groups = navigation,
   notifications: notificationItems,
@@ -327,7 +346,7 @@ export function RailShell({
       <AppShellMain>
         <AppShellMainHeader breadcrumbs={breadcrumbs} />
         <AppShellMainBody>
-          <p>Conteúdo da página</p>
+          <DashboardFrames />
         </AppShellMainBody>
       </AppShellMain>
     </AppShell>

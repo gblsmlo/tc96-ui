@@ -38,8 +38,7 @@
     var(--color-stone-800) 60%,
     var(--color-stone-700)
   );
-  --card-shadow: 0 1px 2px 0
-    color-mix(in oklab, var(--shadow-color) 5%, transparent);
+  --card-shadow: var(--shadow-xs);
   --popover: var(--color-white);
   --popover-foreground: color-mix(
     in srgb,
@@ -118,9 +117,7 @@
   --shadow-color: var(--color-black);
   --card: color-mix(in srgb, var(--background) 96%, var(--color-white));
   --card-foreground: var(--color-stone-200);
-  --card-shadow:
-    0 1px 2px 0 color-mix(in oklab, var(--shadow-color) 25%, transparent),
-    0 2px 8px -2px color-mix(in oklab, var(--shadow-color) 25%, transparent);
+  --card-shadow: var(--shadow-xs);
   --popover: color-mix(in srgb, var(--background) 96%, var(--color-white));
   --popover-foreground: var(--color-stone-200);
   --popover-shadow:
@@ -195,8 +192,7 @@
   --shadow-color: #121524;
   --card: #ffffff;
   --card-foreground: #171a2b;
-  --card-shadow: 0 1px 2px 0
-    color-mix(in oklab, var(--shadow-color) 5%, transparent);
+  --card-shadow: var(--shadow-xs);
   --popover: #ffffff;
   --popover-foreground: #171a2b;
   --popover-shadow:
@@ -259,9 +255,7 @@
   --shadow-color: #000000;
   --card: #181b28;
   --card-foreground: #e9ebf6;
-  --card-shadow:
-    0 1px 2px 0 color-mix(in oklab, var(--shadow-color) 25%, transparent),
-    0 2px 8px -2px color-mix(in oklab, var(--shadow-color) 25%, transparent);
+  --card-shadow: var(--shadow-xs);
   --popover: #1e212e;
   --popover-foreground: #e9ebf6;
   --popover-shadow:
@@ -332,8 +326,7 @@
   --shadow-color: #151808;
   --card: #ffffff;
   --card-foreground: #1b1d12;
-  --card-shadow: 0 1px 2px 0
-    color-mix(in oklab, var(--shadow-color) 5%, transparent);
+  --card-shadow: var(--shadow-xs);
   --popover: #ffffff;
   --popover-foreground: #1b1d12;
   --popover-shadow:
@@ -396,9 +389,7 @@
   --shadow-color: #000000;
   --card: #1d1e17;
   --card-foreground: #eceee7;
-  --card-shadow:
-    0 1px 2px 0 color-mix(in oklab, var(--shadow-color) 25%, transparent),
-    0 2px 8px -2px color-mix(in oklab, var(--shadow-color) 25%, transparent);
+  --card-shadow: var(--shadow-xs);
   --popover: #23241d;
   --popover-foreground: #eceee7;
   --popover-shadow:
@@ -469,8 +460,7 @@
   --shadow-color: #081a12;
   --card: #ffffff;
   --card-foreground: #131f19;
-  --card-shadow: 0 1px 2px 0
-    color-mix(in oklab, var(--shadow-color) 5%, transparent);
+  --card-shadow: var(--shadow-xs);
   --popover: #ffffff;
   --popover-foreground: #131f19;
   --popover-shadow:
@@ -533,9 +523,7 @@
   --shadow-color: #000000;
   --card: #18201b;
   --card-foreground: #e8efeb;
-  --card-shadow:
-    0 1px 2px 0 color-mix(in oklab, var(--shadow-color) 25%, transparent),
-    0 2px 8px -2px color-mix(in oklab, var(--shadow-color) 25%, transparent);
+  --card-shadow: var(--shadow-xs);
   --popover: #1e2621;
   --popover-foreground: #e8efeb;
   --popover-shadow:
@@ -606,8 +594,7 @@
   --shadow-color: #031a1b;
   --card: #ffffff;
   --card-foreground: #101f1f;
-  --card-shadow: 0 1px 2px 0
-    color-mix(in oklab, var(--shadow-color) 5%, transparent);
+  --card-shadow: var(--shadow-xs);
   --popover: #ffffff;
   --popover-foreground: #101f1f;
   --popover-shadow:
@@ -670,9 +657,7 @@
   --shadow-color: #000000;
   --card: #161f20;
   --card-foreground: #e6efef;
-  --card-shadow:
-    0 1px 2px 0 color-mix(in oklab, var(--shadow-color) 25%, transparent),
-    0 2px 8px -2px color-mix(in oklab, var(--shadow-color) 25%, transparent);
+  --card-shadow: var(--shadow-xs);
   --popover: #1c2526;
   --popover-foreground: #e6efef;
   --popover-shadow:
@@ -743,8 +728,7 @@
   --shadow-color: #081822;
   --card: #ffffff;
   --card-foreground: #13202a;
-  --card-shadow: 0 1px 2px 0
-    color-mix(in oklab, var(--shadow-color) 5%, transparent);
+  --card-shadow: var(--shadow-xs);
   --popover: #ffffff;
   --popover-foreground: #13202a;
   --popover-shadow:
@@ -807,9 +791,7 @@
   --shadow-color: #000000;
   --card: #151e25;
   --card-foreground: #e6eef3;
-  --card-shadow:
-    0 1px 2px 0 color-mix(in oklab, var(--shadow-color) 25%, transparent),
-    0 2px 8px -2px color-mix(in oklab, var(--shadow-color) 25%, transparent);
+  --card-shadow: var(--shadow-xs);
   --popover: #1b242b;
   --popover-foreground: #e6eef3;
   --popover-shadow:
@@ -880,8 +862,7 @@
   --shadow-color: #1e111c;
   --card: #ffffff;
   --card-foreground: #261624;
-  --card-shadow: 0 1px 2px 0
-    color-mix(in oklab, var(--shadow-color) 5%, transparent);
+  --card-shadow: var(--shadow-xs);
   --popover: #ffffff;
   --popover-foreground: #261624;
   --popover-shadow:
@@ -944,9 +925,7 @@
   --shadow-color: #000000;
   --card: #20181f;
   --card-foreground: #f4eaf2;
-  --card-shadow:
-    0 1px 2px 0 color-mix(in oklab, var(--shadow-color) 25%, transparent),
-    0 2px 8px -2px color-mix(in oklab, var(--shadow-color) 25%, transparent);
+  --card-shadow: var(--shadow-xs);
   --popover: #261e25;
   --popover-foreground: #f4eaf2;
   --popover-shadow:
@@ -995,6 +974,164 @@
   --code: #20181f;
 }
 
+:root[data-theme-preset='lemind'],
+[data-theme-preset='lemind'] {
+  --radius: 0.625rem;
+  --font-sans:
+    ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  --font-mono:
+    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
+    monospace;
+  --font-heading: var(--font-sans);
+  font-family: var(--font-sans);
+  --primary: #6c584c;
+  --primary-foreground: #f0ead2;
+  --secondary: --alpha(var(--color-black) / 4%);
+  --secondary-foreground: var(--color-stone-800);
+  --accent: --alpha(var(--color-black) / 4%);
+  --accent-foreground: var(--color-stone-800);
+  --background: var(--color-stone-50);
+  --foreground: var(--color-stone-800);
+  --shadow-color: var(--color-stone-950);
+  --card: var(--color-white);
+  --card-foreground: var(--color-stone-800);
+  --card-shadow: var(--shadow-xs);
+  --popover: var(--color-white);
+  --popover-foreground: var(--color-stone-800);
+  --popover-shadow:
+    0 2px 4px -1px color-mix(in oklab, var(--shadow-color) 6%, transparent),
+    0 12px 24px -6px color-mix(in oklab, var(--shadow-color) 16%, transparent);
+  --muted: --alpha(var(--color-black) / 4%);
+  --muted-foreground: color-mix(
+    in srgb,
+    var(--color-stone-500) 90%,
+    var(--color-black)
+  );
+  --destructive: var(--color-red-600);
+  --destructive-foreground: var(--color-red-700);
+  --border: --alpha(var(--color-black) / 8%);
+  --input: --alpha(var(--color-black) / 10%);
+  --ring: var(--color-stone-500);
+  --input-shadow:
+    0 1px 2px 0 color-mix(in oklab, var(--shadow-color) 4%, transparent),
+    0 1px 4px -1px color-mix(in oklab, var(--shadow-color) 5%, transparent);
+  --chart-1: #985728;
+  --chart-2: #3f6fb5;
+  --chart-3: #a9822c;
+  --chart-4: #84447f;
+  --chart-5: #2a8f6a;
+  --chart-shadow:
+    0 1px 2px 0 color-mix(in oklab, var(--shadow-color) 4%, transparent),
+    0 1px 4px -1px color-mix(in oklab, var(--shadow-color) 5%, transparent);
+  --sidebar: color-mix(
+    in srgb,
+    var(--color-stone-100) 50%,
+    var(--color-stone-200)
+  );
+  --sidebar-foreground: color-mix(
+    in srgb,
+    var(--color-stone-800) 74%,
+    var(--sidebar)
+  );
+  --sidebar-primary: #6c584c;
+  --sidebar-primary-foreground: #f0ead2;
+  --sidebar-accent: --alpha(var(--color-black) / 4%);
+  --sidebar-accent-foreground: var(--color-stone-800);
+  --sidebar-border: --alpha(var(--color-black) / 6%);
+  --sidebar-ring: var(--color-stone-500);
+  --sidebar-shadow:
+    0 1px 2px 0 color-mix(in oklab, var(--shadow-color) 6%, transparent),
+    0 2px 6px -1px color-mix(in oklab, var(--shadow-color) 8%, transparent);
+  --info: var(--color-blue-500);
+  --info-foreground: var(--color-blue-700);
+  --success: var(--color-emerald-500);
+  --success-foreground: var(--color-emerald-700);
+  --warning: var(--color-amber-500);
+  --warning-foreground: var(--color-amber-700);
+  --purple: var(--color-violet-500);
+  --purple-foreground: var(--color-violet-700);
+  --teal: var(--color-teal-500);
+  --teal-foreground: var(--color-teal-600);
+  --switch-track: --alpha(var(--color-black) / 45%);
+  --code: var(--color-white);
+}
+
+.dark[data-theme-preset='lemind'],
+.dark [data-theme-preset='lemind'],
+[data-theme-preset='lemind'] .dark {
+  --primary: #f0ead2;
+  --primary-foreground: #33281f;
+  --secondary: --alpha(var(--color-white) / 4%);
+  --secondary-foreground: var(--color-stone-100);
+  --accent: --alpha(var(--color-white) / 4%);
+  --accent-foreground: var(--color-stone-100);
+  --background: color-mix(
+    in srgb,
+    var(--color-stone-950) 95%,
+    var(--color-white)
+  );
+  --foreground: var(--color-stone-100);
+  --shadow-color: var(--color-black);
+  --card: color-mix(in srgb, var(--background) 98%, var(--color-white));
+  --card-foreground: var(--color-stone-100);
+  --card-shadow: var(--shadow-xs);
+  --popover: color-mix(in srgb, var(--background) 98%, var(--color-white));
+  --popover-foreground: var(--color-stone-100);
+  --popover-shadow:
+    0 2px 6px -2px color-mix(in oklab, var(--shadow-color) 25%, transparent),
+    0 12px 24px -6px color-mix(in oklab, var(--shadow-color) 40%, transparent);
+  --muted: --alpha(var(--color-white) / 4%);
+  --muted-foreground: color-mix(
+    in srgb,
+    var(--color-stone-500) 80%,
+    var(--color-white)
+  );
+  --destructive: var(--color-red-600);
+  --destructive-foreground: var(--color-red-400);
+  --border: --alpha(var(--color-white) / 6%);
+  --input: --alpha(var(--color-white) / 8%);
+  --ring: var(--color-stone-500);
+  --input-shadow:
+    0 1px 2px 0 color-mix(in oklab, var(--shadow-color) 25%, transparent),
+    0 2px 8px -2px color-mix(in oklab, var(--shadow-color) 25%, transparent);
+  --chart-1: #c07a48;
+  --chart-2: #5a86d0;
+  --chart-3: #b8933f;
+  --chart-4: #a35c9d;
+  --chart-5: #38a87e;
+  --chart-shadow:
+    0 1px 2px 0 color-mix(in oklab, var(--shadow-color) 25%, transparent),
+    0 2px 8px -2px color-mix(in oklab, var(--shadow-color) 25%, transparent);
+  --sidebar: color-mix(in srgb, var(--color-stone-950) 97%, var(--color-white));
+  --sidebar-foreground: color-mix(
+    in srgb,
+    var(--color-stone-100) 64%,
+    var(--sidebar)
+  );
+  --sidebar-primary: #f0ead2;
+  --sidebar-primary-foreground: #33281f;
+  --sidebar-accent: --alpha(var(--color-white) / 4%);
+  --sidebar-accent-foreground: var(--color-stone-100);
+  --sidebar-border: --alpha(var(--color-white) / 5%);
+  --sidebar-ring: var(--color-stone-400);
+  --sidebar-shadow:
+    0 1px 2px 0 color-mix(in oklab, var(--shadow-color) 40%, transparent),
+    0 4px 12px -2px color-mix(in oklab, var(--shadow-color) 40%, transparent);
+  --info: var(--color-blue-500);
+  --info-foreground: var(--color-blue-400);
+  --success: var(--color-emerald-500);
+  --success-foreground: var(--color-emerald-400);
+  --warning: var(--color-amber-500);
+  --warning-foreground: var(--color-amber-400);
+  --purple: var(--color-violet-500);
+  --purple-foreground: var(--color-violet-400);
+  --teal: var(--color-teal-500);
+  --teal-foreground: var(--color-teal-500);
+  --switch-track: --alpha(var(--color-white) / 38%);
+  --code: color-mix(in srgb, var(--background) 96%, var(--color-white));
+}
+
 :root[data-theme-preset='stone'],
 [data-theme-preset='stone'] {
   --radius: 0.625rem;
@@ -1017,8 +1154,7 @@
   --shadow-color: var(--color-stone-950);
   --card: var(--color-white);
   --card-foreground: var(--color-stone-800);
-  --card-shadow: 0 1px 2px 0
-    color-mix(in oklab, var(--shadow-color) 5%, transparent);
+  --card-shadow: var(--shadow-xs);
   --popover: var(--color-white);
   --popover-foreground: var(--color-stone-800);
   --popover-shadow:
@@ -1093,9 +1229,7 @@
   --shadow-color: var(--color-black);
   --card: color-mix(in srgb, var(--background) 98%, var(--color-white));
   --card-foreground: var(--color-stone-100);
-  --card-shadow:
-    0 1px 2px 0 color-mix(in oklab, var(--shadow-color) 25%, transparent),
-    0 2px 8px -2px color-mix(in oklab, var(--shadow-color) 25%, transparent);
+  --card-shadow: var(--shadow-xs);
   --popover: color-mix(in srgb, var(--background) 98%, var(--color-white));
   --popover-foreground: var(--color-stone-100);
   --popover-shadow:
@@ -1174,8 +1308,7 @@
   --shadow-color: var(--color-stone-950);
   --card: var(--color-white);
   --card-foreground: var(--color-neutral-800);
-  --card-shadow: 0 1px 2px 0
-    color-mix(in oklab, var(--shadow-color) 5%, transparent);
+  --card-shadow: var(--shadow-xs);
   --popover: var(--color-white);
   --popover-foreground: var(--color-neutral-800);
   --popover-shadow:
@@ -1250,9 +1383,7 @@
   --shadow-color: var(--color-black);
   --card: color-mix(in srgb, var(--background) 98%, var(--color-white));
   --card-foreground: var(--color-neutral-100);
-  --card-shadow:
-    0 1px 2px 0 color-mix(in oklab, var(--shadow-color) 25%, transparent),
-    0 2px 8px -2px color-mix(in oklab, var(--shadow-color) 25%, transparent);
+  --card-shadow: var(--shadow-xs);
   --popover: color-mix(in srgb, var(--background) 98%, var(--color-white));
   --popover-foreground: var(--color-neutral-100);
   --popover-shadow:
@@ -1335,8 +1466,7 @@
   --shadow-color: var(--color-stone-950);
   --card: var(--color-white);
   --card-foreground: var(--color-slate-800);
-  --card-shadow: 0 1px 2px 0
-    color-mix(in oklab, var(--shadow-color) 5%, transparent);
+  --card-shadow: var(--shadow-xs);
   --popover: var(--color-white);
   --popover-foreground: var(--color-slate-800);
   --popover-shadow:
@@ -1411,9 +1541,7 @@
   --shadow-color: var(--color-black);
   --card: color-mix(in srgb, var(--background) 98%, var(--color-white));
   --card-foreground: var(--color-slate-100);
-  --card-shadow:
-    0 1px 2px 0 color-mix(in oklab, var(--shadow-color) 25%, transparent),
-    0 2px 8px -2px color-mix(in oklab, var(--shadow-color) 25%, transparent);
+  --card-shadow: var(--shadow-xs);
   --popover: color-mix(in srgb, var(--background) 98%, var(--color-white));
   --popover-foreground: var(--color-slate-100);
   --popover-shadow:
@@ -1492,8 +1620,7 @@
   --shadow-color: var(--color-stone-950);
   --card: var(--color-white);
   --card-foreground: var(--color-zinc-800);
-  --card-shadow: 0 1px 2px 0
-    color-mix(in oklab, var(--shadow-color) 5%, transparent);
+  --card-shadow: var(--shadow-xs);
   --popover: var(--color-white);
   --popover-foreground: var(--color-zinc-800);
   --popover-shadow:
@@ -1568,9 +1695,7 @@
   --shadow-color: var(--color-black);
   --card: color-mix(in srgb, var(--background) 98%, var(--color-white));
   --card-foreground: var(--color-zinc-100);
-  --card-shadow:
-    0 1px 2px 0 color-mix(in oklab, var(--shadow-color) 25%, transparent),
-    0 2px 8px -2px color-mix(in oklab, var(--shadow-color) 25%, transparent);
+  --card-shadow: var(--shadow-xs);
   --popover: color-mix(in srgb, var(--background) 98%, var(--color-white));
   --popover-foreground: var(--color-zinc-100);
   --popover-shadow:
@@ -1649,8 +1774,7 @@
   --shadow-color: var(--color-stone-950);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.2686 0 0);
-  --card-shadow: 0 1px 2px 0
-    color-mix(in oklab, var(--shadow-color) 5%, transparent);
+  --card-shadow: var(--shadow-xs);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.2686 0 0);
   --popover-shadow:
@@ -1713,9 +1837,7 @@
   --shadow-color: var(--color-black);
   --card: oklch(0.2686 0 0);
   --card-foreground: oklch(0.9219 0 0);
-  --card-shadow:
-    0 1px 2px 0 color-mix(in oklab, var(--shadow-color) 25%, transparent),
-    0 2px 8px -2px color-mix(in oklab, var(--shadow-color) 25%, transparent);
+  --card-shadow: var(--shadow-xs);
   --popover: oklch(0.2686 0 0);
   --popover-foreground: oklch(0.9219 0 0);
   --popover-shadow:
@@ -1786,8 +1908,7 @@
   --shadow-color: var(--color-stone-950);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.3651 0.0325 287.0807);
-  --card-shadow: 0 1px 2px 0
-    color-mix(in oklab, var(--shadow-color) 5%, transparent);
+  --card-shadow: var(--shadow-xs);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.3651 0.0325 287.0807);
   --popover-shadow:
@@ -1850,9 +1971,7 @@
   --shadow-color: var(--color-black);
   --card: oklch(0.2544 0.0301 292.7315);
   --card-foreground: oklch(0.9053 0.0245 293.557);
-  --card-shadow:
-    0 1px 2px 0 color-mix(in oklab, var(--shadow-color) 25%, transparent),
-    0 2px 8px -2px color-mix(in oklab, var(--shadow-color) 25%, transparent);
+  --card-shadow: var(--shadow-xs);
   --popover: oklch(0.2544 0.0301 292.7315);
   --popover-foreground: oklch(0.9053 0.0245 293.557);
   --popover-shadow:
@@ -1923,8 +2042,7 @@
   --shadow-color: var(--color-stone-950);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.3588 0.1354 278.6973);
-  --card-shadow: 0 1px 2px 0
-    color-mix(in oklab, var(--shadow-color) 5%, transparent);
+  --card-shadow: var(--shadow-xs);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.3588 0.1354 278.6973);
   --popover-shadow:
@@ -1987,9 +2105,7 @@
   --shadow-color: var(--color-black);
   --card: oklch(0.2573 0.0861 281.2883);
   --card-foreground: oklch(0.9299 0.0334 272.7879);
-  --card-shadow:
-    0 1px 2px 0 color-mix(in oklab, var(--shadow-color) 25%, transparent),
-    0 2px 8px -2px color-mix(in oklab, var(--shadow-color) 25%, transparent);
+  --card-shadow: var(--shadow-xs);
   --popover: oklch(0.2573 0.0861 281.2883);
   --popover-foreground: oklch(0.9299 0.0334 272.7879);
   --popover-shadow:
@@ -2060,8 +2176,7 @@
   --shadow-color: var(--color-stone-950);
   --card: oklch(0.9498 0.05 86.8891);
   --card-foreground: oklch(0.4712 0 0);
-  --card-shadow: 0 1px 2px 0
-    color-mix(in oklab, var(--shadow-color) 5%, transparent);
+  --card-shadow: var(--shadow-xs);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.4712 0 0);
   --popover-shadow:
@@ -2124,9 +2239,7 @@
   --shadow-color: var(--color-black);
   --card: oklch(0.2902 0.0299 233.5352);
   --card-foreground: oklch(0.9306 0.0197 349.0785);
-  --card-shadow:
-    0 1px 2px 0 color-mix(in oklab, var(--shadow-color) 25%, transparent),
-    0 2px 8px -2px color-mix(in oklab, var(--shadow-color) 25%, transparent);
+  --card-shadow: var(--shadow-xs);
   --popover: oklch(0.2902 0.0299 233.5352);
   --popover-foreground: oklch(0.9306 0.0197 349.0785);
   --popover-shadow:
@@ -2198,8 +2311,7 @@
   --shadow-color: var(--color-stone-950);
   --card: oklch(0.9911 0 0);
   --card-foreground: oklch(0.2435 0 0);
-  --card-shadow: 0 1px 2px 0
-    color-mix(in oklab, var(--shadow-color) 5%, transparent);
+  --card-shadow: var(--shadow-xs);
   --popover: oklch(0.9911 0 0);
   --popover-foreground: oklch(0.2435 0 0);
   --popover-shadow:
@@ -2262,9 +2374,7 @@
   --shadow-color: var(--color-black);
   --card: oklch(0.2134 0 0);
   --card-foreground: oklch(0.9491 0 0);
-  --card-shadow:
-    0 1px 2px 0 color-mix(in oklab, var(--shadow-color) 25%, transparent),
-    0 2px 8px -2px color-mix(in oklab, var(--shadow-color) 25%, transparent);
+  --card-shadow: var(--shadow-xs);
   --popover: oklch(0.2134 0 0);
   --popover-foreground: oklch(0.9491 0 0);
   --popover-shadow:
@@ -2335,8 +2445,7 @@
   --shadow-color: var(--color-stone-950);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.3211 0 0);
-  --card-shadow: 0 1px 2px 0
-    color-mix(in oklab, var(--shadow-color) 5%, transparent);
+  --card-shadow: var(--shadow-xs);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.3211 0 0);
   --popover-shadow:
@@ -2399,9 +2508,7 @@
   --shadow-color: var(--color-black);
   --card: oklch(0.321 0.0078 223.6661);
   --card-foreground: oklch(0.9219 0 0);
-  --card-shadow:
-    0 1px 2px 0 color-mix(in oklab, var(--shadow-color) 25%, transparent),
-    0 2px 8px -2px color-mix(in oklab, var(--shadow-color) 25%, transparent);
+  --card-shadow: var(--shadow-xs);
   --popover: oklch(0.321 0.0078 223.6661);
   --popover-foreground: oklch(0.9219 0 0);
   --popover-shadow:
@@ -2472,8 +2579,7 @@
   --shadow-color: var(--color-stone-950);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.4355 0.043 279.325);
-  --card-shadow: 0 1px 2px 0
-    color-mix(in oklab, var(--shadow-color) 5%, transparent);
+  --card-shadow: var(--shadow-xs);
   --popover: oklch(0.8575 0.0145 268.4756);
   --popover-foreground: oklch(0.4355 0.043 279.325);
   --popover-shadow:
@@ -2536,9 +2642,7 @@
   --shadow-color: var(--color-black);
   --card: oklch(0.2429 0.0304 283.911);
   --card-foreground: oklch(0.8787 0.0426 272.2767);
-  --card-shadow:
-    0 1px 2px 0 color-mix(in oklab, var(--shadow-color) 25%, transparent),
-    0 2px 8px -2px color-mix(in oklab, var(--shadow-color) 25%, transparent);
+  --card-shadow: var(--shadow-xs);
   --popover: oklch(0.4037 0.032 280.152);
   --popover-foreground: oklch(0.8787 0.0426 272.2767);
   --popover-shadow:
@@ -2610,8 +2714,7 @@
   --shadow-color: var(--color-stone-950);
   --card: oklch(0.9818 0.0054 95.0986);
   --card-foreground: oklch(0.1908 0.002 106.5859);
-  --card-shadow: 0 1px 2px 0
-    color-mix(in oklab, var(--shadow-color) 5%, transparent);
+  --card-shadow: var(--shadow-xs);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.2671 0.0196 98.939);
   --popover-shadow:
@@ -2674,9 +2777,7 @@
   --shadow-color: var(--color-black);
   --card: oklch(0.2679 0.0036 106.6427);
   --card-foreground: oklch(0.9818 0.0054 95.0986);
-  --card-shadow:
-    0 1px 2px 0 color-mix(in oklab, var(--shadow-color) 25%, transparent),
-    0 2px 8px -2px color-mix(in oklab, var(--shadow-color) 25%, transparent);
+  --card-shadow: var(--shadow-xs);
   --popover: oklch(0.3085 0.0035 106.6039);
   --popover-foreground: oklch(0.9211 0.004 106.4781);
   --popover-shadow:
@@ -2747,8 +2848,7 @@
   --shadow-color: var(--color-stone-950);
   --card: oklch(0.9699 0.0013 106.4238);
   --card-foreground: oklch(0.2795 0.0368 260.031);
-  --card-shadow: 0 1px 2px 0
-    color-mix(in oklab, var(--shadow-color) 5%, transparent);
+  --card-shadow: var(--shadow-xs);
   --popover: oklch(0.9699 0.0013 106.4238);
   --popover-foreground: oklch(0.2795 0.0368 260.031);
   --popover-shadow:
@@ -2811,9 +2911,7 @@
   --shadow-color: var(--color-black);
   --card: oklch(0.2801 0.008 59.3379);
   --card-foreground: oklch(0.9288 0.0126 255.5078);
-  --card-shadow:
-    0 1px 2px 0 color-mix(in oklab, var(--shadow-color) 25%, transparent),
-    0 2px 8px -2px color-mix(in oklab, var(--shadow-color) 25%, transparent);
+  --card-shadow: var(--shadow-xs);
   --popover: oklch(0.2801 0.008 59.3379);
   --popover-foreground: oklch(0.9288 0.0126 255.5078);
   --popover-shadow:
@@ -2884,8 +2982,7 @@
   --shadow-color: var(--color-stone-950);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.2795 0.0368 260.031);
-  --card-shadow: 0 1px 2px 0
-    color-mix(in oklab, var(--shadow-color) 5%, transparent);
+  --card-shadow: var(--shadow-xs);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.2795 0.0368 260.031);
   --popover-shadow:
@@ -2948,9 +3045,7 @@
   --shadow-color: var(--color-black);
   --card: oklch(0.2795 0.0368 260.031);
   --card-foreground: oklch(0.9288 0.0126 255.5078);
-  --card-shadow:
-    0 1px 2px 0 color-mix(in oklab, var(--shadow-color) 25%, transparent),
-    0 2px 8px -2px color-mix(in oklab, var(--shadow-color) 25%, transparent);
+  --card-shadow: var(--shadow-xs);
   --popover: oklch(0.2795 0.0368 260.031);
   --popover-foreground: oklch(0.9288 0.0126 255.5078);
   --popover-shadow:
@@ -3021,8 +3116,7 @@
   --shadow-color: var(--color-stone-950);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.3015 0.0572 282.4176);
-  --card-shadow: 0 1px 2px 0
-    color-mix(in oklab, var(--shadow-color) 5%, transparent);
+  --card-shadow: var(--shadow-xs);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.3015 0.0572 282.4176);
   --popover-shadow:
@@ -3085,9 +3179,7 @@
   --shadow-color: var(--color-black);
   --card: oklch(0.2284 0.0384 282.9324);
   --card-foreground: oklch(0.9185 0.0257 285.8834);
-  --card-shadow:
-    0 1px 2px 0 color-mix(in oklab, var(--shadow-color) 25%, transparent),
-    0 2px 8px -2px color-mix(in oklab, var(--shadow-color) 25%, transparent);
+  --card-shadow: var(--shadow-xs);
   --popover: oklch(0.2284 0.0384 282.9324);
   --popover-foreground: oklch(0.9185 0.0257 285.8834);
   --popover-shadow:
@@ -3158,8 +3250,7 @@
   --shadow-color: var(--color-stone-950);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.1649 0.0352 281.8285);
-  --card-shadow: 0 1px 2px 0
-    color-mix(in oklab, var(--shadow-color) 5%, transparent);
+  --card-shadow: var(--shadow-xs);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.1649 0.0352 281.8285);
   --popover-shadow:
@@ -3222,9 +3313,7 @@
   --shadow-color: var(--color-black);
   --card: oklch(0.2542 0.0611 281.1423);
   --card-foreground: oklch(0.9513 0.0074 260.7315);
-  --card-shadow:
-    0 1px 2px 0 color-mix(in oklab, var(--shadow-color) 25%, transparent),
-    0 2px 8px -2px color-mix(in oklab, var(--shadow-color) 25%, transparent);
+  --card-shadow: var(--shadow-xs);
   --popover: oklch(0.2542 0.0611 281.1423);
   --popover-foreground: oklch(0.9513 0.0074 260.7315);
   --popover-shadow:
@@ -3295,8 +3384,7 @@
   --shadow-color: var(--color-stone-950);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.2101 0.0318 264.6645);
-  --card-shadow: 0 1px 2px 0
-    color-mix(in oklab, var(--shadow-color) 5%, transparent);
+  --card-shadow: var(--shadow-xs);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.2101 0.0318 264.6645);
   --popover-shadow:
@@ -3359,9 +3447,7 @@
   --shadow-color: var(--color-black);
   --card: oklch(0.1822 0 0);
   --card-foreground: oklch(0.8109 0 0);
-  --card-shadow:
-    0 1px 2px 0 color-mix(in oklab, var(--shadow-color) 25%, transparent),
-    0 2px 8px -2px color-mix(in oklab, var(--shadow-color) 25%, transparent);
+  --card-shadow: var(--shadow-xs);
   --popover: oklch(0.1797 0.0043 308.1928);
   --popover-foreground: oklch(0.8109 0 0);
   --popover-shadow:
@@ -3432,8 +3518,7 @@
   --shadow-color: var(--color-stone-950);
   --card: oklch(0.7572 0 0);
   --card-foreground: oklch(0.2393 0 0);
-  --card-shadow: 0 1px 2px 0
-    color-mix(in oklab, var(--shadow-color) 5%, transparent);
+  --card-shadow: var(--shadow-xs);
   --popover: oklch(0.7572 0 0);
   --popover-foreground: oklch(0.2393 0 0);
   --popover-shadow:
@@ -3496,9 +3581,7 @@
   --shadow-color: var(--color-black);
   --card: oklch(0.285 0 0);
   --card-foreground: oklch(0.9067 0 0);
-  --card-shadow:
-    0 1px 2px 0 color-mix(in oklab, var(--shadow-color) 25%, transparent),
-    0 2px 8px -2px color-mix(in oklab, var(--shadow-color) 25%, transparent);
+  --card-shadow: var(--shadow-xs);
   --popover: oklch(0.285 0 0);
   --popover-foreground: oklch(0.9067 0 0);
   --popover-shadow:
@@ -3569,8 +3652,7 @@
   --shadow-color: var(--color-stone-950);
   --card: oklch(0.9779 0.0042 56.3756);
   --card-foreground: oklch(0.2178 0 0);
-  --card-shadow: 0 1px 2px 0
-    color-mix(in oklab, var(--shadow-color) 5%, transparent);
+  --card-shadow: var(--shadow-xs);
   --popover: oklch(0.9779 0.0042 56.3756);
   --popover-foreground: oklch(0.2178 0 0);
   --popover-shadow:
@@ -3633,9 +3715,7 @@
   --shadow-color: var(--color-black);
   --card: oklch(0.2685 0.0063 34.2976);
   --card-foreground: oklch(0.9699 0.0013 106.4238);
-  --card-shadow:
-    0 1px 2px 0 color-mix(in oklab, var(--shadow-color) 25%, transparent),
-    0 2px 8px -2px color-mix(in oklab, var(--shadow-color) 25%, transparent);
+  --card-shadow: var(--shadow-xs);
   --popover: oklch(0.2685 0.0063 34.2976);
   --popover-foreground: oklch(0.9699 0.0013 106.4238);
   --popover-shadow:
@@ -3706,8 +3786,7 @@
   --shadow-color: var(--color-stone-950);
   --card: oklch(0.9702 0 0);
   --card-foreground: oklch(0.3211 0 0);
-  --card-shadow: 0 1px 2px 0
-    color-mix(in oklab, var(--shadow-color) 5%, transparent);
+  --card-shadow: var(--shadow-xs);
   --popover: oklch(0.9702 0 0);
   --popover-foreground: oklch(0.3211 0 0);
   --popover-shadow:
@@ -3770,9 +3849,7 @@
   --shadow-color: var(--color-black);
   --card: oklch(0.2435 0 0);
   --card-foreground: oklch(0.8853 0 0);
-  --card-shadow:
-    0 1px 2px 0 color-mix(in oklab, var(--shadow-color) 25%, transparent),
-    0 2px 8px -2px color-mix(in oklab, var(--shadow-color) 25%, transparent);
+  --card-shadow: var(--shadow-xs);
   --popover: oklch(0.2435 0 0);
   --popover-foreground: oklch(0.8853 0 0);
   --popover-shadow:
@@ -3842,8 +3919,7 @@
   --shadow-color: var(--color-stone-950);
   --card: oklch(0.8937 0.0395 87.5676);
   --card-foreground: oklch(0.4265 0.031 59.2153);
-  --card-shadow: 0 1px 2px 0
-    color-mix(in oklab, var(--shadow-color) 5%, transparent);
+  --card-shadow: var(--shadow-xs);
   --popover: oklch(0.9378 0.0331 89.8515);
   --popover-foreground: oklch(0.4265 0.031 59.2153);
   --popover-shadow:
@@ -3906,9 +3982,7 @@
   --shadow-color: var(--color-black);
   --card: oklch(0.3583 0.0165 82.3257);
   --card-foreground: oklch(0.9217 0.0235 82.1191);
-  --card-shadow:
-    0 1px 2px 0 color-mix(in oklab, var(--shadow-color) 25%, transparent),
-    0 2px 8px -2px color-mix(in oklab, var(--shadow-color) 25%, transparent);
+  --card-shadow: var(--shadow-xs);
   --popover: oklch(0.3583 0.0165 82.3257);
   --popover-foreground: oklch(0.9217 0.0235 82.1191);
   --popover-shadow:
@@ -3979,8 +4053,7 @@
   --shadow-color: var(--color-stone-950);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.3211 0 0);
-  --card-shadow: 0 1px 2px 0
-    color-mix(in oklab, var(--shadow-color) 5%, transparent);
+  --card-shadow: var(--shadow-xs);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.3211 0 0);
   --popover-shadow:
@@ -4043,9 +4116,7 @@
   --shadow-color: var(--color-black);
   --card: oklch(0.321 0.0078 223.6661);
   --card-foreground: oklch(0.9219 0 0);
-  --card-shadow:
-    0 1px 2px 0 color-mix(in oklab, var(--shadow-color) 25%, transparent),
-    0 2px 8px -2px color-mix(in oklab, var(--shadow-color) 25%, transparent);
+  --card-shadow: var(--shadow-xs);
   --popover: oklch(0.321 0.0078 223.6661);
   --popover-foreground: oklch(0.9219 0 0);
   --popover-shadow:
@@ -4116,8 +4187,7 @@
   --shadow-color: var(--color-stone-950);
   --card: oklch(0.9529 0.0146 102.4597);
   --card-foreground: oklch(0.4063 0.0255 40.3627);
-  --card-shadow: 0 1px 2px 0
-    color-mix(in oklab, var(--shadow-color) 5%, transparent);
+  --card-shadow: var(--shadow-xs);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.4063 0.0255 40.3627);
   --popover-shadow:
@@ -4180,9 +4250,7 @@
   --shadow-color: var(--color-black);
   --card: oklch(0.3291 0.0156 50.8936);
   --card-foreground: oklch(0.9529 0.0146 102.4597);
-  --card-shadow:
-    0 1px 2px 0 color-mix(in oklab, var(--shadow-color) 25%, transparent),
-    0 2px 8px -2px color-mix(in oklab, var(--shadow-color) 25%, transparent);
+  --card-shadow: var(--shadow-xs);
   --popover: oklch(0.3291 0.0156 50.8936);
   --popover-foreground: oklch(0.9529 0.0146 102.4597);
   --popover-shadow:
@@ -4253,8 +4321,7 @@
   --shadow-color: var(--color-stone-950);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.3211 0 0);
-  --card-shadow: 0 1px 2px 0
-    color-mix(in oklab, var(--shadow-color) 5%, transparent);
+  --card-shadow: var(--shadow-xs);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.3211 0 0);
   --popover-shadow:
@@ -4317,9 +4384,7 @@
   --shadow-color: var(--color-black);
   --card: oklch(0.2686 0 0);
   --card-foreground: oklch(0.9219 0 0);
-  --card-shadow:
-    0 1px 2px 0 color-mix(in oklab, var(--shadow-color) 25%, transparent),
-    0 2px 8px -2px color-mix(in oklab, var(--shadow-color) 25%, transparent);
+  --card-shadow: var(--shadow-xs);
   --popover: oklch(0.2686 0 0);
   --popover-foreground: oklch(0.9219 0 0);
   --popover-shadow:
@@ -4390,8 +4455,7 @@
   --shadow-color: var(--color-stone-950);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.1448 0 0);
-  --card-shadow: 0 1px 2px 0
-    color-mix(in oklab, var(--shadow-color) 5%, transparent);
+  --card-shadow: var(--shadow-xs);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.1448 0 0);
   --popover-shadow:
@@ -4454,9 +4518,7 @@
   --shadow-color: var(--color-black);
   --card: oklch(0.2134 0 0);
   --card-foreground: oklch(0.9851 0 0);
-  --card-shadow:
-    0 1px 2px 0 color-mix(in oklab, var(--shadow-color) 25%, transparent),
-    0 2px 8px -2px color-mix(in oklab, var(--shadow-color) 25%, transparent);
+  --card-shadow: var(--shadow-xs);
   --popover: oklch(0.2686 0 0);
   --popover-foreground: oklch(0.9851 0 0);
   --popover-shadow:
@@ -4527,8 +4589,7 @@
   --shadow-color: var(--color-stone-950);
   --card: oklch(0.9711 0.0074 80.7211);
   --card-foreground: oklch(0.3 0.0358 30.2042);
-  --card-shadow: 0 1px 2px 0
-    color-mix(in oklab, var(--shadow-color) 5%, transparent);
+  --card-shadow: var(--shadow-xs);
   --popover: oklch(0.9711 0.0074 80.7211);
   --popover-foreground: oklch(0.3 0.0358 30.2042);
   --popover-shadow:
@@ -4591,9 +4652,7 @@
   --shadow-color: var(--color-black);
   --card: oklch(0.3327 0.0271 146.9867);
   --card-foreground: oklch(0.9423 0.0097 72.6595);
-  --card-shadow:
-    0 1px 2px 0 color-mix(in oklab, var(--shadow-color) 25%, transparent),
-    0 2px 8px -2px color-mix(in oklab, var(--shadow-color) 25%, transparent);
+  --card-shadow: var(--shadow-xs);
   --popover: oklch(0.3327 0.0271 146.9867);
   --popover-foreground: oklch(0.9423 0.0097 72.6595);
   --popover-shadow:
@@ -4664,8 +4723,7 @@
   --shadow-color: var(--color-stone-950);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0 0 0);
-  --card-shadow: 0 1px 2px 0
-    color-mix(in oklab, var(--shadow-color) 5%, transparent);
+  --card-shadow: var(--shadow-xs);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0 0 0);
   --popover-shadow:
@@ -4728,9 +4786,7 @@
   --shadow-color: var(--color-black);
   --card: oklch(0.3211 0 0);
   --card-foreground: oklch(1 0 0);
-  --card-shadow:
-    0 1px 2px 0 color-mix(in oklab, var(--shadow-color) 25%, transparent),
-    0 2px 8px -2px color-mix(in oklab, var(--shadow-color) 25%, transparent);
+  --card-shadow: var(--shadow-xs);
   --popover: oklch(0.3211 0 0);
   --popover-foreground: oklch(1 0 0);
   --popover-shadow:
@@ -4801,8 +4857,7 @@
   --shadow-color: var(--color-stone-950);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.3211 0 0);
-  --card-shadow: 0 1px 2px 0
-    color-mix(in oklab, var(--shadow-color) 5%, transparent);
+  --card-shadow: var(--shadow-xs);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.3211 0 0);
   --popover-shadow:
@@ -4865,9 +4920,7 @@
   --shadow-color: var(--color-black);
   --card: oklch(0.321 0.0078 223.6661);
   --card-foreground: oklch(0.9219 0 0);
-  --card-shadow:
-    0 1px 2px 0 color-mix(in oklab, var(--shadow-color) 25%, transparent),
-    0 2px 8px -2px color-mix(in oklab, var(--shadow-color) 25%, transparent);
+  --card-shadow: var(--shadow-xs);
   --popover: oklch(0.321 0.0078 223.6661);
   --popover-foreground: oklch(0.9219 0 0);
   --popover-shadow:
@@ -4939,8 +4992,7 @@
   --shadow-color: var(--color-stone-950);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.3485 0 0);
-  --card-shadow: 0 1px 2px 0
-    color-mix(in oklab, var(--shadow-color) 5%, transparent);
+  --card-shadow: var(--shadow-xs);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.3485 0 0);
   --popover-shadow:
@@ -5003,9 +5055,7 @@
   --shadow-color: var(--color-black);
   --card: oklch(0.3211 0 0);
   --card-foreground: oklch(0.8945 0 0);
-  --card-shadow:
-    0 1px 2px 0 color-mix(in oklab, var(--shadow-color) 25%, transparent),
-    0 2px 8px -2px color-mix(in oklab, var(--shadow-color) 25%, transparent);
+  --card-shadow: var(--shadow-xs);
   --popover: oklch(0.3211 0 0);
   --popover-foreground: oklch(0.8945 0 0);
   --popover-shadow:
@@ -5076,8 +5126,7 @@
   --shadow-color: var(--color-stone-950);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.3729 0.0306 259.7328);
-  --card-shadow: 0 1px 2px 0
-    color-mix(in oklab, var(--shadow-color) 5%, transparent);
+  --card-shadow: var(--shadow-xs);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.3729 0.0306 259.7328);
   --popover-shadow:
@@ -5140,9 +5189,7 @@
   --shadow-color: var(--color-black);
   --card: oklch(0.2795 0.0368 260.031);
   --card-foreground: oklch(0.8717 0.0093 258.3382);
-  --card-shadow:
-    0 1px 2px 0 color-mix(in oklab, var(--shadow-color) 25%, transparent),
-    0 2px 8px -2px color-mix(in oklab, var(--shadow-color) 25%, transparent);
+  --card-shadow: var(--shadow-xs);
   --popover: oklch(0.2795 0.0368 260.031);
   --popover-foreground: oklch(0.8717 0.0093 258.3382);
   --popover-shadow:
@@ -5213,8 +5260,7 @@
   --shadow-color: var(--color-stone-950);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.3729 0.0306 259.7328);
-  --card-shadow: 0 1px 2px 0
-    color-mix(in oklab, var(--shadow-color) 5%, transparent);
+  --card-shadow: var(--shadow-xs);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.3729 0.0306 259.7328);
   --popover-shadow:
@@ -5277,9 +5323,7 @@
   --shadow-color: var(--color-black);
   --card: oklch(0.2805 0.0309 307.2326);
   --card-foreground: oklch(0.9299 0.0334 272.7879);
-  --card-shadow:
-    0 1px 2px 0 color-mix(in oklab, var(--shadow-color) 25%, transparent),
-    0 2px 8px -2px color-mix(in oklab, var(--shadow-color) 25%, transparent);
+  --card-shadow: var(--shadow-xs);
   --popover: oklch(0.2805 0.0309 307.2326);
   --popover-foreground: oklch(0.9299 0.0334 272.7879);
   --popover-shadow:
@@ -5350,8 +5394,7 @@
   --shadow-color: var(--color-stone-950);
   --card: oklch(0.9724 0.0053 197.0692);
   --card-foreground: oklch(0.3772 0.0619 212.664);
-  --card-shadow: 0 1px 2px 0
-    color-mix(in oklab, var(--shadow-color) 5%, transparent);
+  --card-shadow: var(--shadow-xs);
   --popover: oklch(0.9724 0.0053 197.0692);
   --popover-foreground: oklch(0.3772 0.0619 212.664);
   --popover-shadow:
@@ -5414,9 +5457,7 @@
   --shadow-color: var(--color-black);
   --card: oklch(0.2293 0.0276 216.0674);
   --card-foreground: oklch(0.852 0.1269 195.0354);
-  --card-shadow:
-    0 1px 2px 0 color-mix(in oklab, var(--shadow-color) 25%, transparent),
-    0 2px 8px -2px color-mix(in oklab, var(--shadow-color) 25%, transparent);
+  --card-shadow: var(--shadow-xs);
   --popover: oklch(0.2293 0.0276 216.0674);
   --popover-foreground: oklch(0.852 0.1269 195.0354);
   --popover-shadow:
@@ -5487,8 +5528,7 @@
   --shadow-color: var(--color-stone-950);
   --card: oklch(0.9837 0.0107 339.3288);
   --card-foreground: oklch(0.4426 0.1653 352.3762);
-  --card-shadow: 0 1px 2px 0
-    color-mix(in oklab, var(--shadow-color) 5%, transparent);
+  --card-shadow: var(--shadow-xs);
   --popover: oklch(0.9837 0.0107 339.3288);
   --popover-foreground: oklch(0.4426 0.1653 352.3762);
   --popover-shadow:
@@ -5551,9 +5591,7 @@
   --shadow-color: var(--color-black);
   --card: oklch(0.2398 0.0661 313.2337);
   --card-foreground: oklch(0.8624 0.1307 326.6356);
-  --card-shadow:
-    0 1px 2px 0 color-mix(in oklab, var(--shadow-color) 25%, transparent),
-    0 2px 8px -2px color-mix(in oklab, var(--shadow-color) 25%, transparent);
+  --card-shadow: var(--shadow-xs);
   --popover: oklch(0.2398 0.0661 313.2337);
   --popover-foreground: oklch(0.8624 0.1307 326.6356);
   --popover-shadow:
@@ -5624,8 +5662,7 @@
   --shadow-color: var(--color-stone-950);
   --card: oklch(0.9306 0.026 92.402);
   --card-foreground: oklch(0.3092 0.0518 219.6516);
-  --card-shadow: 0 1px 2px 0
-    color-mix(in oklab, var(--shadow-color) 5%, transparent);
+  --card-shadow: var(--shadow-xs);
   --popover: oklch(0.9306 0.026 92.402);
   --popover-foreground: oklch(0.3092 0.0518 219.6516);
   --popover-shadow:
@@ -5688,9 +5725,7 @@
   --shadow-color: var(--color-black);
   --card: oklch(0.3092 0.0518 219.6516);
   --card-foreground: oklch(0.6979 0.0159 196.794);
-  --card-shadow:
-    0 1px 2px 0 color-mix(in oklab, var(--shadow-color) 25%, transparent),
-    0 2px 8px -2px color-mix(in oklab, var(--shadow-color) 25%, transparent);
+  --card-shadow: var(--shadow-xs);
   --popover: oklch(0.3092 0.0518 219.6516);
   --popover-foreground: oklch(0.6979 0.0159 196.794);
   --popover-shadow:
@@ -5761,8 +5796,7 @@
   --shadow-color: var(--color-stone-950);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.2417 0.0298 269.8827);
-  --card-shadow: 0 1px 2px 0
-    color-mix(in oklab, var(--shadow-color) 5%, transparent);
+  --card-shadow: var(--shadow-xs);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.2417 0.0298 269.8827);
   --popover-shadow:
@@ -5825,9 +5859,7 @@
   --shadow-color: var(--color-black);
   --card: oklch(0.1822 0 0);
   --card-foreground: oklch(0.9702 0 0);
-  --card-shadow:
-    0 1px 2px 0 color-mix(in oklab, var(--shadow-color) 25%, transparent),
-    0 2px 8px -2px color-mix(in oklab, var(--shadow-color) 25%, transparent);
+  --card-shadow: var(--shadow-xs);
   --popover: oklch(0.1822 0 0);
   --popover-foreground: oklch(0.9702 0 0);
   --popover-shadow:
@@ -5898,8 +5930,7 @@
   --shadow-color: var(--color-stone-950);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0 0 0);
-  --card-shadow: 0 1px 2px 0
-    color-mix(in oklab, var(--shadow-color) 5%, transparent);
+  --card-shadow: var(--shadow-xs);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0 0 0);
   --popover-shadow:
@@ -5962,9 +5993,7 @@
   --shadow-color: var(--color-black);
   --card: oklch(0.2455 0.0217 257.2823);
   --card-foreground: oklch(1 0 0);
-  --card-shadow:
-    0 1px 2px 0 color-mix(in oklab, var(--shadow-color) 25%, transparent),
-    0 2px 8px -2px color-mix(in oklab, var(--shadow-color) 25%, transparent);
+  --card-shadow: var(--shadow-xs);
   --popover: oklch(0.2455 0.0217 257.2823);
   --popover-foreground: oklch(1 0 0);
   --popover-shadow:
@@ -6035,8 +6064,7 @@
   --shadow-color: var(--color-stone-950);
   --card: oklch(0.9686 0.0091 78.2818);
   --card-foreground: oklch(0.366 0.0251 49.6085);
-  --card-shadow: 0 1px 2px 0
-    color-mix(in oklab, var(--shadow-color) 5%, transparent);
+  --card-shadow: var(--shadow-xs);
   --popover: oklch(0.9686 0.0091 78.2818);
   --popover-foreground: oklch(0.366 0.0251 49.6085);
   --popover-shadow:
@@ -6099,9 +6127,7 @@
   --shadow-color: var(--color-black);
   --card: oklch(0.2685 0.0063 34.2976);
   --card-foreground: oklch(0.9699 0.0013 106.4238);
-  --card-shadow:
-    0 1px 2px 0 color-mix(in oklab, var(--shadow-color) 25%, transparent),
-    0 2px 8px -2px color-mix(in oklab, var(--shadow-color) 25%, transparent);
+  --card-shadow: var(--shadow-xs);
   --popover: oklch(0.2685 0.0063 34.2976);
   --popover-foreground: oklch(0.9699 0.0013 106.4238);
   --popover-shadow:
@@ -6172,8 +6198,7 @@
   --shadow-color: var(--color-stone-950);
   --card: oklch(0.9341 0.0132 251.5628);
   --card-foreground: oklch(0.2558 0.0433 268.0662);
-  --card-shadow: 0 1px 2px 0
-    color-mix(in oklab, var(--shadow-color) 5%, transparent);
+  --card-shadow: var(--shadow-xs);
   --popover: oklch(0.9856 0.0278 98.054);
   --popover-foreground: oklch(0.2558 0.0433 268.0662);
   --popover-shadow:
@@ -6236,9 +6261,7 @@
   --shadow-color: var(--color-black);
   --card: oklch(0.2703 0.0407 281.3036);
   --card-foreground: oklch(0.9366 0.0129 266.6974);
-  --card-shadow:
-    0 1px 2px 0 color-mix(in oklab, var(--shadow-color) 25%, transparent),
-    0 2px 8px -2px color-mix(in oklab, var(--shadow-color) 25%, transparent);
+  --card-shadow: var(--shadow-xs);
   --popover: oklch(0.2703 0.0407 281.3036);
   --popover-foreground: oklch(0.9097 0.144 95.112);
   --popover-shadow:
@@ -6309,8 +6332,7 @@
   --shadow-color: var(--color-stone-950);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.3353 0.0132 2.7676);
-  --card-shadow: 0 1px 2px 0
-    color-mix(in oklab, var(--shadow-color) 5%, transparent);
+  --card-shadow: var(--shadow-xs);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.3353 0.0132 2.7676);
   --popover-shadow:
@@ -6373,9 +6395,7 @@
   --shadow-color: var(--color-black);
   --card: oklch(0.3184 0.0176 341.4465);
   --card-foreground: oklch(0.9397 0.0119 51.3156);
-  --card-shadow:
-    0 1px 2px 0 color-mix(in oklab, var(--shadow-color) 25%, transparent),
-    0 2px 8px -2px color-mix(in oklab, var(--shadow-color) 25%, transparent);
+  --card-shadow: var(--shadow-xs);
   --popover: oklch(0.3184 0.0176 341.4465);
   --popover-foreground: oklch(0.9397 0.0119 51.3156);
   --popover-shadow:
@@ -6447,8 +6467,7 @@
   --shadow-color: var(--color-stone-950);
   --card: oklch(0.9911 0 0);
   --card-foreground: oklch(0.2046 0 0);
-  --card-shadow: 0 1px 2px 0
-    color-mix(in oklab, var(--shadow-color) 5%, transparent);
+  --card-shadow: var(--shadow-xs);
   --popover: oklch(0.9911 0 0);
   --popover-foreground: oklch(0.4386 0 0);
   --popover-shadow:
@@ -6511,9 +6530,7 @@
   --shadow-color: var(--color-black);
   --card: oklch(0.2046 0 0);
   --card-foreground: oklch(0.9288 0.0126 255.5078);
-  --card-shadow:
-    0 1px 2px 0 color-mix(in oklab, var(--shadow-color) 25%, transparent),
-    0 2px 8px -2px color-mix(in oklab, var(--shadow-color) 25%, transparent);
+  --card-shadow: var(--shadow-xs);
   --popover: oklch(0.2603 0 0);
   --popover-foreground: oklch(0.7348 0 0);
   --popover-shadow:
@@ -6585,8 +6602,7 @@
   --shadow-color: var(--color-stone-950);
   --card: oklch(0.9754 0.0084 325.6414);
   --card-foreground: oklch(0.3257 0.1161 325.0372);
-  --card-shadow: 0 1px 2px 0
-    color-mix(in oklab, var(--shadow-color) 5%, transparent);
+  --card-shadow: var(--shadow-xs);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.3257 0.1161 325.0372);
   --popover-shadow:
@@ -6649,9 +6665,7 @@
   --shadow-color: var(--color-black);
   --card: oklch(0.2803 0.0232 307.5413);
   --card-foreground: oklch(0.8456 0.0302 341.4597);
-  --card-shadow:
-    0 1px 2px 0 color-mix(in oklab, var(--shadow-color) 25%, transparent),
-    0 2px 8px -2px color-mix(in oklab, var(--shadow-color) 25%, transparent);
+  --card-shadow: var(--shadow-xs);
   --popover: oklch(0.1548 0.0132 338.9015);
   --popover-foreground: oklch(0.9647 0.0091 341.8035);
   --popover-shadow:
@@ -6722,8 +6736,7 @@
   --shadow-color: var(--color-stone-950);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.3211 0 0);
-  --card-shadow: 0 1px 2px 0
-    color-mix(in oklab, var(--shadow-color) 5%, transparent);
+  --card-shadow: var(--shadow-xs);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.3211 0 0);
   --popover-shadow:
@@ -6786,9 +6799,7 @@
   --shadow-color: var(--color-black);
   --card: oklch(0.3106 0.0301 268.6365);
   --card-foreground: oklch(0.9219 0 0);
-  --card-shadow:
-    0 1px 2px 0 color-mix(in oklab, var(--shadow-color) 25%, transparent),
-    0 2px 8px -2px color-mix(in oklab, var(--shadow-color) 25%, transparent);
+  --card-shadow: var(--shadow-xs);
   --popover: oklch(0.29 0.0249 268.3986);
   --popover-foreground: oklch(0.9219 0 0);
   --popover-shadow:
@@ -6859,8 +6870,7 @@
   --shadow-color: var(--color-stone-950);
   --card: oklch(0.9784 0.0011 197.1387);
   --card-foreground: oklch(0.1884 0.0128 248.5103);
-  --card-shadow: 0 1px 2px 0
-    color-mix(in oklab, var(--shadow-color) 5%, transparent);
+  --card-shadow: var(--shadow-xs);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.1884 0.0128 248.5103);
   --popover-shadow:
@@ -6923,9 +6933,7 @@
   --shadow-color: var(--color-black);
   --card: oklch(0.2097 0.008 274.5332);
   --card-foreground: oklch(0.8853 0 0);
-  --card-shadow:
-    0 1px 2px 0 color-mix(in oklab, var(--shadow-color) 25%, transparent),
-    0 2px 8px -2px color-mix(in oklab, var(--shadow-color) 25%, transparent);
+  --card-shadow: var(--shadow-xs);
   --popover: oklch(0 0 0);
   --popover-foreground: oklch(0.9328 0.0025 228.7857);
   --popover-shadow:
@@ -6996,8 +7004,7 @@
   --shadow-color: var(--color-stone-950);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0 0 0);
-  --card-shadow: 0 1px 2px 0
-    color-mix(in oklab, var(--shadow-color) 5%, transparent);
+  --card-shadow: var(--shadow-xs);
   --popover: oklch(0.99 0 0);
   --popover-foreground: oklch(0 0 0);
   --popover-shadow:
@@ -7060,9 +7067,7 @@
   --shadow-color: var(--color-black);
   --card: oklch(0.14 0 0);
   --card-foreground: oklch(1 0 0);
-  --card-shadow:
-    0 1px 2px 0 color-mix(in oklab, var(--shadow-color) 25%, transparent),
-    0 2px 8px -2px color-mix(in oklab, var(--shadow-color) 25%, transparent);
+  --card-shadow: var(--shadow-xs);
   --popover: oklch(0.18 0 0);
   --popover-foreground: oklch(1 0 0);
   --popover-shadow:
@@ -7133,8 +7138,7 @@
   --shadow-color: var(--color-stone-950);
   --card: oklch(0.9914 0.0098 87.4695);
   --card-foreground: oklch(0.376 0.0225 64.3434);
-  --card-shadow: 0 1px 2px 0
-    color-mix(in oklab, var(--shadow-color) 5%, transparent);
+  --card-shadow: var(--shadow-xs);
   --popover: oklch(0.9914 0.0098 87.4695);
   --popover-foreground: oklch(0.376 0.0225 64.3434);
   --popover-shadow:
@@ -7197,9 +7201,7 @@
   --shadow-color: var(--color-black);
   --card: oklch(0.3237 0.0155 59.0603);
   --card-foreground: oklch(0.9239 0.019 83.0636);
-  --card-shadow:
-    0 1px 2px 0 color-mix(in oklab, var(--shadow-color) 25%, transparent),
-    0 2px 8px -2px color-mix(in oklab, var(--shadow-color) 25%, transparent);
+  --card-shadow: var(--shadow-xs);
   --popover: oklch(0.3237 0.0155 59.0603);
   --popover-foreground: oklch(0.9239 0.019 83.0636);
   --popover-shadow:
@@ -7271,8 +7273,7 @@
   --shadow-color: var(--color-stone-950);
   --card: oklch(0.994 0 0);
   --card-foreground: oklch(0 0 0);
-  --card-shadow: 0 1px 2px 0
-    color-mix(in oklab, var(--shadow-color) 5%, transparent);
+  --card-shadow: var(--shadow-xs);
   --popover: oklch(0.9911 0 0);
   --popover-foreground: oklch(0 0 0);
   --popover-shadow:
@@ -7335,9 +7336,7 @@
   --shadow-color: var(--color-black);
   --card: oklch(0.2568 0.0076 274.6528);
   --card-foreground: oklch(0.9551 0 0);
-  --card-shadow:
-    0 1px 2px 0 color-mix(in oklab, var(--shadow-color) 25%, transparent),
-    0 2px 8px -2px color-mix(in oklab, var(--shadow-color) 25%, transparent);
+  --card-shadow: var(--shadow-xs);
   --popover: oklch(0.2568 0.0076 274.6528);
   --popover-foreground: oklch(0.9551 0 0);
   --popover-shadow:

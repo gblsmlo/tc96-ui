@@ -31,7 +31,7 @@ A component reads the shadow of its surface with a typed value, so tailwind-merg
 <div className="rounded-lg border bg-card text-card-foreground shadow-(shadow:--card-shadow)" />
 ```
 
-Every surface shadow is drawn in shadow-color, a token per mode, so a theme can tint all of them at once. A shadow that reads on a light page disappears on a dark one, so the dark values are several times stronger. Content takes the foreground of the surface it sits on; text in another color, such as destructive text on a card, reads its own token and must keep its contrast with that surface.
+card-shadow is an alias of Tailwind's shadow-xs, the same in every theme and mode. The other surface shadows are drawn in shadow-color, a token per mode, so a theme can tint them at once; a shadow that reads on a light page disappears on a dark one, so their dark values are several times stronger. Content takes the foreground of the surface it sits on; text in another color, such as destructive text on a card, reads its own token and must keep its contrast with that surface.
 
 ## Rule
 
