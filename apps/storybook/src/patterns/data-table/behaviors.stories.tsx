@@ -16,7 +16,6 @@ import {
   DataTableCanvas,
   FilteredMembersTable,
   InventoryTable,
-  LEDGER_PAGE_SIZE,
   LedgerTable,
   MembersTable,
   type MembersTableProps,
@@ -36,6 +35,10 @@ interface BehaviorsArgs extends Required<MembersTableProps> {
   onOpen: (task: Task) => void
   onRowMove: (move: DataTableRowMove) => void
 }
+import {
+  LEDGER_PAGE_SIZE,
+  pagedLedgerStory,
+} from '../collection/fixtures/ledger.ts'
 
 const meta = preview.type<{ args: BehaviorsArgs }>().meta({
   args: {
@@ -239,6 +242,7 @@ export const EndReachedStaysQuietAwayFromTheEnd = meta.story({
 })
 
 export const EndReachedFiresOncePerDataLength = meta.story({
+  ...pagedLedgerStory,
   render: ({ onEndReached }) => (
     <LedgerTable loadMore onEndReached={onEndReached} />
   ),

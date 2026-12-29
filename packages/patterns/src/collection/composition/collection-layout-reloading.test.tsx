@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, test } from 'bun:test'
+import { afterEach, describe, expect, jest, test } from 'bun:test'
 
 await import('../test/dom')
 
@@ -72,6 +72,8 @@ const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
 describe('useDelayedBusy', () => {
   const timing = { delayMs: 40, minDurationMs: 80 }
 
+  afterEach(() => jest.useRealTimers())
+
   test('stays false when the busy time ends before the delay', async () => {
     const hook = renderHook(({ busy }) => useDelayedBusy(busy, timing), {
       initialProps: { busy: true },
@@ -84,15 +86,18 @@ describe('useDelayedBusy', () => {
     expect(hook.result.current).toBe(false)
   })
 
-  test('once shown, stays shown for the minimum even when busy ends', async () => {
+  test('once shown, stays shown for the minimum even when busy ends', () => {
+    jest.useFakeTimers()
     const hook = renderHook(({ busy }) => useDelayedBusy(busy, timing), {
       initialProps: { busy: true },
     })
-    await waitFor(() => expect(hook.result.current).toBe(true))
+    act(() => jest.advanceTimersByTime(timing.delayMs))
+    expect(hook.result.current).toBe(true)
 
     hook.rerender({ busy: false })
-    await act(() => sleep(20))
+    act(() => jest.advanceTimersByTime(timing.minDurationMs - 1))
     expect(hook.result.current).toBe(true)
-    await waitFor(() => expect(hook.result.current).toBe(false))
+    act(() => jest.advanceTimersByTime(1))
+    expect(hook.result.current).toBe(false)
   })
 })

@@ -1,5 +1,20 @@
 # @tc96/ui
 
+## 0.43.0
+
+### Minor Changes
+
+- 7e0e88c: `CollectionFavoriteMark`, the star after the title of a record in a `Collection`. With `onFavoriteChange` it is a button: filled and always visible on a favorite, shown on the others while the row is hovered or focused. Without it, it is a filled star on a favorite and nothing on the others. `Collection` reports the change as the `favorite` or `unfavorite` action; the app stores it.
+- 7dbfa6b: `Collection` takes the favorite and the pin of a record from its definition: `record.favorite` and `record.pin`, each with the boolean `field` that holds it and an optional `when`. The collection adds the actions (in the selection bar of the table, the data grid and the list, before More actions, and in the menu of a kanban or gallery card), the Favorites view at the end of the view switcher (`state.view` is `'favorite'`, with `counts.favorite`; a definition without fixed views gets a Favorites filter in the display menu instead), the texts, and the `marks` each cell and record renderer places after the title. A pinned row stays under the table header, a pinned kanban card at the top of its column and a pinned gallery card in the first cells of the grid. `KanbanView` and `GalleryView` take `getRecordPinned`, and `CollectionPinMark` joins `CollectionFavoriteMark`. The app stores both fields.
+- 6a3dbc6: **Breaking, in `tc96 add`:** `documents-1` and `documents-2` no longer draw the strip of pinned documents above the gallery cards, because the pinned cards now stay in place in the gallery itself. The `pinnedRecords` prop, `DocumentsPinned`, `DocumentsPinnedProps` and the `unpinRecord` text are gone: remove the prop and put the pinned records first in `records`. Installed copies do not change.
+- d7335e6: **Breaking:** the gallery has no selection. In `Collection`, a gallery renderer no longer gets `onSelectedChange`, `selected` is always `false` and the selection bar is not drawn; the menu of each card (`rowMenu`) offers every action, those with `on: 'selection'` included, so a gallery card must place `rowMenu`. `GalleryView` no longer draws a ring around a card with `data-state="selected"`. The cards of `documents-1` and `documents-2` lose the select box, and `documents2Definition` no longer sets `selection`.
+- 53836c9: Four widgets to log worked hours enter the catalog: `timesheet-widget-1` (through the day, with a timer or a typed duration), `timesheet-widget-2` (the whole week as a grid), `timesheet-widget-3` (the time on one task) and `timesheet-widget-4` (the running timer in one line, for the bar of an app).
+
+### Patch Changes
+
+- 57a2100: `Collection` keeps the keyboard focus on a control inside a table cell, and on the row menu button, when new `records`, `catalogs` or `parts.options` arrive. Before, both tables remounted every cell.
+- 29c027a: `DataTable` no longer shows the scrolling rows through a 1px gap above and below the rows `getRowSticky` keeps under the header.
+
 ## 0.42.0
 
 ### Minor Changes

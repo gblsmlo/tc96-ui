@@ -16,8 +16,8 @@ import {
 import { Separator } from '@tc96/primitives/separator'
 import { Text } from '@tc96/primitives/text'
 import { cn } from '@tc96/utils'
-import { useEffect, useState } from 'react'
-import { sleep } from '../../test-utils/sleep'
+import { useState } from 'react'
+import { useMockedRecords } from '../../mocks/mocked-records.ts'
 import {
   type CollectionItem,
   collectionItems,
@@ -29,6 +29,7 @@ import {
 } from '../collection/fixtures/document-renderers'
 import {
   createDocumentCollection,
+  type DocumentRecord,
   initialDocuments,
 } from '../collection/fixtures/documents'
 import { RecordsPager } from '../collection/fixtures/records-pager'
@@ -57,7 +58,7 @@ export const galleryArgs: GalleryStoryArgs = {
   titleLines: 1,
 }
 
-export const LOAD_DELAY = 2000
+export const documentsPath = '/patterns/documents'
 
 export const GalleryCanvas: Decorator = (Story) => (
   <div className="w-full max-w-5xl min-w-0 p-4">
@@ -77,23 +78,6 @@ export const galleryIn = (canvasElement: HTMLElement) => {
   )
   if (!gallery) throw new Error('The story did not render the gallery.')
   return gallery
-}
-
-function useSimulatedLoading(delay: number | undefined) {
-  const [loading, setLoading] = useState(delay !== undefined)
-
-  useEffect(() => {
-    if (delay === undefined) return
-    let active = true
-    sleep(delay).then(() => {
-      if (active) setLoading(false)
-    })
-    return () => {
-      active = false
-    }
-  }, [delay])
-
-  return loading
 }
 
 type CardControls = Pick<
@@ -243,13 +227,18 @@ const noActions: DocumentActions = {
   onTogglePin: ignore,
 }
 
+const noDocuments: readonly DocumentRecord[] = []
+
 export function DocumentsGallery({
-  loadingFor,
-}: Readonly<{ loadingFor?: number }>) {
-  const loading = useSimulatedLoading(loadingFor)
+  fetched = false,
+}: Readonly<{ fetched?: boolean }>) {
+  const { loading, records } = useMockedRecords(documentsPath, {
+    initial: fetched ? undefined : initialDocuments,
+    pending: noDocuments,
+  })
   const [page, setPage] = useState(1)
-  const pageCount = Math.ceil(initialDocuments.length / DOCUMENTS_PAGE_SIZE)
-  const pageOfDocuments = initialDocuments.slice(
+  const pageCount = Math.ceil(records.length / DOCUMENTS_PAGE_SIZE)
+  const pageOfDocuments = records.slice(
     (page - 1) * DOCUMENTS_PAGE_SIZE,
     page * DOCUMENTS_PAGE_SIZE,
   )

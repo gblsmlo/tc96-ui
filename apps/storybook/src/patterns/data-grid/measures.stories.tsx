@@ -9,14 +9,15 @@ import {
   textStartOf,
 } from '../../test-utils/edges'
 import { metaComponent } from '../../test-utils/meta-component'
+import { tasksPath } from '../collection/fixtures/mocked-tasks.ts'
 import { initialTasks } from '../collection/fixtures/tasks'
+import { LOAD_DELAY, loadingStory } from '../../mocks/mocked-records.ts'
 import {
   AccountsGrid,
   ComposedDataGrid,
   dataGridArgs,
   DataGridCanvas,
   LedgerGrid,
-  LOAD_DELAY,
   LoadingTasksGrid,
   QueueGrid,
   RulesGrid,
@@ -50,6 +51,7 @@ const firstTask = () => {
 }
 
 export const LoadingKeepsTheRowHeight = meta.story({
+  ...loadingStory(tasksPath, initialTasks),
   render: () => <LoadingTasksGrid />,
   play: async ({ canvasElement }) => {
     const grid = gridOf(canvasElement)
