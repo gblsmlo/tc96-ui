@@ -10,5 +10,5 @@ const galleryDefinition = {
 } as const
 
 export const documents2Definition = extendCollection(galleryDefinition, {
-  remove: { layouts: ['datatable'] },
+  remove: { layouts: ['datatable'], selection: true },
 })

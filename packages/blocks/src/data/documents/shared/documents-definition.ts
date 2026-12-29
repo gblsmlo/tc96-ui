@@ -154,7 +154,6 @@ export const documentsDefinition = defineCollection({
     selectionActions: 'Actions for the selected documents',
     title: 'Documents',
     toolbar: 'Document controls',
-    unpinRecord: 'Unpin {label}',
     upload: 'Upload file',
     uploadFailed: 'The file was not uploaded',
     uploadProgress: 'Upload of {label}',

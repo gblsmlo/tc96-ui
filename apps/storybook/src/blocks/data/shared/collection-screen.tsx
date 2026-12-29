@@ -192,7 +192,6 @@ type Handler = ((...args: unknown[]) => void) | undefined
 const served = {
   counts: undefined,
   defaultState: undefined,
-  pinnedRecords: undefined,
   savedViews: undefined,
 }
 
