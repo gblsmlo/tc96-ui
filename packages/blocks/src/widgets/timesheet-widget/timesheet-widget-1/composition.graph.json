@@ -1,0 +1,73 @@
+{
+  "block": "widgets/timesheet-widget/timesheet-widget-1",
+  "domains": ["productivity"],
+  "nodes": [
+    {
+      "id": "TimesheetWidget1",
+      "from": "@tc96/blocks/widgets/timesheet-widget/timesheet-widget-1"
+    },
+    {
+      "id": "Widget",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "InputGroup",
+      "from": "@tc96/primitives/input-group"
+    },
+    {
+      "id": "Select",
+      "from": "@tc96/primitives/select"
+    },
+    {
+      "id": "ToggleGroup",
+      "from": "@tc96/primitives/toggle-group"
+    },
+    {
+      "id": "Input",
+      "from": "@tc96/primitives/input"
+    },
+    {
+      "id": "Button",
+      "from": "@tc96/primitives/button"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "TimesheetWidget1",
+      "child": "Widget",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Widget",
+      "child": "InputGroup",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "InputGroup",
+      "child": "Select",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Widget",
+      "child": "ToggleGroup",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Widget",
+      "child": "Input",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Widget",
+      "child": "Button",
+      "slot": "children",
+      "cardinality": "many"
+    }
+  ],
+  "reference": "blocks-widgets-timesheet--timesheet-widget-1"
+}
