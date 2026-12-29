@@ -11,8 +11,8 @@
       "from": "@tc96/patterns"
     },
     {
-      "id": "InputGroup",
-      "from": "@tc96/primitives/input-group"
+      "id": "Editable",
+      "from": "@tc96/patterns"
     },
     {
       "id": "Select",
@@ -40,12 +40,12 @@
     },
     {
       "parent": "Widget",
-      "child": "InputGroup",
+      "child": "Editable",
       "slot": "children",
       "cardinality": "one"
     },
     {
-      "parent": "InputGroup",
+      "parent": "Widget",
       "child": "Select",
       "slot": "children",
       "cardinality": "one"

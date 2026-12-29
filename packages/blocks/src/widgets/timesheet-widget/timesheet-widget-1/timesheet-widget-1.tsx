@@ -2,14 +2,13 @@
 
 import { PlayIcon } from '@phosphor-icons/react'
 import { formatDate } from '@tc96/core/helpers/date'
+import {
+  Editable,
+  EditableField,
+} from '@tc96/patterns/editable/composition/editable/editable'
 import { Widget } from '@tc96/patterns/widgets/shared/widget'
 import { widgetTextClassName } from '@tc96/patterns/widgets/shared/widget-scale'
 import { Button } from '@tc96/primitives/button'
-import {
-  InputGroup,
-  InputGroupAddon,
-  InputGroupInput,
-} from '@tc96/primitives/input-group'
 import {
   Select,
   SelectItem,
@@ -17,6 +16,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@tc96/primitives/select'
+import { Text } from '@tc96/primitives/text'
 import { ToggleGroup, ToggleGroupItem } from '@tc96/primitives/toggle-group'
 import { type ReactElement, useId, useState } from 'react'
 import { formatDuration, sumMinutes } from '../shared/duration'
@@ -28,7 +28,7 @@ import {
   useTimeControl,
 } from '../shared/time-control'
 import { daysOfWeek, projectsById } from '../shared/week'
-import { WeekNav, WeekSubmit } from '../shared/week-controls'
+import { WeekNav } from '../shared/week-nav'
 import { defaultTimesheetWidget1Labels } from './labels'
 import { TimesheetWidget1Skeleton } from './timesheet-widget-1-skeleton'
 import type {
@@ -47,9 +47,7 @@ export function TimesheetWidget1({
   onEntryAdd,
   onEntryChange,
   onEntryRemove,
-  onWeekReopen,
   onRetry,
-  onWeekSubmit,
   onTimerStart,
   onTimerStop,
   onWeekChange,
@@ -60,13 +58,19 @@ export function TimesheetWidget1({
   title,
   today,
   weekStart,
-  weekTarget,
   ...props
 }: Readonly<TimesheetWidget1Props>): ReactElement {
   const labels = { ...defaultTimesheetWidget1Labels, ...labelsProp }
   const dateOptions = locale ? { locale } : {}
   const errorId = useId()
-  const [draft, setDraft] = useState<Partial<TimesheetWidget1Log>>({})
+  const timerKey = timer?.startedAt.getTime() ?? null
+  const [edited, setEdited] = useState<{
+    log: Partial<TimesheetWidget1Log>
+    timerKey: number | null
+  }>({ log: {}, timerKey: null })
+  const draft = edited.timerKey === timerKey ? edited.log : {}
+  const setDraft = (log: Partial<TimesheetWidget1Log>) =>
+    setEdited({ log, timerKey })
   const [picked, setPicked] = useState<string | null>(null)
   const [removed, setRemoved] = useState<TimesheetWidget1Entry | null>(null)
 
@@ -79,7 +83,6 @@ export function TimesheetWidget1({
   const byId = projectsById(projects)
   const dayEntries = entries.filter((entry) => entry.day === day?.key)
   const undoable = removed && removed.day === day?.key ? removed : null
-  const total = sumMinutes(entries)
   const log: TimesheetWidget1Log = {
     description: draft.description ?? timer?.description ?? '',
     projectId: draft.projectId ?? timer?.projectId ?? projects[0]?.id ?? '',
@@ -87,7 +90,7 @@ export function TimesheetWidget1({
 
   const finished = () => {
     const { description, projectId } = log
-    setDraft({ projectId })
+    setEdited({ log: { projectId }, timerKey: null })
     setRemoved(null)
     return { description: description.trim(), projectId }
   }
@@ -122,26 +125,32 @@ export function TimesheetWidget1({
     >
       {submitted && !timer ? null : (
         <form
-          className="grid gap-1.5"
+          className="grid gap-2"
           onSubmit={(event) => {
             event.preventDefault()
             control.submit()
           }}
         >
-          <InputGroup>
-            <InputGroupInput
-              aria-label={labels.description}
-              autoComplete="off"
-              onChange={(event) =>
-                setDraft({ ...draft, description: event.target.value })
+          <Text render={<div />} size="lg" weight="semibold">
+            <Editable
+              onEnterKeyDown={({ isComposing }) => {
+                if (!isComposing) control.submit()
+              }}
+              onValueChange={(description) =>
+                setDraft({ ...draft, description })
               }
               placeholder={labels.description}
               value={log.description}
-            />
-            <InputGroupAddon
-              align="block-end"
-              className="flex-wrap justify-end"
             >
+              <EditableField
+                aria-label={labels.description}
+                autoComplete="off"
+                className="h-8.5 truncate sm:h-7.5"
+              />
+            </Editable>
+          </Text>
+          <div className="flex flex-wrap gap-2">
+            <div className="grow-999 basis-40">
               <Select
                 items={projects.map(({ id, label }) => ({ label, value: id }))}
                 onValueChange={(projectId) => {
@@ -149,11 +158,7 @@ export function TimesheetWidget1({
                 }}
                 value={log.projectId}
               >
-                <SelectTrigger
-                  aria-label={labels.project}
-                  className="w-auto min-w-28 flex-1 border-transparent bg-transparent shadow-none before:hidden dark:bg-transparent"
-                  size="sm"
-                >
+                <SelectTrigger aria-label={labels.project}>
                   <ProjectDot color={byId.get(log.projectId)?.color} />
                   <SelectValue />
                 </SelectTrigger>
@@ -165,14 +170,16 @@ export function TimesheetWidget1({
                   ))}
                 </SelectPopup>
               </Select>
+            </div>
+            <div className="flex grow items-center justify-between gap-2">
               <TimeControl
-                className="w-18"
+                className="w-18 grow"
                 control={control}
                 errorId={errorId}
                 labels={labels}
               />
-            </InputGroupAddon>
-          </InputGroup>
+            </div>
+          </div>
           <TimeControlError control={control} id={errorId} labels={labels} />
         </form>
       )}
@@ -182,6 +189,7 @@ export function TimesheetWidget1({
         onValueChange={([key]) => {
           if (key) setPicked(key)
         }}
+        size="auto"
         value={day ? [day.key] : []}
       >
         {days.map(({ date, key }) => {
@@ -191,33 +199,34 @@ export function TimesheetWidget1({
           return (
             <ToggleGroupItem
               aria-label={`${formatDate(date, 'dayFull', dateOptions)}: ${formatDuration(minutes)}`}
-              className="h-auto min-w-0 flex-col gap-1.5 px-0.5 py-1.5 sm:h-auto sm:min-w-0"
               key={key}
               value={key}
             >
-              <span className="flex h-14 w-full max-w-8 flex-col-reverse overflow-hidden rounded-md bg-muted">
-                {projects.map(({ id }) => {
-                  const ofProject = sumMinutes(
-                    ofDay.filter((entry) => entry.projectId === id),
-                  )
-                  return ofProject ? (
-                    <span
-                      className="shrink-0"
-                      data-slot="timesheet-day-segment"
-                      key={id}
-                      style={{
-                        backgroundColor: byId.get(id)?.color,
-                        height: `${(ofProject / scale) * 100}%`,
-                      }}
-                    />
-                  ) : null
-                })}
-              </span>
-              <span className="font-normal text-muted-foreground text-xs">
-                {formatDate(date, 'weekday', dateOptions)}
-              </span>
-              <span className="text-xs tabular-nums">
-                {minutes ? formatDuration(minutes) : '–'}
+              <span className="flex w-full flex-col items-center gap-1.5">
+                <span className="flex h-14 w-full max-w-8 flex-col-reverse overflow-hidden rounded-md bg-muted">
+                  {projects.map(({ id }) => {
+                    const ofProject = sumMinutes(
+                      ofDay.filter((entry) => entry.projectId === id),
+                    )
+                    return ofProject ? (
+                      <span
+                        className="shrink-0"
+                        data-slot="timesheet-day-segment"
+                        key={id}
+                        style={{
+                          backgroundColor: byId.get(id)?.color,
+                          height: `${(ofProject / scale) * 100}%`,
+                        }}
+                      />
+                    ) : null
+                  })}
+                </span>
+                <span className="font-normal text-muted-foreground text-xs">
+                  {formatDate(date, 'weekday', dateOptions)}
+                </span>
+                <span className="text-xs tabular-nums">
+                  {minutes ? formatDuration(minutes) : '–'}
+                </span>
               </span>
             </ToggleGroupItem>
           )
@@ -240,12 +249,16 @@ export function TimesheetWidget1({
                   data-slot="timesheet-entry"
                   key={entry.id}
                 >
-                  <ProjectDot color={project?.color} />
-                  <div className="min-w-0 flex-1">
-                    <p className="truncate text-sm">{name}</p>
-                    <p className="truncate text-muted-foreground text-xs">
-                      {project?.label}
-                    </p>
+                  <div className="flex min-w-0 flex-1 gap-2.5 text-sm">
+                    <span className="flex h-lh items-center">
+                      <ProjectDot color={project?.color} />
+                    </span>
+                    <div className="min-w-0">
+                      <p className="truncate">{name}</p>
+                      <p className="truncate text-muted-foreground text-xs">
+                        {project?.label}
+                      </p>
+                    </div>
                   </div>
                   {submitted ? (
                     <span className="text-sm tabular-nums">
@@ -313,25 +326,6 @@ export function TimesheetWidget1({
             </Button>
           </div>
         ) : null}
-      </div>
-      <div className="flex min-h-8 flex-wrap items-center justify-between gap-x-3 gap-y-2 border-t pt-4">
-        <p className="text-sm tabular-nums" data-slot="timesheet-total">
-          <span className="font-medium">{formatDuration(total)}</span>
-          {weekTarget === undefined ? null : (
-            <span className="text-muted-foreground">
-              {' '}
-              {labels.ofTarget.replace('{target}', formatDuration(weekTarget))}
-            </span>
-          )}
-        </p>
-        <WeekSubmit
-          disabled={!total || timer !== null}
-          labels={labels}
-          onWeekReopen={onWeekReopen}
-          onWeekSubmit={onWeekSubmit}
-          submitted={submitted}
-          variant="outline"
-        />
       </div>
     </Widget>
   )

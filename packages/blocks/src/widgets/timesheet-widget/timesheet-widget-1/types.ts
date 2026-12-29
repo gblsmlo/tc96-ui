@@ -45,8 +45,6 @@ export interface TimesheetWidget1Labels
   emptyDay: ReactNode
   /** Accessible name of the duration of an entry; `{entry}` is its description. */
   entryDuration: string
-  /** What the total of the week is measured against; `{target}` is the duration. */
-  ofTarget: string
   /** Accessible name of the project select. */
   project: string
   /** Shown after an entry is removed. */
@@ -91,6 +89,4 @@ export interface TimesheetWidget1Props
   title: ReactNode
   /** The current day, as `YYYY-MM-DD`. */
   today: string
-  /** Minutes expected in the week. Without it only the total shows. */
-  weekTarget?: number
 }

@@ -19,8 +19,8 @@
       "from": "@tc96/primitives/input"
     },
     {
-      "id": "Select",
-      "from": "@tc96/primitives/select"
+      "id": "Menu",
+      "from": "@tc96/primitives/menu"
     },
     {
       "id": "Button",
@@ -48,7 +48,7 @@
     },
     {
       "parent": "Widget",
-      "child": "Select",
+      "child": "Menu",
       "slot": "children",
       "cardinality": "one"
     },

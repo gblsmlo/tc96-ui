@@ -36,14 +36,11 @@ export const TimesheetWidget1: StoryObj<typeof TimesheetWidget1Block> = {
     onTimerStart: fn(),
     onTimerStop: fn(),
     onWeekChange: fn(),
-    onWeekReopen: fn(),
-    onWeekSubmit: fn(),
   },
   name: 'TimesheetWidget1',
   render: function Render(args) {
     const [entries, setEntries] = useState(args.entries)
     const [timer, setTimer] = useState(args.timer ?? null)
-    const [submitted, setSubmitted] = useState(args.submitted ?? false)
     const [weekStart, setWeekStart] = useState(args.weekStart)
     const add = (entry: Omit<(typeof entries)[number], 'id'>) =>
       setEntries((all) => [...all, { ...entry, id: crypto.randomUUID() }])
@@ -82,15 +79,6 @@ export const TimesheetWidget1: StoryObj<typeof TimesheetWidget1Block> = {
             args.onWeekChange?.(week)
             setWeekStart(week)
           }}
-          onWeekReopen={() => {
-            args.onWeekReopen?.()
-            setSubmitted(false)
-          }}
-          onWeekSubmit={() => {
-            args.onWeekSubmit?.()
-            setSubmitted(true)
-          }}
-          submitted={submitted}
           timer={timer}
           weekStart={weekStart}
         />
@@ -199,17 +187,23 @@ export const TimesheetWidget4: StoryObj<typeof TimesheetWidget4Block> = {
   args: { ...timesheetWidget4Args, onTimerStart: fn(), onTimerStop: fn() },
   name: 'TimesheetWidget4',
   render: function Render(args) {
+    const [elapsed, setElapsed] = useState(args.elapsed ?? 0)
     const [startedAt, setStartedAt] = useState(args.startedAt)
     return (
       <TimesheetWidget4Block
         {...timesheetWidget4PtBr}
         {...args}
+        elapsed={elapsed}
         onTimerStart={() => {
           args.onTimerStart()
           setStartedAt(new Date())
         }}
         onTimerStop={(minutes) => {
           args.onTimerStop(minutes)
+          if (startedAt)
+            setElapsed(
+              elapsed + Math.floor((Date.now() - startedAt.getTime()) / 1000),
+            )
           setStartedAt(null)
         }}
         startedAt={startedAt}

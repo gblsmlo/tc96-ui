@@ -1301,7 +1301,7 @@ export const blockCatalog = {
     domain: 'productivity',
     title: 'App Bar Timer Widget',
     description:
-      'One short line for the bar of an app, with the task, the running time and the button that stops or resumes it.',
+      'One short line for the bar of an app, with the task, its time and the button that pauses or resumes it.',
   },
   'agents-1': {
     category: 'data',

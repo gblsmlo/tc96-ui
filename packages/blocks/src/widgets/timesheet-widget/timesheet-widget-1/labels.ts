@@ -16,7 +16,6 @@ export const defaultTimesheetWidget1Labels: Omit<
   entryDuration: 'Duration of {entry}',
   errorTitle: 'Could not load the hours',
   loading: 'Loading the hours',
-  ofTarget: 'of {target}',
   project: 'Project',
   removed: 'Entry removed',
   resume: 'Resume {entry}',

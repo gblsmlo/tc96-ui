@@ -122,9 +122,30 @@ test('clearing the duration removes the entry, and undo adds it back', () => {
 })
 
 test('a sent week is read only', () => {
-  day({ onWeekReopen: mock(), submitted: true })
-  expect(screen.getByText('Submitted')).toBeTruthy()
+  day({ submitted: true })
   expect(screen.queryByRole('textbox')).toBeNull()
+  cleanup()
+
+  render(
+    <TimesheetWidget2
+      activities={[
+        {
+          id: 'checkout',
+          label: 'Checkout',
+          minutes: { '2026-12-07': 60 },
+          projectId: 'portal',
+        },
+      ]}
+      onMinutesChange={mock()}
+      onWeekReopen={mock()}
+      projects={projects}
+      submitted
+      title="Week"
+      weekStart="2026-12-07"
+    />,
+  )
+  expect(screen.queryByRole('textbox')).toBeNull()
+  expect(screen.getByText('Submitted')).toBeTruthy()
   expect(screen.getByRole('button', { name: 'Reopen' })).toBeTruthy()
 })
 
@@ -157,8 +178,10 @@ test('the grid adds the rows and the days, and reports the cell that changes', (
   ).toBe('Total of the day1:301:30–––––3:00')
 
   const cell = screen.getByLabelText('Checkout, Monday, December 7')
+  cell.focus()
   fireEvent.change(cell, { target: { value: '2' } })
   fireEvent.keyDown(cell, { key: 'Enter' })
+  expect(onMinutesChange).toHaveBeenCalledTimes(1)
   expect(onMinutesChange).toHaveBeenCalledWith({
     activityId: 'checkout',
     day: '2026-12-07',
@@ -189,18 +212,18 @@ test('the task card adds its days and measures them against the estimate', () =>
   )
 })
 
-test('the bar stops the running task, resumes the last one and shows one state', () => {
+test('the bar pauses the running task, keeps its time, resumes it and shows one state', () => {
   const onTimerStart = mock()
   const onTimerStop = mock()
   const props = { onTimerStart, onTimerStop, task: { label: 'Checkout' } }
   const { rerender } = render(
     <TimesheetWidget4 {...props} startedAt={tenMinutesAgo()} />,
   )
-  fireEvent.click(screen.getByRole('button', { name: 'Stop Checkout' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Pause Checkout' }))
   expect(onTimerStop).toHaveBeenCalledWith(10)
 
-  rerender(<TimesheetWidget4 {...props} startedAt={null} />)
-  expect(screen.queryByRole('timer')).toBeNull()
+  rerender(<TimesheetWidget4 {...props} elapsed={600} startedAt={null} />)
+  expect(screen.getByRole('timer').textContent).toBe('0:10:00')
   fireEvent.click(screen.getByRole('button', { name: 'Start Checkout' }))
   expect(onTimerStart).toHaveBeenCalledTimes(1)
 

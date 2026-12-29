@@ -14,5 +14,8 @@ export const defaultTimesheetWidget2Labels: Omit<
   errorTitle: 'Could not load the week',
   fill: 'Fill from last week',
   loading: 'Loading the week',
+  reopen: 'Reopen',
+  submit: 'Submit week',
+  submitted: 'Submitted',
   total: 'Total',
 }

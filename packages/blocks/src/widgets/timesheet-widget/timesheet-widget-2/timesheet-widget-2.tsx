@@ -1,19 +1,22 @@
 'use client'
 
+import { PlusIcon } from '@phosphor-icons/react'
 import { formatDate } from '@tc96/core/helpers/date'
+import { StatusBadge } from '@tc96/patterns/status-badge/components/status-badge'
 import { Widget } from '@tc96/patterns/widgets/shared/widget'
 import { widgetTextClassName } from '@tc96/patterns/widgets/shared/widget-scale'
 import { Button } from '@tc96/primitives/button'
 import {
-  Select,
-  SelectItem,
-  SelectPopup,
-  SelectTrigger,
-  SelectValue,
-} from '@tc96/primitives/select'
+  Menu,
+  MenuItem,
+  MenuPopup,
+  MenuSeparator,
+  MenuTrigger,
+} from '@tc96/primitives/menu'
 import {
   Table,
   TableBody,
+  TableCaption,
   TableCell,
   TableFooter,
   TableHead,
@@ -25,7 +28,7 @@ import { formatDuration } from '../shared/duration'
 import { DurationInput } from '../shared/duration-input'
 import { ProjectDot } from '../shared/project-dot'
 import { daysOfWeek, projectsById } from '../shared/week'
-import { WeekNav, WeekSubmit } from '../shared/week-controls'
+import { WeekNav } from '../shared/week-nav'
 import { defaultTimesheetWidget2Labels } from './labels'
 import { TimesheetWidget2Skeleton } from './timesheet-widget-2-skeleton'
 import type { TimesheetWidget2Props } from './types'
@@ -81,10 +84,57 @@ export function TimesheetWidget2({
   const ofDay = (key: string) =>
     activities.reduce((sum, { minutes }) => sum + (minutes[key] ?? 0), 0)
   const total = days.reduce((sum, { key }) => sum + ofDay(key), 0)
+  const unavailable = Boolean(pending || error)
+  const canAdd = Boolean(onActivityAdd && activityOptions.length)
+  const hasMenu = canAdd || Boolean(onFill)
 
   return (
     <Widget
       action={
+        submitted ? (
+          <div className="flex items-center justify-between gap-2">
+            <StatusBadge status="success">{labels.submitted}</StatusBadge>
+            {onWeekReopen ? (
+              <Button onClick={onWeekReopen} variant="ghost">
+                {labels.reopen}
+              </Button>
+            ) : null}
+          </div>
+        ) : hasMenu || onWeekSubmit ? (
+          <>
+            {hasMenu ? (
+              <Menu>
+                <MenuTrigger
+                  disabled={unavailable}
+                  render={<Button variant="outline" />}
+                >
+                  <PlusIcon aria-hidden="true" />
+                  {labels.addActivity}
+                </MenuTrigger>
+                <MenuPopup align="end">
+                  {canAdd
+                    ? activityOptions.map(({ id, label }) => (
+                        <MenuItem key={id} onClick={() => onActivityAdd?.(id)}>
+                          {label}
+                        </MenuItem>
+                      ))
+                    : null}
+                  {canAdd && onFill ? <MenuSeparator /> : null}
+                  {onFill ? (
+                    <MenuItem onClick={onFill}>{labels.fill}</MenuItem>
+                  ) : null}
+                </MenuPopup>
+              </Menu>
+            ) : null}
+            {onWeekSubmit ? (
+              <Button disabled={!total || unavailable} onClick={onWeekSubmit}>
+                {labels.submit}
+              </Button>
+            ) : null}
+          </>
+        ) : undefined
+      }
+      center={
         <WeekNav
           days={days}
           labels={labels}
@@ -102,7 +152,8 @@ export function TimesheetWidget2({
       {...props}
     >
       {activities.length ? (
-        <Table className="min-w-180 table-fixed" variant="card">
+        <Table className="min-w-168 table-fixed" tone="muted" variant="card">
+          <TableCaption className="sr-only">{title}</TableCaption>
           <TableHeader>
             <TableRow>
               <TableHead className="w-[28%]" scope="col">
@@ -123,11 +174,13 @@ export function TimesheetWidget2({
               const project = byId.get(activity.projectId)
               return (
                 <TableRow key={activity.id}>
-                  <TableCell className="py-1.5 leading-normal" role="rowheader">
-                    <div className="flex items-center gap-2.5">
-                      <ProjectDot color={project?.color} />
+                  <TableCell role="rowheader">
+                    <div className="flex gap-2.5 text-sm">
+                      <span className="flex h-lh items-center">
+                        <ProjectDot color={project?.color} />
+                      </span>
                       <div className="min-w-0">
-                        <p className="truncate">{activity.label}</p>
+                        <p className="truncate font-medium">{activity.label}</p>
                         <p className="truncate text-muted-foreground text-xs">
                           {project?.label}
                         </p>
@@ -141,37 +194,41 @@ export function TimesheetWidget2({
                         {written(minutes)}
                       </TableCell>
                     ) : (
-                      <TableCell className="px-0" key={key}>
-                        <DurationInput
-                          aria-label={labels.cell
-                            .replace('{activity}', activity.label)
-                            .replace(
-                              '{day}',
-                              formatDate(date, 'dayFull', dateOptions),
-                            )}
-                          data-cell={`${row}-${column}`}
-                          minutes={minutes}
-                          onCommit={(next) =>
-                            onMinutesChange({
-                              activityId: activity.id,
-                              day: key,
-                              minutes: next,
-                            })
-                          }
-                          onKeyDown={(event) =>
-                            moveBetweenRows(event, row, column)
-                          }
-                        />
+                      <TableCell key={key}>
+                        <div className="-mx-2.5">
+                          <DurationInput
+                            aria-label={labels.cell
+                              .replace('{activity}', activity.label)
+                              .replace(
+                                '{day}',
+                                formatDate(date, 'dayFull', dateOptions),
+                              )}
+                            data-cell={`${row}-${column}`}
+                            minutes={minutes}
+                            onCommit={(next) =>
+                              onMinutesChange({
+                                activityId: activity.id,
+                                day: key,
+                                minutes: next,
+                              })
+                            }
+                            onKeyDown={(event) =>
+                              moveBetweenRows(event, row, column)
+                            }
+                          />
+                        </div>
                       </TableCell>
                     )
                   })}
-                  <TableCell className="text-end font-medium tabular-nums">
-                    {written(
-                      days.reduce(
-                        (sum, { key }) => sum + (activity.minutes[key] ?? 0),
-                        0,
-                      ),
-                    )}
+                  <TableCell className="text-end tabular-nums">
+                    <span className="font-medium">
+                      {written(
+                        days.reduce(
+                          (sum, { key }) => sum + (activity.minutes[key] ?? 0),
+                          0,
+                        ),
+                      )}
+                    </span>
                   </TableCell>
                 </TableRow>
               )
@@ -179,8 +236,8 @@ export function TimesheetWidget2({
           </TableBody>
           <TableFooter>
             <TableRow>
-              <TableHead className="text-foreground" scope="row">
-                {labels.dayTotal}
+              <TableHead scope="row">
+                <span className="text-foreground">{labels.dayTotal}</span>
               </TableHead>
               {days.map(({ key }) => (
                 <TableCell className="text-end tabular-nums" key={key}>
@@ -196,46 +253,6 @@ export function TimesheetWidget2({
       ) : (
         <p className={widgetTextClassName.label}>{labels.emptyWeek}</p>
       )}
-      <div className="flex flex-wrap items-center gap-2">
-        {onActivityAdd && activityOptions.length && !submitted ? (
-          <Select
-            items={activityOptions.map(({ id, label }) => ({
-              label,
-              value: id,
-            }))}
-            onValueChange={(id) => {
-              if (id) onActivityAdd(id)
-            }}
-            value={null}
-          >
-            <SelectTrigger aria-label={labels.addActivity} className="w-auto">
-              <SelectValue placeholder={labels.addActivity} />
-            </SelectTrigger>
-            <SelectPopup>
-              {activityOptions.map((option) => (
-                <SelectItem key={option.id} value={option.id}>
-                  {option.label}
-                </SelectItem>
-              ))}
-            </SelectPopup>
-          </Select>
-        ) : null}
-        {onFill && !submitted ? (
-          <Button onClick={onFill} variant="ghost">
-            {labels.fill}
-          </Button>
-        ) : null}
-        <div className="ms-auto">
-          <WeekSubmit
-            disabled={!total}
-            labels={labels}
-            onWeekReopen={onWeekReopen}
-            onWeekSubmit={onWeekSubmit}
-            submitted={submitted}
-            variant="default"
-          />
-        </div>
-      </div>
     </Widget>
   )
 }

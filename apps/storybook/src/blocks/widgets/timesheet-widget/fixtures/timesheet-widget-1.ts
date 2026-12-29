@@ -37,7 +37,6 @@ export const timesheetWidget1Args = {
   title: 'Folha de horas',
   today: '2026-12-10',
   weekStart: '2026-12-07',
-  weekTarget: 2400,
 } satisfies Omit<
   TimesheetWidget1Props,
   'onEntryAdd' | 'onEntryChange' | 'onEntryRemove'

@@ -1,6 +1,7 @@
 'use client'
 
 import { Input } from '@tc96/primitives/input'
+import { cn } from '@tc96/utils'
 import { type KeyboardEvent, type ReactElement, useState } from 'react'
 import { formatDuration, parseDuration } from './duration'
 
@@ -33,17 +34,21 @@ export function DurationInput({
 
   return (
     <Input
+      align="end"
       autoComplete="off"
-      className={`border-transparent bg-transparent tabular-nums shadow-none before:hidden hover:bg-accent dark:bg-transparent dark:hover:bg-accent [&_input]:text-end ${className ?? ''}`}
+      className={cn('tabular-nums', className)}
       onBlur={commit}
       onChange={(event) => setDraft(event.target.value)}
       onKeyDown={(event) => {
-        if (event.key === 'Enter') commit()
+        const field = event.currentTarget
         if (event.key === 'Escape') setDraft(null)
         onKeyDown?.(event)
+        const left = field !== field.ownerDocument.activeElement
+        if (event.key === 'Enter' && !left) commit()
       }}
       placeholder="–"
       size="sm"
+      variant="ghost"
       value={draft ?? (minutes ? formatDuration(minutes) : '')}
       {...props}
     />

@@ -9,11 +9,13 @@ export function minutesSince(startedAt: Date): number {
   return Math.max(1, Math.round((Date.now() - startedAt.getTime()) / 60_000))
 }
 
-/** Seconds since `startedAt`; `0` on the server and in the first render, so both write the same text. */
-function useElapsedSeconds(startedAt: Date): number {
+/** Seconds since `startedAt`, or `0` while it is `null`; `0` too on the server and in the first render, so both write the same text. */
+function useElapsedSeconds(startedAt: Date | null): number {
   const [now, setNow] = useState<number | null>(null)
+  const running = startedAt !== null
 
   useEffect(() => {
+    if (!running) return
     const tick = () => setNow(Date.now())
     const first = setTimeout(tick)
     const interval = setInterval(tick, 1000)
@@ -21,22 +23,25 @@ function useElapsedSeconds(startedAt: Date): number {
       clearTimeout(first)
       clearInterval(interval)
     }
-  }, [])
+  }, [running])
 
-  return now === null
+  return now === null || !startedAt
     ? 0
     : Math.max(0, Math.floor((now - startedAt.getTime()) / 1000))
 }
 
-/** The running time, second by second. */
+/** The time of a timer, second by second; it stands still while `startedAt` is `null`. */
 export function Elapsed({
+  before = 0,
   className,
   label,
   startedAt,
 }: Readonly<{
+  /** Seconds measured before `startedAt`. */
+  before?: number
   className?: string
   label: string
-  startedAt: Date
+  startedAt: Date | null
 }>): ReactElement {
   return (
     <span
@@ -45,7 +50,7 @@ export function Elapsed({
       data-slot="timesheet-elapsed"
       role="timer"
     >
-      {formatElapsed(useElapsedSeconds(startedAt))}
+      {formatElapsed(before + useElapsedSeconds(startedAt))}
     </span>
   )
 }

@@ -38,7 +38,7 @@ export interface TimesheetWidget2Labels
   extends WidgetLoadLabels, TimesheetWeekLabels {
   /** Heading of the first column. */
   activity: string
-  /** Name and placeholder of the select that adds a row. */
+  /** Button of the menu that adds rows. */
   addActivity: string
   /** Accessible name of a cell; `{activity}` and `{day}` are its row and column. */
   cell: string
@@ -46,8 +46,14 @@ export interface TimesheetWidget2Labels
   dayTotal: string
   /** Shown when the week has no activity. */
   emptyWeek: ReactNode
-  /** Button that fills the empty days from the week before. */
+  /** Entry of the menu that fills the empty days from the week before. */
   fill: string
+  /** Button that opens a sent week again. */
+  reopen: string
+  /** Button that sends the week. */
+  submit: string
+  /** Shown in place of the button once the week is sent. */
+  submitted: string
   /** Heading of the last column. */
   total: string
 }
@@ -66,12 +72,16 @@ export interface TimesheetWidget2Props
   labels?: Partial<TimesheetWidget2Labels>
   /** BCP 47 locale of the dates. Defaults to `en-US`. */
   locale?: string
-  /** Called with the option to add as a row; without it there is no select. */
+  /** Called with the option to add as a row; without it the menu lists no activity. */
   onActivityAdd?: (activityId: string) => void
-  /** Called to fill the empty days from the week before; without it there is no button. */
+  /** Called to fill the empty days from the week before; without it the menu has no such entry. */
   onFill?: () => void
   /** Called with each cell that changes. */
   onMinutesChange: (change: TimesheetWidget2Change) => void
+  /** Called by the button that opens a sent week again; without it there is no button. */
+  onWeekReopen?: () => void
+  /** Called by the button that sends the week; without it there is no button. */
+  onWeekSubmit?: () => void
   /** Projects of the activities. */
   projects: readonly TimesheetProject[]
   /** Card heading; also names the card region. */

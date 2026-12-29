@@ -3,6 +3,7 @@
 import { PlayIcon, PlusIcon, StopIcon } from '@phosphor-icons/react'
 import { Button } from '@tc96/primitives/button'
 import { Input } from '@tc96/primitives/input'
+import { cn } from '@tc96/utils'
 import { type ReactElement, useState } from 'react'
 import { parseDuration } from './duration'
 import { Elapsed, minutesSince } from './elapsed'
@@ -86,11 +87,12 @@ export function TimeControl({
         />
       ) : (
         <Input
+          align="end"
           aria-describedby={control.invalid ? errorId : undefined}
           aria-invalid={control.invalid || undefined}
           aria-label={labels.duration}
           autoComplete="off"
-          className={`tabular-nums [&_input]:text-end ${className ?? ''}`}
+          className={cn('tabular-nums', className)}
           onChange={(event) => control.setText(event.target.value)}
           placeholder="0:00"
           value={control.text}

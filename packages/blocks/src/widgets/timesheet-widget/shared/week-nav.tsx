@@ -6,7 +6,6 @@ import {
   calendarDateKey,
 } from '@tc96/core/helpers/calendar-date'
 import { formatDateRange } from '@tc96/core/helpers/date'
-import { StatusBadge } from '@tc96/patterns/status-badge/components/status-badge'
 import { Button } from '@tc96/primitives/button'
 import type { ReactElement } from 'react'
 import type { TimesheetWeekLabels, TimesheetWeekProps } from './types'
@@ -62,38 +61,4 @@ export function WeekNav({
       ) : null}
     </div>
   )
-}
-
-/** The button that sends the week or, once it is sent, its state and the button that opens it again. */
-export function WeekSubmit({
-  disabled,
-  labels,
-  onWeekReopen,
-  onWeekSubmit,
-  submitted,
-  variant,
-}: Readonly<{
-  disabled: boolean
-  labels: TimesheetWeekLabels
-  onWeekReopen: TimesheetWeekProps['onWeekReopen']
-  onWeekSubmit: TimesheetWeekProps['onWeekSubmit']
-  submitted: boolean
-  variant: 'default' | 'outline'
-}>): ReactElement | null {
-  if (submitted)
-    return (
-      <div className="flex items-center gap-2">
-        <StatusBadge status="success">{labels.submitted}</StatusBadge>
-        {onWeekReopen ? (
-          <Button onClick={onWeekReopen} variant="ghost">
-            {labels.reopen}
-          </Button>
-        ) : null}
-      </div>
-    )
-  return onWeekSubmit ? (
-    <Button disabled={disabled} onClick={onWeekSubmit} variant={variant}>
-      {labels.submit}
-    </Button>
-  ) : null
 }

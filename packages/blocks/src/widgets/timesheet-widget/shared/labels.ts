@@ -12,7 +12,4 @@ export const defaultTimesheetTimeLabels: TimesheetTimeLabels = {
 export const defaultTimesheetWeekLabels: TimesheetWeekLabels = {
   nextWeek: 'Next week',
   previousWeek: 'Previous week',
-  reopen: 'Reopen',
-  submit: 'Submit week',
-  submitted: 'Submitted',
 }

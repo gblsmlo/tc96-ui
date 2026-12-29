@@ -7,6 +7,10 @@
       "from": "@tc96/blocks/widgets/timesheet-widget/timesheet-widget-4"
     },
     {
+      "id": "Widget",
+      "from": "@tc96/patterns"
+    },
+    {
       "id": "Button",
       "from": "@tc96/primitives/button"
     }
@@ -14,6 +18,12 @@
   "edges": [
     {
       "parent": "TimesheetWidget4",
+      "child": "Widget",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Widget",
       "child": "Button",
       "slot": "children",
       "cardinality": "one"
