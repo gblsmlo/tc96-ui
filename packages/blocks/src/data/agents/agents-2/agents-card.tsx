@@ -1,6 +1,6 @@
 'use client'
 
-import { ChatCircleIcon, PushPinIcon } from '@phosphor-icons/react'
+import { ChatCircleIcon } from '@phosphor-icons/react'
 import type { CollectionRecordProps } from '@tc96/patterns/collection/parts'
 import { Button } from '@tc96/primitives/button'
 import {
@@ -12,7 +12,6 @@ import {
   CardPanel,
   CardTitle,
 } from '@tc96/primitives/card'
-import { Toggle } from '@tc96/primitives/toggle'
 import { AgentAvatar } from '../shared/agents-cells'
 import type { agents2Definition } from './agents-2-definition'
 import {
@@ -21,10 +20,11 @@ import {
   MyAgentStatusCell,
 } from './agents-cells'
 
-/** An agent as a gallery card: who made it, what it does, its model and last conversation, with the pin and the button that starts a conversation. The name opens the agent only when the record sets `openable`. */
+/** An agent as a gallery card: who made it, what it does, its model and last conversation, with its menu and the button that starts a conversation. The name opens the agent only when the record sets `openable`. */
 export function MyAgentCard({
   labels,
   locale,
+  marks,
   record,
   report,
   rowMenu,
@@ -42,7 +42,7 @@ export function MyAgentCard({
           <AgentAvatar agent={record} size="lg" />
           <div className="grid min-w-0 gap-1">
             <CardTitle
-              className="flex min-w-0 text-sm leading-5"
+              className="flex min-w-0 items-center gap-1.5 text-sm leading-5"
               render={(heading) => <h3 {...heading} />}
             >
               {record.openable ? (
@@ -57,6 +57,7 @@ export function MyAgentCard({
               ) : (
                 <span className="min-w-0 truncate">{record.name}</span>
               )}
+              {marks}
             </CardTitle>
             <CardDescription className="truncate">
               {record.sharedBy
@@ -65,26 +66,7 @@ export function MyAgentCard({
             </CardDescription>
           </div>
         </div>
-        <CardAction className="items-center gap-1">
-          <Toggle
-            aria-label={texts.pinRecord.replace('{label}', record.name)}
-            onPressedChange={(pinned) =>
-              report({
-                event: 'pin',
-                payload: { id: record.id, pinned },
-                type: 'event',
-              })
-            }
-            pressed={record.pinned}
-            size="sm"
-          >
-            <PushPinIcon
-              aria-hidden="true"
-              weight={record.pinned ? 'fill' : 'regular'}
-            />
-          </Toggle>
-          {rowMenu}
-        </CardAction>
+        <CardAction className="items-center gap-1">{rowMenu}</CardAction>
       </CardHeader>
       <CardPanel className="grid content-start gap-3 text-sm">
         <p className="line-clamp-2">{record.description}</p>

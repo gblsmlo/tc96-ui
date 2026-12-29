@@ -19,6 +19,7 @@ import type {
 import type { CollectionState } from '../types/state'
 import { initialCollectionState } from './initial-collection-state'
 import { collectionOptionLabel } from './option-label'
+import { favoriteFilterId } from './record-marks'
 
 export const collectionSettingsIds = {
   columns: 'columns',
@@ -147,6 +148,15 @@ export function filtersOnLayout(
   return definition.filterLayouts?.includes(layout) ?? true
 }
 
+export function isFavoriteFilter(
+  definition: CollectionDefinition,
+  filterId: string,
+): boolean {
+  return (
+    definition.record.favorite !== undefined && filterId === favoriteFilterId
+  )
+}
+
 export function offersGroupBy(definition: CollectionDefinition): boolean {
   return (
     Object.keys(definition.groupings ?? {}).length > 0 &&
@@ -239,6 +249,7 @@ function filterItemsOf(
       icon: filter.icon,
       countsAsFilter: true,
     }
+    if (isFavoriteFilter(definition, id)) return { ...base, kind: 'toggle' }
     const anyValue = definition.labels.anyValue?.[id]
     const item: ViewSettingsItem = filter.multiple
       ? { ...base, kind: 'multi', ...(anyValue && { allLabel: anyValue }) }
@@ -297,9 +308,15 @@ function defaultsOf(
     defaults[collectionSettingsIds.subRecords] = initial.showSubRecords
   }
   for (const [id, filter] of Object.entries(definition.filters ?? {})) {
-    defaults[`${collectionSettingsIds.filterPrefix}${id}`] = filter.multiple
-      ? [...filterValueList(initial.filters[id])]
-      : singleFilterValue(initial.filters[id])
+    const value = initial.filters[id]
+    defaults[`${collectionSettingsIds.filterPrefix}${id}`] = isFavoriteFilter(
+      definition,
+      id,
+    )
+      ? value !== undefined
+      : filter.multiple
+        ? [...filterValueList(value)]
+        : singleFilterValue(value)
   }
   if (fieldIds.length > 0) {
     defaults[collectionSettingsIds.columns] = initial.visibleColumns.filter(
@@ -355,13 +372,23 @@ export function resolveCollectionSettings<const D extends CollectionDefinition>(
     (!sortIds.includes(id) || drawnLayouts[layout].sorts) &&
     (id !== collectionSettingsIds.density || drawnLayouts[layout].density) &&
     (id !== collectionSettingsIds.subRecords || drawnLayouts[layout].subRecords)
+  const favoriteItemId = `${collectionSettingsIds.filterPrefix}${favoriteFilterId}`
   const overrides: ViewSettingsLayoutOverrideShape[] = modes.flatMap(
     (layout) => {
-      const hidden = display.filter((item) => !drawsItem(layout, item.id))
+      const hiddenDisplay = display.filter(
+        (item) => !drawsItem(layout, item.id),
+      )
+      const hiddenFilters =
+        input.record.favorite === undefined || filtersOnLayout(input, layout)
+          ? []
+          : filters.filter(({ id }) => id !== favoriteItemId)
+      const hidden = [...hiddenDisplay, ...hiddenFilters]
       const shownSections = sections.filter((section) =>
         section.id === 'display'
-          ? hidden.length < display.length
-          : section.id !== 'filters' || filtersOnLayout(input, layout),
+          ? hiddenDisplay.length < display.length
+          : section.id !== 'filters' ||
+            input.record.favorite !== undefined ||
+            filtersOnLayout(input, layout),
       )
       if (hidden.length === 0 && shownSections.length === sections.length) {
         return []

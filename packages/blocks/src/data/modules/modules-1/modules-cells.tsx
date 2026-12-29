@@ -1,4 +1,3 @@
-import { StarIcon } from '@phosphor-icons/react'
 import { Avatar, AvatarFallback, AvatarImage } from '@tc96/primitives/avatar'
 import { formatDateRange } from '@tc96/core/helpers/date'
 import { formatAmount } from '@tc96/core/helpers/format'
@@ -35,20 +34,15 @@ const millisecondsInDay = 86_400_000
 const fill = (text: string, values: Readonly<Record<string, string>>) =>
   text.replace(/\{(\w+)\}/g, (match, key: string) => values[key] ?? match)
 
-/** The name, with a star on a favorite, over the kind, the owner and the address. */
-export function ModuleNameCell({ record, texts }: ModuleCellProps) {
+/** The name, with the marks of the record, over the kind, the owner and the address. */
+export function ModuleNameCell({ marks, record, texts }: ModuleCellProps) {
   const { owner } = record
 
   return (
     <div className="grid min-w-0">
       <span className="flex items-center gap-1.5 font-medium">
         <span className="truncate leading-5">{record.name}</span>
-        {record.favorite ? (
-          <span className="shrink-0 text-warning-foreground">
-            <StarIcon aria-hidden="true" className="size-3.5" weight="fill" />
-            <span className="sr-only">{texts.favorite}</span>
-          </span>
-        ) : null}
+        {marks}
       </span>
       <span className="flex min-w-0 items-center gap-1.5 text-muted-foreground">
         <span>{record.kind}</span>

@@ -94,8 +94,6 @@ export interface CollectionResource<TRecord extends CollectionRecord> {
     action: CollectionScreenAction,
   ) => string | null
   readonly searchText?: (record: TRecord) => string
-  /** Whether a record comes before the others whatever the sort. */
-  readonly sticky?: (record: TRecord) => boolean
   readonly views?: readonly StoredCollectionView[]
 }
 
@@ -245,7 +243,8 @@ export function pageOf<TRecord extends CollectionRecord>(
   query: CollectionQuery,
 ): CollectionPage<TRecord> {
   const { filters, groupBy, page, pageSize, search, sort } = query
-  const { definition, sticky } = resource
+  const { definition } = resource
+  const { pin } = definition.record
   const wanted = search.trim().toLocaleLowerCase('pt-BR')
   const textOf =
     resource.searchText ??
@@ -268,7 +267,11 @@ export function pageOf<TRecord extends CollectionRecord>(
         sort.direction,
       ),
     )
-  if (sticky) found.sort((a, b) => Number(sticky(b)) - Number(sticky(a)))
+  if (pin) {
+    const isPinned = (record: TRecord) =>
+      Number((record as unknown as Fields)[pin.field] === true)
+    found.sort((a, b) => isPinned(b) - isPinned(a))
+  }
   if (groupBy) sortByGroup(resource, found, groupBy)
   const size = pageSize ?? Math.max(1, found.length)
   const pageCount = Math.max(1, Math.ceil(found.length / size))
@@ -315,7 +318,7 @@ export function reduceRecords<TRecord extends CollectionRecord>(
   const own = resource.reduce?.(records, sent)
   if (own) return own
   const { action, choice, field, groupBy, id = '', ids = [], to, type } = sent
-  const { label, subRecords } = resource.definition.record
+  const { favorite, label, pin, subRecords } = resource.definition.record
   const children = subRecords?.field ?? 'subtasks'
   const patch = (
     named: readonly string[],
@@ -338,6 +341,9 @@ export function reduceRecords<TRecord extends CollectionRecord>(
   if (type !== 'run' || !action) return records
   if (choice !== undefined)
     return choose(ids, written(resource, action), choice)
+  const mark = { favorite, pin, unfavorite: favorite, unpin: pin }[action]
+  if (mark)
+    return patch(ids, () => ({ [mark.field]: !action.startsWith('un') }))
   switch (action) {
     case 'archive':
       return patch(ids, () => ({ archived: true }))

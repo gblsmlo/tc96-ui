@@ -29,6 +29,7 @@ const openLabelOf = ({ record, texts }: TasksCellProps) =>
 export function TasksListRow(props: TasksRecordProps) {
   const {
     fields,
+    marks,
     onSelectedChange,
     options,
     record,
@@ -65,6 +66,7 @@ export function TasksListRow(props: TasksRecordProps) {
               {record.title}
             </ListRowOpenTrigger>
           </ListRowTitle>
+          {marks}
         </ListRowHeader>
       </ListRowBody>
       <ListRowTrailing>{fields}</ListRowTrailing>
@@ -74,7 +76,16 @@ export function TasksListRow(props: TasksRecordProps) {
 
 /** Renders a task as a Kanban card: the title that opens it, the project as caption, the `fields` the collection draws from `layouts.kanban`, each editable in place, and the sub-task count in the footer when the definition has sub-tasks. */
 export function TasksKanbanCard(props: TasksRecordProps) {
-  const { catalogs, fields, record, report, subRecords, visibleColumns } = props
+  const {
+    catalogs,
+    fields,
+    marks,
+    record,
+    report,
+    rowMenu,
+    subRecords,
+    visibleColumns,
+  } = props
   const kind = visibleColumns.includes('kind')
     ? catalogs.kinds?.find((item) => item.id === record.kindId)
     : undefined
@@ -82,6 +93,8 @@ export function TasksKanbanCard(props: TasksRecordProps) {
     <DataCollectionKanbanCard
       caption={kind ? [kind.label] : []}
       footer={subRecords}
+      marks={marks}
+      menu={rowMenu}
       onOpen={() => report({ id: record.id, type: 'open' })}
       openLabel={openLabelOf(props)}
       title={record.title}

@@ -4,6 +4,7 @@ import type {
   CollectionColumnInput,
   CollectionDefinition,
 } from '../types/definition'
+import { collectionMarkActionIds, favoriteFilterId } from './record-marks'
 import { collectionHasRowActions } from './row-actions'
 
 function fail(member: string, reason: string): never {
@@ -102,6 +103,26 @@ function assertPageSizes(input: CollectionDefinition): void {
   }
 }
 
+function assertMarks(input: CollectionDefinition): void {
+  for (const mark of ['favorite', 'pin'] as const) {
+    if (input.record[mark] === undefined) continue
+    for (const id of collectionMarkActionIds[mark]) {
+      if (id in (input.actions ?? {})) {
+        fail(`actions.${id}`, `record.${mark} already adds this action`)
+      }
+    }
+  }
+  if (
+    input.record.favorite !== undefined &&
+    favoriteFilterId in (input.filters ?? {})
+  ) {
+    fail(
+      `filters.${favoriteFilterId}`,
+      'record.favorite already adds this filter',
+    )
+  }
+}
+
 export function defineCollection<const D extends CollectionDefinition>(
   definition: D & NoInfer<CollectionCheck<D>>,
 ): D {
@@ -115,7 +136,12 @@ export function defineCollection<const D extends CollectionDefinition>(
       'the id "select" is reserved for the selection column when selection is true',
     )
   }
-  if (collectionHasRowActions(input) && columnIds.includes('actions')) {
+  assertMarks(input)
+  const marks =
+    input.record.favorite !== undefined || input.record.pin !== undefined
+  const hasRowActions =
+    collectionHasRowActions(input) || (marks && !input.selection)
+  if (hasRowActions && columnIds.includes('actions')) {
     fail(
       'columns',
       'the id "actions" is reserved for the row menu column when an action is offered on the row',

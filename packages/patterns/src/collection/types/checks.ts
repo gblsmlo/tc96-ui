@@ -134,7 +134,13 @@ type WhenOf<T> = T extends { readonly when?: infer W }
     ? never
     : FieldsOf<NonNullable<W>>
   : never
+type MarkOf<D, K extends 'favorite' | 'pin'> = Member<Member<D, 'record'>, K>
+type MarkFields<D> =
+  | StringMember<MarkOf<D, 'favorite'>, 'field'>
+  | StringMember<MarkOf<D, 'pin'>, 'field'>
 type WhenFields<D> =
+  | WhenOf<MarkOf<D, 'favorite'>>
+  | WhenOf<MarkOf<D, 'pin'>>
   | WhenOf<ValuesOf<D, 'actions'>>
   | (D extends { readonly record: { readonly openWhen?: infer W } }
       ? unknown extends W
@@ -245,6 +251,10 @@ export type CollectionCheck<D> = Rule<
   Rule<
     Within<RecordKeys<D>, RecordFields<D>>,
     'record.key and record.label must be record fields'
+  > &
+  Rule<
+    Within<MarkFields<D>, RecordBooleanFields<D>>,
+    'record.favorite.field and record.pin.field must name a boolean record field'
   > &
   Rule<
     Within<WhenFields<D>, RecordFields<D>>,

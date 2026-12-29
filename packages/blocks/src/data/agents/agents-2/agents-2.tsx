@@ -19,7 +19,7 @@ export type Agents2Props<
   parts?: CollectionParts<NoInfer<D>>
 }
 
-/** The agents one person can talk to as a Gallery built on `Collection` with `agents2Definition` and `agents2Parts` by default: those the person created and those shared with them, one view each. Every card has a pin, which reports the `pin` event, and a button that reports the `startConversation` event with the id of the agent, both through `onAction`. Controlled: it never fetches, filters, sorts or pages, and the consumer decides whether the pinned agents come first. */
+/** The agents one person can talk to as a Gallery built on `Collection` with `agents2Definition` and `agents2Parts` by default: those the person created and those shared with them, one view each. Every card has a menu that pins or unpins the agent and a button that reports the `startConversation` event with the id of the agent, both through `onAction`. Controlled: it never fetches, filters, sorts or pages, and the consumer decides whether the pinned agents come first. */
 export function Agents2<
   const D extends CollectionDefinition = typeof agents2Definition,
 >(props: Agents2Props<D>): ReactNode {

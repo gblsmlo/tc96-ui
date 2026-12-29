@@ -9,7 +9,6 @@ import {
   ImageSquareIcon,
   LockSimpleIcon,
   NotepadIcon,
-  PushPinIcon,
   UsersIcon,
   WarningCircleIcon,
   WaveformIcon,
@@ -189,24 +188,20 @@ export function DocumentsUploadState({
   )
 }
 
-/** Renders the framed type icon and the name of a `Documents1` record with its pinned mark and upload state; assistive technology also reads the type. */
-export const DocumentsNameCell: DocumentsCell = ({ labels, record, texts }) => (
+/** Renders the framed type icon and the name of a `Documents1` record with its marks and upload state; assistive technology also reads the type. */
+export const DocumentsNameCell: DocumentsCell = ({
+  labels,
+  marks,
+  record,
+  texts,
+}) => (
   <span className="flex min-w-56 max-w-96 items-center gap-3">
     <DocumentsTypeIcon size="xs" type={record.type} />
     <span className="sr-only">{labels.options.type[record.type]}</span>
     <span className="grid min-w-0 gap-1">
       <span className="flex min-w-0 items-center gap-1.5">
         <span className="min-w-0 truncate font-medium">{record.name}</span>
-        {record.pinned ? (
-          <span
-            aria-label={texts.pinned}
-            className="inline-flex shrink-0 text-muted-foreground"
-            data-slot="documents-pinned"
-            role="img"
-          >
-            <PushPinIcon aria-hidden="true" className="size-3.5" />
-          </span>
-        ) : null}
+        {marks}
       </span>
       <DocumentsUploadState record={record} texts={texts} />
     </span>

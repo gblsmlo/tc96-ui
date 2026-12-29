@@ -28,8 +28,12 @@ export interface TasksTask {
   assigneeIds: string[]
   creatorId: string | null
   dueAt: string | null
+  /** A favorite of the person: a star after the title and the Favorites filter. */
+  favorite?: boolean
   id: string
   overdue?: boolean
+  /** Keeps the task at the top of the table and of its Kanban column. */
+  pinned?: boolean
   priority: TasksPriority | null
   kindId: string | null
   status: TasksStatus

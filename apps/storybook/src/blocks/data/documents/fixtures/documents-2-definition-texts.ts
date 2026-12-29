@@ -5,5 +5,4 @@ export const documents2DefinitionPtBr = toPtBr(documents2Definition, {
   Oldest: 'Mais antigos',
   Open: 'Abrir',
   'labels.anyValue.creator': 'Todas',
-  'texts.pinned': 'Fixado',
 })

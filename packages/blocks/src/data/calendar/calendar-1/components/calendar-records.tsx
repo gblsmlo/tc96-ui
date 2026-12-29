@@ -37,7 +37,8 @@ export function CalendarListRow(
     CalendarPartsOptions
   >,
 ) {
-  const { fields, onSelectedChange, record, report, selected, texts } = props
+  const { fields, marks, onSelectedChange, record, report, selected, texts } =
+    props
   const caption = [
     ...(record.caption ? [record.caption] : []),
     ...(record.completed ? [texts.completedCaption] : []),
@@ -63,6 +64,7 @@ export function CalendarListRow(
               {record.title}
             </ListRowOpenTrigger>
           </ListRowTitle>
+          {marks}
         </ListRowHeader>
         {caption.length > 0 ? (
           <ListRowDescription>
