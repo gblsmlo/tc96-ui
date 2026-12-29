@@ -1,7 +1,7 @@
 ---
 title: Blocks
 kind: foundation
-version: 2.9.0
+version: 2.10.0
 description: "What a block is, how it is named, when a new number is born, where it lives, what it promises and what a consumer may change, with the BLOCK-* rules. Read before adding, renaming, splitting or reviewing a block."
 origin: tc96-ui
 local-changes: []
@@ -134,6 +134,11 @@ A name is a group and a number: `Tasks2`, `RecordDialogTasks1`.
 - **`BLOCK-12` Controlled.** Data comes in by props and every gesture goes out
   by a callback. A block never fetches, stores, reads a session or a route, or
   sets a theme.
+- **`BLOCK-28` Ready values.** A block shows the values it receives. It never
+  adds up, compares with a limit, derives a state or decides what a person may
+  do: a business rule belongs to the app. A value that changes while the person
+  types is asked for by a callback and comes back by props, as `onPreview` of
+  `RecordDialogFinance3`.
 - **`BLOCK-13` States in a fixed order.** A block that shows loaded data takes
   `pending`, `error` and `onRetry`, and shows loading first, then error, then
   empty, then the data.
@@ -180,6 +185,11 @@ is how a fix reaches every app.
   none.
 
 ## 9. History
+
+### 2.10.0
+
+`BLOCK-28` added, by ADR 0038: a block receives ready values and holds no
+business rule.
 
 ### 2.9.0
 

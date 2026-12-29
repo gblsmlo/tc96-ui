@@ -5,8 +5,9 @@
 
 The rules are in [foundations/blocks.md](foundations/blocks.md) (`BLOCK-*`),
 decided in [ADR 0019](../.specs/adr/0019-blocks-foundation.md),
-[ADR 0023](../.specs/adr/0023-blocks-catalog-structure.md) and
-[ADR 0024](../.specs/adr/0024-block-groups-name-a-subject.md). This map holds what
+[ADR 0023](../.specs/adr/0023-blocks-catalog-structure.md),
+[ADR 0024](../.specs/adr/0024-block-groups-name-a-subject.md) and
+[ADR 0038](../.specs/adr/0038-blocks-receive-ready-values.md). This map holds what
 belongs to this project: the categories and the open exceptions.
 Whether a new piece is a block at all:
 [architecture/layer-decision-map.md](architecture/layer-decision-map.md).
@@ -68,7 +69,21 @@ needed fails the check until it leaves the list.
 
 ### Checked in review
 
-None.
+`BLOCK-28`. These blocks were written before the rule, and step 4 of
+[ADR 0038](../.specs/adr/0038-blocks-receive-ready-values.md) closes each one.
+The catalog was not read block by block for this rule, so the list may grow.
+
+| Block | What it decides |
+|---|---|
+| `finance-8` | what is left of a card and whether it is near or over the limit |
+| `finance-10` | what is left of a budget line, its share and its state |
+| `finance-11` | what is left of a goal and its share |
+| `revenue-2` | the ARR, the NRR and the next renewal of a region |
+| `finance-widget-14` | who pays whom to even the people out |
+| `finance-widget-17` | what is left of the free money after the price |
+| `record-dialog-finance-1` | an income needs a contract or a case |
+| `record-dialog-finance-8`, `record-dialog-finance-9` | the part of each person in an expense |
+| `record-dialog-goals-1`, `record-dialog-goals-2` | the plan of a goal, and what no goal takes |
 
 `signup-6`, `reset-password-6`, `forgot-password-6` and `magic-link-6` are not
 exceptions: the gap before them stays, by `BLOCK-08`.

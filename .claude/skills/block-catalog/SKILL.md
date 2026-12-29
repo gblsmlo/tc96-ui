@@ -68,7 +68,7 @@ when the group is new.
 
 1. The folder: `<item>.tsx`, `index.ts`, `types.ts`, `labels.ts`, the skeleton
    when it loads data, and `composition.graph.json`. Contract: `BLOCK-12` to
-   `BLOCK-15`. Texts default to English.
+   `BLOCK-15` and `BLOCK-28`. Texts default to English.
 2. The entry in `catalog.ts`, beside its group.
 3. The story, in the file of the group, with the name of the component. Use the
    `sb-writer` skill for how to write it. Block stories have no `play`.
@@ -116,6 +116,7 @@ Never add an entry to `scripts/block-exceptions.json` to make a new block pass
    | Would a person choose between it and its neighbors by what they are for? | `BLOCK-10` |
    | Does a prop other than `context` switch the records or the actions? | `BLOCK-11` |
    | Does it fetch, store, or read a route, a session or a theme? | `BLOCK-12` |
+   | Does it add up, compare with a limit, derive a state or decide what a person may do? | `BLOCK-28` |
    | Loading, then error, then empty, then data? | `BLOCK-13` |
    | Is there a visible or announced text no prop replaces, or a default not in English? | `BLOCK-14` |
    | Does a `className` or `style` restyle a part of a pattern? | `BLOCK-15` |
@@ -140,5 +141,6 @@ Doubts: <one line each, or none>
 Not checked: <what was left out and why, or nothing>
 ```
 
-Severity: a broken contract (`BLOCK-03`, `BLOCK-04`, `BLOCK-11` to `BLOCK-13`), then a
+Severity: a broken contract (`BLOCK-03`, `BLOCK-04`, `BLOCK-11` to `BLOCK-13`,
+`BLOCK-28`), then a
 name or an address, then texts, look and catalog entry.
