@@ -161,7 +161,7 @@ function KanbanColumnCards<TCard>({
   return (
     <>
       <div
-        className="sticky top-0 z-20 grid min-w-0 gap-2 rounded-b-lg bg-card pb-2"
+        className="sticky top-0 z-20 -mb-2 grid min-w-0 gap-2 rounded-b-lg bg-card pb-2"
         data-slot="kanban-column-pinned-cards"
       >
         {column.cards.map((card, index) =>
