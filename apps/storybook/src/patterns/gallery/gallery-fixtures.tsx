@@ -15,6 +15,7 @@ import {
 } from '@tc96/primitives/card'
 import { Separator } from '@tc96/primitives/separator'
 import { Text } from '@tc96/primitives/text'
+import { cn } from '@tc96/utils'
 import { useEffect, useState } from 'react'
 import { sleep } from '../../test-utils/sleep'
 import {
@@ -280,9 +281,14 @@ export function DocumentsGallery({
   )
 }
 
-export const BoundedGallery = () => (
-  <div className="flex h-96 flex-col gap-3">
+export const BoundedGallery = ({
+  pinnedId,
+}: Readonly<{ pinnedId?: string }>) => (
+  <div className={cn('flex flex-col gap-3', pinnedId ? 'h-[40rem]' : 'h-96')}>
     <GalleryView
+      getRecordPinned={
+        pinnedId === undefined ? undefined : ({ id }) => id === pinnedId
+      }
       collection={createDocumentCollection(
         initialDocuments.slice(0, DOCUMENTS_PAGE_SIZE),
       )}
