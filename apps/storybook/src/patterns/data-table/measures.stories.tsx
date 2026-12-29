@@ -3,7 +3,9 @@ import { expect, fn, waitFor, within } from 'storybook/test'
 import preview from '../../../.storybook/preview'
 import { gapBetween, startOf, textStartOf } from '../../test-utils/edges'
 import { metaComponent } from '../../test-utils/meta-component'
+import { tasksPath } from '../collection/fixtures/mocked-tasks.ts'
 import { initialTasks } from '../collection/fixtures/tasks'
+import { LOAD_DELAY, loadingStory } from '../../mocks/mocked-records.ts'
 import {
   AccountsTable,
   ComposedDataTable,
@@ -12,7 +14,6 @@ import {
   type DataTableStoryArgs,
   InvoicesTable,
   LedgerTable,
-  LOAD_DELAY,
   LoadingTasksTable,
   QueueTable,
   TASK_PAGE_SIZE,
@@ -60,6 +61,7 @@ const innerEndOf = (cell: HTMLElement) =>
   Number.parseFloat(getComputedStyle(cell).paddingInlineEnd)
 
 export const LoadingKeepsTheRowHeight = meta.story({
+  ...loadingStory(tasksPath, initialTasks),
   render: () => <LoadingTasksTable />,
   play: async ({ canvas, canvasElement }) => {
     await expect(canvas.getAllByRole('status')).toHaveLength(TASK_PAGE_SIZE)

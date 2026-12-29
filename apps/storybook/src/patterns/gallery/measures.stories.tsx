@@ -2,6 +2,7 @@ import { GalleryView } from '@tc96/patterns'
 import { expect, waitFor } from 'storybook/test'
 import preview from '../../../.storybook/preview'
 import { metaComponent } from '../../test-utils/meta-component'
+import { LOAD_DELAY, loadingStory } from '../../mocks/mocked-records.ts'
 import { initialDocuments } from '../collection/fixtures/documents'
 import {
   BoundedGallery,
@@ -12,7 +13,7 @@ import {
   type GalleryStoryArgs,
   galleryArgs,
   galleryIn,
-  LOAD_DELAY,
+  documentsPath,
 } from './gallery-fixtures'
 
 const meta = preview.type<{ args: GalleryStoryArgs }>().meta({
@@ -24,7 +25,8 @@ const meta = preview.type<{ args: GalleryStoryArgs }>().meta({
 })
 
 export const LoadingKeepsTheHeight = meta.story({
-  render: () => <DocumentsGallery loadingFor={LOAD_DELAY} />,
+  ...loadingStory(documentsPath, initialDocuments),
+  render: () => <DocumentsGallery fetched />,
   play: async ({ canvas, canvasElement }) => {
     const gallery = galleryIn(canvasElement)
     await expect(canvas.getAllByRole('status')).toHaveLength(

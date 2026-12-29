@@ -1,8 +1,16 @@
 import { KanbanView } from '@tc96/patterns'
 import { expect } from 'storybook/test'
 import preview from '../../../.storybook/preview'
-import { LOAD_DELAY } from './kanban-data.ts'
-import { DealColumn, KanbanCanvas, LoadingKanban } from './kanban-fixtures.tsx'
+import { LOAD_DELAY, loadingStory } from '../../mocks/mocked-records.ts'
+import { initialDeals } from '../collection/fixtures/deals'
+import { boardColumns } from './kanban-data.ts'
+import {
+  boardPath,
+  DealColumn,
+  dealPath,
+  KanbanCanvas,
+  LoadingKanban,
+} from './kanban-fixtures.tsx'
 
 const meta = preview.meta({
   component: KanbanView,
@@ -22,6 +30,7 @@ const cardHeight = (canvasElement: HTMLElement) => {
 const loaded = { timeout: LOAD_DELAY * 2 }
 
 export const LoadingCardHasTheHeightOfTheCard = meta.story({
+  ...loadingStory(boardPath, boardColumns),
   render: () => <LoadingKanban />,
   play: async ({ canvas, canvasElement }) => {
     await expect(canvas.queryAllByRole('article')).toHaveLength(0)
@@ -33,6 +42,7 @@ export const LoadingCardHasTheHeightOfTheCard = meta.story({
 })
 
 export const LoadingAnatomyFollowsATallerCard = meta.story({
+  ...loadingStory(dealPath, initialDeals.slice(0, 1)),
   render: () => <DealColumn loadsFirst onOpen={() => undefined} />,
   play: async ({ canvas, canvasElement }) => {
     await expect(canvas.queryAllByRole('article')).toHaveLength(0)

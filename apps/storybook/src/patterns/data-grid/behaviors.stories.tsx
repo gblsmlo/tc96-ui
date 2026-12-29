@@ -24,7 +24,6 @@ import {
   DataGridCanvas,
   gridItems,
   InventoryGrid,
-  LEDGER_PAGE_SIZE,
   LedgerGrid,
   PageSizeGrid,
   PRICE_NEGATIVE_MESSAGE,
@@ -42,6 +41,10 @@ interface BehaviorsArgs {
   onExpandedChange: (expanded: unknown) => void
   onRowMove: (move: DataGridRowMove) => void
 }
+import {
+  LEDGER_PAGE_SIZE,
+  pagedLedgerStory,
+} from '../collection/fixtures/ledger.ts'
 
 const meta = preview.type<{ args: BehaviorsArgs }>().meta({
   args: {
@@ -192,6 +195,7 @@ export const EndReachedFiresOncePerDataLength = meta.story({
 })
 
 export const EndReachedFiresAgainWhenTheDataGrows = meta.story({
+  ...pagedLedgerStory,
   render: ({ onEndReached }) => (
     <LedgerGrid loadMore onEndReached={onEndReached} />
   ),
