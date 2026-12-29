@@ -27,6 +27,7 @@ true:
 | Settings | `settings` | changing how the app or the account works |
 | AI & Agents | `ai-agents` | talking to an AI, or following or organizing agents |
 | Dashboards | `dashboards` | watching one area of the business, as a whole page |
+| Stats | `stats` | reading the main numbers of one subject side by side, as a row of a dashboard |
 | Widgets | `widgets` | reading one subject at a glance, as a card of a dashboard |
 | Records | `records` | creating, editing or reading one record |
 | Data | `data` | working on a collection of records, on `Collection` |
@@ -53,7 +54,7 @@ needed fails the check until it leaves the list.
 | Rule | What the script compares |
 |---|---|
 | `BLOCK-03` | no import of another block |
-| `BLOCK-05` | the group in words is the page of the sidebar; a record dialog, the page of a record, the properties of a record, a settings screen, a dashboard and a widget show only their subject |
+| `BLOCK-05` | the group in words is the page of the sidebar; a record dialog, the page of a record, the properties of a record, a settings screen, a dashboard, a row of stats and a widget show only their subject |
 | `BLOCK-07` | the name ends with a number |
 | `BLOCK-09` | component, props type, definition and parts, main file and story |
 | `BLOCK-24`, `BLOCK-25` | the folder, the story file and the page of the sidebar |
@@ -61,7 +62,7 @@ needed fails the check until it leaves the list.
 | `BLOCK-19` | a `shared` folder serves its own group or category |
 | `BLOCK-20` | no page below the one of the group, or of the subject its groups share |
 | `BLOCK-26` | a title no other block has, and a description |
-| `BLOCK-27` | the group is not `card`, `list`, `table`, `grid`, `board`, `timeline` or `dashboard`, nor a state such as `empty-state`, `loading` or `error` |
+| `BLOCK-27` | the group is not `card`, `list`, `table`, `grid`, `board`, `timeline`, `dashboard` or `stats`, nor a state such as `empty-state`, `loading` or `error` |
 | `BLOCK-23` | no import of a navbar, app shell, sidebar or breadcrumb, and no `navbar` or `breadcrumbs` prop |
 | `BLOCK-21` | the composition graph names the block and a story that exists |
 

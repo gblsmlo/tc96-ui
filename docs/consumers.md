@@ -97,7 +97,7 @@ The `blocks` alias only needs to resolve when you install a block. When `helpers
 
 ## Blocks
 
-254 blocks. A block is installed and then edited. It lands in `blocks/<category>/<group>/<block>`, where the group is its name without the number, and is imported from its own folder:
+255 blocks. A block is installed and then edited. It lands in `blocks/<category>/<group>/<block>`, where the group is its name without the number, and is imported from its own folder:
 
 ```bash
 npx @tc96/cli add login-1 jobs-1
@@ -187,7 +187,11 @@ import { Jobs1 } from '@tc96/blocks/application/jobs/jobs-1'
 - `revenue-dashboard-1` Retail Revenue Dashboard
 - `team-dashboard-1` Crew Coverage Dashboard
 
-### Widgets (51)
+### Stats (1)
+
+- `finance-stats-1` Financial Summary Stats
+
+### Widgets (53)
 
 - `campaign-widget-1` Campaign Numbers Widget · `campaign-widget-2` Campaign Number Cards
 - `crm-widget-1` Recent Activity Widget · `crm-widget-2` Contact Widget · `crm-widget-3` Deals Widget · `crm-widget-4` Pipeline Widget · `crm-widget-5` Contact Deals Widget · `crm-widget-6` Contact Proposal Widget · `crm-widget-7` Contact Profile Widget · `crm-widget-8` Contact Relationship Widget · `crm-widget-9` Opportunity Progress Widget
@@ -235,7 +239,7 @@ The numbers are those of the current version; `tc96 --help` lists the items of t
 
 The frame of the app is not a block: build it with the `app-shell` and `navbar` patterns of `@tc96/ui`, as in the `Patterns/App Shell` and `Patterns/Navbar/Compositions` stories.
 
-A number with its trend is not a block either: compose `Widget` with `Amount` and `TrendIndicator`, from `@tc96/ui/web/patterns/widgets`, as in the `Patterns/Widget` story, which also shows the states, the header and the menu of the surface.
+One number with its trend is not a block: compose `Widget` with `Amount` and `TrendIndicator`, from `@tc96/ui/web/patterns/widgets`, as in the `Patterns/Widget` story, which also shows the states, the header and the menu of the surface.
 
 ### Blocks that need one more step
 

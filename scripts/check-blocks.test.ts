@@ -95,6 +95,8 @@ test.each<[string, string, string, BlockRule[]]>([
   ],
   ['dashboards', 'notes-dashboard', 'Dashboards/Notes', []],
   ['dashboards', 'notes-dashboard', 'Dashboards/Notes Dashboard', ['group']],
+  ['stats', 'notes-stats', 'Stats/Notes', []],
+  ['stats', 'notes-stats', 'Stats/Notes Stats', ['group']],
   ['widgets', 'notes-widget', 'Widgets/Notes', []],
   ['widgets', 'notes-widget', 'Widgets/Notes Widget', ['group']],
   ['settings', 'settings-notes', 'Settings/Notes', []],
@@ -149,16 +151,19 @@ test.each([
   expect(rulesOf(report)).toContain('title')
 })
 
-test.each(['board', 'card', 'grid', 'list', 'table', 'timeline', 'dashboard'])(
-  'a group named after the layout %s fails',
-  async (group) => {
-    const report = await check(
-      {},
-      { [`${group}-1`]: `data/${group}/${group}-1` },
-    )
-    expect(rulesOf(report)).toContain('layout')
-  },
-)
+test.each([
+  'board',
+  'card',
+  'grid',
+  'list',
+  'table',
+  'timeline',
+  'dashboard',
+  'stats',
+])('a group named after the layout %s fails', async (group) => {
+  const report = await check({}, { [`${group}-1`]: `data/${group}/${group}-1` })
+  expect(rulesOf(report)).toContain('layout')
+})
 
 test.each(['empty', 'empty-state', 'error', 'loading', 'skeleton'])(
   'a group named after the state %s fails',
