@@ -1,5 +1,38 @@
 # @tc96/ui
 
+## 0.42.0
+
+### Minor Changes
+
+- Four settings blocks enter the catalog: `settings-account-5` (credit balance, auto-reload and grants), `settings-account-6` (usage and cost by billing period), `settings-security-2` (password, passkeys and recovery codes) and `settings-security-3` (active sessions).
+- 03021f3: The vocabulary has five new states, `idle`, `running`, `paused`, `online` and `offline`, for agents and runtimes. An app that keeps a full `Record<DomainState, …>` adds these keys.
+
+  Fifteen blocks for apps with AI agents enter the catalog, under the new `agents` domain: `settings-agent-1` to `settings-agent-9` (identity, execution, access, environment, arguments, capabilities, skills, MCP servers and apps), `agent-teams-1`, `record-single-agents-1`, `agent-dashboard-1`, `agents-1`, `agents-2` and `runtimes-1`.
+- bf6363b: `Badge` has no status color anymore: `variant` lost `error`, `info`, `success` and `warning`. A status is a `StatusBadge`; a category or a tag takes `secondary` or `outline`. The `badgeVariant` of a `DataGrid` column and the `tone` of a `NavbarSwitcher` option lost the same values.
+
+  A `DataGrid` column takes `statusTypes` in its `meta`, a map from a cell value to a type of status: the cell draws a `StatusBadge`, which keeps its contrast on a selected row.
+
+  `TrendIndicator` lost `variant`: it is always a colored arrow and text, with no background.
+
+  The blocks draw every status with `StatusBadge`. In the dashboards, `record-activity-1` and `record-summary-1`, a badge `tone` is now a type of status (`run` or `plan` in place of `info`), and `priority` of `team-dashboard-1` is a text.
+- 7be6025: `--card-shadow` is now an alias of Tailwind's `--shadow-xs` in every theme and in both modes. In light the card looks the same; in dark its shadow is lighter than before, and `--shadow-color` no longer tints it. A theme can still set its own `--card-shadow`.
+- `crm-1`, `crm-2` and `crm-4` offer archive and unarchive on the selection only, no longer on each row.
+- 65fe695: Eleven blocks for the pages of a personal and household finance app. Data: `finance-7` (account balances), `finance-8` (credit cards), `finance-9` (card invoice), `finance-10` (monthly budget), `finance-11` (savings goals), `finance-12` (investment holdings) and `finance-13` (purchase wishlist). Also `finance-widget-17` (the decision to buy one wish), `finance-dashboard-2` (the report of a person or a house), `settings-preference-4` (currency, start of the month and formats) and `settings-workspace-3` (the home and private workspaces).
+- 7be6025: `lemind`, a new theme for the Lemind app: the `stone` theme with a brown primary in light and a cream one in dark, and in light an off-white page with white cards and a darker sidebar. Install it with `tc96 add --theme lemind`.
+- fe776c2: `@tc96/ui/native` is a new entry, a pilot, with React Native `Alert`, `AlertDialog`, `Badge`, `Button`, `Card`, `Checkbox`, `Empty`, `Field`, `Input`, `Select`, `Spinner`, `Switch`, `Tabs`, `Text` and `ToggleGroup`, and the patterns `Activity`, `Chat`, `CheckboxCard`, `Checklist`, `Composer`, `List`, `RecordDialog`, `RecordGroup`, `RecordStatusList`, `SearchInput`, `SelectProperty`, `SettingsSection`, `StateSurface`, `StatusBadge` and `Wizard`, styled by Uniwind. `@tc96/ui/native/router` holds the shell of an Expo Router app, with the tabs and the stack of the platform: `ShellTheme`, `ShellTabs`, `ShellStack` and `ShellScreen`, and `ShellFloatingTabs`, a tab bar that floats over the content. `@tc96/ui/native/theme.css` holds the default preset and `@tc96/ui/native/themes` every preset with final values. `react-native`, `uniwind`, `@rn-primitives/checkbox`, `expo-router` and `react-native-screens` are optional peers, so a web app installs none of them. `@tc96/ui/core` gains the contracts of `Alert`, `AlertDialog`, `Badge`, `Empty`, `Field`, `Select`, `Spinner`, `Switch`, `Tabs` and `ToggleGroup`, and of the patterns.
+- The copy button of a plain `TextProperty` now shows on hover and keyboard focus, also inside a row that opens, and shows a check for 2 s after a copy. `IconLabelProperty` and `TextProperty` take `trailingVisibility` (`hover` by default on `plain`, `always` on `badge`).
+- 7be6025: The value of a property is drawn in the text color (`--foreground`, or `--secondary-foreground` on the filled badge) instead of `--primary`, so every column of a table reads in one color in a theme with a colored primary.
+- 52692b2: `@tc96/ui` accepts any React 19 from 19.1.1 on: the `react` and `react-dom` peers are now `^19.1.1` instead of exactly `19.1.1`.
+- a96dbd0: `record-single-crm-1` takes `notes`, a rich text under the properties, in place of the plain `description`, like the other pages of the CRM. Without `onValueChange` the text is read-only.
+- ae61bf6: `record-single-crm-1`, `record-single-contacts-1` and `record-single-contacts-2` take `onTitleChange`, which makes the title a field, with its accessible name in the label `title` ("Title" by default). Without it the title is plain text, as before.
+
+  `record-single-contacts-2` takes `notes`, a rich text under the properties, in place of the plain `description`, like the other record pages. Without `onValueChange` the text is read-only.
+- 59d2f68: Twincan, the default theme, has softer tones: text sits one step inside the stone scale, the sidebar is set apart from the page and the dark card stands further from its background. `RecordPreview` and `RecordDialog` paint the page tone (`bg-background`) instead of the popover one, so a card inside them keeps the step it has on the page.
+
+### Patch Changes
+
+- e769bcd: A selected row or cell of `DataGrid` has the softer background of a selected `DataTable` row, so muted text and the error of an invalid cell keep 4.5:1 in dark. `TrendIndicator` mixes its color with the text color for the same reason.
+
 ## 0.41.0
 
 ### Minor Changes
