@@ -4,6 +4,7 @@ import preview from '../../../.storybook/preview'
 import {
   CollapsibleCanvas,
   Details,
+  DetailsInContainers,
   DetailsWithButtonTrigger,
   DetailsWithIconTrigger,
   NestedDetails,
@@ -32,4 +33,11 @@ export const IconTriggerBesideTitle = meta.story({
 export const NestedPanel = meta.story({
   args: { defaultOpen: true },
   render: (args) => <NestedDetails {...args} />,
+})
+
+/** When the panel should collapse only where there is little room: here at 20rem, and not at 36rem. */
+export const CollapsedOnlyWhenNarrow = meta.story({
+  decorators: [],
+  args: { expandedFrom: 'lg' },
+  render: (args) => <DetailsInContainers {...args} />,
 })
