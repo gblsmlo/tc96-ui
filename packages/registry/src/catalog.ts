@@ -1157,6 +1157,20 @@ export const blockCatalog = {
       'A card with one wish: its price against the free money, the months of saving that pay for it, what it delays in the goals, the votes of the house and the buttons that decide.',
     domain: 'finance',
   },
+  'finance-widget-18': {
+    category: 'widgets',
+    title: 'Daily Results Widget',
+    description:
+      'A card with a month as a grid of days, each marked as positive or negative with its amount, and arrows to change the month.',
+    domain: 'finance',
+  },
+  'finance-widget-19': {
+    category: 'widgets',
+    title: 'Bill Calendar Widget',
+    description:
+      'A card with the bills of a month on the days they are paid, tied by color to a legend of categories; hovering a day opens its bills.',
+    domain: 'finance',
+  },
   'gamification-widget-1': {
     category: 'widgets',
     title: 'Achievements Widget',
