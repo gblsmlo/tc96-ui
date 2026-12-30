@@ -97,8 +97,9 @@ test.each<[string, string, string, BlockRule[]]>([
   ],
   ['dashboards', 'notes-dashboard', 'Dashboards/Notes', []],
   ['dashboards', 'notes-dashboard', 'Dashboards/Notes Dashboard', ['group']],
-  ['stats', 'notes-stats', 'Stats/Notes', []],
-  ['stats', 'notes-stats', 'Stats/Notes Stats', ['group']],
+  ['summary', 'notes-summary', 'Summary/Notes', []],
+  ['summary', 'notes-summary', 'Summary/Notes Summary', ['group']],
+  ['records', 'record-summary', 'Records/Record Summary', []],
   ['widgets', 'notes-widget', 'Widgets/Notes', []],
   ['widgets', 'notes-widget', 'Widgets/Notes Widget', ['group']],
   ['settings', 'settings-notes', 'Settings/Notes', []],
@@ -162,6 +163,7 @@ test.each([
   'timeline',
   'dashboard',
   'stats',
+  'summary',
 ])('a group named after the layout %s fails', async (group) => {
   const report = await check({}, { [`${group}-1`]: `data/${group}/${group}-1` })
   expect(rulesOf(report)).toContain('layout')
@@ -300,6 +302,16 @@ test('a block that imports another fails by either form of import', async () => 
   expect(
     report.failures.filter(({ rule }) => rule === 'block-import'),
   ).toHaveLength(2)
+})
+
+test('only the index of an indexed category may name its blocks', async () => {
+  const text = `export * from './notes/notes-1'`
+  const allowed = await check({
+    'blocks/summary/index.ts': `export * from '@tc96/blocks/${notes}'`,
+  })
+  expect(allowed.failures).toEqual([])
+  const refused = await check({ 'blocks/data/index.ts': text })
+  expect(rulesOf(refused)).toEqual(['block-import'])
 })
 
 test('shared folders of the group and of the category are allowed', async () => {

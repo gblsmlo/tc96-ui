@@ -1,7 +1,7 @@
 ---
 title: Blocks
 kind: foundation
-version: 2.11.0
+version: 2.13.0
 description: "What a block is, how it is named, when a new number is born, where it lives, what it promises and what a consumer may change, with the BLOCK-* rules. Read before adding, renaming, splitting or reviewing a block."
 origin: tc96-ui
 local-changes: []
@@ -46,7 +46,8 @@ does this piece work", and has no entity.
   layout made of slots, never enters the catalog.
 - **`BLOCK-03` Blocks do not import blocks.** Code two blocks need follows
   `BLOCK-19`. Items that are useful together are declared as companions of the
-  item, never imported.
+  item, never imported. The index of a category (`BLOCK-24`) re-exports its
+  blocks and is not a block.
 - **`BLOCK-04` Patterns and primitives are a dependency.** A block imports them
   by name from the published package. A copy of one inside a block is never
   accepted.
@@ -64,9 +65,9 @@ A name is a group and a number: `Tasks2`, `RecordDialogTasks1`.
   in full words, in the same singular or plural: `Document Editor`. An acronym
   counts as a word: `CRM` is `crm`. A `record-dialog-<subject>`, a
   `record-properties-<subject>`, a `record-single-<subject>`, a
-  `settings-<subject>`, a `<subject>-dashboard`, a `<subject>-stats` and a
+  `settings-<subject>`, a `<subject>-dashboard`, a `<subject>-summary` and a
   `<subject>-widget` group show only the subject, `Records / Tasks`,
-  `Settings / Account`, `Dashboards / Finance`, `Stats / Finance` and
+  `Settings / Account`, `Dashboards / Finance`, `Summary / Finance` and
   `Widgets / Finance`, and the story below keeps the full name,
   `RecordDialogTasks1`. Every `record-group-<subject>` group shares one page,
   `Records / Record Group`, with a story per block, `RecordGroupActivity1`.
@@ -75,7 +76,7 @@ A name is a group and a number: `Tasks2`, `RecordDialogTasks1`.
   `record-dialog-tasks` beside `tasks`, `finance-widget` beside `finance`. The
   category is never part of the name to be installed.
 - **`BLOCK-27` The group names a subject.** A layout that fits any subject, such as
-  a card, a list, a table, a grid, a board, a timeline, a dashboard or a row of stats, is never a group: `jobs`, not
+  a card, a list, a table, a grid, a board, a timeline, a dashboard, a row of stats or a summary, is never a group: `jobs`, not
   `card`. Two blocks that only look alike belong to different groups. A state,
   such as empty, loading or error, is never a group either: it belongs to the
   block that shows the data.
@@ -101,7 +102,9 @@ A name is a group and a number: `Tasks2`, `RecordDialogTasks1`.
 
 - **`BLOCK-24` Three levels, the same everywhere.** A block lives in
   `<category>/<group>/<block>`: in the source, in the stories, in the sidebar and
-  in the installed copy. No group has a level more or a level less.
+  in the installed copy. No group has a level more or a level less. A category may
+  have an index, so its blocks are also imported from the category: Summary has one.
+  In an app, `tc96 add` writes it with the blocks installed there, and no other.
 - **`BLOCK-25` A category says what the block is for.** A block has one category,
   from the list the project registers. A category enters the list with its first
   block. A business domain (finance, legal) is a label of the catalog entry, never
@@ -186,6 +189,16 @@ is how a fix reaches every app.
   none.
 
 ## 9. History
+
+### 2.13.0
+
+By ADR 0040, a category may have an index (`BLOCK-24`), which `BLOCK-03` allows to
+name its blocks.
+
+### 2.12.0
+
+By ADR 0039, `BLOCK-05` shortens `<subject>-summary` in place of `<subject>-stats`,
+and `BLOCK-27` also names the summary among the layouts: `finance-summary`.
 
 ### 2.11.0
 
