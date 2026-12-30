@@ -788,13 +788,14 @@ export function Collection<
       )
     }
     const fieldsOf = {
-      kanban: (record: CollectionRow<D>) => (
-        <CollectionKanbanFields
-          fields={shownKanbanFields}
-          iconOf={columnIconOf}
-          renderCell={cellOf(record)}
-        />
-      ),
+      kanban: (record: CollectionRow<D>) =>
+        shownKanbanFields.length === 0 ? null : (
+          <CollectionKanbanFields
+            fields={shownKanbanFields}
+            iconOf={columnIconOf}
+            renderCell={cellOf(record)}
+          />
+        ),
       list: (record: CollectionRow<D>, rowMenu: ReactNode) => (
         <CollectionListFields
           fields={shownListFields}
@@ -861,34 +862,41 @@ export function Collection<
     const renderWith =
       (
         Part: CollectionRecordRenderer<D, TOptions>,
-        fieldsLayout?: keyof typeof fieldsOf,
-        selects = Boolean(definition.selection),
+        layout: 'calendar' | 'gallery' | 'kanban' | 'list',
       ) =>
       (
         record: CollectionRow<D>,
         segment?: CalendarRecordRenderContext,
       ): ReactNode => {
         const id = String(recordField(record, keyField))
+        const label = String(recordField(record, labelField))
         const rowMenu = rowMenuOf?.(record) ?? null
+        const selects = layout !== 'gallery' && Boolean(definition.selection)
         return (
           <Part
             {...(segment === undefined ? {} : { segment })}
-            {...(fieldsLayout === undefined
-              ? {}
-              : { fields: fieldsOf[fieldsLayout](record, rowMenu) })}
+            {...(layout === 'list' || layout === 'kanban'
+              ? { fields: fieldsOf[layout](record, rowMenu) }
+              : {})}
+            {...(reportsActions &&
+            isAllowedBy(definition.record.openWhen, record)
+              ? { onOpen: () => report({ id, type: 'open' }) }
+              : {})}
             catalogs={catalogMap}
             groupBy={groupBy}
             icons={icons}
             labels={labels}
             locale={locale}
             marks={marksOf(record)}
+            openLabel={formatCollectionText(resolved.openRecord, { label })}
             options={options as TOptions}
             record={record}
             report={report}
             rowMenu={rowMenu}
             selectable={selects && onScreenIds.has(id)}
             selected={selects && selectedIds.has(id)}
-            {...(fieldsLayout === 'kanban' && subRecordsOf !== undefined
+            selectLabel={formatCollectionText(resolved.selectRecord, { label })}
+            {...(layout === 'kanban' && subRecordsOf !== undefined
               ? { subRecords: kanbanSubRecordsOf(record, id) }
               : {})}
             {...(selects
@@ -899,6 +907,7 @@ export function Collection<
               : {})}
             texts={texts}
             timeZone={timeZone}
+            title={label}
             visibleColumns={current.visibleColumns}
           />
         )
@@ -906,10 +915,9 @@ export function Collection<
     const calendarPart = recordParts?.calendar as
       CollectionRecordRenderer<D, TOptions> | undefined
     return {
-      calendar: calendarPart && renderWith(calendarPart),
+      calendar: calendarPart && renderWith(calendarPart, 'calendar'),
       gallery:
-        recordParts?.gallery &&
-        renderWith(recordParts.gallery, undefined, false),
+        recordParts?.gallery && renderWith(recordParts.gallery, 'gallery'),
       kanban: recordParts?.kanban && renderWith(recordParts.kanban, 'kanban'),
       list: recordParts?.list && renderWith(recordParts.list, 'list'),
     }
@@ -920,6 +928,7 @@ export function Collection<
     completedField,
     createFields,
     current.visibleColumns,
+    definition.record.openWhen,
     definition.selection,
     groupBy,
     icons,
@@ -932,6 +941,7 @@ export function Collection<
     options,
     recordParts,
     report,
+    reportsActions,
     rowMenuOf,
     selectRecord,
     selectedIds,

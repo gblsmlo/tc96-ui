@@ -14,6 +14,7 @@ Import direction: `components/` → `layout-shared/lib/project-collection.ts`, `
 ## Dependents
 
 - `packages/patterns/src/index.ts` re-exports `index.ts`; `collection/composition/collection-layout-outlet.tsx` imports the view by file path and mounts it, so the `collection` registry item ships this folder.
+- `collection/composition/collection-record/collection-list-row.tsx` imports `components/list-row.tsx` by file path and draws the row of a record.
 - `scripts/bench/list.bench.ts` imports `index.ts`.
 
 ## Invariants

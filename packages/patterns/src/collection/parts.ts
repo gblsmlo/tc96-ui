@@ -12,6 +12,7 @@ export type {
   CollectionProps,
   CollectionRecordProps,
   CollectionRecordRenderer,
+  CollectionRecordView,
   CollectionRun,
   CollectionSlot,
   CollectionSlotProps,

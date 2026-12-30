@@ -1,9 +1,9 @@
 'use client'
 
+import { CollectionTitle } from '@tc96/patterns/collection/composition/collection-record/collection-title'
 import type { CollectionCellProps } from '@tc96/patterns/collection/parts'
 import { ScheduleProperty } from '@tc96/patterns/properties/display/schedule/schedule-property'
 import { TextProperty } from '@tc96/patterns/properties/display/text/text-property'
-import { DataCollectionTitleCell } from '../../../shared/collection/data-collection-record-parts'
 import { defaultDataCollectionTimeZone } from '../../../shared/collection/labels'
 import {
   DataOwner,
@@ -29,16 +29,22 @@ export type CalendarCellProps = CollectionCellProps<
   CalendarPartsOptions
 >
 
+/** The entry's caption and, once done, Completed: what the table and the list show under the title. */
+export const calendarCaptionOf = ({
+  record,
+  texts,
+}: Pick<CalendarCellProps, 'record' | 'texts'>): readonly string[] => [
+  ...(record.caption ? [record.caption] : []),
+  ...(record.completed ? [texts.completedCaption] : []),
+]
+
 /** The title with the entry's caption and, once done, Completed under it. */
-export function CalendarTitleCell({ marks, record, texts }: CalendarCellProps) {
+export function CalendarTitleCell(props: CalendarCellProps) {
   return (
-    <DataCollectionTitleCell
-      caption={[
-        ...(record.caption ? [record.caption] : []),
-        ...(record.completed ? [texts.completedCaption] : []),
-      ]}
-      marks={marks}
-      title={record.title}
+    <CollectionTitle
+      caption={calendarCaptionOf(props)}
+      marks={props.marks}
+      title={props.record.title}
     />
   )
 }

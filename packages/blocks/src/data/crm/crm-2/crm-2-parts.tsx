@@ -11,6 +11,7 @@ import {
   TagIcon,
   UserIcon,
 } from '@phosphor-icons/react'
+import { CollectionListRow } from '@tc96/patterns/collection/composition/collection-record/collection-list-row'
 import { defineCollectionParts } from '@tc96/patterns/collection/parts'
 import { propertyIcons } from '@tc96/primitives/lib/vocabulary'
 import {
@@ -21,7 +22,6 @@ import {
   CrmLeadsContactCell,
   CrmLeadsDeadlineCell,
   CrmLeadsKanbanCard,
-  CrmLeadsListRow,
   CrmLeadsNextActionCell,
   CrmLeadsOriginCell,
   CrmLeadsOwnerCell,
@@ -64,7 +64,7 @@ export const crm2Parts = defineCollectionParts<
     value: propertyIcons.amount,
   },
   options: { boardHasMore: false, currency: 'BRL', owners: [], stages: [] },
-  records: { kanban: CrmLeadsKanbanCard, list: CrmLeadsListRow },
+  records: { kanban: CrmLeadsKanbanCard, list: CollectionListRow },
   slots: {
     beforeRecords: CrmLeadsBoardNotice,
     kanbanGroup: CrmLeadsColumnHeader,

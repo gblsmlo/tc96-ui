@@ -13,7 +13,7 @@ import type {
 } from '@tc96/patterns/collection/parts'
 import { DateProperty } from '@tc96/patterns/properties/display/date/date-property'
 import { TextProperty } from '@tc96/patterns/properties/display/text/text-property'
-import { DataCollectionListRow } from '../../shared/collection/data-collection-record-parts'
+import { Text } from '@tc96/primitives/text'
 import { DataOwner, DataSelect } from '../../shared/properties/data-properties'
 import { CrmKanbanCard, useOnCrmCard } from './crm-2-card'
 import type { crm2Definition } from './crm-2-definition'
@@ -37,7 +37,17 @@ const moneyOf = (cents: number, currency: string, locale: string) =>
 
 /** Renders the title of a lead. */
 export function CrmLeadsTitleCell({ record }: CrmLeadsCellProps) {
-  return <span className="block truncate font-medium">{record.title}</span>
+  return (
+    <Text
+      className="block"
+      foreground="inherit"
+      size="sm"
+      truncate
+      weight="medium"
+    >
+      {record.title}
+    </Text>
+  )
 }
 
 /** Renders the company of a lead, or `texts.noCompany`. */
@@ -181,12 +191,19 @@ export function CrmLeadsValueCell({
 }: CrmLeadsCellProps) {
   if (record.valueCents === null)
     return (
-      <span className="text-muted-foreground text-sm">{texts.noValue}</span>
+      <Text foreground="muted" size="sm">
+        {texts.noValue}
+      </Text>
     )
   return (
-    <span className="text-sm tabular-nums" data-slot="crm-leads-value">
+    <Text
+      className="tabular-nums"
+      foreground="inherit"
+      size="sm"
+      data-slot="crm-leads-value"
+    >
       {moneyOf(record.valueCents, options.currency, locale)}
-    </span>
+    </Text>
   )
 }
 
@@ -279,36 +296,12 @@ type CrmLeadsRecordProps = CollectionRecordProps<
   CrmLeadsPartsOptions
 >
 
-/** Renders a lead as a list row: the select box, the title that opens it and, on the right, the `fields` the collection draws from `layouts.list`. */
-export function CrmLeadsListRow({
-  fields,
-  onSelectedChange,
-  record,
-  report,
-  selected,
-  texts,
-}: CrmLeadsRecordProps) {
-  return (
-    <DataCollectionListRow
-      fields={fields}
-      onOpen={() => report({ id: record.id, type: 'open' })}
-      openLabel={fill(texts.openRecord, 'label', record.title)}
-      selection={
-        onSelectedChange && {
-          checked: selected,
-          label: fill(texts.selectRecord, 'label', record.title),
-          onCheckedChange: onSelectedChange,
-        }
-      }
-      title={record.title}
-    />
-  )
-}
-
 /** Renders a lead as the kanban card; a lead that may not be edited keeps its owner. */
 export function CrmLeadsKanbanCard({
   fields,
   labels,
+  onOpen,
+  openLabel,
   options,
   record,
   report,
@@ -322,7 +315,7 @@ export function CrmLeadsKanbanCard({
       onCreateRelated={(kind) =>
         report({ event: 'createRelated', payload: { id, kind }, type: 'event' })
       }
-      onOpen={() => report({ id, type: 'open' })}
+      onOpen={onOpen}
       onOwnerChange={
         canEditCrmLead(record)
           ? (value) => report({ field: 'ownerId', id, type: 'edit', value })
@@ -331,6 +324,7 @@ export function CrmLeadsKanbanCard({
       onViewRelated={(kind) =>
         report({ event: 'viewRelated', payload: { id, kind }, type: 'event' })
       }
+      openLabel={openLabel}
       ownerId={record.ownerId}
       owners={options.owners}
       relatedCounts={record.relatedCounts}

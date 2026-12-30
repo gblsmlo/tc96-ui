@@ -1,5 +1,6 @@
 import { MegaphoneIcon } from '@phosphor-icons/react'
 import { formatDate, formatDateRange } from '@tc96/core/helpers/date'
+import { CollectionKanbanCard } from '@tc96/patterns/collection/composition/collection-record/collection-kanban-card'
 import type {
   CollectionCellProps,
   CollectionRecordProps,
@@ -9,12 +10,12 @@ import { defineStatusAppearance } from '@tc96/primitives/lib/vocabulary'
 import googleAdsLogo from '@thesvg/icons/google-ads'
 import metaLogo from '@thesvg/icons/meta'
 import tiktokLogo from '@thesvg/icons/tiktok'
+import { Text } from '@tc96/primitives/text'
 import {
   DataSelect,
   dataSelectOptions,
 } from '../../shared/properties/data-properties'
 import { type BrandLogo, BrandLogoImage, brandLogo } from '../shared/brand-logo'
-import { CampaignKanbanCard } from '../shared/campaigns-kanban-card'
 import { ValueWithNote } from '../shared/campaigns-metrics'
 import { fillText } from '../shared/campaigns-texts'
 import type { CampaignPartsOptions } from '../shared/types'
@@ -69,10 +70,12 @@ export function MarketingCampaignNameCell({
 }: MarketingCampaignCellProps) {
   return (
     <div className="flex min-w-0 items-center gap-3">
-      <span className="truncate font-medium">{record.name}</span>
-      <span className="min-w-0 flex-1 truncate text-muted-foreground">
+      <Text foreground="inherit" size="sm" truncate weight="medium">
+        {record.name}
+      </Text>
+      <Text className="flex-1" foreground="muted" size="sm" truncate>
         {record.code}
-      </span>
+      </Text>
     </div>
   )
 }
@@ -85,9 +88,9 @@ export function MarketingCampaignPlatformCell({
   return (
     <span className="flex min-w-0 items-center gap-2">
       <PlatformMark platform={record.platform} />
-      <span className="truncate">
+      <Text foreground="inherit" size="sm" truncate>
         {labels.options.platform[record.platform]}
-      </span>
+      </Text>
     </span>
   )
 }
@@ -127,13 +130,17 @@ export function MarketingCampaignPeriodCell({
   const start = new Date(record.startAt)
   const options = { locale, timeZone: 'UTC' }
   return (
-    <span className="whitespace-nowrap tabular-nums">
+    <Text
+      className="whitespace-nowrap tabular-nums"
+      foreground="inherit"
+      size="sm"
+    >
       {record.endAt
         ? formatDateRange(start, new Date(record.endAt), 'date', options)
         : fillText(texts.openPeriod, {
             start: formatDate(start, 'date', options),
           })}
-    </span>
+    </Text>
   )
 }
 
@@ -145,7 +152,11 @@ export function MarketingCampaignBudgetCell({
 }: MarketingCampaignCellProps) {
   const { budget } = record
   if (!budget)
-    return <span className="text-muted-foreground">{texts.noBudget}</span>
+    return (
+      <Text foreground="muted" size="sm">
+        {texts.noBudget}
+      </Text>
+    )
   return (
     <ValueWithNote
       note={texts.budgetPeriods[budget.period]}
@@ -160,7 +171,9 @@ export function MarketingCampaignLeadsCell({
   record,
 }: MarketingCampaignCellProps) {
   return (
-    <span className="tabular-nums">{options.format.number(record.leads)}</span>
+    <Text className="tabular-nums" foreground="inherit" size="sm">
+      {options.format.number(record.leads)}
+    </Text>
   )
 }
 
@@ -170,31 +183,24 @@ export function MarketingCampaignContractsCell({
   record,
 }: MarketingCampaignCellProps) {
   return (
-    <span className="tabular-nums">
+    <Text className="tabular-nums" foreground="inherit" size="sm">
       {options.format.number(record.contracts)}
-    </span>
+    </Text>
   )
 }
 
-/** The campaign as a kanban card, with the fields of `layouts.kanban`. */
-export function MarketingCampaignCard({
-  fields,
-  record,
-  report,
-  texts,
-}: CollectionRecordProps<typeof campaigns3Definition, CampaignPartsOptions>) {
+/** The campaign as a kanban card, with its platform before the name. */
+export function MarketingCampaignCard(
+  props: CollectionRecordProps<
+    typeof campaigns3Definition,
+    CampaignPartsOptions
+  >,
+) {
   return (
-    <CampaignKanbanCard
-      caption={record.code}
-      fields={fields}
-      leading={<PlatformMark platform={record.platform} />}
-      onOpen={
-        record.openable
-          ? () => report({ id: record.id, type: 'open' })
-          : undefined
-      }
-      openLabel={fillText(texts.openRecord, { label: record.name })}
-      title={record.name}
+    <CollectionKanbanCard
+      {...props}
+      caption={props.record.code}
+      leading={<PlatformMark platform={props.record.platform} />}
     />
   )
 }

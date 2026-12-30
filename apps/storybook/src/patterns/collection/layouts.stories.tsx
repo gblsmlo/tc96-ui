@@ -13,41 +13,21 @@ import {
   type CalendarViewMode,
   Collection,
   type CollectionCalendarRecordProps,
+  CollectionGalleryCard,
+  CollectionKanbanCard,
   type CollectionCellProps,
+  CollectionListRow,
   type CollectionRecordProps,
   type CollectionSlotProps,
   type CollectionStateOf,
+  CollectionTitle,
   defineCollectionParts,
   EventChip,
   EventChipOpenTrigger,
   EventChipTitle,
   initialCollectionState,
-  KanbanCard,
-  KanbanCardAction,
-  KanbanCardDescription,
-  KanbanCardFooter,
-  KanbanCardHeader,
-  KanbanCardOpenTrigger,
-  KanbanCardTitle,
-  ListRow,
-  ListRowBody,
-  ListRowExpandToggle,
-  ListRowField,
-  ListRowHeader,
-  ListRowLeading,
-  ListRowOpenTrigger,
-  ListRowSelect,
-  ListRowTitle,
-  ListRowTrailing,
 } from '@tc96/patterns'
 import { Badge } from '@tc96/primitives/badge'
-import {
-  Card,
-  CardAction,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from '@tc96/primitives/card'
 import {
   Select,
   SelectItem,
@@ -86,12 +66,7 @@ type EntryCellProps = Pick<
 >
 
 function TitleCell({ marks, record }: EntryCellProps) {
-  return (
-    <span className="flex min-w-0 items-center gap-1.5">
-      <span className="truncate font-medium">{record.title}</span>
-      {marks}
-    </span>
-  )
+  return <CollectionTitle marks={marks} title={record.title} />
 }
 
 function AreaCell({ catalogs, record }: EntryCellProps) {
@@ -100,16 +75,20 @@ function AreaCell({ catalogs, record }: EntryCellProps) {
 }
 
 function OwnerCell({ record }: EntryCellProps) {
-  return <span className="truncate text-muted-foreground">{record.owner}</span>
+  return (
+    <Text foreground="muted" size="sm" truncate>
+      {record.owner}
+    </Text>
+  )
 }
 
 function DueCell({ locale, record }: EntryCellProps) {
   return record.due === null ? (
-    <span className="text-muted-foreground">
+    <Text foreground="muted" size="sm">
       {emptyValueLabels.display(propertyLabels.due)}
-    </span>
+    </Text>
   ) : (
-    <span>{formatDate(record.due, 'day', { locale })}</span>
+    <Text size="sm">{formatDate(record.due, 'day', { locale })}</Text>
   )
 }
 
@@ -118,138 +97,27 @@ type EntryRecordProps = CollectionRecordProps<
   EntriesOptions
 >
 
-function EntryKanbanCard({
-  marks,
-  record,
-  report,
-  rowMenu,
-  selected,
-  texts,
-  visibleColumns,
-}: EntryRecordProps) {
+function EntryCard(props: EntryRecordProps) {
+  const { record, visibleColumns } = props
   return (
-    <KanbanCard interactive={record.openable} selected={selected}>
-      <KanbanCardHeader>
-        <KanbanCardTitle className="flex min-w-0 items-center gap-1.5">
-          <span className="min-w-0 truncate">{record.title}</span>
-          {marks}
-        </KanbanCardTitle>
-        {visibleColumns.includes('owner') ? (
-          <KanbanCardDescription>{record.owner}</KanbanCardDescription>
-        ) : null}
-        {rowMenu ? <KanbanCardAction>{rowMenu}</KanbanCardAction> : null}
-      </KanbanCardHeader>
-      {record.openable ? (
-        <KanbanCardOpenTrigger
-          aria-label={texts.openRecord.replace('{label}', record.title)}
-          onClick={() => report({ id: record.id, type: 'open' })}
-        />
-      ) : null}
-    </KanbanCard>
-  )
-}
-
-function EntryCard({
-  marks,
-  record,
-  report,
-  rowMenu,
-  visibleColumns,
-}: EntryRecordProps) {
-  return (
-    <Card className="h-full" render={<article />}>
-      <CardHeader>
-        <CardTitle
-          className="flex min-w-0 items-center gap-1.5"
-          render={(heading) => <h2 {...heading} />}
-        >
-          {record.openable ? (
-            <ListRowOpenTrigger
-              onClick={() => report({ id: record.id, type: 'open' })}
-            >
-              {record.title}
-            </ListRowOpenTrigger>
-          ) : (
-            <span className="min-w-0 truncate">{record.title}</span>
-          )}
-          {marks}
-        </CardTitle>
-        {visibleColumns.includes('owner') ? (
-          <CardDescription>{record.owner}</CardDescription>
-        ) : null}
-        {rowMenu ? (
-          <CardAction className="relative z-10">{rowMenu}</CardAction>
-        ) : null}
-      </CardHeader>
-    </Card>
-  )
-}
-
-function EntryRow({
-  marks,
-  onSelectedChange,
-  record,
-  report,
-  rowMenu,
-  selected,
-  texts,
-  visibleColumns,
-}: EntryRecordProps) {
-  return (
-    <ListRow selected={selected}>
-      {onSelectedChange ? (
-        <ListRowLeading>
-          <ListRowSelect
-            aria-label={texts.selectRecord.replace('{label}', record.title)}
-            checked={selected}
-            onCheckedChange={(checked) => onSelectedChange(checked === true)}
-          />
-        </ListRowLeading>
-      ) : null}
-      <ListRowBody>
-        <ListRowHeader>
-          <ListRowTitle>
-            {record.openable ? (
-              <ListRowOpenTrigger
-                onClick={() => report({ id: record.id, type: 'open' })}
-              >
-                {record.title}
-              </ListRowOpenTrigger>
-            ) : (
-              record.title
-            )}
-          </ListRowTitle>
-          {marks}
-        </ListRowHeader>
-      </ListRowBody>
-      <ListRowTrailing>
-        {visibleColumns.includes('owner') ? (
-          <ListRowField always>
-            <Text foreground="muted" size="sm">
-              {record.owner}
-            </Text>
-          </ListRowField>
-        ) : null}
-        {rowMenu}
-      </ListRowTrailing>
-    </ListRow>
+    <CollectionGalleryCard
+      {...props}
+      caption={visibleColumns.includes('owner') ? record.owner : null}
+    />
   )
 }
 
 function EntryCalendarChip({
-  record,
-  report,
+  onOpen,
+  openLabel,
   segment,
-  texts,
+  title,
 }: CollectionCalendarRecordProps<typeof entriesCollection, EntriesOptions>) {
   return (
     <EventChip display={segment.placement === 'time-grid' ? 'block' : 'chip'}>
-      <EventChipTitle>{record.title}</EventChipTitle>
-      {record.openable ? (
-        <EventChipOpenTrigger
-          aria-label={texts.openRecord.replace('{label}', record.title)}
-          onClick={() => report({ id: record.id, type: 'open' })}
-        />
+      <EventChipTitle>{title}</EventChipTitle>
+      {onOpen ? (
+        <EventChipOpenTrigger aria-label={openLabel} onClick={onOpen} />
       ) : null}
     </EventChip>
   )
@@ -298,8 +166,8 @@ const entriesParts = defineCollectionParts<
   records: {
     calendar: EntryCalendarChip,
     gallery: EntryCard,
-    kanban: EntryKanbanCard,
-    list: EntryRow,
+    kanban: CollectionKanbanCard,
+    list: CollectionListRow,
   },
   slots: { toolbarStart: PeriodControl },
 })
@@ -307,7 +175,7 @@ const entriesParts = defineCollectionParts<
 type TaskCellProps = CollectionCellProps<typeof tasksView>
 
 function TaskTitleCell({ record }: TaskCellProps) {
-  return <span className="truncate font-medium">{record.title}</span>
+  return <CollectionTitle title={record.title} />
 }
 
 function AssigneeCell({ labels, record, report }: TaskCellProps) {
@@ -334,57 +202,9 @@ function AssigneeCell({ labels, record, report }: TaskCellProps) {
   )
 }
 
-type TaskRecordProps = CollectionRecordProps<typeof tasksView>
-
-function TaskRow({
-  fields,
-  onSelectedChange,
-  record,
-  report,
-  selectable,
-  selected,
-}: TaskRecordProps) {
-  return (
-    <ListRow selected={selected}>
-      <ListRowSelect
-        aria-label={`Selecionar ${record.title}`}
-        checked={selected}
-        disabled={!selectable}
-        onCheckedChange={(checked) => onSelectedChange?.(checked === true)}
-      />
-      <ListRowExpandToggle />
-      <ListRowBody>
-        <ListRowTitle>
-          <ListRowOpenTrigger
-            onClick={() => report({ id: record.id, type: 'open' })}
-          >
-            {record.title}
-          </ListRowOpenTrigger>
-        </ListRowTitle>
-      </ListRowBody>
-      <ListRowTrailing>{fields}</ListRowTrailing>
-    </ListRow>
-  )
-}
-
-function TaskCard({ record, report, subRecords }: TaskRecordProps) {
-  return (
-    <KanbanCard interactive>
-      <KanbanCardOpenTrigger
-        aria-label={record.title}
-        onClick={() => report({ id: record.id, type: 'open' })}
-      />
-      <KanbanCardHeader>
-        <KanbanCardTitle>{record.title}</KanbanCardTitle>
-      </KanbanCardHeader>
-      {subRecords ? <KanbanCardFooter>{subRecords}</KanbanCardFooter> : null}
-    </KanbanCard>
-  )
-}
-
 const tasksParts = defineCollectionParts(tasksView, {
   cells: { assignee: AssigneeCell, title: TaskTitleCell },
-  records: { kanban: TaskCard, list: TaskRow },
+  records: { kanban: CollectionKanbanCard, list: CollectionListRow },
 })
 
 const meta = preview.meta({

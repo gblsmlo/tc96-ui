@@ -1,9 +1,11 @@
 import { IconFrame } from '@tc96/primitives/icon-frame'
 import { defineStatusAppearance } from '@tc96/primitives/lib/vocabulary'
+import { CollectionKanbanCard } from '@tc96/patterns/collection/composition/collection-record/collection-kanban-card'
 import type {
   CollectionCellProps,
   CollectionRecordProps,
 } from '@tc96/patterns/collection/parts'
+import { Text } from '@tc96/primitives/text'
 import { cn } from '@tc96/utils'
 import googleLogo from '@thesvg/icons/google'
 import metaLogo from '@thesvg/icons/meta'
@@ -19,7 +21,6 @@ import {
   RoasOfTarget,
   SpendOfBudget,
 } from '../shared/campaigns-metrics'
-import { CampaignKanbanCard } from '../shared/campaigns-kanban-card'
 import { fillText } from '../shared/campaigns-texts'
 import type { CampaignPartsOptions } from '../shared/types'
 import type { campaigns1Definition } from './campaigns-1-definition'
@@ -67,11 +68,13 @@ export function CampaignNameCell({ record, texts }: CampaignCellProps) {
   return (
     <div className="flex min-w-0 items-center gap-3">
       <ProviderMark record={record} texts={texts} />
-      <span className="truncate font-medium">{record.name}</span>
+      <Text foreground="inherit" size="sm" truncate weight="medium">
+        {record.name}
+      </Text>
       {record.description ? (
-        <span className="min-w-0 flex-1 truncate text-muted-foreground">
+        <Text className="flex-1" foreground="muted" size="sm" truncate>
           {record.description}
-        </span>
+        </Text>
       ) : null}
     </div>
   )
@@ -103,25 +106,27 @@ export function CampaignImpressionsCell({
   record,
 }: CampaignCellProps) {
   return (
-    <span className="tabular-nums">
+    <Text className="tabular-nums" foreground="inherit" size="sm">
       {options.format.number(record.impressions)}
-    </span>
+    </Text>
   )
 }
 
 /** The click-through rate. */
 export function CampaignCtrCell({ options, record }: CampaignCellProps) {
   return (
-    <span className="tabular-nums">
+    <Text className="tabular-nums" foreground="inherit" size="sm">
       {options.format.percent(record.ctr, 2)}
-    </span>
+    </Text>
   )
 }
 
 /** The average cost of a click. */
 export function CampaignCpcCell({ options, record }: CampaignCellProps) {
   return (
-    <span className="tabular-nums">{options.format.money(record.cpc, 2)}</span>
+    <Text className="tabular-nums" foreground="inherit" size="sm">
+      {options.format.money(record.cpc, 2)}
+    </Text>
   )
 }
 
@@ -248,25 +253,18 @@ export function CampaignNewBuyersCell({
   )
 }
 
-/** The campaign as a kanban card, with the fields of `layouts.kanban`. */
-export function CampaignCard({
-  fields,
-  record,
-  report,
-  texts,
-}: CollectionRecordProps<typeof campaigns1Definition, CampaignPartsOptions>) {
+/** The campaign as a kanban card, with its provider before the name. */
+export function CampaignCard(
+  props: CollectionRecordProps<
+    typeof campaigns1Definition,
+    CampaignPartsOptions
+  >,
+) {
   return (
-    <CampaignKanbanCard
-      caption={record.description}
-      fields={fields}
-      leading={<ProviderMark record={record} texts={texts} />}
-      onOpen={
-        record.openable
-          ? () => report({ id: record.id, type: 'open' })
-          : undefined
-      }
-      openLabel={fillText(texts.openRecord, { label: record.name })}
-      title={record.name}
+    <CollectionKanbanCard
+      {...props}
+      caption={props.record.description}
+      leading={<ProviderMark record={props.record} texts={props.texts} />}
     />
   )
 }
