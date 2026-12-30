@@ -6,6 +6,7 @@ import {
   BackgroundVariant,
   type NodeChange,
   ReactFlow,
+  type ReactFlowProps,
   ReactFlowProvider,
   useReactFlow,
 } from '@xyflow/react'
@@ -31,7 +32,6 @@ import { useFlowShortcuts } from '../../hooks/use-flow-shortcuts'
 import { useRevealAddedStep } from '../../hooks/use-reveal-added-step'
 import { useStepPointer } from '../../hooks/use-step-pointer'
 import { centeredStepPosition } from '../../lib/drop-target'
-import { resolveFlowCanvasLabels } from '../../lib/labels'
 import { resolveStepKind, resolveStepTypeLabel } from '../../lib/steps'
 import {
   connectionFromReactFlow,
@@ -57,6 +57,8 @@ import type {
   FlowNodeType,
   FlowPosition,
 } from '../../types'
+import { usePatternTexts } from '../../../../locale/use-pattern-texts'
+import { defaultFlowCanvasLabels } from '../../lib/labels'
 
 const nodeTypes = { step: FlowStepNode }
 const edgeTypes = { step: FlowStepEdge }
@@ -92,14 +94,25 @@ function FlowCanvasContent({
   stepTypes,
   steps,
 }: Readonly<FlowCanvasProps>): ReactElement {
+  const texts = usePatternTexts('flowCanvas', defaultFlowCanvasLabels)
   const [modeState, setMode] = useState<FlowCanvasMode>('select')
   const mode: FlowCanvasMode = locked ? 'select' : modeState
   const canvas = useRef<HTMLElement>(null)
   const { screenToFlowPosition } = useReactFlow()
   const [measured, setMeasured] = useState<MeasuredSizes>({})
   const labels = useMemo(
-    () => resolveFlowCanvasLabels(labelsProp),
-    [labelsProp],
+    () => ({ ...texts, ...labelsProp }),
+    [labelsProp, texts],
+  )
+  const ariaLabelConfig = useMemo<ReactFlowProps['ariaLabelConfig']>(
+    () => ({
+      'edge.a11yDescription.default': labels.edgeInstructions,
+      'node.a11yDescription.ariaLiveMessage': ({ direction, x, y }) =>
+        labels.stepMoved(direction, x, y),
+      'node.a11yDescription.default': labels.stepInstructions,
+      'node.a11yDescription.keyboardDisabled': labels.stepLockedInstructions,
+    }),
+    [labels],
   )
   const types = stepTypes ?? emptyStepTypes
   const vertical = direction === 'vertical'
@@ -299,6 +312,7 @@ function FlowCanvasContent({
         tabIndex={-1}
       >
         <ReactFlow<FlowNodeType>
+          ariaLabelConfig={ariaLabelConfig}
           attributionPosition="bottom-center"
           className={flowCanvasFlowClassName}
           deleteKeyCode={null}

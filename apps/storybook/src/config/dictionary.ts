@@ -1,7 +1,5 @@
-import {
-  enVocabularyLabels,
-  ptBRVocabularyLabels,
-} from '@tc96/primitives/lib/vocabulary'
+import { vocabulary } from '@tc96/locales/pt-BR/vocabulary'
+import { enVocabularyLabels } from '@tc96/primitives/lib/vocabulary'
 
 const translated = <K extends string>(
   english: Readonly<Record<K, string>>,
@@ -13,10 +11,10 @@ const translated = <K extends string>(
 
 /** The texts of the blocks in Portuguese, by the English text. The words of the vocabulary come from it; an entry here is a text of a block, or a word that a block writes in another form. */
 export const ptBRDictionary: Readonly<Record<string, string>> = {
-  ...translated(enVocabularyLabels.state, ptBRVocabularyLabels.state),
-  ...translated(enVocabularyLabels.status, ptBRVocabularyLabels.status),
-  ...translated(enVocabularyLabels.priority, ptBRVocabularyLabels.priority),
-  ...translated(enVocabularyLabels.property, ptBRVocabularyLabels.property),
+  ...translated(enVocabularyLabels.state, vocabulary.state),
+  ...translated(enVocabularyLabels.status, vocabulary.status),
+  ...translated(enVocabularyLabels.priority, vocabulary.priority),
+  ...translated(enVocabularyLabels.property, vocabulary.property),
   '(You)': '(Você)',
   '+{amount} potential': '+{amount} de potencial',
   '1 day before': '1 dia antes',

@@ -4,6 +4,7 @@ import { NumberField as NumberFieldPrimitive } from '@base-ui/react/number-field
 import { MinusIcon, PlusIcon } from '@phosphor-icons/react'
 import * as React from 'react'
 import { cn } from '@tc96/utils'
+import { usePrimitiveTexts } from '@tc96/primitives/lib/locale'
 import { Label } from '@tc96/primitives/label'
 
 export const NumberFieldContext: React.Context<{
@@ -65,8 +66,10 @@ export function NumberFieldDecrement({
   className,
   ...props
 }: NumberFieldPrimitive.Decrement.Props): React.ReactElement {
+  const texts = usePrimitiveTexts()
   return (
     <NumberFieldPrimitive.Decrement
+      aria-label={texts.decrease}
       className={cn(
         'relative flex shrink-0 cursor-pointer items-center justify-center rounded-s-[calc(var(--radius-lg)-1px)] in-data-[size=sm]:px-[calc(--spacing(2.5)-1px)] px-[calc(--spacing(3)-1px)] transition-colors pointer-coarse:after:absolute pointer-coarse:after:size-full pointer-coarse:after:min-h-11 pointer-coarse:after:min-w-11 hover:bg-accent',
         className,
@@ -84,8 +87,10 @@ export function NumberFieldIncrement({
   className,
   ...props
 }: NumberFieldPrimitive.Increment.Props): React.ReactElement {
+  const texts = usePrimitiveTexts()
   return (
     <NumberFieldPrimitive.Increment
+      aria-label={texts.increase}
       className={cn(
         'relative flex shrink-0 cursor-pointer items-center justify-center rounded-e-[calc(var(--radius-lg)-1px)] in-data-[size=sm]:px-[calc(--spacing(2.5)-1px)] px-[calc(--spacing(3)-1px)] transition-colors pointer-coarse:after:absolute pointer-coarse:after:size-full pointer-coarse:after:min-h-11 pointer-coarse:after:min-w-11 hover:bg-accent',
         className,
@@ -103,8 +108,10 @@ export function NumberFieldInput({
   className,
   ...props
 }: NumberFieldPrimitive.Input.Props): React.ReactElement {
+  const texts = usePrimitiveTexts()
   return (
     <NumberFieldPrimitive.Input
+      aria-roledescription={texts.numberField}
       className={cn(
         'h-8.5 in-data-[size=lg]:h-9.5 in-data-[size=sm]:h-7.5 w-full min-w-0 grow bg-transparent in-data-[size=sm]:px-[calc(--spacing(2.5)-1px)] px-[calc(--spacing(3)-1px)] text-center text-foreground tabular-nums in-data-[size=lg]:leading-9.5 in-data-[size=sm]:leading-7.5 leading-8.5 outline-none sm:h-7.5 sm:in-data-[size=lg]:h-8.5 sm:in-data-[size=sm]:h-6.5 sm:in-data-[size=lg]:leading-8.5 sm:in-data-[size=sm]:leading-8.5 sm:leading-7.5',
         className,

@@ -27,7 +27,6 @@ import {
 } from './schedule-popup-frame'
 import type { ScheduleFooterLayout } from './schedule-section'
 import type { ScheduleTimeControl } from './schedule-time-section'
-import { calendarLocaleOf } from '../../lib/calendar-locale'
 import {
   formatScheduleProperty,
   type ScheduleValue,
@@ -36,6 +35,8 @@ import {
   scheduleReminderOptions,
   startOfLocalDay,
 } from './schedule-value'
+import { usePatternTexts } from '../../../locale/use-pattern-texts'
+import { useLocaleTag } from '@tc96/primitives/lib/locale'
 
 export interface SchedulePropertyProps {
   /** Starts the trigger name and names the popup. */
@@ -97,7 +98,7 @@ export function ScheduleProperty({
   footerLayout,
   icon,
   labels: labelOverrides,
-  locale = 'en-US',
+  locale: localeProp,
   onOpenChange,
   onValueChange,
   readOnly = false,
@@ -110,11 +111,10 @@ export function ScheduleProperty({
   value,
   variant = 'badge',
 }: Readonly<SchedulePropertyProps>) {
+  const texts = usePatternTexts('properties', defaultPropertyLabels)
+  const locale = useLocaleTag(localeProp)
   const [open, setOpen] = useState(false)
-  const labels = resolvePropertyLabels(
-    defaultPropertyLabels.schedule,
-    labelOverrides,
-  )
+  const labels = resolvePropertyLabels(texts.schedule, labelOverrides)
   const recurrenceOptions =
     recurrenceOptionsProp ?? scheduleRecurrenceOptions(labels)
   const reminderOptions = reminderOptionsProp ?? scheduleReminderOptions(labels)
@@ -171,7 +171,7 @@ export function ScheduleProperty({
       </PopoverTrigger>
       <SchedulePopupFrame ariaLabel={ariaLabel} placement={dropdownPlacement}>
         <SchedulePopup
-          calendarLocale={calendarLocale ?? calendarLocaleOf(locale)}
+          calendarLocale={calendarLocale}
           calendarProps={calendarProps}
           dateOnly={dateOnly}
           footerLayout={footerLayout}

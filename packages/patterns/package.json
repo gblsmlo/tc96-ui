@@ -18,6 +18,7 @@
     "./data-table/data-table-types": "./src/data-table/data-table-types.ts",
     "./data-table/use-data-table": "./src/data-table/use-data-table.ts",
     "./collection/types/*": "./src/collection/types/*.ts",
+    "./locale/*": "./src/locale/*.ts",
     "./rich-text-editor": "./src/rich-text-editor/index.ts",
     "./collection-toolbar/view-settings/components": "./src/collection-toolbar/view-settings/components/index.ts",
     "./collection-toolbar/view-switcher/components": "./src/collection-toolbar/view-switcher/components/index.ts",

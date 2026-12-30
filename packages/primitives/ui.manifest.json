@@ -257,6 +257,10 @@
     "property-meta": {
       "origin": "own"
     },
+    "locale": {
+      "origin": "own",
+      "paths": ["lib/locale.ts"]
+    },
     "vocabulary": {
       "origin": "own",
       "paths": ["lib/vocabulary.ts"]

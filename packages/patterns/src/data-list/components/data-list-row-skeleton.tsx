@@ -1,4 +1,4 @@
-import { viewStatusLabels } from '@tc96/primitives/lib/vocabulary'
+import { useVocabulary } from '@tc96/primitives/lib/locale'
 import { Skeleton } from '@tc96/primitives/skeleton'
 import { cn } from '@tc96/utils'
 import type { ReactElement } from 'react'
@@ -69,12 +69,14 @@ function SkeletonField({
 /** A loading placeholder with the height of the loaded row. */
 export function DataListRowSkeleton({
   action = true,
-  label = viewStatusLabels.loadingItem,
+  label: labelProp,
   fields,
   lines = 2,
   media = 'icon',
   pills = 3,
 }: DataListRowSkeletonProps): ReactElement {
+  const { viewStatus: viewStatusLabels } = useVocabulary()
+  const label = labelProp ?? viewStatusLabels.loadingItem
   // `article` não pode ser `status`: um `output`, que já é status, envolve
   // o item sem caixa própria, e o item fica oculto da tecnologia assistiva.
   return (

@@ -12,6 +12,8 @@ import type { RowData } from '@tanstack/react-table'
 import { MenuItem, MenuPopup, MenuSeparator } from '@tc96/primitives/menu'
 import type { DataGridColumn, DataGridTable } from '../lib/data-grid-features'
 import { moveColumn } from '../lib/move-column'
+import { usePatternTexts } from '../../locale/use-pattern-texts'
+import { defaultDataGridTexts } from '../lib/texts'
 
 export interface DataGridColumnMenuLabels {
   /** Row that clears the column sort. Defaults to `Clear sort`. */
@@ -32,17 +34,6 @@ export interface DataGridColumnMenuLabels {
   getTriggerLabel?: (columnLabel: string) => string
 }
 
-export const defaultColumnMenuLabels = {
-  clearSorting: 'Clear sort',
-  moveStart: 'Move left',
-  moveEnd: 'Move right',
-  pinStart: 'Pin left',
-  pinEnd: 'Pin right',
-  unpin: 'Unpin column',
-  hide: 'Hide column',
-  getTriggerLabel: (columnLabel: string) => `Options for column ${columnLabel}`,
-} satisfies Required<DataGridColumnMenuLabels>
-
 export interface DataGridColumnMenuProps<TData extends RowData> {
   column: DataGridColumn<TData>
   table: DataGridTable<TData>
@@ -54,7 +45,8 @@ export function DataGridColumnMenu<TData extends RowData>({
   table,
   labels,
 }: DataGridColumnMenuProps<TData>) {
-  const text = { ...defaultColumnMenuLabels, ...labels }
+  const texts = usePatternTexts('dataGrid', defaultDataGridTexts)
+  const text = { ...texts.columnMenu, ...labels }
   const canHide = column.getCanHide()
   const canPin = column.getCanPin()
 

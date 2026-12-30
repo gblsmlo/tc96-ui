@@ -1,9 +1,6 @@
 import { ptBR } from '@daypicker/react/locale'
-import {
-  emptyScheduleValue,
-  ScheduleProperty,
-  ptBRPropertyLabels,
-} from '@tc96/patterns'
+import { properties as ptBRPropertyLabels } from '@tc96/locales/pt-BR/patterns/properties'
+import { emptyScheduleValue, ScheduleProperty } from '@tc96/patterns'
 import { useState } from 'react'
 import { fn } from 'storybook/test'
 import preview from '../../../../../.storybook/preview'

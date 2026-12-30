@@ -6,12 +6,13 @@ import { type ReactElement, type ReactNode, useMemo } from 'react'
 import {
   type NavbarLabels,
   type NavbarRenderLink,
-  resolveNavbarLabels,
+  defaultNavbarLabels,
 } from '../../core'
 import {
   NavbarContext,
   type NavbarContextValue,
 } from '../../store/navbar-context'
+import { usePatternTexts } from '../../../locale/use-pattern-texts'
 
 export interface NavbarProps {
   /** `NavbarStart`, `NavbarCenter` and `NavbarEnd`, each optional, then any `NavbarRow`. */
@@ -35,9 +36,10 @@ export function Navbar({
   labels,
   renderLink = renderAnchor,
 }: Readonly<NavbarProps>): ReactElement {
+  const texts = usePatternTexts('navbar', defaultNavbarLabels)
   const context = useMemo<NavbarContextValue>(
-    () => ({ labels: resolveNavbarLabels(labels), renderLink }),
-    [labels, renderLink],
+    () => ({ labels: { ...texts, ...labels }, renderLink }),
+    [labels, renderLink, texts],
   )
 
   return (

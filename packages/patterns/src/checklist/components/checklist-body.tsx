@@ -10,6 +10,7 @@ import { ChecklistDraftRow } from './checklist-draft-row'
 import { ChecklistList } from './checklist-list'
 import { ChecklistReadOnlyRow } from './checklist-read-only-row'
 import { ChecklistRow } from './checklist-row'
+import { useDragPlugins } from '../../layout-shared/hooks/use-drag-texts'
 
 export interface ChecklistBodyProps {
   authorOptions: NonNullable<ChecklistProps['authorOptions']>
@@ -62,6 +63,8 @@ export function ChecklistBody({
   readOnly,
   timeZone,
 }: Readonly<ChecklistBodyProps>): ReactElement {
+  const dragPlugins = useDragPlugins()
+
   if (readOnly) {
     return (
       <ChecklistList variant={frame}>
@@ -85,6 +88,7 @@ export function ChecklistBody({
   return (
     <DragDropProvider
       onDragEnd={(event) => handleDragEnd(event, items, onItemMove)}
+      plugins={dragPlugins}
     >
       <ChecklistList variant={frame}>
         {items.map((item, index) => (

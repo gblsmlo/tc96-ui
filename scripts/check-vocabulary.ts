@@ -10,8 +10,8 @@ import {
   type PropertyLabelKey,
   paymentMethodIcons,
   propertyIcons,
-  ptBRVocabularyLabels,
 } from '../packages/primitives/src/lib/vocabulary'
+import { vocabulary as ptBRVocabulary } from '../packages/locales/src/pt-BR/vocabulary'
 import { files } from './files'
 
 export interface VocabularyViolation {
@@ -87,20 +87,15 @@ const stateAliases = ['no_action', 'settled', 'paid_after_cancel']
 const stateKeys: readonly string[] = [...domainStates, ...stateAliases]
 
 const stateTexts = [
-  ...Object.values(ptBRVocabularyLabels.state),
+  ...Object.values(ptBRVocabulary.state),
   ...Object.values(enVocabularyLabels.state),
 ]
 
 const propertyTextsByKey = new Map<string, Set<string>>(
-  (Object.keys(ptBRVocabularyLabels.property) as PropertyLabelKey[]).map(
-    (key) => [
-      key,
-      new Set([
-        ptBRVocabularyLabels.property[key],
-        enVocabularyLabels.property[key],
-      ]),
-    ],
-  ),
+  (Object.keys(ptBRVocabulary.property) as PropertyLabelKey[]).map((key) => [
+    key,
+    new Set([ptBRVocabulary.property[key], enVocabularyLabels.property[key]]),
+  ]),
 )
 
 const propertyTexts = new Set(

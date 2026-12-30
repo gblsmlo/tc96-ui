@@ -1,5 +1,5 @@
 import type { RecordPropertyDisplayLabels } from '@tc96/patterns/properties/composition/record-property-value/record-property-value'
-import { ptBRPropertyLabels } from '@tc96/patterns/properties/core'
+import { properties as ptBRPropertyLabels } from '@tc96/locales/pt-BR/patterns/properties'
 
 export const recordDialogTaskDisplayLabels = {
   date: ptBRPropertyLabels.date,

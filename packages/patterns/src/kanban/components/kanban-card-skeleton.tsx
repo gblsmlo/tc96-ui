@@ -1,4 +1,4 @@
-import { viewStatusLabels } from '@tc96/primitives/lib/vocabulary'
+import { useVocabulary } from '@tc96/primitives/lib/locale'
 import { Skeleton } from '@tc96/primitives/skeleton'
 import { cn } from '@tc96/utils'
 import type { ReactElement } from 'react'
@@ -52,10 +52,12 @@ export function KanbanCardSkeleton({
   descriptionLines = 2,
   display = 'full',
   fields = 0,
-  label = viewStatusLabels.loadingCard,
+  label: labelProp,
   menu = false,
   ...props
 }: KanbanCardSkeletonProps): ReactElement {
+  const { viewStatus: viewStatusLabels } = useVocabulary()
+  const label = labelProp ?? viewStatusLabels.loadingCard
   // `article` não pode ser `status`: um `output`, que já é status, envolve
   // o card sem caixa própria, e o card fica oculto da tecnologia assistiva.
   return (

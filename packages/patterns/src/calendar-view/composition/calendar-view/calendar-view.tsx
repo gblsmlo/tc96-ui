@@ -22,7 +22,6 @@ import {
   CALENDAR_VIEW_CLASS,
   calendarDayNumberLabels,
   createCalendarLabelFormatters,
-  DEFAULT_CALENDAR_LOCALE,
   DEFAULT_CALENDAR_WEEK_STARTS_ON,
 } from '../../lib/calendar-frame'
 import type {
@@ -49,6 +48,9 @@ import type {
   CalendarSlot,
   CalendarViewMode,
 } from '../../types'
+import { usePatternTexts } from '../../../locale/use-pattern-texts'
+import { useLocaleTag } from '@tc96/primitives/lib/locale'
+import { useDragPlugins } from '../../../layout-shared/hooks/use-drag-texts'
 
 /** Props of `CalendarView`. */
 export interface CalendarViewProps<
@@ -64,7 +66,7 @@ export interface CalendarViewProps<
   getRecordLabel?: (record: TRecord) => string
   /** `null` = item sem lugar no calendário; a view não o renderiza. */
   getRecordSchedule: (record: TRecord) => CalendarRecordSchedule | null
-  /** Texts of the calendar. Each one defaults to English. */
+  /** Texts of the calendar. Each one is by default in the language of the `LocaleProvider`, or in English. */
   labels?: Partial<CalendarViewLabels>
   /** Localidade dos rótulos de data e hora. */
   locale?: string
@@ -106,7 +108,7 @@ export function CalendarView<TRecord>({
   loading = false,
   loadingCount = DEFAULT_CALENDAR_LOADING_COUNT,
   loadingLabel,
-  locale = DEFAULT_CALENDAR_LOCALE,
+  locale: localeProp,
   maxVisibleMonthRecords = 3,
   mode,
   now: controlledNow,
@@ -118,6 +120,11 @@ export function CalendarView<TRecord>({
   timeZone,
   weekStartsOn = DEFAULT_CALENDAR_WEEK_STARTS_ON,
 }: CalendarViewProps<TRecord>) {
+  const defaultTexts = usePatternTexts(
+    'calendarView',
+    defaultCalendarViewLabels,
+  )
+  const locale = useLocaleTag(localeProp)
   const now = useNow(controlledNow)
   const contentRef = useRef<HTMLDivElement | null>(null)
   const {
@@ -161,11 +168,13 @@ export function CalendarView<TRecord>({
       }),
     [collection.getKey, collection.records, range, resolveSchedule, timeZone],
   )
-  const texts = { ...defaultCalendarViewLabels, ...labelsProp }
+  const texts = { ...defaultTexts, ...labelsProp }
   const labels = useMemo(
     () => createCalendarLabelFormatters(locale, timeZone),
     [locale, timeZone],
   )
+
+  const dragPlugins = useDragPlugins()
 
   const resolveLabel = getRecordLabel ?? collection.getLabel
   const itemsByKey = useMemo(
@@ -296,7 +305,11 @@ export function CalendarView<TRecord>({
       data-slot="calendar-view"
       ref={contentRef}
     >
-      <DragDropProvider onDragEnd={handleDragEnd} onDragStart={handleDragStart}>
+      <DragDropProvider
+        onDragEnd={handleDragEnd}
+        onDragStart={handleDragStart}
+        plugins={dragPlugins}
+      >
         {mode === 'month' ? (
           <CalendarMonthGrid
             anchorMonth={anchorDate.month}

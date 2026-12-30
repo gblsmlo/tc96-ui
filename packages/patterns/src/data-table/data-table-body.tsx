@@ -21,6 +21,8 @@ import type {
   DataTableRowDragAnnouncements,
   DataTableRowMove,
 } from './data-table-types'
+import { usePatternTexts } from '../locale/use-pattern-texts'
+import { defaultCollectionLayoutTexts } from '../layout-shared/lib/texts'
 
 type TableRowOf<TData extends RowData> = Row<DataTableFeatures, TData>
 
@@ -47,7 +49,6 @@ export interface DataTableBodyProps<TData extends RowData> {
   visibleColumns: ReturnType<DataTableTable<TData>['getVisibleLeafColumns']>
 }
 
-const defaultRowOpenLabel = 'Open record'
 // With `border-collapse`, Chrome paints no row group background on the pixel of a collapsed border, so the rows that scroll under showed through it above and below.
 const STICKY_BODY_CLASS =
   'sticky top-(--scrollbar-inset-start) z-[9] bg-background after:pointer-events-none after:absolute after:inset-x-0 after:-top-px after:bottom-0 after:-z-10 after:border-border after:border-b after:bg-background [&_tr:last-child]:border-b'
@@ -87,6 +88,7 @@ export function DataTableBody<TData extends RowData>({
   table,
   visibleColumns,
 }: DataTableBodyProps<TData>) {
+  const texts = usePatternTexts('layouts', defaultCollectionLayoutTexts)
   const { rows, stickyRows } = useMemo(
     () => splitStickyRows(allRows, getRowSticky),
     [allRows, getRowSticky],
@@ -124,7 +126,7 @@ export function DataTableBody<TData extends RowData>({
         meta={meta}
         onRowOpen={opens ? onRowOpen : undefined}
         openLabel={
-          opens ? (getRowOpenLabel?.(row) ?? defaultRowOpenLabel) : undefined
+          opens ? (getRowOpenLabel?.(row) ?? texts.openRecord) : undefined
         }
         insetColumnId={insetColumnId}
         reorderable={reorderActive}

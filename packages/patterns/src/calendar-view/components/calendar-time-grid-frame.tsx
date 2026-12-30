@@ -13,6 +13,7 @@ import { timeGridPosition } from '../lib/calendar-layout'
 import type { CalendarSkeletonBlock } from '../lib/calendar-skeleton'
 import type { CalendarDate } from '../types'
 import { CalendarItemSkeleton } from './calendar-item-skeleton'
+import { usePatternTexts } from '../../locale/use-pattern-texts'
 
 /** Altura fixa por hora: layout determinístico, sem medir o container. */
 const HOUR_HEIGHT_REM = 3
@@ -24,7 +25,7 @@ const INITIAL_SCROLL_HOUR = 7
  * geometry and opening scroll before the calendar's code loads.
  */
 export function CalendarTimeGridFrame({
-  allDayLabel = defaultCalendarViewLabels.allDay,
+  allDayLabel: allDayLabelProp,
   dayNumberLabels,
   gridLabel,
   hourLabels,
@@ -44,6 +45,8 @@ export function CalendarTimeGridFrame({
   timeZoneLabel: string
   today: CalendarDate
 }>) {
+  const texts = usePatternTexts('calendarView', defaultCalendarViewLabels)
+  const allDayLabel = allDayLabelProp ?? texts.allDay
   const viewportRef = useRef<HTMLDivElement | null>(null)
   const columnsTemplate = `4rem repeat(${range.length}, minmax(0, 1fr))`
 

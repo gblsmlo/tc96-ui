@@ -11,6 +11,7 @@ import {
 import { PropertySurface } from '../../shared/property-surface'
 import { IconLabelProperty } from '../icon-label/icon-label-property'
 import { type AttachmentType, AttachmentTypeIcon } from './attachment-type'
+import { usePatternTexts } from '../../../locale/use-pattern-texts'
 
 export interface AttachmentPropertyProps extends Omit<
   ComponentPropsWithoutRef<'a'>,
@@ -34,10 +35,8 @@ export function AttachmentProperty({
   type,
   ...props
 }: Readonly<AttachmentPropertyProps>) {
-  const labels = resolvePropertyLabels(
-    defaultPropertyLabels.attachment,
-    labelOverrides,
-  )
+  const texts = usePatternTexts('properties', defaultPropertyLabels)
+  const labels = resolvePropertyLabels(texts.attachment, labelOverrides)
 
   return (
     <PropertySurface

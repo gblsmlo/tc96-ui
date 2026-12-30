@@ -7,13 +7,12 @@ import {
   parseCalendarDateKey,
 } from '@tc96/core/helpers/calendar-date'
 import {
-  emptyValueLabels,
   priorityAppearance,
   propertyIcons,
   statusAppearance,
   type VocabularyAppearance,
+  type VocabularyLabels,
 } from '@tc96/primitives/lib/vocabulary'
-import { calendarLocaleOf } from '../../lib/calendar-locale'
 import { DateProperty } from '../../display/date/date-property'
 import { EmailProperty } from '../../display/email/email-property'
 import { FilesProperty } from '../../display/files/files-property'
@@ -57,6 +56,8 @@ import {
 } from '../../shared/property-copy-button'
 import type { PropertyVariant } from '../../shared/property-surface'
 import { PropertyTrailing } from '../../shared/property-trailing'
+import { usePatternTexts } from '../../../locale/use-pattern-texts'
+import { useLocaleTag, useVocabulary } from '@tc96/primitives/lib/locale'
 
 export type RecordPropertyIconMap = Readonly<
   Record<RecordPropertyIconName, PropertyIcon>
@@ -204,6 +205,7 @@ const emptyLabelOf = (
   label: string,
   shown: boolean | string,
   locale: string | undefined,
+  emptyValueLabels: VocabularyLabels['emptyValue'],
 ) => {
   if (typeof shown === 'string')
     return shown.replace('{property}', () => label.toLocaleLowerCase(locale))
@@ -214,7 +216,7 @@ export function RecordPropertyValue({
   copyText,
   icons,
   labels,
-  locale,
+  locale: localeProp,
   onCreate,
   onValueChange,
   options: runtimeOptions,
@@ -227,12 +229,16 @@ export function RecordPropertyValue({
   value,
   variant,
 }: Readonly<RecordPropertyValueProps>) {
+  const locale = useLocaleTag(localeProp)
+  const texts = usePatternTexts('properties', defaultPropertyLabels)
+  const { emptyValue: emptyValueLabels } = useVocabulary()
   const change =
     readOnly || property.readOnly || !onValueChange ? undefined : onValueChange
   const ariaLabel = property.label
   const icon = showIcon ? resolveIcon(property.icon, icons) : undefined
   const placeholder =
-    property.placeholder ?? emptyLabelOf(property.label, showEmptyLabel, locale)
+    property.placeholder ??
+    emptyLabelOf(property.label, showEmptyLabel, locale, emptyValueLabels)
 
   if (property.kind === 'date') {
     const day = asString(value)
@@ -243,7 +249,6 @@ export function RecordPropertyValue({
       <DateProperty
         allowClear={property.allowClear}
         ariaLabel={ariaLabel}
-        calendarLocale={calendarLocaleOf(locale)}
         calendarProps={limit ? { disabled: { after: limit } } : undefined}
         icon={icon}
         labels={{
@@ -321,7 +326,7 @@ export function RecordPropertyValue({
           <PropertyCopyButton
             copyText={copyText}
             key={entry}
-            label={labels?.text?.copy ?? defaultPropertyLabels.text.copy}
+            label={labels?.text?.copy ?? texts.text.copy}
             text={entry}
           />
         </PropertyTrailing>
@@ -355,7 +360,6 @@ export function RecordPropertyValue({
     return (
       <ScheduleProperty
         ariaLabel={ariaLabel}
-        calendarLocale={calendarLocaleOf(locale)}
         icon={icon}
         labels={{
           ...labels?.schedule,

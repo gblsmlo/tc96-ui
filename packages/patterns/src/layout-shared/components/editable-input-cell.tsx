@@ -4,12 +4,13 @@ import { Input } from '@tc96/primitives/input'
 import { cn } from '@tc96/utils'
 import { type KeyboardEvent, useEffect, useId, useRef, useState } from 'react'
 import {
-  DEFAULT_EMPTY_CELL_LABEL,
   type EditableCellMeta,
   type EditableCellRow,
   type EditableCellValueChange,
   resolveEditableCellLabel,
 } from '../lib/editable-cell'
+import { usePatternTexts } from '../../locale/use-pattern-texts'
+import { defaultCollectionLayoutTexts } from '../lib/texts'
 
 export interface EditableInputCellProps {
   alignClassName?: string
@@ -36,6 +37,7 @@ export function EditableInputCell({
   triggerAttribute,
   value,
 }: EditableInputCellProps) {
+  const texts = usePatternTexts('layouts', defaultCollectionLayoutTexts)
   const [draft, setDraft] = useState<string | null>(null)
   const messageId = useId()
   const rootRef = useRef<HTMLDivElement>(null)
@@ -107,9 +109,7 @@ export function EditableInputCell({
           aria-invalid={invalid || undefined}
           aria-label={resolveEditableCellLabel(
             label,
-            display ||
-              meta.placeholder ||
-              (meta.emptyLabel ?? DEFAULT_EMPTY_CELL_LABEL),
+            display || meta.placeholder || (meta.emptyLabel ?? texts.noValue),
             meta,
           )}
           className={cn(

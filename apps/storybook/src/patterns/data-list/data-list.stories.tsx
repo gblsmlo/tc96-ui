@@ -1,3 +1,4 @@
+import { properties as ptBRPropertyLabels } from '@tc96/locales/pt-BR/patterns/properties'
 import {
   DateProperty,
   DataListGroup,
@@ -23,7 +24,6 @@ import {
   PersonProperty,
   SelectProperty,
   TextProperty,
-  ptBRPropertyLabels,
 } from '@tc96/patterns'
 import preview from '../../../.storybook/preview'
 import {

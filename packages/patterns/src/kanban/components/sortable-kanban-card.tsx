@@ -8,6 +8,7 @@ import { useSortable } from '@dnd-kit/react/sortable'
 import { DotsSixVerticalIcon } from '@phosphor-icons/react'
 import { cn } from '@tc96/utils'
 import type { ReactNode } from 'react'
+import { useDragTexts } from '../../layout-shared/hooks/use-drag-texts'
 
 const OWN_GESTURE_TARGETS = [
   'input:not([disabled])',
@@ -68,6 +69,7 @@ export function SortableKanbanCard({
   index,
   pinned = false,
 }: SortableKanbanCardProps) {
+  const { roleDescription } = useDragTexts()
   const { handleRef, isDragSource, ref } = useSortable({
     accept: 'kanban-card',
     collisionDetector: pointerIntersection,
@@ -93,6 +95,7 @@ export function SortableKanbanCard({
     >
       <button
         aria-label={dragLabel}
+        aria-roledescription={roleDescription}
         className="absolute top-1 left-1 z-10 flex size-6 cursor-grab touch-none items-center justify-center rounded-md bg-card text-muted-foreground opacity-0 outline-none pointer-events-none focus-visible:pointer-events-auto focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-ring active:cursor-grabbing"
         data-kanban-card-drag-handle=""
         data-kanban-card-drag-id={id}

@@ -11,6 +11,8 @@ import {
 import type React from 'react'
 import type { DataTableColumnMeta } from './data-table-aggregation'
 import type { DataTableTable } from './data-table-features'
+import { usePatternTexts } from '../locale/use-pattern-texts'
+import { defaultCollectionLayoutTexts } from '../layout-shared/lib/texts'
 
 /** Props of `DataTableColumnsSubmenu`. */
 export interface DataTableColumnsSubmenuProps<TData extends RowData> {
@@ -22,9 +24,11 @@ export interface DataTableColumnsSubmenuProps<TData extends RowData> {
 
 /** Menu submenu with one checkbox per hideable column, named by `meta.label` or the column id. Renders nothing when no column can be hidden. */
 export function DataTableColumnsSubmenu<TData extends RowData>({
-  label = 'Columns',
+  label: labelProp,
   table,
 }: DataTableColumnsSubmenuProps<TData>): React.ReactElement | null {
+  const texts = usePatternTexts('layouts', defaultCollectionLayoutTexts)
+  const label = labelProp ?? texts.columns
   const columns = table
     .getAllLeafColumns()
     .filter((column) => column.getCanHide())

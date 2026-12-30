@@ -9,11 +9,13 @@ import type { RecordPreviewDefinition } from '../../lib/record-preview-schema'
 import { defaultRecordPreviewViewLabels } from '../../lib/view'
 import { RecordPreview } from '../record-preview/record-preview'
 import { RecordPreviewContent } from '../record-preview-content/record-preview-content'
+import { usePatternTexts } from '../../../locale/use-pattern-texts'
 
 /** A `RecordPreview` built from a schema made with `defineRecordPreview` and a value: `groups` stacks its sections in one column, `tabs` splits them into tabs. A `group` section renders a `RecordGroupView` (a `card` by default) with its slice of the value, and a `slot` section renders the node passed in `slots`. While `status` is `"loading"` every group keeps its labels and shows skeletons; a `null` value with `status` `"ready"` shows the not found state. */
 export function RecordPreviewView<S extends RecordPreviewDefinition>(
   props: Readonly<RecordPreviewViewProps<S>>,
 ): ReactElement {
+  const texts = usePatternTexts('recordPreview', defaultRecordPreviewViewLabels)
   const {
     className,
     description,
@@ -32,7 +34,7 @@ export function RecordPreviewView<S extends RecordPreviewDefinition>(
     value,
   } = props
   const labels: RecordPreviewViewLabels = {
-    ...defaultRecordPreviewViewLabels,
+    ...texts,
     ...labelsProp,
     ...schema.labels,
   }

@@ -2,7 +2,7 @@ import type {
   CustomerConversation1Channel,
   CustomerConversation1Message,
 } from '@tc96/blocks/application/customer-conversation/customer-conversation-1'
-import { ptBRVocabularyLabels } from '@tc96/primitives/lib/vocabulary'
+import { vocabulary as ptBRVocabularyLabels } from '@tc96/locales/pt-BR/vocabulary'
 import gmail from '@thesvg/icons/gmail'
 import { avatarUrl } from '../../../../test-utils/avatar-url.ts'
 

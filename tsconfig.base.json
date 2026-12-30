@@ -22,7 +22,8 @@
       "@tc96/native/themes": ["./packages/native/src/themes-entry.ts"],
       "@tc96/patterns": ["./packages/patterns/src/index.ts"],
       "@tc96/patterns/*": ["./packages/patterns/src/*"],
-      "@tc96/blocks/*": ["./packages/blocks/src/*"]
+      "@tc96/blocks/*": ["./packages/blocks/src/*"],
+      "@tc96/locales/*": ["./packages/locales/src/*"]
     }
   },
   "exclude": ["**/node_modules", "**/dist"]

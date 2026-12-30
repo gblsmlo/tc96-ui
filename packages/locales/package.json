@@ -1,0 +1,25 @@
+{
+  "name": "@tc96/locales",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./en": "./src/en/index.ts",
+    "./pt-BR": "./src/pt-BR/index.ts",
+    "./pt-BR/*": "./src/pt-BR/*.ts"
+  },
+  "dependencies": {
+    "@daypicker/react": "10.0.2",
+    "@tc96/blocks": "workspace:*",
+    "@tc96/core": "workspace:*",
+    "@tc96/patterns": "workspace:*",
+    "@tc96/primitives": "workspace:*"
+  },
+  "peerDependencies": {
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p .",
+    "test": "bun run --cwd ../.. test:locales"
+  }
+}

@@ -17,6 +17,7 @@ A layer may import only the layers on its right. The allowed imports are the `im
 | `ui` (primitives) | `packages/primitives` | `utils`, `core` |
 | `patterns` | `packages/patterns` | primitives, `utils`, `core` |
 | `blocks` | `packages/blocks` | patterns, primitives, `utils`, `core` |
+| `locales` | `packages/locales` | `core`, `primitives`, `patterns`, `blocks` |
 | `native` | `packages/native` | `utils`, `core` |
 | `tokens` | `packages/tokens` | nothing |
 | `themes` | `packages/themes` | `tokens` |
@@ -29,6 +30,7 @@ utils, core  →  primitives  →  patterns  →  blocks
 Facts that complete the direction (`bunfig.toml`):
 
 - `@tc96/ui` is the published facade and sits outside this chain. Its four entries are layers of their own: `tokens` imports only `themes`; `core` imports only `core` and `themes`; `web` imports only primitives and patterns; `native` imports only `native`. No workspace imports `@tc96/ui`: any such import fails.
+- `locales` holds the texts of every layer in other languages. Only `@tc96/ui` publishes it: no layer imports it, a component reads its texts from `LocaleProvider` ([ADR 0045](.specs/adr/0045-locales.md)).
 - `utils`, `core` and the `tokens` and `core` entries of `@tc96/ui` are React-free; React, Base UI and React Native imports fail there.
 - `native` holds the React Native components and imports no web layer, React DOM or Base UI ([ADR 0035](.specs/adr/0035-native-pilot-baseline.md)).
 - `@xyflow/react` is imported only inside `packages/patterns/src/flow/canvas`.

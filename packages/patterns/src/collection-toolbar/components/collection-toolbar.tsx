@@ -6,6 +6,8 @@ import {
 } from '@tc96/primitives/toolbar'
 import { cn } from '@tc96/utils'
 import type { ComponentProps, ReactElement, ReactNode } from 'react'
+import { usePatternTexts } from '../../locale/use-pattern-texts'
+import { defaultCollectionToolbarTexts } from '../lib/texts'
 
 /** `plain` drops the frame; `default` keeps the border and background of the toolbar. */
 export type CollectionToolbarMode = 'default' | 'plain'
@@ -28,7 +30,7 @@ export type CollectionToolbarGroupProps = ComponentProps<typeof ToolbarGroup>
 
 /** The bar above a collection, with `left`, `center` and `right` slots and arrow-key focus between its controls. On a phone, without `center`, what does not fit goes to the next line. */
 export function CollectionToolbar({
-  'aria-label': ariaLabel = 'Collection controls',
+  'aria-label': ariaLabelProp,
   center,
   className,
   left,
@@ -36,6 +38,11 @@ export function CollectionToolbar({
   right,
   ...props
 }: Readonly<CollectionToolbarProps>): ReactElement {
+  const texts = usePatternTexts(
+    'collectionToolbar',
+    defaultCollectionToolbarTexts,
+  )
+  const ariaLabel = ariaLabelProp ?? texts.toolbar
   const centered = center != null
   const spacer = centered ? (
     <div aria-hidden="true" className="flex-1 basis-0" />

@@ -6,6 +6,9 @@ import {
 import { cn } from '@tc96/utils'
 import type { ReactElement } from 'react'
 import type { TrendDirection } from '../types'
+import { usePatternTexts } from '../../locale/use-pattern-texts'
+import { defaultWidgetTexts } from '../lib/texts'
+import { useLocaleTag } from '@tc96/primitives/lib/locale'
 
 /** Screen reader prefix for each trend direction. */
 export interface TrendIndicatorLabels {
@@ -40,12 +43,6 @@ export interface TrendIndicatorProps {
   value: number
 }
 
-const defaultLabels: TrendIndicatorLabels = {
-  down: 'Down',
-  flat: 'No change',
-  up: 'Up',
-}
-
 /**
  * Returns `up` for a positive value, `down` for a negative one and `flat` for
  * zero.
@@ -72,10 +69,13 @@ const trendTones = {
 export function TrendIndicator({
   className,
   format = { style: 'percent' },
-  labels = defaultLabels,
+  labels: labelsProp,
   lowerIsBetter = false,
   value,
 }: Readonly<TrendIndicatorProps>): ReactElement {
+  const texts = usePatternTexts('widgets', defaultWidgetTexts)
+  const labels = labelsProp ?? texts.trend
+  const locale = useLocaleTag()
   const direction = trendDirection(value)
   const toneDirection = trendDirection(lowerIsBetter ? -value : value)
   const Icon = icons[direction]
@@ -92,7 +92,7 @@ export function TrendIndicator({
     >
       <Icon aria-hidden="true" />
       <span className="sr-only">{labels[direction]} </span>
-      {formatAmount(Math.abs(value), format)}
+      {formatAmount(Math.abs(value), { locale, ...format })}
     </span>
   )
 }

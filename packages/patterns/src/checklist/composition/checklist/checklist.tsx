@@ -8,6 +8,8 @@ import { ChecklistHeader } from '../../components/checklist-header'
 import { defaultChecklistLabels } from '../../lib/labels'
 import { checklistVariants } from '../../lib/variants'
 import type { ChecklistProps } from '../../types/index'
+import { usePatternTexts } from '../../../locale/use-pattern-texts'
+import { useLocaleTag } from '@tc96/primitives/lib/locale'
 
 /** A controlled checklist of items with a checkbox, an editable or openable title, author and due-date metadata, drag-and-drop ordering and a draft row that creates items. The consumer owns the items, the draft title and every change: the pattern never fetches, persists or reorders. */
 export function Checklist({
@@ -19,7 +21,7 @@ export function Checklist({
   feedback,
   items,
   labels: labelsProp,
-  locale = 'en-US',
+  locale: localeProp,
   newItemPlaceholder,
   newItemTitle,
   onCreate,
@@ -37,7 +39,9 @@ export function Checklist({
   variant = 'card',
   ...props
 }: Readonly<ChecklistProps>): ReactElement {
-  const labels = { ...defaultChecklistLabels, ...labelsProp }
+  const texts = usePatternTexts('checklist', defaultChecklistLabels)
+  const locale = useLocaleTag(localeProp)
+  const labels = { ...texts, ...labelsProp }
 
   return (
     <section

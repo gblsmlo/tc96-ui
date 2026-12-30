@@ -1,16 +1,5 @@
-import type { NavbarLabels } from '@tc96/patterns/navbar/core'
-import { headerLabels } from '../../shared/header-texts.ts'
+import { navbar as navbarLabels } from '@tc96/locales/pt-BR/patterns/header'
 
-export const navbarLabels: NavbarLabels = {
-  ...headerLabels,
-  actions: 'Mais ações',
-  closeMenu: 'Fechar menu',
-  menuTitle: 'Menu',
-  navigation: 'Navegação principal',
-  openMenu: 'Abrir menu de navegação',
-  people: 'Pessoas nesta página',
-  peopleOverflow: (count) =>
-    count === 1 ? 'Mais 1 pessoa' : `Mais ${count} pessoas`,
-}
+export { navbarLabels }
 
 export const navbarPtBr = { labels: navbarLabels }

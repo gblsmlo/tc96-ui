@@ -1,5 +1,5 @@
 import type { RowData } from '@tanstack/react-table'
-import { viewStatusLabels } from '@tc96/primitives/lib/vocabulary'
+import { useVocabulary } from '@tc96/primitives/lib/locale'
 import {
   type ReactNode,
   Suspense,
@@ -34,6 +34,8 @@ import {
 } from './collection-layout-reloading'
 import { createKanbanColumns } from './kanban-columns'
 import { lazyLayout } from './lazy-layout'
+import { usePatternTexts } from '../../locale/use-pattern-texts'
+import { defaultCollectionLayoutTexts } from '../../layout-shared/lib/texts'
 
 const CalendarView = lazyLayout(() =>
   import('../../calendar-view/composition/calendar-view/calendar-view').then(
@@ -163,6 +165,7 @@ export function CollectionLayoutOutlet<TRecord extends RowData>({
     isCollectionReloading(props.loading, props.collection.records.length)
   const loading = Boolean(props.loading)
   const definitionLabel = useCollectionLoadingLabel()
+  const { viewStatus: viewStatusLabels } = useVocabulary()
   const label =
     {
       datagrid: props.datagrid,
@@ -221,6 +224,7 @@ function CollectionLayout<TRecord extends RowData>({
 }: Omit<CollectionLayoutOutletProps<TRecord>, 'fallback'>) {
   const { preferences: currentPreferences } = useCollectionPreferences()
   const definitionLabel = useCollectionLoadingLabel()
+  const texts = usePatternTexts('layouts', defaultCollectionLayoutTexts)
   const labelProp = (own: string | undefined) => {
     const loadingLabel = own ?? definitionLabel
     return loadingLabel ? { loadingLabel } : {}
@@ -231,7 +235,8 @@ function CollectionLayout<TRecord extends RowData>({
   const kanbanGroups = useMemo(
     () =>
       preferences.layout === 'kanban' && canRenderKanban
-        ? (groups ?? projectCollection(collection, preferences.groupBy))
+        ? (groups ??
+          projectCollection(collection, preferences.groupBy, texts.noValue))
         : [],
     [
       canRenderKanban,
@@ -239,6 +244,7 @@ function CollectionLayout<TRecord extends RowData>({
       groups,
       preferences.groupBy,
       preferences.layout,
+      texts.noValue,
     ],
   )
   const {

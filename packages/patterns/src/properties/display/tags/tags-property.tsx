@@ -25,6 +25,7 @@ import {
   PropertySurface,
   type PropertyVariant,
 } from '../../shared/property-surface'
+import { usePatternTexts } from '../../../locale/use-pattern-texts'
 
 export interface TagsPropertyProps<TValue extends string = string> {
   value: readonly TValue[]
@@ -57,7 +58,7 @@ export interface TagsPropertyProps<TValue extends string = string> {
 export function TagsProperty<TValue extends string = string>({
   action,
   allowEmpty,
-  ariaLabel = defaultPropertyAriaLabels.tags,
+  ariaLabel: ariaLabelProp,
   className,
   disabled = false,
   display = 'chips',
@@ -67,15 +68,20 @@ export function TagsProperty<TValue extends string = string>({
   labels: labelOverrides,
   onValueChange,
   options,
-  placeholder = defaultPropertyPlaceholders.tags,
+  placeholder: placeholderProp,
   readOnly = false,
   value,
   variant = 'plain',
 }: Readonly<TagsPropertyProps<TValue>>) {
-  const labels = resolvePropertyLabels(
-    defaultPropertyLabels.tags,
-    labelOverrides,
+  const texts = usePatternTexts('properties', defaultPropertyLabels)
+  const names = usePatternTexts('propertyNames', defaultPropertyAriaLabels)
+  const placeholders = usePatternTexts(
+    'propertyPlaceholders',
+    defaultPropertyPlaceholders,
   )
+  const ariaLabel = ariaLabelProp ?? names.tags
+  const placeholder = placeholderProp ?? placeholders.tags
+  const labels = resolvePropertyLabels(texts.tags, labelOverrides)
   const selectedOptions = useMemo(
     () => resolveOptions(options, value),
     [options, value],

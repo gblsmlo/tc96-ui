@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, test } from 'bun:test'
 import type { CollectionLayoutOutlet as OutletComponent } from './collection-layout-outlet'
+import { enVocabularyLabels } from '@tc96/primitives/lib/vocabulary'
 
 await import('../test/dom')
 
@@ -125,7 +126,7 @@ describe('CollectionLayoutOutlet fallback', () => {
         descriptions: resolveCollectionColumns(tasks),
         hasRowMenu: false,
         onHeaderSort: () => {},
-        texts: resolveCollectionTexts(tasks, 'en'),
+        texts: resolveCollectionTexts(tasks, enVocabularyLabels),
       })
       const { container } = render(
         <CollectionProvider

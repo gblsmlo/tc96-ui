@@ -22,6 +22,7 @@ import {
 } from '../../lib/variants'
 import type { FlowStepLibraryProps } from '../../types'
 import { FlowStepLibraryGroup } from '../step-library-group/step-library-group'
+import { usePatternTexts } from '../../../../locale/use-pattern-texts'
 
 const { grid: GridIcon, list: ListIcon } = viewSettingsIcons
 
@@ -39,7 +40,8 @@ export function FlowStepLibrary({
   onAdd,
   onLayoutChange,
 }: Readonly<FlowStepLibraryProps>): ReactElement {
-  const text = { ...defaultFlowStepLibraryLabels, ...labels }
+  const texts = usePatternTexts('flowStepLibrary', defaultFlowStepLibraryLabels)
+  const text = { ...texts, ...labels }
   const titleId = useId()
   const [ownLayout, setOwnLayout] = useState<FlowStepLibraryLayout>('grid')
   const layout = layoutProp ?? ownLayout

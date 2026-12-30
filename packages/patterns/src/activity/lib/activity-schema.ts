@@ -12,8 +12,8 @@ import {
   type DomainState,
   domainStateCategory,
   enVocabularyLabels,
-  ptBRVocabularyLabels,
   type StatusCategory,
+  type VocabularyLabels,
 } from '@tc96/primitives/lib/vocabulary'
 
 export type ActivityKind = 'action' | 'comment' | 'connector'
@@ -318,7 +318,7 @@ function validateDefinition(schema: ActivityDefinition) {
 function isCategoryOrState(value: string): boolean {
   return (
     Object.hasOwn(domainStateCategory, value) ||
-    Object.hasOwn(ptBRVocabularyLabels.status, value)
+    Object.hasOwn(enVocabularyLabels.status, value)
   )
 }
 
@@ -326,12 +326,6 @@ function categoryOf(value: DomainState | StatusCategory): StatusCategory {
   return Object.hasOwn(domainStateCategory, value)
     ? domainStateCategory[value as DomainState]
     : (value as StatusCategory)
-}
-
-function vocabularyOf(locale: string) {
-  return locale.toLowerCase().startsWith('pt')
-    ? ptBRVocabularyLabels
-    : enVocabularyLabels
 }
 
 /** Validates an activity schema and returns it, throwing on the first problem found. */
@@ -376,22 +370,21 @@ export function clearActivityFilters(value: ActivityValue): ActivityValue {
 
 /**
  * Resolves the category and the label of a connector state from the schema, so the tone and the icon come from the vocabulary.
- * Without a `label` in the schema the label is the vocabulary text of the category, or of the domain state when the category is one, in the `locale` (`en-US` unless it starts with `en`).
+ * Without a `label` in the schema the label is the vocabulary text of the category, or of the domain state when the category is one, of `vocabulary`, English by default.
  * An id the schema does not declare gives the neutral `todo` category and the id as label, so a bad entry never breaks the feed.
  */
 export function resolveConnectorState<D extends ActivityDefinition>(
   schema: D,
   state: ConnectorStateIdOf<D>,
-  locale?: string,
+  vocabulary?: Pick<VocabularyLabels, 'state' | 'status'>,
 ): ActivityResolvedState
 export function resolveConnectorState(
   schema: ActivityDefinition,
   state: string,
-  locale: string = defaultDateLocale,
+  vocabulary: Pick<VocabularyLabels, 'state' | 'status'> = enVocabularyLabels,
 ): ActivityResolvedState {
   const definition = schema.connectorStates?.find(({ id }) => id === state)
   if (!definition) return { category: 'todo', label: state }
-  const vocabulary = vocabularyOf(locale)
   const category = categoryOf(definition.category)
   const fallback = Object.hasOwn(domainStateCategory, definition.category)
     ? vocabulary.state[definition.category as DomainState]

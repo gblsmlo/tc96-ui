@@ -9,6 +9,7 @@ import {
 } from '@phosphor-icons/react'
 import type * as React from 'react'
 import { cn } from '@tc96/utils'
+import { usePrimitiveTexts } from '@tc96/primitives/lib/locale'
 import { type Button, buttonVariants } from '@tc96/primitives/button'
 import { ignoreClick } from '../internal/ignore-click'
 
@@ -93,39 +94,45 @@ export function PaginationLink({
   })
 }
 
-/** The link to the previous page. Below the `sm` breakpoint it shows only the icon; its accessible name stays "Go to previous page" unless `aria-label` says otherwise. `children` replaces the visible "Previous". */
+/** The link to the previous page. Below the `sm` breakpoint it shows only the icon; its accessible name stays "Go to previous page", or the text of the `LocaleProvider`, unless `aria-label` says otherwise. `children` replaces the visible "Previous". */
 export function PaginationPrevious({
-  children = 'Previous',
+  children,
   className,
   ...props
 }: React.ComponentProps<typeof PaginationLink>): React.ReactElement {
+  const texts = usePrimitiveTexts()
   return (
     <PaginationLink
-      aria-label="Go to previous page"
+      aria-label={texts.previousPage}
       className={cn('max-sm:aspect-square max-sm:p-0', className)}
       size="default"
       {...props}
     >
       <CaretLeftIcon aria-hidden="true" className="sm:-ms-1" />
-      <span className="max-sm:hidden">{children}</span>
+      <span className="max-sm:hidden">
+        {children === undefined ? texts.previous : children}
+      </span>
     </PaginationLink>
   )
 }
 
-/** The link to the next page. Below the `sm` breakpoint it shows only the icon; its accessible name stays "Go to next page" unless `aria-label` says otherwise. `children` replaces the visible "Next". */
+/** The link to the next page. Below the `sm` breakpoint it shows only the icon; its accessible name stays "Go to next page", or the text of the `LocaleProvider`, unless `aria-label` says otherwise. `children` replaces the visible "Next". */
 export function PaginationNext({
-  children = 'Next',
+  children,
   className,
   ...props
 }: React.ComponentProps<typeof PaginationLink>): React.ReactElement {
+  const texts = usePrimitiveTexts()
   return (
     <PaginationLink
-      aria-label="Go to next page"
+      aria-label={texts.nextPage}
       className={cn('max-sm:aspect-square max-sm:p-0', className)}
       size="default"
       {...props}
     >
-      <span className="max-sm:hidden">{children}</span>
+      <span className="max-sm:hidden">
+        {children === undefined ? texts.next : children}
+      </span>
       <CaretRightIcon aria-hidden="true" className="sm:-me-1" />
     </PaginationLink>
   )

@@ -4,7 +4,7 @@ import {
   PersonProperty,
   PersonPropertyBadge,
 } from '@tc96/patterns'
-import { ptBRVocabularyLabels } from '@tc96/primitives/lib/vocabulary'
+import { vocabulary as ptBRVocabularyLabels } from '@tc96/locales/pt-BR/vocabulary'
 import { useState } from 'react'
 import { fn } from 'storybook/test'
 import preview from '../../../../../.storybook/preview'

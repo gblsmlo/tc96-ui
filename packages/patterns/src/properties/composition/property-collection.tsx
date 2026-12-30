@@ -19,6 +19,7 @@ import {
 } from '../shared/property-labels'
 import { PropertyRow } from '../shared/property-row'
 import { PropertySurface } from '../shared/property-surface'
+import { usePatternTexts } from '../../locale/use-pattern-texts'
 
 export interface PropertyCollectionItem {
   id: string
@@ -60,10 +61,8 @@ export function PropertyCollection({
   readOnly = false,
   visible,
 }: Readonly<PropertyCollectionProps>) {
-  const labels = resolvePropertyLabels(
-    defaultPropertyLabels.collection,
-    labelOverrides,
-  )
+  const texts = usePatternTexts('properties', defaultPropertyLabels)
+  const labels = resolvePropertyLabels(texts.collection, labelOverrides)
   const [uncontrolledVisible, setUncontrolledVisible] = useState<
     readonly string[]
   >(

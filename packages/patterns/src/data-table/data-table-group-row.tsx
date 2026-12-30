@@ -10,6 +10,8 @@ import { CollectionGroupLabel } from '../layout-shared/components/collection-gro
 import { CELL_INSET_CLASS } from '../layout-shared/lib/layout-metrics'
 import type { DataTableColumnMeta } from './data-table-aggregation'
 import type { DataTableFeatures } from './data-table-features'
+import { usePatternTexts } from '../locale/use-pattern-texts'
+import { defaultCollectionLayoutTexts } from '../layout-shared/lib/texts'
 
 /** Argument of `renderGroupCell`: the group and the column being rendered. Counts and rows cover the current page only. */
 export interface DataTableGroupCellContext<TData extends RowData> {
@@ -39,9 +41,6 @@ export interface DataTableGroupRowProps<TData extends RowData> {
   rows: readonly Row<DataTableFeatures, TData>[]
 }
 
-const defaultGroupToggleLabel = (group: string, collapsed: boolean) =>
-  collapsed ? `Expand ${group}` : `Collapse ${group}`
-
 const groupCellClassName =
   'h-10 whitespace-nowrap bg-muted/40 align-middle font-medium'
 
@@ -54,7 +53,7 @@ const ALIGN_CLASS = {
 function DataTableGroupToggle({
   className,
   collapsed,
-  getGroupToggleLabel = defaultGroupToggleLabel,
+  getGroupToggleLabel: getGroupToggleLabelProp,
   group,
   label,
   onToggle,
@@ -62,6 +61,11 @@ function DataTableGroupToggle({
   DataTableGroupRowProps<RowData>,
   'collapsed' | 'getGroupToggleLabel' | 'group' | 'label' | 'onToggle'
 > & { className?: string }) {
+  const texts = usePatternTexts('layouts', defaultCollectionLayoutTexts)
+  const getGroupToggleLabel =
+    getGroupToggleLabelProp ??
+    ((name: string, isCollapsed: boolean) =>
+      isCollapsed ? texts.expandGroup(name) : texts.collapseGroup(name))
   return (
     <Button
       aria-expanded={!collapsed}

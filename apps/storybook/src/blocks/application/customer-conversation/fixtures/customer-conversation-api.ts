@@ -8,10 +8,8 @@ import type {
 } from '@tc96/blocks/application/customer-conversation/customer-conversation-1'
 import { formatDate } from '@tc96/core/helpers/date'
 import type { RecordPreviewValue } from '@tc96/patterns/record-preview/core'
-import {
-  type PriorityLevel,
-  ptBRVocabularyLabels,
-} from '@tc96/primitives/lib/vocabulary'
+import { vocabulary as ptBRVocabularyLabels } from '@tc96/locales/pt-BR/vocabulary'
+import { type PriorityLevel } from '@tc96/primitives/lib/vocabulary'
 import { delay, http, HttpResponse } from 'msw'
 import { waitFor } from 'storybook/test'
 import {

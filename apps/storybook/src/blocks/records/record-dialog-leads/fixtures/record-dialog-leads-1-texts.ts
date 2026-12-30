@@ -1,5 +1,5 @@
 import { recordDialogLeads1Schema } from '@tc96/blocks/records/record-dialog'
-import { ptBRPropertyLabels } from '@tc96/patterns/properties/core'
+import { properties as ptBRPropertyLabels } from '@tc96/locales/pt-BR/patterns/properties'
 import { toPtBr } from '../../../../config/translate.ts'
 
 export const recordDialogLeads1PtBr = {

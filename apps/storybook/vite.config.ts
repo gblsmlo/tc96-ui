@@ -15,6 +15,7 @@ export default defineConfig({
       '@base-ui/react/select',
       '@base-ui/react/toggle',
       '@base-ui/react/toggle-group',
+      '@daypicker/react/locale/pt-BR',
       '@dnd-kit/dom/sortable',
     ],
   },

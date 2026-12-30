@@ -1,4 +1,4 @@
-import { ptBRVocabularyLabels } from '@tc96/primitives/lib/vocabulary'
+import { vocabulary } from '@tc96/locales/pt-BR/vocabulary'
 
 export const {
   status: statusLabels,
@@ -15,4 +15,4 @@ export const {
   eventType: eventTypeLabels,
   eventAvailability: eventAvailabilityLabels,
   eventCalendar: eventCalendarLabels,
-} = ptBRVocabularyLabels
+} = vocabulary

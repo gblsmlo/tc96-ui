@@ -377,9 +377,9 @@ export function MatterDialog({
 - In `labels`, the schema wins over the prop. In `texts`, the prop wins over the
   schema.
 - An add, a view all or an item action appears when its handler is passed.
-- The labels of statuses, priorities and properties are in the vocabulary, with
-  the Portuguese ones in `ptBRVocabularyLabels`
-  ([migrate-to-package.md](migrate-to-package.md#12-texts-in-english)).
+- `labels`, `displayLabels` and `locale` default to the language of
+  `LocaleProvider`, and the vocabulary comes from it too
+  ([migrate-to-package.md](migrate-to-package.md#16-one-language-for-the-app)).
 - None of the three fetches or saves. The app passes the data and handles the
   events.
 

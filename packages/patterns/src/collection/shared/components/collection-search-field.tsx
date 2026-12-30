@@ -5,6 +5,8 @@ import { Input } from '@tc96/primitives/input'
 import { ToolbarInput } from '@tc96/primitives/toolbar'
 import { cn } from '@tc96/utils'
 import { type FormEvent, type ReactElement, useEffect, useState } from 'react'
+import { usePatternTexts } from '../../../locale/use-pattern-texts'
+import { defaultCollectionToolbarTexts } from '../../../collection-toolbar/lib/texts'
 
 export interface CollectionSearchFieldProps {
   /** Extra classes for the field. */
@@ -34,11 +36,17 @@ export interface CollectionSearchFieldProps {
  */
 export function CollectionSearchField({
   className,
-  label = 'Search',
+  label: labelProp,
   onCommit,
-  placeholder = 'Search',
+  placeholder: placeholderProp,
   value = '',
 }: Readonly<CollectionSearchFieldProps>): ReactElement {
+  const texts = usePatternTexts(
+    'collectionToolbar',
+    defaultCollectionToolbarTexts,
+  )
+  const label = labelProp ?? texts.search
+  const placeholder = placeholderProp ?? texts.search
   const [draft, setDraft] = useState(value)
   useEffect(() => setDraft(value), [value])
 

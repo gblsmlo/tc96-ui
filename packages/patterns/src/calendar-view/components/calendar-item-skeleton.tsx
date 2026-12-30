@@ -1,4 +1,4 @@
-import { viewStatusLabels } from '@tc96/primitives/lib/vocabulary'
+import { useVocabulary } from '@tc96/primitives/lib/locale'
 import { Skeleton } from '@tc96/primitives/skeleton'
 import { cn } from '@tc96/utils'
 import type { ReactElement } from 'react'
@@ -17,8 +17,10 @@ export interface CalendarItemSkeletonProps {
 export function CalendarItemSkeleton({
   className,
   display = 'chip',
-  label = viewStatusLabels.loadingAppointment,
+  label: labelProp,
 }: CalendarItemSkeletonProps): ReactElement {
+  const { viewStatus: viewStatusLabels } = useVocabulary()
+  const label = labelProp ?? viewStatusLabels.loadingAppointment
   return (
     <output
       aria-busy="true"

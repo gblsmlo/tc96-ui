@@ -4,8 +4,7 @@ import type {
   CollectionOption,
   CollectionRecords,
 } from '../types/collection-records'
-
-const DEFAULT_UNASSIGNED_LABEL = 'No value'
+import { defaultCollectionLayoutTexts } from './texts'
 
 interface MutableCollectionGroup<TRecord> extends Omit<
   CollectionGroup<TRecord>,
@@ -30,6 +29,7 @@ function createGroup<TRecord>(
 export function projectCollection<TRecord>(
   collection: CollectionRecords<TRecord>,
   groupBy: CollectionGroupingId | null,
+  noValueLabel: string = defaultCollectionLayoutTexts.noValue,
 ): readonly CollectionGroup<TRecord>[] {
   // Ausência de agrupamento não é uma projeção vazia: é a view que renderiza a
   // coleção plana. Chegar aqui sem dimensão é sempre erro de programação — não um
@@ -50,11 +50,7 @@ export function projectCollection<TRecord>(
     )
   }
 
-  const {
-    getGroupId,
-    options,
-    unassignedLabel = DEFAULT_UNASSIGNED_LABEL,
-  } = dimension
+  const { getGroupId, options, unassignedLabel = noValueLabel } = dimension
   const groups = options.map((option) => createGroup<TRecord>(groupBy, option))
   const groupsByValue = new Map(groups.map((group) => [group.value, group]))
   let unassignedGroup: MutableCollectionGroup<TRecord> | undefined

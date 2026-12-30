@@ -38,7 +38,7 @@ export interface ChecklistBaseProps {
   feedback?: ReactNode
   /** Items to show, in display order. */
   items: readonly ChecklistItem[]
-  /** Texts of the checklist. Each one defaults to English. */
+  /** Texts of the checklist. Each one is by default in the language of the `LocaleProvider`, or in English. */
   labels?: Partial<ChecklistLabels>
   /** Locale of due-date labels. */
   locale?: string

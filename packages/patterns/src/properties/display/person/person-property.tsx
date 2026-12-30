@@ -27,6 +27,7 @@ import {
   PersonOptionContent,
   type PersonPropertyOption,
 } from './person-option-content'
+import { usePatternTexts } from '../../../locale/use-pattern-texts'
 
 export type { PersonPropertyOption }
 
@@ -66,13 +67,19 @@ export function PersonProperty<TValue extends string = string>({
   dropdownPlacement,
   onValueChange,
   options,
-  placeholder = defaultPropertyPlaceholders.person,
+  placeholder: placeholderProp,
   readOnly = false,
   value,
   variant = 'badge',
 }: Readonly<PersonPropertyProps<TValue>>) {
+  const names = usePatternTexts('propertyNames', defaultPropertyAriaLabels)
+  const placeholders = usePatternTexts(
+    'propertyPlaceholders',
+    defaultPropertyPlaceholders,
+  )
+  const placeholder = placeholderProp ?? placeholders.person
   const selectedOption = value ? resolveOption(options, value) : null
-  const accessibleLabel = ariaLabel ?? defaultPropertyAriaLabels.person
+  const accessibleLabel = ariaLabel ?? names.person
 
   return (
     <PropertySelectShell
@@ -127,7 +134,7 @@ export function PersonPropertyBadge<TValue extends string = string>({
   className,
   display = 'full',
   option,
-  placeholder = defaultPropertyPlaceholders.person,
+  placeholder: placeholderProp,
   variant = 'badge',
 }: Readonly<{
   ariaLabel?: string
@@ -137,6 +144,11 @@ export function PersonPropertyBadge<TValue extends string = string>({
   placeholder?: string
   variant?: PropertyVariant
 }>) {
+  const placeholders = usePatternTexts(
+    'propertyPlaceholders',
+    defaultPropertyPlaceholders,
+  )
+  const placeholder = placeholderProp ?? placeholders.person
   return (
     <PropertySurface
       aria-label={ariaLabel}

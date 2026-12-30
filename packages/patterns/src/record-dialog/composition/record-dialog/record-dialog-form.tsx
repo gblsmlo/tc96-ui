@@ -48,6 +48,7 @@ import {
   RecordDialogInlineShell,
   RecordDialogRowShell,
 } from './record-dialog-shells'
+import { useLocaleTag } from '@tc96/primitives/lib/locale'
 
 type RuntimeOptions = Readonly<
   Record<string, readonly PersonPropertyOption[] | undefined>
@@ -108,7 +109,7 @@ export function RecordDialogForm<S extends RecordDialogDefinition>({
   footerStart,
   icons,
   layout = 'inline',
-  locale,
+  locale: localeProp,
   notice,
   onCreate,
   onCreateOption,
@@ -130,6 +131,7 @@ export function RecordDialogForm<S extends RecordDialogDefinition>({
   values: valuesProp,
   variant = schema.variant ?? 'badge',
 }: Readonly<RecordDialogFormProps<S>>) {
+  const locale = useLocaleTag(localeProp)
   const { headline } = schema
   const moneyTitle = recordDialogTitleProperty(headline)
   const titleCurrency =
@@ -662,7 +664,7 @@ export function RecordDialogForm<S extends RecordDialogDefinition>({
         submitOnModEnter={submitOnModEnter}
         submittingLabel={texts.submitting}
         title={texts.title}
-        titleAncestor={titleAncestor}
+        titleAncestor={titleAncestor ?? texts.titleAncestor}
       >
         {body}
       </RecordDialog>

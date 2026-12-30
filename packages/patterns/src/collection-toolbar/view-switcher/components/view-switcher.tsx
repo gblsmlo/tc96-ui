@@ -43,6 +43,9 @@ import {
   ViewSwitcherMenu,
   ViewSwitcherSearch,
 } from './view-switcher-menu'
+import { usePatternTexts } from '../../../locale/use-pattern-texts'
+import { defaultCollectionToolbarTexts } from '../../lib/texts'
+import { useLocaleTag } from '@tc96/primitives/lib/locale'
 
 export type ViewSwitcherIcon = ComponentType<{
   'aria-hidden'?: boolean | 'true' | 'false'
@@ -75,7 +78,7 @@ export interface ViewSwitcherProps<S extends AnyViewSwitcherSchema> {
   icons?: ViewSwitcherIconMap
   /** By runtime group id: shows skeleton rows after the group's views. */
   loading?: ViewSwitcherRuntimeLoading<S>
-  /** Locale of the search match. Defaults to `en-US`. */
+  /** Locale of the search match. Defaults to the tag of the `LocaleProvider`, or `en-US`. */
   locale?: string
   /** The selected view differs from what is saved: the trigger uses `labels.modified` and the update item shows. */
   modified?: boolean
@@ -142,7 +145,7 @@ function ViewSwitcherContent<S extends AnyViewSwitcherSchema>({
   formatCountLabel,
   icons,
   loading,
-  locale,
+  locale: localeProp,
   modified,
   onAction,
   onCreate,
@@ -153,6 +156,11 @@ function ViewSwitcherContent<S extends AnyViewSwitcherSchema>({
   selectedGroup,
   views,
 }: Readonly<ViewSwitcherContentProps<S>>): ReactElement {
+  const locale = useLocaleTag(localeProp)
+  const texts = usePatternTexts(
+    'collectionToolbar',
+    defaultCollectionToolbarTexts,
+  )
   const [query, setQuery] = useState('')
   const { labels, search } = schema
   const groups = resolveViewSwitcherGroups(schema, {
@@ -188,7 +196,7 @@ function ViewSwitcherContent<S extends AnyViewSwitcherSchema>({
         {rename ? (
           <MenuItem onClick={() => runAction(view, group.id, 'rename')}>
             <PencilSimpleIcon aria-hidden="true" />
-            {labels?.rename ?? 'Rename'}
+            {labels?.rename ?? texts.renameView}
           </MenuItem>
         ) : null}
         {duplicate ? (
@@ -197,7 +205,7 @@ function ViewSwitcherContent<S extends AnyViewSwitcherSchema>({
             onClick={() => runAction(view, group.id, 'duplicate')}
           >
             <CopyIcon aria-hidden="true" />
-            {labels?.duplicate ?? 'Duplicate'}
+            {labels?.duplicate ?? texts.duplicateView}
           </MenuItem>
         ) : null}
         {remove ? (
@@ -208,7 +216,7 @@ function ViewSwitcherContent<S extends AnyViewSwitcherSchema>({
               variant="destructive"
             >
               <TrashIcon aria-hidden="true" />
-              {labels?.delete ?? 'Delete'}
+              {labels?.delete ?? texts.deleteView}
             </MenuItem>
           </>
         ) : null}
@@ -222,7 +230,7 @@ function ViewSwitcherContent<S extends AnyViewSwitcherSchema>({
     selectedGroup !== undefined &&
     allows(selectedGroup, 'update')
 
-  const optionsTemplate = labels?.options ?? 'Options for {label}'
+  const optionsTemplate = labels?.options ?? texts.viewOptions
 
   return (
     <>
@@ -278,7 +286,7 @@ function ViewSwitcherContent<S extends AnyViewSwitcherSchema>({
           className="px-2 py-1.5 text-muted-foreground text-sm"
           data-slot="view-switcher-empty"
         >
-          {labels?.empty ?? 'No views found'}
+          {labels?.empty ?? texts.noViews}
         </p>
       ) : null}
       {showsUpdate || onCreate ? <Separator /> : null}
@@ -298,7 +306,7 @@ function ViewSwitcherContent<S extends AnyViewSwitcherSchema>({
         >
           <ArrowsClockwiseIcon aria-hidden="true" />
           {formatViewSwitcherLabel(
-            labels?.update ?? 'Update view',
+            labels?.update ?? texts.updateView,
             selected.label,
           )}
         </PopoverClose>
@@ -330,6 +338,10 @@ export function ViewSwitcher<S extends AnyViewSwitcherSchema>({
   views,
   ...content
 }: Readonly<ViewSwitcherProps<S>>): ReactElement {
+  const texts = usePatternTexts(
+    'collectionToolbar',
+    defaultCollectionToolbarTexts,
+  )
   const isControlled = controlledValue !== undefined
   const [uncontrolledValue, setUncontrolledValue] = useState<
     ViewSwitcherValue<S>
@@ -359,7 +371,7 @@ export function ViewSwitcher<S extends AnyViewSwitcherSchema>({
         modified ? (labels?.modified ?? '{label}') : '{label}',
         selected.label,
       )
-    : (labels?.trigger ?? 'Select view')
+    : (labels?.trigger ?? texts.selectView)
   return (
     <ViewSwitcherMenu
       className={className}

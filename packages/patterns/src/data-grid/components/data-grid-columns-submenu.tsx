@@ -11,6 +11,8 @@ import {
 import type React from 'react'
 import type { DataGridTable } from '../lib/data-grid-features'
 import type { DataGridColumnMeta } from '../types'
+import { usePatternTexts } from '../../locale/use-pattern-texts'
+import { defaultCollectionLayoutTexts } from '../../layout-shared/lib/texts'
 
 /** Props of `DataGridColumnsSubmenu`. */
 export interface DataGridColumnsSubmenuProps<TData extends RowData> {
@@ -25,9 +27,11 @@ export interface DataGridColumnsSubmenuProps<TData extends RowData> {
  * Renders nothing when no column can be hidden.
  */
 export function DataGridColumnsSubmenu<TData extends RowData>({
-  label = 'Columns',
+  label: labelProp,
   table,
 }: DataGridColumnsSubmenuProps<TData>): React.ReactElement | null {
+  const texts = usePatternTexts('layouts', defaultCollectionLayoutTexts)
+  const label = labelProp ?? texts.columns
   const columns = table
     .getAllLeafColumns()
     .filter((column) => column.getCanHide())

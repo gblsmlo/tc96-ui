@@ -14,6 +14,8 @@ import {
 import { Skeleton } from '@tc96/primitives/skeleton'
 import type { ReactElement } from 'react'
 import { skeletonKeys } from '../../../layout-shared/lib/skeleton-keys'
+import { usePatternTexts } from '../../../locale/use-pattern-texts'
+import { defaultCollectionToolbarTexts } from '../../../collection-toolbar/lib/texts'
 
 /**
  * `MenuRadioGroup` não representa ausência de escolha: `value=''` deixa o grupo
@@ -61,7 +63,7 @@ export interface FilterRadioSubmenuProps {
  * "todos"; quais opções existem e o que cada uma significa é da vitrine.
  */
 export function FilterRadioSubmenu({
-  clearLabel = 'All',
+  clearLabel: clearLabelProp,
   icon: Icon,
   label,
   loading = false,
@@ -70,6 +72,11 @@ export function FilterRadioSubmenu({
   options,
   value,
 }: Readonly<FilterRadioSubmenuProps>): ReactElement {
+  const texts = usePatternTexts(
+    'collectionToolbar',
+    defaultCollectionToolbarTexts,
+  )
+  const clearLabel = clearLabelProp ?? texts.all
   return (
     <MenuSub>
       <MenuSubTrigger>

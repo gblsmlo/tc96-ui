@@ -1,7 +1,7 @@
 'use client'
 
 import { Empty, EmptyDescription } from '@tc96/primitives/empty'
-import { viewStatusLabels } from '@tc96/primitives/lib/vocabulary'
+import { useVocabulary } from '@tc96/primitives/lib/locale'
 import { cn } from '@tc96/utils'
 import { type ReactNode, useRef } from 'react'
 import { skeletonKeys } from '../../layout-shared/lib/skeleton-keys'
@@ -49,7 +49,7 @@ export interface GalleryViewProps<
 export function GalleryView<TRecord>({
   collection,
   columns = 3,
-  emptyMessage = viewStatusLabels.empty,
+  emptyMessage: emptyMessageProp,
   getRecordPinned,
   loading = false,
   loadingAnatomy,
@@ -58,6 +58,8 @@ export function GalleryView<TRecord>({
   pageSize,
   renderRecord,
 }: GalleryViewProps<TRecord>) {
+  const { viewStatus: viewStatusLabels } = useVocabulary()
+  const emptyMessage = emptyMessageProp ?? viewStatusLabels.empty
   const gridRef = useRef<HTMLDivElement>(null)
   const pinned: TRecord[] = []
   const rest: TRecord[] = []

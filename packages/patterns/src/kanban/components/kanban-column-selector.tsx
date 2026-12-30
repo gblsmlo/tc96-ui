@@ -3,6 +3,8 @@ import { ScrollArea } from '@tc96/primitives/scroll-area'
 import { useId } from 'react'
 
 import type { KanbanColumnOption } from '../types'
+import { usePatternTexts } from '../../locale/use-pattern-texts'
+import { defaultKanbanTexts } from '../lib/texts'
 
 /** Props of `KanbanColumnSelector`. */
 export interface KanbanColumnSelectorProps {
@@ -25,10 +27,12 @@ export function KanbanColumnSelector({
   columns,
   hint,
   id,
-  label = 'Column',
+  label: labelProp,
   value,
   onValueChange,
 }: KanbanColumnSelectorProps) {
+  const texts = usePatternTexts('kanban', defaultKanbanTexts)
+  const label = labelProp ?? texts.column
   const generatedId = useId()
   const selectorId = id ?? `kanban-column-${generatedId}`
 

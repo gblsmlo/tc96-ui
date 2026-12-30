@@ -35,7 +35,6 @@ import {
 import { propertySelectItemClassName } from '../../shared/property-select-shell'
 import {
   buildPhoneCountries,
-  defaultPhoneCountrySortLocale,
   findPhoneCountry,
   type PhoneCountry,
   type PhoneCountryCode,
@@ -46,6 +45,8 @@ import {
   nationalDigits,
   phoneNumberCountry,
 } from './phone-number'
+import { usePatternTexts } from '../../../locale/use-pattern-texts'
+import { useLocaleTag } from '@tc96/primitives/lib/locale'
 
 export interface PhoneInputProps {
   /** The number, in E.164. */
@@ -86,14 +87,13 @@ export function PhoneInput({
   placeholder,
   readOnly = false,
   required = false,
-  sortLocale = defaultPhoneCountrySortLocale,
+  sortLocale: sortLocaleProp,
   value,
 }: Readonly<PhoneInputProps>) {
+  const texts = usePatternTexts('properties', defaultPropertyLabels)
+  const sortLocale = useLocaleTag(sortLocaleProp)
   const fieldRef = useRef<ComponentRef<typeof InputGroup>>(null)
-  const labels = resolvePropertyLabels(
-    defaultPropertyLabels.phoneInput,
-    labelOverrides,
-  )
+  const labels = resolvePropertyLabels(texts.phoneInput, labelOverrides)
   const [chosenCountry, setChosenCountry] =
     useState<PhoneCountryCode>(defaultCountry)
 

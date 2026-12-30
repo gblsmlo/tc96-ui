@@ -10,6 +10,7 @@ import { CaretRightIcon, XIcon } from '@phosphor-icons/react'
 import type React from 'react'
 import { createContext, useContext } from 'react'
 import { cn } from '@tc96/utils'
+import { usePrimitiveTexts } from '@tc96/primitives/lib/locale'
 import { Button } from '@tc96/primitives/button'
 import { ScrollArea } from '@tc96/primitives/scroll-area'
 
@@ -159,7 +160,7 @@ export function DrawerViewport({
 }
 
 export interface DrawerPopupProps extends DrawerPrimitive.Popup.Props {
-  /** Shows the close button at the top end, labelled "Close" unless `closeProps` says otherwise. Off by default, since the drawer is dismissed by swiping. */
+  /** Shows the close button at the top end, labelled "Close" or with the text of the `LocaleProvider` unless `closeProps` says otherwise. Off by default, since the drawer is dismissed by swiping. */
   showCloseButton?: boolean
   /** Props for the close button, such as a different `aria-label`. */
   closeProps?: DrawerPrimitive.Close.Props
@@ -189,6 +190,7 @@ export function DrawerPopup({
   portalProps,
   ...props
 }: DrawerPopupProps): React.ReactElement {
+  const texts = usePrimitiveTexts()
   const { position: contextPosition } = useContext(DrawerContext)
   const position = positionProp ?? contextPosition
 
@@ -250,7 +252,7 @@ export function DrawerPopup({
           {children}
           {showCloseButton && (
             <DrawerPrimitive.Close
-              aria-label="Close"
+              aria-label={texts.close}
               className="absolute end-2 top-2 z-1"
               render={<Button size="icon" variant="ghost" />}
               {...closeProps}

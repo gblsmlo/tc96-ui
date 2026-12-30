@@ -6,6 +6,7 @@ import { useRender } from '@base-ui/react/use-render'
 import { XIcon } from '@phosphor-icons/react'
 import type React from 'react'
 import { cn } from '@tc96/utils'
+import { usePrimitiveTexts } from '@tc96/primitives/lib/locale'
 import { Button } from '@tc96/primitives/button'
 import { ScrollArea } from '@tc96/primitives/scroll-area'
 
@@ -69,7 +70,7 @@ export function DialogViewport({
 }
 
 export interface DialogPopupProps extends DialogPrimitive.Popup.Props {
-  /** Shows the ghost icon button that closes the dialog at the top end, labelled "Close". */
+  /** Shows the ghost icon button that closes the dialog at the top end, labelled "Close" or with the text of the `LocaleProvider`. */
   showCloseButton?: boolean
   /** Below 640px, docks the popup to the bottom edge at full width with a top border; off keeps it floating with a margin. */
   bottomStickOnMobile?: boolean
@@ -92,6 +93,7 @@ export function DialogPopup({
   portalProps,
   ...props
 }: DialogPopupProps): React.ReactElement {
+  const texts = usePrimitiveTexts()
   return (
     <DialogPortal {...portalProps}>
       <DialogBackdrop />
@@ -114,7 +116,7 @@ export function DialogPopup({
           {children}
           {showCloseButton && (
             <DialogPrimitive.Close
-              aria-label="Close"
+              aria-label={texts.close}
               className="absolute end-2 top-2"
               render={<Button size="icon" variant="ghost" />}
               {...closeProps}

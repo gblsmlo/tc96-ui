@@ -16,11 +16,7 @@ import { type ReactElement, useId, useMemo } from 'react'
 import { AssistantEmpty } from '../../components/assistant-empty'
 import { AssistantHeaderAction } from '../../components/assistant-header-action'
 import { AssistantMessageItem } from '../../components/assistant-message-item'
-import {
-  assistantDefaultDisclaimer,
-  assistantItemCount,
-  mergeAssistantLabels,
-} from '../../core'
+import { assistantDefaultTexts, assistantItemCount } from '../../core'
 import {
   assistantActionsClassName,
   assistantCardClassName,
@@ -32,13 +28,14 @@ import {
 import { AssistantLabelsContext } from '../../store/assistant-context'
 import type { AssistantPanelProps } from '../../types'
 import { AssistantComposer } from '../assistant-composer/assistant-composer'
+import { usePatternTexts } from '../../../../locale/use-pattern-texts'
 
 /** An AI assistant card with a header, an empty state or the conversation, a composer and a disclaimer. */
 export function AssistantPanel({
   badge = true,
   className,
   description,
-  disclaimer = assistantDefaultDisclaimer,
+  disclaimer: disclaimerProp,
   expanded = false,
   greeting,
   labels: labelOverrides,
@@ -56,10 +53,12 @@ export function AssistantPanel({
   suggestions = [],
   typing = false,
 }: Readonly<AssistantPanelProps>): ReactElement {
+  const texts = usePatternTexts('assistant', assistantDefaultTexts)
+  const disclaimer = disclaimerProp ?? texts.disclaimer
   const titleId = `assistant-title-${useId()}`
   const labels = useMemo(
-    () => mergeAssistantLabels(labelOverrides),
-    [labelOverrides],
+    () => ({ ...texts.labels, ...labelOverrides }),
+    [labelOverrides, texts],
   )
   const scroll = useChatScroll({
     itemCount: assistantItemCount(messages, typing),

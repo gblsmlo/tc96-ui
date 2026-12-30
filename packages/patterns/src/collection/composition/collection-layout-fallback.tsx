@@ -1,5 +1,5 @@
 import { flexRender, type RowData } from '@tanstack/react-table'
-import { viewStatusLabels } from '@tc96/primitives/lib/vocabulary'
+import { useVocabulary } from '@tc96/primitives/lib/locale'
 import { ScrollArea } from '@tc96/primitives/scroll-area'
 import {
   Table,
@@ -62,6 +62,8 @@ import {
 import type { FallbackCalendarProps } from './collection-calendar-fallback'
 import type { FallbackDataGridProps } from './collection-data-grid-fallback'
 import { lazyLayout } from './lazy-layout'
+import { usePatternTexts } from '../../locale/use-pattern-texts'
+import { defaultCollectionLayoutTexts } from '../../layout-shared/lib/texts'
 
 const CalendarFallback = lazyLayout(() =>
   import('./collection-calendar-fallback').then(
@@ -147,6 +149,8 @@ export function CollectionLayoutFallback<TRecord extends RowData>({
   const { preferences } = useCollectionPreferences()
   const layout = preferences.layout
   const definitionLabel = useCollectionLoadingLabel()
+  const { viewStatus: viewStatusLabels } = useVocabulary()
+  const texts = usePatternTexts('layouts', defaultCollectionLayoutTexts)
 
   if (layout === 'datagrid' || layout === 'datatable') {
     const drawn = layout === 'datagrid' ? datagrid : datatable
@@ -199,6 +203,7 @@ export function CollectionLayoutFallback<TRecord extends RowData>({
           groups,
           preferences.groupBy,
           kanban?.getColumnState,
+          texts.noValue,
         )}
         kanban={kanban}
         label={kanban?.loadingLabel ?? definitionLabel}
@@ -408,11 +413,12 @@ function fallbackKanbanColumns<TRecord>(
   groups: readonly CollectionGroup<TRecord>[] | undefined,
   groupBy: CollectionGroupingId | null,
   getColumnState: KanbanColumnStateGetter<TRecord> | undefined,
+  noValueLabel: string,
 ): KanbanColumnData<TRecord>[] {
   if (groups) return createKanbanColumns(groups, getColumnState)
   if (collection?.groupings.some(({ id }) => id === groupBy))
     return createKanbanColumns(
-      projectCollection(collection, groupBy),
+      projectCollection(collection, groupBy, noValueLabel),
       getColumnState,
     )
 

@@ -27,6 +27,7 @@ import type {
   ReactNode,
 } from 'react'
 import { createPortal } from 'react-dom'
+import { usePrimitiveTexts } from '@tc96/primitives/lib/locale'
 
 interface ComposerPopupProps extends ComponentProps<
   typeof PopoverPrimitive.Popup
@@ -394,12 +395,13 @@ export function ComposerList({
   ref,
   ...props
 }: ComposerListProps): ReactElement {
+  const texts = usePrimitiveTexts()
   const suggestions = useComposerSuggestionsContext()
   const defaultProps = {
     'data-slot': 'composer-list',
     id: suggestions?.listId,
     role: suggestions ? 'listbox' : undefined,
-    'aria-label': suggestions ? 'Suggestions' : undefined,
+    'aria-label': suggestions ? texts.suggestions : undefined,
     children:
       typeof children === 'function'
         ? (suggestions?.items as readonly ComposerItemValue[] | undefined)?.map(

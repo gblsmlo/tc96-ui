@@ -6,7 +6,7 @@ export const ptBRPhoneCountries = {
   sortLocale: 'pt-BR',
 }
 
-export { ptBRPropertyLabels } from '@tc96/patterns'
+export { properties as ptBRPropertyLabels } from '@tc96/locales/pt-BR/patterns/properties'
 
 export const ptBRPropertyAriaLabels = {
   assigned: propertyLabels.owner,

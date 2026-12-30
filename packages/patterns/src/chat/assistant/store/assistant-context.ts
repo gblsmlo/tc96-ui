@@ -1,12 +1,14 @@
 import { createContext, useContext } from 'react'
-import { type AssistantLabels, assistantDefaultLabels } from '../core'
+import { usePatternTexts } from '../../../locale/use-pattern-texts'
+import { type AssistantLabels, assistantDefaultTexts } from '../core'
 
-export const AssistantLabelsContext = createContext<AssistantLabels>(
-  assistantDefaultLabels,
-)
+export const AssistantLabelsContext = createContext<
+  AssistantLabels | undefined
+>(undefined)
 
 export function useAssistantLabels(
   labels?: Partial<AssistantLabels>,
 ): AssistantLabels {
-  return { ...useContext(AssistantLabelsContext), ...labels }
+  const texts = usePatternTexts('assistant', assistantDefaultTexts)
+  return { ...(useContext(AssistantLabelsContext) ?? texts.labels), ...labels }
 }

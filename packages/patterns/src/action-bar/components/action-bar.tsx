@@ -19,6 +19,8 @@ import { cn } from '@tc96/utils'
 import { Fragment, type ReactNode } from 'react'
 import { useMovableOffset } from '../hooks/use-movable-offset'
 import { isRestingOffset } from '../lib/offset'
+import { usePatternTexts } from '../../locale/use-pattern-texts'
+import { defaultActionBarTexts } from '../lib/texts'
 
 export interface ActionBarContext<TData = unknown> {
   /** Number of selected records. */
@@ -90,10 +92,6 @@ export interface ActionBarProps<TData = unknown> {
    * bar is back at rest.
    */
   storageKey?: string
-}
-
-function selectionLabel(count: number) {
-  return `${count} selected`
 }
 
 function actionKey<TData>(action: ActionBarItem<TData>) {
@@ -243,17 +241,22 @@ function ActionItem<TData>({
 export function ActionBar<TData = unknown>({
   actions,
   className,
-  clearSelectionLabel = 'Clear selection',
-  formatSelection = selectionLabel,
-  label = 'Actions for the selected items',
+  clearSelectionLabel: clearSelectionLabelProp,
+  formatSelection: formatSelectionProp,
+  label: labelProp,
   movable = false,
-  moveLabel = 'Move action bar',
+  moveLabel: moveLabelProp,
   notice,
   onClearSelection,
   selectedCount,
   selectedRows = [],
   storageKey,
 }: Readonly<ActionBarProps<TData>>): ReactNode {
+  const texts = usePatternTexts('actionBar', defaultActionBarTexts)
+  const clearSelectionLabel = clearSelectionLabelProp ?? texts.clearSelection
+  const formatSelection = formatSelectionProp ?? texts.selected
+  const label = labelProp ?? texts.label
+  const moveLabel = moveLabelProp ?? texts.move
   const visible = selectedCount >= 1
   const { dragging, handleProps, offset, rootRef } =
     useMovableOffset<HTMLDivElement>(movable, storageKey, visible)

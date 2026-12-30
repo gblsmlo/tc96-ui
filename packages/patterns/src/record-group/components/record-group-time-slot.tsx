@@ -15,8 +15,9 @@ import {
 } from '../../properties/shared/property-labels'
 import { PropertySurface } from '../../properties/shared/property-surface'
 import type { RecordGroupScheduleValue } from '../lib/record-group-schema'
-import { calendarLocaleOf } from '../../properties/lib/calendar-locale'
 import { fromScheduleValue, toScheduleValue } from '../lib/schedule'
+import { usePatternTexts } from '../../locale/use-pattern-texts'
+import { useLocaleTag } from '@tc96/primitives/lib/locale'
 
 interface RecordGroupTimeSlotProps {
   readonly ariaLabel: string
@@ -31,15 +32,14 @@ export function RecordGroupTimeSlot({
   ariaLabel,
   calendarLocale,
   labels: labelOverrides,
-  locale = 'en-US',
+  locale: localeProp,
   onValueChange,
   value,
 }: RecordGroupTimeSlotProps) {
+  const texts = usePatternTexts('properties', defaultPropertyLabels)
+  const locale = useLocaleTag(localeProp)
   const [open, setOpen] = useState(false)
-  const labels = resolvePropertyLabels(
-    defaultPropertyLabels.schedule,
-    labelOverrides,
-  )
+  const labels = resolvePropertyLabels(texts.schedule, labelOverrides)
   const schedule = toScheduleValue(value)
   const label = formatScheduleProperty(schedule, labels.fallback, locale)
   const Icon = propertyIcons.schedule
@@ -71,7 +71,7 @@ export function RecordGroupTimeSlot({
     >
       <Calendar
         defaultMonth={schedule.from ?? undefined}
-        locale={calendarLocale ?? calendarLocaleOf(locale)}
+        locale={calendarLocale}
         mode="single"
         onSelect={(day) => {
           if (day) onValueChange(fromScheduleValue({ ...schedule, from: day }))

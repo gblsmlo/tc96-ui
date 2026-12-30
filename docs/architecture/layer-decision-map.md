@@ -20,6 +20,7 @@ pages  →  blocks  →  patterns  →  ui  →  utils          helpers: sem Rea
 | `primitives` | `@tc96/primitives` | `ui` | `registry:ui` | `Primitives` |
 | `patterns` | `@tc96/patterns` | `patterns` | `registry:block` (só transporte) | `Patterns` |
 | `blocks` | `@tc96/blocks` | `blocks` | `registry:block` | `Blocks` |
+| `locales` | `@tc96/locales` | nenhum; chega por `@tc96/ui/locales/<idioma>` | nenhum | nenhum |
 | `pages` | no app do consumidor | nenhum | nenhum | nenhum |
 
 ## Barra lateral do Storybook

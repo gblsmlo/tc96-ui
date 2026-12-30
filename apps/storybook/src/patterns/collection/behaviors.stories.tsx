@@ -5,7 +5,7 @@ import {
   initialCollectionState,
 } from '@tc96/patterns'
 import { CollectionProvider } from '@tc96/patterns/collection/store/collection-provider'
-import { ptBRVocabularyLabels } from '@tc96/primitives/lib/vocabulary'
+import { vocabulary as ptBRVocabularyLabels } from '@tc96/locales/pt-BR/vocabulary'
 import {
   expect,
   fn,

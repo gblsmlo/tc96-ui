@@ -10,6 +10,7 @@ import '@xyflow/react/dist/base.css'
 import { applyThemePreset, themeOptions } from '@tc96/themes'
 import { ThemedDocsContainer } from './docs-container.tsx'
 import { DocsPage } from './docs-page.tsx'
+import { withLocale } from './locale.tsx'
 import { withQueryClient } from './query-client.tsx'
 
 type ThemeMode = 'system' | 'light' | 'dark'
@@ -99,6 +100,7 @@ export default definePreview({
 
       return Story()
     },
+    withLocale,
     withQueryClient,
   ],
   loaders: [

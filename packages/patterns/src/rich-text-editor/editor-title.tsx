@@ -4,6 +4,8 @@ import { flattenTitle, formatTitleCounter } from '@tc96/core/helpers/rich-text'
 import { cn } from '@tc96/utils'
 import type { ChangeEvent, KeyboardEvent, ReactElement, Ref } from 'react'
 import { useEffect, useId, useImperativeHandle, useRef, useState } from 'react'
+import { usePatternTexts } from '../locale/use-pattern-texts'
+import { defaultRichTextEditorTexts } from './texts'
 
 /** Imperative handle exposed through the `ref` of `EditorTitle`. */
 export interface EditorTitleHandle {
@@ -44,13 +46,15 @@ export function EditorTitle({
   counterFrom,
   defaultValue = '',
   emptyLabel,
-  label = 'Title',
+  label: labelProp,
   max,
   onArrowDownAtEnd,
   onChange,
   onEnter,
   ref,
 }: Readonly<EditorTitleProps>): ReactElement {
+  const texts = usePatternTexts('richTextEditor', defaultRichTextEditorTexts)
+  const label = labelProp ?? texts.title
   const counterId = useId()
   const fieldRef = useRef<HTMLTextAreaElement>(null)
   const [value, setValue] = useState(() => flattenTitle(defaultValue))

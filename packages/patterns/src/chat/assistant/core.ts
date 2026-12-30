@@ -52,10 +52,23 @@ export const assistantDefaultLabels: AssistantLabels = {
   typing: 'The assistant is typing',
 }
 
+/** Texts of `AssistantPanel` and its parts. */
+export interface AssistantTexts {
+  disclaimer: string
+  labels: AssistantLabels
+  placeholder: string
+}
+
 export const assistantDefaultDisclaimer =
   'Answers can be wrong. Check them before you publish.'
 
 export const assistantDefaultPlaceholder = 'Ask about this flow…'
+
+export const assistantDefaultTexts: AssistantTexts = {
+  disclaimer: assistantDefaultDisclaimer,
+  labels: assistantDefaultLabels,
+  placeholder: assistantDefaultPlaceholder,
+}
 
 export function mergeAssistantLabels(
   labels?: Partial<AssistantLabels>,

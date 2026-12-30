@@ -14,6 +14,7 @@ import {
   defaultPropertyPlaceholders,
 } from '../../shared/property-labels'
 import type { PropertyVariant } from '../../shared/property-surface'
+import { usePatternTexts } from '../../../locale/use-pattern-texts'
 
 export interface AssignedPropertyActionContext<
   TValue extends string = string,
@@ -40,12 +41,19 @@ export interface AssignedPropertyProps<TValue extends string = string> {
 
 export function AssignedProperty<TValue extends string = string>({
   action,
-  ariaLabel = defaultPropertyAriaLabels.assigned,
+  ariaLabel: ariaLabelProp,
   dropdownPlacement,
   options,
-  placeholder = defaultPropertyPlaceholders.assigned,
+  placeholder: placeholderProp,
   ...props
 }: Readonly<AssignedPropertyProps<TValue>>) {
+  const names = usePatternTexts('propertyNames', defaultPropertyAriaLabels)
+  const placeholders = usePatternTexts(
+    'propertyPlaceholders',
+    defaultPropertyPlaceholders,
+  )
+  const ariaLabel = ariaLabelProp ?? names.assigned
+  const placeholder = placeholderProp ?? placeholders.assigned
   return (
     <PersonProperty
       action={action}
@@ -61,12 +69,17 @@ export function AssignedProperty<TValue extends string = string>({
 export function AssignedPropertyBadge<TValue extends string = string>({
   className,
   option,
-  placeholder = defaultPropertyPlaceholders.assigned,
+  placeholder: placeholderProp,
 }: Readonly<{
   className?: string
   option: PersonPropertyOption<TValue> | null
   placeholder?: string
 }>) {
+  const placeholders = usePatternTexts(
+    'propertyPlaceholders',
+    defaultPropertyPlaceholders,
+  )
+  const placeholder = placeholderProp ?? placeholders.assigned
   return (
     <PersonPropertyBadge
       className={className}

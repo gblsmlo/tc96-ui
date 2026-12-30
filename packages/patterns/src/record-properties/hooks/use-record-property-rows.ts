@@ -19,7 +19,8 @@ import type {
   RecordPropertiesProps,
   RecordPropertiesRenderContext,
 } from '../core'
-import { resolveRecordPropertiesLabels } from '../lib/labels'
+import { defaultRecordPropertiesLabels } from '../lib/labels'
+import { usePatternTexts } from '../../locale/use-pattern-texts'
 
 type ById<T> = Readonly<Record<string, T | undefined>>
 
@@ -57,9 +58,13 @@ export function useRecordPropertyRows<S extends RecordPropertiesDefinition>({
   labels: RecordPropertiesLabels
   rows: readonly RecordPropertyRow[]
 } {
+  const texts = usePatternTexts(
+    'recordProperties',
+    defaultRecordPropertiesLabels,
+  )
   const labels = useMemo(
-    () => resolveRecordPropertiesLabels(labelsProp),
-    [labelsProp],
+    () => ({ ...texts, ...labelsProp }),
+    [labelsProp, texts],
   )
   const values = (value ??
     defaultRecordPropertiesValue(schema)) as ById<RecordPropertyRawValue>

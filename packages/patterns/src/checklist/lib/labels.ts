@@ -1,5 +1,7 @@
 /** Texts of `Checklist` and `ChecklistGroup`. */
 export interface ChecklistLabels {
+  /** Button that adds the first items of a `ChecklistGroup`. */
+  addSteps: string
   /** Accessible name of the author of an item. */
   author: string
   /** Button that clears a due date. */
@@ -31,6 +33,7 @@ export interface ChecklistLabels {
 }
 
 export const defaultChecklistLabels: ChecklistLabels = {
+  addSteps: 'Add steps',
   author: 'Author',
   clearDueDate: 'Clear date',
   deleteItem: (title) => `Delete ${title}`,

@@ -17,8 +17,9 @@ import {
 } from '../../shared/property-labels'
 import type { PropertyVariant } from '../../shared/property-surface'
 import { IconLabelProperty } from '../icon-label/icon-label-property'
-import { calendarLocaleOf } from '../../lib/calendar-locale'
 import { formatDateRangeProperty } from './date-range-format'
+import { usePatternTexts } from '../../../locale/use-pattern-texts'
+import { useLocaleTag } from '@tc96/primitives/lib/locale'
 
 export type { DateRange }
 
@@ -56,18 +57,18 @@ export function DateRangeProperty({
   displayLabel,
   dropdownPlacement,
   labels: labelOverrides,
-  locale = 'en-US',
+  locale: localeProp,
   numberOfMonths = 2,
   onValueChange,
   readOnly = false,
   value,
   variant = 'badge',
 }: Readonly<DateRangePropertyProps>) {
+  const texts = usePatternTexts('properties', defaultPropertyLabels)
+  const names = usePatternTexts('propertyNames', defaultPropertyAriaLabels)
+  const locale = useLocaleTag(localeProp)
   const [open, setOpen] = useState(false)
-  const labels = resolvePropertyLabels(
-    defaultPropertyLabels.dateRange,
-    labelOverrides,
-  )
+  const labels = resolvePropertyLabels(texts.dateRange, labelOverrides)
   const formatted = formatDateRangeProperty(
     value,
     labels.fallback,
@@ -92,7 +93,7 @@ export function DateRangeProperty({
   return (
     <PropertyCalendarPopover
       align="center"
-      ariaLabel={ariaLabel ?? defaultPropertyAriaLabels.dateRange}
+      ariaLabel={ariaLabel ?? names.dateRange}
       className={className}
       clear={
         allowClear
@@ -116,7 +117,7 @@ export function DateRangeProperty({
     >
       <Calendar
         defaultMonth={value?.from}
-        locale={calendarLocale ?? calendarLocaleOf(locale)}
+        locale={calendarLocale}
         mode="range"
         numberOfMonths={numberOfMonths}
         selected={value}

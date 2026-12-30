@@ -6,6 +6,7 @@ import type { TextPropertyLabels } from '../../shared/property-labels'
 import type { PropertyVariant } from '../../shared/property-surface'
 import { TextProperty } from '../text/text-property'
 import { moneyPlaceholder, parseNumberPropertyValue } from './number-value'
+import { useLocaleTag } from '@tc96/primitives/lib/locale'
 
 export interface NumberPropertyProps {
   value: number | null
@@ -24,11 +25,12 @@ export function NumberProperty({
   ariaLabel,
   currency,
   labels,
-  locale,
+  locale: localeProp,
   onValueChange,
   value,
   variant,
 }: Readonly<NumberPropertyProps>) {
+  const locale = useLocaleTag(localeProp)
   const [typed, setTyped] = useState<string | null>(null)
   const fractionDigits = currency ? 2 : 0
   const format = (current: number) =>

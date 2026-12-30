@@ -22,6 +22,7 @@ import {
   flowStepDockTriggerLabelClassName,
 } from '../../lib/variants'
 import type { FlowStepDockProps } from '../../types'
+import { usePatternTexts } from '../../../../locale/use-pattern-texts'
 
 /** Bar at the side of a canvas with one trigger per group of step types: a trigger opens the pieces of its group, to drag to the canvas or to click and then place. Render it inside `FlowCanvas`, or inside any positioned element. */
 export function FlowStepDock({
@@ -33,7 +34,8 @@ export function FlowStepDock({
   labels,
   onPick,
 }: Readonly<FlowStepDockProps>): ReactElement | null {
-  const text = { ...defaultFlowStepDockLabels, ...labels }
+  const texts = usePatternTexts('flowStepDock', defaultFlowStepDockLabels)
+  const text = { ...texts, ...labels }
   const [openGroup, setOpenGroup] = useState<string | null>(null)
   const [dragging, setDragging] = useState(false)
   const picked = useRef(false)

@@ -1,4 +1,4 @@
-import { ptBRPropertyLabels } from '@tc96/patterns/properties/core'
+import { properties as ptBRPropertyLabels } from '@tc96/locales/pt-BR/patterns/properties'
 import { accountTypeLabels } from '../../../../config/vocabulary.ts'
 
 export const financeRecordDialogLabels = {

@@ -16,13 +16,13 @@ import {
   priorityAppearance,
   propertyIcons,
   propertyLabels,
-  ptBRVocabularyLabels,
   referenceKindIcons,
   statusAppearance,
   statusCategories,
   viewSettingsIcons,
   visibilityIcons,
 } from '../packages/primitives/src/lib/vocabulary'
+import { vocabulary as ptBRVocabulary } from '../packages/locales/src/pt-BR/vocabulary'
 
 test('a domain state takes the appearance of its category', () => {
   expect(domainStateAppearance.paid).toBe(statusAppearance.done)
@@ -35,7 +35,7 @@ test('a domain state takes the appearance of its category', () => {
 
 test('every domain state has a label in both languages', () => {
   for (const state of Object.keys(domainStateCategory)) {
-    expect(ptBRVocabularyLabels.state[state as never]).toBeTruthy()
+    expect(ptBRVocabulary.state[state as never]).toBeTruthy()
     expect(enVocabularyLabels.state[state as never]).toBeTruthy()
   }
 })
@@ -90,7 +90,7 @@ test('a status category is never also a domain state', () => {
 
 test('the two languages label the same property keys', () => {
   expect(Object.keys(enVocabularyLabels.property).sort()).toEqual(
-    Object.keys(ptBRVocabularyLabels.property).sort(),
+    Object.keys(ptBRVocabulary.property).sort(),
   )
   expect(enVocabularyLabels.property.dueDate).toBe('Due date')
   expect(enVocabularyLabels.property.due).toBe('Payment due')

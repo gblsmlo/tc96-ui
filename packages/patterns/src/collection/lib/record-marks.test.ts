@@ -7,6 +7,7 @@ import {
   collectionHasRowActions,
   resolveCollectionRowActions,
 } from './row-actions'
+import { enVocabularyLabels } from '@tc96/primitives/lib/vocabulary'
 
 interface Task {
   readonly id: string
@@ -47,7 +48,10 @@ const base = {
 } as const satisfies CollectionDefinition
 
 const expand = (definition: CollectionDefinition) =>
-  withRecordMarks(definition, resolveCollectionTexts(definition, 'en'))
+  withRecordMarks(
+    definition,
+    resolveCollectionTexts(definition, enVocabularyLabels),
+  )
 
 const task: Task = { id: 't1', locked: false, name: 'One' }
 

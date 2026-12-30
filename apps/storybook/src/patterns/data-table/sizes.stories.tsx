@@ -1,3 +1,4 @@
+import { properties as ptBRPropertyLabels } from '@tc96/locales/pt-BR/patterns/properties'
 import {
   DataTable,
   type DataTableColumnDef,
@@ -6,7 +7,6 @@ import {
   DataTableTitleCell,
   DateProperty,
   PersonProperty,
-  ptBRPropertyLabels,
   SelectProperty,
   TextProperty,
   useDataTable,

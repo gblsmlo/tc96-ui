@@ -11,6 +11,8 @@ import {
 } from '@tc96/primitives/menu'
 import type React from 'react'
 import type { DataGridColumnMeta } from '../types'
+import { usePatternTexts } from '../../locale/use-pattern-texts'
+import { defaultDataGridTexts } from '../lib/texts'
 
 /** Structural column `DataGridSortSubmenu` reads. */
 export interface DataGridSortColumn {
@@ -52,19 +54,20 @@ export interface DataGridSortSubmenuProps<_TData extends RowData = RowData> {
   table: DataGridSortTable
 }
 
-const defaultOptionLabel = (columnLabel: string, direction: 'asc' | 'desc') =>
-  `${columnLabel}: ${direction === 'asc' ? 'ascending' : 'descending'}`
-
 /**
  * Menu submenu with an ascending and a descending item per sortable column,
  * and one to clear sorting when it is active.
  */
 export function DataGridSortSubmenu<TData extends RowData>({
-  label = 'Sort',
-  clearLabel = 'Clear sort',
-  getOptionLabel = defaultOptionLabel,
+  label: labelProp,
+  clearLabel: clearLabelProp,
+  getOptionLabel: getOptionLabelProp,
   table,
 }: DataGridSortSubmenuProps<TData>): React.ReactElement | null {
+  const texts = usePatternTexts('dataGrid', defaultDataGridTexts)
+  const label = labelProp ?? texts.sort
+  const clearLabel = clearLabelProp ?? texts.clearSort
+  const getOptionLabel = getOptionLabelProp ?? texts.sortOption
   const columns = table
     .getAllLeafColumns()
     .filter((column) => column.getCanSort())

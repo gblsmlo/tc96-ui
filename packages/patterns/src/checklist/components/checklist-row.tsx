@@ -24,6 +24,7 @@ import {
 import type { ChecklistItem, ChecklistProps } from '../types/index'
 import { ChecklistItemCard, ChecklistTitle } from './checklist-item-card'
 import { ChecklistMetadata } from './checklist-metadata'
+import { useDragTexts } from '../../layout-shared/hooks/use-drag-texts'
 
 export function ChecklistRow({
   authorOptions,
@@ -60,6 +61,7 @@ export function ChecklistRow({
   onRename: (title: string) => void
   timeZone: string
 }>): ReactElement {
+  const { roleDescription } = useDragTexts()
   const { handleRef, isDragSource, ref } = useSortable({
     accept: CHECKLIST_ITEM_TYPE,
     data: { type: CHECKLIST_ITEM_TYPE },
@@ -79,6 +81,7 @@ export function ChecklistRow({
           <Button
             aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown"
             aria-label={labels.reorderItem(item.title)}
+            aria-roledescription={roleDescription}
             className={checklistDragHandleVariants({ variant })}
             data-slot="checklist-drag-handle"
             disabled={itemCount < 2}

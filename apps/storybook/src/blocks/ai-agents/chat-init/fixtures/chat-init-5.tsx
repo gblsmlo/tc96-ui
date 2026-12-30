@@ -12,7 +12,7 @@ import type {
   ChatInit5ActivityStatus,
   ChatInit5ActivityType,
 } from '@tc96/blocks/ai-agents/chat-init/chat-init-5'
-import { ptBRVocabularyLabels } from '@tc96/primitives/lib/vocabulary'
+import { vocabulary as ptBRVocabularyLabels } from '@tc96/locales/pt-BR/vocabulary'
 
 export const activityNow = new Date('2026-12-26T18:00:00Z')
 

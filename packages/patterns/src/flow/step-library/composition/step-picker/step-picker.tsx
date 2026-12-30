@@ -21,6 +21,7 @@ import {
   flowStepPickerPlaceClassName,
 } from '../../lib/variants'
 import type { FlowStepPickerProps } from '../../types'
+import { usePatternTexts } from '../../../../locale/use-pattern-texts'
 
 interface PickerGroup {
   items: FlowStepType[]
@@ -40,7 +41,8 @@ export function FlowStepPicker({
   place,
   side = 'right',
 }: Readonly<FlowStepPickerProps>): ReactElement {
-  const text = { ...defaultFlowStepPickerLabels, ...labels }
+  const texts = usePatternTexts('flowStepPicker', defaultFlowStepPickerLabels)
+  const text = { ...texts, ...labels }
   const items = useMemo<PickerGroup[]>(
     () => groups.map(({ label, types }) => ({ items: types, value: label })),
     [groups],

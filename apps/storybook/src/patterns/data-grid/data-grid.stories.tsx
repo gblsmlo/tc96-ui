@@ -3,6 +3,7 @@ import {
   PaperPlaneRightIcon,
   TrashIcon,
 } from '@phosphor-icons/react'
+import { properties as ptBRPropertyLabels } from '@tc96/locales/pt-BR/patterns/properties'
 import {
   ActionBar,
   createDataGridSelectColumn,
@@ -21,7 +22,6 @@ import {
   DataGridSortSubmenu,
   DateProperty,
   PersonProperty,
-  ptBRPropertyLabels,
   SelectProperty,
   TextProperty,
   useDataGrid,
