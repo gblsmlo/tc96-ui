@@ -18,12 +18,12 @@ import {
 import { Button } from '@tc96/primitives/button'
 import { Text } from '@tc96/primitives/text'
 import { type Ref, useState } from 'react'
-import type { RecordSingleLabels } from './types'
+import type { RecordGroupActivityLabels } from './record-group-activity-labels'
 
-interface RecordSingleComposerProps {
+interface RecordGroupActivityComposerProps {
   inputRef?: Ref<HTMLDivElement>
   label: string
-  labels: RecordSingleLabels
+  labels: RecordGroupActivityLabels
   onSend: (body: string) => Promise<unknown> | void
   /** Who can be mentioned; empty, the field has no mention button. */
   people: readonly ActivityPerson[]
@@ -31,14 +31,14 @@ interface RecordSingleComposerProps {
 }
 
 /** The field of a comment or of an answer. It empties at once, and gets the text back when the app rejects it. */
-export function RecordSingleComposer({
+export function RecordGroupActivityComposer({
   inputRef,
   label,
   labels,
   onSend,
   people,
   placeholder,
-}: Readonly<RecordSingleComposerProps>) {
+}: Readonly<RecordGroupActivityComposerProps>) {
   const [draft, setDraft] = useState<ComposerValue>([])
   const [failed, setFailed] = useState(false)
 

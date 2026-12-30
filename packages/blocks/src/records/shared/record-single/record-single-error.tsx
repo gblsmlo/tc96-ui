@@ -4,11 +4,11 @@ import type { RecordSingleLabels } from './types'
 
 interface RecordSingleErrorProps {
   className?: string
-  labels: RecordSingleLabels
+  labels: Pick<RecordSingleLabels, 'errorDescription' | 'errorTitle' | 'retry'>
   onRetry?: () => void
 }
 
-/** The page of a record that did not load. */
+/** What shows in place of a record, or of a part of it, that did not load. */
 export function RecordSingleError({
   className,
   labels,

@@ -3207,14 +3207,6 @@
     "DocumentEditor5Task",
     "planAction"
   ],
-  "block:record-activity-1": [
-    "RecordActivity1",
-    "RecordActivity1Attachment",
-    "RecordActivity1Event",
-    "RecordActivity1Labels",
-    "RecordActivity1Props",
-    "RecordActivity1Status"
-  ],
   "block:record-dialog-calendar-1": [
     "RECORD_DIALOG_CALENDAR_TIME_ZONE",
     "RecordDialogCalendar1",
@@ -3515,6 +3507,13 @@
     "recordDialogTasks2Schema",
     "resolveRecordDialogTaskDisplayLabels"
   ],
+  "block:record-group-activity-1": [
+    "RecordGroupActivity1",
+    "RecordGroupActivity1Labels",
+    "RecordGroupActivity1Props",
+    "RecordGroupActivity1Schema",
+    "recordGroupActivity1Schema"
+  ],
   "block:record-preview-1": [
     "RecordPreview1",
     "RecordPreview1CampaignSchema",
@@ -3531,6 +3530,7 @@
   ],
   "block:record-preview-2": [
     "RecordPreview2",
+    "RecordPreview2Activity",
     "RecordPreview2MatterSchema",
     "RecordPreview2Props",
     "RecordPreview2TaskSchema",
@@ -3679,13 +3679,6 @@
     "RecordSingleTasks1Schemas",
     "RecordSingleTasks1Subtasks",
     "recordSingleTasks1Schemas"
-  ],
-  "block:record-summary-1": [
-    "RecordSummary1",
-    "RecordSummary1Accent",
-    "RecordSummary1Fact",
-    "RecordSummary1Labels",
-    "RecordSummary1Props"
   ],
   "block:agent-dashboard-1": [
     "AgentDashboard1",

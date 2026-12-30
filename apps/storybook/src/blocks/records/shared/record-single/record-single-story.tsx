@@ -78,6 +78,15 @@ const applySort = (
 
 /** Keeps in state what an app would keep in its data, and gives the activities five at a time, from the newest. */
 export function useRecordSingle(args: PageArgs): PageArgs {
+  const writer = args.viewer
+    ? {
+        id: args.viewer.id,
+        imageUrl: args.viewer.imageUrl,
+        kind: 'person' as const,
+        label: args.viewer.name,
+      }
+    : marina
+  const writtenAt = (args.now ?? now).toISOString()
   const [activities, setActivities] = useState(() =>
     [...(args.activities ?? [])].sort((a, b) => a.at.localeCompare(b.at)),
   )
@@ -115,7 +124,7 @@ export function useRecordSingle(args: PageArgs): PageArgs {
           }
         : undefined,
     onActivityRead: () => {
-      setSeenAt(now.toISOString())
+      setSeenAt(writtenAt)
       args.onActivityRead?.()
     },
     onActivityValueChange: (next) => {
@@ -126,14 +135,14 @@ export function useRecordSingle(args: PageArgs): PageArgs {
       setActivities((current) => [
         ...current,
         {
-          actor: marina,
-          at: now.toISOString(),
+          actor: writer,
+          at: writtenAt,
           body,
           id: `comment-${current.length + 1}`,
           kind: 'comment',
         },
       ])
-      setSeenAt(now.toISOString())
+      setSeenAt(writtenAt)
       return args.onComment?.(body)
     },
     onGroupsChange: (next, details) => {
@@ -166,8 +175,8 @@ export function useRecordSingle(args: PageArgs): PageArgs {
                 replies: [
                   ...(entry.replies ?? []),
                   {
-                    actor: marina,
-                    at: now.toISOString(),
+                    actor: writer,
+                    at: writtenAt,
                     body,
                     id: `${commentId}-${(entry.replies?.length ?? 0) + 1}`,
                     kind: 'comment',

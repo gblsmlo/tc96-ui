@@ -89,12 +89,14 @@ const kebab = (text: string) =>
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, '-')
 
-/** The page of a group in the sidebar: the blocks of one record, a settings screen, a dashboard, a row of stats and a widget show only their subject. */
+/** The page of a group in the sidebar: the record groups share one, and the blocks of one record, a settings screen, a dashboard, a row of stats and a widget show only their subject. */
 const pageOf = (group: string) =>
-  group.replace(
-    /^(?:record-(?:dialog|properties|single)|settings)-|-(?:dashboard|stats|widget)$/,
-    '',
-  )
+  group
+    .replace(/^(record-group)-.+$/, '$1')
+    .replace(
+      /^(?:record-(?:dialog|properties|single)|settings)-|-(?:dashboard|stats|widget)$/,
+      '',
+    )
 
 const parsed = new Map<string, ts.SourceFile>()
 

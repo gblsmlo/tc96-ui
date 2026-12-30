@@ -22,7 +22,7 @@ type GroupProps<
   Id extends RecordSingleGroupIdOf<S>,
 > = RecordGroupViewProps<S['groups'][Id]>
 
-/** The props the patterns of a page share, from the props of the page: `attention` for `RecordSingleAttention`, `feed` for `RecordSingleActivity`, `properties` for `RecordProperties` and `group(id)` for a `RecordGroupView`. */
+/** The props the patterns of a page share, from the props of the page: `attention` for `RecordSingleAttention`, `feed` for `RecordGroupActivity`, `properties` for `RecordProperties` and `group(id)` for a `RecordGroupView`. */
 export function recordSingleParts<S extends RecordSingleSchemas>(
   schemas: S,
   page: Readonly<

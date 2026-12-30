@@ -382,6 +382,7 @@ export const ptBRDictionary: Readonly<Record<string, string>> = {
   'First instance': '1º grau',
   'Fixed amount': 'Valor fixo',
   Flag: 'Sinalizar',
+  Followers: 'Seguidores',
   Format: 'Modalidade',
   Free: 'Livre',
   From: 'De',

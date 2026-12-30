@@ -9,6 +9,26 @@
     {
       "id": "RecordPreviewView",
       "from": "@tc96/patterns"
+    },
+    {
+      "id": "ActivityFeed",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "ActivityComposer",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "Avatar",
+      "from": "@tc96/primitives/avatar"
+    },
+    {
+      "id": "Composer",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "Button",
+      "from": "@tc96/primitives/button"
     }
   ],
   "edges": [
@@ -16,6 +36,42 @@
       "parent": "RecordPreview2",
       "child": "RecordPreviewView",
       "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "RecordPreview2",
+      "child": "ActivityFeed",
+      "slot": "slots",
+      "cardinality": "one"
+    },
+    {
+      "parent": "ActivityFeed",
+      "child": "ActivityComposer",
+      "slot": "composer",
+      "cardinality": "one"
+    },
+    {
+      "parent": "ActivityComposer",
+      "child": "Avatar",
+      "slot": "leading",
+      "cardinality": "one"
+    },
+    {
+      "parent": "ActivityComposer",
+      "child": "Composer",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Composer",
+      "child": "Button",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "ActivityFeed",
+      "child": "Button",
+      "slot": "footer",
       "cardinality": "one"
     }
   ],

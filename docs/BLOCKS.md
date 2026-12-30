@@ -55,7 +55,7 @@ needed fails the check until it leaves the list.
 | Rule | What the script compares |
 |---|---|
 | `BLOCK-03` | no import of another block |
-| `BLOCK-05` | the group in words is the page of the sidebar; a record dialog, the page of a record, the properties of a record, a settings screen, a dashboard, a row of stats and a widget show only their subject |
+| `BLOCK-05` | the group in words is the page of the sidebar; a record dialog, the page of a record, the properties of a record, a settings screen, a dashboard, a row of stats and a widget show only their subject; the record groups share the page `Record Group` |
 | `BLOCK-07` | the name ends with a number |
 | `BLOCK-09` | component, props type, definition and parts, main file and story |
 | `BLOCK-24`, `BLOCK-25` | the folder, the story file and the page of the sidebar |
