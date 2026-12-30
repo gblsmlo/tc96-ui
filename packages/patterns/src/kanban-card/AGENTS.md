@@ -18,6 +18,7 @@ Imported by path, not through `index.ts`, so moving `components/kanban-card.tsx`
 - `kanban/components/kanban-card-skeleton.tsx`, which makes the `collection` registry item ship this folder.
 - `collection/shared/components/collection-complete-toggle.tsx`, which reads `KanbanCardContext` to draw nothing on a card.
 - Blocks, by file path; which ones is in `packages/blocks/src/AGENTS.md`, Dependents.
+- `collection/composition/collection-record/collection-card.tsx`, the card of a record.
 - `collection/components/collection-kanban-fields.tsx` and `collection-kanban-sub-records.tsx` (the sub-records count is a `KanbanCardControl` holding a `KanbanCardActionButton` menu trigger).
 
 ## Invariants

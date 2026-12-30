@@ -57,15 +57,23 @@ export interface CollectionCellProps<D, TOptions = undefined> {
   marks: ReactNode
 }
 
-export interface CollectionRecordProps<
-  D,
-  TOptions = undefined,
-> extends CollectionCellProps<D, TOptions> {
-  /** The id of the grouping on screen, `null` when the records are not grouped. */
-  groupBy: string | null
+/** What `Collection` resolves for one record outside the tables, the same for every definition: `CollectionListRow` and `CollectionCard` draw it. */
+export interface CollectionRecordView {
+  /** The layout that draws the record. */
+  layout: RendererLayout
+  /** The text of the field `record.label` names. */
+  title: string
+  /** The accessible name of the control that opens the record, `texts.openRecord` with the title. */
+  openLabel: string
+  /** Reports `open` for the record. Set only with `onAction` and on a record that passes `record.openWhen`. */
+  onOpen?: () => void
+  /** The accessible name of the select box, `texts.selectRecord` with the title. */
+  selectLabel: string
+  /** The star that adds and removes a favorite and the pin of a pinned record, placed after the title; `null` without one. A kanban card gets no star and a calendar entry gets `null`. */
+  marks: ReactNode
   /** The menu of the actions the definition offers on the row and this record passes, the same one the table draws; `null` when there is none. */
   rowMenu: ReactNode
-  /** List and kanban only: the fields of `layouts.list` or `layouts.kanban` (else every column after the title) that are visible and not the grouping, each the column's cell. In the list, each at its width, then the row menu when the definition offers row actions, placed alone in `ListRowTrailing` so they line up under the header columns; in the kanban, each a `KanbanCardField` with its label, placed in `KanbanCardBody`. */
+  /** List and kanban only: the fields of `layouts.list` or `layouts.kanban` (else every column after the title) that are visible and not the grouping, each the column's cell. In the list, each at its width, then the row menu when the definition offers row actions, placed alone in `ListRowTrailing` so they line up under the header columns; in the kanban, each a `KanbanCardField` with its label, placed in `KanbanCardBody`, and `null` without any. */
   fields?: ReactNode
   /** Kanban only, with `record.subRecords` while `state.showSubRecords`: the sub-records count (`done/total` with `record.subRecords.completed`) as a `KanbanCardControl` whose menu reports `createSubRecord` or opens a dialog with their checklist; placed in `KanbanCardFooter`. */
   subRecords?: ReactNode
@@ -74,6 +82,12 @@ export interface CollectionRecordProps<
   selectable: boolean
   /** Set only when the definition sets `selection`, and never in the gallery, which selects nothing: reports one `select` change with the next selected ids. */
   onSelectedChange?: (selected: boolean) => void
+}
+
+export interface CollectionRecordProps<D, TOptions = undefined>
+  extends CollectionCellProps<D, TOptions>, CollectionRecordView {
+  /** The id of the grouping on screen, `null` when the records are not grouped. */
+  groupBy: string | null
   visibleColumns: readonly string[]
 }
 
