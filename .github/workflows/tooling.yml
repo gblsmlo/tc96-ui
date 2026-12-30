@@ -36,6 +36,7 @@ jobs:
 
       - run: bun run ui-registry:check
       - run: bun run motion:check
+      - run: bun run blocks:check
       - run: bun run core:check
       - run: bun run typecheck
       - run: bun run native:typecheck
