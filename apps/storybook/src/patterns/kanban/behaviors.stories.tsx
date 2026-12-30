@@ -16,14 +16,14 @@ import {
   statusLabelOf,
 } from '../collection/fixtures/default-collection'
 import { boardItems } from './kanban-data.ts'
+import { KanbanCanvas } from './kanban-fixtures.tsx'
 import {
   ComposedKanban,
   type ComposedKanbanProps,
   DataMovedKanban,
   DealColumn,
-  KanbanCanvas,
   kanbanArgs,
-} from './kanban-fixtures.tsx'
+} from './kanban-harness.tsx'
 
 type BehaviorsArgs = ComposedKanbanProps &
   Required<

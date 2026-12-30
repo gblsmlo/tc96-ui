@@ -2,12 +2,12 @@ import { RecordStatusList } from '@tc96/patterns'
 import { expect } from 'storybook/test'
 import preview from '../../../.storybook/preview'
 import { metaComponent } from '../../test-utils/meta-component'
+import { StatusListCanvas } from './status-list-fixtures'
 import {
   LookupInProgress,
   statusListArgs,
-  StatusListCanvas,
   type StatusListStoryArgs,
-} from './status-list-fixtures'
+} from './status-list-harness'
 
 const meta = preview.type<{ args: StatusListStoryArgs }>().meta({
   args: statusListArgs,

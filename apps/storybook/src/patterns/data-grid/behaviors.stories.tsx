@@ -17,23 +17,25 @@ import { metaComponent } from '../../test-utils/meta-component'
 import { sleep } from '../../test-utils/sleep'
 import { initialTasks } from '../collection/fixtures/tasks'
 import {
+  DataGridCanvas,
+  gridItems,
+  PRICE_NEGATIVE_MESSAGE,
+  TASK_PAGE_SIZE,
+} from './data-grid-fixtures.tsx'
+import {
   CollapseAllAccounts,
   ComposedDataGrid,
   ControlledQueueGrid,
   dataGridArgs,
-  DataGridCanvas,
-  gridItems,
   InventoryGrid,
   LedgerGrid,
   PageSizeGrid,
-  PRICE_NEGATIVE_MESSAGE,
   QueueGrid,
   RenewalsGrid,
   RulesGrid,
   SwappableSubRowsGrid,
-  TASK_PAGE_SIZE,
   TasksGrid,
-} from './data-grid-fixtures.tsx'
+} from './data-grid-harness.tsx'
 
 interface BehaviorsArgs {
   onCellValueChange: (change: DataGridCellValueChange) => void

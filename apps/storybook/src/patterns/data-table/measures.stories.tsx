@@ -6,18 +6,17 @@ import { metaComponent } from '../../test-utils/meta-component'
 import { tasksPath } from '../collection/fixtures/mocked-tasks.ts'
 import { initialTasks } from '../collection/fixtures/tasks'
 import { LOAD_DELAY, loadingStory } from '../../mocks/mocked-records.ts'
+import { DataTableCanvas, TASK_PAGE_SIZE } from './data-table-fixtures'
 import {
   AccountsTable,
   ComposedDataTable,
   dataTableArgs,
-  DataTableCanvas,
   type DataTableStoryArgs,
   InvoicesTable,
   LedgerTable,
   LoadingTasksTable,
   QueueTable,
-  TASK_PAGE_SIZE,
-} from './data-table-fixtures'
+} from './data-table-harness'
 
 interface MeasuresArgs extends DataTableStoryArgs {
   onEndReached: () => void

@@ -13,7 +13,7 @@ import {
   type DocumentRecord,
   initialDocuments,
   kindOptionOf,
-} from './documents'
+} from '../fixtures/documents'
 
 const pinnedDocumentsView = defineCollection({
   actions: {

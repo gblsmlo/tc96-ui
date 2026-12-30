@@ -2,19 +2,30 @@ import { ActivityFeed } from '@tc96/patterns'
 import { expect, fn } from 'storybook/test'
 import {
   ActivityCanvas,
-  activityArgs,
+  brands,
   entries,
-  FilterableFeed,
   longDetail,
   NarrowActivityCanvas,
+  now,
+  people,
+  schema,
+  timeZone,
 } from './activity-fixtures'
 import preview from '../../../.storybook/preview'
 
 const meta = preview.meta({
-  args: { ...activityArgs, onValueChange: fn() },
+  args: {
+    brands,
+    entries,
+    locale: 'pt-BR',
+    now,
+    onValueChange: fn(),
+    people,
+    schema,
+    timeZone,
+  },
   component: ActivityFeed,
   decorators: [ActivityCanvas],
-  render: (args) => <FilterableFeed locale="pt-BR" {...args} />,
   tags: ['!autodocs', '!dev', '!manifest'],
   title: 'Patterns/Activity/Measures',
 })

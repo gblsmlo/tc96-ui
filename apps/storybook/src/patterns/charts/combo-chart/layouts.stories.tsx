@@ -2,25 +2,32 @@ import { ComboChart, type ComboChartProps } from '@tc96/patterns'
 import type { ComponentType } from 'react'
 import preview from '../../../../.storybook/preview'
 import {
+  formatRevenue,
+  formatRevenueAxis,
   type Month,
+  monthLabel,
+  months,
   onlineSeries,
   planSeries,
-  revenueArgs,
   storeSeries,
 } from '../fixtures/months'
+import { comboChartControls } from './combo-chart-fixtures'
 
 const meta = preview.meta({
   title: 'Patterns/Charts/ComboChart/Layouts',
   component: ComboChart as ComponentType<ComboChartProps<Month>>,
-  parameters: { layout: 'padded' },
+  parameters: { controls: comboChartControls, layout: 'padded' },
   tags: ['!autodocs'],
   args: {
-    ...revenueArgs,
     ariaLabel: 'Revenue by month against the plan',
+    data: months,
+    formatAxisValue: formatRevenueAxis,
+    formatValue: formatRevenue,
     series: [
       { ...onlineSeries, mark: 'bar' },
       { ...planSeries, dashed: true, mark: 'line' },
     ],
+    x: monthLabel,
   },
 })
 

@@ -1,10 +1,8 @@
 import { RecordPreview } from '@tc96/patterns'
 import { expect, screen, waitFor } from 'storybook/test'
 import preview from '../../../.storybook/preview'
-import {
-  recordPreviewArgs,
-  recordPreviewDocs,
-} from './record-preview-fixtures.tsx'
+import { recordPreviewDocs } from './record-preview-fixtures.tsx'
+import { recordPreviewArgs } from './record-preview-harness.tsx'
 
 const meta = preview.meta({
   args: recordPreviewArgs,

@@ -18,7 +18,7 @@ import {
   entriesParts,
   entryCatalogs,
   entryCells,
-} from '../collection-fixtures'
+} from './entries-view'
 
 const ownerBoardView = defineCollection({
   ...boardView,

@@ -2,7 +2,8 @@ import { List } from '@tc96/patterns'
 import { expect, fn, waitFor } from 'storybook/test'
 import preview from '../../../.storybook/preview'
 import { metaComponent } from '../../test-utils/meta-component'
-import { ChannelRows, ListCanvas } from './list-fixtures.tsx'
+import { ListCanvas } from './list-fixtures.tsx'
+import { ChannelRows } from './list-harness.tsx'
 
 interface BehaviorsArgs {
   onValueChange: (value: string[]) => void

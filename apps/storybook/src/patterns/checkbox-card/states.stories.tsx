@@ -1,12 +1,20 @@
 import { CheckboxCard } from '@tc96/patterns'
 import { fn } from 'storybook/test'
-import { CheckboxCardCanvas, checkboxCardArgs } from './checkbox-card-fixtures'
+import {
+  CheckboxCardCanvas,
+  checkboxCardControls,
+} from './checkbox-card-fixtures'
 import preview from '../../../.storybook/preview'
 
 const meta = preview.meta({
-  args: { ...checkboxCardArgs, onCheckedChange: fn() },
+  args: {
+    description: 'Describe what checking the box does.',
+    onCheckedChange: fn(),
+    title: 'Label text',
+  },
   component: CheckboxCard,
   decorators: [CheckboxCardCanvas],
+  parameters: { controls: checkboxCardControls },
   tags: ['!autodocs'],
   title: 'Patterns/CheckboxCard/States',
 })

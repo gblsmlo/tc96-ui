@@ -7,27 +7,17 @@ import {
 } from '@phosphor-icons/react'
 import {
   DateProperty,
-  ListRow,
-  ListRowAction,
-  ListRowBody,
-  ListRowDescription,
-  ListRowField,
-  ListRowLeading,
-  ListRowTitle,
-  ListRowTrailing,
   PersonProperty,
   type PersonPropertyOption,
 } from '@tc96/patterns'
 import { Button } from '@tc96/primitives/button'
 import {
   Card,
-  CardAction,
   CardDescription,
   CardFooter,
   CardHeader,
   CardTitle,
 } from '@tc96/primitives/card'
-import { IconFrame } from '@tc96/primitives/icon-frame'
 import {
   Menu,
   MenuItem,
@@ -38,12 +28,7 @@ import {
 import { Separator } from '@tc96/primitives/separator'
 import { Text } from '@tc96/primitives/text'
 import { ptBRPropertyLabels } from '../../properties/properties-labels.ts'
-import {
-  type DocumentRecord,
-  formatCreatedAt,
-  kindOptionOf,
-  ownerName,
-} from './documents'
+import { type DocumentRecord, formatCreatedAt, kindOptionOf } from './documents'
 import { people } from './tasks'
 
 export interface DocumentActions {
@@ -60,30 +45,19 @@ const owners: readonly PersonPropertyOption<string>[] = people.map(
   }),
 )
 
-const revealOnHoverClassName =
-  'opacity-0 transition-opacity focus-visible:opacity-100 group-focus-within:opacity-100 group-hover:opacity-100 data-popup-open:opacity-100 pointer-coarse:opacity-100'
-
 function DocumentMenu({
   actions,
   document,
-  revealOnHover = false,
 }: Readonly<{
   actions: DocumentActions
   document: DocumentRecord
-  revealOnHover?: boolean
 }>) {
   const PinToggleIcon = document.pinned ? PushPinSlashIcon : PushPinIcon
   return (
     <Menu>
       <MenuTrigger
         aria-label={`Ações de ${document.title}`}
-        render={
-          <Button
-            className={revealOnHover ? revealOnHoverClassName : undefined}
-            size="icon-sm"
-            variant="ghost"
-          />
-        }
+        render={<Button size="icon-sm" variant="ghost" />}
       >
         <DotsThreeIcon aria-hidden="true" />
       </MenuTrigger>
@@ -116,49 +90,6 @@ function KindIcon({
   const Icon = kindOptionOf(document.kind).icon
   return <Icon aria-hidden="true" className={className} />
 }
-
-export const renderPinnedDocumentCard =
-  (actions: DocumentActions) => (document: DocumentRecord) => (
-    <Card
-      className="group h-full"
-      render={<article aria-label={document.title} />}
-    >
-      <CardHeader className="flex items-center gap-3 p-4">
-        <IconFrame color={kindOptionOf(document.kind).color} shape="rounded">
-          <KindIcon aria-hidden="true" document={document} />
-        </IconFrame>
-        <div className="grid min-w-0 flex-1">
-          <CardTitle
-            className="truncate font-medium text-sm leading-5"
-            render={
-              <h3>
-                <button
-                  aria-label={`Abrir ${document.title}`}
-                  className="max-w-full truncate text-start outline-none after:absolute after:inset-0 after:rounded-[calc(var(--card-radius,var(--radius-lg))-1px)] focus-visible:after:ring-2 focus-visible:after:ring-ring focus-visible:after:ring-inset"
-                  onClick={() => actions.onOpen(document.id)}
-                  type="button"
-                >
-                  {document.title}
-                </button>
-              </h3>
-            }
-          />
-          <CardDescription
-            className="truncate text-xs"
-            render={
-              <p>
-                {kindOptionOf(document.kind).label} ·{' '}
-                {formatCreatedAt(document.createdAt)}
-              </p>
-            }
-          />
-        </div>
-        <CardAction className="relative z-10">
-          <DocumentMenu actions={actions} document={document} revealOnHover />
-        </CardAction>
-      </CardHeader>
-    </Card>
-  )
 
 export const renderDocumentCard =
   (actions: DocumentActions) => (document: DocumentRecord) => (
@@ -209,29 +140,4 @@ export const renderDocumentCard =
         />
       </CardFooter>
     </Card>
-  )
-
-export const renderDocumentListRow =
-  (actions: DocumentActions) => (document: DocumentRecord) => (
-    <ListRow className="group" interactive={false} key={document.id}>
-      <ListRowLeading>
-        <IconFrame color={kindOptionOf(document.kind).color} shape="rounded">
-          <KindIcon aria-hidden="true" document={document} />
-        </IconFrame>
-      </ListRowLeading>
-      <ListRowBody>
-        <ListRowTitle>{document.title}</ListRowTitle>
-        <ListRowDescription>{ownerName(document)}</ListRowDescription>
-      </ListRowBody>
-      <ListRowTrailing>
-        <ListRowField always>
-          <span className="text-muted-foreground text-sm">
-            {formatCreatedAt(document.createdAt)}
-          </span>
-        </ListRowField>
-        <ListRowAction>
-          <DocumentMenu actions={actions} document={document} revealOnHover />
-        </ListRowAction>
-      </ListRowTrailing>
-    </ListRow>
   )

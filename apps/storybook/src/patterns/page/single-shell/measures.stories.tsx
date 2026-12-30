@@ -4,12 +4,14 @@ import preview from '../../../../.storybook/preview'
 import { mobile, tablet } from '../page-frame/page-frame-fixtures.tsx'
 import {
   SingleShellCanvas,
-  singleShellArgs,
   singleShellParameters,
+} from './single-shell-fixtures.tsx'
+import {
+  singleShellArgs,
   TaskBody,
   TaskChecklistGroup,
   TaskFooter,
-} from './single-shell-fixtures.tsx'
+} from './single-shell-harness.tsx'
 
 const meta = preview.meta({
   args: singleShellArgs,

@@ -1,13 +1,12 @@
 import { Composer } from '@tc96/patterns'
 import { expect, fn } from 'storybook/test'
 import preview from '../../../.storybook/preview'
+import { ComposerCanvas, longDraft } from './composer-fixtures'
 import {
   ComposedComposer,
-  ComposerCanvas,
   type ComposerStoryArgs,
   composerArgs,
-  longDraft,
-} from './composer-fixtures'
+} from './composer-harness'
 
 const meta = preview.type<{ args: ComposerStoryArgs }>().meta({
   args: { ...composerArgs, onAction: fn(), onSubmit: fn() },

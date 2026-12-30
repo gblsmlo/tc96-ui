@@ -1,10 +1,10 @@
 import type { Decorator } from '@storybook/react-vite'
+import type { RecordPropertiesProps } from '@tc96/patterns'
 import {
   defineRecordProperties,
   type RecordPropertiesValue,
 } from '@tc96/patterns/properties/core'
 import type { PersonPropertyOption } from '@tc96/patterns/properties/display/person/person-property'
-import { useEffect, useState } from 'react'
 import {
   priorityLabels,
   propertyLabels,
@@ -142,22 +142,11 @@ export const recordPropertiesArgs = {
   value: taskPropertiesValue,
 }
 
-const TASK_RESPONSE_MS = 800
-
-export function useTaskProperties() {
-  const [value, setValue] = useState<TaskPropertiesValue | null>(null)
-
-  useEffect(() => {
-    const response = setTimeout(
-      () => setValue(taskPropertiesValue),
-      TASK_RESPONSE_MS,
-    )
-    return () => clearTimeout(response)
-  }, [])
-
-  return {
-    loading: value === null,
-    onValueChange: (next: TaskPropertiesValue) => setValue(next),
-    value: value ?? undefined,
-  }
+export const recordPropertiesControls = {
+  include: [
+    'variant',
+    'readOnly',
+    'labelIcons',
+    'ariaLabel',
+  ] satisfies (keyof RecordPropertiesProps)[],
 }

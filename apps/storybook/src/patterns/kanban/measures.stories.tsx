@@ -4,13 +4,13 @@ import preview from '../../../.storybook/preview'
 import { LOAD_DELAY, loadingStory } from '../../mocks/mocked-records.ts'
 import { initialDeals } from '../collection/fixtures/deals'
 import { boardColumns } from './kanban-data.ts'
+import { KanbanCanvas } from './kanban-fixtures.tsx'
 import {
   boardPath,
   DealColumn,
   dealPath,
-  KanbanCanvas,
   LoadingKanban,
-} from './kanban-fixtures.tsx'
+} from './kanban-harness.tsx'
 
 const meta = preview.meta({
   component: KanbanView,

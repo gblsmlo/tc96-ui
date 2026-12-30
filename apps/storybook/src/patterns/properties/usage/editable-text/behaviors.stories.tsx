@@ -1,10 +1,8 @@
 import { EditableText } from '@tc96/patterns'
 import { expect, fn, userEvent } from 'storybook/test'
 import preview from '../../../../../.storybook/preview'
-import {
-  EditableTextCanvas,
-  StatefulEditableText,
-} from './editable-text-fixtures'
+import { EditableTextCanvas } from './editable-text-fixtures'
+import { StatefulEditableText } from './editable-text-harness'
 
 const meta = preview.meta({
   args: {

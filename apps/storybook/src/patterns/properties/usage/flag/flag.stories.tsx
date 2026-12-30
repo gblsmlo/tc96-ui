@@ -1,20 +1,21 @@
+import { HandIcon, RobotIcon } from '@phosphor-icons/react'
 import { FlagProperty } from '@tc96/patterns'
 import preview from '../../../../../.storybook/preview'
-import { metaComponent } from '../../../../test-utils/meta-component'
-import {
-  flagArgs,
-  flagArgTypes,
-  FlagCanvas,
-  type FlagControls,
-  ComposedFlag,
-} from './flag-fixtures'
+import { FlagCanvas, flagControls } from './flag-fixtures'
 
-const meta = preview.type<{ args: FlagControls }>().meta({
-  args: flagArgs,
-  argTypes: flagArgTypes,
-  component: metaComponent<FlagControls>(FlagProperty),
+const meta = preview.meta({
+  args: {
+    active: true,
+    activeIcon: RobotIcon,
+    ariaLabel: 'Modo de execução',
+    inactiveIcon: HandIcon,
+    inactiveLabel: 'Manual',
+    label: 'Automático',
+    showInactive: true,
+  },
+  component: FlagProperty,
   decorators: [FlagCanvas],
-  render: (args) => <ComposedFlag {...args} />,
+  parameters: { controls: flagControls },
   tags: ['autodocs'],
   title: 'Patterns/Properties/FlagProperty',
 })

@@ -1,5 +1,5 @@
 import type { Decorator } from '@storybook/react-vite'
-import type { ChecklistItem } from '@tc96/patterns'
+import type { ChecklistItem, ChecklistProps } from '@tc96/patterns'
 
 export const authorOptions = [
   { fallback: 'GM', label: 'Gabriel Melo', value: 'gabriel' },
@@ -53,6 +53,45 @@ export const checklistArgs = {
   items: checklistItems,
   newItemTitle: '',
   title: 'Etapas',
+}
+
+export const addItem = (
+  items: readonly ChecklistItem[],
+  title: string,
+  completed: boolean,
+): ChecklistItem[] => [...items, { completed, id: crypto.randomUUID(), title }]
+
+export const updateItem = (
+  items: readonly ChecklistItem[],
+  id: string,
+  changes: Partial<ChecklistItem>,
+) => items.map((item) => (item.id === id ? { ...item, ...changes } : item))
+
+export const removeItem = (items: readonly ChecklistItem[], id: string) =>
+  items.filter((item) => item.id !== id)
+
+export const moveItem = (
+  items: readonly ChecklistItem[],
+  id: string,
+  targetIndex: number,
+) => {
+  const next = removeItem(items, id)
+  next.splice(targetIndex, 0, ...items.filter((item) => item.id === id))
+  return next
+}
+
+export const checklistControls = {
+  include: [
+    'title',
+    'ariaLabel',
+    'variant',
+    'density',
+    'readOnly',
+    'creating',
+    'newItemPlaceholder',
+    'locale',
+    'timeZone',
+  ] satisfies (keyof ChecklistProps)[],
 }
 
 export const ChecklistCanvas: Decorator = (Story) => (

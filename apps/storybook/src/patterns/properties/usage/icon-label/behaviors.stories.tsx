@@ -2,11 +2,8 @@ import { IconLabelProperty } from '@tc96/patterns'
 import { expect, fn, userEvent, waitFor } from 'storybook/test'
 import preview from '../../../../../.storybook/preview'
 import { metaComponent } from '../../../../test-utils/meta-component'
-import {
-  ComposedIconLabel,
-  iconLabelArgs,
-  IconLabelCanvas,
-} from './icon-label-fixtures'
+import { IconLabelCanvas } from './icon-label-fixtures'
+import { ComposedIconLabel, iconLabelArgs } from './icon-label-harness'
 
 const meta = preview.type<{ args: { onRemove: () => void } }>().meta({
   args: { onRemove: fn() },

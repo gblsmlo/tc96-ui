@@ -26,7 +26,7 @@ import {
   entryCounts,
   scheduleParts,
   scheduleView,
-} from '../collection-fixtures'
+} from './entries-view'
 
 export interface InboxProps {
   actionState?: CollectionProps<CollectionDefinition>['actionState']

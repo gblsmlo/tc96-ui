@@ -1,16 +1,33 @@
-import { ViewSwitcher } from '@tc96/patterns'
+import { CollectionToolbar, ViewSwitcher } from '@tc96/patterns'
+import { fn } from 'storybook/test'
 import preview from '../../../.storybook/preview'
 import {
-  inToolbar,
+  contactViews,
+  formatContactCount,
+  savedViews,
   toolbarParameters,
-  viewSwitcherArgs,
+  viewCounts,
+  viewSwitcherControls,
 } from './view-switcher-fixtures.tsx'
 
 const meta = preview.meta({
-  args: viewSwitcherArgs,
+  args: {
+    counts: viewCounts,
+    formatCountLabel: formatContactCount,
+    onAction: fn(),
+    onCreate: fn(),
+    onValueChange: fn(),
+    schema: contactViews,
+    views: savedViews,
+  },
   component: ViewSwitcher,
-  decorators: [inToolbar],
-  parameters: toolbarParameters,
+  parameters: { controls: viewSwitcherControls, ...toolbarParameters },
+  render: (args) => (
+    <CollectionToolbar
+      aria-label="Contacts"
+      left={<ViewSwitcher {...args} />}
+    />
+  ),
   tags: ['autodocs'],
   title: 'Patterns/ViewSwitcher',
 })

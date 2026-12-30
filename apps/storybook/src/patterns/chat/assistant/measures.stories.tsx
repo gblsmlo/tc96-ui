@@ -2,12 +2,12 @@ import { AssistantPanel } from '@tc96/patterns'
 import { expect, within } from 'storybook/test'
 import preview from '../../../../.storybook/preview'
 import { metaComponent } from '../../../test-utils/meta-component'
+import { AssistantCanvas } from './assistant-fixtures'
 import {
-  AssistantCanvas,
   assistantArgs,
   type AssistantStoryArgs,
   ComposedAssistant,
-} from './assistant-fixtures'
+} from './assistant-harness'
 
 const meta = preview.type<{ args: AssistantStoryArgs }>().meta({
   args: assistantArgs,

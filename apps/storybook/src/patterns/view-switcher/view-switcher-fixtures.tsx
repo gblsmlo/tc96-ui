@@ -1,8 +1,7 @@
-import type { Decorator } from '@storybook/react-vite'
 import {
-  CollectionToolbar,
   defineViewSwitcher,
   type ViewSwitcherChangeDetails,
+  type ViewSwitcherProps,
 } from '@tc96/patterns'
 
 export const contactViews = defineViewSwitcher({
@@ -27,12 +26,23 @@ export const contactViews = defineViewSwitcher({
   search: {},
 })
 
+export const viewCounts = { all: 248, mine: 32, overdue: 7, recent: 12 }
+
+export const formatContactCount = (label: string, count: number | string) =>
+  `${label}, ${count} contacts`
+
+export const savedViews = {
+  saved: [
+    { id: 'recent', label: 'Contacted this week' },
+    { id: 'overdue', label: 'Waiting for a reply' },
+  ],
+}
+
 const noAction = () => undefined
 
 export const viewSwitcherArgs = {
-  counts: { all: 248, mine: 32, overdue: 7, recent: 12 },
-  formatCountLabel: (label: string, count: number | string) =>
-    `${label}, ${count} contacts`,
+  counts: viewCounts,
+  formatCountLabel: formatContactCount,
   onAction: noAction,
   onCreate: noAction,
   onValueChange: noAction as (
@@ -40,16 +50,13 @@ export const viewSwitcherArgs = {
     details: ViewSwitcherChangeDetails,
   ) => void,
   schema: contactViews,
-  views: {
-    saved: [
-      { id: 'recent', label: 'Contacted this week' },
-      { id: 'overdue', label: 'Waiting for a reply' },
-    ],
-  },
+  views: savedViews,
 }
 
-export const inToolbar: Decorator = (Story) => (
-  <CollectionToolbar aria-label="Contacts" left={<Story />} />
-)
+export const viewSwitcherControls = {
+  include: ['modified', 'pending'] satisfies (keyof ViewSwitcherProps<
+    typeof contactViews
+  >)[],
+}
 
 export const toolbarParameters = { layout: 'padded' } as const

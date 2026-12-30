@@ -4,30 +4,25 @@ import {
   TrashIcon,
 } from '@phosphor-icons/react'
 import type { Decorator } from '@storybook/react-vite'
-import {
-  ActionBar,
-  type ActionBarContext,
-  type ActionBarGroup,
-  type ActionBarItem,
-  type ActionBarProps,
+import type {
+  ActionBarGroup,
+  ActionBarItem,
+  ActionBarProps,
 } from '@tc96/patterns'
-import { actionBarPtBr } from './fixtures/action-bar-texts.ts'
 
 export interface DraftRow {
   id: string
 }
 
-export type ActionHandler = (
-  action: string,
-  context: ActionBarContext<DraftRow>,
-) => void
-
-export type ActionBarStoryArgs = ActionBarProps<DraftRow> & {
-  firstActionVariant?: NonNullable<ActionBarItem['variant']>
-  onAction?: ActionHandler
+export const actionBarControls = {
+  include: [
+    'selectedCount',
+    'movable',
+    'notice',
+  ] satisfies (keyof ActionBarProps)[],
 }
 
-const draftRows = (count: number): DraftRow[] =>
+export const draftRows = (count: number): DraftRow[] =>
   Array.from({ length: Math.max(count, 0) }, (_, index) => ({
     id: `draft-${index + 1}`,
   }))
@@ -200,76 +195,3 @@ export const actionsWithDisabledMove: ActionBarGroup<DraftRow>[] = [
     ],
   },
 ]
-
-export const actionBarArgs: ActionBarStoryArgs = {
-  actions: actionBarActions,
-  selectedCount: 1,
-  selectedRows: draftRows(1),
-}
-
-const wireItem = (
-  item: ActionBarItem<DraftRow>,
-  onAction: ActionHandler,
-): ActionBarItem<DraftRow> => {
-  if (item.submenu) {
-    return {
-      ...item,
-      submenu: item.submenu.map((group) => ({
-        ...group,
-        items: group.items.map((child) => wireItem(child, onAction)),
-      })),
-    }
-  }
-  return {
-    ...item,
-    onSelect: (context) => onAction(item.id ?? item.label, context),
-  }
-}
-
-const withFirstActionVariant = (
-  actions: ActionBarGroup<DraftRow>[],
-  variant: NonNullable<ActionBarItem['variant']>,
-): ActionBarGroup<DraftRow>[] => {
-  const [first, ...rest] = actions
-  if (!first) return actions
-  const [head, ...tail] = first.items
-  if (!head) return actions
-  return [{ ...first, items: [{ ...head, variant }, ...tail] }, ...rest]
-}
-
-export const ComposedActionBar = ({
-  actions,
-  firstActionVariant,
-  onAction,
-  selectedCount,
-  selectedRows,
-  ...props
-}: Readonly<ActionBarStoryArgs>) => {
-  const rows = selectedRows ?? draftRows(selectedCount)
-  const nextActions = firstActionVariant
-    ? withFirstActionVariant(actions, firstActionVariant)
-    : actions
-
-  return (
-    <ActionBar
-      {...actionBarPtBr}
-      {...props}
-      actions={
-        onAction
-          ? nextActions.map((group) => ({
-              ...group,
-              items: group.items.map((item) => wireItem(item, onAction)),
-            }))
-          : nextActions
-      }
-      selectedCount={selectedCount}
-      selectedRows={rows}
-    />
-  )
-}
-
-export const NarrowActionBar = (args: Readonly<ActionBarStoryArgs>) => (
-  <div className="flex w-96 flex-col items-center">
-    <ComposedActionBar {...args} />
-  </div>
-)

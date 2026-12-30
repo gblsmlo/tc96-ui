@@ -1,20 +1,35 @@
 import { PersonProperty } from '@tc96/patterns'
+import { ptBRVocabularyLabels } from '@tc96/primitives/lib/vocabulary'
+import { useState } from 'react'
+import { fn } from 'storybook/test'
 import preview from '../../../../../.storybook/preview'
-import { metaComponent } from '../../../../test-utils/meta-component'
-import {
-  personArgs,
-  personArgTypes,
-  PersonCanvas,
-  type PersonControls,
-  ComposedPerson,
-} from './person-fixtures'
+import { personOptions } from './person-data'
+import { PersonCanvas, personControls } from './person-fixtures'
 
-const meta = preview.type<{ args: PersonControls }>().meta({
-  args: personArgs,
-  argTypes: personArgTypes,
-  component: metaComponent<PersonControls>(PersonProperty),
+const meta = preview.meta({
+  args: {
+    ariaLabel: ptBRVocabularyLabels.property.owner,
+    onValueChange: fn(),
+    options: personOptions,
+    placeholder: 'Sem responsável',
+    value: 'gabriel',
+  },
+  component: PersonProperty,
   decorators: [PersonCanvas],
-  render: (args) => <ComposedPerson {...args} />,
+  parameters: { controls: personControls },
+  render: function Render({ onValueChange, ...args }) {
+    const [value, setValue] = useState(args.value)
+    return (
+      <PersonProperty
+        {...args}
+        onValueChange={(next) => {
+          setValue(next)
+          onValueChange?.(next)
+        }}
+        value={value}
+      />
+    )
+  },
   tags: ['!autodocs'],
   title: 'Patterns/Properties/PersonProperty/Sizes',
 })

@@ -2,7 +2,8 @@ import { PhoneInput } from '@tc96/patterns/properties/display/phone-input/phone-
 import { expect, fn, screen, userEvent, waitFor } from 'storybook/test'
 import preview from '../../../../../.storybook/preview'
 import { ptBRPropertyLabels } from '../../properties-labels'
-import { PhoneInputCanvas, StatefulPhoneInput } from './phone-input-fixtures'
+import { PhoneInputCanvas } from './phone-input-fixtures'
+import { StatefulPhoneInput } from './phone-input-harness'
 
 const PHONE = '+5511987654321'
 

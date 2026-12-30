@@ -5,7 +5,8 @@ import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
 import preview from '../../../../../.storybook/preview'
 import { isIcon } from '../../../../test-utils/is-icon'
 import { activityOptions, groupActivities } from './select-data'
-import { SelectCanvas, StatefulSelect } from './select-fixtures'
+import { SelectCanvas } from './select-fixtures'
+import { StatefulSelect } from './select-harness'
 
 const options: PropertyOption[] = [
   { label: 'Reunião', value: 'meeting' },

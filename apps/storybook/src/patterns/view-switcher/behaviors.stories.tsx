@@ -2,10 +2,10 @@ import { ViewSwitcher } from '@tc96/patterns'
 import { expect, fn, screen, waitFor, within } from 'storybook/test'
 import preview from '../../../.storybook/preview'
 import {
-  inToolbar,
   toolbarParameters,
   viewSwitcherArgs,
 } from './view-switcher-fixtures.tsx'
+import { inToolbar } from './view-switcher-harness.tsx'
 
 const meta = preview.meta({
   args: {

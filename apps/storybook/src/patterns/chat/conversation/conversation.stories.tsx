@@ -18,16 +18,12 @@ import {
 } from '@tc96/patterns/chat/conversation/chat-states'
 import { ChatTypingIndicator } from '@tc96/patterns/chat/conversation/chat-typing-indicator'
 import { ChatUnreadDivider } from '@tc96/patterns/chat/conversation/chat-unread-divider'
+import { useChatScroll } from '@tc96/patterns/chat/conversation/hooks/use-chat-scroll'
+import { Avatar, AvatarFallback } from '@tc96/primitives/avatar'
+import { MenuItem } from '@tc96/primitives/menu'
 import type { UsageDocsParameters } from '../../../../.storybook/docs-page.tsx'
 import preview from '../../../../.storybook/preview'
-import { metaComponent } from '../../../test-utils/meta-component'
-import {
-  ComposedConversation,
-  conversationArgs,
-  conversationArgTypes,
-  ConversationFrame,
-  type ConversationStoryArgs,
-} from './conversation-fixtures'
+import { ConversationFrame, reactionOptions } from './conversation-fixtures'
 
 const usage = `
 import { ChatConversation, ChatMessage, useChatScroll } from '@acme/patterns'
@@ -143,13 +139,10 @@ const docs = {
   usage,
 } satisfies UsageDocsParameters & Record<string, unknown>
 
-const meta = preview.type<{ args: ConversationStoryArgs }>().meta({
-  args: conversationArgs,
-  argTypes: conversationArgTypes,
-  component: metaComponent<ConversationStoryArgs>(ChatConversation),
+const meta = preview.meta({
+  component: ChatConversation,
   decorators: [ConversationFrame],
-  parameters: { docs },
-  render: (args) => <ComposedConversation {...args} />,
+  parameters: { controls: { disable: true }, docs },
   subcomponents: {
     ChatCollapsibleMessage,
     ChatDatePill,
@@ -173,4 +166,101 @@ const meta = preview.type<{ args: ConversationStoryArgs }>().meta({
   title: 'Patterns/Chat/Conversation',
 })
 
-export const Default = meta.story()
+function MessageActions({ side }: Readonly<{ side: 'incoming' | 'outgoing' }>) {
+  return (
+    <ChatMessageActionToolbar
+      menuChildren={<MenuItem>Copy text</MenuItem>}
+      moreLabel="More actions"
+      moreTooltip="More"
+      onReply={() => undefined}
+      reactionPicker={(toolbarRef) => (
+        <ChatReactionPicker
+          inToolbar
+          onSelect={() => undefined}
+          options={reactionOptions}
+          popupAlign={side === 'incoming' ? 'end' : 'start'}
+          popupAnchor={toolbarRef}
+          popupLabel="Reactions"
+          selectedEmojis={[]}
+          triggerLabel="Add reaction"
+          triggerTooltip="React"
+        />
+      )}
+      replyLabel="Reply"
+      replyTooltip="Reply"
+      side={side}
+      toolbarLabel="Message actions"
+    />
+  )
+}
+
+export const Default = meta.story({
+  render: function Render() {
+    const scroll = useChatScroll({ itemCount: 3 })
+    return (
+      <ChatConversation
+        jumpLabel="Jump to latest"
+        label="Product launch"
+        scroll={scroll}
+      >
+        <div className="space-y-1">
+          <ChatDatePill>Yesterday</ChatDatePill>
+          <ChatMessage
+            actions={<MessageActions side="incoming" />}
+            author="Casey"
+            avatar={
+              <Avatar aria-hidden="true">
+                <AvatarFallback>C</AvatarFallback>
+              </Avatar>
+            }
+            side="incoming"
+          >
+            Can you review the onboarding copy before Friday?
+          </ChatMessage>
+          <ChatMessage
+            actions={<MessageActions side="incoming" />}
+            author="Casey"
+            avatar={
+              <Avatar aria-hidden="true">
+                <AvatarFallback>C</AvatarFallback>
+              </Avatar>
+            }
+            grouped
+            reactions={
+              <ChatReactionChip
+                count={2}
+                emoji="🎉"
+                label="Party, 2"
+                onClick={() => undefined}
+                reactorContent={<p className="m-0 p-1 text-sm">Jordan, Sam</p>}
+                reactorLabel="Reacted with Party"
+                selected={false}
+              />
+            }
+            side="incoming"
+          >
+            <ChatMessageText
+              mentions={['Jordan']}
+              text="@Jordan can take the pricing section."
+            />
+          </ChatMessage>
+          <ChatUnreadDivider>1 unread message</ChatUnreadDivider>
+          <ChatMessage
+            actions={<MessageActions side="outgoing" />}
+            className="pt-3"
+            footer={
+              <>
+                <span>09:42</span>
+                <ChatDeliveryIndicator label="Read" status="read" />
+              </>
+            }
+            side="outgoing"
+          >
+            Sure, I will send notes tomorrow morning.
+          </ChatMessage>
+          <ChatTypingIndicator label="Casey is typing…" visible={false} />
+        </div>
+      </ChatConversation>
+    )
+  },
+})

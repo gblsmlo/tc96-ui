@@ -2,31 +2,23 @@ import {
   ArrowBendUpLeftIcon,
   ArrowCounterClockwiseIcon,
   ArrowSquareOutIcon,
-  FileTextIcon,
 } from '@phosphor-icons/react'
 import type { Decorator } from '@storybook/react-vite'
 import {
-  type ActivityCommentEntry,
-  ActivityComposer,
-  ActivityComposerQuote,
+  type ActivityBrandMap,
   type ActivityDefinition,
   type ActivityEntry,
-  ActivityFeed,
   type ActivityFeedProps,
   type ActivityValue,
-  defaultActivityValue,
   defineActivity,
   type RecordGroupActionMenuItem,
 } from '@tc96/patterns'
-import { Avatar, AvatarFallback, AvatarImage } from '@tc96/primitives/avatar'
-import { useRef, useState } from 'react'
 import gmail from '@thesvg/icons/gmail'
 import googleCalendar from '@thesvg/icons/google-calendar'
 import whatsapp from '@thesvg/icons/whatsapp'
 import { avatarUrl } from '../../test-utils/avatar-url.ts'
-import { CommentComposer } from './comment-composer.tsx'
 
-const schema = defineActivity({
+export const schema: ActivityDefinition = defineActivity({
   version: 1,
   labels: {
     title: 'Atividade',
@@ -79,13 +71,7 @@ const schema = defineActivity({
   comment: { variant: 'plain' },
 })
 
-type ActivitySchema = Omit<typeof schema, 'labels'> & {
-  labels: Omit<(typeof schema)['labels'], 'title'> & { title: string }
-}
-
-type ActivityStoryEntry = ActivityEntry<ActivitySchema>
-
-const people = [
+export const people = [
   { id: 'marina', label: 'Marina Alves' },
   { id: 'rafael', label: 'Rafael Souza' },
 ] as const
@@ -97,16 +83,16 @@ const marina = {
   label: 'Marina Alves',
 } as const
 
-const rafael = {
+export const rafael = {
   id: 'rafael',
   imageUrl: avatarUrl('Rafael Souza'),
   kind: 'person',
   label: 'Rafael Souza',
 } as const
 
-const now = new Date('2026-12-06T18:00:00.000Z')
+export const now = new Date('2026-12-06T18:00:00.000Z')
 
-const timeZone = 'America/Sao_Paulo'
+export const timeZone = 'America/Sao_Paulo'
 
 export const longDetail =
   'Assunto: Atualização do processo 0012345-67.2026.8.26.0100'
@@ -114,7 +100,7 @@ export const longDetail =
 const failureDetail =
   'A autorização da conta expirou. Reconecte o Google Agenda.'
 
-export const entries: readonly ActivityStoryEntry[] = [
+export const entries: readonly ActivityEntry[] = [
   {
     actor: marina,
     at: '2026-12-06T17:48:00.000Z',
@@ -189,17 +175,18 @@ export const entries: readonly ActivityStoryEntry[] = [
   },
 ]
 
-const actorIdOf = (entry: ActivityStoryEntry) =>
+const actorIdOf = (entry: ActivityEntry) =>
   entry.kind === 'connector'
     ? undefined
     : entry.actor.kind === 'connector'
       ? entry.actor.connector
       : entry.actor.id
 
-function applyValue(
-  items: readonly ActivityStoryEntry[],
-  value: ActivityValue<ActivitySchema>,
-): readonly ActivityStoryEntry[] {
+/** What the consumer does with the value: the feed never filters or sorts. */
+export function filterEntries(
+  items: readonly ActivityEntry[],
+  value: ActivityValue,
+): readonly ActivityEntry[] {
   const { actor, connector, kind } = value.filters
   const filtered = items.filter((entry) => {
     if (kind?.length && !kind.includes(entry.kind)) return false
@@ -221,40 +208,13 @@ function applyValue(
   return value.sort === 'oldest' ? [...filtered].reverse() : filtered
 }
 
-const attachment = { name: 'procuracao-assinada.pdf', size: '248 KB' }
-
-function CommentBody({ entry }: Readonly<{ entry: ActivityCommentEntry }>) {
-  const [before, mention, after] = entry.body.split(/(@[\p{L} ]+?)(?=,)/u)
-  return (
-    <>
-      <p>
-        {before}
-        {mention ? (
-          <span className="font-medium text-info-foreground">{mention}</span>
-        ) : null}
-        {after}
-      </p>
-      {entry.id === 'comment' ? (
-        <a
-          className="mt-2 inline-flex h-7 max-w-full items-center gap-1.5 rounded-md bg-muted px-2 text-xs"
-          href="#procuracao"
-        >
-          <FileTextIcon aria-hidden="true" className="size-3.5" />
-          {attachment.name}
-          <span className="text-muted-foreground">· {attachment.size}</span>
-        </a>
-      ) : null}
-    </>
-  )
-}
-
-const replyAction = {
+export const replyAction = {
   icon: ArrowBendUpLeftIcon,
   id: 'reply',
   label: 'Responder',
 }
 
-const entryActions: Readonly<
+export const entryActions: Readonly<
   Record<string, readonly RecordGroupActionMenuItem[]>
 > = {
   calendar: [
@@ -269,63 +229,13 @@ const entryActions: Readonly<
   whatsapp: [{ id: 'cancel', label: 'Cancelar envio' }],
 }
 
-const actionsOf = (entry: ActivityStoryEntry) => entryActions[entry.id]
-
-const noop = () => undefined
-
-const brands = { gmail, 'google-calendar': googleCalendar, whatsapp }
-
-export const activityArgs = {
-  brands,
-  entries,
-  now,
-  people,
-  schema,
-  timeZone,
+export const brands: ActivityBrandMap<ActivityDefinition> = {
+  gmail,
+  'google-calendar': googleCalendar,
+  whatsapp,
 }
 
-export function FilterableFeed({
-  entries: source = entries,
-  initialValue,
-  onValueChange,
-  schema: feedSchema = schema,
-  ...props
-}: Readonly<
-  Partial<ActivityFeedProps<ActivityDefinition>> & {
-    initialValue?: ActivityValue<ActivitySchema>
-  }
->) {
-  const typedSchema = feedSchema as ActivitySchema
-  const typedSource = source as readonly ActivityStoryEntry[]
-  const [value, setValue] = useState(
-    initialValue ?? defaultActivityValue(typedSchema),
-  )
-  const visible = applyValue(typedSource, value)
-
-  return (
-    <ActivityFeed
-      brands={brands}
-      locale="pt-BR"
-      entryActions={actionsOf}
-      now={now}
-      onEntryAction={noop}
-      people={people}
-      renderBody={(entry) => <CommentBody entry={entry} />}
-      schema={typedSchema}
-      timeZone={timeZone}
-      {...props}
-      count={visible.length}
-      entries={visible}
-      onValueChange={(next) => {
-        setValue(next)
-        onValueChange?.(next)
-      }}
-      value={value}
-    />
-  )
-}
-
-const threadEntries: readonly ActivityStoryEntry[] = entries.map((entry) =>
+export const threadEntries: readonly ActivityEntry[] = entries.map((entry) =>
   entry.id === 'comment' && entry.kind === 'comment'
     ? {
         ...entry,
@@ -343,67 +253,16 @@ const threadEntries: readonly ActivityStoryEntry[] = entries.map((entry) =>
     : entry,
 )
 
-const ComposerAvatar = () => (
-  <Avatar aria-hidden="true" size="sm">
-    <AvatarImage alt="" src={rafael.imageUrl} />
-    <AvatarFallback>RS</AvatarFallback>
-  </Avatar>
-)
-
-const placeholder = 'Escreva um comentário. Use @ para mencionar.'
-
-export const commentComposer = (
-  <ActivityComposer leading={<ComposerAvatar />}>
-    <CommentComposer
-      attach
-      onSend={() => true}
-      people={people}
-      placeholder={placeholder}
-    />
-  </ActivityComposer>
-)
-
-export function ThreadFeed() {
-  const [quoted, setQuoted] = useState<ActivityCommentEntry>()
-  const field = useRef<HTMLDivElement>(null)
-  const quote = (entry: ActivityCommentEntry) => {
-    setQuoted(entry)
-    field.current?.focus()
-  }
-  return (
-    <FilterableFeed
-      locale="pt-BR"
-      composer={
-        <ActivityComposer leading={<ComposerAvatar />}>
-          {quoted ? (
-            <ActivityComposerQuote
-              actor={quoted.actor.label}
-              onRemove={() => setQuoted(undefined)}
-              removeLabel="Remover citação"
-            >
-              {quoted.body}
-            </ActivityComposerQuote>
-          ) : null}
-          <CommentComposer
-            inputRef={field}
-            onSend={() => {
-              setQuoted(undefined)
-              return true
-            }}
-            people={people}
-            placeholder={placeholder}
-          />
-        </ActivityComposer>
-      }
-      entries={threadEntries}
-      entryActions={(entry) =>
-        entry.kind === 'comment' ? [replyAction] : actionsOf(entry)
-      }
-      onEntryAction={(entry) => {
-        if (entry.kind === 'comment') quote(entry)
-      }}
-    />
-  )
+export const activityControls = {
+  include: [
+    'variant',
+    'commentVariant',
+    'collapsible',
+    'collapsibleGroups',
+    'loading',
+    'locale',
+    'timeZone',
+  ] satisfies (keyof ActivityFeedProps<ActivityDefinition>)[],
 }
 
 export const ActivityCanvas: Decorator = (Story) => (

@@ -5,7 +5,7 @@ import {
 } from '@phosphor-icons/react'
 import { formatRelativeTime } from '@tc96/core/helpers/date'
 import type { CollectionRecords } from '@tc96/patterns'
-import { NOW, peopleById } from './tasks'
+import { NOW } from './tasks'
 
 export type DocumentKind = 'note' | 'document' | 'bookmark'
 
@@ -190,9 +190,6 @@ export const initialDocuments: readonly DocumentRecord[] = [
 export const formatCreatedAt = (createdAt: string) => {
   return `Criado ${formatRelativeTime(new Date(createdAt), NOW, 'pt-BR')}`
 }
-
-export const ownerName = (document: DocumentRecord) =>
-  peopleById.get(document.ownerId)?.name ?? 'Sem dono'
 
 export const createDocumentCollection = (
   records: readonly DocumentRecord[],

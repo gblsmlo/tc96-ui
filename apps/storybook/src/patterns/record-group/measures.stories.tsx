@@ -13,20 +13,22 @@ import { expect } from 'storybook/test'
 import preview from '../../../.storybook/preview'
 import { checklistPtBr } from '../checklist/fixtures/checklist-texts.ts'
 import {
-  ContractRows,
   contractMetricsSchema,
   contractMetricsValue,
-  historyFooter,
   longInstallmentTitle,
   RecordGroupCanvas,
-  recordGroupArgs,
   recordGroupVariants,
-  SelectItemsGroup,
-  StatusBadgesGroup,
   signatureSchema,
   signatureValue,
   stageOptions,
 } from './record-group-fixtures'
+import {
+  ContractRows,
+  historyFooter,
+  recordGroupArgs,
+  SelectItemsGroup,
+  StatusBadgesGroup,
+} from './record-group-harness'
 
 const meta = preview.meta({
   args: recordGroupArgs,

@@ -1,30 +1,40 @@
 import { RichTextEditor } from '@tc96/patterns'
 import { fn } from 'storybook/test'
 import preview from '../../../.storybook/preview'
-import { metaComponent } from '../../test-utils/meta-component'
+import { richTextEditorPtBr } from './fixtures/rich-text-editor-texts.ts'
 import {
-  ComposedRichTextEditor,
-  richTextEditorArgs,
-  richTextEditorArgTypes,
+  fullDocument,
   RichTextEditorCanvas,
-  type RichTextEditorStoryArgs,
+  richTextEditorControls,
 } from './rich-text-editor-fixtures'
 
-const meta = preview.type<{ args: RichTextEditorStoryArgs }>().meta({
-  args: { ...richTextEditorArgs, onTitleChange: fn(), onValueChange: fn() },
-  argTypes: richTextEditorArgTypes,
-  component: metaComponent<RichTextEditorStoryArgs>(RichTextEditor),
+const meta = preview.meta({
+  args: {
+    'aria-label': 'Nota',
+    blockLabels: richTextEditorPtBr.blockLabels,
+    blockTypeLabel: 'Tipo de bloco',
+    contentLabels: richTextEditorPtBr.contentLabels,
+    extraBlockLabels: richTextEditorPtBr.extraBlockLabels,
+    linkLabels: richTextEditorPtBr.linkLabels,
+    markLabels: richTextEditorPtBr.markLabels,
+    onValueChange: fn(),
+    paragraphLabel: 'Texto',
+    placeholder: 'Escreva sua nota, ou digite / para escolher um bloco',
+    slashMenuEmptyLabel: 'Nenhum bloco com esse nome',
+    slashMenuLabel: 'Blocos',
+    toolbarLabel: 'Formatação',
+  },
+  component: RichTextEditor,
   decorators: [RichTextEditorCanvas],
   parameters: {
-    controls: { exclude: ['onTitleChange', 'onValueChange'] },
+    controls: richTextEditorControls,
     layout: 'padded',
   },
-  render: (args) => <ComposedRichTextEditor {...args} />,
   tags: ['!autodocs'],
   title: 'Patterns/Rich Text Editor/States',
 })
 
 /** For a document the user may read and not change. */
 export const ReadOnly = meta.story({
-  args: { content: true, readOnly: true, title: false, toolbar: false },
+  args: { defaultValue: fullDocument, readOnly: true },
 })

@@ -56,9 +56,6 @@ export const STAGE_COLOR = Object.fromEntries(
 export const isDealStage = (value: string): value is DealStage =>
   stageOptions.some((option) => option.value === value)
 
-export const isOpenStage = (stage: DealStage) =>
-  stage !== 'won' && stage !== 'lost'
-
 export const initialDeals: Deal[] = [
   {
     closeDate: '2026-11-20',

@@ -2,7 +2,8 @@ import { TextProperty } from '@tc96/patterns'
 import { expect, fn, userEvent } from 'storybook/test'
 import preview from '../../../../../.storybook/preview'
 import { metaComponent } from '../../../../test-utils/meta-component'
-import { ComposedText, textArgs, TextCanvas } from './text-fixtures'
+import { TextCanvas } from './text-fixtures'
+import { ComposedText, textArgs } from './text-harness'
 
 interface BehaviorArgs {
   onCommit: (value: string | null) => void

@@ -11,26 +11,36 @@ import {
   EditableTrigger,
 } from '@tc96/patterns'
 import { fn } from 'storybook/test'
+import { EditableCanvas, editableControls } from './editable-fixtures'
 import preview from '../../../.storybook/preview'
-import {
-  ComposedEditable,
-  type ComposedEditableProps,
-  EditableCanvas,
-  editableArgs,
-} from './editable-fixtures'
 
-const meta = preview.type<{ args: ComposedEditableProps }>().meta({
+const meta = preview.meta({
   args: {
-    ...editableArgs,
+    defaultValue: 'Quarterly report',
     onCancel: fn(),
     onEdit: fn(),
     onEditingChange: fn(),
     onSubmit: fn(),
     onValueChange: fn(),
+    placeholder: 'Add a title',
   },
   component: Editable,
   decorators: [EditableCanvas],
-  render: (args) => <ComposedEditable {...args} />,
+  parameters: { controls: editableControls },
+  render: (args) => (
+    <Editable {...args}>
+      <EditableLabel>Title</EditableLabel>
+      <EditableArea>
+        <EditablePreview />
+        <EditableInput />
+      </EditableArea>
+      <EditableTrigger>Edit</EditableTrigger>
+      <EditableToolbar>
+        <EditableSubmit>Save</EditableSubmit>
+        <EditableCancel>Cancel</EditableCancel>
+      </EditableToolbar>
+    </Editable>
+  ),
   subcomponents: {
     EditableArea,
     EditableCancel,

@@ -1,16 +1,18 @@
 import { Composer, getComposerText } from '@tc96/patterns'
 import { expect, fn, mocked, screen, waitFor } from 'storybook/test'
 import {
-  ComposedComposer,
-  ComposerBeforeButton,
   ComposerCanvas,
-  type ComposerStoryArgs,
-  CustomControlComposer,
-  composerArgs,
   loadingPeople,
   SuggestionsCanvas,
   textDraft,
 } from './composer-fixtures'
+import {
+  ComposedComposer,
+  ComposerBeforeButton,
+  type ComposerStoryArgs,
+  CustomControlComposer,
+  composerArgs,
+} from './composer-harness'
 import preview from '../../../.storybook/preview'
 
 const meta = preview.type<{ args: ComposerStoryArgs }>().meta({

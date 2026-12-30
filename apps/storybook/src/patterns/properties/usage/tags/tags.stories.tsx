@@ -1,20 +1,34 @@
-import { TagsProperty } from '@tc96/patterns'
+import { TagsProperty, ptBRPropertyLabels } from '@tc96/patterns'
+import { useState } from 'react'
+import { fn } from 'storybook/test'
 import preview from '../../../../../.storybook/preview'
-import { metaComponent } from '../../../../test-utils/meta-component'
-import {
-  tagsArgs,
-  tagsArgTypes,
-  TagsCanvas,
-  type TagsControls,
-  ComposedTags,
-} from './tags-fixtures'
+import { tagOptions } from './tags-data'
+import { TagsCanvas, tagsControls } from './tags-fixtures'
 
-const meta = preview.type<{ args: TagsControls }>().meta({
-  args: tagsArgs,
-  argTypes: tagsArgTypes,
-  component: metaComponent<TagsControls>(TagsProperty),
+const meta = preview.meta({
+  args: {
+    labels: ptBRPropertyLabels.tags,
+    onValueChange: fn(),
+    options: tagOptions,
+    placeholder: 'Adicionar uma tag',
+    value: ['documents', 'urgent'],
+  },
+  component: TagsProperty,
   decorators: [TagsCanvas],
-  render: (args) => <ComposedTags {...args} />,
+  parameters: { controls: tagsControls },
+  render: function Render({ onValueChange, ...args }) {
+    const [value, setValue] = useState(args.value)
+    return (
+      <TagsProperty
+        {...args}
+        onValueChange={(next) => {
+          setValue(next)
+          onValueChange?.(next)
+        }}
+        value={value}
+      />
+    )
+  },
   tags: ['autodocs'],
   title: 'Patterns/Properties/TagsProperty',
 })

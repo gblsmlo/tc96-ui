@@ -1,13 +1,19 @@
 import type { Decorator } from '@storybook/react-vite'
 import {
-  FlowRunCard,
   type FlowRunSummary,
-  FlowStepLibrary,
   type FlowStepLibraryProps,
   type FlowStepType,
   groupStepTypes,
 } from '@tc96/patterns'
-import { flowRunCardPtBr, flowStepLibraryPtBr } from '../fixtures/flow-texts.ts'
+
+export const stepLibraryControls = {
+  include: [
+    'layout',
+    'collapsed',
+    'disabled',
+    'loading',
+  ] satisfies (keyof FlowStepLibraryProps)[],
+}
 
 const workflowStepTypes: FlowStepType[] = [
   {
@@ -61,7 +67,9 @@ const workflowStepTypes: FlowStepType[] = [
   },
 ]
 
-const failedRun: FlowRunSummary = {
+export const workflowStepGroups = groupStepTypes(workflowStepTypes)
+
+export const failedRun: FlowRunSummary = {
   completed: 2,
   id: 'run-1042',
   note: 'Enviar e-mail falhou: caixa de entrada cheia',
@@ -69,51 +77,18 @@ const failedRun: FlowRunSummary = {
   total: 5,
 }
 
-const passedRun: FlowRunSummary = {
+export const passedRun: FlowRunSummary = {
   completed: 5,
   id: 'run-1041',
   status: 'success',
   total: 5,
 }
 
-const notRunRun: FlowRunSummary = {
+export const notRunRun: FlowRunSummary = {
   completed: 0,
   status: 'not-run',
   total: 5,
 }
-
-const runs = {
-  failed: failedRun,
-  'not-run': notRunRun,
-  success: passedRun,
-}
-
-export interface StepLibraryStoryArgs {
-  collapsed: boolean
-  disabled: boolean
-  empty: boolean
-  layout?: FlowStepLibraryProps['layout']
-  loading: boolean
-  onAdd?: FlowStepLibraryProps['onAdd']
-  run: keyof typeof runs
-  runCard: boolean
-  title: string
-}
-
-export const stepLibraryArgs: StepLibraryStoryArgs = {
-  collapsed: false,
-  disabled: false,
-  empty: false,
-  loading: false,
-  run: 'failed',
-  runCard: true,
-  title: flowStepLibraryPtBr.labels.title,
-}
-
-export const stepLibraryArgTypes = {
-  layout: { control: 'inline-radio', options: ['grid', 'list'] },
-  run: { control: 'inline-radio', options: Object.keys(runs) },
-} as const
 
 export const fullScreen = {
   docs: { story: { height: '48rem', inline: false } },
@@ -124,28 +99,4 @@ export const EditorFrame: Decorator = (Story) => (
   <div className="flex h-dvh w-full overflow-hidden">
     <Story />
   </div>
-)
-
-export const ComposedStepLibrary = ({
-  collapsed,
-  disabled,
-  empty,
-  layout,
-  loading,
-  onAdd = () => {},
-  run,
-  runCard,
-  title,
-}: Readonly<StepLibraryStoryArgs>) => (
-  <FlowStepLibrary
-    collapsed={collapsed}
-    disabled={disabled}
-    groups={empty ? [] : groupStepTypes(workflowStepTypes)}
-    labels={{ ...flowStepLibraryPtBr.labels, title }}
-    layout={layout}
-    loading={loading}
-    onAdd={onAdd}
-  >
-    {runCard ? <FlowRunCard {...flowRunCardPtBr} run={runs[run]} /> : null}
-  </FlowStepLibrary>
 )

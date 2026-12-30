@@ -96,7 +96,7 @@ bun run typecheck && bun run lint && bun run public-api:check
 cd apps/storybook && bunx vitest run --project=storybook src/patterns/rich-text-editor
 ```
 
-Interface tests are the `play` functions of `behaviors.stories.tsx` in `apps/storybook/src/patterns/rich-text-editor/` (`Patterns/Rich Text Editor`), beside Default, whose controls cover the optional parts, and States. In this folder, `rich-text-editor.test.tsx` covers what needs no event (the element of each block and mark, `readOnly`, the names of `EditorTitle`) on the server render, and `plugins.test.ts`, `slash-menu.test.ts` and `extensions.test.ts` the document and its transforms on `createPlateEditor`, without mounting. Stories run axe with `test: 'error'`. The Base UI focus guards are excluded from axe for every story in `apps/storybook/.storybook/preview.ts`.
+Interface tests are the `play` functions of `behaviors.stories.tsx` in `apps/storybook/src/patterns/rich-text-editor/` (`Patterns/Rich Text Editor`), beside Default and States. In this folder, `rich-text-editor.test.tsx` covers what needs no event (the element of each block and mark, `readOnly`, the names of `EditorTitle`) on the server render, and `plugins.test.ts`, `slash-menu.test.ts` and `extensions.test.ts` the document and its transforms on `createPlateEditor`, without mounting. Stories run axe with `test: 'error'`. The Base UI focus guards are excluded from axe for every story in `apps/storybook/.storybook/preview.ts`.
 
 ## Pointers
 

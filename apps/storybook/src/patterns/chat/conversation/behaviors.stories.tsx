@@ -15,13 +15,12 @@ import { expect, fn, screen, userEvent, waitFor } from 'storybook/test'
 import preview from '../../../../.storybook/preview'
 import { metaComponent } from '../../../test-utils/meta-component'
 import {
-  Conversation,
   ConversationFrame,
   longText,
   MessageFrame,
-  PersonAvatar,
   reactionOptions,
 } from './conversation-fixtures'
+import { Conversation, PersonAvatar } from './conversation-harness'
 
 interface BehaviorArgs {
   onCancel: () => void

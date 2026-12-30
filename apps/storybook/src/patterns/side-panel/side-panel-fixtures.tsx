@@ -1,23 +1,15 @@
 import type { SidePanelProps } from '@tc96/patterns'
-import { Button } from '@tc96/primitives/button'
 import type { Decorator } from '@storybook/react-vite'
 
-export const sidePanelArgs = {
-  children: (
-    <p className="text-sm">
-      Envia a mensagem de boas-vindas quando o contato entra no fluxo.
-    </p>
-  ),
-  closeLabel: 'Fechar',
-  description: 'Mensagem',
-  footer: (
-    <Button size="sm" variant="secondary">
-      Testar passo
-    </Button>
-  ),
-  resize: { label: 'Largura do painel' },
-  title: 'Boas-vindas',
-} satisfies SidePanelProps
+export const sidePanelControls = {
+  include: [
+    'title',
+    'description',
+    'side',
+    'variant',
+    'open',
+  ] satisfies (keyof SidePanelProps)[],
+}
 
 export const sidePanelParameters = {
   docs: { story: { height: '26rem', inline: false } },

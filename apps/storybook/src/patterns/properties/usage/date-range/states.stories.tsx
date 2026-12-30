@@ -1,26 +1,41 @@
-import { DateRangeProperty } from '@tc96/patterns'
+import { ptBR } from '@daypicker/react/locale'
+import { DateRangeProperty, ptBRPropertyLabels } from '@tc96/patterns'
+import { useState } from 'react'
+import { fn } from 'storybook/test'
 import preview from '../../../../../.storybook/preview'
-import { metaComponent } from '../../../../test-utils/meta-component'
-import {
-  dateRangeArgs,
-  dateRangeArgTypes,
-  DateRangeCanvas,
-  type DateRangeControls,
-  ComposedDateRange,
-} from './date-range-fixtures'
+import { DateRangeCanvas, dateRangeControls } from './date-range-fixtures'
 
-const meta = preview.type<{ args: DateRangeControls }>().meta({
-  args: dateRangeArgs,
-  argTypes: dateRangeArgTypes,
-  component: metaComponent<DateRangeControls>(DateRangeProperty),
+const meta = preview.meta({
+  args: {
+    ariaLabel: 'Período',
+    calendarLocale: ptBR,
+    labels: ptBRPropertyLabels.dateRange,
+    locale: 'pt-BR',
+    onValueChange: fn(),
+    value: { from: new Date(2026, 5, 19), to: new Date(2026, 5, 26) },
+  },
+  component: DateRangeProperty,
   decorators: [DateRangeCanvas],
-  render: (args) => <ComposedDateRange {...args} />,
+  parameters: { controls: dateRangeControls },
+  render: function Render({ onValueChange, ...args }) {
+    const [value, setValue] = useState(args.value)
+    return (
+      <DateRangeProperty
+        {...args}
+        onValueChange={(next) => {
+          setValue(next)
+          onValueChange?.(next)
+        }}
+        value={value}
+      />
+    )
+  },
   tags: ['!autodocs'],
   title: 'Patterns/Properties/DateRangeProperty/States',
 })
 
 /** No period yet; the fallback stands in. */
-export const Empty = meta.story({ args: { ends: 'none' } })
+export const Empty = meta.story({ args: { value: undefined } })
 
 /** The period with no calendar to open. */
 export const ReadOnly = meta.story({ args: { readOnly: true } })

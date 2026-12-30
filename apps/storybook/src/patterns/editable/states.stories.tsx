@@ -1,37 +1,57 @@
-import { Editable } from '@tc96/patterns'
-import { fn } from 'storybook/test'
 import {
-  ComposedEditable,
-  type ComposedEditableProps,
-  EditableCanvas,
-  editableArgs,
-} from './editable-fixtures'
+  Editable,
+  EditableArea,
+  EditableCancel,
+  EditableInput,
+  EditableLabel,
+  EditablePreview,
+  EditableSubmit,
+  EditableToolbar,
+  EditableTrigger,
+} from '@tc96/patterns'
+import { fn } from 'storybook/test'
+import { EditableCanvas, editableControls } from './editable-fixtures'
 import preview from '../../../.storybook/preview'
 
-const meta = preview.type<{ args: ComposedEditableProps }>().meta({
+const meta = preview.meta({
   args: {
-    ...editableArgs,
+    defaultValue: 'Quarterly report',
     onCancel: fn(),
     onEdit: fn(),
     onEditingChange: fn(),
     onSubmit: fn(),
     onValueChange: fn(),
+    placeholder: 'Add a title',
   },
   component: Editable,
   decorators: [EditableCanvas],
-  render: (args) => <ComposedEditable {...args} />,
+  parameters: { controls: editableControls },
+  render: (args) => (
+    <Editable {...args}>
+      <EditableLabel>Title</EditableLabel>
+      <EditableArea>
+        <EditablePreview />
+        <EditableInput />
+      </EditableArea>
+      <EditableTrigger>Edit</EditableTrigger>
+      <EditableToolbar>
+        <EditableSubmit>Save</EditableSubmit>
+        <EditableCancel>Cancel</EditableCancel>
+      </EditableToolbar>
+    </Editable>
+  ),
   tags: ['!autodocs'],
   title: 'Patterns/Editable/States',
 })
 
 /** The preview shows the placeholder; the user can still start editing. */
 export const Empty = meta.story({
-  args: { value: '' },
+  args: { defaultValue: '' },
 })
 
 /** The input is open with the current value; the user can save or cancel. */
 export const Open = meta.story({
-  args: { editing: true },
+  args: { defaultEditing: true },
 })
 
 /** The value stays visible and cannot be edited. */
@@ -46,5 +66,5 @@ export const Disabled = meta.story({
 
 /** The value was refused; the user corrects it in the open input. */
 export const Invalid = meta.story({
-  args: { editing: true, invalid: true },
+  args: { defaultEditing: true, invalid: true },
 })

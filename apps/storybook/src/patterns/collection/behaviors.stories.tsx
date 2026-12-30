@@ -22,8 +22,8 @@ import {
   collectionSearchFieldPtBr,
   collectionToolbarPtBr,
 } from './fixtures/collection-texts.ts'
+import { CollectionCanvas } from './collection-fixtures'
 import {
-  CollectionCanvas,
   boardParts,
   boardView,
   entries,
@@ -33,21 +33,21 @@ import {
   layoutsParts,
   layoutsView,
   savedEntryViews,
-} from './collection-fixtures'
+} from './collection-harness/entries-view'
 import {
   Accounts,
   accountsView,
   formatMoney,
   regions,
-} from './fixtures/accounts'
+} from './collection-harness/accounts'
 import { initialDocuments } from './fixtures/documents'
-import { EntriesCollection } from './fixtures/entries'
+import { Default } from './collection.stories'
 import {
   DeadlineSortSubmenu,
   ExternalSearchValue,
   FilterSubmenu,
   PhaseFilterSubmenu,
-} from './fixtures/filters'
+} from './collection-harness/filters'
 import {
   ControlledEntries,
   EditableSavedViews,
@@ -69,14 +69,14 @@ import {
   scopedParts,
   scopedView,
   titledView,
-} from './fixtures/inbox'
+} from './collection-harness/inbox'
 import {
   LibraryPage,
   UncontrolledLibraryPage,
   authorsView,
   booksView,
-} from './fixtures/library'
-import { Members, membersView } from './fixtures/members'
+} from './collection-harness/library'
+import { Members, membersView } from './collection-harness/members'
 import {
   Board,
   BoardWithColumnSettings,
@@ -86,18 +86,26 @@ import {
   SwitchableOutlet,
   firstItem,
   groupedCollection,
-} from './fixtures/outlet'
-import { OwnerBoard } from './fixtures/owner-board'
-import { PinnedDocuments } from './fixtures/pinned-documents'
+} from './collection-harness/outlet'
+import { OwnerBoard } from './collection-harness/owner-board'
+import { PinnedDocuments } from './collection-harness/pinned-documents'
 import {
   Products,
   negativeStock,
   productRows,
   productsView,
-} from './fixtures/products'
-import { RoutingRules, initialRules, rulesView } from './fixtures/routing-rules'
-import { SortableCampaigns, campaignsView } from './fixtures/sortable-campaigns'
-import { SubRecordTasks, tasksView } from './fixtures/sub-record-tasks'
+} from './collection-harness/products'
+import {
+  RoutingRules,
+  initialRules,
+  rulesView,
+} from './collection-harness/routing-rules'
+import {
+  SortableCampaigns,
+  campaignsView,
+} from './collection-harness/sortable-campaigns'
+import { SubRecordTasks } from './collection-harness/sub-record-tasks'
+import { tasksView } from './fixtures/sub-record-tasks'
 
 type BehaviorArgs = Record<
   | 'onAction'
@@ -602,7 +610,7 @@ const firstCampaign = (table: HTMLElement) =>
   within(table).getAllByRole('row')[1]?.textContent ?? ''
 
 export const RowMenuMovesAndDeletes = meta.story({
-  render: () => <EntriesCollection />,
+  render: () => <Default.Component />,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     const title = 'Intimação do processo 0012'

@@ -12,14 +12,9 @@ import { expect, fireEvent, fn, screen, waitFor, within } from 'storybook/test'
 import preview from '../../../.storybook/preview'
 import { metaComponent } from '../../test-utils/meta-component'
 import {
-  ComposedFilter,
-  ContractRows,
-  EditableRowsGroup,
-  historyFooter,
   linkedRecordsSchema,
   linkedRecordsValue,
   RecordGroupCanvas,
-  recordGroupArgs,
   signatureSchema,
   signatureValue,
   singleActionSchema,
@@ -27,6 +22,13 @@ import {
   todoSchema,
   todoValue,
 } from './record-group-fixtures'
+import {
+  ComposedFilter,
+  ContractRows,
+  EditableRowsGroup,
+  historyFooter,
+  recordGroupArgs,
+} from './record-group-harness'
 
 type BehaviorsArgs = RecordGroupProps & {
   onAdd?: (id?: string) => void

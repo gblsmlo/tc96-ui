@@ -1,17 +1,13 @@
 import { ViewSettingsMenu } from '@tc96/patterns'
-import { expect, screen, waitFor } from 'storybook/test'
+import { expect, fn, screen, waitFor } from 'storybook/test'
 import preview from '../../../.storybook/preview'
-import {
-  inToolbar,
-  toolbarParameters,
-  viewSettingsArgs,
-} from './view-settings-fixtures.tsx'
+import { documentSettings, inToolbar } from './view-settings-fixtures.tsx'
 
 const meta = preview.meta({
-  args: viewSettingsArgs,
+  args: { onSavePreference: fn(), schema: documentSettings },
   component: ViewSettingsMenu,
   decorators: [inToolbar],
-  parameters: toolbarParameters,
+  parameters: { layout: 'padded' },
   tags: ['!autodocs', '!dev', '!manifest'],
   title: 'Patterns/ViewSettings/Measures',
 })

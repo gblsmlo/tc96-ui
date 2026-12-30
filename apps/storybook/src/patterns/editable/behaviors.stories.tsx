@@ -1,11 +1,11 @@
 import { Editable } from '@tc96/patterns'
 import { expect, fn, waitFor, within } from 'storybook/test'
+import { EditableCanvas } from './editable-fixtures'
 import {
   ComposedEditable,
   type ComposedEditableProps,
-  EditableCanvas,
   editableArgs,
-} from './editable-fixtures'
+} from './editable-harness'
 import preview from '../../../.storybook/preview'
 
 const meta = preview.type<{ args: ComposedEditableProps }>().meta({

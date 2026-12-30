@@ -2,13 +2,13 @@ import { RecordDialog } from '@tc96/patterns'
 import { expect, screen, userEvent, waitFor, within } from 'storybook/test'
 import preview from '../../../.storybook/preview'
 import { metaComponent } from '../../test-utils/meta-component'
+import { recordDialogParameters } from './record-dialog-fixtures.tsx'
 import {
   ComposedDocumentDialog,
   DocumentDialog,
   type DocumentDialogArgs,
   recordDialogArgs,
-  recordDialogParameters,
-} from './record-dialog-fixtures.tsx'
+} from './record-dialog-harness.tsx'
 
 const meta = preview.type<{ args: DocumentDialogArgs }>().meta({
   args: recordDialogArgs,

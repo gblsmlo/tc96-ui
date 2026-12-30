@@ -2,10 +2,10 @@ import { ViewSwitcher } from '@tc96/patterns'
 import { expect, screen, waitFor, within } from 'storybook/test'
 import preview from '../../../.storybook/preview'
 import {
-  inToolbar,
   toolbarParameters,
   viewSwitcherArgs,
 } from './view-switcher-fixtures.tsx'
+import { inToolbar } from './view-switcher-harness.tsx'
 
 const longLabel = 'Contacts the sales team of the south region met this month'
 

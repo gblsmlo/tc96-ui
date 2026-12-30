@@ -1,9 +1,16 @@
-import type {
-  KanbanCardMove,
-  KanbanCardSkeletonAnatomy,
-  KanbanColumnColorOption,
-  KanbanColumnData,
+import {
+  type KanbanCardMove,
+  type KanbanCardSkeletonAnatomy,
+  type KanbanColumnColorOption,
+  type KanbanColumnData,
+  projectCollection,
 } from '@tc96/patterns'
+import {
+  createDealCollection,
+  type Deal,
+  type DealStage,
+  STAGE_COLOR,
+} from '../collection/fixtures/deals'
 import {
   type CollectionItem,
   collectionItems,
@@ -33,6 +40,15 @@ export const boardColumns: KanbanColumnData<CollectionItem>[] =
     }
   })
 
+export const dealColumns = (deals: readonly Deal[]): KanbanColumnData<Deal>[] =>
+  projectCollection(createDealCollection(deals), 'stage').map((group) => ({
+    cards: [...group.records],
+    color: STAGE_COLOR[group.value as DealStage],
+    count: group.count,
+    id: group.value ?? group.id,
+    title: group.label,
+  }))
+
 export const columnColorOptions: KanbanColumnColorOption[] = [
   { label: 'Cinza', value: 'var(--color-slate-400)' },
   { label: 'Azul', value: 'var(--color-blue-500)' },
@@ -56,14 +72,6 @@ export const applyCardMove = <TCard extends { id: string }>(
     }
     return { ...column, cards, count: cards.length }
   })
-
-export const taskCardAnatomy: KanbanCardSkeletonAnatomy = {
-  assignee: true,
-  counts: 3,
-  descriptionLines: 2,
-  fields: 4,
-  menu: true,
-}
 
 export const dealCardAnatomy: KanbanCardSkeletonAnatomy = {
   assignee: true,

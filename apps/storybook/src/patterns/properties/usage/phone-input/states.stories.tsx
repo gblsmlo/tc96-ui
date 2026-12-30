@@ -1,20 +1,36 @@
 import { PhoneInput } from '@tc96/patterns/properties/display/phone-input/phone-input'
+import { useState } from 'react'
+import ptBRCountryNames from 'react-phone-number-input/locale/pt-BR.json'
+import { fn } from 'storybook/test'
+import { ptBRPropertyLabels } from '@tc96/patterns'
 import preview from '../../../../../.storybook/preview'
-import { metaComponent } from '../../../../test-utils/meta-component'
-import {
-  phoneInputArgs,
-  phoneInputArgTypes,
-  PhoneInputCanvas,
-  type PhoneInputControls,
-  ComposedPhoneInput,
-} from './phone-input-fixtures'
+import { PhoneInputCanvas, phoneInputControls } from './phone-input-fixtures'
 
-const meta = preview.type<{ args: PhoneInputControls }>().meta({
-  args: phoneInputArgs,
-  argTypes: phoneInputArgTypes,
-  component: metaComponent<PhoneInputControls>(PhoneInput),
+const meta = preview.meta({
+  args: {
+    ariaLabel: 'Telefone',
+    countryNames: ptBRCountryNames,
+    labels: ptBRPropertyLabels.phoneInput,
+    onValueChange: fn(),
+    sortLocale: 'pt-BR',
+    value: '+5511987654321',
+  },
+  component: PhoneInput,
   decorators: [PhoneInputCanvas],
-  render: (args) => <ComposedPhoneInput {...args} />,
+  parameters: { controls: phoneInputControls },
+  render: function Render({ onValueChange, ...args }) {
+    const [value, setValue] = useState(args.value)
+    return (
+      <PhoneInput
+        {...args}
+        onValueChange={(next) => {
+          setValue(next)
+          onValueChange?.(next)
+        }}
+        value={value}
+      />
+    )
+  },
   tags: ['!autodocs'],
   title: 'Patterns/Properties/PhoneInput/States',
 })

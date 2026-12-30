@@ -3,13 +3,15 @@ import { expect, fn, mocked, screen, waitFor, within } from 'storybook/test'
 import preview from '../../../.storybook/preview'
 import { metaComponent } from '../../test-utils/meta-component'
 import {
-  DocumentDialog,
-  type DocumentDialogArgs,
   guardedDocumentSchema,
-  recordDialogArgs,
   recordDialogParameters,
   steppedDocumentSchema,
 } from './record-dialog-fixtures.tsx'
+import {
+  DocumentDialog,
+  type DocumentDialogArgs,
+  recordDialogArgs,
+} from './record-dialog-harness.tsx'
 
 const meta = preview.type<{ args: DocumentDialogArgs }>().meta({
   args: {

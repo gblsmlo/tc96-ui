@@ -9,11 +9,11 @@ import { textStartOf } from '../../test-utils/edges'
 import { metaComponent } from '../../test-utils/meta-component'
 import { sleep } from '../../test-utils/sleep'
 import { initialTasks, type Task } from '../collection/fixtures/tasks'
+import { DataTableCanvas, TASK_PAGE_SIZE } from './data-table-fixtures'
 import {
   AccountsTable,
   CollapseAllAccounts,
   ControlledQueueTable,
-  DataTableCanvas,
   FilteredMembersTable,
   InventoryTable,
   LedgerTable,
@@ -23,9 +23,8 @@ import {
   QueueTable,
   RulesTable,
   SwappableSubRowsTable,
-  TASK_PAGE_SIZE,
   TasksTable,
-} from './data-table-fixtures'
+} from './data-table-harness'
 
 interface BehaviorsArgs extends Required<MembersTableProps> {
   onCellValueChange: (change: DataTableCellValueChange) => void

@@ -17,7 +17,7 @@ Import direction: `composition/` → `hooks/`, `lib/` and `core.ts`. The pattern
 
 - `packages/patterns/src/index.ts` re-exports `record-properties/index`; `packages/registry/src/manifest.ts` maps the item `record-properties` to this folder and `scripts/test-patterns.ts` lists it.
 - Blocks import files of this pattern by path; which ones is in `packages/blocks/src/AGENTS.md`, Dependents.
-- The record pages (`packages/blocks/src/records/record-single-*`) mount it, and `apps/storybook/src/patterns/record-properties/fixtures/task-properties.tsx` mounts it for its own stories and the `SingleShell` ones.
+- The record pages (`packages/blocks/src/records/record-single-*`) mount it, and so do its own stories and the `SingleShell` ones, over the schema of `apps/storybook/src/patterns/record-properties/fixtures/task-properties.tsx`.
 
 ## Invariants
 

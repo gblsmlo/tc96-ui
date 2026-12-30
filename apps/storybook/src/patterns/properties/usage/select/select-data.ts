@@ -18,10 +18,6 @@ export const activityOptions: PropertyOption[] = [
   { icon: RadioButtonIcon, label: 'Outro', tone: 'neutral', value: 'other' },
 ]
 
-export const withoutIcons = (
-  options: readonly PropertyOption[],
-): PropertyOption[] => options.map(({ label, value }) => ({ label, value }))
-
 export const groupActivities = (
   options: readonly PropertyOption[],
 ): SelectPropertyGroup[] => {

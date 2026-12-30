@@ -33,16 +33,6 @@ const record = defineRecordGroup({
   title: 'Record',
 })
 
-export const groupsPreviewSchema = defineRecordPreview({
-  display: 'groups',
-  sections: [
-    { id: 'notice', kind: 'slot' },
-    { group: details, id: 'details', kind: 'group' },
-    { group: files, id: 'files', kind: 'group' },
-    { group: record, id: 'record', kind: 'group' },
-  ],
-})
-
 export const tabsPreviewSchema = defineRecordPreview({
   display: 'tabs',
   tabs: [

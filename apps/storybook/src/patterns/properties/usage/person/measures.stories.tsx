@@ -1,7 +1,8 @@
 import { PersonProperty } from '@tc96/patterns'
 import { expect } from 'storybook/test'
 import preview from '../../../../../.storybook/preview'
-import { ComposedPerson, personArgs, PersonCanvas } from './person-fixtures'
+import { PersonCanvas } from './person-fixtures'
+import { ComposedPerson, personArgs } from './person-harness'
 
 const meta = preview.meta({
   component: PersonProperty,

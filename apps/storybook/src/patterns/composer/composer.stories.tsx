@@ -1,3 +1,4 @@
+import { ArrowUpIcon } from '@phosphor-icons/react'
 import {
   Composer,
   ComposerActionGroup,
@@ -10,20 +11,32 @@ import {
   ComposerSubmit,
   ComposerToken,
 } from '@tc96/patterns'
+import { Button } from '@tc96/primitives/button'
 import { fn } from 'storybook/test'
 import preview from '../../../.storybook/preview'
-import {
-  ComposedComposer,
-  ComposerCanvas,
-  type ComposerStoryArgs,
-  composerArgs,
-} from './composer-fixtures'
+import { ComposerCanvas, composerControls } from './composer-fixtures'
 
-const meta = preview.type<{ args: ComposerStoryArgs }>().meta({
-  args: { ...composerArgs, onAction: fn(), onSubmit: fn() },
+const meta = preview.meta({
+  args: { onSubmit: fn() },
   component: Composer,
   decorators: [ComposerCanvas],
-  render: (args) => <ComposedComposer {...args} />,
+  parameters: { controls: composerControls },
+  render: (args) => (
+    <Composer {...args}>
+      <ComposerInput aria-label="Message" placeholder="Write a message…" />
+      <ComposerActions>
+        <ComposerActionGroup align="end">
+          <ComposerSubmit
+            render={
+              <Button aria-label="Send message" size="icon">
+                <ArrowUpIcon aria-hidden="true" />
+              </Button>
+            }
+          />
+        </ComposerActionGroup>
+      </ComposerActions>
+    </Composer>
+  ),
   subcomponents: {
     ComposerActionGroup,
     ComposerActions,

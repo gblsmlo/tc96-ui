@@ -1,22 +1,28 @@
-import { FlowStepLibrary } from '@tc96/patterns'
+import { FlowRunCard, FlowStepLibrary } from '@tc96/patterns'
+import { fn } from 'storybook/test'
 import preview from '../../../../.storybook/preview'
-import { metaComponent } from '../../../test-utils/meta-component'
 import {
-  ComposedStepLibrary,
+  flowRunCardLabels,
+  flowStepLibraryLabels,
+} from '../fixtures/flow-texts.ts'
+import {
   EditorFrame,
+  failedRun,
   fullScreen,
-  stepLibraryArgs,
-  stepLibraryArgTypes,
-  type StepLibraryStoryArgs,
+  stepLibraryControls,
+  workflowStepGroups,
 } from './step-library-fixtures'
 
-const meta = preview.type<{ args: StepLibraryStoryArgs }>().meta({
-  args: stepLibraryArgs,
-  argTypes: stepLibraryArgTypes,
-  component: metaComponent<StepLibraryStoryArgs>(FlowStepLibrary),
+const meta = preview.meta({
+  args: {
+    children: <FlowRunCard labels={flowRunCardLabels} run={failedRun} />,
+    groups: workflowStepGroups,
+    labels: flowStepLibraryLabels,
+    onAdd: fn(),
+  },
+  component: FlowStepLibrary,
   decorators: [EditorFrame],
-  parameters: fullScreen,
-  render: (args) => <ComposedStepLibrary {...args} />,
+  parameters: { ...fullScreen, controls: stepLibraryControls },
   tags: ['!autodocs'],
   title: 'Patterns/Flow/Step Library/States',
 })
@@ -25,10 +31,12 @@ const meta = preview.type<{ args: StepLibraryStoryArgs }>().meta({
 export const Disabled = meta.story({ args: { disabled: true } })
 
 /** The panel is narrow; each step keeps its icon and its name for a screen reader. */
-export const Closed = meta.story({ args: { collapsed: true, runCard: false } })
+export const Closed = meta.story({
+  args: { children: undefined, collapsed: true },
+})
 
 /** The step types are on their way. */
 export const Loading = meta.story({ args: { loading: true } })
 
 /** There is no step type to add; the message says so. */
-export const Empty = meta.story({ args: { empty: true } })
+export const Empty = meta.story({ args: { groups: [] } })

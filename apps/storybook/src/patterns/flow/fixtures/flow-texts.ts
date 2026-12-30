@@ -144,9 +144,7 @@ export const flowRunCardLabels: FlowRunCardLabels = {
 }
 
 export const flowCanvasPtBr = { labels: flowCanvasLabels }
-export const flowInspectorPtBr = { labels: flowInspectorLabels }
 export const flowStepLibraryPtBr = { labels: flowStepLibraryLabels }
 export const flowStepDockPtBr = { labels: flowStepDockLabels }
 export const flowStepPickerPtBr = { labels: flowStepPickerLabels }
-export const flowRunCardPtBr = { labels: flowRunCardLabels }
 export const flowShortcutsPopoverPtBr = { labels: flowShortcutsLabels }

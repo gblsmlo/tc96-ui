@@ -2,14 +2,12 @@ import { PageFrame } from '@tc96/patterns'
 import { expect } from 'storybook/test'
 import preview from '../../../../.storybook/preview'
 import {
-  LongContent,
-  LongPanel,
   mobile,
   PageFrameCanvas,
-  pageFrameArgs,
   pageFrameParameters,
   tablet,
 } from './page-frame-fixtures.tsx'
+import { LongContent, LongPanel, pageFrameArgs } from './page-frame-harness.tsx'
 
 const meta = preview.meta({
   args: pageFrameArgs,

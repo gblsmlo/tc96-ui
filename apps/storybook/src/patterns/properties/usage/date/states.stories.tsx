@@ -1,26 +1,42 @@
-import { DateProperty } from '@tc96/patterns'
+import { ptBR } from '@daypicker/react/locale'
+import { DateProperty, ptBRPropertyLabels } from '@tc96/patterns'
+import { useState } from 'react'
+import { fn } from 'storybook/test'
 import preview from '../../../../../.storybook/preview'
-import { metaComponent } from '../../../../test-utils/meta-component'
-import {
-  dateArgs,
-  dateArgTypes,
-  DateCanvas,
-  type DateControls,
-  ComposedDate,
-} from './date-fixtures'
+import { DateCanvas, dateControls } from './date-fixtures'
 
-const meta = preview.type<{ args: DateControls }>().meta({
-  args: dateArgs,
-  argTypes: dateArgTypes,
-  component: metaComponent<DateControls>(DateProperty),
+const meta = preview.meta({
+  args: {
+    ariaLabel: 'Data',
+    calendarLocale: ptBR,
+    labels: ptBRPropertyLabels.date,
+    locale: 'pt-BR',
+    onValueChange: fn(),
+    timeZone: 'UTC',
+    value: '2026-06-19T12:00:00.000Z',
+  },
+  component: DateProperty,
   decorators: [DateCanvas],
-  render: (args) => <ComposedDate {...args} />,
+  parameters: { controls: dateControls },
+  render: function Render({ onValueChange, ...args }) {
+    const [value, setValue] = useState(args.value)
+    return (
+      <DateProperty
+        {...args}
+        onValueChange={(next) => {
+          setValue(next)
+          onValueChange?.(next)
+        }}
+        value={value}
+      />
+    )
+  },
   tags: ['!autodocs'],
   title: 'Patterns/Properties/DateProperty/States',
 })
 
 /** No date yet; the fallback stands in. */
-export const Empty = meta.story({ args: { value: '' } })
+export const Empty = meta.story({ args: { value: null } })
 
 /** The date with no calendar to open. */
 export const ReadOnly = meta.story({ args: { readOnly: true } })

@@ -1,29 +1,61 @@
-import { Composer } from '@tc96/patterns'
+import { ArrowUpIcon, UserIcon, UsersThreeIcon } from '@phosphor-icons/react'
+import {
+  Composer,
+  ComposerActionGroup,
+  ComposerActions,
+  ComposerInput,
+  ComposerSubmit,
+  ComposerToken,
+} from '@tc96/patterns'
+import { Button } from '@tc96/primitives/button'
 import { fn } from 'storybook/test'
 import {
-  ComposedComposer,
   ComposerCanvas,
-  type ComposerStoryArgs,
-  composerArgs,
+  composerControls,
   mentionDraft,
 } from './composer-fixtures'
 import preview from '../../../.storybook/preview'
 
-const meta = preview.type<{ args: ComposerStoryArgs }>().meta({
-  args: {
-    ...composerArgs,
-    defaultValue: mentionDraft,
-    onAction: fn(),
-    onSubmit: fn(),
-  },
+const meta = preview.meta({
+  args: { defaultValue: mentionDraft, onSubmit: fn() },
   component: Composer,
   decorators: [ComposerCanvas],
-  render: (args) => <ComposedComposer {...args} />,
+  parameters: { controls: composerControls },
+  render: (args) => (
+    <Composer {...args}>
+      <ComposerInput
+        aria-label="Message"
+        placeholder="Write a message…"
+        renderToken={(token) => (
+          <ComposerToken
+            icon={
+              token.kind === 'team' ? (
+                <UsersThreeIcon aria-hidden="true" />
+              ) : (
+                <UserIcon aria-hidden="true" />
+              )
+            }
+            token={token}
+            variant="chip"
+          />
+        )}
+      />
+      <ComposerActions>
+        <ComposerActionGroup align="end">
+          <ComposerSubmit
+            render={
+              <Button aria-label="Send message" size="icon">
+                <ArrowUpIcon aria-hidden="true" />
+              </Button>
+            }
+          />
+        </ComposerActionGroup>
+      </ComposerActions>
+    </Composer>
+  ),
   tags: ['!autodocs'],
   title: 'Patterns/Composer/Variants',
 })
 
 /** Shows each mention as a tinted chip with an icon. */
-export const TokenChip = meta.story({
-  args: { tokenVariant: 'chip' },
-})
+export const TokenChip = meta.story()

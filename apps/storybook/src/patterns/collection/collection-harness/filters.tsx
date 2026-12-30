@@ -22,7 +22,7 @@ import {
   collectionSearchFieldPtBr,
   collectionToolbarPtBr,
   viewSettingsPtBr,
-} from './collection-texts.ts'
+} from '../fixtures/collection-texts.ts'
 
 export function ExternalSearchValue() {
   const [value, setValue] = useState('ana')

@@ -1,5 +1,4 @@
-import { formatDate } from '@tc96/core/helpers/date'
-import type { CollectionRecords, EventChipTone } from '@tc96/patterns'
+import type { CollectionRecords } from '@tc96/patterns'
 import {
   createPriorityOptions,
   createStatusOptions,
@@ -35,7 +34,6 @@ export interface Person {
 }
 
 export const TIME_ZONE = 'America/Sao_Paulo'
-export const ANCHOR = new Date('2026-10-14T15:00:00.000Z')
 export const NOW = new Date('2026-10-14T16:30:00.000Z')
 
 export const people: readonly Person[] = [
@@ -222,14 +220,6 @@ export const initialTasks: Task[] = [
   },
 ]
 
-export const STATUS_TONE: Record<TaskStatus, EventChipTone> = {
-  backlog: 'primary',
-  done: 'success',
-  'in-progress': 'primary',
-  'in-review': 'warning',
-  todo: 'primary',
-}
-
 export const groupings: CollectionRecords<Task>['groupings'] = [
   {
     getGroupId: (task) => task.status,
@@ -273,14 +263,3 @@ export const createCollection = (
   groupings,
   records,
 })
-
-export const timeFormatter = {
-  format: (date: Date) =>
-    formatDate(date, 'time', { locale: 'pt-BR', timeZone: TIME_ZONE }),
-}
-
-export const formatMinutes = (minutes: number | null) => {
-  if (minutes === null) return null
-  const hours = String(Math.floor(minutes / 60)).padStart(2, '0')
-  return `${hours}:${String(minutes % 60).padStart(2, '0')}`
-}

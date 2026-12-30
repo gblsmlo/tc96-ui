@@ -3,11 +3,8 @@ import { Button } from '@tc96/primitives/button'
 import { useState } from 'react'
 import { expect, fireEvent, fn } from 'storybook/test'
 import preview from '../../../.storybook/preview'
-import {
-  BesideContent,
-  sidePanelArgs,
-  sidePanelParameters,
-} from './side-panel-fixtures.tsx'
+import { BesideContent, sidePanelParameters } from './side-panel-fixtures.tsx'
+import { sidePanelArgs } from './side-panel-harness.tsx'
 
 const onSizeChange = fn()
 

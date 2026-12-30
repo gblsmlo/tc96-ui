@@ -5,12 +5,14 @@ import { metaComponent } from '../../../test-utils/meta-component'
 import { assistantComposerPtBr } from './fixtures/assistant-texts.ts'
 import {
   AssistantCanvas,
-  assistantArgs,
-  type AssistantStoryArgs,
   assistantSuggestions,
-  ComposedAssistant,
   ComposerCanvas,
 } from './assistant-fixtures'
+import {
+  assistantArgs,
+  type AssistantStoryArgs,
+  ComposedAssistant,
+} from './assistant-harness'
 
 const meta = preview.type<{ args: Required<AssistantStoryArgs> }>().meta({
   args: {

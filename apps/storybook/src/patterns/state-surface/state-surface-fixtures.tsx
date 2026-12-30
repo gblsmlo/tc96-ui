@@ -1,8 +1,9 @@
-import { Button } from '@tc96/primitives/button'
+import type { StateSurfaceProps } from '@tc96/patterns'
 
-export const stateSurfaceArgs = {
-  actions: <Button variant="outline">Add contact</Button>,
-  description: 'Add a contact to start your list.',
-  kind: 'empty' as const,
-  title: 'No contacts yet',
+export const stateSurfaceControls = {
+  include: [
+    'kind',
+    'title',
+    'description',
+  ] satisfies (keyof StateSurfaceProps)[],
 }

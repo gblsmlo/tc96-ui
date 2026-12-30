@@ -19,11 +19,10 @@ import {
 } from '@tc96/patterns'
 import preview from '../../../.storybook/preview'
 import { searchGroups, user } from './navbar-fixtures'
-import { navbarPtBr } from './fixtures/navbar-texts.ts'
+import { navbarLabels } from './fixtures/navbar-texts.ts'
 
 const meta = preview.meta({
   args: {
-    ...navbarPtBr,
     children: (
       <>
         <NavbarStart>
@@ -40,13 +39,10 @@ const meta = preview.meta({
         </NavbarEnd>
       </>
     ),
-  },
-  argTypes: {
-    children: { control: false },
-    renderLink: { control: false },
+    labels: navbarLabels,
   },
   component: Navbar,
-  parameters: { layout: 'fullscreen' },
+  parameters: { controls: { disable: true }, layout: 'fullscreen' },
   subcomponents: {
     NavbarBrand,
     NavbarBreadcrumb,

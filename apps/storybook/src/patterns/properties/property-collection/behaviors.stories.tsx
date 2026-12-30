@@ -2,11 +2,11 @@ import { PropertyCollection, type PropertyCollectionItem } from '@tc96/patterns'
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
 import preview from '../../../../.storybook/preview'
 import { ptBRPropertyLabels } from '../properties-labels'
+import { PropertyCollectionCanvas } from './property-collection-fixtures'
 import {
   ComposedPropertyCollection,
   propertyCollectionArgs,
-  PropertyCollectionCanvas,
-} from './property-collection-fixtures'
+} from './property-collection-harness'
 
 const items: readonly PropertyCollectionItem[] = [
   {

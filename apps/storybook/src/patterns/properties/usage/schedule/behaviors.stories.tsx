@@ -8,7 +8,8 @@ import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
 import preview from '../../../../../.storybook/preview'
 import { ptBRPropertyLabels } from '../../properties-labels'
 import { scheduleToday, timedWeeklySchedule } from './schedule-data'
-import { ScheduleCanvas, StatefulSchedule } from './schedule-fixtures'
+import { ScheduleCanvas } from './schedule-fixtures'
+import { StatefulSchedule } from './schedule-harness'
 
 const october26 = new Date(2026, 9, 26)
 
