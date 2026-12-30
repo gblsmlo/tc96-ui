@@ -17,7 +17,7 @@ Import direction: `components/` → `hooks/`, `lib/`, `types.ts`; `hooks/` → `
 ## Dependents
 
 - `collection/composition/collection-layout-outlet.tsx` imports `components/data-grid.tsx` by path, not through the barrel.
-- `collection/composition/collection-layout-fallback.tsx` imports `components/data-grid-frame.tsx`, `data-grid-header-rows.tsx`, `data-grid-column-header-label.tsx`, `data-grid-skeleton-rows.tsx` and `lib/column-layout.ts`, `columns.ts`, `density.ts`, `skeleton.ts` by path, to draw the loading grid before the grid's code loads.
+- `collection/composition/collection-data-grid-fallback.tsx` imports `components/data-grid-frame.tsx`, `data-grid-header-rows.tsx`, `data-grid-column-header-label.tsx`, `data-grid-skeleton-rows.tsx` and `lib/column-layout.ts`, `columns.ts`, `density.ts`, `skeleton.ts` by path, to draw the loading grid before the grid's code loads.
 - `collection/core.ts` imports `lib/data-grid-features.ts` and `types.ts` by path.
 - `collection/index.ts` re-exports `index.ts` whole.
 - `scripts/bench/data-grid.bench.ts` imports this folder's `index.ts` and queries the slots `data-grid-row`, `data-grid-cell` and `data-grid-group-row`.

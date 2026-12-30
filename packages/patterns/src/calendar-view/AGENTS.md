@@ -19,7 +19,7 @@ Import direction: `composition/` → `components/`, `hooks/`, `lib/`, `types.ts`
 ## Dependents
 
 - `packages/patterns/src/index.ts` re-exports `index.ts`; `collection/composition/collection-layout-outlet.tsx` imports the view by file path and mounts it, so the `collection` registry item ships this folder.
-- `collection/composition/collection-layout-fallback.tsx` imports `components/calendar-time-grid-frame.tsx`, `calendar-month-grid-frame.tsx`, `calendar-item-skeleton.tsx`, `hooks/use-now.ts`, `lib/calendar-frame.ts` and `lib/calendar-skeleton.ts` by path, to draw the loading calendar before the view's code loads.
+- `collection/composition/collection-calendar-fallback.tsx` imports `components/calendar-time-grid-frame.tsx`, `calendar-month-grid-frame.tsx`, `calendar-item-skeleton.tsx`, `hooks/use-now.ts`, `lib/calendar-frame.ts` and `lib/calendar-skeleton.ts` by path, to draw the loading calendar before the view's code loads.
 - `scripts/bench/calendar.bench.ts` imports `index.ts`.
 
 ## Invariants
