@@ -29,17 +29,7 @@ export function RecordSingleTasks1({
 }: Readonly<RecordSingleTasks1Props>) {
   const schemas = (schemasProp ??
     recordSingleTasks1Schemas) as RecordSingleTasks1Schemas
-  const {
-    activities = [],
-    className,
-    description,
-    onComment,
-    onReply,
-    pending = false,
-    subtasks,
-    title,
-    viewer,
-  } = props
+  const { className, description, pending = false, subtasks } = props
   const labels = { ...defaultRecordSingleLabels, ...props.labels }
 
   if (props.error && !pending) {
@@ -52,27 +42,22 @@ export function RecordSingleTasks1({
     )
   }
 
-  const { attention, feed, group, properties } = recordSingleParts(schemas, {
-    ...props,
-    propertiesLabel: labels.properties,
-  })
+  const { attention, feed, group, heading, properties, shell } =
+    recordSingleParts(schemas, {
+      ...props,
+      labels,
+    })
   const documents = documentsGroup(group('documents'))
 
   return (
     <SingleShell
-      className={className}
-      header={
-        <RecordSingleTitle
-          loadingLabel={labels.loading}
-          pending={pending}
-          title={title}
-        />
-      }
+      {...shell}
+      header={<RecordSingleTitle {...heading} />}
       sidebar={
-        <div className="flex flex-col gap-2">
+        <>
           <RecordGroupView {...documents} />
           <RecordGroupView {...group('record')} defaultOpen={false} />
-        </div>
+        </>
       }
     >
       <RecordProperties {...properties} />
@@ -92,20 +77,8 @@ export function RecordSingleTasks1({
             timeZone={feed.timeZone}
           />
         ) : null}
-        <RecordSingleAttention {...attention} labels={labels} />
-        <RecordGroupActivity
-          {...feed}
-          collapsible
-          count={undefined}
-          defaultOpen={false}
-          entries={activities}
-          foldUpdates={false}
-          labels={labels}
-          onComment={onComment}
-          onReply={onReply}
-          schema={schemas.activity}
-          viewer={viewer}
-        />
+        <RecordSingleAttention {...attention} />
+        <RecordGroupActivity {...feed} />
       </SingleShellSections>
     </SingleShell>
   )

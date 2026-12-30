@@ -18,18 +18,18 @@ const finishOnEnter = (event: KeyboardEvent<HTMLElement>) => {
 /** The title of the record, with a skeleton while it loads; with `editing` it is a field that wraps and never commits an empty title. */
 export function RecordSingleTitle({
   editing,
-  loadingLabel,
+  labels,
   pending,
   title,
 }: Readonly<{
   editing?: RecordSingleTitleEditing
-  loadingLabel: string
+  labels: Readonly<{ loading: string }>
   pending: boolean
   title?: string
 }>) {
   if (pending)
     return (
-      <output aria-busy="true" aria-label={loadingLabel}>
+      <output aria-busy="true" aria-label={labels.loading}>
         <Skeleton className="h-8 w-2/3" />
       </output>
     )

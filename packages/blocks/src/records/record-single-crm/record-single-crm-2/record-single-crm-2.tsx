@@ -29,16 +29,7 @@ export function RecordSingleCrm2({
 }: Readonly<RecordSingleCrm2Props>) {
   const schemas = (schemasProp ??
     recordSingleCrm2Schemas) as RecordSingleCrm2Schemas
-  const {
-    activities = [],
-    className,
-    onComment,
-    onReply,
-    pending = false,
-    summary,
-    title,
-    viewer,
-  } = props
+  const { className, pending = false, summary } = props
   const labels = { ...defaultRecordSingleHeadingLabels, ...props.labels }
 
   if (props.error && !pending) {
@@ -51,33 +42,18 @@ export function RecordSingleCrm2({
     )
   }
 
-  const { attention, feed, group, icons, properties } = recordSingleParts(
-    schemas,
-    {
+  const { attention, feed, group, heading, properties, shell } =
+    recordSingleParts(schemas, {
       ...props,
-      groups: pending ? undefined : props.groups,
-      propertiesLabel: labels.properties,
-    },
-  )
+      labels,
+    })
 
   return (
     <SingleShell
-      className={className}
-      header={
-        <RecordSingleHeading
-          avatar
-          icons={icons}
-          imageUrl={props.imageUrl}
-          labels={labels}
-          moreActions={props.moreActions}
-          onMoreAction={props.onMoreAction}
-          pending={pending}
-          subtitle={props.subtitle}
-          title={title}
-        />
-      }
+      {...shell}
+      header={<RecordSingleHeading {...heading} avatar />}
       sidebar={
-        <div className="flex flex-col gap-2">
+        <>
           <RecordSingleSummary place="sidebar">{summary}</RecordSingleSummary>
           <RecordGroupView {...group('people')} />
           <RecordGroupView {...group('opportunities')} />
@@ -87,7 +63,7 @@ export function RecordSingleCrm2({
             viewAllLabel={labels.viewAll}
           />
           <RecordGroupView {...group('record')} defaultOpen={false} />
-        </div>
+        </>
       }
     >
       <RecordProperties {...properties} />
@@ -98,21 +74,9 @@ export function RecordSingleCrm2({
         pending={pending}
       />
       <SingleShellSections>
-        <RecordSingleAttention {...attention} labels={labels} />
+        <RecordSingleAttention {...attention} />
         <RecordSingleSummary place="body">{summary}</RecordSingleSummary>
-        <RecordGroupActivity
-          {...feed}
-          collapsible
-          count={undefined}
-          defaultOpen={false}
-          entries={pending ? [] : activities}
-          foldUpdates={false}
-          labels={labels}
-          onComment={onComment}
-          onReply={onReply}
-          schema={schemas.activity}
-          viewer={viewer}
-        />
+        <RecordGroupActivity {...feed} />
       </SingleShellSections>
     </SingleShell>
   )

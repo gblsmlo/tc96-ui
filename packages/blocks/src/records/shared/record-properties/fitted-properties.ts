@@ -12,16 +12,16 @@ export const offersPaymentState = (state: string) => state !== 'failed'
 /** What the user may not do with a property of one record. */
 export type PropertyAccess = 'hidden' | 'readOnly'
 
-/** The properties that fit the record: `access` hides or locks one by one, and the list of `status` has the current state and the ones `offers` accepts. */
+/** The properties that fit the record: `access` hides or locks one by one, and the list of `status` has the current state and the ones `offers` accepts, every one by default. */
 export function fittedProperties<D extends RecordPropertiesDefinition>(
   schema: D,
   value: PropertyValues,
   {
     access = {},
-    offers,
+    offers = () => true,
   }: Readonly<{
     access?: Readonly<Record<string, PropertyAccess | undefined>>
-    offers: (state: string, current: unknown) => boolean
+    offers?: (state: string, current: unknown) => boolean
   }>,
 ): D {
   const current = value?.status

@@ -43,18 +43,13 @@ export function RecordSingleLegal1({
   const schemas = (schemasProp ??
     recordSingleLegal1Schemas) as RecordSingleLegal1Schemas
   const {
-    activities = [],
     className,
     description,
-    onComment,
     onPublicationClose,
     onPublicationDecide,
-    onReply,
     pending = false,
     publication,
     publicationPending = false,
-    title,
-    viewer,
   } = props
   const labels = { ...defaultRecordSingleLegal1Labels, ...props.labels }
 
@@ -68,13 +63,11 @@ export function RecordSingleLegal1({
     )
   }
 
-  const { attention, feed, group, icons, properties } = recordSingleParts(
-    schemas,
-    {
+  const { attention, feed, group, heading, icons, properties, shell } =
+    recordSingleParts(schemas, {
       ...props,
-      propertiesLabel: labels.properties,
-    },
-  )
+      labels,
+    })
   const decisions = (
     Object.keys(decisionIcons) as RecordSingleLegal1Decision[]
   ).map((id) => ({
@@ -82,20 +75,12 @@ export function RecordSingleLegal1({
     id,
     label: labels.decisions[id],
   }))
-  const heading = (
-    <RecordSingleTitle
-      loadingLabel={labels.loading}
-      pending={pending}
-      title={title}
-    />
-  )
-
   return (
     <SingleShell
-      className={className}
-      header={heading}
+      {...shell}
+      header={<RecordSingleTitle {...heading} />}
       sidebar={
-        <div className="flex flex-col gap-2">
+        <>
           <RecordGroupFiles
             {...group('documents')}
             viewAllLabel={labels.viewAll}
@@ -104,7 +89,7 @@ export function RecordSingleLegal1({
           <RecordGroupView {...group('parties')} />
           <RecordGroupView {...group('lawsuit')} />
           <RecordGroupView {...group('record')} defaultOpen={false} />
-        </div>
+        </>
       }
     >
       <RecordProperties {...properties} />
@@ -115,13 +100,9 @@ export function RecordSingleLegal1({
         </Text>
       ) : null}
       <SingleShellSections>
-        <RecordSingleAttention {...attention} labels={labels} />
+        <RecordSingleAttention {...attention} />
         <RecordGroupActivity
           {...feed}
-          collapsible
-          count={undefined}
-          defaultOpen={false}
-          entries={activities}
           entryActions={(entry: Entry) =>
             onPublicationDecide &&
             entry.kind === 'connector' &&
@@ -129,9 +110,6 @@ export function RecordSingleLegal1({
               ? decisions
               : undefined
           }
-          foldUpdates={false}
-          labels={labels}
-          onComment={onComment}
           onEntryAction={({ id }: Entry, decision, { trigger }) => {
             // The menu leaves with the decision, and the focus would leave with it.
             trigger
@@ -139,9 +117,6 @@ export function RecordSingleLegal1({
               ?.focus({ preventScroll: true })
             onPublicationDecide?.(id, decision as RecordSingleLegal1Decision)
           }}
-          onReply={onReply}
-          schema={schemas.activity}
-          viewer={viewer}
         />
       </SingleShellSections>
       <PublicationDialog

@@ -39,7 +39,7 @@ export function RecordSingleHeading({
   const heading = (
     <RecordSingleTitle
       editing={editing}
-      loadingLabel={labels.loading}
+      labels={labels}
       pending={pending}
       title={title}
     />

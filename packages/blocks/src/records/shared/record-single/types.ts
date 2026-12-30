@@ -8,6 +8,7 @@ import type {
   PropertyIcon,
   RecordPropertiesDefinition,
   RecordPropertiesValue,
+  RecordPropertyIdOf,
 } from '@tc96/patterns/properties/core'
 import type {
   RecordGroupDefinition,
@@ -20,6 +21,7 @@ import type { RecordPropertiesProps } from '@tc96/patterns/record-properties/cor
 import type { RichTextEditorProps } from '@tc96/patterns/rich-text-editor/rich-text-editor'
 import type { RecordGroupActivityViewer } from '../record-group/record-group-activity'
 import type { RecordGroupActivityLabels } from '../record-group/record-group-activity-labels'
+import type { PropertyAccess } from '../record-properties/fitted-properties'
 
 /** What a record page draws: its properties, its groups by id and its activity. */
 export interface RecordSingleSchemas {
@@ -48,6 +50,11 @@ export type RecordSingleGroupIdOf<S extends RecordSingleSchemas> = Extract<
   keyof S['groups'],
   string
 >
+
+/** The properties the user may not see or change in one record, by id; one left out can be changed when the page has `onPropertiesChange`. */
+export type RecordSinglePropertyAccess<S extends RecordSingleSchemas> = {
+  readonly [Id in RecordPropertyIdOf<S['properties']>]?: PropertyAccess
+}
 
 /** The values of the groups, by group id; a missing group is empty. */
 export type RecordSingleGroupsValue<S extends RecordSingleSchemas> = {
@@ -158,6 +165,8 @@ export interface RecordSingleProps<
   activitySeenAt?: string
   /** The filters, the grouping and the sort of the activity. */
   activityValue?: ActivityValue<S['activity']>
+  /** The groups that show their add button when the page has `onAdd`, for what the role of the user or the state of the record allows; every group whose schema has `add` by default. */
+  addableGroups?: readonly RecordSingleGroupIdOf<S>[]
   /** What waits for the user, most urgent first; empty, the group does not show. */
   attention?: readonly RecordSingleAttentionItem[]
   /** Merged into the root classes. */
@@ -233,6 +242,8 @@ export interface RecordSingleProps<
   pending?: boolean
   /** The values of the properties. */
   properties?: RecordPropertiesValue<S['properties']>
+  /** Locks or hides properties of this record one by one, such as one the record has no value for. */
+  propertyAccess?: RecordSinglePropertyAccess<S>
   /** Options of the properties that come from the server, by property id. */
   propertyOptions?: RecordPropertiesProps<S['properties']>['options']
   /** Renders the element of an item with `href`, such as a router link. */

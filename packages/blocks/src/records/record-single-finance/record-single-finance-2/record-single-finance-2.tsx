@@ -33,16 +33,7 @@ export function RecordSingleFinance2({
 }: Readonly<RecordSingleFinance2Props>) {
   const schemas = (schemasProp ??
     recordSingleFinance2Schemas) as RecordSingleFinance2Schemas
-  const {
-    activities = [],
-    className,
-    onComment,
-    onReply,
-    pending = false,
-    summary,
-    title,
-    viewer,
-  } = props
+  const { className, pending = false, summary } = props
   const labels = { ...defaultRecordSingleHeadingLabels, ...props.labels }
 
   if (props.error && !pending) {
@@ -55,38 +46,23 @@ export function RecordSingleFinance2({
     )
   }
 
-  const { attention, feed, group, icons, properties } = recordSingleParts(
-    schemas,
-    {
+  const { attention, feed, group, heading, properties, shell } =
+    recordSingleParts(schemas, {
       ...props,
-      groups: pending ? undefined : props.groups,
-      propertiesLabel: labels.properties,
-    },
-  )
+      labels,
+    })
   const visibleProperties = fittedProperties(
-    schemas.properties,
-    pending ? undefined : props.properties,
-    {
-      offers: offersPaymentState,
-    },
+    properties.schema,
+    properties.value,
+    { offers: offersPaymentState },
   )
 
   return (
     <SingleShell
-      className={className}
-      header={
-        <RecordSingleHeading
-          icons={icons}
-          labels={labels}
-          moreActions={props.moreActions}
-          onMoreAction={props.onMoreAction}
-          pending={pending}
-          subtitle={props.subtitle}
-          title={title}
-        />
-      }
+      {...shell}
+      header={<RecordSingleHeading {...heading} />}
       sidebar={
-        <div className="flex flex-col gap-2">
+        <>
           <RecordSingleSummary place="sidebar">{summary}</RecordSingleSummary>
           <RecordGroupView
             {...group('client')}
@@ -102,7 +78,7 @@ export function RecordSingleFinance2({
             viewAllLabel={labels.viewAll}
           />
           <RecordGroupView {...group('record')} defaultOpen={false} />
-        </div>
+        </>
       }
     >
       <RecordProperties {...properties} schema={visibleProperties} />
@@ -113,21 +89,9 @@ export function RecordSingleFinance2({
         pending={pending}
       />
       <SingleShellSections>
-        <RecordSingleAttention {...attention} labels={labels} />
+        <RecordSingleAttention {...attention} />
         <RecordSingleSummary place="body">{summary}</RecordSingleSummary>
-        <RecordGroupActivity
-          {...feed}
-          collapsible
-          count={undefined}
-          defaultOpen={false}
-          entries={pending ? [] : activities}
-          foldUpdates={false}
-          labels={labels}
-          onComment={onComment}
-          onReply={onReply}
-          schema={schemas.activity}
-          viewer={viewer}
-        />
+        <RecordGroupActivity {...feed} />
       </SingleShellSections>
     </SingleShell>
   )

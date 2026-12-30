@@ -45,6 +45,16 @@ describe('SingleShell', () => {
     expect(header?.classList.contains('col-span-full')).toBe(false)
   })
 
+  test('is an article with the name it is given', () => {
+    const { getByRole } = render(
+      <SingleShell aria-label="Annual plan" header="Header">
+        Body
+      </SingleShell>,
+    )
+
+    expect(getByRole('article', { name: 'Annual plan' })).toBeTruthy()
+  })
+
   test('merges className into the root', () => {
     const { container } = render(
       <SingleShell className="max-w-none" header="Header">

@@ -64,32 +64,27 @@ export function RecordSingleAgents1({
     )
   }
 
-  const { feed, group, icons, properties } = recordSingleParts(schemas, {
-    ...props,
-    activityLoadingMore: props.runsLoadingMore,
-    icons: { ...recordSingleAgents1Icons, ...props.icons },
-    onActivityLoadMore: props.onRunsLoadMore,
-    onAdd: props.onAdd as SharedProps['onAdd'],
-    onGroupsChange: props.onGroupsChange as SharedProps['onGroupsChange'],
-    onItemOpen: props.onItemOpen as SharedProps['onItemOpen'],
-    propertiesLabel: labels.properties,
-  })
+  const { feed, group, heading, icons, properties, shell } = recordSingleParts(
+    schemas,
+    {
+      ...props,
+      activityLoadingMore: props.runsLoadingMore,
+      icons: { ...recordSingleAgents1Icons, ...props.icons },
+      onActivityLoadMore: props.onRunsLoadMore,
+      onAdd: props.onAdd as SharedProps['onAdd'],
+      onGroupsChange: props.onGroupsChange as SharedProps['onGroupsChange'],
+      onItemOpen: props.onItemOpen as SharedProps['onItemOpen'],
+      labels,
+    },
+  )
 
   return (
     <SingleShell
-      className={className}
+      {...shell}
       header={
         <div className="flex flex-wrap items-center gap-3">
           <div className="min-w-0 flex-1 basis-64">
-            <RecordSingleHeading
-              avatar
-              icons={icons}
-              imageUrl={props.imageUrl}
-              labels={labels}
-              pending={pending}
-              subtitle={props.subtitle}
-              title={props.title}
-            />
+            <RecordSingleHeading {...heading} avatar onMoreAction={undefined} />
           </div>
           {pending ||
           !(onEdit || onMoreAction || onStartConversation) ? null : (
@@ -122,7 +117,7 @@ export function RecordSingleAgents1({
         </div>
       }
       sidebar={
-        <div className="flex flex-col gap-2">
+        <>
           <RecordGroupView {...group('execution')} />
           <RecordGroupView {...group('skills')} />
           <RecordGroupView {...group('mcpServers')} />
@@ -130,7 +125,7 @@ export function RecordSingleAgents1({
             {...group('apps')}
             apps={props.groups?.apps}
           />
-        </div>
+        </>
       }
     >
       <RecordProperties {...properties} labelIcons={false} variant="badge" />
@@ -152,7 +147,7 @@ export function RecordSingleAgents1({
         />
         <RecordGroupActivity
           {...feed}
-          collapsible
+          defaultOpen
           entries={
             pending
               ? []
@@ -179,10 +174,7 @@ export function RecordSingleAgents1({
                 ]
               : undefined
           }
-          foldUpdates={false}
-          labels={labels}
           onEntryAction={onRunOpen ? ({ id }) => onRunOpen(id) : undefined}
-          schema={schemas.activity}
         />
       </SingleShellSections>
     </SingleShell>

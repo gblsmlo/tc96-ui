@@ -27,17 +27,7 @@ export function RecordSingleCampaigns1({
 }: Readonly<RecordSingleCampaigns1Props>) {
   const schemas = (schemasProp ??
     recordSingleCampaigns1Schemas) as RecordSingleCampaigns1Schemas
-  const {
-    activities = [],
-    className,
-    description,
-    onComment,
-    onReply,
-    pending = false,
-    summary,
-    title,
-    viewer,
-  } = props
+  const { className, description, pending = false, summary } = props
   const labels = {
     ...defaultRecordSingleLabels,
     ...props.labels,
@@ -53,29 +43,24 @@ export function RecordSingleCampaigns1({
     )
   }
 
-  const { attention, feed, group, properties } = recordSingleParts(schemas, {
-    ...props,
-    propertiesLabel: labels.properties,
-  })
+  const { attention, feed, group, heading, properties, shell } =
+    recordSingleParts(schemas, {
+      ...props,
+      labels,
+    })
 
   return (
     <SingleShell
-      className={className}
-      header={
-        <RecordSingleTitle
-          loadingLabel={labels.loading}
-          pending={pending}
-          title={title}
-        />
-      }
+      {...shell}
+      header={<RecordSingleTitle {...heading} />}
       sidebar={
-        <div className="flex flex-col gap-2">
+        <>
           {summary}
           <RecordGroupView {...group('details')} />
           <RecordGroupView {...group('budget')} />
           <RecordGroupView {...group('destination')} />
           <RecordGroupView {...group('record')} defaultOpen={false} />
-        </div>
+        </>
       }
     >
       <RecordProperties {...properties} />
@@ -93,20 +78,8 @@ export function RecordSingleCampaigns1({
           count={false}
           variant="plain"
         />
-        <RecordSingleAttention {...attention} labels={labels} />
-        <RecordGroupActivity
-          {...feed}
-          collapsible
-          count={undefined}
-          defaultOpen={false}
-          entries={activities}
-          foldUpdates={false}
-          labels={labels}
-          onComment={onComment}
-          onReply={onReply}
-          schema={schemas.activity}
-          viewer={viewer}
-        />
+        <RecordSingleAttention {...attention} />
+        <RecordGroupActivity {...feed} />
       </SingleShellSections>
     </SingleShell>
   )

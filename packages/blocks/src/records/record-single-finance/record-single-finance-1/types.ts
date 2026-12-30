@@ -1,13 +1,12 @@
-import type { RecordPropertyIdOf } from '@tc96/patterns/properties/core'
 import type { ReactNode } from 'react'
 import type {
   RecordSingleHeadingLabels,
   RecordSingleHeadingProps,
   RecordSingleNotesProps,
+  RecordSinglePropertyAccess,
   RecordSingleProps,
   RecordSingleTranslation,
 } from '../../shared/record-single/types'
-import type { PropertyAccess } from '../../shared/record-properties/fitted-properties'
 import type { RecordSingleFinance1Schemas } from './schema-ui'
 
 /** Texts of `RecordSingleFinance1`, with English defaults. */
@@ -17,11 +16,8 @@ export interface RecordSingleFinance1Labels extends RecordSingleHeadingLabels {
 }
 
 /** The properties the user may not see or change in one entry, by id; one left out can be changed when the page has `onPropertiesChange`. */
-export type RecordSingleFinance1PropertyAccess = {
-  readonly [
-    Id in RecordPropertyIdOf<RecordSingleFinance1Schemas['properties']>
-  ]?: PropertyAccess
-}
+export type RecordSingleFinance1PropertyAccess =
+  RecordSinglePropertyAccess<RecordSingleFinance1Schemas>
 
 /** The groups whose header can have an add button. */
 export type RecordSingleFinance1AddableGroup = 'case' | 'client' | 'documents'
@@ -52,8 +48,6 @@ export interface RecordSingleFinance1Props
   contract?: RecordSingleFinance1Contract
   /** Called with the new title, never empty; without it the title is read-only. */
   onTitleChange?: (title: string) => void
-  /** Locks or hides properties of this entry one by one, such as the category of a transfer or the amount of a court release. */
-  propertyAccess?: RecordSingleFinance1PropertyAccess
   /** The schemas with the texts of the app; the texts are in English by default. */
   schemas?: RecordSingleTranslation<RecordSingleFinance1Schemas>
   /** First in the sidebar, or before the activity when the page is narrower than 56rem: the money of the entry and of its installments, with the main command, such as `FinanceWidget3`. It is mounted twice, once per place, with one of them hidden, so its state is the app's. */

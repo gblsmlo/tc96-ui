@@ -29,18 +29,7 @@ export function RecordSingleCrm4({
 }: Readonly<RecordSingleCrm4Props>) {
   const schemas = (schemasProp ??
     recordSingleCrm4Schemas) as RecordSingleCrm4Schemas
-  const {
-    activities = [],
-    className,
-    onComment,
-    onNextStepAdd,
-    onReply,
-    outcome,
-    pending = false,
-    summary,
-    title,
-    viewer,
-  } = props
+  const { className, onNextStepAdd, outcome, pending = false, summary } = props
   const labels = { ...defaultRecordSingleCrm4Labels, ...props.labels }
 
   if (props.error && !pending) {
@@ -53,14 +42,15 @@ export function RecordSingleCrm4({
     )
   }
 
-  const { attention, feed, group, icons, properties } = recordSingleParts(
-    schemas,
-    {
+  const { attention, feed, group, heading, properties, shell } =
+    recordSingleParts(schemas, {
       ...props,
-      groups: pending ? undefined : props.groups,
-      propertiesLabel: labels.properties,
-    },
-  )
+      labels,
+      propertyAccess: {
+        ...props.propertyAccess,
+        ...(outcome === 'lost' ? {} : { lossReason: 'hidden' }),
+      },
+    })
   const withoutNextStep =
     !pending && !outcome && onNextStepAdd && attention.items.length === 0
   const nextStep = withoutNextStep
@@ -78,29 +68,12 @@ export function RecordSingleCrm4({
         onSelect: onNextStepAdd,
       }
     : attention
-  const visibleProperties = {
-    ...schemas.properties,
-    properties: schemas.properties.properties.filter(
-      ({ id }) => id !== 'lossReason' || outcome === 'lost',
-    ),
-  } as unknown as RecordSingleCrm4Schemas['properties']
-
   return (
     <SingleShell
-      className={className}
-      header={
-        <RecordSingleHeading
-          icons={icons}
-          labels={labels}
-          moreActions={props.moreActions}
-          onMoreAction={props.onMoreAction}
-          pending={pending}
-          subtitle={props.subtitle}
-          title={title}
-        />
-      }
+      {...shell}
+      header={<RecordSingleHeading {...heading} />}
       sidebar={
-        <div className="flex flex-col gap-2">
+        <>
           <RecordSingleSummary place="sidebar">{summary}</RecordSingleSummary>
           <RecordGroupView {...group('contact')} count={false} />
           <RecordGroupView {...group('company')} count={false} />
@@ -109,10 +82,10 @@ export function RecordSingleCrm4({
             viewAllLabel={labels.viewAll}
           />
           <RecordGroupView {...group('record')} defaultOpen={false} />
-        </div>
+        </>
       }
     >
-      <RecordProperties {...properties} schema={visibleProperties} />
+      <RecordProperties {...properties} />
       <Separator />
       <RecordSingleNotes
         locale={feed.locale}
@@ -120,21 +93,9 @@ export function RecordSingleCrm4({
         pending={pending}
       />
       <SingleShellSections>
-        <RecordSingleAttention {...nextStep} labels={labels} />
+        <RecordSingleAttention {...nextStep} />
         <RecordSingleSummary place="body">{summary}</RecordSingleSummary>
-        <RecordGroupActivity
-          {...feed}
-          collapsible
-          count={undefined}
-          defaultOpen={false}
-          entries={pending ? [] : activities}
-          foldUpdates={false}
-          labels={labels}
-          onComment={onComment}
-          onReply={onReply}
-          schema={schemas.activity}
-          viewer={viewer}
-        />
+        <RecordGroupActivity {...feed} />
       </SingleShellSections>
     </SingleShell>
   )
