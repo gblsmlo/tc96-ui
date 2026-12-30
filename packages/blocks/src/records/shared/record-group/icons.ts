@@ -1,6 +1,7 @@
 import {
   ArchiveIcon,
   ArrowsClockwiseIcon,
+  ArrowSquareOutIcon,
   ArrowUUpLeftIcon,
   ArticleIcon,
   BankIcon,
@@ -77,6 +78,7 @@ export const recordGroupIcons: Readonly<Record<string, PropertyIcon>> = {
   moneyOut: directionAppearance.out.icon,
   number: HashIcon,
   objective: TargetIcon,
+  open: ArrowSquareOutIcon,
   overdue: WarningCircleIcon,
   pause: PauseIcon,
   pin: PushPinIcon,

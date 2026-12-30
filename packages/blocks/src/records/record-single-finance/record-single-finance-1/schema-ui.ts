@@ -2,6 +2,7 @@ import { defineActivity } from '@tc96/patterns/activity/core'
 import { defineRecordGroup } from '@tc96/patterns/record-group/core'
 import { propertyLabels } from '@tc96/primitives/lib/vocabulary'
 import { documentsRecordGroupSchema } from '../../shared/record-group/list/documents-schema-ui'
+import { installmentsRecordGroupSchema } from '../../shared/record-group/list/installments-schema-ui'
 import { infoRecordGroupSchema } from '../../shared/record-group/fields/info-schema-ui'
 import {
   activityViewLabelsSchema,
@@ -66,29 +67,7 @@ export const recordSingleFinance1Schemas = {
       },
       title: 'Expected fees',
     }),
-    installments: defineRecordGroup({
-      actions: [
-        { icon: 'settle', id: 'settle', label: 'Record payment' },
-        { icon: 'contact', id: 'contact', label: 'Collect' },
-        { icon: 'charge', id: 'issueCharge', label: 'Issue charge' },
-        { icon: 'reissue', id: 'reissueCharge', label: 'Reissue charge' },
-        { icon: 'email', id: 'receipt', label: 'Send receipt' },
-        {
-          destructive: true,
-          icon: 'refund',
-          id: 'reverse',
-          label: 'Reverse payment',
-        },
-      ],
-      display: 'list',
-      icon: 'installment',
-      iconVariant: 'plain',
-      labels: {
-        empty: 'No installments',
-        loading: 'Loading installments',
-      },
-      title: 'Installments',
-    }),
+    installments: installmentsRecordGroupSchema,
     record: infoRecordGroupSchema,
   },
   properties: financeEntryRecordPropertiesSchema,

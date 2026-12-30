@@ -17,9 +17,14 @@ export const associationsRecordGroupSchema = defineRecordGroup({
     loading: 'Loading associations',
   },
   sections: [
-    { collapsible: false, id: 'contacts', label: 'Contacts' },
-    { collapsible: false, id: 'tasks', label: 'Tasks' },
-    { collapsible: false, id: 'appointments', label: 'Appointments' },
+    { collapsible: false, count: false, id: 'contacts', label: 'Contacts' },
+    { collapsible: false, count: false, id: 'tasks', label: 'Tasks' },
+    {
+      collapsible: false,
+      count: false,
+      id: 'appointments',
+      label: 'Appointments',
+    },
   ],
   title: 'Associations',
 })

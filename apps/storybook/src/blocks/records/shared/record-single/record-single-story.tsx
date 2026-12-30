@@ -149,6 +149,25 @@ export function useRecordSingle(args: PageArgs): PageArgs {
       setGroups(next)
       args.onGroupsChange?.(next, details)
     },
+    onItemAction: args.onItemAction
+      ? (group, id, action, choice) => {
+          if (choice !== undefined)
+            setGroups((current) => ({
+              ...current,
+              [group]: (
+                (current?.[group] ?? []) as readonly RecordGroupListItem[]
+              ).map((item) =>
+                item.id === id
+                  ? {
+                      ...item,
+                      actionValues: { ...item.actionValues, [action]: choice },
+                    }
+                  : item,
+              ),
+            }))
+          args.onItemAction?.(group, id, action, choice)
+        }
+      : undefined,
     onItemCheckedChange: (group, id, checked) => {
       setGroups((current) => ({
         ...current,
