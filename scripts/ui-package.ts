@@ -67,6 +67,7 @@ export function patternEntries(): Record<string, string> {
 /** The block indexes the package publishes, by category or by kind (ADR 0044). */
 export const publishedBlocks = [
   'auth',
+  'data/tasks',
   'records/record-dialog',
   'records/record-group',
   'records/record-preview',

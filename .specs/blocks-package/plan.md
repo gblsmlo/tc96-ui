@@ -1,6 +1,6 @@
 # Blocks como dependência: plano do piloto com Records e Auth
 
-- **Status:** aprovado pelo dono em 2026-12-30; fases 0 e 1 prontas no mesmo PR, à espera do merge do #1168 e de uma versão publicada
+- **Status:** aprovado pelo dono em 2026-12-30; fases 0 e 1 na `main` desde 2026-12-30 (#1169). Tasks passou à frente de Auth e de Records, no [plano próprio](tasks.md)
 - **Date:** 2026-12-29
 - **Origin:** pedido do dono em 2026-12-29. O consumer se afasta do que é definido aqui, lints e testes dos blocks pegam no monorepo dele, e o agent confunde criar um componente com usar a UI que existe
 - **Consumer do piloto:** `lemind`, lido na `origin/main` `d6149ea65` de 2026-12-29
