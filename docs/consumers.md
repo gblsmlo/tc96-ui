@@ -105,14 +105,14 @@ The Auth blocks, the blocks of a record, the Calendar, Documents and Tasks colle
 
 ```tsx
 import { Login6 } from '@tc96/ui/web/blocks/auth'
-import { Tasks1 } from '@tc96/ui/web/blocks/data/tasks'
+import { Tasks1 } from '@tc96/ui/web/blocks/data'
 import { RecordDialogTasks1 } from '@tc96/ui/web/blocks/records/record-dialog'
 ```
 
 - **Write one wrapper per use, in the feature.** It lives in `features/<capability>/components`, takes the data of the capability and gives the block its props, its texts (`labels`) and its `schema` or `definition`. A second capability uses that wrapper through the door of the first feature.
 - **What the block does not offer** is a prop to ask for here. Until it arrives, compose the patterns of `@tc96/ui/web`; do not copy the block.
 - **The names are public API.** A renamed block, prop, label or schema id is a breaking change, with a line in [Migrate to the package](./migrate-to-package.md).
-- **Your bundle keeps only what you import.** Split by route, and point an `import()` at a file of yours or at the index of the kind. Do not group all of `node_modules` in one `vendor` chunk: it brings to the first screen what was on demand.
+- **Your bundle keeps only what you import.** Split by route, and point an `import()` at a file of yours or at the index of the kind. `blocks/data` holds several screens, so point at a file of yours there. Do not group all of `node_modules` in one `vendor` chunk: it brings to the first screen what was on demand.
 
 ### As source
 

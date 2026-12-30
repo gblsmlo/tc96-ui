@@ -68,9 +68,7 @@ export function patternEntries(): Record<string, string> {
 export const publishedBlocks = [
   'ai-agents/chat-init',
   'auth',
-  'data/calendar',
-  'data/documents',
-  'data/tasks',
+  'data',
   'records/record-dialog',
   'records/record-group',
   'records/record-preview',
