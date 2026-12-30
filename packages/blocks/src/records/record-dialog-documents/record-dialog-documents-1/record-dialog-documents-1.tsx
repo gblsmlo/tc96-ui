@@ -23,6 +23,7 @@ import {
 /** The create and edit dialog of a note: `RecordDialogForm` in its inline layout, drawn from `noteRecordDialogSchema` (`shared/note-schema-ui.ts`, the file to edit): the title, the rich text body, and the values as `badge`s side by side at the foot of the body. Status, Priority and Owner show first. With `note` it edits that note (its values and body filled in, Edit note, Save note, and a copy link button when `onCopyLink` is passed); without it, it creates one. The body is not part of the schema: `onSave` receives it as `body` next to the other values. Labels and icons come from the vocabulary; texts are English. It never saves and never fetches. */
 export function RecordDialogDocuments1({
   displayLabels,
+  editorLabels,
   labels,
   locale = 'en-US',
   note = null,
@@ -91,6 +92,7 @@ export function RecordDialogDocuments1({
       variant="badge"
     >
       <RichTextEditor
+        {...editorLabels}
         aria-label={texts.bodyLabel}
         defaultValue={body.length > 0 ? body : undefined}
         key={editorKey}

@@ -191,6 +191,19 @@ const blockBundles: Record<string, { source: string; limit: number }> = {
       "export { RecordDialogTasks1 } from '@tc96/ui/web/blocks/records/record-dialog'",
     limit: 400,
   },
+  'chat-block': {
+    source:
+      "export { ChatInit6 } from '@tc96/ui/web/blocks/ai-agents/chat-init'",
+    limit: 200,
+  },
+  'calendar-block': {
+    source: "export { Calendar1 } from '@tc96/ui/web/blocks/data/calendar'",
+    limit: 450,
+  },
+  'documents-block': {
+    source: "export { Documents1 } from '@tc96/ui/web/blocks/data/documents'",
+    limit: 450,
+  },
   'tasks-block': {
     source: "export { Tasks1 } from '@tc96/ui/web/blocks/data/tasks'",
     limit: 450,

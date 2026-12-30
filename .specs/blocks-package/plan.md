@@ -1,11 +1,23 @@
 # Blocks como dependência: plano do piloto com Records e Auth
 
-- **Status:** aprovado pelo dono em 2026-12-30; fases 0 e 1 na `main` desde 2026-12-30 (#1169). Tasks passou à frente de Auth e de Records, no [plano próprio](tasks.md)
+- **Status:** aprovado pelo dono em 2026-12-30; fases 0 e 1 na `main` desde 2026-12-30 (#1169). Desde 2026-12-30 o `lemind` migra por rota, na ordem de [Ondas](#ondas)
 - **Date:** 2026-12-29
 - **Origin:** pedido do dono em 2026-12-29. O consumer se afasta do que é definido aqui, lints e testes dos blocks pegam no monorepo dele, e o agent confunde criar um componente com usar a UI que existe
 - **Consumer do piloto:** `lemind`, lido na `origin/main` `d6149ea65` de 2026-12-29
 - **Base:** o PR #1168, que traz o índice por tipo de registro
 - **Decisão:** [ADR 0044](../adr/0044-blocks-as-a-dependency.md)
+
+## Ondas
+
+Ordem dada pelo dono em 2026-12-30. Substitui a ordem das fases 2 e 3.
+
+| Onda | Rotas do `apps/admin` | Entradas novas do pacote |
+| --- | --- | --- |
+| 1 | inbox, tarefas ([plano](tasks.md)), documentos e agenda | `ai-agents/chat-init`, `data/tasks`, `data/documents`, `data/calendar` |
+| 2 | jurídico, financeiro, contatos e contratos | os grupos de Data, Dashboards e Widgets que elas usam |
+| 3 | configurações | a levantar |
+
+CRM, automação e Auth não entraram na ordem: falta o dono dizer onde ficam.
 
 ## Meta
 

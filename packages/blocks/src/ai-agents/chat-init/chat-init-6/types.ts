@@ -45,6 +45,8 @@ export interface ChatInit6DeadlinesOptions {
   deadlines: readonly ChatInit6Deadline[]
   /** The deadlines could not be loaded. The alert says so, because its absence would read as a day without deadlines. */
   deadlinesError?: boolean | undefined
+  /** Page that lists the deadlines. With it the alert links to that page instead of opening the list. */
+  deadlinesHref?: string | undefined
   /** Called with the ids of the deadlines when the person adds them to the chat; the app adds them to `chips`, with the same ids. Without it there is no button. */
   onDeadlinesAdd?: ((deadlineIds: string[]) => void) | undefined
   /** Called by the retry button of the alert; without it there is no button. */

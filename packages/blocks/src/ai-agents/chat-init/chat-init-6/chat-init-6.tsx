@@ -19,6 +19,7 @@ export function ChatInit6({
   className,
   deadlines,
   deadlinesError,
+  deadlinesHref,
   error,
   labels: labelsOverride,
   locale,
@@ -52,6 +53,7 @@ export function ChatInit6({
             )}
             deadlines={deadlines}
             deadlinesError={deadlinesError}
+            deadlinesHref={deadlinesHref}
             labels={labels}
             locale={locale}
             now={now}
