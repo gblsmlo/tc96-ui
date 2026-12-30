@@ -8,6 +8,7 @@ import type { RegistryItem } from './manifest'
 export const blockIndexes = [
   'ai-agents/chat-init',
   'auth',
+  'dashboards',
   'data',
   'records/record-dialog',
   'records/record-group',
@@ -15,11 +16,14 @@ export const blockIndexes = [
   'records/record-properties',
   'records/record-single',
   'summary',
+  'widgets',
 ] as const
 
-/** The groups the index of a category holds, when it does not hold every one: an exported block is public API, so Data grows as its groups are published (ADR 0044). */
+/** The groups the index of a category holds, when it does not hold every one: an exported block is public API, so these grow as their groups are published (ADR 0044). */
 const indexGroups: Partial<Record<string, readonly string[]>> = {
-  data: ['calendar', 'documents', 'tasks'],
+  dashboards: ['finance-dashboard'],
+  data: ['calendar', 'crm', 'documents', 'finance', 'legal', 'tasks'],
+  widgets: ['crm-widget', 'finance-widget'],
 }
 
 const header =

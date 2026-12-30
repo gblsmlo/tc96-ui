@@ -14,7 +14,7 @@ Ordem dada pelo dono em 2026-12-30. Substitui a ordem das fases 2 e 3.
 | Onda | Rotas do `apps/admin` | Entradas novas do pacote |
 | --- | --- | --- |
 | 1 | inbox, tarefas ([plano](tasks.md)), documentos e agenda | `ai-agents/chat-init` e `data`, com Tasks, Documents e Calendar |
-| 2 | jurídico, financeiro, contatos e contratos | os grupos de Data, Dashboards e Widgets que elas usam |
+| 2 | jurídico, financeiro, contatos e contratos | `data`, com Legal, Finance e CRM; `dashboards`, com Finance; `widgets`, com CRM e Finance |
 | 3 | configurações | a levantar |
 
 CRM, automação e Auth não entraram na ordem: falta o dono dizer onde ficam.

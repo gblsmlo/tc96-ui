@@ -20,7 +20,9 @@ Every import names its platform; there is no root entry.
 | `@tc96/ui/web/patterns` | every pattern; `@tc96/ui/web/patterns/<name>` imports one, such as `calendar-view` or `chat/conversation` |
 | `@tc96/ui/web/blocks/auth` | the Auth blocks: login, sign up, password and one-time code screens, such as `import { Login6 } from '@tc96/ui/web/blocks/auth'` |
 | `@tc96/ui/web/blocks/ai-agents/chat-init` | the first screen of an app that opens on a chat: `ChatInit1` to `ChatInit6` |
-| `@tc96/ui/web/blocks/data` | the collections: `Calendar1`, `Documents1`, `Documents2`, `Tasks1` and `Tasks2`, with their definitions, parts and types |
+| `@tc96/ui/web/blocks/data` | the collections of the calendar, CRM, documents, finance, legal and tasks, such as `Tasks1`, with their definitions, parts and types |
+| `@tc96/ui/web/blocks/dashboards` | the finance dashboards: `FinanceDashboard1` and `FinanceDashboard2` |
+| `@tc96/ui/web/blocks/widgets` | the CRM and finance widgets, such as `CrmWidget8` and `FinanceWidget9` |
 | `@tc96/ui/web/blocks/records/<kind>` | the blocks of one record, by kind: `record-dialog`, `record-group`, `record-preview`, `record-properties` or `record-single` |
 | `@tc96/ui/web/styles.css` | precompiled CSS for apps without Tailwind, with the default preset |
 | `@tc96/ui/web/theme.css` | for apps that run Tailwind v4: theme, variants and the package sources |
