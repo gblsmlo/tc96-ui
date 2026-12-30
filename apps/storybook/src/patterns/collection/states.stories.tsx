@@ -13,37 +13,18 @@ import {
   type CalendarViewMode,
   Collection,
   type CollectionCalendarRecordProps,
+  CollectionCard,
   type CollectionCellProps,
+  CollectionListRow,
   type CollectionRecordProps,
   type CollectionSlotProps,
+  CollectionTitle,
   defineCollectionParts,
   EventChip,
   EventChipOpenTrigger,
   EventChipTitle,
-  KanbanCard,
-  KanbanCardAction,
-  KanbanCardDescription,
-  KanbanCardHeader,
-  KanbanCardOpenTrigger,
-  KanbanCardTitle,
-  ListRow,
-  ListRowBody,
-  ListRowField,
-  ListRowHeader,
-  ListRowLeading,
-  ListRowOpenTrigger,
-  ListRowSelect,
-  ListRowTitle,
-  ListRowTrailing,
 } from '@tc96/patterns'
 import { Badge } from '@tc96/primitives/badge'
-import {
-  Card,
-  CardAction,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from '@tc96/primitives/card'
 import { Text } from '@tc96/primitives/text'
 import { ToggleGroup, ToggleGroupItem } from '@tc96/primitives/toggle-group'
 import { useState } from 'react'
@@ -71,12 +52,7 @@ type EntryCellProps = Pick<
 >
 
 function TitleCell({ marks, record }: EntryCellProps) {
-  return (
-    <span className="flex min-w-0 items-center gap-1.5">
-      <span className="truncate font-medium">{record.title}</span>
-      {marks}
-    </span>
-  )
+  return <CollectionTitle marks={marks} title={record.title} />
 }
 
 function AreaCell({ catalogs, record }: EntryCellProps) {
@@ -85,16 +61,20 @@ function AreaCell({ catalogs, record }: EntryCellProps) {
 }
 
 function OwnerCell({ record }: EntryCellProps) {
-  return <span className="truncate text-muted-foreground">{record.owner}</span>
+  return (
+    <Text foreground="muted" size="sm" truncate>
+      {record.owner}
+    </Text>
+  )
 }
 
 function DueCell({ locale, record }: EntryCellProps) {
   return record.due === null ? (
-    <span className="text-muted-foreground">
+    <Text foreground="muted" size="sm">
       {emptyValueLabels.display(propertyLabels.due)}
-    </span>
+    </Text>
   ) : (
-    <span>{formatDate(record.due, 'day', { locale })}</span>
+    <Text size="sm">{formatDate(record.due, 'day', { locale })}</Text>
   )
 }
 
@@ -103,138 +83,27 @@ type EntryRecordProps = CollectionRecordProps<
   EntriesOptions
 >
 
-function EntryKanbanCard({
-  marks,
-  record,
-  report,
-  rowMenu,
-  selected,
-  texts,
-  visibleColumns,
-}: EntryRecordProps) {
+function EntryCard(props: EntryRecordProps) {
+  const { record, visibleColumns } = props
   return (
-    <KanbanCard interactive={record.openable} selected={selected}>
-      <KanbanCardHeader>
-        <KanbanCardTitle className="flex min-w-0 items-center gap-1.5">
-          <span className="min-w-0 truncate">{record.title}</span>
-          {marks}
-        </KanbanCardTitle>
-        {visibleColumns.includes('owner') ? (
-          <KanbanCardDescription>{record.owner}</KanbanCardDescription>
-        ) : null}
-        {rowMenu ? <KanbanCardAction>{rowMenu}</KanbanCardAction> : null}
-      </KanbanCardHeader>
-      {record.openable ? (
-        <KanbanCardOpenTrigger
-          aria-label={texts.openRecord.replace('{label}', record.title)}
-          onClick={() => report({ id: record.id, type: 'open' })}
-        />
-      ) : null}
-    </KanbanCard>
-  )
-}
-
-function EntryCard({
-  marks,
-  record,
-  report,
-  rowMenu,
-  visibleColumns,
-}: EntryRecordProps) {
-  return (
-    <Card className="h-full" render={<article />}>
-      <CardHeader>
-        <CardTitle
-          className="flex min-w-0 items-center gap-1.5"
-          render={(heading) => <h2 {...heading} />}
-        >
-          {record.openable ? (
-            <ListRowOpenTrigger
-              onClick={() => report({ id: record.id, type: 'open' })}
-            >
-              {record.title}
-            </ListRowOpenTrigger>
-          ) : (
-            <span className="min-w-0 truncate">{record.title}</span>
-          )}
-          {marks}
-        </CardTitle>
-        {visibleColumns.includes('owner') ? (
-          <CardDescription>{record.owner}</CardDescription>
-        ) : null}
-        {rowMenu ? (
-          <CardAction className="relative z-10">{rowMenu}</CardAction>
-        ) : null}
-      </CardHeader>
-    </Card>
-  )
-}
-
-function EntryRow({
-  marks,
-  onSelectedChange,
-  record,
-  report,
-  rowMenu,
-  selected,
-  texts,
-  visibleColumns,
-}: EntryRecordProps) {
-  return (
-    <ListRow selected={selected}>
-      {onSelectedChange ? (
-        <ListRowLeading>
-          <ListRowSelect
-            aria-label={texts.selectRecord.replace('{label}', record.title)}
-            checked={selected}
-            onCheckedChange={(checked) => onSelectedChange(checked === true)}
-          />
-        </ListRowLeading>
-      ) : null}
-      <ListRowBody>
-        <ListRowHeader>
-          <ListRowTitle>
-            {record.openable ? (
-              <ListRowOpenTrigger
-                onClick={() => report({ id: record.id, type: 'open' })}
-              >
-                {record.title}
-              </ListRowOpenTrigger>
-            ) : (
-              record.title
-            )}
-          </ListRowTitle>
-          {marks}
-        </ListRowHeader>
-      </ListRowBody>
-      <ListRowTrailing>
-        {visibleColumns.includes('owner') ? (
-          <ListRowField always>
-            <Text foreground="muted" size="sm">
-              {record.owner}
-            </Text>
-          </ListRowField>
-        ) : null}
-        {rowMenu}
-      </ListRowTrailing>
-    </ListRow>
+    <CollectionCard
+      {...props}
+      caption={visibleColumns.includes('owner') ? record.owner : null}
+    />
   )
 }
 
 function EntryCalendarChip({
-  record,
-  report,
+  onOpen,
+  openLabel,
   segment,
-  texts,
+  title,
 }: CollectionCalendarRecordProps<typeof entriesCollection, EntriesOptions>) {
   return (
     <EventChip display={segment.placement === 'time-grid' ? 'block' : 'chip'}>
-      <EventChipTitle>{record.title}</EventChipTitle>
-      {record.openable ? (
-        <EventChipOpenTrigger
-          aria-label={texts.openRecord.replace('{label}', record.title)}
-          onClick={() => report({ id: record.id, type: 'open' })}
-        />
+      <EventChipTitle>{title}</EventChipTitle>
+      {onOpen ? (
+        <EventChipOpenTrigger aria-label={openLabel} onClick={onOpen} />
       ) : null}
     </EventChip>
   )
@@ -283,8 +152,8 @@ const entriesParts = defineCollectionParts<
   records: {
     calendar: EntryCalendarChip,
     gallery: EntryCard,
-    kanban: EntryKanbanCard,
-    list: EntryRow,
+    kanban: CollectionCard,
+    list: CollectionListRow,
   },
   slots: { toolbarStart: PeriodControl },
 })
