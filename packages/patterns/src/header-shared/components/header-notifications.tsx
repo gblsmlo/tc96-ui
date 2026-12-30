@@ -9,6 +9,7 @@ import {
   PopoverTitle,
   PopoverTrigger,
 } from '@tc96/primitives/popover'
+import { Text } from '@tc96/primitives/text'
 import { cn } from '@tc96/utils'
 import { type ReactElement, useState } from 'react'
 import type { HeaderLabels, HeaderNotification } from '../core'
@@ -85,29 +86,29 @@ export function HeaderNotifications({
                     )}
                   />
                   <span className="flex min-w-0 flex-col gap-0.5">
-                    <span className="font-medium text-sm">
+                    <Text foreground="inherit" size="sm" weight="medium">
                       {notification.title}
-                    </span>
+                    </Text>
                     {notification.description ? (
-                      <span className="text-muted-foreground text-sm">
+                      <Text foreground="muted" size="sm">
                         {notification.description}
-                      </span>
+                      </Text>
                     ) : null}
-                    <span className="text-muted-foreground text-xs">
+                    <Text foreground="muted" size="xs">
                       {notification.time}
                       {notification.unread ? (
                         <span className="sr-only">, {labels.unread}</span>
                       ) : null}
-                    </span>
+                    </Text>
                   </span>
                 </button>
               </li>
             ))}
           </ul>
         ) : (
-          <p className="mt-2 text-muted-foreground text-sm">
+          <Text className="mt-2" foreground="muted" render={<p />} size="sm">
             {labels.notificationsEmpty}
-          </p>
+          </Text>
         )}
       </PopoverPopup>
     </Popover>
