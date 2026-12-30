@@ -17,6 +17,8 @@ export interface RecordPreviewGroupSection<
 export interface RecordPreviewSlotSection {
   readonly kind: 'slot'
   readonly id: string
+  /** Keeps the slot while the record loads, for a node that draws its own loading state. */
+  readonly keepWhileLoading?: boolean
 }
 
 export type RecordPreviewSection =

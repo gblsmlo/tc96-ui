@@ -323,12 +323,24 @@ test('fields show the schedule, the read-only date time and the count label', ()
           { label: '10 minutes before', value: '10' },
           { label: '30 minutes before', value: '30' },
         ],
+        valueIcon: 'bell',
+      },
+      {
+        id: 'repeat',
+        kind: 'select',
+        label: 'Repeat',
+        options: [{ label: 'Does not repeat', value: 'none' }],
+        valueIcon: 'loop',
       },
     ],
     title: 'Signature',
   })
   render(
     <RecordGroupView
+      icons={{
+        bell: () => <svg data-testid="bell" />,
+        loop: () => <svg data-testid="loop" />,
+      }}
       locale="en-US"
       onValueChange={() => undefined}
       schema={schema}
@@ -336,6 +348,7 @@ test('fields show the schedule, the read-only date time and the count label', ()
       value={{
         createdAt: '2026-11-23T01:34:00.000Z',
         reminders: ['10', '30'],
+        repeat: 'none',
         signing: { day: '2026-11-30', endTime: '01:00', startTime: '00:00' },
       }}
     />,
@@ -348,6 +361,8 @@ test('fields show the schedule, the read-only date time and the count label', ()
   expect(screen.queryByRole('button', { name: /^Created/ })).toBeNull()
   expect(screen.queryByRole('textbox')).toBeNull()
   expect(screen.queryByText('2 reminders')).not.toBeNull()
+  expect(screen.queryByTestId('bell')).not.toBeNull()
+  expect(screen.queryByTestId('loop')).not.toBeNull()
 })
 
 describe('contact, amount and switch fields', () => {

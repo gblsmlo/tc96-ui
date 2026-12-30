@@ -115,6 +115,23 @@ test('while it loads the labels stay and the slots and commands go', async () =>
   expect(commands()).toEqual([])
 })
 
+test('a slot with its own loading state stays while the record loads', async () => {
+  const schema = defineRecordPreview({
+    display: 'groups',
+    sections: [{ id: 'feed', keepWhileLoading: true, kind: 'slot' }],
+  })
+  await draw(
+    <RecordPreviewView
+      {...base}
+      schema={schema}
+      slots={{ feed: <p>Loading feed</p> }}
+      status="loading"
+    />,
+  )
+
+  expect(screen.queryByText('Loading feed')).not.toBeNull()
+})
+
 test('a null value is a record that was not found', async () => {
   await draw(<RecordPreviewView {...base} schema={groups} value={null} />)
 

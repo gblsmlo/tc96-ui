@@ -17,6 +17,8 @@ export type PropertyIcon = ComponentType<
 export interface PropertyOption<TValue extends string = string> {
   value: TValue
   label: string
+  /** In a list of several choices, choosing this one clears the others, and choosing another clears this one. */
+  exclusive?: boolean
   icon?: PropertyIcon
   /** A small image drawn in place of `icon`, such as a bank or card logo. */
   imageUrl?: string

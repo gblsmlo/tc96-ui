@@ -1,9 +1,10 @@
-import { HouseIcon, LockSimpleIcon, UsersFourIcon } from '@phosphor-icons/react'
+import { HouseIcon, UsersFourIcon } from '@phosphor-icons/react'
 import {
   type CollectionCellProps,
   defineCollectionParts,
 } from '@tc96/patterns/collection/parts'
 import { StatusBadge } from '@tc96/patterns/status-badge/components/status-badge'
+import { propertyIcons } from '@tc96/primitives/lib/vocabulary'
 import { DataSelect } from '../../shared/properties/data-properties'
 import {
   financeDefaultOptions,
@@ -25,7 +26,7 @@ type PurchaseCell = CollectionCellProps<
   Finance9PartsOptions
 >
 
-const scopeIcons = { house: HouseIcon, private: LockSimpleIcon } as const
+const scopeIcons = { house: HouseIcon, private: propertyIcons.private } as const
 
 /** The name of the purchase, with the badge of one disputed with the card. */
 function PurchaseTitleCell({ record, texts }: PurchaseCell) {

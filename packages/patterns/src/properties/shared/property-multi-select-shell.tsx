@@ -18,6 +18,7 @@ import {
   diffOptions,
   type OptionLike,
   type ResolvedOption,
+  resolveExclusiveValues,
 } from './lib/property-options'
 import type {
   PropertyIcon,
@@ -47,6 +48,8 @@ export interface PropertyMultiSelectShellProps<TOption extends OptionLike> {
   renderOption: (option: ResolvedOption<TOption>) => ReactNode
   selectedOptions: ResolvedOption<TOption>[]
   value: readonly TOption['value'][]
+  /** `false` keeps the last choice: it cannot be cleared. */
+  allowEmpty?: boolean
   disabled?: boolean
   dropdownPlacement?: PropertyMultiSelectDropdownPlacement
   isLoading?: boolean
@@ -60,6 +63,7 @@ export interface PropertyMultiSelectShellProps<TOption extends OptionLike> {
 export function PropertyMultiSelectShell<TOption extends OptionLike>({
   addIcon: AddIcon,
   addLabel,
+  allowEmpty = true,
   ariaLabel,
   disabled = false,
   dropdownPlacement,
@@ -92,7 +96,12 @@ export function PropertyMultiSelectShell<TOption extends OptionLike>({
       multiple
       onOpenChange={setOpen}
       onValueChange={(nextOptions) => {
-        const nextValue = nextOptions.map((option) => option.value)
+        const nextValue = resolveExclusiveValues(
+          options,
+          value,
+          nextOptions.map((option) => option.value),
+        )
+        if (!allowEmpty && nextValue.length === 0) return
 
         onChange(nextValue, {
           ...diffOptions(options, value, nextValue),
