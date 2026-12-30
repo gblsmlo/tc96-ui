@@ -3,6 +3,7 @@
 - **Status:** Accepted (dono, na conversa de 2026-12-28)
 - **Date:** 2026-12-28
 - **Origin:** pedido do dono em 2026-12-28: o `Twincan` passa nos critérios de contraste, mas fica forte demais no claro e no escuro, e o app shell ficou sem contraste entre o sidebar e a área interna; na mesma conversa, o Record Group em card sobre o Record Preview
+- **Revised:** 2026-12-30, a pedido do dono: os tons desta decisão passam para o preset `Lemind`, e o `Twincan` recebe os do `Lemind`; cada um mantém o próprio `primary`. No escuro do `Twincan`, sidebar, página e card voltam a ficar próximos (1,04:1 e 1,05:1)
 
 ## Context
 
