@@ -4,6 +4,11 @@ import { existsSync } from 'node:fs'
 import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
+import {
+  categoryModules,
+  indexedCategories,
+  indexExports,
+} from './category-index'
 import { blockNames, type PromptSource } from './manifest'
 
 const fixture = (name: string) => join(import.meta.dir, '..', 'fixtures', name)
@@ -478,4 +483,93 @@ test('--prompt refuses published items, unknown items, items without a prompt an
     await rm(root, { recursive: true, force: true })
     await rm(directory, { recursive: true, force: true })
   }
+})
+
+async function summaryRegistry(root: string) {
+  const registry = join(root, 'registry')
+  await mkdir(registry)
+  const shared = {
+    path: 'blocks/summary/shared/index.ts',
+    type: 'registry:file',
+    content: 'export const Summary = 1\n',
+  }
+  for (const [subject, name] of [
+    ['agents', 'AgentsSummary1'],
+    ['legal', 'LegalSummary1'],
+  ])
+    await writeFile(
+      join(registry, `${subject}-summary-1.json`),
+      JSON.stringify({
+        name: `${subject}-summary-1`,
+        type: 'registry:block',
+        dependencies: [],
+        files: [
+          {
+            path: `blocks/summary/${subject}-summary/${subject}-summary-1/index.ts`,
+            type: 'registry:file',
+            content: `import { Summary } from '../../shared'\nexport const ${name} = Summary\n`,
+          },
+          shared,
+        ],
+      }),
+    )
+  return registry
+}
+
+const summaryIndex = 'src/blocks/summary/index.ts'
+
+test(
+  'the index of a category gains each block as it is installed',
+  async () =>
+    withConsumer(async (root) => {
+      const registry = await summaryRegistry(root)
+      const index = join(root, summaryIndex)
+      const preview = add(root, registry, 'legal-summary-1', '--dry-run')
+      expect(preview.stdout).toContain(`create: ${summaryIndex}`)
+      expect(existsSync(index)).toBe(false)
+
+      expect(add(root, registry, 'legal-summary-1').status).toBe(0)
+      const first = await readFile(index, 'utf8')
+      expect(first).toContain("export * from './legal-summary/legal-summary-1'")
+      expect(first).toContain("export * from './shared'")
+      expect(first).not.toContain('agents')
+
+      expect(add(root, registry, 'agents-summary-1').status).toBe(0)
+      const second = await readFile(index, 'utf8')
+      expect(second).toContain(
+        "export * from './legal-summary/legal-summary-1'",
+      )
+      expect(second).toContain(
+        "export * from './agents-summary/agents-summary-1'",
+      )
+    }),
+  40_000,
+)
+
+test(
+  'an index the consumer wrote is kept, and the CLI says what it needs',
+  async () =>
+    withConsumer(async (root) => {
+      const registry = await summaryRegistry(root)
+      const index = join(root, summaryIndex)
+      await mkdir(join(index, '..'), { recursive: true })
+      await writeFile(index, 'export const mine = 1\n')
+      const result = add(root, registry, 'legal-summary-1')
+      expect(result.status).toBe(0)
+      expect(result.stderr).toContain(`Kept ${summaryIndex}`)
+      expect(result.stderr).toContain("'./legal-summary/legal-summary-1'")
+      expect(await readFile(index, 'utf8')).toBe('export const mine = 1\n')
+    }),
+  40_000,
+)
+
+test('a category of the repository has an index only when it is indexed, with every block', async () => {
+  const blocks = join(import.meta.dir, '../../blocks/src')
+  expect([...new Bun.Glob('*/index.ts').scanSync(blocks)].sort()).toEqual(
+    indexedCategories.map((category) => `${category}/index.ts`),
+  )
+  for (const category of indexedCategories)
+    expect(await readFile(join(blocks, category, 'index.ts'), 'utf8')).toBe(
+      indexExports(categoryModules(join(blocks, category))),
+    )
 })

@@ -3,6 +3,7 @@ import { readFile, realpath } from 'node:fs/promises'
 import { dirname, join, relative, resolve } from 'node:path'
 import { createInterface } from 'node:readline/promises'
 import { fileURLToPath } from 'node:url'
+import { planCategoryIndexes, writeCategoryIndexes } from './category-index'
 import { checkCompatibility } from './check-compatibility'
 import { findProjectRoot, readInstallConfig, readStylesheet } from './config'
 import {
@@ -226,6 +227,9 @@ async function main() {
     console.warn('Incompatible, installing anyway because of --force.')
   }
   const planned = await planFiles(workspace, item.files)
+  const indexes = project
+    ? await planCategoryIndexes(workspace, project, item)
+    : []
   const target = dependencyTarget(workspace, project ?? '.')
   const dependencies = missingDependencies(workspace, item.dependencies, target)
   if (preview) {
@@ -236,6 +240,8 @@ async function main() {
     }
     for (const file of planned)
       console.log(`${labels[file.status]}: ${show(file.path)}`)
+    for (const index of indexes)
+      console.log(`${index.status}: ${show(index.path)}`)
     if (flags.has('--view'))
       for (const file of planned.filter(({ status }) => status !== 'unchanged'))
         console.log(`--- ${show(file.path)}\n${file.content}`)
@@ -283,6 +289,12 @@ async function main() {
     console.log(
       `Preserved ${result.preserved.length} existing files that differ from the registry:\n${result.preserved.map((path) => `  ${show(path)}`).join('\n')}`,
     )
+  await writeCategoryIndexes(indexes)
+  for (const { content, path, status } of indexes)
+    if (status === 'preserved')
+      console.warn(
+        `Kept ${show(path)}, which tc96 did not write. To import from the category, it needs:\n${content}`,
+      )
   if (dependencies.length) installDependencies(workspace, dependencies, target)
   const after = await checkCompatibility(workspace, item, true, { project })
   console.log(`Installed TypeScript compatibility: ${after.status}.`)
