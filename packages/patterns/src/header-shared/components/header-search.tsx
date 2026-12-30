@@ -1,29 +1,16 @@
 'use client'
 
-import {
-  ArrowDownIcon,
-  ArrowElbowDownLeftIcon,
-  ArrowUpIcon,
-  MagnifyingGlassIcon,
-} from '@phosphor-icons/react'
-import {
-  Command,
-  CommandCollection,
-  CommandDialog,
-  CommandDialogPopup,
-  CommandDialogTrigger,
-  CommandEmpty,
-  CommandFooter,
-  CommandGroup,
-  CommandGroupLabel,
-  CommandInput,
-  CommandItem,
-  CommandList,
-  CommandPanel,
-} from '@tc96/patterns/command/command'
+import { useRender } from '@base-ui/react/use-render'
+import { MagnifyingGlassIcon } from '@phosphor-icons/react'
 import { Kbd, KbdGroup } from '@tc96/primitives/kbd'
 import { type ReactElement, type ReactNode, useEffect, useState } from 'react'
-import type { HeaderLabels, HeaderSearchGroup, HeaderSearchItem } from '../core'
+import { useModifierKey } from '../../layout-shared/hooks/use-modifier-key'
+import { onDemand, useOnDemand } from '../../layout-shared/hooks/use-on-demand'
+import type { HeaderLabels, HeaderSearchGroup } from '../core'
+
+const searchDialog = onDemand(() =>
+  import('./header-search-dialog').then((module) => module.HeaderSearchDialog),
+)
 
 interface HeaderSearchProps {
   children: ReactNode
@@ -33,6 +20,7 @@ interface HeaderSearchProps {
   trigger: ReactElement
 }
 
+/** The search button and the ⌘K / Ctrl+K listener. The dialog downloads when the button is approached or the shortcut is pressed. */
 export function HeaderSearch({
   children,
   groups,
@@ -41,11 +29,13 @@ export function HeaderSearch({
   trigger,
 }: Readonly<HeaderSearchProps>): ReactElement {
   const [open, setOpen] = useState(false)
+  const Dialog = useOnDemand(searchDialog)
 
   useEffect(() => {
     const toggle = (event: KeyboardEvent) => {
       if (event.key.toLowerCase() === 'k' && (event.metaKey || event.ctrlKey)) {
         event.preventDefault()
+        searchDialog.request()
         setOpen((current) => !current)
       }
     }
@@ -53,80 +43,49 @@ export function HeaderSearch({
     return () => document.removeEventListener('keydown', toggle)
   }, [])
 
+  const button = useRender({
+    defaultTagName: 'button',
+    props: {
+      'aria-expanded': open,
+      'aria-haspopup': 'dialog',
+      'aria-keyshortcuts': 'Meta+K Control+K',
+      children: (
+        <>
+          <MagnifyingGlassIcon aria-hidden="true" />
+          {children}
+        </>
+      ),
+      onClick: () => {
+        searchDialog.request()
+        setOpen(true)
+      },
+      onFocus: searchDialog.request,
+      onPointerEnter: searchDialog.request,
+    },
+    render: trigger,
+  })
+
   return (
-    <CommandDialog onOpenChange={setOpen} open={open}>
-      <CommandDialogTrigger render={trigger}>
-        <MagnifyingGlassIcon aria-hidden="true" />
-        {children}
-      </CommandDialogTrigger>
-      <CommandDialogPopup aria-label={labels.search}>
-        <Command items={groups}>
-          <CommandInput
-            aria-label={labels.search}
-            placeholder={labels.searchPlaceholder}
-          />
-          <CommandPanel>
-            <CommandEmpty>{labels.searchEmpty}</CommandEmpty>
-            <CommandList>
-              {(group: HeaderSearchGroup) => (
-                <CommandGroup
-                  items={group.items}
-                  key={group.value ?? group.items[0]?.value}
-                >
-                  {group.value ? (
-                    <CommandGroupLabel>{group.value}</CommandGroupLabel>
-                  ) : null}
-                  <CommandCollection>
-                    {(item: HeaderSearchItem) => (
-                      <CommandItem
-                        key={item.value}
-                        onClick={() => {
-                          setOpen(false)
-                          onSelect?.(item.value)
-                        }}
-                        value={item}
-                      >
-                        {item.label}
-                      </CommandItem>
-                    )}
-                  </CommandCollection>
-                </CommandGroup>
-              )}
-            </CommandList>
-          </CommandPanel>
-          <CommandFooter>
-            <span className="flex items-center gap-2">
-              <KbdGroup>
-                <Kbd>
-                  <ArrowUpIcon aria-hidden="true" />
-                </Kbd>
-                <Kbd>
-                  <ArrowDownIcon aria-hidden="true" />
-                </Kbd>
-              </KbdGroup>
-              {labels.searchNavigate}
-            </span>
-            <span className="flex items-center gap-2">
-              <Kbd>
-                <ArrowElbowDownLeftIcon aria-hidden="true" />
-              </Kbd>
-              {labels.searchOpen}
-            </span>
-            <span className="flex items-center gap-2">
-              <Kbd>Esc</Kbd>
-              {labels.searchClose}
-            </span>
-          </CommandFooter>
-        </Command>
-      </CommandDialogPopup>
-    </CommandDialog>
+    <>
+      {button}
+      {Dialog === null ? null : (
+        <Dialog
+          groups={groups}
+          labels={labels}
+          onOpenChange={setOpen}
+          onSelect={onSelect}
+          open={open}
+        />
+      )}
+    </>
   )
 }
 
 export function HeaderSearchShortcut(): ReactElement {
+  const modifier = useModifierKey()
   return (
-    <KbdGroup>
-      <Kbd>⌘</Kbd>
+    <KbdGroup aria-hidden="true">
+      <Kbd>{modifier}</Kbd>
       <Kbd>K</Kbd>
     </KbdGroup>
   )
