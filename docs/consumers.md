@@ -97,7 +97,7 @@ The `blocks` alias only needs to resolve when you install a block. When `helpers
 
 ## Blocks
 
-259 blocks. A block is installed and then edited. It lands in `blocks/<category>/<group>/<block>`, where the group is its name without the number, and is imported from its own folder:
+264 blocks. A block is installed and then edited. It lands in `blocks/<category>/<group>/<block>`, where the group is its name without the number, and is imported from its own folder:
 
 ```bash
 npx @tc96/cli add login-1 jobs-1
@@ -108,10 +108,11 @@ import { Login1 } from '@tc96/blocks/auth/login/login-1'
 import { Jobs1 } from '@tc96/blocks/application/jobs/jobs-1'
 ```
 
-### Application (11)
+### Application (16)
 
 - `approval-1` Approval Flow
 - `changelog-1` Version History
+- `content-editor-1` Content Editor · `content-editor-2` Wiki Page Editor · `content-editor-3` Contract Review Editor · `content-editor-4` Collaborative Editor · `content-editor-5` AI Writing Assistant Editor
 - `customer-conversation-1` Customer Support Inbox · `customer-conversation-2` Customer Support Inbox With Collapsible Panels
 - `flow-1` Automation Workflow Editor · `flow-2` AI Agent Tree Builder
 - `jobs-1` Recommended Jobs
@@ -149,25 +150,34 @@ import { Jobs1 } from '@tc96/blocks/application/jobs/jobs-1'
 
 ### Records (54)
 
-- `document-editor-1` Document Editor · `document-editor-2` Wiki Page Editor · `document-editor-3` Contract Review Editor · `document-editor-4` Collaborative Editor · `document-editor-5` AI Writing Assistant Editor
+Import them by kind, whatever the subject: `import { RecordDialogFinance8, RecordDialogTasks1 } from '@tc96/blocks/records/record-dialog'`. The other kinds are `records/record-group`, `records/record-preview`, `records/record-properties` and `records/record-single`.
+
 - `record-dialog-calendar-1` Calendar Event Dialog
 - `record-dialog-campaigns-1` Campaign Dialog · `record-dialog-campaigns-2` Ad Set Dialog · `record-dialog-campaigns-3` Ad Dialog · `record-dialog-campaigns-4` Lead Form Dialog
 - `record-dialog-contacts-1` Contact Dialog
 - `record-dialog-documents-1` Note Dialog · `record-dialog-documents-2` Page Dialog · `record-dialog-documents-3` Weblink Dialog
 - `record-dialog-finance-1` Finance Entry Dialog · `record-dialog-finance-2` Case Expense Dialog · `record-dialog-finance-3` Court Payout Dialog · `record-dialog-finance-4` Client Money Dialog · `record-dialog-finance-5` Payment Dialog · `record-dialog-finance-6` Statement Adjustment Dialog · `record-dialog-finance-7` Account Transfer Dialog · `record-dialog-finance-8` Quick Expense Dialog · `record-dialog-finance-9` House Agreement Dialog
-- `record-dialog-goals-1` Savings Goal Dialog · `record-dialog-goals-2` Goal Contribution Split Dialog
 - `record-dialog-leads-1` Lead Dialog
 - `record-dialog-legal-1` Legal Matter Dialog
-- `record-dialog-projects-1` Project Dialog · `record-dialog-projects-2` Project Date Change Dialog
-- `record-dialog-tasks-1` Task Dialog With Rows · `record-dialog-tasks-2` Inline Task Dialog
+- `record-dialog-tasks-1` Task Dialog With Rows
 - `record-group-activity-1` Record Activity
+- `record-group-associations-1` Record Associations
+- `record-group-contact-1` Record Contact
+- `record-group-files-1` Record Files
+- `record-group-info-1` Record Info
+- `record-group-properties-1` Record Properties
+- `record-group-schedule-1` Record Schedule
 - `record-preview-1` Stacked Record Preview · `record-preview-2` Tabbed Record Preview · `record-preview-3` Document Preview
+- `record-properties-agents-1` Agent Properties
 - `record-properties-calendar-1` Calendar Event Properties
+- `record-properties-campaigns-1` Campaign Properties
 - `record-properties-contacts-1` Contact Properties
 - `record-properties-documents-1` Note Properties
+- `record-properties-finance-1` Finance Entry Properties
 - `record-properties-leads-1` Lead Properties
 - `record-properties-legal-1` Legal Case Properties
 - `record-properties-projects-1` Project Properties
+- `record-properties-tasks-1` Task Properties
 - `record-single-agents-1` Agent Page
 - `record-single-campaigns-1` Campaign Page
 - `record-single-contacts-1` Person Page · `record-single-contacts-2` Company Page

@@ -30,9 +30,9 @@ true:
 | Dashboards | `dashboards` | watching one area of the business, as a whole page |
 | Summary | `summary` | reading the main numbers of one subject side by side, as a row of a dashboard |
 | Widgets | `widgets` | reading one subject at a glance, as a card of a dashboard |
-| Records | `records` | creating, editing or reading one record |
+| Records | `records` | creating, editing or reading one record; the editor of a free text is Application |
 | Data | `data` | working on a collection of records, on `Collection` |
-| Application | `application` | any other part of a page of the app |
+| Application | `application` | any other part of a page of the app, such as the editor of a text |
 
 Charts, Solutions and eCommerce are planned and enter with their first block.
 
@@ -55,13 +55,13 @@ needed fails the check until it leaves the list.
 | Rule | What the script compares |
 |---|---|
 | `BLOCK-03` | no import of another block |
-| `BLOCK-05` | the group in words is the page of the sidebar; a record dialog, the page of a record, the properties of a record, a settings screen, a dashboard, a summary and a widget show only their subject; the record groups share the page `Record Group` |
+| `BLOCK-05` | the group in words is the page of the sidebar; a settings screen, a dashboard, a summary and a widget show only their subject; the groups of a record share the page `Record Group`, `Record Properties`, `Record Dialog` or `Record Single` |
 | `BLOCK-07` | the name ends with a number |
 | `BLOCK-09` | component, props type, definition and parts, main file and story |
 | `BLOCK-24`, `BLOCK-25` | the folder, the story file and the page of the sidebar |
 | `BLOCK-11` | no `context` in the props |
 | `BLOCK-19` | a `shared` folder serves its own group or category |
-| `BLOCK-20` | no page below the one of the group, or of the subject its groups share |
+| `BLOCK-20` | no page below the one of the group, or of the page its groups share |
 | `BLOCK-26` | a title no other block has, and a description |
 | `BLOCK-27` | the group is not `card`, `list`, `table`, `grid`, `board`, `timeline`, `dashboard`, `stats` or `summary`, nor a state such as `empty-state`, `loading` or `error` |
 | `BLOCK-23` | no import of a navbar, app shell, sidebar or breadcrumb, and no `navbar` or `breadcrumbs` prop |
@@ -83,14 +83,12 @@ The catalog was not read block by block for this rule, so the list may grow.
 | `finance-widget-17` | what is left of the free money after the price |
 | `record-dialog-finance-1` | an income needs a contract or a case |
 | `record-dialog-finance-8`, `record-dialog-finance-9` | the part of each person in an expense |
-| `record-dialog-goals-1`, `record-dialog-goals-2` | the plan of a goal, and what no goal takes |
 
 `signup-6`, `reset-password-6`, `forgot-password-6` and `magic-link-6` are not
 exceptions: the gap before them stays, by `BLOCK-08`.
 
-Some numbers published before the foundation differ only in layout:
-`record-dialog-tasks-1` and `-2`, and part of Auth
-(`login-1`, `login-3`, `login-6`, `login-7`). They stay as separate blocks, by
+Some numbers published before the foundation differ only in layout, in Auth:
+`login-1`, `login-3`, `login-6` and `login-7`. They stay as separate blocks, by
 `BLOCK-08` (owner, 2026-12-22), and are not a model for a new number, which
 follows `BLOCK-10`.
 

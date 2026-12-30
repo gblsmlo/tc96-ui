@@ -1,7 +1,7 @@
 ---
 title: Blocks
 kind: foundation
-version: 2.13.0
+version: 2.14.0
 description: "What a block is, how it is named, when a new number is born, where it lives, what it promises and what a consumer may change, with the BLOCK-* rules. Read before adding, renaming, splitting or reviewing a block."
 origin: tc96-ui
 local-changes: []
@@ -62,15 +62,17 @@ A name is a group and a number: `Tasks2`, `RecordDialogTasks1`.
 
 - **`BLOCK-05` The group is the name without its number.** `record-dialog-tasks-1`
   belongs to the group `record-dialog-tasks`. The catalog sidebar shows the group
-  in full words, in the same singular or plural: `Document Editor`. An acronym
-  counts as a word: `CRM` is `crm`. A `record-dialog-<subject>`, a
-  `record-properties-<subject>`, a `record-single-<subject>`, a
-  `settings-<subject>`, a `<subject>-dashboard`, a `<subject>-summary` and a
-  `<subject>-widget` group show only the subject, `Records / Tasks`,
-  `Settings / Account`, `Dashboards / Finance`, `Summary / Finance` and
-  `Widgets / Finance`, and the story below keeps the full name,
-  `RecordDialogTasks1`. Every `record-group-<subject>` group shares one page,
-  `Records / Record Group`, with a story per block, `RecordGroupActivity1`.
+  in full words, in the same singular or plural: `Content Editor`. An acronym
+  counts as a word: `CRM` is `crm`. A `settings-<subject>`, a
+  `<subject>-dashboard`, a `<subject>-summary` and a `<subject>-widget` group
+  show only the subject, `Settings / Account`, `Dashboards / Finance`,
+  `Summary / Finance` and `Widgets / Finance`, and the story below keeps the full
+  name, `FinanceWidget1`. The groups of a record show only what they are: every
+  `record-group-<subject>` is on `Records / Record Group`, every
+  `record-properties-<subject>` on `Records / Record Properties`, every
+  `record-dialog-<subject>` on `Records / Record Dialog` and every
+  `record-single-<subject>` on `Records / Record Single`, with a story per
+  block, `RecordDialogTasks1`.
 - **`BLOCK-06` The name is unique without the category.** When the entity already
   names another group, the new group opens with what it does with that entity:
   `record-dialog-tasks` beside `tasks`, `finance-widget` beside `finance`. The
@@ -95,16 +97,18 @@ A name is a group and a number: `Tasks2`, `RecordDialogTasks1`.
 | Definition, parts or schema it exports | camelCase + role | `tasks2Definition` | `recordDialogTasks1Schema` |
 | Registry item | kebab-case | `tasks-2` | `record-dialog-tasks-1` |
 | Folder and main file | category, group, item | `data/tasks/tasks-2/tasks-2` | `records/record-dialog-tasks/record-dialog-tasks-1/record-dialog-tasks-1` |
-| Sidebar page | category, group in words | `Blocks/Data/Tasks` | `Blocks/Records/Tasks` |
+| Sidebar page | category, group in words | `Blocks/Data/Tasks` | `Blocks/Records/Record Dialog` |
 | Story | the component | `Tasks2` | `RecordDialogTasks1` |
 
 ## 3. Place in the catalog
 
 - **`BLOCK-24` Three levels, the same everywhere.** A block lives in
   `<category>/<group>/<block>`: in the source, in the stories, in the sidebar and
-  in the installed copy. No group has a level more or a level less. A category may
-  have an index, so its blocks are also imported from the category: Summary has one.
-  In an app, `tc96 add` writes it with the blocks installed there, and no other.
+  in the installed copy. No group has a level more or a level less. A category
+  may have an index, so its blocks are also imported from the category: Summary has
+  one. Records has one per kind, such as `records/record-dialog`, with the blocks of
+  every subject. In an app, `tc96 add` writes it with the blocks installed there,
+  and no other. A block never imports an index.
 - **`BLOCK-25` A category says what the block is for.** A block has one category,
   from the list the project registers. A category enters the list with its first
   block. A business domain (finance, legal) is a label of the catalog entry, never
@@ -173,9 +177,9 @@ is how a fix reaches every app.
   group share in the `shared` folder of the group; groups of one category, in
   that of the category. Code two categories need becomes a pattern, or a helper
   when it draws nothing.
-- **`BLOCK-20` One page per group, one visible story per block.** Groups that
-  `BLOCK-05` shortens to the same subject share its page: `Records / Tasks` has
-  `RecordDialogTasks1` and `RecordSingleTasks1`. Each
+- **`BLOCK-20` One page per group, one visible story per block.** The groups that
+  `BLOCK-05` puts on one page share it: `Records / Record Dialog` has
+  `RecordDialogTasks1` and `RecordDialogLeads1`. Each
   group keeps its story file. A block has no story of a state or a behavior and no `play`: its patterns
   prove those. A story of a layout stays out of the sidebar.
 - **`BLOCK-21` A block enters or leaves whole.** Its catalog
@@ -189,6 +193,14 @@ is how a fix reaches every app.
   none.
 
 ## 9. History
+
+### 2.14.0
+
+By ADR 0041, `BLOCK-05` puts the dialogs of a record on one page, the pages of a
+record on another and its properties on a third, as it did with the record groups,
+and `BLOCK-20` follows.
+By ADR 0042, the example of a group in full words is `Content Editor`.
+By ADR 0043, each kind of record has an index (`BLOCK-24`).
 
 ### 2.13.0
 

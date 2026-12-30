@@ -202,7 +202,6 @@ A block you already installed keeps working: nothing in your repository changes.
 | `marketing-1` | `campaigns-1` |
 | `record-dialog-3` | `record-dialog-leads-1` |
 | `record-dialog-4` | `record-dialog-contacts-1` |
-| `record-dialog-7` | `record-dialog-projects-1` |
 | `record-dialog-document-1` | `record-dialog-documents-1` |
 | `record-dialog-document-2` | `record-dialog-documents-2` |
 | `record-dialog-document-3` | `record-dialog-documents-3` |
@@ -210,7 +209,6 @@ A block you already installed keeps working: nothing in your repository changes.
 | `onboarding-2` | `onboarding-1` |
 | `onboarding-3` | `onboarding-1` |
 | `record-dialog-task-1` | `record-dialog-tasks-1` |
-| `record-dialog-task-2` | `record-dialog-tasks-2` |
 | `record-properties-calendar` | `record-properties-calendar-1` |
 | `record-properties-contacts` | `record-properties-contacts-1` |
 | `record-properties-leads` | `record-properties-leads-1` |
@@ -219,14 +217,19 @@ A block you already installed keeps working: nothing in your repository changes.
 | `record-properties-notes-1` | `record-properties-documents-1` |
 | `record-properties-projects` | `record-properties-projects-1` |
 | `revenue` | `revenue-1`, `revenue-2` |
-| `rich-text-editor-1` | `document-editor-1` |
-| `rich-text-editor-2` | `document-editor-2` |
-| `rich-text-editor-3` | `document-editor-3` |
-| `rich-text-editor-4` | `document-editor-4` |
-| `rich-text-editor-5` | `document-editor-5` |
+| `rich-text-editor-1` | `content-editor-1` |
+| `rich-text-editor-2` | `content-editor-2` |
+| `rich-text-editor-3` | `content-editor-3` |
+| `rich-text-editor-4` | `content-editor-4` |
+| `rich-text-editor-5` | `content-editor-5` |
 | `support` | `support-1`, `support-2` |
 | `tasks` | `tasks-1`, `tasks-2` |
 | `team` | `team-1` |
+| `document-editor-1` | `content-editor-1` |
+| `document-editor-2` | `content-editor-2` |
+| `document-editor-3` | `content-editor-3` |
+| `document-editor-4` | `content-editor-4` |
+| `document-editor-5` | `content-editor-5` |
 | `timeline-1` | `record-group-activity-1` |
 | `timeline-2` | `changelog-1` |
 | `timeline-3` | `approval-1` |
@@ -234,6 +237,14 @@ A block you already installed keeps working: nothing in your repository changes.
 | `record-activity-1` | `record-group-activity-1` |
 
 - `card-*` and `list-*` were named after a layout. Four of them repeated another block and point to it: `card-2`, `card-4`, `list-3` and `list-4`. The texts and props of the new block are its own.
+- `record-properties-contacts-1`, `-leads-1` and `-legal-1` have the properties of the page of the same record. Contact: `taxId` is new, `company` is a choice, and `owner` and `createdAt` left. Lead: `phone` is new, `amount` is money in cents, `origin` is `source`, and `status` and `createdAt` left. Legal: `plaintiff`, `defendant` and `contract` take the place of `lawsuit`, `client` and `dueDate`. To keep the old properties, pass them in `schema`. Installed copies do not change.
+- `record-dialog-goals-1` and `-2`, `record-dialog-projects-1` (`record-dialog-7` before) and `-2`, and `record-dialog-tasks-2` (`record-dialog-task-2` before) left the catalog with no new name. Installed copies do not change.
+- `record-dialog-leads-1`, `record-dialog-contacts-1`, `record-dialog-finance-8` and `record-dialog-finance-9` are built from a schema. The texts of the fields, their options and the buttons are in `schema` (`recordDialogLeads1Schema` and so on), not in `labels`. The lists of the app go in `options`, by property id: `people` is `options.ownerId`, `companies` and `roles` are `options.company` and `options.role`, and the `categories` of the expense are `options.categoryId`, each one an option with `label` and `value`. `titleAncestor` is a prop.
+  - Lead: the values are the same.
+  - Contact: `name` is `title`; `company`, `role`, `document` and `documentType` are `null` when empty. To let the person write a new company or job title, pass `onCreateOption`, which returns the value of the new option.
+  - Expense: `shared` is `owner`, `mine` or `house`. The currency is in the title of the schema.
+  - Expense and agreement: the save no longer returns `true` or `false`. Reject to keep the dialog open; its message shows.
+- The group `associations` takes the place of `contact` and `related` in `record-single-crm-1`, and of `people` in `record-single-contacts-2`: put each person in `groups.associations` with `section: 'contacts'`, beside the tasks (`tasks`) and the appointments (`appointments`). `onAdd` receives `associations` and the kind. Installed copies do not change.
 - `record-activity-1` (`timeline-1` before) is `record-group-activity-1`, with comments, answers, filters and a comment field. `events` is `entries`, where an event is an entry of `kind: 'action'` with `at` in ISO 8601 in place of `time`. It has no attachments and no status per event: build those with `ActivityGroup` and `ActivityItem` of `@tc96/ui`. Installed copies do not change.
 - `timeline-4` was the activity of `timeline-1` in a side panel: put `record-group-activity-1` in a `Sheet`. `onboarding-2` and `onboarding-3` were the steps of `onboarding-1` in a card and in a dialog.
 - The dashboards take `lowerIsBetter` in each item of `kpis`, not `trend`, and their labels have `firstPage`, `lastPage` and `trend`, not `pageOf`.
@@ -245,7 +256,8 @@ A block you already installed keeps working: nothing in your repository changes.
 - To move data: split each contact by `kind`, the people to `crm-1` and the companies to `crm-4`, and fill `company` in each lead. An installed copy of these blocks does not change until you install it again.
 - Every layout of a data block keeps its own grouping: a table with none has none again after the board. `state.groupBy` is the grouping of the layout on screen and `state.layoutGroupBy` keeps the others, so store both with the state.
 - The search of the data blocks reports `search` on submit and when emptied, not on every keystroke.
-- `document-editor-4` has no replay button: `replay` left its labels and the `room` it takes. The room of `createLocalRoom` still has `replay()`.
+- `document-editor-1` to `-5` are `content-editor-1` to `-5`, in Application. The component, its types and its folder follow the name: `DocumentEditor1` is `ContentEditor1`, in `application/content-editor/content-editor-1`. Nothing else changed.
+- `content-editor-4` has no replay button: `replay` left its labels and the `room` it takes. The room of `createLocalRoom` still has `replay()`.
 - An item with several new names was one block with several screens. Install the ones you use.
 - The component, its props type, the definition and the parts follow the new name: `Inventory`, `inventoryDefinition` and `inventoryParts` are `Inventory1`, `inventory1Definition` and `inventory1Parts` in `inventory-1`.
 - The Auth blocks keep their names and move into the folder of their group: `auth/login-1` is `auth/login/login-1`.

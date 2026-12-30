@@ -52,7 +52,6 @@ O registry tinha 175 itens: 124 ficam com o nome que têm, 28 mudam, 22 saem e 1
 | `stats-finance` | `stats-8` |
 | `record-dialog-3` (Leads) | `record-dialog-leads-1` |
 | `record-dialog-4` (Contacts) | `record-dialog-contacts-1` |
-| `record-dialog-7` (Projects) | `record-dialog-projects-1` |
 | `record-dialog-legal` | `record-dialog-legal-1` |
 | `record-dialog-task-1`, `-2` | `record-dialog-tasks-1`, `-2` |
 | `record-dialog-document-1` a `-3` | `record-dialog-documents-1` a `-3` |
@@ -122,7 +121,7 @@ Um pull request por fase; na fase 4, um por entidade.
 | # | Pergunta | Resposta do dono |
 | --- | --- | --- |
 | 1 | `Layout1` a `Layout5` e `SingleShell1` são só regiões vazias, como o App Shell. Saem do catálogo junto com ele? | sim, em 2026-12-22: saem na fase 3 (`BLOCK-02`) |
-| 2 | Alguns números já publicados diferem só no layout, contra `BLOCK-10`: `RecordDialogTask1` e `RecordDialogTask2`, `ViewSettings2` e `ViewSettings3`, e parte dos blocks de Auth (`Login1`, `Login3`, `Login6`, `Login7`). Ficam? | sim, em 2026-12-22: ficam, porque o número é permanente (`BLOCK-08`), e `BLOCK-10` vale para os novos |
+| 2 | Alguns números já publicados diferem só no layout, contra `BLOCK-10`: `ViewSettings2` e `ViewSettings3`, e parte dos blocks de Auth (`Login1`, `Login3`, `Login6`, `Login7`). Ficam? | sim, em 2026-12-22: ficam, porque o número é permanente (`BLOCK-08`), e `BLOCK-10` vale para os novos |
 | 3 | `Navbar1` a `Navbar12` são só a NavBar, uma parte da moldura. Saem do catálogo junto com os App Shells? O pattern `navbar` continua em `@tc96/ui` | sim, em 2026-12-22: saem na fase 3 e viram exemplos de construção em `Patterns/Navbar/Layouts` (`BLOCK-02`, `BLOCK-23`); o catálogo termina com 168 itens |
 | 4 | Os 22 blocks de Auth entram na pasta da entidade, como `auth/login/login-1`? O caminho instalado no consumidor muda junto | sim, em 2026-12-22: entram na fase 4 (`BLOCK-09`) |
 

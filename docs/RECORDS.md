@@ -51,9 +51,16 @@ source that `tc96 add` copies ([blocks.md](foundations/blocks.md), § 1).
 
 - Installing a block is not a step to use a pattern. `RecordPreview1`
   and `RecordPreview2` are thin wrappers that add default texts.
-- `RecordGroup` has no block for its fields, lists and numbers. Its ready
-  schemas are in [RECORD_GROUP_SCHEMAS.md](RECORD_GROUP_SCHEMAS.md), to copy into
-  the app. The activity of a record is a block, `RecordGroupActivity1` (§ 11).
+- `RecordGroup` has seven blocks: the properties of a record,
+  `RecordGroupProperties1`, with a schema per subject, its schedule,
+  `RecordGroupSchedule1`, its data (ID, dates, who created it),
+  `RecordGroupInfo1`, its documents, `RecordGroupFiles1`, its contact,
+  `RecordGroupContact1`, its associations, `RecordGroupAssociations1`, and its
+  activity, `RecordGroupActivity1` (§ 11). The grid of properties at the top of a
+  page has a block per subject on `RecordProperties`, such as
+  `RecordPropertiesContacts1`, with the schema the page of that record uses. The
+  other ready schemas are in
+  [RECORD_GROUP_SCHEMAS.md](RECORD_GROUP_SCHEMAS.md), to copy into the app.
 - One block serves many records. Another record is another schema, not another
   copy of the block.
 - What to change first in an installed block is `BLOCK-16`: its props, then the
@@ -69,9 +76,9 @@ Each pattern has two levels. Start with the schema.
 | `RecordPreview` | `defineRecordPreview` and `RecordPreviewView`, or `RecordPreviewContent` without the sheet | `RecordPreview`, `RecordPreviewBody`, `RecordPreviewCover` |
 | `RecordDialog` | `defineRecordDialog` and `RecordDialogForm` | `RecordDialog`, `RecordDialogHeadline`, the body shells, `useRecordDraft` |
 
-Compose by hand when the content is not a list of values, such as the chat
-history of `ChatConversation2` or the questions of `RecordDialogFinance8`. § 10
-lists what to try before that.
+A block of `records/` never composes a group or a dialog by hand (owner,
+2026-12-29; the two exceptions are in ADR 0041). Compose by hand only when the content is not a list of values, such
+as the chat history of `ChatConversation2`. § 10 lists what to try before that.
 
 ## 4. Where each layer uses them
 
@@ -186,6 +193,9 @@ export function MatterGroup({
 - `money` is in cents, or `null`. `email` and `phone` hold one value, a string
   or `null`; the phone is in E.164 (`+5511987654321`).
 - A `select` with a long list takes `searchable: true`.
+- In a dialog and in `defineRecordProperties`, an `email` or a `phone` with
+  `multiple: true` holds a list, and a `select` with `display: 'choices'` shows
+  its options as buttons, for a question with a few answers.
 - A `text` of a group with `multiline: true` shows the whole text under its
   label, with its line breaks. It is read-only.
 - Without `onValueChange` the whole group is read-only. `readOnly` in a field
@@ -340,6 +350,9 @@ export function MatterDialog({
   between the headline and `children`.
 - `groups` in the schema turns a long form into steps. A rule across fields goes
   in `validate`.
+- A `searchable` select takes a new option with `onCreateOption`, by property id:
+  it receives the searched text and returns the value of the option, which the
+  form picks. The command is named by `displayLabels.select.create`.
 - To add, change or remove properties of a block's dialog, extend its schema with
   `extendRecordDialog` and pass the result in `schema`.
 
@@ -355,6 +368,10 @@ export function MatterDialog({
 | options of an item action | `options`, by action | `groups.<section>.options` | none |
 | add, filter, view all, open an item | a handler of the view | a handler in `groups.<section>` | none |
 
+- `RecordProperties` and its `record-properties-<subject>-1` blocks follow the
+  columns above: the schema has the names, the order, the types and what each
+  property allows (`copyable`, `link`, `hideEmpty`, `readOnly`), `displayLabels`
+  the texts inside a value, and `labels` only the name of a value that loads.
 - Options in the prop win over the options in the schema. Fixed options, such as
   a status, stay in the schema.
 - In `labels`, the schema wins over the prop. In `texts`, the prop wins over the
@@ -376,7 +393,7 @@ Take the first row that solves the case.
 | a field exists for some records | in a group, leave it out of `value`; in a dialog, use `visibleWhen` when another property decides it, or build the schema in a function when the app decides it |
 | a list item has a checkbox, an avatar or work in progress | `checked`, `person` or `pending` in the item |
 | an item action chooses one value, such as a status | `options` in the action, `actionValues` in the item |
-| a list has parts with a title | `sections` in the schema, `section` in the item |
+| a list has parts with a title | `sections` in the schema, `section` in the item; `collapsible: false` in a section takes its chevron out |
 | a list loads more, or ends with a message | `footer` in `RecordGroupView`; its button is `variant="secondary"` |
 | files in a group | the group has no such kind: use a `slot` in a preview, or compose a `RecordGroupRow` with `FilesProperty` |
 | a list item of a preview opens a route of the app's router | leave `href` out and navigate in `onItemOpen`; for a real link, mount a `RecordGroupView` with `renderLink` in a `slot` |
