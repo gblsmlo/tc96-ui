@@ -4,6 +4,8 @@ import { PageScrollArea } from '../../components/page-scroll-area'
 import { PageFrame, type PageFrameProps } from '../page-frame/page-frame'
 
 export interface SingleShellProps {
+  /** Accessible name of the record, which tells one `article` from another. */
+  'aria-label'?: string
   /** Body of the record; each child is stacked, in a column with a readable line length. */
   children: ReactNode
   /** Extra classes merged into the root container. */
@@ -14,7 +16,7 @@ export interface SingleShellProps {
   header: ReactNode
   /** The columns the header spans. `content` lets the sidebar start at the top; `full` crosses the sidebar. Defaults to `content`. */
   headerSpan?: 'full' | 'content'
-  /** Record groups beside the body; rendered only when passed. */
+  /** Record groups beside the body, stacked 8px apart; rendered only when passed. */
   sidebar?: ReactNode
   /** The side the sidebar sits on. Defaults to `right`. */
   sidebarSide?: 'left' | 'right'
@@ -25,11 +27,12 @@ export interface SingleShellProps {
 }
 
 /**
- * The page of one record: a header, the body and an optional sidebar, inside a centered container.
+ * The page of one record: a header, the body and an optional sidebar, inside a centered container. It is an `article` that takes the height its parent leaves, so it needs no element around it.
  * The container takes 80% of its parent, between 73.5rem and 90rem, and the body stays at most `max-w-2xl` wide so its lines stay readable, at least 40px from the sidebar.
  * Mount it in the app shell with `padded={false}`. With `scrollArea={false}` the body and the sidebar scroll and the header stays; with the default scroll area the whole page scrolls.
  */
 export function SingleShell({
+  'aria-label': ariaLabel,
   children,
   className,
   footer,
@@ -40,7 +43,8 @@ export function SingleShell({
   sidebarWhenNarrow,
 }: Readonly<SingleShellProps>): ReactElement {
   return (
-    <div
+    <article
+      aria-label={ariaLabel}
       className={cn(
         'mx-auto flex min-h-0 w-full max-w-[clamp(73.5rem,80%,90rem)] flex-1 flex-col px-4 py-4 md:px-6 lg:px-10',
         className,
@@ -53,7 +57,7 @@ export function SingleShell({
         header={<div className="flex flex-col gap-4">{header}</div>}
         headerSpan={headerSpan}
         sidebar={
-          sidebar ? <div className="flex flex-col gap-4">{sidebar}</div> : null
+          sidebar ? <div className="flex flex-col gap-2">{sidebar}</div> : null
         }
         sidebarSide={sidebarSide}
         sidebarWhenNarrow={sidebarWhenNarrow}
@@ -62,6 +66,6 @@ export function SingleShell({
           <div className="flex max-w-2xl flex-col gap-4">{children}</div>
         </PageScrollArea>
       </PageFrame>
-    </div>
+    </article>
   )
 }
