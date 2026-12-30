@@ -57,10 +57,8 @@ export interface CollectionCellProps<D, TOptions = undefined> {
   marks: ReactNode
 }
 
-/** What `Collection` resolves for one record outside the tables, the same for every definition: `CollectionListRow` and `CollectionCard` draw it. */
+/** What `Collection` resolves for one record outside the tables, the same for every definition: `CollectionListRow`, `CollectionKanbanCard` and `CollectionGalleryCard` draw it. */
 export interface CollectionRecordView {
-  /** The layout that draws the record. */
-  layout: RendererLayout
   /** The text of the field `record.label` names. */
   title: string
   /** The accessible name of the control that opens the record, `texts.openRecord` with the title. */

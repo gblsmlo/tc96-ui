@@ -1,6 +1,6 @@
 'use client'
 
-import { CollectionCard } from '@tc96/patterns/collection/composition/collection-record/collection-card'
+import { CollectionKanbanCard } from '@tc96/patterns/collection/composition/collection-record/collection-kanban-card'
 import { CollectionListRow } from '@tc96/patterns/collection/composition/collection-record/collection-list-row'
 import type { CollectionRecordProps } from '@tc96/patterns/collection/parts'
 import { TasksCompleteToggle } from './tasks-cells'
@@ -30,5 +30,5 @@ export function TasksKanbanCard(props: TasksRecordProps) {
   const kind = visibleColumns.includes('kind')
     ? catalogs.kinds?.find((item) => item.id === record.kindId)
     : undefined
-  return <CollectionCard {...props} caption={kind?.label} />
+  return <CollectionKanbanCard {...props} caption={kind?.label} />
 }

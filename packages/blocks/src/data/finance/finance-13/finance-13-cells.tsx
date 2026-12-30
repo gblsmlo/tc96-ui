@@ -6,7 +6,7 @@ import {
   ThumbsDownIcon,
   ThumbsUpIcon,
 } from '@phosphor-icons/react'
-import { CollectionCard } from '@tc96/patterns/collection/composition/collection-record/collection-card'
+import { CollectionKanbanCard } from '@tc96/patterns/collection/composition/collection-record/collection-kanban-card'
 import type {
   CollectionCellProps,
   CollectionKanbanGroupProps,
@@ -285,7 +285,7 @@ export function PurchaseWishKanbanCard(
   const { options, record, report, texts } = props
   const voted = record.canVote || record.votesFor + record.votesAgainst > 0
   return (
-    <CollectionCard
+    <CollectionKanbanCard
       {...props}
       caption={options.formatAmount(record.priceCents)}
       footer={

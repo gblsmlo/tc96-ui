@@ -15,7 +15,7 @@
       "from": "@tc96/primitives/icon-frame"
     },
     {
-      "id": "CollectionCard",
+      "id": "CollectionKanbanCard",
       "from": "@tc96/patterns"
     }
   ],
@@ -34,7 +34,7 @@
     },
     {
       "parent": "Campaigns1",
-      "child": "CollectionCard",
+      "child": "CollectionKanbanCard",
       "slot": "children",
       "cardinality": "many"
     }

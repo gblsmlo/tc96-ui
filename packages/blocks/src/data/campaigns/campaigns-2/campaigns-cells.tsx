@@ -1,5 +1,5 @@
 import { FolderIcon, ImageIcon, SquaresFourIcon } from '@phosphor-icons/react'
-import { CollectionCard } from '@tc96/patterns/collection/composition/collection-record/collection-card'
+import { CollectionKanbanCard } from '@tc96/patterns/collection/composition/collection-record/collection-kanban-card'
 import type {
   CollectionCellProps,
   CollectionRecordProps,
@@ -325,7 +325,7 @@ export function MetaCampaignCard(
   const { options, record, subRecords, texts } = props
   const adSets = record.children ?? []
   return (
-    <CollectionCard
+    <CollectionKanbanCard
       {...props}
       caption={
         subRecords

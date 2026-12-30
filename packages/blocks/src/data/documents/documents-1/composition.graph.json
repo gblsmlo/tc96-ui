@@ -19,7 +19,7 @@
       "from": "@tc96/primitives/icon-frame"
     },
     {
-      "id": "CollectionCard",
+      "id": "CollectionGalleryCard",
       "from": "@tc96/patterns"
     },
     {
@@ -52,7 +52,7 @@
     },
     {
       "parent": "Documents1",
-      "child": "CollectionCard",
+      "child": "CollectionGalleryCard",
       "slot": "children",
       "cardinality": "one"
     },

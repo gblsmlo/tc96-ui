@@ -7,7 +7,8 @@ const { cleanup, fireEvent, render, screen, within } =
   await import('@testing-library/react')
 const {
   Collection,
-  CollectionCard,
+  CollectionGalleryCard,
+  CollectionKanbanCard,
   CollectionListRow,
   CollectionTitle,
   collectionType,
@@ -59,8 +60,8 @@ const parts = defineCollectionParts(definition, {
     owner: ({ record }) => record.owner,
   },
   records: {
-    gallery: CollectionCard,
-    kanban: CollectionCard,
+    gallery: CollectionGalleryCard,
+    kanban: CollectionKanbanCard,
     list: CollectionListRow,
   },
 })
@@ -140,8 +141,7 @@ test('the gallery selects nothing', async () => {
   expect(within(open).queryByRole('checkbox')).toBeNull()
 })
 
-const card: ComponentProps<typeof CollectionCard> = {
-  layout: 'kanban',
+const card: ComponentProps<typeof CollectionKanbanCard> = {
   marks: null,
   openLabel: 'Open Task',
   rowMenu: null,
@@ -150,14 +150,18 @@ const card: ComponentProps<typeof CollectionCard> = {
 }
 
 test('the footer takes the place of the sub-records count, and null leaves both out', () => {
-  const { rerender } = render(<CollectionCard {...card} subRecords="1/3" />)
+  const { rerender } = render(
+    <CollectionKanbanCard {...card} subRecords="1/3" />,
+  )
   expect(screen.getByText('1/3')).toBeDefined()
 
-  rerender(<CollectionCard {...card} footer="Archived" subRecords="1/3" />)
+  rerender(
+    <CollectionKanbanCard {...card} footer="Archived" subRecords="1/3" />,
+  )
   expect(screen.queryByText('1/3')).toBeNull()
   expect(screen.getByText('Archived')).toBeDefined()
 
-  rerender(<CollectionCard {...card} footer={null} subRecords="1/3" />)
+  rerender(<CollectionKanbanCard {...card} footer={null} subRecords="1/3" />)
   expect(screen.queryByText('1/3')).toBeNull()
 })
 

@@ -98,7 +98,6 @@ import type {
   CollectionKanbanGroupProps,
   CollectionProps,
   CollectionRecordRenderer,
-  CollectionRecordView,
   CollectionRun,
   CollectionSlot,
   CollectionSlotProps,
@@ -863,7 +862,7 @@ export function Collection<
     const renderWith =
       (
         Part: CollectionRecordRenderer<D, TOptions>,
-        layout: CollectionRecordView['layout'],
+        layout: 'calendar' | 'gallery' | 'kanban' | 'list',
       ) =>
       (
         record: CollectionRow<D>,
@@ -887,7 +886,6 @@ export function Collection<
             groupBy={groupBy}
             icons={icons}
             labels={labels}
-            layout={layout}
             locale={locale}
             marks={marksOf(record)}
             openLabel={formatCollectionText(resolved.openRecord, { label })}

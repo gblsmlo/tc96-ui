@@ -1,6 +1,6 @@
 import { MegaphoneIcon } from '@phosphor-icons/react'
 import { formatDate, formatDateRange } from '@tc96/core/helpers/date'
-import { CollectionCard } from '@tc96/patterns/collection/composition/collection-record/collection-card'
+import { CollectionKanbanCard } from '@tc96/patterns/collection/composition/collection-record/collection-kanban-card'
 import type {
   CollectionCellProps,
   CollectionRecordProps,
@@ -197,7 +197,7 @@ export function MarketingCampaignCard(
   >,
 ) {
   return (
-    <CollectionCard
+    <CollectionKanbanCard
       {...props}
       caption={props.record.code}
       leading={<PlatformMark platform={props.record.platform} />}

@@ -13,7 +13,8 @@ import {
   type CalendarViewMode,
   Collection,
   type CollectionCalendarRecordProps,
-  CollectionCard,
+  CollectionGalleryCard,
+  CollectionKanbanCard,
   type CollectionCellProps,
   CollectionListRow,
   type CollectionRecordProps,
@@ -95,7 +96,7 @@ type EntryRecordProps = CollectionRecordProps<
 function EntryCard(props: EntryRecordProps) {
   const { record, visibleColumns } = props
   return (
-    <CollectionCard
+    <CollectionGalleryCard
       {...props}
       caption={visibleColumns.includes('owner') ? record.owner : null}
     />
@@ -161,7 +162,7 @@ const entriesParts = defineCollectionParts<
   records: {
     calendar: EntryCalendarChip,
     gallery: EntryCard,
-    kanban: CollectionCard,
+    kanban: CollectionKanbanCard,
     list: CollectionListRow,
   },
   slots: { toolbarStart: PeriodControl },
@@ -192,7 +193,8 @@ const meta = preview.meta({
     layout: 'padded',
   },
   subcomponents: {
-    CollectionCard,
+    CollectionGalleryCard,
+    CollectionKanbanCard,
     CollectionListRow,
     CollectionSearchField,
     CollectionTitle,

@@ -1,6 +1,6 @@
 'use client'
 
-import { CollectionCard } from '@tc96/patterns/collection/composition/collection-record/collection-card'
+import { CollectionKanbanCard } from '@tc96/patterns/collection/composition/collection-record/collection-kanban-card'
 import type { CollectionRecordProps } from '@tc96/patterns/collection/parts'
 import type { projectsTasksDefinition } from './projects-tasks-definition'
 import type { ProjectsTasksPartsOptions } from './types'
@@ -12,5 +12,5 @@ export function ProjectsTasksKanbanCard(
     ProjectsTasksPartsOptions
   >,
 ) {
-  return <CollectionCard {...props} caption={props.record.description} />
+  return <CollectionKanbanCard {...props} caption={props.record.description} />
 }

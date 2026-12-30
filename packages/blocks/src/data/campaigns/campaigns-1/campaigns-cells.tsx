@@ -1,6 +1,6 @@
 import { IconFrame } from '@tc96/primitives/icon-frame'
 import { defineStatusAppearance } from '@tc96/primitives/lib/vocabulary'
-import { CollectionCard } from '@tc96/patterns/collection/composition/collection-record/collection-card'
+import { CollectionKanbanCard } from '@tc96/patterns/collection/composition/collection-record/collection-kanban-card'
 import type {
   CollectionCellProps,
   CollectionRecordProps,
@@ -261,7 +261,7 @@ export function CampaignCard(
   >,
 ) {
   return (
-    <CollectionCard
+    <CollectionKanbanCard
       {...props}
       caption={props.record.description}
       leading={<ProviderMark record={props.record} texts={props.texts} />}

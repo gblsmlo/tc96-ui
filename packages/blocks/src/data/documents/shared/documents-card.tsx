@@ -1,7 +1,7 @@
 'use client'
 
 import { CollectionCaption } from '@tc96/patterns/collection/composition/collection-record/collection-caption'
-import { CollectionCard } from '@tc96/patterns/collection/composition/collection-record/collection-card'
+import { CollectionGalleryCard } from '@tc96/patterns/collection/composition/collection-record/collection-gallery-card'
 import type { CollectionRecordRenderer } from '@tc96/patterns/collection/parts'
 import { Text } from '@tc96/primitives/text'
 import {
@@ -28,7 +28,7 @@ export const DocumentsCard: CollectionRecordRenderer<
   const { record, texts } = props
   const detail = detailOf(record)
   return (
-    <CollectionCard
+    <CollectionGalleryCard
       {...props}
       caption={
         <span className="flex min-w-0 items-center gap-1">

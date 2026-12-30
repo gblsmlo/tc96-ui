@@ -2,7 +2,7 @@
 
 import { StatusBadge } from '@tc96/patterns/status-badge/components/status-badge'
 import { createAmountFormatter } from '@tc96/core/helpers/format'
-import { CollectionCard } from '@tc96/patterns/collection/composition/collection-record/collection-card'
+import { CollectionKanbanCard } from '@tc96/patterns/collection/composition/collection-record/collection-kanban-card'
 import type {
   CollectionCatalogOption,
   CollectionRecordView,
@@ -447,7 +447,7 @@ export function LegalKanbanCard({
   const { groupBy, labels, record, texts, visibleColumns } = props
   const grouped = groupBy === null ? undefined : groupColumns[groupBy]
   return (
-    <CollectionCard
+    <CollectionKanbanCard
       {...props}
       fields={visibleColumns.map((id) => {
         const Cell = cells[id] as ComponentType<LegalCardProps> | undefined
