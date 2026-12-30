@@ -1,5 +1,5 @@
 import {
-  createSelectColumn,
+  createDataGridSelectColumn,
   type DataGridColumnDef,
   type DataTableAggregations,
   type DataTableColumnDef,
@@ -161,7 +161,7 @@ export function PriorityField({
 export const createDataGridColumns = (
   onChange: UpdateTask,
 ): DataGridColumnDef<Task>[] => [
-  createSelectColumn<Task>(dataGridSelectColumnPtBr),
+  createDataGridSelectColumn<Task>(dataGridSelectColumnPtBr),
   {
     accessorKey: 'title',
     enableHiding: false,

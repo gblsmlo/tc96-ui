@@ -51,11 +51,11 @@ describe('the collection definition names its own loading', () => {
     const view = render(<Screen items={[]} loading loadingLabel={notes} />)
     await waitFor(() =>
       expect(
-        view.container.querySelector('[data-slot="list-view"]'),
+        view.container.querySelector('[data-slot="data-list"]'),
       ).not.toBeNull(),
     )
 
-    const labels = skeletonLabels(view.container, 'list-view')
+    const labels = skeletonLabels(view.container, 'data-list')
     expect(labels.length).toBeGreaterThan(0)
     expect(new Set(labels)).toEqual(new Set([notes]))
   })
@@ -141,11 +141,11 @@ describe('the collection definition names its own loading', () => {
     )
     await waitFor(() =>
       expect(
-        view.container.querySelector('[data-slot="list-view"]'),
+        view.container.querySelector('[data-slot="data-list"]'),
       ).not.toBeNull(),
     )
 
-    expect(new Set(skeletonLabels(view.container, 'list-view'))).toEqual(
+    expect(new Set(skeletonLabels(view.container, 'data-list'))).toEqual(
       new Set(['Carregando tarefas']),
     )
   })

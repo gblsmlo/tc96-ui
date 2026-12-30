@@ -30,7 +30,7 @@ describe('CollectionLayoutOutlet reload rule', () => {
     expect(wrapper?.classList.contains('opacity-60')).toBe(true)
     expect(view.container.textContent).toContain('Primeiro item')
     expect(
-      view.container.querySelectorAll('[data-slot="list-view"] output').length,
+      view.container.querySelectorAll('[data-slot="data-list"] output').length,
     ).toBe(0)
     expect(
       view.container.querySelector(
@@ -50,13 +50,13 @@ describe('CollectionLayoutOutlet reload rule', () => {
     const view = render(<Screen items={[]} loading />)
     await waitFor(() =>
       expect(
-        view.container.querySelector('[data-slot="list-view"]'),
+        view.container.querySelector('[data-slot="data-list"]'),
       ).not.toBeNull(),
     )
 
     expect(
       view.container
-        .querySelector('[data-slot="list-view"]')
+        .querySelector('[data-slot="data-list"]')
         ?.getAttribute('aria-busy'),
     ).toBe('true')
     expect(

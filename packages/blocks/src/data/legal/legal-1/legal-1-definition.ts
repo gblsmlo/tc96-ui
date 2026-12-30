@@ -21,10 +21,10 @@ export const legal1Definition = defineCollection({
   layouts: { datatable: true, kanban: { groupBy: 'stage' } },
   views: { items: legalMatterViews, saved: true },
   columns: [
-    { id: 'title', size: 320, loading: 'title' },
+    { id: 'title', sort: 'title', size: 320, loading: 'title' },
     { id: 'kind', size: 130, hideable: true, icon: 'type' },
     { id: 'number', size: 260, hideable: true, icon: 'number' },
-    { id: 'phase', size: 180, hideable: true, icon: 'phase' },
+    { id: 'phase', sort: 'phase', size: 180, hideable: true, icon: 'phase' },
     {
       id: 'clients',
       size: 220,
@@ -34,6 +34,7 @@ export const legal1Definition = defineCollection({
     },
     {
       id: 'owner',
+      sort: 'owner',
       size: 190,
       loading: 'avatar',
       hideable: true,

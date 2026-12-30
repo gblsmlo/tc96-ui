@@ -74,7 +74,7 @@ The map is JSON, one entry per scope that needs more than derivation:
 ```json
 {
   "collection": {
-    "dependents": ["calendar", "data-grid", "data-table", "gallery", "kanban", "list-view"],
+    "dependents": ["calendar", "data-grid", "data-table", "gallery", "kanban", "data-list"],
     "watch": {
       "story": "apps/storybook/src/patterns/collection/behavior.stories.tsx",
       "source": "packages/ui/src/patterns/collection/composition/collection-frame.tsx",

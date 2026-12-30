@@ -24,9 +24,15 @@ export const finance6Definition = defineCollection({
   columns: [
     { id: 'title', size: 280, loading: 'title' },
     { id: 'progress', size: 170, hideable: true, icon: 'installment' },
-    { id: 'amount', size: 150, icon: 'amount' },
-    { id: 'remaining', size: 150, hideable: true, icon: 'amount' },
-    { id: 'ends', size: 140, hideable: true, icon: 'date' },
+    { id: 'amount', sort: 'amount', size: 150, icon: 'amount' },
+    {
+      id: 'remaining',
+      sort: 'remaining',
+      size: 150,
+      hideable: true,
+      icon: 'amount',
+    },
+    { id: 'ends', sort: 'ends', size: 140, hideable: true, icon: 'date' },
   ],
   sorts: ['ends', 'amount', 'remaining'],
   filters: { card: { options: 'cards', icon: 'account' } },

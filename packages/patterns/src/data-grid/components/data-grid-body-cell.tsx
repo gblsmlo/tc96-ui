@@ -8,7 +8,7 @@ import { memo } from 'react'
 import { CELL_INSET_CLASS } from '../../layout-shared/lib/layout-metrics'
 import type { CellInteractions } from '../hooks/use-data-grid-cell-events'
 import type { ColumnLayout } from '../lib/column-layout'
-import { CELL_DENSITY } from '../lib/constants'
+import { CELL_ALIGN, CELL_DENSITY } from '../lib/constants'
 import type {
   DataGridFeatures,
   DataGridTableMeta,
@@ -54,6 +54,7 @@ function DataGridBodyCellView<TData extends RowData>({
         'group-data-[state=selected]:data-[selected=true]:bg-[color-mix(in_srgb,var(--background),var(--color-black)_8%)] dark:group-data-[state=selected]:data-[selected=true]:bg-[color-mix(in_srgb,var(--background),var(--color-white)_8%)]',
         CELL_INSET_CLASS,
         CELL_DENSITY[density],
+        CELL_ALIGN[cell.column.columnDef.meta?.align ?? 'start'],
         isTitle && 'font-medium',
       )}
       data-column-id={columnId}

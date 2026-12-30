@@ -17,6 +17,8 @@ import { fn } from 'storybook/test'
 import preview from '../../../.storybook/preview'
 import { propertyLabels } from '../../config/vocabulary.ts'
 import {
+  comparePriority,
+  compareStatus,
   dueOf,
   moveDue,
   personOptions,
@@ -130,6 +132,7 @@ const createColumns = (onChange: UpdateTask): DataTableColumnDef<Task>[] => [
     header: propertyLabels.status,
     meta: { label: propertyLabels.status },
     size: 160,
+    sortFn: (a, b) => compareStatus(a.original, b.original),
   },
   {
     accessorKey: 'priority',
@@ -146,7 +149,8 @@ const createColumns = (onChange: UpdateTask): DataTableColumnDef<Task>[] => [
     ),
     header: propertyLabels.priority,
     meta: { label: propertyLabels.priority },
-    size: 140,
+    size: 160,
+    sortFn: (a, b) => comparePriority(a.original, b.original),
   },
   {
     accessorKey: 'assigneeId',
@@ -165,6 +169,7 @@ const createColumns = (onChange: UpdateTask): DataTableColumnDef<Task>[] => [
     size: 180,
   },
   {
+    accessorFn: dueOf,
     cell: ({ row: { original: task } }) => (
       <DateProperty
         allowClear={false}

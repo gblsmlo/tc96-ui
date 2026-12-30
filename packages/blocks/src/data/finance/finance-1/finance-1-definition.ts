@@ -30,7 +30,7 @@ export const finance1Definition = defineCollection({
   columns: [
     { id: 'title', size: 320, loading: 'title' },
     { id: 'feeType', size: 170, hideable: true, icon: 'feeType' },
-    { id: 'client', size: 200, hideable: true, icon: 'client' },
+    { id: 'client', sort: 'client', size: 200, hideable: true, icon: 'client' },
     { id: 'case', size: 220, hideable: true, icon: 'case' },
     {
       id: 'owner',
@@ -41,7 +41,7 @@ export const finance1Definition = defineCollection({
     },
     { id: 'account', size: 190, hideable: true, icon: 'account' },
     { id: 'category', size: 180, hideable: true, icon: 'category' },
-    { id: 'due', size: 140, hideable: true, icon: 'due' },
+    { id: 'due', sort: 'due', size: 140, hideable: true, icon: 'due' },
     {
       id: 'situation',
       size: 160,
@@ -49,7 +49,7 @@ export const finance1Definition = defineCollection({
       icon: 'status',
       loading: 'badge',
     },
-    { id: 'amount', size: 150, hideable: true, icon: 'amount' },
+    { id: 'amount', sort: 'amount', size: 150, hideable: true, icon: 'amount' },
   ],
   sorts: ['due', 'amount', 'updated', 'client'],
   filters: {

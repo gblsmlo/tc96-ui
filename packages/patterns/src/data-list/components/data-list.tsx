@@ -16,6 +16,7 @@ import {
   useRef,
   useState,
 } from 'react'
+import { useLatestCallback } from '../../layout-shared/hooks/use-latest-callback'
 import { useLoadingRowCount } from '../../layout-shared/hooks/use-loading-row-count'
 import {
   scrollbarInsetStyle,
@@ -33,31 +34,35 @@ import type {
   CollectionRecords,
 } from '../../layout-shared/types/collection-records'
 import type { CollectionViewStatusProps } from '../../layout-shared/types/view-status'
-import { ListGroup, type ListGroupActions } from './list-group'
-import { ListRowHeadingLevelContext } from './list-row'
 import {
-  ListRowSkeleton,
-  type ListRowSkeletonAnatomy,
-} from './list-row-skeleton'
+  type DataListColumnSizing,
+  DataListColumnSizingContext,
+} from './data-list-column-sizing'
+import { DataListGroup, type DataListGroupActions } from './data-list-group'
+import { DataListRowHeadingLevelContext } from './data-list-row'
 import {
-  type ListViewColumn,
-  ListViewColumnsHeader,
-  type ListViewHeaderSelectProps,
-  listViewIconStart,
-  listViewLabelStart,
-} from './list-view-header'
+  DataListRowSkeleton,
+  type DataListRowSkeletonAnatomy,
+} from './data-list-row-skeleton'
 import {
-  ListViewItem,
-  type ListViewTree,
-  ListViewTreeContext,
-} from './list-view-item'
+  type DataListColumn,
+  DataListColumnsHeader,
+  type DataListHeaderSelectProps,
+  dataListIconStart,
+  dataListLabelStart,
+} from './data-list-header'
+import {
+  DataListItem,
+  type DataListTree,
+  DataListTreeContext,
+} from './data-list-item'
 
-export type { ListViewColumn }
+export type { DataListColumn }
 
-/** Props of `ListView`. */
-export interface ListViewProps<
+/** Props of `DataList`. */
+export interface DataListProps<
   TRecord,
-> extends CollectionViewStatusProps<ListRowSkeletonAnatomy> {
+> extends CollectionViewStatusProps<DataListRowSkeletonAnatomy> {
   /** The collection definition with its records and groupings. */
   collection: CollectionRecords<TRecord>
   /**
@@ -83,27 +88,27 @@ export interface ListViewProps<
   /** Header actions of a group. */
   getGroupActions?: (
     group: CollectionGroup<TRecord>,
-  ) => ListGroupActions | undefined
+  ) => DataListGroupActions | undefined
   /** Accessible name of the group collapse button. */
   getGroupToggleLabel?: (group: string, collapsed: boolean) => string
   /** A ready header; wins over `columns`. */
   header?: ReactNode
   /** Header columns. The first one without `className` takes `min-w-80 flex-1`. */
-  columns?: readonly ListViewColumn[]
+  columns?: readonly DataListColumn[]
   /** Renders a selection checkbox in the header, before the first column. */
-  selection?: ListViewHeaderSelectProps
+  selection?: DataListHeaderSelectProps
   /** `null` reads the collection as a flat list, with no group header or collapse. */
   grouping: CollectionGroupingId | null
   /** Called with the effective collapsed group ids. */
   onCollapsedGroupIdsChange?: (groupIds: readonly string[]) => void
   /** Replaces the group title. */
   renderGroupTitle?: (group: CollectionGroup<TRecord>) => ReactNode
-  /** Returns the row of a record, usually built from the `ListRow` parts. */
+  /** Returns the row of a record, usually built from the `DataListRow` parts. */
   renderRecord: (record: TRecord) => ReactNode
   /**
    * The sub-records of a record, drawn through `renderRecord` right under it
    * while it is expanded, at any depth. A row shows its toggle only where it
-   * places `ListRowExpandToggle`. Sub-records are not counted in the group.
+   * places `DataListRowExpandToggle`. Sub-records are not counted in the group.
    */
   getSubRecords?: (record: TRecord) => readonly TRecord[] | undefined
   /** Controlled keys of the expanded records. */
@@ -112,9 +117,28 @@ export interface ListViewProps<
   defaultExpandedIds?: readonly string[]
   /** Called with the next expanded keys when a toggle is pressed. */
   onExpandedIdsChange?: (ids: readonly string[]) => void
+  /** Header edges resize columns, all but the first, which takes the remaining width. A row field follows its column with `columnId`. Defaults to false. */
+  enableColumnResizing?: boolean
+  /** Controlled width in pixels of each resized column, by column id. */
+  columnSizing?: DataListColumnSizing
+  /** Initial widths when uncontrolled. */
+  defaultColumnSizing?: DataListColumnSizing
+  /** Called with every resized width when a column is resized. */
+  onColumnSizingChange?: (columnSizing: DataListColumnSizing) => void
+  /** Accessible name of a column's resize handle, given the column label. Defaults to `Resize column {label}`. */
+  getResizeLabel?: (columnLabel: string) => string
+  /** Class on the list wrapper. */
+  className?: string
+  /** Accessible name of the list; with it the wrapper is a `region`. */
+  'aria-label'?: string
   /** Accessible name of the expand toggle. Defaults to `Expand {label}` and `Collapse {label}` with the record label. */
   getExpandToggleLabel?: (record: TRecord, expanded: boolean) => string
 }
+
+const NO_COLUMN_SIZING: DataListColumnSizing = {}
+
+const defaultResizeLabel = (columnLabel: string) =>
+  `Resize column ${columnLabel}`
 
 const { collapseRecord, expandRecord } = enVocabularyLabels.collection
 
@@ -122,7 +146,7 @@ const { collapseRecord, expandRecord } = enVocabularyLabels.collection
  * A flat or grouped list of one collection. Controlled: the consumer passes
  * the collection, the grouping and `renderRecord`.
  */
-export function ListView<TRecord>({
+export function DataList<TRecord>({
   collection,
   groups: preparedGroups,
   collapsedGroupIds: controlledCollapsedGroupIds,
@@ -149,7 +173,14 @@ export function ListView<TRecord>({
   defaultExpandedIds = [],
   onExpandedIdsChange,
   getExpandToggleLabel,
-}: ListViewProps<TRecord>) {
+  enableColumnResizing = false,
+  columnSizing: controlledColumnSizing,
+  defaultColumnSizing = NO_COLUMN_SIZING,
+  onColumnSizingChange,
+  getResizeLabel = defaultResizeLabel,
+  className,
+  'aria-label': ariaLabel,
+}: DataListProps<TRecord>) {
   const flatLoadingCount = useLoadingRowCount({
     explicit: loadingCount,
     fallback: DEFAULT_LOADING_ROWS,
@@ -216,14 +247,14 @@ export function ListView<TRecord>({
     [controlledExpandedIds, expandedIds, onExpandedIdsChange],
   )
   const { getKey, getLabel } = collection
-  const tree = useMemo<ListViewTree | null>(
+  const tree = useMemo<DataListTree | null>(
     () =>
       getSubRecords === undefined
         ? null
         : {
             expandedIds: new Set(expandedIds),
-            getKey: getKey as ListViewTree['getKey'],
-            getSubRecords: getSubRecords as ListViewTree['getSubRecords'],
+            getKey: getKey as DataListTree['getKey'],
+            getSubRecords: getSubRecords as DataListTree['getSubRecords'],
             getToggleLabel: (record, expanded) =>
               getExpandToggleLabel?.(record as TRecord, expanded) ??
               (expanded ? collapseRecord : expandRecord).replace(
@@ -242,10 +273,29 @@ export function ListView<TRecord>({
     ],
   )
 
+  const [ownColumnSizing, setOwnColumnSizing] = useState(defaultColumnSizing)
+  const columnSizing = controlledColumnSizing ?? ownColumnSizing
+  const resizeColumn = useLatestCallback(
+    (columnId: string, size: number | null) => {
+      const { [columnId]: _previous, ...others } = columnSizing
+      const next = size === null ? others : { ...others, [columnId]: size }
+      if (controlledColumnSizing === undefined) setOwnColumnSizing(next)
+      onColumnSizingChange?.(next)
+    },
+  )
+  const resizeLabelOf = useLatestCallback(getResizeLabel)
+  const sizing = useMemo(
+    () =>
+      enableColumnResizing
+        ? { columnSizing, getResizeLabel: resizeLabelOf, resizeColumn }
+        : null,
+    [columnSizing, enableColumnResizing, resizeColumn, resizeLabelOf],
+  )
+
   const header =
     headerProp ??
     (columns?.length ? (
-      <ListViewColumnsHeader
+      <DataListColumnsHeader
         columns={columns}
         expandInset={getSubRecords !== undefined}
         selection={selection}
@@ -254,12 +304,12 @@ export function ListView<TRecord>({
 
   const titleStart =
     headerProp === undefined && columns?.length && selection
-      ? listViewLabelStart(selection)
+      ? dataListLabelStart(selection)
       : undefined
 
   const iconStart =
     headerProp === undefined && columns?.length && selection
-      ? listViewIconStart(selection)
+      ? dataListIconStart(selection)
       : undefined
   const chevronInset =
     headerProp === undefined && columns?.length && selection
@@ -269,103 +319,110 @@ export function ListView<TRecord>({
       : undefined
 
   const scrollAreaRef = useRef<HTMLDivElement>(null)
-  useScrollbarInsets(scrollAreaRef, '[data-slot="list-view-header"]', '', false)
+  useScrollbarInsets(scrollAreaRef, '[data-slot="data-list-header"]', '', false)
 
   return (
-    <ScrollArea
-      aria-busy={loading ? 'true' : undefined}
-      className="min-w-0 flex-1 rounded-lg border border-border/80 bg-card/40 shadow-black/5"
-      data-collection-grouping={grouping ?? undefined}
-      data-slot="list-view"
-      ref={scrollAreaRef}
-      verticalScrollbarProps={{ style: scrollbarInsetStyle }}
-      viewportProps={{
-        className:
-          'mask-b-from-[calc(100%-min(var(--fade-size),var(--scroll-area-overflow-y-end)))] [--fade-size:1.5rem]',
-      }}
-    >
-      {header ? (
-        <div
-          className={cn('sticky top-0 z-30', collectionHeaderSurfaceClass)}
-          data-slot="list-view-header"
-        >
-          {header}
-        </div>
-      ) : null}
-      <ListViewTreeContext.Provider value={tree}>
-        <div className="flex flex-col gap-1 p-1" data-slot="list-view-body">
-          {flat || groups.length === 0 ? (
-            <ListRowHeadingLevelContext.Provider value={2}>
-              <div
-                className="flex flex-col gap-0.5"
-                data-slot="list-view-items"
-              >
-                {loading ? (
-                  skeletonKeys('loading', flatLoadingCount).map(
-                    (skeletonKey) => (
-                      <ListRowSkeleton
-                        key={skeletonKey}
-                        {...loadingAnatomy}
-                        {...(loadingLabel ? { label: loadingLabel } : {})}
-                      />
-                    ),
-                  )
-                ) : flatRecords.length ? (
-                  flatRecords.map((record, position) => (
-                    <Fragment key={collection.getKey(record)}>
-                      {separated && position > 0 ? (
-                        <Separator className="bg-border/40" />
-                      ) : null}
-                      <ListViewItem
-                        record={record}
-                        renderRecord={renderRecord}
-                      />
-                    </Fragment>
-                  ))
-                ) : (
-                  <Empty>
-                    <EmptyDescription>{emptyMessage}</EmptyDescription>
-                  </Empty>
-                )}
-              </div>
-            </ListRowHeadingLevelContext.Provider>
-          ) : (
-            groups.map((group) => {
-              const actions = getGroupActions?.(group)
+    <DataListColumnSizingContext value={sizing}>
+      <ScrollArea
+        aria-label={ariaLabel}
+        aria-busy={loading ? 'true' : undefined}
+        className={cn(
+          'min-w-0 flex-1 rounded-md border bg-background',
+          className,
+        )}
+        data-collection-grouping={grouping ?? undefined}
+        data-slot="data-list"
+        ref={scrollAreaRef}
+        role={ariaLabel === undefined ? undefined : 'region'}
+        verticalScrollbarProps={{ style: scrollbarInsetStyle }}
+        viewportProps={{
+          className:
+            'mask-b-from-[calc(100%-min(var(--fade-size),var(--scroll-area-overflow-y-end)))] [--fade-size:1.5rem]',
+        }}
+      >
+        {header ? (
+          <div
+            className={cn('sticky top-0 z-30', collectionHeaderSurfaceClass)}
+            data-slot="data-list-header"
+          >
+            {header}
+          </div>
+        ) : null}
+        <DataListTreeContext.Provider value={tree}>
+          <div className="flex flex-col gap-1 p-1" data-slot="data-list-body">
+            {flat || groups.length === 0 ? (
+              <DataListRowHeadingLevelContext.Provider value={2}>
+                <div
+                  className="flex flex-col gap-0.5"
+                  data-slot="data-list-items"
+                >
+                  {loading ? (
+                    skeletonKeys('loading', flatLoadingCount).map(
+                      (skeletonKey) => (
+                        <DataListRowSkeleton
+                          key={skeletonKey}
+                          {...loadingAnatomy}
+                          {...(loadingLabel ? { label: loadingLabel } : {})}
+                        />
+                      ),
+                    )
+                  ) : flatRecords.length ? (
+                    flatRecords.map((record, position) => (
+                      <Fragment key={collection.getKey(record)}>
+                        {separated && position > 0 ? (
+                          <Separator className="bg-border/40" />
+                        ) : null}
+                        <DataListItem
+                          record={record}
+                          renderRecord={renderRecord}
+                        />
+                      </Fragment>
+                    ))
+                  ) : (
+                    <Empty>
+                      <EmptyDescription>{emptyMessage}</EmptyDescription>
+                    </Empty>
+                  )}
+                </div>
+              </DataListRowHeadingLevelContext.Provider>
+            ) : (
+              groups.map((group) => {
+                const actions = getGroupActions?.(group)
 
-              return (
-                <ListGroup
-                  collapsed={isCollapsed(group)}
-                  separated={separated}
-                  emptyGroupLabel={
-                    typeof emptyGroupLabel === 'function'
-                      ? emptyGroupLabel(group)
-                      : emptyGroupLabel
-                  }
-                  {...(getGroupToggleLabel ? { getGroupToggleLabel } : {})}
-                  getKey={collection.getKey}
-                  stickyBelowHeader={Boolean(header)}
-                  {...(titleStart === undefined ? {} : { titleStart })}
-                  {...(chevronInset === undefined ? {} : { chevronInset })}
-                  {...(iconStart === undefined ? {} : { iconStart })}
-                  group={group}
-                  key={group.id}
-                  loading={loading}
-                  {...(loadingAnatomy ? { loadingAnatomy } : {})}
-                  loadingCount={loadingCount ?? DEFAULT_LOADING_ROWS}
-                  onCollapsedChange={(collapsed) =>
-                    setGroupCollapsed(group.id, collapsed)
-                  }
-                  {...(renderGroupTitle ? { renderGroupTitle } : {})}
-                  renderRecord={renderRecord}
-                  {...(loadingLabel ? { loadingLabel } : {})}
-                  {...(actions ? { actions } : {})}
-                />
-              )
-            })
-          )}
-        </div>
-      </ListViewTreeContext.Provider>
-    </ScrollArea>
+                return (
+                  <DataListGroup
+                    collapsed={isCollapsed(group)}
+                    separated={separated}
+                    emptyGroupLabel={
+                      typeof emptyGroupLabel === 'function'
+                        ? emptyGroupLabel(group)
+                        : emptyGroupLabel
+                    }
+                    {...(getGroupToggleLabel ? { getGroupToggleLabel } : {})}
+                    getKey={collection.getKey}
+                    stickyBelowHeader={Boolean(header)}
+                    {...(titleStart === undefined ? {} : { titleStart })}
+                    {...(chevronInset === undefined ? {} : { chevronInset })}
+                    {...(iconStart === undefined ? {} : { iconStart })}
+                    group={group}
+                    key={group.id}
+                    loading={loading}
+                    {...(loadingAnatomy ? { loadingAnatomy } : {})}
+                    loadingCount={loadingCount ?? DEFAULT_LOADING_ROWS}
+                    onCollapsedChange={(collapsed) =>
+                      setGroupCollapsed(group.id, collapsed)
+                    }
+                    {...(renderGroupTitle ? { renderGroupTitle } : {})}
+                    renderRecord={renderRecord}
+                    {...(loadingLabel ? { loadingLabel } : {})}
+                    {...(actions ? { actions } : {})}
+                  />
+                )
+              })
+            )}
+          </div>
+        </DataListTreeContext.Provider>
+      </ScrollArea>
+    </DataListColumnSizingContext>
   )
 }

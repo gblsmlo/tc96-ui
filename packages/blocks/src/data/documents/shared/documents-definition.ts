@@ -50,7 +50,7 @@ export const documentsDefinition = defineCollection({
   },
   views: { all: true, items: documentsViews, saved: true },
   columns: [
-    { id: 'name', size: 420, loading: 'title' },
+    { id: 'name', sort: 'name', size: 420, loading: 'title' },
     { id: 'type', size: 150, grow: true, loading: 'badge' },
     { id: 'size', size: 110, grow: true, loading: 'text' },
     { id: 'access', size: 170, grow: true, loading: 'badge' },

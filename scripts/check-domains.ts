@@ -65,7 +65,7 @@ const layoutComponents = new Set([
   'DataTable',
   'GalleryView',
   'KanbanView',
-  'ListView',
+  'DataList',
   'Table',
   'ViewSettings',
   'ViewSwitcher',

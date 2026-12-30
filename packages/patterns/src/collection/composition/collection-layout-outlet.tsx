@@ -15,7 +15,7 @@ import type { KanbanViewProps } from '../../kanban/composition/kanban-view/kanba
 import type { KanbanCardMove, KanbanColumnData } from '../../kanban/types'
 import { projectCollection } from '../../layout-shared/lib/project-collection'
 import type { CollectionViewStatusProps } from '../../layout-shared/types/view-status'
-import type { ListViewProps } from '../../list-view/components/list-view'
+import type { DataListProps } from '../../data-list/components/data-list'
 import { useCollectionLoadingLabel } from '../store/collection-loading-label'
 import { useCollectionPreferences } from '../store/collection-provider'
 import type {
@@ -58,9 +58,9 @@ const KanbanView = lazyLayout(() =>
     (module) => module.KanbanView,
   ),
 )
-const ListView = lazyLayout(() =>
-  import('../../list-view/components/list-view').then(
-    (module) => module.ListView,
+const DataList = lazyLayout(() =>
+  import('../../data-list/components/data-list').then(
+    (module) => module.DataList,
   ),
 )
 
@@ -110,8 +110,8 @@ export interface CollectionKanbanViewProps<TRecord> extends Omit<
   ) => boolean | Promise<boolean>
 }
 
-export type CollectionListViewProps<TRecord> = Omit<
-  ListViewProps<TRecord>,
+export type CollectionDataListViewProps<TRecord> = Omit<
+  DataListProps<TRecord>,
   'collection' | 'grouping' | 'renderRecord'
 >
 
@@ -137,7 +137,7 @@ export interface CollectionLayoutOutletProps<
   /** Props of the kanban layout, such as column state and the card move handler. */
   kanban?: CollectionKanbanViewProps<TRecord>
   /** Props of the list layout. */
-  list?: CollectionListViewProps<TRecord>
+  list?: CollectionDataListViewProps<TRecord>
   /** Called when a layout edits or moves a record. Return `false` to refuse the change. */
   onRecordChange?: (
     change: CollectionRecordChange<TRecord>,
@@ -372,7 +372,7 @@ function CollectionLayout<TRecord extends RowData>({
     }
 
     return (
-      <ListView
+      <DataList
         collection={collection}
         grouping={preferences.groupBy}
         renderRecord={renderListRecord}

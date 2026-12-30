@@ -40,9 +40,9 @@ export interface UseDataTableOptions<TData extends RowData> {
   getRowId?: (row: TData, index: number) => string
   /** Enables row selection. Defaults to false. */
   enableRowSelection?: boolean
-  /** Enables column sorting. Defaults to false. */
+  /** Enables sorting: the title of a column with an accessor is a button that sorts it. Defaults to true. */
   enableSorting?: boolean
-  /** Header edges resize columns; the last visible column takes the remaining width. */
+  /** Header edges resize columns; the last visible column takes the remaining width. Defaults to false. */
   enableColumnResizing?: boolean
   /** Enables per-column filters. Left to TanStack's default when omitted. */
   enableColumnFilters?: boolean
@@ -121,7 +121,7 @@ export function useDataTable<TData extends RowData>({
   columns,
   getRowId,
   enableRowSelection = false,
-  enableSorting = false,
+  enableSorting = true,
   enableColumnResizing = false,
   enableColumnFilters,
   enablePagination = false,

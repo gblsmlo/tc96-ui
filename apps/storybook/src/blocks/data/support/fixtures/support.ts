@@ -40,7 +40,11 @@ export const tickets: SupportTicket[] = [
     ownerId: 'maya',
     priority: 'urgent',
     queue: 'platform',
-    requester: { company: 'Frota Atlas', name: 'Teodoro Vieira' },
+    requester: {
+      company: 'Frota Atlas',
+      imageUrl: avatarUrl('Teodoro Vieira'),
+      name: 'Teodoro Vieira',
+    },
     sla: sla.breached(14),
     status: 'pending',
     title: 'Assinaturas de webhook param de validar só na região UE',
@@ -52,7 +56,11 @@ export const tickets: SupportTicket[] = [
     ownerId: 'rafael',
     priority: 'low',
     queue: 'billing',
-    requester: { company: 'Porto Claro', name: 'Sofia Kimura' },
+    requester: {
+      company: 'Porto Claro',
+      imageUrl: avatarUrl('Sofia Kimura'),
+      name: 'Sofia Kimura',
+    },
     sla: sla.closed(),
     status: 'resolved',
     title: 'Correção de lançamento concluída e recibo de reembolso confirmado',
@@ -64,7 +72,11 @@ export const tickets: SupportTicket[] = [
     ownerId: null,
     priority: 'urgent',
     queue: 'authentication',
-    requester: { company: 'Veritas Grid', name: 'Heloísa Lobo' },
+    requester: {
+      company: 'Veritas Grid',
+      imageUrl: avatarUrl('Heloísa Lobo'),
+      name: 'Heloísa Lobo',
+    },
     sla: sla.warning(18),
     status: 'open',
     title: 'Exportação da trilha de auditoria antes da revisão de segunda',
@@ -76,7 +88,11 @@ export const tickets: SupportTicket[] = [
     ownerId: 'maya',
     priority: 'urgent',
     queue: 'authentication',
-    requester: { company: 'Norte Labs', name: 'Jorge Paiva' },
+    requester: {
+      company: 'Norte Labs',
+      imageUrl: avatarUrl('Jorge Paiva'),
+      name: 'Jorge Paiva',
+    },
     sla: sla.warning(28),
     status: 'pending',
     title: 'Login SSO falha após rotação do certificado do Okta',
@@ -88,7 +104,11 @@ export const tickets: SupportTicket[] = [
     ownerId: 'rafael',
     priority: 'high',
     queue: 'billing',
-    requester: { company: 'Litoral Capital', name: 'Lena Fontes' },
+    requester: {
+      company: 'Litoral Capital',
+      imageUrl: avatarUrl('Lena Fontes'),
+      name: 'Lena Fontes',
+    },
     sla: sla.warning(34),
     status: 'open',
     title: 'PDF da fatura corporativa sai sem o endereço fiscal',
@@ -100,7 +120,11 @@ export const tickets: SupportTicket[] = [
     ownerId: 'bianca',
     priority: 'high',
     queue: 'integrations',
-    requester: { company: 'Solar HQ', name: 'Elias Hartmann' },
+    requester: {
+      company: 'Solar HQ',
+      imageUrl: avatarUrl('Elias Hartmann'),
+      name: 'Elias Hartmann',
+    },
     sla: sla.warning(43),
     status: 'open',
     title: 'Instalação do Slack ignora permissões de canal ao reconectar',
@@ -112,7 +136,11 @@ export const tickets: SupportTicket[] = [
     ownerId: null,
     priority: 'medium',
     queue: 'integrations',
-    requester: { company: 'Rede Aurora', name: 'Carla Mendes' },
+    requester: {
+      company: 'Rede Aurora',
+      imageUrl: avatarUrl('Carla Mendes'),
+      name: 'Carla Mendes',
+    },
     sla: sla.warning(52),
     status: 'open',
     title: 'Sincronização com o HubSpot duplica contatos novos',
@@ -124,7 +152,11 @@ export const tickets: SupportTicket[] = [
     ownerId: 'bianca',
     priority: 'medium',
     queue: 'platform',
-    requester: { company: 'Grupo Vértice', name: 'Otávio Reis' },
+    requester: {
+      company: 'Grupo Vértice',
+      imageUrl: avatarUrl('Otávio Reis'),
+      name: 'Otávio Reis',
+    },
     sla: sla.healthy(3),
     status: 'pending',
     title: 'Fila de tarefas atrasa jobs agendados de madrugada',
@@ -136,7 +168,11 @@ export const tickets: SupportTicket[] = [
     ownerId: 'maya',
     priority: 'low',
     queue: 'billing',
-    requester: { company: 'Casa Prado', name: 'Priscila Rocha' },
+    requester: {
+      company: 'Casa Prado',
+      imageUrl: avatarUrl('Priscila Rocha'),
+      name: 'Priscila Rocha',
+    },
     sla: sla.healthy(6),
     status: 'open',
     title: 'Pedido de segunda via de boleto vencido',
@@ -148,7 +184,11 @@ export const tickets: SupportTicket[] = [
     ownerId: 'rafael',
     priority: 'medium',
     queue: 'authentication',
-    requester: { company: 'Mercado Sul', name: 'Gustavo Pires' },
+    requester: {
+      company: 'Mercado Sul',
+      imageUrl: avatarUrl('Gustavo Pires'),
+      name: 'Gustavo Pires',
+    },
     sla: sla.healthy(9),
     status: 'pending',
     title: 'Convites de acesso expiram antes do prazo configurado',
@@ -160,7 +200,11 @@ export const tickets: SupportTicket[] = [
     ownerId: 'bianca',
     priority: 'low',
     queue: 'platform',
-    requester: { company: 'Ateliê Nunes', name: 'Júlia Barros' },
+    requester: {
+      company: 'Ateliê Nunes',
+      imageUrl: avatarUrl('Júlia Barros'),
+      name: 'Júlia Barros',
+    },
     sla: sla.healthy(20),
     status: 'open',
     title: 'Dúvida sobre limites de requisições da API pública',
@@ -168,12 +212,17 @@ export const tickets: SupportTicket[] = [
 ]
 
 export const owners: SupportPerson[] = [
-  { id: 'maya', label: 'Maya Pereira' },
-  { id: 'rafael', label: 'Rafael Nunes' },
-  { id: 'bianca', label: 'Bianca Torres' },
+  { id: 'maya', imageUrl: avatarUrl('Maya Pereira'), label: 'Maya Pereira' },
+  { id: 'rafael', imageUrl: avatarUrl('Rafael Nunes'), label: 'Rafael Nunes' },
+  {
+    id: 'bianca',
+    imageUrl: avatarUrl('Bianca Torres'),
+    label: 'Bianca Torres',
+  },
 ]
 
 import { propertyLabels } from '../../../../config/vocabulary.ts'
+import { avatarUrl } from '../../../../test-utils/avatar-url.ts'
 
 export const rules: SupportRule[] = [
   {

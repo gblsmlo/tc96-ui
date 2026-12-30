@@ -7,7 +7,8 @@ const { cleanup, render, screen, waitFor } =
 const { rowDrag } = await import('../../layout-shared/components/row-drag-part')
 const { useDataGrid } = await import('../hooks/use-data-grid')
 const { DataGrid } = await import('./data-grid')
-const { createRowDragColumn } = await import('./data-grid-row-drag-handle')
+const { createDataGridRowDragColumn } =
+  await import('./data-grid-row-drag-handle')
 
 afterEach(cleanup)
 
@@ -22,7 +23,7 @@ const accounts: Account[] = [
 ]
 
 const columns = [
-  createRowDragColumn<Account>({
+  createDataGridRowDragColumn<Account>({
     getHandleLabel: ({ name }) => `Move ${name}`,
   }),
   { accessorKey: 'name', header: 'Name' },

@@ -47,10 +47,10 @@ export const projectsTasksDefinition = defineCollection({
   columns: [
     { id: 'title', size: 360, loading: 'title' },
     { id: 'type', size: 170, loading: 'text' },
-    { id: 'priority', size: 150, loading: 'badge' },
+    { id: 'priority', sort: 'priority', size: 150, loading: 'badge' },
     { id: 'status', size: 170, loading: 'badge' },
     { id: 'start', size: 140, loading: 'text' },
-    { id: 'due', size: 150, loading: 'text' },
+    { id: 'due', sort: 'due', size: 150, loading: 'text' },
     { id: 'assignee', size: 190, loading: 'avatar' },
     { id: 'tags', size: 220, loading: 'badge' },
   ],

@@ -80,6 +80,7 @@ export function LegalRecordOabTable({
     columns,
     data: [...items],
     enableRowSelection: true,
+    enableSorting: false,
     getRowId: (item) => item.number,
     onRowSelectionChange: (next) =>
       onSelectedChange(

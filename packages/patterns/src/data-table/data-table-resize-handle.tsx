@@ -3,6 +3,7 @@
 import type { Header, RowData } from '@tanstack/react-table'
 import { cn } from '@tc96/utils'
 import type { KeyboardEvent, ReactElement } from 'react'
+import type { DataTableColumnMeta } from './data-table-aggregation'
 import type { DataTableFeatures, DataTableTable } from './data-table-features'
 
 const RESIZE_STEP_PX = 8
@@ -25,9 +26,10 @@ export function DataTableResizeHandle<TData extends RowData>({
   const max = column.columnDef.maxSize ?? DEFAULT_MAX_COLUMN_SIZE
   const size = column.getSize()
   const label =
-    typeof column.columnDef.header === 'string'
+    (column.columnDef.meta as DataTableColumnMeta<TData> | undefined)?.label ??
+    (typeof column.columnDef.header === 'string'
       ? column.columnDef.header
-      : column.id
+      : column.id)
 
   const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     const delta =

@@ -3,22 +3,23 @@ import {
   type CollectionDensity,
   type CollectionRecords,
   DateProperty,
-  ListRow,
-  ListRowAction,
-  ListRowBody,
-  ListRowDescription,
-  ListRowExpandToggle,
-  ListRowField,
-  ListRowLeading,
-  ListRowOpenTrigger,
-  ListRowSelect,
-  ListRowTitle,
-  ListRowTrailing,
-  ListView,
-  type ListViewColumn,
-  ListViewHeader,
-  ListViewHeaderCell,
-  type ListViewSortDirection,
+  DataListRow,
+  DataListRowAction,
+  DataListRowBody,
+  DataListRowDescription,
+  DataListRowExpandToggle,
+  DataListRowField,
+  DataListRowLeading,
+  DataListRowOpenTrigger,
+  DataListRowSelect,
+  DataListRowTitle,
+  DataListRowTrailing,
+  DataList,
+  type DataListColumn,
+  type DataListColumnSizing,
+  DataListHeader,
+  DataListHeaderCell,
+  type DataListSortDirection,
 } from '@tc96/patterns'
 import { Button } from '@tc96/primitives/button'
 import { IconFrame } from '@tc96/primitives/icon-frame'
@@ -41,7 +42,11 @@ import {
   type Task,
 } from '../collection/fixtures/tasks'
 import { ptBRPropertyLabels } from '../properties/properties-labels.ts'
-import { type SubTask, subTaskCollection } from './list-view-fixtures'
+import {
+  dataListPtBr,
+  type SubTask,
+  subTaskCollection,
+} from './data-list-fixtures'
 
 type ListSelection = 'none' | 'checkbox' | 'icon'
 
@@ -67,7 +72,7 @@ export interface ListControls {
   trigger: boolean
 }
 
-export const listViewArgs: ListControls = {
+export const dataListArgs: ListControls = {
   action: true,
   addAction: false,
   collapseEmptyGroups: false,
@@ -90,7 +95,7 @@ export const listViewArgs: ListControls = {
 }
 
 export const groupedListArgs: ListControls = {
-  ...listViewArgs,
+  ...dataListArgs,
   description: true,
   grouped: true,
   leading: true,
@@ -134,7 +139,7 @@ const headerColumnsOf = ({
 }: Readonly<{
   action: boolean
   field: boolean
-}>): readonly ListViewColumn[] => [
+}>): readonly DataListColumn[] => [
   { always: true, id: 'title', label: 'Tarefa' },
   ...(field
     ? [
@@ -217,7 +222,7 @@ function TaskListRow({
   }
 
   return (
-    <ListRow
+    <DataListRow
       className={
         fieldColumns && selection !== 'none' && !(selection === 'icon' && icon)
           ? 'ps-4'
@@ -228,35 +233,38 @@ function TaskListRow({
       selected={selected}
     >
       {selection === 'icon' && icon ? (
-        <ListRowLeading>
-          <ListRowSelect {...selectProps}>{icon}</ListRowSelect>
-        </ListRowLeading>
+        <DataListRowLeading>
+          <DataListRowSelect {...selectProps}>{icon}</DataListRowSelect>
+        </DataListRowLeading>
       ) : selection === 'checkbox' || icon ? (
-        <ListRowLeading>
-          {selection === 'none' ? null : <ListRowSelect {...selectProps} />}
+        <DataListRowLeading>
+          {selection === 'none' ? null : <DataListRowSelect {...selectProps} />}
           {icon}
-        </ListRowLeading>
+        </DataListRowLeading>
       ) : null}
-      <ListRowBody>
-        <ListRowTitle>
+      <DataListRowBody>
+        <DataListRowTitle>
           {trigger ? (
-            <ListRowOpenTrigger onClick={ignore}>
+            <DataListRowOpenTrigger onClick={ignore}>
               {task.title}
-            </ListRowOpenTrigger>
+            </DataListRowOpenTrigger>
           ) : (
             task.title
           )}
-        </ListRowTitle>
+        </DataListRowTitle>
         {description ? (
-          <ListRowDescription>
+          <DataListRowDescription>
             <DescriptionSegments segments={[task.id, task.description]} />
-          </ListRowDescription>
+          </DataListRowDescription>
         ) : null}
-      </ListRowBody>
+      </DataListRowBody>
       {field || action ? (
-        <ListRowTrailing>
+        <DataListRowTrailing>
           {field ? (
-            <ListRowField always className={fieldColumns ? 'gap-3' : undefined}>
+            <DataListRowField
+              always
+              className={fieldColumns ? 'gap-3' : undefined}
+            >
               <div className={fieldColumns ? fieldWidths.status : undefined}>
                 <StatusField onChange={onChange} task={task} variant="plain" />
               </div>
@@ -276,10 +284,10 @@ function TaskListRow({
                 task={task}
                 variant="plain"
               />
-            </ListRowField>
+            </DataListRowField>
           ) : null}
           {action ? (
-            <ListRowAction>
+            <DataListRowAction>
               <Button
                 aria-label={`Mais ações de ${task.title}`}
                 size="icon-sm"
@@ -287,11 +295,11 @@ function TaskListRow({
               >
                 <DotsThreeIcon aria-hidden="true" />
               </Button>
-            </ListRowAction>
+            </DataListRowAction>
           ) : null}
-        </ListRowTrailing>
+        </DataListRowTrailing>
       ) : null}
-    </ListRow>
+    </DataListRow>
   )
 }
 
@@ -339,7 +347,7 @@ export const PlaygroundList = ({
     records.length > 0 && records.every((task) => selectedIds.has(task.id))
 
   return (
-    <ListView<Task>
+    <DataList<Task>
       collapseEmptyGroups={collapseEmptyGroups}
       columns={header ? headerColumnsOf({ action, field }) : undefined}
       selection={
@@ -411,33 +419,33 @@ const renderTaskListRow =
     )?.icon
 
     return (
-      <ListRow density={density} key={task.id}>
+      <DataListRow density={density} key={task.id}>
         {StatusIcon ? (
-          <ListRowLeading>
+          <DataListRowLeading>
             <IconFrame shape="rounded">
               <StatusIcon aria-hidden="true" />
             </IconFrame>
-          </ListRowLeading>
+          </DataListRowLeading>
         ) : null}
-        <ListRowBody>
-          <ListRowTitle>
-            <ListRowOpenTrigger onClick={() => onOpen(task)}>
+        <DataListRowBody>
+          <DataListRowTitle>
+            <DataListRowOpenTrigger onClick={() => onOpen(task)}>
               {task.title}
-            </ListRowOpenTrigger>
-          </ListRowTitle>
-          <ListRowDescription>
+            </DataListRowOpenTrigger>
+          </DataListRowTitle>
+          <DataListRowDescription>
             <DescriptionSegments segments={[task.id, task.description]} />
-          </ListRowDescription>
-        </ListRowBody>
-        <ListRowTrailing>
-          <ListRowField always>
+          </DataListRowDescription>
+        </DataListRowBody>
+        <DataListRowTrailing>
+          <DataListRowField always>
             <StatusField onChange={updateTask} task={task} />
             <PriorityField onChange={updateTask} task={task} />
             <DueField onChange={updateTask} task={task} />
             <AssigneeField display="avatar" onChange={updateTask} task={task} />
-          </ListRowField>
-        </ListRowTrailing>
-      </ListRow>
+          </DataListRowField>
+        </DataListRowTrailing>
+      </DataListRow>
     )
   }
 
@@ -465,7 +473,7 @@ export function TasksList({
   const { tasks, updateTask } = useTasks(startingTasks)
 
   return (
-    <ListView<Task>
+    <DataList<Task>
       collapseEmptyGroups={collapseEmptyGroups}
       collection={createCollection(loading ? [] : tasks)}
       emptyGroupLabel="Nenhuma tarefa neste grupo."
@@ -506,29 +514,29 @@ export function DocumentRow({
   onOpen?: () => void
 }>) {
   return (
-    <ListView<DocumentRecord>
+    <DataList<DocumentRecord>
       collection={documentCollection}
       grouping={null}
       loading={loading}
       loadingAnatomy={{ action: true, lines: 2, media: 'icon', pills: 1 }}
       loadingLabel="Carregando documento"
       renderRecord={() => (
-        <ListRow>
-          <ListRowLeading>
+        <DataListRow>
+          <DataListRowLeading>
             <IconFrame shape="rounded">
               <FileTextIcon aria-hidden="true" />
             </IconFrame>
-          </ListRowLeading>
-          <ListRowBody>
-            <ListRowTitle>
-              <ListRowOpenTrigger disabled={disabled} onClick={onOpen}>
+          </DataListRowLeading>
+          <DataListRowBody>
+            <DataListRowTitle>
+              <DataListRowOpenTrigger disabled={disabled} onClick={onOpen}>
                 Contrato de prestação de serviços
-              </ListRowOpenTrigger>
-            </ListRowTitle>
-            <ListRowDescription>Mariana Souza</ListRowDescription>
-          </ListRowBody>
-          <ListRowTrailing>
-            <ListRowField always>
+              </DataListRowOpenTrigger>
+            </DataListRowTitle>
+            <DataListRowDescription>Mariana Souza</DataListRowDescription>
+          </DataListRowBody>
+          <DataListRowTrailing>
+            <DataListRowField always>
               <DateProperty
                 ariaLabel="Criado em"
                 displayLabel="há 4 dias"
@@ -540,8 +548,8 @@ export function DocumentRow({
                 variant="plain"
                 labels={ptBRPropertyLabels.date}
               />
-            </ListRowField>
-            <ListRowAction>
+            </DataListRowField>
+            <DataListRowAction>
               <Button
                 aria-label="Mais ações"
                 onClick={onMenu}
@@ -550,28 +558,30 @@ export function DocumentRow({
               >
                 <DotsThreeIcon aria-hidden="true" />
               </Button>
-            </ListRowAction>
-          </ListRowTrailing>
-        </ListRow>
+            </DataListRowAction>
+          </DataListRowTrailing>
+        </DataListRow>
       )}
     />
   )
 }
 
 export const SortableHeaderList = ({
+  onColumnSizingChange,
   onSort,
 }: Readonly<{
-  onSort: (column: string, direction: ListViewSortDirection) => void
+  onColumnSizingChange?: (columnSizing: DataListColumnSizing) => void
+  onSort?: (column: string, direction: DataListSortDirection) => void
 }>) => {
   const [sort, setSort] = useState<{
     column: string
-    direction: ListViewSortDirection
+    direction: DataListSortDirection
   }>({ column: 'created', direction: 'desc' })
   const sortBy = (column: string) => {
     const direction =
       sort.column === column && sort.direction === 'asc' ? 'desc' : 'asc'
     setSort({ column, direction })
-    onSort(column, direction)
+    onSort?.(column, direction)
   }
   const cell = (column: string, label: string) => {
     const direction = sort.column === column ? sort.direction : null
@@ -588,38 +598,42 @@ export const SortableHeaderList = ({
   }
 
   return (
-    <ListView<Task>
+    <DataList<Task>
       collection={createTaskCollection(initialTasks, false)}
+      enableColumnResizing={onColumnSizingChange !== undefined}
+      getResizeLabel={dataListPtBr.getResizeLabel}
       grouping={null}
+      onColumnSizingChange={onColumnSizingChange}
       header={
-        <ListViewHeader>
-          <ListViewHeaderCell
+        <DataListHeader>
+          <DataListHeaderCell
             always
             className="min-w-80 flex-1"
             {...cell('title', 'Registro')}
           >
             Registro
-          </ListViewHeaderCell>
-          <ListViewHeaderCell
+          </DataListHeaderCell>
+          <DataListHeaderCell
             always
             className="w-24"
+            columnId="created"
             {...cell('created', 'Criado em')}
           >
             Criado em
-          </ListViewHeaderCell>
-        </ListViewHeader>
+          </DataListHeaderCell>
+        </DataListHeader>
       }
       renderRecord={(record) => (
-        <ListRow>
-          <ListRowBody>
-            <ListRowTitle>{record.title}</ListRowTitle>
-          </ListRowBody>
-          <ListRowField always className="w-24">
+        <DataListRow>
+          <DataListRowBody>
+            <DataListRowTitle>{record.title}</DataListRowTitle>
+          </DataListRowBody>
+          <DataListRowField always className="w-24" columnId="created">
             <Text foreground="muted" size="sm">
               20 nov.
             </Text>
-          </ListRowField>
-        </ListRow>
+          </DataListRowField>
+        </DataListRow>
       )}
     />
   )
@@ -635,7 +649,7 @@ export function SubTaskList({
   onExpandedIdsChange?: (ids: readonly string[]) => void
 }>) {
   return (
-    <ListView<SubTask>
+    <DataList<SubTask>
       collection={subTaskCollection}
       {...(header
         ? { columns: [{ always: true, id: 'title', label: 'Tarefa' }] }
@@ -648,23 +662,23 @@ export function SubTaskList({
       grouping={null}
       {...(onExpandedIdsChange ? { onExpandedIdsChange } : {})}
       renderRecord={(record) => (
-        <ListRow>
-          <ListRowExpandToggle />
-          <ListRowBody>
-            <ListRowTitle>
-              <ListRowOpenTrigger onClick={ignore}>
+        <DataListRow>
+          <DataListRowExpandToggle />
+          <DataListRowBody>
+            <DataListRowTitle>
+              <DataListRowOpenTrigger onClick={ignore}>
                 {record.title}
-              </ListRowOpenTrigger>
-            </ListRowTitle>
-          </ListRowBody>
-          <ListRowTrailing>
-            <ListRowField always>
+              </DataListRowOpenTrigger>
+            </DataListRowTitle>
+          </DataListRowBody>
+          <DataListRowTrailing>
+            <DataListRowField always>
               <Text foreground="muted" size="sm">
                 {record.assignee}
               </Text>
-            </ListRowField>
-          </ListRowTrailing>
-        </ListRow>
+            </DataListRowField>
+          </DataListRowTrailing>
+        </DataListRow>
       )}
     />
   )

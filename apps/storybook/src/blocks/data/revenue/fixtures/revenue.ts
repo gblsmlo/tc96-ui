@@ -10,13 +10,18 @@ import type {
   RevenueRegionsHealth,
   RevenueRegionsPerson,
 } from '@tc96/blocks/data/revenue/revenue-2'
+import { avatarUrl } from '../../../../test-utils/avatar-url.ts'
 
 export const owners: RevenueRenewalsPerson[] = [
-  { id: 'maya', label: 'Maya Pereira' },
-  { id: 'nina', label: 'Nina Santos' },
-  { id: 'jonas', label: 'Jonas Lima' },
-  { id: 'priya', label: 'Priscila Menezes' },
-  { id: 'omar', label: 'Omar Haddad' },
+  { id: 'maya', imageUrl: avatarUrl('Maya Pereira'), label: 'Maya Pereira' },
+  { id: 'nina', imageUrl: avatarUrl('Nina Santos'), label: 'Nina Santos' },
+  { id: 'jonas', imageUrl: avatarUrl('Jonas Lima'), label: 'Jonas Lima' },
+  {
+    id: 'priya',
+    imageUrl: avatarUrl('Priscila Menezes'),
+    label: 'Priscila Menezes',
+  },
+  { id: 'omar', imageUrl: avatarUrl('Omar Haddad'), label: 'Omar Haddad' },
 ]
 
 const [maya, nina, jonas, priya, omar] = owners as [

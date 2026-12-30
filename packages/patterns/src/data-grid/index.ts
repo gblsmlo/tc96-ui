@@ -27,11 +27,11 @@ export type { DataGridGroupCellContext } from './components/data-grid-group-row'
 export type {
   DataGridPaginationButtonLabels,
   DataGridPaginationProps,
-  PaginatedTable,
+  DataGridPaginatedTable,
 } from './components/data-grid-pagination'
 export { DataGridPagination } from './components/data-grid-pagination'
-export type { CreateRowDragColumnOptions } from './components/data-grid-row-drag-handle'
-export { createRowDragColumn } from './components/data-grid-row-drag-handle'
+export type { CreateDataGridRowDragColumnOptions } from './components/data-grid-row-drag-handle'
+export { createDataGridRowDragColumn } from './components/data-grid-row-drag-handle'
 export type {
   DataGridSearchProps,
   DataGridSearchTable,
@@ -51,7 +51,8 @@ export type {
   UseDataGridReturn,
 } from './hooks/use-data-grid'
 export { useDataGrid } from './hooks/use-data-grid'
-export { createSelectColumn } from './lib/create-select-column'
+export type { CreateDataGridSelectColumnOptions } from './lib/create-select-column'
+export { createDataGridSelectColumn } from './lib/create-select-column'
 export type {
   DataGridCondition,
   DataGridConditionField,

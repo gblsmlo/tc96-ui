@@ -2,17 +2,17 @@
 
 import type { ReactElement, ReactNode } from 'react'
 import {
-  ListRow,
-  ListRowBody,
-  ListRowDescription,
-  ListRowExpandToggle,
-  ListRowHeader,
-  ListRowLeading,
-  ListRowOpenTrigger,
-  ListRowSelect,
-  ListRowTitle,
-  ListRowTrailing,
-} from '../../../list-view/components/list-row'
+  DataListRow,
+  DataListRowBody,
+  DataListRowDescription,
+  DataListRowExpandToggle,
+  DataListRowHeader,
+  DataListRowLeading,
+  DataListRowOpenTrigger,
+  DataListRowSelect,
+  DataListRowTitle,
+  DataListRowTrailing,
+} from '../../../data-list/components/data-list-row'
 import type { CollectionRecordView } from '../../types/parts'
 import { captionContentOf } from './collection-caption'
 
@@ -50,37 +50,37 @@ export function CollectionListRow({
 }: Readonly<CollectionListRowProps>): ReactElement {
   const captionContent = captionContentOf(caption)
   return (
-    <ListRow interactive={onOpen !== undefined} selected={selected}>
+    <DataListRow interactive={onOpen !== undefined} selected={selected}>
       {onSelectedChange === undefined ? null : (
-        <ListRowLeading>
-          <ListRowSelect
+        <DataListRowLeading>
+          <DataListRowSelect
             aria-label={selectLabel}
             checked={selected}
             disabled={!selectable}
             onCheckedChange={(checked) => onSelectedChange(checked === true)}
           />
-        </ListRowLeading>
+        </DataListRowLeading>
       )}
-      <ListRowExpandToggle />
-      <ListRowBody>
-        <ListRowHeader>
-          {leading ? <ListRowLeading>{leading}</ListRowLeading> : null}
-          <ListRowTitle>
+      <DataListRowExpandToggle />
+      <DataListRowBody>
+        <DataListRowHeader>
+          {leading ? <DataListRowLeading>{leading}</DataListRowLeading> : null}
+          <DataListRowTitle>
             {onOpen === undefined ? (
               title
             ) : (
-              <ListRowOpenTrigger aria-label={openLabel} onClick={onOpen}>
+              <DataListRowOpenTrigger aria-label={openLabel} onClick={onOpen}>
                 {title}
-              </ListRowOpenTrigger>
+              </DataListRowOpenTrigger>
             )}
-          </ListRowTitle>
+          </DataListRowTitle>
           {marks}
-        </ListRowHeader>
+        </DataListRowHeader>
         {captionContent === null ? null : (
-          <ListRowDescription>{captionContent}</ListRowDescription>
+          <DataListRowDescription>{captionContent}</DataListRowDescription>
         )}
-      </ListRowBody>
-      {fields ? <ListRowTrailing>{fields}</ListRowTrailing> : null}
-    </ListRow>
+      </DataListRowBody>
+      {fields ? <DataListRowTrailing>{fields}</DataListRowTrailing> : null}
+    </DataListRow>
   )
 }

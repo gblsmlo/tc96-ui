@@ -1,4 +1,4 @@
-import { ListView } from '@tc96/patterns'
+import { DataList } from '@tc96/patterns'
 import { expect, within } from 'storybook/test'
 import preview from '../../../.storybook/preview'
 import {
@@ -9,23 +9,23 @@ import {
   textStartOf,
 } from '../../test-utils/edges'
 import { metaComponent } from '../../test-utils/meta-component'
-import { ListViewCanvas } from './list-view-fixtures'
+import { DataListCanvas } from './data-list-fixtures'
 import {
   DocumentRow,
   groupedListArgs,
   type ListControls,
-  listViewArgs,
+  dataListArgs,
   PlaygroundList,
   SubTaskList,
   TasksList,
-} from './list-view-harness'
+} from './data-list-harness'
 
 const meta = preview.type<{ args: ListControls }>().meta({
-  args: listViewArgs,
-  component: metaComponent<ListControls>(ListView),
-  decorators: [ListViewCanvas],
+  args: dataListArgs,
+  component: metaComponent<ListControls>(DataList),
+  decorators: [DataListCanvas],
   tags: ['!autodocs', '!dev', '!manifest'],
-  title: 'Patterns/ListView/Measures',
+  title: 'Patterns/DataList/Measures',
 })
 
 const required = <T,>(node: T | null | undefined, name: string): T => {
@@ -35,7 +35,7 @@ const required = <T,>(node: T | null | undefined, name: string): T => {
 
 const rowOf = (element: HTMLElement) =>
   required(
-    element.closest<HTMLElement>('[data-slot="list-row"]'),
+    element.closest<HTMLElement>('[data-slot="data-list-row"]'),
     'the row of the checkbox',
   )
 
@@ -44,7 +44,7 @@ export const GroupCountIsRound = meta.story({
   play: async ({ canvasElement }) => {
     const count = required(
       canvasElement.querySelector<HTMLElement>(
-        '[data-slot="list-group-count"]',
+        '[data-slot="data-list-group-count"]',
       ),
       'a group count',
     )
@@ -64,10 +64,10 @@ export const LoadingRowKeepsHeight = meta.story({
   ),
   play: async ({ canvasElement }) => {
     const [loadingView, loadedView] = [
-      ...canvasElement.querySelectorAll<HTMLElement>('[data-slot="list-view"]'),
+      ...canvasElement.querySelectorAll<HTMLElement>('[data-slot="data-list"]'),
     ]
     const rowIn = (view: Element | undefined) =>
-      required(view?.querySelector('[data-slot="list-row"]'), 'a row')
+      required(view?.querySelector('[data-slot="data-list-row"]'), 'a row')
     await expect(rowIn(loadingView).getBoundingClientRect().height).toBe(
       rowIn(loadedView).getBoundingClientRect().height,
     )
@@ -96,7 +96,7 @@ export const RowsAreTwoPixelsApart = meta.story({
   render: () => <PlaygroundList {...groupedListArgs} />,
   play: async ({ canvasElement }) => {
     const [first, second] = canvasElement.querySelectorAll<HTMLElement>(
-      '[data-slot="list-group-items"] [data-slot="list-row"]',
+      '[data-slot="data-list-group-items"] [data-slot="data-list-row"]',
     )
     if (!first || !second)
       throw new Error('The first group did not render two rows.')
@@ -114,11 +114,11 @@ export const HeaderLinesUpWithTheTitleAfterTheToggle = meta.story({
   render: () => <SubTaskList header />,
   play: async ({ canvasElement }) => {
     const label = required(
-      canvasElement.querySelector('[data-slot="list-view-header-cell"]'),
+      canvasElement.querySelector('[data-slot="data-list-header-cell"]'),
       'header cell',
     )
     const title = required(
-      canvasElement.querySelector('[data-slot="list-row-title"]'),
+      canvasElement.querySelector('[data-slot="data-list-row-title"]'),
       'row title',
     )
 
@@ -138,7 +138,7 @@ export const SubRowFieldsLineUpWithTheParentInANarrowList = meta.story({
     const fieldOf = (depth: number) =>
       required(
         canvasElement.querySelector(
-          `[data-slot="list-row"][data-depth="${depth}"] [data-slot="list-row-field"]`,
+          `[data-slot="data-list-row"][data-depth="${depth}"] [data-slot="data-list-row-field"]`,
         ),
         `the field at depth ${depth}`,
       )
@@ -153,21 +153,21 @@ export const HeaderAndGroupLineUpWithTheRows = meta.story({
   render: () => <PlaygroundList {...groupedListArgs} header selection="icon" />,
   play: async ({ canvasElement }) => {
     const header = canvasElement.querySelector<HTMLElement>(
-      '[data-slot="list-view-header-row"]',
+      '[data-slot="data-list-header-row"]',
     )
     const group = canvasElement.querySelector<HTMLElement>(
-      '[data-slot="list-group-header"]',
+      '[data-slot="data-list-group-header"]',
     )
     const row = canvasElement.querySelector<HTMLElement>(
-      '[data-slot="list-group-items"] [data-slot="list-row"]',
+      '[data-slot="data-list-group-items"] [data-slot="data-list-row"]',
     )
-    const title = row?.querySelector('[data-slot="list-row-title"]')
-    const field = row?.querySelector('[data-slot="list-row-field"]')
-    const groupIcon = group?.querySelector('[data-slot="list-group-icon"]')
+    const title = row?.querySelector('[data-slot="data-list-row-title"]')
+    const field = row?.querySelector('[data-slot="data-list-row-field"]')
+    const groupIcon = group?.querySelector('[data-slot="data-list-group-icon"]')
     if (!(header && group && row && title && field && groupIcon))
       throw new Error('The list did not render its header, group and row.')
     const [titleHeader, statusHeader] = [
-      ...header.querySelectorAll('[data-slot="list-view-header-cell"]'),
+      ...header.querySelectorAll('[data-slot="data-list-header-cell"]'),
     ]
     const status = field.firstElementChild
     if (!(titleHeader && statusHeader && status))

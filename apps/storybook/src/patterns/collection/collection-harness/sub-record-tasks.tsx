@@ -8,13 +8,13 @@ import {
   KanbanCardHeader,
   KanbanCardOpenTrigger,
   KanbanCardTitle,
-  ListRow,
-  ListRowBody,
-  ListRowExpandToggle,
-  ListRowOpenTrigger,
-  ListRowSelect,
-  ListRowTitle,
-  ListRowTrailing,
+  DataListRow,
+  DataListRowBody,
+  DataListRowExpandToggle,
+  DataListRowOpenTrigger,
+  DataListRowSelect,
+  DataListRowTitle,
+  DataListRowTrailing,
   defineCollectionParts,
 } from '@tc96/patterns'
 import {
@@ -68,25 +68,25 @@ function TaskRow({
   selected,
 }: TaskRecordProps) {
   return (
-    <ListRow selected={selected}>
-      <ListRowSelect
+    <DataListRow selected={selected}>
+      <DataListRowSelect
         aria-label={`Selecionar ${record.title}`}
         checked={selected}
         disabled={!selectable}
         onCheckedChange={(checked) => onSelectedChange?.(checked === true)}
       />
-      <ListRowExpandToggle />
-      <ListRowBody>
-        <ListRowTitle>
-          <ListRowOpenTrigger
+      <DataListRowExpandToggle />
+      <DataListRowBody>
+        <DataListRowTitle>
+          <DataListRowOpenTrigger
             onClick={() => report({ id: record.id, type: 'open' })}
           >
             {record.title}
-          </ListRowOpenTrigger>
-        </ListRowTitle>
-      </ListRowBody>
-      <ListRowTrailing>{fields}</ListRowTrailing>
-    </ListRow>
+          </DataListRowOpenTrigger>
+        </DataListRowTitle>
+      </DataListRowBody>
+      <DataListRowTrailing>{fields}</DataListRowTrailing>
+    </DataListRow>
   )
 }
 

@@ -15,23 +15,23 @@ import { BAR_ROW_HEIGHT_CLASS } from '../../layout-shared/lib/layout-metrics'
 import { DEFAULT_LOADING_ROWS } from '../../layout-shared/lib/skeleton-keys'
 import type { CollectionGroup } from '../../layout-shared/types/collection-records'
 import {
-  ListRowSkeleton,
-  type ListRowSkeletonAnatomy,
-} from './list-row-skeleton'
-import { ListViewItem } from './list-view-item'
+  DataListRowSkeleton,
+  type DataListRowSkeletonAnatomy,
+} from './data-list-row-skeleton'
+import { DataListItem } from './data-list-item'
 
 /** Header actions of one group. */
-export interface ListGroupActions {
+export interface DataListGroupActions {
   /** Accessible name of the add button. */
   addLabel?: string
   /** Called with the group id; omitted hides the add button. */
   onRecordAdd?: (groupId: string) => void
 }
 
-/** Props of `ListGroup`. */
-export interface ListGroupProps<TRecord> {
+/** Props of `DataListGroup`. */
+export interface DataListGroupProps<TRecord> {
   /** Header actions of the group. */
-  actions?: ListGroupActions
+  actions?: DataListGroupActions
   /** Whether the group is collapsed. */
   collapsed: boolean
   /** Draws a divider between the rows. */
@@ -61,7 +61,7 @@ export interface ListGroupProps<TRecord> {
   /** Renders skeleton rows. */
   loading?: boolean
   /** Shape of the skeleton row. */
-  loadingAnatomy?: ListRowSkeletonAnatomy
+  loadingAnatomy?: DataListRowSkeletonAnatomy
   /** Skeleton rows while loading. */
   loadingCount?: number
   /** Accessible name of the skeleton rows. */
@@ -79,7 +79,7 @@ const defaultGroupToggleLabel = (group: string, collapsed: boolean) =>
  * One group of the list: a sticky header with count and actions, then its
  * rows or the empty label.
  */
-export function ListGroup<TRecord>({
+export function DataListGroup<TRecord>({
   actions,
   chevronInset = 0,
   collapsed,
@@ -98,9 +98,9 @@ export function ListGroup<TRecord>({
   stickyBelowHeader = false,
   iconStart,
   titleStart,
-}: ListGroupProps<TRecord>) {
+}: DataListGroupProps<TRecord>) {
   const instanceId = useId()
-  const titleId = `list-group-title-${instanceId}`
+  const titleId = `data-list-group-title-${instanceId}`
   const groupLabel = typeof group.label === 'string' ? group.label : group.id
   const hasIcon = !renderGroupTitle && group.icon !== undefined
   const wrapperStart =
@@ -121,15 +121,15 @@ export function ListGroup<TRecord>({
       <section
         aria-labelledby={titleId}
         className="flex flex-col gap-0.5"
-        data-slot="list-group"
+        data-slot="data-list-group"
       >
         <div
           className={cn(
-            'sticky z-20 flex items-center justify-between rounded-lg bg-card pe-1.5',
+            'sticky z-20 flex items-center justify-between rounded-lg bg-background pe-1.5',
             BAR_ROW_HEIGHT_CLASS,
             stickyBelowHeader ? 'top-9' : 'top-0',
           )}
-          data-slot="list-group-header"
+          data-slot="data-list-group-header"
         >
           <CollectionGroupLabel
             bodyStyle={
@@ -156,7 +156,7 @@ export function ListGroup<TRecord>({
                   }
                 : undefined
             }
-            slot="list-group"
+            slot="data-list-group"
             toggle={
               <CollapsibleTrigger
                 render={
@@ -194,10 +194,13 @@ export function ListGroup<TRecord>({
           ) : null}
         </div>
         <CollapsiblePanel>
-          <div className="flex flex-col gap-0.5" data-slot="list-group-items">
+          <div
+            className="flex flex-col gap-0.5"
+            data-slot="data-list-group-items"
+          >
             {loading ? (
               loadingItems.map((record) => (
-                <ListRowSkeleton
+                <DataListRowSkeleton
                   key={record.id}
                   {...loadingAnatomy}
                   {...(loadingLabel ? { label: loadingLabel } : {})}
@@ -209,7 +212,7 @@ export function ListGroup<TRecord>({
                   {separated && position > 0 ? (
                     <Separator className="bg-border/40" />
                   ) : null}
-                  <ListViewItem record={record} renderRecord={renderRecord} />
+                  <DataListItem record={record} renderRecord={renderRecord} />
                 </Fragment>
               ))
             ) : (

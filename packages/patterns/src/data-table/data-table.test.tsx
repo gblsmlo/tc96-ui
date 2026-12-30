@@ -208,3 +208,26 @@ describe('groups', () => {
     ).toEqual(['245', '200'])
   })
 })
+
+describe('the header', () => {
+  const titles = (table: HTMLTableElement) =>
+    [...table.querySelectorAll('th')].map(
+      (head) => head.querySelector('button')?.textContent ?? null,
+    )
+
+  test('the title of a column with an accessor sorts it, unless sorting is off', () => {
+    expect(titles(drawTable())).toEqual(['Account', 'ARR'])
+    expect(titles(drawTable({}, { enableSorting: false }))).toEqual([
+      null,
+      null,
+    ])
+  })
+
+  test('columns resize only when asked', () => {
+    const handles = (options?: Partial<UseDataTableOptions<Account>>) =>
+      drawTable({}, options).querySelectorAll('[role="separator"]').length
+
+    expect(handles()).toBe(0)
+    expect(handles({ enableColumnResizing: true })).toBe(2)
+  })
+})

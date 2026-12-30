@@ -174,11 +174,11 @@ test('loading reaches the data grid and the calendar', async () => {
 
 test('the loading of the layout wins over the one of the outlet', async () => {
   render(<Loading layout="list" />)
-  expect((await root('list-view')).getAttribute('aria-busy')).toBe('true')
+  expect((await root('data-list')).getAttribute('aria-busy')).toBe('true')
   cleanup()
 
   render(<Loading layout="list" list={{ loading: false }} />)
-  expect((await root('list-view')).getAttribute('aria-busy')).toBeNull()
+  expect((await root('data-list')).getAttribute('aria-busy')).toBeNull()
 })
 
 test('an uncontrolled provider starts on the kanban of the first grouping', () => {

@@ -22,7 +22,7 @@ export const legal6Definition = defineCollection({
   layouts: { datatable: true, kanban: { groupBy: 'stage' } },
   views: { items: ['all'], saved: true },
   columns: [
-    { id: 'title', size: 320, loading: 'title' },
+    { id: 'title', sort: 'title', size: 320, loading: 'title' },
     { id: 'status', size: 150, hideable: true, icon: 'status' },
     {
       id: 'clients',
@@ -39,7 +39,7 @@ export const legal6Definition = defineCollection({
       icon: 'person',
     },
     { id: 'billingModel', size: 160, hideable: true, icon: 'billing' },
-    { id: 'amount', size: 140, hideable: true, icon: 'amount' },
+    { id: 'amount', sort: 'amount', size: 140, hideable: true, icon: 'amount' },
   ],
   sorts: ['recent', 'updated', 'title', 'amount'],
   filters: {

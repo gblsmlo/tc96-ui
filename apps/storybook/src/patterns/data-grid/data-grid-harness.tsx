@@ -8,8 +8,8 @@ import {
   ActionBar,
   type CollectionDensity,
   createDataGridConditionFilterFn,
-  createRowDragColumn,
-  createSelectColumn,
+  createDataGridRowDragColumn,
+  createDataGridSelectColumn,
   DataGrid,
   type DataGridCellValueChange,
   type DataGridColumnDef,
@@ -148,7 +148,10 @@ const selectionActionBar = <TData,>({
 
 const columnsOf = (selection: boolean): DataGridColumnDef<GridItem>[] =>
   selection
-    ? [createSelectColumn<GridItem>(dataGridSelectColumnPtBr), ...itemColumns]
+    ? [
+        createDataGridSelectColumn<GridItem>(dataGridSelectColumnPtBr),
+        ...itemColumns,
+      ]
     : itemColumns
 
 function ItemsGrid({
@@ -863,7 +866,7 @@ const accounts: Account[] = [
 const regions = [...new Set(accounts.map((account) => account.region))]
 
 const groupCellsColumns: DataGridColumnDef<Account>[] = [
-  createSelectColumn<Account>(dataGridSelectColumnPtBr),
+  createDataGridSelectColumn<Account>(dataGridSelectColumnPtBr),
   {
     accessorKey: 'name',
     header: 'Conta',
@@ -964,7 +967,7 @@ const initialRules: RoutingRule[] = [
 ]
 
 const rowReorderColumns: DataGridColumnDef<RoutingRule>[] = [
-  createRowDragColumn<RoutingRule>({
+  createDataGridRowDragColumn<RoutingRule>({
     getHandleLabel: (rule) => `Arrastar para reordenar a regra ${rule.name}`,
     headerLabel: 'Reordenar',
   }),

@@ -1,6 +1,6 @@
 # Data Grid
 
-A WAI-ARIA grid on TanStack Table v9: roving-focus cell navigation, cell selection, optional row selection, column menu (sort, move, pin, hide), keyboard and pointer column resize, pinned columns, group rows with collapse, drag-scroll, optional row virtualization, and a default cell renderer per `meta.variant`. The component is controlled: the consumer passes data and handles events, and nothing is fetched, filtered or persisted inside the grid.
+A WAI-ARIA grid on TanStack Table v9: roving-focus cell navigation, cell selection, optional row selection, a sort button in each title, column menu (move, pin, hide), keyboard and pointer column resize with `enableColumnResizing`, pinned columns, group rows with collapse, drag-scroll, optional row virtualization, and a default cell renderer per `meta.variant`. The component is controlled: the consumer passes data and handles events, and nothing is fetched, filtered or persisted inside the grid.
 
 ## Usage
 
@@ -9,13 +9,13 @@ import {
   DataGrid,
   DataGridSearch,
   DataGridSelectionSummary,
-  createSelectColumn,
+  createDataGridSelectColumn,
   useDataGrid,
   type DataGridColumnDef,
 } from '@tc96/patterns'
 
 const columns: DataGridColumnDef<Invoice>[] = [
-  createSelectColumn<Invoice>(),
+  createDataGridSelectColumn<Invoice>(),
   { accessorKey: 'customer', header: 'Customer', meta: { label: 'Customer', type: 'title' } },
   { accessorKey: 'amount', header: 'Amount', meta: { label: 'Amount', variant: 'number', align: 'end' } },
 ]
@@ -63,7 +63,7 @@ function Invoices({ invoices }: { invoices: Invoice[] }) {
 | `collapsedGroupIds`, `defaultCollapsedGroupIds`, `onCollapsedGroupIdsChange` | group collapse, controlled or not |
 | `renderGroupCell` | `({ group, count, collapsed, column, rows }) => ReactNode`; with it the group row renders a cell per column (label and count in the first data column) so subtotals align under their columns; `rows` are the group's rows on the page |
 | `getRowSelected` | marks extra rows as selected |
-| `onRowMove`, `rowDragAnnouncements` | drag reorder through a `createRowDragColumn` handle: `onRowMove({ rowId, fromIndex, toIndex, overRowId })` fires on drop and the consumer reorders `data`; off while grouped, sorted, loading or virtualized; `rowDragAnnouncements` carries the spoken texts |
+| `onRowMove`, `rowDragAnnouncements` | drag reorder through a `createDataGridRowDragColumn` handle: `onRowMove({ rowId, fromIndex, toIndex, overRowId })` fires on drop and the consumer reorders `data`; off while grouped, sorted, loading or virtualized; `rowDragAnnouncements` carries the spoken texts |
 | `onEndReached`, `endReachedThreshold` | fires once per `data.length` when the last `endReachedThreshold` rows (default 5) are near the viewport end; works with or without `virtualize` |
 | `loadingMore`, `loadingMoreRowCount` | skeleton rows after the last row (3 by default) and no further `onEndReached` while true |
 | `onRecordAdd`, `addLabel` | trailing add row |
@@ -86,7 +86,7 @@ const { table } = useDataGrid<Task>({
 })
 
 const columns: DataGridColumnDef<Task>[] = [
-  createRowDragColumn<Task>({
+  createDataGridRowDragColumn<Task>({
     getHandleLabel: (task) => `Reordenar ${task.title}`,
     headerLabel: 'Reordenar',
   }),
@@ -108,7 +108,7 @@ const columns: DataGridColumnDef<Task>[] = [
 ```
 
 - `enableExpanding`, `getSubRows`, `expanded` and `onExpandedChange` (controlled) or `tableOptions.initialState.expanded` (initial) come from `useDataGrid`. The grid becomes `role="treegrid"`, rows get `aria-level` and `aria-expanded`, and pagination counts top-level rows only. The toggle button is the keyboard path: ArrowLeft and ArrowRight keep moving the cell focus.
-- `createRowDragColumn` and `DataGridExpandToggle` take every accessible name from the consumer. Keyboard drag: Space picks, arrows move, Space drops, Escape cancels. Combine `onRowMove` with neither `virtualize`, sorting nor `getRowGroup`.
+- `createDataGridRowDragColumn` and `DataGridExpandToggle` take every accessible name from the consumer. Keyboard drag: Space picks, arrows move, Space drops, Escape cancels. Combine `onRowMove` with neither `virtualize`, sorting nor `getRowGroup`.
 - Collapse all and expand all: control `collapsedGroupIds` and pass every group id or `[]`.
 
 ## Performance notes

@@ -1,9 +1,11 @@
 'use client'
 
-import { CaretDownIcon, CaretUpIcon } from '@phosphor-icons/react'
+import { DotsThreeIcon } from '@phosphor-icons/react'
 import { flexRender, type RowData } from '@tanstack/react-table'
+import { Button } from '@tc96/primitives/button'
 import { Menu, MenuTrigger } from '@tc96/primitives/menu'
 import { cn } from '@tc96/utils'
+import { CollectionSortHeader } from '../../layout-shared/components/collection-sort-header'
 import { HEADER_ALIGN } from '../lib/constants'
 import type { DataGridHeader } from '../lib/data-grid-features'
 import type { DataGridColumnMeta } from '../types'
@@ -13,70 +15,74 @@ import {
   type DataGridColumnMenuLabels,
   defaultColumnMenuLabels,
 } from './data-grid-column-menu'
-import { DataGridColumnTypeIcon } from './data-grid-column-type-icon'
 import { DataGridResizeHandle } from './data-grid-resize-handle'
 
 export function DataGridColumnHeader<TData extends RowData>({
   header,
   columnMenuLabels,
+  getResizeLabel = (columnLabel) => `Resize column ${columnLabel}`,
 }: {
   header: DataGridHeader<TData>
   columnMenuLabels?: DataGridColumnMenuLabels
+  getResizeLabel?: (columnLabel: string) => string
 }) {
   const { column } = header
   const meta = (column.columnDef.meta ?? {}) as DataGridColumnMeta
-  const align = HEADER_ALIGN[meta.align ?? 'start']
-  const sorted = column.getIsSorted()
+  const align = meta.align ?? 'start'
   const table = header.getContext().table
   const visibleLeafColumns = table.getVisibleLeafColumns()
   const isLastColumn =
     visibleLeafColumns[visibleLeafColumns.length - 1]?.id === column.id
-  const label = flexRender(column.columnDef.header, header.getContext())
-  const showMenu =
-    column.getCanSort() || column.getCanHide() || column.getCanPin()
+  const canSort = column.getCanSort()
+  const showMenu = canSort || column.getCanHide() || column.getCanPin()
+
+  const title = canSort ? (
+    <div className={cn('flex min-w-0 flex-1 px-1', HEADER_ALIGN[align])}>
+      <CollectionSortHeader
+        align={align}
+        direction={column.getIsSorted()}
+        label={flexRender(column.columnDef.header, header.getContext())}
+        onSort={() => column.toggleSorting(column.getIsSorted() === 'asc')}
+      />
+    </div>
+  ) : (
+    <DataGridColumnHeaderLabel header={header} />
+  )
+  const menu = showMenu ? (
+    <Menu modal={false}>
+      <MenuTrigger
+        aria-label={(
+          columnMenuLabels?.getTriggerLabel ??
+          defaultColumnMenuLabels.getTriggerLabel
+        )(meta.label ?? column.id)}
+        className={cn(
+          'absolute z-10 bg-inherit opacity-0 focus-visible:opacity-100 group-hover/column-header:opacity-100 data-popup-open:opacity-100 pointer-coarse:static pointer-coarse:opacity-100',
+          align === 'end' ? 'start-1.5' : 'end-1.5',
+        )}
+        render={<Button size="icon-sm" variant="ghost" />}
+      >
+        <DotsThreeIcon aria-hidden="true" />
+      </MenuTrigger>
+      <DataGridColumnMenu
+        column={column}
+        labels={columnMenuLabels}
+        table={table}
+      />
+    </Menu>
+  ) : null
 
   return (
-    <div className={cn('flex size-full min-w-0 items-center gap-1', align)}>
-      {showMenu ? (
-        <Menu modal={false}>
-          <MenuTrigger
-            aria-label={(
-              columnMenuLabels?.getTriggerLabel ??
-              defaultColumnMenuLabels.getTriggerLabel
-            )(meta.label ?? column.id)}
-            className={cn(
-              'flex size-full min-w-0 items-center gap-1.5 rounded-sm px-1 font-medium outline-none hover:bg-accent/40 focus-visible:ring-1 focus-visible:ring-ring data-popup-open:bg-accent/40',
-              align,
-            )}
-          >
-            {meta.type ? (
-              <DataGridColumnTypeIcon aria-hidden="true" type={meta.type} />
-            ) : null}
-            <span className="truncate">{label}</span>
-            {sorted === 'asc' ? (
-              <CaretUpIcon
-                aria-hidden="true"
-                className="size-3.5 shrink-0 text-muted-foreground"
-              />
-            ) : sorted === 'desc' ? (
-              <CaretDownIcon
-                aria-hidden="true"
-                className="size-3.5 shrink-0 text-muted-foreground"
-              />
-            ) : null}
-            <CaretDownIcon
-              aria-hidden="true"
-              className="ms-auto size-3.5 shrink-0 text-muted-foreground"
-            />
-          </MenuTrigger>
-          <DataGridColumnMenu
-            column={column}
-            labels={columnMenuLabels}
-            table={table}
-          />
-        </Menu>
+    <div className="group/column-header flex size-full min-w-0 items-center gap-1 bg-inherit">
+      {align === 'end' ? (
+        <>
+          {menu}
+          {title}
+        </>
       ) : (
-        <DataGridColumnHeaderLabel header={header} />
+        <>
+          {title}
+          {menu}
+        </>
       )}
 
       {column.getCanResize() ? (
@@ -84,10 +90,7 @@ export function DataGridColumnHeader<TData extends RowData>({
           column={column}
           header={header}
           isLastColumn={isLastColumn}
-          label={(
-            columnMenuLabels?.getResizeLabel ??
-            defaultColumnMenuLabels.getResizeLabel
-          )(meta.label ?? column.id)}
+          label={getResizeLabel(meta.label ?? column.id)}
           table={table}
         />
       ) : null}

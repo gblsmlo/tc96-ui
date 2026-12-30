@@ -46,6 +46,8 @@ export interface DataGridBodyProps<TData extends RowData> {
   loadingLabel: string
   minWidth: number
   onToggleGroup: (group: string, collapsed: boolean) => void
+  getGroupIcon?: (group: string) => ReactNode
+  getGroupLabel?: (group: string) => string
   getGroupToggleLabel?: (group: string, collapsed: boolean) => string
   pageRowCount: number
   renderGroupCell?: (context: DataGridGroupCellContext<TData>) => ReactNode
@@ -78,6 +80,8 @@ export function DataGridBody<TData extends RowData>({
   onToggleGroup,
   pageRowCount,
   renderGroupCell,
+  getGroupIcon,
+  getGroupLabel,
   getGroupToggleLabel,
   selection,
   totalSize,
@@ -164,6 +168,8 @@ export function DataGridBody<TData extends RowData>({
               key={entry.key}
               labelColumnId={labelColumnId}
               getGroupToggleLabel={getGroupToggleLabel}
+              icon={getGroupIcon?.(entry.group)}
+              label={getGroupLabel?.(entry.group) ?? entry.group}
               onToggle={onToggleGroup}
               renderGroupCell={renderGroupCell}
               rows={entry.rows}

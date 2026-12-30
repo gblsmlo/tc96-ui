@@ -20,7 +20,13 @@ export const legal3Definition = defineCollection({
     { id: 'lawsuit', size: 260, hideable: true, icon: 'case' },
     { id: 'number', size: 260, hideable: true, icon: 'number' },
     { id: 'tribunal', size: 140, hideable: true, icon: 'court' },
-    { id: 'availableOn', size: 150, hideable: true, icon: 'date' },
+    {
+      id: 'availableOn',
+      sort: 'availableOn',
+      size: 150,
+      hideable: true,
+      icon: 'date',
+    },
     { id: 'excerpt', size: 320, hideable: true, icon: 'excerpt' },
     {
       id: 'lawyers',

@@ -123,10 +123,19 @@ export interface DataGridProps<TData extends RowData>
    */
   renderGroupCell?: (context: DataGridGroupCellContext<TData>) => ReactNode
   /**
-   * Accessible name of the group chevron. Defaults to `Expandir {group}` or
-   * `Recolher {group}`.
+   * Accessible name of the group chevron. Receives the visible name. Defaults
+   * to `Expand` or `Collapse` plus that name.
    */
   getGroupToggleLabel?: (group: string, collapsed: boolean) => string
+  /**
+   * Visible name of a group. Receives the key from `getRowGroup`. Defaults to
+   * the key. Collapsed ids stay the key.
+   */
+  getGroupLabel?: (group: string) => string
+  /** Icon shown before a group's label, from the key returned by `getRowGroup`. */
+  getGroupIcon?: (group: string) => ReactNode
+  /** Accessible name of a column's resize handle, given the column label. Defaults to `Resize column {label}`. */
+  getResizeLabel?: (columnLabel: string) => string
   /**
    * Texts of the column header menu and its trigger. Each one defaults to its
    * English text.
@@ -134,7 +143,7 @@ export interface DataGridProps<TData extends RowData>
   columnMenuLabels?: DataGridColumnMenuLabels
   /**
    * Called once per drop with the move when a row is dragged by a
-   * `createRowDragColumn` handle. The consumer reorders `data`; the grid never
+   * `createDataGridRowDragColumn` handle. The consumer reorders `data`; the grid never
    * does.
    */
   onRowMove?: (move: DataGridRowMove) => void
@@ -202,6 +211,9 @@ export function DataGrid<TData extends RowData>({
   onCollapsedGroupIdsChange,
   renderGroupCell,
   getGroupToggleLabel,
+  getGroupLabel,
+  getGroupIcon,
+  getResizeLabel,
   columnMenuLabels,
   onRowMove,
   rowDragAnnouncements,
@@ -424,6 +436,7 @@ export function DataGrid<TData extends RowData>({
         renderHeader={(header) => (
           <DataGridColumnHeader
             columnMenuLabels={columnMenuLabels}
+            getResizeLabel={getResizeLabel}
             header={header}
           />
         )}
@@ -462,6 +475,8 @@ export function DataGrid<TData extends RowData>({
             onToggleGroup={onToggleGroup}
             pageRowCount={model.pageRows.length}
             renderGroupCell={renderGroupCell}
+            getGroupIcon={getGroupIcon}
+            getGroupLabel={getGroupLabel}
             getGroupToggleLabel={getGroupToggleLabel}
             selection={cellSelection.selection}
             totalSize={

@@ -22,7 +22,7 @@ export type {
   CollectionKanbanColumnState,
   CollectionKanbanViewProps,
   CollectionLayoutOutletProps,
-  CollectionListViewProps,
+  CollectionDataListViewProps,
 } from './collection-layout-outlet'
 export { CollectionLayoutOutlet } from './collection-layout-outlet'
 export {

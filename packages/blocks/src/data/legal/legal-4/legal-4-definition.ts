@@ -24,10 +24,16 @@ export const legal4Definition = defineCollection({
   layouts: { datatable: true, kanban: { groupBy: 'stage' } },
   views: { items: legalMonitoringViews, saved: true },
   columns: [
-    { id: 'title', size: 320, loading: 'title' },
+    { id: 'title', sort: 'title', size: 320, loading: 'title' },
     { id: 'number', size: 260, hideable: true, icon: 'number' },
     { id: 'state', size: 170, hideable: true, icon: 'status' },
-    { id: 'lastChecked', size: 190, hideable: true, icon: 'lastChecked' },
+    {
+      id: 'lastChecked',
+      sort: 'lastChecked',
+      size: 190,
+      hideable: true,
+      icon: 'lastChecked',
+    },
     {
       id: 'clients',
       size: 200,

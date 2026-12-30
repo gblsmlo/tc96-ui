@@ -24,6 +24,7 @@ import {
   SelectionActions,
   type SelectionActionsProp,
 } from '../layout-shared/components/selection-actions'
+import { CollectionSortHeader } from '../layout-shared/components/collection-sort-header'
 import { useCollapsedGroups } from '../layout-shared/hooks/use-collapsed-groups'
 import { useEndReached } from '../layout-shared/hooks/use-end-reached'
 import { useLatestCallback } from '../layout-shared/hooks/use-latest-callback'
@@ -329,7 +330,7 @@ export function DataTable<TData extends RowData>({
             )}
           >
             {table.getHeaderGroups().map((headerGroup) => (
-              <TableRow key={headerGroup.id}>
+              <TableRow className="bg-transparent!" key={headerGroup.id}>
                 {headerGroup.headers.map((header) => (
                   <TableHead
                     aria-sort={ariaSortOf(header.column.getIsSorted())}
@@ -345,12 +346,26 @@ export function DataTable<TData extends RowData>({
                     }
                     key={header.id}
                   >
-                    {header.isPlaceholder
-                      ? null
-                      : flexRender(
+                    {header.isPlaceholder ? null : header.column.getCanSort() ? (
+                      <CollectionSortHeader
+                        align={columnMetaOf<TData>(header.column).align}
+                        direction={header.column.getIsSorted()}
+                        label={flexRender(
                           header.column.columnDef.header,
                           header.getContext(),
                         )}
+                        onSort={() =>
+                          header.column.toggleSorting(
+                            header.column.getIsSorted() === 'asc',
+                          )
+                        }
+                      />
+                    ) : (
+                      flexRender(
+                        header.column.columnDef.header,
+                        header.getContext(),
+                      )
+                    )}
                     {resizable &&
                     !header.isPlaceholder &&
                     header.subHeaders.length === 0 &&

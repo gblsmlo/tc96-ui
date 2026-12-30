@@ -15,8 +15,6 @@ export const dataGridPaginationPtBr = {
 export const dataGridPtBr = {
   addLabel: 'Adicionar linha',
   columnMenuLabels: {
-    sortAscending: 'Ordem crescente',
-    sortDescending: 'Ordem decrescente',
     clearSorting: 'Limpar ordenação',
     moveStart: 'Mover para esquerda',
     moveEnd: 'Mover para direita',
@@ -25,9 +23,9 @@ export const dataGridPtBr = {
     unpin: 'Desafixar coluna',
     hide: 'Ocultar coluna',
     getTriggerLabel: (columnLabel: string) => `Opções da coluna ${columnLabel}`,
-    getResizeLabel: (columnLabel: string) =>
-      `Redimensionar coluna ${columnLabel}`,
   },
+  getResizeLabel: (columnLabel: string) =>
+    `Redimensionar coluna ${columnLabel}`,
   loadingLabel: viewStatusLabels.loadingRow,
   paginationLabels: dataGridPaginationPtBr,
   getGroupToggleLabel: (group: string, collapsed: boolean) =>

@@ -54,7 +54,7 @@ export const finance8Definition = defineCollection({
     datatable: true,
   },
   columns: [
-    { id: 'title', size: 280, loading: 'title' },
+    { id: 'title', sort: 'title', size: 280, loading: 'title' },
     {
       id: 'holder',
       size: 190,
@@ -62,8 +62,14 @@ export const finance8Definition = defineCollection({
       icon: 'person',
       loading: 'avatar',
     },
-    { id: 'usage', size: 340, hideable: true, icon: 'limit' },
-    { id: 'available', size: 150, hideable: true, icon: 'amount' },
+    { id: 'usage', sort: 'usage', size: 340, hideable: true, icon: 'limit' },
+    {
+      id: 'available',
+      sort: 'available',
+      size: 150,
+      hideable: true,
+      icon: 'amount',
+    },
     { id: 'invoice', size: 150, hideable: true, icon: 'charge' },
     {
       id: 'invoiceState',
@@ -73,7 +79,7 @@ export const finance8Definition = defineCollection({
       loading: 'badge',
     },
     { id: 'closes', size: 140, hideable: true, icon: 'date' },
-    { id: 'due', size: 140, hideable: true, icon: 'due' },
+    { id: 'due', sort: 'due', size: 140, hideable: true, icon: 'due' },
   ],
   sorts: ['title', 'usage', 'available', 'due'],
   filters: {

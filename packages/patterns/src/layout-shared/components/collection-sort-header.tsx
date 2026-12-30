@@ -6,10 +6,11 @@ import {
   CaretUpIcon,
 } from '@phosphor-icons/react'
 import { Button } from '@tc96/primitives/button'
+import { cn } from '@tc96/utils'
 import type { ReactNode } from 'react'
 
 export interface CollectionSortHeaderProps {
-  align?: 'end' | 'start' | undefined
+  align?: 'center' | 'end' | 'start' | undefined
   ariaLabel?: string
   direction: 'asc' | 'desc' | false
   label: ReactNode
@@ -21,8 +22,14 @@ const directionIcons = {
   desc: CaretDownIcon,
 } as const
 
+const alignClasses = {
+  center: 'max-w-full',
+  end: '-me-2.5 max-w-[calc(100%+--spacing(2.5))]',
+  start: '-ms-2.5 max-w-[calc(100%+--spacing(2.5))]',
+} as const
+
 export function CollectionSortHeader({
-  align,
+  align = 'start',
   ariaLabel,
   direction,
   label,
@@ -32,11 +39,10 @@ export function CollectionSortHeader({
   return (
     <Button
       aria-label={ariaLabel}
-      className={
-        align === 'end'
-          ? '-me-[calc(--spacing(2.5)-1px)]'
-          : '-ms-[calc(--spacing(2.5)-1px)]'
-      }
+      className={cn(
+        'min-w-0 shrink text-muted-foreground [&>svg]:me-0! hover:text-foreground data-sorted:text-foreground',
+        alignClasses[align],
+      )}
       data-slot="collection-sort-header"
       data-sorted={direction || undefined}
       onClick={onSort}
@@ -44,11 +50,8 @@ export function CollectionSortHeader({
       type="button"
       variant="ghost"
     >
-      {label}
-      <Icon
-        aria-hidden="true"
-        className={direction ? undefined : 'text-muted-foreground'}
-      />
+      <span className="truncate">{label}</span>
+      <Icon aria-hidden="true" />
     </Button>
   )
 }

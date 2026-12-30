@@ -43,11 +43,11 @@ export interface UseDataGridOptions<TData extends RowData> {
   columns: DataGridColumnDef<TData>[]
   /** Stable row id. Needed for selection to survive a data change. */
   getRowId?: (row: TData, index: number) => string
-  /** Enables sorting. Defaults to true. */
+  /** Enables sorting: the title of a column with an accessor is a button that sorts it. Defaults to true. */
   enableSorting?: boolean
   /** Enables row selection. Defaults to false. */
   enableRowSelection?: boolean
-  /** Enables column resizing. Defaults to true. */
+  /** Header edges resize columns. Defaults to false. */
   enableColumnResizing?: boolean
   /** Enables column filters. Defaults to true. */
   enableColumnFilters?: boolean
@@ -146,7 +146,7 @@ export function useDataGrid<TData extends RowData>({
   getRowId,
   enableSorting = true,
   enableRowSelection = false,
-  enableColumnResizing = true,
+  enableColumnResizing = false,
   enableColumnFilters = true,
   enablePagination = false,
   enableExpanding = false,

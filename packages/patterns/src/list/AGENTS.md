@@ -19,7 +19,7 @@ Import direction: `composition/` → `lib/`, `core.ts`. No import into another p
 
 ## Invariants
 
-- The name is `List`, not `ListRow`: `collection` already exports `ListRow` (its List layout row, an `article` with a heading) and uses `data-slot="list-row"`, and the two barrels share `@tc96/patterns`.
+- The name is `List`, not `DataListRow`: `collection` already exports `DataListRow` (its List layout row, an `article` with a heading) and uses `data-slot="data-list-row"`, and the two barrels share `@tc96/patterns`.
 - The children are `span`s (the content, the title and description `Text`, the actions wrapper), so the row stays valid when `render` gives it an `a`, a `button` or a `label`.
 - The interactive look keys on the element, not on a prop: `[:is(a,button,label)&]` gives the cursor and the `bg-muted/50` hover, and `[label&]:has-data-checked:border-primary` marks a checked choice in `outline`. A `div` row with a `Switch` in `actions` therefore never takes the checked border.
 - `leading` renders first, before the icon frame or `media`, in a `shrink-0` span; it holds a selection control such as a `Radio` or `Checkbox`, and a choice row may use it instead of `actions`. Without it the row is unchanged.

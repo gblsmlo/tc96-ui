@@ -14,10 +14,11 @@ import {
 import { interactiveDescendants } from '../../layout-shared/lib/interactive-descendants'
 import { openFromPlainArea } from '../../layout-shared/lib/open-from-plain-area'
 import type { CollectionDensity } from '../../layout-shared/types/density'
+import { useDataListColumnStyle } from './data-list-column-sizing'
 
-export const ListRowHeadingLevelContext = createContext<2 | 3>(3)
+export const DataListRowHeadingLevelContext = createContext<2 | 3>(3)
 
-export interface ListRowTree {
+export interface DataListRowTree {
   readonly depth: number
   readonly expandable: boolean
   readonly expanded: boolean
@@ -25,17 +26,19 @@ export interface ListRowTree {
   readonly onExpandedChange: (expanded: boolean) => void
 }
 
-export const ListRowTreeContext = createContext<ListRowTree | null>(null)
+export const DataListRowTreeContext = createContext<DataListRowTree | null>(
+  null,
+)
 
 const EXPAND_INDENT_PX = 20
 
 export type { CollectionDensity }
 
-/** Props of `ListRow`. */
-export interface ListRowProps extends ComponentPropsWithoutRef<'article'> {
+/** Props of `DataListRow`. */
+export interface DataListRowProps extends ComponentPropsWithoutRef<'article'> {
   /** Row height, shared with the tables. */
   density?: CollectionDensity
-  /** Adds the hover fill; set it when the row holds a `ListRowOpenTrigger`. */
+  /** Adds the hover fill; set it when the row holds a `DataListRowOpenTrigger`. */
   interactive?: boolean
   /**
    * Paints the row as selected and sets `data-state="selected"`; the
@@ -43,23 +46,25 @@ export interface ListRowProps extends ComponentPropsWithoutRef<'article'> {
    */
   selected?: boolean
 }
-export type ListRowActionProps = ComponentPropsWithoutRef<'div'>
-export type ListRowBodyProps = ComponentPropsWithoutRef<'div'>
-export type ListRowContentProps = ComponentPropsWithoutRef<'div'>
-export type ListRowDescriptionProps = ComponentPropsWithoutRef<'span'>
-export type ListRowExpandToggleProps = ComponentPropsWithoutRef<'span'>
-/** Props of `ListRowField`. */
-export interface ListRowFieldProps extends ComponentPropsWithoutRef<'div'> {
+export type DataListRowActionProps = ComponentPropsWithoutRef<'div'>
+export type DataListRowBodyProps = ComponentPropsWithoutRef<'div'>
+export type DataListRowContentProps = ComponentPropsWithoutRef<'div'>
+export type DataListRowDescriptionProps = ComponentPropsWithoutRef<'span'>
+export type DataListRowExpandToggleProps = ComponentPropsWithoutRef<'span'>
+/** Props of `DataListRowField`. */
+export interface DataListRowFieldProps extends ComponentPropsWithoutRef<'div'> {
   /** Shows the field below `lg`. */
   always?: boolean
-  /** Spaces its children like the `ListViewHeaderCell`s, so each one sits under its header column. */
+  /** Id of the header column the field sits under; the field follows its width when a person resizes it. */
+  columnId?: string
+  /** Spaces its children like the `DataListHeaderCell`s, so each one sits under its header column. */
   columns?: boolean
 }
-export type ListRowFooterProps = ComponentPropsWithoutRef<'footer'>
-export type ListRowHeaderProps = ComponentPropsWithoutRef<'header'>
-export type ListRowLeadingProps = ComponentPropsWithoutRef<'div'>
-/** Props of `ListRowSelect`. */
-export interface ListRowSelectProps extends Omit<
+export type DataListRowFooterProps = ComponentPropsWithoutRef<'footer'>
+export type DataListRowHeaderProps = ComponentPropsWithoutRef<'header'>
+export type DataListRowLeadingProps = ComponentPropsWithoutRef<'div'>
+/** Props of `DataListRowSelect`. */
+export interface DataListRowSelectProps extends Omit<
   ComponentPropsWithoutRef<typeof Checkbox>,
   'children'
 > {
@@ -69,15 +74,15 @@ export interface ListRowSelectProps extends Omit<
    */
   children?: ReactNode
 }
-export type ListRowTitleProps = ComponentPropsWithoutRef<'h3'>
-export type ListRowOpenTriggerProps = ComponentPropsWithoutRef<'button'>
-export type ListRowTrailingProps = ComponentPropsWithoutRef<'div'>
+export type DataListRowTitleProps = ComponentPropsWithoutRef<'h3'>
+export type DataListRowOpenTriggerProps = ComponentPropsWithoutRef<'button'>
+export type DataListRowTrailingProps = ComponentPropsWithoutRef<'div'>
 
 const openListRow = (event: MouseEvent<HTMLDivElement>) =>
   openFromPlainArea(
     event,
-    '[data-slot="list-row"]',
-    '[data-slot="list-row-open-trigger"]',
+    '[data-slot="data-list-row"]',
+    '[data-slot="data-list-row-open-trigger"]',
   )
 
 function PlainArea({
@@ -109,19 +114,19 @@ const listRowDensity: Record<CollectionDensity, string> = {
  * The structural row of the list: an `article` with slots and no content
  * props. The consumer fills the slots.
  */
-export function ListRow({
+export function DataListRow({
   className,
   density = 'medium',
   interactive = true,
   selected = false,
   ...props
-}: ListRowProps): ReactElement {
-  const tree = useContext(ListRowTreeContext)
+}: DataListRowProps): ReactElement {
+  const tree = useContext(DataListRowTreeContext)
 
   return (
     <article
       className={cn(
-        'group/list-row relative flex min-h-9 min-w-0 items-center gap-3 overflow-hidden rounded-lg px-1.5',
+        'group/data-list-row relative flex min-h-9 min-w-0 items-center gap-3 overflow-hidden rounded-lg px-1.5',
         listRowDensity[density],
         interactive && 'hover:bg-muted/50',
         selected && 'bg-muted hover:bg-muted',
@@ -130,7 +135,7 @@ export function ListRow({
       data-density={density}
       data-depth={tree?.depth}
       data-interactive={interactive ? '' : undefined}
-      data-slot="list-row"
+      data-slot="data-list-row"
       data-state={selected ? 'selected' : undefined}
       {...props}
     />
@@ -140,16 +145,16 @@ export function ListRow({
 /**
  * Selection checkbox of the row, optionally swapped with its leading media.
  */
-export function ListRowSelect({
+export function DataListRowSelect({
   children,
   className,
   ...props
-}: ListRowSelectProps): ReactElement {
+}: DataListRowSelectProps): ReactElement {
   if (!children)
     return (
       <span
         className={cn('me-3 flex shrink-0 items-center', className)}
-        data-slot="list-row-select"
+        data-slot="data-list-row-select"
       >
         <Checkbox {...props} />
       </span>
@@ -158,19 +163,19 @@ export function ListRowSelect({
   return (
     <span
       className={cn(
-        'group/list-row-select grid shrink-0 place-items-center',
+        'group/data-list-row-select grid shrink-0 place-items-center',
         className,
       )}
       data-reveal=""
-      data-slot="list-row-select"
+      data-slot="data-list-row-select"
     >
       <span
-        className="col-start-1 row-start-1 flex transition-opacity group-focus-within/list-row:opacity-0 group-hover/list-row:opacity-0 group-has-[[data-checked]]/list-row-select:opacity-0 pointer-coarse:opacity-0"
-        data-slot="list-row-select-media"
+        className="col-start-1 row-start-1 flex transition-opacity group-focus-within/data-list-row:opacity-0 group-hover/data-list-row:opacity-0 group-has-[[data-checked]]/data-list-row-select:opacity-0 pointer-coarse:opacity-0"
+        data-slot="data-list-row-select-media"
       >
         {children}
       </span>
-      <span className="col-start-1 row-start-1 flex opacity-0 transition-opacity group-focus-within/list-row:opacity-100 group-hover/list-row:opacity-100 group-has-[[data-checked]]/list-row-select:opacity-100 pointer-coarse:opacity-100">
+      <span className="col-start-1 row-start-1 flex opacity-0 transition-opacity group-focus-within/data-list-row:opacity-100 group-hover/data-list-row:opacity-100 group-has-[[data-checked]]/data-list-row-select:opacity-100 pointer-coarse:opacity-100">
         <Checkbox {...props} />
       </span>
     </span>
@@ -179,15 +184,15 @@ export function ListRowSelect({
 
 /**
  * The caret that expands and collapses the row's sub-rows, indented 20px per
- * depth. It renders only inside a `ListView` with `getSubRecords`; a row with
+ * depth. It renders only inside a `DataList` with `getSubRecords`; a row with
  * no sub-rows keeps an empty space of the same size, so every title lines up.
  */
-export function ListRowExpandToggle({
+export function DataListRowExpandToggle({
   className,
   style,
   ...props
-}: ListRowExpandToggleProps): ReactElement | null {
-  const tree = useContext(ListRowTreeContext)
+}: DataListRowExpandToggleProps): ReactElement | null {
+  const tree = useContext(DataListRowTreeContext)
 
   if (tree === null) return null
 
@@ -198,7 +203,7 @@ export function ListRowExpandToggle({
         className,
       )}
       data-depth={tree.depth}
-      data-slot="list-row-expand"
+      data-slot="data-list-row-expand"
       style={{ paddingInlineStart: tree.depth * EXPAND_INDENT_PX, ...style }}
       {...props}
     >
@@ -207,7 +212,7 @@ export function ListRowExpandToggle({
           aria-expanded={tree.expanded}
           aria-label={tree.label}
           className="pointer-events-auto"
-          data-slot="list-row-expand-toggle"
+          data-slot="data-list-row-expand-toggle"
           onClick={() => tree.onExpandedChange(!tree.expanded)}
           size="icon-sm"
           type="button"
@@ -227,51 +232,51 @@ export function ListRowExpandToggle({
 }
 
 /** Header of a single-line row: title and content side by side. */
-export function ListRowHeader({
+export function DataListRowHeader({
   className,
   ...props
-}: ListRowHeaderProps): ReactElement {
+}: DataListRowHeaderProps): ReactElement {
   return (
     <header
       className={cn('flex min-w-0 flex-1 items-center gap-2', className)}
-      data-slot="list-row-header"
+      data-slot="data-list-row-header"
       {...props}
     />
   )
 }
 
 /** Leading area for an icon or avatar. */
-export function ListRowLeading({
+export function DataListRowLeading({
   className,
   ...props
-}: ListRowLeadingProps): ReactElement {
+}: DataListRowLeadingProps): ReactElement {
   return (
     <PlainArea
       className={cn('flex shrink-0 items-center gap-1', className)}
-      data-slot="list-row-leading"
+      data-slot="data-list-row-leading"
       {...props}
     />
   )
 }
 
 /** Main column holding the title and description. Its minimum width gives up the indent of a sub-row, so the fields keep the x of the parent's. */
-export function ListRowBody({
+export function DataListRowBody({
   className,
   style,
   ...props
-}: ListRowBodyProps): ReactElement {
-  const depth = useContext(ListRowTreeContext)?.depth ?? 0
+}: DataListRowBodyProps): ReactElement {
+  const depth = useContext(DataListRowTreeContext)?.depth ?? 0
 
   return (
     <div
       className={cn(
-        'flex min-w-[calc(--spacing(80)-var(--list-row-indent))] flex-1 flex-col gap-0.5',
+        'flex min-w-[calc(--spacing(80)-var(--data-list-row-indent))] flex-1 flex-col gap-0.5',
         className,
       )}
-      data-slot="list-row-body"
+      data-slot="data-list-row-body"
       style={
         {
-          '--list-row-indent': `${depth * EXPAND_INDENT_PX}px`,
+          '--data-list-row-indent': `${depth * EXPAND_INDENT_PX}px`,
           ...style,
         } as CSSProperties
       }
@@ -281,33 +286,33 @@ export function ListRowBody({
 }
 
 /** Title of the row, a heading. */
-export function ListRowTitle({
+export function DataListRowTitle({
   className,
   ...props
-}: ListRowTitleProps): ReactElement {
-  const Heading = useContext(ListRowHeadingLevelContext) === 2 ? 'h2' : 'h3'
+}: DataListRowTitleProps): ReactElement {
+  const Heading = useContext(DataListRowHeadingLevelContext) === 2 ? 'h2' : 'h3'
 
   return (
     <Heading
       className={cn('min-w-0 truncate font-medium text-sm', className)}
-      data-slot="list-row-title"
+      data-slot="data-list-row-title"
       {...props}
     />
   )
 }
 
 /** Button stretched over the row that opens it. */
-export function ListRowOpenTrigger({
+export function DataListRowOpenTrigger({
   className,
   ...props
-}: ListRowOpenTriggerProps): ReactElement {
+}: DataListRowOpenTriggerProps): ReactElement {
   return (
     <button
       className={cn(
         'min-w-0 truncate text-start outline-none after:absolute after:inset-0 after:rounded-[inherit] focus-visible:after:ring-2 focus-visible:after:ring-ring',
         className,
       )}
-      data-slot="list-row-open-trigger"
+      data-slot="data-list-row-open-trigger"
       type="button"
       {...props}
     />
@@ -315,103 +320,110 @@ export function ListRowOpenTrigger({
 }
 
 /** Secondary text under the title. */
-export function ListRowDescription({
+export function DataListRowDescription({
   className,
   ...props
-}: ListRowDescriptionProps): ReactElement {
+}: DataListRowDescriptionProps): ReactElement {
   return (
     <span
       className={cn(
         'min-w-0 truncate text-muted-foreground text-sm tabular-nums',
         className,
       )}
-      data-slot="list-row-description"
+      data-slot="data-list-row-description"
       {...props}
     />
   )
 }
 
 /** Inline content of a single-line row. */
-export function ListRowContent({
+export function DataListRowContent({
   className,
   ...props
-}: ListRowContentProps): ReactElement {
+}: DataListRowContentProps): ReactElement {
   return (
     <div
       className={cn(
         'flex min-w-0 flex-1 items-center gap-1 truncate text-muted-foreground text-sm',
         className,
       )}
-      data-slot="list-row-content"
+      data-slot="data-list-row-content"
       {...props}
     />
   )
 }
 
 /** Footer of a single-line row. */
-export function ListRowFooter({
+export function DataListRowFooter({
   className,
   ...props
-}: ListRowFooterProps): ReactElement {
+}: DataListRowFooterProps): ReactElement {
   return (
     <footer
       className={cn(
         'ms-auto flex shrink-0 items-center gap-2 text-muted-foreground text-sm tabular-nums',
         className,
       )}
-      data-slot="list-row-footer"
+      data-slot="data-list-row-footer"
       {...props}
     />
   )
 }
 
 /** Trailing area holding fields and the action. */
-export function ListRowTrailing({
+export function DataListRowTrailing({
   className,
   ...props
-}: ListRowTrailingProps): ReactElement {
+}: DataListRowTrailingProps): ReactElement {
   return (
     <div
       className={cn('ms-auto flex shrink-0 items-center gap-2', className)}
-      data-slot="list-row-trailing"
+      data-slot="data-list-row-trailing"
       {...props}
     />
   )
 }
 
 /** A property area of the row; hidden below `lg` unless `always`. */
-export function ListRowField({
+export function DataListRowField({
   always = false,
   className,
+  columnId,
   columns = false,
+  style,
   ...props
-}: ListRowFieldProps): ReactElement {
+}: DataListRowFieldProps): ReactElement {
+  const columnStyle = useDataListColumnStyle(columnId)
+
   return (
     <PlainArea
       className={cn(
-        'shrink-0 items-center *:leading-none',
+        'shrink-0 items-center leading-none',
         columns ? 'gap-3' : 'gap-4',
         always ? 'flex' : 'hidden lg:flex',
+        columnStyle && 'overflow-hidden',
         className,
       )}
-      data-slot="list-row-field"
+      data-column-id={columnId}
+      data-slot="data-list-row-field"
+      style={{ ...style, ...columnStyle }}
       {...props}
     />
   )
 }
 
 /** Action slot above the open trigger. */
-export function ListRowAction({
+export function DataListRowAction({
   className,
   ...props
-}: ListRowActionProps): ReactElement {
+}: DataListRowActionProps): ReactElement {
   return (
     <div
       className={cn(
         'relative z-10 -me-1.5 flex shrink-0 items-center gap-1',
         className,
       )}
-      data-slot="list-row-action"
+      data-slot="data-list-row-action"
       {...props}
     />
   )

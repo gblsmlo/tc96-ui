@@ -18,7 +18,7 @@ export const crm4Definition = defineCollection({
   views: { all: true, saved: true },
   sorts: crmCompaniesSorts,
   columns: [
-    { id: 'name', size: 240, loading: 'title' },
+    { id: 'name', sort: 'name', size: 240, loading: 'title' },
     { id: 'website', size: 200, loading: 'text', icon: 'link' },
     { id: 'owner', size: 170, loading: 'avatar', icon: 'owner' },
     { id: 'sector', size: 160, loading: 'text', icon: 'sector' },

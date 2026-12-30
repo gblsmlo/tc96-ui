@@ -24,14 +24,14 @@ import {
   KanbanCardHeader,
   KanbanCardOpenTrigger,
   KanbanCardTitle,
-  ListRow,
-  ListRowBody,
-  ListRowField,
-  ListRowLeading,
-  ListRowOpenTrigger,
-  ListRowSelect,
-  ListRowTitle,
-  ListRowTrailing,
+  DataListRow,
+  DataListRowBody,
+  DataListRowField,
+  DataListRowLeading,
+  DataListRowOpenTrigger,
+  DataListRowSelect,
+  DataListRowTitle,
+  DataListRowTrailing,
 } from '@tc96/patterns'
 import { Badge } from '@tc96/primitives/badge'
 import {
@@ -162,9 +162,11 @@ type EntryRecordProps = CollectionRecordProps<typeof layoutsView>
 
 function EntryTitle({ record, report }: EntryRecordProps) {
   return record.openable ? (
-    <ListRowOpenTrigger onClick={() => report({ id: record.id, type: 'open' })}>
+    <DataListRowOpenTrigger
+      onClick={() => report({ id: record.id, type: 'open' })}
+    >
       {record.title}
-    </ListRowOpenTrigger>
+    </DataListRowOpenTrigger>
   ) : (
     record.title
   )
@@ -173,31 +175,31 @@ function EntryTitle({ record, report }: EntryRecordProps) {
 export function EntryRow(props: EntryRecordProps) {
   const { onSelectedChange, record, selected, texts, visibleColumns } = props
   return (
-    <ListRow selected={selected}>
+    <DataListRow selected={selected}>
       {onSelectedChange ? (
-        <ListRowLeading>
-          <ListRowSelect
+        <DataListRowLeading>
+          <DataListRowSelect
             aria-label={texts.selectRecord.replace('{label}', record.title)}
             checked={selected}
             onCheckedChange={(checked) => onSelectedChange(checked === true)}
           />
-        </ListRowLeading>
+        </DataListRowLeading>
       ) : null}
-      <ListRowBody>
-        <ListRowTitle>
+      <DataListRowBody>
+        <DataListRowTitle>
           <EntryTitle {...props} />
-        </ListRowTitle>
-      </ListRowBody>
+        </DataListRowTitle>
+      </DataListRowBody>
       {visibleColumns.includes('owner') ? (
-        <ListRowTrailing>
-          <ListRowField always>
+        <DataListRowTrailing>
+          <DataListRowField always>
             <Text foreground="muted" size="sm">
               {record.owner}
             </Text>
-          </ListRowField>
-        </ListRowTrailing>
+          </DataListRowField>
+        </DataListRowTrailing>
       ) : null}
-    </ListRow>
+    </DataListRow>
   )
 }
 

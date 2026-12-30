@@ -45,9 +45,10 @@ export const calendar1Definition = defineCollection({
     datatable: true,
   },
   columns: [
-    { id: 'title', size: 320, loading: 'title' },
+    { id: 'title', sort: 'title', size: 320, loading: 'title' },
     {
       id: 'modality',
+      sort: 'modality',
       size: 170,
       loading: 'badge',
       hideable: true,
@@ -55,6 +56,7 @@ export const calendar1Definition = defineCollection({
     },
     {
       id: 'when',
+      sort: 'when',
       size: 260,
       loading: 'text',
       hideable: true,
@@ -67,7 +69,14 @@ export const calendar1Definition = defineCollection({
       hideable: true,
       icon: 'location',
     },
-    { id: 'kind', size: 160, loading: 'badge', hideable: true, icon: 'type' },
+    {
+      id: 'kind',
+      sort: 'kind',
+      size: 160,
+      loading: 'badge',
+      hideable: true,
+      icon: 'type',
+    },
     {
       id: 'owner',
       size: 190,

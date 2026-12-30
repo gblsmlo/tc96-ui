@@ -27,9 +27,9 @@ export const finance4Definition = defineCollection({
   views: { all: true, saved: true },
   columns: [
     { id: 'id', size: 120, loading: 'text' },
-    { id: 'date', size: 140, hideable: true, icon: 'date' },
+    { id: 'date', sort: 'date', size: 140, hideable: true, icon: 'date' },
     { id: 'title', size: 280, loading: 'title' },
-    { id: 'client', size: 220, hideable: true, icon: 'client' },
+    { id: 'client', sort: 'client', size: 220, hideable: true, icon: 'client' },
     {
       id: 'status',
       size: 150,
@@ -38,7 +38,7 @@ export const finance4Definition = defineCollection({
       loading: 'badge',
     },
     { id: 'method', size: 180, hideable: true, icon: 'method' },
-    { id: 'amount', size: 150, hideable: true, icon: 'amount' },
+    { id: 'amount', sort: 'amount', size: 150, hideable: true, icon: 'amount' },
   ],
   sorts: ['date', 'amount', 'client'],
   filters: {

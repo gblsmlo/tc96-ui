@@ -145,6 +145,7 @@ export function ProjectsTasksPriorityCell({
       )}
       placeholder={texts.priorities.none}
       value={record.priority}
+      variant="plain"
     />
   )
 }
@@ -199,6 +200,7 @@ export const ProjectsTasksStartCell: ProjectsTasksCell = ({
     serializeDate={serializeDay}
     {...dateDisplayOf(record.startAt, timeZone)}
     labels={{ fallback: texts.noStart }}
+    variant="plain"
   />
 )
 
@@ -222,6 +224,7 @@ export function ProjectsTasksDueCell({
       serializeDate={serializeDay}
       {...dateDisplayOf(record.dueAt, timeZone)}
       labels={{ clear: texts.clearDate, fallback: texts.noDue }}
+      variant="plain"
     />
   )
 }
@@ -261,7 +264,7 @@ export function ProjectsTasksTagsCell({
       }))}
       placeholder={texts.noTags}
       value={record.tagIds}
-      variant="badge"
+      variant="plain"
     />
   )
 }

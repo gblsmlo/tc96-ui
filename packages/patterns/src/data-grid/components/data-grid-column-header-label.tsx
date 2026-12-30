@@ -3,7 +3,6 @@ import { cn } from '@tc96/utils'
 import { HEADER_ALIGN } from '../lib/constants'
 import type { DataGridHeader } from '../lib/data-grid-features'
 import type { DataGridColumnMeta } from '../types'
-import { DataGridColumnTypeIcon } from './data-grid-column-type-icon'
 
 export function DataGridColumnHeaderLabel<TData extends RowData>({
   header,
@@ -13,14 +12,11 @@ export function DataGridColumnHeaderLabel<TData extends RowData>({
   return (
     <div
       className={cn(
-        'flex min-w-0 flex-1 items-center gap-1.5 truncate px-1 font-medium',
+        'flex min-w-0 flex-1 items-center px-1 font-medium',
         HEADER_ALIGN[meta.align ?? 'start'],
       )}
     >
-      {meta.type ? (
-        <DataGridColumnTypeIcon aria-hidden="true" type={meta.type} />
-      ) : null}
-      <span className="truncate">
+      <span className="min-w-0 truncate has-data-[slot=collection-sort-header]:overflow-visible">
         {flexRender(header.column.columnDef.header, header.getContext())}
       </span>
     </div>

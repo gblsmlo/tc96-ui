@@ -6,8 +6,13 @@ import type {
   team1Definition,
 } from '@tc96/blocks/data/team/team-1'
 import type { CollectionStateOf } from '@tc96/patterns/collection/core'
+import { avatarUrl } from '../../../../test-utils/avatar-url.ts'
 
-const person = (id: string, label: string): TeamPerson => ({ id, label })
+const person = (id: string, label: string): TeamPerson => ({
+  id,
+  imageUrl: avatarUrl(label),
+  label,
+})
 
 const roles: Record<'admin' | 'editor' | 'owner' | 'viewer', TeamRole> = {
   admin: { label: 'Administrador', tone: 'info' },
@@ -58,6 +63,7 @@ export const members: TeamMember[] = [
     activity: 0.92,
     email: 'ana.souza@exemplo.com.br',
     id: 'ana',
+    imageUrl: avatarUrl('Ana Souza'),
     isCurrentUser: true,
     joined: '2024-02-12',
     lastSeen: '2026-11-24T09:15:00',
@@ -73,6 +79,7 @@ export const members: TeamMember[] = [
     activity: 0.78,
     email: 'bruno.tavares@exemplo.com.br',
     id: 'bruno',
+    imageUrl: avatarUrl('Bruno Tavares'),
     joined: '2024-05-03',
     lastSeen: '2026-11-24T08:40:00',
     location: 'Curitiba, PR',
@@ -87,6 +94,7 @@ export const members: TeamMember[] = [
     activity: 0.41,
     email: 'camila.duarte@exemplo.com.br',
     id: 'camila',
+    imageUrl: avatarUrl('Camila Duarte'),
     joined: '2024-08-19',
     lastSeen: '2026-11-23T17:05:00',
     location: 'Belo Horizonte, MG',
@@ -101,6 +109,7 @@ export const members: TeamMember[] = [
     activity: 0.66,
     email: 'diego.farias@exemplo.com.br',
     id: 'diego',
+    imageUrl: avatarUrl('Diego Farias'),
     joined: '2023-11-27',
     lastSeen: '2026-11-22T11:20:00',
     location: 'Recife, PE',
@@ -115,6 +124,7 @@ export const members: TeamMember[] = [
     activity: 0.88,
     email: 'elisa.campos@exemplo.com.br',
     id: 'elisa',
+    imageUrl: avatarUrl('Elisa Campos'),
     joined: '2025-01-14',
     lastSeen: '2026-11-24T09:02:00',
     location: 'Porto Alegre, RS',
@@ -129,6 +139,7 @@ export const members: TeamMember[] = [
     activity: 0.23,
     email: 'felipe.araujo@exemplo.com.br',
     id: 'felipe',
+    imageUrl: avatarUrl('Felipe Araújo'),
     joined: '2025-03-30',
     lastSeen: '2026-11-18T15:45:00',
     location: 'Salvador, BA',
@@ -143,6 +154,7 @@ export const members: TeamMember[] = [
     activity: 0.57,
     email: 'gabriela.lopes@exemplo.com.br',
     id: 'gabriela',
+    imageUrl: avatarUrl('Gabriela Lopes'),
     joined: '2024-10-08',
     lastSeen: '2026-11-23T19:30:00',
     location: 'Florianópolis, SC',
@@ -157,6 +169,7 @@ export const members: TeamMember[] = [
     activity: 0.95,
     email: 'henrique.melo@exemplo.com.br',
     id: 'henrique',
+    imageUrl: avatarUrl('Henrique Melo'),
     joined: '2023-07-21',
     lastSeen: '2026-11-24T09:20:00',
     location: 'Brasília, DF',
@@ -171,6 +184,7 @@ export const members: TeamMember[] = [
     activity: 0.12,
     email: 'isabela.cruz@exemplo.com.br',
     id: 'isabela',
+    imageUrl: avatarUrl('Isabela Cruz'),
     joined: '2025-06-02',
     lastSeen: '2026-11-10T10:00:00',
     location: 'Fortaleza, CE',
@@ -185,6 +199,7 @@ export const members: TeamMember[] = [
     activity: 0.71,
     email: 'joao.ribeiro@exemplo.com.br',
     id: 'joao',
+    imageUrl: avatarUrl('João Ribeiro'),
     joined: '2024-04-17',
     lastSeen: '2026-11-21T13:10:00',
     location: 'Campinas, SP',
@@ -199,6 +214,7 @@ export const members: TeamMember[] = [
     activity: 0.49,
     email: 'karina.nogueira@exemplo.com.br',
     id: 'karina',
+    imageUrl: avatarUrl('Karina Nogueira'),
     joined: '2025-09-09',
     lastSeen: '2026-11-24T07:55:00',
     location: 'Goiânia, GO',
@@ -213,6 +229,7 @@ export const members: TeamMember[] = [
     activity: 0.83,
     email: 'lucas.pereira@exemplo.com.br',
     id: 'lucas',
+    imageUrl: avatarUrl('Lucas Pereira'),
     joined: '2024-12-05',
     lastSeen: '2026-11-23T08:25:00',
     location: 'Manaus, AM',

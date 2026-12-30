@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, test } from 'bun:test'
+import { afterEach, describe, expect, mock, test } from 'bun:test'
 import type { ReactNode } from 'react'
 import type { CollectionDefinition } from '../../types/definition'
 import type { CollectionProps } from '../../types/parts'
@@ -689,4 +689,40 @@ describe('focus in a table cell', () => {
       expect(document.activeElement).toBe(favorite)
     },
   )
+})
+
+describe('list header', () => {
+  const sortable = defineCollection({
+    ...base,
+    columns: [
+      { id: 'title', sort: 'title' },
+      { id: 'amount', sort: 'amount' },
+    ],
+    defaults: { sort: { direction: 'desc', id: 'amount' } },
+    labels: {
+      columns: base.labels.columns,
+      sorts: { amount: 'Amount', title: 'Task' },
+    },
+    layouts: { list: { fields: [{ id: 'amount' }] } },
+    sorts: ['title', 'amount'],
+  })
+  const parts = defineCollectionParts(sortable, {
+    cells,
+    records: { list: ({ title }) => <p>{title}</p> },
+  })
+
+  test('a column with a sort draws the button of the tables', async () => {
+    const onStateChange = mock()
+    await draw({ definition: sortable, onStateChange, parts })
+    const header = within(slot('data-list-header') as HTMLElement)
+
+    expect(header.getByRole('button', { name: 'Amount' }).dataset.sorted).toBe(
+      'desc',
+    )
+    await press(header.getByRole('button', { name: 'Task' }))
+    expect(onStateChange.mock.calls[0]?.[1]).toEqual({
+      sort: { direction: 'asc', id: 'title' },
+      type: 'sort',
+    })
+  })
 })
