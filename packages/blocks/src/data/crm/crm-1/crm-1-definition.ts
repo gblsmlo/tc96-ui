@@ -20,7 +20,7 @@ export const crm1Definition = defineCollection({
   views: { all: true, saved: true },
   sorts: crmContactsSorts,
   columns: [
-    { id: 'name', size: 220, loading: 'title' },
+    { id: 'name', sort: 'name', size: 220, loading: 'title' },
     { id: 'email', size: 240, loading: 'text', icon: 'email' },
     { id: 'company', size: 200, loading: 'text', icon: 'company' },
     { id: 'phone', size: 180, loading: 'text', icon: 'phone' },

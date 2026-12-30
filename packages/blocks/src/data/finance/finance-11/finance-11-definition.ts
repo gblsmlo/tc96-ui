@@ -42,11 +42,17 @@ export const finance11Definition = defineCollection({
     datatable: true,
   },
   columns: [
-    { id: 'title', size: 240, loading: 'title' },
+    { id: 'title', sort: 'title', size: 240, loading: 'title' },
     { id: 'saved', size: 280 },
-    { id: 'left', size: 150, hideable: true, icon: 'amount' },
-    { id: 'monthly', size: 150, hideable: true, icon: 'amount' },
-    { id: 'date', size: 190, hideable: true, icon: 'date' },
+    { id: 'left', sort: 'left', size: 150, hideable: true, icon: 'amount' },
+    {
+      id: 'monthly',
+      sort: 'monthly',
+      size: 150,
+      hideable: true,
+      icon: 'amount',
+    },
+    { id: 'date', sort: 'date', size: 190, hideable: true, icon: 'date' },
     {
       id: 'state',
       size: 150,

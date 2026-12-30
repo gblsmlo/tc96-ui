@@ -35,7 +35,7 @@ export const finance9Definition = defineCollection({
   },
   layouts: { datatable: true },
   columns: [
-    { id: 'day', size: 120, hideable: true, icon: 'date' },
+    { id: 'day', sort: 'day', size: 120, hideable: true, icon: 'date' },
     { id: 'title', size: 300, loading: 'title' },
     { id: 'category', size: 190, hideable: true, icon: 'category' },
     { id: 'installment', size: 130, hideable: true, icon: 'installment' },
@@ -47,7 +47,7 @@ export const finance9Definition = defineCollection({
       loading: 'avatar',
     },
     { id: 'scope', size: 160, hideable: true, icon: 'scope' },
-    { id: 'amount', size: 150, icon: 'amount' },
+    { id: 'amount', sort: 'amount', size: 150, icon: 'amount' },
   ],
   sorts: ['day', 'amount'],
   filters: {

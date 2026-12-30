@@ -15,9 +15,10 @@ export const finance5Definition = defineCollection({
   layouts: { datatable: true },
   views: { all: true, saved: true },
   columns: [
-    { id: 'title', size: 320, loading: 'title' },
+    { id: 'title', sort: 'title', size: 320, loading: 'title' },
     {
       id: 'balance',
+      sort: 'balance',
       size: 180,
       hideable: true,
       icon: 'balance',

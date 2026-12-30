@@ -22,8 +22,8 @@ export const team2Definition = defineCollection({
   record: { type: collectionType<TeamWorkload>(), key: 'id', label: 'name' },
   layouts: { datatable: true },
   columns: [
-    { id: 'member', size: 260, loading: 'avatar' },
-    { id: 'load', size: 220, loading: 'text' },
+    { id: 'member', sort: 'member', size: 260, loading: 'avatar' },
+    { id: 'load', sort: 'load', size: 220, loading: 'text' },
     { id: 'weeks', size: 280, hideable: true, loading: 'text' },
     { id: 'unestimated', size: 130, hideable: true, loading: 'text' },
   ],

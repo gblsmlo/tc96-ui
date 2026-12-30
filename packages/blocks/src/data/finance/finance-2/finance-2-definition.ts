@@ -33,7 +33,7 @@ export const finance2Definition = defineCollection({
     { id: 'title', size: 320, loading: 'title' },
     { id: 'service', size: 240, hideable: true, icon: 'service' },
     { id: 'installment', size: 120, hideable: true, icon: 'installment' },
-    { id: 'due', size: 160, hideable: true, icon: 'due' },
+    { id: 'due', sort: 'due', size: 160, hideable: true, icon: 'due' },
     { id: 'lastContact', size: 150, hideable: true, icon: 'lastContact' },
     {
       id: 'charge',
@@ -42,7 +42,7 @@ export const finance2Definition = defineCollection({
       icon: 'charge',
       loading: 'badge',
     },
-    { id: 'amount', size: 140, hideable: true, icon: 'amount' },
+    { id: 'amount', sort: 'amount', size: 140, hideable: true, icon: 'amount' },
   ],
   sorts: ['due', 'amount'],
   filters: {

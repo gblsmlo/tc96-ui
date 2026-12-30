@@ -114,6 +114,7 @@ export const ProjectsQueueProjectCell: ProjectsQueueCell = ({
     ariaLabel={labels.columns.project}
     icon={FolderIcon}
     value={record.project}
+    variant="plain"
   />
 )
 

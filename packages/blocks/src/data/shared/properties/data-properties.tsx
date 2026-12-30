@@ -47,7 +47,7 @@ export function DataSelect<TValue extends string>({
   onChange,
   options,
   value,
-  variant,
+  variant = 'plain',
 }: Readonly<DataSelectProps<TValue>>) {
   return (
     <SelectProperty
@@ -92,7 +92,7 @@ export function DataOwner({
   owners,
   placeholder,
   value,
-  variant,
+  variant = 'plain',
 }: Readonly<DataOwnerProps>) {
   return (
     <PersonProperty
@@ -152,7 +152,7 @@ export function DataDate({
   overdue = false,
   timeZone = defaultDataTimeZone,
   value,
-  variant,
+  variant = 'plain',
   withTime = false,
 }: Readonly<DataDateProps>) {
   return (

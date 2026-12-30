@@ -78,7 +78,7 @@ export const finance13Definition = defineCollection({
   },
   columns: [
     { id: 'title', size: 280, loading: 'title' },
-    { id: 'price', size: 130, icon: 'amount' },
+    { id: 'price', sort: 'price', size: 130, icon: 'amount' },
     {
       id: 'stage',
       size: 180,
@@ -88,6 +88,7 @@ export const finance13Definition = defineCollection({
     },
     {
       id: 'priority',
+      sort: 'priority',
       size: 150,
       hideable: true,
       icon: 'priority',
@@ -101,9 +102,15 @@ export const finance13Definition = defineCollection({
       loading: 'avatar',
     },
     { id: 'votes', size: 150, hideable: true, icon: 'votes' },
-    { id: 'affordable', size: 150, hideable: true, icon: 'date' },
+    {
+      id: 'affordable',
+      sort: 'affordable',
+      size: 150,
+      hideable: true,
+      icon: 'date',
+    },
     { id: 'waiting', size: 190, hideable: true, icon: 'waiting' },
-    { id: 'added', size: 140, hideable: true, icon: 'date' },
+    { id: 'added', sort: 'added', size: 140, hideable: true, icon: 'date' },
     { id: 'scope', size: 140, hideable: true, icon: 'scope' },
     { id: 'link', size: 130, hideable: true, icon: 'link' },
   ],

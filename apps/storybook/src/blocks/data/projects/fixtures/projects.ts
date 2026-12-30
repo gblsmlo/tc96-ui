@@ -7,9 +7,11 @@ import type {
   ProjectsQueueView,
   ProjectsTask,
 } from '@tc96/blocks/data/projects'
+import { avatarUrl } from '../../../../test-utils/avatar-url.ts'
 
 const person = (id: string, label: string): ProjectsPerson => ({
   id,
+  imageUrl: avatarUrl(label),
   label,
 })
 
@@ -262,10 +264,10 @@ export const types: ProjectsOption[] = [
 ]
 
 export const assignees: ProjectsPerson[] = [
-  { id: 'ana', label: 'Ana Ferraz' },
-  { id: 'bruno', label: 'Bruno Lacerda' },
-  { id: 'carla', label: 'Carla Mendes' },
-  { id: 'diego', label: 'Diego Sato' },
+  { id: 'ana', imageUrl: avatarUrl('Ana Ferraz'), label: 'Ana Ferraz' },
+  { id: 'bruno', imageUrl: avatarUrl('Bruno Lacerda'), label: 'Bruno Lacerda' },
+  { id: 'carla', imageUrl: avatarUrl('Carla Mendes'), label: 'Carla Mendes' },
+  { id: 'diego', imageUrl: avatarUrl('Diego Sato'), label: 'Diego Sato' },
 ]
 
 export const tags: ProjectsOption[] = [

@@ -21,7 +21,7 @@ export const legal5Definition = defineCollection({
   layouts: { datatable: true, kanban: { groupBy: 'stage' } },
   views: { items: ['all'], saved: true },
   columns: [
-    { id: 'title', size: 320, loading: 'title' },
+    { id: 'title', sort: 'title', size: 320, loading: 'title' },
     { id: 'code', size: 180, hideable: true, icon: 'number' },
     { id: 'status', size: 160, hideable: true, icon: 'status' },
     {
@@ -40,8 +40,14 @@ export const legal5Definition = defineCollection({
     },
     { id: 'counterparty', size: 200, hideable: true, icon: 'counterparty' },
     { id: 'type', size: 180, hideable: true, icon: 'type' },
-    { id: 'endsOn', size: 150, hideable: true, icon: 'fatalDate' },
-    { id: 'amount', size: 140, hideable: true, icon: 'amount' },
+    {
+      id: 'endsOn',
+      sort: 'endsOn',
+      size: 150,
+      hideable: true,
+      icon: 'fatalDate',
+    },
+    { id: 'amount', sort: 'amount', size: 140, hideable: true, icon: 'amount' },
   ],
   sorts: ['recent', 'title', 'endsOn', 'amount'],
   filters: {

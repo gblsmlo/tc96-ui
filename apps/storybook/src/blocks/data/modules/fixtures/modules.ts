@@ -1,12 +1,41 @@
 import type { Module } from '@tc96/blocks/data/modules/modules-1'
+import { avatarUrl } from '../../../../test-utils/avatar-url.ts'
 
-const nora = { id: 'nora', label: 'Nora Vale' }
-const lena = { id: 'lena', label: 'Lena Wade' }
-const sofia = { id: 'sofia', label: 'Sofia Romero' }
-const kenji = { id: 'kenji', label: 'Kenji Tan' }
-const nina = { id: 'nina', label: 'Nina Santos' }
-const elijah = { id: 'elijah', label: 'Elijah Morgan' }
-const jonah = { id: 'jonah', label: 'Jonah Lee' }
+const nora = {
+  id: 'nora',
+  imageUrl: avatarUrl('Nora Vale'),
+  label: 'Nora Vale',
+}
+const lena = {
+  id: 'lena',
+  imageUrl: avatarUrl('Lena Wade'),
+  label: 'Lena Wade',
+}
+const sofia = {
+  id: 'sofia',
+  imageUrl: avatarUrl('Sofia Romero'),
+  label: 'Sofia Romero',
+}
+const kenji = {
+  id: 'kenji',
+  imageUrl: avatarUrl('Kenji Tan'),
+  label: 'Kenji Tan',
+}
+const nina = {
+  id: 'nina',
+  imageUrl: avatarUrl('Nina Santos'),
+  label: 'Nina Santos',
+}
+const elijah = {
+  id: 'elijah',
+  imageUrl: avatarUrl('Elijah Morgan'),
+  label: 'Elijah Morgan',
+}
+const jonah = {
+  id: 'jonah',
+  imageUrl: avatarUrl('Jonah Lee'),
+  label: 'Jonah Lee',
+}
 
 export const pageSize = 20
 

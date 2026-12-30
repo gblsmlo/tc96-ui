@@ -50,7 +50,7 @@ export const crm2Definition = defineCollection({
   columns: [
     { id: 'title', size: 280, loading: 'text' },
     { id: 'stage', size: 180, loading: 'badge', icon: 'stage' },
-    { id: 'value', size: 130, loading: 'text', icon: 'value' },
+    { id: 'value', sort: 'value', size: 130, loading: 'text', icon: 'value' },
     { id: 'closeDate', size: 140, loading: 'text', icon: 'closeDate' },
     { id: 'company', size: 200, loading: 'text', icon: 'company' },
     { id: 'contact', size: 180, loading: 'text', icon: 'contact' },

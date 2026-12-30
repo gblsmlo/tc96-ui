@@ -405,7 +405,7 @@ export function LegalTagsCell({
         options={tags.map((tag) => ({ label: tag.label, value: tag.id }))}
         placeholder={tagPicker.add}
         value={[...record.tagIds]}
-        variant="badge"
+        variant="plain"
       />
     )
   const options = tags
@@ -419,7 +419,7 @@ export function LegalTagsCell({
       options={options}
       readOnly
       value={options.map((option) => option.value)}
-      variant="badge"
+      variant="plain"
     />
   )
 }

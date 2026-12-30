@@ -56,7 +56,7 @@ export const tasksDefinition = defineCollection({
     list: {
       fields: [
         { id: 'status', width: 'w-36' },
-        { id: 'priority', width: 'w-28' },
+        { id: 'priority', width: 'w-36' },
         { id: 'due', width: 'w-32' },
         { id: 'assignees', width: 'w-40' },
         { id: 'kind', width: 'w-32' },
@@ -77,7 +77,7 @@ export const tasksDefinition = defineCollection({
   },
   views: { all: true, saved: true },
   columns: [
-    { id: 'title', size: 360, loading: 'title' },
+    { id: 'title', sort: 'title', size: 360, loading: 'title' },
     {
       id: 'status',
       size: 160,
@@ -87,6 +87,7 @@ export const tasksDefinition = defineCollection({
     },
     {
       id: 'priority',
+      sort: 'priority',
       size: 150,
       loading: 'badge',
       hideable: true,
@@ -94,6 +95,7 @@ export const tasksDefinition = defineCollection({
     },
     {
       id: 'due',
+      sort: 'due',
       size: 150,
       hideable: true,
       icon: 'calendar',
@@ -107,6 +109,7 @@ export const tasksDefinition = defineCollection({
     },
     {
       id: 'kind',
+      sort: 'kind',
       size: 190,
       hideable: true,
       icon: 'project',
@@ -120,6 +123,7 @@ export const tasksDefinition = defineCollection({
     },
     {
       id: 'updated',
+      sort: 'updated',
       size: 170,
       hideable: true,
       icon: 'recent',

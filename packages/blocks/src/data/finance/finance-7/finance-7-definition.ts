@@ -39,11 +39,23 @@ export const finance7Definition = defineCollection({
   },
   layouts: { datatable: true },
   columns: [
-    { id: 'title', size: 300, loading: 'title' },
+    { id: 'title', sort: 'title', size: 300, loading: 'title' },
     { id: 'institution', size: 200, hideable: true },
-    { id: 'balance', size: 170, icon: 'balance' },
-    { id: 'expected', size: 190, hideable: true, icon: 'balance' },
-    { id: 'lastMovement', size: 170, hideable: true, icon: 'date' },
+    { id: 'balance', sort: 'balance', size: 170, icon: 'balance' },
+    {
+      id: 'expected',
+      sort: 'expected',
+      size: 190,
+      hideable: true,
+      icon: 'balance',
+    },
+    {
+      id: 'lastMovement',
+      sort: 'lastMovement',
+      size: 170,
+      hideable: true,
+      icon: 'date',
+    },
   ],
   sorts: ['title', 'balance', 'expected', 'lastMovement'],
   filters: {
