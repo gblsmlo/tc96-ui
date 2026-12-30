@@ -1,7 +1,7 @@
 ---
 title: Blocks
 kind: foundation
-version: 2.15.2
+version: 2.15.3
 description: "What a block is, how it is named, when a new number is born, where it lives, what it promises and what a consumer may change, with the BLOCK-* rules. Read before adding, renaming, splitting or reviewing a block."
 origin: tc96-ui
 local-changes: []
@@ -108,8 +108,8 @@ A name is a group and a number: `Tasks2`, `RecordDialogTasks1`.
   `<category>/<group>/<block>`: in the source, in the stories, in the sidebar and
   in the installed copy. No group has a level more or a level less. A category
   may have an index, so its blocks are also imported from the category: Summary has
-  one. Records has one per kind, such as `records/record-dialog`, with the blocks of
-  every subject. Data and AI Agents have one per group, such as `data/tasks`. In an app,
+  one, and Data has one with the groups already published. Records has one per kind, such as `records/record-dialog`, with the blocks of
+  every subject. AI Agents has one per group, such as `ai-agents/chat-init`. In an app,
   `tc96 add` writes it with the blocks installed there, and no other. In the
   package, an index is the only way in: a block has no path of its own, and no
   index holds every category. A block never imports an index.
@@ -209,6 +209,10 @@ copy belongs to the consumer.
   none.
 
 ## 9. History
+
+### 2.15.3
+
+`BLOCK-24` gives Data one index, with the groups already published, by ADR 0044, D1.
 
 ### 2.15.2
 

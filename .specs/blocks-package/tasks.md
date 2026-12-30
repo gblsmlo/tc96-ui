@@ -34,15 +34,15 @@ Auth tem dois impedimentos que Tasks não tem: o `apps/web` ainda não depende d
 ## Etapas
 
 ### 1. Publicar `Tasks` aqui
-- Entrada nova: `@tc96/ui/web/blocks/data/tasks`, com `Tasks1`, `Tasks2` e o que os índices deles já exportam.
-- Data tem um índice por grupo, e não um só: cada grupo é um assunto, e a categoria inteira juntaria todos no `import()` e no dev. Entra no ADR 0044, D1.
-- `data/tasks` em `blockIndexes` e em `publishedBlocks`; o teste de bundle ganha `Tasks1`, com limite medido e sem Plate, Yjs nem React Flow.
+- Entrada nova: `@tc96/ui/web/blocks/data`, com `Tasks1`, `Tasks2` e o que os índices deles já exportam.
+- Data tem um índice só, com os grupos já publicados (dono, 2026-12-30; ADR 0044, D1). O `import()` aponta para um arquivo do app, não para o índice.
+- `data` em `blockIndexes` e em `publishedBlocks`; o teste de bundle ganha `Tasks1`, com limite medido e sem Plate, Yjs nem React Flow.
 - Pronto quando: `test:consumer:package`, `test:registry`, `blocks:check` e `public-api:check` passam.
 
 ### 2. Lançar a versão
 - `bun run ui:version` em uma branch `chore/release-*`. O CI dela roda também o build e as stories com teste, que os PRs comuns pulam.
 - O merge publica no npm pelo `publish.yml`. Precisa de um sim próprio do dono.
-- Pronto quando: `@tc96/ui` está no npm com `web/blocks/data/tasks`.
+- Pronto quando: `@tc96/ui` está no npm com `web/blocks/data`.
 
 ### 3. Trocar no `lemind`, em um PR
 - Worktree própria, a partir da `origin/main`: a cópia local está em `feat/campaigns-capability`, com mudanças de outra sessão.
@@ -51,7 +51,7 @@ Auth tem dois impedimentos que Tasks não tem: o `apps/web` ainda não depende d
 
 | De | Para |
 | --- | --- |
-| `@lemind/ui/blocks/data/tasks/tasks-1` (5 arquivos) | `@tc96/ui/web/blocks/data/tasks` |
+| `@lemind/ui/blocks/data/tasks/tasks-1` (5 arquivos) | `@tc96/ui/web/blocks/data` |
 | `@lemind/ui/blocks/records/record-dialog-tasks/record-dialog-tasks-1` (3 arquivos) | `@tc96/ui/web/blocks/records/record-dialog` |
 
 - Apagar 17 arquivos, 1.174 linhas, de `packages/ui/src/blocks`: `data/tasks/` (11), `records/record-dialog-tasks/` (3) e `records/shared/record-dialog/task-{labels,schema-ui,types}.ts` (3).

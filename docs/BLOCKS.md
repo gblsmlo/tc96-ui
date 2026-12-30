@@ -43,9 +43,10 @@ Charts, Solutions and eCommerce are planned and enter with their first block.
 `BLOCK-29`, `BLOCK-30`. Auth, Records, three groups of Data (Calendar, Documents
 and Tasks) and the Chat Init group of AI Agents are in `@tc96/ui`, as
 `@tc96/ui/web/blocks/auth`, `@tc96/ui/web/blocks/records/<kind>`,
-`@tc96/ui/web/blocks/data/<group>` and `@tc96/ui/web/blocks/ai-agents/chat-init`.
-Data and AI Agents have one entry per group. The list is
-`publishedBlocks` in `scripts/ui-package.ts`. `tc96 add` also installs them while
+`@tc96/ui/web/blocks/data` and `@tc96/ui/web/blocks/ai-agents/chat-init`.
+The entry of Data holds only the published groups (`indexGroups` in
+`packages/registry/src/block-index.ts`), and AI Agents has one entry per group.
+The list of entries is `publishedBlocks` in `scripts/ui-package.ts`. `tc96 add` also installs them while
 the pilot of [the plan](../.specs/blocks-package/plan.md) lasts, and it is the only
 way to get the others.
 
