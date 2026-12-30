@@ -208,6 +208,27 @@ const blockBundles: Record<string, { source: string; limit: number }> = {
     source: "export { Tasks1 } from '@tc96/ui/web/blocks/data'",
     limit: 450,
   },
+  'dashboard-block': {
+    source:
+      "export { FinanceDashboard1 } from '@tc96/ui/web/blocks/dashboards'",
+    limit: 205,
+  },
+  'widget-block': {
+    source: "export { CrmWidget8 } from '@tc96/ui/web/blocks/widgets'",
+    limit: 130,
+  },
+  'legal-block': {
+    source: "export { Legal1 } from '@tc96/ui/web/blocks/data'",
+    limit: 450,
+  },
+  'finance-block': {
+    source: "export { Finance1 } from '@tc96/ui/web/blocks/data'",
+    limit: 450,
+  },
+  'crm-block': {
+    source: "export { Crm1 } from '@tc96/ui/web/blocks/data'",
+    limit: 420,
+  },
   'page-block': {
     source:
       "export { RecordSingleLegal1 } from '@tc96/ui/web/blocks/records/record-single'",

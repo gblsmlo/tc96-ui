@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs'
+import { dirname, join } from 'node:path'
 import ts from 'typescript'
 import type { blockIndexes } from '../packages/registry/src/block-index'
 import { manifestPath, type UiManifest, uiSourcePath } from './coss'
@@ -68,12 +69,14 @@ export function patternEntries(): Record<string, string> {
 export const publishedBlocks = [
   'ai-agents/chat-init',
   'auth',
+  'dashboards',
   'data',
   'records/record-dialog',
   'records/record-group',
   'records/record-preview',
   'records/record-properties',
   'records/record-single',
+  'widgets',
 ] as const satisfies readonly (typeof blockIndexes)[number][]
 
 export function blockEntries(): Record<string, string> {
@@ -82,6 +85,23 @@ export function blockEntries(): Record<string, string> {
       `web/blocks/${index}`,
       `packages/blocks/src/${index}/index.ts`,
     ]),
+  )
+}
+
+/** Every published block as a file of its own that no subpath exports: Bun keeps unused definitions of a file that holds several blocks. */
+export function blockChunks(): Record<string, string> {
+  return Object.fromEntries(
+    Object.values(blockEntries()).flatMap((index) =>
+      ts
+        .preProcessFile(readFileSync(index, 'utf8'))
+        .importedFiles.map(({ fileName }) => {
+          const block = join(dirname(index), fileName)
+          return [
+            `chunks/${block.replace('packages/blocks/src/', 'blocks/')}`,
+            `${block}/index.ts`,
+          ]
+        }),
+    ),
   )
 }
 

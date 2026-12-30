@@ -13,6 +13,7 @@ import ts from 'typescript'
 import { files } from './files'
 import { barrelCollisions, starExports } from './ui-barrel'
 import {
+  blockChunks,
   bundledPackages,
   packageExports,
   uiDist,
@@ -83,7 +84,7 @@ await rm(output, { recursive: true, force: true })
 await build({
   config: false,
   cwd: root,
-  entry: uiEntries(),
+  entry: { ...uiEntries(), ...blockChunks() },
   outDir: output,
   format: 'esm',
   platform: 'neutral',
