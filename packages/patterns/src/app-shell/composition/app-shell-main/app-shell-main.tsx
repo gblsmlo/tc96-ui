@@ -4,10 +4,19 @@ import { Separator } from '@tc96/primitives/separator'
 import { ScrollArea } from '@tc96/primitives/scroll-area'
 import { SidebarInset, SidebarTrigger } from '@tc96/primitives/sidebar'
 import { cn } from '@tc96/utils'
-import type { ReactElement, ReactNode } from 'react'
+import {
+  type ReactElement,
+  type ReactNode,
+  useCallback,
+  useContext,
+} from 'react'
 import { HeaderBreadcrumb } from '../../../header-shared/components/header-breadcrumb'
 import type { ShellBreadcrumbItem } from '../../core'
 import { useAppShellContext } from '../../store/app-shell-context'
+import {
+  PageActionsContext,
+  type PageActionsPlacement,
+} from '../../store/page-actions-context'
 
 export interface AppShellMainProps {
   /** `AppShellMainHeader`, `AppShellMainBody` and `AppShellMainFooter`, in this order. */
@@ -21,6 +30,25 @@ export function AppShellMain({
   return <SidebarInset className="min-h-0 min-w-0">{children}</SidebarInset>
 }
 
+/** Where the `AppShellPageActions` of the page appear. */
+function PageActionsSlot({
+  placement,
+}: Readonly<{ placement: PageActionsPlacement }>): ReactElement {
+  const setSlot = useContext(PageActionsContext)?.setSlot
+  const ref = useCallback(
+    (element: HTMLDivElement | null) => setSlot?.(placement, element),
+    [placement, setSlot],
+  )
+  return (
+    <div
+      className="flex items-center gap-2 empty:hidden"
+      data-placement={placement}
+      data-slot="app-shell-page-actions"
+      ref={ref}
+    />
+  )
+}
+
 export interface AppShellMainHeaderProps {
   /**
    * Breadcrumb after the sidebar trigger; the last item is the current page and the others collapse below `md`.
@@ -30,7 +58,7 @@ export interface AppShellMainHeaderProps {
   children?: ReactNode
 }
 
-/** The top of the main area, outside the scrollable body: the sidebar trigger, the breadcrumb and the actions. */
+/** The top of the main area, outside the scrollable body: the sidebar trigger, the breadcrumb, the actions of the app and those a page adds with `AppShellPageActions`. */
 export function AppShellMainHeader({
   breadcrumbs,
   children,
@@ -53,9 +81,11 @@ export function AppShellMainHeader({
           />
         </>
       ) : null}
-      {children ? (
-        <div className="ms-auto flex items-center gap-2">{children}</div>
-      ) : null}
+      <PageActionsSlot placement="breadcrumb" />
+      <div className="ms-auto flex items-center gap-2">
+        {children}
+        <PageActionsSlot placement="end" />
+      </div>
     </header>
   )
 }

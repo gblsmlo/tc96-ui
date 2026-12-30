@@ -6,7 +6,9 @@ import {
   type CSSProperties,
   type ReactElement,
   type ReactNode,
+  useCallback,
   useMemo,
+  useState,
 } from 'react'
 import {
   resolveShellLabels,
@@ -17,6 +19,10 @@ import {
   AppShellContext,
   type AppShellContextValue,
 } from '../../store/app-shell-context'
+import {
+  PageActionsContext,
+  type PageActionsContextValue,
+} from '../../store/page-actions-context'
 
 export interface AppShellProps {
   /** An `AppShellSidebar` followed by an `AppShellMain`. */
@@ -41,6 +47,11 @@ export interface AppShellProps {
   renderLink?: ShellRenderLink
 }
 
+const emptySlots: PageActionsContextValue['slots'] = {
+  breadcrumb: null,
+  end: null,
+}
+
 const railSidebarWidth = {
   '--sidebar-width': 'calc(var(--sidebar-width-icon) + 16rem)',
 } as CSSProperties
@@ -62,6 +73,13 @@ export function AppShell({
     () => ({ labels: resolveShellLabels(labels), layout, renderLink }),
     [labels, layout, renderLink],
   )
+  const [slots, setSlots] = useState(emptySlots)
+  const setSlot = useCallback<PageActionsContextValue['setSlot']>(
+    (placement, element) =>
+      setSlots((current) => ({ ...current, [placement]: element })),
+    [],
+  )
+  const pageActions = useMemo(() => ({ setSlot, slots }), [setSlot, slots])
 
   return (
     <AppShellContext.Provider value={context}>
@@ -76,7 +94,7 @@ export function AppShell({
         open={open}
         style={layout === 'rail' ? railSidebarWidth : undefined}
       >
-        {children}
+        <PageActionsContext value={pageActions}>{children}</PageActionsContext>
       </SidebarProvider>
     </AppShellContext.Provider>
   )

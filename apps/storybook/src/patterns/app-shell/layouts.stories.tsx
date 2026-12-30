@@ -4,6 +4,7 @@ import {
   AppShellMainBody,
   AppShellMainHeader,
   AppShellNav,
+  AppShellPageActions,
   AppShellSearch,
   AppShellSections,
   AppShellSidebar,
@@ -18,6 +19,7 @@ import {
   PageFrame,
   type ShellTheme,
 } from '@tc96/patterns'
+import { Button } from '@tc96/primitives/button'
 import { Card } from '@tc96/primitives/card'
 import { useState } from 'react'
 import { fn } from 'storybook/test'
@@ -281,4 +283,42 @@ export const SidebarOffCanvas = meta.story({
       </AppShell>
     )
   },
+})
+
+function LeadPage() {
+  const [saved, setSaved] = useState(false)
+  return (
+    <>
+      <AppShellPageActions placement="breadcrumb">
+        <Button size="sm" variant="ghost">
+          Compartilhar
+        </Button>
+      </AppShellPageActions>
+      <AppShellPageActions>
+        <Button onClick={() => setSaved(true)} size="sm">
+          {saved ? 'Salvo' : 'Salvar'}
+        </Button>
+      </AppShellPageActions>
+      <Card className="min-h-64 flex-1" />
+    </>
+  )
+}
+
+/** For a page that has its own actions: it writes them beside its content, and the header of the shell shows them. */
+export const PageActionsInHeader = meta.story({
+  render: (args) => (
+    <AppShell {...args}>
+      <AppShellSidebar>
+        <AppShellSidebarContent>
+          <AppShellNav groups={navigation} />
+        </AppShellSidebarContent>
+      </AppShellSidebar>
+      <AppShellMain>
+        <AppShellMainHeader breadcrumbs={breadcrumbs} />
+        <AppShellMainBody>
+          <LeadPage />
+        </AppShellMainBody>
+      </AppShellMain>
+    </AppShell>
+  ),
 })
