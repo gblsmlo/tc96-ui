@@ -3,6 +3,7 @@
 - **Status:** Accepted (dono, na conversa de 2026-12-29: "eu quero que @tc96/blocks/records/record-dialog-finance/record-dialog-finance-8 passe a importar como import { ...} from @tc96/blocks/records/record-dialog")
 - **Date:** 2026-12-29
 - **Origin:** pedido do dono em 2026-12-29: organizar os barrels
+- **Amended by:** [ADR 0044](0044-blocks-as-a-dependency.md): no pacote, só o caminho por tipo
 - **Amends:** [ADR 0040](0040-summary-from-schema.md), que deixava índice só em Summary
 
 ## Context

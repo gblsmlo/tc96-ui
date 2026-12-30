@@ -64,7 +64,7 @@ source that `tc96 add` copies ([blocks.md](foundations/blocks.md), § 1).
 - One block serves many records. Another record is another schema, not another
   copy of the block.
 - What to change first in an installed block is `BLOCK-16`: its props, then the
-  schema it accepts, then the copied file.
+  schema it accepts, then, in a copied block, the file.
 
 ## 3. Schema, or parts composed by hand
 
