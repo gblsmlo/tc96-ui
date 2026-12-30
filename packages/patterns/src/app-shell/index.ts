@@ -17,3 +17,8 @@ export type {
   ShellWorkspace,
 } from './core'
 export { defaultShellLabels, resolveShellLabels } from './core'
+export type {
+  ShellLocation,
+  ShellLocationInput,
+} from './lib/resolve-shell-location'
+export { resolveShellLocation } from './lib/resolve-shell-location'

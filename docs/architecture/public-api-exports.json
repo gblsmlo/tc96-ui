@@ -993,6 +993,8 @@
     "ShellAction",
     "ShellBreadcrumbItem",
     "ShellLabels",
+    "ShellLocation",
+    "ShellLocationInput",
     "ShellNavGroup",
     "ShellNavItem",
     "ShellNavSubItem",
@@ -1006,7 +1008,8 @@
     "ShellUser",
     "ShellWorkspace",
     "defaultShellLabels",
-    "resolveShellLabels"
+    "resolveShellLabels",
+    "resolveShellLocation"
   ],
   "navbar": [
     "Navbar",
@@ -2144,6 +2147,8 @@
     "ShellAction",
     "ShellBreadcrumbItem",
     "ShellLabels",
+    "ShellLocation",
+    "ShellLocationInput",
     "ShellNavGroup",
     "ShellNavItem",
     "ShellNavSubItem",
@@ -2404,6 +2409,7 @@
     "resolveNavbarLabels",
     "resolveRecordPropertiesLabels",
     "resolveShellLabels",
+    "resolveShellLocation",
     "restoreSettingsValue",
     "restoreViewSettings",
     "restoreViewSwitcherValue",
