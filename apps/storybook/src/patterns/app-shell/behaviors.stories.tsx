@@ -2,16 +2,18 @@ import { AppShell } from '@tc96/patterns'
 import { useState } from 'react'
 import { expect, fn, screen, waitFor, within } from 'storybook/test'
 import {
-  ComposedShell,
-  type ComposedShellProps,
   longNavigation,
   navigation,
   navigationOnPeople,
   notifications,
-  RailShell,
-  type RailShellProps,
   settings,
 } from './app-shell-fixtures'
+import {
+  ComposedShell,
+  type ComposedShellProps,
+  RailShell,
+  type RailShellProps,
+} from './app-shell-harness'
 import preview from '../../../.storybook/preview'
 
 type BehaviorsArgs = ComposedShellProps &

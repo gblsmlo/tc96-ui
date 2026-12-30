@@ -1,0 +1,134 @@
+import {
+  FlowCanvas,
+  FlowCanvasControls,
+  FlowCanvasMinimap,
+  type FlowConnection,
+  type FlowPosition,
+  FlowShortcutsPopover,
+  type FlowStep,
+  FlowStepDock,
+  type FlowStepType,
+} from '@tc96/patterns'
+import { useRef, useState } from 'react'
+import {
+  leadRoutingConnections,
+  leadRoutingIcons,
+  leadRoutingSteps,
+  leadRoutingStepTypes,
+} from '../../../blocks/application/flow/fixtures/lead-routing'
+import {
+  flowCanvasPtBr,
+  flowShortcutsPopoverPtBr,
+  flowStepDockPtBr,
+} from '../fixtures/flow-texts.ts'
+import { stepDockGroupIcons, stepDockGroups } from './step-dock-fixtures'
+
+export interface StepDockStoryArgs {
+  disabled: boolean
+  onPick?: (type: FlowStepType) => void
+  onStepDrop?: (
+    type: FlowStepType,
+    position: FlowPosition,
+    connection?: FlowConnection,
+  ) => void
+}
+
+export const stepDockArgs: StepDockStoryArgs = { disabled: false }
+
+function useDockFlow() {
+  const [steps, setSteps] = useState<FlowStep[]>(leadRoutingSteps)
+  const [connections, setConnections] = useState<FlowConnection[]>(
+    leadRoutingConnections,
+  )
+  const [selectedStepId, setSelectedStepId] = useState<string | null>(null)
+  const added = useRef(0)
+
+  const addStep = (
+    type: FlowStepType,
+    position: FlowPosition,
+    connection?: FlowConnection,
+  ) => {
+    added.current += 1
+    const id = `${type.id}-${added.current}`
+    setSteps((current) => [
+      ...current,
+      {
+        description: type.description,
+        id,
+        kind: type.kind,
+        name: type.label,
+        position,
+        type: type.id,
+      },
+    ])
+    if (connection)
+      setConnections((current) => [
+        ...current.filter((item) => item.id !== connection.id),
+        { ...connection, id: `${connection.source}-${id}`, target: id },
+        {
+          id: `${id}-${connection.target}`,
+          source: id,
+          target: connection.target,
+        },
+      ])
+    setSelectedStepId(id)
+  }
+
+  return {
+    addStep,
+    connections,
+    selectedStepId,
+    setConnections,
+    setSelectedStepId,
+    setSteps,
+    steps,
+  }
+}
+
+export const ComposedStepDock = ({
+  disabled,
+  onPick,
+  onStepDrop,
+}: Readonly<StepDockStoryArgs>) => {
+  const flow = useDockFlow()
+  const [placing, setPlacing] = useState<FlowStepType | null>(null)
+
+  return (
+    <div className="h-dvh w-full overflow-hidden">
+      <FlowCanvas
+        {...flowCanvasPtBr}
+        connections={flow.connections}
+        icons={leadRoutingIcons}
+        locked={disabled}
+        onConnectionsChange={flow.setConnections}
+        onPlacingChange={setPlacing}
+        onSelect={flow.setSelectedStepId}
+        onStepDrop={(...step) => {
+          onStepDrop?.(...step)
+          flow.addStep(...step)
+        }}
+        onStepsChange={flow.setSteps}
+        placing={placing}
+        selectedStepId={flow.selectedStepId}
+        stepTypes={leadRoutingStepTypes}
+        steps={flow.steps}
+      >
+        <FlowStepDock
+          {...flowStepDockPtBr}
+          disabled={disabled}
+          groupIcons={stepDockGroupIcons}
+          groups={stepDockGroups}
+          icons={leadRoutingIcons}
+          onPick={(type) => {
+            onPick?.(type)
+            setPlacing(type)
+          }}
+        />
+        <FlowCanvasControls>
+          <FlowShortcutsPopover {...flowShortcutsPopoverPtBr} />
+        </FlowCanvasControls>
+        <FlowCanvasMinimap />
+      </FlowCanvas>
+    </div>
+  )
+}

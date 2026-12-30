@@ -3,18 +3,17 @@ import { expect, fn, userEvent, waitFor, within } from 'storybook/test'
 import preview from '../../../.storybook/preview'
 import { metaComponent } from '../../test-utils/meta-component'
 import { initialTasks, type Task } from '../collection/fixtures/tasks'
+import { ListViewCanvas, tasksWithoutInProgress } from './list-view-fixtures'
 import {
   DocumentRow,
   groupedListArgs,
   type ListControls,
   listViewArgs,
-  ListViewCanvas,
   PlaygroundList,
   SortableHeaderList,
   SubTaskList,
   TasksList,
-  tasksWithoutInProgress,
-} from './list-view-fixtures'
+} from './list-view-harness'
 
 interface ListStoryArgs extends ListControls {
   onRecordAdd: (groupId: string) => void

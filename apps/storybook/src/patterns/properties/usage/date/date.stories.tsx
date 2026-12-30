@@ -1,20 +1,40 @@
-import { DateProperty, DatePropertyBadge } from '@tc96/patterns'
-import preview from '../../../../../.storybook/preview'
-import { metaComponent } from '../../../../test-utils/meta-component'
+import { ptBR } from '@daypicker/react/locale'
 import {
-  dateArgs,
-  dateArgTypes,
-  DateCanvas,
-  type DateControls,
-  ComposedDate,
-} from './date-fixtures'
+  DateProperty,
+  DatePropertyBadge,
+  ptBRPropertyLabels,
+} from '@tc96/patterns'
+import { useState } from 'react'
+import { fn } from 'storybook/test'
+import preview from '../../../../../.storybook/preview'
+import { DateCanvas, dateControls } from './date-fixtures'
 
-const meta = preview.type<{ args: DateControls }>().meta({
-  args: dateArgs,
-  argTypes: dateArgTypes,
-  component: metaComponent<DateControls>(DateProperty),
+const meta = preview.meta({
+  args: {
+    ariaLabel: 'Data',
+    calendarLocale: ptBR,
+    labels: ptBRPropertyLabels.date,
+    locale: 'pt-BR',
+    onValueChange: fn(),
+    timeZone: 'UTC',
+    value: '2026-06-19T12:00:00.000Z',
+  },
+  component: DateProperty,
   decorators: [DateCanvas],
-  render: (args) => <ComposedDate {...args} />,
+  parameters: { controls: dateControls },
+  render: function Render({ onValueChange, ...args }) {
+    const [value, setValue] = useState(args.value)
+    return (
+      <DateProperty
+        {...args}
+        onValueChange={(next) => {
+          setValue(next)
+          onValueChange?.(next)
+        }}
+        value={value}
+      />
+    )
+  },
   subcomponents: { DatePropertyBadge },
   tags: ['autodocs'],
   title: 'Patterns/Properties/DateProperty',

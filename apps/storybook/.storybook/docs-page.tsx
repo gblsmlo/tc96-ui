@@ -185,7 +185,8 @@ function ServerProps(): ReactElement {
   const mainRows = mergeServiceArgTypes({
     payload: docgen.data,
     storyId: preparedMeta.id,
-    parameters: preparedMeta.parameters,
+    // `controls.include` picks the knobs of the panel; the table lists every prop.
+    parameters: { ...preparedMeta.parameters, controls: undefined },
     customArgTypes: preparedMeta.component
       ? docsParameters?.extractArgTypes?.(preparedMeta.component)
       : undefined,

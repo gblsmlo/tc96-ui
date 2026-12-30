@@ -1,17 +1,49 @@
-import { ActivityFeed } from '@tc96/patterns'
+import { ActivityFeed, defaultActivityValue } from '@tc96/patterns'
+import { useState } from 'react'
 import { fn } from 'storybook/test'
 import {
   ActivityCanvas,
-  activityArgs,
-  FilterableFeed,
+  activityControls,
+  brands,
+  entries,
+  filterEntries,
+  now,
+  people,
+  schema,
+  timeZone,
 } from './activity-fixtures'
 import preview from '../../../.storybook/preview'
 
 const meta = preview.meta({
-  args: { ...activityArgs, onValueChange: fn() },
+  args: {
+    brands,
+    entries,
+    locale: 'pt-BR',
+    now,
+    onValueChange: fn(),
+    people,
+    schema,
+    timeZone,
+  },
   component: ActivityFeed,
   decorators: [ActivityCanvas],
-  render: (args) => <FilterableFeed locale="pt-BR" {...args} />,
+  parameters: {
+    controls: activityControls,
+  },
+  render: function Render({ onValueChange, ...args }) {
+    const [value, setValue] = useState(() => defaultActivityValue(args.schema))
+    return (
+      <ActivityFeed
+        {...args}
+        entries={filterEntries(args.entries, value)}
+        onValueChange={(next) => {
+          setValue(next)
+          onValueChange?.(next)
+        }}
+        value={value}
+      />
+    )
+  },
   tags: ['!autodocs'],
   title: 'Patterns/Activity/Variants',
 })

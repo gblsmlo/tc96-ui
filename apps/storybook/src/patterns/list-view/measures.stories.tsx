@@ -9,16 +9,16 @@ import {
   textStartOf,
 } from '../../test-utils/edges'
 import { metaComponent } from '../../test-utils/meta-component'
+import { ListViewCanvas } from './list-view-fixtures'
 import {
   DocumentRow,
   groupedListArgs,
   type ListControls,
   listViewArgs,
-  ListViewCanvas,
   PlaygroundList,
   SubTaskList,
   TasksList,
-} from './list-view-fixtures'
+} from './list-view-harness'
 
 const meta = preview.type<{ args: ListControls }>().meta({
   args: listViewArgs,

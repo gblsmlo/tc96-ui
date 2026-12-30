@@ -1,20 +1,33 @@
-import { EmailProperty } from '@tc96/patterns'
+import { EmailProperty, ptBRPropertyLabels } from '@tc96/patterns'
+import { useState } from 'react'
+import { fn } from 'storybook/test'
 import preview from '../../../../../.storybook/preview'
-import { metaComponent } from '../../../../test-utils/meta-component'
-import {
-  emailArgs,
-  emailArgTypes,
-  EmailCanvas,
-  type EmailControls,
-  ComposedEmail,
-} from './email-fixtures'
+import { EmailCanvas, emailControls } from './email-fixtures'
 
-const meta = preview.type<{ args: EmailControls }>().meta({
-  args: emailArgs,
-  argTypes: emailArgTypes,
-  component: metaComponent<EmailControls>(EmailProperty),
+const meta = preview.meta({
+  args: {
+    ariaLabel: 'E-mails',
+    labels: ptBRPropertyLabels.email,
+    onValueChange: fn(),
+    placeholder: 'Sem e-mail',
+    value: ['ana.souza@example.com', 'bruno.lima@example.com'],
+  },
+  component: EmailProperty,
   decorators: [EmailCanvas],
-  render: (args) => <ComposedEmail {...args} />,
+  parameters: { controls: emailControls },
+  render: function Render({ onValueChange, ...args }) {
+    const [value, setValue] = useState(args.value)
+    return (
+      <EmailProperty
+        {...args}
+        onValueChange={(next) => {
+          setValue(next)
+          onValueChange?.(next)
+        }}
+        value={value}
+      />
+    )
+  },
   tags: ['!autodocs'],
   title: 'Patterns/Properties/EmailProperty/States',
 })

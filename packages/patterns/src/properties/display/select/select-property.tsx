@@ -33,12 +33,14 @@ export interface SelectPropertyGroup {
 }
 
 interface SelectPropertyBaseProps {
+  /** Prefixes the label of the value in the accessible name. */
   ariaLabel: string
   value: string | null
   action?: (
     value: string | null,
     context: PropertyChangeContext<string | null>,
   ) => void
+  /** Adds an option at the top of the list that reports `null`. */
   allowEmpty?: boolean
   className?: string
   disabled?: boolean
@@ -47,6 +49,7 @@ interface SelectPropertyBaseProps {
   icon?: PropertyIcon
   labels?: Partial<SelectPropertyLabels>
   placeholder?: string
+  /** Keeps the look, with no list to open. */
   readOnly?: boolean
   variant?: PropertyVariant
   /** Called with the searched text by the command that creates an option, under the list; needs `searchable`. */

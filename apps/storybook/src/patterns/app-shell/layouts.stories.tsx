@@ -1,42 +1,284 @@
-import { AppShell } from '@tc96/patterns'
+import {
+  AppShell,
+  AppShellMain,
+  AppShellMainBody,
+  AppShellMainHeader,
+  AppShellNav,
+  AppShellSearch,
+  AppShellSections,
+  AppShellSidebar,
+  AppShellSidebarContent,
+  AppShellSidebarFooter,
+  AppShellSidebarHeader,
+  AppShellSidebarPanel,
+  AppShellSidebarRail,
+  AppShellSidebarTitle,
+  AppShellUserMenu,
+  AppShellWorkspaceSwitcher,
+  PageFrame,
+  type ShellTheme,
+} from '@tc96/patterns'
+import { Card } from '@tc96/primitives/card'
+import { useState } from 'react'
 import { fn } from 'storybook/test'
 import {
-  accountArgs,
-  ComposedShell,
-  type ComposedShellProps,
+  appShellControls,
+  breadcrumbs,
   helpNavigation,
-  RailShell,
+  navigation,
+  sections,
+  user,
+  userActions,
+  workspaces,
 } from './app-shell-fixtures'
 import preview from '../../../.storybook/preview'
+import { shellLabels } from './fixtures/app-shell-texts.ts'
 
-const meta = preview.type<{ args: ComposedShellProps }>().meta({
-  args: { ...accountArgs, onOpenChange: fn() },
+const meta = preview.meta({
+  args: { labels: shellLabels, onOpenChange: fn() },
   component: AppShell,
-  parameters: { layout: 'fullscreen' },
-  render: (args) => <ComposedShell {...args} />,
+  parameters: { controls: appShellControls, layout: 'fullscreen' },
   tags: ['!autodocs'],
   title: 'Patterns/AppShell/Layouts',
 })
 
+function Dashboard() {
+  return (
+    <PageFrame
+      header={
+        <div className="grid grid-cols-2 gap-4 @md/page-frame:grid-cols-4">
+          <Card className="h-32" />
+          <Card className="h-32" />
+          <Card className="h-32" />
+          <Card className="h-32" />
+        </div>
+      }
+    >
+      <Card className="min-h-64 flex-1" />
+    </PageFrame>
+  )
+}
+
 /** For a second menu, such as help, at the bottom of the sidebar. */
 export const NavigationAtBothEnds = meta.story({
-  args: { align: 'between', secondaryNavigation: helpNavigation },
+  render: function Render(args) {
+    const [theme, setTheme] = useState<ShellTheme>('system')
+    const [workspaceId, setWorkspaceId] = useState('north')
+    return (
+      <AppShell {...args}>
+        <AppShellSidebar>
+          <AppShellSidebarHeader>
+            <AppShellWorkspaceSwitcher
+              onWorkspaceChange={setWorkspaceId}
+              workspaceId={workspaceId}
+              workspaces={workspaces}
+            />
+            <AppShellSearch groups={navigation} />
+          </AppShellSidebarHeader>
+          <AppShellSidebarContent align="between">
+            <AppShellNav groups={navigation} />
+            <AppShellNav groups={helpNavigation} label="Ajuda" />
+          </AppShellSidebarContent>
+          <AppShellSidebarFooter>
+            <AppShellUserMenu
+              onSignOut={() => undefined}
+              onThemeChange={setTheme}
+              theme={theme}
+              user={user}
+              userActions={userActions}
+            />
+          </AppShellSidebarFooter>
+        </AppShellSidebar>
+        <AppShellMain>
+          <AppShellMainHeader breadcrumbs={breadcrumbs} />
+          <AppShellMainBody>
+            <Dashboard />
+          </AppShellMainBody>
+        </AppShellMain>
+      </AppShell>
+    )
+  },
 })
 
 /** For a short menu that sits halfway down the screen. */
-export const NavigationInCenter = meta.story({ args: { align: 'center' } })
+export const NavigationInCenter = meta.story({
+  render: function Render(args) {
+    const [theme, setTheme] = useState<ShellTheme>('system')
+    const [workspaceId, setWorkspaceId] = useState('north')
+    return (
+      <AppShell {...args}>
+        <AppShellSidebar>
+          <AppShellSidebarHeader>
+            <AppShellWorkspaceSwitcher
+              onWorkspaceChange={setWorkspaceId}
+              workspaceId={workspaceId}
+              workspaces={workspaces}
+            />
+            <AppShellSearch groups={navigation} />
+          </AppShellSidebarHeader>
+          <AppShellSidebarContent align="center">
+            <AppShellNav groups={navigation} />
+          </AppShellSidebarContent>
+          <AppShellSidebarFooter>
+            <AppShellUserMenu
+              onSignOut={() => undefined}
+              onThemeChange={setTheme}
+              theme={theme}
+              user={user}
+              userActions={userActions}
+            />
+          </AppShellSidebarFooter>
+        </AppShellSidebar>
+        <AppShellMain>
+          <AppShellMainHeader breadcrumbs={breadcrumbs} />
+          <AppShellMainBody>
+            <Dashboard />
+          </AppShellMainBody>
+        </AppShellMain>
+      </AppShell>
+    )
+  },
+})
 
 /** For a menu close to the account menu. */
-export const NavigationAtBottom = meta.story({ args: { align: 'bottom' } })
+export const NavigationAtBottom = meta.story({
+  render: function Render(args) {
+    const [theme, setTheme] = useState<ShellTheme>('system')
+    const [workspaceId, setWorkspaceId] = useState('north')
+    return (
+      <AppShell {...args}>
+        <AppShellSidebar>
+          <AppShellSidebarHeader>
+            <AppShellWorkspaceSwitcher
+              onWorkspaceChange={setWorkspaceId}
+              workspaceId={workspaceId}
+              workspaces={workspaces}
+            />
+            <AppShellSearch groups={navigation} />
+          </AppShellSidebarHeader>
+          <AppShellSidebarContent align="bottom">
+            <AppShellNav groups={navigation} />
+          </AppShellSidebarContent>
+          <AppShellSidebarFooter>
+            <AppShellUserMenu
+              onSignOut={() => undefined}
+              onThemeChange={setTheme}
+              theme={theme}
+              user={user}
+              userActions={userActions}
+            />
+          </AppShellSidebarFooter>
+        </AppShellSidebar>
+        <AppShellMain>
+          <AppShellMainHeader breadcrumbs={breadcrumbs} />
+          <AppShellMainBody>
+            <Dashboard />
+          </AppShellMainBody>
+        </AppShellMain>
+      </AppShell>
+    )
+  },
+})
 
 /** For an app with areas, each with its own navigation. */
 export const RailBesidePanel = meta.story({
-  render: ({ defaultOpen, onOpenChange }) => (
-    <RailShell defaultOpen={defaultOpen} onOpenChange={onOpenChange} />
-  ),
+  args: { layout: 'rail' },
+  render: function Render(args) {
+    const [theme, setTheme] = useState<ShellTheme>('system')
+    const [workspaceId, setWorkspaceId] = useState('north')
+    const [sectionId, setSectionId] = useState('home')
+    const section = sections.find(({ id }) => id === sectionId)
+    const groups = section?.navigation ?? []
+    return (
+      <AppShell {...args}>
+        <AppShellSidebar>
+          <AppShellSidebarRail>
+            <AppShellSidebarHeader>
+              <AppShellWorkspaceSwitcher
+                compact
+                onWorkspaceChange={setWorkspaceId}
+                workspaceId={workspaceId}
+                workspaces={workspaces}
+              />
+            </AppShellSidebarHeader>
+            <AppShellSidebarContent>
+              <AppShellSections
+                onSectionChange={setSectionId}
+                sectionId={sectionId}
+                sections={sections}
+              />
+            </AppShellSidebarContent>
+            <AppShellSidebarFooter>
+              <AppShellUserMenu
+                compact
+                onSignOut={() => undefined}
+                onThemeChange={setTheme}
+                theme={theme}
+                user={user}
+                userActions={userActions}
+              />
+            </AppShellSidebarFooter>
+          </AppShellSidebarRail>
+          <AppShellSidebarPanel>
+            <AppShellSidebarHeader height="bar">
+              <AppShellSidebarTitle>{section?.title}</AppShellSidebarTitle>
+            </AppShellSidebarHeader>
+            <AppShellSidebarHeader>
+              <AppShellSearch groups={groups} />
+            </AppShellSidebarHeader>
+            <AppShellSidebarContent>
+              <AppShellNav groups={groups} label={section?.title} />
+            </AppShellSidebarContent>
+          </AppShellSidebarPanel>
+        </AppShellSidebar>
+        <AppShellMain>
+          <AppShellMainHeader breadcrumbs={breadcrumbs} />
+          <AppShellMainBody>
+            <Dashboard />
+          </AppShellMainBody>
+        </AppShellMain>
+      </AppShell>
+    )
+  },
 })
 
 /** On a phone the sidebar leaves the page and opens from the header. */
 export const SidebarOffCanvas = meta.story({
   globals: { viewport: { isRotated: false, value: 'mobile2' } },
+  render: function Render(args) {
+    const [theme, setTheme] = useState<ShellTheme>('system')
+    const [workspaceId, setWorkspaceId] = useState('north')
+    return (
+      <AppShell {...args}>
+        <AppShellSidebar>
+          <AppShellSidebarHeader>
+            <AppShellWorkspaceSwitcher
+              onWorkspaceChange={setWorkspaceId}
+              workspaceId={workspaceId}
+              workspaces={workspaces}
+            />
+            <AppShellSearch groups={navigation} />
+          </AppShellSidebarHeader>
+          <AppShellSidebarContent>
+            <AppShellNav groups={navigation} />
+          </AppShellSidebarContent>
+          <AppShellSidebarFooter>
+            <AppShellUserMenu
+              onSignOut={() => undefined}
+              onThemeChange={setTheme}
+              theme={theme}
+              user={user}
+              userActions={userActions}
+            />
+          </AppShellSidebarFooter>
+        </AppShellSidebar>
+        <AppShellMain>
+          <AppShellMainHeader breadcrumbs={breadcrumbs} />
+          <AppShellMainBody>
+            <Dashboard />
+          </AppShellMainBody>
+        </AppShellMain>
+      </AppShell>
+    )
+  },
 })

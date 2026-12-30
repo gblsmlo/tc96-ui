@@ -1,34 +1,22 @@
 import {
   ChartLineUpIcon,
   GitBranchIcon,
-  HexagonIcon,
   PlugsConnectedIcon,
   RocketLaunchIcon,
   ShieldCheckIcon,
   TagIcon,
   UsersThreeIcon,
 } from '@phosphor-icons/react'
-import {
-  Navbar,
-  NavbarBrand,
-  type NavbarBreadcrumbItem,
-  NavbarCenter,
-  type NavbarCenterProps,
-  NavbarEnd,
-  type NavbarLinksItem,
-  type NavbarNotification,
-  type NavbarOptionGroup,
-  type NavbarPerson,
-  type NavbarProps,
-  NavbarRow,
-  type NavbarSearchGroup,
-  NavbarStart,
-  type NavbarUser,
-  NavbarUserMenu,
+import type {
+  NavbarBreadcrumbItem,
+  NavbarLinksItem,
+  NavbarNotification,
+  NavbarOptionGroup,
+  NavbarPerson,
+  NavbarSearchGroup,
+  NavbarUser,
 } from '@tc96/patterns'
 import { Badge } from '@tc96/primitives/badge'
-import type { ReactNode } from 'react'
-import { navbarPtBr } from './fixtures/navbar-texts.ts'
 
 export const user: NavbarUser = { email: 'ana@example.com', name: 'Ana Lima' }
 
@@ -107,7 +95,7 @@ export const branchOptions: NavbarOptionGroup[] = [
   {
     label: 'Tags',
     options: [
-      { icon: <TagIcon aria-hidden="true" />, id: 'v1', label: 'v1.0.0' },
+      { icon: <TagIcon aria-hidden="true" />, id: 'v1.0.0', label: 'v1.0.0' },
     ],
   },
 ]
@@ -255,37 +243,3 @@ export const siteMenu: NavbarLinksItem[] = [
   },
   { href: '#precos', label: 'Preços' },
 ]
-
-export interface ComposedNavbarProps
-  extends
-    Pick<NavbarProps, 'labels' | 'renderLink'>,
-    Pick<NavbarCenterProps, 'align'> {
-  center?: ReactNode
-  end?: ReactNode
-  row?: ReactNode
-  start?: ReactNode
-}
-
-/** The bar with one arg for each slot; the start and the end are those of `Default` until a story replaces them. */
-export function ComposedNavbar({
-  align,
-  center,
-  end = <NavbarUserMenu user={user} />,
-  row,
-  start = (
-    <NavbarBrand
-      logo={<HexagonIcon className="size-5" weight="fill" />}
-      name="Orbit"
-    />
-  ),
-  ...navbar
-}: Readonly<ComposedNavbarProps>) {
-  return (
-    <Navbar {...navbarPtBr} {...navbar}>
-      <NavbarStart>{start}</NavbarStart>
-      {center ? <NavbarCenter align={align}>{center}</NavbarCenter> : null}
-      <NavbarEnd>{end}</NavbarEnd>
-      {row ? <NavbarRow>{row}</NavbarRow> : null}
-    </Navbar>
-  )
-}

@@ -17,14 +17,13 @@ import {
 import { expect, fn, screen, waitFor, within } from 'storybook/test'
 import preview from '../../../.storybook/preview'
 import {
-  ComposedNavbar,
-  type ComposedNavbarProps,
   notifications,
   projectOptions,
   searchGroups,
   siteLinks,
   user,
 } from './navbar-fixtures'
+import { ComposedNavbar, type ComposedNavbarProps } from './navbar-harness'
 import { navbarLabels } from './fixtures/navbar-texts.ts'
 
 type BehaviorsArgs = ComposedNavbarProps &

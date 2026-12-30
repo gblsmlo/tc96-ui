@@ -1,20 +1,35 @@
-import { PeopleProperty } from '@tc96/patterns'
+import { PeopleProperty, ptBRPropertyLabels } from '@tc96/patterns'
+import { useState } from 'react'
+import { fn } from 'storybook/test'
 import preview from '../../../../../.storybook/preview'
-import { metaComponent } from '../../../../test-utils/meta-component'
-import {
-  peopleArgs,
-  peopleArgTypes,
-  PeopleCanvas,
-  type PeopleControls,
-  ComposedPeople,
-} from './people-fixtures'
+import { peopleOptions } from './people-data'
+import { PeopleCanvas, peopleControls } from './people-fixtures'
 
-const meta = preview.type<{ args: PeopleControls }>().meta({
-  args: peopleArgs,
-  argTypes: peopleArgTypes,
-  component: metaComponent<PeopleControls>(PeopleProperty),
+const meta = preview.meta({
+  args: {
+    ariaLabel: 'Participantes',
+    labels: ptBRPropertyLabels.people,
+    onValueChange: fn(),
+    options: peopleOptions,
+    placeholder: 'Adicionar pessoa',
+    value: ['person-1'],
+  },
+  component: PeopleProperty,
   decorators: [PeopleCanvas],
-  render: (args) => <ComposedPeople {...args} />,
+  parameters: { controls: peopleControls },
+  render: function Render({ onValueChange, ...args }) {
+    const [value, setValue] = useState(args.value)
+    return (
+      <PeopleProperty
+        {...args}
+        onValueChange={(next) => {
+          setValue(next)
+          onValueChange?.(next)
+        }}
+        value={value}
+      />
+    )
+  },
   tags: ['autodocs'],
   title: 'Patterns/Properties/PeopleProperty',
 })

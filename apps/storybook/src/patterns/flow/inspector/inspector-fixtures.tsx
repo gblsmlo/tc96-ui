@@ -1,54 +1,16 @@
-import {
-  FlowInspector,
-  type FlowInspectorDetail,
-  FlowInspectorDetails,
-  FlowInspectorLogs,
-  type FlowInspectorProps,
-  FlowInspectorStatus,
-  type FlowInspectorTab,
-  type FlowLogEntry,
-  type FlowLogFilter,
-  type FlowRunStatus,
-  type FlowStepStats,
+import type {
+  FlowInspectorDetail,
+  FlowInspectorProps,
+  FlowLogEntry,
+  FlowStepStats,
 } from '@tc96/patterns'
-import { Button } from '@tc96/primitives/button'
-import { useState } from 'react'
-import { flowInspectorPtBr } from '../fixtures/flow-texts.ts'
 import { propertyLabels } from '../../../config/vocabulary.ts'
 
-export interface FlowInspectorStoryArgs {
-  badge: string
-  footer: boolean
-  logsEmpty: boolean
-  open: boolean
-  runStatus: FlowRunStatus
-  tab: FlowInspectorTab
-  tabsDisabled: boolean
-  title: string
-  unconnected: boolean
+export const flowInspectorControls = {
+  include: ['unconnected'] satisfies (keyof FlowInspectorProps)[],
 }
 
-export const flowInspectorArgs: FlowInspectorStoryArgs = {
-  badge: 'Visualizando',
-  footer: true,
-  logsEmpty: false,
-  open: true,
-  runStatus: 'failed',
-  tab: 'build',
-  tabsDisabled: false,
-  title: 'Enviar cobrança',
-  unconnected: false,
-}
-
-export const flowInspectorArgTypes = {
-  runStatus: {
-    control: 'select',
-    options: ['failed', 'success', 'running', 'skipped', 'idle', 'not-run'],
-  },
-  tab: { control: 'inline-radio', options: ['build', 'status', 'logs'] },
-} as const
-
-const stepDetails: FlowInspectorDetail[] = [
+export const stepDetails: FlowInspectorDetail[] = [
   { id: 'type', label: propertyLabels.type, value: 'Enviar e-mail' },
   { id: 'name', label: 'Nome', value: 'Enviar cobrança' },
   {
@@ -62,14 +24,14 @@ const stepDetails: FlowInspectorDetail[] = [
   { id: 'outputs', label: 'Saídas', value: '2 passos' },
 ]
 
-const lastRun = {
+export const lastRun = {
   durationMs: 1800,
   runId: 'run_8f21',
 }
 
-const testRunStats: FlowStepStats = { completed: 6, entered: 8 }
+export const testRunStats: FlowStepStats = { completed: 6, entered: 8 }
 
-const logEntries: FlowLogEntry[] = [
+export const logEntries: FlowLogEntry[] = [
   {
     description: 'Passed: 1.842 tokens, USD 0,031',
     id: 'log-1',
@@ -95,109 +57,3 @@ const logEntries: FlowLogEntry[] = [
     stepName: 'Avisar no Slack',
   },
 ]
-
-type ConsumerHandledProps = 'onClose' | 'onTabChange' | 'open' | 'tab'
-
-interface StatefulInspectorProps extends Omit<
-  FlowInspectorProps,
-  ConsumerHandledProps
-> {
-  initialOpen?: boolean
-  initialTab?: FlowInspectorTab
-  onClose?: () => void
-  onTabChange?: (tab: FlowInspectorTab) => void
-}
-
-export const StatefulInspector = ({
-  initialOpen = true,
-  initialTab = 'build',
-  onClose,
-  onTabChange,
-  ...props
-}: Readonly<StatefulInspectorProps>) => {
-  const [open, setOpen] = useState(initialOpen)
-  const [tab, setTab] = useState(initialTab)
-  return (
-    <>
-      {open ? null : (
-        <div className="flex items-center justify-center">
-          <Button onClick={() => setOpen(true)} variant="outline">
-            Ver passo
-          </Button>
-        </div>
-      )}
-      <FlowInspector
-        {...flowInspectorPtBr}
-        {...props}
-        onClose={() => {
-          onClose?.()
-          setOpen(false)
-        }}
-        onTabChange={(next) => {
-          onTabChange?.(next)
-          setTab(next)
-        }}
-        open={open}
-        tab={tab}
-      />
-    </>
-  )
-}
-
-const LogsPanel = ({ empty }: Readonly<{ empty: boolean }>) => {
-  const [filter, setFilter] = useState<FlowLogFilter>('all')
-  const entries = empty ? [] : logEntries
-  return (
-    <FlowInspectorLogs
-      {...flowInspectorPtBr}
-      emptyActionLabel="Executar uma vez"
-      entries={
-        filter === 'all'
-          ? entries
-          : entries.filter((entry) => entry.stepId === 'send-email')
-      }
-      filter={filter}
-      onEmptyAction={() => {}}
-      onFilterChange={setFilter}
-    />
-  )
-}
-
-export const ComposedInspector = ({
-  badge,
-  footer,
-  logsEmpty,
-  open,
-  runStatus,
-  tab,
-  tabsDisabled,
-  title,
-  unconnected,
-}: Readonly<FlowInspectorStoryArgs>) => (
-  <StatefulInspector
-    badge={badge || undefined}
-    build={<FlowInspectorDetails {...flowInspectorPtBr} items={stepDetails} />}
-    disabledTabs={tabsDisabled ? ['status', 'logs'] : undefined}
-    initialOpen={open}
-    initialTab={tab}
-    key={[open, tab].join()}
-    logs={<LogsPanel empty={logsEmpty} />}
-    status={
-      <FlowInspectorStatus
-        {...flowInspectorPtBr}
-        {...lastRun}
-        stats={testRunStats}
-        status={runStatus}
-      />
-    }
-    title={title}
-    unconnected={unconnected}
-  >
-    {footer ? (
-      <>
-        <Button variant="outline">Editar passo</Button>
-        <Button>Próximo passo</Button>
-      </>
-    ) : null}
-  </StatefulInspector>
-)

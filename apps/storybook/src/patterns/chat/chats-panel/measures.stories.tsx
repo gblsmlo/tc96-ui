@@ -7,20 +7,12 @@ import {
 import { Avatar, AvatarFallback } from '@tc96/primitives/avatar'
 import { expect } from 'storybook/test'
 import preview from '../../../../.storybook/preview'
-import { metaComponent } from '../../../test-utils/meta-component'
 import { heightOf } from '../../../test-utils/edges'
-import {
-  chatsPanelArgs,
-  type ChatsPanelStoryArgs,
-  ComposedChatsPanel,
-  ListCanvas,
-} from './chats-panel-fixtures'
+import { ListCanvas } from './chats-panel-fixtures'
 
-const meta = preview.type<{ args: ChatsPanelStoryArgs }>().meta({
-  args: chatsPanelArgs,
-  component: metaComponent<ChatsPanelStoryArgs>(ChatsPanel),
+const meta = preview.meta({
+  component: ChatsPanel,
   decorators: [ListCanvas],
-  render: (args) => <ComposedChatsPanel {...args} />,
   tags: ['!autodocs', '!dev', '!manifest'],
   title: 'Patterns/Chat/Chats Panel/Measures',
 })

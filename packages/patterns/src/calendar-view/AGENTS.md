@@ -66,7 +66,7 @@ bun scripts/bench/calendar.bench.ts --compare scripts/bench/results/calendar.bas
 
 Run the bench when rendering changed: `--gate` exits 1 when a render counter rose or a scenario disappeared; timing only warns. Regenerate the baseline with `--json` on an idle machine and update `README.md` in the same change.
 
-The `Patterns/CalendarView` stories read the collection items through `collection/fixtures/default-collection.tsx`. `EventChip` is a part of the calendar: its tones and its completed look are in `Patterns/CalendarView/Variants`, with no title of its own.
+The `Patterns/CalendarView` stories read the collection items through `collection/fixtures/default-collection.ts`. `EventChip` is a part of the calendar: its tones and its completed look are in `Patterns/CalendarView/Variants`, with no title of its own.
 
 ## Pointers
 

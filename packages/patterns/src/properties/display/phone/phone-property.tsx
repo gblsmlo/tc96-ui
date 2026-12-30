@@ -36,12 +36,16 @@ const PhoneIcon = propertyIcons.phone
 type PhoneChangeContext = PropertyListChangeContext<string, string>
 
 export interface PhonePropertyProps {
+  /** The numbers, in E.164. */
   value: readonly string[]
   action?: (value: readonly string[], context: PhoneChangeContext) => void
+  /** Names the row, or prefixes the summary of the `trigger` display. */
   ariaLabel?: string
   className?: string
   countryNames?: PhoneCountryNames
+  /** Country of a number typed in the national format. */
   defaultCountry?: PhoneCountryCode
+  /** Shown in the open popup. */
   errorMessage?: string | null
   disabled?: boolean
   display?: 'chips' | 'trigger'
@@ -50,6 +54,7 @@ export interface PhonePropertyProps {
   placeholder?: string
   readOnly?: boolean
   sortLocale?: string
+  /** Styles the read-only row, not the editable chips. */
   variant?: PropertyVariant
   onValueChange?: (value: readonly string[]) => void
 }

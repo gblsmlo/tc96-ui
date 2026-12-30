@@ -2,13 +2,14 @@ import { List } from '@tc96/patterns'
 import { Checkbox } from '@tc96/primitives/checkbox'
 import { expect } from 'storybook/test'
 import preview from '../../../.storybook/preview'
-import { ListCanvas, listArgs, listParameters } from './list-fixtures.tsx'
+import { ListCanvas, listControls } from './list-fixtures.tsx'
+import { listArgs } from './list-harness.tsx'
 
 const meta = preview.meta({
   args: listArgs,
   component: List,
   decorators: [ListCanvas],
-  parameters: listParameters,
+  parameters: { controls: listControls },
   tags: ['!autodocs', '!dev', '!manifest'],
   title: 'Patterns/List/Measures',
 })

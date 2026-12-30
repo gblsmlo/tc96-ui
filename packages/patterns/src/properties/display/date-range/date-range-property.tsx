@@ -24,18 +24,23 @@ export type { DateRange }
 
 export interface DateRangePropertyProps {
   value: DateRange | undefined
+  /** Adds the clear button under the calendar. */
   allowClear?: boolean
+  /** Starts the accessible name of the trigger and names the popup. */
   ariaLabel?: string
   /** DayPicker locale object for the calendar grid, which does not accept a tag; follows `locale` by default. */
   calendarLocale?: DayPickerLocale
   calendarProps?: PropertyCalendarProps
   className?: string
   disabled?: boolean
+  /** Replaces the formatted range. Ignored while neither end is set. */
   displayLabel?: string
   dropdownPlacement?: PropertyPopoverDropdownPlacement
   labels?: Partial<DateRangePropertyLabels>
+  /** Formats the label. */
   locale?: string
   numberOfMonths?: number
+  /** Renders the range with no trigger. */
   readOnly?: boolean
   variant?: PropertyVariant
   onValueChange?: (value: DateRange | undefined) => void

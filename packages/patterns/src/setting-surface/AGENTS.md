@@ -77,7 +77,7 @@ bun test --isolate packages/patterns/src/setting-surface packages/registry
 cd apps/storybook && bunx vitest run --project=storybook --project=storybook-dark src/patterns/setting-surface
 ```
 
-The schema functions are tested by `lib/settings-schema.test.ts`, and what a prop gives with no event (names, landmarks, slots, icons) by `settings.test.tsx`. The stories are in `apps/storybook/src/patterns/setting-surface/`: `Default` is a section over `SettingsRow`s, `Groups` a body of `SettingsCollapsed`, both with a `leading` control (none, an icon or an `IconFrame`), and `Behaviors` renders `SettingsFields` and proves that each control reports only a real change.
+The schema functions are tested by `lib/settings-schema.test.ts`, and what a prop gives with no event (names, landmarks, slots, icons) by `settings.test.tsx`. The stories are in `apps/storybook/src/patterns/setting-surface/`: `Default` is a section over `SettingsRow`s, `Groups` a body of `SettingsCollapsed`, and `Behaviors` renders `SettingsFields` and proves that each control reports only a real change.
 
 ## Pointers
 

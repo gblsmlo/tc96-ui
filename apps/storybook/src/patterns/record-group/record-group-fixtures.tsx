@@ -1,45 +1,28 @@
-import {
-  CalendarDotsIcon,
-  CurrencyDollarIcon,
-  DotsThreeIcon,
-  HashIcon,
-  PencilSimpleIcon,
-  PercentIcon,
-  PlusIcon,
-  ReceiptIcon,
-  ShapesIcon,
-  TrashIcon,
-} from '@phosphor-icons/react'
 import type { Decorator } from '@storybook/react-vite'
 import {
-  DateProperty,
   defineRecordGroup,
   type PropertyOption,
-  RecordGroup,
-  RecordGroupAction,
-  RecordGroupActionMenu,
-  RecordGroupCollapsibleItem,
-  RecordGroupFilter,
-  type RecordGroupFilterValues,
-  RecordGroupItem,
-  RecordGroupMetric,
-  RecordGroupMetrics,
   type RecordGroupProps,
-  RecordGroupRow,
-  type RecordGroupRowAlign,
   type RecordGroupValue,
   type RecordGroupVariant,
-  SelectProperty,
-  StatusBadge,
-  TextProperty,
 } from '@tc96/patterns'
-import { Button } from '@tc96/primitives/button'
 import {
   createVocabularyOptions,
   defineStatusAppearance,
   enVocabularyLabels,
 } from '@tc96/primitives/lib/vocabulary'
-import { useState } from 'react'
+
+export const recordGroupControls = {
+  include: [
+    'variant',
+    'actionsAlign',
+    'actionsOnHover',
+    'chevron',
+    'collapsible',
+    'empty',
+    'loading',
+  ] satisfies (keyof RecordGroupProps)[],
+}
 
 export const RecordGroupCanvas: Decorator = (Story) => (
   <div className="w-96 max-w-full">
@@ -47,161 +30,18 @@ export const RecordGroupCanvas: Decorator = (Story) => (
   </div>
 )
 
-export function ContractRows({
-  align,
-}: Readonly<{ align?: RecordGroupRowAlign }>) {
-  return (
-    <>
-      <RecordGroupRow
-        align={align}
-        label="Amount"
-        leading={<CurrencyDollarIcon aria-hidden />}
-      >
-        <TextProperty value="$ 42,000" variant="plain" />
-      </RecordGroupRow>
-      <RecordGroupRow
-        align={align}
-        label="Paid"
-        leading={<PercentIcon aria-hidden />}
-      >
-        <TextProperty value="70%" variant="plain" />
-      </RecordGroupRow>
-      <RecordGroupRow
-        align={align}
-        label="Installments"
-        leading={<HashIcon aria-hidden />}
-      >
-        <TextProperty value="12" variant="plain" />
-      </RecordGroupRow>
-      <RecordGroupRow
-        align={align}
-        label="Next due"
-        leading={<CalendarDotsIcon aria-hidden />}
-      >
-        <DateProperty readOnly value="2026-10-21" variant="plain" />
-      </RecordGroupRow>
-    </>
-  )
-}
-
-const contractInstallments = [
+export const contractInstallments = [
   { id: 'first', status: 'paid', title: 'Installment 1' },
   { id: 'second', status: 'scheduled', title: 'Installment 2' },
   { id: 'third', status: 'scheduled', title: 'Installment 3' },
 ] as const
 
-const installmentStatuses = {
+export const installmentStatuses = {
   paid: { label: 'Paid', status: 'success' },
   scheduled: { label: 'Scheduled', status: 'plan' },
 } as const
 
-export function InstallmentsListGroup({
-  onAdd,
-  onItemAction,
-  ...props
-}: Readonly<
-  RecordGroupProps & {
-    onAdd?: () => void
-    onItemAction?: (itemId: string, actionId: string) => void
-  }
->) {
-  const [filterValues, setFilterValues] = useState<RecordGroupFilterValues>({})
-  const statuses = filterValues.status ?? []
-  const shown = contractInstallments.filter(
-    ({ status }) => statuses.length === 0 || statuses.includes(status),
-  )
-
-  return (
-    <RecordGroup
-      {...props}
-      actions={
-        <>
-          <RecordGroupFilter
-            clearLabel={enVocabularyLabels.viewSettings.clearFilters}
-            filterLabel="Filters"
-            filters={[
-              {
-                allLabel: 'All statuses',
-                id: 'status',
-                label: enVocabularyLabels.property.status,
-                options: [
-                  { label: 'Paid', value: 'paid' },
-                  { label: 'Scheduled', value: 'scheduled' },
-                ],
-              },
-            ]}
-            filterValues={filterValues}
-            label="Filter"
-            onFilterValuesChange={setFilterValues}
-          />
-          <RecordGroupAction
-            icon={PlusIcon}
-            label="Add installment"
-            onClick={() => onAdd?.()}
-          />
-        </>
-      }
-      count={shown.length}
-    >
-      {shown.map(({ id, status, title }) => (
-        <RecordGroupItem
-          href={`#/installments/${id}`}
-          key={id}
-          leading={<ReceiptIcon aria-hidden />}
-          meta={
-            <StatusBadge status={installmentStatuses[status].status}>
-              {installmentStatuses[status].label}
-            </StatusBadge>
-          }
-          title={title}
-          trailing={
-            <RecordGroupActionMenu
-              icon={DotsThreeIcon}
-              items={[
-                { icon: PencilSimpleIcon, id: 'edit', label: 'Edit' },
-                { type: 'separator' },
-                {
-                  destructive: true,
-                  icon: TrashIcon,
-                  id: 'remove',
-                  label: 'Delete',
-                },
-              ]}
-              label={`Actions: ${title}`}
-              onSelect={(actionId) => onItemAction?.(id, actionId)}
-            />
-          }
-        />
-      ))}
-    </RecordGroup>
-  )
-}
-
-export function ContractMetrics() {
-  return (
-    <RecordGroupMetrics>
-      <RecordGroupMetric
-        icon={CurrencyDollarIcon}
-        label="Amount"
-        value="$ 42,000"
-      />
-      <RecordGroupMetric
-        icon={PercentIcon}
-        label="Paid"
-        progress={0.7}
-        value="70%"
-      />
-      <RecordGroupMetric icon={HashIcon} label="Installments" value={12} />
-      <RecordGroupMetric
-        icon={CalendarDotsIcon}
-        label="Next due"
-        value="Oct 21"
-      />
-    </RecordGroupMetrics>
-  )
-}
-
-const contracts = [
+export const contracts = [
   {
     date: 'Since Oct 3',
     id: 'services',
@@ -210,39 +50,6 @@ const contracts = [
   },
   { date: 'Oct 1 – 14', id: 'license', status: 'paid', title: 'License' },
 ] as const
-
-export function ContractSubItems() {
-  return contracts.map(({ date, id, status, title }) => (
-    <RecordGroupCollapsibleItem
-      key={id}
-      meta={
-        <span className="flex items-center gap-2">
-          <StatusBadge status={installmentStatuses[status].status}>
-            {installmentStatuses[status].label}
-          </StatusBadge>
-          {date}
-        </span>
-      }
-      title={title}
-    >
-      {contractInstallments.map((installment) => (
-        <RecordGroupItem
-          key={installment.id}
-          leading={<HashIcon aria-hidden />}
-          title={installment.title}
-        />
-      ))}
-    </RecordGroupCollapsibleItem>
-  ))
-}
-
-export const historyFooter = <Button variant="secondary">View history</Button>
-
-export const recordGroupArgs = {
-  actions: <RecordGroupAction icon={PlusIcon} label="Add property" />,
-  children: <ContractRows />,
-  title: 'Contract',
-} satisfies RecordGroupProps
 
 export const recordGroupVariants = [
   'plain',
@@ -374,55 +181,6 @@ export const signatureValue: RecordGroupValue<typeof signatureSchema> = {
   signing: { day: '2026-11-30', endTime: '01:00', startTime: '00:00' },
 }
 
-const filterSortOptions = [
-  { label: 'Closest', value: 'closest' },
-  { label: 'Farthest', value: 'farthest' },
-]
-
-export function ComposedFilter({
-  initialValues = {},
-  onFilterValuesChange,
-  onSortChange,
-}: Readonly<{
-  initialValues?: RecordGroupFilterValues
-  onFilterValuesChange?: (values: RecordGroupFilterValues) => void
-  onSortChange?: (value: string) => void
-}>) {
-  const [filterValues, setFilterValues] = useState(initialValues)
-  const [sortValue, setSortValue] = useState('closest')
-
-  return (
-    <RecordGroupFilter
-      clearLabel={enVocabularyLabels.viewSettings.clearFilters}
-      filterLabel="Filters"
-      filters={[
-        {
-          allLabel: 'All types',
-          id: 'type',
-          label: enVocabularyLabels.property.type,
-          options: [
-            { label: 'Invoice', value: 'invoice' },
-            { label: 'Contract', value: 'contract' },
-          ],
-        },
-      ]}
-      filterValues={filterValues}
-      label="Filter"
-      onFilterValuesChange={(next) => {
-        onFilterValuesChange?.(next)
-        setFilterValues(next)
-      }}
-      onSortChange={(next) => {
-        onSortChange?.(next)
-        setSortValue(next)
-      }}
-      sortLabel="Sort"
-      sortOptions={filterSortOptions}
-      sortValue={sortValue}
-    />
-  )
-}
-
 export const stageOptions: PropertyOption[] = createVocabularyOptions(
   ['progress', 'hold', 'done'],
   defineStatusAppearance({
@@ -437,97 +195,5 @@ export const stageOptions: PropertyOption[] = createVocabularyOptions(
   },
 )
 
-export function EditableRowsGroup() {
-  const [name, setName] = useState<string | null>('Service agreement')
-  const [stage, setStage] = useState<string | null>('progress')
-
-  return (
-    <RecordGroup title="Contract">
-      <RecordGroupRow label="Name" leading={<HashIcon aria-hidden />}>
-        <TextProperty
-          ariaLabel="Name"
-          editing="inline"
-          onCommit={setName}
-          value={name}
-        />
-      </RecordGroupRow>
-      <RecordGroupRow label="Stage" leading={<ShapesIcon aria-hidden />}>
-        <SelectProperty
-          ariaLabel="Stage"
-          onValueChange={setStage}
-          options={stageOptions}
-          value={stage}
-        />
-      </RecordGroupRow>
-      <RecordGroupRow
-        label="Next due"
-        leading={<CalendarDotsIcon aria-hidden />}
-      >
-        <DateProperty readOnly value="2026-10-21" variant="plain" />
-      </RecordGroupRow>
-    </RecordGroup>
-  )
-}
-
 export const longInstallmentTitle =
   'Installment 3 of the service agreement, renegotiated in September with the customer'
-
-const installments = [
-  { id: 'first', status: 'paid', title: 'Installment 1' },
-  { id: 'second', status: 'scheduled', title: 'Installment 2' },
-  { id: 'third', status: 'scheduled', title: longInstallmentTitle },
-] as const
-
-const installmentStatusOptions: readonly PropertyOption[] = [
-  { label: 'Paid', value: 'paid' },
-  { label: 'Scheduled', value: 'scheduled' },
-]
-
-export function SelectItemsGroup() {
-  const [status, setStatus] = useState<Record<string, string | null>>(
-    Object.fromEntries(installments.map(({ id, status }) => [id, status])),
-  )
-
-  return (
-    <RecordGroup title="Installments">
-      {installments.map(({ id, title }) => (
-        <RecordGroupItem
-          key={id}
-          leading={<ReceiptIcon aria-hidden />}
-          title={title}
-          trailing={
-            <SelectProperty
-              ariaLabel={`Status of ${title}`}
-              onValueChange={(next) =>
-                setStatus((current) => ({ ...current, [id]: next }))
-              }
-              options={installmentStatusOptions}
-              value={status[id] ?? null}
-              variant="plain"
-            />
-          }
-        />
-      ))}
-    </RecordGroup>
-  )
-}
-
-export function StatusBadgesGroup({
-  variant,
-}: Readonly<{ variant?: RecordGroupVariant }>) {
-  return (
-    <RecordGroup title={`Installments ${variant ?? ''}`} variant={variant}>
-      <RecordGroupItem
-        href="#/installments/first"
-        leading={<ReceiptIcon aria-hidden />}
-        meta={<StatusBadge status="success">Paid</StatusBadge>}
-        title="Installment 1"
-      />
-      <RecordGroupItem
-        leading={<ReceiptIcon aria-hidden />}
-        meta={<StatusBadge status="plan">Scheduled</StatusBadge>}
-        title="Installment 2"
-      />
-    </RecordGroup>
-  )
-}

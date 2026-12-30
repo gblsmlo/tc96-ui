@@ -34,12 +34,8 @@ import {
   twoStepsConnections,
   twoStepsTypes,
 } from './canvas-data'
-import {
-  CanvasFrame,
-  leadRoutingIcons,
-  LockToggle,
-  fullScreen,
-} from './canvas-fixtures'
+import { CanvasFrame, leadRoutingIcons, fullScreen } from './canvas-fixtures'
+import { LockToggle } from './canvas-harness'
 
 const timeout = 5000
 

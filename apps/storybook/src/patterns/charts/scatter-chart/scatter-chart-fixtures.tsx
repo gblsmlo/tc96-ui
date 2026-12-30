@@ -1,3 +1,4 @@
+import type { ScatterChartProps } from '@tc96/patterns'
 import { type Account, accounts } from '../fixtures/accounts'
 
 const currency = new Intl.NumberFormat('en-US', {
@@ -8,7 +9,7 @@ const currency = new Intl.NumberFormat('en-US', {
 
 const percent = new Intl.NumberFormat('en-US', { style: 'percent' })
 
-const formatAccount = (account: Account) =>
+export const formatAccount = (account: Account) =>
   `${account.name} (${account.segment}): ${currency.format(account.monthlyRevenue)}, ${percent.format(account.retention)} retention, ${account.seats} seats`
 
 export const accountsArgs = {
@@ -24,4 +25,14 @@ export const accountsArgs = {
   xLabel: 'Monthly revenue',
   y: (account: Account) => account.retention,
   yLabel: 'Retention',
+}
+
+export const scatterChartControls = {
+  include: [
+    'height',
+    'xLabel',
+    'yLabel',
+    'colorLabel',
+    'ariaLabel',
+  ] satisfies (keyof ScatterChartProps<Account>)[],
 }

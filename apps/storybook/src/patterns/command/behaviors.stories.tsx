@@ -6,7 +6,7 @@ import {
   commandArgs,
   DetachedTriggerCommand,
   InlineCommand,
-} from './command-fixtures'
+} from './command-harness'
 import preview from '../../../.storybook/preview'
 
 const meta = preview.type<{ args: CommandStoryArgs }>().meta({

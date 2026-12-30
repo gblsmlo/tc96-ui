@@ -38,25 +38,31 @@ import {
 } from './schedule-value'
 
 export interface SchedulePropertyProps {
+  /** Starts the trigger name and names the popup. */
   ariaLabel: string
   value: ScheduleValue
   /** DayPicker locale object for the calendar grid, which does not accept a tag; follows `locale` by default. */
   calendarLocale?: DayPickerLocale
   calendarProps?: PropertyCalendarProps
   className?: string
+  /** Drops the time, repeat and reminders footer. */
   dateOnly?: boolean
   displayLabel?: string
   dropdownPlacement?: SchedulePropertyDropdownPlacement
+  /** A footer row opens its editor under itself, or takes over the popup. */
   footerLayout?: ScheduleFooterLayout
   /** Replaces the default schedule icon drawn inside the value. */
   icon?: PropertyIcon
   labels?: Partial<SchedulePropertyLabels>
+  /** Formats the label and the preset hints; the texts come from `labels`. */
   locale?: string
+  /** Shows the value with no trigger. */
   readOnly?: boolean
   recurrenceEnabled?: boolean
   recurrenceOptions?: readonly PropertyOption[]
   reminderOptions?: readonly PropertyOption[]
   remindersEnabled?: boolean
+  /** Picks the times from a 15-minute list or a native time field. */
   timeControl?: ScheduleTimeControl
   today?: Date
   variant?: PropertyVariant

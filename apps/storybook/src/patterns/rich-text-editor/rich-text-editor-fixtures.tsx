@@ -1,23 +1,9 @@
 import type { Decorator } from '@storybook/react-vite'
-import {
-  EditorTitle,
-  type EditorTitleProps,
-  RichTextAlignButton,
-  RichTextBlockButton,
-  RichTextEditor,
-  type RichTextEditorProps,
-  RichTextHistoryButton,
-  RichTextMarkButton,
-  type RichTextMention,
-  RichTextToolbar,
-  type RichTextValue,
-  useRichTextEditor,
+import type {
+  RichTextEditorProps,
+  RichTextMention,
+  RichTextValue,
 } from '@tc96/patterns'
-import { ToolbarGroup, ToolbarSeparator } from '@tc96/primitives/toolbar'
-import {
-  editorTitlePtBr,
-  richTextEditorPtBr,
-} from './fixtures/rich-text-editor-texts.ts'
 
 export const sampleMentions: readonly RichTextMention[] = [
   { id: 'ana', label: 'Ana Souza' },
@@ -143,120 +129,16 @@ export const englishLabels = {
   toolbarLabel: 'Formatting',
 } as const
 
-export interface RichTextEditorStoryArgs {
-  content: boolean
-  draggableBlocks: boolean
-  floatingToolbar: boolean
-  mentions: boolean
-  onTitleChange?: EditorTitleProps['onChange']
-  onValueChange?: RichTextEditorProps['onValueChange']
-  placeholder: string
-  readOnly: boolean
-  title: boolean
-  titleCounter: boolean
-  toolbar: boolean
+export const richTextEditorControls = {
+  include: [
+    'readOnly',
+    'placeholder',
+    'floatingToolbar',
+  ] satisfies (keyof RichTextEditorProps)[],
 }
-
-export const richTextEditorArgs: RichTextEditorStoryArgs = {
-  content: false,
-  draggableBlocks: false,
-  floatingToolbar: true,
-  mentions: false,
-  placeholder: 'Escreva sua nota, ou digite / para escolher um bloco',
-  readOnly: false,
-  title: true,
-  titleCounter: false,
-  toolbar: true,
-}
-
-export const richTextEditorArgTypes = {
-  mentions: { description: 'Passes three people, which adds the `@` menu.' },
-  titleCounter: {
-    description: 'Passes `max` and `counterFrom` to `EditorTitle`.',
-  },
-} as const
 
 export const RichTextEditorCanvas: Decorator = (Story) => (
   <div className="w-2xl max-w-full">
     <Story />
-  </div>
-)
-
-const features = { align: true, h1: true } as const
-
-const documentToolbar = (
-  <RichTextToolbar aria-label="Formatação do documento">
-    <ToolbarGroup>
-      <RichTextHistoryButton action="undo" label="Desfazer" />
-      <RichTextHistoryButton action="redo" label="Refazer" />
-    </ToolbarGroup>
-    <ToolbarSeparator orientation="vertical" />
-    <ToolbarGroup>
-      <RichTextBlockButton block="h1" label="Título 1" />
-      <RichTextMarkButton label="Negrito" mark="bold" />
-      <RichTextAlignButton alignment="center" label="Centralizar" />
-    </ToolbarGroup>
-  </RichTextToolbar>
-)
-
-function Body({
-  content,
-  draggableBlocks,
-  floatingToolbar,
-  mentions,
-  onValueChange,
-  placeholder,
-  readOnly,
-  toolbar,
-}: Readonly<RichTextEditorStoryArgs>) {
-  const plugins = {
-    draggableBlocks,
-    mentions: mentions ? sampleMentions : undefined,
-  }
-  const editor = useRichTextEditor({
-    ...plugins,
-    blockDragLabels: richTextEditorPtBr.blockDragLabels,
-    defaultValue: content ? fullDocument : undefined,
-    features,
-  })
-
-  return (
-    <RichTextEditor
-      {...richTextEditorPtBr}
-      {...plugins}
-      aria-label="Nota"
-      editor={editor}
-      floatingToolbar={floatingToolbar}
-      onValueChange={onValueChange}
-      placeholder={placeholder}
-      readOnly={readOnly}
-      toolbar={toolbar ? documentToolbar : undefined}
-    />
-  )
-}
-
-export const ComposedRichTextEditor = (
-  args: Readonly<RichTextEditorStoryArgs>,
-) => (
-  <div
-    className={
-      args.draggableBlocks ? 'flex flex-col gap-4 ps-10' : 'flex flex-col gap-4'
-    }
-  >
-    {args.title ? (
-      <EditorTitle
-        {...editorTitlePtBr}
-        counterFrom={args.titleCounter ? 0 : undefined}
-        defaultValue={args.content ? 'Phrasal verbs de movimento' : undefined}
-        emptyLabel="Nota sem título"
-        key={`${args.content}`}
-        max={args.titleCounter ? 80 : undefined}
-        onChange={args.onTitleChange}
-      />
-    ) : null}
-    <Body
-      key={[args.content, args.draggableBlocks, args.mentions].join()}
-      {...args}
-    />
   </div>
 )

@@ -3,15 +3,17 @@ import { expect, fn, screen, waitFor, within } from 'storybook/test'
 import {
   blockSample,
   CalendarCanvas,
+  firstSample,
+  overflowDayLabel,
+  sundayColumnLabel,
+} from './calendar-view-fixtures'
+import {
   type CalendarStoryArgs,
   ComposedCalendar,
   calendarArgs,
-  firstSample,
-  overflowDayLabel,
   RefusedMoveCalendar,
   releaseRefusedMove,
-  sundayColumnLabel,
-} from './calendar-view-fixtures'
+} from './calendar-view-harness'
 import preview from '../../../.storybook/preview'
 import { metaComponent } from '../../test-utils/meta-component'
 

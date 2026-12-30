@@ -1,5 +1,4 @@
-import { ChecklistGroup, type ChecklistGroupProps } from '@tc96/patterns'
-import { Button } from '@tc96/primitives/button'
+import type { ChecklistGroupProps } from '@tc96/patterns'
 import {
   authorOptions,
   checklistItems,
@@ -29,11 +28,19 @@ export const statusFilter = {
   label: 'Filtrar etapas',
 }
 
-export const ChecklistGroupBeforeButton = (
-  props: Readonly<ChecklistGroupProps>,
-) => (
-  <div className="grid justify-items-start gap-4">
-    <ChecklistGroup {...props} />
-    <Button>Salvar</Button>
-  </div>
-)
+export const checklistGroupControls = {
+  include: [
+    'ariaLabel',
+    'title',
+    'addLabel',
+    'density',
+    'readOnly',
+    'creating',
+    'emptyState',
+    'showAddAction',
+    'chevron',
+    'newItemPlaceholder',
+    'locale',
+    'timeZone',
+  ] satisfies (keyof ChecklistGroupProps)[],
+}

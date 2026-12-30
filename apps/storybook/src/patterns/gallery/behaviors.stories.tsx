@@ -3,14 +3,13 @@ import { expect } from 'storybook/test'
 import preview from '../../../.storybook/preview'
 import { metaComponent } from '../../test-utils/meta-component'
 import { initialDocuments } from '../collection/fixtures/documents'
+import { DOCUMENTS_PAGE_SIZE, GalleryCanvas } from './gallery-fixtures'
 import {
-  DOCUMENTS_PAGE_SIZE,
   DocumentsGallery,
-  GalleryCanvas,
   type GalleryStoryArgs,
   galleryArgs,
   galleryIn,
-} from './gallery-fixtures'
+} from './gallery-harness'
 
 const meta = preview.type<{ args: GalleryStoryArgs }>().meta({
   args: galleryArgs,

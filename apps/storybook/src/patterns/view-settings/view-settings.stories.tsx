@@ -7,18 +7,22 @@ import {
   ViewSettingsSection,
   ViewSettingsSubmenu,
 } from '@tc96/patterns'
+import { fn } from 'storybook/test'
 import preview from '../../../.storybook/preview'
 import {
+  documentSettings,
   inToolbar,
-  toolbarParameters,
-  viewSettingsArgs,
+  viewSettingsControls,
 } from './view-settings-fixtures.tsx'
 
 const meta = preview.meta({
-  args: viewSettingsArgs,
+  args: {
+    onSavePreference: fn(),
+    schema: documentSettings,
+  },
   component: ViewSettingsMenu,
   decorators: [inToolbar],
-  parameters: toolbarParameters,
+  parameters: { controls: viewSettingsControls, layout: 'padded' },
   subcomponents: {
     ViewSettings,
     ViewSettingsFilterSection,

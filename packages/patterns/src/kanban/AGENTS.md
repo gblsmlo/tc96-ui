@@ -63,7 +63,7 @@ bun scripts/bench/kanban.bench.ts --compare scripts/bench/results/kanban.base.js
 
 Run the bench when rendering changed: `--gate` exits 1 when a render counter rose or a scenario disappeared; timing only warns. Regenerate the baseline with `--json` on an idle machine and update `README.md` in the same change.
 
-`Patterns/Kanban` (`apps/storybook/src/patterns/kanban/`) has one file per story group and also holds the stories of `KanbanCard`. `kanban-fixtures.tsx` reads `tasks.ts` through `collection/fixtures/kanban-tasks.tsx` and `deals.ts` through `collection/fixtures/pipeline-usage.tsx`. The plays of the hidden `measures.stories.tsx` start from loading and load after a 2s `sleep`. `composition/kanban-view/kanban-view.test.tsx` covers the names, the empty text, the hidden and collapsed columns and the loading marks.
+`Patterns/Kanban` (`apps/storybook/src/patterns/kanban/`) has one file per story group and also holds the stories of `KanbanCard`. The sample records are `tasks.ts` and `deals.ts` of `collection/fixtures/`; `kanban-harness.tsx` holds the boards only Behaviors and Measures render. The plays of the hidden `measures.stories.tsx` start from loading and load after a 2s `sleep`. `composition/kanban-view/kanban-view.test.tsx` covers the names, the empty text, the hidden and collapsed columns and the loading marks.
 
 ## Pointers
 

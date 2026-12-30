@@ -1,13 +1,13 @@
 import { ChartLegend } from '@tc96/patterns'
 import preview from '../../../../.storybook/preview'
-import { chartLegendArgs } from './chart-legend-fixtures'
+import { chartLegendControls, seriesItems } from './chart-legend-fixtures'
 
 const meta = preview.meta({
   title: 'Patterns/Charts/ChartLegend/Variants',
   component: ChartLegend,
-  parameters: { layout: 'padded' },
+  parameters: { controls: chartLegendControls, layout: 'padded' },
   tags: ['!autodocs'],
-  args: chartLegendArgs,
+  args: { 'aria-label': 'Series', items: seriesItems },
 })
 
 /** For a series drawn as a line. */

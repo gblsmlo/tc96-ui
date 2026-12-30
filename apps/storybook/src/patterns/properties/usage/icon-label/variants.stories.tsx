@@ -1,20 +1,18 @@
+import { TagIcon } from '@phosphor-icons/react'
 import { IconLabelProperty } from '@tc96/patterns'
 import preview from '../../../../../.storybook/preview'
-import { metaComponent } from '../../../../test-utils/meta-component'
-import {
-  iconLabelArgs,
-  iconLabelArgTypes,
-  IconLabelCanvas,
-  type IconLabelControls,
-  ComposedIconLabel,
-} from './icon-label-fixtures'
+import { IconLabelCanvas, iconLabelControls } from './icon-label-fixtures'
 
-const meta = preview.type<{ args: IconLabelControls }>().meta({
-  args: iconLabelArgs,
-  argTypes: iconLabelArgTypes,
-  component: metaComponent<IconLabelControls>(IconLabelProperty),
+const meta = preview.meta({
+  args: {
+    ariaLabel: 'Origem',
+    icon: TagIcon,
+    label: 'Manual',
+  },
+  argTypes: { label: { control: 'text' } },
+  component: IconLabelProperty,
   decorators: [IconLabelCanvas],
-  render: (args) => <ComposedIconLabel {...args} />,
+  parameters: { controls: iconLabelControls },
   tags: ['!autodocs'],
   title: 'Patterns/Properties/IconLabelProperty/Variants',
 })

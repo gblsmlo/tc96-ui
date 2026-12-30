@@ -20,29 +20,41 @@ import {
   AppShellUsage,
   AppShellUserMenu,
   AppShellWorkspaceSwitcher,
+  PageFrame,
+  type ShellTheme,
 } from '@tc96/patterns'
+import { Card } from '@tc96/primitives/card'
+import { useState } from 'react'
 import { fn } from 'storybook/test'
 import {
-  accountArgs,
+  appShellControls,
   breadcrumbs,
-  DashboardFrames,
   navigation,
   user,
   userActions,
   workspaces,
 } from './app-shell-fixtures'
 import preview from '../../../.storybook/preview'
-import { appShellPtBr } from './fixtures/app-shell-texts.ts'
+import { shellLabels } from './fixtures/app-shell-texts.ts'
 
 const meta = preview.meta({
-  args: {
-    ...appShellPtBr,
-    children: (
-      <>
+  args: { labels: shellLabels, onOpenChange: fn() },
+  component: AppShell,
+  parameters: {
+    controls: appShellControls,
+    docs: { story: { height: '36rem', inline: false } },
+    layout: 'fullscreen',
+  },
+  render: function Render(args) {
+    const [theme, setTheme] = useState<ShellTheme>('system')
+    const [workspaceId, setWorkspaceId] = useState('north')
+    return (
+      <AppShell {...args}>
         <AppShellSidebar>
           <AppShellSidebarHeader>
             <AppShellWorkspaceSwitcher
-              workspaceId="north"
+              onWorkspaceChange={setWorkspaceId}
+              workspaceId={workspaceId}
               workspaces={workspaces}
             />
             <AppShellSearch groups={navigation} />
@@ -52,7 +64,9 @@ const meta = preview.meta({
           </AppShellSidebarContent>
           <AppShellSidebarFooter>
             <AppShellUserMenu
-              {...accountArgs}
+              onSignOut={() => undefined}
+              onThemeChange={setTheme}
+              theme={theme}
               user={user}
               userActions={userActions}
             />
@@ -61,21 +75,11 @@ const meta = preview.meta({
         <AppShellMain>
           <AppShellMainHeader breadcrumbs={breadcrumbs} />
           <AppShellMainBody>
-            <DashboardFrames />
+            <Dashboard />
           </AppShellMainBody>
         </AppShellMain>
-      </>
-    ),
-    onOpenChange: fn(),
-  },
-  argTypes: {
-    children: { control: false },
-    renderLink: { control: false },
-  },
-  component: AppShell,
-  parameters: {
-    docs: { story: { height: '36rem', inline: false } },
-    layout: 'fullscreen',
+      </AppShell>
+    )
   },
   subcomponents: {
     AppShellBackButton,
@@ -102,5 +106,22 @@ const meta = preview.meta({
   tags: ['autodocs'],
   title: 'Patterns/AppShell',
 })
+
+function Dashboard() {
+  return (
+    <PageFrame
+      header={
+        <div className="grid grid-cols-2 gap-4 @md/page-frame:grid-cols-4">
+          <Card className="h-32" />
+          <Card className="h-32" />
+          <Card className="h-32" />
+          <Card className="h-32" />
+        </div>
+      }
+    >
+      <Card className="min-h-64 flex-1" />
+    </PageFrame>
+  )
+}
 
 export const Default = meta.story()

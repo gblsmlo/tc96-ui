@@ -1,22 +1,30 @@
-import { FlowStepLibrary } from '@tc96/patterns'
+import { FlowRunCard, FlowStepLibrary } from '@tc96/patterns'
+import { fn } from 'storybook/test'
 import preview from '../../../../.storybook/preview'
-import { metaComponent } from '../../../test-utils/meta-component'
 import {
-  ComposedStepLibrary,
+  flowRunCardLabels,
+  flowStepLibraryLabels,
+} from '../fixtures/flow-texts.ts'
+import {
   EditorFrame,
+  failedRun,
+  notRunRun,
+  passedRun,
   fullScreen,
-  stepLibraryArgs,
-  stepLibraryArgTypes,
-  type StepLibraryStoryArgs,
+  stepLibraryControls,
+  workflowStepGroups,
 } from './step-library-fixtures'
 
-const meta = preview.type<{ args: StepLibraryStoryArgs }>().meta({
-  args: stepLibraryArgs,
-  argTypes: stepLibraryArgTypes,
-  component: metaComponent<StepLibraryStoryArgs>(FlowStepLibrary),
+const meta = preview.meta({
+  args: {
+    children: <FlowRunCard labels={flowRunCardLabels} run={failedRun} />,
+    groups: workflowStepGroups,
+    labels: flowStepLibraryLabels,
+    onAdd: fn(),
+  },
+  component: FlowStepLibrary,
   decorators: [EditorFrame],
-  parameters: fullScreen,
-  render: (args) => <ComposedStepLibrary {...args} />,
+  parameters: { ...fullScreen, controls: stepLibraryControls },
   tags: ['!autodocs'],
   title: 'Patterns/Flow/Step Library/Variants',
 })
@@ -25,7 +33,15 @@ const meta = preview.type<{ args: StepLibraryStoryArgs }>().meta({
 export const List = meta.story({ args: { layout: 'list' } })
 
 /** For a last run that finished every step. */
-export const RunCardSucceeded = meta.story({ args: { run: 'success' } })
+export const RunCardSucceeded = meta.story({
+  args: {
+    children: <FlowRunCard labels={flowRunCardLabels} run={passedRun} />,
+  },
+})
 
 /** For a flow that never ran. */
-export const RunCardNotRun = meta.story({ args: { run: 'not-run' } })
+export const RunCardNotRun = meta.story({
+  args: {
+    children: <FlowRunCard labels={flowRunCardLabels} run={notRunRun} />,
+  },
+})

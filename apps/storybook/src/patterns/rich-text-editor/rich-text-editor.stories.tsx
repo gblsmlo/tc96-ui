@@ -7,27 +7,60 @@ import {
   RichTextMarkButton,
   RichTextToolbar,
 } from '@tc96/patterns'
+import { ToolbarGroup, ToolbarSeparator } from '@tc96/primitives/toolbar'
 import { fn } from 'storybook/test'
 import preview from '../../../.storybook/preview'
-import { metaComponent } from '../../test-utils/meta-component'
+import { richTextEditorPtBr } from './fixtures/rich-text-editor-texts.ts'
 import {
-  ComposedRichTextEditor,
-  richTextEditorArgs,
-  richTextEditorArgTypes,
   RichTextEditorCanvas,
-  type RichTextEditorStoryArgs,
+  richTextEditorControls,
 } from './rich-text-editor-fixtures'
 
-const meta = preview.type<{ args: RichTextEditorStoryArgs }>().meta({
-  args: { ...richTextEditorArgs, onTitleChange: fn(), onValueChange: fn() },
-  argTypes: richTextEditorArgTypes,
-  component: metaComponent<RichTextEditorStoryArgs>(RichTextEditor),
+const meta = preview.meta({
+  args: {
+    'aria-label': 'Nota',
+    blockLabels: richTextEditorPtBr.blockLabels,
+    blockTypeLabel: 'Tipo de bloco',
+    contentLabels: richTextEditorPtBr.contentLabels,
+    extraBlockLabels: richTextEditorPtBr.extraBlockLabels,
+    features: { align: true, h1: true },
+    linkLabels: richTextEditorPtBr.linkLabels,
+    markLabels: richTextEditorPtBr.markLabels,
+    onValueChange: fn(),
+    paragraphLabel: 'Texto',
+    placeholder: 'Escreva sua nota, ou digite / para escolher um bloco',
+    slashMenuEmptyLabel: 'Nenhum bloco com esse nome',
+    slashMenuLabel: 'Blocos',
+    toolbarLabel: 'Formatação',
+  },
+  component: RichTextEditor,
   decorators: [RichTextEditorCanvas],
   parameters: {
-    controls: { exclude: ['onTitleChange', 'onValueChange'] },
+    controls: richTextEditorControls,
     layout: 'padded',
   },
-  render: (args) => <ComposedRichTextEditor {...args} />,
+  render: (args) => (
+    <div className="flex flex-col gap-4">
+      <EditorTitle emptyLabel="Nota sem título" label="Título" />
+      <RichTextEditor
+        {...args}
+        toolbar={
+          <RichTextToolbar aria-label="Formatação do documento">
+            <ToolbarGroup>
+              <RichTextHistoryButton action="undo" label="Desfazer" />
+              <RichTextHistoryButton action="redo" label="Refazer" />
+            </ToolbarGroup>
+            <ToolbarSeparator orientation="vertical" />
+            <ToolbarGroup>
+              <RichTextBlockButton block="h1" label="Título 1" />
+              <RichTextMarkButton label="Negrito" mark="bold" />
+              <RichTextAlignButton alignment="center" label="Centralizar" />
+            </ToolbarGroup>
+          </RichTextToolbar>
+        }
+      />
+    </div>
+  ),
   subcomponents: {
     EditorTitle,
     RichTextAlignButton,

@@ -9,19 +9,19 @@ import {
   textStartOf,
 } from '../../test-utils/edges'
 import { metaComponent } from '../../test-utils/meta-component'
-import { tasksPath } from '../collection/fixtures/mocked-tasks.ts'
+import { tasksPath } from '../collection/collection-harness/mocked-tasks.ts'
 import { initialTasks } from '../collection/fixtures/tasks'
 import { LOAD_DELAY, loadingStory } from '../../mocks/mocked-records.ts'
+import { DataGridCanvas } from './data-grid-fixtures.tsx'
 import {
   AccountsGrid,
   ComposedDataGrid,
   dataGridArgs,
-  DataGridCanvas,
   LedgerGrid,
   LoadingTasksGrid,
   QueueGrid,
   RulesGrid,
-} from './data-grid-fixtures.tsx'
+} from './data-grid-harness.tsx'
 
 interface MeasuresArgs {
   onEndReached: () => void

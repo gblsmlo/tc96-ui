@@ -2,7 +2,7 @@ import { Widget } from '@tc96/patterns'
 import { expect, fn, screen, waitFor } from 'storybook/test'
 import preview from '../../../.storybook/preview'
 import { WidgetCanvas } from './widgets-fixtures.tsx'
-import { widgetArgs } from './widget-fixtures.tsx'
+import { widgetArgs } from './widgets-harness.tsx'
 
 const meta = preview.meta({
   args: { ...widgetArgs, onActionSelect: fn(), onRetry: fn() },

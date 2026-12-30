@@ -7,9 +7,11 @@ import type { PropertyIcon } from '../../shared/property-catalog'
 import { PropertyRow } from '../../shared/property-row'
 
 export interface AttachmentsPropertyAction {
+  /** Text of the trigger while there is no attachment, and its accessible name. */
   label: string
   onSelect: () => void
   disabled?: boolean
+  /** Shown only while there is no attachment. */
   icon?: PropertyIcon
 }
 

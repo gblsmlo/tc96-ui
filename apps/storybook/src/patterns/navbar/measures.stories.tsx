@@ -6,12 +6,8 @@ import {
 } from '@tc96/patterns'
 import { expect } from 'storybook/test'
 import preview from '../../../.storybook/preview'
-import {
-  ComposedNavbar,
-  type ComposedNavbarProps,
-  people,
-  searchGroups,
-} from './navbar-fixtures'
+import { people, searchGroups } from './navbar-fixtures'
+import { ComposedNavbar, type ComposedNavbarProps } from './navbar-harness'
 
 const meta = preview.type<{ args: ComposedNavbarProps }>().meta({
   component: Navbar,

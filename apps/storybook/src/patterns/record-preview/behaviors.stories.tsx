@@ -7,10 +7,8 @@ import {
 import { useState } from 'react'
 import { expect, fn, mocked, screen, waitFor } from 'storybook/test'
 import preview from '../../../.storybook/preview'
-import {
-  recordPreviewArgs,
-  recordPreviewDocs,
-} from './record-preview-fixtures.tsx'
+import { recordPreviewDocs } from './record-preview-fixtures.tsx'
+import { recordPreviewArgs } from './record-preview-harness.tsx'
 import { previewValue, tabsPreviewSchema } from './record-preview-schemas.ts'
 
 type BehaviorsArgs = RecordPreviewProps & {

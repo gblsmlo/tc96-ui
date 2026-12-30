@@ -1,9 +1,11 @@
 import { StatusBadge } from '@tc96/patterns'
 import preview from '../../../.storybook/preview'
+import { statusBadgeControls } from './status-badge-fixtures'
 
 const meta = preview.meta({
   title: 'Patterns/StatusBadge/Variants',
   component: StatusBadge,
+  parameters: { controls: statusBadgeControls },
   tags: ['!autodocs'],
   args: { children: 'Rascunho' },
 })

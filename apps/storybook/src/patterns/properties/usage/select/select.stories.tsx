@@ -1,20 +1,36 @@
-import { SelectProperty } from '@tc96/patterns'
+import { SelectProperty, ptBRPropertyLabels } from '@tc96/patterns'
+import { ptBRVocabularyLabels } from '@tc96/primitives/lib/vocabulary'
+import { useState } from 'react'
+import { fn } from 'storybook/test'
 import preview from '../../../../../.storybook/preview'
-import { metaComponent } from '../../../../test-utils/meta-component'
-import {
-  selectArgs,
-  selectArgTypes,
-  SelectCanvas,
-  type SelectControls,
-  ComposedSelect,
-} from './select-fixtures'
+import { activityOptions } from './select-data'
+import { SelectCanvas, selectControls } from './select-fixtures'
 
-const meta = preview.type<{ args: SelectControls }>().meta({
-  args: selectArgs,
-  argTypes: selectArgTypes,
-  component: metaComponent<SelectControls>(SelectProperty),
+const meta = preview.meta({
+  args: {
+    ariaLabel: ptBRVocabularyLabels.property.type,
+    labels: ptBRPropertyLabels.select,
+    onValueChange: fn(),
+    options: activityOptions,
+    placeholder: ptBRVocabularyLabels.property.type,
+    value: 'meeting',
+  },
+  component: SelectProperty,
   decorators: [SelectCanvas],
-  render: (args) => <ComposedSelect {...args} />,
+  parameters: { controls: selectControls },
+  render: function Render({ onValueChange, ...args }) {
+    const [value, setValue] = useState(args.value)
+    return (
+      <SelectProperty
+        {...args}
+        onValueChange={(next) => {
+          setValue(next)
+          onValueChange?.(next)
+        }}
+        value={value}
+      />
+    )
+  },
   tags: ['autodocs'],
   title: 'Patterns/Properties/SelectProperty',
 })

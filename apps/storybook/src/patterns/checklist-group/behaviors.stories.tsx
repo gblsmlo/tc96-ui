@@ -2,10 +2,10 @@ import { ChecklistGroup } from '@tc96/patterns'
 import { expect, fireEvent, fn, screen, waitFor, within } from 'storybook/test'
 import { bareItems, ChecklistCanvas } from '../checklist/checklist-fixtures.tsx'
 import {
-  ChecklistGroupBeforeButton,
   checklistGroupArgs,
   statusFilter,
 } from './checklist-group-fixtures.tsx'
+import { ChecklistGroupBeforeButton } from './checklist-group-harness.tsx'
 import { checklistGroupPtBr } from '../checklist/fixtures/checklist-texts.ts'
 import preview from '../../../.storybook/preview'
 

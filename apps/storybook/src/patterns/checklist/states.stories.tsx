@@ -1,7 +1,17 @@
 import { Checklist } from '@tc96/patterns'
+import { useState } from 'react'
 import { fn } from 'storybook/test'
-import { ChecklistCanvas, checklistArgs } from './checklist-fixtures.tsx'
-import { checklistPtBr } from './fixtures/checklist-texts.ts'
+import {
+  addItem,
+  authorOptions,
+  ChecklistCanvas,
+  checklistControls,
+  checklistItems,
+  moveItem,
+  removeItem,
+  updateItem,
+} from './checklist-fixtures.tsx'
+import { checklistLabels } from './fixtures/checklist-texts.ts'
 import preview from '../../../.storybook/preview'
 
 const meta = preview.meta({
@@ -10,8 +20,12 @@ const meta = preview.meta({
   decorators: [ChecklistCanvas],
   tags: ['!autodocs'],
   args: {
-    ...checklistPtBr,
-    ...checklistArgs,
+    ariaLabel: 'Etapas',
+    authorOptions,
+    items: checklistItems,
+    labels: checklistLabels,
+    newItemTitle: '',
+    title: 'Etapas',
     onCreate: fn(),
     onItemAuthorChange: fn(),
     onItemCompletionChange: fn(),
@@ -20,6 +34,61 @@ const meta = preview.meta({
     onItemMove: fn(),
     onItemRename: fn(),
     onNewItemTitleChange: fn(),
+  },
+  parameters: { controls: checklistControls },
+  render: function Render({
+    onCreate,
+    onItemAuthorChange,
+    onItemCompletionChange,
+    onItemDelete,
+    onItemDueDateChange,
+    onItemMove,
+    onItemRename,
+    onNewItemTitleChange,
+    ...args
+  }) {
+    const [items, setItems] = useState(args.items)
+    const [newItemTitle, setNewItemTitle] = useState(args.newItemTitle)
+    return (
+      <Checklist
+        {...args}
+        items={items}
+        newItemTitle={newItemTitle}
+        onCreate={(title, completed) => {
+          setItems((current) => addItem(current, title, completed))
+          setNewItemTitle('')
+          onCreate(title, completed)
+        }}
+        onItemAuthorChange={(id, authorId) => {
+          setItems((current) => updateItem(current, id, { authorId }))
+          onItemAuthorChange?.(id, authorId)
+        }}
+        onItemCompletionChange={(id, completed) => {
+          setItems((current) => updateItem(current, id, { completed }))
+          onItemCompletionChange(id, completed)
+        }}
+        onItemDelete={(id) => {
+          setItems((current) => removeItem(current, id))
+          onItemDelete?.(id)
+        }}
+        onItemDueDateChange={(id, dueDate) => {
+          setItems((current) => updateItem(current, id, { dueDate }))
+          onItemDueDateChange?.(id, dueDate)
+        }}
+        onItemMove={(id, targetIndex) => {
+          setItems((current) => moveItem(current, id, targetIndex))
+          onItemMove(id, targetIndex)
+        }}
+        onItemRename={(id, title) => {
+          setItems((current) => updateItem(current, id, { title }))
+          onItemRename(id, title)
+        }}
+        onNewItemTitleChange={(title) => {
+          setNewItemTitle(title)
+          onNewItemTitleChange(title)
+        }}
+      />
+    )
   },
 })
 

@@ -11,7 +11,7 @@ import {
   ComposedStepDock,
   stepDockArgs,
   type StepDockStoryArgs,
-} from './step-dock-fixtures'
+} from './step-dock-harness'
 
 const meta = preview.type<{ args: StepDockStoryArgs }>().meta({
   args: { ...stepDockArgs, onPick: fn(), onStepDrop: fn() },

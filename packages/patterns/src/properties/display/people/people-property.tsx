@@ -35,11 +35,13 @@ export interface PeoplePropertyProps<TValue extends string = string> {
     value: readonly TValue[],
     context: PropertyListChangeContext<PersonPropertyOption<TValue>, TValue>,
   ) => void
+  /** Names the row and the list. */
   ariaLabel?: string
   className?: string
   disabled?: boolean
   display?: 'chips' | 'stack'
   dropdownPlacement?: PropertyMultiSelectDropdownPlacement
+  /** Shows a status line at the top of the open list. */
   isLoading?: boolean
   labels?: Partial<PeoplePropertyLabels>
   placeholder?: string

@@ -1,4 +1,4 @@
-import { emptyScheduleValue, type ScheduleValue } from '@tc96/patterns'
+import type { ScheduleValue } from '@tc96/patterns'
 
 export const scheduleToday = new Date(2026, 9, 7)
 
@@ -11,20 +11,3 @@ export const timedWeeklySchedule: ScheduleValue = {
   startTime: '14:00',
   until: '2026-12-18T12:00:00.000Z',
 }
-
-const allDaySchedule: ScheduleValue = {
-  ...emptyScheduleValue,
-  from: new Date(2026, 9, 28),
-}
-
-export const scheduleValues = {
-  allDay: allDaySchedule,
-  empty: emptyScheduleValue,
-  timedWeekly: timedWeeklySchedule,
-} satisfies Record<string, ScheduleValue>
-
-export type ScheduleValueName = keyof typeof scheduleValues
-
-export const scheduleValueNames = Object.keys(
-  scheduleValues,
-) as ScheduleValueName[]

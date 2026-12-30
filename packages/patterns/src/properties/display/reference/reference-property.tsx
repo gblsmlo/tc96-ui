@@ -11,8 +11,10 @@ export type { ReferencePropertyKind }
 
 export interface ReferencePropertyProps {
   label: string
+  /** With text, the chip reads as one image named `<ariaLabel>: <label>`. */
   ariaLabel?: string
   className?: string
+  /** Picks the icon. */
   kind?: ReferencePropertyKind
   variant?: PropertyVariant
 }

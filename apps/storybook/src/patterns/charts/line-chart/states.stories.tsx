@@ -1,14 +1,30 @@
 import { LineChart, type LineChartProps } from '@tc96/patterns'
 import type { ComponentType } from 'react'
 import preview from '../../../../.storybook/preview'
-import { type Month, revenueArgs } from '../fixtures/months'
+import {
+  formatRevenue,
+  formatRevenueAxis,
+  type Month,
+  monthLabel,
+  months,
+  onlineSeries,
+  storeSeries,
+} from '../fixtures/months'
+import { lineChartControls } from './line-chart-fixtures'
 
 const meta = preview.meta({
   title: 'Patterns/Charts/LineChart/States',
   component: LineChart as ComponentType<LineChartProps<Month>>,
-  parameters: { layout: 'padded' },
+  parameters: { controls: lineChartControls, layout: 'padded' },
   tags: ['!autodocs'],
-  args: revenueArgs,
+  args: {
+    ariaLabel: 'Revenue by month and channel',
+    data: months,
+    formatAxisValue: formatRevenueAxis,
+    formatValue: formatRevenue,
+    series: [onlineSeries, storeSeries],
+    x: monthLabel,
+  },
 })
 
 /** Nothing to read yet; the axis keeps the space of the chart. */

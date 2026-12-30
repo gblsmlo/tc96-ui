@@ -1,10 +1,7 @@
 import { CheckboxCard, type CheckboxCardProps } from '@tc96/patterns'
 import { expect, fireEvent, fn, waitFor } from 'storybook/test'
-import {
-  CheckboxCardCanvas,
-  checkboxCardArgs,
-  StackedCards,
-} from './checkbox-card-fixtures'
+import { CheckboxCardCanvas, checkboxCardArgs } from './checkbox-card-fixtures'
+import { StackedCards } from './checkbox-card-harness'
 import preview from '../../../.storybook/preview'
 
 type CheckboxCardStoryArgs = CheckboxCardProps & {

@@ -3,16 +3,18 @@ import type { ComponentType } from 'react'
 import { expect, fn, screen, waitFor, within } from 'storybook/test'
 import {
   ActionBarCanvas,
-  type ActionBarStoryArgs,
-  actionBarArgs,
   actionsWithDisabledMore,
   actionsWithDisabledMove,
   actionsWithDisabledSend,
   actionsWithGroupLabels,
   actionsWithNestedSubmenu,
-  ComposedActionBar,
   positionKey,
 } from './action-bar-fixtures'
+import {
+  type ActionBarStoryArgs,
+  actionBarArgs,
+  ComposedActionBar,
+} from './action-bar-harness'
 import preview from '../../../.storybook/preview'
 
 const meta = preview.type<{ args: ActionBarStoryArgs }>().meta({

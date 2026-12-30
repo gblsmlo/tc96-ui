@@ -35,16 +35,20 @@ type EmailChangeContext = PropertyListChangeContext<string, string>
 export interface EmailPropertyProps {
   value: readonly string[]
   action?: (value: readonly string[], context: EmailChangeContext) => void
+  /** Hides the add trigger. */
   addDisabled?: boolean
+  /** Names the row, or prefixes the summary of the `trigger` display. */
   ariaLabel?: string
   className?: string
   disabled?: boolean
   display?: 'chips' | 'trigger'
   editing?: 'inline' | 'popover'
+  /** Shown in the open popup, or under the inline field. */
   errorMessage?: string | null
   labels?: Partial<EmailPropertyLabels>
   placeholder?: string
   readOnly?: boolean
+  /** Changes the read-only row and the `trigger` display, not the editable chips. */
   variant?: PropertyVariant
   onValueChange?: (value: readonly string[]) => void
 }

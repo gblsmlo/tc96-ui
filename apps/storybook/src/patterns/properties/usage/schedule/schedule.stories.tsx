@@ -1,20 +1,37 @@
-import { ScheduleProperty } from '@tc96/patterns'
+import { ptBR } from '@daypicker/react/locale'
+import { ScheduleProperty, ptBRPropertyLabels } from '@tc96/patterns'
+import { useState } from 'react'
+import { fn } from 'storybook/test'
 import preview from '../../../../../.storybook/preview'
-import { metaComponent } from '../../../../test-utils/meta-component'
-import {
-  scheduleArgs,
-  scheduleArgTypes,
-  ScheduleCanvas,
-  type ScheduleControls,
-  ComposedSchedule,
-} from './schedule-fixtures'
+import { scheduleToday, timedWeeklySchedule } from './schedule-data'
+import { ScheduleCanvas, scheduleControls } from './schedule-fixtures'
 
-const meta = preview.type<{ args: ScheduleControls }>().meta({
-  args: scheduleArgs,
-  argTypes: scheduleArgTypes,
-  component: metaComponent<ScheduleControls>(ScheduleProperty),
+const meta = preview.meta({
+  args: {
+    ariaLabel: 'Data',
+    calendarLocale: ptBR,
+    labels: ptBRPropertyLabels.schedule,
+    locale: 'pt-BR',
+    onValueChange: fn(),
+    today: scheduleToday,
+    value: timedWeeklySchedule,
+  },
+  component: ScheduleProperty,
   decorators: [ScheduleCanvas],
-  render: (args) => <ComposedSchedule {...args} />,
+  parameters: { controls: scheduleControls },
+  render: function Render({ onValueChange, ...args }) {
+    const [value, setValue] = useState(args.value)
+    return (
+      <ScheduleProperty
+        {...args}
+        onValueChange={(next) => {
+          setValue(next)
+          onValueChange?.(next)
+        }}
+        value={value}
+      />
+    )
+  },
   tags: ['autodocs'],
   title: 'Patterns/Properties/ScheduleProperty',
 })

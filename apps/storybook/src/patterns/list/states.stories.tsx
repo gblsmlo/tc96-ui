@@ -1,13 +1,18 @@
+import { FileTextIcon } from '@phosphor-icons/react'
 import { List } from '@tc96/patterns'
 import { Checkbox } from '@tc96/primitives/checkbox'
 import preview from '../../../.storybook/preview'
-import { ListCanvas, listArgs, listParameters } from './list-fixtures.tsx'
+import { ListCanvas, listControls } from './list-fixtures.tsx'
 
 const meta = preview.meta({
-  args: listArgs,
+  args: {
+    description: 'Updated 2 hours ago by Anna',
+    icon: <FileTextIcon aria-hidden="true" />,
+    title: 'Quarterly report',
+  },
   component: List,
   decorators: [ListCanvas],
-  parameters: listParameters,
+  parameters: { controls: listControls },
   tags: ['!autodocs'],
   title: 'Patterns/List/States',
 })

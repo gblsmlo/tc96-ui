@@ -2,14 +2,13 @@ import { Wizard } from '@tc96/patterns'
 import { expect, fn, waitFor, within } from 'storybook/test'
 import preview from '../../../.storybook/preview'
 import { metaComponent } from '../../test-utils/meta-component'
+import { WizardCanvas, wizardParameters } from './wizard-fixtures'
 import {
   ComposedWizard,
   ReviewWithEditButton,
   wizardArgs,
-  WizardCanvas,
-  wizardParameters,
   type WizardStoryArgs,
-} from './wizard-fixtures'
+} from './wizard-harness'
 
 const meta = preview.type<{ args: WizardStoryArgs }>().meta({
   args: { ...wizardArgs, onValueChange: fn() },

@@ -64,7 +64,7 @@ bun test packages/registry
 cd apps/storybook && bunx vitest run --project=storybook --project=storybook-dark src/patterns/wizard
 ```
 
-The stories are in `apps/storybook/src/patterns/wizard/`, on `Patterns/Wizard`: Default, whose controls cover the optional parts, and Behaviors, which also covers `WizardFooter`, `WizardPrevious` and `WizardNext`. The bun tests cover what needs no event: `core.test.ts` the status of a step, `wizard.test.tsx` the nav, the indicator, the panel name and the disabled buttons, and `wizard-footer.test.tsx` the `WizardNext` outside a `Wizard`, which throws. Both theme projects run axe with `test: 'error'`.
+The stories are in `apps/storybook/src/patterns/wizard/`, on `Patterns/Wizard`: Default and Behaviors, which also covers `WizardFooter`, `WizardPrevious` and `WizardNext`. The bun tests cover what needs no event: `core.test.ts` the status of a step, `wizard.test.tsx` the nav, the indicator, the panel name and the disabled buttons, and `wizard-footer.test.tsx` the `WizardNext` outside a `Wizard`, which throws. Both theme projects run axe with `test: 'error'`.
 
 ## Pointers
 

@@ -1,9 +1,10 @@
-import type { ChartLegendItem } from '@tc96/patterns'
+import type { ChartLegendItem, ChartLegendProps } from '@tc96/patterns'
 
-export const chartLegendArgs = {
-  'aria-label': 'Series',
-  items: [
-    { color: 'var(--chart-1)', id: 'online', label: 'Online' },
-    { color: 'var(--chart-2)', id: 'store', label: 'Store' },
-  ],
-} satisfies { 'aria-label': string; items: ChartLegendItem[] }
+export const seriesItems: ChartLegendItem[] = [
+  { color: 'var(--chart-1)', id: 'online', label: 'Online' },
+  { color: 'var(--chart-2)', id: 'store', label: 'Store' },
+]
+
+export const chartLegendControls = {
+  include: ['layout', 'aria-label'] satisfies (keyof ChartLegendProps)[],
+}

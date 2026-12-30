@@ -1,12 +1,11 @@
 import { AppShell } from '@tc96/patterns'
 import { expect, waitFor } from 'storybook/test'
+import { helpNavigation, longNavigation } from './app-shell-fixtures'
 import {
   ComposedShell,
   type ComposedShellProps,
-  helpNavigation,
   LongPage,
-  longNavigation,
-} from './app-shell-fixtures'
+} from './app-shell-harness'
 import preview from '../../../.storybook/preview'
 
 const meta = preview.type<{ args: ComposedShellProps }>().meta({

@@ -8,12 +8,12 @@ import { Button } from '@tc96/primitives/button'
 import { expect, fn, screen, waitFor } from 'storybook/test'
 import preview from '../../../.storybook/preview'
 import {
-  generalHeader,
   generalSettings,
   settingsIcons,
   SettingSurfaceCanvas,
   settingsParameters,
 } from './setting-surface-fixtures.tsx'
+import { generalHeader } from './setting-surface-harness.tsx'
 
 type BehaviorsArgs = {
   onAction: () => void

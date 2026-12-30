@@ -5,16 +5,18 @@ import { metaComponent } from '../../test-utils/meta-component'
 import { LOAD_DELAY, loadingStory } from '../../mocks/mocked-records.ts'
 import { initialDocuments } from '../collection/fixtures/documents'
 import {
+  DOCUMENTS_PAGE_SIZE,
+  GalleryCanvas,
+  documentsPath,
+} from './gallery-fixtures'
+import {
   BoundedGallery,
   ComposedGallery,
-  DOCUMENTS_PAGE_SIZE,
   DocumentsGallery,
-  GalleryCanvas,
   type GalleryStoryArgs,
   galleryArgs,
   galleryIn,
-  documentsPath,
-} from './gallery-fixtures'
+} from './gallery-harness'
 
 const meta = preview.type<{ args: GalleryStoryArgs }>().meta({
   args: galleryArgs,

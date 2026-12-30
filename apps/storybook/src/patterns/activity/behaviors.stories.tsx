@@ -1,18 +1,48 @@
-import { ActivityFeed } from '@tc96/patterns'
+import { ActivityFeed, defaultActivityValue } from '@tc96/patterns'
+import { useState } from 'react'
 import { expect, fireEvent, fn, screen, waitFor, within } from 'storybook/test'
 import {
   ActivityCanvas,
-  activityArgs,
-  FilterableFeed,
-  ThreadFeed,
+  brands,
+  entries,
+  filterEntries,
+  now,
+  people,
+  schema,
+  timeZone,
 } from './activity-fixtures'
+import { Thread } from './compositions.stories'
 import preview from '../../../.storybook/preview'
 
 const meta = preview.meta({
-  args: { ...activityArgs, onValueChange: fn() },
+  args: {
+    brands,
+    entries,
+    locale: 'pt-BR',
+    now,
+    onValueChange: fn(),
+    people,
+    schema,
+    timeZone,
+  },
   component: ActivityFeed,
   decorators: [ActivityCanvas],
-  render: (args) => <FilterableFeed locale="pt-BR" {...args} />,
+  render: function Render({ onValueChange, ...args }) {
+    const [value, setValue] = useState(
+      () => args.defaultValue ?? defaultActivityValue(args.schema),
+    )
+    return (
+      <ActivityFeed
+        {...args}
+        entries={filterEntries(args.entries, value)}
+        onValueChange={(next) => {
+          setValue(next)
+          onValueChange?.(next)
+        }}
+        value={value}
+      />
+    )
+  },
   tags: ['!autodocs'],
   title: 'Patterns/Activity/Behaviors',
 })
@@ -100,16 +130,12 @@ export const FilterCountNamesTheTrigger = meta.story({
 })
 
 export const ClearFiltersKeepsTheMenuOpen = meta.story({
-  render: (args) => (
-    <FilterableFeed
-      locale="pt-BR"
-      {...args}
-      initialValue={{
-        filters: { kind: ['comment', 'connector'] },
-        sort: 'newest',
-      }}
-    />
-  ),
+  args: {
+    defaultValue: {
+      filters: { kind: ['comment', 'connector'] },
+      sort: 'newest',
+    },
+  },
   play: async ({ canvas, userEvent }) => {
     const popup = await openFilter(
       canvas,
@@ -132,12 +158,9 @@ export const ClearFiltersKeepsTheMenuOpen = meta.story({
 })
 
 export const OldestSortPutsYesterdayFirst = meta.story({
-  render: (args) => (
-    <FilterableFeed
-      {...args}
-      initialValue={{ filters: {}, groupBy: 'day', sort: 'newest' }}
-    />
-  ),
+  args: {
+    defaultValue: { filters: {}, groupBy: 'day', sort: 'newest' },
+  },
   play: async ({ canvas, userEvent }) => {
     await expect(dayHeadings(canvas)).toEqual(['Hoje', 'Ontem'])
     const popup = await openFilter(canvas, userEvent)
@@ -158,13 +181,10 @@ export const OldestSortPutsYesterdayFirst = meta.story({
 })
 
 export const CollapsibleDayHidesItsEntries = meta.story({
-  args: { collapsibleGroups: true },
-  render: (args) => (
-    <FilterableFeed
-      {...args}
-      initialValue={{ filters: {}, groupBy: 'day', sort: 'newest' }}
-    />
-  ),
+  args: {
+    collapsibleGroups: true,
+    defaultValue: { filters: {}, groupBy: 'day', sort: 'newest' },
+  },
   play: async ({ canvas, userEvent }) => {
     const today = canvas.getByRole('button', { name: 'Hoje' })
     await expect(today).toHaveAttribute('aria-expanded', 'true')
@@ -179,7 +199,7 @@ export const CollapsibleDayHidesItsEntries = meta.story({
 })
 
 export const RemoveTakesTheQuoteOutOfTheComposer = meta.story({
-  render: () => <ThreadFeed />,
+  render: () => <Thread.Component />,
   play: async ({ canvas, userEvent }) => {
     await expect(
       canvas.getByRole('article', { name: 'Rafael Souza' }),

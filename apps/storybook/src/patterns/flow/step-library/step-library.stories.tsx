@@ -5,24 +5,30 @@ import {
   FlowStepLibraryItem,
   FlowStepPicker,
 } from '@tc96/patterns'
+import { fn } from 'storybook/test'
 import preview from '../../../../.storybook/preview'
-import { metaComponent } from '../../../test-utils/meta-component'
 import {
-  ComposedStepLibrary,
+  flowRunCardLabels,
+  flowStepLibraryLabels,
+} from '../fixtures/flow-texts.ts'
+import {
   EditorFrame,
+  failedRun,
   fullScreen,
-  stepLibraryArgs,
-  stepLibraryArgTypes,
-  type StepLibraryStoryArgs,
+  stepLibraryControls,
+  workflowStepGroups,
 } from './step-library-fixtures'
 
-const meta = preview.type<{ args: StepLibraryStoryArgs }>().meta({
-  args: stepLibraryArgs,
-  argTypes: stepLibraryArgTypes,
-  component: metaComponent<StepLibraryStoryArgs>(FlowStepLibrary),
+const meta = preview.meta({
+  args: {
+    children: <FlowRunCard labels={flowRunCardLabels} run={failedRun} />,
+    groups: workflowStepGroups,
+    labels: flowStepLibraryLabels,
+    onAdd: fn(),
+  },
+  component: FlowStepLibrary,
   decorators: [EditorFrame],
-  parameters: fullScreen,
-  render: (args) => <ComposedStepLibrary {...args} />,
+  parameters: { ...fullScreen, controls: stepLibraryControls },
   subcomponents: {
     FlowRunCard,
     FlowStepLibraryGroup,

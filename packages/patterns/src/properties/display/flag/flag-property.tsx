@@ -6,13 +6,17 @@ import { IconLabelProperty } from '../icon-label/icon-label-property'
 
 export interface FlagPropertyProps {
   active: boolean
+  /** Shown while `active`. */
   label: string
   activeIcon?: PropertyIcon
+  /** Prefixes the label in the accessible name. Without it, the flag is unnamed. */
   ariaLabel?: string
   className?: string
   iconClassName?: string
+  /** Shown while not `active`; falls back to `label`. */
   inactiveLabel?: string
   inactiveIcon?: PropertyIcon
+  /** Renders the flag while not `active`, instead of nothing. */
   showInactive?: boolean
   variant?: PropertyVariant
 }

@@ -15,9 +15,9 @@ import {
   collectionToolbarPtBr,
   viewSettingsPtBr,
 } from './fixtures/collection-texts.ts'
-import { modesOf } from './fixtures/filters'
-import { Frame } from './fixtures/outlet'
-import { PinnedDocuments } from './fixtures/pinned-documents'
+import { modesOf } from './collection-harness/filters'
+import { Frame } from './collection-harness/outlet'
+import { PinnedDocuments } from './collection-harness/pinned-documents'
 
 const only = (root: HTMLElement, slot: string) => {
   const found = root.querySelector<HTMLElement>(`[data-slot="${slot}"]`)

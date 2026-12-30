@@ -1,28 +1,106 @@
-import { CalendarView } from '@tc96/patterns'
+import {
+  type CalendarRecordRenderContext,
+  CalendarView,
+  EventChip,
+  EventChipOpenTrigger,
+  type EventChipProps,
+  EventChipTime,
+  EventChipTitle,
+} from '@tc96/patterns'
+import { useState } from 'react'
 import { fn } from 'storybook/test'
 import {
+  CALENDAR_ANCHOR,
+  CALENDAR_NOW,
+  CALENDAR_TIME_ZONE,
   CalendarCanvas,
-  type CalendarStoryArgs,
-  ComposedCalendar,
-  calendarArgs,
+  calendarControls,
+  timeLabelOf,
 } from './calendar-view-fixtures'
 import preview from '../../../.storybook/preview'
-import { metaComponent } from '../../test-utils/meta-component'
+import {
+  type CollectionItem,
+  collectionItems,
+  createItemCollection,
+  itemSchedule,
+} from '../collection/fixtures/default-collection'
+import { calendarViewPtBr } from './fixtures/calendar-view-texts.ts'
 
-const meta = preview.type<{ args: CalendarStoryArgs }>().meta({
+const meta = preview.meta({
   args: {
-    ...calendarArgs,
+    anchor: CALENDAR_ANCHOR,
+    collection: createItemCollection(collectionItems),
+    getRecordSchedule: itemSchedule,
+    labels: calendarViewPtBr.labels,
+    locale: 'pt-BR',
+    mode: 'week',
+    now: CALENDAR_NOW,
     onDaySelect: fn(),
-    onOpen: fn(),
     onRecordReschedule: fn(),
     onSlotSelect: fn(),
+    renderRecord: (
+      record: CollectionItem,
+      context: CalendarRecordRenderContext,
+    ) => <ItemChip context={context} record={record} />,
+    timeZone: CALENDAR_TIME_ZONE,
   },
-  component: metaComponent<CalendarStoryArgs>(CalendarView),
+  component: CalendarView<CollectionItem>,
   decorators: [CalendarCanvas],
-  render: (args) => <ComposedCalendar {...args} />,
+  parameters: { controls: calendarControls },
+  render: function Render({ onRecordReschedule, ...args }) {
+    const [records, setRecords] = useState(args.collection.records)
+    return (
+      <div className="flex min-h-0 flex-1 flex-col p-4">
+        <CalendarView
+          {...args}
+          collection={{ ...args.collection, records }}
+          onRecordReschedule={(change) => {
+            onRecordReschedule?.(change)
+            setRecords((current) =>
+              current.map((record) =>
+                record.id === change.recordKey
+                  ? {
+                      ...record,
+                      end: change.end?.toISOString() ?? null,
+                      isAllDay: change.isAllDay,
+                      start: change.start.toISOString(),
+                    }
+                  : record,
+              ),
+            )
+            return true
+          }}
+        />
+      </div>
+    )
+  },
   tags: ['!autodocs'],
   title: 'Patterns/CalendarView/Layouts',
 })
+
+function ItemChip({
+  context,
+  record,
+  ...props
+}: Readonly<
+  Pick<EventChipProps, 'completed' | 'tone'> & {
+    context: CalendarRecordRenderContext
+    record: CollectionItem
+  }
+>) {
+  return (
+    <EventChip
+      display={context.placement === 'time-grid' ? 'block' : 'chip'}
+      {...props}
+    >
+      {record.isAllDay ? null : (
+        <EventChipTime>{timeLabelOf(record, context)}</EventChipTime>
+      )}
+      <EventChipTitle>{record.title}</EventChipTitle>
+      <EventChipOpenTrigger aria-label={`Abrir ${record.title}`} />
+    </EventChip>
+  )
+}
 
 /** For the hours of one day, in a single column. */
 export const Day = meta.story({

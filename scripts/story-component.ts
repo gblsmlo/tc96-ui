@@ -38,6 +38,8 @@ const jsxAttribute = /^[A-Za-z_$][\w$-]*$/
 const storybookModule = /^(@storybook\/|storybook(\/|$))/
 const moduleExtensions = ['', '.tsx', '.ts', '/index.tsx', '/index.ts']
 export const inlineLimit = 150
+// The code of a pattern story shows its definition and data; a primitive story stays short.
+export const patternInlineLimit = 400
 
 const readText: Read = (path) => readFileSync(path, 'utf8')
 
@@ -201,7 +203,7 @@ export function storyComponent(
   const limit =
     numberAt(storyProps.get('parameters'), limitPath) ??
     numberAt(metaProps.get('parameters'), limitPath) ??
-    inlineLimit
+    (file?.includes('/src/patterns/') ? patternInlineLimit : inlineLimit)
 
   const metaArgs = argsOf(metaProps.get('args'))
   const storyArgs = argsOf(storyProps.get('args'))
