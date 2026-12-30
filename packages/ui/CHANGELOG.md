@@ -1,5 +1,56 @@
 # @tc96/ui
 
+## 0.47.0
+
+### Minor Changes
+
+- f4fc933: `resolveShellLocation` reads the address against the navigation of the shell and returns the groups with `active` set, for `AppShellNav`, and the trail, for `AppShellMainHeader`. `page` names a record under an item, and `root` a first step such as the settings.
+- e5b42de: `AppShellPageActions` puts the actions of a page in the main header of the shell: the page writes them beside its content, at the `end` of the header or after the `breadcrumb`, and they keep its state and leave with it. An app no longer needs a context and an empty element of its own for that.
+- 3eb6a2a: A `Collection` downloads the dialogs of the sub-records only when someone opens them. A screen without sub-records no longer carries the checklist, the record dialog and the libraries under them: 55 KB less with gzip.
+  
+  The skeletons of the data grid and of the calendar load with their layout, 16 KB less with gzip on every other screen.
+  
+  `DataTable`, `DataGrid` and `Collection` download the drag library only when their rows can be reordered, 42 KB less with gzip on the others. The drag handles are disabled until it arrives.
+  
+  The table engine downloads with the table or the data grid, 22 KB less with gzip for a screen that opens on a list, a board, a gallery or a calendar.
+- fd86886: `Collection` now has the parts of a record: `CollectionTitle` for the title cell, `CollectionListRow` for the list, `CollectionKanbanCard` for the kanban and `CollectionGalleryCard` for the gallery. The last three take the props of a record renderer as they come, so `records: { gallery: CollectionGalleryCard, kanban: CollectionKanbanCard, list: CollectionListRow }` draws a whole screen without a component of your own; `caption`, `leading`, `footer` and `media` add what your record has.
+  
+  Every record renderer also receives `title`, `openLabel`, `selectLabel` and `onOpen`, which is set only on a record that opens.
+  
+  The data blocks are drawn with these parts. A record without `onAction` no longer shows a control that opens nothing, a card shows that its record is selected, and the list of `Crm2` shows the marks of a record.
+- 996d522: `AppShellSearch` and `NavbarSearch` download their dialog when the button is hovered or focused, or when the shortcut is pressed: a full shell is 9 KB smaller with gzip. The hint shows `Ctrl K` outside Apple devices, where it always said `⌘ K`, and a screen reader now hears the shortcut from the button instead of the keys beside it.
+- ee68723: Four record pages: the contract, the case, the appointment and the note.
+  
+  - `RecordSingleContract1` is the page of a contract, with a rich text, and the totals of the fees, the costs and the installments in the sidebar.
+  - `RecordSingleLegal2` is the page of a case with no lawsuit of its own, with the totals of the fees and what it relates to in the sidebar.
+  - `RecordSingleCalendar1` is the page of an appointment, with a description edited in place; without the handlers it shows the appointment of somebody else.
+  - `RecordSingleDocument1` is the page of a note, whose text takes the page.
+  - `RecordGroupMetric` has `iconVariant="frame"`, which draws its icon in a frame.
+  - A section of a `RecordGroup` schema takes `count: false`, and the associations of a record no longer number their subgroups.
+  - `SingleShell` with no `sidebar` centers the header and the body in one column.
+  - A copyable value as wide as its row no longer scrolls the page sideways.
+- 9b81ec8: An app no longer listens to the page around a record to save its text or to copy a masked value.
+  
+  - `RichTextEditor` has `onFocusChange`, called when the focus enters the editor and when it leaves, with its toolbars and menus counted as inside. The record pages take it in `notes`.
+  - `RecordProperties`, `RecordPropertyValue` and `TextProperty` have `copyText`, which gives the copy button the whole text of a value that is masked on screen, at once or as a promise. The record pages take it as `propertyCopyText`.
+- 64e8555: Every page of one record has its name in the singular. Rename the import, the props type, the labels and the schemas with it:
+  
+  - `RecordSingleAgents1` is `RecordSingleAgent1`.
+  - `RecordSingleCampaigns1` is `RecordSingleCampaign1`.
+  - `RecordSingleContacts1` and `RecordSingleContacts2` are `RecordSingleContact1` and `RecordSingleContact2`.
+  - `RecordSingleTasks1` is `RecordSingleTask1`.
+- 0de91fd: The record pages (`RecordSingle*`) have less for an app to write around them.
+  
+  - While `pending`, a page shows nothing of the record before. Seven of them kept its activity, contacts or documents on screen.
+  - Every page takes `addableGroups`, the groups that show their add button, and `propertyAccess`, which hides or locks a property. Only `RecordSingleFinance1` had them.
+  - `SingleShell` is an `article`, named by the title of the record in the blocks, and fills the height of its parent. Remove the `article` you had around it.
+  - The children of the `sidebar` of `SingleShell` are 8px apart, not 16px. A page that wrapped them in its own column looks the same.
+
+### Patch Changes
+
+- f5fd586: The props of the property components (`DateProperty`, `SelectProperty`, `TagsProperty` and the others) carry their description, so the editor shows it on hover.
+- 1a48202: Drawing one icon of the vocabulary no longer brings all 76 of them: each group (`statusAppearance`, `propertyIcons`, `viewSettingsIcons` and the others) keeps only its own. A `Collection` screen is 10 KB smaller with gzip.
+
 ## 0.46.0
 
 ### Minor Changes
