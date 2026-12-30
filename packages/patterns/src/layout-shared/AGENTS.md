@@ -21,6 +21,7 @@ Import direction: `components/` → `hooks/` → `lib/` → `types/`. Nothing he
 
 ## Invariants
 
+- `components/row-drag.tsx` is the only file here that imports dnd-kit, and only `row-drag-part.ts` reaches it, by `import()`: a table without `onRowMove` never downloads the library. `RowReorderProvider` asks for it when it becomes active, and `Collection` already when its definition reorders. Until it arrives the handles are disabled; then the rows mount again inside the drag context, so a play looks the handle up again once it is enabled.
 - A file lives here only when two or more layouts, or a layout and `collection`, use it. Code one layout uses stays in that layout.
 - `useScrollbarInsets` starts the vertical scrollbar below the sticky header and ends it above the sticky footer, through `--scrollbar-inset-start` and `--scrollbar-inset-end`, because the Base UI `ScrollArea` fixes `top` and `bottom` inline but not the margin. `--scrollbar-outset` moves both scrollbars of the tables and the vertical one of the list past the frame; without it they stay 4px inside.
 - `interactiveControls` is `interactive-descendants` without `[tabindex]`, so `ListRow` tells a control from a focusable property.

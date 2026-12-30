@@ -85,3 +85,9 @@ test('a screen without the data grid or the calendar loads neither', () => {
   expect(loadedFrom('data-grid')).toEqual([])
   expect(loadedFrom('calendar-view')).toEqual([])
 })
+
+test('a table that does not reorder its rows loads no drag library', () => {
+  expect(
+    firstLoad.packages.filter((name) => name.startsWith('@dnd-kit/')),
+  ).toEqual([])
+})

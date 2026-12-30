@@ -1,26 +1,10 @@
 'use client'
 
-import { KeyboardSensor, PointerSensor } from '@dnd-kit/dom'
-import { useSortable } from '@dnd-kit/react/sortable'
 import { DotsSixVerticalIcon } from '@phosphor-icons/react'
 import { Button } from '@tc96/primitives/button'
-import { useCallback } from 'react'
+import { useOnDemand } from '../hooks/use-on-demand'
 import { useRowReorder } from '../hooks/use-row-reorder'
-
-const ROW_DRAG_SENSORS = [
-  PointerSensor,
-  KeyboardSensor.configure({
-    keyboardCodes: {
-      cancel: ['Escape'],
-      down: ['ArrowDown'],
-      end: ['Space', 'Tab'],
-      left: ['ArrowLeft'],
-      right: ['ArrowRight'],
-      start: ['Space'],
-      up: ['ArrowUp'],
-    },
-  }),
-]
+import { rowDrag } from './row-drag-part'
 
 export interface RowDragHandleProps {
   dragType: string
@@ -49,52 +33,11 @@ function InertRowDragHandle({
   )
 }
 
-function SortableRowDragHandle({
-  dragType,
-  index,
-  label,
-  rowId,
-  rowSelector,
-  slot,
-}: RowDragHandleProps & { index: number }) {
-  const { handleRef, isDragSource, ref } = useSortable({
-    accept: dragType,
-    data: { type: dragType },
-    group: dragType,
-    id: rowId,
-    index,
-    sensors: ROW_DRAG_SENSORS,
-    transition: null,
-    type: dragType,
-  })
-  const setHandle = useCallback(
-    (node: HTMLButtonElement | null) => {
-      handleRef(node)
-      ref(node?.closest<HTMLElement>(rowSelector) ?? null)
-    },
-    [handleRef, ref, rowSelector],
-  )
-
-  return (
-    <Button
-      aria-label={label}
-      className="cursor-grab touch-none"
-      data-dragging={isDragSource || undefined}
-      data-slot={slot}
-      ref={setHandle}
-      size="icon-sm"
-      type="button"
-      variant="ghost"
-    >
-      <DotsSixVerticalIcon aria-hidden="true" />
-    </Button>
-  )
-}
-
 export function RowDragHandle(props: RowDragHandleProps) {
+  const drag = useOnDemand(rowDrag)
   const reorder = useRowReorder()
   const index = reorder?.indexByRowId.get(props.rowId)
-  if (index === undefined)
+  if (drag === null || index === undefined)
     return <InertRowDragHandle label={props.label} slot={props.slot} />
-  return <SortableRowDragHandle index={index} {...props} />
+  return <drag.SortableRowDragHandle index={index} {...props} />
 }

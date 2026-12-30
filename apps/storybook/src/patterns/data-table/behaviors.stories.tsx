@@ -377,9 +377,14 @@ const handlesOf = (canvasElement: HTMLElement) =>
   })
 
 const pickUpFirstRow = async (canvasElement: HTMLElement) => {
+  await waitFor(() =>
+    expect(handlesOf(canvasElement)[0]).toHaveAttribute(
+      'aria-pressed',
+      'false',
+    ),
+  )
   const [first] = handlesOf(canvasElement)
   if (!first) throw new Error('The table has no handle.')
-  await waitFor(() => expect(first).toHaveAttribute('aria-pressed', 'false'))
   first.focus()
   await expect(first).toHaveFocus()
   await userEvent.keyboard(' ')

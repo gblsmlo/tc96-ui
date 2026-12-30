@@ -234,13 +234,12 @@ const liveRegionText = () =>
     ?.textContent ?? ''
 
 const firstReorderHandle = async (container: HTMLElement) => {
-  const handle = await waitFor(() =>
+  const handleNow = () =>
     within(rulesTable(container)).getByRole('button', {
       name: reorderHandleName('Clientes enterprise'),
-    }),
-  )
-  await waitFor(() => expect(handle).toBeEnabled())
-  return handle
+    })
+  await waitFor(() => expect(handleNow()).toBeEnabled())
+  return handleNow()
 }
 
 const productsGrid = (container: HTMLElement) =>
