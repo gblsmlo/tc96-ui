@@ -42,6 +42,10 @@ renders `<FilterableFeed />` from it teaches nothing (owner, 2026-12-30).
 - A story reuses another through its args (`...Default.input.args`), `extend`,
   or, in a Behaviors file, `<Thread.Component />`. Never through a wrapper.
 - Compositions repeat the code they need. Each one is read alone.
+- The Code panel of a pattern story prints its definition and its sample data too,
+  up to `patternInlineLimit` lines (`scripts/story-component.ts`). It never shows an
+  import of a local file: when it does, cut the data down.
+- A `fixtures/` folder follows the same rule as a `<pattern>-fixtures` file.
 - What the package exports is imported from the package: `ptBRPropertyLabels` from
   `@tc96/patterns`, not from a local file that exports it again. The Code panel then
   prints a component that can be pasted.

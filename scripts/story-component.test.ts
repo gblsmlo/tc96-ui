@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test'
-import { mkdtempSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import {
@@ -123,8 +123,13 @@ export default function Default() {
 `)
 })
 
-function fixtureStory(files: Record<string, string>, story: string) {
-  const dir = mkdtempSync(join(tmpdir(), 'story-component-'))
+function fixtureStory(
+  files: Record<string, string>,
+  story: string,
+  folder = '',
+) {
+  const dir = join(mkdtempSync(join(tmpdir(), 'story-component-')), folder)
+  mkdirSync(dir, { recursive: true })
   for (const [name, content] of Object.entries(files)) {
     writeFileSync(join(dir, name), content)
   }
@@ -182,6 +187,19 @@ test('keeps the relative import when the fixture is too long', () => {
   )
 
   expect(component('Default')).toContain("import { Demo } from './demo'")
+})
+
+test('inlines a long fixture of a pattern story', () => {
+  const rows = Array.from({ length: inlineLimit }, (_, i) => `  ${i},`)
+  const component = fixtureStory(
+    {
+      'demo.tsx': `const rows = [\n${rows.join('\n')}\n]\n\nexport function Demo() {\n  return <p>{rows.length}</p>\n}\n`,
+    },
+    demoStory,
+    'src/patterns/demo',
+  )
+
+  expect(component('Default')).not.toContain("from './demo'")
 })
 
 test('inlines a long fixture when the story raises the limit', () => {
