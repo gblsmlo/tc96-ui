@@ -6,7 +6,7 @@ import { RecordGroupView } from '@tc96/patterns/record-group/composition/record-
 import { RecordProperties } from '@tc96/patterns/record-properties/composition/record-properties/record-properties'
 import { Separator } from '@tc96/primitives/separator'
 import { recordSingleParts } from '../../shared/record-single/parts'
-import { RecordSingleActivity } from '../../shared/record-single/record-single-activity'
+import { RecordGroupActivity } from '../../shared/record-group/record-group-activity'
 import { RecordSingleAttention } from '../../shared/record-single/record-single-attention'
 import { RecordSingleDocuments } from '../../shared/record-single/record-single-documents'
 import { RecordSingleError } from '../../shared/record-single/record-single-error'
@@ -100,7 +100,7 @@ export function RecordSingleCrm2({
       <SingleShellSections>
         <RecordSingleAttention {...attention} labels={labels} />
         <RecordSingleSummary place="body">{summary}</RecordSingleSummary>
-        <RecordSingleActivity
+        <RecordGroupActivity
           {...feed}
           collapsible
           count={undefined}

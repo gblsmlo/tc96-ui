@@ -1,0 +1,85 @@
+{
+  "block": "records/record-group-activity/record-group-activity-1",
+  "domains": ["shared"],
+  "nodes": [
+    {
+      "id": "RecordGroupActivity1",
+      "from": "@tc96/blocks/records/record-group-activity/record-group-activity-1"
+    },
+    {
+      "id": "StateSurface",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "ActivityFeed",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "ActivityComposer",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "Avatar",
+      "from": "@tc96/primitives/avatar"
+    },
+    {
+      "id": "Composer",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "Button",
+      "from": "@tc96/primitives/button"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "RecordGroupActivity1",
+      "child": "StateSurface",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "StateSurface",
+      "child": "Button",
+      "slot": "actions",
+      "cardinality": "one"
+    },
+    {
+      "parent": "RecordGroupActivity1",
+      "child": "ActivityFeed",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "ActivityFeed",
+      "child": "ActivityComposer",
+      "slot": "composer",
+      "cardinality": "one"
+    },
+    {
+      "parent": "ActivityComposer",
+      "child": "Avatar",
+      "slot": "leading",
+      "cardinality": "one"
+    },
+    {
+      "parent": "ActivityComposer",
+      "child": "Composer",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Composer",
+      "child": "Button",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "ActivityFeed",
+      "child": "Button",
+      "slot": "footer",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-records-record-group--record-group-activity-1"
+}

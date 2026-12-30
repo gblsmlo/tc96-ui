@@ -1,15 +1,19 @@
 import type { ArgTypes } from '@storybook/react-vite'
+import {
+  RecordPreview2,
+  type RecordPreview2Props,
+} from '@tc96/blocks/records/record-preview/record-preview-2'
 import { type ComponentType, type ReactElement, useState } from 'react'
 import { fn } from 'storybook/test'
 import { ptBRPropertyLabels } from '../../../patterns/properties/properties-labels.ts'
 import {
-  activityValue,
   infoValue,
   owners,
   propertiesValue,
   scheduleValue,
 } from './record-group-values.ts'
 import { recordGroupLabels } from '../shared/record-group-texts.ts'
+import { useRecordGroupActivity } from '../shared/record-group-activity.ts'
 import { recordPreviewLabels } from './fixtures/record-preview-texts.ts'
 
 export const recordPreviewArgs = {
@@ -37,17 +41,21 @@ export const recordPreviewArgTypes: Partial<ArgTypes> = {
   variant: { control: 'inline-radio', options: ['card', 'plain', 'inset'] },
 }
 
-export const ownerGroups = {
-  details: { options: { owner: owners } },
+const ownerGroups = {
   info: { options: { createdBy: owners } },
   properties: { options: { owner: owners } },
 }
 
-export const taskValue = {
-  activity: activityValue,
-  info: infoValue,
-  properties: propertiesValue,
-  schedule: scheduleValue,
+export const taskArgs = {
+  ...recordPreviewArgs,
+  description: 'Recurso ordinário contra a sentença da 2ª Vara do Trabalho.',
+  groups: ownerGroups,
+  title: 'Protocolar recurso ordinário',
+  value: {
+    info: infoValue,
+    properties: propertiesValue,
+    schedule: scheduleValue,
+  },
 }
 
 interface StatefulArgs {
@@ -75,6 +83,20 @@ export function StatefulRecordPreview<P extends object>({
   )
 }
 
+/** `RecordPreview2` with its value and its activity kept in state. */
+export function StatefulRecordPreview2({
+  args,
+}: Readonly<{ args: RecordPreview2Props }>): ReactElement {
+  const activity = useRecordGroupActivity(args.activity ?? {})
+
+  return (
+    <StatefulRecordPreview
+      args={{ ...args, activity: args.activity && activity }}
+      block={RecordPreview2}
+    />
+  )
+}
+
 function Stateful({
   args,
   block: Block,
@@ -91,12 +113,6 @@ function Stateful({
       value={value}
     />
   )
-}
-
-export const documentValue = {
-  info: infoValue,
-  properties: propertiesValue,
-  schedule: scheduleValue,
 }
 
 export const documentThumbnail = `data:image/svg+xml,${encodeURIComponent(

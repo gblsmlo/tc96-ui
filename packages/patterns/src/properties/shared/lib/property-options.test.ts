@@ -2,6 +2,7 @@ import { describe, expect, test } from 'bun:test'
 import {
   diffOptions,
   diffValues,
+  resolveExclusiveValues,
   resolveOption,
   resolveOptions,
 } from './property-options'
@@ -67,5 +68,38 @@ describe('diffOptions', () => {
       added: null,
       removed: null,
     })
+  })
+})
+
+describe('resolveExclusiveValues', () => {
+  const audience = [
+    { exclusive: true, label: 'Public', value: 'public' },
+    { exclusive: true, label: 'Private', value: 'private' },
+    { label: 'Owner', value: 'owner' },
+    { label: 'Team', value: 'team' },
+  ]
+
+  test.each([
+    ['an exclusive choice clears the others', ['owner', 'team'], 'private'],
+    ['an exclusive choice clears another exclusive one', ['public'], 'private'],
+  ])('%s', (_, previous, added) => {
+    expect(
+      resolveExclusiveValues(audience, previous, [...previous, added]),
+    ).toEqual([added])
+  })
+
+  test('a common choice clears the exclusive one', () => {
+    expect(
+      resolveExclusiveValues(audience, ['public'], ['public', 'team']),
+    ).toEqual(['team'])
+  })
+
+  test('common choices add up, and a removal changes nothing else', () => {
+    expect(
+      resolveExclusiveValues(audience, ['owner'], ['owner', 'team']),
+    ).toEqual(['owner', 'team'])
+    expect(
+      resolveExclusiveValues(audience, ['owner', 'team'], ['team']),
+    ).toEqual(['team'])
   })
 })

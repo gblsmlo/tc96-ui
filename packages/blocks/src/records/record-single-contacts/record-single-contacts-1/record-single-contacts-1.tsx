@@ -9,7 +9,7 @@ import { Separator } from '@tc96/primitives/separator'
 import { Skeleton } from '@tc96/primitives/skeleton'
 import { CompanyProperty } from '../../shared/record-single/company-property'
 import { recordSingleParts } from '../../shared/record-single/parts'
-import { RecordSingleActivity } from '../../shared/record-single/record-single-activity'
+import { RecordGroupActivity } from '../../shared/record-group/record-group-activity'
 import { RecordSingleAttention } from '../../shared/record-single/record-single-attention'
 import { RecordSingleDocuments } from '../../shared/record-single/record-single-documents'
 import { RecordSingleError } from '../../shared/record-single/record-single-error'
@@ -129,7 +129,7 @@ export function RecordSingleContacts1({
       )}
       <SingleShellSections>
         <RecordSingleAttention {...attention} labels={labels} />
-        <RecordSingleActivity
+        <RecordGroupActivity
           {...feed}
           collapsible
           count={undefined}

@@ -10,7 +10,7 @@ import { Text } from '@tc96/primitives/text'
 import { documentsGroup } from '../../shared/record-single/documents'
 import { defaultRecordSingleLabels } from '../../shared/record-single/labels'
 import { recordSingleParts } from '../../shared/record-single/parts'
-import { RecordSingleActivity } from '../../shared/record-single/record-single-activity'
+import { RecordGroupActivity } from '../../shared/record-group/record-group-activity'
 import { RecordSingleAttention } from '../../shared/record-single/record-single-attention'
 import { RecordSingleError } from '../../shared/record-single/record-single-error'
 import { RecordSingleTitle } from '../../shared/record-single/record-single-header'
@@ -93,7 +93,7 @@ export function RecordSingleTasks1({
           />
         ) : null}
         <RecordSingleAttention {...attention} labels={labels} />
-        <RecordSingleActivity
+        <RecordGroupActivity
           {...feed}
           collapsible
           count={undefined}

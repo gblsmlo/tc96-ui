@@ -570,12 +570,6 @@ export const blockCatalog = {
       'A page with an assistant card that runs tasks and proposes edits as suggestions.',
     domain: 'documents',
   },
-  'record-activity-1': {
-    category: 'records',
-    title: 'Record Activity',
-    description:
-      'Who did what and when in a record, with an optional status and attachments per event.',
-  },
   'record-dialog-calendar-1': {
     category: 'records',
     title: 'Calendar Event Dialog',
@@ -751,6 +745,12 @@ export const blockCatalog = {
       'Creates a task, with the properties side by side under the title.',
     domain: 'tasks',
   },
+  'record-group-activity-1': {
+    category: 'records',
+    title: 'Record Activity',
+    description:
+      'The comments, changes and emails of a record in one group, with answers in the thread, filters and a comment field.',
+  },
   'record-preview-1': {
     category: 'records',
     title: 'Stacked Record Preview',
@@ -900,12 +900,6 @@ export const blockCatalog = {
     description:
       'The page of one task on a single screen: properties, sub-tasks and activity with comments, with documents in the sidebar.',
     domain: 'tasks',
-  },
-  'record-summary-1': {
-    category: 'records',
-    title: 'Record Summary',
-    description:
-      'The main facts of a record as a grid of tiles, each with an optional badge, avatar stack or icon.',
   },
   'agent-dashboard-1': {
     category: 'dashboards',

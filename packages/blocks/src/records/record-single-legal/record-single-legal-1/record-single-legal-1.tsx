@@ -8,7 +8,7 @@ import { RecordProperties } from '@tc96/patterns/record-properties/composition/r
 import { Separator } from '@tc96/primitives/separator'
 import { Text } from '@tc96/primitives/text'
 import { recordSingleParts } from '../../shared/record-single/parts'
-import { RecordSingleActivity } from '../../shared/record-single/record-single-activity'
+import { RecordGroupActivity } from '../../shared/record-group/record-group-activity'
 import { RecordSingleAttention } from '../../shared/record-single/record-single-attention'
 import { RecordSingleDocuments } from '../../shared/record-single/record-single-documents'
 import { RecordSingleError } from '../../shared/record-single/record-single-error'
@@ -116,7 +116,7 @@ export function RecordSingleLegal1({
       ) : null}
       <SingleShellSections>
         <RecordSingleAttention {...attention} labels={labels} />
-        <RecordSingleActivity
+        <RecordGroupActivity
           {...feed}
           collapsible
           count={undefined}

@@ -69,7 +69,8 @@ A name is a group and a number: `Tasks2`, `RecordDialogTasks1`.
   `<subject>-widget` group show only the subject, `Records / Tasks`,
   `Settings / Account`, `Dashboards / Finance`, `Summary / Finance` and
   `Widgets / Finance`, and the story below keeps the full name,
-  `RecordDialogTasks1`.
+  `RecordDialogTasks1`. Every `record-group-<subject>` group shares one page,
+  `Records / Record Group`, with a story per block, `RecordGroupActivity1`.
 - **`BLOCK-06` The name is unique without the category.** When the entity already
   names another group, the new group opens with what it does with that entity:
   `record-dialog-tasks` beside `tasks`, `finance-widget` beside `finance`. The
@@ -198,6 +199,10 @@ name its blocks.
 
 By ADR 0039, `BLOCK-05` shortens `<subject>-summary` in place of `<subject>-stats`,
 and `BLOCK-27` also names the summary among the layouts: `finance-summary`.
+### 2.11.0
+
+`BLOCK-05` puts every `record-group-<subject>` group on one page, `Record Group`
+(owner, 2026-12-29).
 
 ### 2.10.0
 

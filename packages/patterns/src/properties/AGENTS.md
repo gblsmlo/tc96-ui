@@ -10,7 +10,7 @@ Controlled property displays (date, date range, editable text, email, flag, icon
 | `lib/` | `record-properties-schema.ts`: the React-free schema contract of record properties (`defineRecordProperties`, the value types, `defaultRecordPropertiesValue`, `selectRecordProperties`), re-exported by `core.ts` and the barrel; `.specs/record-properties-schema/design.md` |
 | `display/<property>/` | one folder per display, each with its own `index.ts`; `display/index.ts` re-exports all but `phone-input/` |
 | `hooks/` | `useEntryListEditor`: the popup session (drafts, row errors, save, diff) of email and phone |
-| `shared/` | the surface, select, searchable select and multi-select shells, calendar popover, tooltip, entry form, add trigger, row `fieldset` |
+| `shared/` | the surface, select, searchable select and multi-select shells, the option content (icon or image and label) of select and tags, calendar popover, tooltip, entry form, add trigger, row `fieldset` |
 | `shared/property-catalog.ts` | the one public vocabulary: `PropertyIcon` (accepts a Phosphor `weight`), `PropertyOption`, `PropertyChangeContext`, `PropertyListChangeContext`, the three placement types (select, multi-select, popover) and the `propertyToneClassName` re-export |
 | `shared/property-labels.ts` | React-free English defaults: `defaultPropertyLabels` keyed by display, each `<Display>Labels` type, the default `ariaLabel`s and `placeholder`s, and `resolvePropertyLabels` |
 | `shared/lib/` | `isEditable`/`emitChange` (handler rule), option lookup and diff, zod entry parser |
@@ -53,6 +53,11 @@ Dates:
 Select:
 
 - A `null` from the consumer is absence (`muted`, `data-empty`, the `placeholder` label). When the user picks `emptyOptionLabel`, even over a `null`, the surface renders filled with that label, plus a `CircleDashedIcon` only when the catalog options carry icons, until a non-null `value` arrives. The flag is component state, so a remount that returns `null` shows absence again.
+
+Tags:
+
+- `chips` shows each choice with its own remove button; `count` and `summary` show one button, with the number or the names in one line, that opens the list. `icon` replaces the tag, and in `summary` a single choice shows its own icon (owner, 2026-12-29, for the visibility and the reminders of `record-preview`).
+- An option with `exclusive` stays alone: choosing it clears the others, and choosing another clears it (`resolveExclusiveValues` of `shared/lib/property-options.ts`). `allowEmpty={false}` keeps the last choice, so an access never ends with nobody named.
 
 Editing:
 

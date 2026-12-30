@@ -44,7 +44,8 @@ export function RecordPreviewSections({
       {sections.map((section) => {
         if (section.kind === 'slot') {
           const content = slots?.[section.id]
-          if (loading || content === undefined || content === null) return null
+          if (loading && !section.keepWhileLoading) return null
+          if (content === undefined || content === null) return null
           return (
             <div
               data-section={section.id}

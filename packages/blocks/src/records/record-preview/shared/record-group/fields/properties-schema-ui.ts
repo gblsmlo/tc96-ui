@@ -1,10 +1,12 @@
 import {
   emptyValueLabels,
-  priorityLabels,
   propertyLabels,
-  statusLabels,
 } from '@tc96/primitives/lib/vocabulary'
 import { defineRecordGroup } from '@tc96/patterns/record-group/core'
+import {
+  prioritySchemaOptions,
+  statusSchemaOptions,
+} from '../../../../shared/record-properties/options'
 
 const empty = emptyValueLabels.display
 
@@ -16,56 +18,14 @@ export const propertiesRecordGroupSchema = defineRecordGroup({
       kind: 'select',
       label: propertyLabels.status,
       placeholder: empty(propertyLabels.status),
-      options: [
-        {
-          appearance: { kind: 'status', value: 'todo' },
-          label: statusLabels.todo,
-          value: 'todo',
-        },
-        {
-          appearance: { kind: 'status', value: 'in-progress' },
-          label: statusLabels['in-progress'],
-          value: 'in-progress',
-        },
-        {
-          appearance: { kind: 'status', value: 'done' },
-          label: statusLabels.done,
-          value: 'done',
-        },
-        {
-          appearance: { kind: 'status', value: 'canceled' },
-          label: statusLabels.canceled,
-          value: 'canceled',
-        },
-      ],
+      options: statusSchemaOptions(['todo', 'in-progress', 'done', 'canceled']),
     },
     {
       id: 'priority',
       kind: 'select',
       label: propertyLabels.priority,
       placeholder: empty(propertyLabels.priority),
-      options: [
-        {
-          appearance: { kind: 'priority', value: 'urgent' },
-          label: priorityLabels.urgent,
-          value: 'urgent',
-        },
-        {
-          appearance: { kind: 'priority', value: 'high' },
-          label: priorityLabels.high,
-          value: 'high',
-        },
-        {
-          appearance: { kind: 'priority', value: 'medium' },
-          label: priorityLabels.medium,
-          value: 'medium',
-        },
-        {
-          appearance: { kind: 'priority', value: 'low' },
-          label: priorityLabels.low,
-          value: 'low',
-        },
-      ],
+      options: prioritySchemaOptions(['urgent', 'high', 'medium', 'low']),
     },
     {
       id: 'type',
@@ -79,6 +39,8 @@ export const propertiesRecordGroupSchema = defineRecordGroup({
       ],
     },
     {
+      countLabel: { one: '{count} tag', other: '{count} tags' },
+      display: 'count',
       id: 'tags',
       kind: 'tags',
       label: propertyLabels.tags,
@@ -96,15 +58,25 @@ export const propertiesRecordGroupSchema = defineRecordGroup({
       placeholder: empty(propertyLabels.owner),
     },
     {
+      allowEmpty: false,
+      display: 'summary',
       id: 'visibility',
-      kind: 'select',
+      kind: 'tags',
       label: propertyLabels.visibility,
       placeholder: empty(propertyLabels.visibility),
       options: [
-        { label: 'Creator and assignee', value: 'owners' },
-        { label: 'Team', value: 'team' },
-        { label: 'Everyone', value: 'everyone' },
+        { exclusive: true, icon: 'public', label: 'Public', value: 'public' },
+        {
+          exclusive: true,
+          icon: 'private',
+          label: 'Private',
+          value: 'private',
+        },
+        { icon: 'person', label: propertyLabels.owner, value: 'owner' },
+        { icon: 'meeting', label: 'Team', value: 'team' },
+        { icon: 'visibility', label: 'Followers', value: 'followers' },
       ],
+      valueIcon: 'visibility',
     },
   ],
   labels: { loading: 'Loading properties' },

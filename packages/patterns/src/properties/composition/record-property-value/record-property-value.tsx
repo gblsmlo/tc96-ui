@@ -134,6 +134,7 @@ function toOption(
 ): PersonPropertyOption {
   const appearance = resolveAppearance(option.appearance)
   return {
+    exclusive: option.exclusive,
     fallback: option.fallback,
     icon: appearance?.icon ?? resolveIcon(option.icon, icons),
     imageUrl: option.imageUrl,
@@ -370,7 +371,7 @@ export function RecordPropertyValue({
         <SelectProperty
           allowEmpty={property.allowEmpty}
           ariaLabel={ariaLabel}
-          icon={icon}
+          icon={resolveIcon(property.valueIcon, icons) ?? icon}
           labels={labels?.select}
           onCreate={onCreate}
           onValueChange={change}
@@ -413,8 +414,10 @@ export function RecordPropertyValue({
     case 'tags':
       return (
         <TagsProperty
+          allowEmpty={property.allowEmpty}
           ariaLabel={ariaLabel}
           display={property.display}
+          icon={resolveIcon(property.valueIcon, icons)}
           labels={labels?.tags}
           onValueChange={change}
           options={options}
