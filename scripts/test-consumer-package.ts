@@ -191,6 +191,10 @@ const blockBundles: Record<string, { source: string; limit: number }> = {
       "export { RecordDialogTasks1 } from '@tc96/ui/web/blocks/records/record-dialog'",
     limit: 400,
   },
+  'tasks-block': {
+    source: "export { Tasks1 } from '@tc96/ui/web/blocks/data/tasks'",
+    limit: 450,
+  },
   'page-block': {
     source:
       "export { RecordSingleLegal1 } from '@tc96/ui/web/blocks/records/record-single'",

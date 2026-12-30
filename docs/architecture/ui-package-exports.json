@@ -9,6 +9,7 @@
   "./tokens.css",
   "./web",
   "./web/blocks/auth",
+  "./web/blocks/data/tasks",
   "./web/blocks/records/record-dialog",
   "./web/blocks/records/record-group",
   "./web/blocks/records/record-preview",

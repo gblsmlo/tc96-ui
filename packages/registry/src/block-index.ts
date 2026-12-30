@@ -4,9 +4,10 @@ import { dirname, join } from 'node:path'
 import { targetPath } from './files'
 import type { RegistryItem } from './manifest'
 
-/** The folders that export blocks from one path: a whole category, or one kind of a category, with every group named after it (`records/record-dialog` has `record-dialog-finance`). */
+/** The folders that export blocks from one path: a whole category, or one kind of a category, with every group named after it (`records/record-dialog` has `record-dialog-finance`, `data/tasks` has `tasks`). */
 export const blockIndexes = [
   'auth',
+  'data/tasks',
   'records/record-dialog',
   'records/record-group',
   'records/record-preview',
