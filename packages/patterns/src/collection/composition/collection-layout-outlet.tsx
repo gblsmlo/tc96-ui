@@ -23,6 +23,8 @@ import type {
   CollectionRecordChange,
   CollectionRecords,
 } from '../types/collection'
+import type { CollectionDataGridProps } from './collection-data-grid'
+import type { CollectionDataTableProps } from './collection-data-table'
 import { CollectionLayoutFallback } from './collection-layout-fallback'
 import {
   CollectionLayoutPendingMarker,
@@ -59,6 +61,15 @@ const KanbanView = lazyLayout(() =>
 const ListView = lazyLayout(() =>
   import('../../list-view/components/list-view').then(
     (module) => module.ListView,
+  ),
+)
+
+const CollectionDataGrid = lazyLayout(() =>
+  import('./collection-data-grid').then((module) => module.CollectionDataGrid),
+)
+const CollectionDataTable = lazyLayout(() =>
+  import('./collection-data-table').then(
+    (module) => module.CollectionDataTable,
   ),
 )
 
@@ -113,10 +124,12 @@ export interface CollectionLayoutOutletProps<
   groups?: readonly CollectionGroup<TRecord>[]
   /** Obrigatória quando o layout é `calendar`: agenda, modo e fuso são do consumer. */
   calendar?: CollectionCalendarViewProps<TRecord>
-  /** Props of the data grid layout, including its table instance. */
-  datagrid?: CollectionDataGridViewProps<TRecord>
-  /** Props of the data table layout, including its table instance. */
-  datatable?: CollectionDataTableViewProps<TRecord>
+  /** Props of the data grid layout, with its table instance or, to download the engine with the layout, what builds it. */
+  datagrid?:
+    CollectionDataGridProps<TRecord> | CollectionDataGridViewProps<TRecord>
+  /** Props of the data table layout, with its table instance or, to download the engine with the layout, what builds it. */
+  datatable?:
+    CollectionDataTableProps<TRecord> | CollectionDataTableViewProps<TRecord>
   /** Replaces the default skeleton of the active layout, shown while its code loads. */
   fallback?: ReactNode
   /** Props of the gallery layout. */
@@ -284,13 +297,15 @@ function CollectionLayout<TRecord extends RowData>({
       )
     }
 
-    return (
-      <DataGrid
-        {...datagrid}
-        emptyMessage={datagrid.emptyMessage ?? emptyMessage}
-        {...labelProp(datagrid.loadingLabel)}
-        loading={datagrid.loading ?? loading}
-      />
+    const shared = {
+      emptyMessage: datagrid.emptyMessage ?? emptyMessage,
+      ...labelProp(datagrid.loadingLabel),
+      loading: datagrid.loading ?? loading,
+    }
+    return 'engine' in datagrid ? (
+      <CollectionDataGrid {...datagrid} {...shared} />
+    ) : (
+      <DataGrid {...datagrid} {...shared} />
     )
   }
 
@@ -301,13 +316,15 @@ function CollectionLayout<TRecord extends RowData>({
       )
     }
 
-    return (
-      <DataTable
-        {...datatable}
-        emptyMessage={datatable.emptyMessage ?? emptyMessage}
-        {...labelProp(datatable.loadingLabel)}
-        loading={datatable.loading ?? loading}
-      />
+    const shared = {
+      emptyMessage: datatable.emptyMessage ?? emptyMessage,
+      ...labelProp(datatable.loadingLabel),
+      loading: datatable.loading ?? loading,
+    }
+    return 'engine' in datatable ? (
+      <CollectionDataTable {...datatable} {...shared} />
+    ) : (
+      <DataTable {...datatable} {...shared} />
     )
   }
 

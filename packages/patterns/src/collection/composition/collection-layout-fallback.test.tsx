@@ -10,6 +10,31 @@ const { CollectionLayoutFallback } =
   await import('./collection-layout-fallback')
 const { importFreshOutlet } = await import('../test/fresh-outlet')
 
+const { createCollectionColumns } =
+  await import('../components/collection-columns')
+const { collectionType, defineCollection } = await import('../core-definition')
+const { resolveCollectionColumns } =
+  await import('../lib/resolve-collection-columns')
+const { resolveCollectionTexts } =
+  await import('../lib/resolve-collection-texts')
+
+const tasks = defineCollection({
+  key: 'fallback',
+  record: {
+    type: collectionType<{ id: string; name: string; owner: string }>(),
+    key: 'id',
+    label: 'name',
+  },
+  layouts: { datagrid: true, datatable: true },
+  columns: [{ id: 'name', sort: 'name' }, { id: 'owner' }],
+  selection: true,
+  sorts: ['name'],
+  labels: {
+    columns: { name: 'Name', owner: 'Owner' },
+    sorts: { name: 'Name' },
+  },
+})
+
 let CollectionLayoutOutlet: typeof OutletComponent
 
 beforeEach(async () => {
@@ -91,4 +116,54 @@ describe('CollectionLayoutOutlet fallback', () => {
     )
     expect(busy().length).toBeGreaterThan(0)
   })
+
+  test.each(['datagrid', 'datatable'] as const)(
+    'the %s shows its header before the table engine is here',
+    async (layout) => {
+      const columns = createCollectionColumns({
+        definition: tasks,
+        descriptions: resolveCollectionColumns(tasks),
+        hasRowMenu: false,
+        onHeaderSort: () => {},
+        texts: resolveCollectionTexts(tasks, 'en'),
+      })
+      const { container } = render(
+        <CollectionProvider
+          collection={collection}
+          defaultPreferences={{ groupBy: null, layout }}
+        >
+          <CollectionLayoutFallback
+            {...{
+              [layout]: {
+                engine: {
+                  columnVisibility: { owner: false },
+                  columns,
+                  data: [],
+                  sorting: [{ desc: true, id: 'name' }],
+                },
+              },
+            }}
+          />
+        </CollectionProvider>,
+      )
+
+      const headers = [
+        ...container.querySelectorAll('th, [role="columnheader"]'),
+      ]
+      expect(headers.map((cell) => cell.textContent)).toEqual(['', 'Name'])
+      expect(headers[0]?.querySelector('[role="checkbox"]')).not.toBeNull()
+      expect(
+        headers[1]
+          ?.querySelector('[data-slot="collection-sort-header"]')
+          ?.getAttribute('data-sorted'),
+      ).toBe('desc')
+
+      if (layout === 'datagrid')
+        await waitFor(() =>
+          expect(container.querySelector('[role="grid"]')).not.toBeNull(),
+        )
+      expect(container.textContent).toContain('Name')
+      expect(container.textContent).not.toContain('Owner')
+    },
+  )
 })
