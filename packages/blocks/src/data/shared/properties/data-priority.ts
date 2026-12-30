@@ -1,7 +1,6 @@
 import {
   type PriorityLevel,
   priorityAppearance,
-  priorityLabels,
   priorityLevels,
 } from '@tc96/primitives/lib/vocabulary'
 import type { DataOptionAppearance } from './types'
@@ -16,6 +15,3 @@ export const dataPriorityAppearance: Record<
   DataPriority,
   DataOptionAppearance
 > = priorityAppearance
-
-export const defaultDataPriorityLabels: Record<DataPriority, string> =
-  priorityLabels

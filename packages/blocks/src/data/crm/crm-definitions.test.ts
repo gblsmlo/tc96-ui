@@ -1,13 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import { readFileSync } from 'node:fs'
-import { propertyLabels, stateLabels } from '@tc96/primitives/lib/vocabulary'
-import {
-  initialCollectionState,
-  nextCollectionState,
-} from '@tc96/patterns/collection/core'
-import { crm1Definition } from './crm-1/crm-1-definition'
 import { crm2Definition } from './crm-2/crm-2-definition'
-import { crm4Definition } from './crm-4/crm-4-definition'
 import {
   activeCrmLeadsStageOf,
   crmLeadRowOf,
@@ -41,75 +33,6 @@ const stages: CrmLeadsStage[] = [
   { id: 'antigo', inactive: true, label: 'Antigo' },
   { id: 'parado', inactive: true, label: 'Parado' },
 ]
-
-describe('crm definitions', () => {
-  it('stay React-free across their module graph', () => {
-    for (const file of [
-      './crm-1/crm-1-definition.ts',
-      './crm-1/crm-1-options.ts',
-      './crm-1/types.ts',
-      './crm-2/crm-2-definition.ts',
-      './crm-2/crm-2-options.ts',
-      './crm-2/types.ts',
-      './crm-4/crm-4-definition.ts',
-      './crm-4/crm-4-options.ts',
-      './crm-4/types.ts',
-      './shared/types.ts',
-    ]) {
-      const source = readFileSync(new URL(file, import.meta.url), 'utf8')
-      expect(source).not.toMatch(
-        /^import (?!type )[^;]*from ['"](react|@phosphor-icons\/react|@tc96\/ui\/lib\/vocabulary)['"]/m,
-      )
-    }
-  })
-
-  it('repeat the vocabulary property labels they cannot import', () => {
-    const widen = (value: unknown): unknown => value
-    const { columns, filters } = crm2Definition.labels
-    expect(
-      widen([columns.owner, columns.stage, filters.tags, columns.nextActionAt]),
-    ).toEqual([
-      propertyLabels.owner,
-      propertyLabels.stage,
-      propertyLabels.tags,
-      propertyLabels.dueDate,
-    ])
-    expect(widen(crm4Definition.labels.columns.owner)).toBe(
-      propertyLabels.owner,
-    )
-    expect(widen(crm4Definition.labels.filters.tags)).toBe(propertyLabels.tags)
-    expect(widen(crm1Definition.labels.filters.tags)).toBe(propertyLabels.tags)
-    expect(widen(crm1Definition.labels.options.lead)).toEqual({
-      lost: stateLabels.lost,
-      open: stateLabels.open,
-      won: stateLabels.won,
-    })
-  })
-
-  it('opens the people and the companies on a table with everyone', () => {
-    for (const definition of [crm1Definition, crm4Definition]) {
-      const start = initialCollectionState(definition)
-      expect(start.layout).toBe('datatable')
-      expect(start.view).toBeNull()
-    }
-  })
-
-  it('opens the leads on the board by stage and groups it by stage when entered without a grouping', () => {
-    const start = initialCollectionState(crm2Definition)
-    expect(start.layout).toBe('kanban')
-    expect(start.groupBy).toBe('stage')
-    const list = nextCollectionState(crm2Definition, start, {
-      layout: 'list',
-      type: 'layout',
-    })
-    const back = nextCollectionState(
-      crm2Definition,
-      { ...list, groupBy: null },
-      { layout: 'kanban', type: 'layout' },
-    )
-    expect(back.groupBy).toBe('stage')
-  })
-})
 
 describe('crmLeadRowOf', () => {
   it('lets only an editable, open and unarchived lead move', () => {

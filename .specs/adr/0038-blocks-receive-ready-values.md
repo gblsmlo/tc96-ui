@@ -27,7 +27,7 @@
 | estado de carregamento, erro e vazio; interação | pattern | States e Behaviors do pattern |
 | ordenar as linhas pelos grupos | `Collection` | `bun test` em `collection/lib` e Behaviors |
 | ler e formatar número, data, duração e endereço | `packages/core/src/helpers` ou `properties` | `bun test` ao lado da função |
-| quais colunas, layouts e ações a tela oferece | block | typecheck e o teste de que a definição e as células têm os mesmos ids |
+| quais colunas, layouts e ações a tela oferece | block | typecheck e `domains:check`, que compara os ids da definição com os das células |
 
 - Um teste sai de um block só quando o destino já tem o dele.
 

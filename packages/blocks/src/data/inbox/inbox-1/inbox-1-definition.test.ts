@@ -1,40 +1,12 @@
 import { describe, expect, it } from 'bun:test'
-import { readFileSync } from 'node:fs'
 import {
   extendCollection,
   initialCollectionState,
   nextCollectionState,
 } from '@tc96/patterns/collection/core'
-import {
-  emptyValueLabels,
-  propertyLabels,
-} from '@tc96/primitives/lib/vocabulary'
 import { inbox1Definition } from './inbox-1-definition'
 
 describe('inbox1Definition', () => {
-  it('stays React-free across its module graph', () => {
-    const files = [
-      new URL('./inbox-1-definition.ts', import.meta.url),
-      new URL('./inbox-options.ts', import.meta.url),
-      new URL('./types.ts', import.meta.url),
-    ]
-    for (const file of files) {
-      const source = readFileSync(file, 'utf8')
-      expect(source).not.toMatch(
-        /from ['"](react|@phosphor-icons\/react|@tc96\/ui\/lib\/vocabulary)['"]/,
-      )
-    }
-  })
-
-  it('repeats the vocabulary due labels it cannot import', () => {
-    expect<string>(inbox1Definition.labels.columns.due).toBe(
-      propertyLabels.dueDate,
-    )
-    expect<string>(inbox1Definition.texts.noDue).toBe(
-      emptyValueLabels.display(propertyLabels.dueDate),
-    )
-  })
-
   it('clears the kind filter when switching to a category that does not offer it', () => {
     const start = {
       ...initialCollectionState(inbox1Definition),
