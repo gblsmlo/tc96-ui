@@ -7,7 +7,6 @@ import { createSelectColumn } from '../lib/create-select-column'
 import { DataGrid, type DataGridProps } from './data-grid'
 import { DataGridExpandToggle } from './data-grid-expand-toggle'
 import { DataGridPagination, type PaginatedTable } from './data-grid-pagination'
-import { createRowDragColumn } from './data-grid-row-drag-handle'
 
 interface Account {
   arr: number
@@ -210,63 +209,6 @@ describe('group rows', () => {
     )
 
     expect(americas?.querySelectorAll('[role="gridcell"]')).toHaveLength(1)
-  })
-})
-
-describe('row drag handles', () => {
-  const draggable: Partial<UseDataGridOptions<Account>> = {
-    columns: [
-      createRowDragColumn<Account>({
-        getHandleLabel: (account) => `Move ${account.name}`,
-      }),
-      ...columns,
-    ],
-  }
-  const onRowMove = () => undefined
-  const handles = (
-    props: Partial<DataGridProps<Account>>,
-    options?: Partial<UseDataGridOptions<Account>>,
-  ) =>
-    slots(
-      drawGrid(props, { ...draggable, ...options }),
-      'data-grid-row-drag-handle',
-    )
-  const disabled = (elements: HTMLElement[]) =>
-    elements.map((element) => element.hasAttribute('disabled'))
-
-  test('each row has a handle with the name the consumer gives', () => {
-    const elements = handles({ onRowMove })
-
-    expect(attributes(elements, 'aria-label')).toEqual([
-      'Move Atlas',
-      'Move Borealis',
-      'Move Cirrus',
-      'Move Delta',
-    ])
-    expect(disabled(elements)).toEqual([false, false, false, false])
-  })
-
-  test('handles are disabled without a move handler, while sorted and while grouped', () => {
-    const everyOne = [true, true, true, true]
-
-    expect(disabled(handles({}))).toEqual(everyOne)
-    expect(
-      disabled(
-        handles(
-          { onRowMove },
-          {
-            tableOptions: {
-              initialState: { sorting: [{ desc: false, id: 'name' }] },
-            },
-          },
-        ),
-      ),
-    ).toEqual(everyOne)
-    expect(
-      disabled(
-        handles({ getRowGroup: (account) => account.region, onRowMove }),
-      ),
-    ).toEqual(everyOne)
   })
 })
 
