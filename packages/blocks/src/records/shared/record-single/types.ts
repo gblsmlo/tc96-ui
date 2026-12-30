@@ -244,6 +244,8 @@ export interface RecordSingleProps<
   properties?: RecordPropertiesValue<S['properties']>
   /** Locks or hides properties of this record one by one, such as one the record has no value for. */
   propertyAccess?: RecordSinglePropertyAccess<S>
+  /** Called by the copy button of a property for the text to copy, when the value on screen is not whole, such as a masked document; a promise is awaited, and `undefined` copies the value. */
+  propertyCopyText?: RecordPropertiesProps<S['properties']>['copyText']
   /** Options of the properties that come from the server, by property id. */
   propertyOptions?: RecordPropertiesProps<S['properties']>['options']
   /** Renders the element of an item with `href`, such as a router link. */

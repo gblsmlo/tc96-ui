@@ -51,7 +51,10 @@ import type {
   TextPropertyLabels,
 } from '../../shared/property-labels'
 import { defaultPropertyLabels } from '../../shared/property-labels'
-import { PropertyCopyButton } from '../../shared/property-copy-button'
+import {
+  PropertyCopyButton,
+  type PropertyCopyText,
+} from '../../shared/property-copy-button'
 import type { PropertyVariant } from '../../shared/property-surface'
 import { PropertyTrailing } from '../../shared/property-trailing'
 
@@ -83,6 +86,8 @@ export interface RecordPropertyDisplayLabels {
 export interface RecordPropertyValueProps {
   property: RecordProperty
   value: RecordPropertyRawValue
+  /** Called by the copy button of a `copyable` property for the text to copy, when the value on screen is not whole, such as a masked document; a promise is awaited, and `undefined` copies the value. */
+  copyText?: PropertyCopyText
   icons?: RecordPropertyIconMap
   labels?: RecordPropertyDisplayLabels
   locale?: string
@@ -206,6 +211,7 @@ const emptyLabelOf = (
 }
 
 export function RecordPropertyValue({
+  copyText,
   icons,
   labels,
   locale,
@@ -313,6 +319,7 @@ export function RecordPropertyValue({
         {display}
         <PropertyTrailing visibility={variant === 'badge' ? 'always' : 'hover'}>
           <PropertyCopyButton
+            copyText={copyText}
             key={entry}
             label={labels?.text?.copy ?? defaultPropertyLabels.text.copy}
             text={entry}
@@ -368,6 +375,7 @@ export function RecordPropertyValue({
       <TextProperty
         ariaLabel={ariaLabel}
         copyable={property.copyable}
+        copyText={copyText}
         link={property.link}
         editing={asString(value) ? 'inline' : 'trigger'}
         labels={{

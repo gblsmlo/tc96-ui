@@ -64,6 +64,37 @@ test('a copy is confirmed only when the clipboard takes it', async () => {
   }
 })
 
+test('a value that is not whole on screen copies what the app gives', async () => {
+  const write = spyOn(clipboard, 'copyToClipboard').mockReturnValue(
+    Promise.resolve(),
+  )
+  try {
+    const whole = Promise.resolve('123.456.789-09')
+    const draws = [
+      { copyText: () => whole, copied: whole },
+      { copyText: () => undefined, copied: '***.456.***-**' },
+    ]
+    for (const { copied, copyText } of draws) {
+      const view = draw(
+        <TextProperty
+          {...text}
+          copyable
+          copyText={copyText}
+          value="***.456.***-**"
+        />,
+      )
+      fireEvent.click(view.getByRole('button', { name: 'Copy email' }))
+      expect(write).toHaveBeenLastCalledWith(copied)
+      await waitFor(() =>
+        expect(view.getByRole('button').dataset.copied).toBe('true'),
+      )
+      cleanup()
+    }
+  } finally {
+    write.mockRestore()
+  }
+})
+
 test('an empty value shows the fallback', () => {
   const { container } = render(<TextProperty {...text} value={null} />)
 

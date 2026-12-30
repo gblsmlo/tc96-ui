@@ -61,6 +61,7 @@ import {
   slashMenuOptions,
   useSlashMenu,
 } from './slash-menu'
+import { useFocusChange } from './use-focus-change'
 
 /** The editor document: an array of block nodes, without node ids or menu trigger inputs. */
 export type RichTextValue = Value
@@ -154,6 +155,8 @@ export interface RichTextEditorProps {
   mentions?: readonly RichTextMention[]
   /** Called when the caret leaves through the start: ArrowUp on the first line or Backspace at the start of a first paragraph. */
   onExitStart?: () => void
+  /** Called with `true` when the focus enters the editor and with `false` when it leaves, to save the text or to hold a newer version of it. The toolbars, the menus and the popovers of the editor count as inside. Not called when `readOnly`. */
+  onFocusChange?: (focused: boolean) => void
   /** Opens the consumer's image picker and resolves to the chosen image, or `null` to cancel; the image option in the `/` menu exists only when this is passed. */
   onPickImage?: () => Promise<RichTextImage | null>
   /** Called with the new document after each change, without node ids; skipped while a `/` or `@` menu is open. */
@@ -503,6 +506,7 @@ function RichTextEditorView({
   mentionLabel = 'People',
   mentions,
   onExitStart,
+  onFocusChange,
   onPickImage,
   onValueChange,
   paragraphLabel = 'Text',
@@ -515,6 +519,7 @@ function RichTextEditorView({
   toolbarLabel = 'Formatting',
 }: Readonly<EditorViewProps>): ReactElement {
   const toolbarRef = useRef<HTMLDivElement>(null)
+  const focusHandlers = useFocusChange(readOnly ? undefined : onFocusChange)
   const contentContext = useMemo(
     () => ({ labels: { ...defaultContentLabels, ...contentLabels }, locale }),
     [contentLabels, locale],
@@ -532,7 +537,11 @@ function RichTextEditorView({
         onValueChange={withoutSlashInput(onValueChange)}
         readOnly={readOnly}
       >
-        <div className={cn('w-full', className)} data-slot="rich-text-editor">
+        <div
+          className={cn('w-full', className)}
+          data-slot="rich-text-editor"
+          {...focusHandlers}
+        >
           {toolbar}
           <EditorContent
             aria-label={ariaLabel}
