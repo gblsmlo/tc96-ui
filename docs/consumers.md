@@ -101,7 +101,7 @@ The `blocks` alias only needs to resolve when you install a block. When `helpers
 
 ### From the package
 
-The Auth blocks, the blocks of a record, the Calendar, CRM, Documents, Finance, Legal and Tasks collections, the Finance dashboards, the CRM and Finance widgets and the Chat Init screens are also in `@tc96/ui`, one import per kind. They are not copied, so there is no file to edit:
+The Auth blocks, the blocks of a record, the Calendar, CRM, Documents, Finance, Legal and Tasks collections, the Finance dashboards, the CRM and Finance widgets, the Chat Init screens and the Flow editors are also in `@tc96/ui`, one import per kind. They are not copied, so there is no file to edit:
 
 ```tsx
 import { Login6 } from '@tc96/ui/web/blocks/auth'
@@ -110,6 +110,7 @@ import { RecordDialogTasks1 } from '@tc96/ui/web/blocks/records/record-dialog'
 ```
 
 - **Write one wrapper per use, in the feature.** It lives in `features/<capability>/components`, takes the data of the capability and gives the block its props, its texts (`labels`) and its `schema` or `definition`. A second capability uses that wrapper through the door of the first feature.
+- **A page of yours in the frame of the `-6` auth blocks**, such as a refused link or an invitation, mounts `AuthSplitLayout`, from `@tc96/ui/web/blocks/auth`.
 - **What the block does not offer** is a prop to ask for here. Until it arrives, compose the patterns of `@tc96/ui/web`; do not copy the block.
 - **The names are public API.** A renamed block, prop, label or schema id is a breaking change, with a line in [Migrate to the package](./migrate-to-package.md).
 - **Your bundle keeps only what you import.** Split by route, and point an `import()` at a file of yours or at the index of the kind. `blocks/data` holds several screens, so point at a file of yours there. Do not group all of `node_modules` in one `vendor` chunk: it brings to the first screen what was on demand.

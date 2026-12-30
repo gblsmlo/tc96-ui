@@ -50,6 +50,7 @@ Charts, Solutions and eCommerce are planned and enter with their first block.
 | `dashboards` | Finance |
 | `widgets` | CRM, Finance |
 | `ai-agents/chat-init` | Chat Init |
+| `application/flow` | Flow |
 
 The list of entries is `publishedBlocks` in `scripts/ui-package.ts`; the groups of
 `dashboards`, `data` and `widgets` are `indexGroups` in

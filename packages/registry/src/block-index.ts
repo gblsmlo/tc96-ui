@@ -7,6 +7,7 @@ import type { RegistryItem } from './manifest'
 /** The folders that export blocks from one path: a whole category, or one kind of a category, with every group named after it (`records/record-dialog` has `record-dialog-finance`). */
 export const blockIndexes = [
   'ai-agents/chat-init',
+  'application/flow',
   'auth',
   'dashboards',
   'data',

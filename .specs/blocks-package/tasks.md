@@ -22,7 +22,7 @@ A capacidade `tasks` do `apps/admin` monta o quadro e o diálogo de tarefas de `
 | O app já depende de `@tc96/ui` e já importa o CSS do pacote | `apps/admin/package.json`, `src/styles/globals.css` |
 | Nenhum export de pattern saiu depois da 0.43.0, a versão que o `lemind` usa | `public-api-exports.json`, 32 módulos |
 
-Auth tem dois impedimentos que Tasks não tem: o `apps/web` ainda não depende de `@tc96/ui`, e falta decidir o lugar de `AuthSplitLayout`.
+Auth tinha dois impedimentos que Tasks não tinha: o `apps/web` não dependia de `@tc96/ui`, e faltava decidir o lugar de `AuthSplitLayout`. O índice de `auth` a exporta desde a onda 4.
 
 ## O que já é do app e fica
 
