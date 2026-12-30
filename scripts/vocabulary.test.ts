@@ -1,7 +1,11 @@
 import { expect, test } from 'bun:test'
+import * as phosphor from '@phosphor-icons/react'
+import * as core from '../packages/core/src/vocabulary'
 import {
   accountRoleLabels,
   accountTypeIcons,
+  activityIcons,
+  attachmentTypeAppearance,
   defineStatusAppearance,
   directionAppearance,
   domainStateAppearance,
@@ -9,11 +13,15 @@ import {
   emptyValueLabels,
   enVocabularyLabels,
   paymentMethodIcons,
+  priorityAppearance,
   propertyIcons,
   propertyLabels,
   ptBRVocabularyLabels,
+  referenceKindIcons,
   statusAppearance,
   statusCategories,
+  viewSettingsIcons,
+  visibilityIcons,
 } from '../packages/primitives/src/lib/vocabulary'
 
 test('a domain state takes the appearance of its category', () => {
@@ -86,4 +94,42 @@ test('the two languages label the same property keys', () => {
   )
   expect(enVocabularyLabels.property.dueDate).toBe('Due date')
   expect(enVocabularyLabels.property.due).toBe('Payment due')
+})
+
+test('every icon is the one core names, which the native vocabulary draws too', () => {
+  const iconOf = (name: string) => phosphor[name as keyof typeof phosphor]
+  const names = {
+    accountTypeIcons: [accountTypeIcons, core.accountTypeIconName],
+    activityIcons: [activityIcons, core.activityIconName],
+    paymentMethodIcons: [paymentMethodIcons, core.paymentMethodIconName],
+    propertyIcons: [propertyIcons, core.propertyIconName],
+    referenceKindIcons: [referenceKindIcons, core.referenceKindIconName],
+    viewSettingsIcons: [viewSettingsIcons, core.viewSettingsIconName],
+    visibilityIcons: [visibilityIcons, core.visibilityIconName],
+  }
+  for (const [group, [icons, expected]] of Object.entries(names))
+    expect({ [group]: icons }).toEqual({
+      [group]: Object.fromEntries(
+        Object.entries(expected).map(([key, name]) => [key, iconOf(name)]),
+      ),
+    } as never)
+
+  const appearances = {
+    attachmentTypeAppearance: [
+      attachmentTypeAppearance,
+      core.attachmentTypeAppearanceData,
+    ],
+    directionAppearance: [directionAppearance, core.directionAppearanceData],
+    priorityAppearance: [priorityAppearance, core.priorityAppearanceData],
+    statusAppearance: [statusAppearance, core.statusAppearanceData],
+  }
+  for (const [group, [appearance, expected]] of Object.entries(appearances))
+    expect({ [group]: appearance }).toEqual({
+      [group]: Object.fromEntries(
+        Object.entries(expected).map(([key, data]) => [
+          key,
+          { ...data, icon: iconOf(data.icon) },
+        ]),
+      ),
+    } as never)
 })
