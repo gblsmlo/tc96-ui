@@ -3,7 +3,10 @@
 import { Skeleton } from '@tc96/primitives/skeleton'
 import { cn } from '@tc96/utils'
 import { RecordPropertyValue } from '../../../properties/composition/record-property-value/record-property-value'
-import type { RecordPropertiesDefinition } from '../../../properties/core'
+import type {
+  RecordPropertiesDefinition,
+  RecordPropertyIdOf,
+} from '../../../properties/core'
 import { RecordGroupRow } from '../../../record-group/composition/record-group-row/record-group-row'
 import type { RecordPropertiesProps } from '../../core'
 import { useRecordPropertyRows } from '../../hooks/use-record-property-rows'
@@ -20,6 +23,7 @@ export function RecordProperties<S extends RecordPropertiesDefinition>(
   const {
     ariaLabel,
     className,
+    copyText,
     displayLabels,
     icons,
     labelIcons = true,
@@ -68,6 +72,10 @@ export function RecordProperties<S extends RecordPropertiesDefinition>(
                 })
               ) : (
                 <RecordPropertyValue
+                  copyText={
+                    copyText &&
+                    (() => copyText(row.property.id as RecordPropertyIdOf<S>))
+                  }
                   icons={icons}
                   labels={displayLabels}
                   locale={locale}

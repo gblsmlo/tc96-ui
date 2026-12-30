@@ -10,11 +10,15 @@ const copiedFeedbackMs = 2000
 const copyIconClassName =
   'col-start-1 row-start-1 size-4 transition-[opacity,scale] duration-normal ease-spring'
 
-/** Copies `text`; a check takes the place of the icon for a moment. */
+/** The text a copy button takes in place of the one on screen, such as the whole number of a masked document; `undefined` copies what is on screen. */
+export type PropertyCopyText = () => string | Promise<string> | undefined
+
+/** Copies `text`, or what `copyText` gives; a check takes the place of the icon for a moment. */
 export function PropertyCopyButton({
+  copyText,
   label,
   text,
-}: Readonly<{ label: string; text: string }>) {
+}: Readonly<{ copyText?: PropertyCopyText; label: string; text: string }>) {
   const [copiedAt, setCopiedAt] = useState<number | null>(null)
   const copied = copiedAt !== null
 
@@ -31,7 +35,7 @@ export function PropertyCopyButton({
       data-copied={copied || undefined}
       data-slot="text-property-copy"
       onClick={() =>
-        void copyToClipboard(text)?.then(
+        void copyToClipboard(copyText?.() ?? text)?.then(
           () => setCopiedAt(Date.now()),
           () => undefined,
         )

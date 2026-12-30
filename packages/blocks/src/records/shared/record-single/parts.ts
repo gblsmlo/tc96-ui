@@ -121,6 +121,7 @@ export function recordSingleParts<
 
   const properties: RecordPropertiesProps<S['properties']> = {
     ariaLabel: texts.properties,
+    copyText: page.propertyCopyText,
     displayLabels,
     icons,
     labels: { loadingValue: () => labels.loading },

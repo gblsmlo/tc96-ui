@@ -1,8 +1,10 @@
-import { afterEach, expect, mock, test } from 'bun:test'
+import { afterEach, expect, mock, spyOn, test } from 'bun:test'
 
 await import('../../../../test/dom')
 
-const { cleanup, render, screen } = await import('@testing-library/react')
+const { cleanup, fireEvent, render, screen, within } =
+  await import('@testing-library/react')
+const clipboard = await import('@tc96/core/helpers/clipboard')
 const { RecordSingleCrm1 } =
   await import('../../record-single-crm/record-single-crm-1')
 const { RecordSingleContacts2 } =
@@ -70,4 +72,39 @@ test('a page locks and hides its properties one by one', () => {
   expect(fields().querySelectorAll('button, input').length).toBeLessThan(
     editable - 1,
   )
+})
+
+test('a masked property copies the whole value the app gives', () => {
+  const write = spyOn(clipboard, 'copyToClipboard').mockReturnValue(
+    Promise.resolve(),
+  )
+  try {
+    const propertyCopyText = mock((id: string) =>
+      id === 'taxId' ? '12.345.678/0001-95' : undefined,
+    )
+    render(
+      <RecordSingleContacts2
+        properties={{
+          email: 'ana@example.com',
+          owner: null,
+          phone: null,
+          tags: [],
+          taxId: '**.345.678/****-**',
+        }}
+        propertyCopyText={propertyCopyText}
+        title="Example Foods"
+      />,
+    )
+    const [taxId, email] = within(
+      screen.getByRole('group', { name: 'Properties' }),
+    ).getAllByRole('button', { name: /copy/i })
+
+    fireEvent.click(taxId as HTMLElement)
+    expect(write).toHaveBeenLastCalledWith('12.345.678/0001-95')
+    fireEvent.click(email as HTMLElement)
+    expect(write).toHaveBeenLastCalledWith('ana@example.com')
+    expect(propertyCopyText.mock.calls).toEqual([['taxId'], ['email']])
+  } finally {
+    write.mockRestore()
+  }
 })

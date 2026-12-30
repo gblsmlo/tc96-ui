@@ -13,7 +13,10 @@ import {
   PropertySurface,
   type PropertyVariant,
 } from '../../shared/property-surface'
-import { PropertyCopyButton } from '../../shared/property-copy-button'
+import {
+  PropertyCopyButton,
+  type PropertyCopyText,
+} from '../../shared/property-copy-button'
 import {
   externalHref,
   PropertyLinkButton,
@@ -31,6 +34,8 @@ export interface TextPropertyProps {
   className?: string
   /** Adds a copy button after the value. */
   copyable?: boolean
+  /** Called by the copy button for the text to copy, when the value on screen is not whole, such as a masked document; a promise is awaited, and `undefined` copies the value. */
+  copyText?: PropertyCopyText
   /** Shows the value read-only, even with `onCommit`. */
   disabled?: boolean
   editing?: TextPropertyEditing
@@ -49,6 +54,7 @@ export function TextProperty({
   ariaLabel,
   className,
   copyable = false,
+  copyText,
   disabled = false,
   editing = 'trigger',
   icon: Icon,
@@ -119,7 +125,12 @@ export function TextProperty({
         hasTrailing && text ? (
           <>
             {copiable ? (
-              <PropertyCopyButton key={text} label={labels.copy} text={text} />
+              <PropertyCopyButton
+                copyText={copyText}
+                key={text}
+                label={labels.copy}
+                text={text}
+              />
             ) : null}
             {href ? (
               <PropertyLinkButton href={href} label={labels.open} />

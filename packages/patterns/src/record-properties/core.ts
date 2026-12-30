@@ -37,6 +37,8 @@ export interface RecordPropertiesProps<
   ariaLabel?: string
   /** Extra classes for the root. */
   className?: string
+  /** Called by the copy button of a `copyable` property for the text to copy, when the value on screen is not whole, such as a masked document; a promise is awaited, and `undefined` copies the value. */
+  copyText?: (id: RecordPropertyIdOf<S>) => string | Promise<string> | undefined
   /** Texts of the displays, by display. */
   displayLabels?: RecordPropertyDisplayLabels
   /** Adds names to the icon names the vocabulary resolves. */
