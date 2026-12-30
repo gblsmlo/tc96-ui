@@ -68,6 +68,7 @@ export interface RecordSingleAgents1Props
   extends
     Pick<
       AgentRecordProps,
+      | 'addableGroups'
       | 'className'
       | 'description'
       | 'displayLabels'
@@ -82,6 +83,7 @@ export interface RecordSingleAgents1Props
       | 'onRetry'
       | 'pending'
       | 'properties'
+      | 'propertyAccess'
       | 'propertyOptions'
       | 'renderLink'
       | 'timeZone'

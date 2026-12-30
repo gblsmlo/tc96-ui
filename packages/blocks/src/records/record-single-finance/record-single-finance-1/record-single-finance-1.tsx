@@ -24,7 +24,6 @@ import {
   recordSingleFinance1Schemas,
 } from './schema-ui'
 import type {
-  RecordSingleFinance1AddableGroup,
   RecordSingleFinance1Contract,
   RecordSingleFinance1Props,
 } from './types'
@@ -57,17 +56,7 @@ export function RecordSingleFinance1({
 }: Readonly<RecordSingleFinance1Props>) {
   const schemas = (schemasProp ??
     recordSingleFinance1Schemas) as RecordSingleFinance1Schemas
-  const {
-    activities = [],
-    className,
-    contract,
-    onComment,
-    onReply,
-    pending = false,
-    summary,
-    title,
-    viewer,
-  } = props
+  const { className, contract, pending = false, summary } = props
   const labels = { ...defaultRecordSingleFinance1Labels, ...props.labels }
 
   if (props.error && !pending) {
@@ -80,57 +69,31 @@ export function RecordSingleFinance1({
     )
   }
 
-  const { attention, feed, group, icons, properties } = recordSingleParts(
-    schemas,
-    {
+  const { attention, feed, group, heading, properties, shell } =
+    recordSingleParts(schemas, {
       ...props,
-      groups: pending ? undefined : props.groups,
-      propertiesLabel: labels.properties,
-    },
-  )
+      labels,
+    })
   const visibleProperties = fittedProperties(
-    schemas.properties,
-    pending ? undefined : props.properties,
-    {
-      offers: offersEntryState,
-      access: props.propertyAccess,
-    },
+    properties.schema,
+    properties.value,
+    { offers: offersEntryState },
   )
-  const { addableGroups } = props
-  const addOf = (id: RecordSingleFinance1AddableGroup) =>
-    addableGroups && !addableGroups.includes(id) ? { onAdd: undefined } : {}
 
   return (
     <SingleShell
-      className={className}
-      header={
-        <RecordSingleHeading
-          editing={
-            props.onTitleChange
-              ? { label: labels.title, onChange: props.onTitleChange }
-              : undefined
-          }
-          icons={icons}
-          labels={labels}
-          moreActions={props.moreActions}
-          onMoreAction={props.onMoreAction}
-          pending={pending}
-          subtitle={props.subtitle}
-          title={title}
-        />
-      }
+      {...shell}
+      header={<RecordSingleHeading {...heading} />}
       sidebar={
-        <div className="flex flex-col gap-2">
+        <>
           <RecordSingleSummary place="sidebar">{summary}</RecordSingleSummary>
           <RecordGroupView
             {...group('client')}
-            {...addOf('client')}
             count={false}
             defaultOpen={false}
           />
           <RecordGroupView
             {...group('case')}
-            {...addOf('case')}
             count={false}
             defaultOpen={false}
           />
@@ -158,12 +121,11 @@ export function RecordSingleFinance1({
           {props.groups?.documents && !pending ? (
             <RecordGroupFiles
               {...group('documents')}
-              {...addOf('documents')}
               viewAllLabel={labels.viewAll}
             />
           ) : null}
           <RecordGroupView {...group('record')} defaultOpen={false} />
-        </div>
+        </>
       }
     >
       <RecordProperties {...properties} schema={visibleProperties} />
@@ -174,21 +136,9 @@ export function RecordSingleFinance1({
         pending={pending}
       />
       <SingleShellSections>
-        <RecordSingleAttention {...attention} labels={labels} />
+        <RecordSingleAttention {...attention} />
         <RecordSingleSummary place="body">{summary}</RecordSingleSummary>
-        <RecordGroupActivity
-          {...feed}
-          collapsible
-          count={undefined}
-          defaultOpen={false}
-          entries={pending ? [] : activities}
-          foldUpdates={false}
-          labels={labels}
-          onComment={onComment}
-          onReply={onReply}
-          schema={schemas.activity}
-          viewer={viewer}
-        />
+        <RecordGroupActivity {...feed} />
       </SingleShellSections>
     </SingleShell>
   )

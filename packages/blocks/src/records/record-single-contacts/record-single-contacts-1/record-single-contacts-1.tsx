@@ -4,9 +4,7 @@ import { SingleShell } from '@tc96/patterns/page/composition/single-shell/single
 import { SingleShellSections } from '@tc96/patterns/page/composition/single-shell-sections/single-shell-sections'
 import { RecordGroupView } from '@tc96/patterns/record-group/composition/record-group-view/record-group-view'
 import { RecordProperties } from '@tc96/patterns/record-properties/composition/record-properties/record-properties'
-import { RichTextEditor } from '@tc96/patterns/rich-text-editor/rich-text-editor'
 import { Separator } from '@tc96/primitives/separator'
-import { Skeleton } from '@tc96/primitives/skeleton'
 import { CompanyProperty } from '../../shared/record-single/company-property'
 import { recordSingleParts } from '../../shared/record-single/parts'
 import { RecordGroupActivity } from '../../shared/record-group/record-group-activity'
@@ -14,6 +12,7 @@ import { RecordSingleAttention } from '../../shared/record-single/record-single-
 import { RecordGroupFiles } from '../../shared/record-group/record-group-files'
 import { RecordSingleError } from '../../shared/record-single/record-single-error'
 import { RecordSingleTitle } from '../../shared/record-single/record-single-header'
+import { RecordSingleNotes } from '../../shared/record-single/record-single-notes'
 import { defaultRecordSingleContacts1Labels } from './labels'
 import {
   type RecordSingleContacts1Schemas,
@@ -30,18 +29,7 @@ export function RecordSingleContacts1({
 }: Readonly<RecordSingleContacts1Props>) {
   const schemas = (schemasProp ??
     recordSingleContacts1Schemas) as RecordSingleContacts1Schemas
-  const {
-    activities = [],
-    className,
-    companyHref,
-    notes,
-    onComment,
-    onReply,
-    pending = false,
-    summary,
-    title,
-    viewer,
-  } = props
+  const { className, companyHref, notes, pending = false, summary } = props
   const labels = { ...defaultRecordSingleContacts1Labels, ...props.labels }
 
   if (props.error && !pending) {
@@ -54,35 +42,23 @@ export function RecordSingleContacts1({
     )
   }
 
-  const { attention, feed, group, properties } = recordSingleParts(schemas, {
-    ...props,
-    propertiesLabel: labels.properties,
-  })
+  const { attention, feed, group, heading, properties, shell } =
+    recordSingleParts(schemas, {
+      ...props,
+      labels,
+    })
 
   const company = props.properties?.company
   const companies = props.propertyOptions?.company
   const companyName =
     companies?.find(({ value }) => value === company)?.label ?? ''
 
-  const heading = (
-    <RecordSingleTitle
-      editing={
-        props.onTitleChange
-          ? { label: labels.title, onChange: props.onTitleChange }
-          : undefined
-      }
-      loadingLabel={labels.loading}
-      pending={pending}
-      title={title}
-    />
-  )
-
   return (
     <SingleShell
-      className={className}
-      header={heading}
+      {...shell}
+      header={<RecordSingleTitle {...heading} />}
       sidebar={
-        <div className="flex flex-col gap-2">
+        <>
           {summary}
           <RecordGroupView {...group('address')} />
           <RecordGroupView {...group('campaigns')} />
@@ -91,7 +67,7 @@ export function RecordSingleContacts1({
             viewAllLabel={labels.viewAll}
           />
           <RecordGroupView {...group('record')} defaultOpen={false} />
-        </div>
+        </>
       }
     >
       <RecordProperties
@@ -116,32 +92,17 @@ export function RecordSingleContacts1({
         }}
       />
       <Separator />
-      {pending ? (
-        <Skeleton className="h-24 w-full" />
-      ) : (
-        <RichTextEditor
-          aria-label="Notes"
-          placeholder="Write about this person, or type '/' for blocks"
-          {...notes}
-          locale={feed.locale}
-          readOnly={!notes?.onValueChange}
-        />
-      )}
+      <RecordSingleNotes
+        locale={feed.locale}
+        notes={{
+          placeholder: "Write about this person, or type '/' for blocks",
+          ...notes,
+        }}
+        pending={pending}
+      />
       <SingleShellSections>
-        <RecordSingleAttention {...attention} labels={labels} />
-        <RecordGroupActivity
-          {...feed}
-          collapsible
-          count={undefined}
-          defaultOpen={false}
-          entries={activities}
-          foldUpdates={false}
-          labels={labels}
-          onComment={onComment}
-          onReply={onReply}
-          schema={schemas.activity}
-          viewer={viewer}
-        />
+        <RecordSingleAttention {...attention} />
+        <RecordGroupActivity {...feed} />
       </SingleShellSections>
     </SingleShell>
   )
