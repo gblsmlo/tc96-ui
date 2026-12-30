@@ -1,11 +1,4 @@
 import { flexRender, type RowData } from '@tanstack/react-table'
-import {
-  calendarDateKey,
-  calendarRange,
-  isSameCalendarDate,
-} from '@tc96/core/helpers/calendar-date'
-import { resolveTimeZone } from '@tc96/core/helpers/date'
-import { toZonedDateTime } from '@tc96/core/helpers/zoned-date-time'
 import { viewStatusLabels } from '@tc96/primitives/lib/vocabulary'
 import { ScrollArea } from '@tc96/primitives/scroll-area'
 import {
@@ -15,52 +8,7 @@ import {
   TableHeader,
   TableRow,
 } from '@tc96/primitives/table'
-import { CalendarItemSkeleton } from '../../calendar-view/components/calendar-item-skeleton'
-import {
-  CalendarMonthDayCellFrame,
-  CalendarMonthGridFrame,
-} from '../../calendar-view/components/calendar-month-grid-frame'
-import {
-  CalendarAllDayCellFrame,
-  CalendarDayColumnFrame,
-  CalendarNowLine,
-  CalendarSkeletonBlocks,
-  CalendarTimeGridFrame,
-} from '../../calendar-view/components/calendar-time-grid-frame'
-import type { CalendarViewProps } from '../../calendar-view/composition/calendar-view/calendar-view'
-import { useNow } from '../../calendar-view/hooks/use-now'
-import {
-  CALENDAR_HOUR_LABELS,
-  CALENDAR_VIEW_CLASS,
-  calendarDayNumberLabels,
-  createCalendarLabelFormatters,
-  DEFAULT_CALENDAR_LOCALE,
-  DEFAULT_CALENDAR_WEEK_STARTS_ON,
-} from '../../calendar-view/lib/calendar-frame'
-import {
-  calendarSkeletonBlocks,
-  calendarSkeletonDays,
-  DEFAULT_CALENDAR_LOADING_COUNT,
-} from '../../calendar-view/lib/calendar-skeleton'
-import type { DataGridProps } from '../../data-grid/components/data-grid'
-import { DataGridColumnHeaderLabel } from '../../data-grid/components/data-grid-column-header-label'
-import {
-  DataGridBodyFrame,
-  DataGridFrame,
-} from '../../data-grid/components/data-grid-frame'
-import { DataGridHeaderRows } from '../../data-grid/components/data-grid-header-rows'
-import { DataGridSkeletonRows } from '../../data-grid/components/data-grid-skeleton-rows'
-import {
-  buildColumnLayouts,
-  gridMinWidthOf,
-} from '../../data-grid/lib/column-layout'
-import { resolveColumnSizing } from '../../data-grid/lib/columns'
-import { resolveDensity } from '../../data-grid/lib/density'
-import {
-  createSkeletonRowIds,
-  DEFAULT_LOADING_ROW_COUNT,
-  selfPaginatedPageSize,
-} from '../../data-grid/lib/skeleton'
+import { Suspense } from 'react'
 import type { DataTableProps } from '../../data-table/data-table'
 import {
   DataTableColGroup,
@@ -110,6 +58,20 @@ import {
   createKanbanColumns,
   type KanbanColumnStateGetter,
 } from './kanban-columns'
+import type { FallbackCalendarProps } from './collection-calendar-fallback'
+import type { FallbackDataGridProps } from './collection-data-grid-fallback'
+import { lazyLayout } from './lazy-layout'
+
+const CalendarFallback = lazyLayout(() =>
+  import('./collection-calendar-fallback').then(
+    (module) => module.CalendarFallback,
+  ),
+)
+const DataGridFallback = lazyLayout(() =>
+  import('./collection-data-grid-fallback').then(
+    (module) => module.DataGridFallback,
+  ),
+)
 
 const PLACEHOLDER_KANBAN_COLUMNS = 3
 
@@ -120,18 +82,6 @@ const ignore = () => undefined
 const renderDisabledSettings = ({ label }: KanbanColumnSettingsProps) => (
   <KanbanColumnSettingsButton disabled label={label} />
 )
-
-type FallbackDataGridProps<TRecord extends RowData> = Pick<
-  DataGridProps<TRecord>,
-  | 'className'
-  | 'density'
-  | 'fillColumn'
-  | 'loadingAnatomy'
-  | 'loadingCount'
-  | 'loadingLabel'
-  | 'maxHeight'
-  | 'table'
->
 
 type FallbackKanbanProps<TRecord> = Pick<
   KanbanViewProps<TRecord>,
@@ -148,17 +98,15 @@ type FallbackKanbanProps<TRecord> = Pick<
   | 'renderHeaderActions'
 > & { getColumnState?: KanbanColumnStateGetter<TRecord> }
 
-type FallbackCalendarProps<TRecord> = Pick<
-  CalendarViewProps<TRecord>,
-  | 'anchor'
-  | 'labels'
+type FallbackListProps<TRecord> = Pick<
+  ListViewProps<TRecord>,
+  | 'columns'
+  | 'getSubRecords'
+  | 'header'
+  | 'loadingAnatomy'
   | 'loadingCount'
   | 'loadingLabel'
-  | 'locale'
-  | 'mode'
-  | 'now'
-  | 'timeZone'
-  | 'weekStartsOn'
+  | 'selection'
 >
 
 interface CollectionLayoutFallbackProps<TRecord extends RowData> {
@@ -175,18 +123,10 @@ interface CollectionLayoutFallbackProps<TRecord extends RowData> {
   >
   groups?: readonly CollectionGroup<TRecord>[]
   kanban?: FallbackKanbanProps<TRecord>
-  list?: Pick<
-    ListViewProps<TRecord>,
-    | 'columns'
-    | 'getSubRecords'
-    | 'header'
-    | 'loadingAnatomy'
-    | 'loadingCount'
-    | 'loadingLabel'
-    | 'selection'
-  >
+  list?: FallbackListProps<TRecord>
 }
 
+/** The skeleton of the active layout, shown while its code loads. The one of the data grid and the one of the calendar are heavier than the others, so they load on demand too: until then the grid shows the table of its columns and the calendar plain rows. */
 export function CollectionLayoutFallback<TRecord extends RowData>({
   calendar,
   collection,
@@ -201,75 +141,25 @@ export function CollectionLayoutFallback<TRecord extends RowData>({
   const layout = preferences.layout
   const definitionLabel = useCollectionLoadingLabel()
 
-  if (layout === 'datagrid') {
-    return (
-      <DataGridFallback
-        datagrid={datagrid}
-        label={
-          datagrid?.loadingLabel ??
-          definitionLabel ??
-          viewStatusLabels.loadingRow
-        }
+  if (layout === 'datagrid' || layout === 'datatable') {
+    const drawn = layout === 'datagrid' ? datagrid : datatable
+    const label =
+      drawn?.loadingLabel ?? definitionLabel ?? viewStatusLabels.loadingRow
+    const tableFallback = (
+      <DataTableFallback
+        anatomy={datatable?.loadingAnatomy}
+        label={label}
+        layout={layout}
+        rowCount={drawn?.loadingCount}
+        table={drawn?.table as DataTableTable<TRecord> | undefined}
       />
     )
-  }
-
-  if (layout === 'datatable') {
-    const table = datatable?.table as DataTableTable<TRecord> | undefined
-    const headerGroups = table?.getHeaderGroups() ?? []
-    const columns = table?.getVisibleLeafColumns() ?? []
-    const resizedColumnIds = Object.keys(table?.store.state.columnSizing ?? {})
-    const loadingLabel =
-      datatable?.loadingLabel ?? definitionLabel ?? viewStatusLabels.loadingRow
-    return (
-      <div
-        className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden rounded-md border bg-background"
-        data-layout={layout}
-        data-slot="collection-layout-fallback"
-      >
-        <ScrollArea
-          className="relative flex size-auto min-h-0 flex-1 flex-col"
-          clampContentMinWidth={false}
-          viewportProps={{ className: 'h-auto min-h-0 flex-1' }}
-        >
-          <Table
-            aria-busy="true"
-            className={FIXED_TABLE_CLASS}
-            render={<div className="overflow-x-visible!" />}
-            style={{ minWidth: tableMinWidthOf(columns, resizedColumnIds) }}
-          >
-            <DataTableColGroup
-              columns={columns}
-              resizedColumnIds={resizedColumnIds}
-            />
-            <TableHeader>
-              {headerGroups.map((headerGroup) => (
-                <TableRow key={headerGroup.id}>
-                  {headerGroup.headers.map((header) => (
-                    <TableHead key={header.id}>
-                      {header.isPlaceholder
-                        ? null
-                        : flexRender(
-                            header.column.columnDef.header,
-                            header.getContext(),
-                          )}
-                    </TableHead>
-                  ))}
-                </TableRow>
-              ))}
-            </TableHeader>
-            <TableBody>
-              <DataTableSkeletonRows
-                anatomy={datatable?.loadingAnatomy ?? {}}
-                columns={columns}
-                label={loadingLabel}
-                rowCount={datatable?.loadingCount ?? DEFAULT_LOADING_ROWS}
-                scope="fallback"
-              />
-            </TableBody>
-          </Table>
-        </ScrollArea>
-      </div>
+    return layout === 'datatable' ? (
+      tableFallback
+    ) : (
+      <Suspense fallback={tableFallback}>
+        <DataGridFallback datagrid={datagrid} label={label} />
+      </Suspense>
     )
   }
 
@@ -310,14 +200,108 @@ export function CollectionLayoutFallback<TRecord extends RowData>({
   }
 
   if (layout === 'calendar') {
+    const label = calendar?.loadingLabel ?? definitionLabel
     return (
-      <CalendarFallback
-        calendar={calendar}
-        label={calendar?.loadingLabel ?? definitionLabel}
-      />
+      <Suspense
+        fallback={
+          <ListFallback
+            label={label ?? viewStatusLabels.loadingAppointment}
+            layout={layout}
+            list={undefined}
+          />
+        }
+      >
+        <CalendarFallback calendar={calendar} label={label} />
+      </Suspense>
     )
   }
 
+  return (
+    <ListFallback
+      label={list?.loadingLabel ?? definitionLabel}
+      layout={layout}
+      list={list}
+    />
+  )
+}
+
+function DataTableFallback<TRecord extends RowData>({
+  anatomy = {},
+  label,
+  layout,
+  rowCount = DEFAULT_LOADING_ROWS,
+  table,
+}: Readonly<{
+  anatomy: DataTableProps<TRecord>['loadingAnatomy'] | undefined
+  label: string
+  layout: 'datagrid' | 'datatable'
+  rowCount: number | undefined
+  table: DataTableTable<TRecord> | undefined
+}>) {
+  const headerGroups = table?.getHeaderGroups() ?? []
+  const columns = table?.getVisibleLeafColumns() ?? []
+  const resizedColumnIds = Object.keys(table?.store.state.columnSizing ?? {})
+  return (
+    <div
+      className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden rounded-md border bg-background"
+      data-layout={layout}
+      data-slot="collection-layout-fallback"
+    >
+      <ScrollArea
+        className="relative flex size-auto min-h-0 flex-1 flex-col"
+        clampContentMinWidth={false}
+        viewportProps={{ className: 'h-auto min-h-0 flex-1' }}
+      >
+        <Table
+          aria-busy="true"
+          className={FIXED_TABLE_CLASS}
+          render={<div className="overflow-x-visible!" />}
+          style={{ minWidth: tableMinWidthOf(columns, resizedColumnIds) }}
+        >
+          <DataTableColGroup
+            columns={columns}
+            resizedColumnIds={resizedColumnIds}
+          />
+          <TableHeader>
+            {headerGroups.map((headerGroup) => (
+              <TableRow key={headerGroup.id}>
+                {headerGroup.headers.map((header) => (
+                  <TableHead key={header.id}>
+                    {header.isPlaceholder
+                      ? null
+                      : flexRender(
+                          header.column.columnDef.header,
+                          header.getContext(),
+                        )}
+                  </TableHead>
+                ))}
+              </TableRow>
+            ))}
+          </TableHeader>
+          <TableBody>
+            <DataTableSkeletonRows
+              anatomy={anatomy}
+              columns={columns}
+              label={label}
+              rowCount={rowCount}
+              scope="fallback"
+            />
+          </TableBody>
+        </Table>
+      </ScrollArea>
+    </div>
+  )
+}
+
+function ListFallback<TRecord>({
+  label,
+  layout,
+  list,
+}: Readonly<{
+  label: string | undefined
+  layout: 'calendar' | 'list'
+  list: FallbackListProps<TRecord> | undefined
+}>) {
   return (
     <div
       className="min-w-0 flex-1 rounded-lg border border-border/80 bg-card/40"
@@ -344,78 +328,12 @@ export function CollectionLayoutFallback<TRecord extends RowData>({
             <ListRowSkeleton
               key={key}
               {...list?.loadingAnatomy}
-              {...labelProp(list?.loadingLabel ?? definitionLabel)}
+              {...labelProp(label)}
             />
           ))}
         </div>
       </div>
     </div>
-  )
-}
-
-function DataGridFallback<TRecord extends RowData>({
-  datagrid,
-  label,
-}: Readonly<{
-  datagrid: FallbackDataGridProps<TRecord> | undefined
-  label: string
-}>) {
-  const table = datagrid?.table
-  const columns = table?.getVisibleLeafColumns() ?? []
-  const sizing = resolveColumnSizing(
-    columns,
-    datagrid?.fillColumn,
-    Object.keys(table?.store.state.columnSizing ?? {}),
-  )
-  const columnLayouts = buildColumnLayouts(columns, sizing)
-
-  return (
-    <DataGridFrame
-      fill={Boolean(sizing.fillColumnId) || sizing.growColumnIds.size > 0}
-      rootProps={{
-        className: datagrid?.className,
-        'data-layout': 'datagrid',
-        'data-slot': 'collection-layout-fallback',
-      }}
-      viewportProps={{
-        'aria-busy': true,
-        'aria-colcount': columns.length,
-        role: 'grid',
-        style: { maxHeight: datagrid?.maxHeight },
-      }}
-    >
-      {table ? (
-        <>
-          <DataGridHeaderRows
-            columnLayouts={columnLayouts}
-            sizing={sizing}
-            renderHeader={(header) => (
-              <DataGridColumnHeaderLabel header={header} />
-            )}
-            table={table}
-          />
-          <DataGridBodyFrame
-            style={{ minWidth: gridMinWidthOf(columns, sizing) }}
-          >
-            <DataGridSkeletonRows
-              columnLayouts={columnLayouts}
-              columns={columns}
-              density={resolveDensity(table, datagrid?.density)}
-              headerRowCount={table.getHeaderGroups().length}
-              label={label}
-              rowIds={createSkeletonRowIds(
-                datagrid?.loadingCount ??
-                  selfPaginatedPageSize(table) ??
-                  DEFAULT_LOADING_ROW_COUNT,
-              )}
-              {...(datagrid?.loadingAnatomy
-                ? { anatomy: datagrid.loadingAnatomy }
-                : {})}
-            />
-          </DataGridBodyFrame>
-        </>
-      ) : null}
-    </DataGridFrame>
   )
 }
 
@@ -519,108 +437,6 @@ function KanbanFallback<TRecord>({
           </div>
         </ScrollArea>
       </div>
-    </div>
-  )
-}
-
-function CalendarFallback<TRecord>({
-  calendar,
-  label,
-}: Readonly<{
-  calendar: FallbackCalendarProps<TRecord> | undefined
-  label: string | undefined
-}>) {
-  const now = useNow(calendar?.now)
-  const timeZone = calendar?.timeZone ?? resolveTimeZone()
-  const mode = calendar?.mode ?? 'week'
-  const anchorDate = toZonedDateTime(calendar?.anchor ?? now, timeZone).date
-  const zonedNow = toZonedDateTime(now, timeZone)
-  const range = calendarRange(
-    anchorDate,
-    mode,
-    calendar?.weekStartsOn ?? DEFAULT_CALENDAR_WEEK_STARTS_ON,
-  )
-  const labels = createCalendarLabelFormatters(
-    calendar?.locale ?? DEFAULT_CALENDAR_LOCALE,
-    timeZone,
-  )
-
-  if (mode === 'month') {
-    const skeletonDays = calendarSkeletonDays(
-      range,
-      calendar?.loadingCount ?? DEFAULT_CALENDAR_LOADING_COUNT,
-      anchorDate.month,
-    )
-
-    return (
-      <div
-        aria-busy="true"
-        className={CALENDAR_VIEW_CLASS}
-        data-calendar-mode={mode}
-        data-layout="calendar"
-        data-slot="collection-layout-fallback"
-      >
-        <CalendarMonthGridFrame
-          gridLabel={labels.monthTitle(anchorDate)}
-          range={range}
-          renderDay={(date) => (
-            <CalendarMonthDayCellFrame
-              date={date}
-              isOutsideMonth={date.month !== anchorDate.month}
-              isToday={isSameCalendarDate(date, zonedNow.date)}
-              key={calendarDateKey(date)}
-            >
-              {skeletonDays.has(calendarDateKey(date)) ? (
-                <CalendarItemSkeleton {...labelProp(label)} />
-              ) : null}
-            </CalendarMonthDayCellFrame>
-          )}
-          weekdayLabels={range.slice(0, 7).map(labels.weekdayShort)}
-        />
-      </div>
-    )
-  }
-
-  const blocksByDay = calendarSkeletonBlocks(range)
-
-  return (
-    <div
-      aria-busy="true"
-      className={CALENDAR_VIEW_CLASS}
-      data-calendar-mode={mode}
-      data-layout="calendar"
-      data-slot="collection-layout-fallback"
-    >
-      <CalendarTimeGridFrame
-        allDayLabel={calendar?.labels?.allDay}
-        dayNumberLabels={calendarDayNumberLabels(range, labels)}
-        gridLabel={labels.rangeTitle(range)}
-        hourLabels={CALENDAR_HOUR_LABELS}
-        range={range}
-        renderAllDayCell={(date) => (
-          <CalendarAllDayCellFrame date={date} key={calendarDateKey(date)} />
-        )}
-        renderDayColumn={(date) => {
-          const isToday = isSameCalendarDate(date, zonedNow.date)
-
-          return (
-            <CalendarDayColumnFrame
-              date={date}
-              headingLabel={labels.fullDate(date)}
-              isToday={isToday}
-              key={calendarDateKey(date)}
-            >
-              <CalendarSkeletonBlocks
-                blocks={blocksByDay.get(calendarDateKey(date)) ?? []}
-                {...labelProp(label)}
-              />
-              {isToday ? <CalendarNowLine minutes={zonedNow.minutes} /> : null}
-            </CalendarDayColumnFrame>
-          )
-        }}
-        timeZoneLabel={labels.timeZoneLabel(now)}
-        today={zonedNow.date}
-      />
     </div>
   )
 }

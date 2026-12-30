@@ -80,3 +80,8 @@ test('the dialogs of the sub-records are not in the first load', () => {
   expect(loadedFrom('record-dialog')).toEqual([])
   expect(loadedFrom('record-group')).toEqual([])
 })
+
+test('a screen without the data grid or the calendar loads neither', () => {
+  expect(loadedFrom('data-grid')).toEqual([])
+  expect(loadedFrom('calendar-view')).toEqual([])
+})

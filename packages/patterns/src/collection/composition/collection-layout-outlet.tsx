@@ -1,8 +1,6 @@
 import type { RowData } from '@tanstack/react-table'
 import { viewStatusLabels } from '@tc96/primitives/lib/vocabulary'
 import {
-  type ComponentType,
-  lazy,
   type ReactNode,
   Suspense,
   useCallback,
@@ -33,13 +31,7 @@ import {
   useReportCollectionLoading,
 } from './collection-layout-reloading'
 import { createKanbanColumns } from './kanban-columns'
-
-// `lazy` drops the generic signature of a layout, so the cast restores it for JSX.
-function lazyLayout<TComponent>(load: () => Promise<TComponent>): TComponent {
-  return lazy(async () => ({
-    default: (await load()) as unknown as ComponentType,
-  })) as unknown as TComponent
-}
+import { lazyLayout } from './lazy-layout'
 
 const CalendarView = lazyLayout(() =>
   import('../../calendar-view/composition/calendar-view/calendar-view').then(
