@@ -48,6 +48,7 @@ First load:
 - A screen downloads only what it draws (owner, 2026-12-30). What a definition does not declare, or what only a gesture opens, is reached by `import()`, never by a static import; `first-load.test.ts` walks the static imports of `composition/collection/collection.tsx` and lists what may not be there.
 - The two dialogs of the sub-records (`collection-sub-record-create-dialog.tsx`, `collection-sub-record-list-dialog.tsx`) load on demand through `onDemand` and `useOnDemand` (`layout-shared/hooks/use-on-demand.ts`): when the menu of the count opens, before an item is picked, and when the selection bar asks for the create dialog. Never with `lazy`: without a `Suspense` of its own a dialog would suspend the layout and show its skeleton.
 - The skeletons of the table, the list, the gallery and the kanban are in the first load, because they cost little; the data grid's and the calendar's (`composition/collection-data-grid-fallback.tsx`, `collection-calendar-fallback.tsx`) load beside their layout. Until then the grid shows the table skeleton of the same columns and the calendar plain skeleton rows, so the area is never empty.
+- A table that does not reorder its rows loads no drag library (`layout-shared/AGENTS.md`).
 
 Reporting:
 

@@ -455,9 +455,11 @@ const handles = (canvasElement: HTMLElement) =>
   })
 
 const focusFirstHandle = async (canvasElement: HTMLElement) => {
+  await waitFor(() =>
+    expect(handles(canvasElement)[0]).toHaveAttribute('aria-pressed', 'false'),
+  )
   const [first] = handles(canvasElement)
   if (!first) throw new Error('The grid has no handle.')
-  await waitFor(() => expect(first).toHaveAttribute('aria-pressed', 'false'))
   first.focus()
 }
 

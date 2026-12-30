@@ -7,6 +7,7 @@ import {
   type ReactNode,
   useCallback,
   useDeferredValue,
+  useEffect,
   useMemo,
   useState,
 } from 'react'
@@ -19,6 +20,7 @@ import type { DataGridTable } from '../../../data-grid/lib/data-grid-features'
 import type { DataTableRowDragAnnouncements } from '../../../data-table/data-table-types'
 import { useDataTable } from '../../../data-table/use-data-table'
 import type { KanbanColumnData } from '../../../kanban/types'
+import { rowDrag } from '../../../layout-shared/components/row-drag-part'
 import {
   SelectionActions,
   type SelectionActionsProp,
@@ -645,6 +647,9 @@ export function Collection<
     onAction !== undefined &&
     current.sort === null &&
     current.groupBy === null
+  useEffect(() => {
+    if (reorderable) rowDrag.request()
+  }, [reorderable])
   const recordLabelOf = useLatestCallback((id: string) => {
     const record = rows.find(
       (candidate) => String(recordField(candidate, keyField)) === id,

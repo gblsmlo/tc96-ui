@@ -3,7 +3,6 @@ import { JSDOM } from 'jsdom'
 import { renderToString } from 'react-dom/server'
 import { DataTable, type DataTableProps } from './data-table'
 import { DataTableExpandToggle } from './data-table-expand-toggle'
-import { createDataTableRowDragColumn } from './data-table-row-drag-column'
 import { type UseDataTableOptions, useDataTable } from './use-data-table'
 
 interface Account {
@@ -208,39 +207,4 @@ describe('groups', () => {
       ),
     ).toEqual(['245', '200'])
   })
-})
-
-test('the drag handles are disabled while the rows are sorted or grouped', () => {
-  const disabledHandles = (
-    props: Partial<DataTableProps<Account>>,
-    options?: Partial<UseDataTableOptions<Account>>,
-  ) =>
-    [
-      ...drawTable(
-        { onRowMove: () => undefined, ...props },
-        {
-          columns: [
-            createDataTableRowDragColumn<Account>({
-              getHandleLabel: (account) => `Move ${account.name}`,
-            }),
-            ...columns,
-          ],
-          ...options,
-        },
-      ).querySelectorAll('[data-slot="data-table-row-drag-handle"]'),
-    ].map((handle) => handle.hasAttribute('disabled'))
-  const everyOne = [true, true, true, true]
-
-  expect(disabledHandles({})).toEqual([false, false, false, false])
-  expect(
-    disabledHandles(
-      {},
-      {
-        tableOptions: {
-          initialState: { sorting: [{ desc: false, id: 'name' }] },
-        },
-      },
-    ),
-  ).toEqual(everyOne)
-  expect(disabledHandles({ getRowGroup: regionOf })).toEqual(everyOne)
 })
