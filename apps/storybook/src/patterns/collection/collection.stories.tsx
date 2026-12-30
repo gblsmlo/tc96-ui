@@ -318,7 +318,10 @@ const meta = preview.meta({
   },
   component: Collection<typeof entriesCollection, EntriesOptions>,
   decorators: [CollectionCanvas],
-  parameters: { controls: collectionControls, layout: 'padded' },
+  parameters: {
+    controls: collectionControls,
+    layout: 'padded',
+  },
   subcomponents: {
     CollectionSearchField,
     FilterCheckboxSubmenu,

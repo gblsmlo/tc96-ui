@@ -25,15 +25,15 @@ import { IconFrame } from '@tc96/primitives/icon-frame'
 import { Text } from '@tc96/primitives/text'
 import { useState } from 'react'
 import { propertyLabels } from '../../config/vocabulary.ts'
-import { DescriptionSegments } from '../collection/fixtures/description-segments'
+import { DescriptionSegments } from '../collection/collection-harness/description-segments'
 import {
   AssigneeField,
   DueField,
   PriorityField,
   StatusField,
-  type UpdateTask,
-} from '../collection/fixtures/task-fields'
-import { useTasks } from '../collection/fixtures/task-renderers'
+} from '../collection/collection-harness/task-columns'
+import { type UpdateTask } from '../collection/fixtures/task-fields'
+import { useTasks } from '../collection/collection-harness/use-tasks'
 import {
   createCollection,
   initialTasks,

@@ -37,7 +37,7 @@ interface BehaviorsArgs extends Required<MembersTableProps> {
 import {
   LEDGER_PAGE_SIZE,
   pagedLedgerStory,
-} from '../collection/fixtures/ledger.ts'
+} from '../collection/collection-harness/ledger.ts'
 
 const meta = preview.type<{ args: BehaviorsArgs }>().meta({
   args: {

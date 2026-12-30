@@ -412,7 +412,9 @@ const meta = preview.meta({
   },
   component: KanbanView<CollectionItem>,
   decorators: [KanbanCanvas],
-  parameters: { controls: kanbanControls },
+  parameters: {
+    controls: kanbanControls,
+  },
   render: function Render(args) {
     const [columns, setColumns] = useState(args.columns)
     return (

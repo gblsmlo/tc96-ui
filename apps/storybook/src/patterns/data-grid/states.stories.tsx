@@ -44,7 +44,9 @@ const meta = preview.meta({
     Omit<DataGridProps<GridItem>, 'table'>
   >,
   decorators: [DataGridCanvas],
-  parameters: { controls: dataGridControls },
+  parameters: {
+    controls: dataGridControls,
+  },
   render: function Render(args) {
     const [records, setRecords] = useState([...gridItems])
     const { table } = useDataGrid<GridItem>({

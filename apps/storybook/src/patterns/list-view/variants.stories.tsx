@@ -134,7 +134,9 @@ const meta = preview.meta({
   },
   component: ListView<Task>,
   decorators: [ListViewCanvas],
-  parameters: { controls: listViewControls },
+  parameters: {
+    controls: listViewControls,
+  },
   render: function Render(args) {
     const [tasks, setTasks] = useState(args.collection.records)
     const change = (id: string, next: TaskChange) =>

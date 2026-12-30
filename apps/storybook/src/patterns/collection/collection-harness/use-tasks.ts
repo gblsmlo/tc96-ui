@@ -1,6 +1,6 @@
 import { useCallback, useState } from 'react'
-import type { UpdateTask } from './task-fields'
-import { initialTasks, type Task } from './tasks'
+import type { UpdateTask } from '../fixtures/task-fields'
+import { initialTasks, type Task } from '../fixtures/tasks'
 
 export function useTasks(initial: readonly Task[] = initialTasks) {
   const [tasks, setTasks] = useState<Task[]>([...initial])

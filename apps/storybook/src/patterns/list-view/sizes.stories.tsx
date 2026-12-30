@@ -134,7 +134,9 @@ const meta = preview.meta({
   },
   component: ListView<Task>,
   decorators: [ListViewCanvas],
-  parameters: { controls: listViewControls },
+  parameters: {
+    controls: listViewControls,
+  },
   tags: ['!autodocs'],
   title: 'Patterns/ListView/Sizes',
 })

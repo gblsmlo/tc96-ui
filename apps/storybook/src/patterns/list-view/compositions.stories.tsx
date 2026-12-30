@@ -20,7 +20,9 @@ const meta = preview.meta({
   args: { collection: createCollection(initialTasks), grouping: null },
   component: ListView<Task>,
   decorators: [ListViewCanvas],
-  parameters: { controls: listViewControls },
+  parameters: {
+    controls: listViewControls,
+  },
   render: (args) => <ListView {...args} />,
   tags: ['!autodocs'],
   title: 'Patterns/ListView/Compositions',

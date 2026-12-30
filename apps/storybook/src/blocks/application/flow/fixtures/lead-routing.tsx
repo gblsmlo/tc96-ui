@@ -4,16 +4,16 @@ import {
   ListPlusIcon,
   UserPlusIcon,
 } from '@phosphor-icons/react'
+import type { FlowOwner } from '@tc96/blocks/application/flow/flow-1'
 import type {
   AssistantMessage,
   AssistantSuggestion,
   FlowConnection,
   FlowLogEntry,
-  FlowOwner,
   FlowStep,
   FlowStepStats,
   FlowStepType,
-} from '@tc96/blocks/application/flow/flow-1'
+} from '@tc96/patterns'
 import gmail from '@thesvg/icons/gmail'
 import googleCalendar from '@thesvg/icons/google-calendar'
 import mongodb from '@thesvg/icons/mongodb'

@@ -39,7 +39,10 @@ const meta = preview.meta({
   },
   component: FlowStepDock,
   decorators: [CanvasFrame],
-  parameters: { ...fullScreen, controls: stepDockControls },
+  parameters: {
+    ...fullScreen,
+    controls: stepDockControls,
+  },
   render: function Render({ onPick, ...args }) {
     const [steps, setSteps] = useState<readonly FlowStep[]>(leadRoutingSteps)
     const [connections, setConnections] = useState<readonly FlowConnection[]>(

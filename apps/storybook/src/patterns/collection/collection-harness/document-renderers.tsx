@@ -28,8 +28,12 @@ import {
 import { Separator } from '@tc96/primitives/separator'
 import { Text } from '@tc96/primitives/text'
 import { ptBRPropertyLabels } from '../../properties/properties-labels.ts'
-import { type DocumentRecord, formatCreatedAt, kindOptionOf } from './documents'
-import { people } from './tasks'
+import {
+  type DocumentRecord,
+  formatCreatedAt,
+  kindOptionOf,
+} from '../fixtures/documents'
+import { people } from '../fixtures/tasks'
 
 export interface DocumentActions {
   onArchive: (id: string) => void

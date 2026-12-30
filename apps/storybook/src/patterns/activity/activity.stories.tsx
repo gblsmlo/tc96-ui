@@ -63,7 +63,9 @@ const meta = preview.meta({
   },
   component: ActivityFeed,
   decorators: [ActivityCanvas],
-  parameters: { controls: activityControls },
+  parameters: {
+    controls: activityControls,
+  },
   subcomponents: {
     Activity,
     ActivityComment,

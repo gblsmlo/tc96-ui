@@ -52,7 +52,9 @@ const meta = preview.meta({
     Omit<DataTableProps<Task>, 'table'>
   >,
   decorators: [DataTableCanvas],
-  parameters: { controls: dataTableControls },
+  parameters: {
+    controls: dataTableControls,
+  },
   render: function Render(args) {
     const [tasks, setTasks] = useState(initialTasks)
     const columns = useMemo(

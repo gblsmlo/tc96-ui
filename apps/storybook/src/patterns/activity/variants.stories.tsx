@@ -27,7 +27,9 @@ const meta = preview.meta({
   },
   component: ActivityFeed,
   decorators: [ActivityCanvas],
-  parameters: { controls: activityControls },
+  parameters: {
+    controls: activityControls,
+  },
   render: function Render({ onValueChange, ...args }) {
     const [value, setValue] = useState(() => defaultActivityValue(args.schema))
     return (

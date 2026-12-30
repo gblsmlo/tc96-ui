@@ -1,7 +1,7 @@
 import { useCallback } from 'react'
 import { useMockedRecords } from '../../../mocks/mocked-records.ts'
-import type { UpdateTask } from './task-fields'
-import type { Task } from './tasks'
+import type { UpdateTask } from '../fixtures/task-fields'
+import type { Task } from '../fixtures/tasks'
 
 export const tasksPath = '/patterns/tasks'
 

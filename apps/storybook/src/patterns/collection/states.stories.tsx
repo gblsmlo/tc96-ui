@@ -312,7 +312,10 @@ const meta = preview.meta({
   },
   component: Collection<typeof entriesCollection, EntriesOptions>,
   decorators: [CollectionCanvas],
-  parameters: { controls: collectionControls, layout: 'padded' },
+  parameters: {
+    controls: collectionControls,
+    layout: 'padded',
+  },
   render: function Render(args) {
     const [period, setPeriod] = useState<CalendarViewMode>('month')
     return (

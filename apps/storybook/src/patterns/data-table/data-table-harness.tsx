@@ -42,11 +42,11 @@ import {
   LEDGER_PAGE_SIZE,
   type Transaction,
   useLedger,
-} from '../collection/fixtures/ledger.ts'
+} from '../collection/collection-harness/ledger.ts'
 import {
   type TaskSource,
   useMockedTasks,
-} from '../collection/fixtures/mocked-tasks.ts'
+} from '../collection/collection-harness/mocked-tasks.ts'
 import { actionBarPtBr } from '../action-bar/fixtures/action-bar-texts.ts'
 import {
   collectionToolbarPtBr,
@@ -62,7 +62,7 @@ import {
   dataTablePtBr,
 } from './fixtures/data-table-texts.ts'
 import { propertyLabels } from '../../config/vocabulary.ts'
-import { DescriptionSegments } from '../collection/fixtures/description-segments'
+import { DescriptionSegments } from '../collection/collection-harness/description-segments'
 import {
   AssigneeField,
   createDataTableColumns,
@@ -71,9 +71,9 @@ import {
   PriorityField,
   StatusField,
   taskTableAggregations,
-  type UpdateTask,
-} from '../collection/fixtures/task-fields'
-import { useTasks } from '../collection/fixtures/task-renderers'
+} from '../collection/collection-harness/task-columns'
+import { type UpdateTask } from '../collection/fixtures/task-fields'
+import { useTasks } from '../collection/collection-harness/use-tasks'
 import { initialTasks, type Task } from '../collection/fixtures/tasks'
 import {
   conditionLabels,

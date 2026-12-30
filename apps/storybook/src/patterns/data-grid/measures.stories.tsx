@@ -9,7 +9,7 @@ import {
   textStartOf,
 } from '../../test-utils/edges'
 import { metaComponent } from '../../test-utils/meta-component'
-import { tasksPath } from '../collection/fixtures/mocked-tasks.ts'
+import { tasksPath } from '../collection/collection-harness/mocked-tasks.ts'
 import { initialTasks } from '../collection/fixtures/tasks'
 import { LOAD_DELAY, loadingStory } from '../../mocks/mocked-records.ts'
 import { DataGridCanvas } from './data-grid-fixtures.tsx'

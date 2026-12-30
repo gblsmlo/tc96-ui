@@ -407,7 +407,10 @@ const meta = preview.meta({
   },
   component: Collection<typeof entriesCollection, EntriesOptions>,
   decorators: [CollectionCanvas],
-  parameters: { controls: collectionControls, layout: 'padded' },
+  parameters: {
+    controls: collectionControls,
+    layout: 'padded',
+  },
   render: function Render({ defaultState, onAction, onStateChange, ...args }) {
     const [state, setState] = useState<
       CollectionStateOf<typeof entriesCollection>

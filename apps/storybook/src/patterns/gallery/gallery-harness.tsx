@@ -25,13 +25,13 @@ import {
 import {
   type DocumentActions,
   renderDocumentCard,
-} from '../collection/fixtures/document-renderers'
+} from '../collection/collection-harness/document-renderers'
 import {
   createDocumentCollection,
   type DocumentRecord,
   initialDocuments,
 } from '../collection/fixtures/documents'
-import { RecordsPager } from '../collection/fixtures/records-pager'
+import { RecordsPager } from '../collection/collection-harness/records-pager'
 import { DOCUMENTS_PAGE_SIZE, documentsPath } from './gallery-fixtures'
 
 export interface GalleryStoryArgs {

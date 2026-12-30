@@ -1,5 +1,3 @@
-import { calendarDateKey } from '@tc96/core/helpers/calendar-date'
-import { toZonedDateTime } from '@tc96/core/helpers/zoned-date-time'
 import {
   createSelectColumn,
   type DataGridColumnDef,
@@ -8,7 +6,6 @@ import {
   type DataTableColumnMeta,
   DateProperty,
   PersonProperty,
-  type PersonPropertyOption,
   SelectProperty,
   TextProperty,
 } from '@tc96/patterns'
@@ -18,17 +15,19 @@ import {
   isPriority,
   isStatus,
   NOW,
-  people,
   priorityOptions,
   statusOptions,
   type Task,
   TIME_ZONE,
-} from './tasks'
+} from '../fixtures/tasks'
 import { propertyLabels } from '../../../config/vocabulary.ts'
 import { dataGridSelectColumnPtBr } from '../../data-grid/fixtures/data-grid-texts.ts'
-
-export type TaskChange = Partial<Omit<Task, 'id'>>
-export type UpdateTask = (id: string, change: TaskChange) => void
+import {
+  dueOf,
+  moveDue,
+  personOptions,
+  type UpdateTask,
+} from '../fixtures/task-fields'
 
 export function StatusField({
   onChange,
@@ -51,14 +50,6 @@ export function StatusField({
     />
   )
 }
-
-export const personOptions: readonly PersonPropertyOption[] = people.map(
-  (person) => ({
-    fallback: person.initials,
-    label: person.name,
-    value: person.id,
-  }),
-)
 
 export function AssigneeField({
   avatarSize,
@@ -85,20 +76,6 @@ export function AssigneeField({
       variant={variant}
     />
   )
-}
-
-export const dayKey = (iso: string) =>
-  calendarDateKey(toZonedDateTime(new Date(iso), TIME_ZONE).date)
-
-export const dueOf = (task: Task) => task.end ?? task.start
-
-export const moveDue = (task: Task, picked: string): TaskChange => {
-  const delta =
-    Date.parse(`${dayKey(picked)}T00:00:00Z`) -
-    Date.parse(`${dayKey(dueOf(task))}T00:00:00Z`)
-  const shift = (iso: string) => new Date(Date.parse(iso) + delta).toISOString()
-
-  return { end: task.end ? shift(task.end) : null, start: shift(task.start) }
 }
 
 export function DueField({

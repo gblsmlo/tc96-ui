@@ -34,7 +34,10 @@ const meta = preview.meta({
   },
   component: FlowCanvas,
   decorators: [CanvasFrame],
-  parameters: { ...fullScreen, controls: flowCanvasControls },
+  parameters: {
+    ...fullScreen,
+    controls: flowCanvasControls,
+  },
   render: function Render(args) {
     const [steps, setSteps] = useState(args.steps)
     const [connections, setConnections] = useState(args.connections)

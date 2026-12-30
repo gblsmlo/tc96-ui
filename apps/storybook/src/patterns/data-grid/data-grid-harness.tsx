@@ -29,11 +29,11 @@ import {
   LEDGER_PAGE_SIZE,
   type Transaction,
   useLedger,
-} from '../collection/fixtures/ledger.ts'
+} from '../collection/collection-harness/ledger.ts'
 import {
   type TaskSource,
   useMockedTasks,
-} from '../collection/fixtures/mocked-tasks.ts'
+} from '../collection/collection-harness/mocked-tasks.ts'
 import { actionBarPtBr } from '../action-bar/fixtures/action-bar-texts.ts'
 import {
   dataGridPaginationPtBr,
@@ -41,8 +41,8 @@ import {
   dataGridSelectColumnPtBr,
 } from './fixtures/data-grid-texts.ts'
 import { propertyLabels } from '../../config/vocabulary.ts'
-import { createDataGridColumns } from '../collection/fixtures/task-fields'
-import { useTasks } from '../collection/fixtures/task-renderers'
+import { createDataGridColumns } from '../collection/collection-harness/task-columns'
+import { useTasks } from '../collection/collection-harness/use-tasks'
 import { initialTasks, people, type Task } from '../collection/fixtures/tasks'
 import {
   conditionLabels,
