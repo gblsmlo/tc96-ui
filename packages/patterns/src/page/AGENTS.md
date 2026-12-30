@@ -33,6 +33,7 @@ Everything imported is a primitive (`scroll-area`) and `@tc96/utils`. No import 
 - `SingleShell` is an `article` named by `aria-label` that takes the height its parent leaves, so an app puts no element around it. It can sit in the `PageFrame` a route draws: its own frame then fills the content of that one, with the same measures. It stacks the children of `sidebar` 8px apart, so a page passes the groups with no wrapper.
 - `SingleShell` defaults `headerSpan` to `content`, unlike `PageFrame`, so the sidebar of a record starts at the top. It passes `sidebarWhenNarrow` on to `PageFrame`, which owns the default.
 - `SingleShell` keeps 40px (`gap-x-10`, its page padding) between the body and the sidebar, and `PageFrame` keeps 16px (owner, 2026-12-27). A narrower body was measured and rejected: with 1024px of page the body already is below its maximum, so the space stayed at 16px. The gap is the minimum: a page wider than the container minimum leaves more.
+- Without `sidebar`, `SingleShell` centers the header, the body and the footer in one column as wide as the body (42rem), so the end of the header stays over the text. The play `Body Takes The Width Of An Absent Sidebar` guards it.
 - The `SingleShell` container is between 73.5rem and 90rem because 73.5rem holds the 42rem body, the 24rem sidebar, the gap and the padding.
 
 ## Styling
