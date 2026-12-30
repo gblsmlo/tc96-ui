@@ -1,7 +1,7 @@
 ---
 title: Blocks
 kind: foundation
-version: 2.14.0
+version: 2.15.0
 description: "What a block is, how it is named, when a new number is born, where it lives, what it promises and what a consumer may change, with the BLOCK-* rules. Read before adding, renaming, splitting or reviewing a block."
 origin: tc96-ui
 local-changes: []
@@ -37,7 +37,9 @@ does this piece work", and has no entity.
 |---|---|---|---|
 | Primitive | no | dependency | `Button` |
 | Pattern | no | dependency | `Collection` |
-| Block | yes | source, copied | `Tasks2` |
+| Block | yes | dependency, in a published category; source, copied, in the others | `Tasks2` |
+
+The project says which categories are published.
 
 - **`BLOCK-01` One use case.** A block renders one entity for one use, with its
   real fields, texts and actions.
@@ -108,7 +110,8 @@ A name is a group and a number: `Tasks2`, `RecordDialogTasks1`.
   may have an index, so its blocks are also imported from the category: Summary has
   one. Records has one per kind, such as `records/record-dialog`, with the blocks of
   every subject. In an app, `tc96 add` writes it with the blocks installed there,
-  and no other. A block never imports an index.
+  and no other. In the package, an index is the only way in: a block has no path of
+  its own, and no index holds every category. A block never imports an index.
 - **`BLOCK-25` A category says what the block is for.** A block has one category,
   from the list the project registers. A category enters the list with its first
   block. A business domain (finance, legal) is a label of the catalog entry, never
@@ -159,15 +162,26 @@ A name is a group and a number: `Tasks2`, `RecordDialogTasks1`.
 
 ## 6. What the consumer changes
 
-The copy belongs to the consumer. The dependency belongs to the library, which
-is how a fix reaches every app.
+The dependency belongs to the library, which is how a fix reaches every app. A
+copy belongs to the consumer.
 
 - **`BLOCK-16` Three ways to change a pattern's props, in this order.**
   1. The props of the block.
   2. The definition or the schema the block accepts, when it has one.
-  3. The copied file: the props the block passes to the pattern.
+  3. In a copied block, the file: the props the block passes to the pattern. A
+     published block has no file to edit: what is missing becomes a prop here, and
+     until then the app composes the patterns itself.
 - **`BLOCK-17` The call to the pattern is easy to find.** The main file of a
   block mounts its patterns directly, so the third way is an edit in one file.
+- **`BLOCK-29` A published block is public API.** Its name, its props, the keys of
+  its labels and the ids of its schema. To change or remove one is a breaking
+  change, with a changeset and a line in the migration guide that has the old and
+  the new.
+- **`BLOCK-30` A heavy dependency has its own entry.** A heavy library that only
+  some blocks need, such as the one of a collaborative editor, and that the package
+  does not have yet, is an optional peer. The blocks that need it have an entry
+  apart, so an app without it never resolves it. A light one, such as a form
+  library, is a common dependency.
 
 ## 7. Files and stories
 
@@ -184,7 +198,8 @@ is how a fix reaches every app.
   prove those. A story of a layout stays out of the sidebar.
 - **`BLOCK-21` A block enters or leaves whole.** Its catalog
   entry, story, composition graph and public names change together. A renamed or
-  split item answers its old name with the new one.
+  split item answers its old name with the new one: the CLI for a copied block, the
+  migration guide for a published one.
 
 ## 8. Exceptions
 
@@ -193,6 +208,11 @@ is how a fix reaches every app.
   none.
 
 ## 9. History
+
+### 2.15.0
+
+By ADR 0044, a block may be a dependency: the table of section 1, `BLOCK-16`,
+`BLOCK-21` and `BLOCK-24` follow, and `BLOCK-29` and `BLOCK-30` are new.
 
 ### 2.14.0
 

@@ -238,11 +238,10 @@ export type RecordGroupDefinition =
 
 export type RecordGroupDisplay = RecordGroupDefinition['display']
 
-declare const recordGroupSchemaBrand: unique symbol
-
+// A `unique symbol` key fails with TS4023 in the .d.ts of a schema that spreads another.
 export type RecordGroupSchema<
   D extends RecordGroupDefinition = RecordGroupDefinition,
-> = D & { readonly [recordGroupSchemaBrand]?: true }
+> = D & { readonly '~recordGroupSchema'?: true }
 
 export interface RecordGroupBadgeValue {
   readonly label: string

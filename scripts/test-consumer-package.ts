@@ -3,8 +3,9 @@ import { existsSync } from 'node:fs'
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
+import { gzipSync } from 'node:zlib'
 import { json, packUi, run, saveReport } from './consumer'
-import { uiDist } from './ui-package'
+import { publishedBlocks, uiDist } from './ui-package'
 
 // INV-4 of ADR 0016: the packed @tc96/ui installs, typechecks and bundles in
 // an app outside the monorepo, importing every kind of entry.
@@ -174,6 +175,74 @@ if (buttonFromWeb > buttonFromSubpath * 1.1 || buttonFromWeb * 20 > everything)
   throw new Error(
     `Importing Button from @tc96/ui/web does not tree-shake: ${JSON.stringify(sizes)}`,
   )
+
+// Importing one block from an index leaves out the other blocks and the heavy
+// libraries only they, or other patterns, use (BLOCK-30, ADR 0044). The limits
+// are gzip KB without React, about 10% over what the block weighs.
+const heavyPackages =
+  /node_modules\/(platejs|@platejs\/[^/]+|slate[^/]*|yjs|y-protocols|@xyflow\/[^/]+)\//
+const blockBundles: Record<string, { source: string; limit: number }> = {
+  'login-block': {
+    source: "export { Login6 } from '@tc96/ui/web/blocks/auth'",
+    limit: 50,
+  },
+  'dialog-block': {
+    source:
+      "export { RecordDialogTasks1 } from '@tc96/ui/web/blocks/records/record-dialog'",
+    limit: 400,
+  },
+  'page-block': {
+    source:
+      "export { RecordSingleLegal1 } from '@tc96/ui/web/blocks/records/record-single'",
+    limit: 470,
+  },
+}
+const blockSizes: Record<string, number> = {}
+for (const [name, { limit, source }] of Object.entries(blockBundles)) {
+  await writeFile(join(root, `src/${name}.ts`), `${source}\n`)
+  run(
+    [
+      'bun',
+      'build',
+      `src/${name}.ts`,
+      '--outdir',
+      'dist/blocks',
+      '--target',
+      'browser',
+      '--minify',
+      '--production',
+      '--external',
+      'react',
+      '--external',
+      'react-dom',
+      `--metafile=dist/blocks/${name}.json`,
+    ],
+    root,
+  )
+  const { outputs } = JSON.parse(
+    await readFile(join(root, `dist/blocks/${name}.json`), 'utf8'),
+  ) as {
+    outputs: Record<
+      string,
+      { inputs: Record<string, { bytesInOutput: number }> }
+    >
+  }
+  const heavy = Object.values(outputs)
+    .flatMap(({ inputs }) => Object.entries(inputs))
+    .filter(
+      ([path, { bytesInOutput }]) => bytesInOutput && heavyPackages.test(path),
+    )
+    .map(([path]) => path)
+  if (heavy.length)
+    throw new Error(`${source} bundles ${heavy.slice(0, 3).join(', ')}`)
+  const size = Math.round(
+    gzipSync(await readFile(join(root, `dist/blocks/${name}.js`))).length /
+      1024,
+  )
+  blockSizes[name] = size
+  if (size > limit)
+    throw new Error(`${source} weighs ${size} KB gzip, over ${limit} KB`)
+}
 const styles = existsSync(join(root, 'dist/main.css'))
   ? await readFile(join(root, 'dist/main.css'), 'utf8')
   : ''
@@ -193,6 +262,7 @@ const report = {
   consumer: root,
   bundle: { js: bundle.length, css: styles.length },
   treeShaking: sizes,
+  blocks: { indexes: publishedBlocks.length, gzipKb: blockSizes },
 }
 await saveReport('consumer-package', report)
 console.log(report)
