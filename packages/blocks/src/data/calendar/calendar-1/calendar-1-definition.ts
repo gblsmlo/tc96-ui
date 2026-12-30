@@ -1,4 +1,10 @@
 import {
+  emptyValueLabels,
+  eventCalendarLabels,
+  propertyLabels,
+  statusLabels,
+} from '@tc96/core/vocabulary'
+import {
   collectionType,
   defineCollection,
 } from '@tc96/patterns/collection/core'
@@ -6,8 +12,8 @@ import type { CalendarRecord, CalendarReschedule, CalendarSlot } from './types'
 
 const kindLabels = {
   appointment: 'Appointment',
-  deadline: 'Due date',
-  due: 'Payment due',
+  deadline: propertyLabels.dueDate,
+  due: propertyLabels.due,
   task: 'Task',
 } as const
 
@@ -17,11 +23,7 @@ const modalityLabels = {
   video: 'Video call',
 } as const
 
-const calendarLabels = {
-  appointments: 'Appointments',
-  personal: 'Personal',
-  sales: 'Sales',
-} as const
+const locationLabel = 'Location'
 
 export const calendar1Definition = defineCollection({
   key: 'calendar',
@@ -132,9 +134,9 @@ export const calendar1Definition = defineCollection({
       title: 'Title',
       modality: 'Format',
       when: 'When',
-      location: 'Location',
+      location: locationLabel,
       kind: 'Type',
-      owner: 'Owner',
+      owner: propertyLabels.owner,
     },
     sorts: {
       when: 'When',
@@ -145,13 +147,13 @@ export const calendar1Definition = defineCollection({
     filters: {
       kind: 'Type',
       modality: 'Format',
-      owner: 'Owner',
-      calendar: 'Calendar',
+      owner: propertyLabels.owner,
+      calendar: propertyLabels.calendar,
     },
     options: {
       kind: kindLabels,
       modality: modalityLabels,
-      calendar: calendarLabels,
+      calendar: eventCalendarLabels,
     },
     anyValue: {
       kind: 'All',
@@ -164,14 +166,14 @@ export const calendar1Definition = defineCollection({
       day: 'Day',
       kind: 'Type',
       modality: 'Format',
-      owner: 'Owner',
-      calendar: 'Calendar',
+      owner: propertyLabels.owner,
+      calendar: propertyLabels.calendar,
     },
   },
   texts: {
     allDay: 'All day',
-    calendars: calendarLabels,
-    completedCaption: 'Done',
+    calendars: eventCalendarLabels,
+    completedCaption: statusLabels.done,
     create: 'New appointment',
     display: 'View',
     empty: 'Nothing on the calendar in this period.',
@@ -183,7 +185,7 @@ export const calendar1Definition = defineCollection({
     loading: 'Loading appointments',
     modalities: modalityLabels,
     next: 'Next period',
-    noLocation: 'No location',
+    noLocation: emptyValueLabels.display(locationLabel),
     openRecord: 'Open details: {label}',
     period: 'Period',
     periods: { day: 'Day', month: 'Month', week: 'Week' },

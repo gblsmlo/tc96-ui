@@ -1,3 +1,4 @@
+import { propertyLabels } from '@tc96/core/vocabulary'
 import {
   collectionType,
   defineCollection,
@@ -10,8 +11,8 @@ import {
 import type { CrmLeadRow, CrmLeadsRelatedKind } from './types'
 
 const fieldLabels = {
-  stage: 'Stage',
-  owner: 'Owner',
+  stage: propertyLabels.stage,
+  owner: propertyLabels.owner,
   origin: 'Source',
 } as const
 
@@ -117,7 +118,7 @@ export const crm2Definition = defineCollection({
       closeDate: 'Close date',
       value: 'Amount',
       nextAction: 'Next action',
-      nextActionAt: 'Due date',
+      nextActionAt: propertyLabels.dueDate,
     },
     sorts: {
       created: 'Creation',
@@ -126,7 +127,11 @@ export const crm2Definition = defineCollection({
       'close-date': 'Close date',
       value: 'Amount',
     },
-    filters: { ...fieldLabels, tags: 'Tags', archived: 'Archived' },
+    filters: {
+      ...fieldLabels,
+      tags: propertyLabels.tags,
+      archived: 'Archived',
+    },
     options: {
       origin: {
         referral: 'Referral',

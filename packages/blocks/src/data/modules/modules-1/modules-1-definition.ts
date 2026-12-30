@@ -1,3 +1,4 @@
+import { propertyLabels, statusLabels } from '@tc96/core/vocabulary'
 import {
   collectionType,
   defineCollection,
@@ -9,7 +10,7 @@ const columnLabels = {
   module: 'Module',
   progress: 'Progress',
   window: 'Window',
-  status: 'Status',
+  status: propertyLabels.status,
 }
 
 export const modules1Definition = defineCollection({
@@ -67,10 +68,10 @@ export const modules1Definition = defineCollection({
     filters: { status: columnLabels.status },
     options: {
       status: {
-        'in-progress': 'In progress',
+        'in-progress': statusLabels['in-progress'],
         planned: 'Planned',
-        backlog: 'Backlog',
-        done: 'Done',
+        backlog: statusLabels.backlog,
+        done: statusLabels.done,
       },
     },
     anyValue: { status: 'All' },

@@ -1,4 +1,4 @@
-import { stateLabels } from '@tc96/core/vocabulary'
+import { propertyLabels, stateLabels } from '@tc96/core/vocabulary'
 import {
   collectionType,
   defineCollection,
@@ -13,7 +13,7 @@ import type { Campaign } from './types'
 
 const columnLabels = {
   campaign: 'Campaign',
-  status: 'Status',
+  status: propertyLabels.status,
   objective: 'Objective',
   spend: 'Amount spent',
   impressions: 'Impressions',
@@ -158,7 +158,7 @@ export const campaigns1Definition = defineCollection({
     },
     options: {
       status: {
-        active: 'Active',
+        active: stateLabels.active,
         learning: 'Learning',
         paused: stateLabels.paused,
         ended: 'Ended',

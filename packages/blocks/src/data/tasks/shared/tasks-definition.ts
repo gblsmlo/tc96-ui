@@ -1,4 +1,9 @@
 import {
+  priorityLabels,
+  propertyLabels,
+  statusLabels,
+} from '@tc96/core/vocabulary'
+import {
   collectionType,
   defineCollection,
 } from '@tc96/patterns/collection/core'
@@ -11,28 +16,20 @@ import {
 } from './options'
 import type { TasksRow } from './types'
 
-const statusLabels = {
-  todo: 'To do',
-  'in-progress': 'In progress',
-  done: 'Done',
-  canceled: 'Canceled',
-} as const
-
-const priorityLabels = {
-  urgent: 'Urgent',
-  high: 'High',
-  medium: 'Medium',
-  low: 'Low',
-  none: 'No priority',
+const taskStatusLabels = {
+  todo: statusLabels.todo,
+  'in-progress': statusLabels['in-progress'],
+  done: statusLabels.done,
+  canceled: statusLabels.canceled,
 } as const
 
 const fieldLabels = {
   assignees: 'Assignees',
   due: 'Due date',
-  status: 'Status',
+  status: propertyLabels.status,
   kind: 'Project',
-  priority: 'Priority',
-  tags: 'Tags',
+  priority: propertyLabels.priority,
+  tags: propertyLabels.tags,
 } as const
 
 export const tasksDefinition = defineCollection({
@@ -165,28 +162,32 @@ export const tasksDefinition = defineCollection({
     sorts: {
       due: 'Due date',
       updated: 'Updated',
-      priority: 'Priority',
+      priority: propertyLabels.priority,
       title: 'Title',
       kind: 'Project',
     },
     filters: {
-      status: 'Status',
-      priority: 'Priority',
+      status: propertyLabels.status,
+      priority: propertyLabels.priority,
       assignee: 'Owner',
       kind: 'Project',
     },
-    options: { status: statusLabels, priority: priorityLabels },
+    options: { status: taskStatusLabels, priority: priorityLabels },
     anyValue: {
       status: 'All',
       priority: 'All',
       assignee: 'All',
       kind: 'All',
     },
-    groupings: { priority: 'Priority', status: 'Status', kind: 'Project' },
+    groupings: {
+      priority: propertyLabels.priority,
+      status: propertyLabels.status,
+      kind: 'Project',
+    },
     actions: {
       complete: 'Complete',
-      status: 'Status',
-      priority: 'Priority',
+      status: propertyLabels.status,
+      priority: propertyLabels.priority,
       kind: 'Project',
       assignees: 'Assignees',
       delete: 'Delete',

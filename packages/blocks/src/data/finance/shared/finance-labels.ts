@@ -1,3 +1,13 @@
+import {
+  accountRoleLabels,
+  accountTypeLabels,
+  emptyValueLabels,
+  paymentMethodLabels,
+  priorityLabels,
+  propertyLabels,
+  stateLabels,
+  statusLabels,
+} from '@tc96/core/vocabulary'
 import type { FinanceInvoiceState } from './finance-invoices'
 import type {
   FinanceAccountType,
@@ -12,53 +22,46 @@ import type {
 } from './types'
 
 export const financeTerms = {
-  account: 'Account',
-  amount: 'Amount',
-  balance: 'Balance',
-  case: 'Case or lawsuit',
-  category: 'Category',
-  charge: 'Charge',
-  client: 'Client',
-  counterpartAccount: 'Counterpart account',
-  date: 'Date',
-  due: 'Payment due',
-  entryKind: 'Entry type',
-  feeType: 'Fee type',
-  id: 'ID',
-  method: 'Payment method',
-  noAccount: 'No account',
-  noCategory: 'No category',
-  noCharge: 'No charge',
-  owner: 'Owner',
-  status: 'Status',
-  type: 'Type',
-  unassigned: 'No owner',
+  account: propertyLabels.account,
+  amount: propertyLabels.amount,
+  balance: propertyLabels.balance,
+  case: propertyLabels.case,
+  category: propertyLabels.category,
+  charge: propertyLabels.charge,
+  client: propertyLabels.client,
+  counterpartAccount: accountRoleLabels.counterpart(propertyLabels.account),
+  date: propertyLabels.schedule,
+  due: propertyLabels.due,
+  entryKind: propertyLabels.entryKind,
+  feeType: propertyLabels.feeType,
+  id: propertyLabels.id,
+  method: propertyLabels.method,
+  noAccount: emptyValueLabels.display(propertyLabels.account),
+  noCategory: emptyValueLabels.display(propertyLabels.category),
+  noCharge: emptyValueLabels.display(propertyLabels.charge),
+  owner: propertyLabels.owner,
+  status: propertyLabels.status,
+  type: propertyLabels.type,
+  unassigned: emptyValueLabels.display(propertyLabels.owner),
 } as const
 
 export const financeStateLabels = {
-  canceled: 'Canceled',
-  failed: 'Failed',
-  open: 'Open',
-  overdue: 'Overdue',
-  paid: 'Paid',
-  paused: 'Paused',
-  pending: 'Pending',
-  refunded: 'Refunded',
-  renegotiated: 'Renegotiated',
+  canceled: statusLabels.canceled,
+  failed: stateLabels.failed,
+  open: stateLabels.open,
+  overdue: stateLabels.overdue,
+  paid: stateLabels.paid,
+  paused: stateLabels.paused,
+  pending: stateLabels.pending,
+  refunded: stateLabels.refunded,
+  renegotiated: stateLabels.renegotiated,
 } as const
 
-export const financeAccountTypeLabels = {
-  bank: 'Bank',
-  cash: 'Cash',
-  credit_card: 'Credit card',
-  other: 'Other',
-} as const satisfies Record<FinanceAccountType, string>
+export const financeAccountTypeLabels: Record<FinanceAccountType, string> =
+  accountTypeLabels
 
-export const financePaymentMethodLabels = {
-  boleto: 'Boleto',
-  card: 'Card',
-  pix: 'Pix',
-} as const satisfies Record<FinancePaymentMethod, string>
+export const financePaymentMethodLabels: Record<FinancePaymentMethod, string> =
+  paymentMethodLabels
 
 /** Texts every finance definition carries, merged into its `texts`. */
 export const financeTexts = {
@@ -127,22 +130,16 @@ export const financeLabels = {
   types: Record<FinanceEntryType, string>
 }
 
-/** The property labels and the priority labels of the wishlist (`finance-13`), repeated from the vocabulary. */
+/** The property labels and the priority labels of the wishlist (`finance-13`). */
 export const financeWishTerms = {
-  priorities: {
-    urgent: 'Urgent',
-    high: 'High',
-    medium: 'Medium',
-    low: 'Low',
-    none: 'No priority',
-  },
-  priority: 'Priority',
-  stage: 'Stage',
+  priorities: priorityLabels,
+  priority: propertyLabels.priority,
+  stage: propertyLabels.stage,
 } as const
 
-/** The states of a card invoice (`finance-8`, `finance-9`). Open, closed, paid and overdue repeat the vocabulary; an invoice not yet open and one paid in part have no word there. */
+/** The states of a card invoice (`finance-8`, `finance-9`). An invoice not yet open and one paid in part have no word in the vocabulary. */
 export const financeInvoiceStateLabels = {
-  closed: 'Closed',
+  closed: stateLabels.closed,
   future: 'Upcoming',
   open: financeStateLabels.open,
   overdue: financeStateLabels.overdue,

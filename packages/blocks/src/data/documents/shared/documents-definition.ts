@@ -1,3 +1,4 @@
+import { propertyLabels } from '@tc96/core/vocabulary'
 import {
   collectionType,
   defineCollection,
@@ -20,11 +21,11 @@ const typeLabels = {
 
 const columnLabels = {
   access: 'Visibility',
-  createdAt: 'Created',
+  createdAt: propertyLabels.createdAt,
   createdBy: 'Created by',
   name: 'Name',
   size: 'Size',
-  type: 'Type',
+  type: propertyLabels.type,
 } as const
 
 export const documentsDefinition = defineCollection({
@@ -103,10 +104,10 @@ export const documentsDefinition = defineCollection({
       name: 'Name',
       oldest: 'Oldest',
     },
-    filters: { type: 'Type', creator: 'Created by' },
+    filters: { type: propertyLabels.type, creator: 'Created by' },
     options: { type: typeLabels },
     anyValue: { creator: 'All' },
-    groupings: { pinned: 'Pinned', type: 'Type' },
+    groupings: { pinned: 'Pinned', type: propertyLabels.type },
     actions: {
       open: 'Open',
       rename: 'Rename',

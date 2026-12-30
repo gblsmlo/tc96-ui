@@ -1,3 +1,4 @@
+import { propertyLabels, stateLabels } from '@tc96/core/vocabulary'
 import {
   collectionType,
   defineCollection,
@@ -42,15 +43,19 @@ export const inventory1Definition = defineCollection({
   labels: {
     columns: {
       product: 'Product',
-      category: 'Category',
+      category: propertyLabels.category,
       price: 'Price',
       stock: 'Stock',
-      status: 'Status',
+      status: propertyLabels.status,
       visible: 'Visible',
     },
-    filters: { status: 'Status' },
+    filters: { status: propertyLabels.status },
     options: {
-      status: { active: 'Active', draft: 'Draft', archived: 'Archived' },
+      status: {
+        active: stateLabels.active,
+        draft: stateLabels.draft,
+        archived: 'Archived',
+      },
     },
     anyValue: { status: 'All' },
     actions: {

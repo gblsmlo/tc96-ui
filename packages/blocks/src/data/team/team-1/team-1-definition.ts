@@ -1,4 +1,8 @@
-import { stateLabels } from '@tc96/core/vocabulary'
+import {
+  priorityLabels,
+  propertyLabels,
+  stateLabels,
+} from '@tc96/core/vocabulary'
 import {
   collectionType,
   defineCollection,
@@ -63,7 +67,7 @@ export const team1Definition = defineCollection({
       rating: 'Rating',
       lastSeen: 'Last seen',
       activity: 'Activity',
-      priority: 'Priority',
+      priority: propertyLabels.priority,
       location: 'Location',
       joined: 'Joined',
     },
@@ -93,10 +97,10 @@ export const team1Definition = defineCollection({
       online: stateLabels.online,
     },
     priorities: {
-      high: 'High',
-      low: 'Low',
-      medium: 'Medium',
-      urgent: 'Urgent',
+      high: priorityLabels.high,
+      low: priorityLabels.low,
+      medium: priorityLabels.medium,
+      urgent: priorityLabels.urgent,
     },
     rating: 'Rated {rating} of 5',
     teamMembers: 'People on the {team} team',
