@@ -40,14 +40,17 @@ export interface PersonPropertyProps<TValue extends string = string> {
   value: TValue | null
   options: readonly PersonPropertyOption<TValue>[]
   action?: (value: TValue, context: PersonPropertyActionContext<TValue>) => void
+  /** Prefixes the name of the person in the accessible name. */
   ariaLabel?: string
-  /** Size of the avatar in the value. Without it, 16px, as the icons of the other properties. */
+  /** Size of the avatar in the value. Without it, 16px, as the icons of the other properties. A size above `sm` (24px) does not fit the surface. */
   avatarSize?: PersonAvatarSize
   className?: string
   disabled?: boolean
   display?: 'avatar' | 'full'
   dropdownPlacement?: PropertySelectDropdownPlacement
+  /** Shown and named while no one is set. */
   placeholder?: string
+  /** Keeps the look, with no list to open. */
   readOnly?: boolean
   variant?: PropertyVariant
   onValueChange?: (value: TValue) => void

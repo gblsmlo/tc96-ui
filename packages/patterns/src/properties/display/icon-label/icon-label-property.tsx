@@ -15,13 +15,17 @@ import {
 
 export interface IconLabelPropertyProps {
   label: ReactNode
+  /** Prefixes the label in the accessible name. Without it, the surface is unnamed. */
   ariaLabel?: string
   className?: string
   icon?: PropertyIcon
   iconClassName?: string
+  /** Drawn before the icon. */
   leading?: ReactNode
+  /** The empty look. */
   muted?: boolean
   render?: PropertySurfaceProps['render']
+  /** Drawn after the label. */
   trailing?: ReactNode
   /** `hover` hides `trailing` until the property is hovered or focused by keyboard; a touch screen always shows it. By default `hover` on `plain` and `always` on `badge`. */
   trailingVisibility?: PropertyTrailingVisibility

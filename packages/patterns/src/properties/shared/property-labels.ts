@@ -5,8 +5,11 @@ export interface DatePropertyLabels {
 
 export interface DateRangePropertyLabels {
   clear: string
+  /** Label while neither end is set. */
   fallback: string
+  /** Word before a start with no end. */
   from: string
+  /** Word before an end with no start. */
   until: string
 }
 
@@ -48,21 +51,27 @@ export interface SelectPropertyLabels {
   /** Command under a searchable list that creates an option. */
   create?: string
   empty: string
+  /** Label of the option `allowEmpty` adds. */
   emptyOption: string
+  /** Text of a value no option declares. */
   fallback: string
   search: string
 }
 
 export interface TextPropertyLabels {
   copy: string
+  /** Text while the value is empty. */
   fallback: string
   /** Names the link of a web address. */
   open: string
+  /** Names the add button; defaults to `fallback`. */
   add?: string
+  /** Placeholder of the field; defaults to `fallback`. */
   inputPlaceholder?: string
 }
 
 export interface PropertyEntryListLabels {
+  /** Names the add trigger and its popup. */
   add: string
   addAnother: string
   duplicate: string
@@ -71,12 +80,14 @@ export interface PropertyEntryListLabels {
   remove: string
   removeEntry: (entry: string) => string
   save: string
+  /** Shown in the empty fields of the popup. */
   inputPlaceholder?: string
 }
 
 export type EmailPropertyLabels = PropertyEntryListLabels
 
 export interface PhoneInputLabels {
+  /** Names the country trigger, before `: <country>`. */
   country: string
   countryEmpty: string
   countryList: string
@@ -89,18 +100,25 @@ export interface PhonePropertyLabels
 }
 
 export interface PeoplePropertyLabels {
+  /** Names the add button once someone is applied. */
   add: string
   count: (count: number) => string
+  /** Message of the open list with no option. */
   empty: string
+  /** Status line at the top of the open list while loading. */
   loading: string
+  /** Names each remove button, before the name of its person. */
   remove: string
 }
 
 export interface TagsPropertyLabels {
+  /** Text of the empty add chip and name of the `+` chip. */
   add: string
   count: (count: number) => string
+  /** Message of an open list with no option. */
   empty: string
   loading: string
+  /** Starts the name of each remove button, before the tag label. */
   remove: string
 }
 
@@ -117,6 +135,7 @@ export interface PropertyCollectionLabels {
   error: string
   loading: string
   retry: string
+  /** Accessible name of the menu trigger. */
   trigger: string
 }
 

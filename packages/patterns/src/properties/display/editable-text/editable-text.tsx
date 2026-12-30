@@ -11,10 +11,13 @@ export interface EditableTextProps {
   autoFocus?: boolean
   className?: string
   emptyValue?: string
+  /** Renders a `textarea` that wraps, where Enter adds a line. */
   multiline?: boolean
   placeholder?: string
+  /** Renders the value as text, with no field. */
   readOnly?: boolean
   revertWhenEmpty?: boolean
+  /** Text scale. */
   size?: EditableTextSize
   type?: 'email' | 'text'
   value: string | null

@@ -30,12 +30,16 @@ export interface PropertyCollectionItem {
 
 export interface PropertyCollectionProps {
   items: readonly PropertyCollectionItem[]
+  /** Names the `fieldset`. */
   ariaLabel?: string
   className?: string
   defaultVisible?: readonly string[]
+  /** Replaces the values with `labels.error` and, with `onRetry`, a retry button; the menu leaves. */
   error?: boolean
   labels?: Partial<PropertyCollectionLabels>
+  /** Shows one skeleton per visible property and no menu; wins over `error`. */
   loading?: boolean
+  /** Removes the menu; the properties stay editable. */
   readOnly?: boolean
   visible?: readonly string[]
   onRetry?: () => void

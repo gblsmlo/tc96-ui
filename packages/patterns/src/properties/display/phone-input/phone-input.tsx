@@ -48,17 +48,22 @@ import {
 } from './phone-number'
 
 export interface PhoneInputProps {
+  /** The number, in E.164. */
   value: string | null
   onValueChange: (value: string | null) => void
+  /** Names the number field. */
   ariaLabel?: string
   className?: string
+  /** Country used while the number names none. */
   defaultCountry?: PhoneCountryCode
   countryNames?: PhoneCountryNames
   disabled?: boolean
+  /** Marks the number field `aria-invalid`. */
   invalid?: boolean
   labels?: Partial<PhoneInputLabels>
   name?: string
   placeholder?: string
+  /** Blocks both the number and the country. */
   readOnly?: boolean
   required?: boolean
   sortLocale?: string

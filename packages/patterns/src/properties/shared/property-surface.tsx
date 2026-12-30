@@ -12,7 +12,9 @@ export const propertyBadgeClassName =
   'h-6 min-w-6 gap-1.5 px-[calc(--spacing(2.5)-1px)] text-sm sm:h-6 sm:min-w-6 sm:text-sm'
 
 export interface PropertySurfaceProps extends useRender.ComponentProps<'span'> {
+  /** `badge` fills the surface, `plain` does not. */
   variant?: PropertyVariant
+  /** Marks the surface as holding no value. */
   muted?: boolean
 }
 

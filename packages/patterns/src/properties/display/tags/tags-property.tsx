@@ -35,6 +35,7 @@ export interface TagsPropertyProps<TValue extends string = string> {
   ) => void
   /** `false` keeps the last choice: it cannot be cleared. */
   allowEmpty?: boolean
+  /** Names the row and the list, and prefixes the count. */
   ariaLabel?: string
   className?: string
   disabled?: boolean
@@ -43,8 +44,10 @@ export interface TagsPropertyProps<TValue extends string = string> {
   dropdownPlacement?: PropertyMultiSelectDropdownPlacement
   /** Shown before the value; in `summary`, a single choice shows its own. Defaults to the tag. */
   icon?: PropertyIcon
+  /** Shows a status line at the top of the open list. */
   isLoading?: boolean
   labels?: Partial<TagsPropertyLabels>
+  /** Shown by the read-only chips while no tag is applied. */
   placeholder?: string
   readOnly?: boolean
   variant?: PropertyVariant

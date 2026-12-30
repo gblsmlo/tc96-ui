@@ -26,9 +26,12 @@ export type TextPropertyEditing = 'inline' | 'trigger'
 
 export interface TextPropertyProps {
   value: string | null
+  /** Prefixes the value in the accessible name, and names the field. */
   ariaLabel?: string
   className?: string
+  /** Adds a copy button after the value. */
   copyable?: boolean
+  /** Shows the value read-only, even with `onCommit`. */
   disabled?: boolean
   editing?: TextPropertyEditing
   icon?: PropertyIcon
