@@ -211,7 +211,11 @@ export function CollectionLayoutFallback<TRecord extends RowData>({
     return (
       <Suspense
         fallback={
-          <ListFallback label={label} layout={layout} list={undefined} />
+          <ListFallback
+            label={label ?? viewStatusLabels.loadingAppointment}
+            layout={layout}
+            list={undefined}
+          />
         }
       >
         <CalendarFallback calendar={calendar} label={label} />
