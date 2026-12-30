@@ -6,22 +6,13 @@ import {
   ThumbsDownIcon,
   ThumbsUpIcon,
 } from '@phosphor-icons/react'
+import { CollectionCard } from '@tc96/patterns/collection/composition/collection-record/collection-card'
 import type {
   CollectionCellProps,
   CollectionKanbanGroupProps,
   CollectionRecordProps,
 } from '@tc96/patterns/collection/parts'
-import {
-  KanbanCard,
-  KanbanCardAction,
-  KanbanCardBody,
-  KanbanCardControl,
-  KanbanCardDescription,
-  KanbanCardFooter,
-  KanbanCardHeader,
-  KanbanCardOpenTrigger,
-  KanbanCardTitle,
-} from '@tc96/patterns/kanban-card/components/kanban-card'
+import { KanbanCardControl } from '@tc96/patterns/kanban-card/components/kanban-card'
 import { IconLabelProperty } from '@tc96/patterns/properties/display/icon-label/icon-label-property'
 import { SelectProperty } from '@tc96/patterns/properties/display/select/select-property'
 import {
@@ -287,51 +278,37 @@ export function PurchaseWishLinkCell({ record, texts }: WishCellProps) {
   )
 }
 
-/** Renders a wish as a card of the board: the name that opens it, the price, the row menu, the `fields` the collection draws from `layouts.kanban` and, at the foot, the votes and the link. */
-export function PurchaseWishKanbanCard({
-  fields,
-  options,
-  record,
-  report,
-  rowMenu,
-  texts,
-}: CollectionRecordProps<typeof finance13Definition, FinancePartsOptions>) {
+/** Renders a wish as a card of the board, with the price as caption and, at the foot, the votes and the link. */
+export function PurchaseWishKanbanCard(
+  props: CollectionRecordProps<typeof finance13Definition, FinancePartsOptions>,
+) {
+  const { options, record, report, texts } = props
   const voted = record.canVote || record.votesFor + record.votesAgainst > 0
   return (
-    <KanbanCard interactive>
-      <KanbanCardOpenTrigger
-        aria-label={texts.openRecord.replace('{label}', record.title)}
-        onClick={() => report({ id: record.id, type: 'open' })}
-      />
-      <KanbanCardHeader>
-        <KanbanCardTitle className="min-w-0 truncate">
-          {record.title}
-        </KanbanCardTitle>
-        <KanbanCardDescription className="truncate tabular-nums">
-          {options.formatAmount(record.priceCents)}
-        </KanbanCardDescription>
-        {rowMenu ? <KanbanCardAction>{rowMenu}</KanbanCardAction> : null}
-      </KanbanCardHeader>
-      <KanbanCardBody>{fields}</KanbanCardBody>
-      {voted || record.url ? (
-        <KanbanCardFooter>
-          {voted ? (
-            <KanbanCardControl>
-              <PurchaseWishVotes
-                record={record}
-                report={report}
-                texts={texts}
-              />
-            </KanbanCardControl>
-          ) : null}
-          {record.url ? (
-            <KanbanCardControl className="ms-auto">
-              <PurchaseWishLink record={record} texts={texts} />
-            </KanbanCardControl>
-          ) : null}
-        </KanbanCardFooter>
-      ) : null}
-    </KanbanCard>
+    <CollectionCard
+      {...props}
+      caption={options.formatAmount(record.priceCents)}
+      footer={
+        voted || record.url ? (
+          <>
+            {voted ? (
+              <KanbanCardControl>
+                <PurchaseWishVotes
+                  record={record}
+                  report={report}
+                  texts={texts}
+                />
+              </KanbanCardControl>
+            ) : null}
+            {record.url ? (
+              <KanbanCardControl className="ms-auto">
+                <PurchaseWishLink record={record} texts={texts} />
+              </KanbanCardControl>
+            ) : null}
+          </>
+        ) : null
+      }
+    />
   )
 }
 

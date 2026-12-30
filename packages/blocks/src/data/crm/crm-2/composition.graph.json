@@ -27,7 +27,7 @@
       "from": "@tc96/primitives/button"
     },
     {
-      "id": "ListRow",
+      "id": "CollectionListRow",
       "from": "@tc96/patterns"
     },
     {
@@ -80,7 +80,7 @@
     },
     {
       "parent": "Crm2",
-      "child": "ListRow",
+      "child": "CollectionListRow",
       "slot": "children",
       "cardinality": "many"
     },

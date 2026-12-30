@@ -15,7 +15,7 @@
       "from": "@tc96/patterns"
     },
     {
-      "id": "ListRow",
+      "id": "CollectionListRow",
       "from": "@tc96/patterns"
     },
     {
@@ -46,7 +46,7 @@
     },
     {
       "parent": "Calendar1",
-      "child": "ListRow",
+      "child": "CollectionListRow",
       "slot": "children",
       "cardinality": "many"
     },

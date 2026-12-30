@@ -19,7 +19,7 @@
       "from": "@tc96/patterns"
     },
     {
-      "id": "KanbanCard",
+      "id": "CollectionCard",
       "from": "@tc96/patterns"
     },
     {
@@ -64,7 +64,7 @@
     },
     {
       "parent": "Projects",
-      "child": "KanbanCard",
+      "child": "CollectionCard",
       "slot": "children",
       "cardinality": "many"
     },

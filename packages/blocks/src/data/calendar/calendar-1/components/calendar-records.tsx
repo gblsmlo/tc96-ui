@@ -6,75 +6,24 @@ import {
   EventChipTime,
   EventChipTitle,
 } from '@tc96/patterns/calendar-view/composition/event-chip/event-chip'
+import { CollectionListRow } from '@tc96/patterns/collection/composition/collection-record/collection-list-row'
 import type {
   CollectionCalendarRecordProps,
   CollectionRecordProps,
 } from '@tc96/patterns/collection/parts'
-import {
-  ListRow,
-  ListRowBody,
-  ListRowDescription,
-  ListRowHeader,
-  ListRowLeading,
-  ListRowOpenTrigger,
-  ListRowSelect,
-  ListRowTitle,
-  ListRowTrailing,
-} from '@tc96/patterns/list-view/components/list-row'
-import { DataCollectionCaption } from '../../../shared/collection/data-collection-record-parts'
 import type { calendar1Definition } from '../calendar-1-definition'
 import { calendarChipTones } from '../lib/calendar-options'
 import type { CalendarPartsOptions } from '../types'
-import type { CalendarCellProps } from './calendar-cells'
+import { calendarCaptionOf } from './calendar-cells'
 
-const openLabelOf = ({ record, texts }: CalendarCellProps) =>
-  texts.openRecord.replace('{label}', record.title)
-
-/** An entry as a list row: the select box when the definition has `selection`, the title that opens it, its caption and, once done, Completed under it, and the `fields` the collection draws from `layouts.list`. */
+/** An entry as a list row, with its caption and, once done, Completed under the title. */
 export function CalendarListRow(
   props: CollectionRecordProps<
     typeof calendar1Definition,
     CalendarPartsOptions
   >,
 ) {
-  const { fields, marks, onSelectedChange, record, report, selected, texts } =
-    props
-  const caption = [
-    ...(record.caption ? [record.caption] : []),
-    ...(record.completed ? [texts.completedCaption] : []),
-  ]
-  return (
-    <ListRow interactive selected={selected}>
-      {onSelectedChange ? (
-        <ListRowLeading>
-          <ListRowSelect
-            aria-label={texts.selectRecord.replace('{label}', record.title)}
-            checked={selected}
-            onCheckedChange={(checked) => onSelectedChange(checked === true)}
-          />
-        </ListRowLeading>
-      ) : null}
-      <ListRowBody>
-        <ListRowHeader>
-          <ListRowTitle>
-            <ListRowOpenTrigger
-              aria-label={openLabelOf(props)}
-              onClick={() => report({ id: record.id, type: 'open' })}
-            >
-              {record.title}
-            </ListRowOpenTrigger>
-          </ListRowTitle>
-          {marks}
-        </ListRowHeader>
-        {caption.length > 0 ? (
-          <ListRowDescription>
-            <DataCollectionCaption parts={caption} />
-          </ListRowDescription>
-        ) : null}
-      </ListRowBody>
-      <ListRowTrailing>{fields}</ListRowTrailing>
-    </ListRow>
-  )
+  return <CollectionListRow {...props} caption={calendarCaptionOf(props)} />
 }
 
 /** One piece of an entry on the calendar: a block in the time grid, a chip in the all-day strip or the month, toned by kind. */
@@ -84,7 +33,7 @@ export function CalendarChip(
     CalendarPartsOptions
   >,
 ) {
-  const { options, record, report, segment, texts } = props
+  const { onOpen, openLabel, options, record, segment, texts } = props
   const time =
     !record.allDay && segment.placement !== 'all-day' && segment.isStart ? (
       <EventChipTime dateTime={record.start}>
@@ -114,10 +63,9 @@ export function CalendarChip(
           {time}
         </>
       )}
-      <EventChipOpenTrigger
-        aria-label={openLabelOf(props)}
-        onClick={() => report({ id: record.id, type: 'open' })}
-      />
+      {onOpen ? (
+        <EventChipOpenTrigger aria-label={openLabel} onClick={onOpen} />
+      ) : null}
     </EventChip>
   )
 }

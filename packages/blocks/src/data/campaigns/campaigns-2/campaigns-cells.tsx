@@ -1,4 +1,5 @@
 import { FolderIcon, ImageIcon, SquaresFourIcon } from '@phosphor-icons/react'
+import { CollectionCard } from '@tc96/patterns/collection/composition/collection-record/collection-card'
 import type {
   CollectionCellProps,
   CollectionRecordProps,
@@ -11,12 +12,12 @@ import messengerLogo from '@thesvg/icons/messenger'
 import metaLogo from '@thesvg/icons/meta'
 import threadsLogo from '@thesvg/icons/threads'
 import whatsappLogo from '@thesvg/icons/whatsapp'
+import { Text } from '@tc96/primitives/text'
 import {
   DataSelect,
   dataSelectOptions,
 } from '../../shared/properties/data-properties'
 import { type BrandLogo, BrandLogoImage, brandLogo } from '../shared/brand-logo'
-import { CampaignKanbanCard } from '../shared/campaigns-kanban-card'
 import { fillText } from '../shared/campaigns-texts'
 import {
   MetricWithDelta,
@@ -77,15 +78,19 @@ const deliveryOf = ({ learning, status }: MetaCampaign): Delivery => {
 
 function EmptyCell({ label }: Readonly<{ label: string }>) {
   return (
-    <span className="text-muted-foreground">
+    <Text foreground="muted" size="sm">
       <span aria-hidden="true">–</span>
       <span className="sr-only">{label}</span>
-    </span>
+    </Text>
   )
 }
 
 function NumberCell({ children }: Readonly<{ children: string }>) {
-  return <span className="tabular-nums">{children}</span>
+  return (
+    <Text className="tabular-nums" foreground="inherit" size="sm">
+      {children}
+    </Text>
+  )
 }
 
 function LevelMark({
@@ -108,7 +113,9 @@ export function MetaCampaignNameCell({ record, texts }: MetaCampaignCellProps) {
   return (
     <div className="flex min-w-0 items-center gap-3">
       <LevelMark record={record} texts={texts} />
-      <span className="truncate font-medium">{record.name}</span>
+      <Text foreground="inherit" size="sm" truncate weight="medium">
+        {record.name}
+      </Text>
     </div>
   )
 }
@@ -165,11 +172,11 @@ export function MetaCampaignBudgetCell({
     )
   if (record.level === 'ad') return <EmptyCell label={texts.notAtThisLevel} />
   return (
-    <span className="block truncate text-muted-foreground">
+    <Text className="block" foreground="muted" size="sm" truncate>
       {record.level === 'campaign'
         ? texts.budgetSource['ad-set']
         : texts.budgetSource.campaign}
-    </span>
+    </Text>
   )
 }
 
@@ -308,18 +315,18 @@ export function MetaCampaignNewBuyersCell({
   )
 }
 
-/** The campaign as a kanban card, with the fields of `layouts.kanban` and how many ad sets and ads it has. */
-export function MetaCampaignCard({
-  fields,
-  options,
-  record,
-  report,
-  subRecords,
-  texts,
-}: CollectionRecordProps<typeof campaigns2Definition, CampaignPartsOptions>) {
+/** The campaign as a kanban card, with its level before the name and how many ad sets and ads it has under it. */
+export function MetaCampaignCard(
+  props: CollectionRecordProps<
+    typeof campaigns2Definition,
+    CampaignPartsOptions
+  >,
+) {
+  const { options, record, subRecords, texts } = props
   const adSets = record.children ?? []
   return (
-    <CampaignKanbanCard
+    <CollectionCard
+      {...props}
       caption={
         subRecords
           ? fillText(texts.adSetsAndAds, {
@@ -333,15 +340,8 @@ export function MetaCampaignCard({
             })
           : undefined
       }
-      fields={fields}
+      footer={null}
       leading={<LevelMark record={record} texts={texts} />}
-      onOpen={
-        record.openable
-          ? () => report({ id: record.id, type: 'open' })
-          : undefined
-      }
-      openLabel={fillText(texts.openRecord, { label: record.name })}
-      title={record.name}
     />
   )
 }

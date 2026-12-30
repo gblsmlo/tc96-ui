@@ -2,13 +2,22 @@
 
 import { StatusBadge } from '@tc96/patterns/status-badge/components/status-badge'
 import { createAmountFormatter } from '@tc96/core/helpers/format'
-import type { CollectionCatalogOption } from '@tc96/patterns/collection/parts'
+import { CollectionCard } from '@tc96/patterns/collection/composition/collection-record/collection-card'
+import type {
+  CollectionCatalogOption,
+  CollectionRecordView,
+} from '@tc96/patterns/collection/parts'
+import {
+  KanbanCardField,
+  KanbanCardFieldLabel,
+  KanbanCardFieldValue,
+} from '@tc96/patterns/kanban-card/components/kanban-card'
 import type { PropertyOption } from '@tc96/patterns/properties/core'
 import { PeopleProperty } from '@tc96/patterns/properties/display/people/people-property'
 import { TagsProperty } from '@tc96/patterns/properties/display/tags/tags-property'
 import { TextProperty } from '@tc96/patterns/properties/display/text/text-property'
+import { Text } from '@tc96/primitives/text'
 import type { ComponentType } from 'react'
-import { DataCollectionKanbanCard } from '../../shared/collection/data-collection-record-parts'
 import {
   DataDate,
   DataOwner,
@@ -94,9 +103,15 @@ export function LegalTextField({
 }>) {
   if (value === null || value === '') return null
   return (
-    <span className="block min-w-0 truncate" title={String(value)}>
+    <Text
+      className="block"
+      foreground="inherit"
+      size="sm"
+      truncate
+      title={String(value)}
+    >
       {value}
-    </span>
+    </Text>
   )
 }
 
@@ -134,9 +149,14 @@ export function LegalAmountField({
 }>) {
   if (value === null) return null
   return (
-    <span className="tabular-nums" data-slot="legal-amount">
+    <Text
+      className="tabular-nums"
+      foreground="inherit"
+      size="sm"
+      data-slot="legal-amount"
+    >
       {createAmountFormatter({ currency, locale }).format(value / 100)}
-    </span>
+    </Text>
   )
 }
 
@@ -194,7 +214,9 @@ export function LegalTitleCell({
 }>) {
   return (
     <span className="flex min-w-0 items-center gap-2">
-      <span className="min-w-0 truncate font-medium">{record.title}</span>
+      <Text foreground="inherit" size="sm" truncate weight="medium">
+        {record.title}
+      </Text>
       {record.archived ? <LegalArchivedMark label={texts.archived} /> : null}
     </span>
   )
@@ -402,17 +424,16 @@ export function LegalTagsCell({
   )
 }
 
-interface LegalCardProps {
+interface LegalCardProps extends CollectionRecordView {
   groupBy: string | null
   labels: { columns: Readonly<Record<string, string>> }
   options: LegalPartsOptions
   record: LegalRecordBase & { archived?: boolean }
-  report: (action: { type: 'open'; id: string }) => void
-  texts: { archived: string; openRecord: string }
+  texts: { archived: string }
   visibleColumns: readonly string[]
 }
 
-/** Renders a legal record as a Kanban card: the title that opens it, the visible columns except the title and the one the board groups by, and the archived badge of an archived record. */
+/** Renders a legal record as a Kanban card: the visible columns except the title and the one the board groups by, and the archived badge of an archived record. */
 export function LegalKanbanCard({
   cells,
   groupColumns,
@@ -423,31 +444,28 @@ export function LegalKanbanCard({
   /** The column each grouping shows, left out of the card while the board groups by it. */
   groupColumns: Readonly<Record<string, string>>
 }) {
-  const { groupBy, labels, record, report, texts, visibleColumns } = props
+  const { groupBy, labels, record, texts, visibleColumns } = props
   const grouped = groupBy === null ? undefined : groupColumns[groupBy]
   return (
-    <DataCollectionKanbanCard
-      caption={[]}
-      fields={visibleColumns.flatMap((id) => {
+    <CollectionCard
+      {...props}
+      fields={visibleColumns.map((id) => {
         const Cell = cells[id] as ComponentType<LegalCardProps> | undefined
-        if (id === 'title' || id === grouped || !Cell) return []
-        return [
-          {
-            id,
-            interactive: interactiveColumns.has(id),
-            label: labels.columns[id] ?? id,
-            value: <Cell {...props} />,
-          },
-        ]
+        if (id === 'title' || id === grouped || !Cell) return null
+        return (
+          <KanbanCardField key={id}>
+            <KanbanCardFieldLabel>
+              {labels.columns[id] ?? id}
+            </KanbanCardFieldLabel>
+            <KanbanCardFieldValue interactive={interactiveColumns.has(id)}>
+              <Cell {...props} />
+            </KanbanCardFieldValue>
+          </KanbanCardField>
+        )
       })}
       footer={
-        record.archived ? (
-          <LegalArchivedMark label={texts.archived} />
-        ) : undefined
+        record.archived ? <LegalArchivedMark label={texts.archived} /> : null
       }
-      onOpen={() => report({ id: record.id, type: 'open' })}
-      openLabel={texts.openRecord.replace('{label}', record.title)}
-      title={record.title}
     />
   )
 }

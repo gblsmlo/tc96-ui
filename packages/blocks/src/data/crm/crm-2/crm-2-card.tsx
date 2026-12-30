@@ -36,7 +36,6 @@ export interface CrmKanbanCardTexts {
   readonly createTask: string
   readonly documents: string
   readonly noOwner: string
-  readonly openRecord: string
   readonly owner: string
   readonly tasks: string
   readonly viewComments: string
@@ -78,10 +77,13 @@ export interface CrmKanbanCardProps {
   /** The fields the collection draws from `layouts.kanban`. */
   readonly fields: ReactNode
   readonly onCreateRelated: (kind: CrmLeadsRelatedKind) => void
-  readonly onOpen: () => void
+  /** Without it the card does not open. */
+  readonly onOpen: (() => void) | undefined
   /** Without it the owner is read-only. */
   readonly onOwnerChange?: (ownerId: string | null) => void
   readonly onViewRelated: (kind: CrmLeadsRelatedKind) => void
+  /** Accessible name of the control that opens the card. */
+  readonly openLabel: string
   readonly ownerId: string | null
   readonly owners: readonly DataCollectionPerson[]
   readonly relatedCounts: CrmLeadsRelatedCounts
@@ -99,6 +101,7 @@ export function CrmKanbanCard({
   onOpen,
   onOwnerChange,
   onViewRelated,
+  openLabel,
   ownerId,
   owners,
   relatedCounts,
@@ -108,11 +111,10 @@ export function CrmKanbanCard({
   title,
 }: CrmKanbanCardProps) {
   return (
-    <KanbanCard interactive>
-      <KanbanCardOpenTrigger
-        aria-label={texts.openRecord.replace('{label}', title)}
-        onClick={onOpen}
-      />
+    <KanbanCard interactive={onOpen !== undefined}>
+      {onOpen ? (
+        <KanbanCardOpenTrigger aria-label={openLabel} onClick={onOpen} />
+      ) : null}
       <KanbanCardHeader>
         <KanbanCardTitle className="min-w-0 truncate">{title}</KanbanCardTitle>
         {summary ? (
