@@ -841,7 +841,7 @@ export const blockCatalog = {
       'The grid of properties at the top of a task: status, priority, owner and due date.',
     domain: 'tasks',
   },
-  'record-single-agents-1': {
+  'record-single-agent-1': {
     category: 'records',
     title: 'Agent Page',
     description:
@@ -855,21 +855,21 @@ export const blockCatalog = {
       'The page of one appointment: when and where it is, who takes part and what it is about, with the documents in the sidebar. The same page shows the appointment of somebody else, with nothing to change.',
     domain: 'calendar',
   },
-  'record-single-campaigns-1': {
+  'record-single-campaign-1': {
     category: 'records',
     title: 'Campaign Page',
     description:
       'The page of one campaign: its structure (ad sets with their ads, and lead forms) and activity, with a card of its numbers, the budget and the destination in the sidebar.',
     domain: 'marketing',
   },
-  'record-single-contacts-1': {
+  'record-single-contact-1': {
     category: 'records',
     title: 'Person Page',
     description:
       'The page of one person: a rich text about them and the activity, with a profile card, the address, campaigns and documents in the sidebar.',
     domain: 'crm',
   },
-  'record-single-contacts-2': {
+  'record-single-contact-2': {
     category: 'records',
     title: 'Company Page',
     description:
@@ -953,7 +953,7 @@ export const blockCatalog = {
       'The page of one case with no lawsuit of its own: its phase and what it is about, with the totals of the fees, the lead, the lawsuits and the contract it relates to in the sidebar.',
     domain: 'legal',
   },
-  'record-single-tasks-1': {
+  'record-single-task-1': {
     category: 'records',
     title: 'Task Page',
     description:

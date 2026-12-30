@@ -2,8 +2,8 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { RecordPropertiesCampaigns1 as RecordPropertiesCampaigns1Block } from '@tc96/blocks/records/record-properties'
 import { fn } from 'storybook/test'
 import { ptBRPropertyLabels } from '../../../patterns/properties/properties-labels.ts'
-import { campaign } from '../record-single-campaigns/fixtures/record-single-campaigns-1.ts'
-import { recordSingleCampaigns1SchemasPtBr } from '../record-single-campaigns/fixtures/record-single-campaigns-1-texts.ts'
+import { campaign } from '../record-single-campaign/fixtures/record-single-campaign-1.ts'
+import { recordSingleCampaign1SchemasPtBr } from '../record-single-campaign/fixtures/record-single-campaign-1-texts.ts'
 import { inRecordGroupCanvas } from '../shared/record-group-canvas.tsx'
 import { editable } from '../shared/record-properties-story.tsx'
 import { recordPropertiesLabels } from '../shared/record-properties-texts.ts'
@@ -27,7 +27,7 @@ export const RecordPropertiesCampaigns1: Story = {
     labels: recordPropertiesLabels,
     locale: 'pt-BR',
     onValueChange: fn(),
-    schema: recordSingleCampaigns1SchemasPtBr.properties,
+    schema: recordSingleCampaign1SchemasPtBr.properties,
     value: campaign.properties,
   },
   name: 'RecordPropertiesCampaigns1',

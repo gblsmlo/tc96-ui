@@ -83,7 +83,7 @@ export const itemCompanions: Partial<Record<ItemName, ItemName[]>> = {
   'campaigns-3': [
     'record-dialog-campaigns-1',
     'record-preview-1',
-    'record-single-campaigns-1',
+    'record-single-campaign-1',
   ],
   'chat-conversation-2': ['chat-init-4'],
   'chat-init-1': ['chat-conversation-1'],
@@ -107,14 +107,14 @@ export const itemCompanions: Partial<Record<ItemName, ItemName[]>> = {
   'finance-8': ['finance-9'],
   'finance-13': ['finance-widget-17'],
   'legal-1': ['record-dialog-legal-1', 'record-single-legal-1'],
-  'record-single-campaigns-1': [
+  'record-single-campaign-1': [
     'campaign-widget-1',
     'record-dialog-campaigns-2',
     'record-dialog-campaigns-3',
     'record-dialog-campaigns-4',
   ],
-  'record-single-contacts-1': ['crm-widget-8'],
-  'record-single-contacts-2': ['crm-widget-8'],
+  'record-single-contact-1': ['crm-widget-8'],
+  'record-single-contact-2': ['crm-widget-8'],
   'record-single-crm-2': ['crm-widget-8'],
   'record-single-crm-3': ['crm-widget-8'],
   'record-single-crm-4': ['crm-widget-9'],
@@ -127,6 +127,11 @@ export const itemCompanions: Partial<Record<ItemName, ItemName[]>> = {
 }
 /** The blocks that answer for an item that left the catalog under its old name. */
 export const replacedItems: Record<string, BlockName[]> = {
+  'record-single-agents-1': ['record-single-agent-1'],
+  'record-single-campaigns-1': ['record-single-campaign-1'],
+  'record-single-contacts-1': ['record-single-contact-1'],
+  'record-single-contacts-2': ['record-single-contact-2'],
+  'record-single-tasks-1': ['record-single-task-1'],
   tasks: ['tasks-1', 'tasks-2'],
   support: ['support-1', 'support-2'],
   revenue: ['revenue-1', 'revenue-2'],

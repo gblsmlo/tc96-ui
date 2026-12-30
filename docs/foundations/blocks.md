@@ -1,7 +1,7 @@
 ---
 title: Blocks
 kind: foundation
-version: 2.15.5
+version: 2.16.0
 description: "What a block is, how it is named, when a new number is born, where it lives, what it promises and what a consumer may change, with the BLOCK-* rules. Read before adding, renaming, splitting or reviewing a block."
 origin: tc96-ui
 local-changes: []
@@ -78,7 +78,9 @@ A name is a group and a number: `Tasks2`, `RecordDialogTasks1`.
 - **`BLOCK-06` The name is unique without the category.** When the entity already
   names another group, the new group opens with what it does with that entity:
   `record-dialog-tasks` beside `tasks`, `finance-widget` beside `finance`. The
-  category is never part of the name to be installed.
+  category is never part of the name to be installed. The page of one record
+  names it in the singular, since it shows only one: `record-single-contact`,
+  never `record-single-contacts`.
 - **`BLOCK-27` The group names a subject.** A layout that fits any subject, such as
   a card, a list, a table, a grid, a board, a timeline, a dashboard, a row of stats or a summary, is never a group: `jobs`, not
   `card`. Two blocks that only look alike belong to different groups. A state,
@@ -210,6 +212,11 @@ copy belongs to the consumer.
   none.
 
 ## 9. History
+
+### 2.16.0
+
+`BLOCK-06` puts the name of a page of one record in the singular (owner,
+2026-12-30).
 
 ### 2.15.5
 

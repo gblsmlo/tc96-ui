@@ -3630,36 +3630,50 @@
     "RecordPropertiesTasks1Schema",
     "recordPropertiesTasks1Schema"
   ],
-  "block:record-single-agents-1": [
-    "RecordSingleAgents1",
-    "RecordSingleAgents1App",
-    "RecordSingleAgents1Labels",
-    "RecordSingleAgents1Props",
-    "RecordSingleAgents1Run",
-    "RecordSingleAgents1RunStatus",
-    "RecordSingleAgents1RunTrigger",
-    "RecordSingleAgents1Schemas",
-    "recordSingleAgents1Schemas"
+  "block:record-single-agent-1": [
+    "RecordSingleAgent1",
+    "RecordSingleAgent1App",
+    "RecordSingleAgent1Labels",
+    "RecordSingleAgent1Props",
+    "RecordSingleAgent1Run",
+    "RecordSingleAgent1RunStatus",
+    "RecordSingleAgent1RunTrigger",
+    "RecordSingleAgent1Schemas",
+    "recordSingleAgent1Schemas"
   ],
-  "block:record-single-campaigns-1": [
-    "RecordSingleCampaigns1",
-    "RecordSingleCampaigns1Props",
-    "RecordSingleCampaigns1Schemas",
-    "recordSingleCampaigns1Schemas"
+  "block:record-single-calendar-1": [
+    "RecordSingleCalendar1",
+    "RecordSingleCalendar1Labels",
+    "RecordSingleCalendar1Props",
+    "RecordSingleCalendar1Schemas",
+    "recordSingleCalendar1Schemas"
   ],
-  "block:record-single-contacts-1": [
-    "RecordSingleContacts1",
-    "RecordSingleContacts1Labels",
-    "RecordSingleContacts1Notes",
-    "RecordSingleContacts1Props",
-    "RecordSingleContacts1Schemas",
-    "recordSingleContacts1Schemas"
+  "block:record-single-campaign-1": [
+    "RecordSingleCampaign1",
+    "RecordSingleCampaign1Props",
+    "RecordSingleCampaign1Schemas",
+    "recordSingleCampaign1Schemas"
   ],
-  "block:record-single-contacts-2": [
-    "RecordSingleContacts2",
-    "RecordSingleContacts2Props",
-    "RecordSingleContacts2Schemas",
-    "recordSingleContacts2Schemas"
+  "block:record-single-contact-1": [
+    "RecordSingleContact1",
+    "RecordSingleContact1Labels",
+    "RecordSingleContact1Notes",
+    "RecordSingleContact1Props",
+    "RecordSingleContact1Schemas",
+    "recordSingleContact1Schemas"
+  ],
+  "block:record-single-contact-2": [
+    "RecordSingleContact2",
+    "RecordSingleContact2Props",
+    "RecordSingleContact2Schemas",
+    "recordSingleContact2Schemas"
+  ],
+  "block:record-single-contract-1": [
+    "RecordSingleContract1",
+    "RecordSingleContract1Labels",
+    "RecordSingleContract1Props",
+    "RecordSingleContract1Schemas",
+    "recordSingleContract1Schemas"
   ],
   "block:record-single-crm-1": [
     "RecordSingleCrm1",
@@ -3687,6 +3701,13 @@
     "RecordSingleCrm4Props",
     "RecordSingleCrm4Schemas",
     "recordSingleCrm4Schemas"
+  ],
+  "block:record-single-document-1": [
+    "RecordSingleDocument1",
+    "RecordSingleDocument1Labels",
+    "RecordSingleDocument1Props",
+    "RecordSingleDocument1Schemas",
+    "recordSingleDocument1Schemas"
   ],
   "block:record-single-finance-1": [
     "RecordSingleFinance1",
@@ -3721,12 +3742,19 @@
     "RecordSingleLegal1Schemas",
     "recordSingleLegal1Schemas"
   ],
-  "block:record-single-tasks-1": [
-    "RecordSingleTasks1",
-    "RecordSingleTasks1Props",
-    "RecordSingleTasks1Schemas",
-    "RecordSingleTasks1Subtasks",
-    "recordSingleTasks1Schemas"
+  "block:record-single-legal-2": [
+    "RecordSingleLegal2",
+    "RecordSingleLegal2Labels",
+    "RecordSingleLegal2Props",
+    "RecordSingleLegal2Schemas",
+    "recordSingleLegal2Schemas"
+  ],
+  "block:record-single-task-1": [
+    "RecordSingleTask1",
+    "RecordSingleTask1Props",
+    "RecordSingleTask1Schemas",
+    "RecordSingleTask1Subtasks",
+    "recordSingleTask1Schemas"
   ],
   "block:agent-dashboard-1": [
     "AgentDashboard1",

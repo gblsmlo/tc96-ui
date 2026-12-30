@@ -2,8 +2,8 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { RecordPropertiesContacts1 as RecordPropertiesContacts1Block } from '@tc96/blocks/records/record-properties'
 import { fn } from 'storybook/test'
 import { ptBRPropertyLabels } from '../../../patterns/properties/properties-labels.ts'
-import { person } from '../record-single-contacts/fixtures/record-single-contacts-1.ts'
-import { recordSingleContacts1SchemasPtBr } from '../record-single-contacts/fixtures/record-single-contacts-1-texts.ts'
+import { person } from '../record-single-contact/fixtures/record-single-contact-1.ts'
+import { recordSingleContact1SchemasPtBr } from '../record-single-contact/fixtures/record-single-contact-1-texts.ts'
 import { inRecordGroupCanvas } from '../shared/record-group-canvas.tsx'
 import { editable } from '../shared/record-properties-story.tsx'
 import { recordPropertiesLabels } from '../shared/record-properties-texts.ts'
@@ -28,7 +28,7 @@ export const RecordPropertiesContacts1: Story = {
     locale: 'pt-BR',
     onValueChange: fn(),
     options: person.propertyOptions,
-    schema: recordSingleContacts1SchemasPtBr.properties,
+    schema: recordSingleContact1SchemasPtBr.properties,
     value: person.properties,
   },
   name: 'RecordPropertiesContacts1',
