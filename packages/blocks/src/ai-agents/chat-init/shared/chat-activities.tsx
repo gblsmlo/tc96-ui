@@ -122,7 +122,9 @@ export function ChatActivities({
       items={shown}
       labels={labels}
       renderItem={(activity) => {
-        const createdAt = parseIsoDate(activity.createdAt)
+        const createdAt = activity.createdAt
+          ? parseIsoDate(activity.createdAt)
+          : null
         const menu = menuOf(activity)
         const type = activityTypes.find(({ id }) => id === activity.typeId)
         const status = activityStatuses.find(

@@ -54,11 +54,12 @@ export interface ChatInit6DeadlinesProps
   renderLink?: RenderLink | undefined
 }
 
-/** The alert of the deadlines that expire today, in one line: how many, a popover with the list and a button that adds them to the chat. It cannot be dismissed: it leaves when the app stops passing the deadlines. */
+/** The alert of the deadlines that expire today, in one line: how many, a popover with the list, or a link to `deadlinesHref`, and a button that adds them to the chat. It cannot be dismissed: it leaves when the app stops passing the deadlines. */
 export function ChatInit6Deadlines({
   added,
   deadlines,
   deadlinesError = false,
+  deadlinesHref,
   labels,
   onDeadlinesAdd,
   onDeadlinesRetry,
@@ -92,31 +93,39 @@ export function ChatInit6Deadlines({
         {labels.deadlinesTitle(deadlines.length)}
       </AlertTitle>
       <AlertAction className="max-sm:-ms-2.5">
-        <Popover>
-          <PopoverTrigger render={<Button size="sm" variant="ghost" />}>
+        {deadlinesHref ? (
+          <Button render={renderLink(deadlinesHref)} size="sm" variant="ghost">
             {labels.viewDeadlines}
-          </PopoverTrigger>
-          <PopoverPopup
-            align="end"
-            anchor={alertRef}
-            aria-label={labels.deadlinesTitle(deadlines.length)}
-            className="w-[min(--spacing(96),calc(100vw-2rem))]"
-          >
-            <ul className="-m-3 flex flex-col">
-              {deadlines.map((deadline) => (
-                <li key={deadline.id}>
-                  <List
-                    actions={<DeadlineTime {...time} dueAt={deadline.dueAt} />}
-                    description={deadline.subject}
-                    render={renderLink(deadline.href)}
-                    title={deadline.title}
-                    variant="plain"
-                  />
-                </li>
-              ))}
-            </ul>
-          </PopoverPopup>
-        </Popover>
+          </Button>
+        ) : (
+          <Popover>
+            <PopoverTrigger render={<Button size="sm" variant="ghost" />}>
+              {labels.viewDeadlines}
+            </PopoverTrigger>
+            <PopoverPopup
+              align="end"
+              anchor={alertRef}
+              aria-label={labels.deadlinesTitle(deadlines.length)}
+              className="w-[min(--spacing(96),calc(100vw-2rem))]"
+            >
+              <ul className="-m-3 flex flex-col">
+                {deadlines.map((deadline) => (
+                  <li key={deadline.id}>
+                    <List
+                      actions={
+                        <DeadlineTime {...time} dueAt={deadline.dueAt} />
+                      }
+                      description={deadline.subject}
+                      render={renderLink(deadline.href)}
+                      title={deadline.title}
+                      variant="plain"
+                    />
+                  </li>
+                ))}
+              </ul>
+            </PopoverPopup>
+          </Popover>
+        )}
         {onDeadlinesAdd ? (
           <Button
             disabled={added}

@@ -66,7 +66,10 @@ export function patternEntries(): Record<string, string> {
 
 /** The block indexes the package publishes, by category or by kind (ADR 0044). */
 export const publishedBlocks = [
+  'ai-agents/chat-init',
   'auth',
+  'data/calendar',
+  'data/documents',
   'data/tasks',
   'records/record-dialog',
   'records/record-group',

@@ -21,13 +21,13 @@
 
 ## Decision
 
-Um block passa a ser entregue como dependência, em `@tc96/ui/web/blocks/`. A troca é por categoria: Auth, Records e o grupo Tasks de Data primeiro, com o `lemind` como consumidor do piloto. As outras continuam instaladas pelo CLI até a fase 5 do plano.
+Um block passa a ser entregue como dependência, em `@tc96/ui/web/blocks/`. A troca é por categoria: Auth, Records e os grupos das rotas migradas (Tasks, Documents e Calendar de Data, e Chat Init de AI Agents) primeiro, com o `lemind` como consumidor do piloto. As outras continuam instaladas pelo CLI até a fase 5 do plano.
 
 **Axis that decided it:** boundary
 
 | Aspecto | Desenho |
 | --- | --- |
-| D1. Entradas | `web/blocks/auth`; em Data, uma por grupo, porque cada grupo é um assunto: `web/blocks/data/tasks`, incluída em 2026-12-30 por pedido do dono; e, em Records, uma por tipo: `web/blocks/records/record-dialog`, `record-group`, `record-preview`, `record-properties` e `record-single`. Não há entrada por block, nem `web/blocks`, e `@tc96/ui/web` não reexporta blocks |
+| D1. Entradas | `web/blocks/auth`; em Data e em AI Agents, uma por grupo, porque cada grupo é um assunto: `web/blocks/data/calendar`, `data/documents`, `data/tasks` e `web/blocks/ai-agents/chat-init`, incluídas em 2026-12-30 por pedido do dono; e, em Records, uma por tipo: `web/blocks/records/record-dialog`, `record-group`, `record-preview`, `record-properties` e `record-single`. Não há entrada por block, nem `web/blocks`, e `@tc96/ui/web` não reexporta blocks |
 | D2. O que o app escreve | Um wrapper com dados, textos e ações: as props do block, depois a definição ou o schema. O app não edita o block. O que falta vira prop, ou opção do pattern, aqui; enquanto não chega, o app compõe os patterns do pacote |
 | D3. Onde o wrapper fica | Em `features/<c>/components` do app (dono, 2026-12-30). A API dele é a da capacidade: recebe o dado do contrato e devolve a intenção. O tipo de um block pode aparecer nos hooks e no `lib` da feature, mas não sai dela pelo `index.ts`. O kit do app (`packages/ui`) não tem componente de capacidade nem versão intermediária do block. Uma segunda capacidade que precise do mesmo wrapper usa o da dona, pelo `index.ts` dela. No kit ficam só o que não conhece capacidade e duas usam, como os textos em português dos patterns |
 | D4. API pública | O nome de um block publicado, suas props, as chaves de `labels` e os ids do schema são API. Mudar ou tirar um deles é breaking change: um changeset `minor` enquanto a versão for menor que 1.0, e uma linha no guia de migração com o antes e o depois |

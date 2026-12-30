@@ -15,8 +15,8 @@ export interface ChatActivityType {
 
 /** Something that reached the person: a conversation to resume, a request, a mention or a finished run. */
 export interface ChatActivity {
-  /** Instant it happened, as an ISO 8601 string. */
-  createdAt: string
+  /** Instant it happened, as an ISO 8601 string; without it the row has no time. */
+  createdAt?: string | undefined
   href: string
   id: string
   title: string

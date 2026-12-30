@@ -5,6 +5,7 @@ import type {
 import type { RichTextValue } from '@tc96/patterns/rich-text-editor/rich-text-editor'
 import type { RecordDialogDocumentLabels } from './document-labels'
 import type { DocumentRecordDialogSchema } from './document-schema-ui'
+import type { RecordDialogEditorLabels } from './editor-labels'
 
 export interface RecordDialogDocumentValues {
   body: RichTextValue
@@ -36,6 +37,8 @@ export interface RecordDialogDocumentProps extends Omit<
 > {
   /** The document to edit; without it, the dialog creates one. */
   document?: RecordDialogDocument | null
+  /** The texts of the toolbar and of the menus of the editor. */
+  editorLabels?: RecordDialogEditorLabels
   /** Overrides the texts of the body, of the copy link button and of the edit dialog. */
   labels?: Partial<RecordDialogDocumentLabels>
   /** Called with the document id by the copy link button, which shows only while editing and when this is passed. */

@@ -101,7 +101,7 @@ The `blocks` alias only needs to resolve when you install a block. When `helpers
 
 ### From the package
 
-The Auth blocks, the blocks of a record and the Tasks collections are also in `@tc96/ui`, one import per kind. They are not copied, so there is no file to edit:
+The Auth blocks, the blocks of a record, the Calendar, Documents and Tasks collections and the Chat Init screens are also in `@tc96/ui`, one import per kind. They are not copied, so there is no file to edit:
 
 ```tsx
 import { Login6 } from '@tc96/ui/web/blocks/auth'
