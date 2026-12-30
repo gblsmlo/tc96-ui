@@ -31,7 +31,7 @@ the report.
 | Category, from the catalog entry | `records` |
 | Folder | `packages/blocks/src/records/record-dialog-tasks/record-dialog-tasks-1/` |
 | Story file | `apps/storybook/src/blocks/records/record-dialog-tasks/record-dialog-tasks.stories.tsx` |
-| Sidebar | `Blocks/Records/Tasks`, story `RecordDialogTasks1` |
+| Sidebar | `Blocks/Records/Record Dialog`, story `RecordDialogTasks1` |
 | Texts in pt-BR, for the stories | `apps/storybook/src/blocks/records/record-dialog-tasks/fixtures/record-dialog-tasks-1-texts.ts` |
 | Install | `tc96 add record-dialog-tasks-1` |
 
@@ -69,7 +69,8 @@ when the group is new.
 1. The folder: `<item>.tsx`, `index.ts`, `types.ts`, `labels.ts`, the skeleton
    when it loads data, and `composition.graph.json`. Contract: `BLOCK-12` to
    `BLOCK-15` and `BLOCK-28`. Texts default to English.
-2. The entry in `catalog.ts`, beside its group.
+2. The entry in `catalog.ts`, beside its group, and in Summary and Records the
+   `export *` line in the index of its folder (`blockIndexes`).
 3. The story, in the file of the group, with the name of the component. Use the
    `sb-writer` skill for how to write it. Block stories have no `play`.
 4. `itemCompanions` in `manifest.ts` when another block is useful with it. Never an

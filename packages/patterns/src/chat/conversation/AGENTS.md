@@ -17,7 +17,7 @@ Import direction: the parts import each other by relative path and the COSS prim
 ## Dependents
 
 - `packages/patterns/src/index.ts` re-exports `chat/conversation/index`, so `@tc96/patterns`, `@tc96/ui/web/patterns` and `@tc96/ui/web` export every part.
-- `chat/assistant` and the blocks `chat-conversation-1`, `chat-conversation-2`, `customer-conversation-1`, `customer-conversation-2` and `document-editor-5` import the parts by file path; their registry items ship the files they reach.
+- `chat/assistant` and the blocks `chat-conversation-1`, `chat-conversation-2`, `customer-conversation-1`, `customer-conversation-2` and `content-editor-5` import the parts by file path; their registry items ship the files they reach.
 - `packages/registry/src/manifest.ts` lists the folder for the registry item `chat-conversation`; `manifest.test.ts` asserts what it ships.
 - These files override COSS with `bg-popover` empty-state media, and with the edge fade of `ChatConversation`: COSS paints a `popover` gradient, which shows as a band on any other surface, so here `ScrollArea` fades the content itself (`scrollFade`). A `Button` here keeps the primitive's look: it takes `variant` and `size`, and `className` only for layout.
 

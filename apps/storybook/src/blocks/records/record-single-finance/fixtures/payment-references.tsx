@@ -1,4 +1,4 @@
-import { recordSingleIcons } from '@tc96/blocks/records/shared/record-single/icons'
+import { recordGroupIcons } from '@tc96/blocks/records/shared/record-group/icons'
 import { RecordGroupItem } from '@tc96/patterns/record-group/composition/record-group-item/record-group-item'
 import { paymentReferences } from './record-single-finance-2.ts'
 
@@ -7,7 +7,7 @@ export function PaymentReferences() {
   return (
     <ul aria-label="Referente a">
       {paymentReferences.map(({ href, icon, id, title }) => {
-        const Icon = recordSingleIcons[icon]
+        const Icon = recordGroupIcons[icon]
         return (
           <li key={id}>
             <RecordGroupItem

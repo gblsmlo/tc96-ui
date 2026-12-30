@@ -4,6 +4,7 @@
 - **Date:** 2026-12-29
 - **Origin:** pedido do dono em 2026-12-29
 - **Amends:** [ADR 0039](0039-summary-category.md), no tipo do valor
+- **Amended by:** [ADR 0043](0043-one-import-per-kind-of-record.md): os quatro tipos de registro também têm índice
 
 ## Context
 

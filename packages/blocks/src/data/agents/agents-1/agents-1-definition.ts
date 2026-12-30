@@ -12,7 +12,7 @@ const columnLabels = {
   runtime: 'Runtime',
   model: 'Model',
   owner: propertyLabels.owner,
-  team: 'Team',
+  team: propertyLabels.team,
   lastRun: 'Last run',
   successRate: 'Success rate',
 }

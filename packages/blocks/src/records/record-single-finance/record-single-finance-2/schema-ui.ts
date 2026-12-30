@@ -7,14 +7,17 @@ import {
   propertyLabels,
   stateLabels,
 } from '@tc96/primitives/lib/vocabulary'
-import { stateSchemaOptions } from '../../shared/record-properties/options'
+import {
+  settledOption,
+  stateSchemaOptions,
+} from '../../shared/record-properties/options'
+import { documentsRecordGroupSchema } from '../../shared/record-group/list/documents-schema-ui'
+import { infoRecordGroupSchema } from '../../shared/record-group/fields/info-schema-ui'
 import {
   activityViewLabelsSchema,
   activityViewSchema,
-  authoredRecordInfoSchema,
-  documentsSchema,
 } from '../../shared/record-single/schemas'
-import { clientGroupSchema, settledOption } from '../shared/schemas'
+import { clientGroupSchema } from '../shared/schemas'
 
 export const recordSingleFinance2Schemas = {
   activity: defineActivity({
@@ -35,8 +38,8 @@ export const recordSingleFinance2Schemas = {
   }),
   groups: {
     client: clientGroupSchema,
-    documents: documentsSchema,
-    record: authoredRecordInfoSchema,
+    documents: documentsRecordGroupSchema,
+    record: infoRecordGroupSchema,
     refund: defineRecordGroup({
       display: 'fields',
       fields: [

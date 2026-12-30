@@ -1,4 +1,4 @@
-import type { RecordSingleContacts2Props } from '@tc96/blocks/records/record-single-contacts/record-single-contacts-2'
+import type { RecordSingleContacts2Props } from '@tc96/blocks/records/record-single'
 import { fn } from 'storybook/test'
 import { richTextEditorPtBr } from '../../../../patterns/rich-text-editor/fixtures/rich-text-editor-texts.ts'
 import {
@@ -139,19 +139,27 @@ export const company = {
         title: 'Rescisão com fornecedor',
       },
     ],
-    people: [
-      {
-        badge: { label: 'Principal' },
-        id: 'caio',
-        text: 'Sócio',
-        title: 'Caio Ferraz',
-      },
-      { id: 'livia', text: 'Sócia', title: 'Lívia Andrade' },
-    ],
     record: {
       createdAt: '2026-09-01T12:00:00.000Z',
       updatedAt: '2026-11-18T12:50:00.000Z',
     },
+    associations: [
+      {
+        badge: { label: 'Principal' },
+        icon: 'person',
+        id: 'caio',
+        section: 'contacts',
+        text: 'Sócio',
+        title: 'Caio Ferraz',
+      },
+      {
+        icon: 'person',
+        id: 'livia',
+        section: 'contacts',
+        text: 'Sócia',
+        title: 'Lívia Andrade',
+      },
+    ],
   },
   notes: {
     ...richTextEditorPtBr,

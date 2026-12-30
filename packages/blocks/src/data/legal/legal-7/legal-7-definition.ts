@@ -1,3 +1,4 @@
+import { propertyLabels } from '@tc96/core/vocabulary'
 import {
   collectionType,
   defineCollection,
@@ -97,13 +98,13 @@ export const legal7Definition = defineCollection({
     actions: { owner: legalTerms.owner, stage: legalTerms.status },
     views: {
       all: 'All',
-      company: 'Company',
+      company: propertyLabels.company,
       person: 'Individual',
     },
   },
   texts: {
     ...legalTexts,
-    clientKinds: { company: 'Company', person: 'Individual' },
+    clientKinds: { company: propertyLabels.company, person: 'Individual' },
     create: 'New client',
     empty: 'No clients yet.',
     emptyColumn: 'No clients in this group.',

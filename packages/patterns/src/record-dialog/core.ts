@@ -163,6 +163,15 @@ export interface RecordDialogFormProps<
   locale?: string
   /** Called with the values when the user submits a valid title; a rejection shows its message in the dialog and keeps the values. */
   onCreate: (values: RecordDialogValue<S>) => void | Promise<void>
+  /** Adds a command under the list of a `searchable` select, by property id. It receives the searched text, trimmed, and returns the value of the new option, which the form then picks; `null` picks nothing. The app adds the option to `options`. */
+  onCreateOption?: Readonly<
+    Partial<
+      Record<
+        RecordPropertyRuntimeIdOf<S>,
+        (search: string) => string | null | Promise<string | null>
+      >
+    >
+  >
   /** Called with `false` when the dialog asks to close. */
   onOpenChange: (open: boolean) => void
   /** Called with all the current values after each change by the user, on any step, such as to load what the picked contract needs. The texts are as typed; `onCreate` gets them trimmed. New `defaultValues` or `values` do not call it. */

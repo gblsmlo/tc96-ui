@@ -6,8 +6,8 @@ import {
 import {
   RecordDialogCampaigns1,
   type RecordDialogCampaigns1Values,
-} from '@tc96/blocks/records/record-dialog-campaigns/record-dialog-campaigns-1'
-import { RecordPreview1 } from '@tc96/blocks/records/record-preview/record-preview-1'
+} from '@tc96/blocks/records/record-dialog'
+import { RecordPreview1 } from '@tc96/blocks/records/record-preview'
 import { formatAmount } from '@tc96/core/helpers/format'
 import { useState } from 'react'
 import { leadFormChoices } from '../../../records/record-dialog-campaigns/fixtures/record-dialog-campaigns.ts'

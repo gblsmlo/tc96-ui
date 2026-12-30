@@ -1,13 +1,13 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { RecordDialogDocuments1 as RecordDialogDocuments1Block } from '@tc96/blocks/records/record-dialog-documents/record-dialog-documents-1'
-import { fn } from 'storybook/test'
-import { recordDialogDocumentNoteOptions } from '../fixtures/record-dialog-documents.ts'
-import { RecordDialogDocuments2 as RecordDialogDocuments2Block } from '@tc96/blocks/records/record-dialog-documents/record-dialog-documents-2'
 import {
+  RecordDialogDocuments1 as RecordDialogDocuments1Block,
+  RecordDialogDocuments2 as RecordDialogDocuments2Block,
   RecordDialogDocuments3 as RecordDialogDocuments3Block,
   type RecordDialogDocuments3PreviewState,
   type RecordDialogDocuments3Props,
-} from '@tc96/blocks/records/record-dialog-documents/record-dialog-documents-3'
+} from '@tc96/blocks/records/record-dialog'
+import { fn } from 'storybook/test'
+import { recordDialogDocumentNoteOptions } from '../fixtures/record-dialog-documents.ts'
 import { useEffect, useRef, useState } from 'react'
 import { recordDialogDocuments1PtBr } from './fixtures/record-dialog-documents-1-texts.ts'
 import { recordDialogDocuments2PtBr } from './fixtures/record-dialog-documents-2-texts.ts'
@@ -15,14 +15,13 @@ import { recordDialogDocuments3PtBr } from './fixtures/record-dialog-documents-3
 
 const meta = {
   component: RecordDialogDocuments1Block,
-  id: 'blocks-records-documents-dialog',
   parameters: { layout: 'padded' },
   subcomponents: {
     RecordDialogDocuments2: RecordDialogDocuments2Block,
     RecordDialogDocuments3: RecordDialogDocuments3Block,
   },
   tags: ['!autodocs'],
-  title: 'Blocks/Records/Documents',
+  title: 'Blocks/Records/Record Dialog',
 } satisfies Meta<typeof RecordDialogDocuments1Block>
 
 export default meta

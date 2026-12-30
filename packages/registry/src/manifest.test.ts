@@ -3,6 +3,7 @@ import { type SpawnSyncReturns, spawnSync } from 'node:child_process'
 import { existsSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { blockEntry } from './catalog'
+import { blockIndexes } from './block-index'
 import {
   assertDistributable,
   blockNames,
@@ -286,12 +287,13 @@ test('names the import that replaces a published item', () => {
 })
 
 test('lists every block folder in blockSources', () => {
+  const indexes: ReadonlySet<string> = new Set(blockIndexes)
   const folders = ['*/*/*/index.ts', '*/*/index.ts']
     .flatMap((pattern) => [
       ...new Bun.Glob(pattern).scanSync(join(root, 'packages/blocks/src')),
     ])
     .map((path) => path.replace(/\/index\.ts$/, ''))
-    .filter((path) => !path.endsWith('/shared'))
+    .filter((path) => !path.endsWith('/shared') && !indexes.has(path))
     .sort()
   expect(folders).toEqual(Object.values(blockSources).sort())
   expect(Object.keys(blockSources).sort()).toEqual([...blockNames].sort())

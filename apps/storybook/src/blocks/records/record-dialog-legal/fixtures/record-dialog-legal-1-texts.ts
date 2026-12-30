@@ -1,5 +1,5 @@
 import { propertyLabels, statusLabels } from '../../../../config/vocabulary.ts'
-import type { RecordDialogLegal1Labels } from '@tc96/blocks/records/record-dialog-legal/record-dialog-legal-1/types'
+import type { RecordDialogLegal1Labels } from '@tc96/blocks/records/record-dialog'
 
 const labels: RecordDialogLegal1Labels = {
   back: 'Voltar',

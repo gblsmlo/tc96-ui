@@ -1,7 +1,7 @@
 import {
   type RecordSingleLegal1Labels,
   recordSingleLegal1Schemas,
-} from '@tc96/blocks/records/record-single-legal/record-single-legal-1'
+} from '@tc96/blocks/records/record-single'
 import { toPtBr } from '../../../../config/translate.ts'
 import {
   recordSingleLabels,

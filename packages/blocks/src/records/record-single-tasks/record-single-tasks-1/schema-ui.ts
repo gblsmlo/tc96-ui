@@ -1,55 +1,15 @@
-import { defineRecordProperties } from '@tc96/patterns/properties/core'
-import { propertyLabels } from '@tc96/primitives/lib/vocabulary'
-import {
-  documentsSchema,
-  emailActivitySchema,
-  recordInfoSchema,
-} from '../../shared/record-single/schemas'
-import {
-  prioritySchemaOptions,
-  statusSchemaOptions,
-} from '../../shared/record-properties/options'
+import { documentsRecordGroupSchema } from '../../shared/record-group/list/documents-schema-ui'
+import { infoRecordGroupSchema } from '../../shared/record-group/fields/info-schema-ui'
+import { emailActivitySchema } from '../../shared/record-single/schemas'
+import { taskRecordPropertiesSchema } from '../../shared/record-properties/task-schema-ui'
 
 export const recordSingleTasks1Schemas = {
   activity: emailActivitySchema,
-  groups: { documents: documentsSchema, record: recordInfoSchema },
-  properties: defineRecordProperties({
-    properties: [
-      {
-        icon: 'status',
-        id: 'status',
-        kind: 'select',
-        label: propertyLabels.status,
-        options: statusSchemaOptions([
-          'todo',
-          'in-progress',
-          'in-review',
-          'done',
-          'canceled',
-        ]),
-      },
-      {
-        icon: 'priority',
-        id: 'priority',
-        kind: 'select',
-        label: propertyLabels.priority,
-        options: prioritySchemaOptions(['urgent', 'high', 'medium', 'low']),
-      },
-      {
-        icon: 'person',
-        id: 'owner',
-        kind: 'person',
-        label: propertyLabels.owner,
-      },
-      {
-        calendarDay: true,
-        icon: 'due',
-        id: 'dueDate',
-        kind: 'date',
-        label: propertyLabels.dueDate,
-      },
-    ],
-  }),
+  groups: {
+    documents: documentsRecordGroupSchema,
+    record: infoRecordGroupSchema,
+  },
+  properties: taskRecordPropertiesSchema,
 }
 
 export type RecordSingleTasks1Schemas = typeof recordSingleTasks1Schemas

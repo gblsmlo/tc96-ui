@@ -159,5 +159,5 @@
       "cardinality": "many"
     }
   ],
-  "reference": "blocks-records-agents--record-single-agents-1"
+  "reference": "blocks-records-record-single--record-single-agents-1"
 }

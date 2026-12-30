@@ -8,16 +8,12 @@ import {
 import {
   RecordSingleFinance1,
   type RecordSingleFinance1Props,
-} from '@tc96/blocks/records/record-single-finance/record-single-finance-1'
-import {
   RecordSingleFinance2,
   type RecordSingleFinance2Props,
-} from '@tc96/blocks/records/record-single-finance/record-single-finance-2'
-import {
   RecordSingleFinance3,
   type RecordSingleFinance3Props,
-} from '@tc96/blocks/records/record-single-finance/record-single-finance-3'
-import { recordSingleIcons } from '@tc96/blocks/records/shared/record-single/icons'
+} from '@tc96/blocks/records/record-single'
+import { recordGroupIcons } from '@tc96/blocks/records/shared/record-group/icons'
 import { FinanceWidget4 } from '@tc96/blocks/widgets/finance-widget/finance-widget-4'
 import { FinanceWidget9 } from '@tc96/blocks/widgets/finance-widget/finance-widget-9'
 import { formatAmount } from '@tc96/core/helpers/format'
@@ -52,7 +48,7 @@ import { recordSingleFinance3SchemasPtBr } from './record-single-finance-3-texts
 
 const { movements } = recordSingleFinance3SchemasPtBr.groups
 
-const { boleto: BoletoIcon, pix: PixIcon } = recordSingleIcons
+const { boleto: BoletoIcon, pix: PixIcon } = recordGroupIcons
 
 const movementIcons = {
   received: directionAppearance.in.icon,
@@ -69,7 +65,7 @@ const contractActions = [
 ]
 
 const recalculateAction = {
-  icon: recordSingleIcons.reissue,
+  icon: recordGroupIcons.reissue,
   id: 'recalculate',
   label: 'Recalcular encargos',
 }

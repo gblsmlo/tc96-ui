@@ -1,32 +1,20 @@
 import { defineRecordProperties } from '@tc96/patterns/properties/core'
-import { defineRecordGroup } from '@tc96/patterns/record-group/core'
 import { propertyLabels } from '@tc96/primitives/lib/vocabulary'
-import {
-  addressSchema,
-  authoredRecordInfoSchema,
-  documentsSchema,
-  emailActivitySchema,
-} from '../../shared/record-single/schemas'
+import { addressRecordGroupSchema } from '../../shared/record-group/fields/address-schema-ui'
+import { peopleRecordGroupSchema } from '../../shared/record-group/list/contact-schema-ui'
+import { documentsRecordGroupSchema } from '../../shared/record-group/list/documents-schema-ui'
+import { infoRecordGroupSchema } from '../../shared/record-group/fields/info-schema-ui'
+import { emailActivitySchema } from '../../shared/record-single/schemas'
 import { opportunitiesGroupSchema } from '../shared/schemas'
 
 export const recordSingleCrm2Schemas = {
   activity: emailActivitySchema,
   groups: {
-    address: addressSchema,
-    documents: documentsSchema,
+    address: addressRecordGroupSchema,
+    documents: documentsRecordGroupSchema,
     opportunities: opportunitiesGroupSchema,
-    people: defineRecordGroup({
-      add: {},
-      display: 'list',
-      icon: 'person',
-      labels: {
-        add: 'Link a person',
-        empty: 'No linked person',
-        loading: 'Loading people',
-      },
-      title: 'People',
-    }),
-    record: authoredRecordInfoSchema,
+    people: peopleRecordGroupSchema,
+    record: infoRecordGroupSchema,
   },
   properties: defineRecordProperties({
     properties: [
@@ -36,6 +24,7 @@ export const recordSingleCrm2Schemas = {
         id: 'website',
         kind: 'text',
         label: 'Website',
+        link: true,
       },
       {
         icon: 'person',
@@ -56,6 +45,7 @@ export const recordSingleCrm2Schemas = {
         id: 'linkedin',
         kind: 'text',
         label: 'LinkedIn',
+        link: true,
       },
     ],
   }),

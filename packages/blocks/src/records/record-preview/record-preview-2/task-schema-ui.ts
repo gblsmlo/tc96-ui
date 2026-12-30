@@ -1,7 +1,7 @@
 import { defineRecordPreview } from '@tc96/patterns/record-preview/core'
-import { infoRecordGroupSchema } from '../shared/record-group/fields/info-schema-ui'
-import { propertiesRecordGroupSchema } from '../shared/record-group/fields/properties-schema-ui'
-import { scheduleRecordGroupSchema } from '../shared/record-group/fields/schedule-schema-ui'
+import { infoRecordGroupSchema } from '../../shared/record-group/fields/info-schema-ui'
+import { propertiesRecordGroupSchema } from '../../shared/record-group/fields/properties-schema-ui'
+import { scheduleRecordGroupSchema } from '../../shared/record-group/fields/schedule-schema-ui'
 
 export const recordPreview2TaskSchema = defineRecordPreview({
   display: 'tabs',

@@ -1,7 +1,7 @@
 import {
   RecordDialogTasks1,
   type RecordDialogTasks1Values,
-} from '@tc96/blocks/records/record-dialog-tasks/record-dialog-tasks-1'
+} from '@tc96/blocks/records/record-dialog'
 import {
   Tasks1,
   type Tasks1Props,

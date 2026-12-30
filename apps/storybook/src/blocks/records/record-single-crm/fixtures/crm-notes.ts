@@ -1,4 +1,4 @@
-import type { RecordSingleCrm4Props } from '@tc96/blocks/records/record-single-crm/record-single-crm-4'
+import type { RecordSingleCrm4Props } from '@tc96/blocks/records/record-single'
 import { richTextEditorPtBr } from '../../../../patterns/rich-text-editor/fixtures/rich-text-editor-texts.ts'
 
 type Notes = NonNullable<RecordSingleCrm4Props['notes']>

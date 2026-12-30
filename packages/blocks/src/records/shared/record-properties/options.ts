@@ -49,3 +49,10 @@ export function prioritySchemaOptions<const V extends PriorityLevel>(
     readonly value: V
   }[]
 }
+
+/** The state of money that arrived, with the value the finance records give it. */
+export const settledOption = {
+  appearance: { kind: 'status', value: domainStateCategory.paid },
+  label: stateLabels.paid,
+  value: 'settled',
+} as const

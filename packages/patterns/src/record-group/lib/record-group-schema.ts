@@ -171,6 +171,8 @@ export interface RecordGroupItemActionDefinition {
 }
 
 export interface RecordGroupListSectionDefinition {
+  /** When false, the subgroup has no chevron and stays open. */
+  readonly collapsible?: boolean
   readonly id: string
   readonly label: string
 }

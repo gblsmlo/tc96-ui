@@ -1,4 +1,4 @@
-import type { RecordSingleCrm4Labels } from '@tc96/blocks/records/record-single-crm/record-single-crm-4'
+import type { RecordSingleCrm4Labels } from '@tc96/blocks/records/record-single'
 import {
   emailActivityTexts,
   recordSingleLabels,

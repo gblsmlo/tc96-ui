@@ -8,7 +8,7 @@ import {
   defaultRecordPropertiesLocale,
   resolveRecordPropertiesDisplayLabels,
 } from '../record-properties/labels'
-import { recordSingleIcons } from './icons'
+import { recordGroupIcons } from '../record-group/icons'
 import { defaultRecordSingleGroupLabels } from './labels'
 import type {
   RecordSingleGroupIdOf,
@@ -45,7 +45,7 @@ export function recordSingleParts<S extends RecordSingleSchemas>(
     ...page.displayLabels,
     ...resolveRecordPropertiesDisplayLabels(page.displayLabels),
   }
-  const icons = { ...recordSingleIcons, ...page.icons }
+  const icons = { ...recordGroupIcons, ...page.icons }
   const labels = { ...defaultRecordSingleGroupLabels, ...page.groupLabels }
 
   const attention = {

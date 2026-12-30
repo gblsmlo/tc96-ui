@@ -203,5 +203,5 @@
       "cardinality": "one"
     }
   ],
-  "reference": "blocks-records-finance-single--record-single-finance-2"
+  "reference": "blocks-records-record-single--record-single-finance-2"
 }

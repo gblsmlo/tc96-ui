@@ -50,7 +50,7 @@ Fifteen blocks in six new groups. The domain of all of them is `agents`.
 | Settings, MCPs | `settings-agent-8` | settings | Agent MCP Server Settings | same |
 | Settings, Apps | `settings-agent-9` | settings | Agent App Settings | same |
 | Agent Teams | `agent-teams-1` | ai-agents | Agent Teams | `Blocks/AI & Agents/Agent Teams` |
-| Agent profile | `record-single-agents-1` | records | Agent Page | `Blocks/Records/Agents` |
+| Agent profile | `record-single-agents-1` | records | Agent Page | `Blocks/Records/Record Single` |
 | Agent Analytics | `agent-dashboard-1` | dashboards | Agent Analytics Dashboard | `Blocks/Dashboards/Agent` |
 | Agent list (All agents) | `agents-1` | data | All Agents | `Blocks/Data/Agents` |
 | My Agents | `agents-2` | data | My Agents | same |

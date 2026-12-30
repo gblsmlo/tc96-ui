@@ -8,7 +8,7 @@ import { Separator } from '@tc96/primitives/separator'
 import { recordSingleParts } from '../../shared/record-single/parts'
 import { RecordGroupActivity } from '../../shared/record-group/record-group-activity'
 import { RecordSingleAttention } from '../../shared/record-single/record-single-attention'
-import { RecordSingleDocuments } from '../../shared/record-single/record-single-documents'
+import { RecordGroupFiles } from '../../shared/record-group/record-group-files'
 import { RecordSingleError } from '../../shared/record-single/record-single-error'
 import { RecordSingleTitle } from '../../shared/record-single/record-single-header'
 import { RecordSingleNotes } from '../../shared/record-single/record-single-notes'
@@ -20,7 +20,7 @@ import {
 import type { RecordSingleCrm1Props } from './types'
 
 /**
- * The page of one record of a CRM, such as a lead, a deal or an opportunity. It has the properties and, under a line, the free text about the record (`notes`), what waits for the user and the activity, with the documents closed in the sidebar and, under them, the records it relates to, who to call, where it came from and how long the first answer took. The activity is the one of the lawsuit: newest first, with only what is new counted in its title and its filters, grouping and sort in the menu of its header; more of it loads in place through `onActivityLoadMore`. It never fetches; `pending`, then `error`, take precedence.
+ * The page of one record of a CRM, such as a lead, a deal or an opportunity. It has the properties and, under a line, the free text about the record (`notes`), what waits for the user and the activity, with the documents closed in the sidebar and, under them, its associations (who to call, the tasks and the appointments), where it came from and how long the first answer took. The activity is the one of the lawsuit: newest first, with only what is new counted in its title and its filters, grouping and sort in the menu of its header; more of it loads in place through `onActivityLoadMore`. It never fetches; `pending`, then `error`, take precedence.
  */
 export function RecordSingleCrm1({
   schemas: schemasProp,
@@ -72,12 +72,11 @@ export function RecordSingleCrm1({
       header={heading}
       sidebar={
         <div className="flex flex-col gap-2">
-          <RecordSingleDocuments
+          <RecordGroupFiles
             {...group('documents')}
             viewAllLabel={labels.viewAll}
           />
-          <RecordGroupView {...group('related')} />
-          <RecordGroupView {...group('contact')} />
+          <RecordGroupView {...group('associations')} />
           <RecordGroupView {...group('origin')} />
           <RecordGroupView {...group('firstContact')} />
           <RecordGroupView {...group('record')} defaultOpen={false} />

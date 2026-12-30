@@ -1,0 +1,23 @@
+{
+  "block": "records/record-properties-finance/record-properties-finance-1",
+  "domains": ["fintech"],
+  "nodes": [
+    {
+      "id": "RecordPropertiesFinance1",
+      "from": "@tc96/blocks/records/record-properties-finance/record-properties-finance-1"
+    },
+    {
+      "id": "RecordProperties",
+      "from": "@tc96/patterns"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "RecordPropertiesFinance1",
+      "child": "RecordProperties",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-records-record-properties--record-properties-finance-1"
+}

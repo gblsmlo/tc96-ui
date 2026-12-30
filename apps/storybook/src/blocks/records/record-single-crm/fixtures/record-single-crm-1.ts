@@ -1,4 +1,5 @@
-import type { RecordSingleCrm1Props } from '@tc96/blocks/records/record-single-crm/record-single-crm-1'
+import type { RecordSingleCrm1Props } from '@tc96/blocks/records/record-single'
+import { leadAssociations } from '../../shared/record-group/record-group-values.ts'
 import {
   bruno,
   marina,
@@ -124,9 +125,6 @@ export const crmRecord = {
     origin: { campaign: options(['Golpe do Pix']) },
   },
   groups: {
-    contact: [
-      { id: 'joaquim', text: '(11) 5555-0142', title: 'Joaquim Nogueira' },
-    ],
     documents: [
       {
         id: 'report',
@@ -141,11 +139,11 @@ export const crmRecord = {
       wait: '22 min',
     },
     origin: { campaign: 'Golpe do Pix', referredBy: null },
-    related: [],
     record: {
       createdAt: '2026-11-16T12:05:00.000Z',
       updatedAt: '2026-11-18T13:10:00.000Z',
     },
+    associations: leadAssociations,
   },
   properties: {
     amount: 600000,

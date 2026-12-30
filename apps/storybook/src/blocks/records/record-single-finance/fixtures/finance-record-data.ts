@@ -1,7 +1,7 @@
 import type {
   RecordSingleFinance2Labels,
   RecordSingleFinance2Props,
-} from '@tc96/blocks/records/record-single-finance/record-single-finance-2'
+} from '@tc96/blocks/records/record-single'
 import { fn } from 'storybook/test'
 import { richTextEditorPtBr } from '../../../../patterns/rich-text-editor/fixtures/rich-text-editor-texts.ts'
 import {
@@ -52,7 +52,7 @@ export const caseItem = {
 
 export const recordInfo = {
   createdAt: '2026-08-03T12:00:00.000Z',
-  createdBy: 'Marina Costa',
+  createdBy: 'marina',
   updatedAt: '2026-11-18T13:10:00.000Z',
 }
 

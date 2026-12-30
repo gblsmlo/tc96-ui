@@ -76,7 +76,7 @@ export const campaignFieldLabels = {
   code: 'Code',
   destination: 'Destination',
   destinationUrl: 'Page address',
-  end: 'End',
+  end: propertyLabels.end,
   form: 'Form',
   objective: 'Objective',
   platform: 'Platform',

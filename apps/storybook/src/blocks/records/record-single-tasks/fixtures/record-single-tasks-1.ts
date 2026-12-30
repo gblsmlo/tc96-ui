@@ -1,4 +1,4 @@
-import type { RecordSingleTasks1Props } from '@tc96/blocks/records/record-single-tasks/record-single-tasks-1'
+import type { RecordSingleTasks1Props } from '@tc96/blocks/records/record-single'
 import {
   bruno,
   marina,

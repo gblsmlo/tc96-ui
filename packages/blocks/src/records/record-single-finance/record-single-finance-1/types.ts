@@ -7,7 +7,7 @@ import type {
   RecordSingleProps,
   RecordSingleTranslation,
 } from '../../shared/record-single/types'
-import type { PropertyAccess } from '../shared/fitted-properties'
+import type { PropertyAccess } from '../../shared/record-properties/fitted-properties'
 import type { RecordSingleFinance1Schemas } from './schema-ui'
 
 /** Texts of `RecordSingleFinance1`, with English defaults. */

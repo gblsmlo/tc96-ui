@@ -1,0 +1,23 @@
+{
+  "block": "records/record-properties-campaigns/record-properties-campaigns-1",
+  "domains": ["saas"],
+  "nodes": [
+    {
+      "id": "RecordPropertiesCampaigns1",
+      "from": "@tc96/blocks/records/record-properties-campaigns/record-properties-campaigns-1"
+    },
+    {
+      "id": "RecordProperties",
+      "from": "@tc96/patterns"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "RecordPropertiesCampaigns1",
+      "child": "RecordProperties",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-records-record-properties--record-properties-campaigns-1"
+}

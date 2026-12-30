@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { RecordDialogLegal1 as RecordDialogLegal1Block } from '@tc96/blocks/records/record-dialog-legal/record-dialog-legal-1'
+import { RecordDialogLegal1 as RecordDialogLegal1Block } from '@tc96/blocks/records/record-dialog'
 import { fn } from 'storybook/test'
 import {
   recordDialogLegal1Actions,
@@ -41,10 +41,9 @@ const meta = {
     venues: recordDialogLegal1Venues,
   },
   component: RecordDialogLegal1Block,
-  id: 'blocks-records-legal-dialog',
   parameters: { layout: 'padded' },
   tags: ['!autodocs'],
-  title: 'Blocks/Records/Legal',
+  title: 'Blocks/Records/Record Dialog',
 } satisfies Meta<typeof RecordDialogLegal1Block>
 
 export default meta

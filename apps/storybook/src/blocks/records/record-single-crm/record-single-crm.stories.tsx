@@ -1,8 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { RecordSingleCrm1 as RecordSingleCrm1Block } from '@tc96/blocks/records/record-single-crm/record-single-crm-1'
-import { RecordSingleCrm2 as RecordSingleCrm2Block } from '@tc96/blocks/records/record-single-crm/record-single-crm-2'
-import { RecordSingleCrm3 as RecordSingleCrm3Block } from '@tc96/blocks/records/record-single-crm/record-single-crm-3'
-import { RecordSingleCrm4 as RecordSingleCrm4Block } from '@tc96/blocks/records/record-single-crm/record-single-crm-4'
+import {
+  RecordSingleCrm1 as RecordSingleCrm1Block,
+  RecordSingleCrm2 as RecordSingleCrm2Block,
+  RecordSingleCrm3 as RecordSingleCrm3Block,
+  RecordSingleCrm4 as RecordSingleCrm4Block,
+} from '@tc96/blocks/records/record-single'
 import { fn } from 'storybook/test'
 import { recordActivityStory } from '../shared/record-single/record-activity-story.ts'
 import {
@@ -35,7 +37,6 @@ import { recordSingleCrm4SchemasPtBr } from './fixtures/record-single-crm-4-text
 
 const meta = {
   component: RecordSingleCrm1Block,
-  id: 'blocks-records-crm-single',
   parameters: recordSingleParameters,
   subcomponents: {
     RecordSingleCrm2: RecordSingleCrm2Block,
@@ -43,7 +44,7 @@ const meta = {
     RecordSingleCrm4: RecordSingleCrm4Block,
   },
   tags: ['!autodocs'],
-  title: 'Blocks/Records/CRM',
+  title: 'Blocks/Records/Record Single',
 } satisfies Meta<typeof RecordSingleCrm1Block>
 
 export default meta

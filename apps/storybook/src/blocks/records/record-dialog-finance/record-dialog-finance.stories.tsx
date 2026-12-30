@@ -2,39 +2,23 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import {
   RecordDialogFinance1 as RecordDialogFinance1Block,
   type RecordDialogFinance1Props,
-} from '@tc96/blocks/records/record-dialog-finance/record-dialog-finance-1'
-import {
   RecordDialogFinance2 as RecordDialogFinance2Block,
   type RecordDialogFinance2Props,
-} from '@tc96/blocks/records/record-dialog-finance/record-dialog-finance-2'
-import {
   RecordDialogFinance3 as RecordDialogFinance3Block,
   type RecordDialogFinance3Props,
-} from '@tc96/blocks/records/record-dialog-finance/record-dialog-finance-3'
-import {
   RecordDialogFinance4 as RecordDialogFinance4Block,
   type RecordDialogFinance4Props,
-} from '@tc96/blocks/records/record-dialog-finance/record-dialog-finance-4'
-import {
   RecordDialogFinance5 as RecordDialogFinance5Block,
   type RecordDialogFinance5Props,
-} from '@tc96/blocks/records/record-dialog-finance/record-dialog-finance-5'
-import {
   RecordDialogFinance6 as RecordDialogFinance6Block,
   type RecordDialogFinance6Props,
-} from '@tc96/blocks/records/record-dialog-finance/record-dialog-finance-6'
-import {
   RecordDialogFinance7 as RecordDialogFinance7Block,
   type RecordDialogFinance7Props,
-} from '@tc96/blocks/records/record-dialog-finance/record-dialog-finance-7'
-import {
   RecordDialogFinance8 as RecordDialogFinance8Block,
   type RecordDialogFinance8Props,
-} from '@tc96/blocks/records/record-dialog-finance/record-dialog-finance-8'
-import {
   RecordDialogFinance9 as RecordDialogFinance9Block,
   type RecordDialogFinance9Props,
-} from '@tc96/blocks/records/record-dialog-finance/record-dialog-finance-9'
+} from '@tc96/blocks/records/record-dialog'
 import { useState } from 'react'
 import { fn } from 'storybook/test'
 import { metaComponent } from '../../../test-utils/meta-component.ts'
@@ -74,7 +58,7 @@ import {
   household,
   householdExpenseCategories,
   householdIncomes,
-} from './fixtures/household.tsx'
+} from './fixtures/household.ts'
 import { recordDialogFinance1PtBr } from './fixtures/record-dialog-finance-1-texts.ts'
 import { recordDialogFinance4PtBr } from './fixtures/record-dialog-finance-4-texts.ts'
 import { recordDialogFinance5PtBr } from './fixtures/record-dialog-finance-5-texts.ts'
@@ -92,7 +76,7 @@ const meta = {
   component: metaComponent<Args>(RecordDialogFinance1Block),
   parameters: { layout: 'padded' },
   tags: ['!autodocs'],
-  title: 'Blocks/Records/Finance',
+  title: 'Blocks/Records/Record Dialog',
 } satisfies Meta<Args>
 
 export default meta
@@ -240,10 +224,14 @@ export const RecordDialogFinance7: Story = {
 
 export const RecordDialogFinance8: Story = {
   args: {
-    categories: householdExpenseCategories,
-    defaultValues: { amountCents: 4200, categoryId: 'market', shared: true },
+    defaultValues: {
+      amountCents: 4200,
+      categoryId: 'market',
+      owner: 'house',
+    },
     freeCents: 77_000,
     house: household,
+    options: { categoryId: householdExpenseCategories },
   },
   name: 'RecordDialogFinance8',
   render: (args) => (

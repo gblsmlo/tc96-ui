@@ -3,6 +3,7 @@
 - **Status:** Accepted (dono, na conversa de 2026-12-25: "Ok, siga em frente" à proposta)
 - **Date:** 2026-12-25
 - **Origin:** pedido do dono em 2026-12-25: auditar `Rich Text Editor`, com a dúvida se iria para uma categoria Singles e se toolbar e navbar seriam blocks separados
+- **Superseded by:** [ADR 0042](0042-content-editors-in-application.md): o grupo é `content-editor`, em Application
 - **Amends:** [ADR 0023](0023-blocks-catalog-structure.md), na tabela de grupos, só para `rich-text-editor`
 
 ## Context

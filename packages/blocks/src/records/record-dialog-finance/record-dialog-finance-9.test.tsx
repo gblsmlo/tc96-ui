@@ -32,7 +32,7 @@ const save = () =>
   screen.getByRole<HTMLButtonElement>('button', { name: /Save agreement/ })
 
 test('the incomes decide the parts and stay out of what is saved', async () => {
-  const onSave = mock(() => true)
+  const onSave = mock(() => undefined)
   render(<RecordDialogFinance9 {...dialog} onSave={onSave} />)
   expect(parts()).toEqual(['Ana$50', 'Bia$50'])
 
@@ -55,10 +55,10 @@ test('parts set by hand wait until they add up to the total', () => {
   render(
     <RecordDialogFinance9 {...dialog} defaultMode="custom" onSave={mock()} />,
   )
-  type('Part of Ana', '40%')
+  type('Part of Ana, in %', '40')
   expect(screen.getByText('10% still has no one to pay it.')).toBeTruthy()
   expect(save().disabled).toBe(true)
-  type('Part of Bia', '60%')
+  type('Part of Bia, in %', '60')
   expect(parts()).toEqual(['Ana$40', 'Bia$60'])
   expect(save().disabled).toBe(false)
 })

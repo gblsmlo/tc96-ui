@@ -1,17 +1,14 @@
-import { defineRecordProperties } from '@tc96/patterns/properties/core'
 import { defineRecordGroup } from '@tc96/patterns/record-group/core'
-import { propertyLabels } from '@tc96/primitives/lib/vocabulary'
-import {
-  addressSchema,
-  documentsSchema,
-  emailActivitySchema,
-  recordInfoSchema,
-} from '../../shared/record-single/schemas'
+import { addressRecordGroupSchema } from '../../shared/record-group/fields/address-schema-ui'
+import { documentsRecordGroupSchema } from '../../shared/record-group/list/documents-schema-ui'
+import { infoRecordGroupSchema } from '../../shared/record-group/fields/info-schema-ui'
+import { emailActivitySchema } from '../../shared/record-single/schemas'
+import { contactRecordPropertiesSchema } from '../../shared/record-properties/contact-schema-ui'
 
 export const recordSingleContacts1Schemas = {
   activity: emailActivitySchema,
   groups: {
-    address: addressSchema,
+    address: addressRecordGroupSchema,
     campaigns: defineRecordGroup({
       add: {},
       display: 'list',
@@ -24,38 +21,10 @@ export const recordSingleContacts1Schemas = {
       },
       title: 'Campaigns',
     }),
-    documents: documentsSchema,
-    record: recordInfoSchema,
+    documents: documentsRecordGroupSchema,
+    record: infoRecordGroupSchema,
   },
-  properties: defineRecordProperties({
-    properties: [
-      { icon: 'phone', id: 'phone', kind: 'phone', label: 'Phone' },
-      { icon: 'email', id: 'email', kind: 'email', label: 'Email' },
-      {
-        allowEmpty: true,
-        icon: 'company',
-        id: 'company',
-        kind: 'select',
-        label: 'Company',
-        placeholder: 'No linked company',
-        searchable: true,
-      },
-      {
-        copyable: true,
-        icon: 'number',
-        id: 'taxId',
-        kind: 'text',
-        label: 'Tax ID',
-      },
-      {
-        icon: 'tags',
-        display: 'count',
-        id: 'tags',
-        kind: 'tags',
-        label: propertyLabels.tags,
-      },
-    ],
-  }),
+  properties: contactRecordPropertiesSchema,
 }
 
 export type RecordSingleContacts1Schemas = typeof recordSingleContacts1Schemas

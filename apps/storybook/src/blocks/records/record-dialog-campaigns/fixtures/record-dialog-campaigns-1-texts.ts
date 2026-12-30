@@ -1,7 +1,7 @@
 import {
   defaultRecordDialogCampaigns1Labels,
   recordDialogCampaigns1Schema,
-} from '@tc96/blocks/records/record-dialog-campaigns/record-dialog-campaigns-1'
+} from '@tc96/blocks/records/record-dialog'
 import { ptBRPropertyLabels } from '../../../../patterns/properties/properties-labels.ts'
 import { toPtBr } from '../../../../config/translate.ts'
 import { campaignDialogTexts } from '../../shared/campaign-texts.ts'

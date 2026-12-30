@@ -1,4 +1,4 @@
-import { recordSingleFinance2Schemas } from '@tc96/blocks/records/record-single-finance/record-single-finance-2'
+import { recordSingleFinance2Schemas } from '@tc96/blocks/records/record-single'
 import { toPtBr } from '../../../../config/translate.ts'
 import { financeTexts } from './finance-record-data.ts'
 

@@ -135,3 +135,25 @@ test('render replaces one display and reports the whole next value', () => {
     { id: 'type' },
   )
 })
+
+test('a property with hideEmpty shows only with a value, and zero is one', () => {
+  const amounts = defineRecordProperties({
+    properties: [
+      { hideEmpty: true, id: 'discount', kind: 'money', label: 'Discount' },
+      { hideEmpty: true, id: 'reason', kind: 'text', label: 'Reason' },
+      { id: 'note', kind: 'text', label: 'Note' },
+    ],
+  })
+  render(
+    <RecordProperties
+      schema={amounts}
+      value={{ discount: 0, note: null, reason: null }}
+    />,
+  )
+
+  expect(
+    [...document.querySelectorAll('[data-slot=record-group-row-label]')].map(
+      (label) => label.textContent,
+    ),
+  ).toEqual(['Discount', 'Note'])
+})

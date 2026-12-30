@@ -9,7 +9,7 @@ import { defaultRecordSingleHeadingLabels } from '../../shared/record-single/lab
 import { recordSingleParts } from '../../shared/record-single/parts'
 import { RecordGroupActivity } from '../../shared/record-group/record-group-activity'
 import { RecordSingleAttention } from '../../shared/record-single/record-single-attention'
-import { RecordSingleDocuments } from '../../shared/record-single/record-single-documents'
+import { RecordGroupFiles } from '../../shared/record-group/record-group-files'
 import { RecordSingleError } from '../../shared/record-single/record-single-error'
 import { RecordSingleHeading } from '../../shared/record-single/record-single-heading'
 import { RecordSingleNotes } from '../../shared/record-single/record-single-notes'
@@ -79,7 +79,7 @@ export function RecordSingleFinance3({
           <RecordSingleSummary place="sidebar">{summary}</RecordSingleSummary>
           <RecordGroupView {...group('cases')} defaultOpen={false} />
           <RecordGroupView {...group('movements')} defaultOpen={false} />
-          <RecordSingleDocuments
+          <RecordGroupFiles
             {...group('documents')}
             viewAllLabel={labels.viewAll}
           />

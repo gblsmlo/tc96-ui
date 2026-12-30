@@ -1,12 +1,5 @@
 import { defineActivity } from '@tc96/patterns/activity/core'
-import { defineRecordGroup } from '@tc96/patterns/record-group/core'
-import {
-  emptyValueLabels,
-  propertyLabels,
-  stateLabels,
-} from '@tc96/primitives/lib/vocabulary'
-
-const empty = emptyValueLabels.display
+import { propertyLabels, stateLabels } from '@tc96/primitives/lib/vocabulary'
 
 export const activityLabelsSchema = {
   clearFilters: 'Clear filters',
@@ -75,43 +68,6 @@ export const emailActivitySchema = defineActivity({
   },
 })
 
-export const documentsSchema = defineRecordGroup({
-  add: {},
-  display: 'list',
-  icon: 'document',
-  iconVariant: 'plain',
-  labels: {
-    add: 'New document',
-    empty: 'No documents yet',
-    loading: 'Loading documents',
-  },
-  title: 'Documents',
-})
-
-export const recordInfoSchema = defineRecordGroup({
-  display: 'fields',
-  fields: [
-    {
-      id: 'createdAt',
-      kind: 'dateTime',
-      label: propertyLabels.createdAt,
-      readOnly: true,
-    },
-    { id: 'updatedAt', kind: 'dateTime', label: 'Updated', readOnly: true },
-  ],
-  labels: { loading: 'Loading record' },
-  title: 'Record',
-})
-
-/** `recordInfoSchema` with who created the record. */
-export const authoredRecordInfoSchema = defineRecordGroup({
-  ...recordInfoSchema,
-  fields: [
-    ...recordInfoSchema.fields,
-    { id: 'createdBy', kind: 'text', label: 'Created by', readOnly: true },
-  ],
-})
-
 export const moneyFields = [
   {
     currency: 'USD',
@@ -136,31 +92,3 @@ export const moneyFields = [
     readOnly: true,
   },
 ] as const
-
-export const addressSchema = defineRecordGroup({
-  display: 'fields',
-  fields: [
-    {
-      id: 'postalCode',
-      kind: 'text',
-      label: 'Postal code',
-      placeholder: empty('Postal code'),
-    },
-    {
-      id: 'street',
-      kind: 'text',
-      label: 'Street',
-      placeholder: empty('Street'),
-    },
-    {
-      id: 'number',
-      kind: 'text',
-      label: 'Number',
-      placeholder: empty('Number'),
-    },
-    { id: 'city', kind: 'text', label: 'City', placeholder: empty('City') },
-    { id: 'state', kind: 'text', label: 'State', placeholder: empty('State') },
-  ],
-  labels: { loading: 'Loading address' },
-  title: 'Address',
-})

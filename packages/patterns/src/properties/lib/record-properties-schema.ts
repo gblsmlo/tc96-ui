@@ -37,6 +37,8 @@ interface RecordPropertyBase {
   readonly id: string
   readonly label: string
   readonly icon?: RecordPropertyIconName
+  /** `RecordProperties` leaves the row out while the value is empty. */
+  readonly hideEmpty?: boolean
   readonly placeholder?: string
   readonly readOnly?: boolean
   readonly required?: boolean
@@ -51,6 +53,8 @@ interface RecordPropertyWithOptions extends RecordPropertyBase {
 export interface RecordSelectProperty extends RecordPropertyWithOptions {
   readonly kind: 'select'
   readonly allowEmpty?: boolean
+  /** `choices` shows every option as a button side by side, for a question with a few answers; without it the options open in a list. */
+  readonly display?: 'choices' | 'list'
   /** Opens the list with a search field; for a long list. */
   readonly searchable?: boolean
   /** The icon inside the value when the chosen option has none; `icon` is the one beside the label. */
@@ -86,16 +90,26 @@ export interface RecordDateProperty extends RecordPropertyBase {
 export interface RecordTextProperty extends RecordPropertyBase {
   readonly kind: 'text'
   readonly copyable?: boolean
+  /** The value is a web address: a button at the end opens it in a new tab. */
+  readonly link?: boolean
   readonly pattern?: string
 }
 
 export interface RecordEmailProperty extends RecordPropertyBase {
   readonly kind: 'email'
+  /** A button at the end copies the address; not with `multiple`. */
+  readonly copyable?: boolean
+  /** Holds a list of addresses in place of one. */
+  readonly multiple?: boolean
 }
 
 export interface RecordPhoneProperty extends RecordPropertyBase {
   readonly kind: 'phone'
+  /** A button at the end copies the number; not with `multiple`. */
+  readonly copyable?: boolean
   readonly defaultCountry?: PhoneCountryCode
+  /** Holds a list of numbers in place of one. */
+  readonly multiple?: boolean
 }
 
 export interface RecordMoneyProperty extends RecordPropertyBase {
@@ -176,17 +190,19 @@ export type RecordPropertyValueOf<P> = P extends {
   readonly kind: 'people' | 'tags'
 }
   ? readonly RecordPropertyOptionValueOf<P>[]
-  : P extends { readonly kind: 'schedule' }
-    ? ScheduleValue
-    : P extends { readonly kind: 'person' | 'select' }
-      ? RecordPropertyOptionValueOf<P> | null
-      : P extends { readonly kind: 'money' | 'number' }
-        ? number | null
-        : P extends { readonly kind: 'toggle' }
-          ? boolean
-          : P extends { readonly kind: 'files' }
-            ? readonly File[]
-            : string | null
+  : P extends { readonly kind: 'email' | 'phone'; readonly multiple: true }
+    ? readonly string[]
+    : P extends { readonly kind: 'schedule' }
+      ? ScheduleValue
+      : P extends { readonly kind: 'person' | 'select' }
+        ? RecordPropertyOptionValueOf<P> | null
+        : P extends { readonly kind: 'money' | 'number' }
+          ? number | null
+          : P extends { readonly kind: 'toggle' }
+            ? boolean
+            : P extends { readonly kind: 'files' }
+              ? readonly File[]
+              : string | null
 
 export type RecordPropertiesValue<D> = {
   readonly [
@@ -271,6 +287,7 @@ export function isRecordPropertyList(
 
 function defaultRecordPropertyValue(property: RecordProperty) {
   if (isRecordPropertyList(property) || property.kind === 'files') return []
+  if ('multiple' in property && property.multiple) return []
   if (property.kind === 'schedule') return { ...emptyScheduleValue }
   if (property.kind === 'toggle') return false
   return null

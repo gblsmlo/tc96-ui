@@ -1,4 +1,4 @@
-import { recordSingleCrm2Schemas } from '@tc96/blocks/records/record-single-crm/record-single-crm-2'
+import { recordSingleCrm2Schemas } from '@tc96/blocks/records/record-single'
 import { toPtBr } from '../../../../config/translate.ts'
 import { crmTexts } from './crm-record-texts.ts'
 

@@ -13,3 +13,5 @@ export const recordGroupLabels: RecordGroupViewLabels = {
   sort: 'Ordenar',
   viewAll: 'Ver tudo',
 }
+
+export const associationsTexts = { Appointments: 'Compromissos' }

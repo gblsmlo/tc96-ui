@@ -1,26 +1,19 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { RecordPropertiesContacts1 as RecordPropertiesContacts1Block } from '@tc96/blocks/records/record-properties-contacts/record-properties-contacts-1/record-properties-contacts-1'
+import { RecordPropertiesContacts1 as RecordPropertiesContacts1Block } from '@tc96/blocks/records/record-properties'
 import { fn } from 'storybook/test'
-import { recordPropertiesContacts1 } from '../fixtures/record-properties-domains.ts'
-import { recordPropertiesContacts1PtBr } from './fixtures/record-properties-contacts-1-texts.ts'
+import { ptBRPropertyLabels } from '../../../patterns/properties/properties-labels.ts'
+import { person } from '../record-single-contacts/fixtures/record-single-contacts-1.ts'
+import { recordSingleContacts1SchemasPtBr } from '../record-single-contacts/fixtures/record-single-contacts-1-texts.ts'
+import { inRecordGroupCanvas } from '../shared/record-group-canvas.tsx'
+import { editable } from '../shared/record-properties-story.tsx'
+import { recordPropertiesLabels } from '../shared/record-properties-texts.ts'
 
 const meta = {
-  args: {
-    ...recordPropertiesContacts1PtBr,
-    ...recordPropertiesContacts1,
-    locale: 'pt-BR',
-    onValueChange: fn(),
-  },
+  argTypes: { icons: { control: false }, schema: { control: false } },
   component: RecordPropertiesContacts1Block,
-  decorators: [
-    (Story) => (
-      <div className="w-150 max-w-full">
-        <Story />
-      </div>
-    ),
-  ],
-  parameters: { layout: 'centered' },
-  title: 'Blocks/Records/Contacts',
+  decorators: [inRecordGroupCanvas],
+  parameters: { layout: 'padded' },
+  title: 'Blocks/Records/Record Properties',
 } satisfies Meta<typeof RecordPropertiesContacts1Block>
 
 export default meta
@@ -28,5 +21,16 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 export const RecordPropertiesContacts1: Story = {
+  args: {
+    ariaLabel: 'Propriedades do contato',
+    displayLabels: ptBRPropertyLabels,
+    labels: recordPropertiesLabels,
+    locale: 'pt-BR',
+    onValueChange: fn(),
+    options: person.propertyOptions,
+    schema: recordSingleContacts1SchemasPtBr.properties,
+    value: person.properties,
+  },
   name: 'RecordPropertiesContacts1',
+  render: editable(RecordPropertiesContacts1Block),
 }

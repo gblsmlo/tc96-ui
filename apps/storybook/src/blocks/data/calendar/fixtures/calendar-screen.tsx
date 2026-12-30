@@ -9,7 +9,7 @@ import {
 import {
   RecordDialogCalendar1,
   type RecordDialogCalendar1Values,
-} from '@tc96/blocks/records/record-dialog-calendar/record-dialog-calendar-1'
+} from '@tc96/blocks/records/record-dialog'
 import { ToastProvider, toastManager } from '@tc96/primitives/toast'
 import { useMemo, useState } from 'react'
 import { recordDialogCalendar1PtBr } from '../../../records/record-dialog-calendar/fixtures/record-dialog-calendar-1-texts.ts'

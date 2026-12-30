@@ -2,7 +2,7 @@ import type { ArgTypes } from '@storybook/react-vite'
 import {
   RecordPreview2,
   type RecordPreview2Props,
-} from '@tc96/blocks/records/record-preview/record-preview-2'
+} from '@tc96/blocks/records/record-preview'
 import { type ComponentType, type ReactElement, useState } from 'react'
 import { fn } from 'storybook/test'
 import { ptBRPropertyLabels } from '../../../patterns/properties/properties-labels.ts'
@@ -11,7 +11,7 @@ import {
   owners,
   propertiesValue,
   scheduleValue,
-} from './record-group-values.ts'
+} from '../shared/record-group/record-group-values.ts'
 import { recordGroupLabels } from '../shared/record-group-texts.ts'
 import { useRecordGroupActivity } from '../shared/record-group-activity.ts'
 import { recordPreviewLabels } from './fixtures/record-preview-texts.ts'

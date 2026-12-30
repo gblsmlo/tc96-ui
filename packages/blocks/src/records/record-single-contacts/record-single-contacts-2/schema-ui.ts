@@ -1,18 +1,17 @@
 import { defineRecordProperties } from '@tc96/patterns/properties/core'
 import { defineRecordGroup } from '@tc96/patterns/record-group/core'
 import { propertyLabels } from '@tc96/primitives/lib/vocabulary'
-import {
-  addressSchema,
-  documentsSchema,
-  emailActivitySchema,
-  recordInfoSchema,
-} from '../../shared/record-single/schemas'
+import { addressRecordGroupSchema } from '../../shared/record-group/fields/address-schema-ui'
+import { documentsRecordGroupSchema } from '../../shared/record-group/list/documents-schema-ui'
+import { associationsRecordGroupSchema } from '../../shared/record-group/list/associations-schema-ui'
+import { infoRecordGroupSchema } from '../../shared/record-group/fields/info-schema-ui'
+import { emailActivitySchema } from '../../shared/record-single/schemas'
 
 export const recordSingleContacts2Schemas = {
   activity: emailActivitySchema,
   groups: {
-    address: addressSchema,
-    documents: documentsSchema,
+    address: addressRecordGroupSchema,
+    documents: documentsRecordGroupSchema,
     leads: defineRecordGroup({
       add: {},
       display: 'list',
@@ -25,18 +24,8 @@ export const recordSingleContacts2Schemas = {
       },
       title: 'Leads',
     }),
-    people: defineRecordGroup({
-      add: {},
-      display: 'list',
-      icon: 'person',
-      labels: {
-        add: 'Link a person',
-        empty: 'No linked person',
-        loading: 'Loading people',
-      },
-      title: 'People',
-    }),
-    record: recordInfoSchema,
+    record: infoRecordGroupSchema,
+    associations: associationsRecordGroupSchema,
   },
   properties: defineRecordProperties({
     properties: [
@@ -45,10 +34,22 @@ export const recordSingleContacts2Schemas = {
         icon: 'number',
         id: 'taxId',
         kind: 'text',
-        label: 'Tax ID',
+        label: propertyLabels.taxId,
       },
-      { icon: 'phone', id: 'phone', kind: 'phone', label: 'Phone' },
-      { icon: 'email', id: 'email', kind: 'email', label: 'Email' },
+      {
+        copyable: true,
+        icon: 'phone',
+        id: 'phone',
+        kind: 'phone',
+        label: propertyLabels.phone,
+      },
+      {
+        copyable: true,
+        icon: 'email',
+        id: 'email',
+        kind: 'email',
+        label: propertyLabels.email,
+      },
       {
         icon: 'person',
         id: 'owner',

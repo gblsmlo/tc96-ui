@@ -17,10 +17,11 @@ Import direction: `composition/` → `hooks/`, `lib/` and `core.ts`. The pattern
 
 - `packages/patterns/src/index.ts` re-exports `record-properties/index`; `packages/registry/src/manifest.ts` maps the item `record-properties` to this folder and `scripts/test-patterns.ts` lists it.
 - Blocks import files of this pattern by path; which ones is in `packages/blocks/src/AGENTS.md`, Dependents.
-- The `record-properties-*` blocks mount it, and `apps/storybook/src/patterns/record-properties/fixtures/task-properties.tsx` mounts it for its own stories and the `SingleShell` ones.
+- The record pages (`packages/blocks/src/records/record-single-*`) mount it, and `apps/storybook/src/patterns/record-properties/fixtures/task-properties.tsx` mounts it for its own stories and the `SingleShell` ones.
 
 ## Invariants
 
+- A property with `hideEmpty` has no row while its value is empty (`isRecordPropertyFilled`: zero is a value). It is in the schema, so a schema of the app decides it (owner, 2026-12-29).
 - The grid is one column of label and value pairs, two from the `@lg` container (512px) up. Every row is a subgrid of its pair, so each label column takes the width of its longest label (`fit-content(9rem)`), at most 144px, and every value of that column starts at the same X, 16px after that label. A label past 144px truncates. Asked by the owner on 2026-12-06: a fixed 112px column left short labels far from their values, and an 80px minimum did the same to a column of short labels (31px from "Status" to its value against 16px in the other column), so the column has no minimum.
 - Spacing scale: 8px between the label icon and its text (from `record-group`), 16px from the longest label to the value column, 32px between the two pairs, 32px row height. The row gap equals the grid gap (`gap-x-4`), and the 32px between the two pairs is an empty `0` track between them (16px on each side), with the second pair placed by `@lg:even:col-start-4`. A row gap smaller than the grid gap was rejected: a subgrid gives half of the difference to its edge items, so the label grew past its track and touched its value (measured 2026-12-06: a 105px label on a 91px track).
 - The label width comes from the container (`w-auto` and `max-w-36` on `[data-slot=record-group-row-label]`), not from `record-group`: its `start` label stays `w-28` everywhere else.

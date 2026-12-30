@@ -13,6 +13,7 @@ import {
   type RecordPropertyIdOf,
 } from '../../properties/core'
 import type { PersonPropertyOption } from '../../properties/display/person/person-property'
+import { isRecordPropertyFilled } from '../../properties/lib/record-property-rules'
 import type {
   RecordPropertiesLabels,
   RecordPropertiesProps,
@@ -70,7 +71,11 @@ export function useRecordPropertyRows<S extends RecordPropertiesDefinition>({
     (context: RecordPropertiesRenderContext) => ReactNode
   >
 
-  const rows = schema.properties.map((property) => ({
+  const shown = schema.properties.filter(
+    ({ hideEmpty, id }: RecordProperty) =>
+      !hideEmpty || isRecordPropertyFilled(values[id]),
+  )
+  const rows = shown.map((property) => ({
     custom: renderById[property.id],
     icon: resolveIcon(property.icon, icons),
     onValueChange: onValueChange

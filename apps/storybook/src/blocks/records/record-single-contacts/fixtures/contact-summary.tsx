@@ -1,3 +1,4 @@
+import { formatAmount } from '@tc96/core/helpers/format'
 import { propertyIcons } from '@tc96/primitives/lib/vocabulary'
 import type { CrmWidget8Props } from '@tc96/blocks/widgets/crm-widget/crm-widget-8'
 import { fn } from 'storybook/test'
@@ -5,6 +6,13 @@ import { crmWidget8PtBr } from '../../../widgets/crm-widget/fixtures/crm-widget-
 
 const ContractIcon = propertyIcons.contract
 const AmountIcon = propertyIcons.amount
+
+const contractAmount = formatAmount(8500, {
+  currency: 'BRL',
+  locale: 'pt-BR',
+  maximumFractionDigits: 0,
+  style: 'currency',
+})
 
 const amounts = [
   { amount: 2550, icon: <AmountIcon />, id: 'received', label: 'Recebido' },
@@ -28,8 +36,8 @@ const summary = {
   onKindFilterChange: fn(),
   stats: [
     { id: 'contracts', label: 'Contratos', value: '1' },
-    { id: 'ticket', label: 'Ticket médio', value: 'R$ 8.500' },
-    { id: 'billed', label: 'Faturado', value: 'R$ 8.500' },
+    { id: 'ticket', label: 'Ticket médio', value: contractAmount },
+    { id: 'billed', label: 'Faturado', value: contractAmount },
   ],
   title: 'Relacionamento',
 } satisfies Partial<CrmWidget8Props>

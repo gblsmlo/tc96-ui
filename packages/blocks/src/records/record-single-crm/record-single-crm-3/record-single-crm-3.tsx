@@ -9,7 +9,7 @@ import { CompanyProperty } from '../../shared/record-single/company-property'
 import { recordSingleParts } from '../../shared/record-single/parts'
 import { RecordGroupActivity } from '../../shared/record-group/record-group-activity'
 import { RecordSingleAttention } from '../../shared/record-single/record-single-attention'
-import { RecordSingleDocuments } from '../../shared/record-single/record-single-documents'
+import { RecordGroupFiles } from '../../shared/record-group/record-group-files'
 import { RecordSingleError } from '../../shared/record-single/record-single-error'
 import { RecordSingleSummary } from '../../shared/record-single/record-single-summary'
 import { RecordSingleHeading } from '../../shared/record-single/record-single-heading'
@@ -22,7 +22,7 @@ import {
 import type { RecordSingleCrm3Props } from './types'
 
 /**
- * The page of one person of a sale, which answers how to reach the person and about what. It has who the person is and the channels to reach them, the company, which the list changes or creates and a link icon opens, what waits for the user, the documents, closed, and the activity, with `summary` first in the sidebar, or before the activity when the page is narrow, then the opportunities the person is the main contact of. Under the properties goes the free text about the record (`notes`). It never fetches; `pending`, then `error`, take precedence.
+ * The page of one person of a sale, which answers how to reach the person and about what. It has who the person is and the channels to reach them, the company, which the list changes or creates and a link icon opens, what waits for the user and the activity, with `summary` first in the sidebar, or before the activity when the page is narrow, then the opportunities the person is the main contact of and the documents, closed. Under the properties goes the free text about the record (`notes`). It never fetches; `pending`, then `error`, take precedence.
  */
 export function RecordSingleCrm3({
   schemas: schemasProp,
@@ -86,6 +86,10 @@ export function RecordSingleCrm3({
         <div className="flex flex-col gap-2">
           <RecordSingleSummary place="sidebar">{summary}</RecordSingleSummary>
           <RecordGroupView {...group('opportunities')} />
+          <RecordGroupFiles
+            {...group('documents')}
+            viewAllLabel={labels.viewAll}
+          />
           <RecordGroupView {...group('record')} defaultOpen={false} />
         </div>
       }
@@ -126,12 +130,6 @@ export function RecordSingleCrm3({
       />
       <SingleShellSections>
         <RecordSingleAttention {...attention} labels={labels} />
-        <RecordSingleDocuments
-          {...group('documents')}
-          chevron="start"
-          variant="plain"
-          viewAllLabel={labels.viewAll}
-        />
         <RecordSingleSummary place="body">{summary}</RecordSingleSummary>
         <RecordGroupActivity
           {...feed}

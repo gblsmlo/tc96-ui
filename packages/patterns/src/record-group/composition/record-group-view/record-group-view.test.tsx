@@ -509,6 +509,24 @@ describe('list rows with a state', () => {
     ).toEqual(['Invoice 118', 'Ada', 'Acme'])
   })
 
+  test('a section that does not fold shows its items with no button in its title', () => {
+    render(
+      <RecordGroupView
+        schema={{
+          ...listSchema,
+          sections: [{ collapsible: false, id: 'parties', label: 'Parties' }],
+        }}
+        value={[{ id: 'ada', section: 'parties', title: 'Ada' }]}
+      />,
+    )
+
+    expect(
+      screen.queryByRole('heading', { level: 3, name: /Parties/ }),
+    ).not.toBeNull()
+    expect(screen.queryByRole('button', { name: /Parties/ })).toBeNull()
+    expect(screen.queryByText('Ada')).not.toBeNull()
+  })
+
   test('the footer follows the items', () => {
     render(
       <RecordGroupView

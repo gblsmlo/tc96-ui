@@ -15,6 +15,7 @@ import type {
 } from '../../shared/record-dialog/finance-types'
 import { formatCents } from '../../shared/record-dialog/finance-values'
 import { alvaraPreviewKey } from './alvara-preview'
+import { financeAlvaraDivisionSchema } from './finance-alvara-division-schema-ui'
 
 interface FinanceAlvaraDivisionProps {
   currency: string
@@ -38,8 +39,40 @@ interface FinanceAlvaraDivisionProps {
 const centsOf = (value: RecordPropertyRawValue) =>
   typeof value === 'number' && Number.isSafeInteger(value) ? value : 0
 
-const moneyProperty = (id: string, label: string, currency: string) =>
-  ({ currency, id, kind: 'money', label }) as const
+function withValue(
+  division: FinanceRecordDialogAlvaraDivision,
+  id: string,
+  value: RecordPropertyRawValue,
+): FinanceRecordDialogAlvaraDivision {
+  const { remainder, successFee, sucumbencia } = division
+  const amountCents = centsOf(value)
+  switch (id) {
+    case 'successFee':
+      return {
+        ...division,
+        successFee: {
+          amountCents,
+          percent:
+            amountCents === successFee.amountCents ? successFee.percent : null,
+        },
+      }
+    case 'sucumbencia':
+      return {
+        ...division,
+        sucumbencia: sucumbencia && { ...sucumbencia, amountCents },
+      }
+    case 'remainder':
+      return { ...division, remainder: { ...remainder, amountCents } }
+    default:
+      return {
+        ...division,
+        remainder: {
+          ...remainder,
+          dueOn: typeof value === 'string' ? value : '',
+        },
+      }
+  }
+}
 
 /** The division of a court payout under the last step of `RecordDialogFinance3`: Success fee, the reimbursement chosen among `reimbursements` (none by default), Award of legal fees, Payout to client and its due date, each amount editable, requesting the division through `onPreview` after `delayMs` once the input changes. Internal to `RecordDialogFinance3`. */
 export function FinanceAlvaraDivision({
@@ -77,6 +110,17 @@ export function FinanceAlvaraDivision({
 
   if (!loading && !division && !error) return null
 
+  const values: Readonly<Record<string, RecordPropertyRawValue | undefined>> = {
+    dueOn: division?.remainder.dueOn || null,
+    reimbursement: reimbursements.length > 0 ? reimbursementEntryId : undefined,
+    remainder: division?.remainder.amountCents,
+    successFee: division?.successFee.amountCents,
+    sucumbencia: division?.sucumbencia?.amountCents,
+  }
+  const rows = financeAlvaraDivisionSchema(text, currency).properties.filter(
+    ({ id }) => values[id] !== undefined,
+  )
+
   return (
     <RecordGroup
       collapsible={false}
@@ -85,126 +129,45 @@ export function FinanceAlvaraDivision({
       loadingLabel={text.loading}
       title={text.heading}
     >
-      {division ? (
-        <>
-          <RecordGroupRow label={text.successFee}>
-            <RecordPropertyValue
-              labels={displayLabels}
-              locale={locale}
-              onValueChange={(value) => {
-                const cents = centsOf(value)
-                onChange({
-                  ...division,
-                  successFee: {
-                    amountCents: cents,
-                    percent:
-                      cents === division.successFee.amountCents
-                        ? division.successFee.percent
-                        : null,
-                  },
-                })
-              }}
-              property={moneyProperty('successFee', text.successFee, currency)}
-              value={division.successFee.amountCents}
-            />
-          </RecordGroupRow>
-          {reimbursements.length > 0 ? (
-            <RecordGroupRow label={text.reimbursement}>
+      {division
+        ? rows.map((property) => (
+            <RecordGroupRow key={property.id} label={property.label}>
               <RecordPropertyValue
-                labels={{
-                  ...displayLabels,
-                  select: {
-                    ...displayLabels.select,
-                    emptyOption: text.noReimbursement,
-                  },
-                }}
-                locale={locale}
-                onValueChange={(value) =>
-                  onReimbursementChange(
-                    typeof value === 'string' && value !== '' ? value : null,
-                  )
+                labels={
+                  property.id === 'reimbursement'
+                    ? {
+                        ...displayLabels,
+                        select: {
+                          ...displayLabels.select,
+                          emptyOption: text.noReimbursement,
+                        },
+                      }
+                    : displayLabels
                 }
-                property={{
-                  allowEmpty: true,
-                  id: 'reimbursement',
-                  kind: 'select',
-                  label: text.reimbursement,
-                  options: reimbursements.map((item) => ({
-                    label: `${item.label} · ${formatCents(item.amountCents, { currency, locale })}`,
-                    value: item.entryId,
-                  })),
-                  placeholder: text.noReimbursement,
+                locale={locale}
+                onValueChange={(value) => {
+                  if (property.id === 'reimbursement')
+                    onReimbursementChange(
+                      typeof value === 'string' && value !== '' ? value : null,
+                    )
+                  else onChange(withValue(division, property.id, value))
                 }}
-                value={reimbursementEntryId}
+                options={
+                  property.id === 'reimbursement'
+                    ? reimbursements.map((item) => ({
+                        label: `${item.label} · ${formatCents(item.amountCents, { currency, locale })}`,
+                        value: item.entryId,
+                      }))
+                    : undefined
+                }
+                property={property}
+                showEmptyLabel={property.kind === 'date'}
+                timeZone={timeZone}
+                value={values[property.id] ?? null}
               />
             </RecordGroupRow>
-          ) : null}
-          {division.sucumbencia ? (
-            <RecordGroupRow label={text.sucumbencia}>
-              <RecordPropertyValue
-                labels={displayLabels}
-                locale={locale}
-                onValueChange={(value) =>
-                  onChange({
-                    ...division,
-                    sucumbencia: division.sucumbencia && {
-                      ...division.sucumbencia,
-                      amountCents: centsOf(value),
-                    },
-                  })
-                }
-                property={moneyProperty(
-                  'sucumbencia',
-                  text.sucumbencia,
-                  currency,
-                )}
-                value={division.sucumbencia.amountCents}
-              />
-            </RecordGroupRow>
-          ) : null}
-          <RecordGroupRow label={text.remainder}>
-            <RecordPropertyValue
-              labels={displayLabels}
-              locale={locale}
-              onValueChange={(value) =>
-                onChange({
-                  ...division,
-                  remainder: {
-                    ...division.remainder,
-                    amountCents: centsOf(value),
-                  },
-                })
-              }
-              property={moneyProperty('remainder', text.remainder, currency)}
-              value={division.remainder.amountCents}
-            />
-          </RecordGroupRow>
-          <RecordGroupRow label={text.dueOn}>
-            <RecordPropertyValue
-              labels={displayLabels}
-              locale={locale}
-              onValueChange={(value) =>
-                onChange({
-                  ...division,
-                  remainder: {
-                    ...division.remainder,
-                    dueOn: typeof value === 'string' ? value : '',
-                  },
-                })
-              }
-              property={{
-                calendarDay: true,
-                id: 'remainderDueOn',
-                kind: 'date',
-                label: text.dueOn,
-              }}
-              showEmptyLabel
-              timeZone={timeZone}
-              value={division.remainder.dueOn || null}
-            />
-          </RecordGroupRow>
-        </>
-      ) : null}
+          ))
+        : null}
     </RecordGroup>
   )
 }

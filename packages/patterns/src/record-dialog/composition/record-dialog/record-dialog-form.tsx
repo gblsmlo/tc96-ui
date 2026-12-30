@@ -53,6 +53,13 @@ type RuntimeOptions = Readonly<
   Record<string, readonly PersonPropertyOption[] | undefined>
 >
 
+type CreateOption = Readonly<
+  Record<
+    string,
+    ((search: string) => string | null | Promise<string | null>) | undefined
+  >
+>
+
 type Draft = Record<string, RecordPropertyRawValue>
 
 const trimmed = (value: RecordPropertyRawValue | undefined) =>
@@ -104,6 +111,7 @@ export function RecordDialogForm<S extends RecordDialogDefinition>({
   locale,
   notice,
   onCreate,
+  onCreateOption,
   onOpenChange,
   onValuesChange,
   onVisibleChange,
@@ -359,12 +367,23 @@ export function RecordDialogForm<S extends RecordDialogDefinition>({
     headlineFields
   )
 
+  const createOptionOf = (id: string) => {
+    const create = (onCreateOption as CreateOption | undefined)?.[id]
+    return create
+      ? async (search: string) => {
+          const value = await create(search)
+          if (value !== null) change({ [id]: value })
+        }
+      : undefined
+  }
+
   const propertyValue = (property: RecordDialogProperty) => (
     <RecordPropertyValue
       today={today}
       icons={icons}
       labels={displayLabels}
       locale={locale}
+      onCreate={createOptionOf(property.id)}
       onValueChange={(value) => change({ [property.id]: value })}
       options={(options as RuntimeOptions | undefined)?.[property.id]}
       property={property}

@@ -1,4 +1,4 @@
-import { LinkIcon } from '@phosphor-icons/react'
+import { ArrowSquareOutIcon } from '@phosphor-icons/react'
 import {
   RecordPropertyValue,
   type RecordPropertyValueProps,
@@ -12,7 +12,7 @@ interface CompanyPropertyProps extends RecordPropertyValueProps {
   renderLink?: RecordSingleProps<RecordSingleSchemas>['renderLink']
 }
 
-/** The select of the company, whose name opens the list, with its page behind a link icon at the end. An `http` address opens in a new tab. */
+/** The select of the company, whose name opens the list, with its page behind an open icon at the end. An `http` address opens in a new tab. */
 export function CompanyProperty({
   href,
   linkLabel,
@@ -38,7 +38,7 @@ export function CompanyProperty({
               className:
                 'flex h-full shrink-0 cursor-pointer items-center px-1.5 opacity-80 transition-opacity hover:opacity-100',
             },
-            <LinkIcon aria-hidden className="size-4" />,
+            <ArrowSquareOutIcon aria-hidden className="size-4" />,
           )
         : null}
     </span>

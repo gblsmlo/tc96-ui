@@ -1,4 +1,5 @@
-import type { RecordSingleCrm4Props } from '@tc96/blocks/records/record-single-crm/record-single-crm-4'
+import type { RecordSingleCrm4Props } from '@tc96/blocks/records/record-single'
+import { mainContact } from '../../shared/record-group/record-group-values.ts'
 import { opportunityNotes } from './crm-notes.ts'
 import type { CrmPage } from './crm-page-api.ts'
 import {
@@ -6,10 +7,10 @@ import {
   marina,
   options,
   owners,
+  recordGroupOptions,
 } from '../../shared/record-single/record-single-data.ts'
 import {
   companyItem,
-  mainContactItem,
   moreActions,
   nextTask,
   recordInfo,
@@ -74,23 +75,10 @@ export const crm4Stages = [
 export const crm4Record = {
   attention: [nextTask],
   notes: opportunityNotes,
+  groupOptions: recordGroupOptions,
   groups: {
     company: [{ ...companyItem, text: 'São Paulo, SP' }],
-    contact: [
-      { ...mainContactItem, text: 'Diretora de operações' },
-      {
-        href: 'mailto:marta@exemplo.com.br',
-        icon: 'email',
-        id: 'email',
-        title: 'marta@exemplo.com.br',
-      },
-      {
-        href: 'tel:+551155550188',
-        icon: 'phone',
-        id: 'phone',
-        title: '+55 11 5555 0188',
-      },
-    ],
+    contact: mainContact,
     documents: [
       { id: 'proposal', text: '13/11/2026', title: 'Proposta comercial.pdf' },
     ],

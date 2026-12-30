@@ -55,6 +55,41 @@ export const blockCatalog = {
     description:
       'One row per release, with its date and a badge per kind of change.',
   },
+  'content-editor-1': {
+    category: 'application',
+    title: 'Content Editor',
+    description:
+      'A plain document page with a fixed toolbar, counts, shortcuts and a view-only mode.',
+    domain: 'documents',
+  },
+  'content-editor-2': {
+    category: 'application',
+    title: 'Wiki Page Editor',
+    description:
+      'A page with a slash menu, mentions, tables, a heading outline and page settings.',
+    domain: 'documents',
+  },
+  'content-editor-3': {
+    category: 'application',
+    title: 'Contract Review Editor',
+    description:
+      'Tracks changes as suggestions, with a panel to accept, reject and export them.',
+    domain: 'legal',
+  },
+  'content-editor-4': {
+    category: 'application',
+    title: 'Collaborative Editor',
+    description:
+      'A shared page with presence, remote carets, comment threads and an offline queue.',
+    domain: 'documents',
+  },
+  'content-editor-5': {
+    category: 'application',
+    title: 'AI Writing Assistant Editor',
+    description:
+      'A page with an assistant card that runs tasks and proposes edits as suggestions.',
+    domain: 'documents',
+  },
   'customer-conversation-1': {
     category: 'application',
     title: 'Customer Support Inbox',
@@ -535,41 +570,6 @@ export const blockCatalog = {
       'The workspaces of an organization: the home a family shares and the private one of each person, with who takes part, the day the month starts and how the home splits its expenses.',
     domain: 'finance',
   },
-  'document-editor-1': {
-    category: 'records',
-    title: 'Document Editor',
-    description:
-      'A plain document page with a fixed toolbar, counts, shortcuts and a view-only mode.',
-    domain: 'documents',
-  },
-  'document-editor-2': {
-    category: 'records',
-    title: 'Wiki Page Editor',
-    description:
-      'A page with a slash menu, mentions, tables, a heading outline and page settings.',
-    domain: 'documents',
-  },
-  'document-editor-3': {
-    category: 'records',
-    title: 'Contract Review Editor',
-    description:
-      'Tracks changes as suggestions, with a panel to accept, reject and export them.',
-    domain: 'legal',
-  },
-  'document-editor-4': {
-    category: 'records',
-    title: 'Collaborative Editor',
-    description:
-      'A shared page with presence, remote carets, comment threads and an offline queue.',
-    domain: 'documents',
-  },
-  'document-editor-5': {
-    category: 'records',
-    title: 'AI Writing Assistant Editor',
-    description:
-      'A page with an assistant card that runs tasks and proposes edits as suggestions.',
-    domain: 'documents',
-  },
   'record-dialog-calendar-1': {
     category: 'records',
     title: 'Calendar Event Dialog',
@@ -690,20 +690,6 @@ export const blockCatalog = {
       'Sets how a house splits its expenses, equally, by income or by hand, with what each person pays of every hundred.',
     domain: 'finance',
   },
-  'record-dialog-goals-1': {
-    category: 'records',
-    title: 'Savings Goal Dialog',
-    description:
-      'Creates a goal from its cost and its date, and answers with the amount of a month.',
-    domain: 'finance',
-  },
-  'record-dialog-goals-2': {
-    category: 'records',
-    title: 'Goal Contribution Split Dialog',
-    description:
-      'Splits money left over between the goals, shows when each one ends and keeps the rest as a cushion.',
-    domain: 'finance',
-  },
   'record-dialog-leads-1': {
     category: 'records',
     title: 'Lead Dialog',
@@ -718,31 +704,10 @@ export const blockCatalog = {
       'Creates or edits a lawsuit or a case, by hand, by its number or by a bar number import.',
     domain: 'legal',
   },
-  'record-dialog-projects-1': {
-    category: 'records',
-    title: 'Project Dialog',
-    description:
-      'Creates a project with status, priority, lead, dates and optional properties.',
-    domain: 'projects',
-  },
-  'record-dialog-projects-2': {
-    category: 'records',
-    title: 'Project Date Change Dialog',
-    description:
-      'Asks to move the target date of a project, with the reason, who approves, how much it moves and what moves together.',
-    domain: 'projects',
-  },
   'record-dialog-tasks-1': {
     category: 'records',
     title: 'Task Dialog With Rows',
     description: 'Creates a task, with one labeled row per property.',
-    domain: 'tasks',
-  },
-  'record-dialog-tasks-2': {
-    category: 'records',
-    title: 'Inline Task Dialog',
-    description:
-      'Creates a task, with the properties side by side under the title.',
     domain: 'tasks',
   },
   'record-group-activity-1': {
@@ -750,6 +715,42 @@ export const blockCatalog = {
     title: 'Record Activity',
     description:
       'The comments, changes and emails of a record in one group, with answers in the thread, filters and a comment field.',
+  },
+  'record-group-associations-1': {
+    category: 'records',
+    title: 'Record Associations',
+    description:
+      'What a record relates to in one group: its contacts, tasks and appointments, a subgroup per kind, to open and to add to.',
+  },
+  'record-group-contact-1': {
+    category: 'records',
+    title: 'Record Contact',
+    description:
+      'The contact of a record in one group: the person, the role, and the email and phone to reach them.',
+  },
+  'record-group-files-1': {
+    category: 'records',
+    title: 'Record Files',
+    description:
+      'The documents of a record in one group, with the icon of each type and its date, to open and to add to.',
+  },
+  'record-group-info-1': {
+    category: 'records',
+    title: 'Record Info',
+    description:
+      'The ID of a record, when it was created and changed and who created it, in one read-only group.',
+  },
+  'record-group-properties-1': {
+    category: 'records',
+    title: 'Record Properties',
+    description:
+      'The properties of a record in one group, a label and a value per row, to read and edit in place.',
+  },
+  'record-group-schedule-1': {
+    category: 'records',
+    title: 'Record Schedule',
+    description:
+      'The schedule of a record in one group: start, due date, repeat and reminders, to read and edit in place.',
   },
   'record-preview-1': {
     category: 'records',
@@ -770,45 +771,75 @@ export const blockCatalog = {
       'The quick view of a document in a side sheet, opening with its cover.',
     domain: 'documents',
   },
+  'record-properties-agents-1': {
+    category: 'records',
+    title: 'Agent Properties',
+    description:
+      'The grid of properties at the top of an AI agent: state, owner, team and creation date.',
+    domain: 'agents',
+  },
   'record-properties-calendar-1': {
     category: 'records',
     title: 'Calendar Event Properties',
     description:
-      'The properties of an event, as plain values to read and edit.',
+      'The grid of properties at the top of an event: type, format, date, people and place.',
     domain: 'calendar',
+  },
+  'record-properties-campaigns-1': {
+    category: 'records',
+    title: 'Campaign Properties',
+    description:
+      'The grid of properties at the top of a campaign: status, platform, objective and dates.',
+    domain: 'marketing',
   },
   'record-properties-contacts-1': {
     category: 'records',
     title: 'Contact Properties',
     description:
-      'The properties of a contact, as plain values to read and edit.',
+      'The grid of properties at the top of a contact: phone, email, company, tax ID and tags.',
     domain: 'crm',
   },
   'record-properties-documents-1': {
     category: 'records',
     title: 'Note Properties',
-    description: 'The properties of a note, as plain values to read and edit.',
+    description:
+      'The grid of properties at the top of a note: author, tags and dates.',
     domain: 'documents',
+  },
+  'record-properties-finance-1': {
+    category: 'records',
+    title: 'Finance Entry Properties',
+    description:
+      'The grid of properties at the top of a finance entry: type, status, amount, due date, account and category.',
+    domain: 'finance',
   },
   'record-properties-leads-1': {
     category: 'records',
     title: 'Lead Properties',
-    description: 'The properties of a lead, as plain values to read and edit.',
+    description:
+      'The grid of properties at the top of a lead: stage, owner, phone, amount, source and tags.',
     domain: 'crm',
   },
   'record-properties-legal-1': {
     category: 'records',
     title: 'Legal Case Properties',
     description:
-      'The properties of a legal case, as plain values to read and edit.',
+      'The grid of properties at the top of a legal case: parties, phase, owner, contract and tags.',
     domain: 'legal',
   },
   'record-properties-projects-1': {
     category: 'records',
     title: 'Project Properties',
     description:
-      'The properties of a project, as plain values to read and edit.',
+      'The grid of properties at the top of a project: status, priority, people, due date and tags.',
     domain: 'projects',
+  },
+  'record-properties-tasks-1': {
+    category: 'records',
+    title: 'Task Properties',
+    description:
+      'The grid of properties at the top of a task: status, priority, owner and due date.',
+    domain: 'tasks',
   },
   'record-single-agents-1': {
     category: 'records',
@@ -835,14 +866,14 @@ export const blockCatalog = {
     category: 'records',
     title: 'Company Page',
     description:
-      'The page of one company: a rich text about it, its people, leads and activity, with a profile card, the address and documents in the sidebar.',
+      'The page of one company: a rich text about it, its leads and activity, with a profile card, its associations, the address and documents in the sidebar.',
     domain: 'crm',
   },
   'record-single-crm-1': {
     category: 'records',
     title: 'CRM Record Page',
     description:
-      'The page of one CRM record, such as a lead or a deal: what waits for an answer and its activity, with documents, related records and origin in the sidebar.',
+      'The page of one CRM record, such as a lead or a deal: what waits for an answer and its activity, with documents, associations and origin in the sidebar.',
     domain: 'crm',
   },
   'record-single-crm-2': {

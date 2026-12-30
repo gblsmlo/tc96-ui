@@ -8,7 +8,7 @@ import { Separator } from '@tc96/primitives/separator'
 import { recordSingleParts } from '../../shared/record-single/parts'
 import { RecordGroupActivity } from '../../shared/record-group/record-group-activity'
 import { RecordSingleAttention } from '../../shared/record-single/record-single-attention'
-import { RecordSingleDocuments } from '../../shared/record-single/record-single-documents'
+import { RecordGroupFiles } from '../../shared/record-group/record-group-files'
 import { RecordSingleError } from '../../shared/record-single/record-single-error'
 import { RecordSingleTitle } from '../../shared/record-single/record-single-header'
 import { RecordSingleNotes } from '../../shared/record-single/record-single-notes'
@@ -20,7 +20,7 @@ import {
 import type { RecordSingleContacts2Props } from './types'
 
 /**
- * The page of one company. It has, under a line, the free text about the company (`notes`), the people who answer for the company, its leads, what waits for the user and the activity, newest first, with only what is new counted in its title and its filters, grouping and sort in the menu of its header, with `summary` first in the sidebar, then the address and the documents closed. More activities load in place through `onActivityLoadMore`. It never fetches; `pending`, then `error`, take precedence.
+ * The page of one company. It has, under a line, the free text about the company (`notes`), what waits for the user, its leads and the activity, newest first, with only what is new counted in its title and its filters, grouping and sort in the menu of its header, with `summary` first in the sidebar, then its associations (the people who answer for the company, the tasks and the appointments), the address and the documents closed. More activities load in place through `onActivityLoadMore`. It never fetches; `pending`, then `error`, take precedence.
  */
 export function RecordSingleContacts2({
   schemas: schemasProp,
@@ -75,8 +75,9 @@ export function RecordSingleContacts2({
       sidebar={
         <div className="flex flex-col gap-2">
           {summary}
+          <RecordGroupView {...group('associations')} />
           <RecordGroupView {...group('address')} />
-          <RecordSingleDocuments
+          <RecordGroupFiles
             {...group('documents')}
             viewAllLabel={labels.viewAll}
           />
@@ -91,10 +92,9 @@ export function RecordSingleContacts2({
         notes={props.notes}
         pending={pending}
       />
-      <RecordGroupView {...group('people')} />
-      <RecordGroupView {...group('leads')} />
       <SingleShellSections>
         <RecordSingleAttention {...attention} labels={labels} />
+        <RecordGroupView {...group('leads')} chevron="start" variant="plain" />
         <RecordGroupActivity
           {...feed}
           collapsible

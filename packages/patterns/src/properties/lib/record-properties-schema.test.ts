@@ -86,6 +86,23 @@ describe('defaultRecordPropertiesValue', () => {
     })
   })
 
+  test('gives a list to an email or a phone with multiple', () => {
+    const contact = defineRecordProperties({
+      properties: [
+        { id: 'emails', kind: 'email', label: 'Email', multiple: true },
+        { id: 'phone', kind: 'phone', label: 'Phone' },
+      ],
+    })
+    const value: RecordPropertiesValue<typeof contact> = {
+      emails: ['ana@example.com'],
+      phone: null,
+    }
+    expect(defaultRecordPropertiesValue(contact)).toEqual({
+      ...value,
+      emails: [],
+    })
+  })
+
   test('gives each schedule its own copy of the empty value', () => {
     const first = defaultRecordPropertiesValue(schema)
     const second = defaultRecordPropertiesValue(schema)

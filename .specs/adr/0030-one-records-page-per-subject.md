@@ -3,6 +3,7 @@
 - **Status:** Accepted (dono, na conversa de 2026-12-25: "ok. siga a proposta")
 - **Date:** 2026-12-25
 - **Origin:** pedido do dono em 2026-12-25: juntar as páginas de Record Properties às do mesmo assunto, "Leads / RecordPropertiesLeads1"
+- **Superseded by:** [ADR 0041](0041-records-by-kind-and-schema-first.md): a página é a do tipo do block
 - **Amends:** [ADR 0023](0023-blocks-catalog-structure.md), em D3 (uma página por grupo); [ADR 0028](0028-short-record-dialog-pages.md), que passa a valer também para `record-properties-<assunto>`
 
 ## Context

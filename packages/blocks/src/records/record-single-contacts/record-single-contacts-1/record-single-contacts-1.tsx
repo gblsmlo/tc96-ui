@@ -11,7 +11,7 @@ import { CompanyProperty } from '../../shared/record-single/company-property'
 import { recordSingleParts } from '../../shared/record-single/parts'
 import { RecordGroupActivity } from '../../shared/record-group/record-group-activity'
 import { RecordSingleAttention } from '../../shared/record-single/record-single-attention'
-import { RecordSingleDocuments } from '../../shared/record-single/record-single-documents'
+import { RecordGroupFiles } from '../../shared/record-group/record-group-files'
 import { RecordSingleError } from '../../shared/record-single/record-single-error'
 import { RecordSingleTitle } from '../../shared/record-single/record-single-header'
 import { defaultRecordSingleContacts1Labels } from './labels'
@@ -86,7 +86,7 @@ export function RecordSingleContacts1({
           {summary}
           <RecordGroupView {...group('address')} />
           <RecordGroupView {...group('campaigns')} />
-          <RecordSingleDocuments
+          <RecordGroupFiles
             {...group('documents')}
             viewAllLabel={labels.viewAll}
           />

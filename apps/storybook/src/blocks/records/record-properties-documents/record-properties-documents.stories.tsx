@@ -1,26 +1,22 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { RecordPropertiesDocuments1 as RecordPropertiesDocuments1Block } from '@tc96/blocks/records/record-properties-documents/record-properties-documents-1/record-properties-documents-1'
+import {
+  RecordPropertiesDocuments1 as RecordPropertiesDocuments1Block,
+  recordPropertiesDocuments1Schema,
+} from '@tc96/blocks/records/record-properties'
 import { fn } from 'storybook/test'
-import { recordPropertiesDocuments1 } from '../fixtures/record-properties-domains.ts'
-import { recordPropertiesDocuments1PtBr } from './fixtures/record-properties-documents-1-texts.ts'
+import { ptBRPropertyLabels } from '../../../patterns/properties/properties-labels.ts'
+import { toPtBr } from '../../../config/translate.ts'
+import { documentProperties } from '../shared/record-properties-values.ts'
+import { inRecordGroupCanvas } from '../shared/record-group-canvas.tsx'
+import { editable } from '../shared/record-properties-story.tsx'
+import { recordPropertiesLabels } from '../shared/record-properties-texts.ts'
 
 const meta = {
-  args: {
-    ...recordPropertiesDocuments1PtBr,
-    ...recordPropertiesDocuments1,
-    locale: 'pt-BR',
-    onValueChange: fn(),
-  },
+  argTypes: { icons: { control: false }, schema: { control: false } },
   component: RecordPropertiesDocuments1Block,
-  decorators: [
-    (Story) => (
-      <div className="w-150 max-w-full">
-        <Story />
-      </div>
-    ),
-  ],
-  parameters: { layout: 'centered' },
-  title: 'Blocks/Records/Documents',
+  decorators: [inRecordGroupCanvas],
+  parameters: { layout: 'padded' },
+  title: 'Blocks/Records/Record Properties',
 } satisfies Meta<typeof RecordPropertiesDocuments1Block>
 
 export default meta
@@ -28,5 +24,15 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 export const RecordPropertiesDocuments1: Story = {
+  args: {
+    ariaLabel: 'Propriedades da nota',
+    displayLabels: ptBRPropertyLabels,
+    labels: recordPropertiesLabels,
+    locale: 'pt-BR',
+    onValueChange: fn(),
+    ...documentProperties,
+    schema: toPtBr(recordPropertiesDocuments1Schema),
+  },
   name: 'RecordPropertiesDocuments1',
+  render: editable(RecordPropertiesDocuments1Block),
 }

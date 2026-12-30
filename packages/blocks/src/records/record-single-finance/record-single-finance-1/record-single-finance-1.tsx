@@ -9,12 +9,15 @@ import { Separator } from '@tc96/primitives/separator'
 import { recordSingleParts } from '../../shared/record-single/parts'
 import { RecordGroupActivity } from '../../shared/record-group/record-group-activity'
 import { RecordSingleAttention } from '../../shared/record-single/record-single-attention'
-import { RecordSingleDocuments } from '../../shared/record-single/record-single-documents'
+import { RecordGroupFiles } from '../../shared/record-group/record-group-files'
 import { RecordSingleError } from '../../shared/record-single/record-single-error'
 import { RecordSingleHeading } from '../../shared/record-single/record-single-heading'
 import { RecordSingleNotes } from '../../shared/record-single/record-single-notes'
 import { RecordSingleSummary } from '../../shared/record-single/record-single-summary'
-import { fittedProperties, offersEntryState } from '../shared/fitted-properties'
+import {
+  fittedProperties,
+  offersEntryState,
+} from '../../shared/record-properties/fitted-properties'
 import { defaultRecordSingleFinance1Labels } from './labels'
 import {
   type RecordSingleFinance1Schemas,
@@ -25,14 +28,6 @@ import type {
   RecordSingleFinance1Contract,
   RecordSingleFinance1Props,
 } from './types'
-
-const optionalProperties = [
-  'counterpartAccount',
-  'discountReason',
-  'feeType',
-  'paidAmount',
-  'paidDifference',
-]
 
 function ContractLink({
   href,
@@ -99,7 +94,6 @@ export function RecordSingleFinance1({
     {
       offers: offersEntryState,
       access: props.propertyAccess,
-      optional: optionalProperties,
     },
   )
   const { addableGroups } = props
@@ -162,7 +156,7 @@ export function RecordSingleFinance1({
             <RecordGroupView {...group('installments')} defaultOpen={false} />
           ) : null}
           {props.groups?.documents && !pending ? (
-            <RecordSingleDocuments
+            <RecordGroupFiles
               {...group('documents')}
               {...addOf('documents')}
               viewAllLabel={labels.viewAll}

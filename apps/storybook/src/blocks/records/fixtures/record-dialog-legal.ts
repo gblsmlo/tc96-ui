@@ -2,7 +2,7 @@ import type {
   RecordDialogLegal1OabLawyer,
   RecordDialogLegal1Option,
   RecordDialogLegal1Person,
-} from '@tc96/blocks/records/record-dialog-legal/record-dialog-legal-1'
+} from '@tc96/blocks/records/record-dialog'
 
 export const recordDialogLegal1HeldNumber = '1000890-67.2024.5.02.0011'
 

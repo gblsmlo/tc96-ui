@@ -1,15 +1,7 @@
 import { defineActivity } from '@tc96/patterns/activity/core'
-import { defineRecordProperties } from '@tc96/patterns/properties/core'
 import { defineRecordGroup } from '@tc96/patterns/record-group/core'
-import {
-  emptyValueLabels,
-  propertyLabels,
-  stateLabels,
-  statusLabels,
-} from '@tc96/primitives/lib/vocabulary'
-import { stateSchemaOptions } from '../../shared/record-properties/options'
-
-const empty = emptyValueLabels.display
+import { stateLabels, statusLabels } from '@tc96/primitives/lib/vocabulary'
+import { agentRecordPropertiesSchema } from '../../shared/record-properties/agent-schema-ui'
 
 export const recordSingleAgents1Schemas = {
   /** The recent runs: a connector is what started the run, and a connector state is the status of the run. */
@@ -96,39 +88,7 @@ export const recordSingleAgents1Schemas = {
       title: 'Conversation starters',
     }),
   },
-  properties: defineRecordProperties({
-    properties: [
-      {
-        icon: 'status',
-        id: 'status',
-        kind: 'select',
-        label: propertyLabels.status,
-        options: stateSchemaOptions(['idle', 'running', 'paused', 'failed']),
-        readOnly: true,
-      },
-      {
-        icon: 'person',
-        id: 'owner',
-        kind: 'person',
-        label: propertyLabels.owner,
-      },
-      {
-        allowEmpty: true,
-        icon: 'team',
-        id: 'team',
-        kind: 'select',
-        label: 'Team',
-        placeholder: empty('Team'),
-      },
-      {
-        icon: 'date',
-        id: 'createdAt',
-        kind: 'date',
-        label: propertyLabels.createdAt,
-        readOnly: true,
-      },
-    ],
-  }),
+  properties: agentRecordPropertiesSchema,
 }
 
 export type RecordSingleAgents1Schemas = typeof recordSingleAgents1Schemas

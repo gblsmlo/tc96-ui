@@ -19,5 +19,5 @@
       "cardinality": "one"
     }
   ],
-  "reference": "blocks-records-finance--record-dialog-finance-6"
+  "reference": "blocks-records-record-dialog--record-dialog-finance-6"
 }

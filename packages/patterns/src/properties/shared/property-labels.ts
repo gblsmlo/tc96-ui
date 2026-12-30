@@ -56,6 +56,8 @@ export interface SelectPropertyLabels {
 export interface TextPropertyLabels {
   copy: string
   fallback: string
+  /** Names the link of a web address. */
+  open: string
   add?: string
   inputPlaceholder?: string
 }
@@ -230,12 +232,12 @@ export const defaultPropertyLabels: PropertyLabels = {
   },
   tags: {
     add: 'Add tag',
-    count: (count) => `${count} ${count === 1 ? 'Tag' : 'Tags'}`,
+    count: (count) => `${count} ${count === 1 ? 'tag' : 'tags'}`,
     empty: 'No tags found.',
     loading: 'Loading tags…',
     remove: 'Remove tag',
   },
-  text: { copy: 'Copy', fallback: 'Not set' },
+  text: { copy: 'Copy', fallback: 'Not set', open: 'Open in a new tab' },
 }
 
 export const defaultPropertyAriaLabels = {
@@ -367,10 +369,14 @@ export const ptBRPropertyLabels = {
   },
   tags: {
     add: 'Adicionar tag',
-    count: (count) => `${count} ${count === 1 ? 'Tag' : 'Tags'}`,
+    count: (count) => `${count} ${count === 1 ? 'tag' : 'tags'}`,
     empty: 'Nenhuma tag encontrada.',
     loading: 'Carregando tags…',
     remove: 'Remover tag',
   },
-  text: { copy: 'Copiar', fallback: 'Não informado' },
+  text: {
+    copy: 'Copiar',
+    fallback: 'Não informado',
+    open: 'Abrir em nova aba',
+  },
 } satisfies PropertyLabels

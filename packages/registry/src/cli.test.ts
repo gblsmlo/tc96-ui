@@ -3,13 +3,14 @@ import { spawnSync } from 'node:child_process'
 import { existsSync } from 'node:fs'
 import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
-import { join } from 'node:path'
+import { dirname, join } from 'node:path'
 import {
-  categoryModules,
-  indexedCategories,
+  blockIndexes,
   indexExports,
-} from './category-index'
-import { blockNames, type PromptSource } from './manifest'
+  indexModules,
+  planBlockIndexes,
+} from './block-index'
+import { blockNames, blockSources, type PromptSource } from './manifest'
 
 const fixture = (name: string) => join(import.meta.dir, '..', 'fixtures', name)
 const installRegistryDirectory = fixture('cli-install')
@@ -563,13 +564,42 @@ test(
   40_000,
 )
 
-test('a category of the repository has an index only when it is indexed, with every block', async () => {
+test('a kind of record has one index for the blocks of every subject', async () =>
+  withConsumer(async (root) => {
+    const plan = (block: string) => {
+      const [group = ''] = /^.+(?=-\d+$)/.exec(block) ?? []
+      const path = `src/blocks/records/${group}/${block}/index.ts`
+      return planBlockIndexes(root, 'src/blocks', {
+        name: block,
+        type: 'registry:block',
+        dependencies: [],
+        files: [
+          { path, target: `~/${path}`, type: 'registry:file', content: '' },
+        ],
+      })
+    }
+    const dialogs = await plan('record-dialog-finance-8')
+    expect(dialogs).toHaveLength(1)
+    expect(dialogs[0]?.path).toBe(
+      join(root, 'src/blocks/records/record-dialog/index.ts'),
+    )
+    expect(dialogs[0]?.content).toContain(
+      "export * from '../record-dialog-finance/record-dialog-finance-8'",
+    )
+    const previews = await plan('record-preview-1')
+    expect(previews[0]?.content).toContain("export * from './record-preview-1'")
+  }))
+
+test('the repository has only the listed indexes, each with every block', async () => {
   const blocks = join(import.meta.dir, '../../blocks/src')
-  expect([...new Bun.Glob('*/index.ts').scanSync(blocks)].sort()).toEqual(
-    indexedCategories.map((category) => `${category}/index.ts`),
-  )
-  for (const category of indexedCategories)
-    expect(await readFile(join(blocks, category, 'index.ts'), 'utf8')).toBe(
-      indexExports(categoryModules(join(blocks, category))),
+  const sources: ReadonlySet<string> = new Set(Object.values(blockSources))
+  const indexes = ['*/index.ts', '*/*/index.ts']
+    .flatMap((pattern) => [...new Bun.Glob(pattern).scanSync(blocks)])
+    .filter((path) => !path.includes('/shared/') && !sources.has(dirname(path)))
+    .sort()
+  expect(indexes).toEqual(blockIndexes.map((index) => `${index}/index.ts`))
+  for (const index of blockIndexes)
+    expect(await readFile(join(blocks, index, 'index.ts'), 'utf8')).toBe(
+      indexExports(index, indexModules(blocks, index)),
     )
 })

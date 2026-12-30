@@ -76,10 +76,11 @@ function Entries({
       {items
         .filter(({ section }) => !section || !sectionIds.has(section))
         .map(row)}
-      {sections.map(({ id, label }) => {
+      {sections.map(({ collapsible, id, label }) => {
         const own = items.filter((item) => item.section === id)
         return own.length > 0 ? (
           <RecordGroupSubgroup
+            collapsible={collapsible}
             count={own.length}
             defaultOpen
             key={id}

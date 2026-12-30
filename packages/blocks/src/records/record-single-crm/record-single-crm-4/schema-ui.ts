@@ -1,11 +1,10 @@
 import { defineRecordProperties } from '@tc96/patterns/properties/core'
 import { defineRecordGroup } from '@tc96/patterns/record-group/core'
 import { propertyLabels } from '@tc96/primitives/lib/vocabulary'
-import {
-  authoredRecordInfoSchema,
-  documentsSchema,
-  emailActivitySchema,
-} from '../../shared/record-single/schemas'
+import { contactRecordGroupSchema } from '../../shared/record-group/list/contact-schema-ui'
+import { documentsRecordGroupSchema } from '../../shared/record-group/list/documents-schema-ui'
+import { infoRecordGroupSchema } from '../../shared/record-group/fields/info-schema-ui'
+import { emailActivitySchema } from '../../shared/record-single/schemas'
 import { companyGroupSchema } from '../shared/schemas'
 
 export const recordSingleCrm4Schemas = {
@@ -13,9 +12,7 @@ export const recordSingleCrm4Schemas = {
   groups: {
     company: companyGroupSchema,
     contact: defineRecordGroup({
-      add: {},
-      display: 'list',
-      icon: 'person',
+      ...contactRecordGroupSchema,
       labels: {
         add: 'Choose the main contact',
         empty: 'No main contact',
@@ -23,8 +20,8 @@ export const recordSingleCrm4Schemas = {
       },
       title: 'Main contact',
     }),
-    documents: documentsSchema,
-    record: authoredRecordInfoSchema,
+    documents: documentsRecordGroupSchema,
+    record: infoRecordGroupSchema,
   },
   properties: defineRecordProperties({
     properties: [

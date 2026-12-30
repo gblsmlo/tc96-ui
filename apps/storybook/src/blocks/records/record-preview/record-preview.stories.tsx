@@ -1,10 +1,12 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { RecordPreview1 as RecordPreview1Block } from '@tc96/blocks/records/record-preview/record-preview-1'
-import { recordPreview1TaskSchema } from '@tc96/blocks/records/record-preview/record-preview-1/task-schema-ui'
-import { RecordPreview2 as RecordPreview2Block } from '@tc96/blocks/records/record-preview/record-preview-2'
-import { recordPreview2TaskSchema } from '@tc96/blocks/records/record-preview/record-preview-2/task-schema-ui'
-import { RecordPreview3 as RecordPreview3Block } from '@tc96/blocks/records/record-preview/record-preview-3'
-import { recordPreview3DocumentSchema } from '@tc96/blocks/records/record-preview/record-preview-3/document-schema-ui'
+import {
+  RecordPreview1 as RecordPreview1Block,
+  recordPreview1TaskSchema,
+  RecordPreview2 as RecordPreview2Block,
+  recordPreview2TaskSchema,
+  RecordPreview3 as RecordPreview3Block,
+  recordPreview3DocumentSchema,
+} from '@tc96/blocks/records/record-preview'
 import { fn } from 'storybook/test'
 import { toPtBr } from '../../../config/translate.ts'
 import { recordGroupActivityArgs } from '../shared/record-group-activity.ts'

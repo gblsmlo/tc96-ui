@@ -96,12 +96,12 @@ Items:
 Subgroups:
 
 - `RecordGroupSubgroup` is a `div` with an `h3` that wraps the trigger, not a `region`: a group lists many subitems, and one landmark each would flood the landmark list. The `h3` assumes the parent `RecordGroup` `h2`.
-- It starts closed (`defaultOpen` `false`, the opposite of `RecordGroup`): a subgroup exists to fold detail. `open` and `onOpenChange` pass straight to the `Collapsible`; there is no `empty`.
+- It starts closed (`defaultOpen` `false`, the opposite of `RecordGroup`): a subgroup exists to fold detail. `open` and `onOpenChange` pass straight to the `Collapsible`; there is no `empty`. With `collapsible={false}`, or `collapsible: false` in the section of a schema, it has no trigger and no chevron and stays open (owner, 2026-12-29).
 - `count` sits right after the title, `gap-2` away, set by the element that wraps both and never by a margin on the `Badge` (owner, 2026-12-27); `meta` stays at the end of the trigger for a status or a date.
 - `meta` sits inside the trigger, so a status badge and a date are read with the title.
 - The chevron sits after `count` and `meta`, at the end of the trigger; `meta` and the chevron share one trailing span, so the chevron stays next to `meta` instead of splitting the free space with it.
 - The panel is `overflow-hidden` for the height transition, so it takes `-mx` and `px` of `--record-group-hover-offset` (`recordGroupSubgroupPanelClassName`): an item that opens keeps its 8px hover offset unclipped, as in the group panel.
-- It has no catalog story: the owner removed `Subgroups` from the catalog on 2026-10-15, and no `RecordGroup` block uses it. Its name, role and controlled state are in `record-group-subgroup.test.tsx`; `SubgroupOpensAndClosesFromItsTitle` in `Patterns/RecordGroup/Behaviors` runs axe on it; the `Subgroup …` plays of `Patterns/RecordGroup/Measures` measure its count and its chevron.
+- It has no catalog story: the owner removed `Subgroups` from the catalog on 2026-10-15. `record-group-associations-1` uses it, with no chevron. Its name, role and controlled state are in `record-group-subgroup.test.tsx`; `SubgroupOpensAndClosesFromItsTitle` in `Patterns/RecordGroup/Behaviors` runs axe on it; the `Subgroup …` plays of `Patterns/RecordGroup/Measures` measure its count and its chevron.
 
 Metrics:
 
@@ -112,6 +112,7 @@ Metrics:
 Markup:
 
 - When a `RecordGroupRow` has `leading`, its value cell hides every `[data-slot=property-icon]` (the `leading` axis of `recordGroupRowValueVariants`), so the icon sits on the label and not on the value too. A control's own icon in a popup or dropdown is outside the cell and stays. The selector is the `properties` data contract; the group imports nothing from `properties` at runtime.
+- In a value aligned to the start, a control that shows on hover (`[data-slot=property-trailing]`) takes its width only while it shows: nothing follows the value in the cell, and the kept width cut a phone number that fits. With `align="between"` it keeps the width, because the value would move to the left on hover.
 - A `RecordGroupRow` aligns to the start (`items-start`) and keeps the label text on the baseline of the value's first line. The `dt` and the `dd` take the row height as a minimum and center their content, so a one-line value sits as a centered row did. The `dd` also pads its block axis by half of the row height minus 1.625rem (a 1.5rem property surface plus the 1px inset of the tags wrapper), which a one-line value absorbs inside the minimum, so a value that wraps (tags past the row width) starts its first line on the label's line instead of at the top of the row or centered on the whole value. CSS `items-baseline` was tried and dropped: a property that starts with an icon or an avatar (`SelectProperty` with an option icon, `PersonProperty`) has no text baseline, so the row aligned the label to the icon's bottom edge. Asked by the owner on 2026-11-28.
 - Each `RecordGroupRow` is its own `dl` wrapping a `dt` (label) and a `dd` (value), so a screen reader associates them. A `dd` hosts a `properties` editor and the editor keeps its own `ariaLabel` as name.
 - The body (`record-group-content`) is a `div`, empty or not, because it also holds links, items, subgroups and a `Checklist`, which a `dl` does not accept. A row is valid anywhere: in the body, in a subgroup or in a preview.

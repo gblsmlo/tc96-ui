@@ -213,17 +213,19 @@ export interface RecordGroupSubgroupProps {
   children?: ReactNode
   /** Adds classes to the subgroup. */
   className?: string
+  /** When false, the subgroup has no trigger or chevron and stays open; `open`, `defaultOpen` and `onOpenChange` are ignored. */
+  collapsible?: boolean
   /** Renders a count after the title. */
   count?: ReactNode
   /** Sets whether an uncontrolled subgroup starts open; it starts closed by default. */
   defaultOpen?: boolean
-  /** Renders text at the end of the trigger. */
+  /** Renders text at the end of the title row. */
   meta?: ReactNode
   /** Called when the subgroup asks to open or close. */
   onOpenChange?: (open: boolean) => void
   /** Controls whether the subgroup is open. */
   open?: boolean
-  /** Sets the title, inside an `h3` that wraps the trigger. */
+  /** Sets the title, inside an `h3`, which wraps the trigger when the subgroup folds. */
   title: ReactNode
 }
 
@@ -299,8 +301,8 @@ export interface RecordGroupViewProps<
   collapsible?: boolean
   /** Places the chevron after the title (`"end"`, the default) or before it (`"start"`). */
   chevron?: 'end' | 'start'
-  /** Replaces the count of a list, such as the total when only one page is loaded; `false` hides it. */
-  count?: number | false
+  /** Replaces the count of a list, such as the total when only one page is loaded, or a text such as "2 pending"; `false` hides it. */
+  count?: number | string | false
   /** Sets whether an uncontrolled group starts open. */
   defaultOpen?: boolean
   /** Texts of the property displays of a `fields` schema, by display. */

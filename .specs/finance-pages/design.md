@@ -48,7 +48,7 @@ of § 3. A dialog or a widget listed beside a page is a companion, not the page.
 | Accounts | `finance-3` (the statement of one), `record-dialog-finance-6` (adjust the balance), `-7` (transfer); `settings-catalog-8` knows only bank and cash | the balances: each account, the subtotal of a type and the total | `finance-7` |
 | Transactions | `finance-1`, `record-dialog-finance-1`, `-7`, `-8`, `record-single-finance-1`, `finance-widget-6`, `-16` | none; see § 5 | none |
 | Credit Card | `finance-6` (installments) | the cards with limit and invoice; the purchases of one invoice | `finance-8`, `finance-9` |
-| Planning | `finance-widget-1`, `-11`, `-12`, `-13`, `record-dialog-goals-1`, `-2` | the budget of a month by category; the goals as a collection | `finance-10`, `finance-11` |
+| Planning | `finance-widget-1`, `-11`, `-12`, `-13` | the budget of a month by category; the goals as a collection | `finance-10`, `finance-11` |
 | Reports | `finance-dashboard-1` (a business: receivables, client money), `finance-widget-2`, `-12` | the report of a person or a house: income, expenses, savings, categories against the period before | `finance-dashboard-2` |
 | Investments | `finance-widget-4`, `-5`, `-7`, `-9`, `-10` | the holdings of a portfolio | `finance-12` |
 | Wishlist | none | the wishes and the decision to buy one | `finance-13`, `finance-widget-17` |
@@ -120,7 +120,6 @@ new blocks declare only the block one of their gestures opens.
 |---|---|---|
 | `finance-7` | `record-dialog-finance-7` | transfer between two accounts |
 | `finance-8` | `finance-9` | open the invoice of a card |
-| `finance-11` | `record-dialog-goals-1`, `record-dialog-goals-2` | create a goal; contribute |
 | `finance-13` | `finance-widget-17` | decide one wish |
 | `settings-workspace-3` | `record-dialog-finance-9` | open the house agreement |
 
