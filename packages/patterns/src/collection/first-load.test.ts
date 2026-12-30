@@ -91,3 +91,8 @@ test('a table that does not reorder its rows loads no drag library', () => {
     firstLoad.packages.filter((name) => name.startsWith('@dnd-kit/')),
   ).toEqual([])
 })
+
+test('the table engine loads with a table layout, not with the screen', () => {
+  expect(firstLoad.files).not.toContain('data-table/use-data-table.ts')
+  expect(firstLoad.files).not.toContain('data-table/data-table-features.ts')
+})

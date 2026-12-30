@@ -16,9 +16,8 @@ import {
   resolveViewSettingsIcon,
   type ViewSettingsIconMap,
 } from '../../../collection-toolbar/view-settings/components/view-settings-icons'
-import type { DataGridTable } from '../../../data-grid/lib/data-grid-features'
 import type { DataTableRowDragAnnouncements } from '../../../data-table/data-table-types'
-import { useDataTable } from '../../../data-table/use-data-table'
+import type { UseDataTableOptions } from '../../../data-table/use-data-table'
 import type { KanbanColumnData } from '../../../kanban/types'
 import { rowDrag } from '../../../layout-shared/components/row-drag-part'
 import {
@@ -459,6 +458,10 @@ export function Collection<
         : current.selectedIds.filter((selectedId) => selectedId !== id),
     ),
   )
+  const selectedIds = useMemo(
+    () => new Set(current.selectedIds),
+    [current.selectedIds],
+  )
   const rowSelection = useMemo(
     () =>
       Object.fromEntries(current.selectedIds.map((id) => [id, true as const])),
@@ -546,7 +549,7 @@ export function Collection<
           },
     [definition.selection, drawsTree, getSubRows, subRecordsField],
   )
-  const { table } = useDataTable<CollectionRow<D>>({
+  const engine: UseDataTableOptions<CollectionRow<D>> = {
     columnVisibility,
     columns,
     data: rows,
@@ -561,7 +564,10 @@ export function Collection<
     rowSelection,
     sorting,
     tableOptions: treeOptions,
-  })
+  }
+  const selectedRows = rows.filter((record) =>
+    selectedIds.has(String(recordField(record, keyField))),
+  )
 
   const groupBy = drawnLayout === current.layout ? nextGroupBy : drawn.groupBy
   const groupLabels = useMemo(
@@ -688,10 +694,6 @@ export function Collection<
     }
   }, [definition.reorder, recordLabelOf, resolved])
 
-  const selectedIds = useMemo(
-    () => new Set(current.selectedIds),
-    [current.selectedIds],
-  )
   const labels = definition.labels as CollectionSlotProps<D, TOptions>['labels']
   const shownListFields = useMemo(
     () => visibleListFields(listFields.fields, current.visibleColumns, groupBy),
@@ -1116,7 +1118,7 @@ export function Collection<
         )
       : undefined
 
-  const allSelected = table.getIsAllPageRowsSelected()
+  const allSelected = rows.length > 0 && selectedRows.length === rows.length
   const listHeaderOf =
     typeof listHeaderPart === 'function'
       ? listHeaderPart(groupBy)
@@ -1129,9 +1131,13 @@ export function Collection<
           'aria-label': resolved.selectAll,
           checked: allSelected,
           disabled: rows.length === 0,
-          indeterminate: table.getIsSomePageRowsSelected() && !allSelected,
+          indeterminate: selectedRows.length > 0 && !allSelected,
           onCheckedChange: (checked) =>
-            table.toggleAllPageRowsSelected(checked === true),
+            select(
+              checked === true
+                ? [...new Set([...current.selectedIds, ...onScreenIds])]
+                : [],
+            ),
         }
       : undefined
   const listColumns =
@@ -1252,9 +1258,7 @@ export function Collection<
                     collection={collection}
                     datagrid={{
                       ...tableLayout,
-                      table: table as unknown as DataGridTable<
-                        CollectionRow<D>
-                      >,
+                      engine,
                     }}
                     datatable={{
                       ...tableLayout,
@@ -1288,8 +1292,8 @@ export function Collection<
                               type: 'open',
                             })
                         : undefined,
+                      engine,
                       rowDragAnnouncements: reorderAnnouncements,
-                      table,
                     }}
                     calendar={
                       calendar && renderers.calendar
@@ -1403,7 +1407,12 @@ export function Collection<
                   <SelectionActions
                     selectionActions={selectionBar}
                     slot="collection-selection-actions"
-                    table={table}
+                    table={{
+                      getSelectedRowModel: () => ({
+                        rows: selectedRows.map((original) => ({ original })),
+                      }),
+                      resetRowSelection: () => select([]),
+                    }}
                   />
                 )}
               </div>

@@ -1,6 +1,6 @@
 'use client'
 
-import { type RowData } from '@tanstack/react-table'
+import type { RowData } from '@tanstack/react-table'
 import type { DataGridProps } from '../../data-grid/components/data-grid'
 import { DataGridColumnHeaderLabel } from '../../data-grid/components/data-grid-column-header-label'
 import {
@@ -14,12 +14,18 @@ import {
   gridMinWidthOf,
 } from '../../data-grid/lib/column-layout'
 import { resolveColumnSizing } from '../../data-grid/lib/columns'
+import type { DataGridTable } from '../../data-grid/lib/data-grid-features'
 import { resolveDensity } from '../../data-grid/lib/density'
 import {
   createSkeletonRowIds,
   DEFAULT_LOADING_ROW_COUNT,
   selfPaginatedPageSize,
 } from '../../data-grid/lib/skeleton'
+
+import {
+  type UseDataTableOptions,
+  useDataTable,
+} from '../../data-table/use-data-table'
 
 export type FallbackDataGridProps<TRecord extends RowData> = Pick<
   DataGridProps<TRecord>,
@@ -30,18 +36,61 @@ export type FallbackDataGridProps<TRecord extends RowData> = Pick<
   | 'loadingCount'
   | 'loadingLabel'
   | 'maxHeight'
-  | 'table'
->
+> &
+  (
+    | { readonly engine: UseDataTableOptions<TRecord> }
+    | { readonly table: DataGridTable<TRecord> }
+  )
+
+interface DataGridFallbackProps<TRecord extends RowData> {
+  readonly datagrid: FallbackDataGridProps<TRecord> | undefined
+  readonly label: string
+}
 
 /** The loading data grid: its header and skeleton rows, through the frames it shares with the grid. */
 export function DataGridFallback<TRecord extends RowData>({
   datagrid,
   label,
-}: Readonly<{
-  datagrid: FallbackDataGridProps<TRecord> | undefined
-  label: string
-}>) {
-  const table = datagrid?.table
+}: DataGridFallbackProps<TRecord>) {
+  if (datagrid !== undefined && 'engine' in datagrid)
+    return (
+      <EngineDataGridFallback
+        datagrid={datagrid}
+        engine={datagrid.engine}
+        label={label}
+      />
+    )
+  return (
+    <DataGridSkeleton
+      datagrid={datagrid}
+      label={label}
+      table={datagrid?.table}
+    />
+  )
+}
+
+function EngineDataGridFallback<TRecord extends RowData>({
+  engine,
+  ...props
+}: DataGridFallbackProps<TRecord> & {
+  readonly engine: UseDataTableOptions<TRecord>
+}) {
+  const { table } = useDataTable<TRecord>(engine)
+  return (
+    <DataGridSkeleton
+      {...props}
+      table={table as unknown as DataGridTable<TRecord>}
+    />
+  )
+}
+
+function DataGridSkeleton<TRecord extends RowData>({
+  datagrid,
+  label,
+  table,
+}: DataGridFallbackProps<TRecord> & {
+  readonly table: DataGridTable<TRecord> | undefined
+}) {
   const columns = table?.getVisibleLeafColumns() ?? []
   const sizing = resolveColumnSizing(
     columns,
