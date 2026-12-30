@@ -15,9 +15,8 @@ Ordem dada pelo dono em 2026-12-30. Substitui a ordem das fases 2 e 3.
 | --- | --- | --- |
 | 1 | inbox, tarefas ([plano](tasks.md)), documentos e agenda | `ai-agents/chat-init` e `data`, com Tasks, Documents e Calendar |
 | 2 | jurídico, financeiro, contatos e contratos | `data`, com Legal, Finance e CRM; `dashboards`, com Finance; `widgets`, com CRM e Finance |
-| 3 | configurações | a levantar |
-
-CRM, automação e Auth não entraram na ordem: falta o dono dizer onde ficam.
+| 3 | configurações | nenhuma: o app não tem cópia de block de Settings, e as telas já usam o pattern do pacote |
+| 4 | CRM, automação e login (dono, 2026-12-30) | `application/flow`; `auth` exporta também `AuthSplitLayout`, a moldura que as telas de convite e de confirmação de e-mail dividem com os blocks |
 
 ## Meta
 
@@ -113,7 +112,7 @@ Cada fase termina com o que prova que ela acabou. Uma por PR.
 ### 2. Auth no `lemind`
 - `apps/web` passa a depender de `@tc96/ui` e importa o CSS do pacote. São 11 arquivos que importam os blocks.
 - Os cinco blocks: `login-6`, `signup-6`, `forgot-password-6`, `reset-password-6` e `magic-link-6`. Textos em português por `labels`.
-- `AuthSplitLayout` é uma moldura, não um block, e duas features a importam direto (`auth` e `tenancy`). Decidir antes de começar: vira pattern aqui, ou layout em `src/layouts` do app.
+- `AuthSplitLayout` é uma moldura, não um block, e duas features a importam direto (`auth` e `tenancy`). O índice de `auth` a exporta, como o de `summary` exporta o `shared` dele.
 - Pronto quando: `packages/ui/src/blocks/auth` sai, os testes do app passam e as cinco telas são comparadas antes e depois.
 
 ### 3. Records no `lemind`

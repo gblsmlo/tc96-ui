@@ -9,6 +9,7 @@
   "./tokens.css",
   "./web",
   "./web/blocks/ai-agents/chat-init",
+  "./web/blocks/application/flow",
   "./web/blocks/auth",
   "./web/blocks/dashboards",
   "./web/blocks/data",
