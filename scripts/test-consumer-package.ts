@@ -197,15 +197,15 @@ const blockBundles: Record<string, { source: string; limit: number }> = {
     limit: 200,
   },
   'calendar-block': {
-    source: "export { Calendar1 } from '@tc96/ui/web/blocks/data/calendar'",
+    source: "export { Calendar1 } from '@tc96/ui/web/blocks/data'",
     limit: 450,
   },
   'documents-block': {
-    source: "export { Documents1 } from '@tc96/ui/web/blocks/data/documents'",
+    source: "export { Documents1 } from '@tc96/ui/web/blocks/data'",
     limit: 450,
   },
   'tasks-block': {
-    source: "export { Tasks1 } from '@tc96/ui/web/blocks/data/tasks'",
+    source: "export { Tasks1 } from '@tc96/ui/web/blocks/data'",
     limit: 450,
   },
   'page-block': {
