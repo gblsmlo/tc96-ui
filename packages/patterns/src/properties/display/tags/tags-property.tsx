@@ -6,6 +6,7 @@ import { useMemo } from 'react'
 import { emitChange, isEditable } from '../../shared/lib/property-change'
 import { resolveOptions } from '../../shared/lib/property-options'
 import type {
+  PropertyIcon,
   PropertyListChangeContext,
   PropertyMultiSelectDropdownPlacement,
   PropertyOption,
@@ -18,13 +19,12 @@ import {
   type TagsPropertyLabels,
 } from '../../shared/property-labels'
 import { PropertyMultiSelectShell } from '../../shared/property-multi-select-shell'
+import { PropertyOptionContent } from '../../shared/property-option-content'
 import { PropertyRow } from '../../shared/property-row'
 import {
   PropertySurface,
   type PropertyVariant,
 } from '../../shared/property-surface'
-
-const TagIcon = propertyIcons.tags
 
 export interface TagsPropertyProps<TValue extends string = string> {
   value: readonly TValue[]
@@ -33,11 +33,16 @@ export interface TagsPropertyProps<TValue extends string = string> {
     value: readonly TValue[],
     context: PropertyListChangeContext<PropertyOption<TValue>, TValue>,
   ) => void
+  /** `false` keeps the last choice: it cannot be cleared. */
+  allowEmpty?: boolean
   ariaLabel?: string
   className?: string
   disabled?: boolean
-  display?: 'chips' | 'count'
+  /** `chips` shows each choice, `count` their number and `summary` their names in one line; the last two open the list from one button. */
+  display?: 'chips' | 'count' | 'summary'
   dropdownPlacement?: PropertyMultiSelectDropdownPlacement
+  /** Shown before the value; in `summary`, a single choice shows its own. Defaults to the tag. */
+  icon?: PropertyIcon
   isLoading?: boolean
   labels?: Partial<TagsPropertyLabels>
   placeholder?: string
@@ -48,11 +53,13 @@ export interface TagsPropertyProps<TValue extends string = string> {
 
 export function TagsProperty<TValue extends string = string>({
   action,
+  allowEmpty,
   ariaLabel = defaultPropertyAriaLabels.tags,
   className,
   disabled = false,
   display = 'chips',
   dropdownPlacement,
+  icon = propertyIcons.tags,
   isLoading = false,
   labels: labelOverrides,
   onValueChange,
@@ -71,7 +78,23 @@ export function TagsProperty<TValue extends string = string>({
     [options, value],
   )
 
-  const countText = labels.count(selectedOptions.length)
+  const compact = display !== 'chips'
+  const isEmpty = selectedOptions.length === 0
+  const compactText =
+    display === 'count'
+      ? labels.count(selectedOptions.length)
+      : selectedOptions.map((option) => option.label).join(', ') || placeholder
+  const onlyOption =
+    display === 'summary' && value.length === 1
+      ? options.find((option) => option.value === value[0])
+      : undefined
+  const Icon = onlyOption?.icon ?? icon
+  const compactContent = (
+    <>
+      <Icon aria-hidden="true" className="size-4 shrink-0" />
+      <span className="truncate tabular-nums">{compactText}</span>
+    </>
+  )
 
   if (!isEditable({ action, onValueChange, readOnly })) {
     return (
@@ -82,13 +105,9 @@ export function TagsProperty<TValue extends string = string>({
         slot="tags-property"
         variant={variant}
       >
-        {display === 'count' ? (
-          <PropertySurface
-            muted={selectedOptions.length === 0}
-            variant={variant}
-          >
-            <TagIcon aria-hidden="true" className="size-4 shrink-0" />
-            <span className="tabular-nums">{countText}</span>
+        {compact ? (
+          <PropertySurface muted={isEmpty} variant={variant}>
+            {compactContent}
           </PropertySurface>
         ) : selectedOptions.length > 0 ? (
           selectedOptions.map((option) => (
@@ -108,7 +127,7 @@ export function TagsProperty<TValue extends string = string>({
   return (
     <div
       className={cn(
-        display === 'count' ? 'flex min-w-0 items-center' : 'min-w-0 w-full',
+        compact ? 'flex min-w-0 items-center' : 'min-w-0 w-full',
         className,
       )}
       data-display={display}
@@ -116,8 +135,9 @@ export function TagsProperty<TValue extends string = string>({
       data-variant={variant}
     >
       <PropertyMultiSelectShell
-        addIcon={TagIcon}
+        addIcon={icon}
         addLabel={labels.add}
+        allowEmpty={allowEmpty}
         ariaLabel={ariaLabel}
         disabled={disabled}
         dropdownPlacement={dropdownPlacement}
@@ -130,13 +150,16 @@ export function TagsProperty<TValue extends string = string>({
         options={options}
         placeholder={labels.add}
         removeLabel={(option) => `${labels.remove} ${option.label}`}
-        renderOption={(option) => option.label}
+        renderChip={(option) => option.label}
+        renderOption={(option) => (
+          <PropertyOptionContent label={option.label} option={option} />
+        )}
         renderTrigger={
-          display === 'count'
+          compact
             ? ({ anchorRef, open }) => (
                 <PropertySurface
-                  aria-label={`${ariaLabel}: ${countText}`}
-                  muted={selectedOptions.length === 0}
+                  aria-label={`${ariaLabel}: ${compactText}`}
+                  muted={isEmpty}
                   render={
                     <button
                       disabled={disabled}
@@ -147,8 +170,7 @@ export function TagsProperty<TValue extends string = string>({
                   }
                   variant={variant}
                 >
-                  <TagIcon aria-hidden="true" className="size-4 shrink-0" />
-                  <span className="tabular-nums">{countText}</span>
+                  {compactContent}
                 </PropertySurface>
               )
             : undefined

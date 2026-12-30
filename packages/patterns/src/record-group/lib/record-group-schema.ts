@@ -16,6 +16,8 @@ export interface RecordGroupSchemaOption<V extends string = string> {
   readonly label: string
   readonly icon?: RecordGroupIconName
   readonly appearance?: RecordGroupAppearance
+  /** In a `tags` field, choosing this option clears the others, and choosing another clears this one. */
+  readonly exclusive?: boolean
   readonly fallback?: string
   readonly imageUrl?: string
   readonly supportingLabel?: string
@@ -38,6 +40,8 @@ export interface RecordGroupSelectField extends RecordGroupFieldWithOptions {
   readonly allowEmpty?: boolean
   /** Opens the list with a search field; for a long list. */
   readonly searchable?: boolean
+  /** The icon inside the value when the chosen option has none; `icon` is the one beside the label. */
+  readonly valueIcon?: RecordGroupIconName
 }
 
 export interface RecordGroupPersonField extends RecordGroupFieldWithOptions {
@@ -57,7 +61,11 @@ export interface RecordGroupCountLabel {
 
 export interface RecordGroupTagsField extends RecordGroupFieldWithOptions {
   readonly kind: 'tags'
-  readonly display?: 'chips' | 'count'
+  readonly display?: 'chips' | 'count' | 'summary'
+  /** `false` keeps the last choice: it cannot be cleared. */
+  readonly allowEmpty?: boolean
+  /** The icon inside the value, in place of the tag; `icon` is the one beside the label. */
+  readonly valueIcon?: RecordGroupIconName
   readonly countLabel?: RecordGroupCountLabel
 }
 

@@ -1,4 +1,5 @@
 export interface OptionLike {
+  exclusive?: boolean
   label: string
   value: string
 }
@@ -23,6 +24,25 @@ export function resolveOptions<TOption extends OptionLike>(
   values: readonly TOption['value'][],
 ): ResolvedOption<TOption>[] {
   return values.map((value) => resolveOption(options, value))
+}
+
+/** The next choices once an `exclusive` option is involved: it stays alone, and leaves when another one is chosen. */
+export function resolveExclusiveValues<TOption extends OptionLike>(
+  options: readonly TOption[],
+  previous: readonly TOption['value'][],
+  next: readonly TOption['value'][],
+): readonly TOption['value'][] {
+  const { added } = diffValues(previous, next)
+  if (added === null) return next
+
+  const exclusive = new Set(
+    options
+      .filter((option) => option.exclusive)
+      .map((option): TOption['value'] => option.value),
+  )
+  return exclusive.has(added)
+    ? [added]
+    : next.filter((value) => !exclusive.has(value))
 }
 
 export function diffValues<TValue>(

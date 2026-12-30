@@ -6,21 +6,20 @@ import {
   SelectGroupLabel,
   SelectItem,
 } from '@tc96/primitives/select'
-import { cn } from '@tc96/utils'
 import { useState } from 'react'
 import { emitChange, isEditable } from '../../shared/lib/property-change'
-import {
-  type PropertyChangeContext,
-  type PropertyIcon,
-  type PropertyOption,
-  type PropertySelectDropdownPlacement,
-  propertyToneClassName,
+import type {
+  PropertyChangeContext,
+  PropertyIcon,
+  PropertyOption,
+  PropertySelectDropdownPlacement,
 } from '../../shared/property-catalog'
 import {
   defaultPropertyLabels,
   resolvePropertyLabels,
   type SelectPropertyLabels,
 } from '../../shared/property-labels'
+import { PropertyOptionContent } from '../../shared/property-option-content'
 import { PropertySearchableSelectShell } from '../../shared/property-searchable-select-shell'
 import {
   PropertySelectShell,
@@ -136,7 +135,7 @@ export function SelectProperty({
     emitChange({ action, onValueChange }, next, { previousValue: value })
   }
   const renderValue = () => (
-    <SelectPropertyContent
+    <PropertyOptionContent
       fallbackIcon={icon}
       label={currentLabel}
       option={chosen ?? undefined}
@@ -158,7 +157,7 @@ export function SelectProperty({
         onCreate={onCreate}
         onValueChange={choose}
         renderOption={(option) => (
-          <SelectPropertyContent label={option.label} option={option} />
+          <PropertyOptionContent label={option.label} option={option} />
         )}
         renderValue={renderValue}
         searchLabel={labels.search}
@@ -186,7 +185,7 @@ export function SelectProperty({
     >
       {emptyOption ? (
         <SelectItem className={propertySelectItemClassName} value={emptyOption}>
-          <SelectPropertyContent
+          <PropertyOptionContent
             label={emptyOption.label}
             option={emptyOption}
           />
@@ -202,7 +201,7 @@ export function SelectProperty({
                   className={propertySelectItemClassName}
                   value={option}
                 >
-                  <SelectPropertyContent label={option.label} option={option} />
+                  <PropertyOptionContent label={option.label} option={option} />
                 </SelectItem>
               ))}
             </SelectGroup>
@@ -213,45 +212,9 @@ export function SelectProperty({
               className={propertySelectItemClassName}
               value={option}
             >
-              <SelectPropertyContent label={option.label} option={option} />
+              <PropertyOptionContent label={option.label} option={option} />
             </SelectItem>
           ))}
     </PropertySelectShell>
-  )
-}
-
-function SelectPropertyContent({
-  fallbackIcon,
-  label,
-  option,
-}: Readonly<{
-  fallbackIcon?: PropertyIcon
-  label: string
-  option?: PropertyOption
-}>) {
-  const Icon = option?.icon ?? fallbackIcon
-
-  return (
-    <span className="flex min-w-0 items-center gap-1.5">
-      {option?.imageUrl ? (
-        <img
-          alt=""
-          className="size-4 shrink-0 rounded-sm object-contain"
-          data-slot="property-image"
-          src={option.imageUrl}
-        />
-      ) : Icon ? (
-        <Icon
-          aria-hidden
-          className={cn(
-            'size-4',
-            option?.tone ? propertyToneClassName[option.tone] : undefined,
-          )}
-          data-slot="property-icon"
-          weight={option?.weight}
-        />
-      ) : null}
-      <span className="truncate">{label}</span>
-    </span>
   )
 }

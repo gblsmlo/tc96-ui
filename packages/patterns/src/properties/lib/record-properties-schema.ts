@@ -16,6 +16,8 @@ export interface RecordPropertySchemaOption<V extends string = string> {
   readonly label: string
   readonly icon?: RecordPropertyIconName
   readonly appearance?: RecordPropertyAppearance
+  /** In a `tags` property, choosing this option clears the others, and choosing another clears this one. */
+  readonly exclusive?: boolean
   readonly fallback?: string
   readonly imageUrl?: string
   readonly supportingLabel?: string
@@ -51,6 +53,8 @@ export interface RecordSelectProperty extends RecordPropertyWithOptions {
   readonly allowEmpty?: boolean
   /** Opens the list with a search field; for a long list. */
   readonly searchable?: boolean
+  /** The icon inside the value when the chosen option has none; `icon` is the one beside the label. */
+  readonly valueIcon?: RecordPropertyIconName
 }
 
 export interface RecordPersonProperty extends RecordPropertyWithOptions {
@@ -65,7 +69,11 @@ export interface RecordPeopleProperty extends RecordPropertyWithOptions {
 
 export interface RecordTagsProperty extends RecordPropertyWithOptions {
   readonly kind: 'tags'
-  readonly display?: 'chips' | 'count'
+  readonly display?: 'chips' | 'count' | 'summary'
+  /** `false` keeps the last choice: it cannot be cleared. */
+  readonly allowEmpty?: boolean
+  /** The icon inside the value, in place of the tag; `icon` is the one beside the label. */
+  readonly valueIcon?: RecordPropertyIconName
 }
 
 export interface RecordDateProperty extends RecordPropertyBase {
