@@ -1152,6 +1152,31 @@ export const ReadOnlyIgnoresTyping = meta.story({
   },
 })
 
+export const FocusLeavesOnlyWithTheWholeEditor = meta.story({
+  args: { onFocusChange: fn() },
+  play: async ({ args, canvasElement }) => {
+    const editor = await startTyping(canvasElement, 'Uma frase para marcar')
+    await expect(args.onFocusChange).toHaveBeenLastCalledWith(true)
+    await dragSelection(editor, 4, 9)
+
+    const toolbar = await findFloatingToolbar()
+    await userEvent.click(within(toolbar).getByRole('button', { name: 'Link' }))
+    const input = await screen.findByRole('textbox', {
+      name: 'Endereço do link',
+    })
+    await waitFor(() => expect(input).toHaveFocus())
+    await userEvent.type(input, 'https://example.com{Enter}')
+    await waitFor(() => expect(editor).toHaveFocus())
+    await expect(args.onFocusChange).toHaveBeenCalledTimes(1)
+
+    editor.blur()
+    await waitFor(() =>
+      expect(args.onFocusChange).toHaveBeenLastCalledWith(false),
+    )
+    await expect(args.onFocusChange).toHaveBeenCalledTimes(2)
+  },
+})
+
 function ReplaceableDocument() {
   const editor = useRichTextEditor({ defaultValue: [paragraph('Primeira')] })
   return (
