@@ -241,6 +241,8 @@ export interface RecordGroupMetricProps {
   className?: string
   /** Renders a decorative icon at the end of the label. */
   icon?: PropertyIcon
+  /** `frame` draws the icon in a rounded frame. Defaults to `plain`. */
+  iconVariant?: 'frame' | 'plain'
   /** Sets the label of the tile. */
   label: ReactNode
   /** Sets the gauge fill, from 0 to 1; without it no gauge renders. */

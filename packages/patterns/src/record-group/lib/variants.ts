@@ -128,7 +128,7 @@ export const recordGroupRowValueVariants = cva(
       align: {
         between: 'justify-end text-end',
         start:
-          'flex-1 pointer-fine:[&_:not(:hover,:has(:focus-visible))>[data-slot=property-trailing]]:w-0',
+          'flex-1 pointer-fine:[&_:not(:hover,:has(:focus-visible))>[data-slot=property-trailing]]:w-0 pointer-fine:[&_:not(:hover,:has(:focus-visible))>[data-slot=property-trailing]]:overflow-hidden',
       },
       leading: {
         false: '',
