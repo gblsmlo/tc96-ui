@@ -5,14 +5,8 @@ import { Form } from '@tc96/primitives/form'
 import { Kbd } from '@tc96/primitives/kbd'
 import { Spinner } from '@tc96/primitives/spinner'
 import { cn } from '@tc96/utils'
-import {
-  type FormEvent,
-  type KeyboardEvent,
-  useEffect,
-  useId,
-  useRef,
-  useState,
-} from 'react'
+import { type FormEvent, type KeyboardEvent, useId, useRef } from 'react'
+import { useModifierKey } from '../../../layout-shared/hooks/use-modifier-key'
 import { DialogShell } from '../../components/dialog-shell'
 import type { RecordDialogProps } from '../../core'
 import { useSettledAction } from '../../hooks/use-settled-action'
@@ -20,16 +14,6 @@ import { recordDialogReadableColumn } from '../../lib/variants'
 
 const FIRST_FIELD =
   'input:not([type="hidden"]):not(:disabled), textarea:not(:disabled), select:not(:disabled)'
-
-function useModifierHint(enabled: boolean) {
-  const [apple, setApple] = useState(false)
-
-  useEffect(() => {
-    if (enabled) setApple(/Mac|iPhone|iPad/.test(navigator.userAgent))
-  }, [enabled])
-
-  return apple ? '⌘' : 'Ctrl'
-}
 
 /**
  * A dialog for creating a record. Holds the consumer's fields in a form and settles itself from what `onSubmit` returns;
@@ -63,7 +47,7 @@ export function RecordDialog({
   const formId = useId()
   const formRef = useRef<HTMLFormElement>(null)
   const submitRef = useRef<HTMLButtonElement>(null)
-  const modifier = useModifierHint(submitOnModEnter)
+  const modifier = useModifierKey()
   const { pending, run } = useSettledAction(open, () => {
     if (!keepOpenOnSuccess) return onOpenChange(false)
     formRef.current?.reset()
