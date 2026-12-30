@@ -3,10 +3,13 @@ import { JSDOM } from 'jsdom'
 import type { ReactElement } from 'react'
 import { renderToString } from 'react-dom/server'
 import { type UseDataGridOptions, useDataGrid } from '../hooks/use-data-grid'
-import { createSelectColumn } from '../lib/create-select-column'
+import { createDataGridSelectColumn } from '../lib/create-select-column'
 import { DataGrid, type DataGridProps } from './data-grid'
 import { DataGridExpandToggle } from './data-grid-expand-toggle'
-import { DataGridPagination, type PaginatedTable } from './data-grid-pagination'
+import {
+  DataGridPagination,
+  type DataGridPaginatedTable,
+} from './data-grid-pagination'
 
 interface Account {
   arr: number
@@ -157,7 +160,7 @@ describe('rows that hold rows', () => {
 
 describe('group rows', () => {
   const withSelection: Partial<UseDataGridOptions<Account>> = {
-    columns: [createSelectColumn<Account>(), ...columns],
+    columns: [createDataGridSelectColumn<Account>(), ...columns],
     enableRowSelection: true,
   }
   const grouped: Partial<DataGridProps<Account>> = {
@@ -241,7 +244,7 @@ test('a cell with an outside error is invalid and points to its message', () => 
 })
 
 describe('DataGridPagination', () => {
-  const tableOf = (withPageSize: boolean): PaginatedTable => ({
+  const tableOf = (withPageSize: boolean): DataGridPaginatedTable => ({
     getPageCount: () => 3,
     getRowCount: () => 12,
     setPageIndex: () => undefined,
@@ -324,4 +327,41 @@ test('a value the column maps to a status is a StatusBadge, any other a Badge', 
       'Europe',
     ])
   }
+})
+
+describe('the header', () => {
+  test('the title sorts and the menu has a button of its own', () => {
+    const [head] = drawGrid().querySelectorAll('[role="columnheader"]')
+    const buttons = [...(head?.querySelectorAll('button') ?? [])]
+
+    expect(
+      buttons.map(
+        (button) => button.getAttribute('aria-label') ?? button.textContent,
+      ),
+    ).toEqual(['Account', 'Options for column name'])
+  })
+
+  test('columns resize only when asked', () => {
+    const handles = (options?: Partial<UseDataGridOptions<Account>>) =>
+      drawGrid({}, options).querySelectorAll('[role="separator"]').length
+
+    expect(handles()).toBe(0)
+    expect(handles({ enableColumnResizing: true })).toBe(2)
+  })
+
+  test('a group shows its label and icon and keeps the key', () => {
+    const grid = drawGrid({
+      collapsedGroupIds: ['Europe'],
+      getGroupIcon: (group) => <i>{group}</i>,
+      getGroupLabel: (group) => `Region: ${group}`,
+      getRowGroup: (account) => account.region,
+    })
+    const [americas, europe] = slots(grid, 'data-grid-group-row')
+
+    expect(slots(grid, 'data-grid-group-label')[0]?.textContent).toBe(
+      'Region: Americas',
+    )
+    expect(americas?.querySelector('i')?.textContent).toBe('Americas')
+    expect(europe?.dataset.collapsed).toBe('true')
+  })
 })

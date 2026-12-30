@@ -5,29 +5,41 @@ import {
   type CollectionHeaderSelectProps,
 } from '../../layout-shared/components/collection-header-select'
 import { CollectionSortHeader } from '../../layout-shared/components/collection-sort-header'
+import {
+  DataListResizeHandle,
+  useDataListColumnStyle,
+} from './data-list-column-sizing'
 
-export type ListViewHeaderProps = ComponentPropsWithoutRef<'div'>
+export type DataListHeaderProps = ComponentPropsWithoutRef<'div'>
 /** Direction of the sorted column. */
-export type ListViewSortDirection = 'asc' | 'desc'
+export type DataListSortDirection = 'asc' | 'desc'
 
-/** Props of `ListViewHeaderCell`. */
-export interface ListViewHeaderCellProps extends Omit<
+/** Props of `DataListHeaderCell`. */
+export interface DataListHeaderCellProps extends Omit<
   ComponentPropsWithoutRef<'div'>,
   'children'
 > {
-  /** Shows the cell below `lg`, like `ListRowField always`. */
+  /** Shows the cell below `lg`, like `DataListRowField always`. */
   always?: boolean
   children?: ReactNode
+  /** Id of the column, the `columnId` of its `DataListRowField`. With it the cell takes a resize handle in a `DataList` with `enableColumnResizing`. */
+  columnId?: string
+  /** `false` keeps the column at its declared width. Defaults to true. */
+  enableResizing?: boolean
+  /** Widest size in pixels a resize reaches. */
+  maxSize?: number
+  /** Narrowest size in pixels a resize reaches. Defaults to 20. */
+  minSize?: number
   /** Called when the label is pressed; makes the label a button. */
   onSort?: () => void
   /** Arrow shown on the label; `null` or omitted shows none. */
-  sortDirection?: ListViewSortDirection | null
+  sortDirection?: DataListSortDirection | null
   /** Accessible name of the sort button. */
   sortLabel?: string
 }
 
-/** Props of `ListViewHeaderSelect`. */
-export interface ListViewHeaderSelectProps extends Omit<
+/** Props of `DataListHeaderSelect`. */
+export interface DataListHeaderSelectProps extends Omit<
   CollectionHeaderSelectProps,
   'className' | 'children'
 > {
@@ -36,46 +48,54 @@ export interface ListViewHeaderSelectProps extends Omit<
   inset?: number
   /** Width in pixels of the leading media the rows hold next to their checkbox, so the first column starts where the row title does. */
   mediaSize?: number
-  /** Centers the checkbox over the media instead of placing it before, as rows do when `ListRowSelect` replaces their leading media. */
+  /** Centers the checkbox over the media instead of placing it before, as rows do when `DataListRowSelect` replaces their leading media. */
   overlay?: boolean
 }
 
 /** Column header row of the list; its cells line up with the row fields. */
-export function ListViewHeader({
+export function DataListHeader({
   className,
   ...props
-}: ListViewHeaderProps): ReactElement {
+}: DataListHeaderProps): ReactElement {
   return (
     <div
       className={cn(
         'flex h-[calc(--spacing(10)-1px)] min-w-0 items-center gap-3 whitespace-nowrap px-2.5 font-medium text-muted-foreground text-sm leading-none',
         className,
       )}
-      data-slot="list-view-header-row"
+      data-slot="data-list-header-row"
       {...props}
     />
   )
 }
 
 /** One header cell; a sort button when `onSort` is set. */
-export function ListViewHeaderCell({
+export function DataListHeaderCell({
   always = false,
   children,
   className,
+  columnId,
+  enableResizing = true,
+  maxSize,
+  minSize,
   onSort,
   sortDirection = null,
   sortLabel,
+  style,
   ...props
-}: ListViewHeaderCellProps): ReactElement {
+}: DataListHeaderCellProps): ReactElement {
+  const columnStyle = useDataListColumnStyle(columnId)
+
   return (
     <div
       className={cn(
-        'min-w-0 shrink-0 items-center',
+        'relative min-w-0 shrink-0 items-center self-stretch',
         always ? 'flex' : 'hidden lg:flex',
         className,
       )}
-      data-slot="list-view-header-cell"
+      data-slot="data-list-header-cell"
       data-sort={sortDirection ?? undefined}
+      style={{ ...style, ...columnStyle }}
       {...props}
     >
       {onSort ? (
@@ -88,23 +108,31 @@ export function ListViewHeaderCell({
       ) : (
         <span className="truncate">{children}</span>
       )}
+      {columnId !== undefined && enableResizing ? (
+        <DataListResizeHandle
+          columnId={columnId}
+          columnLabel={typeof children === 'string' ? children : columnId}
+          maxSize={maxSize}
+          minSize={minSize}
+        />
+      ) : null}
     </div>
   )
 }
 
 /** Selection checkbox of the header, before the first column. */
-export function ListViewHeaderSelect({
+export function DataListHeaderSelect({
   className,
   inset,
   mediaSize,
   overlay = false,
   ...props
-}: ListViewHeaderSelectProps): ReactElement {
+}: DataListHeaderSelectProps): ReactElement {
   if (overlay) {
     return (
       <div
         className={cn('grid shrink-0 place-items-center', className)}
-        data-slot="list-view-header-select"
+        data-slot="data-list-header-select"
       >
         <span
           className="col-start-1 row-start-1"
@@ -120,7 +148,7 @@ export function ListViewHeaderSelect({
   return (
     <div
       className={cn('flex min-w-0 shrink-0 items-center gap-1', className)}
-      data-slot="list-view-header-select"
+      data-slot="data-list-header-select"
       style={inset ? { marginInlineStart: inset } : undefined}
     >
       <span className="me-3 flex shrink-0 items-center">
@@ -140,11 +168,11 @@ const MEDIA_GAP = 4
 const CELL_GAP = 12
 
 /** Distance in pixels from the start of a row to the first column of a header that has `selection`. */
-export function listViewLabelStart({
+export function dataListLabelStart({
   inset = 0,
   mediaSize,
   overlay = false,
-}: Pick<ListViewHeaderSelectProps, 'inset' | 'mediaSize' | 'overlay'>): number {
+}: Pick<DataListHeaderSelectProps, 'inset' | 'mediaSize' | 'overlay'>): number {
   const select =
     overlay && mediaSize !== undefined
       ? mediaSize
@@ -155,11 +183,11 @@ export function listViewLabelStart({
 }
 
 /** Distance in pixels from the start of a row to the icon column of rows that keep leading media after their checkbox; `undefined` when there is no such media. */
-export function listViewIconStart({
+export function dataListIconStart({
   inset = 0,
   mediaSize,
   overlay = false,
-}: Pick<ListViewHeaderSelectProps, 'inset' | 'mediaSize' | 'overlay'>):
+}: Pick<DataListHeaderSelectProps, 'inset' | 'mediaSize' | 'overlay'>):
   number | undefined {
   if (overlay || mediaSize === undefined) return undefined
   return (
@@ -173,32 +201,32 @@ export function listViewIconStart({
 }
 
 /** A header column: the cell props plus an `id` and a `label`. */
-export interface ListViewColumn extends Omit<
-  ListViewHeaderCellProps,
-  'children'
+export interface DataListColumn extends Omit<
+  DataListHeaderCellProps,
+  'children' | 'columnId'
 > {
   id: string
   label: ReactNode
 }
 
-/** Start padding of the first column when rows place `ListRowExpandToggle`: its slot, `size-8` below `sm` and `size-7` from `sm`, and the 4px after it. */
+/** Start padding of the first column when rows place `DataListRowExpandToggle`: its slot, `size-8` below `sm` and `size-7` from `sm`, and the 4px after it. */
 const EXPAND_SLOT_INSET_CLASS = 'ps-9 sm:ps-8'
 
-/** The header row of `ListView` built from `columns`, with the optional selection checkbox before the first one. The first column without `className` takes the width of `ListRowBody`, plus the expand slot with `expandInset`. */
-export function ListViewColumnsHeader({
+/** The header row of `DataList` built from `columns`, with the optional selection checkbox before the first one. The first column without `className` takes the width of `DataListRowBody`, plus the expand slot with `expandInset`. */
+export function DataListColumnsHeader({
   columns,
   expandInset = false,
   selection,
 }: Readonly<{
-  columns: readonly ListViewColumn[]
+  columns: readonly DataListColumn[]
   expandInset?: boolean
-  selection?: ListViewHeaderSelectProps
+  selection?: DataListHeaderSelectProps
 }>): ReactElement {
   return (
-    <ListViewHeader>
-      {selection ? <ListViewHeaderSelect {...selection} /> : null}
+    <DataListHeader>
+      {selection ? <DataListHeaderSelect {...selection} /> : null}
       {columns.map(({ id, label, className, ...cell }, index) => (
-        <ListViewHeaderCell
+        <DataListHeaderCell
           className={cn(
             index === 0 && expandInset && EXPAND_SLOT_INSET_CLASS,
             className ??
@@ -208,12 +236,13 @@ export function ListViewColumnsHeader({
                   expandInset ? 'min-w-89 sm:min-w-88' : 'min-w-80',
                 )),
           )}
+          columnId={index === 0 ? undefined : id}
           key={id}
           {...cell}
         >
           {label}
-        </ListViewHeaderCell>
+        </DataListHeaderCell>
       ))}
-    </ListViewHeader>
+    </DataListHeader>
   )
 }

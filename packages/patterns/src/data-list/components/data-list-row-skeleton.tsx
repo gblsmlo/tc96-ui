@@ -3,33 +3,40 @@ import { Skeleton } from '@tc96/primitives/skeleton'
 import { cn } from '@tc96/utils'
 import type { ReactElement } from 'react'
 import { skeletonKeys } from '../../layout-shared/lib/skeleton-keys'
+import { useDataListColumnStyle } from './data-list-column-sizing'
 import {
-  ListRow,
-  ListRowBody,
-  ListRowField,
-  ListRowLeading,
-  ListRowTrailing,
-} from './list-row'
+  DataListRow,
+  DataListRowBody,
+  DataListRowField,
+  DataListRowLeading,
+  DataListRowTrailing,
+} from './data-list-row'
 
 /** Leading placeholder of the skeleton row. */
-export type ListRowSkeletonMedia = 'avatar' | 'checkbox' | 'icon' | 'none'
+export type DataListRowSkeletonMedia = 'avatar' | 'checkbox' | 'icon' | 'none'
+
+interface DataListRowSkeletonField {
+  readonly className?: string
+  readonly columnId?: string
+  readonly width?: number
+}
 
 /** The parts of the row the skeleton mirrors. */
-export interface ListRowSkeletonAnatomy {
+export interface DataListRowSkeletonAnatomy {
   /** Draws the action placeholder. */
   action?: boolean
   /** One or two text lines. */
   lines?: 1 | 2
   /** Leading placeholder: avatar, icon or none. */
-  media?: ListRowSkeletonMedia
+  media?: DataListRowSkeletonMedia
   /** Number of field placeholders. */
   pills?: number
-  /** Width of each column field, a class or pixels, the width of its header cell; when set they replace `pills` and draw in the row's field area. */
-  fields?: readonly { readonly className?: string; readonly width?: number }[]
+  /** Width of each column field, a class or pixels, the width of its header cell; when set they replace `pills` and draw in the row's field area. With `columnId` the field follows its column when it is resized. */
+  fields?: readonly DataListRowSkeletonField[]
 }
 
-/** Props of `ListRowSkeleton`. */
-export interface ListRowSkeletonProps extends ListRowSkeletonAnatomy {
+/** Props of `DataListRowSkeleton`. */
+export interface DataListRowSkeletonProps extends DataListRowSkeletonAnatomy {
   /** Accessible name of the busy skeleton. */
   label?: string
 }
@@ -42,15 +49,32 @@ const mediaClassName = {
 
 const pillWidths = ['w-20', 'w-16', 'w-24'] as const
 
+function SkeletonField({
+  className,
+  columnId,
+  width,
+}: DataListRowSkeletonField): ReactElement {
+  const columnStyle = useDataListColumnStyle(columnId)
+
+  return (
+    <span
+      className={cn('flex shrink-0', className)}
+      style={{ width, ...columnStyle }}
+    >
+      <Skeleton className="h-5 w-3/4 rounded-full" />
+    </span>
+  )
+}
+
 /** A loading placeholder with the height of the loaded row. */
-export function ListRowSkeleton({
+export function DataListRowSkeleton({
   action = true,
   label = viewStatusLabels.loadingItem,
   fields,
   lines = 2,
   media = 'icon',
   pills = 3,
-}: ListRowSkeletonProps): ReactElement {
+}: DataListRowSkeletonProps): ReactElement {
   // `article` não pode ser `status`: um `output`, que já é status, envolve
   // o item sem caixa própria, e o item fica oculto da tecnologia assistiva.
   return (
@@ -62,33 +86,27 @@ export function ListRowSkeleton({
       data-media={media}
       data-pills={pills}
     >
-      <ListRow aria-hidden="true">
+      <DataListRow aria-hidden="true">
         {media === 'none' ? null : (
-          <ListRowLeading aria-hidden="true">
+          <DataListRowLeading aria-hidden="true">
             <Skeleton className={mediaClassName[media]} />
-          </ListRowLeading>
+          </DataListRowLeading>
         )}
-        <ListRowBody aria-hidden="true">
+        <DataListRowBody aria-hidden="true">
           <Skeleton className="my-0.5 h-4 w-1/3" />
           {lines === 2 ? <Skeleton className="my-0.5 h-4 w-1/2" /> : null}
-        </ListRowBody>
+        </DataListRowBody>
         {fields === undefined ? null : (
-          <ListRowTrailing aria-hidden="true">
-            <ListRowField always columns>
+          <DataListRowTrailing aria-hidden="true">
+            <DataListRowField always columns>
               {skeletonKeys('field', fields.length).map((key, position) => (
-                <span
-                  className={cn('flex shrink-0', fields[position]?.className)}
-                  key={key}
-                  style={{ width: fields[position]?.width }}
-                >
-                  <Skeleton className="h-5 w-3/4 rounded-full" />
-                </span>
+                <SkeletonField key={key} {...fields[position]} />
               ))}
-            </ListRowField>
-          </ListRowTrailing>
+            </DataListRowField>
+          </DataListRowTrailing>
         )}
         {fields === undefined && (pills > 0 || action) ? (
-          <ListRowTrailing aria-hidden="true">
+          <DataListRowTrailing aria-hidden="true">
             {pills > 0 ? (
               <div className="hidden items-center gap-2 md:flex">
                 {skeletonKeys('pill', pills).map((key, position) => (
@@ -103,9 +121,9 @@ export function ListRowSkeleton({
               </div>
             ) : null}
             {action ? <Skeleton className="-me-1.5 size-7 rounded-md" /> : null}
-          </ListRowTrailing>
+          </DataListRowTrailing>
         ) : null}
-      </ListRow>
+      </DataListRow>
     </output>
   )
 }

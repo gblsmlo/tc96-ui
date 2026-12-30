@@ -13,7 +13,7 @@ import type { StatusType } from '../status-badge/core'
 export type DataGridCellVariant =
   'text' | 'number' | 'select' | 'checkbox' | 'date' | 'badge' | 'custom'
 
-/** Column types whose icon the header shows. */
+/** Kinds of value a column can declare in `meta.type`. */
 export const DATA_GRID_COLUMN_TYPES = [
   'title',
   'text',
@@ -92,7 +92,7 @@ export type DataGridRowDragAnnouncements = RowDragAnnouncements
 export interface DataGridColumnMeta extends ColumnWidthMeta {
   /** How the cell renders. Defaults to `text`. */
   variant?: DataGridCellVariant
-  /** Column type that adds an icon to the header. */
+  /** Kind of value the column holds. The header draws no icon for it. */
   type?: DataGridColumnType
   /** Cell alignment. Defaults to `start`. */
   align?: DataGridAlign

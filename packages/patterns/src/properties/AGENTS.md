@@ -108,7 +108,7 @@ The pattern sets these attributes and styles none of them through a variant:
 | `data-slot="property-surface"`, `data-variant="badge\|plain"` | every `PropertySurface`; a COSS trigger rendered through it replaces the slot (`menu-trigger` on the `PropertyCollection` trigger, `popover-trigger` on the calendar and add triggers, `tooltip-trigger` on a `DateProperty` trigger with `tooltip`), while the Base UI `Select` trigger keeps it |
 | `data-slot="property-image"` | the `imageUrl` of a `SelectProperty` option (a bank or card logo), drawn in place of its icon |
 | `data-slot="property-icon"` | the icon that names the value: `IconLabelProperty` (so date, date range, text, email, phone, reference), `SelectProperty` option icon, `ScheduleProperty` calendar, the calendar popover trigger, the email and phone trigger. Not the add, remove, copy or repeat icons. `RecordGroupRow` hides it when the row has `leading` |
-| `data-hover-reveal` | the `IconLabelProperty` surface while its trailing control is `hover`; `DataTable` and `ListRow` give it the pointer inside a row that opens |
+| `data-hover-reveal` | the `IconLabelProperty` surface while its trailing control is `hover`; `DataTable` and `DataListRow` give it the pointer inside a row that opens |
 | `data-slot="property-trailing"` | the wrapper of the trailing control while `trailingVisibility` is `hover` |
 | `data-slot="property-link"` | the link of a `text` property with `link` |
 | `data-slot="text-property-copy"`, `data-copied="true"` | the copy button of a text, an email or a phone; `data-copied` for 2 s after a copy |

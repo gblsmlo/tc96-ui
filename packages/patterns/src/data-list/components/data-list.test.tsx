@@ -2,8 +2,8 @@ import { describe, expect, test } from 'bun:test'
 import { JSDOM } from 'jsdom'
 import { renderToString } from 'react-dom/server'
 import type { CollectionRecords } from '../../collection/types/collection'
-import { ListRow, ListRowBody, ListRowTitle } from './list-row'
-import { ListView, type ListViewProps } from './list-view'
+import { DataListRow, DataListRowBody, DataListRowTitle } from './data-list-row'
+import { DataList, type DataListProps } from './data-list'
 
 interface Film {
   genre: string
@@ -33,28 +33,28 @@ const collectionOf = (
 })
 
 const draw = (
-  props?: Partial<ListViewProps<Film>>,
+  props?: Partial<DataListProps<Film>>,
   collection = collectionOf(films),
 ) => {
   const list: HTMLElement | null = new JSDOM(
     renderToString(
-      <ListView<Film>
+      <DataList<Film>
         collection={collection}
         emptyGroupLabel="No film here"
         emptyMessage="No film"
         grouping={null}
         loadingLabel="Loading film"
         renderRecord={(film) => (
-          <ListRow>
-            <ListRowBody>
-              <ListRowTitle>{film.title}</ListRowTitle>
-            </ListRowBody>
-          </ListRow>
+          <DataListRow>
+            <DataListRowBody>
+              <DataListRowTitle>{film.title}</DataListRowTitle>
+            </DataListRowBody>
+          </DataListRow>
         )}
         {...props}
       />,
     ),
-  ).window.document.querySelector('[data-slot="list-view"]')
+  ).window.document.querySelector('[data-slot="data-list"]')
   if (!list) throw new Error('The list was not drawn.')
   return list
 }
@@ -67,7 +67,7 @@ const buttonNames = (list: HTMLElement) =>
     button.getAttribute('aria-label'),
   )
 
-describe('ListView', () => {
+describe('DataList', () => {
   test('the title of a row is one level below the title of its group', () => {
     expect(draw().querySelectorAll('h2')).toHaveLength(2)
     expect(draw({ grouping: 'genre' }).querySelectorAll('h3')).toHaveLength(2)
@@ -78,7 +78,7 @@ describe('ListView', () => {
 
     expect(list.textContent).toContain('No film')
     expect(list.querySelectorAll('article')).toHaveLength(0)
-    expect(list.querySelector('[data-slot="list-group"]')).toBeNull()
+    expect(list.querySelector('[data-slot="data-list-group"]')).toBeNull()
   })
 
   test('grouped with no option and no record it shows the message', () => {
@@ -97,7 +97,7 @@ describe('ListView', () => {
   })
 })
 
-describe('ListView while loading', () => {
+describe('DataList while loading', () => {
   test('is busy and draws one named skeleton per expected record', () => {
     const list = draw({ loading: true, loadingCount: 3 })
 

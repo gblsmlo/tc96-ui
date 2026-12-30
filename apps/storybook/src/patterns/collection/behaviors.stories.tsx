@@ -171,7 +171,7 @@ const chooseGrouping = async (container: HTMLElement, grouping: string) => {
 
 const layoutSlots: readonly (readonly [string, string])[] = [
   ['Tabela', 'data-table'],
-  ['Lista', 'list-view'],
+  ['Lista', 'data-list'],
   ['Planilha', 'data-grid'],
   ['Galeria', 'gallery-view'],
   ['Kanban', 'kanban-view'],
@@ -434,7 +434,9 @@ const chooseLayout = async (container: HTMLElement, layout: DrawnLayout) => {
 }
 
 const listRows = (container: HTMLElement) =>
-  Array.from(container.querySelectorAll<HTMLElement>('[data-slot="list-row"]'))
+  Array.from(
+    container.querySelectorAll<HTMLElement>('[data-slot="data-list-row"]'),
+  )
 
 const galleryCards = (container: HTMLElement) =>
   Array.from(
@@ -476,7 +478,7 @@ const dragOverlay = () => document.querySelector('[data-dnd-overlay]')
 
 const listGroupLabels = (container: HTMLElement) =>
   Array.from(
-    container.querySelectorAll<HTMLElement>('[data-slot="list-group"]'),
+    container.querySelectorAll<HTMLElement>('[data-slot="data-list-group"]'),
   ).map(
     (group) =>
       document.getElementById(group.getAttribute('aria-labelledby') ?? '')
@@ -569,7 +571,7 @@ const taskRow = (table: HTMLElement, title: string) => {
 
 const tasksList = (container: HTMLElement) =>
   waitFor(() => {
-    const list = container.querySelector<HTMLElement>('[data-slot="list-view"]')
+    const list = container.querySelector<HTMLElement>('[data-slot="data-list"]')
     if (list === null) throw new Error('no list')
     return list
   })

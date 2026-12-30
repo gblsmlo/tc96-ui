@@ -1,14 +1,14 @@
 # List View
 
-`ListView` renders a collection as a flat list or as collapsible groups. The component is controlled: the consumer passes a `CollectionRecords` (or prepared `groups`) and a `renderRecord` function, and nothing is fetched, filtered, sorted or persisted inside the view. Group collapse is the only state it owns, and it can be controlled with `collapsedGroupIds`. Selection and keyboard navigation are not part of the view: they belong to the items the consumer renders.
+`DataList` renders a collection as a flat list or as collapsible groups. The component is controlled: the consumer passes a `CollectionRecords` (or prepared `groups`) and a `renderRecord` function, and nothing is fetched, filtered, sorted or persisted inside the view. Group collapse is the only state it owns, and it can be controlled with `collapsedGroupIds`. Selection and keyboard navigation are not part of the view: they belong to the items the consumer renders.
 
 ## Renderer contract
 
 Each item is rendered through a memoized wrapper keyed on `{ item, renderRecord }`. `renderRecord` re-runs only when its identity changes or when the item object itself is replaced; a parent re-render, a group toggle or a replaced sibling does not call it. A renderer that reads other state (selection, a hover id, a store) through a stable identity goes stale: either pass a new `renderRecord` when that state changes (for example with `useCallback` and the state in its dependencies) or put the state inside the item object.
 
-## ListRow
+## DataListRow
 
-`ListRow` is the structural row for `renderRecord`: an `article` with slots and no content props. `ListRowLeading`, `ListRowBody` (`ListRowTitle`, `ListRowDescription`) and `ListRowTrailing` (`ListRowField`, `ListRowAction`) are the top level; `ListRowHeader`, `ListRowContent` and `ListRowFooter` cover single-line layouts. A `ListRowOpenTrigger` inside the title opens the whole row and is its keyboard path; fields and actions stay independently clickable. `ListRowSkeleton` is the loading row, shaped by `media`, `lines`, `pills` and `action`, and `ListView` passes them through `loadingAnatomy`. Stories: the row is documented in the List node, `Patterns/ListView`: `Patterns/ListView/Behaviors` tests its click contract.
+`DataListRow` is the structural row for `renderRecord`: an `article` with slots and no content props. `DataListRowLeading`, `DataListRowBody` (`DataListRowTitle`, `DataListRowDescription`) and `DataListRowTrailing` (`DataListRowField`, `DataListRowAction`) are the top level; `DataListRowHeader`, `DataListRowContent` and `DataListRowFooter` cover single-line layouts. A `DataListRowOpenTrigger` inside the title opens the whole row and is its keyboard path; fields and actions stay independently clickable. `DataListRowSkeleton` is the loading row, shaped by `media`, `lines`, `pills` and `action`, and `DataList` passes them through `loadingAnatomy`. Stories: the row is documented in the List node, `Patterns/DataList`: `Patterns/DataList/Behaviors` tests its click contract.
 
 ## Benchmark
 
@@ -26,10 +26,10 @@ Cases: 100 and 1000 items, flat and grouped into 10 groups. Data is seeded (seed
 | Scenario | What it does | What it counts |
 | --- | --- | --- |
 | mount | mounts the view in a fresh container | `renderRecord` calls for the whole list |
-| parent re-render | a wrapper counter button re-renders `ListView` with the same props | `renderRecord` calls caused by an unrelated parent update |
+| parent re-render | a wrapper counter button re-renders `DataList` with the same props | `renderRecord` calls caused by an unrelated parent update |
 | group collapse and expand (grouped cases) | clicks the "Collapse Status 0" trigger, then "Expand Status 0", each flushed on its own | `renderRecord` calls for two collapse state changes; the state returns to the start |
 
-Not benchmarked: selection click and keyboard navigation, because `ListView` has neither; items and their selection state are the consumer's.
+Not benchmarked: selection click and keyboard navigation, because `DataList` has neither; items and their selection state are the consumer's.
 
 Environment: 2026-10-03, bun 1.3.14, JSDOM 26.1.0 (no layout), React 19.1.1 development build, AMD Ryzen 3 3200G with Radeon Vega Graphics x4, seed 96, 5 iterations per scenario with 1 warmup (mount: 3, fresh container), medians. Before is the view before the memoized leaf, after is this folder; same machine, same adapter, run one after the other. The after file is the committed baseline `scripts/bench/results/list.base.json`. Render counts gate; times are a report and differences under 10% are noise.
 

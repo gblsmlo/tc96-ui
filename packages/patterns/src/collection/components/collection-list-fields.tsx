@@ -1,21 +1,10 @@
 import { cn } from '@tc96/utils'
 import type { CSSProperties, ReactNode } from 'react'
-import { ListRowField } from '../../list-view/components/list-row'
-import type { ListViewColumn } from '../../list-view/components/list-view'
+import { DataListRowField } from '../../data-list/components/data-list-row'
+import type { DataListColumn } from '../../data-list/components/data-list'
 import type { CollectionListField } from '../lib/resolve-layout-fields'
 
 const rowMenuWidth = 'w-8 sm:w-7'
-
-function withIcon(icon: ReactNode, label: string): ReactNode {
-  return icon === undefined || icon === null ? (
-    label
-  ) : (
-    <span className="inline-flex items-center gap-1.5">
-      {icon}
-      {label}
-    </span>
-  )
-}
 
 function widthStyle(field: CollectionListField): CSSProperties | undefined {
   return field.width === undefined && field.size !== undefined
@@ -34,7 +23,7 @@ export function CollectionListFields({
 }>): ReactNode {
   if (fields.length === 0 && rowMenu === undefined) return null
   return (
-    <ListRowField always columns>
+    <DataListRowField always columns>
       {fields.map((field) => (
         <span
           className={cn('flex min-w-0 shrink-0', field.width)}
@@ -53,23 +42,25 @@ export function CollectionListFields({
           {rowMenu}
         </span>
       )}
-    </ListRowField>
+    </DataListRowField>
   )
 }
 
 export function collectionListColumns({
   actionsLabel,
   fields,
-  iconOf,
   rowActions,
+  sortOf,
   title,
 }: Readonly<{
   actionsLabel: string
   fields: readonly CollectionListField[]
-  iconOf?: (id: string) => ReactNode
   rowActions: boolean
+  sortOf?: (
+    id: string,
+  ) => Pick<DataListColumn, 'onSort' | 'sortDirection'> | undefined
   title: { readonly id: string; readonly label: string }
-}>): ListViewColumn[] {
+}>): DataListColumn[] {
   const column = (
     id: string,
     label: ReactNode,
@@ -81,18 +72,14 @@ export function collectionListColumns({
       'data-column-id': id,
       id,
       label,
+      ...sortOf?.(id),
       ...(className === undefined ? {} : { className }),
       ...(style === undefined ? {} : { style }),
-    }) as ListViewColumn
+    }) as DataListColumn
   return [
-    column(title.id, withIcon(iconOf?.(title.id), title.label)),
+    column(title.id, title.label),
     ...fields.map((field) =>
-      column(
-        field.id,
-        withIcon(iconOf?.(field.id), field.label),
-        field.width,
-        widthStyle(field),
-      ),
+      column(field.id, field.label, field.width, widthStyle(field)),
     ),
     ...(rowActions
       ? [

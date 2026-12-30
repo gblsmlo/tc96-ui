@@ -39,7 +39,7 @@ describe('CollectionLayoutOutlet footer while the layout code loads', () => {
 
       await waitFor(() =>
         expect(
-          view.container.querySelector(`[data-slot="${layout}-view"]`),
+          view.container.querySelector(`[data-slot="data-${layout}"]`),
         ).not.toBeNull(),
       )
       await waitFor(() =>

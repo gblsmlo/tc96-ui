@@ -28,10 +28,10 @@ import { useLatestCallback } from '../../../layout-shared/hooks/use-latest-callb
 import { useOnDemand } from '../../../layout-shared/hooks/use-on-demand'
 import { projectCollection } from '../../../layout-shared/lib/project-collection'
 import {
-  ListViewHeader,
-  ListViewHeaderSelect,
-  type ListViewHeaderSelectProps,
-} from '../../../list-view/components/list-view-header'
+  DataListHeader,
+  DataListHeaderSelect,
+  type DataListHeaderSelectProps,
+} from '../../../data-list/components/data-list-header'
 import {
   type CollectionRow,
   createCollectionColumns,
@@ -123,7 +123,7 @@ import {
 
 interface LooseListHeader {
   readonly selection?: Pick<
-    ListViewHeaderSelectProps,
+    DataListHeaderSelectProps,
     'inset' | 'mediaSize' | 'overlay'
   >
 }
@@ -1124,7 +1124,7 @@ export function Collection<
       ? listHeaderPart(groupBy)
       : listHeaderPart
   const selectable = Boolean(definition.selection)
-  const listSelection: ListViewHeaderSelectProps | undefined =
+  const listSelection: DataListHeaderSelectProps | undefined =
     definition.selection
       ? {
           ...listHeaderOf?.selection,
@@ -1145,16 +1145,25 @@ export function Collection<
       ? collectionListColumns({
           actionsLabel: resolved.actions,
           fields: shownListFields,
-          iconOf: columnIconOf,
           rowActions: rowMenuOf !== undefined,
+          sortOf: (id) => {
+            const sort = descriptions.find((column) => column.id === id)?.sort
+            return sort === undefined
+              ? undefined
+              : {
+                  onSort: () => sortByHeader(sort),
+                  sortDirection:
+                    current.sort?.id === sort ? current.sort.direction : null,
+                }
+          },
           title: listFields.title,
         })
       : undefined
   const listHeader =
     listColumns === undefined && listSelection ? (
-      <ListViewHeader>
-        <ListViewHeaderSelect {...listSelection} />
-      </ListViewHeader>
+      <DataListHeader>
+        <DataListHeaderSelect {...listSelection} />
+      </DataListHeader>
     ) : undefined
 
   const emptyMessage = filtered ? resolved.emptyFiltered : resolved.empty

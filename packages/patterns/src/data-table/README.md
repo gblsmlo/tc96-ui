@@ -1,6 +1,6 @@
 # Data Table
 
-A semantic `<table>` on COSS `Table` and TanStack Table v9. Unlike `DataGrid`, it is not a WAI-ARIA grid: there is no roving focus, cell selection, column menu, sticky pinning or virtualization, and the header is plain content. The consumer owns the cells (a checkbox, a sort button, a pagination control) and drives the instance from `useDataTable`. Everything below the basics is opt-in and leaves the markup unchanged when unused: selection actions, sub-rows, group rows, row reorder, load more, inline editing and density. The names mirror `DataGrid`, so a screen moves between the two views by swapping the hook, the component and the column factories. `DataGridPagination`, `DataGridSortSubmenu`, `DataGridDensitySubmenu`, `DataGridConditionFilters` and `createDataGridConditionFilterFn` also accept this table.
+A semantic `<table>` on COSS `Table` and TanStack Table v9. Unlike `DataGrid`, it is not a WAI-ARIA grid: there is no roving focus, cell selection, column menu, sticky pinning or virtualization, and the header holds only the title, a button that sorts the column unless `enableSorting` is `false`. The consumer owns the cells (a checkbox, a pagination control) and drives the instance from `useDataTable`. Everything below the basics is opt-in and leaves the markup unchanged when unused: selection actions, sub-rows, group rows, row reorder, load more, inline editing and density. The names mirror `DataGrid`, so a screen moves between the two views by swapping the hook, the component and the column factories. `DataGridPagination`, `DataGridSortSubmenu`, `DataGridDensitySubmenu`, `DataGridConditionFilters` and `createDataGridConditionFilterFn` also accept this table.
 
 ## State
 
@@ -40,7 +40,7 @@ Rows are memoized below the component that calls `useDataTable`. A row re-render
 
 ## Row click
 
-`onRowOpen(row)` opens a record from any part of a row, like `ListRow` and `KanbanCard`. Each body row gets a button in its first cell, stretched over the row and named by `getRowOpenLabel(row)` (default "Abrir registro"). A click on the selection checkbox, an editable property or a button the consumer put in a cell keeps its own handler and never calls `onRowOpen`. The row carries `data-interactive` and the pointer cursor only while the prop is set. Cell content that is not interactive stops receiving the pointer, so its text cannot be selected with the mouse.
+`onRowOpen(row)` opens a record from any part of a row, like `DataListRow` and `KanbanCard`. Each body row gets a button in its first cell, stretched over the row and named by `getRowOpenLabel(row)` (default "Abrir registro"). A click on the selection checkbox, an editable property or a button the consumer put in a cell keeps its own handler and never calls `onRowOpen`. The row carries `data-interactive` and the pointer cursor only while the prop is set. Cell content that is not interactive stops receiving the pointer, so its text cannot be selected with the mouse.
 
 ## Footer aggregations
 

@@ -40,6 +40,8 @@ export interface DataGridGroupRowProps<TData extends RowData> {
   columns?: readonly DataGridColumn<TData>[]
   count: number
   group: string
+  icon?: ReactNode
+  label: string
   labelColumnId?: string
   onToggle: (group: string, collapsed: boolean) => void
   getGroupToggleLabel?: (group: string, collapsed: boolean) => string
@@ -55,15 +57,16 @@ function DataGridGroupToggle({
   collapsed,
   getGroupToggleLabel = defaultGroupToggleLabel,
   group,
+  label,
   onToggle,
 }: Pick<
   DataGridGroupRowProps<RowData>,
-  'collapsed' | 'getGroupToggleLabel' | 'group' | 'onToggle'
+  'collapsed' | 'getGroupToggleLabel' | 'group' | 'label' | 'onToggle'
 > & { className?: string }) {
   return (
     <Button
       aria-expanded={!collapsed}
-      aria-label={getGroupToggleLabel(group, collapsed)}
+      aria-label={getGroupToggleLabel(label, collapsed)}
       className={className}
       onClick={() => onToggle(group, !collapsed)}
       size="icon-sm"
@@ -86,12 +89,20 @@ function DataGridGroupRowView<TData extends RowData>({
   count,
   getGroupToggleLabel,
   group,
+  icon,
+  label,
   labelColumnId,
   onToggle,
   renderGroupCell,
   rows = [],
 }: DataGridGroupRowProps<TData>) {
-  const toggleProps = { collapsed, getGroupToggleLabel, group, onToggle }
+  const toggleProps = {
+    collapsed,
+    getGroupToggleLabel,
+    group,
+    label,
+    onToggle,
+  }
   const labelIndex = Math.max(
     columns?.findIndex((column) => column.id === labelColumnId) ?? 0,
     0,
@@ -99,10 +110,11 @@ function DataGridGroupRowView<TData extends RowData>({
   const inlineToggle = (
     <DataGridGroupToggle className="-me-2 sm:-me-1" {...toggleProps} />
   )
-  const label = (withToggle: boolean) => (
+  const groupLabel = (withToggle: boolean) => (
     <CollectionGroupLabel
       count={count}
-      label={group}
+      icon={icon}
+      label={label}
       slot="data-grid-group"
       toggle={withToggle ? inlineToggle : undefined}
     />
@@ -141,7 +153,7 @@ function DataGridGroupRowView<TData extends RowData>({
               labelStart ? CELL_INSET_CLASS : 'ps-1 pe-2.5',
             )}
           >
-            {label(!labelStart)}
+            {groupLabel(!labelStart)}
           </span>
         </div>
       </div>
@@ -188,7 +200,7 @@ function DataGridGroupRowView<TData extends RowData>({
             {isToggleColumn ? (
               <DataGridGroupToggle {...toggleProps} />
             ) : isLabelColumn ? (
-              label(labelIndex === 0)
+              groupLabel(labelIndex === 0)
             ) : columnIndex < labelIndex ? null : (
               renderGroupCell({ collapsed, column, count, group, rows })
             )}

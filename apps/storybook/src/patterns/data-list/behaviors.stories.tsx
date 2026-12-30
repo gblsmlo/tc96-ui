@@ -1,23 +1,24 @@
-import { ListView } from '@tc96/patterns'
+import { DataList, type DataListColumnSizing } from '@tc96/patterns'
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test'
 import preview from '../../../.storybook/preview'
 import { metaComponent } from '../../test-utils/meta-component'
 import { initialTasks, type Task } from '../collection/fixtures/tasks'
-import { ListViewCanvas, tasksWithoutInProgress } from './list-view-fixtures'
+import { DataListCanvas, tasksWithoutInProgress } from './data-list-fixtures'
 import {
   DocumentRow,
   groupedListArgs,
   type ListControls,
-  listViewArgs,
+  dataListArgs,
   PlaygroundList,
   SortableHeaderList,
   SubTaskList,
   TasksList,
-} from './list-view-harness'
+} from './data-list-harness'
 
 interface ListStoryArgs extends ListControls {
   onRecordAdd: (groupId: string) => void
   onCollapsedGroupIdsChange: (groupIds: readonly string[]) => void
+  onColumnSizingChange: (columnSizing: DataListColumnSizing) => void
   onExpandedIdsChange: (ids: readonly string[]) => void
   onMenu: () => void
   onOpen: () => void
@@ -27,19 +28,20 @@ interface ListStoryArgs extends ListControls {
 
 const meta = preview.type<{ args: ListStoryArgs }>().meta({
   args: {
-    ...listViewArgs,
+    ...dataListArgs,
     onRecordAdd: fn(),
     onCollapsedGroupIdsChange: fn(),
+    onColumnSizingChange: fn(),
     onExpandedIdsChange: fn(),
     onMenu: fn(),
     onOpen: fn(),
     onOpenTask: fn(),
     onSort: fn(),
   },
-  component: metaComponent<ListStoryArgs>(ListView),
-  decorators: [ListViewCanvas],
+  component: metaComponent<ListStoryArgs>(DataList),
+  decorators: [DataListCanvas],
   tags: ['!autodocs'],
-  title: 'Patterns/ListView/Behaviors',
+  title: 'Patterns/DataList/Behaviors',
 })
 
 const required = <T,>(node: T | null | undefined, name: string): T => {
@@ -66,7 +68,7 @@ const contractTrigger = (canvasElement: HTMLElement) =>
 
 const rowOf = (element: HTMLElement) =>
   required(
-    element.closest<HTMLElement>('[data-slot="list-row"]'),
+    element.closest<HTMLElement>('[data-slot="data-list-row"]'),
     'the row of the checkbox',
   )
 
@@ -165,7 +167,7 @@ export const SubRowsExpandAndCollapse = meta.story({
       canvas.getByRole('button', { name: 'Recolher Lançar o site' }),
     ).toHaveAttribute('aria-expanded', 'true')
     const subRow = (await canvas.findByText('Revisar textos')).closest(
-      '[data-slot="list-row"]',
+      '[data-slot="data-list-row"]',
     )
     await expect(subRow).toHaveAttribute('data-depth', '1')
 
@@ -232,7 +234,7 @@ export const PlainFieldAreaOpensTheRow = meta.story({
   ),
   play: async ({ args, canvasElement }) => {
     const field = required(
-      canvasElement.querySelector('[data-slot="list-row-field"]'),
+      canvasElement.querySelector('[data-slot="data-list-row-field"]'),
       'a row field',
     )
     const [first, second] = [...field.querySelectorAll('button')]
@@ -255,8 +257,8 @@ export const PlainFieldAreaOpensTheRow = meta.story({
     await userEvent.click(gap)
     await expect(args.onOpenTask).toHaveBeenCalledOnce()
     const title = field
-      .closest('[data-slot="list-row"]')
-      ?.querySelector('[data-slot="list-row-title"]')?.textContent
+      .closest('[data-slot="data-list-row"]')
+      ?.querySelector('[data-slot="data-list-row-title"]')?.textContent
     await expect(args.onOpenTask).toHaveBeenLastCalledWith(
       expect.objectContaining({ title }),
     )
@@ -400,7 +402,7 @@ export const CheckboxOverIconReplacesTheIcon = meta.story({
       name: 'Selecionar Implementar onboarding',
     })
     const row = rowOf(checkbox)
-    const media = row.querySelector('[data-slot="list-row-select-media"]')
+    const media = row.querySelector('[data-slot="data-list-row-select-media"]')
 
     await waitFor(() => expect(media).toBeVisible())
     await expect(checkbox).not.toBeVisible()
@@ -441,12 +443,41 @@ export const HeaderCellSortsAndFlipsDirection = meta.story({
     const title = required(
       canvas
         .getByRole('button', { name: 'Ordenar por Registro, crescente' })
-        .closest<HTMLElement>('[data-slot="list-view-header-cell"]'),
+        .closest<HTMLElement>('[data-slot="data-list-header-cell"]'),
       'the title header cell',
     )
     await expect(title).toHaveAttribute('data-sort', 'asc')
     await expect(
       canvas.getByRole('button', { name: 'Ordenar por Criado em' }),
     ).toBeInTheDocument()
+  },
+})
+
+export const ResizeHandleChangesTheColumnWidth = meta.story({
+  render: ({ onColumnSizingChange }) => (
+    <SortableHeaderList onColumnSizingChange={onColumnSizingChange} />
+  ),
+  play: async ({ args, canvasElement }) => {
+    const handle = within(canvasElement).getByRole('separator', {
+      name: 'Redimensionar coluna Criado em',
+    })
+    const widthsOf = () =>
+      [
+        ...canvasElement.querySelectorAll<HTMLElement>(
+          '[data-slot="data-list-row-field"]',
+        ),
+      ].map((field) => field.getBoundingClientRect().width)
+
+    handle.focus()
+    await userEvent.keyboard('{ArrowLeft}{ArrowLeft}')
+    await expect(args.onColumnSizingChange).toHaveBeenLastCalledWith({
+      created: 112,
+    })
+    await expect(new Set(widthsOf())).toEqual(new Set([112]))
+    await expect(handle).toHaveAttribute('aria-valuenow', '112')
+
+    await userEvent.dblClick(handle)
+    await expect(args.onColumnSizingChange).toHaveBeenLastCalledWith({})
+    await expect(new Set(widthsOf())).toEqual(new Set([96]))
   },
 })

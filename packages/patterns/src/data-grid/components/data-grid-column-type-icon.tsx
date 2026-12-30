@@ -28,7 +28,7 @@ import {
 } from '@phosphor-icons/react'
 import type { DataGridColumnType } from '../types'
 
-/** Icon of each `DataGridColumnType`, shown in the column header. */
+/** Icon of each `DataGridColumnType`. */
 export const DATA_GRID_COLUMN_TYPE_ICONS = {
   title: TextHOneIcon,
   text: TextTIcon,

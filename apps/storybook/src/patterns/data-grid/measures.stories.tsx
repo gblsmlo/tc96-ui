@@ -136,9 +136,7 @@ export const GroupAndHeaderLineUpWithTheTitleColumn = meta.story({
     const titleCell = row?.querySelectorAll('[data-slot="data-grid-cell"]')[1]
     const label = groupRow?.querySelector('[data-slot="data-grid-group-label"]')
     const toggle = groupRow?.querySelector('button')
-    const typeIcon = header?.querySelector(
-      '[data-slot="data-grid-column-type-icon"]',
-    )
+    const title = header?.querySelector('[data-slot="collection-sort-header"]')
     const checkbox = row?.querySelector('[role="checkbox"]')
     if (!(
       header &&
@@ -146,7 +144,7 @@ export const GroupAndHeaderLineUpWithTheTitleColumn = meta.story({
       titleCell &&
       label &&
       toggle &&
-      typeIcon &&
+      title &&
       checkbox
     ))
       throw new Error('The grouped grid did not render its parts.')
@@ -154,7 +152,7 @@ export const GroupAndHeaderLineUpWithTheTitleColumn = meta.story({
     await expect(heightOf(header)).toBe(40)
     await expect(heightOf(groupRow)).toBe(40)
     await expect(
-      gapBetween(startOf(typeIcon), textStartOf(titleCell)),
+      gapBetween(textStartOf(title), textStartOf(titleCell)),
     ).toBeLessThanOrEqual(1)
     await expect(
       gapBetween(startOf(label), textStartOf(titleCell)),

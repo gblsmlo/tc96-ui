@@ -1,4 +1,4 @@
-// bench-harness v1 — ListView adapter. Public API only; counts the consumer's renderItem.
+// bench-harness v1 — DataList adapter. Public API only; counts the consumer's renderItem.
 //
 //   bun scripts/bench/list.bench.ts --json scripts/bench/results/list.base.json
 //   bun scripts/bench/list.bench.ts --compare scripts/bench/results/list.base.json --gate
@@ -13,8 +13,13 @@ import {
 
 const { createElement, useState } = await import('react')
 const { flushSync } = await import('react-dom')
-const { ListRow, ListRowBody, ListRowDescription, ListRowTitle, ListView } =
-  await import('../../packages/patterns/src/list-view/index')
+const {
+  DataListRow,
+  DataListRowBody,
+  DataListRowDescription,
+  DataListRowTitle,
+  DataList,
+} = await import('../../packages/patterns/src/data-list/index')
 
 interface Task {
   id: string
@@ -55,13 +60,13 @@ function buildCollection(size: number) {
 
 const renderRecord = countRenders((record: Task) => {
   return createElement(
-    ListRow,
+    DataListRow,
     null,
     createElement(
-      ListRowBody,
+      DataListRowBody,
       null,
-      createElement(ListRowTitle, null, record.title),
-      createElement(ListRowDescription, null, record.note),
+      createElement(DataListRowTitle, null, record.title),
+      createElement(DataListRowDescription, null, record.note),
     ),
   )
 }, 'items')
@@ -88,7 +93,7 @@ function Harness({
       },
       'Refresh',
     ),
-    createElement(ListView<Task>, {
+    createElement(DataList<Task>, {
       collection,
       grouping: grouped ? 'status' : null,
       renderRecord,
@@ -126,7 +131,7 @@ const bench = createBench<Handle>({
     listCase(100, true),
     listCase(1000, true),
   ],
-  name: 'ListView',
+  name: 'DataList',
   scenarios: [
     {
       name: 'parent re-render',

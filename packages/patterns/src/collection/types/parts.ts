@@ -1,6 +1,6 @@
 import type { ComponentType, ReactNode } from 'react'
 import type { CalendarRecordRenderContext } from '../../calendar-view/types'
-import type { ListViewHeaderSelectProps } from '../../list-view/components/list-view-header'
+import type { DataListHeaderSelectProps } from '../../data-list/components/data-list-header'
 import type { CollectionCalendarViewProps } from '../composition/collection-layout-outlet'
 import type { CollectionBaseOf, CollectionLabelsOf } from './checks'
 import type {
@@ -71,7 +71,7 @@ export interface CollectionRecordView {
   marks: ReactNode
   /** The menu of the actions the definition offers on the row and this record passes, the same one the table draws; `null` when there is none. */
   rowMenu: ReactNode
-  /** List and kanban only: the fields of `layouts.list` or `layouts.kanban` (else every column after the title) that are visible and not the grouping, each the column's cell. In the list, each at its width, then the row menu when the definition offers row actions, placed alone in `ListRowTrailing` so they line up under the header columns; in the kanban, each a `KanbanCardField` with its label, placed in `KanbanCardBody`, and `null` without any. */
+  /** List and kanban only: the fields of `layouts.list` or `layouts.kanban` (else every column after the title) that are visible and not the grouping, each the column's cell. In the list, each at its width, then the row menu when the definition offers row actions, placed alone in `DataListRowTrailing` so they line up under the header columns; in the kanban, each a `KanbanCardField` with its label, placed in `KanbanCardBody`, and `null` without any. */
   fields?: ReactNode
   /** Kanban only, with `record.subRecords` while `state.showSubRecords`: the sub-records count (`done/total` with `record.subRecords.completed`) as a `KanbanCardControl` whose menu reports `createSubRecord` or opens a dialog with their checklist; placed in `KanbanCardFooter`. */
   subRecords?: ReactNode
@@ -162,7 +162,7 @@ type RendererLayout = 'calendar' | 'gallery' | 'kanban' | 'list'
 export interface CollectionListHeader {
   /** Lines the select-all checkbox and the title up with the row's own checkbox and leading media. */
   readonly selection?: Pick<
-    ListViewHeaderSelectProps,
+    DataListHeaderSelectProps,
     'inset' | 'mediaSize' | 'overlay'
   >
 }

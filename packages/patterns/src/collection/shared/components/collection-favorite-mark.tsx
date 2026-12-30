@@ -39,7 +39,7 @@ export function CollectionFavoriteMark({
       className={cn(
         'inline-flex shrink-0 transition-[opacity,scale] duration-fast ease-out',
         !favorite &&
-          'scale-75 opacity-0 in-[:is([data-slot=table-row],[data-slot=data-grid-row],[data-slot=list-row],[data-slot=gallery-view]>*):is(:hover,:has(:focus-visible))]:scale-100 in-[:is([data-slot=table-row],[data-slot=data-grid-row],[data-slot=list-row],[data-slot=gallery-view]>*):is(:hover,:has(:focus-visible))]:opacity-100 pointer-coarse:scale-100 pointer-coarse:opacity-100',
+          'scale-75 opacity-0 in-[:is([data-slot=table-row],[data-slot=data-grid-row],[data-slot=data-list-row],[data-slot=gallery-view]>*):is(:hover,:has(:focus-visible))]:scale-100 in-[:is([data-slot=table-row],[data-slot=data-grid-row],[data-slot=data-list-row],[data-slot=gallery-view]>*):is(:hover,:has(:focus-visible))]:opacity-100 pointer-coarse:scale-100 pointer-coarse:opacity-100',
       )}
       data-slot="collection-favorite-mark"
     >

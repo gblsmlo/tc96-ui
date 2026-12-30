@@ -26,13 +26,13 @@ describe('CollectionLayoutOutlet loading rows', () => {
     )
     await waitFor(() =>
       expect(
-        view.container.querySelector('[data-slot="list-view"]'),
+        view.container.querySelector('[data-slot="data-list"]'),
       ).not.toBeNull(),
     )
 
     expect(before).toBeGreaterThan(0)
     expect(
-      rows(view.container.querySelector('[data-slot="list-view"]') as Element),
+      rows(view.container.querySelector('[data-slot="data-list"]') as Element),
     ).toBe(before)
   })
 })

@@ -44,7 +44,7 @@ const defaultFormatRange = (first: number, last: number, total: number) =>
   total === 0 ? '0 of 0' : `${first}–${last} of ${total}`
 
 /** Structural table `DataGridPagination` reads. */
-export interface PaginatedTable {
+export interface DataGridPaginatedTable {
   /** Store holding the pagination state. */
   readonly store: { readonly state: { pagination: PaginationState } }
   /** Total number of pages. */
@@ -78,7 +78,7 @@ export interface DataGridPaginationProps extends Omit<
   /** Page sizes offered by the selector. */
   pageSizeOptions?: readonly number[]
   /** Table whose pagination state and row count are shown. */
-  table: PaginatedTable
+  table: DataGridPaginatedTable
 }
 
 /**

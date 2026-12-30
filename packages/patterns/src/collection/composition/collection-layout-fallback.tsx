@@ -45,9 +45,9 @@ import {
   DEFAULT_LOADING_ROWS,
   skeletonKeys,
 } from '../../layout-shared/lib/skeleton-keys'
-import { ListRowSkeleton } from '../../list-view/components/list-row-skeleton'
-import type { ListViewProps } from '../../list-view/components/list-view'
-import { ListViewColumnsHeader } from '../../list-view/components/list-view-header'
+import { DataListRowSkeleton } from '../../data-list/components/data-list-row-skeleton'
+import type { DataListProps } from '../../data-list/components/data-list'
+import { DataListColumnsHeader } from '../../data-list/components/data-list-header'
 import { useCollectionLoadingLabel } from '../store/collection-loading-label'
 import { useCollectionPreferences } from '../store/collection-provider'
 import type {
@@ -100,7 +100,7 @@ type FallbackKanbanProps<TRecord> = Pick<
 > & { getColumnState?: KanbanColumnStateGetter<TRecord> }
 
 type FallbackListProps<TRecord> = Pick<
-  ListViewProps<TRecord>,
+  DataListProps<TRecord>,
   | 'columns'
   | 'getSubRecords'
   | 'header'
@@ -334,7 +334,10 @@ function DataTableFallback<TRecord extends RowData>({
           />
           <TableHeader>
             {headerRows.map((headers) => (
-              <TableRow key={headers.map(({ id }) => id).join(' ')}>
+              <TableRow
+                className="bg-transparent!"
+                key={headers.map(({ id }) => id).join(' ')}
+              >
                 {headers.map(({ content, id }) => (
                   <TableHead key={id}>{content}</TableHead>
                 ))}
@@ -367,7 +370,7 @@ function ListFallback<TRecord>({
 }>) {
   return (
     <div
-      className="min-w-0 flex-1 rounded-lg border border-border/80 bg-card/40"
+      className="min-w-0 flex-1 rounded-md border bg-background"
       data-layout={layout}
       data-slot="collection-layout-fallback"
     >
@@ -375,7 +378,7 @@ function ListFallback<TRecord>({
         <div className="border-b">{list.header}</div>
       ) : list?.columns?.length ? (
         <div className="border-b">
-          <ListViewColumnsHeader
+          <DataListColumnsHeader
             columns={list.columns}
             expandInset={list.getSubRecords !== undefined}
             selection={list.selection}
@@ -388,7 +391,7 @@ function ListFallback<TRecord>({
             'fallback',
             list?.loadingCount ?? DEFAULT_LOADING_ROWS,
           ).map((key) => (
-            <ListRowSkeleton
+            <DataListRowSkeleton
               key={key}
               {...list?.loadingAnatomy}
               {...labelProp(label)}

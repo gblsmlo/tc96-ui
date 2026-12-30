@@ -9,7 +9,7 @@
       "data-table",
       "gallery",
       "kanban",
-      "list-view"
+      "data-list"
     ],
     "watch": {
       "story": "apps/storybook/src/patterns/collection/collection.stories.tsx",

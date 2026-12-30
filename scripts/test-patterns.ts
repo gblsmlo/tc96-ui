@@ -25,7 +25,7 @@ for (const path of [
   'kanban',
   'list',
   'navbar',
-  'list-view',
+  'data-list',
   'page',
   'properties',
   'record-dialog',

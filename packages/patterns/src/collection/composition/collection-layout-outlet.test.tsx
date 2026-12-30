@@ -111,7 +111,7 @@ describe('CollectionLayoutOutlet', () => {
   const busySelector = 'output[aria-busy="true"]'
 
   test.each([
-    ['list', '[data-slot="list-view"]'],
+    ['list', '[data-slot="data-list"]'],
     ['gallery', '[data-slot="gallery-view"]'],
     ['kanban', '[data-slot="kanban-view"]'],
   ] as const)(

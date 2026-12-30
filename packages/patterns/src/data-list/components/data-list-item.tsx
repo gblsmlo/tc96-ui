@@ -1,7 +1,7 @@
 import { createContext, memo, type ReactNode, useContext, useMemo } from 'react'
-import { type ListRowTree, ListRowTreeContext } from './list-row'
+import { type DataListRowTree, DataListRowTreeContext } from './data-list-row'
 
-export interface ListViewTree {
+export interface DataListTree {
   readonly expandedIds: ReadonlySet<string>
   readonly getKey: (record: unknown) => string | number
   readonly getSubRecords: (record: unknown) => readonly unknown[] | undefined
@@ -9,28 +9,28 @@ export interface ListViewTree {
   readonly setExpanded: (id: string, expanded: boolean) => void
 }
 
-export const ListViewTreeContext = createContext<ListViewTree | null>(null)
+export const DataListTreeContext = createContext<DataListTree | null>(null)
 
-interface ListViewItemProps<TRecord> {
+interface DataListItemProps<TRecord> {
   record: TRecord
   renderRecord: (record: TRecord) => ReactNode
 }
 
-const ListViewRecord = memo(function ListViewRecord<TRecord>({
+const DataListRecord = memo(function DataListRecord<TRecord>({
   record,
   renderRecord,
-}: ListViewItemProps<TRecord>) {
+}: DataListItemProps<TRecord>) {
   return renderRecord(record)
-}) as <TRecord>(props: ListViewItemProps<TRecord>) => ReactNode
+}) as <TRecord>(props: DataListItemProps<TRecord>) => ReactNode
 
-function ListViewTreeItem<TRecord>({
+function DataListTreeItem<TRecord>({
   depth,
   record,
   renderRecord,
   tree,
-}: ListViewItemProps<TRecord> & {
+}: DataListItemProps<TRecord> & {
   depth: number
-  tree: ListViewTree
+  tree: DataListTree
 }): ReactNode {
   const subRecords = (tree.getSubRecords(record) ?? []) as readonly TRecord[]
   const id = String(tree.getKey(record))
@@ -38,7 +38,7 @@ function ListViewTreeItem<TRecord>({
   const expanded = expandable && tree.expandedIds.has(id)
   const label = tree.getToggleLabel(record, expanded)
   const { setExpanded } = tree
-  const row = useMemo<ListRowTree>(
+  const row = useMemo<DataListRowTree>(
     () => ({
       depth,
       expandable,
@@ -51,12 +51,12 @@ function ListViewTreeItem<TRecord>({
 
   return (
     <>
-      <ListRowTreeContext.Provider value={row}>
-        <ListViewRecord record={record} renderRecord={renderRecord} />
-      </ListRowTreeContext.Provider>
+      <DataListRowTreeContext.Provider value={row}>
+        <DataListRecord record={record} renderRecord={renderRecord} />
+      </DataListRowTreeContext.Provider>
       {expanded
         ? subRecords.map((subRecord) => (
-            <ListViewTreeItem
+            <DataListTreeItem
               depth={depth + 1}
               key={tree.getKey(subRecord)}
               record={subRecord}
@@ -69,16 +69,16 @@ function ListViewTreeItem<TRecord>({
   )
 }
 
-export function ListViewItem<TRecord>({
+export function DataListItem<TRecord>({
   record,
   renderRecord,
-}: ListViewItemProps<TRecord>): ReactNode {
-  const tree = useContext(ListViewTreeContext)
+}: DataListItemProps<TRecord>): ReactNode {
+  const tree = useContext(DataListTreeContext)
 
   return tree === null ? (
-    <ListViewRecord record={record} renderRecord={renderRecord} />
+    <DataListRecord record={record} renderRecord={renderRecord} />
   ) : (
-    <ListViewTreeItem
+    <DataListTreeItem
       depth={0}
       record={record}
       renderRecord={renderRecord}

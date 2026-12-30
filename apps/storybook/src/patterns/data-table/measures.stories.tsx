@@ -101,7 +101,8 @@ export const EndColumnAlignsHeaderAndBody = meta.story({
     const cell = amount?.closest('td')
     if (!(amount && cell)) throw new Error('The amount cell is missing.')
 
-    await expect(contentEndOf(header)).toBeCloseTo(innerEndOf(header), 0)
+    const title = within(header).getByRole('button', { name: 'Valor' })
+    await expect(contentEndOf(title)).toBeCloseTo(innerEndOf(header), 0)
     await expect(contentEndOf(amount)).toBeCloseTo(innerEndOf(cell), 0)
   },
 })
