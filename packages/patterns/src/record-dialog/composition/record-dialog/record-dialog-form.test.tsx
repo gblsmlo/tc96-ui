@@ -426,3 +426,30 @@ test('Mod+Enter submits while the focus is on the submit button', async () => {
 
   expect(onCreate).toHaveBeenCalledTimes(1)
 })
+
+test('an option created in the list is picked', async () => {
+  const onCreate = mock()
+  const onCreateOption = mock((search: string) => search.toLowerCase())
+  await show({
+    displayLabels: { select: { create: 'New company' } },
+    onCreate,
+    onCreateOption: { company: onCreateOption },
+    schema: defineRecordDialog({
+      defaults: ['company'],
+      key: 'contact',
+      properties: [
+        { id: 'company', kind: 'select', label: 'Company', searchable: true },
+      ],
+      texts,
+    }),
+  })
+  fireEvent.click(screen.getByRole('combobox', { name: 'Company' }))
+  fireEvent.change(await screen.findByRole('combobox', { name: 'Search' }), {
+    target: { value: 'Globex' },
+  })
+  await press('New company')
+  await submit()
+
+  expect(onCreateOption.mock.calls).toEqual([['Globex']])
+  expect(onCreate.mock.calls).toEqual([[{ company: 'globex' }]])
+})

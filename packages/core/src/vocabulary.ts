@@ -363,11 +363,14 @@ export type PropertyLabelKey =
   | 'category'
   | 'charge'
   | 'client'
+  | 'company'
   | 'contract'
   | 'costCenter'
   | 'createdAt'
   | 'due'
   | 'dueDate'
+  | 'email'
+  | 'end'
   | 'entryKind'
   | 'feeType'
   | 'guests'
@@ -379,14 +382,19 @@ export type PropertyLabelKey =
   | 'notes'
   | 'owner'
   | 'phase'
+  | 'phone'
   | 'priority'
   | 'project'
   | 'schedule'
+  | 'source'
   | 'stage'
   | 'start'
   | 'status'
   | 'tags'
+  | 'taxId'
+  | 'team'
   | 'type'
+  | 'updatedAt'
   | 'visibility'
 
 export type AccountRole = 'counterpart' | 'destination' | 'origin'
@@ -655,11 +663,14 @@ export const ptBRVocabularyLabels: VocabularyLabels = {
     category: 'Categoria',
     charge: 'Cobrança',
     client: 'Cliente',
+    company: 'Empresa',
     contract: 'Contrato',
     costCenter: 'Centro de custo',
     createdAt: 'Criado em',
     due: 'Vencimento',
     dueDate: 'Prazo',
+    email: 'E-mail',
+    end: 'Término',
     entryKind: 'Tipo de lançamento',
     feeType: 'Tipo de honorário',
     guests: 'Convidados',
@@ -671,14 +682,19 @@ export const ptBRVocabularyLabels: VocabularyLabels = {
     notes: 'Notas',
     owner: 'Responsável',
     phase: 'Fase',
+    phone: 'Telefone',
     priority: 'Prioridade',
     project: 'Projeto',
     schedule: 'Data',
+    source: 'Origem',
     stage: 'Etapa',
     start: 'Início',
     status: 'Status',
     tags: 'Tags',
+    taxId: 'CPF ou CNPJ',
+    team: 'Equipe',
     type: 'Tipo',
+    updatedAt: 'Atualizado em',
     visibility: 'Visibilidade',
   },
   state: {
@@ -903,11 +919,14 @@ export const enVocabularyLabels: VocabularyLabels = {
     category: 'Category',
     charge: 'Charge',
     client: 'Client',
+    company: 'Company',
     contract: 'Contract',
     costCenter: 'Cost center',
     createdAt: 'Created',
     due: 'Payment due',
     dueDate: 'Due date',
+    email: 'Email',
+    end: 'End',
     entryKind: 'Entry type',
     feeType: 'Fee type',
     guests: 'Guests',
@@ -919,14 +938,19 @@ export const enVocabularyLabels: VocabularyLabels = {
     notes: 'Notes',
     owner: 'Owner',
     phase: 'Phase',
+    phone: 'Phone',
     priority: 'Priority',
     project: 'Project',
     schedule: 'Date',
+    source: 'Source',
     stage: 'Stage',
     start: 'Start',
     status: 'Status',
     tags: 'Tags',
+    taxId: 'Tax ID',
+    team: 'Team',
     type: 'Type',
+    updatedAt: 'Updated',
     visibility: 'Visibility',
   },
   state: {

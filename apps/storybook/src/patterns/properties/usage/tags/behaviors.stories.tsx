@@ -115,7 +115,7 @@ export const CountTriggerOpensTheList = meta.story({
   args: { display: 'count' },
   play: async ({ canvas }) => {
     await userEvent.click(
-      canvas.getByRole('button', { name: 'Tags da tarefa: 1 Tag' }),
+      canvas.getByRole('button', { name: 'Tags da tarefa: 1 tag' }),
     )
 
     await expect(

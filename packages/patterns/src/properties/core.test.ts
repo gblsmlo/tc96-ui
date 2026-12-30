@@ -59,7 +59,7 @@ describe('properties core', () => {
     expect(defaultPropertyLabels.email.removeEntry('Primary')).toBe(
       'Remove Primary email',
     )
-    expect(defaultPropertyLabels.tags.count(2)).toBe('2 Tags')
+    expect(defaultPropertyLabels.tags.count(2)).toBe('2 tags')
     expect(
       formatDateRangeProperty(
         { from: new Date(2026, 2, 2), to: undefined },

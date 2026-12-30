@@ -92,7 +92,14 @@ export function TagsProperty<TValue extends string = string>({
   const compactContent = (
     <>
       <Icon aria-hidden="true" className="size-4 shrink-0" />
-      <span className="truncate tabular-nums">{compactText}</span>
+      <span
+        className={cn(
+          'tabular-nums',
+          display === 'count' ? 'shrink-0' : 'truncate',
+        )}
+      >
+        {compactText}
+      </span>
     </>
   )
 

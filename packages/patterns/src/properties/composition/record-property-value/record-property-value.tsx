@@ -27,6 +27,7 @@ import {
   emptyScheduleValue,
   type ScheduleValue,
 } from '../../display/schedule/schedule-value'
+import { SelectChoices } from '../../display/select/select-choices'
 import { SelectProperty } from '../../display/select/select-property'
 import { TagsProperty } from '../../display/tags/tags-property'
 import { TextProperty } from '../../display/text/text-property'
@@ -49,7 +50,10 @@ import type {
   TagsPropertyLabels,
   TextPropertyLabels,
 } from '../../shared/property-labels'
+import { defaultPropertyLabels } from '../../shared/property-labels'
+import { PropertyCopyButton } from '../../shared/property-copy-button'
 import type { PropertyVariant } from '../../shared/property-surface'
+import { PropertyTrailing } from '../../shared/property-trailing'
 
 export type RecordPropertyIconMap = Readonly<
   Record<RecordPropertyIconName, PropertyIcon>
@@ -277,28 +281,44 @@ export function RecordPropertyValue({
 
   if (property.kind === 'email' || property.kind === 'phone') {
     const entry = asString(value)
-    const single = {
+    const entryNames = property.multiple ? undefined : { entries: [ariaLabel] }
+    const shared = {
       ariaLabel,
       display: 'trigger',
       onValueChange: change
-        ? (next: readonly string[]) => change(next[0] ?? null)
+        ? (next: readonly string[]) =>
+            change(property.multiple ? next : (next[0] ?? null))
         : undefined,
       placeholder,
       readOnly: !change,
-      value: entry ? [entry] : [],
+      value: property.multiple ? asList(value) : entry ? [entry] : [],
       variant,
     } as const
-    return property.kind === 'email' ? (
-      <EmailProperty
-        {...single}
-        labels={{ ...labels?.email, entries: [ariaLabel] }}
-      />
-    ) : (
-      <PhoneProperty
-        {...single}
-        defaultCountry={property.defaultCountry}
-        labels={{ ...labels?.phone, entries: [ariaLabel] }}
-      />
+    const display =
+      property.kind === 'email' ? (
+        <EmailProperty
+          {...shared}
+          labels={{ ...labels?.email, ...entryNames }}
+        />
+      ) : (
+        <PhoneProperty
+          {...shared}
+          defaultCountry={property.defaultCountry}
+          labels={{ ...labels?.phone, ...entryNames }}
+        />
+      )
+    if (!property.copyable || !entry) return display
+    return (
+      <span className="group/property flex min-w-0 items-center">
+        {display}
+        <PropertyTrailing visibility={variant === 'badge' ? 'always' : 'hover'}>
+          <PropertyCopyButton
+            key={entry}
+            label={labels?.text?.copy ?? defaultPropertyLabels.text.copy}
+            text={entry}
+          />
+        </PropertyTrailing>
+      </span>
     )
   }
 
@@ -348,6 +368,7 @@ export function RecordPropertyValue({
       <TextProperty
         ariaLabel={ariaLabel}
         copyable={property.copyable}
+        link={property.link}
         editing={asString(value) ? 'inline' : 'trigger'}
         labels={{
           ...labels?.text,
@@ -367,6 +388,16 @@ export function RecordPropertyValue({
 
   switch (property.kind) {
     case 'select':
+      if (property.display === 'choices')
+        return (
+          <SelectChoices
+            allowEmpty={property.allowEmpty}
+            ariaLabel={ariaLabel}
+            onValueChange={change}
+            options={options}
+            value={asString(value)}
+          />
+        )
       return (
         <SelectProperty
           allowEmpty={property.allowEmpty}
