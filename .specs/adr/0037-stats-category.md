@@ -4,6 +4,7 @@
 - **Date:** 2026-12-29
 - **Origin:** pedido do dono em 2026-12-29: quatro números para uma dashboard financeira
 - **Amends:** [ADR 0023](0023-blocks-catalog-structure.md), na lista de categorias e em D3 (a página mostra só o assunto); [ADR 0024](0024-block-groups-name-a-subject.md), que passa a recusar também `stats`
+- **Amended by:** [ADR 0039](0039-summary-category.md): a categoria e os grupos se chamam `summary`
 
 ## Context
 

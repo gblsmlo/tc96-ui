@@ -7,6 +7,7 @@ import {
   type BlockEntry,
   blockGroup,
 } from '../packages/registry/src/catalog'
+import { indexedCategories } from '../packages/registry/src/category-index'
 import { blockSources } from '../packages/registry/src/manifest'
 import { isDirectoryEntry } from './files'
 import { storyIndex } from './story-reference'
@@ -63,6 +64,10 @@ export interface BlockReport {
   failures: BlockFailure[]
 }
 
+const categoryIndexes = new Set(
+  indexedCategories.map((category) => `${category}/index.ts`),
+)
+
 const layouts = new Set([
   'board',
   'card',
@@ -72,6 +77,7 @@ const layouts = new Set([
   'timeline',
   'dashboard',
   'stats',
+  'summary',
 ])
 const states = new Set(['empty', 'empty-state', 'error', 'loading', 'skeleton'])
 
@@ -89,10 +95,10 @@ const kebab = (text: string) =>
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, '-')
 
-/** The page of a group in the sidebar: the blocks of one record, a settings screen, a dashboard, a row of stats and a widget show only their subject. */
+/** The page of a group in the sidebar: the blocks of one record, a settings screen, a dashboard, a summary and a widget show only their subject. */
 const pageOf = (group: string) =>
   group.replace(
-    /^(?:record-(?:dialog|properties|single)|settings)-|-(?:dashboard|stats|widget)$/,
+    /^(?:record-(?:dialog|properties|single)|settings)-|-(?:dashboard|widget)$|(?<!^record)-summary$/,
     '',
   )
 
@@ -340,6 +346,7 @@ export function checkBlocks({
 
   for (const file of sourceFiles(blocksRoot)) {
     const from = relative(blocksRoot, file).split(sep).join('/')
+    if (categoryIndexes.has(from)) continue
     const owner = ownerOf(from)
     const block = owner?.[0] ?? dirname(from)
     for (const specifier of specifiersOf(file)) {

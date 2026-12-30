@@ -5,7 +5,7 @@ export const blockCategories = {
   settings: 'Settings',
   records: 'Records',
   dashboards: 'Dashboards',
-  stats: 'Stats',
+  summary: 'Summary',
   widgets: 'Widgets',
   data: 'Data',
   'ai-agents': 'AI & Agents',
@@ -914,9 +914,9 @@ export const blockCatalog = {
       'KPIs of the runs of every AI agent, runs per day by status, cost per model and a sortable table of agents.',
     domain: 'agents',
   },
-  'agents-stats-1': {
-    category: 'stats',
-    title: 'Agent Operations Stats',
+  'agents-summary-1': {
+    category: 'summary',
+    title: 'Agent Operations Summary',
     description:
       'Four numbers in a row: the requests waiting for a person, the runs of today, the success rate with the days below the target and the cost of the month against the budget.',
     domain: 'agents',
@@ -926,6 +926,13 @@ export const blockCatalog = {
     title: 'CRM Summary Dashboard',
     description:
       'Summary metrics, the pipeline funnel, the loss reasons and a table of stages.',
+    domain: 'crm',
+  },
+  'crm-summary-1': {
+    category: 'summary',
+    title: 'Sales Summary',
+    description:
+      'Four numbers in a row: the leads waiting for a first contact, the follow-ups of the next days, the open pipeline with the stalled deals and what was won in the month against the goal.',
     domain: 'crm',
   },
   'finance-dashboard-1': {
@@ -942,9 +949,9 @@ export const blockCatalog = {
       'Income, expenses and what was saved in a period, the months side by side, the expenses by category against the period before and the largest expenses.',
     domain: 'finance',
   },
-  'finance-stats-1': {
-    category: 'stats',
-    title: 'Financial Summary Stats',
+  'finance-summary-1': {
+    category: 'summary',
+    title: 'Financial Summary',
     description:
       'Four numbers in a row: the cash balance with its trend, what is to receive with the overdue part, the bills of the next days and the result of the month.',
     domain: 'finance',
@@ -962,12 +969,26 @@ export const blockCatalog = {
       'The queue by bucket, the due days and lists of appointments, deadlines and publications.',
     domain: 'legal',
   },
-  'legal-stats-1': {
-    category: 'stats',
-    title: 'Legal Workload Stats',
+  'legal-summary-1': {
+    category: 'summary',
+    title: 'Legal Workload Summary',
     description:
       'Four numbers in a row: the deadlines of the next business days, the publications to handle by waiting time, the hearings of the week and the active cases without a next action.',
     domain: 'legal',
+  },
+  'projects-summary-1': {
+    category: 'summary',
+    title: 'Project Portfolio Summary',
+    description:
+      'Four numbers in a row: the active projects by health, the milestones of the month with the next one, the hours logged against the plan and the cost with the projects over budget.',
+    domain: 'projects',
+  },
+  'tasks-summary-1': {
+    category: 'summary',
+    title: 'Task Workload Summary',
+    description:
+      'Four numbers in a row: the tasks due in the next days, the blocked ones, the open ones without an owner and what the team completed in the week.',
+    domain: 'tasks',
   },
   'revenue-dashboard-1': {
     category: 'dashboards',
