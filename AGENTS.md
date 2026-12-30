@@ -23,6 +23,7 @@ Patterns and primitives (`docs/architecture/layer-decision-map.md`, `ARCHITECTUR
 - A layer imports only the layers before it: primitives, patterns, blocks.
 - A pattern has no domain and no mocked data. Its behavior, states and measures are tested in its own stories and unit tests.
 - A label, an icon of a property or a status comes from the vocabulary, and a date from `formatDate`; neither is written by hand.
+- A pattern story shows its render and the parts it composes. The fixtures hold sample data, never a component (`docs/STORYBOOK.md`).
 
 Collections (`docs/foundations/data-flow.md`, `DF-16`):
 - A change goes to memory, then to local storage; saving sends it to the server.
