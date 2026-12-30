@@ -141,6 +141,7 @@
     "CollectionMarkFilterIds",
     "CollectionMarkInput",
     "CollectionMarkTexts",
+    "CollectionMarkViewIds",
     "CollectionOption",
     "CollectionOptionsInput",
     "CollectionParts",
@@ -1350,6 +1351,7 @@
     "CollectionMarkFilterIds",
     "CollectionMarkInput",
     "CollectionMarkTexts",
+    "CollectionMarkViewIds",
     "CollectionOption",
     "CollectionOptionsInput",
     "CollectionPagination",
@@ -2425,6 +2427,71 @@
     "Changelog1Props",
     "Changelog1Release"
   ],
+  "block:content-editor-1": [
+    "ContentEditor1",
+    "ContentEditor1CopyFormat",
+    "ContentEditor1Labels",
+    "ContentEditor1MarkdownRule",
+    "ContentEditor1Props",
+    "ContentEditor1SaveState",
+    "ContentEditor1Shortcut"
+  ],
+  "block:content-editor-2": [
+    "ContentEditor2",
+    "ContentEditor2BlockKind",
+    "ContentEditor2Labels",
+    "ContentEditor2Person",
+    "ContentEditor2Props",
+    "ContentEditor2Settings"
+  ],
+  "block:content-editor-3": [
+    "ContentEditor3",
+    "ContentEditor3Author",
+    "ContentEditor3Change",
+    "ContentEditor3Decision",
+    "ContentEditor3ExportFormat",
+    "ContentEditor3Labels",
+    "ContentEditor3Props"
+  ],
+  "block:content-editor-4": [
+    "ContentEditor4",
+    "ContentEditor4Color",
+    "ContentEditor4Labels",
+    "ContentEditor4LabelsInput",
+    "ContentEditor4Message",
+    "ContentEditor4Props",
+    "ContentEditor4Room",
+    "ContentEditor4Status",
+    "ContentEditor4Thread",
+    "ContentEditor4User",
+    "LocalRoom",
+    "LocalRoomClock",
+    "LocalRoomOptions",
+    "LocalRoomStep",
+    "LocalTeammate",
+    "createLocalRoom",
+    "useLocalRoom"
+  ],
+  "block:content-editor-5": [
+    "ContentEditor5",
+    "ContentEditor5Author",
+    "ContentEditor5Change",
+    "ContentEditor5Decision",
+    "ContentEditor5Edit",
+    "ContentEditor5Finding",
+    "ContentEditor5FindingKind",
+    "ContentEditor5Labels",
+    "ContentEditor5Plan",
+    "ContentEditor5PlanEvent",
+    "ContentEditor5Planner",
+    "ContentEditor5PlannerData",
+    "ContentEditor5Props",
+    "ContentEditor5Request",
+    "ContentEditor5Step",
+    "ContentEditor5StepKind",
+    "ContentEditor5Task",
+    "planAction"
+  ],
   "block:customer-conversation-1": [
     "CustomerConversation1",
     "CustomerConversation1AgentMessage",
@@ -3142,71 +3209,6 @@
     "SettingsWorkspace3SplitRule",
     "SettingsWorkspace3Workspace"
   ],
-  "block:document-editor-1": [
-    "DocumentEditor1",
-    "DocumentEditor1CopyFormat",
-    "DocumentEditor1Labels",
-    "DocumentEditor1MarkdownRule",
-    "DocumentEditor1Props",
-    "DocumentEditor1SaveState",
-    "DocumentEditor1Shortcut"
-  ],
-  "block:document-editor-2": [
-    "DocumentEditor2",
-    "DocumentEditor2BlockKind",
-    "DocumentEditor2Labels",
-    "DocumentEditor2Person",
-    "DocumentEditor2Props",
-    "DocumentEditor2Settings"
-  ],
-  "block:document-editor-3": [
-    "DocumentEditor3",
-    "DocumentEditor3Author",
-    "DocumentEditor3Change",
-    "DocumentEditor3Decision",
-    "DocumentEditor3ExportFormat",
-    "DocumentEditor3Labels",
-    "DocumentEditor3Props"
-  ],
-  "block:document-editor-4": [
-    "DocumentEditor4",
-    "DocumentEditor4Color",
-    "DocumentEditor4Labels",
-    "DocumentEditor4LabelsInput",
-    "DocumentEditor4Message",
-    "DocumentEditor4Props",
-    "DocumentEditor4Room",
-    "DocumentEditor4Status",
-    "DocumentEditor4Thread",
-    "DocumentEditor4User",
-    "LocalRoom",
-    "LocalRoomClock",
-    "LocalRoomOptions",
-    "LocalRoomStep",
-    "LocalTeammate",
-    "createLocalRoom",
-    "useLocalRoom"
-  ],
-  "block:document-editor-5": [
-    "DocumentEditor5",
-    "DocumentEditor5Author",
-    "DocumentEditor5Change",
-    "DocumentEditor5Decision",
-    "DocumentEditor5Edit",
-    "DocumentEditor5Finding",
-    "DocumentEditor5FindingKind",
-    "DocumentEditor5Labels",
-    "DocumentEditor5Plan",
-    "DocumentEditor5PlanEvent",
-    "DocumentEditor5Planner",
-    "DocumentEditor5PlannerData",
-    "DocumentEditor5Props",
-    "DocumentEditor5Request",
-    "DocumentEditor5Step",
-    "DocumentEditor5StepKind",
-    "DocumentEditor5Task",
-    "planAction"
-  ],
   "block:record-dialog-calendar-1": [
     "RECORD_DIALOG_CALENDAR_TIME_ZONE",
     "RecordDialogCalendar1",
@@ -3255,16 +3257,10 @@
   ],
   "block:record-dialog-contacts-1": [
     "RecordDialogContacts1",
-    "RecordDialogContacts1CreatableLabels",
-    "RecordDialogContacts1DocumentType",
-    "RecordDialogContacts1Labels",
     "RecordDialogContacts1Props",
-    "RecordDialogContacts1Stage",
-    "RecordDialogContacts1Tag",
+    "RecordDialogContacts1Schema",
     "RecordDialogContacts1Values",
-    "createRecordDialogContacts1DocumentTypeOptions",
-    "createRecordDialogContacts1StageOptions",
-    "defaultRecordDialogContacts1TagOptions"
+    "recordDialogContacts1Schema"
   ],
   "block:record-dialog-documents-1": [
     "RecordDialogDocuments1",
@@ -3392,11 +3388,12 @@
   ],
   "block:record-dialog-finance-8": [
     "RecordDialogFinance8",
-    "RecordDialogFinance8Category",
     "RecordDialogFinance8House",
     "RecordDialogFinance8Labels",
     "RecordDialogFinance8Props",
-    "RecordDialogFinance8Values"
+    "RecordDialogFinance8Schema",
+    "RecordDialogFinance8Values",
+    "recordDialogFinance8Schema"
   ],
   "block:record-dialog-finance-9": [
     "RecordDialogFinance9",
@@ -3404,41 +3401,16 @@
     "RecordDialogFinance9Mode",
     "RecordDialogFinance9Person",
     "RecordDialogFinance9Props",
-    "RecordDialogFinance9Values"
-  ],
-  "block:record-dialog-goals-1": [
-    "GoalPlan",
-    "RecordDialogGoals1",
-    "RecordDialogGoals1Labels",
-    "RecordDialogGoals1Props",
-    "RecordDialogGoals1Schema",
-    "RecordDialogGoals1Values",
-    "goalPlanByAmount",
-    "goalPlanByDate",
-    "recordDialogGoals1Schema"
-  ],
-  "block:record-dialog-goals-2": [
-    "GoalSplit",
-    "RecordDialogGoals2",
-    "RecordDialogGoals2Labels",
-    "RecordDialogGoals2Props",
-    "RecordDialogGoals2Schema",
-    "SplitGoal",
-    "recordDialogGoals2Schema"
+    "RecordDialogFinance9Schema",
+    "RecordDialogFinance9Values",
+    "recordDialogFinance9Schema"
   ],
   "block:record-dialog-leads-1": [
     "RecordDialogLeads1",
-    "RecordDialogLeads1DefaultValues",
-    "RecordDialogLeads1Labels",
-    "RecordDialogLeads1NextAction",
-    "RecordDialogLeads1Person",
     "RecordDialogLeads1Props",
-    "RecordDialogLeads1Source",
-    "RecordDialogLeads1Stage",
+    "RecordDialogLeads1Schema",
     "RecordDialogLeads1Values",
-    "createRecordDialogLeads1NextActionOptions",
-    "createRecordDialogLeads1SourceOptions",
-    "createRecordDialogLeads1StageOptions"
+    "recordDialogLeads1Schema"
   ],
   "block:record-dialog-legal-1": [
     "RecordDialogLegal1",
@@ -3470,25 +3442,6 @@
     "formatLegalRecordNumber",
     "isValidLegalRecordNumber"
   ],
-  "block:record-dialog-projects-1": [
-    "RecordDialogProjects1",
-    "RecordDialogProjects1DateField",
-    "RecordDialogProjects1Labels",
-    "RecordDialogProjects1Person",
-    "RecordDialogProjects1Props",
-    "RecordDialogProjects1Values",
-    "createRecordDialogProjects1PriorityOptions",
-    "createRecordDialogProjects1StatusOptions"
-  ],
-  "block:record-dialog-projects-2": [
-    "ProjectDateDependent",
-    "RecordDialogProjects2",
-    "RecordDialogProjects2Labels",
-    "RecordDialogProjects2Props",
-    "RecordDialogProjects2Schema",
-    "RecordDialogProjects2Values",
-    "recordDialogProjects2Schema"
-  ],
   "block:record-dialog-tasks-1": [
     "RecordDialogTasks1",
     "RecordDialogTasks1Props",
@@ -3498,21 +3451,60 @@
     "recordDialogTasks1Schema",
     "resolveRecordDialogTaskDisplayLabels"
   ],
-  "block:record-dialog-tasks-2": [
-    "RecordDialogTasks2",
-    "RecordDialogTasks2Props",
-    "RecordDialogTasks2Schema",
-    "RecordDialogTasks2Values",
-    "recordDialogTaskDisplayLabels",
-    "recordDialogTasks2Schema",
-    "resolveRecordDialogTaskDisplayLabels"
-  ],
   "block:record-group-activity-1": [
     "RecordGroupActivity1",
     "RecordGroupActivity1Labels",
     "RecordGroupActivity1Props",
     "RecordGroupActivity1Schema",
     "recordGroupActivity1Schema"
+  ],
+  "block:record-group-associations-1": [
+    "RecordGroupAssociations1",
+    "RecordGroupAssociations1Props",
+    "RecordGroupAssociations1Schema",
+    "recordGroupAssociations1Schema"
+  ],
+  "block:record-group-contact-1": [
+    "RecordGroupContact1",
+    "RecordGroupContact1Props",
+    "RecordGroupContact1Schema",
+    "recordGroupContact1Schema"
+  ],
+  "block:record-group-files-1": [
+    "RecordGroupFiles1",
+    "RecordGroupFiles1Props",
+    "RecordGroupFiles1Schema",
+    "recordGroupFiles1Schema"
+  ],
+  "block:record-group-info-1": [
+    "RecordGroupInfo1",
+    "RecordGroupInfo1Props",
+    "RecordGroupInfo1Schema",
+    "recordGroupInfo1Schema"
+  ],
+  "block:record-group-properties-1": [
+    "RecordGroupProperties1",
+    "RecordGroupProperties1CalendarSchema",
+    "RecordGroupProperties1ContactsSchema",
+    "RecordGroupProperties1DocumentsSchema",
+    "RecordGroupProperties1LeadsSchema",
+    "RecordGroupProperties1LegalSchema",
+    "RecordGroupProperties1ProjectsSchema",
+    "RecordGroupProperties1Props",
+    "RecordGroupProperties1Schema",
+    "recordGroupProperties1CalendarSchema",
+    "recordGroupProperties1ContactsSchema",
+    "recordGroupProperties1DocumentsSchema",
+    "recordGroupProperties1LeadsSchema",
+    "recordGroupProperties1LegalSchema",
+    "recordGroupProperties1ProjectsSchema",
+    "recordGroupProperties1Schema"
+  ],
+  "block:record-group-schedule-1": [
+    "RecordGroupSchedule1",
+    "RecordGroupSchedule1Props",
+    "RecordGroupSchedule1Schema",
+    "recordGroupSchedule1Schema"
   ],
   "block:record-preview-1": [
     "RecordPreview1",
@@ -3546,11 +3538,23 @@
     "recordPreview3DocumentDetailsSchema",
     "recordPreview3DocumentSchema"
   ],
+  "block:record-properties-agents-1": [
+    "RecordPropertiesAgents1",
+    "RecordPropertiesAgents1Props",
+    "RecordPropertiesAgents1Schema",
+    "recordPropertiesAgents1Schema"
+  ],
   "block:record-properties-calendar-1": [
     "RecordPropertiesCalendar1",
     "RecordPropertiesCalendar1Props",
     "RecordPropertiesCalendar1Schema",
     "recordPropertiesCalendar1Schema"
+  ],
+  "block:record-properties-campaigns-1": [
+    "RecordPropertiesCampaigns1",
+    "RecordPropertiesCampaigns1Props",
+    "RecordPropertiesCampaigns1Schema",
+    "recordPropertiesCampaigns1Schema"
   ],
   "block:record-properties-contacts-1": [
     "RecordPropertiesContacts1",
@@ -3563,6 +3567,12 @@
     "RecordPropertiesDocuments1Props",
     "RecordPropertiesDocuments1Schema",
     "recordPropertiesDocuments1Schema"
+  ],
+  "block:record-properties-finance-1": [
+    "RecordPropertiesFinance1",
+    "RecordPropertiesFinance1Props",
+    "RecordPropertiesFinance1Schema",
+    "recordPropertiesFinance1Schema"
   ],
   "block:record-properties-leads-1": [
     "RecordPropertiesLeads1",
@@ -3581,6 +3591,12 @@
     "RecordPropertiesProjects1Props",
     "RecordPropertiesProjects1Schema",
     "recordPropertiesProjects1Schema"
+  ],
+  "block:record-properties-tasks-1": [
+    "RecordPropertiesTasks1",
+    "RecordPropertiesTasks1Props",
+    "RecordPropertiesTasks1Schema",
+    "recordPropertiesTasks1Schema"
   ],
   "block:record-single-agents-1": [
     "RecordSingleAgents1",
@@ -3696,6 +3712,13 @@
     "AgentDashboard1SortKey",
     "AgentDashboard1SummaryItem"
   ],
+  "block:agents-summary-1": [
+    "AgentsSummary1",
+    "AgentsSummary1Props",
+    "AgentsSummary1Schema",
+    "AgentsSummary1Value",
+    "agentsSummary1Schema"
+  ],
   "block:crm-dashboard-1": [
     "CrmDashboard1",
     "CrmDashboard1CountSummaryItem",
@@ -3705,6 +3728,13 @@
     "CrmDashboard1Stage",
     "CrmDashboard1Summary",
     "CrmDashboard1Total"
+  ],
+  "block:crm-summary-1": [
+    "CrmSummary1",
+    "CrmSummary1Props",
+    "CrmSummary1Schema",
+    "CrmSummary1Value",
+    "crmSummary1Schema"
   ],
   "block:finance-dashboard-1": [
     "FinanceDashboard1",
@@ -3747,6 +3777,13 @@
     "FinanceDashboard2TotalId",
     "FinanceDashboard2Totals"
   ],
+  "block:finance-summary-1": [
+    "FinanceSummary1",
+    "FinanceSummary1Props",
+    "FinanceSummary1Schema",
+    "FinanceSummary1Value",
+    "financeSummary1Schema"
+  ],
   "block:fulfillment-dashboard-1": [
     "FulfillmentDashboard1",
     "FulfillmentDashboard1CapacityPoint",
@@ -3777,6 +3814,27 @@
     "LegalDashboard1Publication",
     "LegalDashboard1Queue",
     "LegalDashboard1Urgency"
+  ],
+  "block:legal-summary-1": [
+    "LegalSummary1",
+    "LegalSummary1Props",
+    "LegalSummary1Schema",
+    "LegalSummary1Value",
+    "legalSummary1Schema"
+  ],
+  "block:projects-summary-1": [
+    "ProjectsSummary1",
+    "ProjectsSummary1Props",
+    "ProjectsSummary1Schema",
+    "ProjectsSummary1Value",
+    "projectsSummary1Schema"
+  ],
+  "block:tasks-summary-1": [
+    "TasksSummary1",
+    "TasksSummary1Props",
+    "TasksSummary1Schema",
+    "TasksSummary1Value",
+    "tasksSummary1Schema"
   ],
   "block:revenue-dashboard-1": [
     "RevenueDashboard1",
@@ -4004,6 +4062,20 @@
     "FinanceWidget17Saving",
     "FinanceWidget17Vote",
     "FinanceWidget17Voter"
+  ],
+  "block:finance-widget-18": [
+    "FinanceWidget18",
+    "FinanceWidget18Day",
+    "FinanceWidget18Labels",
+    "FinanceWidget18Props"
+  ],
+  "block:finance-widget-19": [
+    "FinanceWidget19",
+    "FinanceWidget19Bill",
+    "FinanceWidget19Category",
+    "FinanceWidget19Display",
+    "FinanceWidget19Labels",
+    "FinanceWidget19Props"
   ],
   "block:gamification-widget-1": [
     "GamificationWidget1",

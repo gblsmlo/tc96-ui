@@ -1,4 +1,4 @@
-import type { RecordSingleAgents1Props } from '@tc96/blocks/records/record-single-agents/record-single-agents-1'
+import type { RecordSingleAgents1Props } from '@tc96/blocks/records/record-single'
 import notionLogo from '@thesvg/icons/notion'
 import slackLogo from '@thesvg/icons/slack'
 import zendeskLogo from '@thesvg/icons/zendesk'

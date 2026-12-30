@@ -1,0 +1,23 @@
+{
+  "block": "records/record-group-schedule/record-group-schedule-1",
+  "domains": ["shared"],
+  "nodes": [
+    {
+      "id": "RecordGroupSchedule1",
+      "from": "@tc96/blocks/records/record-group-schedule/record-group-schedule-1"
+    },
+    {
+      "id": "RecordGroupView",
+      "from": "@tc96/patterns"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "RecordGroupSchedule1",
+      "child": "RecordGroupView",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-records-record-group--record-group-schedule-1"
+}

@@ -1,0 +1,23 @@
+{
+  "block": "records/record-properties-agents/record-properties-agents-1",
+  "domains": ["saas"],
+  "nodes": [
+    {
+      "id": "RecordPropertiesAgents1",
+      "from": "@tc96/blocks/records/record-properties-agents/record-properties-agents-1"
+    },
+    {
+      "id": "RecordProperties",
+      "from": "@tc96/patterns"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "RecordPropertiesAgents1",
+      "child": "RecordProperties",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-records-record-properties--record-properties-agents-1"
+}

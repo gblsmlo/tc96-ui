@@ -1,23 +1,21 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { RecordDialogLeads1 as RecordDialogLeads1Block } from '@tc96/blocks/records/record-dialog-leads/record-dialog-leads-1'
+import { RecordDialogLeads1 as RecordDialogLeads1Block } from '@tc96/blocks/records/record-dialog'
 import { fn } from 'storybook/test'
-import { recordDialogLeads1People } from '../fixtures/record-dialog-leads-1.ts'
+import { recordDialogPeople } from '../fixtures/record-dialog-people.ts'
 import { recordDialogLeads1PtBr } from './fixtures/record-dialog-leads-1-texts.ts'
 
 const meta = {
   args: {
     ...recordDialogLeads1PtBr,
-    labels: { ...recordDialogLeads1PtBr.labels, titleAncestor: 'Leads' },
     onCreate: fn(),
     onOpenChange: fn(),
     open: true,
-    people: recordDialogLeads1People,
+    options: { ownerId: recordDialogPeople },
   },
   component: RecordDialogLeads1Block,
-  id: 'blocks-records-leads-dialog',
   parameters: { layout: 'padded' },
   tags: ['!autodocs'],
-  title: 'Blocks/Records/Leads',
+  title: 'Blocks/Records/Record Dialog',
 } satisfies Meta<typeof RecordDialogLeads1Block>
 
 export default meta

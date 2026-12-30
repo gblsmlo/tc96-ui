@@ -3,7 +3,7 @@ import {
   RecordSingleLegal1 as RecordSingleLegal1Block,
   type RecordSingleLegal1Decision,
   type RecordSingleLegal1Props,
-} from '@tc96/blocks/records/record-single-legal/record-single-legal-1'
+} from '@tc96/blocks/records/record-single'
 import { useState } from 'react'
 import { fn } from 'storybook/test'
 import {
@@ -22,10 +22,9 @@ import {
 
 const meta = {
   component: RecordSingleLegal1Block,
-  id: 'blocks-records-legal-single',
   parameters: recordSingleParameters,
   tags: ['!autodocs'],
-  title: 'Blocks/Records/Legal',
+  title: 'Blocks/Records/Record Single',
 } satisfies Meta<typeof RecordSingleLegal1Block>
 
 export default meta

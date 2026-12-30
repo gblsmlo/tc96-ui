@@ -1,5 +1,5 @@
 import type { StoryContext } from '@storybook/react-vite'
-import type { RecordSingleCrm4Props } from '@tc96/blocks/records/record-single-crm/record-single-crm-4'
+import type { RecordSingleCrm4Props } from '@tc96/blocks/records/record-single'
 import type { CrmWidget8Props } from '@tc96/blocks/widgets/crm-widget/crm-widget-8'
 import { delay, http, HttpResponse } from 'msw'
 import { type RecordActivitySeed } from '../../shared/record-single/record-activity-api.ts'
@@ -11,7 +11,10 @@ import { nextTask } from './crm-record-data.ts'
 /** What the mocked server answers for one page of the CRM: only data, since it travels as JSON. */
 export interface CrmPage
   extends
-    Pick<PageArgs, 'attention' | 'groups' | 'properties' | 'propertyOptions'>,
+    Pick<
+      PageArgs,
+      'attention' | 'groupOptions' | 'groups' | 'properties' | 'propertyOptions'
+    >,
     Pick<RecordSingleCrm4Props, 'moreActions' | 'outcome' | 'subtitle'> {
   /** How long the opportunity has been in its stage. */
   readonly daysInStage?: number

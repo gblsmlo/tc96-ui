@@ -1,5 +1,8 @@
-import type { RecordSingleFinance2Props } from '@tc96/blocks/records/record-single-finance/record-single-finance-2'
-import { marina } from '../../shared/record-single/record-single-data.ts'
+import type { RecordSingleFinance2Props } from '@tc96/blocks/records/record-single'
+import {
+  marina,
+  recordGroupOptions,
+} from '../../shared/record-single/record-single-data.ts'
 import {
   clientItems,
   contractLink,
@@ -80,6 +83,7 @@ export const payment = {
       tone: 'warning',
     },
   ],
+  groupOptions: recordGroupOptions,
   groups: {
     client: clientItems,
     documents: [

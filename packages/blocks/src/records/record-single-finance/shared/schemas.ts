@@ -1,16 +1,5 @@
 import { defineRecordGroup } from '@tc96/patterns/record-group/core'
-import {
-  domainStateCategory,
-  propertyLabels,
-  stateLabels,
-} from '@tc96/primitives/lib/vocabulary'
-
-/** The state of money that arrived, with the value the finance records give it. */
-export const settledOption = {
-  appearance: { kind: 'status', value: domainStateCategory.paid },
-  label: stateLabels.paid,
-  value: 'settled',
-} as const
+import { propertyLabels } from '@tc96/primitives/lib/vocabulary'
 
 export const clientGroupSchema = defineRecordGroup({
   add: {},

@@ -6,7 +6,7 @@ const { act, cleanup, fireEvent, render, screen } =
   await import('@testing-library/react')
 
 const { fittedProperties, offersEntryState, offersPaymentState } =
-  await import('./shared/fitted-properties')
+  await import('../shared/record-properties/fitted-properties')
 const { RecordSingleFinance1, recordSingleFinance1Schemas } =
   await import('./record-single-finance-1')
 const { RecordSingleFinance2, recordSingleFinance2Schemas } =

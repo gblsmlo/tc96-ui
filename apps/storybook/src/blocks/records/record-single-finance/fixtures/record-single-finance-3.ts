@@ -1,8 +1,9 @@
-import type { RecordSingleFinance3Props } from '@tc96/blocks/records/record-single-finance/record-single-finance-3'
+import type { RecordSingleFinance3Props } from '@tc96/blocks/records/record-single'
 import {
   bruno,
   marina,
   options,
+  recordGroupOptions,
 } from '../../shared/record-single/record-single-data.ts'
 import {
   caseItem,
@@ -71,6 +72,7 @@ export const clientMoney = {
       tone: 'warning',
     },
   ],
+  groupOptions: recordGroupOptions,
   groups: {
     cases: [caseItem],
     documents: [

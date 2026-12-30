@@ -1,7 +1,7 @@
 import type {
   RecordSingleLegal1Props,
   RecordSingleLegal1Publication,
-} from '@tc96/blocks/records/record-single-legal/record-single-legal-1'
+} from '@tc96/blocks/records/record-single'
 import { legalRecordGroups } from '../../shared/record-group/legal-record-groups.ts'
 import {
   bruno,

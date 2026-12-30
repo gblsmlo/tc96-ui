@@ -8,7 +8,7 @@ import { Separator } from '@tc96/primitives/separator'
 import { recordSingleParts } from '../../shared/record-single/parts'
 import { RecordGroupActivity } from '../../shared/record-group/record-group-activity'
 import { RecordSingleAttention } from '../../shared/record-single/record-single-attention'
-import { RecordSingleDocuments } from '../../shared/record-single/record-single-documents'
+import { RecordGroupFiles } from '../../shared/record-group/record-group-files'
 import { RecordSingleError } from '../../shared/record-single/record-single-error'
 import { RecordSingleSummary } from '../../shared/record-single/record-single-summary'
 import { RecordSingleHeading } from '../../shared/record-single/record-single-heading'
@@ -82,7 +82,7 @@ export function RecordSingleCrm2({
           <RecordGroupView {...group('people')} />
           <RecordGroupView {...group('opportunities')} />
           <RecordGroupView {...group('address')} />
-          <RecordSingleDocuments
+          <RecordGroupFiles
             {...group('documents')}
             viewAllLabel={labels.viewAll}
           />

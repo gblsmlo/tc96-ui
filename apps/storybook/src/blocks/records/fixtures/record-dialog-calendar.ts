@@ -1,7 +1,7 @@
 import type {
   RecordDialogCalendar1Slot,
   RecordDialogCalendarPerson,
-} from '@tc96/blocks/records/record-dialog-calendar/record-dialog-calendar-1'
+} from '@tc96/blocks/records/record-dialog'
 
 export const recordDialogCalendarPeople: readonly RecordDialogCalendarPerson[] =
   [

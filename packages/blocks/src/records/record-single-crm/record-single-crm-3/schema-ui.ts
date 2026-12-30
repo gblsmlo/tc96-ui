@@ -1,28 +1,39 @@
 import { defineRecordProperties } from '@tc96/patterns/properties/core'
-import {
-  authoredRecordInfoSchema,
-  documentsSchema,
-  emailActivitySchema,
-} from '../../shared/record-single/schemas'
+import { documentsRecordGroupSchema } from '../../shared/record-group/list/documents-schema-ui'
+import { infoRecordGroupSchema } from '../../shared/record-group/fields/info-schema-ui'
+import { emailActivitySchema } from '../../shared/record-single/schemas'
 import { opportunitiesGroupSchema } from '../shared/schemas'
+import { propertyLabels } from '@tc96/primitives/lib/vocabulary'
 
 export const recordSingleCrm3Schemas = {
   activity: emailActivitySchema,
   groups: {
-    documents: documentsSchema,
+    documents: documentsRecordGroupSchema,
     opportunities: opportunitiesGroupSchema,
-    record: authoredRecordInfoSchema,
+    record: infoRecordGroupSchema,
   },
   properties: defineRecordProperties({
     properties: [
-      { icon: 'email', id: 'email', kind: 'email', label: 'Email' },
-      { icon: 'phone', id: 'phone', kind: 'phone', label: 'Phone' },
+      {
+        copyable: true,
+        icon: 'email',
+        id: 'email',
+        kind: 'email',
+        label: propertyLabels.email,
+      },
+      {
+        copyable: true,
+        icon: 'phone',
+        id: 'phone',
+        kind: 'phone',
+        label: propertyLabels.phone,
+      },
       {
         allowEmpty: true,
         icon: 'company',
         id: 'company',
         kind: 'select',
-        label: 'Company',
+        label: propertyLabels.company,
         placeholder: 'No linked company',
         searchable: true,
       },
@@ -33,6 +44,7 @@ export const recordSingleCrm3Schemas = {
         id: 'linkedin',
         kind: 'text',
         label: 'LinkedIn',
+        link: true,
       },
     ],
   }),

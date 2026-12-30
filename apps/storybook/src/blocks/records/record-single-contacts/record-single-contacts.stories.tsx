@@ -1,6 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { RecordSingleContacts1 as RecordSingleContacts1Block } from '@tc96/blocks/records/record-single-contacts/record-single-contacts-1'
-import { RecordSingleContacts2 as RecordSingleContacts2Block } from '@tc96/blocks/records/record-single-contacts/record-single-contacts-2'
+import {
+  RecordSingleContacts1 as RecordSingleContacts1Block,
+  RecordSingleContacts2 as RecordSingleContacts2Block,
+} from '@tc96/blocks/records/record-single'
 import { fn } from 'storybook/test'
 import { recordActivityStory } from '../shared/record-single/record-activity-story.ts'
 import {
@@ -29,11 +31,10 @@ import { recordSingleContacts2SchemasPtBr } from './fixtures/record-single-conta
 
 const meta = {
   component: RecordSingleContacts1Block,
-  id: 'blocks-records-contacts-single',
   parameters: recordSingleParameters,
   subcomponents: { RecordSingleContacts2: RecordSingleContacts2Block },
   tags: ['!autodocs'],
-  title: 'Blocks/Records/Contacts',
+  title: 'Blocks/Records/Record Single',
 } satisfies Meta<typeof RecordSingleContacts1Block>
 
 export default meta

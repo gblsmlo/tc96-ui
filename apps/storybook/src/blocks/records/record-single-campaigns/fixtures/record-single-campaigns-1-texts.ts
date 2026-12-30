@@ -1,4 +1,4 @@
-import { recordSingleCampaigns1Schemas } from '@tc96/blocks/records/record-single-campaigns/record-single-campaigns-1'
+import { recordSingleCampaigns1Schemas } from '@tc96/blocks/records/record-single'
 import { toPtBr } from '../../../../config/translate.ts'
 import { campaignDialogTexts } from '../../shared/campaign-texts.ts'
 import { emailActivityTexts } from '../../shared/record-single/record-single-texts.ts'

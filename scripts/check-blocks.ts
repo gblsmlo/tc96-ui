@@ -7,7 +7,7 @@ import {
   type BlockEntry,
   blockGroup,
 } from '../packages/registry/src/catalog'
-import { indexedCategories } from '../packages/registry/src/category-index'
+import { blockIndexes } from '../packages/registry/src/block-index'
 import { blockSources } from '../packages/registry/src/manifest'
 import { isDirectoryEntry } from './files'
 import { storyIndex } from './story-reference'
@@ -64,8 +64,9 @@ export interface BlockReport {
   failures: BlockFailure[]
 }
 
-const categoryIndexes = new Set(
-  indexedCategories.map((category) => `${category}/index.ts`),
+const indexFiles = new Set(blockIndexes.map((index) => `${index}/index.ts`))
+const indexPaths: ReadonlySet<string> = new Set(
+  blockIndexes.flatMap((index) => [index, `${index}/index`]),
 )
 
 const layouts = new Set([
@@ -95,14 +96,11 @@ const kebab = (text: string) =>
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, '-')
 
-/** The page of a group in the sidebar: the record groups share one, and the blocks of one record, a settings screen, a dashboard, a summary and a widget show only their subject. */
+/** The page of a group in the sidebar: the record dialogs share one, as do the record groups, the record properties and the record pages, and a settings screen, a dashboard, a summary and a widget show only their subject. */
 const pageOf = (group: string) =>
   group
-    .replace(/^(record-group)-.+$/, '$1')
-    .replace(
-      /^(?:record-(?:dialog|properties|single)|settings)-|-(?:dashboard|widget)$|(?<!^record)-summary$/,
-      '',
-    )
+    .replace(/^(record-(?:dialog|group|properties|single))-.+$/, '$1')
+    .replace(/^settings-|-(?:dashboard|widget)$|(?<!^record)-summary$/, '')
 
 const parsed = new Map<string, ts.SourceFile>()
 
@@ -348,7 +346,7 @@ export function checkBlocks({
 
   for (const file of sourceFiles(blocksRoot)) {
     const from = relative(blocksRoot, file).split(sep).join('/')
-    if (categoryIndexes.has(from)) continue
+    if (indexFiles.has(from)) continue
     const owner = ownerOf(from)
     const block = owner?.[0] ?? dirname(from)
     for (const specifier of specifiersOf(file)) {
@@ -360,6 +358,13 @@ export function checkBlocks({
               .join('/')
           : undefined
       if (to === undefined) continue
+      if (indexPaths.has(to))
+        failures.push({
+          block,
+          rule: 'block-import',
+          file,
+          message: `imports the index ${to}`,
+        })
       const target = ownerOf(to)
       if (target && target[0] !== owner?.[0])
         failures.push({

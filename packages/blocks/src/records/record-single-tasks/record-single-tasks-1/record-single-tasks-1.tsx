@@ -7,7 +7,7 @@ import { RecordGroupView } from '@tc96/patterns/record-group/composition/record-
 import { RecordProperties } from '@tc96/patterns/record-properties/composition/record-properties/record-properties'
 import { Separator } from '@tc96/primitives/separator'
 import { Text } from '@tc96/primitives/text'
-import { documentsGroup } from '../../shared/record-single/documents'
+import { documentsGroup } from '../../shared/record-group/documents'
 import { defaultRecordSingleLabels } from '../../shared/record-single/labels'
 import { recordSingleParts } from '../../shared/record-single/parts'
 import { RecordGroupActivity } from '../../shared/record-group/record-group-activity'

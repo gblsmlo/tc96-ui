@@ -5,19 +5,34 @@ await import('../../../test/dom')
 const { cleanup, fireEvent, render, screen, waitFor } =
   await import('@testing-library/react')
 
-const { RecordDialogFinance8 } = await import('./record-dialog-finance-8')
+const { extendRecordDialog } = await import('@tc96/patterns/record-dialog/core')
+const { RecordDialogFinance8, recordDialogFinance8Schema } =
+  await import('./record-dialog-finance-8')
 
 afterEach(cleanup)
 
 const dialog = {
-  categories: [
-    { id: 'food', label: 'Food' },
-    { id: 'home', label: 'Home' },
-  ],
-  currency: 'USD',
   freeCents: 10_000,
   onOpenChange: () => undefined,
   open: true,
+  options: {
+    categoryId: [
+      { label: 'Food', value: 'food' },
+      { label: 'Home', value: 'home' },
+    ],
+  },
+  schema: extendRecordDialog(recordDialogFinance8Schema, {
+    change: {
+      headline: {
+        title: {
+          currency: 'USD',
+          id: 'amountCents',
+          kind: 'money',
+          label: 'How much was it?',
+        },
+      },
+    },
+  }),
 }
 
 function type(value: string) {
@@ -39,7 +54,7 @@ test.each([
 })
 
 test('it saves cents and the category, once both are answered', async () => {
-  const onCreate = mock(() => true)
+  const onCreate = mock(() => undefined)
   render(<RecordDialogFinance8 {...dialog} onCreate={onCreate} />)
   type('42.50')
   expect(save().disabled).toBe(true)
@@ -49,7 +64,7 @@ test('it saves cents and the category, once both are answered', async () => {
     expect(onCreate).toHaveBeenCalledWith({
       amountCents: 4250,
       categoryId: 'food',
-      shared: false,
+      owner: 'mine',
     }),
   )
 })
@@ -59,7 +74,7 @@ test('a save that fails keeps the values and says so', async () => {
     <RecordDialogFinance8
       {...dialog}
       defaultValues={{ amountCents: 4250, categoryId: 'food' }}
-      onCreate={() => Promise.reject(new Error('offline'))}
+      onCreate={() => Promise.reject(new Error())}
     />,
   )
   fireEvent.click(save())
@@ -70,7 +85,7 @@ test('a save that fails keeps the values and says so', async () => {
 })
 
 test('only the part of the person leaves what is free in a shared expense', async () => {
-  const onCreate = mock(() => true)
+  const onCreate = mock(() => undefined)
   render(
     <RecordDialogFinance8
       {...dialog}
@@ -94,7 +109,7 @@ test('only the part of the person leaves what is free in a shared expense', asyn
     expect(onCreate).toHaveBeenCalledWith({
       amountCents: 5000,
       categoryId: 'food',
-      shared: true,
+      owner: 'house',
     }),
   )
 })

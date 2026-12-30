@@ -1,7 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { RecordSingleFinance1 as RecordSingleFinance1Block } from '@tc96/blocks/records/record-single-finance/record-single-finance-1'
-import { RecordSingleFinance2 as RecordSingleFinance2Block } from '@tc96/blocks/records/record-single-finance/record-single-finance-2'
-import { RecordSingleFinance3 as RecordSingleFinance3Block } from '@tc96/blocks/records/record-single-finance/record-single-finance-3'
+import {
+  RecordSingleFinance1 as RecordSingleFinance1Block,
+  RecordSingleFinance2 as RecordSingleFinance2Block,
+  RecordSingleFinance3 as RecordSingleFinance3Block,
+} from '@tc96/blocks/records/record-single'
 import { fn } from 'storybook/test'
 import { recordActivityStory } from '../shared/record-single/record-activity-story.ts'
 import {
@@ -33,14 +35,13 @@ import { recordSingleFinance3SchemasPtBr } from './fixtures/record-single-financ
 
 const meta = {
   component: RecordSingleFinance1Block,
-  id: 'blocks-records-finance-single',
   parameters: recordSingleParameters,
   subcomponents: {
     RecordSingleFinance2: RecordSingleFinance2Block,
     RecordSingleFinance3: RecordSingleFinance3Block,
   },
   tags: ['!autodocs'],
-  title: 'Blocks/Records/Finance',
+  title: 'Blocks/Records/Record Single',
 } satisfies Meta<typeof RecordSingleFinance1Block>
 
 export default meta

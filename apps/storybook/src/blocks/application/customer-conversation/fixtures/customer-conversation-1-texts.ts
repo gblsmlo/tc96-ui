@@ -8,7 +8,6 @@ import { toPtBr } from '../../../../config/translate.ts'
 import { ptBRPropertyLabels } from '../../../../patterns/properties/properties-labels.ts'
 import { recordPreviewLabels } from '../../../records/record-preview/fixtures/record-preview-texts.ts'
 import { recordGroupLabels } from '../../../records/shared/record-group-texts.ts'
-import { recordPropertiesDisplayLabels } from '../../../records/shared/record-properties-texts.ts'
 
 const labels: CustomerConversation1Labels = {
   clearFilters: ptBRVocabularyLabels.viewSettings.clearFilters,
@@ -61,10 +60,7 @@ const labels: CustomerConversation1Labels = {
 
 export const customerConversation1PtBr = {
   calendarLocale: ptBR,
-  detailsDisplayLabels: {
-    ...ptBRPropertyLabels,
-    ...recordPropertiesDisplayLabels,
-  },
+  detailsDisplayLabels: ptBRPropertyLabels,
   detailsGroupLabels: recordGroupLabels,
   detailsLabels: recordPreviewLabels,
   labels,

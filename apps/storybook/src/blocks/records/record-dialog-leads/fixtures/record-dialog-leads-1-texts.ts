@@ -1,39 +1,25 @@
-import { propertyLabels } from '../../../../config/vocabulary.ts'
-import type { RecordDialogLeads1Labels } from '@tc96/blocks/records/record-dialog-leads/record-dialog-leads-1/types'
+import { recordDialogLeads1Schema } from '@tc96/blocks/records/record-dialog'
+import { ptBRPropertyLabels } from '@tc96/patterns/properties/core'
+import { toPtBr } from '../../../../config/translate.ts'
 
-const labels: RecordDialogLeads1Labels = {
-  addNextAction: 'Adicionar próxima ação',
-  addSource: 'Adicionar origem',
-  cancel: 'Cancelar',
-  close: 'Fechar',
-  createMore: 'Criar mais',
-  description: 'Descrição',
-  descriptionPlaceholder: 'Adicionar descrição...',
-  nextAction: 'Próxima ação',
-  nextActionCall: 'Ligar',
-  nextActionEmail: 'Enviar e-mail',
-  nextActionFollowUp: 'Fazer follow-up',
-  nextActionMeeting: 'Agendar reunião',
-  nextActionProposal: 'Enviar proposta',
-  noOwner: 'Sem responsável',
-  owner: propertyLabels.owner,
-  saveFailed: 'Não foi possível salvar.',
-  source: 'Origem',
-  sourceAds: 'Anúncio',
-  sourceEvent: 'Evento',
-  sourceOutbound: 'Prospecção ativa',
-  sourceReferral: 'Indicação',
-  sourceWebsite: 'Site',
-  stage: propertyLabels.stage,
-  stageContacted: 'Contatado',
-  stageNew: 'Novo',
-  stageQualified: 'Qualificado',
-  submit: 'Criar lead',
-  submitting: 'Criando',
-  title: 'Título',
+export const recordDialogLeads1PtBr = {
+  displayLabels: ptBRPropertyLabels,
+  schema: toPtBr(recordDialogLeads1Schema, {
+    'Add next action': 'Adicionar próxima ação',
+    'Add source': 'Adicionar origem',
+    Call: 'Ligar',
+    Contacted: 'Contatado',
+    'Create lead': 'Criar lead',
+    'Follow up': 'Fazer follow-up',
+    'Give the lead a title.': 'Dê um título ao lead.',
+    'Lead title': 'Título do lead',
+    'New lead': 'Novo lead',
+    'Next action': 'Próxima ação',
+    Outbound: 'Prospecção ativa',
+    Qualified: 'Qualificado',
+    'Schedule meeting': 'Agendar reunião',
+    'Send email': 'Enviar e-mail',
+    'Send proposal': 'Enviar proposta',
+  }),
   titleAncestor: 'Leads',
-  titlePlaceholder: 'Título do lead',
-  titleText: 'Novo lead',
 }
-
-export const recordDialogLeads1PtBr = { labels }

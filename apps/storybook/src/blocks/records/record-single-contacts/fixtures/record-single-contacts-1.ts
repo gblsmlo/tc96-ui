@@ -1,9 +1,10 @@
 import type {
   RecordSingleContacts1Notes,
   RecordSingleContacts1Props,
-} from '@tc96/blocks/records/record-single-contacts/record-single-contacts-1'
+} from '@tc96/blocks/records/record-single'
 import { fn } from 'storybook/test'
 import { richTextEditorPtBr } from '../../../../patterns/rich-text-editor/fixtures/rich-text-editor-texts.ts'
+import { personDocuments } from '../../shared/record-group/record-group-values.ts'
 import {
   bruno,
   marina,
@@ -170,10 +171,7 @@ export const person = {
         title: 'Juros abusivos',
       },
     ],
-    documents: [
-      { id: 'id', text: '08/09/2026', title: 'RG e CPF.pdf' },
-      { id: 'proxy', text: '08/09/2026', title: 'Procuração.pdf' },
-    ],
+    documents: personDocuments,
     record: {
       createdAt: '2026-09-01T12:00:00.000Z',
       updatedAt: '2026-11-18T13:05:00.000Z',

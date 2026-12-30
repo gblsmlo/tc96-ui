@@ -157,5 +157,5 @@
       "cardinality": "one"
     }
   ],
-  "reference": "blocks-records-campaigns-single--record-single-campaigns-1"
+  "reference": "blocks-records-record-single--record-single-campaigns-1"
 }

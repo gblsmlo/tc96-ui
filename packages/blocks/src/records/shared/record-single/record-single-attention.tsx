@@ -1,8 +1,7 @@
-import { DotsThreeIcon } from '@phosphor-icons/react'
 import type { PropertyIcon } from '@tc96/patterns/properties/core'
-import { RecordGroup } from '@tc96/patterns/record-group/composition/record-group/record-group'
-import { RecordGroupActionMenu } from '@tc96/patterns/record-group/composition/record-group-action-menu/record-group-action-menu'
-import { RecordGroupItem } from '@tc96/patterns/record-group/composition/record-group-item/record-group-item'
+import { RecordGroupView } from '@tc96/patterns/record-group/composition/record-group-view/record-group-view'
+import { defineRecordGroup } from '@tc96/patterns/record-group/core'
+import { useMemo } from 'react'
 import type { RecordSingleAttentionItem, RecordSingleLabels } from './types'
 
 interface RecordSingleAttentionProps {
@@ -14,7 +13,24 @@ interface RecordSingleAttentionProps {
   onSelect?: (id: string) => void
 }
 
-/** What waits for the user in a record: one row each, which leads to it, with what is recommended in a menu at its end. Without items it renders nothing. */
+const actionKey = (item: string, action: string) => `${item}/${action}`
+
+const attentionSchema = (
+  title: string,
+  itemActions: string,
+  items: readonly RecordSingleAttentionItem[],
+) =>
+  defineRecordGroup({
+    actions: items.flatMap(({ actions = [], id }) =>
+      actions.map((action) => ({ ...action, id: actionKey(id, action.id) })),
+    ),
+    display: 'list',
+    iconVariant: 'plain',
+    labels: { itemActions },
+    title,
+  })
+
+/** What waits for the user in a record: one row each, which leads to it, with what is recommended at its end. The rows bring their own actions, so the schema of the group is built from them. Without items it renders nothing. */
 export function RecordSingleAttention({
   actionsLabel,
   icons,
@@ -23,40 +39,31 @@ export function RecordSingleAttention({
   onAction,
   onSelect,
 }: Readonly<RecordSingleAttentionProps>) {
+  const schema = useMemo(
+    () => attentionSchema(labels.attention, actionsLabel, items),
+    [actionsLabel, items, labels.attention],
+  )
   if (items.length === 0) return null
   const pending = items.filter(({ tone }) => tone).length
 
   return (
-    <RecordGroup
+    <RecordGroupView
       chevron="start"
-      count={pending > 0 ? labels.attentionCount(pending) : undefined}
-      title={labels.attention}
-    >
-      {items.map(({ actions = [], icon, id, meta, title }) => {
-        const Icon = icon ? icons[icon] : undefined
-        return (
-          <RecordGroupItem
-            key={id}
-            leading={Icon ? <Icon aria-hidden="true" /> : undefined}
-            meta={meta}
-            onClick={onSelect ? () => onSelect(id) : undefined}
-            title={title}
-            trailing={
-              onAction && actions.length > 0 ? (
-                <RecordGroupActionMenu
-                  icon={DotsThreeIcon}
-                  items={actions.map((action) => ({
-                    ...action,
-                    icon: action.icon ? icons[action.icon] : undefined,
-                  }))}
-                  label={`${actionsLabel}: ${title}`}
-                  onSelect={(action) => onAction(id, action)}
-                />
-              ) : undefined
-            }
-          />
-        )
-      })}
-    </RecordGroup>
+      count={pending > 0 && labels.attentionCount(pending)}
+      icons={icons}
+      onItemAction={
+        onAction &&
+        ((item, key) => onAction(item, key.slice(actionKey(item, '').length)))
+      }
+      onItemOpen={onSelect}
+      schema={schema}
+      value={items.map(({ actions = [], icon, id, meta, title }) => ({
+        actions: actions.map((action) => actionKey(id, action.id)),
+        icon,
+        id,
+        text: meta,
+        title,
+      }))}
+    />
   )
 }

@@ -7,37 +7,17 @@
       "from": "@tc96/blocks/records/record-dialog-finance/record-dialog-finance-9"
     },
     {
-      "id": "RecordDialog",
+      "id": "RecordDialogForm",
       "from": "@tc96/patterns"
-    },
-    {
-      "id": "NumberField",
-      "from": "@tc96/primitives/number-field"
-    },
-    {
-      "id": "ToggleGroup",
-      "from": "@tc96/primitives/toggle-group"
     }
   ],
   "edges": [
     {
       "parent": "RecordDialogFinance9",
-      "child": "RecordDialog",
+      "child": "RecordDialogForm",
       "slot": "children",
       "cardinality": "one"
-    },
-    {
-      "parent": "RecordDialog",
-      "child": "NumberField",
-      "slot": "children",
-      "cardinality": "many"
-    },
-    {
-      "parent": "RecordDialog",
-      "child": "ToggleGroup",
-      "slot": "children",
-      "cardinality": "many"
     }
   ],
-  "reference": "blocks-records-finance--record-dialog-finance-9"
+  "reference": "blocks-records-record-dialog--record-dialog-finance-9"
 }

@@ -1,0 +1,23 @@
+{
+  "block": "records/record-properties-tasks/record-properties-tasks-1",
+  "domains": ["saas"],
+  "nodes": [
+    {
+      "id": "RecordPropertiesTasks1",
+      "from": "@tc96/blocks/records/record-properties-tasks/record-properties-tasks-1"
+    },
+    {
+      "id": "RecordProperties",
+      "from": "@tc96/patterns"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "RecordPropertiesTasks1",
+      "child": "RecordProperties",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-records-record-properties--record-properties-tasks-1"
+}

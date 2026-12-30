@@ -1,32 +1,17 @@
-import { defineRecordProperties } from '@tc96/patterns/properties/core'
 import { defineRecordGroup } from '@tc96/patterns/record-group/core'
-import {
-  emptyValueLabels,
-  propertyLabels,
-} from '@tc96/primitives/lib/vocabulary'
-import {
-  documentsSchema,
-  emailActivitySchema,
-  recordInfoSchema,
-} from '../../shared/record-single/schemas'
+import { emptyValueLabels } from '@tc96/primitives/lib/vocabulary'
+import { documentsRecordGroupSchema } from '../../shared/record-group/list/documents-schema-ui'
+import { associationsRecordGroupSchema } from '../../shared/record-group/list/associations-schema-ui'
+import { infoRecordGroupSchema } from '../../shared/record-group/fields/info-schema-ui'
+import { emailActivitySchema } from '../../shared/record-single/schemas'
+import { leadRecordPropertiesSchema } from '../../shared/record-properties/lead-schema-ui'
 
 const empty = emptyValueLabels.display
 
 export const recordSingleCrm1Schemas = {
   activity: emailActivitySchema,
   groups: {
-    contact: defineRecordGroup({
-      add: {},
-      display: 'list',
-      icon: 'person',
-      labels: {
-        add: 'New contact',
-        empty: 'No contact yet',
-        loading: 'Loading contact',
-      },
-      title: 'Contact',
-    }),
-    documents: documentsSchema,
+    documents: documentsRecordGroupSchema,
     firstContact: defineRecordGroup({
       display: 'fields',
       fields: [
@@ -77,51 +62,10 @@ export const recordSingleCrm1Schemas = {
       labels: { loading: 'Loading referral and campaign' },
       title: 'Referral and campaign',
     }),
-    related: defineRecordGroup({
-      add: {},
-      display: 'list',
-      icon: 'link',
-      labels: {
-        add: 'New related record',
-        empty: 'No related records yet',
-        loading: 'Loading related records',
-      },
-      title: 'Related records',
-    }),
-    record: recordInfoSchema,
+    record: infoRecordGroupSchema,
+    associations: associationsRecordGroupSchema,
   },
-  properties: defineRecordProperties({
-    properties: [
-      {
-        icon: 'phase',
-        id: 'stage',
-        kind: 'select',
-        label: propertyLabels.stage,
-      },
-      {
-        icon: 'person',
-        id: 'owner',
-        kind: 'person',
-        label: propertyLabels.owner,
-      },
-      { icon: 'phone', id: 'phone', kind: 'phone', label: 'Phone' },
-      {
-        currency: 'USD',
-        icon: 'amount',
-        id: 'amount',
-        kind: 'money',
-        label: propertyLabels.amount,
-      },
-      { icon: 'link', id: 'source', kind: 'select', label: 'Source' },
-      {
-        icon: 'tags',
-        display: 'count',
-        id: 'tags',
-        kind: 'tags',
-        label: propertyLabels.tags,
-      },
-    ],
-  }),
+  properties: leadRecordPropertiesSchema,
 }
 
 export type RecordSingleCrm1Schemas = typeof recordSingleCrm1Schemas

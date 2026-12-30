@@ -1,14 +1,26 @@
 'use client'
 
 import { formatDate, parseDayOrInstant } from '@tc96/core/helpers/date'
-import { RecordDialog } from '@tc96/patterns/record-dialog/composition/record-dialog/record-dialog'
+import { RecordDialogForm } from '@tc96/patterns/record-dialog/composition/record-dialog/record-dialog-form'
+import { defineRecordDialog } from '@tc96/patterns/record-dialog/core'
 import { Skeleton } from '@tc96/primitives/skeleton'
 import { Text } from '@tc96/primitives/text'
 import { useState } from 'react'
+import { defaultRecordSingleLegal1Labels } from './labels'
 import type {
   RecordSingleLegal1Labels,
   RecordSingleLegal1Publication,
 } from './types'
+
+const publicationDialogSchema = defineRecordDialog({
+  defaults: [],
+  key: 'publication',
+  properties: [],
+  texts: {
+    submit: defaultRecordSingleLegal1Labels.closePublication,
+    title: defaultRecordSingleLegal1Labels.publication,
+  },
+})
 
 interface PublicationDialogProps {
   labels: RecordSingleLegal1Labels
@@ -19,7 +31,7 @@ interface PublicationDialogProps {
   publication?: RecordSingleLegal1Publication
 }
 
-/** The whole text of a publication in a `RecordDialog` and, after it, the button that creates its deadline while nothing was decided. The other decisions are in the menu of its entry. */
+/** The whole text of a publication in a dialog and, after it, the button that creates its deadline while nothing was decided. The other decisions are in the menu of its entry. */
 export function PublicationDialog({
   labels,
   locale,
@@ -37,24 +49,27 @@ export function PublicationDialog({
   const canDecide = onDecide !== undefined && !shown?.decided
 
   return (
-    <RecordDialog
-      cancelLabel={canDecide ? labels.cancelPublication : undefined}
-      closeLabel={labels.closePublication}
-      description={[shown?.division, day && formatDate(day, 'date', { locale })]
-        .filter(Boolean)
-        .join(' · ')}
-      onOpenChange={() => onClose?.()}
-      onSubmit={() => {
+    <RecordDialogForm
+      onCreate={() => {
         if (canDecide && shown) onDecide(shown.id, 'deadline')
-        return true
       }}
+      onOpenChange={() => onClose?.()}
       open={pending || publication !== undefined}
-      submitDisabled={pending}
-      submitLabel={
-        canDecide ? labels.decisions.deadline : labels.closePublication
-      }
+      schema={publicationDialogSchema}
+      submitDisabled={() => pending}
       submitOnModEnter={false}
-      title={shown?.title ?? labels.loading}
+      texts={{
+        cancel: canDecide ? labels.cancelPublication : undefined,
+        close: labels.closePublication,
+        description: [
+          shown?.division,
+          day && formatDate(day, 'date', { locale }),
+        ]
+          .filter(Boolean)
+          .join(' · '),
+        submit: canDecide ? labels.decisions.deadline : labels.closePublication,
+        title: shown?.title ?? labels.loading,
+      }}
       titleAncestor={labels.publication}
     >
       {shown ? (
@@ -73,6 +88,6 @@ export function PublicationDialog({
           <Skeleton className="h-4 w-2/3" />
         </div>
       )}
-    </RecordDialog>
+    </RecordDialogForm>
   )
 }

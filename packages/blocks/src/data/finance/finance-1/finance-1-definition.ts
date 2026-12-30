@@ -1,3 +1,4 @@
+import { propertyLabels } from '@tc96/core/vocabulary'
 import {
   collectionType,
   defineCollection,
@@ -115,7 +116,7 @@ export const finance1Definition = defineCollection({
     sorts: {
       due: financeTerms.due,
       amount: financeTerms.amount,
-      updated: 'Updated',
+      updated: propertyLabels.updatedAt,
       client: financeTerms.client,
     },
     filters: {

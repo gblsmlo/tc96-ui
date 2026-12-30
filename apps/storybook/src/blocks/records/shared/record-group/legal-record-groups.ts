@@ -1,4 +1,4 @@
-import type { RecordSingleLegal1Props } from '@tc96/blocks/records/record-single-legal/record-single-legal-1'
+import type { RecordSingleLegal1Props } from '@tc96/blocks/records/record-single'
 import { money } from '../record-single/record-single-data.ts'
 
 export const legalRecordGroups = {

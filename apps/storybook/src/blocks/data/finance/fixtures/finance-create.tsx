@@ -1,7 +1,9 @@
-import { RecordDialogFinance1 } from '@tc96/blocks/records/record-dialog-finance/record-dialog-finance-1'
-import { RecordDialogFinance4 } from '@tc96/blocks/records/record-dialog-finance/record-dialog-finance-4'
-import { RecordDialogFinance5 } from '@tc96/blocks/records/record-dialog-finance/record-dialog-finance-5'
-import { RecordDialogFinance6 } from '@tc96/blocks/records/record-dialog-finance/record-dialog-finance-6'
+import {
+  RecordDialogFinance1,
+  RecordDialogFinance4,
+  RecordDialogFinance5,
+  RecordDialogFinance6,
+} from '@tc96/blocks/records/record-dialog'
 import type {
   FinanceClientBalance,
   FinanceEntry,

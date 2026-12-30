@@ -4,11 +4,9 @@ import {
   emptyValueLabels,
   propertyLabels,
 } from '@tc96/primitives/lib/vocabulary'
-import {
-  authoredRecordInfoSchema,
-  documentsSchema,
-  emailActivitySchema,
-} from '../../shared/record-single/schemas'
+import { documentsRecordGroupSchema } from '../../shared/record-group/list/documents-schema-ui'
+import { infoRecordGroupSchema } from '../../shared/record-group/fields/info-schema-ui'
+import { emailActivitySchema } from '../../shared/record-single/schemas'
 import { casesGroupSchema } from '../shared/schemas'
 
 const empty = emptyValueLabels.display
@@ -17,7 +15,7 @@ export const recordSingleFinance3Schemas = {
   activity: emailActivitySchema,
   groups: {
     cases: casesGroupSchema,
-    documents: documentsSchema,
+    documents: documentsRecordGroupSchema,
     movements: defineRecordGroup({
       add: {
         items: [
@@ -35,7 +33,7 @@ export const recordSingleFinance3Schemas = {
       },
       title: 'Movements',
     }),
-    record: authoredRecordInfoSchema,
+    record: infoRecordGroupSchema,
   },
   properties: defineRecordProperties({
     properties: [

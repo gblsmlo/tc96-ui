@@ -1,10 +1,11 @@
-import type { RecordSingleCrm2Props } from '@tc96/blocks/records/record-single-crm/record-single-crm-2'
+import type { RecordSingleCrm2Props } from '@tc96/blocks/records/record-single'
 import type { CrmPage } from './crm-page-api.ts'
 import { companyNotes } from './crm-notes.ts'
 import {
   bruno,
   marina,
   owners,
+  recordGroupOptions,
 } from '../../shared/record-single/record-single-data.ts'
 import {
   mainContactItem,
@@ -64,6 +65,7 @@ export const crm2Activities: NonNullable<RecordSingleCrm2Props['activities']> =
 export const crm2Record = {
   attention: [nextTask, nextMeeting],
   notes: companyNotes,
+  groupOptions: recordGroupOptions,
   groups: {
     address: {
       city: 'São Paulo',

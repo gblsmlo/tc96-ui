@@ -1,8 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { RecordDialogCampaigns1 as RecordDialogCampaigns1Block } from '@tc96/blocks/records/record-dialog-campaigns/record-dialog-campaigns-1'
-import { RecordDialogCampaigns2 as RecordDialogCampaigns2Block } from '@tc96/blocks/records/record-dialog-campaigns/record-dialog-campaigns-2'
-import { RecordDialogCampaigns3 as RecordDialogCampaigns3Block } from '@tc96/blocks/records/record-dialog-campaigns/record-dialog-campaigns-3'
-import { RecordDialogCampaigns4 as RecordDialogCampaigns4Block } from '@tc96/blocks/records/record-dialog-campaigns/record-dialog-campaigns-4'
+import {
+  RecordDialogCampaigns1 as RecordDialogCampaigns1Block,
+  RecordDialogCampaigns2 as RecordDialogCampaigns2Block,
+  RecordDialogCampaigns3 as RecordDialogCampaigns3Block,
+  RecordDialogCampaigns4 as RecordDialogCampaigns4Block,
+} from '@tc96/blocks/records/record-dialog'
 import { fn } from 'storybook/test'
 import { recordDialogCampaigns1PtBr } from './fixtures/record-dialog-campaigns-1-texts.ts'
 import { recordDialogCampaigns2PtBr } from './fixtures/record-dialog-campaigns-2-texts.ts'
@@ -32,7 +34,7 @@ const meta = {
     RecordDialogCampaigns4: RecordDialogCampaigns4Block,
   },
   tags: ['!autodocs'],
-  title: 'Blocks/Records/Campaigns',
+  title: 'Blocks/Records/Record Dialog',
 } satisfies Meta<typeof RecordDialogCampaigns1Block>
 
 export default meta

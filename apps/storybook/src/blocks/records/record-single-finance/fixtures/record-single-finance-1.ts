@@ -1,6 +1,10 @@
-import type { RecordSingleFinance1Props } from '@tc96/blocks/records/record-single-finance/record-single-finance-1'
+import type { RecordSingleFinance1Props } from '@tc96/blocks/records/record-single'
 import { formatAmount } from '@tc96/core/helpers/format'
-import { bruno, marina } from '../../shared/record-single/record-single-data.ts'
+import {
+  bruno,
+  marina,
+  recordGroupOptions,
+} from '../../shared/record-single/record-single-data.ts'
 import {
   amountFormat,
   caseItem,
@@ -183,6 +187,7 @@ export const entry = {
     { bold: true, text: 'em 10 parcelas mensais' },
     { text: '.' },
   ]),
+  groupOptions: recordGroupOptions,
   groups: {
     case: [caseItem],
     charge: {

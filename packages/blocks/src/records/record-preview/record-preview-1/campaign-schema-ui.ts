@@ -5,8 +5,8 @@ import {
   campaignDetailsRecordGroupSchema,
   campaignMetricsRecordGroupSchema,
 } from '../../shared/record-group/campaign-schema-ui'
-import { campaignRecordGroupSchema } from '../shared/record-group/fields/campaign-schema-ui'
-import { infoRecordGroupSchema } from '../shared/record-group/fields/info-schema-ui'
+import { campaignRecordGroupSchema } from '../../shared/record-group/fields/campaign-schema-ui'
+import { infoRecordGroupSchema } from '../../shared/record-group/fields/info-schema-ui'
 
 export const recordPreview1CampaignSchema = defineRecordPreview({
   display: 'groups',

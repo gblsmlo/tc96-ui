@@ -1,5 +1,9 @@
-import type { RecordSingleCampaigns1Props } from '@tc96/blocks/records/record-single-campaigns/record-single-campaigns-1'
-import { bruno, marina } from '../../shared/record-single/record-single-data.ts'
+import type { RecordSingleCampaigns1Props } from '@tc96/blocks/records/record-single'
+import {
+  bruno,
+  marina,
+  recordGroupOptions,
+} from '../../shared/record-single/record-single-data.ts'
 import { leadFormChoices } from '../../record-dialog-campaigns/fixtures/record-dialog-campaigns.ts'
 
 export const campaignActivitySeenAt = '2026-11-18T10:00:00.000Z'
@@ -61,14 +65,17 @@ const activeForm = { ...active, actions: ['edit', 'archive'] } as const
 export const campaign = {
   description:
     'Leva quem tem desconto de cartão consignado no benefício para a avaliação gratuita do contrato.',
-  groupOptions: { destination: { destinationFormId: leadFormChoices } },
+  groupOptions: {
+    ...recordGroupOptions,
+    destination: { destinationFormId: leadFormChoices },
+  },
   groups: {
     budget: { budgetCents: 10_000, budgetPeriod: 'daily' },
     destination: { destinationFormId: 'form-1', destinationKind: 'lead_form' },
     details: { code: 'consignado-meta-01', providerId: '120214589963310275' },
     record: {
       createdAt: '2026-10-28T12:00:00.000Z',
-      createdBy: 'Bruno Lima',
+      createdBy: 'bruno',
       updatedAt: '2026-11-18T12:30:00.000Z',
     },
     structure: [
@@ -137,6 +144,7 @@ export const campaign = {
 
 /** A draft with no ad set and no form yet. */
 export const campaignWithoutLevels = {
+  groupOptions: recordGroupOptions,
   groups: {
     budget: { budgetPeriod: null },
     destination: {
@@ -146,7 +154,7 @@ export const campaignWithoutLevels = {
     details: { code: 'inventario-google-01', providerId: null },
     record: {
       createdAt: '2026-11-17T12:00:00.000Z',
-      createdBy: 'Marina Costa',
+      createdBy: 'marina',
     },
     structure: [],
   },

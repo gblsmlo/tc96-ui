@@ -19,5 +19,5 @@
       "cardinality": "one"
     }
   ],
-  "reference": "blocks-records-campaigns--record-dialog-campaigns-2"
+  "reference": "blocks-records-record-dialog--record-dialog-campaigns-2"
 }

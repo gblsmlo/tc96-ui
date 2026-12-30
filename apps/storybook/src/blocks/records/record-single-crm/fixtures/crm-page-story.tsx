@@ -2,15 +2,11 @@ import { PlusIcon } from '@phosphor-icons/react'
 import {
   RecordSingleCrm2,
   type RecordSingleCrm2Props,
-} from '@tc96/blocks/records/record-single-crm/record-single-crm-2'
-import {
   RecordSingleCrm3,
   type RecordSingleCrm3Props,
-} from '@tc96/blocks/records/record-single-crm/record-single-crm-3'
-import {
   RecordSingleCrm4,
   type RecordSingleCrm4Props,
-} from '@tc96/blocks/records/record-single-crm/record-single-crm-4'
+} from '@tc96/blocks/records/record-single'
 import { CrmWidget9 } from '@tc96/blocks/widgets/crm-widget/crm-widget-9'
 import { StatefulCrmWidget8 } from '../../../widgets/crm-widget/fixtures/crm-widget-8-story.tsx'
 import { crmWidget8PtBr } from '../../../widgets/crm-widget/fixtures/crm-widget-8-texts.ts'

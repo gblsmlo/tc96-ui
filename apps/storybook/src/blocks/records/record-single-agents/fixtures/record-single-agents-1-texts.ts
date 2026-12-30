@@ -1,7 +1,7 @@
 import {
   type RecordSingleAgents1Labels,
   recordSingleAgents1Schemas,
-} from '@tc96/blocks/records/record-single-agents/record-single-agents-1'
+} from '@tc96/blocks/records/record-single'
 import { toPtBr } from '../../../../config/translate.ts'
 import { emptyValueLabels, stateLabels } from '../../../../config/vocabulary.ts'
 import { recordSingleLabels } from '../../shared/record-single/record-single-texts.ts'

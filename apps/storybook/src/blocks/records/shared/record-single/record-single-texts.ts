@@ -1,7 +1,6 @@
 import type { RecordSingleLabels } from '@tc96/blocks/records/shared/record-single/types'
 import { ptBRPropertyLabels } from '../../../../patterns/properties/properties-labels.ts'
 import { recordGroupLabels } from '../record-group-texts.ts'
-import { recordPropertiesDisplayLabels } from '../record-properties-texts.ts'
 
 export const recordSingleLabels: RecordSingleLabels = {
   attention: 'Agora',
@@ -25,7 +24,7 @@ export const recordSingleLabels: RecordSingleLabels = {
 }
 
 export const recordSinglePtBr = {
-  displayLabels: { ...ptBRPropertyLabels, ...recordPropertiesDisplayLabels },
+  displayLabels: ptBRPropertyLabels,
   groupLabels: { ...recordGroupLabels, itemCheck: 'Concluir' },
   labels: recordSingleLabels,
   locale: 'pt-BR',

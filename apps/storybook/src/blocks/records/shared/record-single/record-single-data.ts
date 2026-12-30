@@ -28,9 +28,12 @@ export const viewer = {
 }
 
 export const owners = [
-  { fallback: 'MC', label: 'Marina Costa', value: 'marina' },
-  { fallback: 'BL', label: 'Bruno Lima', value: 'bruno' },
+  { imageUrl: marina.imageUrl, label: marina.label, value: marina.id },
+  { imageUrl: bruno.imageUrl, label: bruno.label, value: bruno.id },
 ]
+
+/** Who created the record, in the `record` group of every page. */
+export const recordGroupOptions = { record: { createdBy: owners } }
 
 export const options = (values: readonly string[]) =>
   values.map((value) => ({ label: value, value }))

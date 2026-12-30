@@ -10,7 +10,7 @@ import type {
 } from '@tc96/patterns/record-preview/core'
 import { cn } from '@tc96/utils'
 import type { ReactNode } from 'react'
-import { recordGroupLabels } from '../shared/record-group/labels'
+import { recordGroupLabels } from '../../shared/record-group/labels'
 import { recordPreviewLabels } from '../shared/labels'
 
 export type RecordPreview3Cover = Omit<RecordPreviewCoverProps, 'fallback'> & {

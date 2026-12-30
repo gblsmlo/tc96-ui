@@ -11,7 +11,8 @@ import {
   type RecordGroupActivityProps,
 } from '../../shared/record-group/record-group-activity'
 import { emailActivitySchema } from '../../shared/record-single/schemas'
-import { recordGroupLabels } from '../shared/record-group/labels'
+import { recordGroupIcons } from '../../shared/record-group/icons'
+import { recordGroupLabels } from '../../shared/record-group/labels'
 import { recordPreviewLabels } from '../shared/labels'
 import { recordPreviewTabIcons } from './tab-icons'
 
@@ -46,7 +47,7 @@ export function RecordPreview2<S extends RecordPreviewTabsDefinition>({
     <RecordPreviewView
       {...props}
       groupLabels={{ ...recordGroupLabels, ...groupLabels }}
-      icons={{ ...recordPreviewTabIcons, ...icons }}
+      icons={{ ...recordGroupIcons, ...recordPreviewTabIcons, ...icons }}
       labels={{ ...recordPreviewLabels, ...labels }}
       locale={locale}
       slots={

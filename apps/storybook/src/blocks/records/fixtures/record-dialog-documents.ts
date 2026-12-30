@@ -1,4 +1,4 @@
-import type { RecordDialogDocuments1Props } from '@tc96/blocks/records/record-dialog-documents/record-dialog-documents-1'
+import type { RecordDialogDocuments1Props } from '@tc96/blocks/records/record-dialog'
 
 export const recordDialogDocumentNoteOptions = {
   responsible: [

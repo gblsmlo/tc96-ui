@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { RecordSingleCampaigns1 as RecordSingleCampaigns1Block } from '@tc96/blocks/records/record-single-campaigns/record-single-campaigns-1'
+import { RecordSingleCampaigns1 as RecordSingleCampaigns1Block } from '@tc96/blocks/records/record-single'
 import { CampaignWidget1 } from '@tc96/blocks/widgets/campaign-widget/campaign-widget-1'
 import { fn } from 'storybook/test'
 import { campaignNumbersPtBr } from '../../widgets/campaign-widget/fixtures/campaign-numbers-texts.ts'
@@ -20,10 +20,9 @@ import { recordSingleCampaigns1SchemasPtBr } from './fixtures/record-single-camp
 
 const meta = {
   component: RecordSingleCampaigns1Block,
-  id: 'blocks-records-campaigns-single',
   parameters: recordSingleParameters,
   tags: ['!autodocs'],
-  title: 'Blocks/Records/Campaigns',
+  title: 'Blocks/Records/Record Single',
 } satisfies Meta<typeof RecordSingleCampaigns1Block>
 
 export default meta

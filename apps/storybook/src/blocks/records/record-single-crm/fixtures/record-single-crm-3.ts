@@ -1,6 +1,10 @@
-import type { RecordSingleCrm3Props } from '@tc96/blocks/records/record-single-crm/record-single-crm-3'
+import type { RecordSingleCrm3Props } from '@tc96/blocks/records/record-single'
 import { avatarUrl } from '../../../../test-utils/avatar-url.ts'
-import { bruno, marina } from '../../shared/record-single/record-single-data.ts'
+import {
+  bruno,
+  marina,
+  recordGroupOptions,
+} from '../../shared/record-single/record-single-data.ts'
 import { personNotes } from './crm-notes.ts'
 import type { CrmPage } from './crm-page-api.ts'
 import {
@@ -60,6 +64,7 @@ export const crm3Activities: NonNullable<RecordSingleCrm3Props['activities']> =
 export const crm3Record = {
   attention: [nextTask, nextMeeting],
   notes: personNotes,
+  groupOptions: recordGroupOptions,
   groups: {
     documents: [
       { id: 'proposal', text: '13/11/2026', title: 'Proposta comercial.pdf' },

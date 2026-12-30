@@ -1,3 +1,4 @@
+import { propertyLabels } from '@tc96/core/vocabulary'
 import {
   collectionType,
   defineCollection,
@@ -89,7 +90,7 @@ export const legal6Definition = defineCollection({
       ...legalSortLabels,
       amount: legalTerms.amount,
       title: 'Name',
-      updated: 'Updated',
+      updated: propertyLabels.updatedAt,
     },
     filters: {
       client: legalTerms.client,

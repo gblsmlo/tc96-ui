@@ -1,7 +1,7 @@
 import {
   type RecordSingleFinance1Labels,
   recordSingleFinance1Schemas,
-} from '@tc96/blocks/records/record-single-finance/record-single-finance-1'
+} from '@tc96/blocks/records/record-single'
 import { toPtBr } from '../../../../config/translate.ts'
 import { financeLabels, financeTexts } from './finance-record-data.ts'
 

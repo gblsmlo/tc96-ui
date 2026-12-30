@@ -82,19 +82,14 @@ test('a block that follows the foundation passes', async () => {
 })
 
 test.each<[string, string, string, BlockRule[]]>([
-  ['records', 'record-dialog-notes', 'Records/Notes', []],
-  ['records', 'record-dialog-notes', 'Records/Record Dialog Notes', ['group']],
-  ['records', 'record-properties-notes', 'Records/Notes', []],
+  ['records', 'record-dialog-notes', 'Records/Record Dialog', []],
+  ['records', 'record-dialog-notes', 'Records/Notes', ['group']],
   ['records', 'record-group-notes', 'Records/Record Group', []],
   ['records', 'record-group-notes', 'Records/Notes', ['group']],
-  ['records', 'record-single-notes', 'Records/Notes', []],
-  ['records', 'record-single-notes', 'Records/Record Single Notes', ['group']],
-  [
-    'records',
-    'record-properties-notes',
-    'Records/Record Properties Notes',
-    ['group'],
-  ],
+  ['records', 'record-properties-notes', 'Records/Record Properties', []],
+  ['records', 'record-properties-notes', 'Records/Notes', ['group']],
+  ['records', 'record-single-notes', 'Records/Record Single', []],
+  ['records', 'record-single-notes', 'Records/Notes', ['group']],
   ['dashboards', 'notes-dashboard', 'Dashboards/Notes', []],
   ['dashboards', 'notes-dashboard', 'Dashboards/Notes Dashboard', ['group']],
   ['summary', 'notes-summary', 'Summary/Notes', []],
@@ -105,7 +100,7 @@ test.each<[string, string, string, BlockRule[]]>([
   ['settings', 'settings-notes', 'Settings/Notes', []],
   ['settings', 'settings-notes', 'Settings/Settings Notes', ['group']],
 ])(
-  'the page of a %s block shows only its subject: %s on %s',
+  'a %s block sits on the page of its group: %s on %s',
   async (category, group, page, rules) => {
     const item = `${group}-1`
     const path = `${category}/${group}/${item}`
@@ -304,7 +299,7 @@ test('a block that imports another fails by either form of import', async () => 
   ).toHaveLength(2)
 })
 
-test('only the index of an indexed category may name its blocks', async () => {
+test('only an index may name its blocks, and no block imports an index', async () => {
   const text = `export * from './notes/notes-1'`
   const allowed = await check({
     'blocks/summary/index.ts': `export * from '@tc96/blocks/${notes}'`,
@@ -312,6 +307,10 @@ test('only the index of an indexed category may name its blocks', async () => {
   expect(allowed.failures).toEqual([])
   const refused = await check({ 'blocks/data/index.ts': text })
   expect(rulesOf(refused)).toEqual(['block-import'])
+  const imported = await check({
+    [`blocks/${notes}/a.ts`]: "import '@tc96/blocks/records/record-dialog'",
+  })
+  expect(rulesOf(imported)).toEqual(['block-import'])
 })
 
 test('shared folders of the group and of the category are allowed', async () => {

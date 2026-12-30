@@ -1,26 +1,22 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { RecordPropertiesProjects1 as RecordPropertiesProjects1Block } from '@tc96/blocks/records/record-properties-projects/record-properties-projects-1/record-properties-projects-1'
+import {
+  RecordPropertiesProjects1 as RecordPropertiesProjects1Block,
+  recordPropertiesProjects1Schema,
+} from '@tc96/blocks/records/record-properties'
 import { fn } from 'storybook/test'
-import { recordPropertiesProjects1 } from '../fixtures/record-properties-domains.ts'
-import { recordPropertiesProjects1PtBr } from './fixtures/record-properties-projects-1-texts.ts'
+import { ptBRPropertyLabels } from '../../../patterns/properties/properties-labels.ts'
+import { toPtBr } from '../../../config/translate.ts'
+import { projectProperties } from '../shared/record-properties-values.ts'
+import { inRecordGroupCanvas } from '../shared/record-group-canvas.tsx'
+import { editable } from '../shared/record-properties-story.tsx'
+import { recordPropertiesLabels } from '../shared/record-properties-texts.ts'
 
 const meta = {
-  args: {
-    ...recordPropertiesProjects1PtBr,
-    ...recordPropertiesProjects1,
-    locale: 'pt-BR',
-    onValueChange: fn(),
-  },
+  argTypes: { icons: { control: false }, schema: { control: false } },
   component: RecordPropertiesProjects1Block,
-  decorators: [
-    (Story) => (
-      <div className="w-150 max-w-full">
-        <Story />
-      </div>
-    ),
-  ],
-  parameters: { layout: 'centered' },
-  title: 'Blocks/Records/Projects',
+  decorators: [inRecordGroupCanvas],
+  parameters: { layout: 'padded' },
+  title: 'Blocks/Records/Record Properties',
 } satisfies Meta<typeof RecordPropertiesProjects1Block>
 
 export default meta
@@ -28,5 +24,15 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 export const RecordPropertiesProjects1: Story = {
+  args: {
+    ariaLabel: 'Propriedades do projeto',
+    displayLabels: ptBRPropertyLabels,
+    labels: recordPropertiesLabels,
+    locale: 'pt-BR',
+    onValueChange: fn(),
+    ...projectProperties,
+    schema: toPtBr(recordPropertiesProjects1Schema),
+  },
   name: 'RecordPropertiesProjects1',
+  render: editable(RecordPropertiesProjects1Block),
 }

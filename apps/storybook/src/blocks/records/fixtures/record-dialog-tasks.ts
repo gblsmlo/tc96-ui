@@ -1,4 +1,4 @@
-import type { RecordDialogTasks1Props } from '@tc96/blocks/records/record-dialog-tasks/record-dialog-tasks-1'
+import type { RecordDialogTasks1Props } from '@tc96/blocks/records/record-dialog'
 
 export const recordDialogTaskOptions = {
   assigneeIds: [

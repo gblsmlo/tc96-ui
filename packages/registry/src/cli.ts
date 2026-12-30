@@ -3,7 +3,7 @@ import { readFile, realpath } from 'node:fs/promises'
 import { dirname, join, relative, resolve } from 'node:path'
 import { createInterface } from 'node:readline/promises'
 import { fileURLToPath } from 'node:url'
-import { planCategoryIndexes, writeCategoryIndexes } from './category-index'
+import { planBlockIndexes, writeBlockIndexes } from './block-index'
 import { checkCompatibility } from './check-compatibility'
 import { findProjectRoot, readInstallConfig, readStylesheet } from './config'
 import {
@@ -228,7 +228,7 @@ async function main() {
   }
   const planned = await planFiles(workspace, item.files)
   const indexes = project
-    ? await planCategoryIndexes(workspace, project, item)
+    ? await planBlockIndexes(workspace, project, item)
     : []
   const target = dependencyTarget(workspace, project ?? '.')
   const dependencies = missingDependencies(workspace, item.dependencies, target)
@@ -289,11 +289,11 @@ async function main() {
     console.log(
       `Preserved ${result.preserved.length} existing files that differ from the registry:\n${result.preserved.map((path) => `  ${show(path)}`).join('\n')}`,
     )
-  await writeCategoryIndexes(indexes)
+  await writeBlockIndexes(indexes)
   for (const { content, path, status } of indexes)
     if (status === 'preserved')
       console.warn(
-        `Kept ${show(path)}, which tc96 did not write. To import from the category, it needs:\n${content}`,
+        `Kept ${show(path)}, which tc96 did not write. To import the blocks from that folder, it needs:\n${content}`,
       )
   if (dependencies.length) installDependencies(workspace, dependencies, target)
   const after = await checkCompatibility(workspace, item, true, { project })

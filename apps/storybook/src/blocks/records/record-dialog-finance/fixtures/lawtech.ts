@@ -1,13 +1,11 @@
 import type {
   FinanceRecordDialogAccount,
+  FinanceRecordDialogAlvaraDivision,
+  FinanceRecordDialogAlvaraPreviewInput,
   FinanceRecordDialogCategoryOption,
   FinanceRecordDialogOption,
   FinanceRecordDialogPerson,
-} from '@tc96/blocks/records/record-dialog-finance/record-dialog-finance-1'
-import type {
-  FinanceRecordDialogAlvaraDivision,
-  FinanceRecordDialogAlvaraPreviewInput,
-} from '@tc96/blocks/records/record-dialog-finance/record-dialog-finance-3'
+} from '@tc96/blocks/records/record-dialog'
 import type { PropertyOption } from '@tc96/patterns'
 import { financeRecordDialogToday } from './shared.ts'
 

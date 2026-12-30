@@ -1,26 +1,19 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { RecordPropertiesLeads1 as RecordPropertiesLeads1Block } from '@tc96/blocks/records/record-properties-leads/record-properties-leads-1/record-properties-leads-1'
+import { RecordPropertiesLeads1 as RecordPropertiesLeads1Block } from '@tc96/blocks/records/record-properties'
 import { fn } from 'storybook/test'
-import { recordPropertiesLeads1 } from '../fixtures/record-properties-domains.ts'
-import { recordPropertiesLeads1PtBr } from './fixtures/record-properties-leads-1-texts.ts'
+import { ptBRPropertyLabels } from '../../../patterns/properties/properties-labels.ts'
+import { crmRecord } from '../record-single-crm/fixtures/record-single-crm-1.ts'
+import { recordSingleCrm1SchemasPtBr } from '../record-single-crm/fixtures/record-single-crm-1-texts.ts'
+import { inRecordGroupCanvas } from '../shared/record-group-canvas.tsx'
+import { editable } from '../shared/record-properties-story.tsx'
+import { recordPropertiesLabels } from '../shared/record-properties-texts.ts'
 
 const meta = {
-  args: {
-    ...recordPropertiesLeads1PtBr,
-    ...recordPropertiesLeads1,
-    locale: 'pt-BR',
-    onValueChange: fn(),
-  },
+  argTypes: { icons: { control: false }, schema: { control: false } },
   component: RecordPropertiesLeads1Block,
-  decorators: [
-    (Story) => (
-      <div className="w-150 max-w-full">
-        <Story />
-      </div>
-    ),
-  ],
-  parameters: { layout: 'centered' },
-  title: 'Blocks/Records/Leads',
+  decorators: [inRecordGroupCanvas],
+  parameters: { layout: 'padded' },
+  title: 'Blocks/Records/Record Properties',
 } satisfies Meta<typeof RecordPropertiesLeads1Block>
 
 export default meta
@@ -28,5 +21,16 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 export const RecordPropertiesLeads1: Story = {
+  args: {
+    ariaLabel: 'Propriedades do lead',
+    displayLabels: ptBRPropertyLabels,
+    labels: recordPropertiesLabels,
+    locale: 'pt-BR',
+    onValueChange: fn(),
+    options: crmRecord.propertyOptions,
+    schema: recordSingleCrm1SchemasPtBr.properties,
+    value: crmRecord.properties,
+  },
   name: 'RecordPropertiesLeads1',
+  render: editable(RecordPropertiesLeads1Block),
 }

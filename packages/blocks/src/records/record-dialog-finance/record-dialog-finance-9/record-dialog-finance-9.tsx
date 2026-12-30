@@ -1,76 +1,111 @@
 'use client'
 
 import { formatAmount } from '@tc96/core/helpers/format'
-import { RecordDialog } from '@tc96/patterns/record-dialog/composition/record-dialog/record-dialog'
-import { Label } from '@tc96/primitives/label'
+import { RecordDialogForm } from '@tc96/patterns/record-dialog/composition/record-dialog/record-dialog-form'
 import {
-  NumberField,
-  NumberFieldGroup,
-  NumberFieldInput,
-} from '@tc96/primitives/number-field'
-import { useId, useState } from 'react'
-import { ChoiceGroup } from '../../shared/record-dialog/choice-group'
+  extendRecordDialog,
+  type RecordDialogDefinition,
+  type RecordDialogProperty,
+} from '@tc96/patterns/record-dialog/core'
+import { useMemo } from 'react'
 import { DialogNote } from '../../shared/record-dialog/dialog-note'
 import { DialogSection } from '../../shared/record-dialog/dialog-section'
 import { splitByWeight } from '../../shared/record-dialog/finance-split'
 import { defaultRecordDialogFinance9Labels } from './labels'
+import { recordDialogFinance9Schema } from './record-dialog-finance-9-schema-ui'
 import type {
-  RecordDialogFinance9Labels,
   RecordDialogFinance9Mode,
+  RecordDialogFinance9Person,
   RecordDialogFinance9Props,
 } from './types'
 
-type Amounts = Readonly<Record<string, number | null>>
+type AgreementValues = Readonly<Record<string, number | string | null>>
 
-function AgreementForm({
+const incomeId = (person: RecordDialogFinance9Person) => `income-${person.id}`
+const partId = (person: RecordDialogFinance9Person) => `part-${person.id}`
+
+const amountOf = (values: AgreementValues, id: string) => {
+  const amount = values[id]
+  return typeof amount === 'number' && amount > 0 ? amount : 0
+}
+
+const modeOf = (values: AgreementValues) =>
+  (values.mode ?? 'equal') as RecordDialogFinance9Mode
+
+const missingOf = (
+  values: AgreementValues,
+  people: readonly RecordDialogFinance9Person[],
+) =>
+  modeOf(values) === 'custom'
+    ? 100 -
+      people.reduce((sum, person) => sum + amountOf(values, partId(person)), 0)
+    : 0
+
+function percentsOf(
+  values: AgreementValues,
+  people: readonly RecordDialogFinance9Person[],
+) {
+  const mode = modeOf(values)
+  if (missingOf(values, people) !== 0) return null
+  if (
+    mode === 'income' &&
+    people.some((person) => amountOf(values, incomeId(person)) === 0)
+  )
+    return null
+  return splitByWeight(
+    100,
+    people.map((person) => {
+      if (mode === 'equal') return 1
+      return amountOf(
+        values,
+        mode === 'income' ? incomeId(person) : partId(person),
+      )
+    }),
+  )
+}
+
+/** The dialog where a house agrees on how to split its expenses: equally, by income or by parts the people set, with what each one pays of every hundred. It is drawn from `recordDialogFinance9Schema`, with an income row and a part row for each of the `people`. It never saves and never fetches: `onSave` receives the way and the percents, never the incomes. */
+export function RecordDialogFinance9({
   currency = 'BRL',
   defaultMode = 'equal',
-  labels,
+  labels: labelsProp,
   locale = 'en-US',
-  onOpenChange,
   onSave,
-  open,
   people,
-}: Readonly<
-  Omit<RecordDialogFinance9Props, 'labels'> & {
-    labels: RecordDialogFinance9Labels
-  }
->) {
-  const fieldId = useId()
-  const [mode, setMode] = useState<RecordDialogFinance9Mode>(defaultMode)
-  const [incomes, setIncomes] = useState<Amounts>(() =>
-    Object.fromEntries(
-      people.map((person) => [person.id, person.incomeCents ?? null]),
-    ),
+  schema = recordDialogFinance9Schema,
+  ...props
+}: Readonly<RecordDialogFinance9Props>) {
+  const labels = { ...defaultRecordDialogFinance9Labels, ...labelsProp }
+  const { incomeOf, percentOf } = labels
+  const shown = useMemo<RecordDialogDefinition>(
+    () =>
+      extendRecordDialog(schema, {
+        add: {
+          properties: [
+            ...people.map((person): RecordDialogProperty => ({
+              currency,
+              id: incomeId(person),
+              kind: 'money',
+              label: incomeOf.replace('{name}', person.label),
+              visibleWhen: { equals: 'income', property: 'mode' },
+            })),
+            ...people.map((person): RecordDialogProperty => ({
+              id: partId(person),
+              kind: 'number',
+              label: percentOf.replace('{name}', person.label),
+              max: 100,
+              min: 0,
+              visibleWhen: { equals: 'custom', property: 'mode' },
+            })),
+          ],
+        },
+      }),
+    [currency, incomeOf, people, percentOf, schema],
   )
-  const [custom, setCustom] = useState<Amounts>(() => {
-    const equal = splitByWeight(
-      100,
-      people.map(() => 1),
-    )
-    return Object.fromEntries(
-      people.map((person, index) => [
-        person.id,
-        person.percent ?? equal[index] ?? 0,
-      ]),
-    )
-  })
-  const [failed, setFailed] = useState(false)
-  const total = people.reduce((sum, { id }) => sum + (custom[id] ?? 0), 0)
-  const missing = mode === 'custom' ? 100 - total : 0
-  const answered =
-    mode !== 'income' || people.every(({ id }) => (incomes[id] ?? 0) > 0)
-  const percents =
-    answered && missing === 0
-      ? splitByWeight(
-          100,
-          people.map(({ id }) =>
-            mode === 'equal'
-              ? 1
-              : ((mode === 'income' ? incomes : custom)[id] ?? 0),
-          ),
-        )
-      : null
+  const equal = splitByWeight(
+    100,
+    people.map(() => 1),
+  )
   const written = (amount: number) =>
     formatAmount(amount, { currency, locale, maximumFractionDigits: 0 })
   const writtenPercent = (percent: number) =>
@@ -80,106 +115,49 @@ function AgreementForm({
       style: 'percent',
     })
 
-  async function save() {
-    if (!percents) return false
-    setFailed(false)
-    const saved = await Promise.resolve()
-      .then(() =>
-        onSave({
-          mode,
+  return (
+    <RecordDialogForm
+      {...props}
+      defaultValues={{
+        mode: defaultMode,
+        ...Object.fromEntries(
+          people.flatMap((person, index) => [
+            [incomeId(person), person.incomeCents ?? null],
+            [partId(person), person.percent ?? equal[index] ?? 0],
+          ]),
+        ),
+      }}
+      layout="row"
+      locale={locale}
+      onCreate={(submitted) => {
+        const values = submitted as AgreementValues
+        const percents = percentsOf(values, people) ?? []
+        return onSave({
+          mode: modeOf(values),
           percents: Object.fromEntries(
             people.map(({ id }, index) => [id, percents[index] ?? 0]),
           ),
-        }),
-      )
-      .catch(() => false)
-    setFailed(!saved)
-    return saved
-  }
-
-  return (
-    <RecordDialog
-      cancelLabel={labels.cancel}
-      closeLabel={labels.close}
-      description={labels.description}
-      errorMessage={failed ? labels.error : undefined}
-      onOpenChange={onOpenChange}
-      onSubmit={save}
-      open={open}
-      size="small"
-      submitDisabled={!percents}
-      submitLabel={labels.submit}
-      submittingLabel={labels.submitting}
-      title={labels.title}
+        })
+      }}
+      schema={shown}
+      submitDisabled={(values) =>
+        percentsOf(values as AgreementValues, people) === null
+      }
     >
-      <div className="grid gap-4 pt-4">
-        <ChoiceGroup
-          autoFocus
-          label={labels.question}
-          onValueChange={setMode}
-          options={[
-            { id: 'equal', label: labels.equal },
-            { id: 'income', label: labels.income },
-            { id: 'custom', label: labels.custom },
-          ]}
-          value={mode}
-        />
-        {mode === 'equal' ? null : (
-          <div className="grid gap-2">
-            {people.map(({ id, label }) => (
-              <div className="flex items-center justify-between gap-4" key={id}>
-                <Label className="min-w-0" htmlFor={`${fieldId}-${id}`}>
-                  {(mode === 'income'
-                    ? labels.incomeOf
-                    : labels.percentOf
-                  ).replace('{name}', label)}
-                </Label>
-                <NumberField
-                  className="w-36 shrink-0"
-                  format={
-                    mode === 'income'
-                      ? {
-                          currency,
-                          maximumFractionDigits: 0,
-                          style: 'currency',
-                        }
-                      : { maximumFractionDigits: 0, style: 'percent' }
-                  }
-                  id={`${fieldId}-${id}`}
-                  key={mode}
-                  locale={locale}
-                  min={0}
-                  onValueChange={(value) => {
-                    const next = value === null ? null : Math.round(value * 100)
-                    const update = (all: Amounts) => ({ ...all, [id]: next })
-                    if (mode === 'income') setIncomes(update)
-                    else setCustom(update)
-                  }}
-                  step={mode === 'income' ? 100 : 0.05}
-                  value={
-                    ((mode === 'income' ? incomes : custom)[id] ?? null) ===
-                    null
-                      ? null
-                      : ((mode === 'income' ? incomes : custom)[id] ?? 0) / 100
-                  }
-                >
-                  <NumberFieldGroup>
-                    <NumberFieldInput className="text-end" />
-                  </NumberFieldGroup>
-                </NumberField>
-              </div>
-            ))}
-          </div>
-        )}
-        {missing === 0 ? null : (
-          <DialogNote tone="warning">
-            {(missing > 0 ? labels.missing : labels.over).replace(
-              '{percent}',
-              writtenPercent(Math.abs(missing)),
-            )}
-          </DialogNote>
-        )}
-        {percents ? (
+      {(current) => {
+        const values = current as AgreementValues
+        const missing = missingOf(values, people)
+        if (missing !== 0)
+          return (
+            <DialogNote tone="warning">
+              {(missing > 0 ? labels.missing : labels.over).replace(
+                '{percent}',
+                writtenPercent(Math.abs(missing)),
+              )}
+            </DialogNote>
+          )
+        const percents = percentsOf(values, people)
+        return percents ? (
           <DialogSection
             title={labels.result.replace('{amount}', written(100))}
           >
@@ -201,24 +179,8 @@ function AgreementForm({
               ))}
             </ul>
           </DialogSection>
-        ) : null}
-      </div>
-    </RecordDialog>
-  )
-}
-
-/** The dialog where a house agrees on how to split its expenses: equally, by income or by parts the people set, with what each one pays of every hundred. It never saves and never fetches: `onSave` receives the way and the percents, never the incomes. */
-export function RecordDialogFinance9({
-  labels,
-  open,
-  ...props
-}: Readonly<RecordDialogFinance9Props>) {
-  return (
-    <AgreementForm
-      {...props}
-      key={open ? 'open' : 'closed'}
-      labels={{ ...defaultRecordDialogFinance9Labels, ...labels }}
-      open={open}
-    />
+        ) : null
+      }}
+    </RecordDialogForm>
   )
 }

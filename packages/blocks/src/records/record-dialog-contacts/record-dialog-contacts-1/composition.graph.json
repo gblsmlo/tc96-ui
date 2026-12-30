@@ -7,77 +7,17 @@
       "from": "@tc96/blocks/records/record-dialog-contacts/record-dialog-contacts-1"
     },
     {
-      "id": "RecordDialog",
+      "id": "RecordDialogForm",
       "from": "@tc96/patterns"
-    },
-    {
-      "id": "RecordDialogHeadline",
-      "from": "@tc96/patterns"
-    },
-    {
-      "id": "RecordDialogCreateMore",
-      "from": "@tc96/patterns"
-    },
-    {
-      "id": "RecordDialogInlineShell",
-      "from": "@tc96/patterns"
-    },
-    {
-      "id": "SelectProperty",
-      "from": "@tc96/patterns"
-    },
-    {
-      "id": "TagsProperty",
-      "from": "@tc96/patterns"
-    },
-    {
-      "id": "Menu",
-      "from": "@tc96/primitives/menu"
     }
   ],
   "edges": [
     {
       "parent": "RecordDialogContacts1",
-      "child": "RecordDialog",
-      "slot": "children",
-      "cardinality": "one"
-    },
-    {
-      "parent": "RecordDialog",
-      "child": "RecordDialogCreateMore",
-      "slot": "footerStart",
-      "cardinality": "one"
-    },
-    {
-      "parent": "RecordDialog",
-      "child": "RecordDialogInlineShell",
-      "slot": "children",
-      "cardinality": "one"
-    },
-    {
-      "parent": "RecordDialogInlineShell",
-      "child": "RecordDialogHeadline",
-      "slot": "headline",
-      "cardinality": "one"
-    },
-    {
-      "parent": "RecordDialogInlineShell",
-      "child": "SelectProperty",
-      "slot": "children",
-      "cardinality": "many"
-    },
-    {
-      "parent": "RecordDialogInlineShell",
-      "child": "TagsProperty",
-      "slot": "children",
-      "cardinality": "one"
-    },
-    {
-      "parent": "RecordDialogInlineShell",
-      "child": "Menu",
+      "child": "RecordDialogForm",
       "slot": "children",
       "cardinality": "one"
     }
   ],
-  "reference": "blocks-records-contacts-dialog--record-dialog-contacts-1"
+  "reference": "blocks-records-record-dialog--record-dialog-contacts-1"
 }

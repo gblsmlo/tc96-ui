@@ -1,19 +1,14 @@
 import { defineActivity } from '@tc96/patterns/activity/core'
-import { defineRecordProperties } from '@tc96/patterns/properties/core'
 import { defineRecordGroup } from '@tc96/patterns/record-group/core'
-import {
-  emptyValueLabels,
-  propertyLabels,
-} from '@tc96/primitives/lib/vocabulary'
+import { documentsRecordGroupSchema } from '../../shared/record-group/list/documents-schema-ui'
+import { infoRecordGroupSchema } from '../../shared/record-group/fields/info-schema-ui'
+import { lawsuitRecordGroupSchema } from '../../shared/record-group/fields/lawsuit-schema-ui'
 import {
   activityViewLabelsSchema,
   activityViewSchema,
-  documentsSchema,
   moneyFields,
-  recordInfoSchema,
 } from '../../shared/record-single/schemas'
-
-const empty = emptyValueLabels.display
+import { lawsuitRecordPropertiesSchema } from '../../shared/record-properties/lawsuit-schema-ui'
 
 export const recordSingleLegal1Schemas = {
   activity: defineActivity({
@@ -35,95 +30,8 @@ export const recordSingleLegal1Schemas = {
     },
   }),
   groups: {
-    documents: documentsSchema,
-    lawsuit: defineRecordGroup({
-      display: 'fields',
-      fields: [
-        {
-          copyable: true,
-          icon: 'case',
-          id: 'number',
-          kind: 'text',
-          label: 'Number',
-          placeholder: empty('Number'),
-          readOnly: true,
-        },
-        {
-          icon: 'action',
-          id: 'justice',
-          kind: 'select',
-          label: 'Justice branch',
-          options: [
-            { label: 'State', value: 'state' },
-            { label: 'Federal', value: 'federal' },
-            { label: 'Labor', value: 'labor' },
-          ],
-          placeholder: empty('Justice branch'),
-        },
-        {
-          icon: 'court',
-          id: 'court',
-          kind: 'text',
-          label: 'Court',
-          placeholder: empty('Court'),
-          readOnly: true,
-        },
-        {
-          icon: 'courtDivision',
-          id: 'division',
-          kind: 'text',
-          label: 'Court division',
-          placeholder: empty('Court division'),
-          readOnly: true,
-        },
-        {
-          icon: 'location',
-          id: 'venue',
-          kind: 'text',
-          label: 'Venue',
-          placeholder: empty('Venue'),
-          readOnly: true,
-        },
-        {
-          icon: 'type',
-          id: 'actionClass',
-          kind: 'text',
-          label: 'Action',
-          placeholder: empty('Action'),
-          readOnly: true,
-        },
-        {
-          icon: 'subject',
-          id: 'subject',
-          kind: 'text',
-          label: 'Subject',
-          placeholder: empty('Subject'),
-          readOnly: true,
-        },
-        {
-          icon: 'appeal',
-          id: 'instance',
-          kind: 'select',
-          label: 'Instance',
-          options: [
-            { label: 'First instance', value: 'first' },
-            { label: 'Second instance', value: 'second' },
-            { label: 'Higher court', value: 'higher' },
-          ],
-          placeholder: empty('Instance'),
-        },
-        {
-          currency: 'USD',
-          icon: 'amount',
-          id: 'claimAmount',
-          kind: 'money',
-          label: propertyLabels.amount,
-          placeholder: empty(propertyLabels.amount),
-        },
-      ],
-      labels: { loading: 'Loading lawsuit information' },
-      title: 'Lawsuit information',
-    }),
+    documents: documentsRecordGroupSchema,
+    lawsuit: lawsuitRecordGroupSchema,
     money: defineRecordGroup({
       display: 'fields',
       fields: [
@@ -158,51 +66,9 @@ export const recordSingleLegal1Schemas = {
       },
       title: 'Parties and appeals',
     }),
-    record: recordInfoSchema,
+    record: infoRecordGroupSchema,
   },
-  properties: defineRecordProperties({
-    properties: [
-      {
-        icon: 'person',
-        id: 'plaintiff',
-        kind: 'text',
-        label: 'Plaintiff',
-        readOnly: true,
-      },
-      {
-        icon: 'person',
-        id: 'defendant',
-        kind: 'text',
-        label: 'Defendant',
-        readOnly: true,
-      },
-      {
-        icon: 'phase',
-        id: 'phase',
-        kind: 'select',
-        label: propertyLabels.phase,
-      },
-      {
-        icon: 'person',
-        id: 'owner',
-        kind: 'person',
-        label: propertyLabels.owner,
-      },
-      {
-        icon: 'contract',
-        id: 'contract',
-        kind: 'select',
-        label: propertyLabels.contract,
-      },
-      {
-        icon: 'tags',
-        display: 'count',
-        id: 'tags',
-        kind: 'tags',
-        label: propertyLabels.tags,
-      },
-    ],
-  }),
+  properties: lawsuitRecordPropertiesSchema,
 }
 
 export type RecordSingleLegal1Schemas = typeof recordSingleLegal1Schemas

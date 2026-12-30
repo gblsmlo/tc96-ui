@@ -1,7 +1,7 @@
 import {
   type RecordSingleContacts1Labels,
   recordSingleContacts1Schemas,
-} from '@tc96/blocks/records/record-single-contacts/record-single-contacts-1'
+} from '@tc96/blocks/records/record-single'
 import { toPtBr } from '../../../../config/translate.ts'
 import {
   emailActivityTexts,

@@ -2,13 +2,14 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import {
   RecordGroupActivity1 as RecordGroupActivity1Block,
   type RecordGroupActivity1Props,
-} from '@tc96/blocks/records/record-group-activity/record-group-activity-1'
+} from '@tc96/blocks/records/record-group'
 import { fn } from 'storybook/test'
 import {
   recordGroupActivityArgs,
   useRecordGroupActivity,
 } from '../shared/record-group-activity.ts'
 import { recordSingleLabels } from '../shared/record-single/record-single-texts.ts'
+import { inRecordGroupCanvas } from '../shared/record-group-canvas.tsx'
 
 const meta = {
   argTypes: {
@@ -17,6 +18,7 @@ const meta = {
     variant: { control: 'inline-radio', options: ['card', 'plain'] },
   },
   component: RecordGroupActivity1Block,
+  decorators: [inRecordGroupCanvas],
   parameters: { layout: 'padded' },
   title: 'Blocks/Records/Record Group',
 } satisfies Meta<typeof RecordGroupActivity1Block>

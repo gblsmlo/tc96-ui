@@ -9,7 +9,7 @@ import { defaultRecordSingleHeadingLabels } from '../../shared/record-single/lab
 import { recordSingleParts } from '../../shared/record-single/parts'
 import { RecordGroupActivity } from '../../shared/record-group/record-group-activity'
 import { RecordSingleAttention } from '../../shared/record-single/record-single-attention'
-import { RecordSingleDocuments } from '../../shared/record-single/record-single-documents'
+import { RecordGroupFiles } from '../../shared/record-group/record-group-files'
 import { RecordSingleError } from '../../shared/record-single/record-single-error'
 import { RecordSingleHeading } from '../../shared/record-single/record-single-heading'
 import { RecordSingleNotes } from '../../shared/record-single/record-single-notes'
@@ -17,7 +17,7 @@ import { RecordSingleSummary } from '../../shared/record-single/record-single-su
 import {
   fittedProperties,
   offersPaymentState,
-} from '../shared/fitted-properties'
+} from '../../shared/record-properties/fitted-properties'
 import {
   type RecordSingleFinance2Schemas,
   recordSingleFinance2Schemas,
@@ -97,7 +97,7 @@ export function RecordSingleFinance2({
           {props.groups?.refund && !pending ? (
             <RecordGroupView {...group('refund')} defaultOpen={false} />
           ) : null}
-          <RecordSingleDocuments
+          <RecordGroupFiles
             {...group('documents')}
             viewAllLabel={labels.viewAll}
           />

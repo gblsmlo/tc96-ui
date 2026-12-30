@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import {
   RecordSingleAgents1 as RecordSingleAgents1Block,
   type RecordSingleAgents1Props,
-} from '@tc96/blocks/records/record-single-agents/record-single-agents-1'
+} from '@tc96/blocks/records/record-single'
 import { useState } from 'react'
 import { fn } from 'storybook/test'
 import { now } from '../shared/record-single/record-single-data.ts'
@@ -22,7 +22,7 @@ const meta = {
   component: RecordSingleAgents1Block,
   parameters: recordSingleParameters,
   tags: ['!autodocs'],
-  title: 'Blocks/Records/Agents',
+  title: 'Blocks/Records/Record Single',
 } satisfies Meta<typeof RecordSingleAgents1Block>
 
 export default meta

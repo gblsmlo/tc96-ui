@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { RecordDialogCalendar1 as RecordDialogCalendar1Block } from '@tc96/blocks/records/record-dialog-calendar/record-dialog-calendar-1'
+import { RecordDialogCalendar1 as RecordDialogCalendar1Block } from '@tc96/blocks/records/record-dialog'
 import { fn } from 'storybook/test'
 import {
   recordDialogCalendarPeople,
@@ -20,10 +20,9 @@ const meta = {
     timeZone: 'America/Sao_Paulo',
   },
   component: RecordDialogCalendar1Block,
-  id: 'blocks-records-calendar-dialog',
   parameters: { layout: 'padded' },
   tags: ['!autodocs'],
-  title: 'Blocks/Records/Calendar',
+  title: 'Blocks/Records/Record Dialog',
 } satisfies Meta<typeof RecordDialogCalendar1Block>
 
 export default meta

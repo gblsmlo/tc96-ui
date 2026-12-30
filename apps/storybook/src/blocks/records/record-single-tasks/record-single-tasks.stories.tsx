@@ -3,7 +3,7 @@ import {
   RecordSingleTasks1 as RecordSingleTasks1Block,
   type RecordSingleTasks1Props,
   type RecordSingleTasks1Subtasks,
-} from '@tc96/blocks/records/record-single-tasks/record-single-tasks-1'
+} from '@tc96/blocks/records/record-single'
 import type { ChecklistItem } from '@tc96/patterns'
 import { useState } from 'react'
 import { checklistGroupPtBr } from '../../../patterns/checklist/fixtures/checklist-texts.ts'
@@ -27,10 +27,9 @@ import { recordSingleTasks1SchemasPtBr } from './fixtures/record-single-tasks-1-
 
 const meta = {
   component: RecordSingleTasks1Block,
-  id: 'blocks-records-tasks-single',
   parameters: recordSingleParameters,
   tags: ['!autodocs'],
-  title: 'Blocks/Records/Tasks',
+  title: 'Blocks/Records/Record Single',
 } satisfies Meta<typeof RecordSingleTasks1Block>
 
 export default meta
