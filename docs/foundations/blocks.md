@@ -1,7 +1,7 @@
 ---
 title: Blocks
 kind: foundation
-version: 2.12.0
+version: 2.13.0
 description: "What a block is, how it is named, when a new number is born, where it lives, what it promises and what a consumer may change, with the BLOCK-* rules. Read before adding, renaming, splitting or reviewing a block."
 origin: tc96-ui
 local-changes: []
@@ -190,15 +190,16 @@ is how a fix reaches every app.
 
 ## 9. History
 
-### 2.12.0
+### 2.13.0
 
 By ADR 0040, a category may have an index (`BLOCK-24`), which `BLOCK-03` allows to
 name its blocks.
 
-### 2.11.0
+### 2.12.0
 
 By ADR 0039, `BLOCK-05` shortens `<subject>-summary` in place of `<subject>-stats`,
 and `BLOCK-27` also names the summary among the layouts: `finance-summary`.
+
 ### 2.11.0
 
 `BLOCK-05` puts every `record-group-<subject>` group on one page, `Record Group`
