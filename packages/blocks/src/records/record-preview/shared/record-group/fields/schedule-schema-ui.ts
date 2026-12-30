@@ -27,6 +27,7 @@ export const scheduleRecordGroupSchema = defineRecordGroup({
         { label: 'Every week', value: 'weekly' },
         { label: 'Every month', value: 'monthly' },
       ],
+      valueIcon: 'repeat',
     },
     {
       countLabel: { one: '{count} reminder', other: '{count} reminders' },
@@ -41,6 +42,7 @@ export const scheduleRecordGroupSchema = defineRecordGroup({
         { label: '1 hour before', value: '60' },
         { label: '1 day before', value: '1440' },
       ],
+      valueIcon: 'reminders',
     },
   ],
   labels: { loading: 'Loading schedule' },

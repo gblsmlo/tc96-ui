@@ -15,29 +15,48 @@ import type {
 import { Avatar, AvatarFallback, AvatarImage } from '@tc96/primitives/avatar'
 import { Button } from '@tc96/primitives/button'
 import { useEffect, useRef, useState } from 'react'
-import { RecordSingleComposer } from './record-single-composer'
-import type { RecordSingleLabels, RecordSingleViewer } from './types'
+import { RecordGroupActivityComposer } from './record-group-activity-composer'
+import {
+  defaultRecordGroupActivityLabels,
+  type RecordGroupActivityLabels,
+} from './record-group-activity-labels'
 
 const replyAction = 'reply'
 
-interface RecordSingleActivityProps<D extends ActivityDefinition> extends Omit<
+/** The person who writes the comments. */
+export interface RecordGroupActivityViewer {
+  /** The id of the person in the activity; what they did is never new to them. */
+  id: string
+  imageUrl?: string
+  name: string
+}
+
+export interface RecordGroupActivityProps<
+  D extends ActivityDefinition,
+> extends Omit<
   ActivityFeedProps<D>,
   'composer' | 'footer' | 'renderBody' | 'renderReply' | 'viewerId'
 > {
-  labels: RecordSingleLabels
+  /** Overrides the texts of the comment and reply fields and of the button that loads more; the other texts come from the schema. */
+  labels?: Partial<RecordGroupActivityLabels>
+  /** Whether more entries are on their way; the button that asked for them waits. */
   loadingMore?: boolean
+  /** Sends a comment; without it there is no comment field. A rejected promise keeps the text in the field. */
   onComment?: (body: string) => Promise<unknown> | void
+  /** Called by the button after the last entry; without it the button is not rendered. */
   onLoadMore?: () => void
+  /** Answers a comment; without it no comment has a reply button. A rejected promise keeps the text in the field. */
   onReply?: (commentId: string, body: string) => Promise<unknown> | void
-  viewer?: RecordSingleViewer
+  /** Who writes the comments. */
+  viewer?: RecordGroupActivityViewer
 }
 
 /** The activity as a conversation: the updates between comments fold into one line unless `foldUpdates` is `false`, a comment is answered inside its thread, more entries load in place from the button after the last one, and the comment field closes the group. */
-export function RecordSingleActivity<D extends ActivityDefinition>({
+export function RecordGroupActivity<D extends ActivityDefinition>({
   entries,
   entryActions,
   foldUpdates = true,
-  labels,
+  labels: labelsProp,
   loadingMore = false,
   onComment,
   onLoadMore,
@@ -46,7 +65,8 @@ export function RecordSingleActivity<D extends ActivityDefinition>({
   onEntryAction,
   viewer,
   ...feed
-}: Readonly<RecordSingleActivityProps<D>>) {
+}: Readonly<RecordGroupActivityProps<D>>) {
+  const labels = { ...defaultRecordGroupActivityLabels, ...labelsProp }
   const [replyingTo, setReplyingTo] = useState<string>()
   const replyTrigger = useRef<HTMLElement>(null)
   const topLevelIds = new Set(entries.map(({ id }) => id))
@@ -84,7 +104,7 @@ export function RecordSingleActivity<D extends ActivityDefinition>({
       composer={
         onComment ? (
           <ActivityComposer leading={<ViewerAvatar viewer={viewer} />}>
-            <RecordSingleComposer
+            <RecordGroupActivityComposer
               label={labels.comment}
               labels={labels}
               onSend={onComment}
@@ -137,11 +157,11 @@ export function RecordSingleActivity<D extends ActivityDefinition>({
 
 interface ReplyRowProps {
   entry: ActivityCommentEntry
-  labels: RecordSingleLabels
+  labels: RecordGroupActivityLabels
   onDone: () => void
   onReply: (commentId: string, body: string) => Promise<unknown> | void
   people: readonly ActivityPerson[]
-  viewer?: RecordSingleViewer
+  viewer?: RecordGroupActivityViewer
 }
 
 function ReplyRow({
@@ -161,7 +181,7 @@ function ReplyRow({
       kind="comment"
       person={viewer && { imageUrl: viewer.imageUrl, label: viewer.name }}
     >
-      <RecordSingleComposer
+      <RecordGroupActivityComposer
         inputRef={field}
         label={labels.replyTo(entry.actor.label)}
         labels={labels}
@@ -176,7 +196,9 @@ function ReplyRow({
   )
 }
 
-function ViewerAvatar({ viewer }: Readonly<{ viewer?: RecordSingleViewer }>) {
+function ViewerAvatar({
+  viewer,
+}: Readonly<{ viewer?: RecordGroupActivityViewer }>) {
   if (!viewer) return null
   return (
     <Avatar aria-hidden="true" size="sm">

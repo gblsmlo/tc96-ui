@@ -166,7 +166,6 @@ A block you already installed keeps working: nothing in your repository changes.
 | Old name | New name |
 | --- | --- |
 | `ai-chat-1` | `chat-conversation-1` |
-| `card-1` | `record-summary-1` |
 | `card-2` | `settings-integration-6` |
 | `card-3` | `team-widget-1` |
 | `card-4` | `productivity-widget-6` |
@@ -228,13 +227,15 @@ A block you already installed keeps working: nothing in your repository changes.
 | `support` | `support-1`, `support-2` |
 | `tasks` | `tasks-1`, `tasks-2` |
 | `team` | `team-1` |
-| `timeline-1` | `record-activity-1` |
+| `timeline-1` | `record-group-activity-1` |
 | `timeline-2` | `changelog-1` |
 | `timeline-3` | `approval-1` |
-| `timeline-4` | `record-activity-1` |
+| `timeline-4` | `record-group-activity-1` |
+| `record-activity-1` | `record-group-activity-1` |
 
 - `card-*` and `list-*` were named after a layout. Four of them repeated another block and point to it: `card-2`, `card-4`, `list-3` and `list-4`. The texts and props of the new block are its own.
-- `timeline-4` was the activity of `timeline-1` in a side panel: put `record-activity-1` in a `Sheet`. `onboarding-2` and `onboarding-3` were the steps of `onboarding-1` in a card and in a dialog.
+- `record-activity-1` (`timeline-1` before) is `record-group-activity-1`, with comments, answers, filters and a comment field. `events` is `entries`, where an event is an entry of `kind: 'action'` with `at` in ISO 8601 in place of `time`. It has no attachments and no status per event: build those with `ActivityGroup` and `ActivityItem` of `@tc96/ui`. Installed copies do not change.
+- `timeline-4` was the activity of `timeline-1` in a side panel: put `record-group-activity-1` in a `Sheet`. `onboarding-2` and `onboarding-3` were the steps of `onboarding-1` in a card and in a dialog.
 - The dashboards take `lowerIsBetter` in each item of `kpis`, not `trend`, and their labels have `firstPage`, `lastPage` and `trend`, not `pageOf`.
 - `modules-1` is `dashboard-4` on `Collection`, without the metric cards: put them above it, each one a `Widget` with `Amount` and `TrendIndicator`. A module has `startsOn`, `endsOn` and a fixed list of `status`, and its search, filter, order and page follow the contract of the other data blocks.
 - Every data block pages with 10, 20 or 50 rows and starts at 20, except `documents-2` (12, 24 and 48) and `revenue-2` (no pages). `crm-1`, `crm-2`, `inventory-1`, `legal-1` to `legal-7`, `revenue-1` and the `tasks` context of `projects` no longer take `pageSize`: read `state.pageSize` and fetch that many. A saved state with another size keeps it until the person picks one.
@@ -256,6 +257,7 @@ A block you already installed keeps working: nothing in your repository changes.
 - `tasks-1` is now the tasks as a table and a board, and `tasks-2` as a list and a board. Both take the same props, show the sub-tasks of `subtasks` in every layout and have a toggle to complete each task in the table and the list; on the board, a task changes status by moving its card. The table that was in `tasks-2` is in `tasks-1`: `Tasks2`, `tasks2Definition` and `tasks2Parts` are `Tasks1`, `tasks1Definition` and `tasks1Parts` there. The list that was in `tasks-1` is in `tasks-2`. The view switcher has no icon. A stored state that names a layout the block no longer has starts from its default. Installed copies do not change.
 - `tasks-3` (Unassigned Tasks) left the catalog with no new name. `tasks-1` and `tasks-2` show a task with no one on it, but not the people who could take it, nor the `propose` and `withdraw` events. Installed copies do not change.
 - `record-group-1`, `record-group-2` and `record-group-3` left the catalog with no new name: use `RecordGroupView` of `@tc96/ui` with a schema. The schemas they brought are in [RECORD_GROUP_SCHEMAS.md](RECORD_GROUP_SCHEMAS.md), ready to copy, and the action icons `download`, `edit`, `pay` and `remove` come with the component. Two default texts differ: pass `labels={{ filters: 'Filtered by', viewAll: 'See all' }}` to keep the ones of the blocks. Installed copies do not change.
+- `record-summary-1` (`card-1` before) left the catalog with no new name: use `RecordGroupView` of `@tc96/ui` with a `fields` schema, where a `badge` field shows the state and a `people` field the team. Installed copies do not change.
 - `view-settings-1` to `view-settings-5` left the catalog with no new name: the display menu is the `ViewSettings` pattern of `@tc96/ui`. Build `-1`, `-2` and `-4` with `ViewSettingsMenu` and a schema (no `modes` for the first, an `icon` or `appearance` in each option for the last), `-3` with `ViewSettings` and `modeLayout="stacked"`, and `-5` with `ViewSettingsMenuButton` and `ViewSettingsRadioMenu`. `Patterns/ViewSettings/Layouts` in Storybook shows the last three. A data block on `Collection` already draws the menu from its definition. Installed copies do not change.
 - The settings blocks set no maximum width: put them in a `PageFrame` with `container`, or in a `Container`. `settings-integration-8` is a table with no pages: `pageSize`, `pageSizeOptions`, `calls` and the labels `pagination` and `rowsPerPage` are gone. `settings-integration-1` has no alert (`failingTitle`, `failingDescription`) and `settings-account-4` saves the e-mail on blur or Enter (`emailSave`). Installed copies do not change.
 

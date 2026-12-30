@@ -1,23 +1,18 @@
 [
   {
+    "file": "packages/blocks/src/data/legal/shared/legal-parts-base.ts",
+    "match": "BellIcon",
+    "reason": "Icon of the unread publications, not of a reminder."
+  },
+  {
     "file": "packages/blocks/src/settings/settings-preference/settings-preference-3/settings-preference-3.tsx",
     "match": "CircleHalfIcon",
     "reason": "Icon of the theme mode row (light, dark, system), not a status."
   },
   {
-    "file": "apps/storybook/src/blocks/records/record-summary/fixtures/record-summary-1.ts",
-    "match": "Em andamento",
-    "reason": "Free badge content of RecordSummary1Accent: the tone is a Badge variant, not a status property."
-  },
-  {
     "file": "apps/storybook/src/blocks/dashboards/team-dashboard/fixtures/team-dashboard-1.ts",
     "match": "the tone of",
     "reason": "Free badge content of DashboardBadgeData: the tone is a Badge variant, not a priority property."
-  },
-  {
-    "file": "apps/storybook/src/blocks/records/record-activity/fixtures/record-activity-1.ts",
-    "match": "Em revisão",
-    "reason": "Free badge content of RecordActivity1Status: the tone is a Badge variant, not a status property."
   },
   {
     "file": "apps/storybook/src/patterns/kanban/kanban-data.ts",

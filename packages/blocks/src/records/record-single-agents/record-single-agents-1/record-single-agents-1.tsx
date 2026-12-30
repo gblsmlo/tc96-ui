@@ -16,7 +16,7 @@ import { Separator } from '@tc96/primitives/separator'
 import { Skeleton } from '@tc96/primitives/skeleton'
 import { Text } from '@tc96/primitives/text'
 import { recordSingleParts } from '../../shared/record-single/parts'
-import { RecordSingleActivity } from '../../shared/record-single/record-single-activity'
+import { RecordGroupActivity } from '../../shared/record-group/record-group-activity'
 import { RecordSingleError } from '../../shared/record-single/record-single-error'
 import { RecordSingleHeading } from '../../shared/record-single/record-single-heading'
 import type { RecordSingleProps } from '../../shared/record-single/types'
@@ -150,7 +150,7 @@ export function RecordSingleAgents1({
           value={starters.map((starter) => ({ id: starter, title: starter }))}
           variant="plain"
         />
-        <RecordSingleActivity
+        <RecordGroupActivity
           {...feed}
           collapsible
           entries={

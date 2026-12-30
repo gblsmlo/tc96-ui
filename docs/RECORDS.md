@@ -19,6 +19,7 @@ are in the `core.ts` of each pattern; the behavior and its reasons are in the
 8. RecordDialog
 9. Texts, options and handlers
 10. When the schema does not cover a case
+11. RecordGroupActivity: the activity with a comment field
 
 ## 1. Which pattern to use
 
@@ -50,8 +51,9 @@ source that `tc96 add` copies ([blocks.md](foundations/blocks.md), § 1).
 
 - Installing a block is not a step to use a pattern. `RecordPreview1`
   and `RecordPreview2` are thin wrappers that add default texts.
-- `RecordGroup` has no block. Its ready schemas are in
-  [RECORD_GROUP_SCHEMAS.md](RECORD_GROUP_SCHEMAS.md), to copy into the app.
+- `RecordGroup` has no block for its fields, lists and numbers. Its ready
+  schemas are in [RECORD_GROUP_SCHEMAS.md](RECORD_GROUP_SCHEMAS.md), to copy into
+  the app. The activity of a record is a block, `RecordGroupActivity1` (§ 11).
 - One block serves many records. Another record is another schema, not another
   copy of the block.
 - What to change first in an installed block is `BLOCK-16`: its props, then the
@@ -176,6 +178,11 @@ export function MatterGroup({
 - A badge, in a `badge` field or in a list item, takes a `label` and the `status`
   of `StatusBadge`: `default`, `plan`, `run`, `success`, `warning` or `error`.
   It takes no color.
+- A `tags` field shows its choices as `chips`, as a `count`, or as a `summary`:
+  the names in one button that opens the list. `valueIcon` replaces the tag icon
+  (in a `select`, it shows when the chosen option has no icon),
+  `exclusive: true` in an option makes it stand alone, and `allowEmpty: false`
+  keeps the last choice.
 - `money` is in cents, or `null`. `email` and `phone` hold one value, a string
   or `null`; the phone is in E.164 (`+5511987654321`).
 - A `select` with a long list takes `searchable: true`.
@@ -188,7 +195,9 @@ export function MatterGroup({
 
 A preview schema stacks sections (`display: 'groups'`) or splits them into tabs
 (`display: 'tabs'`). A section is a `group`, with a record group schema, or a
-`slot`, a place for a node of the app.
+`slot`, a place for a node of the app. A slot hides while the record loads; with
+`keepWhileLoading: true` it stays, for a node that draws its own loading state,
+such as an `ActivityFeed`.
 
 ```tsx
 import {
@@ -379,3 +388,90 @@ Take the first row that solves the case.
 | a button at the start of a dialog's footer, such as Back | `footerStart` in `RecordDialogForm` |
 | content that is not a value, such as rich text or an upload | a `slot` in a preview, `children` in a dialog |
 | a look or an option the pattern lacks | open an issue for the pattern; a `className` that restyles its parts breaks with the next version |
+
+## 11. RecordGroupActivity: the activity with a comment field
+
+`RecordGroupActivity` is the group with the comments, the changes and the emails
+of a record. It joins two patterns: `ActivityFeed`, which draws the entries, and
+`Composer`, the field of a comment and of an answer.
+
+| Where | Use |
+|---|---|
+| alone, in a page or a sidebar | the block `record-group-activity-1` |
+| in a tab of a preview | `RecordPreview2` with the `activity` prop |
+| in the page of a record | the `record-single-*` blocks, which already mount it |
+
+It is one component, in `records/shared/record-group/record-group-activity.tsx`,
+and comes with each of these blocks. Another block never imports
+`RecordGroupActivity1` (`BLOCK-03`): it imports the shared component.
+
+### Build it
+
+1. Install it: `tc96 add record-group-activity-1`.
+2. Define the activity with `defineActivity`: the texts, the connectors, the
+   filters, the grouping and the sort. `recordGroupActivity1Schema`, in the
+   `schema-ui.ts` of the block, is the default and the file to edit.
+3. Pass the `entries`, already filtered and sorted. The component does neither:
+   `onValueChange` gives the filters, the grouping and the sort chosen.
+4. Pass `viewer`, who writes, and `people`, who can be mentioned with `@`.
+5. Pass the handlers. A part shows only with its handler.
+
+```tsx
+<RecordGroupActivity1
+  entries={entries}
+  error={isError}
+  onComment={(body) => sendComment(body)}
+  onLoadMore={hasMore ? loadMore : undefined}
+  onReply={(commentId, body) => sendReply(commentId, body)}
+  onRetry={refetch}
+  onValueChange={setView}
+  people={people}
+  pending={isPending}
+  value={view}
+  viewer={{ id: user.id, imageUrl: user.photo, name: user.name }}
+/>
+```
+
+| Prop | Without it |
+|---|---|
+| `onComment` | no comment field |
+| `onReply` | no reply command in the comments |
+| `onLoadMore` | no "See more" button |
+| `people` | no mention button |
+| `seenAt` | no count of what is new |
+
+An entry has one of three kinds:
+
+| `kind` | Shows | Main fields |
+|---|---|---|
+| `comment` | what a person wrote, with its answers in `replies` | `actor`, `body` |
+| `action` | a change in the record, in one sentence | `actor`, `verb`, `subject`, `preposition`, `object` |
+| `connector` | something from another system, such as an email | `connector` and `state`, ids of the schema, `verb`, `object`, `body` |
+
+- `onComment` and `onReply` may return a promise. The field empties at once, and
+  gets the text back when the promise rejects.
+- The texts of the feed are in the `labels` of the schema; the ones of the fields
+  are in the `labels` prop.
+
+### In a preview
+
+The schema keeps the place and the block fills it:
+
+```ts
+{
+  id: 'activity',
+  label: 'Activity',
+  sections: [{ id: 'activity', keepWhileLoading: true, kind: 'slot' }],
+}
+```
+
+`RecordPreview2` takes the props above in `activity`. Its `status` gives the
+loading state.
+
+### In the stories
+
+`recordGroupActivityArgs` and `useRecordGroupActivity`, in
+`apps/storybook/src/blocks/records/shared/record-group-activity.ts`, are the
+example data and its state. A story that shows a `RecordGroupActivity` imports
+them and writes no entries of its own; the pages of a record keep theirs, which
+tell the story of that record.

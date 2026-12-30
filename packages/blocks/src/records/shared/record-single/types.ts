@@ -18,6 +18,8 @@ import type {
 } from '@tc96/patterns/record-group/core'
 import type { RecordPropertiesProps } from '@tc96/patterns/record-properties/core'
 import type { RichTextEditorProps } from '@tc96/patterns/rich-text-editor/rich-text-editor'
+import type { RecordGroupActivityViewer } from '../record-group/record-group-activity'
+import type { RecordGroupActivityLabels } from '../record-group/record-group-activity-labels'
 
 /** What a record page draws: its properties, its groups by id and its activity. */
 export interface RecordSingleSchemas {
@@ -84,44 +86,20 @@ export interface RecordSingleAttentionItem {
   tone?: 'danger' | 'warning'
 }
 
-/** The person who writes the comments. */
-export interface RecordSingleViewer {
-  /** The id of the person in the activity; what they did is never new to them. */
-  id: string
-  imageUrl?: string
-  name: string
-}
-
 /** Texts every record page has, with English defaults. */
-export interface RecordSingleLabels {
+export interface RecordSingleLabels extends RecordGroupActivityLabels {
   /** Title of the group of what waits for the user. */
   attention: string
   /** Badge after that title, from how many rows are pending. */
   attentionCount: (count: number) => string
-  /** Accessible name of the comment field. */
-  comment: string
-  /** Shown under the field when the app rejects the comment; the text stays in it. */
-  commentError: string
-  /** Placeholder of the comment field. */
-  commentPlaceholder: string
-  /** Accessible name of the button that sends the comment. */
-  commentSubmit: string
   /** Description of the error surface. */
   errorDescription: string
   /** Title of the error surface. */
   errorTitle: string
   /** Announced while the record loads. */
   loading: string
-  /** Text of the button that loads more activities. */
-  loadMore: string
-  /** Accessible name of the button that mentions a person. */
-  mention: string
   /** Accessible name of the properties. */
   properties: string
-  /** Placeholder of the field of an answer. */
-  replyPlaceholder: string
-  /** Accessible name of the reply button and of its field, from who wrote the comment. */
-  replyTo: (name: string) => string
   /** Text of the retry button. */
   retry: string
   /** Text of the button that shows every document. */
@@ -264,5 +242,5 @@ export interface RecordSingleProps<
   /** Title of the record. */
   title?: string
   /** Who writes the comments. */
-  viewer?: RecordSingleViewer
+  viewer?: RecordGroupActivityViewer
 }

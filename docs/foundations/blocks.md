@@ -1,7 +1,7 @@
 ---
 title: Blocks
 kind: foundation
-version: 2.10.0
+version: 2.11.0
 description: "What a block is, how it is named, when a new number is born, where it lives, what it promises and what a consumer may change, with the BLOCK-* rules. Read before adding, renaming, splitting or reviewing a block."
 origin: tc96-ui
 local-changes: []
@@ -68,7 +68,8 @@ A name is a group and a number: `Tasks2`, `RecordDialogTasks1`.
   `<subject>-widget` group show only the subject, `Records / Tasks`,
   `Settings / Account`, `Dashboards / Finance`, `Stats / Finance` and
   `Widgets / Finance`, and the story below keeps the full name,
-  `RecordDialogTasks1`.
+  `RecordDialogTasks1`. Every `record-group-<subject>` group shares one page,
+  `Records / Record Group`, with a story per block, `RecordGroupActivity1`.
 - **`BLOCK-06` The name is unique without the category.** When the entity already
   names another group, the new group opens with what it does with that entity:
   `record-dialog-tasks` beside `tasks`, `finance-widget` beside `finance`. The
@@ -185,6 +186,11 @@ is how a fix reaches every app.
   none.
 
 ## 9. History
+
+### 2.11.0
+
+`BLOCK-05` puts every `record-group-<subject>` group on one page, `Record Group`
+(owner, 2026-12-29).
 
 ### 2.10.0
 

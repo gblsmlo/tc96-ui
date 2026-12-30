@@ -85,6 +85,8 @@ test.each<[string, string, string, BlockRule[]]>([
   ['records', 'record-dialog-notes', 'Records/Notes', []],
   ['records', 'record-dialog-notes', 'Records/Record Dialog Notes', ['group']],
   ['records', 'record-properties-notes', 'Records/Notes', []],
+  ['records', 'record-group-notes', 'Records/Record Group', []],
+  ['records', 'record-group-notes', 'Records/Notes', ['group']],
   ['records', 'record-single-notes', 'Records/Notes', []],
   ['records', 'record-single-notes', 'Records/Record Single Notes', ['group']],
   [

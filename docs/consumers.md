@@ -97,7 +97,7 @@ The `blocks` alias only needs to resolve when you install a block. When `helpers
 
 ## Blocks
 
-257 blocks. A block is installed and then edited. It lands in `blocks/<category>/<group>/<block>`, where the group is its name without the number, and is imported from its own folder:
+256 blocks. A block is installed and then edited. It lands in `blocks/<category>/<group>/<block>`, where the group is its name without the number, and is imported from its own folder:
 
 ```bash
 npx @tc96/cli add login-1 jobs-1
@@ -147,10 +147,9 @@ import { Jobs1 } from '@tc96/blocks/application/jobs/jobs-1'
 - `settings-security-1` Privacy Settings
 - `settings-workspace-1` Workspace Settings · `settings-workspace-2` Member Settings · `settings-workspace-3` Home And Private Workspace Settings
 
-### Records (55)
+### Records (54)
 
 - `document-editor-1` Document Editor · `document-editor-2` Wiki Page Editor · `document-editor-3` Contract Review Editor · `document-editor-4` Collaborative Editor · `document-editor-5` AI Writing Assistant Editor
-- `record-activity-1` Record Activity
 - `record-dialog-calendar-1` Calendar Event Dialog
 - `record-dialog-campaigns-1` Campaign Dialog · `record-dialog-campaigns-2` Ad Set Dialog · `record-dialog-campaigns-3` Ad Dialog · `record-dialog-campaigns-4` Lead Form Dialog
 - `record-dialog-contacts-1` Contact Dialog
@@ -161,6 +160,7 @@ import { Jobs1 } from '@tc96/blocks/application/jobs/jobs-1'
 - `record-dialog-legal-1` Legal Matter Dialog
 - `record-dialog-projects-1` Project Dialog · `record-dialog-projects-2` Project Date Change Dialog
 - `record-dialog-tasks-1` Task Dialog With Rows · `record-dialog-tasks-2` Inline Task Dialog
+- `record-group-activity-1` Record Activity
 - `record-preview-1` Stacked Record Preview · `record-preview-2` Tabbed Record Preview · `record-preview-3` Document Preview
 - `record-properties-calendar-1` Calendar Event Properties
 - `record-properties-contacts-1` Contact Properties
@@ -175,7 +175,6 @@ import { Jobs1 } from '@tc96/blocks/application/jobs/jobs-1'
 - `record-single-finance-1` Finance Entry Page · `record-single-finance-2` Payment Page · `record-single-finance-3` Client Money Page
 - `record-single-legal-1` Lawsuit Page
 - `record-single-tasks-1` Task Page
-- `record-summary-1` Record Summary
 
 ### Dashboards (7)
 
