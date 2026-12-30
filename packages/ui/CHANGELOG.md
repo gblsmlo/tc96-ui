@@ -1,5 +1,50 @@
 # @tc96/ui
 
+## 0.44.0
+
+### Minor Changes
+
+- 74936fd: The Auth blocks and the blocks of a record are also in the package: `import { Login6 } from '@tc96/ui/web/blocks/auth'` and `import { RecordDialogTasks1 } from '@tc96/ui/web/blocks/records/record-dialog'`, with `record-group`, `record-preview`, `record-properties` and `record-single` beside it. They come with the package version and need no copy: your app writes only the wrapper with its data, texts and actions. From now on the names, props, labels and schema ids of these blocks are public API. `@tanstack/react-form` becomes a dependency of the package. `tc96 add` still installs them as source, and now also writes the index of `auth`.
+- 1de9293: `Collapsible` takes `expandedFrom`: below that width of its container the panel collapses, and from it up the panel is always shown and the trigger is hidden.
+- 0de0595: The blocks `document-editor-1` to `document-editor-5` are `content-editor-1` to `content-editor-5`, in the Application category: `DocumentEditor1` is `ContentEditor1`, and its types follow. The CLI answers the old names, `rich-text-editor-*` included, with the new ones. Installed copies do not change.
+- 6e8ccdb: `crm-summary-1` enters the catalog, in Summary: the leads waiting for a first contact, the follow-ups of the next days, the open pipeline with the stalled deals and what was won in the month against the goal. The app passes every total ready.
+- 6e8ccdb: `finance-summary-1` enters the catalog, in the new Summary category: the cash balance with its trend, what is to receive with the overdue part, the bills of the next days and the result of the month, side by side. In one column each card collapses to its number, and opens its drawing on demand.
+- a44276a: `finance-widget-19` enters the catalog: the bills of a month on the days they are paid, tied by color to a legend of categories. A wide card writes the bills in each day; a narrow one, or `display="dots"`, draws one dot per category. Hovering, tapping or pressing Enter on a day opens its bills, with amount and category.
+- a44276a: `finance-widget-18` enters the catalog: a month as a grid of days, each marked as positive or negative, with arrows to change the month. A wide card, such as three of four columns, writes the amount in every day and the result of the month beside the title; a narrow one, such as one column, shows the amount of the day a person picks. `showNet={false}` hides the result of the month.
+- 7e95f9a: The calendar and document collections and the first screens of a chat app are also in the package: `Calendar1`, `Documents1` and `Documents2` in `@tc96/ui/web/blocks/data`, and `ChatInit1` to `ChatInit6` in `@tc96/ui/web/blocks/ai-agents/chat-init`. `tc96 add` still installs them as source, and now also writes both indexes.
+
+  `ChatInit6` takes `deadlinesHref`: the alert then links to that page instead of opening the list. The `createdAt` of an activity of `ChatInit5` and `ChatInit6` is optional; without it the row has no time. `RecordDialogDocuments1` and `RecordDialogDocuments2` take `editorLabels`, the texts of the toolbar and of the menus of the editor, which were only in English.
+- 6e8ccdb: `legal-summary-1` and `agents-summary-1` enter the catalog, in Summary: the four numbers of a law office (deadlines, publications, hearings, cases) and of who runs AI agents (requests waiting for a person, runs, success rate, cost). In one column each card collapses to its number, and opens its drawing on demand.
+- 6e8ccdb: `projects-summary-1` and `tasks-summary-1` enter the catalog, in Summary: the four numbers of a project portfolio (projects by health, milestones, hours, cost) and of the tasks of a team (due, blocked, open, completed). The app passes every total ready.
+- 7e95f9a: **Breaking, in `tc96 add`:** `record-dialog-goals-1`, `record-dialog-goals-2`, `record-dialog-projects-1`, `record-dialog-projects-2` and `record-dialog-tasks-2` left the catalog with no new name. Installed copies do not change. The other blocks that changed name or props in this version are in `docs/migrate-to-package.md`.
+- 0de0595: The blocks of a record are also imported by kind: `import { RecordDialogFinance8 } from '@tc96/blocks/records/record-dialog'`, and the same for `records/record-group`, `records/record-preview`, `records/record-properties` and `records/record-single`. `tc96 add` writes each index with the blocks you have installed. The long path of each block still works.
+- 717107b: `TagsProperty`, and a `tags` field of `defineRecordGroup`, `defineRecordPreview`, `defineRecordProperties` and `defineRecordDialog`, take `display: 'summary'`, which writes the choices in one button that opens the list. `valueIcon` (`icon` in `TagsProperty`) replaces the tag icon, an option with `exclusive: true` clears the others, and `allowEmpty: false` keeps the last choice. The list shows the icon of each option. A `select` field takes `valueIcon` too, shown when the chosen option has no icon. A `slot` section of `defineRecordPreview` with `keepWhileLoading: true` stays while the record loads. The vocabulary has the property icons `private`, `public`, `reminders` and `repeat`.
+
+  In the blocks `record-preview-1`, `-2` and `-3`, the tags are a count, the reminders have a bell, the repeat has its arrows and the visibility is a list of choices: Public or Private, which stand alone, or any of Owner, Team and Followers. Its value is now a list: `['public']` in place of `'everyone'`, `['team']` in place of `'team'` and `['owner']` in place of `'owners'`.
+
+  The activity tab of `record-preview-2` is now the `Activity` pattern with a comment field, filled by the new prop `activity`. It was a list group: `value.activity` and `groups.activity` are no longer read, and `activityRecordGroupSchema` left the block.
+
+  The new block `record-group-activity-1` is the activity of a record with comments, answers, filters and a comment field. The record pages, `record-preview-2` and the new block mount the same component, `RecordGroupActivity`. It takes the place of `record-activity-1`, which left the catalog: the CLI answers the old name with the new one.
+
+  The block `record-summary-1` left the catalog with no new name: use `RecordGroupView` with a `fields` schema. Installed copies do not change.
+- 0de0595: `defineRecordProperties` and `defineRecordDialog` take `multiple: true` in an `email` or a `phone`, which then holds a list, and `display: 'choices'` in a `select`, which shows its options as buttons. `RecordDialogForm` takes `onCreateOption`, by property id: a `searchable` select gets a command that creates an option from the searched text, and the form picks it. `count` of `RecordGroupView` takes a text. `RecordGroupSubgroup` and a section of a list schema take `collapsible: false`, which leaves them open with no chevron.
+
+  The new block `record-group-properties-1` is the properties of a record as a group with a title, with a schema per subject.
+
+  The grid of properties at the top of a record page has a block per subject, with the schema of that page: `record-properties-agents-1`, `-campaigns-1`, `-finance-1` and `-tasks-1` are new, and the properties of `-contacts-1`, `-leads-1` and `-legal-1` changed (`docs/migrate-to-package.md`).
+
+  In `defineRecordProperties`, `copyable` also works in an `email` and in a `phone`, `link: true` ends a `text` with a button that opens the address, and `hideEmpty: true` leaves an empty property out of `RecordProperties`. The text labels of the properties have `open`. The count of tags is in lower case and never truncates. The vocabulary has eight more property names: `company`, `email`, `end`, `phone`, `source`, `taxId`, `team` and `updatedAt`; an app that writes its own `VocabularyLabels` adds them.
+
+  The new blocks `record-group-schedule-1`, `record-group-info-1`, `record-group-files-1`, `record-group-contact-1` and `record-group-associations-1` are the schedule of a record, its data (ID, dates and who created it), its documents, its contact and its associations: contacts, tasks and appointments. The group `associations` takes the place of `contact` and `related` in `record-single-crm-1` and of `people` in `record-single-contacts-2`. In the record pages, the icons of the contact and of the people have no frame.
+
+  The blocks `record-dialog-leads-1`, `-contacts-1`, `-finance-8` and `-finance-9` are built from a schema, so their props changed: `docs/migrate-to-package.md` has the new names. Installed copies do not change.
+
+  The record previews and the record pages share one schema per group. In the group of the record, `createdBy` is a person: pass its id in the value and the people in the options. In the group of a lawsuit, `claimAmount` is money in cents, `instance` is a choice and `jurisdiction` left it.
+
+  In the Storybook, the blocks of a record are on five pages: Record Group, Record Properties, Record Preview, Record Dialog and Record Single.
+- 6e8ccdb: The blocks of Summary are built from a schema: `defineSummary` declares the numbers and their texts, and the app passes one ready `value` per number. `tc96 add` also writes the index of the category with the blocks you installed, so they are imported as `import { LegalSummary1 } from '@tc96/blocks/summary'`.
+- 976df1d: The task collections are also in the package: `import { Tasks1, tasks1Definition, tasks1Parts } from '@tc96/ui/web/blocks/data'`, with `Tasks2` and the types of a task beside them. Your app extends the definition and the parts, and needs no copy. `tc96 add` still installs them as source, and now also writes the index of `data`, with the calendars, documents and tasks installed.
+
 ## 0.43.0
 
 ### Minor Changes
