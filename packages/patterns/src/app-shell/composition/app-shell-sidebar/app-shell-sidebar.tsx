@@ -8,6 +8,7 @@ import {
   SidebarHeader,
   SidebarRail,
 } from '@tc96/primitives/sidebar'
+import { Text } from '@tc96/primitives/text'
 import type { ReactElement, ReactNode } from 'react'
 import { useAppShellContext } from '../../store/app-shell-context'
 
@@ -106,7 +107,17 @@ export interface AppShellSidebarTitleProps {
 export function AppShellSidebarTitle({
   children,
 }: Readonly<AppShellSidebarTitleProps>): ReactElement {
-  return <h2 className="truncate px-2 font-medium text-base">{children}</h2>
+  return (
+    <Text
+      className="px-2"
+      foreground="inherit"
+      render={<h2 />}
+      truncate
+      weight="medium"
+    >
+      {children}
+    </Text>
+  )
 }
 
 export interface AppShellSidebarContentProps {

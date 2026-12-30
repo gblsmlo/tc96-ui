@@ -1,17 +1,10 @@
 'use client'
 
-import { CaretUpDownIcon } from '@phosphor-icons/react'
 import { Avatar, AvatarFallback, AvatarImage } from '@tc96/primitives/avatar'
 import { getInitials } from '@tc96/core/helpers/initials'
-import { Menu, MenuPopup, MenuTrigger } from '@tc96/primitives/menu'
-import {
-  SidebarMenu,
-  SidebarMenuButton,
-  SidebarMenuItem,
-  useSidebar,
-} from '@tc96/primitives/sidebar'
 import type { ReactElement } from 'react'
 import { HeaderAccountItems } from '../../../header-shared/components/header-account-items'
+import { ShellIdentityMenu } from '../../components/shell-identity'
 import type { ShellAction, ShellTheme, ShellUser } from '../../core'
 import { useAppShellContext } from '../../store/app-shell-context'
 
@@ -61,47 +54,24 @@ export function AppShellUserMenu({
   userActions,
 }: Readonly<AppShellUserMenuProps>): ReactElement {
   const { labels } = useAppShellContext('AppShellUserMenu')
-  const { isMobile } = useSidebar()
   return (
-    <SidebarMenu>
-      <SidebarMenuItem>
-        <Menu>
-          <MenuTrigger
-            render={
-              <SidebarMenuButton
-                className={compact ? 'h-8 p-0' : undefined}
-                size="lg"
-                tooltip={
-                  compact
-                    ? { children: labels.account, hidden: false }
-                    : labels.account
-                }
-              />
-            }
-          >
-            <UserAvatar user={user} />
-            <span className="grid flex-1 text-start text-sm leading-tight">
-              <span className="truncate font-medium">{user.name}</span>
-              <span className="truncate text-xs">{user.email}</span>
-            </span>
-            <CaretUpDownIcon aria-hidden="true" className="ms-auto" />
-          </MenuTrigger>
-          <MenuPopup
-            align="end"
-            className="min-w-56"
-            side={isMobile ? 'bottom' : 'right'}
-          >
-            <HeaderAccountItems
-              actions={userActions}
-              heading={labels.account}
-              labels={labels}
-              onSignOut={onSignOut}
-              onThemeChange={onThemeChange}
-              theme={theme}
-            />
-          </MenuPopup>
-        </Menu>
-      </SidebarMenuItem>
-    </SidebarMenu>
+    <ShellIdentityMenu
+      align="end"
+      compact={compact}
+      compactHint={labels.account}
+      detail={user.email}
+      hint={labels.account}
+      media={<UserAvatar user={user} />}
+      name={user.name}
+    >
+      <HeaderAccountItems
+        actions={userActions}
+        heading={labels.account}
+        labels={labels}
+        onSignOut={onSignOut}
+        onThemeChange={onThemeChange}
+        theme={theme}
+      />
+    </ShellIdentityMenu>
   )
 }

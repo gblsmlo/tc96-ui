@@ -10,6 +10,7 @@ The frame of an application ([ADR 0017](../../../../.specs/adr/0017-app-shell-pa
 | `composition/app-shell-sidebar/` | `AppShellSidebar`, its header, title, content and footer, and the `rail` and `panel` columns |
 | `composition/app-shell-main/` | `AppShellMain`, its header with the breadcrumb, body and footer |
 | `composition/app-shell-<part>/` | one ready part each: navigation, search, workspace switcher, user menu, back button, notifications, page actions, projects, usage, sections |
+| `components/shell-identity.tsx` | internal: the avatar or logo with a name and a detail, alone or as the button of a menu, for the user menu and the workspace switcher |
 | `store/` | the context the parts read; a part outside an `AppShell` throws, except `AppShellPageActions` |
 | `lib/resolve-shell-location.ts` | `resolveShellLocation`: the active items and the breadcrumb, from the navigation and the path of the address |
 | `core.ts` | the `Shell*` types, the English labels and `toShellRoutes`, with `core.test.ts` |

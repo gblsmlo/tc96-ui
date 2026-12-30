@@ -1,6 +1,7 @@
 'use client'
 
 import { Gauge } from '@tc96/primitives/gauge'
+import { Text } from '@tc96/primitives/text'
 import { type ReactElement, useId } from 'react'
 import type { ShellUsage } from '../../core'
 
@@ -19,19 +20,23 @@ export function AppShellUsage({
   return (
     <div className="flex flex-col gap-2 rounded-lg bg-sidebar-accent p-3 text-sidebar-accent-foreground group-data-[collapsible=icon]:hidden">
       <div className="flex flex-col gap-2">
-        <span className="font-medium text-xs" id={labelId}>
+        <Text foreground="inherit" id={labelId} size="xs" weight="medium">
           {usage.label}
-        </span>
+        </Text>
         <Gauge
           aria-labelledby={labelId}
           getAriaValueText={() => usage.valueLabel}
           max={usage.max}
           value={usage.value}
         />
-        <span className="text-xs tabular-nums">{usage.valueLabel}</span>
+        <Text className="tabular-nums" foreground="inherit" size="xs">
+          {usage.valueLabel}
+        </Text>
       </div>
       {usage.description ? (
-        <p className="text-xs">{usage.description}</p>
+        <Text foreground="inherit" render={<p />} size="xs">
+          {usage.description}
+        </Text>
       ) : null}
       {usage.action}
     </div>
