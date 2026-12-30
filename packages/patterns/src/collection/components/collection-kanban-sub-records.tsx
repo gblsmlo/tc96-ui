@@ -3,31 +3,31 @@
 import { ListChecksIcon } from '@phosphor-icons/react'
 import { Menu, MenuItem, MenuPopup, MenuTrigger } from '@tc96/primitives/menu'
 import { type ReactNode, useState } from 'react'
-import { Checklist } from '../../checklist/composition/checklist/checklist'
 import type { ChecklistItem } from '../../checklist/types'
 import {
   KanbanCardActionButton,
   KanbanCardControl,
 } from '../../kanban-card/components/kanban-card'
-import { RecordDialog } from '../../record-dialog/composition/record-dialog/record-dialog'
-import {
-  CollectionSubRecordCreateDialog,
-  type CollectionSubRecordCreateTexts,
-  type CollectionSubRecordDraft,
-  type CollectionSubRecordField,
-  type CollectionSubRecordFieldRenderer,
+import { onDemand, useOnDemand } from '../../layout-shared/hooks/use-on-demand'
+import { subRecordCreateDialog } from './sub-record-create-dialog-part'
+import type {
+  CollectionSubRecordCreateTexts,
+  CollectionSubRecordDraft,
+  CollectionSubRecordField,
+  CollectionSubRecordFieldRenderer,
 } from './collection-sub-record-create-dialog'
+import type { CollectionSubRecordListTexts } from './collection-sub-record-list-dialog'
 
-export interface CollectionKanbanSubRecordsTexts extends CollectionSubRecordCreateTexts {
-  readonly addSubRecord: string
-  readonly draftCompleted: string
-  readonly draftTitle: string
-  readonly openRecord: (label: string) => string
-  readonly progress: (completed: number, total: number) => string
+export interface CollectionKanbanSubRecordsTexts
+  extends CollectionSubRecordCreateTexts, CollectionSubRecordListTexts {
   readonly viewSubRecords: string
 }
 
-const ignore = () => undefined
+const subRecordListDialog = onDemand(() =>
+  import('./collection-sub-record-list-dialog').then(
+    (module) => module.CollectionSubRecordListDialog,
+  ),
+)
 
 export function CollectionKanbanSubRecords({
   countsCompleted,
@@ -55,17 +55,25 @@ export function CollectionKanbanSubRecords({
   texts: CollectionKanbanSubRecordsTexts
 }>): ReactNode {
   const [dialog, setDialog] = useState<'create' | 'view' | null>(null)
-  const [itemDraft, setItemDraft] = useState('')
+  const CreateDialog = useOnDemand(subRecordCreateDialog)
+  const ListDialog = useOnDemand(subRecordListDialog)
   const done = items.filter((item) => item.completed).length
 
-  const close = () => {
-    setDialog(null)
-    setItemDraft('')
+  const request = () => {
+    subRecordCreateDialog.request()
+    subRecordListDialog.request()
+  }
+  const changeOpen = (open: boolean) => {
+    if (!open) setDialog(null)
   }
 
   return (
     <KanbanCardControl data-slot="collection-kanban-sub-records">
-      <Menu>
+      <Menu
+        onOpenChange={(open) => {
+          if (open) request()
+        }}
+      >
         <MenuTrigger render={<KanbanCardActionButton aria-label={label} />}>
           <ListChecksIcon aria-hidden="true" className="size-3.5" />
           <span className="tabular-nums">
@@ -81,51 +89,30 @@ export function CollectionKanbanSubRecords({
           </MenuItem>
         </MenuPopup>
       </Menu>
-      <RecordDialog
-        closeLabel={texts.close}
-        onOpenChange={(open) => {
-          if (!open) close()
-        }}
-        onSubmit={() => true}
-        open={dialog === 'view'}
-        submitLabel={texts.close}
-        title={parentLabel}
-      >
-        <Checklist
-          ariaLabel={label}
+      {ListDialog === null ? null : (
+        <ListDialog
           items={items}
-          labels={{
-            draftCompleted: texts.draftCompleted,
-            draftTitle: texts.draftTitle,
-            openItem: texts.openRecord,
-            progress: texts.progress,
-          }}
-          newItemPlaceholder={texts.addSubRecord}
-          newItemTitle={itemDraft}
-          onCreate={(created, completed) => {
-            onQuickCreate(created, completed)
-            setItemDraft('')
-          }}
-          onItemClick={(item) => onOpen(item.id)}
-          onItemCompletionChange={onCompletedChange ?? ignore}
-          onItemMove={ignore}
-          onItemRename={ignore}
-          onNewItemTitleChange={setItemDraft}
-          readOnly={onCompletedChange === undefined}
-          variant="plain"
+          label={label}
+          onCompletedChange={onCompletedChange}
+          onOpen={onOpen}
+          onOpenChange={changeOpen}
+          onQuickCreate={onQuickCreate}
+          open={dialog === 'view'}
+          parentLabel={parentLabel}
+          texts={texts}
         />
-      </RecordDialog>
-      <CollectionSubRecordCreateDialog
-        createFields={createFields}
-        onCreate={onCreate}
-        onOpenChange={(open) => {
-          if (!open) close()
-        }}
-        open={dialog === 'create'}
-        parentLabel={parentLabel}
-        renderField={renderField}
-        texts={texts}
-      />
+      )}
+      {CreateDialog === null ? null : (
+        <CreateDialog
+          createFields={createFields}
+          onCreate={onCreate}
+          onOpenChange={changeOpen}
+          open={dialog === 'create'}
+          parentLabel={parentLabel}
+          renderField={renderField}
+          texts={texts}
+        />
+      )}
     </KanbanCardControl>
   )
 }

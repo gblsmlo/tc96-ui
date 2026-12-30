@@ -24,6 +24,7 @@ import {
   type SelectionActionsProp,
 } from '../../../layout-shared/components/selection-actions'
 import { useLatestCallback } from '../../../layout-shared/hooks/use-latest-callback'
+import { useOnDemand } from '../../../layout-shared/hooks/use-on-demand'
 import { projectCollection } from '../../../layout-shared/lib/project-collection'
 import {
   ListViewHeader,
@@ -48,11 +49,11 @@ import {
   collectionMarksOf,
 } from '../../components/collection-marks'
 import { CollectionRowMenu } from '../../components/collection-row-menu'
+import { subRecordCreateDialog } from '../../components/sub-record-create-dialog-part'
 import { CollectionSelectionBar } from '../../components/collection-selection-bar'
-import {
-  CollectionSubRecordCreateDialog,
-  type CollectionSubRecordDraft,
-  type CollectionSubRecordFieldRenderer,
+import type {
+  CollectionSubRecordDraft,
+  CollectionSubRecordFieldRenderer,
 } from '../../components/collection-sub-record-create-dialog'
 import { CollectionHeaderToolbar } from '../../components/collection-toolbar'
 import { useCollectionState } from '../../hooks/use-collection-state'
@@ -719,6 +720,7 @@ export function Collection<
   )
   const [subRecordParent, setSubRecordParent] =
     useState<CollectionRow<D> | null>(null)
+  const SubRecordDialog = useOnDemand(subRecordCreateDialog)
   const subRecordCreationOf = useLatestCallback((record: CollectionRow<D>) => {
     const id = String(recordField(record, keyField))
     const draftOf = (values: Readonly<Record<string, unknown>>) =>
@@ -1095,7 +1097,10 @@ export function Collection<
             onCreateSubRecord={
               definition.record.subRecords?.create === undefined
                 ? undefined
-                : (record) => setSubRecordParent(record as CollectionRow<D>)
+                : (record) => {
+                    subRecordCreateDialog.request()
+                    setSubRecordParent(record as CollectionRow<D>)
+                  }
             }
             records={records}
             reloading={pending && records.length > 0}
@@ -1415,8 +1420,8 @@ export function Collection<
           </div>
         )}
       </CollectionFrameBody>
-      {subRecordCreation === null ? null : (
-        <CollectionSubRecordCreateDialog
+      {subRecordCreation === null || SubRecordDialog === null ? null : (
+        <SubRecordDialog
           createFields={createFields}
           onCreate={(draft) => {
             subRecordCreation.onCreate(draft)
