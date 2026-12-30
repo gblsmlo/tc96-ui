@@ -198,16 +198,16 @@ Import them by kind, whatever the subject: `import { RecordDialogFinance8, Recor
 - `record-properties-legal-1` Legal Case Properties
 - `record-properties-projects-1` Project Properties
 - `record-properties-tasks-1` Task Properties
-- `record-single-agents-1` Agent Page
+- `record-single-agent-1` Agent Page
 - `record-single-calendar-1` Appointment Page
-- `record-single-campaigns-1` Campaign Page
-- `record-single-contacts-1` Person Page · `record-single-contacts-2` Company Page
+- `record-single-campaign-1` Campaign Page
+- `record-single-contact-1` Person Page · `record-single-contact-2` Company Page
 - `record-single-contract-1` Contract Page
 - `record-single-crm-1` CRM Record Page · `record-single-crm-2` Sales Account Page · `record-single-crm-3` Sales Contact Page · `record-single-crm-4` Opportunity Page
 - `record-single-document-1` Note Page
 - `record-single-finance-1` Finance Entry Page · `record-single-finance-2` Payment Page · `record-single-finance-3` Client Money Page
 - `record-single-legal-1` Lawsuit Page · `record-single-legal-2` Case Page
-- `record-single-tasks-1` Task Page
+- `record-single-task-1` Task Page
 
 ### Dashboards (7)
 

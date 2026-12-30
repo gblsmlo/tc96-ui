@@ -235,6 +235,11 @@ A block you already installed keeps working: nothing in your repository changes.
 | `timeline-3` | `approval-1` |
 | `timeline-4` | `record-group-activity-1` |
 | `record-activity-1` | `record-group-activity-1` |
+| `record-single-agents-1` | `record-single-agent-1` |
+| `record-single-campaigns-1` | `record-single-campaign-1` |
+| `record-single-contacts-1` | `record-single-contact-1` |
+| `record-single-contacts-2` | `record-single-contact-2` |
+| `record-single-tasks-1` | `record-single-task-1` |
 
 - `card-*` and `list-*` were named after a layout. Four of them repeated another block and point to it: `card-2`, `card-4`, `list-3` and `list-4`. The texts and props of the new block are its own.
 - `record-properties-contacts-1`, `-leads-1` and `-legal-1` have the properties of the page of the same record. Contact: `taxId` is new, `company` is a choice, and `owner` and `createdAt` left. Lead: `phone` is new, `amount` is money in cents, `origin` is `source`, and `status` and `createdAt` left. Legal: `plaintiff`, `defendant` and `contract` take the place of `lawsuit`, `client` and `dueDate`. To keep the old properties, pass them in `schema`. Installed copies do not change.
@@ -244,7 +249,7 @@ A block you already installed keeps working: nothing in your repository changes.
   - Contact: `name` is `title`; `company`, `role`, `document` and `documentType` are `null` when empty. To let the person write a new company or job title, pass `onCreateOption`, which returns the value of the new option.
   - Expense: `shared` is `owner`, `mine` or `house`. The currency is in the title of the schema.
   - Expense and agreement: the save no longer returns `true` or `false`. Reject to keep the dialog open; its message shows.
-- The group `associations` takes the place of `contact` and `related` in `record-single-crm-1`, and of `people` in `record-single-contacts-2`: put each person in `groups.associations` with `section: 'contacts'`, beside the tasks (`tasks`) and the appointments (`appointments`). `onAdd` receives `associations` and the kind. Installed copies do not change.
+- The group `associations` takes the place of `contact` and `related` in `record-single-crm-1`, and of `people` in `record-single-contact-2`: put each person in `groups.associations` with `section: 'contacts'`, beside the tasks (`tasks`) and the appointments (`appointments`). `onAdd` receives `associations` and the kind. Installed copies do not change.
 - `record-activity-1` (`timeline-1` before) is `record-group-activity-1`, with comments, answers, filters and a comment field. `events` is `entries`, where an event is an entry of `kind: 'action'` with `at` in ISO 8601 in place of `time`. It has no attachments and no status per event: build those with `ActivityGroup` and `ActivityItem` of `@tc96/ui`. Installed copies do not change.
 - `timeline-4` was the activity of `timeline-1` in a side panel: put `record-group-activity-1` in a `Sheet`. `onboarding-2` and `onboarding-3` were the steps of `onboarding-1` in a card and in a dialog.
 - The dashboards take `lowerIsBetter` in each item of `kpis`, not `trend`, and their labels have `firstPage`, `lastPage` and `trend`, not `pageOf`.
@@ -256,6 +261,7 @@ A block you already installed keeps working: nothing in your repository changes.
 - To move data: split each contact by `kind`, the people to `crm-1` and the companies to `crm-4`, and fill `company` in each lead. An installed copy of these blocks does not change until you install it again.
 - Every layout of a data block keeps its own grouping: a table with none has none again after the board. `state.groupBy` is the grouping of the layout on screen and `state.layoutGroupBy` keeps the others, so store both with the state.
 - The search of the data blocks reports `search` on submit and when emptied, not on every keystroke.
+- The page of one record is in the singular: `record-single-agents-1`, `-campaigns-1`, `-contacts-1`, `-contacts-2` and `-tasks-1` are `record-single-agent-1`, `-campaign-1`, `-contact-1`, `-contact-2` and `-task-1`. The component, its types, its labels and its schemas follow the name: `RecordSingleContacts1` is `RecordSingleContact1`. Nothing else changed.
 - `document-editor-1` to `-5` are `content-editor-1` to `-5`, in Application. The component, its types and its folder follow the name: `DocumentEditor1` is `ContentEditor1`, in `application/content-editor/content-editor-1`. Nothing else changed.
 - `content-editor-4` has no replay button: `replay` left its labels and the `room` it takes. The room of `createLocalRoom` still has `replay()`.
 - An item with several new names was one block with several screens. Install the ones you use.

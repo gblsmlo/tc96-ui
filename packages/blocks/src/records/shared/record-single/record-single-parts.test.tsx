@@ -7,8 +7,8 @@ const { cleanup, fireEvent, render, screen, within } =
 const clipboard = await import('@tc96/core/helpers/clipboard')
 const { RecordSingleCrm1 } =
   await import('../../record-single-crm/record-single-crm-1')
-const { RecordSingleContacts2 } =
-  await import('../../record-single-contacts/record-single-contacts-2')
+const { RecordSingleContact2 } =
+  await import('../../record-single-contact/record-single-contact-2')
 
 afterEach(cleanup)
 
@@ -47,10 +47,10 @@ test('only the groups the app lists have an add button', () => {
       screen.queryByRole('button', { name }),
     )
   const page = { onAdd: mock(), title: 'Example Foods' }
-  const { rerender } = render(<RecordSingleContacts2 {...page} />)
+  const { rerender } = render(<RecordSingleContact2 {...page} />)
   expect(adds()).toEqual(['New association', 'New document', 'New lead'])
 
-  rerender(<RecordSingleContacts2 {...page} addableGroups={['documents']} />)
+  rerender(<RecordSingleContact2 {...page} addableGroups={['documents']} />)
   expect(adds()).toEqual(['New document'])
 })
 
@@ -83,7 +83,7 @@ test('a masked property copies the whole value the app gives', () => {
       id === 'taxId' ? '12.345.678/0001-95' : undefined,
     )
     render(
-      <RecordSingleContacts2
+      <RecordSingleContact2
         properties={{
           email: 'ana@example.com',
           owner: null,
