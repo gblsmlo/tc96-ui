@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs'
 import ts from 'typescript'
+import type { blockIndexes } from '../packages/registry/src/block-index'
 import { manifestPath, type UiManifest, uiSourcePath } from './coss'
 
 export const uiPackageRoot = 'packages/ui'
@@ -12,6 +13,7 @@ export const bundledPackages = [
   'utils',
   'primitives',
   'patterns',
+  'blocks',
   'native',
   'themes',
   'tokens',
@@ -62,6 +64,25 @@ export function patternEntries(): Record<string, string> {
   return entries
 }
 
+/** The block indexes the package publishes, by category or by kind (ADR 0044). */
+export const publishedBlocks = [
+  'auth',
+  'records/record-dialog',
+  'records/record-group',
+  'records/record-preview',
+  'records/record-properties',
+  'records/record-single',
+] as const satisfies readonly (typeof blockIndexes)[number][]
+
+export function blockEntries(): Record<string, string> {
+  return Object.fromEntries(
+    publishedBlocks.map((index) => [
+      `web/blocks/${index}`,
+      `packages/blocks/src/${index}/index.ts`,
+    ]),
+  )
+}
+
 /** The import specifier of a primitive entry's source, as the workspace resolves it. */
 export function primitiveSpecifier(source: string) {
   const path = source
@@ -91,6 +112,7 @@ export function uiEntries(): Record<string, string> {
     'web/index': webBarrelPath,
     ...primitiveEntries(),
     ...patternEntries(),
+    ...blockEntries(),
   }
 }
 

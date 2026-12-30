@@ -1,6 +1,6 @@
 # AGENTS.md
 
-UI library in a Bun monorepo: `@tc96/ui` (tokens, core and web entries) and the `@tc96/cli` that installs blocks and themes as source with `tc96 add`.
+UI library in a Bun monorepo: `@tc96/ui` (tokens, core and web entries, with the Auth and Records blocks) and the `@tc96/cli` that installs blocks and themes as source with `tc96 add`.
 
 ## Before you create or change anything
 1. Read this file, then the `AGENTS.md` of every folder you will touch (`packages/blocks/src/AGENTS.md`, `packages/patterns/src/<pattern>/AGENTS.md`), its Invariants and Guardrails included.

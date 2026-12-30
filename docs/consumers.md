@@ -97,7 +97,25 @@ The `blocks` alias only needs to resolve when you install a block. When `helpers
 
 ## Blocks
 
-264 blocks. A block is installed and then edited. It lands in `blocks/<category>/<group>/<block>`, where the group is its name without the number, and is imported from its own folder:
+264 blocks, delivered in two ways.
+
+### From the package
+
+The Auth blocks and the blocks of a record are also in `@tc96/ui`, one import per kind. They are not copied, so there is no file to edit:
+
+```tsx
+import { Login6 } from '@tc96/ui/web/blocks/auth'
+import { RecordDialogTasks1 } from '@tc96/ui/web/blocks/records/record-dialog'
+```
+
+- **Write one wrapper per use, in the feature.** It lives in `features/<capability>/components`, takes the data of the capability and gives the block its props, its texts (`labels`) and its `schema`. A second capability uses that wrapper through the door of the first feature.
+- **What the block does not offer** is a prop to ask for here. Until it arrives, compose the patterns of `@tc96/ui/web`; do not copy the block.
+- **The names are public API.** A renamed block, prop, label or schema id is a breaking change, with a line in [Migrate to the package](./migrate-to-package.md).
+- **Your bundle keeps only what you import.** Split by route, and point an `import()` at a file of yours or at the index of the kind. Do not group all of `node_modules` in one `vendor` chunk: it brings to the first screen what was on demand.
+
+### As source
+
+Every block can be installed and then edited. It lands in `blocks/<category>/<group>/<block>`, where the group is its name without the number, and is imported from its own folder:
 
 ```bash
 npx @tc96/cli add login-1 jobs-1

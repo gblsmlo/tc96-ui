@@ -6,9 +6,11 @@
 The rules are in [foundations/blocks.md](foundations/blocks.md) (`BLOCK-*`),
 decided in [ADR 0019](../.specs/adr/0019-blocks-foundation.md),
 [ADR 0023](../.specs/adr/0023-blocks-catalog-structure.md),
-[ADR 0024](../.specs/adr/0024-block-groups-name-a-subject.md) and
-[ADR 0038](../.specs/adr/0038-blocks-receive-ready-values.md). This map holds what
-belongs to this project: the categories and the open exceptions.
+[ADR 0024](../.specs/adr/0024-block-groups-name-a-subject.md),
+[ADR 0038](../.specs/adr/0038-blocks-receive-ready-values.md) and
+[ADR 0044](../.specs/adr/0044-blocks-as-a-dependency.md). This map holds what
+belongs to this project: the categories, which of them are published, and the
+open exceptions.
 Whether a new piece is a block at all:
 [architecture/layer-decision-map.md](architecture/layer-decision-map.md).
 
@@ -35,6 +37,14 @@ true:
 | Application | `application` | any other part of a page of the app, such as the editor of a text |
 
 Charts, Solutions and eCommerce are planned and enter with their first block.
+
+## Published categories
+
+`BLOCK-29`, `BLOCK-30`. Auth and Records are in `@tc96/ui`, as
+`@tc96/ui/web/blocks/auth` and `@tc96/ui/web/blocks/records/<kind>`. The list is
+`publishedBlocks` in `scripts/ui-package.ts`. `tc96 add` also installs them while
+the pilot of [the plan](../.specs/blocks-package/plan.md) lasts, and it is the only
+way to get the other categories.
 
 ## Domains
 
