@@ -82,6 +82,10 @@ export const BodyTakesTheWidthOfAnAbsentSidebar = meta.story({
     await expect(box(canvasElement, 'page-frame-header').width).toBe(
       frame.width,
     )
+
+    const page = box(canvasElement, 'single-shell')
+    await expect(frame.width).toBe(672)
+    await expect(frame.left - page.left).toBe(page.right - frame.right)
   },
 })
 

@@ -1,5 +1,6 @@
 import { Card } from '@tc96/primitives/card'
 import { Gauge } from '@tc96/primitives/gauge'
+import { IconFrame } from '@tc96/primitives/icon-frame'
 import { cn } from '@tc96/utils'
 import { type ReactElement, useId } from 'react'
 import type { RecordGroupMetricProps } from '../../core'
@@ -9,6 +10,7 @@ import { recordGroupMetricShellClassName } from '../../lib/variants'
 export function RecordGroupMetric({
   className,
   icon: Icon,
+  iconVariant = 'plain',
   label,
   progress,
   target,
@@ -23,7 +25,12 @@ export function RecordGroupMetric({
           <span className="min-w-0 truncate" id={labelId}>
             {label}
           </span>
-          {Icon ? (
+          {Icon && iconVariant === 'frame' ? (
+            <IconFrame className="bg-background" shape="rounded" size="xs">
+              <Icon aria-hidden="true" />
+            </IconFrame>
+          ) : null}
+          {Icon && iconVariant === 'plain' ? (
             <Icon aria-hidden="true" className="size-4 shrink-0" />
           ) : null}
         </dt>

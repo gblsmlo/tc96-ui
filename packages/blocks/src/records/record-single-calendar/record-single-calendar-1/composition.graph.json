@@ -1,0 +1,197 @@
+{
+  "block": "records/record-single-calendar/record-single-calendar-1",
+  "domains": ["shared"],
+  "nodes": [
+    {
+      "id": "RecordSingleCalendar1",
+      "from": "@tc96/blocks/records/record-single-calendar/record-single-calendar-1"
+    },
+    {
+      "id": "StateSurface",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "Button",
+      "from": "@tc96/primitives/button"
+    },
+    {
+      "id": "SingleShell",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "RecordGroupView",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "ActivityFeed",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "Text",
+      "from": "@tc96/primitives/text"
+    },
+    {
+      "id": "Skeleton",
+      "from": "@tc96/primitives/skeleton"
+    },
+    {
+      "id": "Separator",
+      "from": "@tc96/primitives/separator"
+    },
+    {
+      "id": "RecordProperties",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "RecordGroup",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "RecordGroupItem",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "RecordGroupActionMenu",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "ActivityComposer",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "Avatar",
+      "from": "@tc96/primitives/avatar"
+    },
+    {
+      "id": "Composer",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "SingleShellSections",
+      "from": "@tc96/patterns"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "RecordSingleCalendar1",
+      "child": "StateSurface",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "StateSurface",
+      "child": "Button",
+      "slot": "actions",
+      "cardinality": "one"
+    },
+    {
+      "parent": "RecordSingleCalendar1",
+      "child": "SingleShell",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SingleShell",
+      "child": "Text",
+      "slot": "header",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SingleShell",
+      "child": "Skeleton",
+      "slot": "header",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SingleShell",
+      "child": "RecordProperties",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SingleShell",
+      "child": "Separator",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SingleShell",
+      "child": "RecordGroup",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "RecordGroup",
+      "child": "RecordGroupItem",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "RecordGroupItem",
+      "child": "RecordGroupActionMenu",
+      "slot": "trailing",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SingleShell",
+      "child": "RecordGroupView",
+      "slot": "sidebar",
+      "cardinality": "many"
+    },
+    {
+      "parent": "SingleShell",
+      "child": "ActivityFeed",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "ActivityFeed",
+      "child": "ActivityComposer",
+      "slot": "composer",
+      "cardinality": "one"
+    },
+    {
+      "parent": "ActivityComposer",
+      "child": "Avatar",
+      "slot": "leading",
+      "cardinality": "one"
+    },
+    {
+      "parent": "ActivityComposer",
+      "child": "Composer",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Composer",
+      "child": "Button",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "ActivityFeed",
+      "child": "Button",
+      "slot": "footer",
+      "cardinality": "one"
+    },
+    {
+      "parent": "RecordGroupView",
+      "child": "Button",
+      "slot": "footer",
+      "cardinality": "many"
+    },
+    {
+      "parent": "SingleShell",
+      "child": "RecordGroupActionMenu",
+      "slot": "header",
+      "cardinality": "one"
+    },
+    {
+      "parent": "SingleShell",
+      "child": "SingleShellSections",
+      "slot": "children",
+      "cardinality": "one"
+    }
+  ],
+  "reference": "blocks-records-record-single--record-single-calendar-1"
+}

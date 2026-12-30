@@ -28,7 +28,7 @@ export interface SingleShellProps {
 
 /**
  * The page of one record: a header, the body and an optional sidebar, inside a centered container. It is an `article` that takes the height its parent leaves, so it needs no element around it.
- * The container takes 80% of its parent, between 73.5rem and 90rem, and the body stays at most `max-w-2xl` wide so its lines stay readable, at least 40px from the sidebar.
+ * The container takes 80% of its parent, between 73.5rem and 90rem, and the body stays at most `max-w-2xl` wide so its lines stay readable, at least 40px from the sidebar. Without a sidebar the header and the body are one centered column of that width.
  * Mount it in the app shell with `padded={false}`. With `scrollArea={false}` the body and the sidebar scroll and the header stays; with the default scroll area the whole page scrolls.
  */
 export function SingleShell({
@@ -52,7 +52,7 @@ export function SingleShell({
       data-slot="single-shell"
     >
       <PageFrame
-        className="gap-x-10"
+        className={cn('gap-x-10', !sidebar && 'mx-auto w-full max-w-2xl')}
         footer={footer}
         header={<div className="flex flex-col gap-4">{header}</div>}
         headerSpan={headerSpan}

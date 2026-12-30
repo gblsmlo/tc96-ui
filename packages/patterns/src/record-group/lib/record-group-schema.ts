@@ -173,6 +173,8 @@ export interface RecordGroupItemActionDefinition {
 export interface RecordGroupListSectionDefinition {
   /** When false, the subgroup has no chevron and stays open. */
   readonly collapsible?: boolean
+  /** When false, the title has no number of items. */
+  readonly count?: boolean
   readonly id: string
   readonly label: string
 }

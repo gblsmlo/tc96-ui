@@ -3,15 +3,18 @@ import {
   RecordSingleLegal1 as RecordSingleLegal1Block,
   type RecordSingleLegal1Decision,
   type RecordSingleLegal1Props,
+  RecordSingleLegal2 as RecordSingleLegal2Block,
 } from '@tc96/blocks/records/record-single'
 import { useState } from 'react'
 import { fn } from 'storybook/test'
+import { recordActivityStory } from '../shared/record-single/record-activity-story.ts'
 import {
   type PageArgs,
   RecordSingleCanvas,
   recordSingleArgs,
   recordSingleArgTypes,
   recordSingleParameters,
+  StatefulRecordSingle,
   useRecordSingle,
 } from '../shared/record-single/record-single-story.tsx'
 import { evidence, lawsuit } from './fixtures/record-single-legal-1.ts'
@@ -19,10 +22,20 @@ import {
   recordSingleLegal1Labels,
   recordSingleLegal1SchemasPtBr,
 } from './fixtures/record-single-legal-1-texts.ts'
+import {
+  caseActivities,
+  caseActivitySeenAt,
+  legalCase,
+} from './fixtures/record-single-legal-2.ts'
+import {
+  recordSingleLegal2Labels,
+  recordSingleLegal2SchemasPtBr,
+} from './fixtures/record-single-legal-2-texts.ts'
 
 const meta = {
   component: RecordSingleLegal1Block,
   parameters: recordSingleParameters,
+  subcomponents: { RecordSingleLegal2: RecordSingleLegal2Block },
   tags: ['!autodocs'],
   title: 'Blocks/Records/Record Single',
 } satisfies Meta<typeof RecordSingleLegal1Block>
@@ -91,4 +104,29 @@ export const RecordSingleLegal1: StoryObj<typeof RecordSingleLegal1Block> = {
   argTypes: recordSingleArgTypes,
   name: 'RecordSingleLegal1',
   render: (args) => <Lawsuit {...args} />,
+}
+
+export const RecordSingleLegal2: StoryObj<typeof RecordSingleLegal2Block> = {
+  ...recordActivityStory('case', {
+    entries: caseActivities,
+    seenAt: caseActivitySeenAt,
+  }),
+  args: {
+    ...recordSingleArgs,
+    ...legalCase,
+    labels: recordSingleLegal2Labels,
+    onItemAction: fn(),
+    onMoreAction: fn(),
+    onTitleChange: fn(),
+    schemas: recordSingleLegal2SchemasPtBr,
+  },
+  argTypes: { ...recordSingleArgTypes, moreActions: { control: false } },
+  name: 'RecordSingleLegal2',
+  render: (args) => (
+    <StatefulRecordSingle
+      args={args}
+      block={RecordSingleLegal2Block}
+      record="case"
+    />
+  ),
 }

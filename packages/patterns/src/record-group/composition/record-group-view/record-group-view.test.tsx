@@ -527,6 +527,22 @@ describe('list rows with a state', () => {
     expect(screen.queryByText('Ada')).not.toBeNull()
   })
 
+  test('a section with no count shows only its title', () => {
+    render(
+      <RecordGroupView
+        schema={{
+          ...listSchema,
+          sections: [{ count: false, id: 'parties', label: 'Parties' }],
+        }}
+        value={[{ id: 'ada', section: 'parties', title: 'Ada' }]}
+      />,
+    )
+
+    expect(screen.getByRole('heading', { level: 3 }).textContent).toBe(
+      'Parties',
+    )
+  })
+
   test('the footer follows the items', () => {
     render(
       <RecordGroupView

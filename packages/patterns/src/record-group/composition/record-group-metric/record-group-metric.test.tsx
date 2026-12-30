@@ -30,3 +30,21 @@ test('a progress over a zero goal reads as zero', () => {
     screen.getByRole('meter', { name: 'Paid' }).getAttribute('aria-valuenow'),
   ).toBe('0')
 })
+
+test('the icon has a frame only when asked', () => {
+  const Glyph = () => <svg />
+  const { container, rerender } = render(
+    <RecordGroupMetric icon={Glyph} label="Paid" value="8" />,
+  )
+  expect(container.querySelector('[data-slot=icon-frame]')).toBeNull()
+
+  rerender(
+    <RecordGroupMetric
+      icon={Glyph}
+      iconVariant="frame"
+      label="Paid"
+      value="8"
+    />,
+  )
+  expect(container.querySelector('[data-slot=icon-frame] svg')).not.toBeNull()
+})

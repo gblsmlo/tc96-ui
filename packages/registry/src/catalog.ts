@@ -848,6 +848,13 @@ export const blockCatalog = {
       'The page of one AI agent: what it does, the starters that begin a conversation and its recent runs, with how it executes and its skills, MCP servers and apps in the sidebar.',
     domain: 'agents',
   },
+  'record-single-calendar-1': {
+    category: 'records',
+    title: 'Appointment Page',
+    description:
+      'The page of one appointment: when and where it is, who takes part and what it is about, with the documents in the sidebar. The same page shows the appointment of somebody else, with nothing to change.',
+    domain: 'calendar',
+  },
   'record-single-campaigns-1': {
     category: 'records',
     title: 'Campaign Page',
@@ -868,6 +875,13 @@ export const blockCatalog = {
     description:
       'The page of one company: a rich text about it, its leads and activity, with a profile card, its associations, the address and documents in the sidebar.',
     domain: 'crm',
+  },
+  'record-single-contract-1': {
+    category: 'records',
+    title: 'Contract Page',
+    description:
+      'The page of one contract: what was agreed, a rich text about it and what waits for the user, with the totals of the fees, the costs, the installments and what it relates to in the sidebar.',
+    domain: 'legal',
   },
   'record-single-crm-1': {
     category: 'records',
@@ -897,6 +911,13 @@ export const blockCatalog = {
       'The page of one opportunity: stage, amount, expected close and, when lost, the reason, with the main contact and the company at hand and a warning when there is no next step.',
     domain: 'crm',
   },
+  'record-single-document-1': {
+    category: 'records',
+    title: 'Note Page',
+    description:
+      'The page of one note: its text takes the page, under who wrote it and who reads it, with the activity closed at the end and no sidebar.',
+    domain: 'documents',
+  },
   'record-single-finance-1': {
     category: 'records',
     title: 'Finance Entry Page',
@@ -923,6 +944,13 @@ export const blockCatalog = {
     title: 'Lawsuit Page',
     description:
       'The page of one lawsuit: what waits for a decision and one activity for the court and the team, with a page to read each publication.',
+    domain: 'legal',
+  },
+  'record-single-legal-2': {
+    category: 'records',
+    title: 'Case Page',
+    description:
+      'The page of one case with no lawsuit of its own: its phase and what it is about, with the totals of the fees, the lead, the lawsuits and the contract it relates to in the sidebar.',
     domain: 'legal',
   },
   'record-single-tasks-1': {
