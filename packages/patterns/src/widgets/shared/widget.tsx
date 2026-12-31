@@ -9,6 +9,7 @@ import {
   CardFrameTitle,
   CardPanel,
 } from '@tc96/primitives/card'
+import { Skeleton } from '@tc96/primitives/skeleton'
 import { cn } from '@tc96/utils'
 import type { ComponentProps, ReactElement, ReactNode } from 'react'
 import { useId } from 'react'
@@ -42,7 +43,7 @@ export interface WidgetLoadProps {
   error?: boolean
   /** Called by the retry button of the error state; without it there is no button. */
   onRetry?: () => void
-  /** Shows the skeleton in place of the content. */
+  /** Shows the skeleton in place of the content and of the header controls; the title and the description stay. */
   pending?: boolean
 }
 
@@ -133,9 +134,21 @@ export function Widget({
     ) : null
   const controls =
     action || menu ? (
-      <div className="flex items-center gap-1">
-        {action}
-        {menu}
+      <div className="relative">
+        <div
+          // Unmounting the controls would lose the state they hold, such as the chosen period.
+          className={cn('flex items-center gap-1', pending && 'invisible')}
+          inert={pending}
+        >
+          {action}
+          {menu}
+        </div>
+        {pending ? (
+          <Skeleton
+            className="absolute inset-0"
+            data-slot="widget-controls-skeleton"
+          />
+        ) : null}
       </div>
     ) : null
 

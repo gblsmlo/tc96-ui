@@ -159,6 +159,44 @@ test.each(['card', 'frame'] as const)(
   },
 )
 
+test.each(['card', 'frame'] as const)(
+  'a pending %s widget keeps the title and the description, and covers its controls',
+  (variant) => {
+    const widget = (pending: boolean) => (
+      <Widget
+        action={<input aria-label="Period" />}
+        actions={[{ id: 'export', label: 'Export' }]}
+        actionsLabel="More actions"
+        description="Closed orders"
+        onActionSelect={mock()}
+        pending={pending}
+        title="Sales"
+        variant={variant}
+      />
+    )
+    const { container, rerender } = render(widget(false))
+    const cover = () =>
+      container.querySelector('[data-slot="widget-controls-skeleton"]')
+    const period = screen.getByRole('textbox', { name: 'Period' })
+    const menu = screen.getByRole('button', { name: 'More actions' })
+    fireEvent.change(period, { target: { value: '30d' } })
+    expect(period.closest('[inert]')).toBeNull()
+    expect(cover()).toBeNull()
+
+    rerender(widget(true))
+    expect(screen.getByText('Sales').closest('[inert]')).toBeNull()
+    expect(screen.getByText('Closed orders').closest('[inert]')).toBeNull()
+    expect(period.closest('[inert]')).not.toBeNull()
+    expect(menu.closest('[inert]')).not.toBeNull()
+    expect(cover()).not.toBeNull()
+
+    rerender(widget(false))
+    expect(screen.getByRole('textbox', { name: 'Period' })).toBe(period)
+    expect((period as HTMLInputElement).value).toBe('30d')
+    expect(period.closest('[inert]')).toBeNull()
+  },
+)
+
 test('a widget offers to retry only when it receives onRetry', () => {
   const onRetry = mock()
   const { rerender } = render(<Widget error title="Deals" />)

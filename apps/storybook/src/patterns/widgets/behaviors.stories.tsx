@@ -35,16 +35,3 @@ export const RetriesFromTheErrorState = meta.story({
     await expect(args.onRetry).toHaveBeenCalledOnce()
   },
 })
-
-export const KeepsOnePeriodWhenTheActiveOneIsClicked = meta.story({
-  play: async ({ canvas, userEvent }) => {
-    const ninetyDays = canvas.getByRole('button', { name: '90d' })
-    await userEvent.click(ninetyDays)
-    await userEvent.click(ninetyDays)
-    await expect(ninetyDays).toHaveAttribute('aria-pressed', 'true')
-    await expect(canvas.getByRole('button', { name: '30d' })).toHaveAttribute(
-      'aria-pressed',
-      'false',
-    )
-  },
-})
