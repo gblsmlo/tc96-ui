@@ -432,7 +432,7 @@ describe('resolveCollectionSettings: density and the data grid', () => {
     ])
     expect(itemOf(dense, 'density')).toMatchObject({
       kind: 'single',
-      label: 'Altura das linhas',
+      label: '[Row height]',
     })
   })
 

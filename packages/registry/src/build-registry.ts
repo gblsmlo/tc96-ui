@@ -66,7 +66,8 @@ function distributedPath(resolvedFile: string): string | undefined {
   const helpers = under(coreHelpers)
   if (helpers) return `helpers/${helpers}`
   const coreFile = under(resolve('packages/core/src'))
-  if (coreFile && !coreFile.includes('/')) return `core/${coreFile}`
+  if (coreFile && (!coreFile.includes('/') || coreFile.startsWith('locales/')))
+    return `core/${coreFile}`
   const blocks = under(blocksRoot)
   if (blocks) return `blocks/${blocks}`
   return undefined
