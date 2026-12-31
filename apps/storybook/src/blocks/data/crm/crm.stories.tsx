@@ -9,7 +9,7 @@ import {
   ChatCircleIcon,
   CircleIcon,
   FactoryIcon,
-  FileTextIcon,
+  NotepadIcon,
   HandshakeIcon,
   ListChecksIcon,
   MegaphoneIcon,
@@ -322,11 +322,11 @@ const relatedItems = [
     view: 'viewComments',
   },
   {
-    create: 'createDocument',
-    icon: FileTextIcon,
-    kind: 'document',
-    label: 'documents',
-    view: 'viewDocuments',
+    create: 'createNote',
+    icon: NotepadIcon,
+    kind: 'note',
+    label: 'notes',
+    view: 'viewNotes',
   },
 ] as const
 

@@ -17,7 +17,7 @@ const lead = (fields: Partial<CrmLead>): CrmLead => ({
   nextActionAt: null,
   origin: 'website',
   ownerId: null,
-  relatedCounts: { comment: 0, document: 0, task: 0 },
+  relatedCounts: { comment: 0, note: 0, task: 0 },
   stageId: 'novo',
   status: 'open',
   summary: null,
