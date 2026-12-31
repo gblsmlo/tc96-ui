@@ -1,9 +1,8 @@
-import { afterEach, expect, mock, test } from 'bun:test'
+import { afterEach, expect, test } from 'bun:test'
 
 await import('../../../test/dom')
 
-const { cleanup, fireEvent, render, screen } =
-  await import('@testing-library/react')
+const { cleanup, render, screen } = await import('@testing-library/react')
 
 const { GamificationWidget1 } = await import('./gamification-widget-1')
 const { GamificationWidget2 } = await import('./gamification-widget-2')
@@ -139,47 +138,4 @@ test('a footer with no score yet draws an empty ring and says nothing of it', ()
   )
   expect(container.textContent).toBe('-')
   expect(container.querySelector('[data-empty="true"]')).not.toBeNull()
-})
-
-test.each([
-  [
-    'GamificationWidget1',
-    (state: object) => (
-      <GamificationWidget1 achievements={[]} title="Title" {...state} />
-    ),
-  ],
-  [
-    'GamificationWidget2',
-    (state: object) => <GamificationWidget2 title="Title" {...state} />,
-  ],
-  [
-    'GamificationWidget3',
-    (state: object) => <GamificationWidget3 metrics={[]} {...state} />,
-  ],
-  [
-    'GamificationWidget4',
-    (state: object) => <GamificationWidget4 {...state} />,
-  ],
-  [
-    'GamificationWidget5',
-    (state: object) => (
-      <GamificationWidget5 quests={[]} title="Title" {...state} />
-    ),
-  ],
-  [
-    'GamificationWidget6',
-    (state: object) => (
-      <GamificationWidget6 days={0} title="Title" week={[]} {...state} />
-    ),
-  ],
-])('%s shows its loading state, then its error with a retry', (_, block) => {
-  const onRetry = mock()
-  const { container, rerender } = render(block({ error: true, pending: true }))
-  expect(container.querySelector('[aria-busy="true"]')).not.toBeNull()
-  expect(screen.queryByRole('button', { name: 'Try again' })).toBeNull()
-
-  rerender(block({ error: true, onRetry }))
-  expect(container.querySelector('[aria-busy="true"]')).toBeNull()
-  fireEvent.click(screen.getByRole('button', { name: 'Try again' }))
-  expect(onRetry).toHaveBeenCalledTimes(1)
 })

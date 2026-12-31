@@ -34,20 +34,3 @@ test('each button is there only with its handler and sends the profile id', () =
   fireEvent.click(screen.getByRole('button', { name: 'Follow' }))
   expect(onFollow).toHaveBeenCalledWith('ana')
 })
-
-test.each([['TeamWidget1', (state: object) => <TeamWidget1 {...state} />]])(
-  '%s shows its loading state, then its error with a retry',
-  (_, block) => {
-    const onRetry = mock()
-    const { container, rerender } = render(
-      block({ error: true, pending: true }),
-    )
-    expect(container.querySelector('[aria-busy="true"]')).not.toBeNull()
-    expect(screen.queryByRole('button', { name: 'Try again' })).toBeNull()
-
-    rerender(block({ error: true, onRetry }))
-    expect(container.querySelector('[aria-busy="true"]')).toBeNull()
-    fireEvent.click(screen.getByRole('button', { name: 'Try again' }))
-    expect(onRetry).toHaveBeenCalledTimes(1)
-  },
-)

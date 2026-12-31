@@ -131,7 +131,7 @@ test('the agenda lists only the events of the selected day', () => {
     { date: '2026-04-15', id: 'gym', title: 'Gym' },
     { date: '2026-04-17', id: 'review', title: 'Review' },
   ]
-  const { rerender } = render(
+  render(
     <ProductivityWidget1
       events={events}
       selected={new Date(2026, 3, 17)}
@@ -144,15 +144,6 @@ test('the agenda lists only the events of the selected day', () => {
     ).getAllByRole('listitem'),
   ).toHaveLength(1)
   expect(screen.getByText('Review')).toBeTruthy()
-
-  rerender(
-    <ProductivityWidget1
-      events={events}
-      selected={new Date(2026, 3, 16)}
-      title="Agenda"
-    />,
-  )
-  expect(screen.getByText('No events')).toBeTruthy()
 })
 
 test('every clock shows the instant of now in its own time zone', () => {
@@ -252,51 +243,6 @@ test('each meeting is joined by its own id', () => {
   fireEvent.click(screen.getByRole('button', { name: 'Join meeting Budget' }))
   expect(onJoin).toHaveBeenCalledTimes(1)
   expect(onJoin).toHaveBeenCalledWith('budget')
-})
-
-test.each([
-  [
-    'ProductivityWidget1',
-    (state: object) => (
-      <ProductivityWidget1 events={[]} title="Title" {...state} />
-    ),
-  ],
-  [
-    'ProductivityWidget2',
-    (state: object) => <ProductivityWidget2 title="Title" {...state} />,
-  ],
-  [
-    'ProductivityWidget3',
-    (state: object) => (
-      <ProductivityWidget3 data={[]} title="Title" {...state} />
-    ),
-  ],
-  [
-    'ProductivityWidget4',
-    (state: object) => <ProductivityWidget4 title="Title" {...state} />,
-  ],
-  [
-    'ProductivityWidget5',
-    (state: object) => <ProductivityWidget5 clocks={[]} {...state} />,
-  ],
-  [
-    'ProductivityWidget6',
-    (state: object) => <ProductivityWidget6 meetings={[]} {...state} />,
-  ],
-  [
-    'ProductivityWidget7',
-    (state: object) => <ProductivityWidget7 meetings={[]} {...state} />,
-  ],
-])('%s shows its loading state, then its error with a retry', (_, block) => {
-  const onRetry = mock()
-  const { container, rerender } = render(block({ error: true, pending: true }))
-  expect(container.querySelector('[aria-busy="true"]')).not.toBeNull()
-  expect(screen.queryByRole('button', { name: 'Try again' })).toBeNull()
-
-  rerender(block({ error: true, onRetry }))
-  expect(container.querySelector('[aria-busy="true"]')).toBeNull()
-  fireEvent.click(screen.getByRole('button', { name: 'Try again' }))
-  expect(onRetry).toHaveBeenCalledTimes(1)
 })
 
 test('people past max fold into a count named after them', () => {

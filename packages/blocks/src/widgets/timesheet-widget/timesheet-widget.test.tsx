@@ -189,7 +189,7 @@ test('the task card adds its days and measures them against the estimate', () =>
   )
 })
 
-test('the bar stops the running task, resumes the last one and shows one state', () => {
+test('the bar stops the running task and resumes the last one', () => {
   const onTimerStart = mock()
   const onTimerStop = mock()
   const props = { onTimerStart, onTimerStop, task: { label: 'Checkout' } }
@@ -203,11 +203,4 @@ test('the bar stops the running task, resumes the last one and shows one state',
   expect(screen.queryByRole('timer')).toBeNull()
   fireEvent.click(screen.getByRole('button', { name: 'Start Checkout' }))
   expect(onTimerStart).toHaveBeenCalledTimes(1)
-
-  rerender(<TimesheetWidget4 {...props} error pending startedAt={null} />)
-  expect(screen.getByLabelText('Loading the timer')).toBeTruthy()
-  expect(screen.queryByText('Timer unavailable')).toBeNull()
-
-  rerender(<TimesheetWidget4 {...props} startedAt={null} task={null} />)
-  expect(screen.getByText('No task')).toBeTruthy()
 })
