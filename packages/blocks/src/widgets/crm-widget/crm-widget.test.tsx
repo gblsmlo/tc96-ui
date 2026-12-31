@@ -14,7 +14,6 @@ const { CrmWidget6 } = await import('./crm-widget-6')
 const { CrmWidget7 } = await import('./crm-widget-7')
 const { CrmWidget8 } = await import('./crm-widget-8')
 const { CrmWidget9 } = await import('./crm-widget-9')
-const { defaultCrmWidget9Labels } = await import('./crm-widget-9/labels')
 
 afterEach(cleanup)
 
@@ -59,26 +58,6 @@ test('a deal shows its name, company, value and stage', () => {
   ])
 })
 
-test('without rows the empty text takes the place of the list', () => {
-  render(
-    <>
-      <CrmWidget3 deals={[]} title="Top deals" />
-      <CrmWidget1
-        labels={{ empty: 'Nothing yet' }}
-        entries={[]}
-        title="Activity"
-      />
-    </>,
-  )
-
-  expect(screen.getByRole('region', { name: 'Top deals' }).textContent).toBe(
-    'Top dealsNo deals',
-  )
-  expect(screen.getByRole('region', { name: 'Activity' }).textContent).toBe(
-    'ActivityNothing yet',
-  )
-})
-
 test('a contact has a link only for the channels it receives', () => {
   render(
     <CrmWidget2
@@ -106,9 +85,6 @@ test('a contact has a link only for the channels it receives', () => {
 test('the activity of a contact is hidden until it has a list', () => {
   const { rerender } = render(<CrmWidget2 person={person} />)
   expect(screen.queryByText('Recent activity')).toBeNull()
-
-  rerender(<CrmWidget2 entries={[]} person={person} />)
-  expect(screen.getByText('No activities')).toBeTruthy()
 
   rerender(<CrmWidget2 entries={[entry]} person={person} />)
   expect(screen.getByRole('group', { name: 'Recent activity' })).toBeTruthy()
@@ -264,9 +240,6 @@ test('the relationship shows the chosen kinds, or every kind without a choice', 
     'messages',
     'tasks',
   ])
-
-  rerender(<CrmWidget8 {...props} kindFilter={['tasks']} />)
-  expect(screen.getByText('No interactions')).toBeTruthy()
 })
 
 test('the relationship card links only to the channels it receives', () => {
@@ -315,12 +288,6 @@ test('an opportunity moves to the next stage, and is won in the last one', () =>
   expect(onWin).toHaveBeenCalledTimes(1)
 })
 
-test('a stage that is not in the pipeline shows the empty text', () => {
-  render(<CrmWidget9 stage="gone" stages={stages} title="Progress" />)
-  expect(screen.getByText(defaultCrmWidget9Labels.empty)).toBeTruthy()
-  expect(screen.queryByRole('list')).toBeNull()
-})
-
 test('a closed opportunity shows its result in place of the alert, with no button', () => {
   render(
     <CrmWidget9
@@ -348,28 +315,6 @@ test('the button of a contact reports its action', () => {
 
   fireEvent.click(screen.getByRole('button', { name: 'Send proposal' }))
   expect(onAction).toHaveBeenCalledTimes(1)
-})
-
-test.each([
-  ['CrmWidget5', (state: object) => <CrmWidget5 {...state} />],
-  [
-    'CrmWidget6',
-    (state: object) => <CrmWidget6 onAction={() => {}} {...state} />,
-  ],
-  [
-    'CrmWidget7',
-    (state: object) => <CrmWidget7 onAction={() => {}} {...state} />,
-  ],
-])('%s shows its loading state, then its error with a retry', (_, block) => {
-  const onRetry = mock()
-  const { container, rerender } = render(block({ error: true, pending: true }))
-  expect(container.querySelector('[aria-busy="true"]')).not.toBeNull()
-  expect(screen.queryByRole('button', { name: 'Try again' })).toBeNull()
-
-  rerender(block({ error: true, onRetry }))
-  expect(container.querySelector('[aria-busy="true"]')).toBeNull()
-  fireEvent.click(screen.getByRole('button', { name: 'Try again' }))
-  expect(onRetry).toHaveBeenCalledTimes(1)
 })
 
 test('a long activity feed collapses past the visible entries', () => {

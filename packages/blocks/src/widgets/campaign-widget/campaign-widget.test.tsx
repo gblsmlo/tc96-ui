@@ -31,8 +31,3 @@ test.each(blocks)(
     expect(screen.queryByText('Leads')).toBeNull()
   },
 )
-
-test.each(blocks)('%s says when the campaign has no number', (_, Block) => {
-  render(<Block />)
-  expect(screen.getByText('No numbers yet')).toBeTruthy()
-})

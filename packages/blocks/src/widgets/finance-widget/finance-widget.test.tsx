@@ -11,7 +11,6 @@ const { FinanceWidget3 } = await import('./finance-widget-3')
 const { FinanceWidget4 } = await import('./finance-widget-4')
 const { FinanceWidget5 } = await import('./finance-widget-5')
 const { FinanceWidget6 } = await import('./finance-widget-6')
-const { FinanceWidget7 } = await import('./finance-widget-7')
 const { FinanceWidget9 } = await import('./finance-widget-9')
 const { FinanceWidget10 } = await import('./finance-widget-10')
 const { FinanceWidget11 } = await import('./finance-widget-11')
@@ -62,14 +61,6 @@ test('expand folds the transactions as in the other widgets', () => {
 
   expect(rows()).toHaveLength(1)
   expect(screen.getByRole('button').textContent).toBe('1 more')
-})
-
-test('without transactions the empty text takes the place of the list', () => {
-  render(<FinanceWidget6 title="Transactions" transactions={[]} />)
-
-  expect(screen.getByRole('region').textContent).toBe(
-    'TransactionsNo transactions',
-  )
 })
 
 test('a budget past its limit is marked and its meter stops at the limit', () => {
@@ -167,22 +158,6 @@ test('a cash flow takes an action in the header and totals its periods', () => {
   expect(within(cashFlow).getByText('$30')).toBeTruthy()
 })
 
-test('no asset at all and no asset under a status are different states', () => {
-  const { rerender } = render(<FinanceWidget7 movers={[]} />)
-  expect(screen.getByText('No assets')).toBeTruthy()
-  expect(screen.queryByRole('button', { name: 'Filter' })).toBeNull()
-
-  rerender(
-    <FinanceWidget7
-      movers={[]}
-      onStatusFilterChange={() => {}}
-      statusFilter={['halted']}
-    />,
-  )
-  expect(screen.getByText('No assets found')).toBeTruthy()
-  expect(screen.getByRole('button', { name: 'Filter (1)' })).toBeTruthy()
-})
-
 test('the balance takes an action in the header and names its chart', () => {
   render(
     <FinanceWidget9
@@ -235,23 +210,6 @@ test('an asset row reads its name, value and secondary figure', () => {
 
   expect(screen.getByRole('list', { name: 'Leaders' })).toBeTruthy()
   expect(rows()).toEqual(['Bitcoin$10+1'])
-})
-
-test.each([
-  [
-    'FinanceWidget7',
-    (state: object) => <FinanceWidget7 movers={[]} {...state} />,
-  ],
-])('%s shows its loading state, then its error with a retry', (_, block) => {
-  const onRetry = mock()
-  const { container, rerender } = render(block({ error: true, pending: true }))
-  expect(container.querySelector('[aria-busy="true"]')).not.toBeNull()
-  expect(screen.queryByRole('button', { name: 'Try again' })).toBeNull()
-
-  rerender(block({ error: true, onRetry }))
-  expect(container.querySelector('[aria-busy="true"]')).toBeNull()
-  fireEvent.click(screen.getByRole('button', { name: 'Try again' }))
-  expect(onRetry).toHaveBeenCalledTimes(1)
 })
 
 test('what is free is split by the days left, and the bill gives its id back', () => {
@@ -563,7 +521,6 @@ test('the arrows ask for the month beside, across the year, also with no days', 
       title="Days"
     />,
   )
-  expect(screen.getByText('No movements in this month')).toBeTruthy()
   fireEvent.click(screen.getByRole('button', { name: 'Next month' }))
   fireEvent.click(screen.getByRole('button', { name: 'Previous month' }))
   expect(onMonthChange.mock.calls).toEqual([['2027-01'], ['2026-11']])

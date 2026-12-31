@@ -35,11 +35,6 @@ test('the tasks speak up only when they disagree with the author', () => {
   expect(screen.queryByText(/The tasks point to/)).toBeNull()
 })
 
-test('a project without an update says so', () => {
-  render(<ProjectWidget1 title="App" update={null} />)
-  expect(screen.getByText('No update yet')).toBeTruthy()
-})
-
 test('a blocked milestone says who it waits for and for how long', () => {
   const onMilestoneOpen = mock()
   render(

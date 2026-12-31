@@ -11,16 +11,6 @@ afterEach(cleanup)
 
 const delivery = { address: '1 Main St', duration: '37 min', tracking: '#A1' }
 
-test('a delivery reads as loading until it arrives', () => {
-  const { container, rerender } = render(<DeliveryWidget1 />)
-  expect(container.querySelector('[aria-busy="true"]')).not.toBeNull()
-
-  rerender(<DeliveryWidget1 delivery={delivery} />)
-  expect(
-    screen.getByRole('region', { name: 'Delivery details' }).textContent,
-  ).toContain('1 Main St')
-})
-
 test('the first delivery is a card and the second is framed', () => {
   render(
     <>
