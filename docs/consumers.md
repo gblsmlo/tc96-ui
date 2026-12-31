@@ -150,7 +150,7 @@ import { Jobs1 } from '@tc96/blocks/application/jobs/jobs-1'
 - `reset-password-1` Reset Password · `reset-password-2` Reset Password With Expiry · `reset-password-6` Split Reset Password
 - `signup-1` Card Sign Up · `signup-2` Minimal Sign Up · `signup-3` Trial Sign Up · `signup-6` Split Sign Up
 
-### Records (54)
+### Records (58)
 
 Import them by kind, whatever the subject: `import { RecordDialogFinance8, RecordDialogTasks1 } from '@tc96/blocks/records/record-dialog'`. The other kinds are `records/record-group`, `records/record-preview`, `records/record-properties` and `records/record-single`.
 
@@ -191,7 +191,7 @@ Import them by kind, whatever the subject: `import { RecordDialogFinance8, Recor
 - `record-single-legal-1` Lawsuit Page · `record-single-legal-2` Case Page
 - `record-single-task-1` Task Page
 
-### Dashboards (7)
+### Dashboards (8)
 
 - `agent-dashboard-1` Agent Analytics Dashboard
 - `crm-dashboard-1` CRM Summary Dashboard
@@ -207,7 +207,7 @@ Import them by kind, whatever the subject: `import { RecordDialogFinance8, Recor
 - `finance-widget-1` Budget Widget · `finance-widget-2` Cash Flow Widget · `finance-widget-3` Invoice Status Widget · `finance-widget-4` Market Share Widget · `finance-widget-5` Risk Score Widget · `finance-widget-6` Transactions Widget · `finance-widget-7` Market Movers Widget · `finance-widget-9` Balance History Widget · `finance-widget-10` Asset List Widget · `finance-widget-11` Free to Spend Widget · `finance-widget-12` Month Split Widget · `finance-widget-13` Goal Plan Widget · `finance-widget-14` House Settlement Widget · `finance-widget-15` Allowances Widget · `finance-widget-16` Expense Sorting Widget · `finance-widget-17` Purchase Decision Widget · `finance-widget-18` Daily Results Widget · `finance-widget-19` Bill Calendar Widget
 - `timesheet-widget-1` Daily Timesheet Widget · `timesheet-widget-2` Weekly Timesheet Widget · `timesheet-widget-3` Task Time Widget · `timesheet-widget-4` App Bar Timer Widget
 
-### Data (21)
+### Data (28)
 
 - `calendar-1` Calendar
 - `crm-1` People · `crm-2` Leads · `crm-4` Companies
