@@ -1,7 +1,6 @@
 import { settingsLoadLabels } from './shared/settings'
-import type { SettingsRolePermission1Labels } from '@tc96/blocks/settings/settings-role-permission/settings-role-permission-1/types'
 
-export const settingsRolePermission1Labels: SettingsRolePermission1Labels = {
+export const settingsRolePermission1Labels = {
   ...settingsLoadLabels,
   errorTitle: 'Não foi possível carregar as permissões',
   loading: 'Carregando permissões',

@@ -1,64 +1,56 @@
 import { settingsLoadLabels } from './shared/settings'
-import type { SettingsIntegration1Labels } from '@tc96/blocks/settings/settings-integration/settings-integration-1/types'
-import type { SettingsIntegration2Labels } from '@tc96/blocks/settings/settings-integration/settings-integration-2/types'
-import type { SettingsIntegration3Labels } from '@tc96/blocks/settings/settings-integration/settings-integration-3/types'
-import type { SettingsIntegration4Labels } from '@tc96/blocks/settings/settings-integration/settings-integration-4/types'
-import type { SettingsIntegration5Labels } from '@tc96/blocks/settings/settings-integration/settings-integration-5/types'
-import type { SettingsIntegration6Labels } from '@tc96/blocks/settings/settings-integration/settings-integration-6/types'
-import type { SettingsIntegration7Labels } from '@tc96/blocks/settings/settings-integration/settings-integration-7/types'
-import type { SettingsIntegration8Labels } from '@tc96/blocks/settings/settings-integration/settings-integration-8/types'
-import type { SettingsIntegration9Labels } from '@tc96/blocks/settings/settings-integration/settings-integration-9/types'
 
-export const settingsIntegration1Labels: SettingsIntegration1Labels = {
+export const settingsIntegration1Labels = {
   ...settingsLoadLabels,
   errorTitle: 'Não foi possível carregar os webhooks',
   loading: 'Carregando webhooks',
-  actions: (url) => `Ações de ${url}`,
+  actions: (url: string) => `Ações de ${url}`,
   delete: 'Excluir',
   description: 'Receba eventos do workspace em URLs que você controla.',
   edit: 'Editar',
   emptyDescription: 'Crie um endpoint para receber eventos por HTTP.',
   emptyTitle: 'Nenhum endpoint ainda',
-  enable: (url) => `Ativar ${url}`,
-  eventCount: (count) => `${count} ${count === 1 ? 'evento' : 'eventos'}`,
+  enable: (url: string) => `Ativar ${url}`,
+  eventCount: (count: number) =>
+    `${count} ${count === 1 ? 'evento' : 'eventos'}`,
   failing: 'Falhando',
-  lastDelivery: (value) => `Última entrega ${value}`,
+  lastDelivery: (value: string) => `Última entrega ${value}`,
   newEndpoint: 'Novo endpoint',
   sendTest: 'Enviar teste',
   title: 'Webhooks',
 }
 
-export const settingsIntegration2Labels: SettingsIntegration2Labels = {
+export const settingsIntegration2Labels = {
   ...settingsLoadLabels,
   errorTitle: 'Não foi possível carregar os aplicativos',
   loading: 'Carregando aplicativos',
   connect: 'Conectar',
-  connectAction: (name) => `Conectar ${name}`,
+  connectAction: (name: string) => `Conectar ${name}`,
   connected: 'Conectado',
   description: 'Gerencie os aplicativos conectados ao seu espaço de trabalho.',
   disconnect: 'Desconectar',
-  disconnectAction: (name) => `Desconectar ${name}`,
+  disconnectAction: (name: string) => `Desconectar ${name}`,
   disconnected: 'Desconectado',
   emptyDescription: 'Os aplicativos disponíveis para conexão aparecem aqui.',
   emptyTitle: 'Nenhum aplicativo disponível',
   error: 'Erro',
   reconnect: 'Reconectar',
-  reconnectAction: (name) => `Reconectar ${name}`,
+  reconnectAction: (name: string) => `Reconectar ${name}`,
   title: 'Aplicativos conectados',
 }
 
-export const settingsIntegration3Labels: SettingsIntegration3Labels = {
+export const settingsIntegration3Labels = {
   ...settingsLoadLabels,
   errorTitle: 'Não foi possível carregar as chaves',
   loading: 'Carregando chaves',
-  actions: (name) => `Ações de ${name}`,
+  actions: (name: string) => `Ações de ${name}`,
   columnActions: 'Ações',
   columnCreated: 'Criada em',
   columnLastUsed: 'Último uso',
   columnName: 'Nome',
   columnStatus: 'Ativa',
   columnToken: 'Token',
-  copy: (name) => `Copiar token de ${name}`,
+  copy: (name: string) => `Copiar token de ${name}`,
   description: 'Chaves para acessar a API da sua conta.',
   emptyDescription: 'Crie uma chave para acessar a API.',
   emptyTitle: 'Nenhuma chave ainda',
@@ -66,15 +58,15 @@ export const settingsIntegration3Labels: SettingsIntegration3Labels = {
   newKey: 'Nova chave',
   revoke: 'Revogar',
   rotate: 'Rotacionar',
-  status: (name) => `Ativar ${name}`,
+  status: (name: string) => `Ativar ${name}`,
   title: 'Chaves de API',
 }
 
-export const settingsIntegration4Labels: SettingsIntegration4Labels = {
+export const settingsIntegration4Labels = {
   ...settingsLoadLabels,
   errorTitle: 'Não foi possível carregar as conexões',
   loading: 'Carregando conexões',
-  actions: (name) => `Ações de ${name}`,
+  actions: (name: string) => `Ações de ${name}`,
   connected: 'Conectado',
   description: 'Aplicativos conectados ao seu espaço, agrupados por tipo.',
   disconnect: 'Desconectar',
@@ -87,41 +79,42 @@ export const settingsIntegration4Labels: SettingsIntegration4Labels = {
   title: 'Conexões',
 }
 
-export const settingsIntegration5Labels: SettingsIntegration5Labels = {
+export const settingsIntegration5Labels = {
   ...settingsLoadLabels,
   errorTitle: 'Não foi possível carregar as integrações',
   loading: 'Carregando integrações',
-  channelAction: (appName, channelLabel) => `${channelLabel} em ${appName}`,
+  channelAction: (appName: string, channelLabel: string) =>
+    `${channelLabel} em ${appName}`,
   connect: 'Conectar',
-  connectAction: (name) => `Conectar ${name}`,
+  connectAction: (name: string) => `Conectar ${name}`,
   description: 'Conecte aplicativos e escolha quais eventos eles recebem.',
   disconnect: 'Desconectar',
-  disconnectAction: (name) => `Desconectar ${name}`,
+  disconnectAction: (name: string) => `Desconectar ${name}`,
   emptyDescription: 'Os aplicativos disponíveis para conexão aparecem aqui.',
   emptyTitle: 'Nenhuma integração disponível',
   title: 'Eventos por integração',
 }
 
-export const settingsIntegration6Labels: SettingsIntegration6Labels = {
+export const settingsIntegration6Labels = {
   ...settingsLoadLabels,
   errorTitle: 'Não foi possível carregar as integrações',
   loading: 'Carregando integrações',
   connect: 'Conectar',
-  connectAction: (name) => `Conectar ${name}`,
+  connectAction: (name: string) => `Conectar ${name}`,
   description: 'Conecte ferramentas e pause cada integração quando precisar.',
   disconnect: 'Desconectar',
-  disconnectAction: (name) => `Desconectar ${name}`,
+  disconnectAction: (name: string) => `Desconectar ${name}`,
   emptyDescription: 'As integrações disponíveis aparecem aqui.',
   emptyTitle: 'Nenhuma integração disponível',
-  enableAction: (name) => `Ativar ${name}`,
+  enableAction: (name: string) => `Ativar ${name}`,
   title: 'Galeria de integrações',
 }
 
-export const settingsIntegration7Labels: SettingsIntegration7Labels = {
+export const settingsIntegration7Labels = {
   ...settingsLoadLabels,
   errorTitle: 'Não foi possível carregar os conectores',
   loading: 'Carregando conectores',
-  action: (name, actionLabel) => `${actionLabel} ${name}`,
+  action: (name: string, actionLabel: string) => `${actionLabel} ${name}`,
   available: 'Disponível',
   build: 'Criar conector',
   connected: 'Conectado',
@@ -132,16 +125,16 @@ export const settingsIntegration7Labels: SettingsIntegration7Labels = {
   title: 'Conectores',
 }
 
-export const settingsIntegration8Labels: SettingsIntegration8Labels = {
+export const settingsIntegration8Labels = {
   ...settingsLoadLabels,
   errorTitle: 'Não foi possível carregar as integrações de API',
   loading: 'Carregando integrações de API',
   callsColumn: 'Chamadas por dia',
-  copyAction: (name) => `Copiar chave de ${name}`,
+  copyAction: (name: string) => `Copiar chave de ${name}`,
   description: 'Acompanhe as chaves e o uso de cada integração de API.',
   emptyDescription: 'As integrações de API aparecem aqui.',
   emptyTitle: 'Nenhuma integração de API',
-  enableAction: (name) => `Ativar ${name}`,
+  enableAction: (name: string) => `Ativar ${name}`,
   enabledColumn: 'Ativa',
   integrationColumn: 'Integração',
   keyColumn: 'Chave de API',
@@ -149,13 +142,13 @@ export const settingsIntegration8Labels: SettingsIntegration8Labels = {
   title: 'Integrações de API',
 }
 
-export const settingsIntegration9Labels: SettingsIntegration9Labels = {
+export const settingsIntegration9Labels = {
   ...settingsLoadLabels,
   error: 'Erro',
   errorTitle: 'Não foi possível carregar as conexões',
   loading: 'Carregando conexões',
-  actions: (name) => `Ações de ${name}`,
-  connection: (name) => `Conexão com ${name}`,
+  actions: (name: string) => `Ações de ${name}`,
+  connection: (name: string) => `Conexão com ${name}`,
   description: 'Ative os aplicativos que seu espaço usa, agrupados por tipo.',
   emptyDescription: 'As conexões criadas aparecem aqui.',
   emptyTitle: 'Nenhuma conexão',

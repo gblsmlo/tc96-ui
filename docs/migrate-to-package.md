@@ -167,7 +167,6 @@ A block you already installed keeps working: nothing in your repository changes.
 | Old name | New name |
 | --- | --- |
 | `ai-chat-1` | `chat-conversation-1` |
-| `card-2` | `settings-integration-6` |
 | `card-5` | `shortcuts-1` |
 | `card-6` | `jobs-1` |
 | `card-7` | `crm-widget-5` |
@@ -188,10 +187,7 @@ A block you already installed keeps working: nothing in your repository changes.
 | `dashboard-7` | `finance-dashboard-1` |
 | `empty-state-3` | `project-start-1` |
 | `empty-state-4` | `team-invite-1` |
-| `empty-state-5` | `settings-integration-6` |
 | `list-3` | `finance-widget-6` |
-| `list-4` | `settings-integration-2` |
-| `list-5` | `settings-module-1` |
 | `list-6` | `finance-widget-7` |
 | `marketing` | `campaigns-1` |
 | `marketing-1` | `campaigns-1` |
@@ -264,15 +260,14 @@ A block you already installed keeps working: nothing in your repository changes.
 - The Auth blocks keep their names and move into the folder of their group: `auth/login-1` is `auth/login/login-1`.
 - Every block is now installed at `<category>/<group>/<block>`: `flow/flow-1` is `application/flow/flow-1`, `settings/account/settings-account-1` is `settings/settings-account/settings-account-1` and `tasks/tasks-2` is `data/tasks/tasks-2`. The CLI does not move a copy you already have: install the block again, carry your edits over and delete the old folder.
 - `app-shell-*`, `navbar-*`, `layout-*` and `single-shell-1` left the catalog with no new name. Build the frame of the app with the `app-shell` and `navbar` patterns.
-- `empty-state-1`, `empty-state-2` and `empty-state-6` left the catalog with no new name. Build them with `StateSurface`: kind `empty` for the first and `no-result` for the second, with the buttons, links or suggested searches in `actions`, and one `StateSurface` per tab for the last. `empty-state-5` repeated `settings-integration-6`. Installed copies do not change.
-- `stats-1` to `stats-8` (`stats-finance` before) left the catalog with no new name. Build the row of numbers in a `Grid`, each one a `Widget` with `Amount` and `TrendIndicator` ([One widget surface](#14-one-widget-surface)). For the four numbers of a finance dashboard, install `finance-summary-1`. Installed copies do not change.
+- `empty-state-1`, `empty-state-2` and `empty-state-6` left the catalog with no new name. Build them with `StateSurface`: kind `empty` for the first and `no-result` for the second, with the buttons, links or suggested searches in `actions`, and one `StateSurface` per tab for the last. `empty-state-5` was a gallery of integrations: compose it as the story `SettingsIntegration6`. Installed copies do not change.
+- `stats-1` to `stats-8` (`stats-finance` before) left the catalog with no new name. Build the row of numbers in a `Grid`, each one a `Widget` with `Amount` and `TrendIndicator` ([One widget surface](#14-one-widget-surface)). The story `FinanceSummary1` composes the four numbers of a finance dashboard. Installed copies do not change.
 - `finance-widget-8` (Asset Value Widget) left the catalog with no new name: one value with its change is a stat, not a widget. Build it as a `Widget` with `Amount` and `TrendIndicator` ([One widget surface](#14-one-widget-surface)). The numbers `finance-widget-9` and `-10` keep their names. Installed copies do not change.
 - `tasks-1` is now the tasks as a table and a board, and `tasks-2` as a list and a board. Both take the same props, show the sub-tasks of `subtasks` in every layout and have a toggle to complete each task in the table and the list; on the board, a task changes status by moving its card. The table that was in `tasks-2` is in `tasks-1`: `Tasks2`, `tasks2Definition` and `tasks2Parts` are `Tasks1`, `tasks1Definition` and `tasks1Parts` there. The list that was in `tasks-1` is in `tasks-2`. The view switcher has no icon. A stored state that names a layout the block no longer has starts from its default. Installed copies do not change.
 - `tasks-3` (Unassigned Tasks) left the catalog with no new name. `tasks-1` and `tasks-2` show a task with no one on it, but not the people who could take it, nor the `propose` and `withdraw` events. Installed copies do not change.
 - `record-group-1`, `record-group-2` and `record-group-3` left the catalog with no new name: use `RecordGroupView` of `@tc96/ui` with a schema. The schemas they brought are in [RECORD_GROUP_SCHEMAS.md](RECORD_GROUP_SCHEMAS.md), ready to copy, and the action icons `download`, `edit`, `pay` and `remove` come with the component. Two default texts differ: pass `labels={{ filters: 'Filtered by', viewAll: 'See all' }}` to keep the ones of the blocks. Installed copies do not change.
 - `record-summary-1` (`card-1` before) left the catalog with no new name: use `RecordGroupView` of `@tc96/ui` with a `fields` schema, where a `badge` field shows the state and a `people` field the team. Installed copies do not change.
 - `view-settings-1` to `view-settings-5` left the catalog with no new name: the display menu is the `ViewSettings` pattern of `@tc96/ui`. Build `-1`, `-2` and `-4` with `ViewSettingsMenu` and a schema (no `modes` for the first, an `icon` or `appearance` in each option for the last), `-3` with `ViewSettings` and `modeLayout="stacked"`, and `-5` with `ViewSettingsMenuButton` and `ViewSettingsRadioMenu`. `Patterns/ViewSettings/Layouts` in Storybook shows the last three. A data block on `Collection` already draws the menu from its definition. Installed copies do not change.
-- The settings blocks set no maximum width: put them in a `PageFrame` with `container`, or in a `Container`. `settings-integration-8` is a table with no pages: `pageSize`, `pageSizeOptions`, `calls` and the labels `pagination` and `rowsPerPage` are gone. `settings-integration-1` has no alert (`failingTitle`, `failingDescription`) and `settings-account-4` saves the e-mail on blur or Enter (`emailSave`). Installed copies do not change.
 
 To move to a new name, install it next to the old folder, carry your edits over and delete the old folder.
 
@@ -351,6 +346,7 @@ import { FinanceWidget1 } from '@tc96/blocks/finance/widget/finance-widget-1'
 - `campaign-widget-1`, `campaign-widget-2`, `delivery-widget-1` and `delivery-widget-2` (`card-9` before) left the catalog: `tc96 add` refuses them. A copy you installed keeps working. To build one, compose `Widget`, `StatList`, `List` and `RecordGroupItem` of `@tc96/ui/web`, with the texts of `@tc96/ui/locales/pt-BR/blocks/widgets`.
 - Every block of `gamification-widget`, `kpi-widget` (`list-1` before), `productivity-widget` (`-6` was `card-4` and `card-8`), `project-widget`, `revenue-widget` (`list-2` before) and `team-widget` (`card-3` before) left the catalog too, and `MetricPill` with them. A copy you installed keeps working. Their stories, under `Blocks/Widgets`, show how to compose each one, and their texts are in `@tc96/ui/locales/pt-BR/blocks/widgets`.
 - `agents-summary-1`, `crm-summary-1`, `finance-summary-1`, `legal-summary-1`, `projects-summary-1` and `tasks-summary-1` left the catalog, and `defineSummary` with them. A copy you installed keeps working. Their stories, under `Blocks/Summary`, compose the row with `Grid`, `Widget`, `Amount` and `Collapsible`.
+- The 48 `settings-*` blocks left the catalog. A copy you installed keeps working. Their stories, under `Blocks/Settings`, compose each screen with `SettingsSection`, `SettingsFields`, `SettingsRow` and `SettingsCollapsed`.
 - `CrmWidget4` takes `total`, the amount of the whole funnel, which it used to add up from the stages. To keep the same number, pass `stages.reduce((sum, stage) => sum + Math.max(0, stage.value), 0)`. The share of each stage, which only a screen reader heard, is gone.
 
 ## 14. One widget surface
