@@ -4695,48 +4695,6 @@
     "tasksSorts",
     "tasksStatuses"
   ],
-  "block:agent-teams-1": [
-    "AgentTeams1",
-    "AgentTeams1Agent",
-    "AgentTeams1Labels",
-    "AgentTeams1Member",
-    "AgentTeams1Props",
-    "AgentTeams1State",
-    "AgentTeams1Team"
-  ],
-  "block:chat-conversation-1": [
-    "ChatConversation1",
-    "ChatConversation1Agent",
-    "ChatConversation1AssistantMessage",
-    "ChatConversation1AttachAction",
-    "ChatConversation1Chip",
-    "ChatConversation1ChipKind",
-    "ChatConversation1Code",
-    "ChatConversation1Feedback",
-    "ChatConversation1Labels",
-    "ChatConversation1Message",
-    "ChatConversation1Model",
-    "ChatConversation1Props",
-    "ChatConversation1Run",
-    "ChatConversation1Source",
-    "ChatConversation1Starter",
-    "ChatConversation1Step",
-    "ChatConversation1StepKind",
-    "ChatConversation1UserMessage"
-  ],
-  "block:chat-conversation-2": [
-    "ChatConversation2",
-    "ChatConversation2Agent",
-    "ChatConversation2Chat",
-    "ChatConversation2ChatAction",
-    "ChatConversation2Group",
-    "ChatConversation2GroupBy",
-    "ChatConversation2Labels",
-    "ChatConversation2Link",
-    "ChatConversation2Message",
-    "ChatConversation2Props",
-    "ChatConversation2Starter"
-  ],
   "block:chat-init-1": [
     "ChatInit1",
     "ChatInit1Conversation",

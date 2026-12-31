@@ -8,24 +8,18 @@ import {
   NewspaperIcon,
   SealCheckIcon,
 } from '@phosphor-icons/react'
-import type {
-  ChatInit6Action,
-  ChatInit6Activity,
-  ChatInit6ActivityType,
-  ChatInit6Deadline,
-} from '@tc96/blocks/ai-agents/chat-init/chat-init-6'
-import type { ChatChip } from '@tc96/blocks/ai-agents/shared/chat-composer/types'
-import { propertyIcons } from '@tc96/primitives/lib/vocabulary'
+import { propertyToneColor } from '@tc96/core/property-tone'
+import type { ChatAction } from '../../fixtures/chat-composer.tsx'
+import { type Activity, activityStatuses } from './chat-init-5.tsx'
 
-const DueIcon = propertyIcons.due
+export const legalGreeting = 'Oi, Beatriz. O que vamos resolver hoje?'
 
-export const legalNow = new Date('2026-12-02T17:00:00Z')
-
-export const deadlinesOfToday: ChatInit6Deadline[] = [
+export const deadlines = [
   {
     dueAt: '2026-12-02T21:00:00Z',
     href: '#prazo-parecer',
     id: 'prazo-parecer',
+    remaining: 'em 4 horas',
     subject: 'Clínica Vida Plena',
     title: 'Parecer do contrato de locação',
   },
@@ -33,20 +27,13 @@ export const deadlinesOfToday: ChatInit6Deadline[] = [
     dueAt: '2026-12-03T02:59:00Z',
     href: '#prazo-601',
     id: 'prazo-601',
+    remaining: 'em 10 horas',
     subject: 'Moinho Santa Clara',
     title: 'Réplica à contestação',
   },
 ]
 
-export const deadlineChips: ChatChip[] = deadlinesOfToday.map(
-  ({ id, title }) => ({
-    icon: <DueIcon aria-hidden="true" />,
-    id,
-    label: title,
-  }),
-)
-
-export const legalActions: ChatInit6Action[] = [
+export const legalActions: ChatAction[] = [
   {
     icon: <FileTextIcon aria-hidden="true" />,
     id: 'draft',
@@ -77,94 +64,105 @@ export const legalActions: ChatInit6Action[] = [
   },
 ]
 
-export const legalActivityTypes: ChatInit6ActivityType[] = [
-  {
+export const legalActivityTypes = {
+  publication: {
+    color: propertyToneColor.info,
     icon: <NewspaperIcon aria-hidden="true" />,
     id: 'publication',
     label: 'Publicações',
-    tone: 'info',
   },
-  {
+  approval: {
+    color: propertyToneColor.purple,
     icon: <SealCheckIcon aria-hidden="true" />,
     id: 'approval',
     label: 'Aprovações',
-    tone: 'purple',
   },
-  {
+  mention: {
+    color: propertyToneColor.teal,
     icon: <AtIcon aria-hidden="true" />,
     id: 'mention',
     label: 'Menções',
-    tone: 'teal',
   },
-  {
+  task: {
+    color: propertyToneColor.warning,
     icon: <CheckSquareIcon aria-hidden="true" />,
     id: 'task',
     label: 'Tarefas',
-    tone: 'warning',
   },
-  {
+  conversation: {
+    color: propertyToneColor.neutral,
     icon: <ChatCircleIcon aria-hidden="true" />,
     id: 'conversation',
     label: 'Conversas',
-    tone: 'neutral',
   },
-]
+}
 
-export const legalActivities: ChatInit6Activity[] = [
+export const legalActivities: Activity[] = [
   {
     createdAt: '2026-12-02T16:40:00Z',
     href: '#intimacao-transvale',
     id: 'intimacao-transvale',
-    statusId: 'pending',
+    status: activityStatuses.pending,
     title: 'Intimação no processo da TransVale',
-    typeId: 'publication',
+    type: legalActivityTypes.publication,
     unread: true,
+    when: 'há 20 minutos',
   },
   {
     createdAt: '2026-12-02T15:10:00Z',
     href: '#honorarios',
     id: 'honorarios',
-    statusId: 'pending',
+    status: activityStatuses.pending,
     title: 'Aprovar os honorários da Clínica Vida Plena',
-    typeId: 'approval',
+    type: legalActivityTypes.approval,
     unread: true,
+    when: 'há 2 horas',
   },
   {
     createdAt: '2026-12-02T14:25:00Z',
     href: '#mencao-rafael',
     id: 'mencao-rafael',
     title: 'Rafael citou você na contestação da TransVale',
-    typeId: 'mention',
+    type: legalActivityTypes.mention,
     unread: true,
+    when: 'há 3 horas',
   },
   {
     createdAt: '2026-12-02T12:30:00Z',
     href: '#documentos-moinho',
     id: 'documentos-moinho',
-    statusId: 'in-progress',
+    status: activityStatuses.inProgress,
     title: 'Juntar as notas fiscais do Moinho Santa Clara',
-    typeId: 'task',
+    type: legalActivityTypes.task,
+    unread: false,
+    when: 'há 4 horas',
   },
   {
     createdAt: '2026-12-01T20:15:00Z',
     href: '#tese-replica',
     id: 'tese-replica',
     title: 'Argumentos para a réplica do Moinho',
-    typeId: 'conversation',
+    type: legalActivityTypes.conversation,
+    unread: false,
+    when: 'há 21 horas',
   },
   {
     createdAt: '2026-12-01T17:00:00Z',
     href: '#apelacao',
     id: 'apelacao',
-    statusId: 'done',
+    status: activityStatuses.done,
     title: 'Protocolo da apelação da TransVale',
-    typeId: 'task',
+    type: legalActivityTypes.task,
+    unread: false,
+    when: 'ontem',
   },
   {
     createdAt: '2026-11-30T13:00:00Z',
     href: '#pauta-audiencia',
     id: 'pauta-audiencia',
     title: 'Pauta da audiência de conciliação',
-    typeId: 'conversation',
+    type: legalActivityTypes.conversation,
+    unread: false,
+    when: 'anteontem',
   },
 ]

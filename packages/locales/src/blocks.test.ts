@@ -1,7 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 import { join } from 'node:path'
 import { Glob } from 'bun'
-import { defaultChatThreadLabels } from '@tc96/blocks/ai-agents/chat-conversation/shared/labels'
 import { defaultConversationLabels } from '@tc96/blocks/application/customer-conversation/shared/labels'
 import { defaultCustomerConversation2Labels } from '@tc96/blocks/application/customer-conversation/customer-conversation-2/labels'
 import {
@@ -33,7 +32,6 @@ const blocks = join(import.meta.dir, '../../blocks/src')
 
 /** English sets that no numbered constant of a block exports, by the name of the block that shows them. */
 const unnumbered: Readonly<Record<string, object>> = {
-  chatConversation1Labels: defaultChatThreadLabels,
   crmWidget6Labels: defaultContactProposalLabels,
   customerConversation1Labels: defaultConversationLabels,
   customerConversation2Labels: {
@@ -61,6 +59,7 @@ const unnumbered: Readonly<Record<string, object>> = {
 
 /** Sets of the blocks that are only a story, which have no English to compare with. */
 const storyOnly: ReadonlySet<string> = new Set([
+  'agentTeams1Labels',
   'agents1Texts',
   'agents2Texts',
   'agentsSummary1Texts',
@@ -71,6 +70,8 @@ const storyOnly: ReadonlySet<string> = new Set([
   'campaigns1Texts',
   'campaigns2Texts',
   'campaigns3Texts',
+  'chatConversation1Labels',
+  'chatConversation2Labels',
   'contentEditor1Labels',
   'contentEditor2Labels',
   'crmSummary1Texts',

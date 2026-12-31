@@ -1,12 +1,7 @@
 import { bottts } from '@dicebear/collection'
 import { createAvatar } from '@dicebear/core'
-import type {
-  AgentTeams1Agent,
-  AgentTeams1Member,
-  AgentTeams1Team,
-} from '@tc96/blocks/ai-agents/agent-teams/agent-teams-1'
 
-const agent = (id: string, name: string): AgentTeams1Agent => ({
+const agent = (id: string, name: string) => ({
   avatar: createAvatar(bottts, {
     backgroundColor: ['e5e7eb'],
     seed: id,
@@ -15,16 +10,18 @@ const agent = (id: string, name: string): AgentTeams1Agent => ({
   name,
 })
 
-const member = (id: string, name: string, role: string): AgentTeams1Member => ({
+const member = (id: string, name: string, role: string) => ({
   ...agent(id, name),
   role,
 })
 
-export const agentTeams: AgentTeams1Team[] = [
+export const agentTeams = [
   {
     activeRuns: 4,
+    agentCount: 3,
     description:
       'Classifica os chamados, confere os reembolsos e prepara a resposta para o cliente.',
+    hiddenAgents: 0,
     id: 'support-desk',
     lead: agent('support-triage', 'Support Triage'),
     members: [
@@ -35,24 +32,25 @@ export const agentTeams: AgentTeams1Team[] = [
   },
   {
     activeRuns: 2,
+    agentCount: 7,
     description:
       'Leva cada versão do pull request à produção, com testes, notas e reversão pronta.',
+    hiddenAgents: 3,
     id: 'release-crew',
     lead: agent('release-captain', 'Release Captain'),
     members: [
       member('code-reviewer', 'Code Reviewer', 'Revisão'),
       member('test-runner', 'Test Runner', 'Testes'),
       member('changelog-writer', 'Changelog Writer', 'Notas da versão'),
-      member('deploy-guard', 'Deploy Guard', 'Implantação'),
-      member('rollback-watcher', 'Rollback Watcher', 'Monitoramento'),
-      member('migration-planner', 'Migration Planner', 'Banco de dados'),
     ],
     name: 'Release Crew',
   },
   {
     activeRuns: 0,
+    agentCount: 4,
     description:
       'Acompanha concorrentes e canais e resume o que mudou na semana.',
+    hiddenAgents: 0,
     id: 'growth-research',
     lead: agent('market-scout', 'Market Scout'),
     members: [
@@ -64,8 +62,10 @@ export const agentTeams: AgentTeams1Team[] = [
   },
   {
     activeRuns: 1,
+    agentCount: 5,
     description:
       'Concilia o extrato com as faturas e separa o que precisa de aprovação.',
+    hiddenAgents: 0,
     id: 'finance-close',
     lead: agent('ledger-keeper', 'Ledger Keeper'),
     members: [
@@ -78,7 +78,9 @@ export const agentTeams: AgentTeams1Team[] = [
   },
   {
     activeRuns: 0,
+    agentCount: 2,
     description: 'Mantém a documentação de acordo com o código publicado.',
+    hiddenAgents: 0,
     id: 'docs-studio',
     lead: agent('docs-editor', 'Docs Editor'),
     members: [member('link-checker', 'Link Checker', 'Links e exemplos')],
@@ -86,8 +88,10 @@ export const agentTeams: AgentTeams1Team[] = [
   },
   {
     activeRuns: 7,
+    agentCount: 5,
     description:
       'Investiga alertas de produção e abre o incidente com a causa provável.',
+    hiddenAgents: 0,
     id: 'incident-response',
     lead: agent('incident-commander', 'Incident Commander'),
     members: [

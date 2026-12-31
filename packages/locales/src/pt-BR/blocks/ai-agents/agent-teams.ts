@@ -1,10 +1,10 @@
-import type { AgentTeams1Labels } from '@tc96/blocks/ai-agents/agent-teams/agent-teams-1'
 import { vocabulary } from '../../vocabulary'
 
-export const agentTeams1Labels: AgentTeams1Labels = {
-  activeRuns: (state, count) => `${state}: ${count}`,
-  agentCount: (count) => (count === 1 ? '1 agente' : `${count} agentes`),
-  agentsOf: (team) => `Agentes de ${team}`,
+export const agentTeams1Labels = {
+  activeRuns: (state: string, count: number) => `${state}: ${count}`,
+  agentCount: (count: number) =>
+    count === 1 ? '1 agente' : `${count} agentes`,
+  agentsOf: (team: string) => `Agentes de ${team}`,
   create: 'Criar time',
   delete: 'Excluir',
   edit: 'Editar',
@@ -14,8 +14,8 @@ export const agentTeams1Labels: AgentTeams1Labels = {
   errorTitle: 'Não foi possível carregar os times',
   lead: 'Líder',
   loading: 'Carregando times',
-  menu: (team) => `Ações de ${team}`,
-  moreAgents: (count) => `mais ${count} agentes`,
+  menu: (team: string) => `Ações de ${team}`,
+  moreAgents: (count: number) => `mais ${count} agentes`,
   open: 'Abrir',
   retry: 'Tentar novamente',
   states: { idle: vocabulary.state.idle, running: vocabulary.state.running },

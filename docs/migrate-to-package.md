@@ -166,11 +166,9 @@ A block you already installed keeps working: nothing in your repository changes.
 
 | Old name | New name |
 | --- | --- |
-| `ai-chat-1` | `chat-conversation-1` |
 | `card-5` | `shortcuts-1` |
 | `card-6` | `jobs-1` |
 | `card-7` | `crm-widget-5` |
-| `chat-1` | `chat-conversation-1` |
 | `crm` | `crm-1`, `crm-2`, `crm-4` |
 | `crm-3` | `crm-2` |
 | `document-1` | `documents-1` |
@@ -339,6 +337,7 @@ import { FinanceWidget1 } from '@tc96/blocks/finance/widget/finance-widget-1'
 - Of the data blocks, those of Agents, Campaigns, Inbox, Inventory, Modules, Projects, Revenue, Runtimes, Support and Team left the catalog. A copy you installed keeps working. Their stories, under `Blocks/Data`, compose each screen with `Collection`: the definition, the cells and what the app does with the state.
 - `hero-1`, `hero-2`, `blog-section-1` and `blog-section-2` left the catalog. A copy you installed keeps working. Their stories, under `Blocks/Marketing`, compose the section with `Container`, `Grid`, `Stack` and `Text`.
 - `content-editor-1` and `content-editor-2` (`document-editor-1` and `-2`, `rich-text-editor-1` and `-2` before) left the catalog. A copy you installed keeps working. Their stories, under `Blocks/Application/Content Editor`, compose the page with the `rich-text-editor` pattern.
+- `agent-teams-1`, `chat-conversation-1` (`ai-chat-1` and `chat-1` before) and `chat-conversation-2` left the catalog. A copy you installed keeps working. Their stories, under `Blocks/AI & Agents`, compose the conversation with `ChatConversation`, `Message` and `Composer`.
 - `CrmWidget4` takes `total`, the amount of the whole funnel, which it used to add up from the stages. To keep the same number, pass `stages.reduce((sum, stage) => sum + Math.max(0, stage.value), 0)`. The share of each stage, which only a screen reader heard, is gone.
 
 ## 14. One widget surface
@@ -435,7 +434,7 @@ const definition = withTexts(tasks1Definition, tasks1Texts)
 
 - `withTexts` finds each text by its key and each list item by `id` or `value`, never by the English text, so new English copy does not lose a translation. Run it on your own extension of a schema too: a key that your schema removed is ignored by the block.
 - The currency of a money field is data: set it in your schema.
-- The blocks that `tc96 add` installs have their texts in `locales/pt-BR/blocks/application`, `marketing`, `settings`, `summary`, `ai-agents/chat-conversation` and `ai-agents/agent-teams`.
+- The blocks that are only stories have their texts in `locales/pt-BR/blocks/application`, `marketing`, `settings`, `summary`, `ai-agents/chat-conversation` and `ai-agents/agent-teams`.
 
 | Before | Now |
 |---|---|

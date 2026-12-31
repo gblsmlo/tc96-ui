@@ -6,145 +6,172 @@ import {
   RobotIcon,
   SealCheckIcon,
 } from '@phosphor-icons/react'
-import type {
-  ChatInit5Activity,
-  ChatInit5ActivityAction,
-  ChatInit5ActivityStatus,
-  ChatInit5ActivityType,
-} from '@tc96/blocks/ai-agents/chat-init/chat-init-5'
-import { vocabulary as ptBRVocabularyLabels } from '@tc96/locales/pt-BR/vocabulary'
+import { propertyToneColor } from '@tc96/core/property-tone'
+import { vocabulary } from '@tc96/locales/pt-BR/vocabulary'
+import type { StatusType } from '@tc96/patterns'
+import type { ReactNode } from 'react'
 
-export const activityNow = new Date('2026-12-26T18:00:00Z')
+export interface ActivityType {
+  color: string
+  icon: ReactNode
+  id: string
+  label: string
+}
 
-export const activityTypes: ChatInit5ActivityType[] = [
-  {
+export interface Activity {
+  createdAt: string
+  href: string
+  id: string
+  status?: { id: string; label: string; type: StatusType }
+  title: string
+  type: ActivityType
+  unread: boolean
+  when: string
+}
+
+export const activityTypes = {
+  approval: {
+    color: propertyToneColor.purple,
     icon: <SealCheckIcon aria-hidden="true" />,
     id: 'approval',
     label: 'Aprovações',
-    tone: 'purple',
   },
-  {
+  mention: {
+    color: propertyToneColor.teal,
     icon: <AtIcon aria-hidden="true" />,
     id: 'mention',
     label: 'Menções',
-    tone: 'teal',
   },
-  {
+  task: {
+    color: propertyToneColor.warning,
     icon: <CheckSquareIcon aria-hidden="true" />,
     id: 'task',
     label: 'Tarefas',
-    tone: 'warning',
   },
-  {
+  agent: {
+    color: propertyToneColor.info,
     icon: <RobotIcon aria-hidden="true" />,
     id: 'agent',
     label: 'Agentes',
-    tone: 'info',
   },
-  {
+  conversation: {
+    color: propertyToneColor.neutral,
     icon: <ChatCircleIcon aria-hidden="true" />,
     id: 'conversation',
     label: 'Conversas',
-    tone: 'neutral',
   },
-]
+}
 
-export const activityStatuses: ChatInit5ActivityStatus[] = [
-  { id: 'pending', label: 'Pendente', type: 'warning' },
-  {
+export const activityStatuses = {
+  pending: { id: 'pending', label: 'Pendente', type: 'warning' },
+  inProgress: {
     id: 'in-progress',
-    label: ptBRVocabularyLabels.status['in-progress'],
+    label: vocabulary.status['in-progress'],
     type: 'run',
   },
-  { id: 'done', label: ptBRVocabularyLabels.status.done, type: 'success' },
-  { id: 'late', label: 'Atrasada', type: 'error' },
+  done: { id: 'done', label: vocabulary.status.done, type: 'success' },
+  late: { id: 'late', label: 'Atrasada', type: 'error' },
+} as const
+
+export const activities: Activity[] = [
+  {
+    createdAt: '2026-12-26T17:48:00Z',
+    href: '#nota-aurora',
+    id: 'nota-aurora',
+    status: activityStatuses.pending,
+    title: 'Aprovar a nota da Aurora Foods, R$ 8.900',
+    type: activityTypes.approval,
+    unread: true,
+    when: 'há 12 minutos',
+  },
+  {
+    createdAt: '2026-12-26T17:15:00Z',
+    href: '#mencao-metas',
+    id: 'mencao-metas',
+    title: 'Rafael citou você em Metas do trimestre',
+    type: activityTypes.mention,
+    unread: true,
+    when: 'há 45 minutos',
+  },
+  {
+    createdAt: '2026-12-26T16:02:00Z',
+    href: '#agente-churn',
+    id: 'agente-churn',
+    status: activityStatuses.done,
+    title: 'O agente de dados terminou o relatório de churn',
+    type: activityTypes.agent,
+    unread: true,
+    when: 'há 2 horas',
+  },
+  {
+    createdAt: '2026-12-26T14:20:00Z',
+    href: '#churn',
+    id: 'churn',
+    title: 'Churn por plano no trimestre',
+    type: activityTypes.conversation,
+    unread: false,
+    when: 'há 4 horas',
+  },
+  {
+    createdAt: '2026-12-26T12:30:00Z',
+    href: '#tarefa-planilha',
+    id: 'tarefa-planilha',
+    status: activityStatuses.inProgress,
+    title: 'Revisar o modelo de planilha até segunda',
+    type: activityTypes.task,
+    unread: false,
+    when: 'há 5 horas',
+  },
+  {
+    createdAt: '2026-12-25T20:10:00Z',
+    href: '#reembolso',
+    id: 'reembolso',
+    status: activityStatuses.pending,
+    title: 'Aprovar o reembolso da Camila, R$ 312',
+    type: activityTypes.approval,
+    unread: true,
+    when: 'há 22 horas',
+  },
+  {
+    createdAt: '2026-12-25T18:05:00Z',
+    href: '#pauta',
+    id: 'pauta',
+    title: 'Pauta da reunião de produto',
+    type: activityTypes.conversation,
+    unread: false,
+    when: 'ontem',
+  },
+  {
+    createdAt: '2026-12-24T15:40:00Z',
+    href: '#mencao-vaga',
+    id: 'mencao-vaga',
+    title: 'Júlia citou você na vaga de designer',
+    type: activityTypes.mention,
+    unread: false,
+    when: 'anteontem',
+  },
+  {
+    createdAt: '2026-12-23T11:00:00Z',
+    href: '#agente-faturas',
+    id: 'agente-faturas',
+    status: activityStatuses.late,
+    title: 'O agente financeiro encontrou 4 faturas vencidas',
+    type: activityTypes.agent,
+    unread: false,
+    when: 'há 3 dias',
+  },
+  {
+    createdAt: '2026-12-22T13:20:00Z',
+    href: '#tarefa-contrato',
+    id: 'tarefa-contrato',
+    status: activityStatuses.late,
+    title: 'Responder a renovação do contrato',
+    type: activityTypes.task,
+    unread: false,
+    when: 'há 4 dias',
+  },
 ]
 
-const activity = (
-  id: string,
-  typeId: string,
-  createdAt: string,
-  title: string,
-  state: Pick<ChatInit5Activity, 'statusId' | 'unread'> = {},
-): ChatInit5Activity => ({
-  createdAt,
-  href: `#${id}`,
-  id,
-  title,
-  typeId,
-  ...state,
-})
-
-export const activities: ChatInit5Activity[] = [
-  activity(
-    'nota-aurora',
-    'approval',
-    '2026-12-26T17:48:00Z',
-    'Aprovar a nota da Aurora Foods, R$ 8.900',
-    { statusId: 'pending', unread: true },
-  ),
-  activity(
-    'mencao-metas',
-    'mention',
-    '2026-12-26T17:15:00Z',
-    'Rafael citou você em Metas do trimestre',
-    { unread: true },
-  ),
-  activity(
-    'agente-churn',
-    'agent',
-    '2026-12-26T16:02:00Z',
-    'O agente de dados terminou o relatório de churn',
-    { statusId: 'done', unread: true },
-  ),
-  activity(
-    'churn',
-    'conversation',
-    '2026-12-26T14:20:00Z',
-    'Churn por plano no trimestre',
-  ),
-  activity(
-    'tarefa-planilha',
-    'task',
-    '2026-12-26T12:30:00Z',
-    'Revisar o modelo de planilha até segunda',
-    { statusId: 'in-progress' },
-  ),
-  activity(
-    'reembolso',
-    'approval',
-    '2026-12-25T20:10:00Z',
-    'Aprovar o reembolso da Camila, R$ 312',
-    { statusId: 'pending', unread: true },
-  ),
-  activity(
-    'pauta',
-    'conversation',
-    '2026-12-25T18:05:00Z',
-    'Pauta da reunião de produto',
-  ),
-  activity(
-    'mencao-vaga',
-    'mention',
-    '2026-12-24T15:40:00Z',
-    'Júlia citou você na vaga de designer',
-  ),
-  activity(
-    'agente-faturas',
-    'agent',
-    '2026-12-23T11:00:00Z',
-    'O agente financeiro encontrou 4 faturas vencidas',
-    { statusId: 'late' },
-  ),
-  activity(
-    'tarefa-contrato',
-    'task',
-    '2026-12-22T13:20:00Z',
-    'Responder a renovação do contrato',
-    { statusId: 'late' },
-  ),
-]
-
-export const activityActions: ChatInit5ActivityAction[] = [
+export const activityActions = [
   { icon: ArchiveIcon, id: 'archive', label: 'Arquivar' },
 ]
