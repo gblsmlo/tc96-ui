@@ -1,4 +1,4 @@
-import { RowsSkeleton } from '../../shared/load-state'
+import { RowsSkeleton } from '../../shared/rows-skeleton'
 
 /** Placeholder of the milestones. */
 export function ProjectWidget2Skeleton() {

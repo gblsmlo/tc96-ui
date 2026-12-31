@@ -11,7 +11,6 @@ import {
   clampRatio,
   ProgressRing,
 } from '@tc96/patterns/widgets/shared/progress-ring'
-import { InlineLoadState } from '../shared/inline-load-state'
 import { XpMeter } from '../shared/xp-meter'
 import { GamificationWidget4Skeleton } from './gamification-widget-4-skeleton'
 import { defaultGamificationWidget4Labels } from './labels'
@@ -38,6 +37,7 @@ export function GamificationWidget4({
 }: Readonly<GamificationWidget4Props>): ReactElement {
   const format = useLocaleFormat(formatProp ?? defaultFormat)
   const labels = { ...defaultGamificationWidget4Labels, ...labelsProp }
+  const ready = level !== undefined && xp !== undefined
 
   return (
     <Widget
@@ -45,66 +45,61 @@ export function GamificationWidget4({
       className={className}
       data-widget="progress-hud"
       density="compact"
+      error={error}
+      inlineState
+      labels={labels}
+      onRetry={onRetry}
+      pending={pending || (!ready && !error)}
+      skeleton={<GamificationWidget4Skeleton />}
       {...props}
     >
-      <div className="flex items-center gap-3">
-        {pending || error || level === undefined || !xp ? (
-          <InlineLoadState
-            error={!pending && error}
-            labels={labels}
-            onRetry={onRetry}
-            skeleton={<GamificationWidget4Skeleton />}
-          />
-        ) : (
-          <>
-            <ProgressRing
-              className="size-10"
-              ratio={clampRatio(xp.current, xp.target)}
-            >
-              <span className="font-semibold text-sm tabular-nums">
-                {level}
+      {ready ? (
+        <div className="flex items-center gap-3">
+          <ProgressRing
+            className="size-10"
+            ratio={clampRatio(xp.current, xp.target)}
+          >
+            <span className="font-semibold text-sm tabular-nums">{level}</span>
+          </ProgressRing>
+          <div className="grid min-w-24 flex-1 gap-1">
+            <div className="flex items-baseline justify-between gap-2 text-xs">
+              <span className="font-medium">{labels.level(level)}</span>
+              <span className="text-muted-foreground tabular-nums">
+                {formatAmount(xp.current, format)}/
+                {formatAmount(xp.target, format)} XP
               </span>
-            </ProgressRing>
-            <div className="grid min-w-24 flex-1 gap-1">
-              <div className="flex items-baseline justify-between gap-2 text-xs">
-                <span className="font-medium">{labels.level(level)}</span>
-                <span className="text-muted-foreground tabular-nums">
-                  {formatAmount(xp.current, format)}/
-                  {formatAmount(xp.target, format)} XP
-                </span>
-              </div>
-              <XpMeter
-                aria-label={labels.meter(level + 1)}
-                className="w-full"
-                current={xp.current}
-                target={xp.target}
-              />
             </div>
-            {streakDays === undefined ? null : (
-              <MetricPill
-                className="shrink-0"
-                data-slot="hud-streak"
-                tone="warning"
-              >
-                <FireIcon aria-hidden="true" />
-                {streakDays}
-                <span className="sr-only"> {labels.streak(streakDays)}</span>
-              </MetricPill>
-            )}
-            {achievements ? (
-              <MetricPill
-                className="shrink-0"
-                data-slot="hud-achievements"
-                tone="primary"
-              >
-                <TrophyIcon aria-hidden="true" />
-                {achievements.unlocked}/{achievements.total}
-                <span className="sr-only"> {labels.achievements}</span>
-              </MetricPill>
-            ) : null}
-          </>
-        )}
-      </div>
+            <XpMeter
+              aria-label={labels.meter(level + 1)}
+              className="w-full"
+              current={xp.current}
+              target={xp.target}
+            />
+          </div>
+          {streakDays === undefined ? null : (
+            <MetricPill
+              className="shrink-0"
+              data-slot="hud-streak"
+              tone="warning"
+            >
+              <FireIcon aria-hidden="true" />
+              {streakDays}
+              <span className="sr-only"> {labels.streak(streakDays)}</span>
+            </MetricPill>
+          )}
+          {achievements ? (
+            <MetricPill
+              className="shrink-0"
+              data-slot="hud-achievements"
+              tone="primary"
+            >
+              <TrophyIcon aria-hidden="true" />
+              {achievements.unlocked}/{achievements.total}
+              <span className="sr-only"> {labels.achievements}</span>
+            </MetricPill>
+          ) : null}
+        </div>
+      ) : null}
     </Widget>
   )
 }

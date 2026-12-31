@@ -1,15 +1,9 @@
 import { Skeleton } from '@tc96/primitives/skeleton'
-import { WidgetSkeleton } from '../../shared/load-state'
 
-/** Loading placeholder of `FinanceWidget7`, with `aria-busy`. */
-export function FinanceWidget7Skeleton({
-  label,
-}: Readonly<{
-  /** Accessible name of the busy region. */
-  label: string
-}>) {
+/** Placeholder shapes of `FinanceWidget7`, shown by its `Widget` while `pending`. */
+export function FinanceWidget7Skeleton() {
   return (
-    <WidgetSkeleton className="grid" label={label}>
+    <>
       <div className="grid grid-cols-4 gap-4 px-2.5 py-3">
         {['name', 'status', 'price', 'change'].map((id) => (
           <Skeleton className="h-3.5 w-16" key={id} />
@@ -28,6 +22,6 @@ export function FinanceWidget7Skeleton({
           </div>
         ))}
       </div>
-    </WidgetSkeleton>
+    </>
   )
 }

@@ -1,15 +1,6 @@
-import { RowsSkeleton, WidgetSkeleton } from '../../shared/load-state'
+import { RowsSkeleton } from '../../shared/rows-skeleton'
 
-/** Loading placeholder of `RevenueWidget1`, with `aria-busy`. */
-export function RevenueWidget1Skeleton({
-  label,
-}: Readonly<{
-  /** Accessible name of the busy region. */
-  label: string
-}>) {
-  return (
-    <WidgetSkeleton label={label}>
-      <RowsSkeleton count={5} />
-    </WidgetSkeleton>
-  )
+/** Placeholder shapes of `RevenueWidget1`, shown by its `Widget` while `pending`. */
+export function RevenueWidget1Skeleton() {
+  return <RowsSkeleton count={5} />
 }

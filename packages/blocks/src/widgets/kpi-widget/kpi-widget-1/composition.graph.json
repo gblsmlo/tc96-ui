@@ -21,10 +21,6 @@
     {
       "id": "TrendIndicator",
       "from": "@tc96/patterns"
-    },
-    {
-      "id": "StateSurface",
-      "from": "@tc96/patterns"
     }
   ],
   "edges": [
@@ -37,12 +33,6 @@
     {
       "parent": "KpiWidget1",
       "child": "List",
-      "slot": "children",
-      "cardinality": "many"
-    },
-    {
-      "parent": "KpiWidget1",
-      "child": "StateSurface",
       "slot": "children",
       "cardinality": "many"
     },
