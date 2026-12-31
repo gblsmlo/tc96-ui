@@ -3,12 +3,15 @@ import {
   type AmountFormatOptions,
   splitAmountAtDecimal,
 } from '@tc96/core/helpers/format'
+import type { CardDensity } from '@tc96/primitives/card'
 import { cn } from '@tc96/utils'
 import type { ComponentProps, ReactElement, ReactNode } from 'react'
-import { widgetTextClassName } from './widget-scale'
+import { widgetTextClassName, widgetValueClassName } from './widget-scale'
 
 /** Props of `Amount`. */
 export interface AmountProps extends Omit<ComponentProps<'span'>, 'children'> {
+  /** Draws the number as the main value of a widget of this density. Without it the number takes the size of the text around it. */
+  density?: CardDensity
   /**
    * Dims the decimal separator, the fraction digits and the suffixes. Defaults
    * to `false`.
@@ -28,6 +31,7 @@ export interface AmountProps extends Omit<ComponentProps<'span'>, 'children'> {
 /** Renders a number with tabular digits, optionally dimming its fraction and with a label beside it. */
 export function Amount({
   className,
+  density,
   dimFraction = false,
   format,
   label,
@@ -42,7 +46,12 @@ export function Amount({
 
   const amount = (
     <span
-      className={cn('tabular-nums', className)}
+      className={cn(
+        'tabular-nums',
+        density && widgetValueClassName[density],
+        className,
+      )}
+      data-density={density}
       data-slot="amount"
       {...props}
     >

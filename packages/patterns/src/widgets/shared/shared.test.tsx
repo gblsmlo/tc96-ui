@@ -30,6 +30,15 @@ test('an amount reads as US dollars until a format is passed', () => {
   expect(container.textContent).toBe('09.34%')
 })
 
+test('an amount takes the size of the main value only with a density', () => {
+  const { container, rerender } = render(<Amount value={450} />)
+  const amount = () => container.querySelector('[data-slot="amount"]')
+  expect(amount()?.className).toBe('tabular-nums')
+
+  rerender(<Amount density="compact" value={450} />)
+  expect(amount()?.classList.contains('text-2xl')).toBe(true)
+})
+
 test('an amount shows its label after the number', () => {
   const { container } = render(<Amount label="of $600.00" value={450} />)
   const amount = container.querySelector('[data-slot="amount"]')
