@@ -102,6 +102,14 @@ test('an empty value shows the fallback', () => {
   expect(container.querySelector('[data-empty="true"]')).not.toBeNull()
 })
 
+test('the button that adds a value keeps the variant', () => {
+  const button = draw(
+    <TextProperty {...text} onCommit={() => {}} value={null} variant="plain" />,
+  ).getByRole('button')
+
+  expect(button.dataset.variant).toBe('plain')
+})
+
 test('the inline field names itself and takes no focus on mount', () => {
   const field = draw(
     <TextProperty

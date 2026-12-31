@@ -90,6 +90,7 @@ export function TextProperty({
         muted
         onClick={() => setEditingInline(true)}
         render={<button type="button" />}
+        variant={variant}
       >
         <PlusIcon aria-hidden="true" className="size-4" />
         {fallback}
