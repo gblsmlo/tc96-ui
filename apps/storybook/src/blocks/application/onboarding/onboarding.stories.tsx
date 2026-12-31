@@ -398,8 +398,10 @@ export const Onboarding2 = meta.story({
         title: onboarding2Labels.organizationTitle,
       },
       {
-        done: profile.jobTitle !== '',
-        hint: profile.jobTitle || onboarding2Labels.accountHint,
+        done: profile.firstName !== '',
+        hint: profile.firstName
+          ? `${profile.firstName} ${profile.lastName}`
+          : onboarding2Labels.accountHint,
         id: 'account',
         label: onboarding2Labels.accountPart,
         title: onboarding2Labels.accountTitle,
@@ -433,28 +435,43 @@ export const Onboarding2 = meta.story({
           key={Object.values(profile).join()}
           onFormSubmit={(values) => {
             setProfile({
-              jobTitle: String(values.jobTitle),
-              name: String(values.name),
+              email: String(values.email),
+              firstName: String(values.firstName),
+              lastName: String(values.lastName),
             })
             openNext()
           }}
         >
           <Grid className="sm:grid-cols-2" gap="4">
-            <Field name="name">
+            <Field name="firstName">
               <FieldLabel>{onboarding2Labels.name}</FieldLabel>
-              <Input autoComplete="name" defaultValue={profile.name} required />
+              <Input
+                autoComplete="given-name"
+                defaultValue={profile.firstName}
+                required
+              />
               <FieldError />
             </Field>
-            <Field name="jobTitle">
-              <FieldLabel>{onboarding2Labels.jobTitle}</FieldLabel>
+            <Field name="lastName">
+              <FieldLabel>{onboarding2Labels.lastName}</FieldLabel>
               <Input
-                autoComplete="organization-title"
-                defaultValue={profile.jobTitle}
+                autoComplete="family-name"
+                defaultValue={profile.lastName}
                 required
               />
               <FieldError />
             </Field>
           </Grid>
+          <Field name="email">
+            <FieldLabel>{onboarding2Labels.email}</FieldLabel>
+            <Input
+              autoComplete="email"
+              defaultValue={profile.email}
+              required
+              type="email"
+            />
+            <FieldError />
+          </Field>
         </Form>
       ),
       members: (

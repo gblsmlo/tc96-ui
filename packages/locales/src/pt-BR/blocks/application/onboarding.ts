@@ -46,11 +46,12 @@ export const onboardingInviteLabels = {
 export const onboarding2Labels = {
   accountHint: 'Como o time vai ver você.',
   accountPart: 'Você',
-  accountTitle: 'Complete seu perfil',
+  accountTitle: 'Perfil',
   address: 'Endereço',
   description: 'Faça na ordem que preferir. Cada parte é salva separada.',
   done: 'Concluído',
-  jobTitle: 'Cargo',
+  email: 'E-mail',
+  lastName: 'Sobrenome',
   membersHint: 'Ninguém foi convidado ainda.',
   membersInvited: (total: number) =>
     total === 1 ? '1 pessoa convidada' : `${total} pessoas convidadas`,
