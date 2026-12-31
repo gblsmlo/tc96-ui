@@ -1,4 +1,7 @@
 import type { FlowRunStatus, FlowStepType } from '../canvas/core'
+export { flowStepLibrary as defaultFlowStepLibraryLabels } from '@tc96/locales/en/patterns/flow'
+export { flowStepPicker as defaultFlowStepPickerLabels } from '@tc96/locales/en/patterns/flow'
+export { flowRunCard as defaultFlowRunCardLabels } from '@tc96/locales/en/patterns/flow'
 
 /** A labeled group of step types. */
 export interface FlowStepGroup {
@@ -34,40 +37,6 @@ export interface FlowRunCardLabels {
   statuses: Record<FlowRunStatus, string>
   summary: string
   title: string
-}
-
-/** Default English texts of `FlowStepLibrary`. */
-export const defaultFlowStepLibraryLabels: FlowStepLibraryLabels = {
-  empty: 'No steps available',
-  filter: 'Filter steps',
-  filterAll: 'All groups',
-  filterClear: 'Clear filters',
-  filterGroup: 'Group',
-  layout: 'Display',
-  layoutGrid: 'Grid',
-  layoutList: 'List',
-  title: 'Steps',
-}
-
-/** Default English texts of `FlowStepPicker`. */
-export const defaultFlowStepPickerLabels: FlowStepPickerLabels = {
-  empty: 'No step matches the search',
-  search: 'Search steps',
-  title: 'Choose a step',
-}
-
-/** Default English texts of `FlowRunCard`. */
-export const defaultFlowRunCardLabels: FlowRunCardLabels = {
-  statuses: {
-    failed: 'Failed',
-    idle: 'Ready',
-    'not-run': 'Not run',
-    running: 'Running',
-    skipped: 'Skipped',
-    success: 'Completed',
-  },
-  summary: '{completed} of {total} steps completed',
-  title: 'Last run',
 }
 
 /** Groups step types by their `group`, in order of first appearance. */

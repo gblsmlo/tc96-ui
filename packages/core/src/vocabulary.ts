@@ -1,4 +1,4 @@
-import { enVocabularyLabels } from './locales/en'
+import { vocabulary as enVocabularyLabels } from '@tc96/locales/en/vocabulary'
 
 import type { PropertyTone } from './property-tone'
 

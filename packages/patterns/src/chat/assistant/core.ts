@@ -1,3 +1,5 @@
+import { assistant as assistantDefaultTexts } from '@tc96/locales/en/patterns/assistant'
+export { assistantDefaultTexts }
 export type AssistantPlacement = 'floating' | 'docked'
 
 export type AssistantMessageRole = 'user' | 'assistant'
@@ -34,23 +36,7 @@ export interface AssistantLabels {
   typing: string
 }
 
-export const assistantDefaultLabels: AssistantLabels = {
-  attach: 'Attach context',
-  beta: 'Beta',
-  composer: 'Message to the assistant',
-  conversation: 'Assistant messages',
-  end: 'End',
-  expand: 'Expand',
-  history: 'History',
-  jump: 'Jump to latest',
-  minimize: 'Minimize',
-  newChat: 'New chat',
-  retry: 'Try again',
-  send: 'Send',
-  suggestions: 'Try asking',
-  title: 'Assistant',
-  typing: 'The assistant is typing',
-}
+export const assistantDefaultLabels = assistantDefaultTexts.labels
 
 /** Texts of `AssistantPanel` and its parts. */
 export interface AssistantTexts {
@@ -59,16 +45,9 @@ export interface AssistantTexts {
   placeholder: string
 }
 
-export const assistantDefaultDisclaimer =
-  'Answers can be wrong. Check them before you publish.'
+export const assistantDefaultDisclaimer = assistantDefaultTexts.disclaimer
 
-export const assistantDefaultPlaceholder = 'Ask about this flow…'
-
-export const assistantDefaultTexts: AssistantTexts = {
-  disclaimer: assistantDefaultDisclaimer,
-  labels: assistantDefaultLabels,
-  placeholder: assistantDefaultPlaceholder,
-}
+export const assistantDefaultPlaceholder = assistantDefaultTexts.placeholder
 
 export function mergeAssistantLabels(
   labels?: Partial<AssistantLabels>,

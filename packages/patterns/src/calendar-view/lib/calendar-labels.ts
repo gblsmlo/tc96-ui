@@ -1,3 +1,4 @@
+export { calendarView as defaultCalendarViewLabels } from '@tc96/locales/en/patterns/calendar-view'
 /** Texts of `CalendarView`. */
 export interface CalendarViewLabels {
   /** Name of the all-day strip of the time grid. */
@@ -8,12 +9,4 @@ export interface CalendarViewLabels {
   showAll: (count: number, day: string) => string
   /** Accessible name of the "+N" button of a full day. */
   showMore: (count: number, day: string) => string
-}
-
-export const defaultCalendarViewLabels: CalendarViewLabels = {
-  allDay: 'All day',
-  moveRecord: (label) => `Move ${label}`,
-  showAll: (count, day) => `Show all ${count} items on ${day}`,
-  showMore: (count, day) =>
-    `Show ${count} more ${count === 1 ? 'item' : 'items'} on ${day}`,
 }

@@ -1,12 +1,7 @@
-import { enVocabularyLabels } from '@tc96/core/vocabulary'
-import { defaultPatternTexts } from '@tc96/patterns/locale/default-texts'
 import type { Locale } from '@tc96/patterns/locale/types'
-import { defaultPrimitiveTexts } from '@tc96/primitives/lib/locale'
+import { patterns } from './patterns/index'
+import { primitives } from './primitives'
+import { vocabulary } from './vocabulary'
 
 /** English, the language the library has without a `LocaleProvider`. Pass it to switch back from another one. */
-export const en: Locale = {
-  patterns: defaultPatternTexts,
-  primitives: defaultPrimitiveTexts,
-  tag: 'en-US',
-  vocabulary: enVocabularyLabels,
-}
+export const en: Locale = { patterns, primitives, tag: 'en-US', vocabulary }

@@ -3,6 +3,7 @@ import type { ColumnWidthMeta } from '../layout-shared/lib/column-width'
 import type { EditableCellMeta } from '../layout-shared/lib/editable-cell'
 import type { CellSkeletonShape } from '../layout-shared/types/cell-skeleton'
 import type { DataTableAlign } from './data-table-types'
+export { dataTable as defaultAggregationLabels } from '@tc96/locales/en/patterns/data-grid'
 
 /** Footer calculation of a column: row count or sum of its numeric values. */
 export type DataTableAggregation = 'count' | 'sum'
@@ -46,13 +47,6 @@ export interface DataTableColumnMeta<TData>
   label?: string
   /** Placeholder of this column's cells while the table is `loading` or `loadingMore`. Without it the cell follows `loadingAnatomy`: `title` in the first column with an accessor when `lines` is 2, otherwise `control` or `text` from `cell`. */
   skeleton?: CellSkeletonShape
-}
-
-export const defaultAggregationLabels: DataTableAggregationLabels = {
-  count: 'Count',
-  none: 'None',
-  sum: 'Sum',
-  trigger: 'Calculate',
 }
 
 export function aggregate<TRow>(

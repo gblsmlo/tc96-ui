@@ -53,6 +53,7 @@
     "@tanstack/react-table": "9.2.4",
     "@tanstack/react-virtual": "3.14.2",
     "@tc96/core": "workspace:*",
+    "@tc96/locales": "workspace:*",
     "@tc96/primitives": "workspace:*",
     "@tc96/utils": "workspace:*",
     "@xyflow/react": "12.12.0",

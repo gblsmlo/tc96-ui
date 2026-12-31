@@ -11,21 +11,7 @@ import type {
   RecordGroupIconName,
   RecordGroupTone,
 } from './record-group-schema'
-
-export const defaultRecordGroupViewLabels: Required<RecordGroupViewLabels> = {
-  add: 'Add',
-  clearFilters: 'Clear filters',
-  empty: 'Nothing here yet',
-  filter: 'Filter',
-  filters: 'Filters',
-  itemActions: 'Actions',
-  itemCheck: 'Complete',
-  itemEmpty: 'Nothing here yet',
-  loading: 'Loading',
-  noMatches: 'Nothing matches the filters',
-  sort: 'Sort',
-  viewAll: 'View all',
-}
+export { recordGroup as defaultRecordGroupViewLabels } from '@tc96/locales/en/patterns/record'
 
 const toneColors: Readonly<Record<RecordGroupTone, string | undefined>> = {
   danger: 'var(--destructive-foreground)',

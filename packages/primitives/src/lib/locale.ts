@@ -1,8 +1,9 @@
 'use client'
 
 import type { DayPickerLocale } from '@daypicker/react'
-import { enVocabularyLabels } from '@tc96/core/locales/en'
 import type { VocabularyLabels } from '@tc96/core/vocabulary'
+import { primitives as defaultPrimitiveTexts } from '@tc96/locales/en/primitives'
+import { vocabulary as enVocabularyLabels } from '@tc96/locales/en/vocabulary'
 import {
   createContext,
   createElement,
@@ -11,6 +12,8 @@ import {
   useContext,
   useMemo,
 } from 'react'
+
+export { defaultPrimitiveTexts }
 
 export interface PrimitiveTexts {
   anchoredNotifications: string
@@ -29,26 +32,6 @@ export interface PrimitiveTexts {
   showOptions: string
   suggestions: string
   suggestionsAvailable: (count: number) => string
-}
-
-export const defaultPrimitiveTexts: PrimitiveTexts = {
-  anchoredNotifications: 'Anchored notifications',
-  clearSelection: 'Clear selection',
-  close: 'Close',
-  decrease: 'Decrease',
-  increase: 'Increase',
-  loading: 'Loading',
-  next: 'Next',
-  nextPage: 'Go to next page',
-  notifications: 'Notifications',
-  numberField: 'Number field',
-  previous: 'Previous',
-  previousPage: 'Go to previous page',
-  remove: 'Remove',
-  showOptions: 'Show options',
-  suggestions: 'Suggestions',
-  suggestionsAvailable: (count) =>
-    `${count} suggestion${count === 1 ? '' : 's'} available. Use the up and down arrow keys to navigate.`,
 }
 
 export interface LocaleData {

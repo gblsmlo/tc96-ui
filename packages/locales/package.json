@@ -4,6 +4,7 @@
   "type": "module",
   "exports": {
     "./en": "./src/en/index.ts",
+    "./en/*": "./src/en/*.ts",
     "./pt-BR": "./src/pt-BR/index.ts",
     "./pt-BR/*": "./src/pt-BR/*.ts"
   },

@@ -67,23 +67,18 @@ describe.each(Object.entries(languages))('%s', (name, locale) => {
   })
 })
 
-test('every English set of a primitive or a pattern is in the provider', async () => {
-  const provided = new Set([...english.values()].map(sampleOf))
-  const missing: string[] = []
-  for (const layer of ['primitives', 'patterns']) {
+test('no other package declares a set of texts', async () => {
+  const declared: string[] = []
+  for (const layer of ['core', 'native', 'patterns', 'primitives']) {
     const root = join(import.meta.dir, `../../${layer}/src`)
     for (const file of new Glob('**/*.{ts,tsx}').scanSync(root)) {
+      if (/\.test\.|\/test\//.test(file)) continue
       const source = await Bun.file(join(root, file)).text()
-      const names = [
-        ...source.matchAll(/^export const (default\w*(?:Labels|Texts))\b/gm),
-      ].map(([, name = '']) => name)
-      if (!names.length) continue
-      const module = await import(join(root, file))
-      for (const name of names)
-        for (const [path, text] of textsByPath(module[name]))
-          if (!provided.has(sampleOf(text)))
-            missing.push(`${layer}/${file} ${name}.${path}`)
+      for (const [, name = ''] of source.matchAll(
+        /^(?:export )?const (\w*(?:Labels|Texts))\b[^=]*= \{\s*(?:\/\*.*\*\/\s*)?['\w-]+: (?:'|`|\()/gm,
+      ))
+        declared.push(`${layer}/${file} ${name}`)
     }
   }
-  expect(missing).toEqual([])
+  expect(declared).toEqual([])
 })

@@ -1,8 +1,6 @@
 import type { RecordPropertiesLabels } from '../core'
-
-export const defaultRecordPropertiesLabels: RecordPropertiesLabels = {
-  loadingValue: (label) => `Loading ${label}`,
-}
+import { recordProperties as defaultRecordPropertiesLabels } from '@tc96/locales/en/patterns/record'
+export { defaultRecordPropertiesLabels }
 
 export function resolveRecordPropertiesLabels(
   labels?: Partial<RecordPropertiesLabels>,

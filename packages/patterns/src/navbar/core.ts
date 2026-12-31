@@ -2,7 +2,6 @@ import type { BadgeProps } from '@tc96/primitives/badge'
 import type { RenderLink } from '@tc96/primitives/render-anchor'
 import type { ReactNode } from 'react'
 import {
-  defaultHeaderLabels,
   type HeaderBreadcrumbItem,
   type HeaderLabels,
   type HeaderNotification,
@@ -11,6 +10,8 @@ import {
   type HeaderTheme,
   type HeaderUser,
 } from '../header-shared/core'
+import { navbar as defaultNavbarLabels } from '@tc96/locales/en/patterns/header'
+export { defaultNavbarLabels }
 
 export type NavbarRenderLink = RenderLink
 export type NavbarBreadcrumbItem = HeaderBreadcrumbItem
@@ -63,18 +64,6 @@ export interface NavbarLabels extends HeaderLabels {
   openMenu: string
   people: string
   peopleOverflow: (count: number) => string
-}
-
-export const defaultNavbarLabels: NavbarLabels = {
-  ...defaultHeaderLabels,
-  actions: 'More actions',
-  closeMenu: 'Close menu',
-  menuTitle: 'Menu',
-  navigation: 'Main navigation',
-  openMenu: 'Open navigation menu',
-  people: 'People on this page',
-  peopleOverflow: (count) =>
-    count === 1 ? '1 more person' : `${count} more people`,
 }
 
 export function resolveNavbarLabels(

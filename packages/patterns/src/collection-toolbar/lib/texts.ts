@@ -1,3 +1,4 @@
+export { collectionToolbar as defaultCollectionToolbarTexts } from '@tc96/locales/en/patterns/collection'
 /** Texts of the toolbar of a collection and of the parts that sit in it. */
 export interface CollectionToolbarTexts {
   add: string
@@ -21,26 +22,4 @@ export interface CollectionToolbarTexts {
   updateView: string
   /** Accessible name of the options button of a view, with `{label}`. */
   viewOptions: string
-}
-
-export const defaultCollectionToolbarTexts: CollectionToolbarTexts = {
-  add: 'Add',
-  all: 'All',
-  clearFilters: 'Clear filters',
-  createView: 'Create view',
-  deleteView: 'Delete',
-  display: 'Display',
-  duplicateView: 'Duplicate',
-  noViews: 'No views found',
-  renameView: 'Rename',
-  reset: 'Reset',
-  savePreference: 'Save preference',
-  search: 'Search',
-  searchViews: 'Search views',
-  searchViewsPlaceholder: 'Search views...',
-  selectView: 'Select view',
-  showAllFields: 'Show all fields',
-  toolbar: 'Collection controls',
-  updateView: 'Update view',
-  viewOptions: 'Options for {label}',
 }
