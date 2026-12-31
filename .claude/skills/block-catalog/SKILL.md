@@ -63,16 +63,21 @@ person when the request left any of them open.
 
 ### 2. Build it
 
+A new block is only a story (`BLOCK-32`): do item 3, with the composition in its
+`render` by `docs/STORYBOOK.md`, and stop. The other items are for a block that
+still has a component.
+
 Copy the shape of the closest block of the same group, or of the same category
 when the group is new.
 
 1. The folder: `<item>.tsx`, `index.ts`, `types.ts`, `labels.ts`, the skeleton
    when it loads data, and `composition.graph.json`. Contract: `BLOCK-12` to
-   `BLOCK-15` and `BLOCK-28`. Texts default to English.
+   `BLOCK-15`, `BLOCK-28` and `BLOCK-31`. Texts default to English.
 2. The entry in `catalog.ts`, beside its group, and in Summary and Records the
    `export *` line in the index of its folder (`blockIndexes`).
 3. The story, in the file of the group, with the name of the component. Use the
-   `sb-writer` skill for how to write it. Block stories have no `play`.
+   `sb-writer` skill for how to write it. Block stories have no `play`, and no
+   unit test renders a block (`BLOCK-20`).
 4. `itemCompanions` in `manifest.ts` when another block is useful with it. Never an
    import (`BLOCK-03`).
 5. The row of the group in `packages/blocks/src/AGENTS.md` when it says something
@@ -117,10 +122,11 @@ Never add an entry to `scripts/block-exceptions.json` to make a new block pass
    | Would a person choose between it and its neighbors by what they are for? | `BLOCK-10` |
    | Does a prop other than `context` switch the records or the actions? | `BLOCK-11` |
    | Does it fetch, store, or read a route, a session or a theme? | `BLOCK-12` |
-   | Does it add up, compare with a limit, derive a state or decide what a person may do? | `BLOCK-28` |
+   | Does it add up, compare with a limit, derive a state, read the clock or decide what a person may do? | `BLOCK-28` |
    | Loading, then error, then empty, then data? | `BLOCK-13` |
    | Is there a visible or announced text no prop replaces, or a default not in English? | `BLOCK-14` |
-   | Does a `className` or `style` restyle a part of a pattern? | `BLOCK-15` |
+   | Does a `className` or `style` restyle a part of a pattern or a primitive? | `BLOCK-15` |
+   | Does an HTML element of the block carry a look: a text, a color, a border? | `BLOCK-31` |
    | Does the group name a subject, and not a layout or a state the script does not list? | `BLOCK-27` |
    | Is it in the first category that is true, with the right domain? | `BLOCK-25` |
    | Do the title and the description match what the code draws, and tell it apart? | `BLOCK-26` |

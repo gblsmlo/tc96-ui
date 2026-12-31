@@ -51,7 +51,7 @@ Os blocks que quebram a regra hoje estão em `docs/BLOCKS.md`, "Checked in revie
 
 - **Gains:** um contrato só para todos os blocks; os testes ficam na camada que responde por eles.
 - **Costs:** o passo 4 muda props públicas (breaking change), e o app passa a calcular o que hoje vem pronto.
-- **Open:** a validação entre dois campos de um formulário, como o fim da campanha antes do início (`campaign-rules.ts`), não foi decidida.
+- **Resolved:** a validação entre dois campos de um formulário, como o fim da campanha antes do início (`campaign-rules.ts`), é do app e chega por `validate` (dono, 2026-12-31).
 - **Verifiable invariants:**
 
 | Invariante | Tipo | Como verificar |

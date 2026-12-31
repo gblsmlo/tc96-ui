@@ -17,11 +17,18 @@ Status: draft · Applies to: ...
 | States | ... |
 | Behaviors | ... |
 
-## What a pattern story shows
+## What a pattern story and a block story show
 
 A person who installs the package and an agent that reads the story copy its
 code. `./activity-fixtures` does not exist in their project, so a story that
 renders `<FilterableFeed />` from it teaches nothing (owner, 2026-12-30).
+
+The same rules hold for a block story (owner, 2026-12-31). A block is a showcase:
+the agent reads it as the reference and builds the screen with the patterns of the
+package. So its `render` mounts the patterns and the primitives, with the texts and
+the data of the use case, and never `<DeliveryWidget1 />` alone. Two blocks of a
+group that differ by a prop share the `args` of the meta. The groups not reviewed
+yet still render the block (`.specs/blocks-review/checklist.md`).
 
 | File | Holds |
 |---|---|
@@ -42,7 +49,7 @@ renders `<FilterableFeed />` from it teaches nothing (owner, 2026-12-30).
 - A story reuses another through its args (`...Default.input.args`), `extend`,
   or, in a Behaviors file, `<Thread.Component />`. Never through a wrapper.
 - Compositions repeat the code they need. Each one is read alone.
-- The Code panel of a pattern story prints its definition and its sample data too,
+- The Code panel of a pattern or a block story prints its definition and its sample data too,
   up to `patternInlineLimit` lines (`scripts/story-component.ts`). It never shows an
   import of a local file: when it does, cut the data down.
 - A `fixtures/` folder follows the same rule as a `<pattern>-fixtures` file.
@@ -69,7 +76,8 @@ renders `<FilterableFeed />` from it teaches nothing (owner, 2026-12-30).
   reads it too.
 
 Models: `apps/storybook/src/patterns/activity/` for a composition,
-`apps/storybook/src/patterns/properties/usage/date/` for one component. This
+`apps/storybook/src/patterns/properties/usage/date/` for one component,
+`apps/storybook/src/blocks/widgets/delivery-widget/` for a block. This
 replaces, for patterns, the rule of the `sb-writer` skill that puts compositions in
 the fixtures. Reuse through args comes from the Storybook docs:
 [args](https://storybook.js.org/docs/writing-stories/args) and

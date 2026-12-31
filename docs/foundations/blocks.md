@@ -1,8 +1,8 @@
 ---
 title: Blocks
 kind: foundation
-version: 2.16.0
-description: "What a block is, how it is named, when a new number is born, where it lives, what it promises and what a consumer may change, with the BLOCK-* rules. Read before adding, renaming, splitting or reviewing a block."
+version: 3.0.0
+description: "What a block is, how it is named, when a new number is born, where it lives, what its story shows and what a published one still promises, with the BLOCK-* rules. Read before adding, renaming, splitting or reviewing a block."
 origin: tc96-ui
 local-changes: []
 defines: BLOCK
@@ -37,12 +37,19 @@ does this piece work", and has no entity.
 |---|---|---|---|
 | Primitive | no | dependency | `Button` |
 | Pattern | no | dependency | `Collection` |
-| Block | yes | dependency, in a published category; source, copied, in the others | `Tasks2` |
+| Block | yes | reference: a story that is read, and built in the app with the patterns | `Tasks2` |
 
-The project says which categories are published.
+A block is not installed (`BLOCK-32`). The project says which blocks are still
+delivered as a component, until the review of their group.
 
 - **`BLOCK-01` One use case.** A block renders one entity for one use, with its
   real fields, texts and actions.
+- **`BLOCK-32` A block is a reference.** Its story mounts the patterns and the
+  primitives, with the texts and the data of the use case, and whoever builds the
+  screen copies that composition into the app. A new block is only a story: no
+  component, no catalog entry and no package entry. A published block keeps its component,
+  with no new prop, until no app imports it. What two blocks repeat and an app should not
+  build again becomes a part of a pattern.
 - **`BLOCK-02` A frame is not a block.** A component whose only job is to place
   the consumer's content in empty regions, such as an app shell or a page
   layout made of slots, never enters the catalog.
@@ -153,7 +160,10 @@ A name is a group and a number: `Tasks2`, `RecordDialogTasks1`.
   adds up, compares with a limit, derives a state or decides what a person may
   do: a business rule belongs to the app. A value that changes while the person
   types is asked for by a callback and comes back by props, as `onPreview` of
-  `RecordDialogFinance3`.
+  `RecordDialogFinance3`. A check between two fields of a form is a rule of the
+  app too, and comes by the `validate` prop of the dialog. So is the current day or
+  time: the block takes it by a prop, and only a running timer reads the clock. What
+  only draws stays in the library: the length of a bar, the color of a negative number.
 - **`BLOCK-13` States in a fixed order.** A block that shows loaded data takes
   `pending`, `error` and `onRetry`, and shows loading first, then error, then
   empty, then the data.
@@ -162,8 +172,15 @@ A name is a group and a number: `Tasks2`, `RecordDialogTasks1`.
   block brings by default is in English, and each language of the library has
   it in `packages/locales`.
 - **`BLOCK-15` The look belongs to the pattern.** A block uses the props a
-  pattern declares and never restyles its parts. A missing option is added to
-  the pattern.
+  pattern or a primitive declares and never restyles its parts: a `className` on
+  one only places it (margin, position, grid cell, width, growth) or lines up its
+  digits (`tabular-nums`). A missing option is added to the pattern or the primitive.
+- **`BLOCK-31` No look written by hand.** Text is a `Text`, and a plain row or
+  column is a `Stack`. An HTML element of the block carries only the structure and
+  the meaning of the page (`section`, `ul`, `dl`), with the classes that place its
+  children. A story uses the piece of the library for everything that has one, a loose
+  text included, and takes its texts from `packages/locales`. A look two groups draw
+  follows `BLOCK-19`.
 
 ## 6. What the consumer changes
 
@@ -199,8 +216,10 @@ copy belongs to the consumer.
 - **`BLOCK-20` One page per group, one visible story per block.** The groups that
   `BLOCK-05` puts on one page share it: `Records / Record Dialog` has
   `RecordDialogTasks1` and `RecordDialogLeads1`. Each
-  group keeps its story file. A block has no story of a state or a behavior and no `play`: its patterns
-  prove those. A story of a layout stays out of the sidebar.
+  group keeps its story file. A block has no test: no story of a state or a
+  behavior, no `play` and no unit test that renders it. It shows patterns at work,
+  and its patterns prove those. A behavior no pattern proves is missing from the
+  pattern, or belongs to the app. A story of a layout stays out of the sidebar.
 - **`BLOCK-21` A block enters or leaves whole.** Its catalog
   entry, story, composition graph and public names change together. A renamed or
   split item answers its old name with the new one: the CLI for a copied block, the
@@ -213,6 +232,20 @@ copy belongs to the consumer.
   none.
 
 ## 9. History
+
+### 3.0.0
+
+`BLOCK-32` added: by ADR 0046 a block is a reference read in Storybook, and its
+delivery as a component ends group by group. The rules on the folder, the catalog
+entry, the contract and the public API hold for a block that still has a component.
+
+### 2.17.0
+
+`BLOCK-31` added, `BLOCK-15` covers the primitives, and `BLOCK-28` names the check
+between two fields and the clock, and leaves the length of a bar and the color of a
+negative number to the library (owner, 2026-12-31). It closes the question
+ADR 0038 had left open about the validation of a form. `BLOCK-20` also covers unit
+tests: a block has none (owner, 2026-12-31).
 
 ### 2.16.0
 
