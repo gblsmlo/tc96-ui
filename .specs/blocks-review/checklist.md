@@ -1,6 +1,6 @@
 # Revisão dos blocks: checklist
 
-- **Status:** em andamento; grupos 1 e 2 na `main`, menos `finance-widget-18` e `-19`; grupos 3 e 4 prontos, menos `timesheet-widget`; grupos 5 a 19 revistos com o block como referência
+- **Status:** em andamento; grupos 1 e 2 na `main`, menos `finance-widget-18` e `-19`; grupos 3 e 4 na `main`, menos `timesheet-widget`; grupos 13 e 14 prontos; os outros revistos com o block como referência
 - **Date:** 2026-12-31
 - **Origin:** pedido do dono em 2026-12-31: revisar os blocks grupo a grupo para remover código escrito à mão e ajustes de `className`, acertar layouts, conferir vocabulário, alinhar decisões e tirar regra de negócio
 - **Rules:** [`docs/foundations/blocks.md`](../../docs/foundations/blocks.md) (`BLOCK-*`), [ADR 0046](../adr/0046-blocks-as-reference.md) e [ADR 0038](../adr/0038-blocks-receive-ready-values.md)
@@ -77,8 +77,8 @@ Peças que já existem, achadas no grupo 1.
 | 10. Records: Record Dialog | 21 | 21 | 34 | 5 | 11 | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ |
 | 11. Records: Record Group, Record Preview e Record Properties | 20 | 20 | 9 | 1 | 0 | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ |
 | 12. Records: Record Single | 17 | 17 | 5 | 1 | 3 | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ |
-| 13. Settings: Account, Agent, Workspace, Preference e Security | 25 | 0 | 57 | 1 | 3 | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ |
-| 14. Settings: Catalog, Integration, Module, Notification e Role | 23 | 0 | 37 | - | 0 | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ |
+| 13. Settings: Account, Agent, Workspace, Preference e Security | 25 | 0 | 57 | 1 | 3 | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ |
+| 14. Settings: Catalog, Integration, Module, Notification e Role | 23 | 0 | 37 | - | 0 | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ |
 | 15. Application: Content Editor e Flow | 7 | 2 | 134 | - | 1 | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ |
 | 16. Application: demais grupos | 9 | 0 | 71 | - | 0 | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ |
 | 17. Auth | 22 | 22 | 115 | - | 2 | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ |
@@ -117,6 +117,7 @@ Cada uma é resolvida no primeiro grupo que precisar dela.
 - [ ] `Text` não tem cor de aviso nem de sucesso, e `List` não tem peso do título: as stories usam classe.
 - [ ] Mudariam a tela, a decidir: espaço de 20px no lugar dos 16px do `density="medium"` (crm 5 a 7, delivery), moldura de 40px que `IconFrame` não tem (productivity 4), colunas que seguem a janela e não o cartão (gamification 1 e 2).
 - [ ] Do grupo 4, ainda com HTML próprio na story: barras de sete dias, barra dividida em partes e a legenda dela.
+- [ ] Dos grupos 13 e 14, repetidos na story: botão de trocar a foto (3 vezes), menu "…" de uma linha, `Select` com nome e opções em uma linha, logo de um app em `IconFrame` (7 vezes), bolinha das cores de um tema, valor que não se edita alinhado aos `Select` das outras linhas, e uma lista de `SettingsCollapsed` sem divisória. `Grid` só tem colunas iguais e não tem `align`; `TableHead` e `TableCell` não têm `align`.
 - [ ] Título de cartão que abre o registro, com quatro versões: `agents-2`, `finance-8`, `finance-11` e `agent-teams-1`.
 
 ## Documentos fora de dia
@@ -531,42 +532,48 @@ Blocks:
 
 Story e entrega:
 
-- [ ] Reescrever as stories como composição, com textos de `@tc96/locales`
-- [ ] Os 25 blocks saem do pacote e do catálogo nesta revisão
-- [ ] Testes de conta ou formato, saem com o código que provam: `settings/settings-preference/settings-preference-4/amount-format.test.ts`, `settings/settings-preference/settings-preference-4/financial-month.test.ts`, `settings/shared/month-start-day.test.ts`
+- [x] Reescritas as stories como composição, com textos de `@tc96/locales`, iguais por pixel às de antes em 1100px e 412px
+- [x] Os 25 blocks saíram do pacote e do catálogo
+- [x] Testes de conta apagados com o código: `settings/settings-preference/settings-preference-4/amount-format.test.ts`, `settings/settings-preference/settings-preference-4/financial-month.test.ts`, `settings/shared/month-start-day.test.ts`
 
 Regra de negócio:
 
-- [ ] `settings-preference-4` calcula o mês financeiro da amostra: [financial-month.ts:25](../../packages/blocks/src/settings/settings-preference/settings-preference-4/financial-month.ts#L25)
+- [x] `settings-preference-4` calculava o mês financeiro da amostra: a fixture traz os 28 meses prontos
 
 A decidir ou saber antes:
 
-- [ ] O botão de trocar a foto é escrito igual em `settings-account-1`, `settings-agent-1` e `settings-workspace-1`.
+- [ ] Peça a criar: o botão de trocar a foto é escrito igual em `settings-account-1`, `settings-agent-1` e `settings-workspace-1`.
 
 Blocks:
 
-- [ ] `settings-account-1`: 2 marcações, 1 controle, 1 ajuste
-- [ ] `settings-account-2`: 1 quebra
-- [ ] `settings-account-3`: 1 marcação
-- [ ] `settings-account-4`: 1 marcação
-- [ ] `settings-account-5`: 4 marcações
-- [ ] `settings-account-6`: 4 marcações, 1 ajuste
-- [ ] `settings-agent-1`: 2 marcações, 1 controle, 1 ajuste, 1 quebra
-- [ ] `settings-agent-3`: 2 marcações, 1 ajuste, 1 quebra
-- [ ] `settings-agent-4`: 3 marcações, 1 quebra
-- [ ] `settings-agent-5`: 3 marcações
-- [ ] `settings-agent-8`: 2 marcações, 3 quebras
-- [ ] `settings-preference-1`: 1 marcação
-- [ ] `settings-preference-3`: 5 marcações
-- [ ] `settings-preference-4`: 1 marcação
-- [ ] `settings-security-1`: 1 marcação
-- [ ] `settings-security-2`: 2 marcações
-- [ ] `settings-workspace-1`: 2 marcações, 1 controle, 1 ajuste
-- [ ] `settings-workspace-2`: 5 marcações, 1 ajuste, 1 quebra
-- [ ] `settings-workspace-3`: 2 marcações
-- [ ] pasta `settings/settings-agent/shared`: 2 marcações, 1 ajuste, 8 quebras
-- [ ] pasta `settings/shared`: 2 marcações
-- [ ] Sem achado na medição: `settings-agent-2`, `settings-agent-6`, `settings-agent-7`, `settings-agent-9`, `settings-preference-2`, `settings-security-3`
+- [x] `settings-account-1`: 2 marcações, 1 controle, 1 ajuste
+- [x] `settings-account-2`: 1 quebra
+- [x] `settings-account-3`: 1 marcação
+- [x] `settings-account-4`: 1 marcação
+- [x] `settings-account-5`: 4 marcações
+- [x] `settings-account-6`: 4 marcações, 1 ajuste
+- [x] `settings-agent-1`: 2 marcações, 1 controle, 1 ajuste, 1 quebra
+- [x] `settings-agent-3`: 2 marcações, 1 ajuste, 1 quebra
+- [x] `settings-agent-4`: 3 marcações, 1 quebra
+- [x] `settings-agent-5`: 3 marcações
+- [x] `settings-agent-8`: 2 marcações, 3 quebras
+- [x] `settings-preference-1`: 1 marcação
+- [x] `settings-preference-3`: 5 marcações
+- [x] `settings-preference-4`: 1 marcação
+- [x] `settings-security-1`: 1 marcação
+- [x] `settings-security-2`: 2 marcações
+- [x] `settings-workspace-1`: 2 marcações, 1 controle, 1 ajuste
+- [x] `settings-workspace-2`: 5 marcações, 1 ajuste, 1 quebra
+- [x] `settings-workspace-3`: 2 marcações
+- [x] pasta `settings/settings-agent/shared`: 2 marcações, 1 ajuste, 8 quebras
+- [x] pasta `settings/shared`: 2 marcações
+- [x] Sem achado na medição: `settings-agent-2`, `settings-agent-6`, `settings-agent-7`, `settings-agent-9`, `settings-preference-2`, `settings-security-3`
+
+Ficou em aberto:
+
+- [ ] Largura forçada mantida para a tela não mudar, contra a regra 4: o nome do dono em `settings-agent-3` e `settings-workspace-2` (`w-44` e `w-36`, com um vazio no lugar do menu)
+- [ ] `settings-account-2` escreve "3480 de 5000", sem o ponto do milhar; `settings-account-3` lista a fatura de dezembro depois da de setembro
+- [ ] `settings-agent-3` diz "Privado", e o vocabulário diz "Restrita"
 
 ## 14. Settings: Catalog, Integration, Module, Notification e Role
 
@@ -574,30 +581,37 @@ Blocks:
 
 Story e entrega:
 
-- [ ] Reescrever as stories como composição, com textos de `@tc96/locales`
-- [ ] Os 23 blocks saem do pacote e do catálogo nesta revisão
+- [x] Reescritas as stories como composição, com textos de `@tc96/locales`, iguais por pixel às de antes em 1100px e 412px
+- [x] Os 23 blocks saíram do pacote e do catálogo
 
 Blocks:
 
-- [ ] `settings-catalog-1`: 2 marcações
-- [ ] `settings-catalog-3`: 3 marcações
-- [ ] `settings-catalog-4`: 1 marcação
-- [ ] `settings-catalog-6`: 2 marcações
-- [ ] `settings-catalog-7`: 1 marcação
-- [ ] `settings-catalog-8`: 1 marcação
-- [ ] `settings-catalog-9`: 1 marcação
-- [ ] `settings-catalog-10`: 1 marcação
-- [ ] `settings-integration-1`: 1 marcação
-- [ ] `settings-integration-2`: 1 marcação
-- [ ] `settings-integration-3`: 2 marcações, 1 ajuste
-- [ ] `settings-integration-4`: 2 marcações
-- [ ] `settings-integration-5`: 1 marcação
-- [ ] `settings-integration-6`: 6 marcações, 1 ajuste, 2 quebras
-- [ ] `settings-integration-7`: 1 marcação
-- [ ] `settings-integration-8`: 4 marcações, 1 ajuste
-- [ ] `settings-integration-9`: 3 marcações, 3 quebras
-- [ ] `settings-notification-channel-2`: 1 marcação
-- [ ] Sem achado na medição: `settings-catalog-2`, `settings-catalog-5`, `settings-module-1`, `settings-notification-channel-1`, `settings-role-permission-1`
+- [x] `settings-catalog-1`: 2 marcações
+- [x] `settings-catalog-3`: 3 marcações
+- [x] `settings-catalog-4`: 1 marcação
+- [x] `settings-catalog-6`: 2 marcações
+- [x] `settings-catalog-7`: 1 marcação
+- [x] `settings-catalog-8`: 1 marcação
+- [x] `settings-catalog-9`: 1 marcação
+- [x] `settings-catalog-10`: 1 marcação
+- [x] `settings-integration-1`: 1 marcação
+- [x] `settings-integration-2`: 1 marcação
+- [x] `settings-integration-3`: 2 marcações, 1 ajuste
+- [x] `settings-integration-4`: 2 marcações
+- [x] `settings-integration-5`: 1 marcação
+- [x] `settings-integration-6`: 6 marcações, 1 ajuste, 2 quebras
+- [x] `settings-integration-7`: 1 marcação
+- [x] `settings-integration-8`: 4 marcações, 1 ajuste
+- [x] `settings-integration-9`: 3 marcações, 3 quebras
+- [x] `settings-notification-channel-2`: 1 marcação
+- [x] Sem achado na medição: `settings-catalog-2`, `settings-catalog-5`, `settings-module-1`, `settings-notification-channel-1`, `settings-role-permission-1`
+
+Ficou em aberto:
+
+- [ ] `settings-catalog-8` diz "Dinheiro" com o ícone de carteira, e o vocabulário diz "Caixa" com `MoneyIcon`
+- [ ] `settings-catalog-9` mostra 1 lançamento na categoria e 6 na subcategoria dela; as colunas têm largura fixa de `6rem`
+- [ ] O diálogo de `settings-catalog-4` não tem texto para o botão de fechar
+- [ ] Datas prontas na fixture ("12 mar 2026"): `formatDate` escreve "12 de mar. de 2026", o que mudaria a tela
 
 ## 15. Application: Content Editor e Flow
 

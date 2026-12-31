@@ -5,7 +5,7 @@
     "reason": "Icon of the unread publications, not of a reminder."
   },
   {
-    "file": "packages/blocks/src/settings/settings-preference/settings-preference-3/settings-preference-3.tsx",
+    "file": "apps/storybook/src/blocks/settings/settings-preference/settings-preference.stories.tsx",
     "match": "CircleHalfIcon",
     "reason": "Icon of the theme mode row (light, dark, system), not a status."
   },

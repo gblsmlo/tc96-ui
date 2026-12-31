@@ -1,9 +1,4 @@
-import type { SettingsLoadLabels } from '@tc96/blocks/settings/shared/types'
-
-export const settingsLoadLabels: Pick<
-  SettingsLoadLabels,
-  'errorDescription' | 'retry'
-> = {
+export const settingsLoadLabels = {
   errorDescription: 'Verifique sua conexão e tente novamente.',
   retry: 'Tentar novamente',
 }

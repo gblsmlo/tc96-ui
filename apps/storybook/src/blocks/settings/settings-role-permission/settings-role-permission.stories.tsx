@@ -1,30 +1,93 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
-import { SettingsRolePermission1 as SettingsRolePermission1Block } from '@tc96/blocks/settings/settings-role-permission/settings-role-permission-1'
-import { fn } from 'storybook/test'
-import { capabilities, roles } from '../fixtures/settings-role-permission-1.ts'
-import { withSettingsPage } from '../shared/settings-page.tsx'
 import { settingsRolePermission1Labels } from '@tc96/locales/pt-BR/blocks/settings/settings-role-permission'
+import {
+  SettingsRow,
+  SettingsSection,
+  SettingsSectionDescription,
+  SettingsSectionHeader,
+  SettingsSectionTitle,
+} from '@tc96/patterns'
+import {
+  Select,
+  SelectItem,
+  SelectPopup,
+  SelectTrigger,
+  SelectValue,
+} from '@tc96/primitives/select'
+import { Switch } from '@tc96/primitives/switch'
+import { useState } from 'react'
+import preview from '../../../../.storybook/preview'
+import { withSettingsPage } from '../shared/settings-page.tsx'
+import { capabilities, roles } from './fixtures/settings-role-permissions.ts'
 
-const meta = {
-  args: {
-    labels: settingsRolePermission1Labels,
-    capabilities,
-    onCapabilityChange: fn(),
-    onRoleChange: fn(),
-    roles,
-    selectedRole: 'editor',
-  },
-  component: SettingsRolePermission1Block,
+/** Settings sections for what each role may do in a workspace. */
+const meta = preview.meta({
+  component: SettingsSection,
   decorators: [withSettingsPage],
-  parameters: { layout: 'padded' },
-  tags: ['!autodocs'],
+  parameters: { controls: { disable: true }, layout: 'padded' },
   title: 'Blocks/Settings/Role Permission',
-} satisfies Meta<typeof SettingsRolePermission1Block>
+})
 
-export default meta
-
-type Story = StoryObj<typeof meta>
-
-export const SettingsRolePermission1: Story = {
+/** For the capabilities of one role, picked in the header and switched one by one. */
+export const SettingsRolePermission1 = meta.story({
   name: 'SettingsRolePermission1',
-}
+  render: function Render() {
+    const [selectedRole, setSelectedRole] = useState('editor')
+
+    return (
+      <SettingsSection
+        header={
+          <SettingsSectionHeader
+            actions={
+              <Select
+                items={roles}
+                onValueChange={(role) => {
+                  if (role) setSelectedRole(role)
+                }}
+                value={selectedRole}
+              >
+                <SelectTrigger
+                  aria-label={settingsRolePermission1Labels.role}
+                  className="w-44"
+                >
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectPopup
+                  listProps={{
+                    'aria-label': settingsRolePermission1Labels.role,
+                  }}
+                >
+                  {roles.map((role) => (
+                    <SelectItem key={role.value} value={role.value}>
+                      {role.label}
+                    </SelectItem>
+                  ))}
+                </SelectPopup>
+              </Select>
+            }
+          >
+            <SettingsSectionTitle>
+              {settingsRolePermission1Labels.title}
+            </SettingsSectionTitle>
+            <SettingsSectionDescription>
+              {settingsRolePermission1Labels.description}
+            </SettingsSectionDescription>
+          </SettingsSectionHeader>
+        }
+      >
+        {capabilities.map((capability) => (
+          <SettingsRow
+            description={capability.description}
+            key={`${selectedRole}-${capability.id}`}
+            title={capability.title}
+            trailing={
+              <Switch
+                aria-label={capability.title}
+                defaultChecked={capability.roles.includes(selectedRole)}
+              />
+            }
+          />
+        ))}
+      </SettingsSection>
+    )
+  },
+})

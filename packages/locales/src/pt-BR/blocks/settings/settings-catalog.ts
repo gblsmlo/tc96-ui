@@ -1,33 +1,14 @@
 import { vocabulary } from '../../vocabulary'
 import { settingsLoadLabels } from './shared/settings'
-import type { SettingsCatalog1Labels } from '@tc96/blocks/settings/settings-catalog/settings-catalog-1/types'
-import type { SettingsCatalog10Labels } from '@tc96/blocks/settings/settings-catalog/settings-catalog-10/types'
-import type { SettingsCatalog2Labels } from '@tc96/blocks/settings/settings-catalog/settings-catalog-2/types'
-import type { SettingsCatalog3Labels } from '@tc96/blocks/settings/settings-catalog/settings-catalog-3/types'
-import type { SettingsCatalog4Labels } from '@tc96/blocks/settings/settings-catalog/settings-catalog-4/types'
-import type { SettingsCatalog5Labels } from '@tc96/blocks/settings/settings-catalog/settings-catalog-5/types'
-import type {
-  SettingsCatalog6ActionType,
-  SettingsCatalog6Labels,
-} from '@tc96/blocks/settings/settings-catalog/settings-catalog-6/types'
-import type { SettingsCatalog7Labels } from '@tc96/blocks/settings/settings-catalog/settings-catalog-7/types'
-import type {
-  SettingsCatalog8AccountType,
-  SettingsCatalog8Labels,
-} from '@tc96/blocks/settings/settings-catalog/settings-catalog-8/types'
-import type {
-  SettingsCatalog9Direction,
-  SettingsCatalog9Labels,
-} from '@tc96/blocks/settings/settings-catalog/settings-catalog-9/types'
 
 const plural = (value: number, one: string, many: string) =>
   `${value} ${value === 1 ? one : many}`
 
-export const settingsCatalog1Labels: SettingsCatalog1Labels = {
+export const settingsCatalog1Labels = {
   ...settingsLoadLabels,
   errorTitle: 'Não foi possível carregar as tags',
   loading: 'Carregando tags',
-  actions: (name) => `Ações de ${name}`,
+  actions: (name: string) => `Ações de ${name}`,
   addSubtag: 'Adicionar subtag',
   delete: 'Excluir',
   description: 'Organize leads e tarefas com tags e subtags.',
@@ -36,15 +17,15 @@ export const settingsCatalog1Labels: SettingsCatalog1Labels = {
   emptyTitle: 'Nenhuma tag ainda',
   newTag: 'Nova tag',
   title: vocabulary.property.tags,
-  usage: (leads, tasks) =>
+  usage: (leads: number, tasks: number) =>
     `${plural(leads, 'lead', 'leads')} · ${plural(tasks, 'tarefa', 'tarefas')}`,
 }
 
-export const settingsCatalog10Labels: SettingsCatalog10Labels = {
+export const settingsCatalog10Labels = {
   ...settingsLoadLabels,
   errorTitle: 'Não foi possível carregar os centros de custo',
   loading: 'Carregando centros de custo',
-  actions: (name) => `Ações de ${name}`,
+  actions: (name: string) => `Ações de ${name}`,
   archive: 'Arquivar',
   archived: 'Arquivados',
   description:
@@ -52,13 +33,14 @@ export const settingsCatalog10Labels: SettingsCatalog10Labels = {
   edit: 'Editar',
   emptyDescription: 'Crie um centro de custo para ver onde o dinheiro é gasto.',
   emptyTitle: 'Nenhum centro de custo ainda',
-  entries: (count) => `${count} ${count === 1 ? 'lançamento' : 'lançamentos'}`,
+  entries: (count: number) =>
+    `${count} ${count === 1 ? 'lançamento' : 'lançamentos'}`,
   newCostCenter: 'Novo centro de custo',
   restore: 'Restaurar',
   title: 'Centros de custo',
 }
 
-export const settingsCatalog2Labels: SettingsCatalog2Labels = {
+export const settingsCatalog2Labels = {
   ...settingsLoadLabels,
   errorTitle: 'Não foi possível carregar os SLAs',
   loading: 'Carregando SLAs',
@@ -68,11 +50,12 @@ export const settingsCatalog2Labels: SettingsCatalog2Labels = {
   title: 'SLAs',
 }
 
-export const settingsCatalog3Labels: SettingsCatalog3Labels = {
+export const settingsCatalog3Labels = {
   ...settingsLoadLabels,
   errorTitle: 'Não foi possível carregar as regras',
   loading: 'Carregando regras',
-  actions: (field, operator, value) => `Ações de ${field} ${operator} ${value}`,
+  actions: (field: string, operator: string, value: string) =>
+    `Ações de ${field} ${operator} ${value}`,
   addRule: 'Adicionar regra',
   condition: 'Condição',
   delete: 'Excluir',
@@ -87,11 +70,11 @@ export const settingsCatalog3Labels: SettingsCatalog3Labels = {
   whenLabel: 'Quando',
 }
 
-export const settingsCatalog4Labels: SettingsCatalog4Labels = {
+export const settingsCatalog4Labels = {
   ...settingsLoadLabels,
   errorTitle: 'Não foi possível carregar as etapas',
   loading: 'Carregando etapas',
-  actions: (name) => `Ações de ${name}`,
+  actions: (name: string) => `Ações de ${name}`,
   cancel: 'Cancelar',
   createStage: 'Criar etapa',
   delete: 'Excluir',
@@ -103,7 +86,7 @@ export const settingsCatalog4Labels: SettingsCatalog4Labels = {
   moveUp: 'Mover para cima',
   newStage: 'Nova etapa',
   phase: 'Fase',
-  stageDescription: (leads, phaseLabel, closed) => {
+  stageDescription: (leads: number, phaseLabel: string, closed: boolean) => {
     const count =
       leads === 0 ? undefined : `${leads} ${leads === 1 ? 'lead' : 'leads'}`
     if (!closed) return count
@@ -114,21 +97,22 @@ export const settingsCatalog4Labels: SettingsCatalog4Labels = {
   title: 'Etapas do funil',
 }
 
-export const settingsCatalog5Labels: SettingsCatalog5Labels = {
+export const settingsCatalog5Labels = {
   ...settingsLoadLabels,
   errorTitle: 'Não foi possível carregar os status',
   loading: 'Carregando status',
-  actions: (name) => `Ações de ${name}`,
+  actions: (name: string) => `Ações de ${name}`,
   delete: 'Excluir',
   description:
     'Os status definem o fluxo que os projetos percorrem do início à conclusão',
   edit: 'Editar',
   newStatus: 'Novo status',
-  projects: (count) => `${count} ${count === 1 ? 'projeto' : 'projetos'}`,
+  projects: (count: number) =>
+    `${count} ${count === 1 ? 'projeto' : 'projetos'}`,
   title: 'Status de projetos',
 }
 
-const actionTypeLabels: Record<SettingsCatalog6ActionType, string> = {
+const actionTypeLabels = {
   call: 'Ligação',
   email: 'E-mail',
   'follow-up': 'Acompanhamento',
@@ -136,12 +120,13 @@ const actionTypeLabels: Record<SettingsCatalog6ActionType, string> = {
   proposal: 'Proposta',
 }
 
-export const settingsCatalog6Labels: SettingsCatalog6Labels = {
+export const settingsCatalog6Labels = {
   ...settingsLoadLabels,
   errorTitle: 'Não foi possível carregar as próximas ações',
   loading: 'Carregando próximas ações',
-  actionType: (type) => actionTypeLabels[type],
-  actions: (title) => `Ações de ${title}`,
+  actionType: (type: 'call' | 'email' | 'meeting' | 'proposal' | 'follow-up') =>
+    actionTypeLabels[type],
+  actions: (title: string) => `Ações de ${title}`,
   blockStageChanges: 'Bloquear mudança de etapa',
   blockStageChangesDescription:
     'Leads só avançam para a próxima etapa quando todas as ações obrigatórias estiverem concluídas. Desativado, apenas avisa.',
@@ -153,17 +138,17 @@ export const settingsCatalog6Labels: SettingsCatalog6Labels = {
   emptyStage: 'Leads avançam sem ações obrigatórias',
   emptyTitle: 'Nenhuma próxima ação ainda',
   gatesTitle: 'Bloqueio de etapas',
-  leaving: (stage) => `Saindo de ${stage}`,
+  leaving: (stage: string) => `Saindo de ${stage}`,
   newAction: 'Nova ação',
-  required: (title) => `Obrigatória: ${title}`,
+  required: (title: string) => `Obrigatória: ${title}`,
   title: 'Próximas ações',
 }
 
-export const settingsCatalog7Labels: SettingsCatalog7Labels = {
+export const settingsCatalog7Labels = {
   ...settingsLoadLabels,
   errorTitle: 'Não foi possível carregar os motivos',
   loading: 'Carregando motivos',
-  actions: (name) => `Ações de ${name}`,
+  actions: (name: string) => `Ações de ${name}`,
   allowCustomReason: 'Permitir motivo personalizado',
   allowCustomReasonDescription:
     'Vendedores podem escrever o próprio motivo quando nenhuma opção serve',
@@ -176,7 +161,7 @@ export const settingsCatalog7Labels: SettingsCatalog7Labels = {
   emptyDescription:
     'Crie um motivo para que os vendedores digam por que um lead foi perdido.',
   emptyTitle: 'Nenhum motivo de perda ainda',
-  leadsLost: (leads) =>
+  leadsLost: (leads: number) =>
     `${leads} ${leads === 1 ? 'lead perdido' : 'leads perdidos'}`,
   lostLeadsDescription:
     'Escolha o que os vendedores devem informar ao marcar um lead como perdido.',
@@ -189,17 +174,17 @@ export const settingsCatalog7Labels: SettingsCatalog7Labels = {
   title: 'Motivos de perda',
 }
 
-const accountTypeLabels: Record<SettingsCatalog8AccountType, string> = {
+const accountTypeLabels = {
   bank: 'Banco',
   cash: 'Dinheiro',
 }
 
-export const settingsCatalog8Labels: SettingsCatalog8Labels = {
+export const settingsCatalog8Labels = {
   ...settingsLoadLabels,
   errorTitle: 'Não foi possível carregar as contas',
   loading: 'Carregando contas',
-  accountType: (type) => accountTypeLabels[type],
-  actions: (name) => `Ações de ${name}`,
+  accountType: (type: 'bank' | 'cash') => accountTypeLabels[type],
+  actions: (name: string) => `Ações de ${name}`,
   archive: 'Arquivar',
   archived: 'Arquivadas',
   default: 'Padrão',
@@ -210,33 +195,35 @@ export const settingsCatalog8Labels: SettingsCatalog8Labels = {
   emptyTitle: 'Nenhuma conta ainda',
   makeDefault: 'Tornar padrão',
   newAccount: 'Nova conta',
-  opening: (type, balance, date) => `${type} · Abre com ${balance} em ${date}`,
+  opening: (type: string, balance: string, date: string) =>
+    `${type} · Abre com ${balance} em ${date}`,
   restore: 'Restaurar',
   title: 'Contas',
 }
 
-const directionLabels: Record<SettingsCatalog9Direction, string> = {
+const directionLabels = {
   expense: 'Despesa',
   income: 'Receita',
 }
 
-export const settingsCatalog9Labels: SettingsCatalog9Labels = {
+export const settingsCatalog9Labels = {
   ...settingsLoadLabels,
   errorTitle: 'Não foi possível carregar as categorias',
   loading: 'Carregando categorias',
-  actions: (name) => `Ações de ${name}`,
+  actions: (name: string) => `Ações de ${name}`,
   addSubcategory: 'Adicionar subcategoria',
   archive: 'Arquivar',
   archived: 'Arquivadas',
   description:
     'Como os lançamentos são classificados: honorários, custas, despesas.',
-  direction: (direction) => directionLabels[direction],
+  direction: (direction: 'income' | 'expense') => directionLabels[direction],
   edit: 'Editar',
   emptyDescription: 'Crie uma categoria para classificar receitas e despesas.',
   emptyTitle: 'Nenhuma categoria ainda',
-  entries: (count) => `${count} ${count === 1 ? 'lançamento' : 'lançamentos'}`,
+  entries: (count: number) =>
+    `${count} ${count === 1 ? 'lançamento' : 'lançamentos'}`,
   newCategory: 'Nova categoria',
   restore: 'Restaurar',
-  subcategoryOf: (parent) => `Subcategoria de ${parent}`,
+  subcategoryOf: (parent: string) => `Subcategoria de ${parent}`,
   title: 'Categorias',
 }

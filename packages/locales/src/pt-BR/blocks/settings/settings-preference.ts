@@ -1,14 +1,6 @@
 import { settingsLoadLabels } from './shared/settings'
-import type { SettingsPreference1Labels } from '@tc96/blocks/settings/settings-preference/settings-preference-1/types'
-import type { SettingsPreference2Labels } from '@tc96/blocks/settings/settings-preference/settings-preference-2/types'
-import type { SettingsPreference3Labels } from '@tc96/blocks/settings/settings-preference/settings-preference-3/types'
-import type {
-  SettingsPreference4DateFormat,
-  SettingsPreference4Labels,
-  SettingsPreference4WeekStart,
-} from '@tc96/blocks/settings/settings-preference/settings-preference-4/types'
 
-export const settingsPreference1Labels: SettingsPreference1Labels = {
+export const settingsPreference1Labels = {
   ...settingsLoadLabels,
   errorTitle: 'Não foi possível carregar as preferências',
   loading: 'Carregando preferências',
@@ -24,7 +16,7 @@ export const settingsPreference1Labels: SettingsPreference1Labels = {
   underlineLinksDescription: 'Sempre sublinha os títulos das listas',
 }
 
-export const settingsPreference2Labels: SettingsPreference2Labels = {
+export const settingsPreference2Labels = {
   ...settingsLoadLabels,
   errorTitle: 'Não foi possível carregar as configurações',
   loading: 'Carregando configurações',
@@ -37,7 +29,7 @@ export const settingsPreference2Labels: SettingsPreference2Labels = {
   title: 'Interface e tema',
 }
 
-export const settingsPreference3Labels: SettingsPreference3Labels = {
+export const settingsPreference3Labels = {
   ...settingsLoadLabels,
   errorTitle: 'Não foi possível carregar a aparência',
   loading: 'Carregando aparência',
@@ -48,35 +40,38 @@ export const settingsPreference3Labels: SettingsPreference3Labels = {
   title: 'Aparência',
 }
 
-const dateFormats: Record<SettingsPreference4DateFormat, string> = {
+const dateFormats = {
   date: 'Mês abreviado',
   dateLong: 'Mês por extenso',
   dateNumeric: 'Só números',
 }
 
-const weekStarts: Record<SettingsPreference4WeekStart, string> = {
+const weekStarts = {
   monday: 'Segunda-feira',
   sunday: 'Domingo',
 }
 
-export const settingsPreference4Labels: SettingsPreference4Labels = {
+export const settingsPreference4Labels = {
   ...settingsLoadLabels,
   errorTitle: 'Não foi possível carregar as preferências de dinheiro',
   loading: 'Carregando preferências de dinheiro',
   amountFormat: 'Formato dos valores',
-  amountFormatSample: (sample) => `Um valor alto aparece como ${sample}`,
+  amountFormatSample: (sample: string) =>
+    `Um valor alto aparece como ${sample}`,
   calendarTitle: 'Calendário',
   currency: 'Moeda',
-  currencySample: (sample) => `Todo valor fica nela, como ${sample}`,
+  currencySample: (sample: string) => `Todo valor fica nela, como ${sample}`,
   dateFormat: 'Formato das datas',
-  dateFormatOption: (format) => dateFormats[format],
-  dateFormatSample: (sample) => `Uma data aparece como ${sample}`,
+  dateFormatOption: (format: 'date' | 'dateLong' | 'dateNumeric') =>
+    dateFormats[format],
+  dateFormatSample: (sample: string) => `Uma data aparece como ${sample}`,
   moneyTitle: 'Dinheiro',
   monthStartDay: 'Dia em que o mês começa',
-  monthStartDayOption: (day) => `Dia ${day}`,
-  monthStartDaySample: (month, from, to) =>
+  monthStartDayOption: (day: number) => `Dia ${day}`,
+  monthStartDaySample: (month: string, from: string, to: string) =>
     `O mês de ${month} vai de ${from} a ${to}`,
   weekStart: 'Primeiro dia da semana',
-  weekStartOption: (weekStart) => weekStarts[weekStart],
-  weekStartSample: (from, to) => `Uma semana vai de ${from} a ${to}`,
+  weekStartOption: (weekStart: 'monday' | 'sunday') => weekStarts[weekStart],
+  weekStartSample: (from: string, to: string) =>
+    `Uma semana vai de ${from} a ${to}`,
 }
