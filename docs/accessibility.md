@@ -110,7 +110,7 @@ Os presets de origem tweakcn entraram como publicados, e o par abaixo do limite 
 | Finple, os seis tons (calculado dos hex em 2026-12-26) | nenhum | nenhum |
 | Graphite | muted-foreground/muted 4,07; warning-foreground/background 4,41 | muted-foreground/background 4,41; muted-foreground/card 4,13; muted-foreground/muted 3,63; white/destructive 3,35 |
 | Kodama Grove | muted-foreground/background 3,05; muted-foreground/card 3,19; muted-foreground/muted 2,80; primary-foreground/primary 2,87; destructive-foreground/background 4,48; white/destructive 2,64; success-foreground/background 3,74; warning-foreground/background 3,51; sidebar-primary-foreground/sidebar-primary 2,23; ring/background 1,61; sidebar-ring/sidebar 1,52 | muted-foreground/card 4,24; muted-foreground/muted 3,74; destructive-foreground/background 4,22; destructive-foreground/card 3,79; white/destructive 3,64 |
-| Lemind (calculado dos valores em 2026-12-28) | nenhum | nenhum |
+| Lemind (calculado dos valores em 2026-12-30) | nenhum | nenhum |
 | Midnight Bloom | muted-foreground/muted 2,93; accent-foreground/accent 3,22; white/destructive 3,76; sidebar-accent-foreground/sidebar-accent 3,22 | muted-foreground/muted 3,86; accent-foreground/accent 2,36; destructive-foreground/card 4,37; white/destructive 3,76; sidebar-accent-foreground/sidebar-accent 2,36 |
 | Mocha Mousse | muted-foreground/background 4,48; muted-foreground/card 4,48; muted-foreground/muted 3,22; primary-foreground/primary 3,90; secondary-foreground/secondary 2,25; warning-foreground/background 4,39; sidebar-accent-foreground/sidebar-accent 2,45; sidebar-primary-foreground/sidebar-primary 3,90; sidebar-ring/sidebar 2,79 | muted-foreground/muted 4,14; secondary-foreground/secondary 4,48; destructive-foreground/card 4,26; white/destructive 2,99 |
 | Modern Minimal | primary-foreground/primary 3,68; white/destructive 3,76; sidebar-primary-foreground/sidebar-primary 3,68 | primary-foreground/primary 3,68; white/destructive 3,76; sidebar-primary-foreground/sidebar-primary 3,68 |
@@ -139,61 +139,63 @@ Os presets de origem tweakcn entraram como publicados, e o par abaixo do limite 
 
 ### Tons atuais do `Twincan`
 
-Fonte única das razões do `Twincan`, com os tons de 2026-12-28 ([ADR 0035](../.specs/adr/0035-twincan-tones.md)). Uma razão do `Twincan` citada em outro doc com data anterior foi medida com os tons antigos e não vale mais.
+Fonte única das razões do `Twincan`, com os tons de 2026-12-30, quando ele trocou de cores com o `Lemind` e manteve o `primary` ([ADR 0035](../.specs/adr/0035-twincan-tones.md)). Uma razão do `Twincan` citada em outro doc com data anterior foi medida com os tons antigos e não vale mais.
 
-Medido no navegador, com o alfa composto sobre a superfície ([PR #1141](https://github.com/gblsmlo/tc96-ui/pull/1141)). O axe `color-contrast` passou, nessa data, em 210 stories, no claro e no escuro.
+Calculado em 2026-12-30 a partir de `packages/themes/src/presets/twincan.ts`, com as cores finais de `packages/themes/scripts/native-theme.ts` e o alfa composto sobre a superfície.
 
 | Par | Claro | Escuro |
 | --- | --- | --- |
-| `foreground` / `background` | 12,51 | 13,20 |
-| `card-foreground` / `card` | 13,07 | 11,82 |
+| `foreground` / `background` | 14,52 | 16,53 |
+| `card-foreground` / `card` | 15,17 | 15,73 |
 | `primary-foreground` / `primary` | 9,85 | 13,93 |
-| `muted-foreground` sobre `background` | 5,48 | 6,41 |
-| `muted-foreground` sobre `card` | 5,73 | 5,74 |
-| `muted-foreground` sobre `muted` em `card` | 5,16 | 4,87 |
-| `sidebar-foreground` / `sidebar` | 6,64 | 7,15 |
-| Item ativo do sidebar | 11,49 | 14,36 |
-| `ring` sobre `card` | 4,79 | 5,74 |
-| `sidebar-ring` / `sidebar` | 4,16 | 7,15 |
-| `switch-track` / `card` | 3,49 | 3,17 |
-| `sidebar` × `background` | 1,10 | 1,12 |
-| `card` × `background` | 1,04 | 1,12 |
-| Conteúdo do `RecordGroup` (80% de `foreground` com `muted-foreground`) sobre `background` | 10,74 | 11,57 |
-| Conteúdo do `RecordGroup` sobre `card` | 11,22 | 10,36 |
+| `muted-foreground` sobre `background` | 5,48 | 5,51 |
+| `muted-foreground` sobre `card` | 5,73 | 5,24 |
+| `muted-foreground` sobre `muted` em `card` | 5,24 | 4,71 |
+| `sidebar-foreground` / `sidebar` | 5,94 | 7,48 |
+| Item ativo do sidebar | 11,89 | 15,81 |
+| `ring` sobre `card` | 4,79 | 3,58 |
+| `sidebar-ring` / `sidebar` | 4,09 | 7,28 |
+| `switch-track` / `card` | 3,35 | 3,56 |
+| `sidebar` × `background` | 1,12 | 1,04 |
+| `card` × `background` | 1,04 | 1,05 |
+| Conteúdo do `RecordGroup` (80% de `foreground` com `muted-foreground`) sobre `background` | 12,15 | 13,71 |
+| Conteúdo do `RecordGroup` sobre `card` | 12,69 | 13,04 |
 
-Calculado em 2026-12-28 a partir de `packages/themes/src/presets/twincan.ts` e das cores do Tailwind 4.3.3, resolvidos e compostos no Chromium, sem abrir a story de cada componente. `popover` tem o mesmo valor de `card`. Cada célula traz a razão sobre `background` e, depois da barra, sobre `card`.
+`popover` tem o mesmo valor de `card`. Cada célula traz a razão sobre `background` e, depois da barra, sobre `card`.
 
 | Par | Claro | Escuro | Limite |
 | --- | --- | --- | --- |
-| `foreground` sobre `accent`, `secondary` ou `muted` | 11,26 / 11,78 | 11,35 / 10,14 | 4,5 |
-| `muted-foreground` sobre `accent`, `secondary` ou `muted` | 4,93 / 5,16 | 5,51 / 4,92 | 4,5 |
-| `muted-foreground/96` sobre `muted` | 4,51 / 4,72 | 5,17 / 4,68 | 4,5 |
-| `accent-foreground/72` ou `foreground/72` sobre `accent` | 4,99 / 5,06 | 6,62 / 6,09 | 4,5 |
-| `foreground` sobre `border` (iniciais do `Avatar`) | 10,39 / 10,89 | 10,74 / 9,54 | 4,5 |
-| `muted-foreground` sobre `border` (`AvatarGroupCount`) | 4,55 / 4,77 | 5,21 / 4,63 | 4,5 |
-| `destructive-foreground` | 6,15 / 6,42 | 5,74 / 5,14 | 4,5 |
-| `destructive-foreground` sobre `destructive/8` (`/16` no escuro) | 5,34 / 5,59 | 5,28 / 4,80 | 4,5 |
-| `success-foreground` | 5,14 / 5,36 | 8,55 / 7,65 | 4,5 |
-| `success-foreground` sobre `success/8` (`/16` no escuro) | 4,77 / 4,99 | 6,64 / 5,92 | 4,5 |
-| `warning-foreground` | 4,82 / 5,03 | 9,62 / 8,61 | 4,5 |
-| `warning-foreground` sobre `warning/8` (`/16` no escuro) | 4,53 / 4,73 | 7,08 / 6,31 | 4,5 |
-| `info-foreground` | 6,54 / 6,83 | 6,28 / 5,62 | 4,5 |
-| `info-foreground` sobre `info/8` (`/16` no escuro) | 5,96 / 6,23 | 5,17 / 4,67 | 4,5 |
-| `purple-foreground` (ícone) | 6,99 / 7,30 | 5,81 / 5,20 | 3 |
-| `teal-foreground` (ícone) | 3,51 / 3,67 | 6,84 / 6,12 | 3 |
-| `destructive` (ícone) | 4,57 / 4,77 | 3,47 / 3,11 | 3 |
-| `destructive` (ícone) sobre `destructive/6` | 4,11 / 4,30 | 3,40 / 3,04 | 3 |
-| `primary` (gráfico) | 9,85 / 10,28 | 13,20 / 11,82 | 3 |
-| `ring` | 4,58 / 4,79 | 6,41 / 5,74 | 3 |
-| `border` (decorativa) | 1,20 / 1,20 | 1,23 / 1,24 | nenhum |
+| `foreground` sobre `accent`, `secondary` ou `muted` | 13,30 / 13,89 | 14,99 / 14,15 | 4,5 |
+| `muted-foreground` sobre `accent`, `secondary` ou `muted` | 5,02 / 5,24 | 4,99 / 4,71 | 4,5 |
+| `muted-foreground/96` sobre `muted` | 4,63 / 4,82 | 4,71 / 4,46 | 4,5 |
+| `accent-foreground/72` ou `foreground/72` sobre `accent` | 5,65 / 5,78 | 8,36 / 8,00 | 4,5 |
+| `foreground` sobre `border` (iniciais do `Avatar`) | 12,15 / 12,68 | 14,17 / 13,33 | 4,5 |
+| `muted-foreground` sobre `border` (`AvatarGroupCount`) | 4,58 / 4,79 | 4,72 / 4,44 | 4,5 |
+| `destructive-foreground` | 6,15 / 6,42 | 6,24 / 5,94 | 4,5 |
+| `destructive-foreground` sobre `destructive/8` (`/16` no escuro) | 5,34 / 5,57 | 5,71 / 5,45 | 4,5 |
+| `success-foreground` | 5,14 / 5,36 | 9,30 / 8,85 | 4,5 |
+| `success-foreground` sobre `success/8` (`/16` no escuro) | 4,77 / 4,97 | 7,27 / 6,87 | 4,5 |
+| `warning-foreground` | 4,82 / 5,03 | 10,52 / 10,01 | 4,5 |
+| `warning-foreground` sobre `warning/8` (`/16` no escuro) | 4,54 / 4,73 | 7,89 / 7,43 | 4,5 |
+| `info-foreground` | 6,54 / 6,83 | 6,84 / 6,51 | 4,5 |
+| `info-foreground` sobre `info/8` (`/16` no escuro) | 5,97 / 6,22 | 5,70 / 5,40 | 4,5 |
+| `purple-foreground` (ícone) | 6,99 / 7,30 | 6,33 / 6,02 | 3 |
+| `teal-foreground` (ícone) | 3,51 / 3,67 | 7,44 / 7,08 | 3 |
+| `destructive` (ícone) | 4,57 / 4,77 | 3,78 / 3,60 | 3 |
+| `destructive` (ícone) sobre `destructive/6` | 4,11 / 4,29 | 3,69 / 3,52 | 3 |
+| `primary` (gráfico) | 9,85 / 10,28 | 14,36 / 13,67 | 3 |
+| `ring` | 4,58 / 4,79 | 3,77 / 3,58 | 3 |
+| `border` (decorativa) | 1,20 / 1,20 | 1,17 / 1,18 | nenhum |
 
-Sobre superfícies próprias: texto branco sobre `destructive` 4,77 nos dois modos e, no hover (`destructive/90` sobre `background`), 4,54 no claro e 5,54 no escuro.
+Sobre superfícies próprias: texto branco sobre `destructive` 4,77 nos dois modos e, no hover (`destructive/90` sobre `background`), 4,54 no claro e 5,58 no escuro.
 
-Na linha e na célula selecionadas do `DataGrid` e na linha selecionada do `DataTable`, o fundo é `--background` com 4% de preto (4% de branco no escuro): `muted-foreground` fica em 5,02 no claro e 5,74 no escuro, e `destructive-foreground` em 5,63 e 5,14. A célula selecionada dentro de uma linha selecionada usa 8%: 4,58 e 5,07, e 5,14 e 4,54. Um status ali é um `StatusBadge`, porque o `warning-foreground` solto fica em 4,41 no claro.
+Na linha e na célula selecionadas do `DataGrid` e na linha selecionada do `DataTable`, o fundo é `--background` com 4% de preto (4% de branco no escuro): `muted-foreground` fica em 5,02 no claro e 4,99 no escuro, e `destructive-foreground` em 5,63 e 5,66. A célula selecionada dentro de uma linha selecionada usa 8%: 4,58 e 4,44, e 5,14 e 5,04. Um status ali é um `StatusBadge`, porque o `warning-foreground` solto fica em 4,41 no claro.
 
-Par calculado abaixo do limite, que o axe das stories não vê porque depende de hover:
+Pares calculados abaixo do limite, no escuro:
 
-- **`Wizard`, hover da etapa, claro:** a descrição (`muted-foreground`) sobre `accent` sobre o `muted` do plano de trás fica em 4,42 com o wizard sobre `background`; sobre `card`, 4,63.
+- **`AvatarGroupCount` sobre `card`:** `muted-foreground` sobre `border` fica em 4,44; sobre `background`, 4,72.
+- **Célula selecionada dentro de uma linha selecionada do `DataGrid`:** `muted-foreground` fica em 4,44.
+- **`muted-foreground/96` sobre `muted` em `card`:** 4,46; sobre `background`, 4,71.
 
 ### `Button` `destructive`
 
@@ -201,7 +203,7 @@ O variant pinta `text-white` sobre `bg-destructive` (`hover:bg-destructive/90`).
 
 ### `RecordDialog`
 
-Com `submitOnModEnter`, o botão de enviar mostra um `Kbd` (`⌘ ↵` ou `Ctrl ↵`) sobre `bg-primary`. O `Kbd` do COSS pinta `bg-muted text-muted-foreground`, par feito para `background` e `muted`, que reprova sobre `primary`; ali a dica usa `bg-primary-foreground/16 text-primary-foreground` (`record-dialog-submit-hint`). Calculado com os tons atuais do `Twincan`: 6,25:1 no claro e 10,09:1 no escuro em repouso, 4,93:1 e 8,46:1 no hover (`bg-primary/90` sobre `background`). O axe confere a dica em `Patterns/RecordDialog`, `ModEnter`, nos dois temas.
+Com `submitOnModEnter`, o botão de enviar mostra um `Kbd` (`⌘ ↵` ou `Ctrl ↵`) sobre `bg-primary`. O `Kbd` do COSS pinta `bg-muted text-muted-foreground`, par feito para `background` e `muted`, que reprova sobre `primary`; ali a dica usa `bg-primary-foreground/16 text-primary-foreground` (`record-dialog-submit-hint`). Calculado com os tons atuais do `Twincan`: 6,19:1 no claro e 10,10:1 no escuro em repouso, 4,90:1 e 8,37:1 no hover (`bg-primary/90` sobre `background`). O axe confere a dica em `Patterns/RecordDialog`, `ModEnter`, nos dois temas.
 
 A tecla é `aria-hidden` e decorativa, então fica fora do 3:1 de gráfico, e a dica não usa opacidade no texto. Nota para o consumidor: num tema com `primary`/`primary-foreground` perto de 4,5:1, a tecla de 16% leva a dica abaixo do mínimo; o ajuste é uma regra no `styles.css` restrita a `[data-slot="record-dialog-submit-hint"]`, sem mudar tokens.
 
@@ -234,7 +236,7 @@ O `RecordPreview` pinta `bg-background` desde 2026-12-28 (ADR 0035), então vale
 - **Linha:** o rótulo usa `muted-foreground`, e o valor, o título do item e o do subgrupo usam 80% de `foreground` misturado com `muted-foreground`, numa classe de `record-group/lib/variants.ts`. No hover (`accent`) o rótulo é o par de menor margem: 4,93:1 no claro sobre `background` e 4,92:1 no escuro sobre `card`.
 - **`card` e `inset`:** o invólucro é o `Card` do tema, e valem os pares sobre `card`.
 - **Métricas (`RecordGroupMetrics`):** o bloco pinta `muted` sobre `card`; o rótulo e o `target` usam `muted-foreground`, e o valor usa `card-foreground`.
-- **`StatusBadge`:** o fundo é a cor do status a 4% (8% no escuro) e o texto é a cor misturada a 60% com `--foreground`. Medido em 2026-12-27 nos 53 presets, sobre a página e o card, 8 de 530 combinações ficaram abaixo de 4,5:1, em `kodama-grove`, `doom-64`, `bubblegum` e `retro-arcade`. Com os tons atuais do `Twincan` (calculado), o pior par fica em 6,76:1 na página ou no card, 6,53:1 na linha selecionada do `DataTable` e do `DataGrid` e 5,96:1 na célula selecionada dentro dela.
+- **`StatusBadge`:** o fundo é a cor do status a 4% (8% no escuro) e o texto é a cor misturada a 60% com `--foreground`. Medido em 2026-12-27 nos 53 presets, sobre a página e o card, 8 de 530 combinações ficaram abaixo de 4,5:1, em `kodama-grove`, `doom-64`, `bubblegum` e `retro-arcade`. Com os tons atuais do `Twincan` (calculado), o pior par fica em 7,50:1 na página ou no card, 6,89:1 na linha selecionada do `DataTable` e do `DataGrid` e 6,31:1 na célula selecionada dentro dela.
 - **`actionsAlign`:** o botão `ghost` usa `foreground`, também sobre o `accent` do hover.
 
 ### `settings`
@@ -274,7 +276,7 @@ Nota de token para o consumidor: sem borda, o widget se separa da página só pe
 
 Os avatares sobrepostos usam o `AvatarGroup`, que os separa pelo recorte da máscara, sem anel.
 
-Preenchimentos gráficos são do tema do consumidor, e alguns ficam abaixo de 3:1 sobre o card (calculado com os tons atuais do `Twincan`): no claro `--chart-4` (1,72:1), `--chart-5` (2,13:1), `bg-success` (2,47:1) e `bg-warning` (2,13:1); no escuro `--chart-1` (2,17:1). Os demais `--chart-*`, `bg-destructive` e `bg-info` passam nos dois modos.
+Preenchimentos gráficos são do tema do consumidor, e alguns ficam abaixo de 3:1 sobre o card (calculado com os tons atuais do `Twincan`): no claro `bg-success` (2,47:1) e `bg-warning` (2,15:1). Os cinco `--chart-*`, `bg-destructive` e `bg-info` passam nos dois modos.
 
 O `TrendIndicator` pinta seta e texto com `destructive-foreground` ou `success-foreground` misturado a 90% com `--foreground`: sobre `muted` dentro de um card (`finance-widget-7`), o `destructive-foreground` puro reprovou no escuro; com a mistura fica em 4,74:1 (calculado).
 
@@ -316,7 +318,7 @@ A hora e a prévia lida usam `muted-foreground`; na linha selecionada ou com hov
 
 ### `wizard`
 
-O plano de trás pinta `muted` no claro e `sidebar` no escuro. O título usa `foreground` e a descrição `muted-foreground`. No claro, a descrição na linha com hover fica abaixo do limite ([Tons atuais do `Twincan`](#tons-atuais-do-twincan)).
+O plano de trás pinta `muted` no claro e `sidebar` no escuro. O título usa `foreground` e a descrição `muted-foreground`.
 
 ### `Avatar`
 
@@ -352,9 +354,9 @@ Nota para o consumidor: sem essa regra no tema dele, os ícones de `success` e `
 
 ### Flow Step Library
 
-O texto usa `foreground` e `muted-foreground` sobre `card`, e o badge `Falhou` é texto branco sobre `destructive`. O indicador do progresso (`bg-primary`) contra a trilha (`bg-input`) fica em 8,01:1 no claro e 8,58:1 no escuro (calculado com os tons atuais do `Twincan`).
+O texto usa `foreground` e `muted-foreground` sobre `card`, e o badge `Falhou` é texto branco sobre `destructive`. O indicador do progresso (`bg-primary`) contra a trilha (`bg-input`) fica em 8,20:1 no claro e 10,88:1 no escuro (calculado com os tons atuais do `Twincan`).
 
-A trilha fica abaixo de 3:1 contra o cartão (1,28:1 e 1,38:1) porque o token `input` é a superfície do campo, não a borda de um controle; o progresso é lido pelo indicador contra a trilha. O consumidor que quiser a trilha mais marcada usa uma regra restrita a `[data-slot="progress-track"]`. Ao medir, esperar a transição de cor do indicador (500 ms).
+A trilha fica abaixo de 3:1 contra o cartão (1,25:1 e 1,26:1) porque o token `input` é a superfície do campo, não a borda de um controle; o progresso é lido pelo indicador contra a trilha. O consumidor que quiser a trilha mais marcada usa uma regra restrita a `[data-slot="progress-track"]`. Ao medir, esperar a transição de cor do indicador (500 ms).
 
 ### Chat Assistant
 
@@ -362,7 +364,7 @@ O placeholder do compositor usa `placeholder:text-muted-foreground`, porque o `m
 
 ### Texto em `muted-foreground/72` (SegmentedControl, Tabs, Calendar, SelectButton, CommandShortcut)
 
-O `muted-foreground/72` do COSS não chega a 4,5:1 (calculado sobre `background` com os tons atuais do `Twincan`: 3,06:1 no claro e 3,97:1 no escuro). O ajuste entrou nos próprios componentes de `packages/ui`:
+O `muted-foreground/72` do COSS não chega a 4,5:1 (calculado sobre `background` com os tons atuais do `Twincan`: 3,08:1 no claro e 3,46:1 no escuro). O ajuste entrou nos próprios componentes de `packages/ui`:
 
 - **96%:** dias da semana e números de semana do `Calendar`, placeholder do `SelectButton` e `CommandShortcut`. Sobre `muted` na página, no claro, a razão é 4,51:1: não há folga para baixar a opacidade.
 - **100%:** o texto inativo do `SegmentedControl` e do `TabsList`, os dias fora do mês do `Calendar` e o `CommandShortcut` na linha destacada (`in-data-highlighted:text-muted-foreground`), porque com 96% sobre `muted` ou `accent` dentro de um card o par reprovou no escuro.
