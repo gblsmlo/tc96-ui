@@ -17,7 +17,7 @@ import {
   type CollectionIcon,
   defineCollectionParts,
 } from '@tc96/patterns/collection/parts'
-import { DocumentsCard } from './documents-card'
+import { DocumentsCard, DocumentsRow } from './documents-card'
 import {
   DocumentsAccessCell,
   DocumentsCreatedAtCell,
@@ -64,7 +64,7 @@ export const documentsParts = defineCollectionParts<
     createdBy: DocumentsCreatedByCell,
     createdAt: DocumentsCreatedAtCell,
   },
-  records: { gallery: DocumentsCard },
+  records: { gallery: DocumentsCard, list: DocumentsRow },
   slots: { toolbarEnd: DocumentsCreateMenu },
   icons: documentsIcons,
   options: { typeVariant: 'plain' },

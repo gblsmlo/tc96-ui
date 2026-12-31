@@ -61,7 +61,6 @@ import {
   TrendIndicator,
   Widget,
 } from '@tc96/patterns'
-import { Badge } from '@tc96/primitives/badge'
 import { Button } from '@tc96/primitives/button'
 import {
   Card,
@@ -1282,9 +1281,9 @@ const accountsParts = defineCollectionParts<
           />
           <TitleCell record={record} />
           {record.archived ? (
-            <Badge className="shrink-0" variant="secondary">
+            <StatusBadge className="shrink-0" status="warning">
               {texts.archived}
-            </Badge>
+            </StatusBadge>
           ) : null}
         </Stack>
       )
@@ -1368,9 +1367,9 @@ function CardUsageMark({ record, texts }: CreditCardCell) {
 
 function CardArchivedMark({ record, texts }: CreditCardCell) {
   return record.archived ? (
-    <Badge className="shrink-0" variant="secondary">
+    <StatusBadge className="shrink-0" status="warning">
       {texts.archived}
-    </Badge>
+    </StatusBadge>
   ) : null
 }
 
@@ -2277,7 +2276,7 @@ function GoalCard(props: CollectionRecordProps<typeof goalsCollection>) {
         <CardTitle className="min-w-0 text-base leading-6" render={<h3 />}>
           <button
             aria-label={openLabel}
-            className="block max-w-full truncate rounded-sm text-start outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="line-clamp-2 max-w-full rounded-sm text-start outline-none focus-visible:ring-2 focus-visible:ring-ring"
             onClick={onOpen}
             type="button"
           >
@@ -2285,11 +2284,18 @@ function GoalCard(props: CollectionRecordProps<typeof goalsCollection>) {
           </button>
         </CardTitle>
         {visibleColumns.includes('owner') ? (
-          <CardDescription>
+          <CardDescription className="min-w-0">
             <GoalOwnerCell {...props} />
           </CardDescription>
         ) : null}
-        <CardAction>{rowMenu}</CardAction>
+        <CardAction>
+          <Stack align="center" direction="row">
+            {visibleColumns.includes('state') ? (
+              <GoalStateCell {...props} />
+            ) : null}
+            {rowMenu}
+          </Stack>
+        </CardAction>
       </CardHeader>
       <CardPanel className="grid content-start gap-4">
         <GoalSavedCell {...props} />
@@ -2316,11 +2322,6 @@ function GoalCard(props: CollectionRecordProps<typeof goalsCollection>) {
           ))}
         </Stack>
       </CardPanel>
-      {visibleColumns.includes('state') ? (
-        <CardFooter>
-          <GoalStateCell {...props} />
-        </CardFooter>
-      ) : null}
     </Card>
   )
 }

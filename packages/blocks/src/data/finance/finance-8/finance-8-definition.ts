@@ -42,7 +42,7 @@ export const finance8Definition = defineCollection({
   },
   layouts: {
     gallery: {
-      columns: 3,
+      columns: 4,
       loading: {
         action: true,
         density: 'compact',
@@ -107,10 +107,10 @@ export const finance8Definition = defineCollection({
   },
   create: {},
   pagination: true,
-  pageSizes: [10, 20, 50],
+  pageSizes: [12, 24, 48],
   savePreference: true,
   defaults: {
-    pageSize: 20,
+    pageSize: 12,
     sort: { id: 'title', direction: 'asc' },
   },
   labels: {

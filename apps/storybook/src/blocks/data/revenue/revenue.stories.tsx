@@ -34,6 +34,7 @@ import { cn } from '@tc96/utils'
 import { type ComponentType, useState } from 'react'
 import { fn } from 'storybook/test'
 import preview from '../../../../.storybook/preview'
+import { avatarUrl } from '../../../test-utils/avatar-url.ts'
 import {
   applyRecordsAction,
   pageOfRecords,
@@ -407,6 +408,7 @@ const accountsParts = defineCollectionParts<
     owner: ({ record }) => (
       <Stack align="center" className="min-w-0" direction="row">
         <Avatar size="sm">
+          <AvatarImage alt="" src={avatarUrl(record.owner)} />
           <AvatarFallback>{getInitials(record.owner)}</AvatarFallback>
         </Avatar>
         <Text foreground="inherit" leading="none" size="sm" truncate>
