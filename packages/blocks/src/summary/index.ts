@@ -1,7 +1,0 @@
-export * from './agents-summary/agents-summary-1'
-export * from './crm-summary/crm-summary-1'
-export * from './finance-summary/finance-summary-1'
-export * from './legal-summary/legal-summary-1'
-export * from './projects-summary/projects-summary-1'
-export * from './shared'
-export * from './tasks-summary/tasks-summary-1'

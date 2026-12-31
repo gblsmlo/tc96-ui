@@ -1,31 +1,14 @@
-import type { CrmSummary1Value } from '@tc96/blocks/summary'
+export const followUpDays = [
+  { date: { day: 10, month: 12, year: 2026 }, height: '100%', value: 6 },
+  { date: { day: 11, month: 12, year: 2026 }, height: '66.67%', value: 4 },
+  { date: { day: 12, month: 12, year: 2026 }, height: '0%', value: 0 },
+  { date: { day: 13, month: 12, year: 2026 }, height: '0%', value: 0 },
+  { date: { day: 14, month: 12, year: 2026 }, height: '83.33%', value: 5 },
+  { date: { day: 15, month: 12, year: 2026 }, height: '33.33%', value: 2 },
+  { date: { day: 16, month: 12, year: 2026 }, height: '16.67%', value: 1 },
+]
 
-export const crmSummary1Value: CrmSummary1Value = {
-  followUps: {
-    caption: 3,
-    days: [
-      { date: '2026-12-10', value: 6 },
-      { date: '2026-12-11', value: 4 },
-      { date: '2026-12-12', value: 0 },
-      { date: '2026-12-13', value: 0 },
-      { date: '2026-12-14', value: 5 },
-      { date: '2026-12-15', value: 2 },
-      { date: '2026-12-16', value: 1 },
-    ],
-    value: 18,
-  },
-  leads: { caption: 2, parts: { late: 2, onTime: 7 }, value: 9 },
-  pipeline: {
-    caption: 4,
-    history: [
-      96_000, 104_500, 101_200, 112_800, 109_400, 118_000, 126_300, 121_700,
-      131_900, 138_500,
-    ],
-    value: 138_500,
-  },
-  won: {
-    caption: 80_000,
-    progress: { max: 80_000, value: 62_000 },
-    value: 62_000,
-  },
-}
+export const pipelineHistory = [
+  96_000, 104_500, 101_200, 112_800, 109_400, 118_000, 126_300, 121_700,
+  131_900, 138_500,
+]
