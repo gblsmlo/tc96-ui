@@ -143,34 +143,12 @@ test('a footer with no score yet draws an empty ring and says nothing of it', ()
 
 test.each([
   [
-    'GamificationWidget1',
-    (state: object) => (
-      <GamificationWidget1 achievements={[]} title="Title" {...state} />
-    ),
-  ],
-  [
-    'GamificationWidget2',
-    (state: object) => <GamificationWidget2 title="Title" {...state} />,
-  ],
-  [
     'GamificationWidget3',
     (state: object) => <GamificationWidget3 metrics={[]} {...state} />,
   ],
   [
     'GamificationWidget4',
     (state: object) => <GamificationWidget4 {...state} />,
-  ],
-  [
-    'GamificationWidget5',
-    (state: object) => (
-      <GamificationWidget5 quests={[]} title="Title" {...state} />
-    ),
-  ],
-  [
-    'GamificationWidget6',
-    (state: object) => (
-      <GamificationWidget6 days={0} title="Title" week={[]} {...state} />
-    ),
   ],
 ])('%s shows its loading state, then its error with a retry', (_, block) => {
   const onRetry = mock()

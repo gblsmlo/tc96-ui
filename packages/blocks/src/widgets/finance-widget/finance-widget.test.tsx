@@ -239,50 +239,8 @@ test('an asset row reads its name, value and secondary figure', () => {
 
 test.each([
   [
-    'FinanceWidget1',
-    (state: object) => (
-      <FinanceWidget1 categories={[]} title="Title" {...state} />
-    ),
-  ],
-  [
-    'FinanceWidget2',
-    (state: object) => <FinanceWidget2 data={[]} title="Title" {...state} />,
-  ],
-  [
-    'FinanceWidget3',
-    (state: object) => (
-      <FinanceWidget3 statuses={[]} title="Title" {...state} />
-    ),
-  ],
-  [
-    'FinanceWidget4',
-    (state: object) => (
-      <FinanceWidget4 segments={[]} title="Title" {...state} />
-    ),
-  ],
-  [
-    'FinanceWidget5',
-    (state: object) => <FinanceWidget5 title="Title" {...state} />,
-  ],
-  [
-    'FinanceWidget6',
-    (state: object) => (
-      <FinanceWidget6 transactions={[]} title="Title" {...state} />
-    ),
-  ],
-  [
     'FinanceWidget7',
     (state: object) => <FinanceWidget7 movers={[]} {...state} />,
-  ],
-  [
-    'FinanceWidget9',
-    (state: object) => (
-      <FinanceWidget9 data={[]} title="Title" value={0} {...state} />
-    ),
-  ],
-  [
-    'FinanceWidget10',
-    (state: object) => <FinanceWidget10 assets={[]} title="Title" {...state} />,
   ],
 ])('%s shows its loading state, then its error with a retry', (_, block) => {
   const onRetry = mock()

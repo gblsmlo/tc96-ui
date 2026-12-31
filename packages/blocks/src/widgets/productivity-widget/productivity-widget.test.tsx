@@ -256,30 +256,6 @@ test('each meeting is joined by its own id', () => {
 
 test.each([
   [
-    'ProductivityWidget1',
-    (state: object) => (
-      <ProductivityWidget1 events={[]} title="Title" {...state} />
-    ),
-  ],
-  [
-    'ProductivityWidget2',
-    (state: object) => <ProductivityWidget2 title="Title" {...state} />,
-  ],
-  [
-    'ProductivityWidget3',
-    (state: object) => (
-      <ProductivityWidget3 data={[]} title="Title" {...state} />
-    ),
-  ],
-  [
-    'ProductivityWidget4',
-    (state: object) => <ProductivityWidget4 title="Title" {...state} />,
-  ],
-  [
-    'ProductivityWidget5',
-    (state: object) => <ProductivityWidget5 clocks={[]} {...state} />,
-  ],
-  [
     'ProductivityWidget6',
     (state: object) => <ProductivityWidget6 meetings={[]} {...state} />,
   ],

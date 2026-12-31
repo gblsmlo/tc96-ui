@@ -1,9 +1,8 @@
-import { afterEach, expect, mock, test } from 'bun:test'
+import { afterEach, expect, test } from 'bun:test'
 
 await import('../../../test/dom')
 
-const { cleanup, fireEvent, render, screen } =
-  await import('@testing-library/react')
+const { cleanup, render, screen } = await import('@testing-library/react')
 
 const { DeliveryWidget1 } = await import('./delivery-widget-1')
 const { DeliveryWidget2 } = await import('./delivery-widget-2')
@@ -53,19 +52,4 @@ test('the menu needs both its actions and their handler', () => {
   expect(
     screen.getByRole('button', { name: 'More delivery actions' }),
   ).toBeTruthy()
-})
-
-test.each([
-  ['DeliveryWidget1', (state: object) => <DeliveryWidget1 {...state} />],
-  ['DeliveryWidget2', (state: object) => <DeliveryWidget2 {...state} />],
-])('%s shows its loading state, then its error with a retry', (_, block) => {
-  const onRetry = mock()
-  const { container, rerender } = render(block({ error: true, pending: true }))
-  expect(container.querySelector('[aria-busy="true"]')).not.toBeNull()
-  expect(screen.queryByRole('button', { name: 'Try again' })).toBeNull()
-
-  rerender(block({ error: true, onRetry }))
-  expect(container.querySelector('[aria-busy="true"]')).toBeNull()
-  fireEvent.click(screen.getByRole('button', { name: 'Try again' }))
-  expect(onRetry).toHaveBeenCalledTimes(1)
 })

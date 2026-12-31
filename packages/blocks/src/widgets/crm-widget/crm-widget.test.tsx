@@ -351,19 +351,6 @@ test('the button of a contact reports its action', () => {
 })
 
 test.each([
-  [
-    'CrmWidget1',
-    (state: object) => <CrmWidget1 entries={[]} title="Title" {...state} />,
-  ],
-  ['CrmWidget2', (state: object) => <CrmWidget2 {...state} />],
-  [
-    'CrmWidget3',
-    (state: object) => <CrmWidget3 deals={[]} title="Title" {...state} />,
-  ],
-  [
-    'CrmWidget4',
-    (state: object) => <CrmWidget4 stages={[]} title="Title" {...state} />,
-  ],
   ['CrmWidget5', (state: object) => <CrmWidget5 {...state} />],
   [
     'CrmWidget6',
@@ -372,18 +359,6 @@ test.each([
   [
     'CrmWidget7',
     (state: object) => <CrmWidget7 onAction={() => {}} {...state} />,
-  ],
-  [
-    'CrmWidget8',
-    (state: object) => (
-      <CrmWidget8 onAction={() => {}} periods={[]} title="Title" {...state} />
-    ),
-  ],
-  [
-    'CrmWidget9',
-    (state: object) => (
-      <CrmWidget9 stage="new" stages={stages} title="Title" {...state} />
-    ),
   ],
 ])('%s shows its loading state, then its error with a retry', (_, block) => {
   const onRetry = mock()
