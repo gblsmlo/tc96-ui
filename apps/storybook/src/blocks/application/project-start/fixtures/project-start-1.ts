@@ -1,6 +1,4 @@
-import type { ProjectStart1Template } from '@tc96/blocks/application/project-start/project-start-1'
-
-export const templates: ProjectStart1Template[] = [
+export const projectTemplates = [
   {
     description: 'Etapas, responsáveis e prazos para um lançamento.',
     id: 'launch',

@@ -1,6 +1,4 @@
-import type { Approval1Labels } from '@tc96/blocks/application/approval/approval-1/types'
-
-export const approval1Labels: Approval1Labels = {
+export const approval1Labels = {
   approve: 'Aprovar',
   currentStep: 'Etapa atual',
   emptyDescription: 'As etapas aparecem aqui quando o fluxo for iniciado.',

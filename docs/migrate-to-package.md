@@ -166,8 +166,6 @@ A block you already installed keeps working: nothing in your repository changes.
 
 | Old name | New name |
 | --- | --- |
-| `card-5` | `shortcuts-1` |
-| `card-6` | `jobs-1` |
 | `card-7` | `crm-widget-5` |
 | `crm` | `crm-1`, `crm-2`, `crm-4` |
 | `crm-3` | `crm-2` |
@@ -181,8 +179,6 @@ A block you already installed keeps working: nothing in your repository changes.
 | `dashboard-5` | `legal-dashboard-1` |
 | `dashboard-6` | `crm-dashboard-1` |
 | `dashboard-7` | `finance-dashboard-1` |
-| `empty-state-3` | `project-start-1` |
-| `empty-state-4` | `team-invite-1` |
 | `list-3` | `finance-widget-6` |
 | `list-6` | `finance-widget-7` |
 | `record-dialog-3` | `record-dialog-leads-1` |
@@ -191,8 +187,6 @@ A block you already installed keeps working: nothing in your repository changes.
 | `record-dialog-document-2` | `record-dialog-documents-2` |
 | `record-dialog-document-3` | `record-dialog-documents-3` |
 | `record-dialog-legal` | `record-dialog-legal-1` |
-| `onboarding-2` | `onboarding-1` |
-| `onboarding-3` | `onboarding-1` |
 | `record-dialog-task-1` | `record-dialog-tasks-1` |
 | `record-properties-calendar` | `record-properties-calendar-1` |
 | `record-properties-contacts` | `record-properties-contacts-1` |
@@ -209,8 +203,6 @@ A block you already installed keeps working: nothing in your repository changes.
 | `document-editor-4` | `content-editor-4` |
 | `document-editor-5` | `content-editor-5` |
 | `timeline-1` | `record-group-activity-1` |
-| `timeline-2` | `changelog-1` |
-| `timeline-3` | `approval-1` |
 | `timeline-4` | `record-group-activity-1` |
 | `record-activity-1` | `record-group-activity-1` |
 | `record-single-agents-1` | `record-single-agent-1` |
@@ -338,6 +330,7 @@ import { FinanceWidget1 } from '@tc96/blocks/finance/widget/finance-widget-1'
 - `hero-1`, `hero-2`, `blog-section-1` and `blog-section-2` left the catalog. A copy you installed keeps working. Their stories, under `Blocks/Marketing`, compose the section with `Container`, `Grid`, `Stack` and `Text`.
 - `content-editor-1` and `content-editor-2` (`document-editor-1` and `-2`, `rich-text-editor-1` and `-2` before) left the catalog. A copy you installed keeps working. Their stories, under `Blocks/Application/Content Editor`, compose the page with the `rich-text-editor` pattern.
 - `agent-teams-1`, `chat-conversation-1` (`ai-chat-1` and `chat-1` before) and `chat-conversation-2` left the catalog. A copy you installed keeps working. Their stories, under `Blocks/AI & Agents`, compose the conversation with `ChatConversation`, `Message` and `Composer`.
+- `approval-1`, `changelog-1`, `customer-conversation-1` and `-2`, `jobs-1`, `onboarding-1`, `project-start-1`, `shortcuts-1` and `team-invite-1` left the catalog. A copy you installed keeps working. Their stories, under `Blocks/Application`, compose the screen with the patterns, such as `Wizard`, `StateSurface` and the chat parts.
 - `CrmWidget4` takes `total`, the amount of the whole funnel, which it used to add up from the stages. To keep the same number, pass `stages.reduce((sum, stage) => sum + Math.max(0, stage.value), 0)`. The share of each stage, which only a screen reader heard, is gone.
 
 ## 14. One widget surface

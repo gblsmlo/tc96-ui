@@ -1,6 +1,4 @@
-import type { TeamInvite1Labels } from '@tc96/blocks/application/team-invite/team-invite-1/types'
-
-export const teamInvite1Labels: TeamInvite1Labels = {
+export const teamInvite1Labels = {
   copied: 'Link copiado',
   copyLink: 'Copiar link',
   description:

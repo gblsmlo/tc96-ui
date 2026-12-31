@@ -1,6 +1,4 @@
-import type { Changelog1Labels } from '@tc96/blocks/application/changelog/changelog-1/types'
-
-export const changelog1Labels: Changelog1Labels = {
+export const changelog1Labels = {
   emptyDescription: 'As versões publicadas aparecem aqui.',
   emptyTitle: 'Nenhuma versão publicada',
   errorDescription: 'Tente novamente em instantes.',

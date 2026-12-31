@@ -43,18 +43,6 @@ export interface BlockEntry {
 }
 
 export const blockCatalog = {
-  'approval-1': {
-    category: 'application',
-    title: 'Approval Flow',
-    description:
-      'A row of approval steps with owner and status, and approve and reject on the current one.',
-  },
-  'changelog-1': {
-    category: 'application',
-    title: 'Version History',
-    description:
-      'One row per release, with its date and a badge per kind of change.',
-  },
   'content-editor-3': {
     category: 'application',
     title: 'Contract Review Editor',
@@ -76,20 +64,6 @@ export const blockCatalog = {
       'A page with an assistant card that runs tasks and proposes edits as suggestions.',
     domain: 'documents',
   },
-  'customer-conversation-1': {
-    category: 'application',
-    title: 'Customer Support Inbox',
-    description:
-      'Conversations with customers from every channel in views, the open one with replies and private notes, and the contact in a fixed panel of tabs.',
-    domain: 'support',
-  },
-  'customer-conversation-2': {
-    category: 'application',
-    title: 'Customer Support Inbox With Collapsible Panels',
-    description:
-      'The support inbox with panels that collapse: the conversations to a floating dock of avatars and the contact details to a rail of icons, so the open conversation takes the space.',
-    domain: 'support',
-  },
   'flow-1': {
     category: 'application',
     title: 'Automation Workflow Editor',
@@ -101,37 +75,6 @@ export const blockCatalog = {
     title: 'AI Agent Tree Builder',
     description:
       'A vertical tree of steps, added from a picker beside the place each one will go.',
-  },
-  'jobs-1': {
-    category: 'application',
-    title: 'Recommended Jobs',
-    description:
-      'A grid of jobs with company, salary range, a save toggle and an apply button.',
-  },
-  'onboarding-1': {
-    category: 'application',
-    title: 'Account Setup',
-    description:
-      'The steps that set up a new account, with skip, back and continue, ending in a success state.',
-  },
-  'project-start-1': {
-    category: 'application',
-    title: 'First Project',
-    description:
-      'Starts the first project from scratch, from an import or from a list of templates.',
-    domain: 'projects',
-  },
-  'shortcuts-1': {
-    category: 'application',
-    title: 'Shortcut Launcher',
-    description: 'A grid of shortcut tiles, each a link or a button.',
-  },
-  'team-invite-1': {
-    category: 'application',
-    title: 'First Teammate Invite',
-    description:
-      'Asks the user to invite the first teammate, by invite or by a copied link.',
-    domain: 'team',
   },
   'forgot-password-1': {
     category: 'auth',

@@ -118,8 +118,8 @@ follows `BLOCK-10`.
 layout, by decision of the owner (2026-12-26). `tasks-1` takes back a number that
 had left the catalog the same day, against `BLOCK-08`.
 
-`customer-conversation-1` (fixed panels) and `customer-conversation-2` (panels
-that collapse) also differ only in layout, against `BLOCK-10`, by decision of the
+`CustomerConversation1` (fixed panels) and `CustomerConversation2` (panels that
+collapse), which are only stories, also differ only in layout, against `BLOCK-10`, by decision of the
 owner (2026-12-27).
 
 `CampaignWidget1` (a strip and rows) and `CampaignWidget2` (a tile per number), which are

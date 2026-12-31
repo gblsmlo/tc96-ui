@@ -97,7 +97,7 @@ The `blocks` alias only needs to resolve when you install a block. When `helpers
 
 ## Blocks
 
-167 blocks, delivered in two ways.
+158 blocks, delivered in two ways.
 
 ### From the package
 
@@ -120,26 +120,18 @@ import { RecordDialogTasks1 } from '@tc96/ui/web/blocks/records/record-dialog'
 Every block can be installed and then edited. It lands in `blocks/<category>/<group>/<block>`, where the group is its name without the number, and is imported from its own folder:
 
 ```bash
-npx @tc96/cli add login-1 jobs-1
+npx @tc96/cli add login-1 finance-1
 ```
 
 ```tsx
 import { Login1 } from '@tc96/blocks/auth/login/login-1'
-import { Jobs1 } from '@tc96/blocks/application/jobs/jobs-1'
+import { Finance1 } from '@tc96/blocks/data/finance/finance-1'
 ```
 
-### Application (14)
+### Application (5)
 
-- `approval-1` Approval Flow
-- `changelog-1` Version History
 - `content-editor-3` Contract Review Editor · `content-editor-4` Collaborative Editor · `content-editor-5` AI Writing Assistant Editor
-- `customer-conversation-1` Customer Support Inbox · `customer-conversation-2` Customer Support Inbox With Collapsible Panels
 - `flow-1` Automation Workflow Editor · `flow-2` AI Agent Tree Builder
-- `jobs-1` Recommended Jobs
-- `onboarding-1` Account Setup
-- `project-start-1` First Project
-- `shortcuts-1` Shortcut Launcher
-- `team-invite-1` First Teammate Invite
 
 ### Auth (22)
 

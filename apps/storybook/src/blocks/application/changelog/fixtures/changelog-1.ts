@@ -1,6 +1,4 @@
-import type { Changelog1Release } from '@tc96/blocks/application/changelog/changelog-1'
-
-export const releases: Changelog1Release[] = [
+export const releases = [
   {
     date: '2026-11-20',
     entries: [
@@ -53,4 +51,4 @@ export const releases: Changelog1Release[] = [
     id: 'v2-3-0',
     version: 'Versão 2.3.0',
   },
-]
+] as const

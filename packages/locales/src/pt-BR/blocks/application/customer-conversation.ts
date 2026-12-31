@@ -1,7 +1,5 @@
 import type { TextTree } from '@tc96/core/texts'
 import { vocabulary } from '../../vocabulary'
-import type { CustomerConversation2Labels } from '@tc96/blocks/application/customer-conversation/customer-conversation-2'
-import type { CustomerConversation1Labels } from '@tc96/blocks/application/customer-conversation/customer-conversation-1'
 
 export const customerConversation1Texts = {
   tabs: {
@@ -83,7 +81,7 @@ export const customerConversation1Texts = {
   },
 } satisfies TextTree
 
-export const customerConversation1Labels: CustomerConversation1Labels = {
+export const customerConversation1Labels = {
   clearFilters: vocabulary.viewSettings.clearFilters,
   closed: vocabulary.state.closed,
   closeList: 'Fechar conversas',
@@ -106,7 +104,7 @@ export const customerConversation1Labels: CustomerConversation1Labels = {
   mode: 'Quem lê',
   modes: { note: 'Nota privada', reply: 'Responder' },
   moreActions: 'Mais ações',
-  moreTags: (tags) => `e ${tags.join(', ')}`,
+  moreTags: (tags: readonly string[]) => `e ${tags.join(', ')}`,
   noMessagesDescription: 'Escreva a primeira abaixo.',
   noMessagesTitle: 'Nenhuma mensagem ainda',
   notePlaceholder: 'Escreva uma nota que só a equipe vê',
@@ -122,17 +120,17 @@ export const customerConversation1Labels: CustomerConversation1Labels = {
   selectTitle: 'Nenhuma conversa aberta',
   sentByTeam: 'Resposta:',
   sort: vocabulary.viewSettings.sortBy,
-  thread: (contact) => `Mensagens com ${contact}`,
+  thread: (contact: string) => `Mensagens com ${contact}`,
   threadErrorTitle: 'Não foi possível carregar a conversa',
   threadLoading: 'Carregando conversa',
   title: 'Conversas',
-  unread: (count) =>
+  unread: (count: number) =>
     count === 1 ? '1 mensagem não lida' : `${count} mensagens não lidas`,
   view: 'Conversas de quem',
   views: { all: 'Todas', mine: 'Minhas', unassigned: 'Sem agente' },
 }
 
-export const customerConversation2Labels: CustomerConversation2Labels = {
+export const customerConversation2Labels = {
   ...customerConversation1Labels,
   collapseDetails: 'Recolher detalhes',
   collapseList: 'Recolher conversas',
