@@ -91,7 +91,7 @@ export function RecordDialogCalendar1({
       }
       timeZone={timeZone}
       titleAncestor={titleAncestor}
-      variant="badge"
+      variant="plain"
     />
   )
 }

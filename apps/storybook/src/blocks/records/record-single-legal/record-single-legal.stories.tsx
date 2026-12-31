@@ -537,6 +537,7 @@ function LawsuitWork() {
         open={reading}
         schema={publicationSchema}
         submitOnModEnter={false}
+        variant="plain"
       >
         <Text
           className="whitespace-pre-line"

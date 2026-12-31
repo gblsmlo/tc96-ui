@@ -88,7 +88,7 @@ export function RecordDialogDocuments1({
           : undefined
       }
       titleAncestor={titleAncestor}
-      variant="badge"
+      variant="plain"
     >
       <RichTextEditor
         {...editorLabels}

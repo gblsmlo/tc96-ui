@@ -22,6 +22,7 @@ const meta = preview.meta({
     onOpenChange: fn(),
     open: true,
     titleAncestor: ['Campanhas', 'Revisão de consignado – Meta'],
+    variant: 'plain',
   },
   component: RecordDialogForm,
   parameters: { controls: { disable: true }, layout: 'padded' },

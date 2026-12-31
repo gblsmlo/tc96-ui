@@ -52,6 +52,7 @@ export function RecordDialogDocuments2({
 
   return (
     <RecordDialogForm
+      variant="plain"
       {...props}
       actions={
         document && onCopyLink ? (
