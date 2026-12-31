@@ -1,31 +1,70 @@
-import type {
-  TasksOption,
-  TasksPerson,
-  TasksTag,
-  TasksTask,
-} from '@tc96/blocks/data/tasks/tasks-2'
+import { tasks1Texts } from '@tc96/locales/pt-BR/blocks/data/tasks'
+import {
+  priorityAppearance,
+  statusAppearance,
+} from '@tc96/primitives/lib/vocabulary'
 import { avatarUrl } from '../../../../test-utils/avatar-url.ts'
+import {
+  applyRecordsAction,
+  type CollectionRules,
+} from '../../shared/collection-records.ts'
 
-export const now = '2026-11-25T18:00:00.000Z'
+export const taskStatuses = ['todo', 'in-progress', 'done', 'canceled'] as const
 
-const people = [
-  { id: 'marina', label: 'Marina Peres' },
-  { id: 'jonas', label: 'Jonas Ribeiro' },
-  { id: 'emilio', label: 'Emílio Novaes' },
-  { id: 'paulo', label: 'Paulo Sá' },
-  { id: 'noemi', label: 'Noemi Kato' },
-  { id: 'ana', label: 'Ana Ferraz' },
-  { id: 'bruno', label: 'Bruno Lacerda' },
-  { id: 'carla', label: 'Carla Mendes' },
-  { id: 'diego', label: 'Diego Sato' },
-]
+export const taskPriorities = ['urgent', 'high', 'medium', 'low'] as const
 
-export const tasksPeople: TasksPerson[] = people.map((person) => ({
-  ...person,
-  imageUrl: avatarUrl(person.label),
+export interface TaskRecord {
+  assigneeIds: string[]
+  completed?: boolean
+  dueAt: string | null
+  favorite?: boolean
+  id: string
+  kindId: string | null
+  overdue?: boolean
+  pinned?: boolean
+  priority: (typeof taskPriorities)[number] | null
+  status: (typeof taskStatuses)[number]
+  subtasks?: TaskRecord[]
+  tagIds: string[]
+  title: string
+  updatedAt: string
+  updatedToday?: boolean
+}
+
+const { options } = tasks1Texts.labels
+
+export const taskStatusOptions = taskStatuses.map((value) => ({
+  ...statusAppearance[value],
+  label: options.status[value],
+  value,
+  weight: value === 'done' ? ('fill' as const) : undefined,
 }))
 
-export const tasksKinds: TasksOption[] = [
+export const taskPriorityOptions = taskPriorities.map((value) => ({
+  ...priorityAppearance[value],
+  label: options.priority[value],
+  value,
+}))
+
+const taskPerson = (id: string, label: string) => ({
+  id,
+  imageUrl: avatarUrl(label),
+  label,
+})
+
+export const taskPeople = [
+  taskPerson('marina', 'Marina Peres'),
+  taskPerson('jonas', 'Jonas Ribeiro'),
+  taskPerson('emilio', 'Emílio Novaes'),
+  taskPerson('paulo', 'Paulo Sá'),
+  taskPerson('noemi', 'Noemi Kato'),
+  taskPerson('ana', 'Ana Ferraz'),
+  taskPerson('bruno', 'Bruno Lacerda'),
+  taskPerson('carla', 'Carla Mendes'),
+  taskPerson('diego', 'Diego Sato'),
+]
+
+export const taskKinds = [
   { id: 'api-de-registro', label: 'API de registro' },
   { id: 'acesso-ao-workspace', label: 'Acesso ao workspace' },
   { id: 'metricas-de-lancamento', label: 'Métricas de lançamento' },
@@ -33,17 +72,101 @@ export const tasksKinds: TasksOption[] = [
   { id: 'faturamento', label: 'Faturamento' },
 ]
 
-export const tasksTags: TasksTag[] = [
-  { id: 'cliente', label: 'Cliente', tone: 'teal' },
-  { id: 'interno', label: 'Interno', tone: 'neutral' },
-  { id: 'financeiro', label: 'Financeiro', tone: 'warning' },
-  { id: 'lancamento', label: 'Lançamento', tone: 'purple' },
+export const taskCatalogs = {
+  assigneeChoices: [
+    { id: 'none', label: tasks1Texts.texts.unassigned },
+    ...taskPeople,
+  ],
+  kindChoices: [{ id: 'none', label: tasks1Texts.texts.noKind }, ...taskKinds],
+  kinds: taskKinds,
+  people: taskPeople,
+}
+
+export const taskTagOptions = [
+  { value: 'cliente', label: 'Cliente', tone: 'teal' },
+  { value: 'interno', label: 'Interno', tone: 'neutral' },
+  { value: 'financeiro', label: 'Financeiro', tone: 'warning' },
+  { value: 'lancamento', label: 'Lançamento', tone: 'purple' },
 ]
 
-export const tasks: TasksTask[] = [
+export const taskRules: Pick<
+  CollectionRules<TaskRecord>,
+  'fields' | 'groups'
+> = {
+  fields: {
+    assignee: 'assigneeIds',
+    assignees: 'assigneeIds',
+    due: 'dueAt',
+    updated: 'updatedAt',
+  },
+  groups: { kind: taskKinds.map(({ id }) => id) },
+}
+
+export const withCompleted = (task: TaskRecord): TaskRecord => ({
+  ...task,
+  completed: task.status === 'done',
+  subtasks: task.subtasks?.map(withCompleted),
+})
+
+interface TaskAction {
+  readonly action?: string
+  readonly completed?: boolean
+  readonly field?: string
+  readonly parentId?: string
+  readonly title?: string
+  readonly type: string
+  readonly value?: unknown
+  readonly values?: Partial<TaskRecord>
+}
+
+const taskWithSubtask = (
+  task: TaskRecord,
+  { completed, title = '', values }: TaskAction,
+): TaskRecord => {
+  const { subtasks = [], ...inherited } = task
+  const subtask: TaskRecord = {
+    ...inherited,
+    ...values,
+    id: `${task.id}-${subtasks.length + 1}`,
+    title,
+  }
+  return {
+    ...task,
+    subtasks: [
+      ...subtasks,
+      completed ? { ...subtask, status: 'done' } : subtask,
+    ],
+  }
+}
+
+export function applyTaskAction(
+  records: readonly TaskRecord[],
+  sent: object,
+  rules: CollectionRules<TaskRecord>,
+): readonly TaskRecord[] {
+  const action = sent as TaskAction
+  if (action.type === 'createSubRecord')
+    return records.map((task) =>
+      task.id === action.parentId ? taskWithSubtask(task, action) : task,
+    )
+  if (action.field === 'completed')
+    return applyRecordsAction(
+      records,
+      { ...action, field: 'status', value: action.value ? 'done' : 'todo' },
+      rules,
+    )
+  if (action.action === 'complete')
+    return applyRecordsAction(
+      records,
+      { ...action, action: 'status', choice: 'done' },
+      rules,
+    )
+  return applyRecordsAction(records, action, rules)
+}
+
+export const tasks: TaskRecord[] = [
   {
     assigneeIds: ['marina'],
-    creatorId: null,
     dueAt: null,
     favorite: true,
     id: 'task-1',
@@ -53,10 +176,10 @@ export const tasks: TasksTask[] = [
     tagIds: [],
     title: 'Concluir o handshake do registro para instalações privadas',
     updatedAt: '2026-11-25T18:00:00.000Z',
+    updatedToday: true,
     subtasks: [
       {
         assigneeIds: ['marina'],
-        creatorId: null,
         dueAt: null,
         id: 'task-1-1',
         kindId: 'api-de-registro',
@@ -65,10 +188,10 @@ export const tasks: TasksTask[] = [
         tagIds: [],
         title: 'Fechar o formato do payload de licença assinado',
         updatedAt: '2026-11-25T18:00:00.000Z',
+        updatedToday: true,
       },
       {
         assigneeIds: ['jonas'],
-        creatorId: null,
         dueAt: null,
         id: 'task-1-2',
         kindId: 'api-de-registro',
@@ -77,10 +200,10 @@ export const tasks: TasksTask[] = [
         tagIds: [],
         title: 'Validar a rotação de assinatura das instalações privadas',
         updatedAt: '2026-11-25T18:00:00.000Z',
+        updatedToday: true,
       },
       {
         assigneeIds: ['emilio'],
-        creatorId: null,
         dueAt: null,
         id: 'task-1-3',
         kindId: 'api-de-registro',
@@ -89,10 +212,10 @@ export const tasks: TasksTask[] = [
         tagIds: [],
         title: 'Bloquear reenvio de links de instalação expirados',
         updatedAt: '2026-11-25T18:00:00.000Z',
+        updatedToday: true,
       },
       {
         assigneeIds: ['marina'],
-        creatorId: null,
         dueAt: null,
         id: 'task-1-4',
         kindId: 'api-de-registro',
@@ -101,12 +224,12 @@ export const tasks: TasksTask[] = [
         tagIds: [],
         title: 'Documentar o fluxo alternativo para licenças inválidas',
         updatedAt: '2026-11-25T18:00:00.000Z',
+        updatedToday: true,
       },
     ],
   },
   {
     assigneeIds: ['jonas'],
-    creatorId: null,
     dueAt: null,
     id: 'task-2',
     kindId: 'acesso-ao-workspace',
@@ -115,10 +238,10 @@ export const tasks: TasksTask[] = [
     tagIds: [],
     title: 'Revisar a invalidação de sessão ao mudar papéis do workspace',
     updatedAt: '2026-11-25T18:00:00.000Z',
+    updatedToday: true,
   },
   {
     assigneeIds: ['paulo'],
-    creatorId: null,
     dueAt: null,
     id: 'task-3',
     kindId: 'metricas-de-lancamento',
@@ -128,10 +251,10 @@ export const tasks: TasksTask[] = [
     tagIds: [],
     title: 'Ligar os selos de saúde do projeto à central de lançamento',
     updatedAt: '2026-11-25T18:00:00.000Z',
+    updatedToday: true,
     subtasks: [
       {
         assigneeIds: ['paulo'],
-        creatorId: null,
         dueAt: null,
         id: 'task-3-1',
         kindId: 'metricas-de-lancamento',
@@ -140,10 +263,10 @@ export const tasks: TasksTask[] = [
         tagIds: [],
         title: 'Definir as faixas de saúde por projeto',
         updatedAt: '2026-11-25T18:00:00.000Z',
+        updatedToday: true,
       },
       {
         assigneeIds: ['noemi'],
-        creatorId: null,
         dueAt: null,
         id: 'task-3-2',
         kindId: 'metricas-de-lancamento',
@@ -152,12 +275,12 @@ export const tasks: TasksTask[] = [
         tagIds: [],
         title: 'Desenhar o selo de saúde na central de lançamento',
         updatedAt: '2026-11-25T18:00:00.000Z',
+        updatedToday: true,
       },
     ],
   },
   {
     assigneeIds: ['noemi'],
-    creatorId: null,
     dueAt: null,
     id: 'task-4',
     kindId: 'acesso-ao-workspace',
@@ -166,10 +289,10 @@ export const tasks: TasksTask[] = [
     tagIds: [],
     title: 'Desenhar estados vazios para convites de assento expirando',
     updatedAt: '2026-11-25T18:00:00.000Z',
+    updatedToday: true,
     subtasks: [
       {
         assigneeIds: ['noemi'],
-        creatorId: null,
         dueAt: null,
         id: 'task-4-1',
         kindId: 'acesso-ao-workspace',
@@ -178,12 +301,12 @@ export const tasks: TasksTask[] = [
         tagIds: [],
         title: 'Escrever o texto do estado vazio de convites',
         updatedAt: '2026-11-25T18:00:00.000Z',
+        updatedToday: true,
       },
     ],
   },
   {
     assigneeIds: ['emilio'],
-    creatorId: null,
     dueAt: null,
     id: 'task-5',
     kindId: 'entrega-de-tarefas',
@@ -192,10 +315,10 @@ export const tasks: TasksTask[] = [
     tagIds: [],
     title: 'Adicionar trilha de auditoria às mudanças de status das tarefas',
     updatedAt: '2026-11-25T18:00:00.000Z',
+    updatedToday: true,
     subtasks: [
       {
         assigneeIds: ['emilio'],
-        creatorId: null,
         dueAt: null,
         id: 'task-5-1',
         kindId: 'entrega-de-tarefas',
@@ -204,10 +327,10 @@ export const tasks: TasksTask[] = [
         tagIds: [],
         title: 'Registrar o autor de cada mudança de status',
         updatedAt: '2026-11-25T18:00:00.000Z',
+        updatedToday: true,
       },
       {
         assigneeIds: ['jonas'],
-        creatorId: null,
         dueAt: null,
         id: 'task-5-2',
         kindId: 'entrega-de-tarefas',
@@ -216,12 +339,12 @@ export const tasks: TasksTask[] = [
         tagIds: [],
         title: 'Expor a trilha de auditoria na API pública',
         updatedAt: '2026-11-25T18:00:00.000Z',
+        updatedToday: true,
       },
     ],
   },
   {
     assigneeIds: ['marina'],
-    creatorId: null,
     dueAt: null,
     id: 'task-6',
     kindId: 'faturamento',
@@ -230,10 +353,10 @@ export const tasks: TasksTask[] = [
     tagIds: [],
     title: 'Migrar as faturas antigas para o novo layout',
     updatedAt: '2026-11-25T18:00:00.000Z',
+    updatedToday: true,
   },
   {
     assigneeIds: ['paulo'],
-    creatorId: null,
     dueAt: null,
     id: 'task-7',
     kindId: 'faturamento',
@@ -242,10 +365,10 @@ export const tasks: TasksTask[] = [
     tagIds: [],
     title: 'Enviar lembrete antes do vencimento do cartão',
     updatedAt: '2026-11-25T18:00:00.000Z',
+    updatedToday: true,
   },
   {
     assigneeIds: ['jonas'],
-    creatorId: null,
     dueAt: null,
     id: 'task-8',
     kindId: 'api-de-registro',
@@ -254,10 +377,10 @@ export const tasks: TasksTask[] = [
     tagIds: [],
     title: 'Limitar a taxa de chamadas do endpoint de ativação',
     updatedAt: '2026-11-25T18:00:00.000Z',
+    updatedToday: true,
   },
   {
     assigneeIds: ['noemi'],
-    creatorId: null,
     dueAt: null,
     id: 'task-9',
     kindId: 'metricas-de-lancamento',
@@ -266,10 +389,10 @@ export const tasks: TasksTask[] = [
     tagIds: [],
     title: 'Exportar o painel de lançamento em CSV',
     updatedAt: '2026-11-25T18:00:00.000Z',
+    updatedToday: true,
   },
   {
     assigneeIds: ['emilio'],
-    creatorId: null,
     dueAt: null,
     id: 'task-10',
     kindId: 'acesso-ao-workspace',
@@ -278,10 +401,10 @@ export const tasks: TasksTask[] = [
     tagIds: [],
     title: 'Aceitar login único por domínio verificado',
     updatedAt: '2026-11-25T18:00:00.000Z',
+    updatedToday: true,
   },
   {
     assigneeIds: ['marina'],
-    creatorId: null,
     dueAt: null,
     id: 'task-11',
     kindId: 'entrega-de-tarefas',
@@ -290,10 +413,10 @@ export const tasks: TasksTask[] = [
     tagIds: [],
     title: 'Agrupar notificações de tarefas por projeto',
     updatedAt: '2026-11-25T18:00:00.000Z',
+    updatedToday: true,
   },
   {
     assigneeIds: ['paulo'],
-    creatorId: null,
     dueAt: null,
     id: 'task-12',
     kindId: 'faturamento',
@@ -302,10 +425,10 @@ export const tasks: TasksTask[] = [
     tagIds: [],
     title: 'Permitir notas fiscais em lote',
     updatedAt: '2026-11-25T18:00:00.000Z',
+    updatedToday: true,
   },
   {
     assigneeIds: ['jonas'],
-    creatorId: null,
     dueAt: null,
     id: 'task-13',
     kindId: 'metricas-de-lancamento',
@@ -314,10 +437,10 @@ export const tasks: TasksTask[] = [
     tagIds: [],
     title: 'Comparar lançamentos por trimestre',
     updatedAt: '2026-11-25T18:00:00.000Z',
+    updatedToday: true,
   },
   {
     assigneeIds: ['noemi'],
-    creatorId: null,
     dueAt: null,
     id: 'task-14',
     kindId: 'acesso-ao-workspace',
@@ -326,10 +449,10 @@ export const tasks: TasksTask[] = [
     tagIds: [],
     title: 'Auditar permissões herdadas de grupos',
     updatedAt: '2026-11-25T18:00:00.000Z',
+    updatedToday: true,
   },
   {
     assigneeIds: ['emilio'],
-    creatorId: null,
     dueAt: null,
     id: 'task-15',
     kindId: 'api-de-registro',
@@ -338,10 +461,10 @@ export const tasks: TasksTask[] = [
     tagIds: [],
     title: 'Publicar o changelog da versão 2 da API',
     updatedAt: '2026-11-25T18:00:00.000Z',
+    updatedToday: true,
   },
   {
     assigneeIds: ['marina'],
-    creatorId: null,
     dueAt: null,
     id: 'task-16',
     kindId: 'entrega-de-tarefas',
@@ -350,10 +473,10 @@ export const tasks: TasksTask[] = [
     tagIds: [],
     title: 'Renomear o quadro de entregas',
     updatedAt: '2026-11-25T18:00:00.000Z',
+    updatedToday: true,
   },
   {
     assigneeIds: ['ana'],
-    creatorId: null,
     dueAt: '2026-11-20',
     id: 'task-301',
     kindId: null,
@@ -366,7 +489,6 @@ export const tasks: TasksTask[] = [
     subtasks: [
       {
         assigneeIds: ['ana'],
-        creatorId: null,
         dueAt: '2026-11-18',
         id: 'task-301-1',
         kindId: null,
@@ -378,7 +500,6 @@ export const tasks: TasksTask[] = [
       },
       {
         assigneeIds: ['bruno'],
-        creatorId: null,
         dueAt: '2026-11-19',
         id: 'task-301-2',
         kindId: null,
@@ -392,7 +513,6 @@ export const tasks: TasksTask[] = [
   },
   {
     assigneeIds: ['bruno'],
-    creatorId: null,
     dueAt: '2026-11-28',
     id: 'task-302',
     kindId: null,
@@ -404,7 +524,6 @@ export const tasks: TasksTask[] = [
   },
   {
     assigneeIds: ['carla'],
-    creatorId: null,
     dueAt: '2026-12-02',
     id: 'task-303',
     kindId: null,
@@ -413,10 +532,10 @@ export const tasks: TasksTask[] = [
     tagIds: ['lancamento', 'cliente'],
     title: 'Preparar o anúncio da nova versão',
     updatedAt: '2026-11-25T12:00:00.000Z',
+    updatedToday: true,
     subtasks: [
       {
         assigneeIds: ['carla'],
-        creatorId: null,
         dueAt: '2026-11-27',
         id: 'task-303-1',
         kindId: null,
@@ -425,10 +544,10 @@ export const tasks: TasksTask[] = [
         tagIds: [],
         title: 'Escrever o texto da página de lançamento',
         updatedAt: '2026-11-25T12:00:00.000Z',
+        updatedToday: true,
       },
       {
         assigneeIds: ['diego'],
-        creatorId: null,
         dueAt: '2026-11-30',
         id: 'task-303-2',
         kindId: null,
@@ -437,10 +556,10 @@ export const tasks: TasksTask[] = [
         tagIds: [],
         title: 'Revisar as capturas de tela',
         updatedAt: '2026-11-25T18:00:00.000Z',
+        updatedToday: true,
       },
       {
         assigneeIds: [],
-        creatorId: null,
         dueAt: null,
         id: 'task-303-3',
         kindId: null,
@@ -449,12 +568,12 @@ export const tasks: TasksTask[] = [
         tagIds: [],
         title: 'Agendar a publicação',
         updatedAt: '2026-11-25T18:00:00.000Z',
+        updatedToday: true,
       },
     ],
   },
   {
     assigneeIds: ['diego'],
-    creatorId: null,
     dueAt: '2026-11-21',
     id: 'task-304',
     kindId: null,
@@ -467,7 +586,6 @@ export const tasks: TasksTask[] = [
   },
   {
     assigneeIds: ['ana'],
-    creatorId: null,
     dueAt: '2026-11-14',
     id: 'task-305',
     kindId: null,
@@ -479,7 +597,6 @@ export const tasks: TasksTask[] = [
   },
   {
     assigneeIds: [],
-    creatorId: null,
     dueAt: '2026-12-10',
     id: 'task-306',
     kindId: null,
@@ -488,10 +605,10 @@ export const tasks: TasksTask[] = [
     tagIds: [],
     title: 'Pesquisar ferramentas de agenda',
     updatedAt: '2026-11-25T18:00:00.000Z',
+    updatedToday: true,
   },
   {
     assigneeIds: ['bruno'],
-    creatorId: null,
     dueAt: '2026-11-12',
     id: 'task-307',
     kindId: null,
@@ -503,7 +620,6 @@ export const tasks: TasksTask[] = [
   },
   {
     assigneeIds: ['carla'],
-    creatorId: null,
     dueAt: '2026-12-05',
     id: 'task-308',
     kindId: null,
@@ -515,7 +631,6 @@ export const tasks: TasksTask[] = [
     subtasks: [
       {
         assigneeIds: ['carla'],
-        creatorId: null,
         dueAt: '2026-11-29',
         id: 'task-308-1',
         kindId: null,
@@ -527,7 +642,6 @@ export const tasks: TasksTask[] = [
       },
       {
         assigneeIds: ['ana'],
-        creatorId: null,
         dueAt: '2026-12-03',
         id: 'task-308-2',
         kindId: null,
@@ -536,12 +650,12 @@ export const tasks: TasksTask[] = [
         tagIds: [],
         title: 'Redigir as respostas',
         updatedAt: '2026-11-25T18:00:00.000Z',
+        updatedToday: true,
       },
     ],
   },
   {
     assigneeIds: ['diego'],
-    creatorId: null,
     dueAt: '2026-11-26',
     id: 'task-309',
     kindId: null,
@@ -553,7 +667,6 @@ export const tasks: TasksTask[] = [
   },
   {
     assigneeIds: ['bruno'],
-    creatorId: null,
     dueAt: '2026-12-01',
     id: 'task-311',
     kindId: null,
@@ -565,7 +678,6 @@ export const tasks: TasksTask[] = [
   },
   {
     assigneeIds: ['carla'],
-    creatorId: null,
     dueAt: '2026-11-27',
     id: 'task-313',
     kindId: null,
@@ -577,7 +689,6 @@ export const tasks: TasksTask[] = [
   },
   {
     assigneeIds: ['diego'],
-    creatorId: null,
     dueAt: '2026-12-15',
     id: 'task-314',
     kindId: null,

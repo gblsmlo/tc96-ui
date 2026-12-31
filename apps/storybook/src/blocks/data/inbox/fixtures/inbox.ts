@@ -1,36 +1,92 @@
-import {
-  type InboxCategory,
-  type InboxEntry,
-  type InboxKind,
-  type InboxReadFilter,
-  type InboxReceivedFilter,
-  type InboxSort,
-  inboxKindsByCategory,
-} from '@tc96/blocks/data/inbox/inbox-1'
+import { inbox1Texts } from '@tc96/locales/pt-BR/blocks/data/inbox'
+import { collectionType, defineCollection } from '@tc96/patterns'
+import type { CollectionRules } from '../../shared/collection-records.ts'
 
-export interface InboxFixtureEntry extends InboxEntry {
+const kindsByArea = {
+  court: ['publication', 'movement'],
+  deadlines: [
+    'deadline-internal',
+    'deadline-fatal',
+    'deadline-at-risk',
+    'deadline-stalled',
+  ],
+  monitoring: ['failure-opened'],
+  tasks: ['task-assigned', 'task-due'],
+} as const
+
+type InboxArea = keyof typeof kindsByArea
+
+interface InboxRecord {
+  area: InboxArea
+  due: { label: string; tone: 'attention' | 'error' | 'neutral' } | null
+  id: string
+  kind: (typeof kindsByArea)[InboxArea][number]
   minutesAgo: number
+  openable?: boolean
+  origin: 'deadline' | 'monitoring' | 'movement' | 'publication' | 'task'
+  read: boolean
+  reason: string
+  received: string
+  receivedHint: string
+  /** The options of the Received filter the entry belongs to. */
+  receivedIn: readonly ('last30' | 'last7' | 'today')[]
+  title: string
 }
 
-export interface InboxQuery {
-  category?: InboxCategory | null
-  cursor?: number
-  kind?: InboxKind | null
-  read?: InboxReadFilter | null
-  received?: InboxReceivedFilter | null
-  sort?: InboxSort
+export const inboxCollection = defineCollection({
+  key: 'inbox',
+  record: {
+    type: collectionType<InboxRecord>(),
+    key: 'id',
+    label: 'title',
+    openWhen: { openable: true },
+  },
+  layouts: { datatable: true },
+  views: { all: true, items: ['tasks', 'deadlines', 'court', 'monitoring'] },
+  columns: [
+    { id: 'read', size: 52, headerHidden: true, loading: 'none' },
+    { id: 'entry', size: 420, loading: 'title' },
+    { id: 'area', size: 160, grow: true, loading: 'avatar' },
+    { id: 'origin', size: 140, grow: true, loading: 'text' },
+    { id: 'reason', size: 220, grow: true, loading: 'text' },
+    { id: 'due', size: 180, grow: true, loading: 'text' },
+    { id: 'received', size: 120, grow: true, loading: 'text' },
+  ],
+  sorts: ['newest', 'oldest', 'unread'],
+  filters: {
+    read: { options: ['unread', 'read'] },
+    kind: { options: { by: 'view', map: kindsByArea } },
+    received: { options: ['today', 'last7', 'last30'] },
+  },
+  actions: {
+    open: { on: 'selection', max: 1, when: { openable: true } },
+    markRead: { on: 'selection', when: { read: false } },
+  },
+  edits: ['read'],
+  pagination: true,
+  pageSizes: [10, 20, 50],
+  savePreference: true,
+  selection: true,
+  defaults: { pageSize: 20, sort: { id: 'newest', direction: 'desc' } },
+  labels: inbox1Texts.labels,
+  texts: inbox1Texts.texts,
+})
+
+export const inboxRules: CollectionRules<InboxRecord> = {
+  definition: inboxCollection,
+  fields: {
+    newest: ({ minutesAgo }) => -minutesAgo,
+    oldest: ({ minutesAgo }) => -minutesAgo,
+    read: ({ read }) => (read ? 'read' : 'unread'),
+    received: 'receivedIn',
+    unread: ({ minutesAgo, read }) => (read ? 1e9 : 0) + minutesAgo,
+  },
+  inView: ({ area }, view) => area === view,
 }
 
-export interface InboxPage {
-  items: InboxFixtureEntry[]
-  nextCursor: number | null
-  total: number
-}
-
-export const pageSize = 20
-
-export const entries: InboxFixtureEntry[] = [
+export const inboxEntries: readonly InboxRecord[] = [
   {
+    area: 'tasks',
     due: { label: '27 nov. · em 2 dias', tone: 'neutral' },
     id: 'inb-01',
     kind: 'task-assigned',
@@ -40,9 +96,11 @@ export const entries: InboxFixtureEntry[] = [
     reason: 'Atribuída a você',
     received: 'há 5 minutos',
     receivedHint: 'Recebida em 25/11/2026 às 14:27',
+    receivedIn: ['today', 'last7', 'last30'],
     title: 'Revisar minuta do contrato social da Padaria Trigo Bom',
   },
   {
+    area: 'deadlines',
     due: { label: '25 nov. · hoje', tone: 'attention' },
     id: 'inb-02',
     kind: 'deadline-fatal',
@@ -52,9 +110,11 @@ export const entries: InboxFixtureEntry[] = [
     reason: 'Data fatal',
     received: 'há 18 minutos',
     receivedHint: 'Recebida em 25/11/2026 às 14:14',
+    receivedIn: ['today', 'last7', 'last30'],
     title: 'Contestação da reclamação trabalhista de ex-motorista',
   },
   {
+    area: 'court',
     due: null,
     id: 'inb-03',
     kind: 'publication',
@@ -64,9 +124,11 @@ export const entries: InboxFixtureEntry[] = [
     reason: 'Disponibilizada em 24 nov.',
     received: 'há 42 minutos',
     receivedHint: 'Recebida em 25/11/2026 às 13:50',
+    receivedIn: ['today', 'last7', 'last30'],
     title: 'Intimação no processo 0812345-67.2026.8.26.0100',
   },
   {
+    area: 'deadlines',
     due: { label: '24 nov. · venceu', tone: 'error' },
     id: 'inb-04',
     kind: 'deadline-at-risk',
@@ -76,9 +138,11 @@ export const entries: InboxFixtureEntry[] = [
     reason: 'Em risco',
     received: 'há 1 hora',
     receivedHint: 'Recebida em 25/11/2026 às 13:28',
+    receivedIn: ['today', 'last7', 'last30'],
     title: 'Réplica na ação de cobrança contra fornecedor de farinha',
   },
   {
+    area: 'court',
     due: null,
     id: 'inb-05',
     kind: 'movement',
@@ -88,9 +152,11 @@ export const entries: InboxFixtureEntry[] = [
     reason: 'Ocorrida em 24 nov.',
     received: 'há 2 horas',
     receivedHint: 'Recebida em 25/11/2026 às 12:27',
+    receivedIn: ['today', 'last7', 'last30'],
     title: 'Juntada de petição no processo 1004567-12.2026.8.26.0002',
   },
   {
+    area: 'tasks',
     due: { label: '25 nov. · hoje', tone: 'attention' },
     id: 'inb-06',
     kind: 'task-due',
@@ -100,9 +166,11 @@ export const entries: InboxFixtureEntry[] = [
     reason: 'Vencendo',
     received: 'há 3 horas',
     receivedHint: 'Recebida em 25/11/2026 às 11:22',
+    receivedIn: ['today', 'last7', 'last30'],
     title: 'Enviar planilha de cálculos à TransVale Logística',
   },
   {
+    area: 'monitoring',
     due: null,
     id: 'inb-07',
     kind: 'failure-opened',
@@ -112,9 +180,11 @@ export const entries: InboxFixtureEntry[] = [
     reason: 'Requer atenção desde 23 nov.',
     received: 'há 2 horas',
     receivedHint: 'Recebida em 25/11/2026 às 12:02',
+    receivedIn: ['today', 'last7', 'last30'],
     title: 'Captura de publicações do TJSP interrompida',
   },
   {
+    area: 'deadlines',
     due: { label: '28 nov. · em 3 dias', tone: 'neutral' },
     id: 'inb-08',
     kind: 'deadline-internal',
@@ -124,9 +194,11 @@ export const entries: InboxFixtureEntry[] = [
     reason: 'Data interna',
     received: 'há 1 dia',
     receivedHint: 'Recebida em 24/11/2026 às 13:22',
+    receivedIn: ['last7', 'last30'],
     title: 'Apelação na ação revisional de aluguel',
   },
   {
+    area: 'deadlines',
     due: { label: '2 dez. · em 7 dias', tone: 'neutral' },
     id: 'inb-09',
     kind: 'deadline-stalled',
@@ -136,9 +208,11 @@ export const entries: InboxFixtureEntry[] = [
     reason: 'Parado',
     received: 'há 2 dias',
     receivedHint: 'Recebida em 23/11/2026 às 14:12',
+    receivedIn: ['last7', 'last30'],
     title: 'Embargos de declaração na execução fiscal municipal',
   },
   {
+    area: 'court',
     due: null,
     id: 'inb-10',
     kind: 'publication',
@@ -148,9 +222,11 @@ export const entries: InboxFixtureEntry[] = [
     reason: 'Disponibilizada em 22 nov.',
     received: 'há 3 dias',
     receivedHint: 'Recebida em 22/11/2026 às 13:12',
+    receivedIn: ['last7', 'last30'],
     title: 'Sentença publicada no processo 5001234-88.2026.4.03.6100',
   },
   {
+    area: 'tasks',
     due: { label: '3 dez.', tone: 'neutral' },
     id: 'inb-11',
     kind: 'task-assigned',
@@ -160,9 +236,11 @@ export const entries: InboxFixtureEntry[] = [
     reason: 'Atribuída a você',
     received: 'há 4 dias',
     receivedHint: 'Recebida em 21/11/2026 às 13:52',
+    receivedIn: ['last7', 'last30'],
     title: 'Preparar audiência de conciliação da Mercearia Vila Nova',
   },
   {
+    area: 'court',
     due: null,
     id: 'inb-12',
     kind: 'movement',
@@ -172,9 +250,11 @@ export const entries: InboxFixtureEntry[] = [
     reason: 'Ocorrida em 20 nov.',
     received: 'há 5 dias',
     receivedHint: 'Recebida em 20/11/2026 às 12:52',
+    receivedIn: ['last7', 'last30'],
     title: 'Conclusos para decisão no processo 0023456-90.2026.5.02.0011',
   },
   {
+    area: 'deadlines',
     due: { label: '20 nov. · venceu', tone: 'error' },
     id: 'inb-13',
     kind: 'deadline-fatal',
@@ -184,9 +264,11 @@ export const entries: InboxFixtureEntry[] = [
     reason: 'Data fatal',
     received: 'há 9 dias',
     receivedHint: 'Recebida em 16/11/2026 às 13:52',
+    receivedIn: ['last30'],
     title: 'Contrarrazões ao recurso inominado da Clínica Sorriso',
   },
   {
+    area: 'monitoring',
     due: null,
     id: 'inb-14',
     kind: 'failure-opened',
@@ -196,64 +278,7 @@ export const entries: InboxFixtureEntry[] = [
     reason: 'Requer atenção desde 10 nov.',
     received: 'há 15 dias',
     receivedHint: 'Recebida em 10/11/2026 às 14:32',
+    receivedIn: ['last30'],
     title: 'Captura de movimentações do TRT-2 com falha',
   },
 ]
-
-export function withReadState(
-  source: readonly InboxFixtureEntry[],
-  marks: ReadonlyMap<string, boolean>,
-): InboxFixtureEntry[] {
-  if (marks.size === 0) return [...source]
-  return source.map((entry) => {
-    const read = marks.get(entry.id)
-    return read === undefined ? entry : { ...entry, read }
-  })
-}
-
-export const receivedLimit = {
-  last30: 30 * 24 * 60,
-  last7: 7 * 24 * 60,
-  today: 15 * 60,
-} as const satisfies Record<InboxReceivedFilter, number>
-
-const comparators = {
-  newest: (a: InboxFixtureEntry, b: InboxFixtureEntry) =>
-    a.minutesAgo - b.minutesAgo,
-  oldest: (a: InboxFixtureEntry, b: InboxFixtureEntry) =>
-    b.minutesAgo - a.minutesAgo,
-  unread: (a: InboxFixtureEntry, b: InboxFixtureEntry) =>
-    Number(a.read) - Number(b.read) || a.minutesAgo - b.minutesAgo,
-} as const satisfies Record<
-  InboxSort,
-  (a: InboxFixtureEntry, b: InboxFixtureEntry) => number
->
-
-export function readInbox(
-  source: readonly InboxFixtureEntry[],
-  {
-    category = null,
-    cursor = 0,
-    kind = null,
-    read = null,
-    received = null,
-    sort = 'newest',
-  }: InboxQuery = {},
-): InboxPage {
-  const kinds: readonly InboxKind[] | null = category
-    ? inboxKindsByCategory[category]
-    : null
-  const kindFilter = kind && (!kinds || kinds.includes(kind)) ? kind : null
-  const matching = source
-    .filter((entry) => !kinds || kinds.includes(entry.kind))
-    .filter((entry) => !kindFilter || entry.kind === kindFilter)
-    .filter((entry) => !read || entry.read === (read === 'read'))
-    .filter((entry) => !received || entry.minutesAgo < receivedLimit[received])
-    .sort(comparators[sort])
-  const end = cursor + pageSize
-  return {
-    items: matching.slice(cursor, end),
-    nextCursor: end < matching.length ? end : null,
-    total: matching.length,
-  }
-}

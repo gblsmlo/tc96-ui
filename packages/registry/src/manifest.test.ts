@@ -112,8 +112,8 @@ test('names only blocks as companions', () => {
   }
 })
 test('answers a replaced name with the blocks that took its place', () => {
-  expect(() => selectItems(['support'])).toThrow(
-    'support was replaced by support-1, support-2. Install with: tc96 add <name>',
+  expect(() => selectItems(['crm'])).toThrow(
+    'crm was replaced by crm-1, crm-2, crm-4. Install with: tc96 add <name>',
   )
   expect(() => selectItems(['crm-3'])).toThrow(
     'crm-3 was replaced by crm-2. Install with: tc96 add crm-2',

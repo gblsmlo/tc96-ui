@@ -199,12 +199,3 @@ export const personCompanies = [
 ]
 
 export const personImageUrl = avatarUrl('Marta Vilela')
-
-export const crm3Record = {
-  properties: {
-    email: 'marta@exemplo.com.br',
-    jobTitle: 'Diretora de operações',
-    linkedin: 'linkedin.com/in/marta-exemplo',
-  },
-  title: personTitle,
-}

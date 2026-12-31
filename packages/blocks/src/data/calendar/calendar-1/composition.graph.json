@@ -69,5 +69,5 @@
       "cardinality": "one"
     }
   ],
-  "reference": "blocks-data-calendar--default"
+  "reference": "blocks-data-calendar--calendar-1"
 }

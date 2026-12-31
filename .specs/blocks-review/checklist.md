@@ -1,6 +1,6 @@
 # Revisão dos blocks: checklist
 
-- **Status:** em andamento; grupos 1 e 2 na `main`, menos `finance-widget-18` e `-19`; grupos 3 e 4 na `main`, menos `timesheet-widget`; grupos 13 e 14 na `main`; grupos 10 a 12 prontos, menos `record-dialog-legal-1`; os outros revistos com o block como referência
+- **Status:** em andamento; grupos 1 e 2 na `main`, menos `finance-widget-18` e `-19`; grupos 3 e 4 na `main`, menos `timesheet-widget`; grupos 13 e 14 na `main`; grupos 10 a 12 na `main`, menos `record-dialog-legal-1`; grupos 6 a 9 prontos; grupos 15 e 17 a 19 em andamento; os outros revistos com o block como referência
 - **Date:** 2026-12-31
 - **Origin:** pedido do dono em 2026-12-31: revisar os blocks grupo a grupo para remover código escrito à mão e ajustes de `className`, acertar layouts, conferir vocabulário, alinhar decisões e tirar regra de negócio
 - **Rules:** [`docs/foundations/blocks.md`](../../docs/foundations/blocks.md) (`BLOCK-*`), [ADR 0046](../adr/0046-blocks-as-reference.md) e [ADR 0038](../adr/0038-blocks-receive-ready-values.md)
@@ -70,10 +70,10 @@ Peças que já existem, achadas no grupo 1.
 | 3. Widgets: Gamification, Productivity, Project, Timesheet, Team, KPI e Revenue | 22 | 0 | 167 | 3 | 8 | ☐ | ☑ | ☑ | ☐ | ☑ | ☐ | ☐ |
 | 4. Summary | 6 | 0 | 29 | 1 | 3 | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ |
 | 5. Dashboards | 8 | 2 | 124 | 2 | 6 | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ |
-| 6. Data: Finance | 13 | 13 | 103 | 5 | 7 | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ |
-| 7. Data: CRM, Campaigns e Revenue | 8 | 3 | 57 | 5 | 3 | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ |
-| 8. Data: Legal, Documents, Tasks, Projects e Modules | 13 | 11 | 40 | 3 | 5 | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ |
-| 9. Data: Agents, Runtimes, Support, Team, Inbox, Inventory e Calendar | 10 | 1 | 88 | 5 | 7 | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ |
+| 6. Data: Finance | 13 | 13 | 103 | 5 | 7 | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ |
+| 7. Data: CRM, Campaigns e Revenue | 8 | 3 | 57 | 5 | 3 | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ |
+| 8. Data: Legal, Documents, Tasks, Projects e Modules | 13 | 11 | 40 | 3 | 5 | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ |
+| 9. Data: Agents, Runtimes, Support, Team, Inbox, Inventory e Calendar | 10 | 1 | 88 | 5 | 7 | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ |
 | 10. Records: Record Dialog | 21 | 21 | 34 | 5 | 11 | ☐ | ☑ | ☑ | ☑ | ☑ | ☐ | ☑ |
 | 11. Records: Record Group, Record Preview e Record Properties | 20 | 20 | 9 | 1 | 0 | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ |
 | 12. Records: Record Single | 17 | 17 | 5 | 1 | 3 | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ |
@@ -119,6 +119,7 @@ Cada uma é resolvida no primeiro grupo que precisar dela.
 - [ ] Do grupo 4, ainda com HTML próprio na story: barras de sete dias, barra dividida em partes e a legenda dela.
 - [ ] Dos grupos 13 e 14, repetidos na story: botão de trocar a foto (3 vezes), menu "…" de uma linha, `Select` com nome e opções em uma linha, logo de um app em `IconFrame` (7 vezes), bolinha das cores de um tema, valor que não se edita alinhado aos `Select` das outras linhas, e uma lista de `SettingsCollapsed` sem divisória. `Grid` só tem colunas iguais e não tem `align`; `TableHead` e `TableCell` não têm `align`.
 - [ ] Dos grupos 10 e 11: campo de comentário e de resposta do `ActivityFeed`, linha de aviso com ícone dentro de um diálogo, prévia de um link e a proporção da capa do `RecordPreview`. Os ícones `task`, `document`, `team`, `campaign`, `objective`, `company`, `moneyIn`, `moneyOut`, `transfer` e outros não estão em `propertyIcons`.
+- [ ] Dos grupos 6 a 9: campo de valor com sinal (`NumberProperty` tira o `+` e o `-`), nome da conta com o ícone do tipo, seletor de faturas, barra com marca da meta, barra de 6px com tom, `TrendIndicator` menor, `DateProperty` sem ícone, área de mídia de um cartão de galeria. Uma célula com `leading-none` corta o pé de letras como g e p. `Amount` não tem peso nem tom.
 - [ ] Título de cartão que abre o registro, com quatro versões: `agents-2`, `finance-8`, `finance-11` e `agent-teams-1`.
 
 ## Documentos fora de dia
@@ -323,35 +324,41 @@ Blocks:
 
 Story e entrega:
 
-- [ ] Reescrever as stories como composição, com textos de `@tc96/locales`
-- [ ] Hoje a fixture também monta componente em `finance`: deixar só dados
+- [x] Reescritas as stories como composição de `Collection`, com textos de `@tc96/locales`, iguais às de antes em 1400px e 412px (sobra só a suavização da borda de alguns números)
+- [x] As fixtures têm só dados e contas simples do que o app faz, e o servidor simulado saiu
 - [ ] Todos publicados: os componentes ficam até o app trocar (D10)
-- [ ] Testes que renderizam, a apagar: `data/finance/household.test.tsx`
-- [ ] Testes de conta ou formato, saem com o código que provam: `data/finance/finance-10/budget-values.test.ts`, `data/finance/finance-11/goal-values.test.ts`, `data/finance/finance-12/finance-12-definition.test.ts`, `data/finance/finance-13/finance-13-definition.test.ts`, `data/finance/finance-7/finance-7-definition.test.ts`, `data/finance/finance-8/finance-8-usage.test.ts`
+- [x] Testes que renderizam, apagados: `data/finance/household.test.tsx`
+- [ ] Testes de conta ou formato, ficam só os dos blocks publicados: `data/finance/finance-10/budget-values.test.ts`, `data/finance/finance-11/goal-values.test.ts`, `data/finance/finance-12/finance-12-definition.test.ts`, `data/finance/finance-13/finance-13-definition.test.ts`, `data/finance/finance-7/finance-7-definition.test.ts`, `data/finance/finance-8/finance-8-usage.test.ts`
 
-Regra de negócio:
+Regra de negócio, fora da story (nos blocks publicados, ainda no componente):
 
-- [ ] `finance-6` simula a parcela da compra: [finance-6-months.tsx:43](../../packages/blocks/src/data/finance/finance-6/finance-6-months.tsx#L43)
-- [ ] `finance-8` decide se o cartão está perto ou acima do limite: [finance-8-usage.ts:20](../../packages/blocks/src/data/finance/finance-8/finance-8-usage.ts#L20)
-- [ ] `finance-10` calcula o que sobra, a parte usada e o estado da linha: [budget-values.ts:14](../../packages/blocks/src/data/finance/finance-10/budget-values.ts#L14), [finance-10-month.tsx:33](../../packages/blocks/src/data/finance/finance-10/finance-10-month.tsx#L33)
-- [ ] `finance-11` calcula o que falta e a parte da meta: [goal-values.ts:17](../../packages/blocks/src/data/finance/finance-11/goal-values.ts#L17)
-- [ ] `finance-13` soma cada coluna do quadro: [finance-13-cells.tsx:324](../../packages/blocks/src/data/finance/finance-13/finance-13-cells.tsx#L324)
+- [x] `finance-6` simula a parcela da compra: [finance-6-months.tsx:43](../../packages/blocks/src/data/finance/finance-6/finance-6-months.tsx#L43)
+- [x] `finance-8` decide se o cartão está perto ou acima do limite: [finance-8-usage.ts:20](../../packages/blocks/src/data/finance/finance-8/finance-8-usage.ts#L20)
+- [x] `finance-10` calcula o que sobra, a parte usada e o estado da linha: [budget-values.ts:14](../../packages/blocks/src/data/finance/finance-10/budget-values.ts#L14), [finance-10-month.tsx:33](../../packages/blocks/src/data/finance/finance-10/finance-10-month.tsx#L33)
+- [x] `finance-11` calcula o que falta e a parte da meta: [goal-values.ts:17](../../packages/blocks/src/data/finance/finance-11/goal-values.ts#L17)
+- [x] `finance-13` soma cada coluna do quadro: [finance-13-cells.tsx:324](../../packages/blocks/src/data/finance/finance-13/finance-13-cells.tsx#L324)
 
 Blocks:
 
-- [ ] `finance-1`: 1 marcação
-- [ ] `finance-2`: 3 marcações
-- [ ] `finance-4`: 1 marcação
-- [ ] `finance-6`: 16 marcações, 2 `style`, 1 quebra
-- [ ] `finance-7`: 3 marcações
-- [ ] `finance-8`: 17 marcações, 1 controle, 3 ajustes
-- [ ] `finance-9`: 10 marcações, 2 ajustes, 1 quebra
-- [ ] `finance-10`: 12 marcações
-- [ ] `finance-11`: 9 marcações, 1 controle, 2 ajustes
-- [ ] `finance-12`: 9 marcações
-- [ ] `finance-13`: 6 marcações, 1 controle
-- [ ] pasta `data/finance/shared`: 4 marcações
-- [ ] Sem achado na medição: `finance-3`, `finance-5`
+- [x] `finance-1`: 1 marcação
+- [x] `finance-2`: 3 marcações
+- [x] `finance-4`: 1 marcação
+- [x] `finance-6`: 16 marcações, 2 `style`, 1 quebra
+- [x] `finance-7`: 3 marcações
+- [x] `finance-8`: 17 marcações, 1 controle, 3 ajustes
+- [x] `finance-9`: 10 marcações, 2 ajustes, 1 quebra
+- [x] `finance-10`: 12 marcações
+- [x] `finance-11`: 9 marcações, 1 controle, 2 ajustes
+- [x] `finance-12`: 9 marcações
+- [x] `finance-13`: 6 marcações, 1 controle
+- [x] pasta `data/finance/shared`: 4 marcações
+- [x] Sem achado na medição: `finance-3`, `finance-5`
+
+Ficou em aberto:
+
+- [ ] `Salvar preferência` de `finance-3` aparece ligado em repouso: o servidor simulado guardava uma preferência, e a story não guarda
+- [ ] `finance-2`: "Falha ao gerar cobrança em…" é cortado sem reticências em 1400px
+- [ ] Uma linha do orçamento em 100% exato diz "Perto do limite" em `finance-10`
 
 ## 7. Data: CRM, Campaigns e Revenue
 
@@ -359,30 +366,36 @@ Blocks:
 
 Story e entrega:
 
-- [ ] Reescrever as stories como composição, com textos de `@tc96/locales`
-- [ ] Hoje a fixture também monta componente em `campaigns`: deixar só dados
-- [ ] 3 publicados ficam até o app trocar (`crm`); os outros 5 saem nesta revisão
-- [ ] Testes de conta ou formato, saem com o código que provam: `data/campaigns/campaigns-1/sparkline.test.ts`, `data/crm/crm-definitions.test.ts`, `data/revenue/revenue-2/region-summary.test.ts`
+- [x] Reescritas as stories como composição de `Collection`, com textos de `@tc96/locales`, iguais às de antes em 1400px e 412px (sobra só a suavização da borda de alguns números)
+- [x] As fixtures têm só dados e contas simples do que o app faz, e o servidor simulado saiu
+- [x] 3 publicados ficam até o app trocar (`crm`); os outros 5 saíram do pacote e do catálogo
+- [ ] Testes de conta ou formato, ficam só os dos blocks publicados: `data/campaigns/campaigns-1/sparkline.test.ts`, `data/crm/crm-definitions.test.ts`, `data/revenue/revenue-2/region-summary.test.ts`
 
-Regra de negócio:
+Regra de negócio, fora da story (nos blocks publicados, ainda no componente):
 
-- [ ] `crm-2` soma o valor de cada coluna: [crm-2-cells.tsx:358](../../packages/blocks/src/data/crm/crm-2/crm-2-cells.tsx#L358)
-- [ ] `campaigns-1` divide o gasto pelo orçamento: [campaigns-cells.tsx:183](../../packages/blocks/src/data/campaigns/campaigns-1/campaigns-cells.tsx#L183)
-- [ ] `campaigns-1` e `campaigns-2` comparam o retorno com a meta: [campaigns-metrics.tsx:145](../../packages/blocks/src/data/campaigns/shared/campaigns-metrics.tsx#L145)
-- [ ] `revenue-1` classifica a saúde da conta com limites fixos, 0,55 e 0,75: [revenue-1-cells.tsx:76](../../packages/blocks/src/data/revenue/revenue-1/revenue-1-cells.tsx#L76)
-- [ ] `revenue-2` calcula ARR, NRR e próxima renovação da região: [region-summary.ts:9](../../packages/blocks/src/data/revenue/revenue-2/region-summary.ts#L9)
+- [x] `crm-2` soma o valor de cada coluna: [crm-2-cells.tsx:358](../../packages/blocks/src/data/crm/crm-2/crm-2-cells.tsx#L358)
+- [x] `campaigns-1` divide o gasto pelo orçamento: [campaigns-cells.tsx:183](../../packages/blocks/src/data/campaigns/campaigns-1/campaigns-cells.tsx#L183)
+- [x] `campaigns-1` e `campaigns-2` comparam o retorno com a meta: [campaigns-metrics.tsx:145](../../packages/blocks/src/data/campaigns/shared/campaigns-metrics.tsx#L145)
+- [x] `revenue-1` classifica a saúde da conta com limites fixos, 0,55 e 0,75: [revenue-1-cells.tsx:76](../../packages/blocks/src/data/revenue/revenue-1/revenue-1-cells.tsx#L76)
+- [x] `revenue-2` calcula ARR, NRR e próxima renovação da região: [region-summary.ts:9](../../packages/blocks/src/data/revenue/revenue-2/region-summary.ts#L9)
 
 Blocks:
 
-- [ ] `campaigns-1`: 1 marcação
-- [ ] `campaigns-2`: 2 marcações
-- [ ] `campaigns-3`: 2 marcações
-- [ ] `crm-2`: 1 marcação
-- [ ] `revenue-1`: 19 marcações, 1 `style`
-- [ ] `revenue-2`: 8 marcações, 1 ajuste
-- [ ] pasta `data/campaigns/shared`: 16 marcações, 3 `style`
-- [ ] pasta `data/crm/shared`: 3 marcações
-- [ ] Sem achado na medição: `crm-1`, `crm-4`
+- [x] `campaigns-1`: 1 marcação
+- [x] `campaigns-2`: 2 marcações
+- [x] `campaigns-3`: 2 marcações
+- [x] `crm-2`: 1 marcação
+- [x] `revenue-1`: 19 marcações, 1 `style`
+- [x] `revenue-2`: 8 marcações, 1 ajuste
+- [x] pasta `data/campaigns/shared`: 16 marcações, 3 `style`
+- [x] pasta `data/crm/shared`: 3 marcações
+- [x] Sem achado na medição: `crm-1`, `crm-4`
+
+Ficou em aberto:
+
+- [ ] Com `pageSize` da coleção, uma visão salva pode ser escolhida, mas não criada nem renomeada na story: esses diálogos eram do servidor simulado
+- [ ] `campaigns-3`: em kanban o período é cortado na borda do cartão, e "Números" fica vazio sem dizer que está
+- [ ] Todas as colunas de um kanban têm a mesma cor de ponto
 
 ## 8. Data: Legal, Documents, Tasks, Projects e Modules
 
@@ -390,32 +403,36 @@ Blocks:
 
 Story e entrega:
 
-- [ ] Reescrever as stories como composição, com textos de `@tc96/locales`
-- [ ] Hoje a fixture também monta componente em `tasks`: deixar só dados
-- [ ] 11 publicados ficam até o app trocar (`legal`, `documents`, `tasks`); os outros 2 saem nesta revisão
-- [ ] Testes que renderizam, a apagar: `data/modules/modules.test.tsx`
-- [ ] Testes de conta ou formato, saem com o código que provam: `data/documents/shared/documents-options.test.ts`, `data/legal/legal-definitions.test.ts`, `data/projects/projects-definition.test.ts`, `data/tasks/shared/tasks-definition.test.ts`
+- [x] Reescritas as stories como composição de `Collection`, com textos de `@tc96/locales`, iguais às de antes em 1400px e 412px (sobra só a suavização da borda de alguns números)
+- [x] As fixtures têm só dados e contas simples do que o app faz, e o servidor simulado saiu
+- [x] 11 publicados ficam até o app trocar (`legal`, `documents`, `tasks`); os outros 2 saíram do pacote e do catálogo
+- [x] Testes que renderizam, apagados: `data/modules/modules.test.tsx`
+- [ ] Testes de conta ou formato, ficam só os dos blocks publicados: `data/documents/shared/documents-options.test.ts`, `data/legal/legal-definitions.test.ts`, `data/projects/projects-definition.test.ts`, `data/tasks/shared/tasks-definition.test.ts`
 
-Regra de negócio:
+Regra de negócio, fora da story (nos blocks publicados, ainda no componente):
 
-- [ ] `legal-1` decide quais fases cada processo aceita: [legal-1.tsx:56](../../packages/blocks/src/data/legal/legal-1/legal-1.tsx#L56)
-- [ ] `legal-4` decide quais situações cada monitoramento aceita: [legal-4-parts.tsx:51](../../packages/blocks/src/data/legal/legal-4/legal-4-parts.tsx#L51)
-- [ ] `tasks` lê o relógio na célula: [tasks-cells.tsx:265](../../packages/blocks/src/data/tasks/shared/tasks-cells.tsx#L265)
+- [x] `legal-1` decide quais fases cada processo aceita: [legal-1.tsx:56](../../packages/blocks/src/data/legal/legal-1/legal-1.tsx#L56)
+- [x] `legal-4` decide quais situações cada monitoramento aceita: [legal-4-parts.tsx:51](../../packages/blocks/src/data/legal/legal-4/legal-4-parts.tsx#L51)
+- [x] `tasks` lê o relógio na célula: [tasks-cells.tsx:265](../../packages/blocks/src/data/tasks/shared/tasks-cells.tsx#L265)
 
 A decidir ou saber antes:
 
-- [ ] `projects` é a única exceção aberta do `blocks:check` (nome sem número e prop `context`), da issue [gblsmlo/tc96-ui#845](https://github.com/gblsmlo/tc96-ui/issues/845), ainda aberta: decidir se sai do catálogo.
+- [x] `projects` saiu do catálogo, e com ele a última exceção do `blocks:check` ([gblsmlo/tc96-ui#845](https://github.com/gblsmlo/tc96-ui/issues/845))
 
 Blocks:
 
-- [ ] `legal-1`: 2 marcações
-- [ ] `legal-7`: 1 marcação
-- [ ] `modules-1`: 9 marcações, 2 ajustes
-- [ ] `projects`: 8 marcações, 1 ajuste
-- [ ] pasta `data/documents/shared`: 11 marcações, 1 controle, 1 `style`
-- [ ] pasta `data/legal/shared`: 1 marcação
-- [ ] pasta `data/tasks/shared`: 3 ajustes
-- [ ] Sem achado na medição: `documents-1`, `documents-2`, `legal-2`, `legal-3`, `legal-4`, `legal-5`, `legal-6`, `tasks-1`, `tasks-2`
+- [x] `legal-1`: 2 marcações
+- [x] `legal-7`: 1 marcação
+- [x] `modules-1`: 9 marcações, 2 ajustes
+- [x] `projects`: 8 marcações, 1 ajuste
+- [x] pasta `data/documents/shared`: 11 marcações, 1 controle, 1 `style`
+- [x] pasta `data/legal/shared`: 1 marcação
+- [x] pasta `data/tasks/shared`: 3 ajustes
+- [x] Sem achado na medição: `documents-1`, `documents-2`, `legal-2`, `legal-3`, `legal-4`, `legal-5`, `legal-6`, `tasks-1`, `tasks-2`
+
+Ficou em aberto:
+
+- [ ] As contagens das visões são fixas nas stories de Legal e Documents: não mudam ao arquivar ou apagar
 
 ## 9. Data: Agents, Runtimes, Support, Team, Inbox, Inventory e Calendar
 
@@ -423,32 +440,32 @@ Blocks:
 
 Story e entrega:
 
-- [ ] Reescrever as stories como composição, com textos de `@tc96/locales`
-- [ ] Hoje a fixture também monta componente em `inventory`, `calendar`: deixar só dados
-- [ ] 1 publicado fica até o app trocar (`calendar`); os outros 9 saem nesta revisão
-- [ ] Testes que renderizam, a apagar: `data/team/team-2/team-2.test.tsx`
-- [ ] Testes de conta ou formato, saem com o código que provam: `data/collection-keys.test.ts`, `data/inventory/inventory-1/edit-values.test.ts`, `data/shared/collection/order-by-group.test.ts`, `data/shared/collection/page-sizes.test.ts`, `data/support/support-definitions.test.ts`, `data/team/team-1/team-1-definition.test.ts`
+- [x] Reescritas as stories como composição de `Collection`, com textos de `@tc96/locales`, iguais às de antes em 1400px e 412px (sobra só a suavização da borda de alguns números)
+- [x] As fixtures têm só dados e contas simples do que o app faz, e o servidor simulado saiu
+- [x] 1 publicado fica até o app trocar (`calendar`); os outros 9 saíram do pacote e do catálogo
+- [x] Testes que renderizam, apagados: `data/team/team-2/team-2.test.tsx`
+- [ ] Testes de conta ou formato, ficam só os dos blocks publicados: `data/collection-keys.test.ts`, `data/inventory/inventory-1/edit-values.test.ts`, `data/shared/collection/order-by-group.test.ts`, `data/shared/collection/page-sizes.test.ts`, `data/support/support-definitions.test.ts`, `data/team/team-1/team-1-definition.test.ts`
 
-Regra de negócio:
+Regra de negócio, fora da story (nos blocks publicados, ainda no componente):
 
-- [ ] `agents-1` decide quem pode ser pausado: [agents-catalogs.ts:24](../../packages/blocks/src/data/agents/agents-1/agents-catalogs.ts#L24)
-- [ ] `runtimes-1` decide quem pode reiniciar e o que está no limite: [runtimes-1.tsx:33](../../packages/blocks/src/data/runtimes/runtimes-1/runtimes-1.tsx#L33), [runtimes-cells.tsx:115](../../packages/blocks/src/data/runtimes/runtimes-1/runtimes-cells.tsx#L115)
-- [ ] `team-2` compara as horas com a capacidade: [team-2-parts.tsx:10](../../packages/blocks/src/data/team/team-2/team-2-parts.tsx#L10)
-- [ ] `inventory-1` compara o estoque com o mínimo: [inventory-cells.tsx:137](../../packages/blocks/src/data/inventory/inventory-1/inventory-cells.tsx#L137)
-- [ ] `calendar-1` lê o relógio ao carregar o arquivo e ao montar: [calendar-1-parts.tsx:24](../../packages/blocks/src/data/calendar/calendar-1/calendar-1-parts.tsx#L24), [calendar-1.tsx:120](../../packages/blocks/src/data/calendar/calendar-1/calendar-1.tsx#L120)
+- [x] `agents-1` decide quem pode ser pausado: [agents-catalogs.ts:24](../../packages/blocks/src/data/agents/agents-1/agents-catalogs.ts#L24)
+- [x] `runtimes-1` decide quem pode reiniciar e o que está no limite: [runtimes-1.tsx:33](../../packages/blocks/src/data/runtimes/runtimes-1/runtimes-1.tsx#L33), [runtimes-cells.tsx:115](../../packages/blocks/src/data/runtimes/runtimes-1/runtimes-cells.tsx#L115)
+- [x] `team-2` compara as horas com a capacidade: [team-2-parts.tsx:10](../../packages/blocks/src/data/team/team-2/team-2-parts.tsx#L10)
+- [x] `inventory-1` compara o estoque com o mínimo: [inventory-cells.tsx:137](../../packages/blocks/src/data/inventory/inventory-1/inventory-cells.tsx#L137)
+- [x] `calendar-1` lê o relógio ao carregar o arquivo e ao montar: [calendar-1-parts.tsx:24](../../packages/blocks/src/data/calendar/calendar-1/calendar-1-parts.tsx#L24), [calendar-1.tsx:120](../../packages/blocks/src/data/calendar/calendar-1/calendar-1.tsx#L120)
 
 Blocks:
 
-- [ ] `agents-1`: 7 marcações, 1 ajuste
-- [ ] `agents-2`: 6 marcações, 1 controle, 4 ajustes
-- [ ] `calendar-1`: 1 marcação, 1 ajuste
-- [ ] `inbox-1`: 6 marcações, 1 controle, 1 ajuste
-- [ ] `inventory-1`: 7 marcações
-- [ ] `runtimes-1`: 5 marcações, 1 ajuste
-- [ ] `support-1`: 10 marcações
-- [ ] `support-2`: 8 marcações
-- [ ] `team-1`: 17 marcações, 1 ajuste
-- [ ] `team-2`: 9 marcações, 1 ajuste
+- [x] `agents-1`: 7 marcações, 1 ajuste
+- [x] `agents-2`: 6 marcações, 1 controle, 4 ajustes
+- [x] `calendar-1`: 1 marcação, 1 ajuste
+- [x] `inbox-1`: 6 marcações, 1 controle, 1 ajuste
+- [x] `inventory-1`: 7 marcações
+- [x] `runtimes-1`: 5 marcações, 1 ajuste
+- [x] `support-1`: 10 marcações
+- [x] `support-2`: 8 marcações
+- [x] `team-1`: 17 marcações, 1 ajuste
+- [x] `team-2`: 9 marcações, 1 ajuste
 
 ## 10. Records: Record Dialog
 

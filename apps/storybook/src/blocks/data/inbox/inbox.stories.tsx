@@ -1,92 +1,213 @@
-import type { Decorator, Meta, StoryObj } from '@storybook/react-vite'
 import {
-  Inbox1 as Inbox1Block,
-  type Inbox1Props,
-} from '@tc96/blocks/data/inbox/inbox-1'
+  CalendarDotsIcon,
+  GavelIcon,
+  ListChecksIcon,
+  PulseIcon,
+} from '@phosphor-icons/react'
+import {
+  Collection,
+  type CollectionCellProps,
+  type CollectionStateOf,
+  defineCollectionParts,
+  initialCollectionState,
+} from '@tc96/patterns'
+import { Button } from '@tc96/primitives/button'
+import { Stack } from '@tc96/primitives/stack'
+import { Text } from '@tc96/primitives/text'
+import { Tooltip, TooltipPopup, TooltipTrigger } from '@tc96/primitives/tooltip'
+import { cn } from '@tc96/utils'
+import { useId, useState } from 'react'
 import { fn } from 'storybook/test'
-import { metaComponent } from '../../../test-utils/meta-component.ts'
-import { entries, pageSize, readInbox } from './fixtures/inbox.ts'
-import { CollectionScreen } from '../shared/collection-screen.tsx'
-import { storedStory } from '../shared/stored-story.ts'
-import { inboxResource } from './fixtures/inbox-api.ts'
+import preview from '../../../../.storybook/preview'
+import {
+  applyRecordsAction,
+  pageOfRecords,
+} from '../shared/collection-records.ts'
+import { inboxCollection, inboxEntries, inboxRules } from './fixtures/inbox.ts'
 
-import { inbox1Definition } from '@tc96/blocks/data/inbox/inbox-1'
-import { withTexts } from '@tc96/core/texts'
-import { inbox1Texts } from '@tc96/locales/pt-BR/blocks/data/inbox'
+type InboxCell = CollectionCellProps<typeof inboxCollection>
 
-const inbox1DefinitionPtBr = withTexts(inbox1Definition, inbox1Texts)
-const { items, total } = readInbox(entries)
+const areaIcons = {
+  court: GavelIcon,
+  deadlines: CalendarDotsIcon,
+  monitoring: PulseIcon,
+  tasks: ListChecksIcon,
+}
 
-const inViewport: Decorator = (Story) => (
-  <div className="h-[calc(100dvh-2rem)]">
-    <Story />
-  </div>
-)
+const dueTones = {
+  attention:
+    'text-warning-foreground in-data-[state=selected]:text-[color-mix(in_srgb,var(--warning-foreground)_90%,var(--foreground))]',
+  error: 'font-medium text-destructive-foreground',
+  neutral: undefined,
+}
 
-const meta = {
+function ReadCell({ record, report, texts }: InboxCell) {
+  const { id, read, title } = record
+  return (
+    <Button
+      aria-label={(read ? texts.markUnread : texts.markRead).replace(
+        '{title}',
+        title,
+      )}
+      onClick={() => report({ field: 'read', id, type: 'edit', value: !read })}
+      size="icon-sm"
+      variant="ghost"
+    >
+      <span
+        aria-hidden="true"
+        className={cn(
+          'size-2.5 rounded-full',
+          read ? 'border border-muted-foreground' : 'bg-primary',
+        )}
+      />
+    </Button>
+  )
+}
+
+function AreaCell({ labels, record }: InboxCell) {
+  const AreaIcon = areaIcons[record.area]
+  return (
+    <Stack align="center" className="min-w-0 gap-1.5" direction="row" gap="0">
+      <AreaIcon aria-hidden="true" className="size-4 shrink-0" />
+      <Text foreground="inherit" leading="none" size="sm" truncate>
+        {labels.views[record.area]}
+      </Text>
+    </Stack>
+  )
+}
+
+function DueCell({ record, texts }: InboxCell) {
+  if (!record.due)
+    return (
+      <Text
+        aria-label={texts.noDue}
+        foreground="muted"
+        leading="none"
+        role="img"
+        size="sm"
+      >
+        {texts.noDueMark}
+      </Text>
+    )
+  return <span className={dueTones[record.due.tone]}>{record.due.label}</span>
+}
+
+function ReceivedCell({ record, report }: InboxCell) {
+  const hintId = useId()
+  return (
+    <Tooltip>
+      <TooltipTrigger
+        aria-describedby={hintId}
+        className="cursor-pointer rounded-sm text-muted-foreground tabular-nums outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        onClick={() => report({ id: record.id, type: 'open' })}
+        render={<button type="button" />}
+      >
+        {record.received}
+      </TooltipTrigger>
+      <span hidden id={hintId}>
+        {record.receivedHint}
+      </span>
+      <TooltipPopup>{record.receivedHint}</TooltipPopup>
+    </Tooltip>
+  )
+}
+
+const inboxParts = defineCollectionParts(inboxCollection, {
+  cells: {
+    area: AreaCell,
+    due: DueCell,
+    entry: ({ record }) => (
+      <Text
+        className="block min-w-0"
+        foreground="inherit"
+        leading="none"
+        size="sm"
+        truncate
+        weight={record.read ? 'normal' : 'semibold'}
+      >
+        {record.title}
+      </Text>
+    ),
+    origin: ({ record, texts }) => (
+      <Text foreground="inherit" leading="none" size="sm">
+        {texts.origins[record.origin]}
+      </Text>
+    ),
+    read: ReadCell,
+    reason: ({ record }) => (
+      <Text
+        className="block max-w-80"
+        foreground="muted"
+        leading="none"
+        size="sm"
+        truncate
+      >
+        {record.reason}
+      </Text>
+    ),
+    received: ReceivedCell,
+  },
+})
+
+/** What arrived for a person, from every area of the product, in one table with the unread entries in bold. */
+const meta = preview.meta({
   args: {
+    definition: inboxCollection,
+    locale: 'pt-BR',
     onAction: fn(),
     onStateChange: fn(),
-    pageCount: Math.ceil(total / pageSize),
-    records: items,
-    total,
+    parts: inboxParts,
+    records: inboxEntries,
   },
-  component: metaComponent<Inbox1Props>(Inbox1Block),
-  parameters: {
-    docs: {
-      usage: `
-import { ScalesIcon } from '@phosphor-icons/react'
-import {
-  Inbox1,
-  inbox1Definition,
-  inbox1Parts,
-  inboxCategoryIcons,
-} from '@tc96/blocks/data/inbox/inbox-1'
-import { extendCollection, defineCollectionParts } from '@tc96/patterns/collection/index'
-
-const view = extendCollection(inbox1Definition, {
-  change: {
-    columns: { entry: { size: 520 } },
-    labels: { views: { court: 'Tribunais' } },
-    texts: { title: 'Caixa de entrada' },
-  },
-})
-
-const parts = defineCollectionParts(view, {
-  ...inbox1Parts,
-  options: {
-    ...inbox1Parts.options,
-    categoryIcons: { ...inboxCategoryIcons, court: ScalesIcon },
-  },
-})
-
-export function InboxScreen({ records }) {
-  return <Inbox1 definition={view} parts={parts} records={records} />
-}
-`,
-    },
-    layout: 'padded',
-  },
-  render: (args) => (
-    <Inbox1Block definition={inbox1DefinitionPtBr} locale="pt-BR" {...args} />
-  ),
+  component: Collection<typeof inboxCollection>,
+  decorators: [
+    (Story) => (
+      <div className="h-[calc(100dvh-2rem)]">
+        <Story />
+      </div>
+    ),
+  ],
+  parameters: { controls: { disable: true }, layout: 'padded' },
   title: 'Blocks/Data/Inbox',
-} satisfies Meta<Inbox1Props>
+})
 
-export default meta
-
-type Story = StoryObj<typeof meta>
-
-export const Inbox1: Story = {
-  ...storedStory(inboxResource),
-  decorators: [inViewport],
+/** For notices from several areas that a person clears one by one or many at a time: a view for each area, and read or unread in the row. */
+export const Inbox1 = meta.story({
   name: 'Inbox1',
-  render: (args) => (
-    <CollectionScreen
-      locale="pt-BR"
-      {...args}
-      block={Inbox1Block}
-      resource={inboxResource}
-    />
-  ),
-}
+  parameters: { docs: { source: { inlineLimit: 700 } } },
+  render: function Render({ onAction, onStateChange, ...args }) {
+    const [state, setState] = useState<
+      CollectionStateOf<typeof inboxCollection>
+    >(() => initialCollectionState(inboxCollection))
+    const [records, setRecords] = useState(args.records)
+    const shown = pageOfRecords(records, state, inboxRules)
+    return (
+      <Collection
+        {...args}
+        onAction={(action) => {
+          if (action.type === 'run' && action.action === 'markRead')
+            setRecords((current) =>
+              current.map((entry) =>
+                action.ids.includes(entry.id)
+                  ? { ...entry, read: true }
+                  : entry,
+              ),
+            )
+          else
+            setRecords((current) =>
+              applyRecordsAction(current, action, inboxRules),
+            )
+          onAction?.(action)
+        }}
+        onStateChange={(next, change) => {
+          setState(next)
+          onStateChange?.(next, change)
+        }}
+        pageCount={shown.pageCount}
+        records={shown.records}
+        state={{ ...state, page: shown.page }}
+        total={shown.total}
+      />
+    )
+  },
+})

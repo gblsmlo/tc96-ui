@@ -264,13 +264,3 @@ export const nextStepWarning: readonly RecordGroupListItem[] = [
     title: recordSingleCrm4Labels.noNextStep,
   },
 ]
-
-export const crm4Record = {
-  attention: [{ title: 'Ligar para Marta sobre a proposta' }],
-  groups: {
-    company: [{ title: 'Exemplo Alimentos' }],
-    contact: [{ title: 'Marta Vilela' }],
-  },
-  properties: { amount: 4800000, closeDate: '2026-11-30', owner: 'bruno' },
-  title: opportunityTitle,
-}

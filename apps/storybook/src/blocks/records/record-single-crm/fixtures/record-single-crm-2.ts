@@ -253,13 +253,3 @@ export const companyIcons = {
   document: FileTextIcon,
   answered: CalendarCheckIcon,
 }
-
-export const crm2Record = {
-  groups: { address: { city: 'São Paulo', state: 'SP' } },
-  properties: {
-    linkedin: 'linkedin.com/company/exemplo',
-    owner: 'bruno',
-    website: 'exemplo.com.br',
-  },
-  title: companyTitle,
-}

@@ -1,50 +1,145 @@
-import type { TeamWorkload } from '@tc96/blocks/data/team/team-2'
+import { team2Texts } from '@tc96/locales/pt-BR/blocks/data/team'
+import { collectionType, defineCollection } from '@tc96/patterns'
+import type { CollectionRules } from '../../shared/collection-records.ts'
 
-const labels = ['Esta semana', '4 jan.', '11 jan.', '18 jan.']
+interface WorkloadWeek {
+  capacity: number
+  over: boolean
+  planned: number
+}
 
-const weeks = (...hours: readonly [planned: number, capacity: number][]) =>
-  hours.map(([planned, capacity], index) => ({
-    capacity,
-    id: `week-${index}`,
-    label: labels[index] ?? '',
-    planned,
-  }))
+interface WorkloadRecord {
+  id: string
+  /** Whether the person has room this week. */
+  level: 'balanced' | 'free' | 'over'
+  /** Hours planned this week over the hours the person can work. */
+  load: number
+  name: string
+  nextWeeks: readonly (WorkloadWeek & { label: string })[]
+  role: string
+  /** Hours beyond the capacity this week, or still free in it. */
+  spare: number
+  thisWeek: WorkloadWeek
+  timeOff: string | null
+  unestimated: number
+}
 
-const member = (
-  id: string,
-  name: string,
-  rest: Omit<TeamWorkload, 'id' | 'name' | 'person'>,
-): TeamWorkload => ({ id, name, person: { id, label: name }, ...rest })
+const { anyValue, filters, options, ...labels } = team2Texts.labels
 
-export const teamWorkload: readonly TeamWorkload[] = [
-  member('rafael', 'Rafael Nunes', {
+export const workloadCollection = defineCollection({
+  key: 'team-workload',
+  record: { type: collectionType<WorkloadRecord>(), key: 'id', label: 'name' },
+  layouts: { datatable: true },
+  columns: [
+    { id: 'member', sort: 'member', size: 260, loading: 'avatar' },
+    { id: 'load', sort: 'load', size: 220, loading: 'text' },
+    { id: 'weeks', size: 280, hideable: true, loading: 'text' },
+    { id: 'unestimated', size: 130, hideable: true, loading: 'text' },
+  ],
+  sorts: ['load', 'member'],
+  filters: { level: { options: ['over', 'balanced', 'free'] } },
+  actions: {
+    moveWork: { on: 'row' },
+    estimate: { on: 'row' },
+    editCapacity: { on: 'row' },
+  },
+  pagination: true,
+  pageSizes: [10, 20, 50],
+  savePreference: true,
+  defaults: { pageSize: 20, sort: { id: 'load', direction: 'desc' } },
+  labels: {
+    ...labels,
+    anyValue: { level: anyValue.load },
+    filters: { level: filters.load },
+    options: { level: options.load },
+  },
+  texts: team2Texts.texts,
+})
+
+export const workloadRules: CollectionRules<WorkloadRecord> = {
+  definition: workloadCollection,
+  fields: { member: 'name' },
+}
+
+export const workload: readonly WorkloadRecord[] = [
+  {
+    id: 'rafael',
+    level: 'over',
+    load: 1.44,
+    name: 'Rafael Nunes',
+    nextWeeks: [
+      { capacity: 32, label: '4 jan.', over: true, planned: 38 },
+      { capacity: 32, label: '11 jan.', over: false, planned: 30 },
+      { capacity: 32, label: '18 jan.', over: false, planned: 12 },
+    ],
     role: 'Desenvolvimento',
+    spare: 14,
+    thisWeek: { capacity: 32, over: true, planned: 46 },
     timeOff: null,
     unestimated: 2,
-    weeks: weeks([46, 32], [38, 32], [30, 32], [12, 32]),
-  }),
-  member('camila', 'Camila Duarte', {
+  },
+  {
+    id: 'camila',
+    level: 'balanced',
+    load: 0.94,
+    name: 'Camila Duarte',
+    nextWeeks: [
+      { capacity: 32, label: '4 jan.', over: false, planned: 28 },
+      { capacity: 32, label: '11 jan.', over: true, planned: 34 },
+      { capacity: 32, label: '18 jan.', over: false, planned: 20 },
+    ],
     role: 'Produto',
+    spare: 2,
+    thisWeek: { capacity: 32, over: false, planned: 30 },
     timeOff: null,
     unestimated: 0,
-    weeks: weeks([30, 32], [28, 32], [34, 32], [20, 32]),
-  }),
-  member('helena', 'Helena Prado', {
+  },
+  {
+    id: 'helena',
+    level: 'free',
+    load: 0.75,
+    name: 'Helena Prado',
+    nextWeeks: [
+      { capacity: 0, label: '4 jan.', over: true, planned: 8 },
+      { capacity: 0, label: '11 jan.', over: false, planned: 0 },
+      { capacity: 32, label: '18 jan.', over: false, planned: 26 },
+    ],
     role: 'Design',
+    spare: 8,
+    thisWeek: { capacity: 32, over: false, planned: 24 },
     timeOff: 'Férias de 4 a 15 de jan.',
     unestimated: 1,
-    weeks: weeks([24, 32], [8, 0], [0, 0], [26, 32]),
-  }),
-  member('otavio', 'Otávio Reis', {
+  },
+  {
+    id: 'otavio',
+    level: 'free',
+    load: 0.56,
+    name: 'Otávio Reis',
+    nextWeeks: [
+      { capacity: 16, label: '4 jan.', over: false, planned: 6 },
+      { capacity: 16, label: '11 jan.', over: false, planned: 4 },
+      { capacity: 16, label: '18 jan.', over: false, planned: 0 },
+    ],
     role: 'Jurídico',
+    spare: 7,
+    thisWeek: { capacity: 16, over: false, planned: 9 },
     timeOff: null,
     unestimated: 0,
-    weeks: weeks([9, 16], [6, 16], [4, 16], [0, 16]),
-  }),
-  member('bruna', 'Bruna Leal', {
+  },
+  {
+    id: 'bruna',
+    level: 'free',
+    load: 0.44,
+    name: 'Bruna Leal',
+    nextWeeks: [
+      { capacity: 32, label: '4 jan.', over: false, planned: 10 },
+      { capacity: 32, label: '11 jan.', over: false, planned: 6 },
+      { capacity: 32, label: '18 jan.', over: false, planned: 0 },
+    ],
     role: 'Desenvolvimento',
+    spare: 18,
+    thisWeek: { capacity: 32, over: false, planned: 14 },
     timeOff: null,
     unestimated: 5,
-    weeks: weeks([14, 32], [10, 32], [6, 32], [0, 32]),
-  }),
+  },
 ]
