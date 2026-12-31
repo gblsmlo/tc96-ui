@@ -116,6 +116,7 @@ export const financeWidget19Labels = {
   nextMonth: 'Próximo mês',
   previousMonth: 'Mês anterior',
   total: 'Total',
+  transactions: 'Transações',
 } satisfies TextTree
 
 export const financeWidget1Labels: FinanceWidget1Labels = {

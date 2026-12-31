@@ -5,4 +5,5 @@ export type {
   FinanceWidget19Display,
   FinanceWidget19Labels,
   FinanceWidget19Props,
+  FinanceWidget19Transaction,
 } from './types'
