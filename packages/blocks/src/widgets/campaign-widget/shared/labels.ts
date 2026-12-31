@@ -1,8 +1,6 @@
-import { defaultWidgetLoadLabels } from '../../shared/labels'
 import type { CampaignNumbersLabels } from './types'
 
 export const defaultCampaignNumbersLabels: CampaignNumbersLabels = {
-  ...defaultWidgetLoadLabels,
   contracts: 'Contracts',
   conversion: 'Conversion',
   costPerContract: 'Cost per contract',

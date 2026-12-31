@@ -1,5 +1,6 @@
 'use client'
 
+import { useLocaleTag } from '@tc96/primitives/lib/locale'
 import { RecordDialogForm } from '@tc96/patterns/record-dialog/composition/record-dialog/record-dialog-form'
 import { useMemo } from 'react'
 import {
@@ -24,15 +25,16 @@ export function RecordDialogCalendar1({
   displayLabels,
   draft,
   labels,
-  locale = 'en-US',
+  locale: localeProp,
   onCreate,
   people,
   schema,
   slot = defaultRecordDialogCalendarSlot,
   timeZone = RECORD_DIALOG_CALENDAR_TIME_ZONE,
-  titleAncestor = 'Calendar',
+  titleAncestor,
   ...props
 }: Readonly<RecordDialogCalendarProps>) {
+  const locale = useLocaleTag(localeProp)
   const messages = { ...recordDialogCalendarMessages, ...labels }
   const defaults = useMemo(
     () => ({

@@ -1,7 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { CrmSummary1 } from '@tc96/blocks/summary'
 import { crmSummary1Value } from './fixtures/crm-summary-1'
-import { crmSummary1PtBr } from './fixtures/crm-summary-1-schema'
+import { crmSummary1Schema } from '@tc96/blocks/summary/crm-summary/crm-summary-1'
+import { withTexts } from '@tc96/core/texts'
+import { crmSummary1Texts } from '@tc96/locales/pt-BR/blocks/summary/crm-summary'
 
 const meta = {
   component: CrmSummary1,
@@ -22,7 +24,7 @@ export const Default: StoryObj<typeof CrmSummary1> = {
   args: {
     format: { currency: 'BRL', locale: 'pt-BR' },
     now: new Date('2026-12-10T17:30:00.000Z'),
-    schema: crmSummary1PtBr,
+    schema: withTexts(crmSummary1Schema, crmSummary1Texts),
     timeZone: 'America/Sao_Paulo',
     value: crmSummary1Value,
   },

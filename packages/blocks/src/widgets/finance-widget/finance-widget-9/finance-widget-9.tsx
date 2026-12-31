@@ -1,5 +1,6 @@
 'use client'
 
+import { useLocaleFormat } from '@tc96/primitives/lib/locale'
 import { formatAmount } from '@tc96/core/helpers/format'
 import { cn } from '@tc96/utils'
 import type { ReactElement } from 'react'
@@ -27,7 +28,7 @@ export function FinanceWidget9({
   data,
   density = 'comfortable',
   error,
-  format,
+  format: formatProp,
   height = 160,
   labels: labelsProp,
   onRetry,
@@ -36,6 +37,7 @@ export function FinanceWidget9({
   value,
   ...props
 }: Readonly<FinanceWidget9Props>): ReactElement {
+  const format = useLocaleFormat(formatProp)
   const labels = { ...defaultFinanceWidget9Labels, ...labelsProp }
   const chartName =
     labels.chart ?? (typeof title === 'string' ? title : 'Chart')
@@ -59,7 +61,7 @@ export function FinanceWidget9({
           className={widgetValueClassName[density]}
           dimFraction
           value={value}
-          {...(format ? { format } : {})}
+          format={format}
         />
         {change === undefined ? null : (
           <div

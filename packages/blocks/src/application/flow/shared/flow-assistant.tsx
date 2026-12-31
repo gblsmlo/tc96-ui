@@ -1,8 +1,9 @@
 'use client'
 
+import { usePatternTexts } from '@tc96/patterns/locale/use-pattern-texts'
 import { useMediaQuery } from '@tc96/primitives/hooks/use-media-query'
 import { AssistantPanel } from '@tc96/patterns/chat/assistant/composition/assistant-panel/assistant-panel'
-import { mergeAssistantLabels } from '@tc96/patterns/chat/assistant/core'
+import { assistantDefaultTexts } from '@tc96/patterns/chat/assistant/core'
 import { Sheet, SheetPopup } from '@tc96/primitives/sheet'
 import type { ReactElement } from 'react'
 import type { FlowAssistantConfig, FlowPageLabels } from './types'
@@ -24,6 +25,7 @@ export function FlowAssistant({
   state,
 }: Readonly<FlowAssistantProps>): ReactElement | null {
   const wide = useMediaQuery('md')
+  const texts = usePatternTexts('assistant', assistantDefaultTexts)
   if (!assistant.open) return null
 
   const panel = (
@@ -50,7 +52,7 @@ export function FlowAssistant({
   return (
     <Sheet onOpenChange={assistant.onOpenChange} open>
       <SheetPopup
-        aria-label={mergeAssistantLabels(labels.assistant).title}
+        aria-label={labels.assistant?.title ?? texts.labels.title}
         className="h-full w-full max-w-none p-0"
         data-slot="flow-assistant-fullscreen"
         showCloseButton={false}

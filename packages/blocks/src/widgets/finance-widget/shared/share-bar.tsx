@@ -1,3 +1,4 @@
+import { useLocaleTag } from '@tc96/primitives/lib/locale'
 import {
   type AmountFormatOptions,
   formatAmount,
@@ -47,11 +48,12 @@ function segmentColor(segment: MarketShareSegment, index: number) {
 export function ShareBar({
   changeFormat,
   className,
-  locale,
+  locale: localeProp,
   segments,
   trendLabels,
   ...props
 }: Readonly<ShareBarProps>): ReactElement {
+  const locale = useLocaleTag(localeProp)
   const total = segments.reduce(
     (sum, segment) => sum + Math.max(0, segment.value),
     0,

@@ -100,6 +100,7 @@ export function RecordSingleCrm3({
       />
       <Separator />
       <RecordSingleNotes
+        labels={labels}
         locale={feed.locale}
         notes={props.notes}
         pending={pending}

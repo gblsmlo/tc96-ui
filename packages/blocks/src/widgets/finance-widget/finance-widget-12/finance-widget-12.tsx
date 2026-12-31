@@ -1,3 +1,4 @@
+import { useLocaleFormat } from '@tc96/primitives/lib/locale'
 import { formatAmount } from '@tc96/core/helpers/format'
 import { Widget } from '@tc96/patterns/widgets/shared/widget'
 import { widgetValueClassName } from '@tc96/patterns/widgets/shared/widget-scale'
@@ -11,7 +12,7 @@ import type { FinanceWidget12Props } from './types'
 export function FinanceWidget12({
   action,
   error,
-  format,
+  format: formatProp,
   labels: labelsProp,
   onRetry,
   parts,
@@ -19,6 +20,7 @@ export function FinanceWidget12({
   title,
   ...props
 }: Readonly<FinanceWidget12Props>): ReactElement {
+  const format = useLocaleFormat(formatProp)
   const labels = { ...defaultFinanceWidget12Labels, ...labelsProp }
   const written = (amount: number) =>
     formatAmount(amount, { maximumFractionDigits: 0, ...format })

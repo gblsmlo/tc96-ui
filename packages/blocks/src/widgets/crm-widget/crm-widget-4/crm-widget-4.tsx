@@ -1,5 +1,6 @@
 'use client'
 
+import { useLocaleFormat } from '@tc96/primitives/lib/locale'
 import { formatAmount } from '@tc96/core/helpers/format'
 import { Gauge } from '@tc96/primitives/gauge'
 import { type ReactElement, useId } from 'react'
@@ -21,7 +22,7 @@ export function CrmWidget4({
   className,
   error,
   expand,
-  format,
+  format: formatProp,
   labels: labelsProp,
   onRetry,
   pending,
@@ -29,6 +30,7 @@ export function CrmWidget4({
   title,
   ...props
 }: Readonly<CrmWidget4Props>): ReactElement {
+  const format = useLocaleFormat(formatProp)
   const labels = { ...defaultCrmWidget4Labels, ...labelsProp }
   const stagesId = useId()
   const total = stages.reduce((sum, stage) => sum + Math.max(0, stage.value), 0)
@@ -53,13 +55,14 @@ export function CrmWidget4({
         dimFraction
         label={labels.total}
         value={total}
-        {...(format ? { format } : {})}
+        format={format}
       />
       <ExpandableList items={stages} {...expand}>
         {(shown) => (
           <ol
             aria-label={
-              labels.list ?? (typeof title === 'string' ? title : 'Stages')
+              labelsProp?.list ??
+              (typeof title === 'string' ? title : labels.list)
             }
             className="grid gap-4"
             data-slot="pipeline-stages"
@@ -96,7 +99,7 @@ export function CrmWidget4({
                   <span className="sr-only">
                     {formatAmount(share, {
                       style: 'percent',
-                      ...(format?.locale ? { locale: format.locale } : {}),
+                      locale: format.locale,
                     })}
                   </span>
                 </li>

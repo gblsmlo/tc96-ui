@@ -10,11 +10,15 @@ import {
 import { fn } from 'storybook/test'
 import { metaComponent } from '../../../test-utils/meta-component.ts'
 import { accounts, regions, renewals, savedViews } from './fixtures/revenue.ts'
-import { revenue2DefinitionPtBr } from './fixtures/revenue-2-definition-texts.ts'
 import { CollectionScreen } from '../shared/collection-screen.tsx'
 import { storedStory } from '../shared/stored-story.ts'
 import { regionsResource, renewalsResource } from './fixtures/revenue-api.ts'
 
+import { revenue2Definition } from '@tc96/blocks/data/revenue/revenue-2'
+import { withTexts } from '@tc96/core/texts'
+import { revenue2Texts } from '@tc96/locales/pt-BR/blocks/data/revenue'
+
+const revenue2DefinitionPtBr = withTexts(revenue2Definition, revenue2Texts)
 const pageSize = 20
 
 const meta = {

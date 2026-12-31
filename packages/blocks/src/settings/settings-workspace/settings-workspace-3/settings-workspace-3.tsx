@@ -1,3 +1,4 @@
+import { useLocaleTag } from '@tc96/primitives/lib/locale'
 import { StarIcon, UserIcon, UsersThreeIcon } from '@phosphor-icons/react'
 import { Badge } from '@tc96/primitives/badge'
 import { Button } from '@tc96/primitives/button'
@@ -183,7 +184,7 @@ export function SettingsWorkspace3({
   className,
   defaultWorkspaceId,
   labels: labelsProp,
-  locale = 'en-US',
+  locale: localeProp,
   onBecomeFamily,
   onCreate,
   onMonthStartDayChange,
@@ -191,6 +192,7 @@ export function SettingsWorkspace3({
   organization,
   workspaces,
 }: Readonly<SettingsWorkspace3Props>) {
+  const locale = useLocaleTag(localeProp)
   const labels = { ...defaultSettingsWorkspace3Labels, ...labelsProp }
   const loadState = settingsLoadState({
     error,

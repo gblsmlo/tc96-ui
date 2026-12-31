@@ -8,12 +8,17 @@ import {
   type TasksTask,
 } from '@tc96/blocks/data/tasks/tasks-1'
 import { Tasks2 } from '@tc96/blocks/data/tasks/tasks-2'
-import { recordDialogTasks1PtBr } from '../../../records/record-dialog-tasks/fixtures/record-dialog-tasks-1-texts.ts'
 import {
   type CollectionCreateDialog,
   CollectionScreen,
 } from '../../shared/collection-screen.tsx'
 import { tasks1Resource, tasks2Resource } from './tasks-api.ts'
+import {
+  recordDialogTasks1DisplayLabels,
+  recordDialogTasks1Texts,
+} from '@tc96/locales/pt-BR/blocks/records/record-dialog-tasks'
+import { recordDialogTasks1Schema } from '@tc96/blocks/records/record-dialog-tasks/record-dialog-tasks-1'
+import { withTexts } from '@tc96/core/texts'
 
 type TasksScreenProps = Pick<
   Tasks1Props,
@@ -37,7 +42,8 @@ const createTask =
   ({ catalogs, tags }: TasksScreenProps) =>
   ({ add, onOpenChange, open }: CollectionCreateDialog) => (
     <RecordDialogTasks1
-      {...recordDialogTasks1PtBr}
+      displayLabels={recordDialogTasks1DisplayLabels}
+      schema={withTexts(recordDialogTasks1Schema, recordDialogTasks1Texts)}
       defaultValues={{ status: 'todo', visibility: 'workspace' }}
       locale="pt-BR"
       onCreate={(values) => add(taskOf(values))}

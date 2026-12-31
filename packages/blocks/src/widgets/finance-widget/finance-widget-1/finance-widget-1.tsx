@@ -1,3 +1,4 @@
+import { useLocaleFormat } from '@tc96/primitives/lib/locale'
 import { Meter, MeterIndicator, MeterTrack } from '@tc96/primitives/meter'
 import { formatAmount } from '@tc96/core/helpers/format'
 import { IconFrame } from '@tc96/primitives/icon-frame'
@@ -18,13 +19,14 @@ export function FinanceWidget1({
   className,
   error,
   expand,
-  format,
+  format: formatProp,
   labels: labelsProp,
   onRetry,
   pending,
   title,
   ...props
 }: Readonly<FinanceWidget1Props>): ReactElement {
+  const format = useLocaleFormat(formatProp)
   const labels = { ...defaultFinanceWidget1Labels, ...labelsProp }
   const written = (amount: number) =>
     formatAmount(amount, { maximumFractionDigits: 0, ...format })

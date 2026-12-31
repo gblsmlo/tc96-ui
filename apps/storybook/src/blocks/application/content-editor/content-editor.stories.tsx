@@ -33,11 +33,15 @@ import {
   rolloutTime,
   rolloutValue,
 } from './fixtures/content-editor-5.ts'
-import { contentEditor1PtBr } from './fixtures/content-editor-1-texts.ts'
-import { contentEditor2PtBr } from './fixtures/content-editor-2-texts.ts'
-import { contentEditor3PtBr } from './fixtures/content-editor-3-texts.ts'
-import { contentEditor4PtBr } from './fixtures/content-editor-4-texts.ts'
-import { contentEditor5PtBr } from './fixtures/content-editor-5-texts.ts'
+import {
+  contentEditor2Labels,
+  contentEditor3Labels,
+  contentEditor4Labels,
+  contentEditor5Labels,
+  contentEditor1Labels,
+} from '@tc96/locales/pt-BR/blocks/application/content-editor'
+
+import { plannerData } from './fixtures/planner-data-texts.ts'
 
 const meta = {
   component: ContentEditor1Block,
@@ -55,7 +59,7 @@ export default meta
 
 export const ContentEditor1: StoryObj<typeof ContentEditor1Block> = {
   args: {
-    ...contentEditor1PtBr,
+    labels: contentEditor1Labels,
     defaultTitle: launchBriefTitle,
     defaultValue: launchBrief,
     description: launchBriefDescription,
@@ -80,7 +84,9 @@ export const ContentEditor2: StoryObj<typeof ContentEditor2Block> = {
     saveDelay: 800,
   },
   name: 'ContentEditor2',
-  render: (args) => <ContentEditor2Block {...contentEditor2PtBr} {...args} />,
+  render: (args) => (
+    <ContentEditor2Block labels={contentEditor2Labels} {...args} />
+  ),
 }
 
 export const ContentEditor3: StoryObj<typeof ContentEditor3Block> = {
@@ -94,7 +100,9 @@ export const ContentEditor3: StoryObj<typeof ContentEditor3Block> = {
     onExport: fn(),
   },
   name: 'ContentEditor3',
-  render: (args) => <ContentEditor3Block {...contentEditor3PtBr} {...args} />,
+  render: (args) => (
+    <ContentEditor3Block labels={contentEditor3Labels} {...args} />
+  ),
 }
 
 export const ContentEditor4: StoryObj<typeof ContentEditor4Block> = {
@@ -115,7 +123,9 @@ export const ContentEditor4: StoryObj<typeof ContentEditor4Block> = {
     ),
   ],
   name: 'ContentEditor4',
-  render: (args) => <ContentEditor4Block {...contentEditor4PtBr} {...args} />,
+  render: (args) => (
+    <ContentEditor4Block labels={contentEditor4Labels} {...args} />
+  ),
 }
 
 export const ContentEditor5: StoryObj<typeof ContentEditor5Block> = {
@@ -128,5 +138,11 @@ export const ContentEditor5: StoryObj<typeof ContentEditor5Block> = {
     stepDelay: 0,
   },
   name: 'ContentEditor5',
-  render: (args) => <ContentEditor5Block {...contentEditor5PtBr} {...args} />,
+  render: (args) => (
+    <ContentEditor5Block
+      labels={contentEditor5Labels}
+      plannerData={plannerData}
+      {...args}
+    />
+  ),
 }

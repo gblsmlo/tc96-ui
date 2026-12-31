@@ -64,6 +64,7 @@ export const recordDialogLeads1Schema = defineRecordDialog({
   defaults: ['stage', 'source', 'ownerId', 'nextAction'],
   createMore: true,
   texts: {
+    titleAncestor: 'Leads',
     cancel: 'Cancel',
     close: 'Close',
     createMore: 'Create more',

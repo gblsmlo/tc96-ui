@@ -6,11 +6,18 @@ import {
 import { fn } from 'storybook/test'
 import { metaComponent } from '../../../test-utils/meta-component.ts'
 import { rows } from './fixtures/inventory.ts'
-import { inventory1DefinitionPtBr } from './fixtures/inventory-1-definition-texts.ts'
 import { storedStory } from '../shared/stored-story.ts'
 import { inventoryResource } from './fixtures/inventory-api.ts'
 import { InventoryScreen } from './fixtures/inventory-screen.tsx'
 
+import { inventory1Definition } from '@tc96/blocks/data/inventory/inventory-1'
+import { withTexts } from '@tc96/core/texts'
+import { inventory1Texts } from '@tc96/locales/pt-BR/blocks/data/inventory'
+
+const inventory1DefinitionPtBr = withTexts(
+  inventory1Definition,
+  inventory1Texts,
+)
 const pageSize = 20
 
 const meta = {

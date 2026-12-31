@@ -1,11 +1,12 @@
 'use client'
 
+import { useLocaleFormat } from '@tc96/primitives/lib/locale'
 import {
   type CalendarDate,
   calendarDateKey,
 } from '@tc96/core/helpers/calendar-date'
 import { formatDate } from '@tc96/core/helpers/date'
-import { defaultAmountLocale, formatAmount } from '@tc96/core/helpers/format'
+import { formatAmount } from '@tc96/core/helpers/format'
 import { Widget } from '@tc96/patterns/widgets/shared/widget'
 import {
   widgetTextClassName,
@@ -32,7 +33,7 @@ export function FinanceWidget13({
   action,
   defaultMonths = 12,
   error,
-  format,
+  format: formatProp,
   freeMonthly,
   labels: labelsProp,
   maxMonths = 24,
@@ -45,9 +46,10 @@ export function FinanceWidget13({
   today,
   ...props
 }: Readonly<FinanceWidget13Props>): ReactElement {
+  const format = useLocaleFormat(formatProp)
   const labels = { ...defaultFinanceWidget13Labels, ...labelsProp }
   const [months, setMonths] = useState(defaultMonths)
-  const locale = format?.locale ?? defaultAmountLocale
+  const locale = format.locale
   const written = (amount: number) =>
     formatAmount(amount, { maximumFractionDigits: 0, ...format })
   const monthly = Math.ceil(Math.max(0, target - saved) / months)

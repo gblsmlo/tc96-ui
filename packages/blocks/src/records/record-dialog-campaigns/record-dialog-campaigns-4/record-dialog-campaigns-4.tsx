@@ -1,5 +1,6 @@
 'use client'
 
+import { useLocaleTag } from '@tc96/primitives/lib/locale'
 import { RecordDialogForm } from '@tc96/patterns/record-dialog/composition/record-dialog/record-dialog-form'
 import type { RecordDialogDefinition } from '@tc96/patterns/record-dialog/core'
 import {
@@ -12,11 +13,12 @@ import type { RecordDialogCampaigns4Props } from './types'
 export function RecordDialogCampaigns4<
   S extends RecordDialogDefinition = CampaignFormRecordDialogSchema,
 >({
-  locale = 'en-US',
+  locale: localeProp,
   schema,
-  titleAncestor = 'Campaigns',
+  titleAncestor,
   ...props
 }: Readonly<RecordDialogCampaigns4Props<S>>) {
+  const locale = useLocaleTag(localeProp)
   return (
     <RecordDialogForm
       {...props}

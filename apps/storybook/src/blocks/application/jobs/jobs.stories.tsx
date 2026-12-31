@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Jobs1 as Jobs1Block } from '@tc96/blocks/application/jobs/jobs-1'
 import { fn } from 'storybook/test'
-import { jobs1PtBr } from './fixtures/jobs-1-texts.ts'
 import { jobs } from './fixtures/jobs-1.ts'
+import { jobs1Labels } from '@tc96/locales/pt-BR/blocks/application/jobs'
 
 const meta = {
   component: Jobs1Block,
@@ -20,5 +20,7 @@ export const Jobs1: StoryObj<typeof Jobs1Block> = {
     saved: ['data'],
   },
   name: 'Jobs1',
-  render: (args) => <Jobs1Block {...jobs1PtBr} locale="pt-BR" {...args} />,
+  render: (args) => (
+    <Jobs1Block labels={jobs1Labels} locale="pt-BR" {...args} />
+  ),
 }

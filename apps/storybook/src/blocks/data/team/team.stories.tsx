@@ -18,9 +18,13 @@ import type { CollectionScreenAction } from '../shared/collection-resource.ts'
 import { storedStory } from '../shared/stored-story.ts'
 import { members, membersFor } from './fixtures/team.ts'
 import { teamWorkload } from './fixtures/team-2.ts'
-import { team1DefinitionPtBr } from './fixtures/team-1-definition-texts.ts'
 import { membersResource, workloadResource } from './fixtures/team-api.ts'
 
+import { team1Definition } from '@tc96/blocks/data/team/team-1'
+import { withTexts } from '@tc96/core/texts'
+import { team1Texts } from '@tc96/locales/pt-BR/blocks/data/team'
+
+const team1DefinitionPtBr = withTexts(team1Definition, team1Texts)
 type TeamStoryArgs = Omit<Team1Props, 'records'> & {
   /** Every member; the story filters, sorts and pages them as a server would. */
   members: readonly TeamMember[]

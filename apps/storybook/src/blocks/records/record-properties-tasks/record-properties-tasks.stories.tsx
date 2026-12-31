@@ -3,10 +3,16 @@ import { RecordPropertiesTasks1 as RecordPropertiesTasks1Block } from '@tc96/blo
 import { fn } from 'storybook/test'
 import { ptBRPropertyLabels } from '../../../patterns/properties/properties-labels.ts'
 import { task } from '../record-single-task/fixtures/record-single-task-1.ts'
-import { recordSingleTask1SchemasPtBr } from '../record-single-task/fixtures/record-single-task-1-texts.ts'
 import { inRecordGroupCanvas } from '../shared/record-group-canvas.tsx'
 import { editable } from '../shared/record-properties-story.tsx'
-import { recordPropertiesLabels } from '../shared/record-properties-texts.ts'
+import { recordSingleTask1Schemas } from '@tc96/blocks/records/record-single-task/record-single-task-1'
+import { withTexts } from '@tc96/core/texts'
+import { recordSingleTask1Texts } from '@tc96/locales/pt-BR/blocks/records/record-single-task'
+
+const recordSingleTask1SchemasPtBr = withTexts(
+  recordSingleTask1Schemas,
+  recordSingleTask1Texts,
+)
 
 const meta = {
   argTypes: { icons: { control: false }, schema: { control: false } },
@@ -24,7 +30,6 @@ export const RecordPropertiesTasks1: Story = {
   args: {
     ariaLabel: 'Propriedades da tarefa',
     displayLabels: ptBRPropertyLabels,
-    labels: recordPropertiesLabels,
     locale: 'pt-BR',
     onValueChange: fn(),
     options: task.propertyOptions,

@@ -1,5 +1,6 @@
 'use client'
 
+import { useLocaleTag } from '@tc96/primitives/lib/locale'
 import { SparkleIcon } from '@phosphor-icons/react'
 import {
   CodePlugin,
@@ -63,13 +64,14 @@ export function ContentEditor5({
   defaultValue,
   formatTime,
   labels: labelsProp,
-  locale,
+  locale: localeProp,
   onChange,
   onDecision,
   plannerData = defaultPlannerData,
   planner = createPlanner(plannerData),
   stepDelay = 450,
 }: Readonly<ContentEditor5Props>) {
+  const locale = useLocaleTag(localeProp)
   const labels: ContentEditor5Labels = {
     ...defaultContentEditor5Labels,
     ...labelsProp,

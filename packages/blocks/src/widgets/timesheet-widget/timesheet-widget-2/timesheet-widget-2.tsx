@@ -1,5 +1,6 @@
 'use client'
 
+import { useLocaleTag } from '@tc96/primitives/lib/locale'
 import { formatDate } from '@tc96/core/helpers/date'
 import { Widget } from '@tc96/patterns/widgets/shared/widget'
 import { widgetTextClassName } from '@tc96/patterns/widgets/shared/widget-scale'
@@ -59,7 +60,7 @@ export function TimesheetWidget2({
   activityOptions = [],
   error,
   labels: labelsProp,
-  locale,
+  locale: localeProp,
   onActivityAdd,
   onFill,
   onMinutesChange,
@@ -74,6 +75,7 @@ export function TimesheetWidget2({
   weekStart,
   ...props
 }: Readonly<TimesheetWidget2Props>): ReactElement {
+  const locale = useLocaleTag(localeProp)
   const labels = { ...defaultTimesheetWidget2Labels, ...labelsProp }
   const dateOptions = locale ? { locale } : {}
   const days = daysOfWeek(weekStart)

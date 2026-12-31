@@ -1,3 +1,4 @@
+import { useLocaleTag } from '@tc96/primitives/lib/locale'
 import { ArrowUpRightIcon } from '@phosphor-icons/react'
 import { formatDate, parseDayOrInstant } from '@tc96/core/helpers/date'
 import { getInitials } from '@tc96/core/helpers/initials'
@@ -26,11 +27,12 @@ interface PostCardProps {
 
 function PostCard({
   labels,
-  locale,
+  locale: localeProp,
   post,
   renderLink,
   timeZone,
 }: Readonly<PostCardProps>) {
+  const locale = useLocaleTag(localeProp)
   const titleId = useId()
   const published = parseDayOrInstant(post.publishedAt)
   const meta = [
@@ -113,7 +115,7 @@ export function BlogSection1({
   error,
   eyebrow,
   labels: labelsProp,
-  locale,
+  locale: localeProp,
   onRetry,
   pending,
   posts,
@@ -121,6 +123,7 @@ export function BlogSection1({
   timeZone,
   title,
 }: Readonly<BlogSection1Props>) {
+  const locale = useLocaleTag(localeProp)
   const labels = { ...defaultBlogSection1Labels, ...labelsProp }
   const titleId = useId()
   const loadState = blogSectionLoadState({

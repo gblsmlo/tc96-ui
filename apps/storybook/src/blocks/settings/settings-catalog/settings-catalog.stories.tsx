@@ -29,17 +29,19 @@ import {
   settingsCatalog10CostCenters,
 } from '../fixtures/settings-catalog-10.ts'
 import { tags } from '../fixtures/tags.ts'
-import { settingsCatalog1PtBr } from './fixtures/settings-catalog-1-texts.ts'
-import { settingsCatalog10PtBr } from './fixtures/settings-catalog-10-texts.ts'
-import { settingsCatalog2PtBr } from './fixtures/settings-catalog-2-texts.ts'
-import { settingsCatalog3PtBr } from './fixtures/settings-catalog-3-texts.ts'
-import { settingsCatalog4PtBr } from './fixtures/settings-catalog-4-texts.ts'
-import { settingsCatalog5PtBr } from './fixtures/settings-catalog-5-texts.ts'
-import { settingsCatalog6PtBr } from './fixtures/settings-catalog-6-texts.ts'
-import { settingsCatalog7PtBr } from './fixtures/settings-catalog-7-texts.ts'
-import { settingsCatalog8PtBr } from './fixtures/settings-catalog-8-texts.ts'
-import { settingsCatalog9PtBr } from './fixtures/settings-catalog-9-texts.ts'
 import { withSettingsPage } from '../shared/settings-page.tsx'
+import {
+  settingsCatalog2Labels,
+  settingsCatalog3Labels,
+  settingsCatalog4Labels,
+  settingsCatalog5Labels,
+  settingsCatalog6Labels,
+  settingsCatalog7Labels,
+  settingsCatalog8Labels,
+  settingsCatalog9Labels,
+  settingsCatalog10Labels,
+  settingsCatalog1Labels,
+} from '@tc96/locales/pt-BR/blocks/settings/settings-catalog'
 
 const meta = {
   args: { onCreate: fn(), onTagAction: fn(), tags },
@@ -66,7 +68,7 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 export const SettingsCatalog1: Story = {
-  args: { ...settingsCatalog1PtBr },
+  args: { labels: settingsCatalog1Labels },
   name: 'SettingsCatalog1',
 }
 
@@ -75,7 +77,7 @@ export const SettingsCatalog2: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
     <SettingsCatalog2Block
-      {...settingsCatalog2PtBr}
+      labels={settingsCatalog2Labels}
       enabled
       onEnabledChange={() => undefined}
     />
@@ -87,7 +89,7 @@ export const SettingsCatalog3: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
     <SettingsCatalog3Block
-      {...settingsCatalog3PtBr}
+      labels={settingsCatalog3Labels}
       onCreate={() => undefined}
       onRuleAction={() => undefined}
       rules={rules}
@@ -100,7 +102,7 @@ export const SettingsCatalog4: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
     <SettingsCatalog4Block
-      {...settingsCatalog4PtBr}
+      labels={settingsCatalog4Labels}
       onStageAction={() => undefined}
       onStageCreate={() => undefined}
       phases={phases}
@@ -114,7 +116,7 @@ export const SettingsCatalog5: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
     <SettingsCatalog5Block
-      {...settingsCatalog5PtBr}
+      labels={settingsCatalog5Labels}
       groups={settingsCatalog5Groups}
       onCreate={() => undefined}
       onStatusAction={() => undefined}
@@ -127,7 +129,7 @@ export const SettingsCatalog6: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
     <SettingsCatalog6Block
-      {...settingsCatalog6PtBr}
+      labels={settingsCatalog6Labels}
       blockStageChanges={settingsCatalog6Data.blockStageChanges}
       onBlockStageChangesChange={() => undefined}
       onCreate={() => undefined}
@@ -143,7 +145,7 @@ export const SettingsCatalog7: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
     <SettingsCatalog7Block
-      {...settingsCatalog7PtBr}
+      labels={settingsCatalog7Labels}
       allowCustomReason={settingsCatalog7Data.allowCustomReason}
       archivedReasons={settingsCatalog7Data.archivedReasons}
       onAllowCustomReasonChange={() => undefined}
@@ -161,7 +163,7 @@ export const SettingsCatalog8: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
     <SettingsCatalog8Block
-      {...settingsCatalog8PtBr}
+      labels={settingsCatalog8Labels}
       locale="pt-BR"
       accounts={settingsCatalog8Accounts}
       archivedAccounts={settingsCatalog8ArchivedAccounts}
@@ -177,7 +179,7 @@ export const SettingsCatalog9: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
     <SettingsCatalog9Block
-      {...settingsCatalog9PtBr}
+      labels={settingsCatalog9Labels}
       archivedCategories={settingsCatalog9ArchivedCategories}
       categories={settingsCatalog9Categories}
       onCategoryAction={() => undefined}
@@ -191,7 +193,7 @@ export const SettingsCatalog10: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
     <SettingsCatalog10Block
-      {...settingsCatalog10PtBr}
+      labels={settingsCatalog10Labels}
       archivedCostCenters={settingsCatalog10ArchivedCostCenters}
       costCenters={settingsCatalog10CostCenters}
       onCostCenterAction={() => undefined}

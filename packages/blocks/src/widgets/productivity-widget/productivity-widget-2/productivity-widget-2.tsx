@@ -1,5 +1,6 @@
 'use client'
 
+import { useLocaleTag } from '@tc96/primitives/lib/locale'
 import { Badge } from '@tc96/primitives/badge'
 import { Checkbox } from '@tc96/primitives/checkbox'
 import {
@@ -28,7 +29,7 @@ export function ProductivityWidget2({
   expand,
   footer,
   labels: labelsProp,
-  locale,
+  locale: localeProp,
   meta,
   onRetry,
   onSubtaskToggle,
@@ -41,6 +42,7 @@ export function ProductivityWidget2({
   title,
   ...props
 }: Readonly<ProductivityWidget2Props>): ReactElement {
+  const locale = useLocaleTag(localeProp)
   const labels = { ...defaultProductivityWidget2Labels, ...labelsProp }
   const titleId = useId()
   const done = subtasks?.filter((subtask) => subtask.done).length ?? 0
@@ -101,11 +103,7 @@ export function ProductivityWidget2({
         </ExpandableList>
       ) : null}
       <div className="grid gap-2">
-        <Meter
-          data-slot="project-card-progress"
-          locale={locale ?? 'en-US'}
-          value={value}
-        >
+        <Meter data-slot="project-card-progress" locale={locale} value={value}>
           <div className="flex items-center justify-between gap-3">
             <MeterLabel className="font-normal text-muted-foreground">
               {labels.progress}

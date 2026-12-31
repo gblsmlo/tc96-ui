@@ -1,3 +1,5 @@
+import { usePatternTexts } from '@tc96/patterns/locale/use-pattern-texts'
+import { defaultWidgetTexts } from '@tc96/patterns/widgets/lib/texts'
 import { Button } from '@tc96/primitives/button'
 import { StateSurface } from '@tc96/patterns/state-surface/composition/state-surface/state-surface'
 import { cn } from '@tc96/utils'
@@ -32,6 +34,28 @@ export function SectionSkeleton({
   )
 }
 
+function SectionError({
+  labels,
+  onRetry,
+}: Readonly<{ labels: WidgetLoadLabels; onRetry?: () => void }>) {
+  const texts = usePatternTexts('widgets', defaultWidgetTexts).load
+
+  return (
+    <StateSurface
+      actions={
+        onRetry ? (
+          <Button onClick={onRetry} size="sm" variant="outline">
+            {labels.retry ?? texts.retry}
+          </Button>
+        ) : undefined
+      }
+      description={labels.errorDescription ?? texts.errorDescription}
+      kind="error"
+      title={labels.errorTitle}
+    />
+  )
+}
+
 export function sectionLoadState({
   error,
   labels,
@@ -42,20 +66,6 @@ export function sectionLoadState({
   WidgetLoadProps & { labels: WidgetLoadLabels; skeleton: ReactNode }
 >): ReactNode {
   if (pending) return skeleton
-  if (error)
-    return (
-      <StateSurface
-        actions={
-          onRetry ? (
-            <Button onClick={onRetry} size="sm" variant="outline">
-              {labels.retry}
-            </Button>
-          ) : undefined
-        }
-        description={labels.errorDescription}
-        kind="error"
-        title={labels.errorTitle}
-      />
-    )
+  if (error) return <SectionError labels={labels} onRetry={onRetry} />
   return null
 }

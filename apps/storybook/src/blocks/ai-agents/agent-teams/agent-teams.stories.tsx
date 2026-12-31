@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { AgentTeams1 as AgentTeams1Block } from '@tc96/blocks/ai-agents/agent-teams/agent-teams-1'
 import { fn } from 'storybook/test'
-import { agentTeams1PtBr } from './fixtures/agent-teams-1-texts.ts'
 import { agentTeams } from './fixtures/agent-teams-1.ts'
+import { agentTeams1Labels } from '@tc96/locales/pt-BR/blocks/ai-agents/agent-teams'
 
 const meta = {
   component: AgentTeams1Block,
@@ -22,5 +22,5 @@ export const AgentTeams1: StoryObj<typeof AgentTeams1Block> = {
     teams: agentTeams,
   },
   name: 'AgentTeams1',
-  render: (args) => <AgentTeams1Block {...agentTeams1PtBr} {...args} />,
+  render: (args) => <AgentTeams1Block labels={agentTeams1Labels} {...args} />,
 }

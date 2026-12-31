@@ -1,5 +1,6 @@
 'use client'
 
+import { useLocaleTag } from '@tc96/primitives/lib/locale'
 import { RecordDialogForm } from '@tc96/patterns/record-dialog/composition/record-dialog/record-dialog-form'
 import type {
   RecordDialogDefinition,
@@ -44,7 +45,7 @@ export function RecordDialogFinance3<
   divisionLoading = false,
   lawsuit,
   labels,
-  locale = 'en-US',
+  locale: localeProp,
   onCreate,
   onOpenChange,
   onPreview,
@@ -57,6 +58,7 @@ export function RecordDialogFinance3<
   today,
   ...props
 }: Readonly<RecordDialogFinance3Props<S>>) {
+  const locale = useLocaleTag(localeProp)
   const resolved = resolveFinanceRecordDialogLabels(labels)
   const shown: RecordDialogDefinition =
     schema ?? financeAlvaraRecordDialogSchema

@@ -1,10 +1,12 @@
 import type { SavingsGoal } from '@tc96/blocks/data/finance/finance-11'
 import type { CollectionResource } from '../../shared/collection-resource.ts'
-import { finance11DefinitionPtBr } from './finance-11-definition-texts.ts'
 import { householdGoals } from './finance-11-goals.ts'
+import { finance11Definition } from '@tc96/blocks/data/finance/finance-11'
+import { withTexts } from '@tc96/core/texts'
+import { finance11Texts } from '@tc96/locales/pt-BR/blocks/data/finance'
 
 export const goalsResource: CollectionResource<SavingsGoal> = {
-  definition: finance11DefinitionPtBr,
+  definition: withTexts(finance11Definition, finance11Texts),
   fields: {
     date: 'endsOn',
     left: ({ savedCents, targetCents }) => targetCents - savedCents,

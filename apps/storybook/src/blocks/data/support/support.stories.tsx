@@ -10,11 +10,15 @@ import {
 import { fn } from 'storybook/test'
 import { metaComponent } from '../../../test-utils/meta-component.ts'
 import { owners, rules, tickets } from './fixtures/support.ts'
-import { support2DefinitionPtBr } from './fixtures/support-2-definition-texts.ts'
 import { CollectionScreen } from '../shared/collection-screen.tsx'
 import { storedStory } from '../shared/stored-story.ts'
 import { rulesResource, ticketsResource } from './fixtures/support-api.ts'
 
+import { support2Definition } from '@tc96/blocks/data/support/support-2'
+import { withTexts } from '@tc96/core/texts'
+import { support2Texts } from '@tc96/locales/pt-BR/blocks/data/support'
+
+const support2DefinitionPtBr = withTexts(support2Definition, support2Texts)
 const pageSize = 20
 
 const meta = {

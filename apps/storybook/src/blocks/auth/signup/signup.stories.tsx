@@ -6,10 +6,12 @@ import { Signup6 as Signup6Block } from '@tc96/blocks/auth/signup/signup-6'
 import { fn } from 'storybook/test'
 import { authLogo, authProviders, gradientMedia } from '../fixtures/auth-data'
 import { signup3Brands, signup3Heading } from '../fixtures/signup-3'
-import { signup1PtBr } from './fixtures/signup-1-texts.ts'
-import { signup2PtBr } from './fixtures/signup-2-texts.ts'
-import { signup3PtBr } from './fixtures/signup-3-texts.ts'
-import { signup6PtBr } from './fixtures/signup-6-texts.ts'
+import {
+  signup2Labels,
+  signup6Labels,
+  signup1Labels,
+  signup3Labels,
+} from '@tc96/locales/pt-BR/blocks/auth/signup'
 
 const meta = {
   args: {
@@ -38,7 +40,7 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 export const Signup1: Story = {
-  args: { ...signup1PtBr },
+  args: { labels: signup1Labels },
   name: 'Signup1',
 }
 
@@ -47,7 +49,7 @@ export const Signup2: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
     <Signup2Block
-      {...signup2PtBr}
+      labels={signup2Labels}
       onSubmit={() => undefined}
       passwordMinLength={8}
       passwordSuggestions={['lowercase', 'uppercase', 'number', 'symbol']}
@@ -63,7 +65,7 @@ export const Signup3: Story = {
       badge="Novo: relatórios com IA"
       brands={signup3Brands}
       brandsLabel="Times que já vendem mais com a Acme"
-      labels={{ ...signup3PtBr.labels, heading: signup3Heading }}
+      labels={{ ...signup3Labels, heading: signup3Heading }}
       loginHref="/login"
       logo={authLogo}
       onProviderSelect={() => undefined}
@@ -80,7 +82,7 @@ export const Signup6: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
     <Signup6Block
-      {...signup6PtBr}
+      labels={signup6Labels}
       loginHref="/login"
       logo={authLogo}
       media={gradientMedia}

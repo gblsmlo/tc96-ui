@@ -1,17 +1,9 @@
-import type {
-  RecordSingleFinance2Labels,
-  RecordSingleFinance2Props,
-} from '@tc96/blocks/records/record-single'
+import type { RecordSingleFinance2Props } from '@tc96/blocks/records/record-single'
 import { fn } from 'storybook/test'
-import { richTextEditorPtBr } from '../../../../patterns/rich-text-editor/fixtures/rich-text-editor-texts.ts'
 import {
   options,
   owners,
 } from '../../shared/record-single/record-single-data.ts'
-import {
-  emailActivityTexts,
-  recordSingleLabels,
-} from '../../shared/record-single/record-single-texts.ts'
 
 export const financeSeenAt = '2026-11-18T10:00:00.000Z'
 
@@ -71,25 +63,9 @@ export const propertyOptions = {
 
 export const amountFormat = { currency: 'BRL', locale: 'pt-BR' } as const
 
-export const financeLabels: RecordSingleFinance2Labels = {
-  ...recordSingleLabels,
-  moreActions: 'Mais ações',
-}
-
-export const financeTexts = {
-  ...emailActivityTexts,
-  'Choose a case or lawsuit': 'Escolher um caso ou processo',
-  'Choose a client': 'Escolher um cliente',
-  'Loading case or lawsuit': 'Carregando caso ou processo',
-  'Loading client': 'Carregando cliente',
-  'No linked case or lawsuit': 'Nenhum caso ou processo vinculado',
-  'No linked client': 'Nenhum cliente vinculado',
-}
-
 export const financeNotes = (
   children: readonly { readonly bold?: boolean; readonly text: string }[],
 ): NonNullable<RecordSingleFinance2Props['notes']> => ({
-  ...richTextEditorPtBr,
   'aria-label': 'Anotações',
   defaultValue: [{ children: [...children], type: 'p' }],
   onValueChange: fn(),

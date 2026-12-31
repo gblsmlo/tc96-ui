@@ -1,8 +1,6 @@
-import { defaultWidgetLoadLabels } from '../../shared/labels'
 import type { CrmWidget8Labels } from './types'
 
 export const defaultCrmWidget8Labels: CrmWidget8Labels = {
-  ...defaultWidgetLoadLabels,
   action: 'Send proposal',
   activeFilters: (count) => `Filter interactions, ${count} selected`,
   calls: 'Calls',

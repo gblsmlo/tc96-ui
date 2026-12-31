@@ -1,5 +1,6 @@
 'use client'
 
+import { useLocaleTag } from '@tc96/primitives/lib/locale'
 import { cn } from '@tc96/utils'
 import type { ReactElement } from 'react'
 import { ChatHistory } from '../shared/chat-history'
@@ -15,7 +16,7 @@ export function ChatInit4({
   conversations,
   error,
   labels: labelsOverride,
-  locale,
+  locale: localeProp,
   onConversationAction,
   onRetry,
   pending,
@@ -23,6 +24,7 @@ export function ChatInit4({
   timeZone,
   ...options
 }: Readonly<ChatInit4Props>): ReactElement {
+  const locale = useLocaleTag(localeProp)
   const labels = { ...defaultChatInit4Labels, ...labelsOverride }
 
   return (

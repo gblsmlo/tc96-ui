@@ -1,4 +1,5 @@
-import { defaultAmountLocale, formatAmount } from '@tc96/core/helpers/format'
+import { useLocaleFormat } from '@tc96/primitives/lib/locale'
+import { formatAmount } from '@tc96/core/helpers/format'
 import { Widget } from '@tc96/patterns/widgets/shared/widget'
 import { widgetValueClassName } from '@tc96/patterns/widgets/shared/widget-scale'
 import { Button } from '@tc96/primitives/button'
@@ -15,7 +16,7 @@ export function FinanceWidget11({
   daysLeft,
   due,
   error,
-  format,
+  format: formatProp,
   free,
   labels: labelsProp,
   onPay,
@@ -24,8 +25,9 @@ export function FinanceWidget11({
   title,
   ...props
 }: Readonly<FinanceWidget11Props>): ReactElement {
+  const format = useLocaleFormat(formatProp)
   const labels = { ...defaultFinanceWidget11Labels, ...labelsProp }
-  const locale = format?.locale ?? defaultAmountLocale
+  const locale = format.locale
   const written = (amount: number) =>
     formatAmount(amount, { maximumFractionDigits: 0, ...format })
   const passed = free < 0

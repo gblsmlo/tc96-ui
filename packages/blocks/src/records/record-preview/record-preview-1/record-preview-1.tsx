@@ -1,13 +1,12 @@
 'use client'
 
+import { useLocaleTag } from '@tc96/primitives/lib/locale'
 import { RecordPreviewView } from '@tc96/patterns/record-preview/composition/record-preview-view/record-preview-view'
 import type {
   RecordPreviewGroupsDefinition,
   RecordPreviewViewProps,
 } from '@tc96/patterns/record-preview/core'
 import { recordGroupIcons } from '../../shared/record-group/icons'
-import { recordGroupLabels } from '../../shared/record-group/labels'
-import { recordPreviewLabels } from '../shared/labels'
 
 export type RecordPreview1Props<
   S extends RecordPreviewGroupsDefinition = RecordPreviewGroupsDefinition,
@@ -18,15 +17,16 @@ export function RecordPreview1<S extends RecordPreviewGroupsDefinition>({
   groupLabels,
   icons,
   labels,
-  locale = 'en-US',
+  locale: localeProp,
   ...props
 }: Readonly<RecordPreview1Props<S>>) {
+  const locale = useLocaleTag(localeProp)
   return (
     <RecordPreviewView
       {...props}
-      groupLabels={{ ...recordGroupLabels, ...groupLabels }}
+      groupLabels={groupLabels}
       icons={{ ...recordGroupIcons, ...icons }}
-      labels={{ ...recordPreviewLabels, ...labels }}
+      labels={labels}
       locale={locale}
     />
   )

@@ -1,3 +1,4 @@
+import { useLocaleTag } from '@tc96/primitives/lib/locale'
 import { Badge } from '@tc96/primitives/badge'
 import { Button } from '@tc96/primitives/button'
 import { formatAmount } from '@tc96/core/helpers/format'
@@ -42,12 +43,13 @@ export function SettingsAccount5({
   currency = 'BRL',
   grants,
   labels: labelsProp,
-  locale = 'en-US',
+  locale: localeProp,
   monthlyLimit,
   onAutoReloadChange,
   onBuyCredits,
   onEditAutoReload,
 }: Readonly<SettingsAccount5Props>) {
+  const locale = useLocaleTag(localeProp)
   const labels = { ...defaultSettingsAccount5Labels, ...labelsProp }
   const loadState = settingsLoadState({
     error,

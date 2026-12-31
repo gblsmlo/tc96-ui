@@ -1,5 +1,6 @@
 'use client'
 
+import { useLocaleTag } from '@tc96/primitives/lib/locale'
 import { formatDate, parseDayOrInstant } from '@tc96/core/helpers/date'
 import { RecordDialogForm } from '@tc96/patterns/record-dialog/composition/record-dialog/record-dialog-form'
 import { defineRecordDialog } from '@tc96/patterns/record-dialog/core'
@@ -24,7 +25,7 @@ const publicationDialogSchema = defineRecordDialog({
 
 interface PublicationDialogProps {
   labels: RecordSingleLegal1Labels
-  locale: string
+  locale?: string
   onClose?: () => void
   onDecide?: (id: string, decision: 'deadline') => void
   pending: boolean
@@ -34,12 +35,13 @@ interface PublicationDialogProps {
 /** The whole text of a publication in a dialog and, after it, the button that creates its deadline while nothing was decided. The other decisions are in the menu of its entry. */
 export function PublicationDialog({
   labels,
-  locale,
+  locale: localeProp,
   onClose,
   onDecide,
   pending,
   publication,
 }: Readonly<PublicationDialogProps>) {
+  const locale = useLocaleTag(localeProp)
   // The popup is still on screen while it closes, after the app cleared the publication.
   const [lastShown, setLastShown] = useState(publication)
   if (publication && publication !== lastShown) setLastShown(publication)

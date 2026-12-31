@@ -1,3 +1,4 @@
+import { useLocaleTag } from '@tc96/primitives/lib/locale'
 import {
   addCalendarDays,
   parseCalendarDateKey,
@@ -60,7 +61,7 @@ export function SettingsPreference4({
   currency,
   dateFormat,
   labels: labelsProp,
-  locale = 'en-US',
+  locale: localeProp,
   monthStartDay,
   onAmountFormatChange,
   onCurrencyChange,
@@ -70,6 +71,7 @@ export function SettingsPreference4({
   sampleDay,
   weekStart,
 }: Readonly<SettingsPreference4Props>) {
+  const locale = useLocaleTag(localeProp)
   const labels = { ...defaultSettingsPreference4Labels, ...labelsProp }
   const loadState = settingsLoadState({
     error,

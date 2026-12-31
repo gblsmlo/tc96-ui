@@ -37,11 +37,7 @@ import {
   historyConversations,
 } from './fixtures/chat-history.ts'
 import { homeSuggestions } from './fixtures/chat-init-1.ts'
-import { chatInit1PtBr } from './fixtures/chat-init-1-texts.ts'
 import { startConnectors } from './fixtures/chat-init-2.tsx'
-import { chatInit2PtBr } from './fixtures/chat-init-2-texts.ts'
-import { chatInit3PtBr } from './fixtures/chat-init-3-texts.ts'
-import { chatInit4PtBr } from './fixtures/chat-init-4-texts.ts'
 import {
   activities,
   activityActions,
@@ -49,7 +45,6 @@ import {
   activityStatuses,
   activityTypes,
 } from './fixtures/chat-init-5.tsx'
-import { chatInit5PtBr } from './fixtures/chat-init-5-texts.ts'
 import {
   deadlineChips,
   deadlinesOfToday,
@@ -58,7 +53,16 @@ import {
   legalActivityTypes,
   legalNow,
 } from './fixtures/chat-init-6.tsx'
-import { chatInit6PtBr } from './fixtures/chat-init-6-texts.ts'
+import {
+  chatInit1Labels,
+  chatInit2Labels,
+  chatInit3Labels,
+  chatInit4Labels,
+  chatInit5Labels,
+  chatInit6Labels,
+} from '@tc96/locales/pt-BR/blocks/ai-agents/chat-init'
+
+const greeting = 'Oi, Marina. O que vamos resolver hoje?'
 
 const meta = {
   args: {
@@ -94,7 +98,7 @@ export default meta
 
 export const ChatInit1: StoryObj<ChatInit1Props> = {
   args: {
-    ...chatInit1PtBr,
+    labels: { ...chatInit1Labels, greeting: 'Por onde começamos, Marina?' },
     conversationActions: historyActions,
     conversations: historyConversations,
     locale: 'pt-BR',
@@ -109,7 +113,7 @@ export const ChatInit1: StoryObj<ChatInit1Props> = {
 
 export const ChatInit2: StoryObj<ChatInit2Props> = {
   args: {
-    ...chatInit2PtBr,
+    labels: { ...chatInit2Labels, title: greeting },
     connectors: startConnectors,
     onConnectorChange: fn(),
   },
@@ -119,7 +123,7 @@ export const ChatInit2: StoryObj<ChatInit2Props> = {
 
 export const ChatInit3: StoryObj<ChatInit3Props> = {
   args: {
-    ...chatInit3PtBr,
+    labels: { ...chatInit3Labels, title: greeting },
     actions: platformActions,
     connectors: startConnectors,
     onConnectorChange: fn(),
@@ -130,7 +134,7 @@ export const ChatInit3: StoryObj<ChatInit3Props> = {
 
 export const ChatInit4: StoryObj<ChatInit4Props> = {
   args: {
-    ...chatInit4PtBr,
+    labels: { ...chatInit4Labels, title: greeting },
     actions: platformActions,
     connectors: startConnectors,
     conversationActions: historyActions,
@@ -147,7 +151,7 @@ export const ChatInit4: StoryObj<ChatInit4Props> = {
 
 export const ChatInit5: StoryObj<ChatInit5Props> = {
   args: {
-    ...chatInit5PtBr,
+    labels: { ...chatInit5Labels, title: greeting },
     actions: platformActions,
     activities,
     activityActions,
@@ -167,7 +171,10 @@ export const ChatInit5: StoryObj<ChatInit5Props> = {
 
 export const ChatInit6: StoryObj<ChatInit6Props> = {
   args: {
-    ...chatInit6PtBr,
+    labels: {
+      ...chatInit6Labels,
+      title: 'Oi, Beatriz. O que vamos resolver hoje?',
+    },
     actions: legalActions,
     activities: legalActivities,
     activityActions,

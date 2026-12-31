@@ -126,6 +126,7 @@ const valuesStep = {
 } as const
 
 const entryTexts = {
+  titleAncestor: 'Entries',
   ...financeRecordDialogCommonTexts,
   submitting: 'Creating…',
   title: 'New entry',

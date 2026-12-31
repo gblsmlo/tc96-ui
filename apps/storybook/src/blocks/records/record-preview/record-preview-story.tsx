@@ -12,14 +12,10 @@ import {
   propertiesValue,
   scheduleValue,
 } from '../shared/record-group/record-group-values.ts'
-import { recordGroupLabels } from '../shared/record-group-texts.ts'
 import { useRecordGroupActivity } from '../shared/record-group-activity.ts'
-import { recordPreviewLabels } from './fixtures/record-preview-texts.ts'
 
 export const recordPreviewArgs = {
   displayLabels: ptBRPropertyLabels,
-  groupLabels: recordGroupLabels,
-  labels: recordPreviewLabels,
   onExpand: fn(),
   onOpenChange: fn(),
   onValueChange: fn(),

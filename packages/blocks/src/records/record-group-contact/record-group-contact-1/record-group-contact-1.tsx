@@ -1,12 +1,12 @@
 'use client'
 
+import { useLocaleTag } from '@tc96/primitives/lib/locale'
 import { RecordGroupView } from '@tc96/patterns/record-group/composition/record-group-view/record-group-view'
 import type {
   RecordGroupListDefinition,
   RecordGroupViewProps,
 } from '@tc96/patterns/record-group/core'
 import { recordGroupIcons } from '../../shared/record-group/icons'
-import { recordGroupLabels } from '../../shared/record-group/labels'
 import {
   type RecordGroupContact1Schema,
   recordGroupContact1Schema,
@@ -27,17 +27,18 @@ export function RecordGroupContact1<
   count = false,
   icons,
   labels,
-  locale = 'en-US',
+  locale: localeProp,
   schema,
   variant = 'card',
   ...props
 }: Readonly<RecordGroupContact1Props<S>>) {
+  const locale = useLocaleTag(localeProp)
   return (
     <RecordGroupView
       {...(props as unknown as RecordGroupViewProps<S>)}
       count={count}
       icons={{ ...recordGroupIcons, ...icons }}
-      labels={{ ...recordGroupLabels, ...labels }}
+      labels={labels}
       locale={locale}
       schema={schema ?? (recordGroupContact1Schema as unknown as S)}
       variant={variant}

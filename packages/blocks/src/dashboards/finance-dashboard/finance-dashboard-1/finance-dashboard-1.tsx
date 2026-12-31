@@ -1,3 +1,4 @@
+import { useLocaleTag } from '@tc96/primitives/lib/locale'
 import { StatusBadge } from '@tc96/patterns/status-badge/components/status-badge'
 import { BarChart } from '@tc96/patterns/charts/bar-chart'
 import { CategoryBarChart } from '@tc96/patterns/charts/category-bar-chart'
@@ -65,7 +66,7 @@ export function FinanceDashboard1({
   incomeByCategory,
   indicators = {},
   labels: labelsProp,
-  locale,
+  locale: localeProp,
   onAccountChange,
   onCategoryKindChange,
   onCellSelect,
@@ -79,6 +80,7 @@ export function FinanceDashboard1({
   renderLink = renderAnchor,
   timeZone,
 }: Readonly<FinanceDashboard1Props>) {
+  const locale = useLocaleTag(localeProp)
   const labels = { ...defaultFinanceDashboard1Labels, ...labelsProp }
 
   if (pending) {

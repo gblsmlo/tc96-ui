@@ -84,6 +84,7 @@ export function RecordSingleFinance2({
       <RecordProperties {...properties} schema={visibleProperties} />
       <Separator />
       <RecordSingleNotes
+        labels={labels}
         locale={feed.locale}
         notes={props.notes}
         pending={pending}

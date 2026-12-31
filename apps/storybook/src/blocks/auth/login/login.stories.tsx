@@ -25,16 +25,18 @@ import {
   login10Rating,
   login10Testimonials,
 } from '../fixtures/login-10'
-import { login1PtBr } from './fixtures/login-1-texts.ts'
-import { login10PtBr } from './fixtures/login-10-texts.ts'
-import { login2PtBr } from './fixtures/login-2-texts.ts'
-import { login3PtBr } from './fixtures/login-3-texts.ts'
-import { login4PtBr } from './fixtures/login-4-texts.ts'
-import { login5PtBr } from './fixtures/login-5-texts.ts'
-import { login6PtBr } from './fixtures/login-6-texts.ts'
-import { login7PtBr } from './fixtures/login-7-texts.ts'
-import { login8PtBr } from './fixtures/login-8-texts.ts'
-import { login9PtBr } from './fixtures/login-9-texts.ts'
+import {
+  login2Labels,
+  login3Labels,
+  login4Labels,
+  login5Labels,
+  login6Labels,
+  login7Labels,
+  login8Labels,
+  login9Labels,
+  login10Labels,
+  login1Labels,
+} from '@tc96/locales/pt-BR/blocks/auth/login'
 
 const meta = {
   args: {
@@ -66,14 +68,16 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 export const Login1: Story = {
-  args: { ...login1PtBr },
+  args: { labels: login1Labels },
   name: 'Login1',
 }
 
 export const Login2: Story = {
   name: 'Login2',
   parameters: { controls: { disable: true } },
-  render: () => <Login2Block {...login2PtBr} onSubmit={() => undefined} />,
+  render: () => (
+    <Login2Block labels={login2Labels} onSubmit={() => undefined} />
+  ),
 }
 
 export const Login3: Story = {
@@ -81,7 +85,7 @@ export const Login3: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
     <Login3Block
-      {...login3PtBr}
+      labels={login3Labels}
       aside={testimonial}
       forgotPasswordHref="/forgot-password"
       logo={authLogo}
@@ -98,7 +102,7 @@ export const Login4: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
     <Login4Block
-      {...login4PtBr}
+      labels={login4Labels}
       logo={authLogo}
       onProviderSelect={() => undefined}
       onResend={() => undefined}
@@ -114,7 +118,7 @@ export const Login5: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
     <Login5Block
-      {...login5PtBr}
+      labels={login5Labels}
       forgotPasswordHref="/forgot-password"
       logo={authLogo}
       methods={loginMethods}
@@ -131,7 +135,7 @@ export const Login6: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
     <Login6Block
-      {...login6PtBr}
+      labels={login6Labels}
       forgotPasswordHref="/forgot-password"
       logo={authLogo}
       media={gradientMedia}
@@ -149,7 +153,7 @@ export const Login7: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
     <Login7Block
-      {...login7PtBr}
+      labels={login7Labels}
       footerLinks={footerLinks}
       forgotPasswordHref="/forgot-password"
       logo={authLogo}
@@ -166,7 +170,7 @@ export const Login8: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
     <Login8Block
-      {...login8PtBr}
+      labels={login8Labels}
       logo={authLogo}
       media={login8Media}
       onProviderSelect={() => undefined}
@@ -181,7 +185,7 @@ export const Login9: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
     <Login9Block
-      {...login9PtBr}
+      labels={login9Labels}
       brands={login9Brands}
       brandsLabel={login9BrandsLabel}
       logo={authLogo}
@@ -198,7 +202,7 @@ export const Login10: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
     <Login10Block
-      {...login10PtBr}
+      labels={login10Labels}
       copyright="© 2026 Acme"
       footerLinks={login10FooterLinks}
       forgotPasswordHref="/forgot-password"

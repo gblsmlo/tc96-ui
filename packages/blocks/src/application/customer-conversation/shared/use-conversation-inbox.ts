@@ -1,3 +1,4 @@
+import { useLocaleTag } from '@tc96/primitives/lib/locale'
 import {
   ChatTextIcon,
   ClockCounterClockwiseIcon,
@@ -40,7 +41,7 @@ export function useConversationInbox<S extends RecordPreviewDefinition>({
   error = false,
   labels: labelsProp,
   listSize = 360,
-  locale = 'en-US',
+  locale: localeProp,
   messages = [],
   moreActions,
   onClosedChange,
@@ -56,6 +57,7 @@ export function useConversationInbox<S extends RecordPreviewDefinition>({
   today,
   ...listProps
 }: Readonly<ConversationInboxProps<S>>) {
+  const locale = useLocaleTag(localeProp)
   const titleId = `conversation-title-${useId()}`
   const [tab, setTab] = useState<RecordPreviewTabIdOf<S>>()
   const labels = { ...defaultConversationLabels, ...labelsProp }

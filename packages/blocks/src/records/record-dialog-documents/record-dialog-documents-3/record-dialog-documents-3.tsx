@@ -32,7 +32,7 @@ export function RecordDialogDocuments3({
   onUrlChange,
   preview = idle,
   schema,
-  titleAncestor = 'Documents',
+  titleAncestor,
   ...props
 }: Readonly<RecordDialogWeblinkProps>) {
   const texts = { ...recordDialogWeblinkFields, ...labels }

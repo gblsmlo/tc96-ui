@@ -1,3 +1,4 @@
+import { useLocaleTag } from '@tc96/primitives/lib/locale'
 import {
   CaretDownIcon,
   CaretUpIcon,
@@ -62,7 +63,7 @@ export function RedlineReviewPanel({
   activeId,
   changes,
   formatTime,
-  locale,
+  locale: localeProp,
   labels,
   onAccept,
   onAcceptAll,
@@ -75,6 +76,7 @@ export function RedlineReviewPanel({
   showTitle,
   view,
 }: Readonly<RedlineReviewPanelProps>): ReactElement {
+  const locale = useLocaleTag(localeProp)
   const review: SuggestionReviewLabels = labels.review
   const viewLabel: Record<SuggestionView, string> = {
     all: labels.viewAll,

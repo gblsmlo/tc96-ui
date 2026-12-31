@@ -1,3 +1,4 @@
+import { useLocaleTag } from '@tc96/primitives/lib/locale'
 import { StatList } from '@tc96/patterns/widgets/shared/stat-list'
 import { Widget } from '@tc96/patterns/widgets/shared/widget'
 import { IconFrame } from '@tc96/primitives/icon-frame'
@@ -12,10 +13,11 @@ import type { CampaignWidget1Props } from './types'
 export function CampaignWidget1({
   currency = 'BRL',
   labels: labelsProp,
-  locale = 'en-US',
+  locale: localeProp,
   numbers = {},
   ...props
 }: Readonly<CampaignWidget1Props>): ReactElement {
+  const locale = useLocaleTag(localeProp)
   const labels = { ...defaultCampaignNumbersLabels, ...labelsProp }
   const { costs, results } = campaignFiguresOf(numbers, {
     currency,

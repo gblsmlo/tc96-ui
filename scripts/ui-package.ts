@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import ts from 'typescript'
 import type { blockIndexes } from '../packages/registry/src/block-index'
@@ -110,12 +110,33 @@ export function blockChunks(): Record<string, string> {
 /** The languages the package publishes, one entry each. */
 export const publishedLocales = ['en', 'pt-BR'] as const
 
+/** The entries with the texts of the blocks: one per entry of `publishedBlocks`, then the blocks that only the CLI installs. */
+const blockLocales = [
+  ...publishedBlocks,
+  'ai-agents/agent-teams',
+  'ai-agents/chat-conversation',
+  'application',
+  'marketing',
+  'settings',
+  'summary',
+]
+
 export function localeEntries(): Record<string, string> {
   return Object.fromEntries(
-    publishedLocales.map((locale) => [
-      `locales/${locale}`,
-      `packages/locales/src/${locale}/index.ts`,
-    ]),
+    publishedLocales.flatMap((locale) => {
+      const root = `packages/locales/src/${locale}`
+      const blocks =
+        locale === 'en'
+          ? []
+          : blockLocales.map((entry) => {
+              const file = `${root}/blocks/${entry}`
+              return [
+                `locales/${locale}/blocks/${entry}`,
+                existsSync(`${file}.ts`) ? `${file}.ts` : `${file}/index.ts`,
+              ]
+            })
+      return [[`locales/${locale}`, `${root}/index.ts`], ...blocks]
+    }),
   )
 }
 

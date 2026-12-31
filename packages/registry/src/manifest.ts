@@ -356,7 +356,7 @@ export function coreModuleSpecifier(name: string, helpersAlias: string) {
 export const uiPackage = '@tc96/ui'
 /** The entry every installed block imports ui components and patterns from. */
 export const webEntry = `${uiPackage}/web`
-const publishedEntry = /^@tc96\/ui\/(web|core|tokens)(\/|\.css$|$)/
+const publishedEntry = /^@tc96\/ui\/(web|core|locales|tokens)(\/|\.css$|$)/
 /** Layers @tc96/ui publishes: an import of them is rewritten to webEntry. */
 const packageLayers = new Set<keyof Aliases>(['ui', 'hooks', 'lib', 'patterns'])
 export function isPackageLayer(alias: keyof Aliases) {

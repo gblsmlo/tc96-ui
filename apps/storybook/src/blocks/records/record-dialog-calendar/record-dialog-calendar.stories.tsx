@@ -5,11 +5,19 @@ import {
   recordDialogCalendarPeople,
   recordDialogCalendarSlot,
 } from '../fixtures/record-dialog-calendar.ts'
-import { recordDialogCalendar1PtBr } from './fixtures/record-dialog-calendar-1-texts.ts'
+import {
+  recordDialogCalendar1DisplayLabels,
+  recordDialogCalendar1Labels,
+  recordDialogCalendar1Texts,
+} from '@tc96/locales/pt-BR/blocks/records/record-dialog-calendar'
+import { recordDialogCalendar1Schema } from '@tc96/blocks/records/record-dialog-calendar/record-dialog-calendar-1'
+import { withTexts } from '@tc96/core/texts'
 
 const meta = {
   args: {
-    ...recordDialogCalendar1PtBr,
+    displayLabels: recordDialogCalendar1DisplayLabels,
+    labels: recordDialogCalendar1Labels,
+    schema: withTexts(recordDialogCalendar1Schema, recordDialogCalendar1Texts),
     locale: 'pt-BR',
     onCreate: fn(),
     onOpenChange: fn(),

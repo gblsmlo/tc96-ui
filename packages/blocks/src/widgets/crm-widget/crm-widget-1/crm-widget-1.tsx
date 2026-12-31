@@ -1,3 +1,4 @@
+import { useLocaleTag } from '@tc96/primitives/lib/locale'
 import type { ReactElement } from 'react'
 import { WidgetActivityEntries } from '@tc96/patterns/widgets/shared/widget-activity-entries'
 import { ExpandableList } from '../../shared/expandable-list'
@@ -14,7 +15,7 @@ export function CrmWidget1({
   error,
   expand,
   labels: labelsProp,
-  locale,
+  locale: localeProp,
   now,
   onRetry,
   pending,
@@ -23,6 +24,7 @@ export function CrmWidget1({
   title,
   ...props
 }: Readonly<CrmWidget1Props>): ReactElement {
+  const locale = useLocaleTag(localeProp)
   const labels = { ...defaultCrmWidget1Labels, ...labelsProp }
 
   return (
@@ -42,7 +44,8 @@ export function CrmWidget1({
         {(shown) => (
           <WidgetActivityEntries
             aria-label={
-              labels.list ?? (typeof title === 'string' ? title : 'Activities')
+              labelsProp?.list ??
+              (typeof title === 'string' ? title : labels.list)
             }
             emptyLabel={labels.empty}
             entries={shown}

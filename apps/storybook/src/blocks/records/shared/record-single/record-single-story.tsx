@@ -1,3 +1,4 @@
+import { recordSingleLabels } from '@tc96/locales/pt-BR/blocks/records/shared/record-single'
 import type { ArgTypes } from '@storybook/react-vite'
 import type {
   RecordSingleSchemas,
@@ -13,11 +14,11 @@ import { ScrollArea } from '@tc96/primitives/scroll-area'
 import { type ComponentType, useState } from 'react'
 import { fn } from 'storybook/test'
 import { marina, now, people, viewer } from './record-single-data.ts'
-import { recordSinglePtBr } from './record-single-texts.ts'
 import { useRecordActivity } from './use-record-activity.ts'
 
 export const recordSingleArgs = {
-  ...recordSinglePtBr,
+  labels: recordSingleLabels,
+  timeZone: 'America/Sao_Paulo',
   now,
   onActivityEntryRead: fn(),
   onActivityLoadMore: fn(),

@@ -1,3 +1,4 @@
+import { useLocaleTag } from '@tc96/primitives/lib/locale'
 import { Avatar, AvatarFallback, AvatarImage } from '@tc96/primitives/avatar'
 import { Button } from '@tc96/primitives/button'
 import { formatAmount } from '@tc96/core/helpers/format'
@@ -17,11 +18,12 @@ export function TeamWidget1({
   pending,
   className,
   labels: labelsProp,
-  locale = 'en-US',
+  locale: localeProp,
   onFollow,
   onMessage,
   profile,
 }: Readonly<TeamWidget1Props>) {
+  const locale = useLocaleTag(localeProp)
   const labels = { ...defaultTeamWidget1Labels, ...labelsProp }
   const nameId = useId()
 

@@ -8,12 +8,17 @@ import {
   type CollectionResource,
   rankOf,
 } from '../../shared/collection-resource.ts'
-import { revenue1DefinitionPtBr } from './revenue-1-definition-texts.ts'
-import { revenue2DefinitionPtBr } from './revenue-2-definition-texts.ts'
 import { accounts, owners, regions, renewals, savedViews } from './revenue.ts'
+import { revenue1Definition } from '@tc96/blocks/data/revenue/revenue-1'
+import { withTexts } from '@tc96/core/texts'
+import {
+  revenue1Texts,
+  revenue2Texts,
+} from '@tc96/locales/pt-BR/blocks/data/revenue'
+import { revenue2Definition } from '@tc96/blocks/data/revenue/revenue-2'
 
 export const renewalsResource: CollectionResource<RevenueRenewal> = {
-  definition: revenue1DefinitionPtBr,
+  definition: withTexts(revenue1Definition, revenue1Texts),
   fields: {
     account: ({ account }) => account.name,
     renewal: 'renewalDate',
@@ -40,7 +45,7 @@ export const renewalsResource: CollectionResource<RevenueRenewal> = {
 }
 
 export const regionsResource: CollectionResource<RevenueRegionsAccount> = {
-  definition: revenue2DefinitionPtBr,
+  definition: withTexts(revenue2Definition, revenue2Texts),
   groups: { region: regions.map(({ id }) => id) },
   path: '/api/revenue/accounts',
   records: accounts,

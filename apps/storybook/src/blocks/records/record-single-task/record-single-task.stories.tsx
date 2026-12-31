@@ -6,7 +6,6 @@ import {
 } from '@tc96/blocks/records/record-single'
 import type { ChecklistItem } from '@tc96/patterns'
 import { useState } from 'react'
-import { checklistGroupPtBr } from '../../../patterns/checklist/fixtures/checklist-texts.ts'
 import { recordActivityStory } from '../shared/record-single/record-activity-story.ts'
 import {
   type PageArgs,
@@ -23,7 +22,9 @@ import {
   taskActivities,
   taskActivitySeenAt,
 } from './fixtures/record-single-task-1.ts'
-import { recordSingleTask1SchemasPtBr } from './fixtures/record-single-task-1-texts.ts'
+import { recordSingleTask1Schemas } from '@tc96/blocks/records/record-single-task/record-single-task-1'
+import { withTexts } from '@tc96/core/texts'
+import { recordSingleTask1Texts } from '@tc96/locales/pt-BR/blocks/records/record-single-task'
 
 const meta = {
   component: RecordSingleTask1Block,
@@ -49,7 +50,6 @@ function Task(args: Readonly<RecordSingleTask1Props>) {
     )
 
   const steps: RecordSingleTask1Subtasks = {
-    ...checklistGroupPtBr,
     ariaLabel: 'Subtarefas',
     items,
     newItemTitle,
@@ -94,7 +94,7 @@ export const RecordSingleTask1: StoryObj<typeof RecordSingleTask1Block> = {
   args: {
     ...recordSingleArgs,
     ...task,
-    schemas: recordSingleTask1SchemasPtBr,
+    schemas: withTexts(recordSingleTask1Schemas, recordSingleTask1Texts),
   },
   argTypes: { ...recordSingleArgTypes, subtasks: { control: false } },
   name: 'RecordSingleTask1',

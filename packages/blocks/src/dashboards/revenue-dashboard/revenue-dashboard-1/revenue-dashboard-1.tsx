@@ -1,3 +1,4 @@
+import { useLocaleTag } from '@tc96/primitives/lib/locale'
 import { ArrowDownIcon, ArrowUpIcon } from '@phosphor-icons/react'
 import { StatusBadge } from '@tc96/patterns/status-badge/components/status-badge'
 import { Button } from '@tc96/primitives/button'
@@ -45,7 +46,7 @@ export function RevenueDashboard1({
   error = false,
   kpis,
   labels: labelsProp,
-  locale,
+  locale: localeProp,
   onExport,
   onPageChange,
   onPeriodChange,
@@ -63,6 +64,7 @@ export function RevenueDashboard1({
   search = '',
   sort,
 }: Readonly<RevenueDashboard1Props>) {
+  const locale = useLocaleTag(localeProp)
   const labels = { ...defaultRevenueDashboard1Labels, ...labelsProp }
 
   if (pending) {

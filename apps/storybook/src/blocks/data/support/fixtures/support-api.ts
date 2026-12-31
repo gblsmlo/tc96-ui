@@ -5,12 +5,17 @@ import {
   type CollectionResource,
   rankOf,
 } from '../../shared/collection-resource.ts'
-import { support1DefinitionPtBr } from './support-1-definition-texts.ts'
-import { support2DefinitionPtBr } from './support-2-definition-texts.ts'
 import { rules, tickets } from './support.ts'
+import { support1Definition } from '@tc96/blocks/data/support/support-1'
+import { withTexts } from '@tc96/core/texts'
+import {
+  support1Texts,
+  support2Texts,
+} from '@tc96/locales/pt-BR/blocks/data/support'
+import { support2Definition } from '@tc96/blocks/data/support/support-2'
 
 export const ticketsResource: CollectionResource<SupportTicket> = {
-  definition: support1DefinitionPtBr,
+  definition: withTexts(support1Definition, support1Texts),
   fields: {
     assignOwner: 'ownerId',
     priority: rankOf('priority', tasksPriorities),
@@ -25,7 +30,7 @@ export const ticketsResource: CollectionResource<SupportTicket> = {
 }
 
 export const rulesResource: CollectionResource<SupportRule> = {
-  definition: support2DefinitionPtBr,
+  definition: withTexts(support2Definition, support2Texts),
   path: '/api/support/rules',
   records: rules,
   reduce: (records, { id, overId, type }) => {

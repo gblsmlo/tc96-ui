@@ -17,7 +17,7 @@ export function RecordDialogContacts1<
 >({
   defaultValues,
   schema,
-  titleAncestor = 'Contacts',
+  titleAncestor,
   ...props
 }: Readonly<RecordDialogContacts1Props<S>>) {
   return (

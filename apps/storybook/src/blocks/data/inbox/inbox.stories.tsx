@@ -6,11 +6,15 @@ import {
 import { fn } from 'storybook/test'
 import { metaComponent } from '../../../test-utils/meta-component.ts'
 import { entries, pageSize, readInbox } from './fixtures/inbox.ts'
-import { inbox1DefinitionPtBr } from './fixtures/inbox-1-definition-texts.ts'
 import { CollectionScreen } from '../shared/collection-screen.tsx'
 import { storedStory } from '../shared/stored-story.ts'
 import { inboxResource } from './fixtures/inbox-api.ts'
 
+import { inbox1Definition } from '@tc96/blocks/data/inbox/inbox-1'
+import { withTexts } from '@tc96/core/texts'
+import { inbox1Texts } from '@tc96/locales/pt-BR/blocks/data/inbox'
+
+const inbox1DefinitionPtBr = withTexts(inbox1Definition, inbox1Texts)
 const { items, total } = readInbox(entries)
 
 const inViewport: Decorator = (Story) => (

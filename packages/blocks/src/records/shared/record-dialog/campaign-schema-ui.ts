@@ -124,6 +124,7 @@ export const campaignRecordDialogSchema = defineRecordDialog({
     },
   ],
   texts: {
+    titleAncestor: 'Campaigns',
     ...campaignRecordDialogCommonTexts,
     submit: 'Create campaign',
     title: 'New campaign',

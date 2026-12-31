@@ -3,10 +3,16 @@ import { RecordPropertiesCampaigns1 as RecordPropertiesCampaigns1Block } from '@
 import { fn } from 'storybook/test'
 import { ptBRPropertyLabels } from '../../../patterns/properties/properties-labels.ts'
 import { campaign } from '../record-single-campaign/fixtures/record-single-campaign-1.ts'
-import { recordSingleCampaign1SchemasPtBr } from '../record-single-campaign/fixtures/record-single-campaign-1-texts.ts'
 import { inRecordGroupCanvas } from '../shared/record-group-canvas.tsx'
 import { editable } from '../shared/record-properties-story.tsx'
-import { recordPropertiesLabels } from '../shared/record-properties-texts.ts'
+import { recordSingleCampaign1Schemas } from '@tc96/blocks/records/record-single-campaign/record-single-campaign-1'
+import { withTexts } from '@tc96/core/texts'
+import { recordSingleCampaign1Texts } from '@tc96/locales/pt-BR/blocks/records/record-single-campaign'
+
+const recordSingleCampaign1SchemasPtBr = withTexts(
+  recordSingleCampaign1Schemas,
+  recordSingleCampaign1Texts,
+)
 
 const meta = {
   argTypes: { icons: { control: false }, schema: { control: false } },
@@ -24,7 +30,6 @@ export const RecordPropertiesCampaigns1: Story = {
   args: {
     ariaLabel: 'Propriedades da campanha',
     displayLabels: ptBRPropertyLabels,
-    labels: recordPropertiesLabels,
     locale: 'pt-BR',
     onValueChange: fn(),
     schema: recordSingleCampaign1SchemasPtBr.properties,

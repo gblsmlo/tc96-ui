@@ -1,3 +1,7 @@
+import {
+  recordSingleLegal1Labels,
+  recordSingleLegal2Labels,
+} from '@tc96/locales/pt-BR/blocks/records/record-single-legal'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import {
   RecordSingleLegal1 as RecordSingleLegal1Block,
@@ -19,18 +23,18 @@ import {
 } from '../shared/record-single/record-single-story.tsx'
 import { evidence, lawsuit } from './fixtures/record-single-legal-1.ts'
 import {
-  recordSingleLegal1Labels,
-  recordSingleLegal1SchemasPtBr,
-} from './fixtures/record-single-legal-1-texts.ts'
-import {
   caseActivities,
   caseActivitySeenAt,
   legalCase,
 } from './fixtures/record-single-legal-2.ts'
+import { recordSingleLegal1Schemas } from '@tc96/blocks/records/record-single-legal/record-single-legal-1'
+import { withTexts } from '@tc96/core/texts'
 import {
-  recordSingleLegal2Labels,
-  recordSingleLegal2SchemasPtBr,
-} from './fixtures/record-single-legal-2-texts.ts'
+  recordSingleLegal1Texts,
+  recordSingleLegal2Texts,
+} from '@tc96/locales/pt-BR/blocks/records/record-single-legal'
+import { inReais } from '../../../config/in-reais.ts'
+import { recordSingleLegal2Schemas } from '@tc96/blocks/records/record-single-legal/record-single-legal-2'
 
 const meta = {
   component: RecordSingleLegal1Block,
@@ -99,7 +103,9 @@ export const RecordSingleLegal1: StoryObj<typeof RecordSingleLegal1Block> = {
     labels: recordSingleLegal1Labels,
     onPublicationClose: fn(),
     onPublicationDecide: fn(),
-    schemas: recordSingleLegal1SchemasPtBr,
+    schemas: inReais(
+      withTexts(recordSingleLegal1Schemas, recordSingleLegal1Texts),
+    ),
   },
   argTypes: recordSingleArgTypes,
   name: 'RecordSingleLegal1',
@@ -118,7 +124,7 @@ export const RecordSingleLegal2: StoryObj<typeof RecordSingleLegal2Block> = {
     onItemAction: fn(),
     onMoreAction: fn(),
     onTitleChange: fn(),
-    schemas: recordSingleLegal2SchemasPtBr,
+    schemas: withTexts(recordSingleLegal2Schemas, recordSingleLegal2Texts),
   },
   argTypes: { ...recordSingleArgTypes, moreActions: { control: false } },
   name: 'RecordSingleLegal2',

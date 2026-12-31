@@ -30,6 +30,7 @@ export const campaignFormRecordDialogSchema = defineRecordDialog({
   ],
   defaults: ['kind', 'status', 'providerId'],
   texts: {
+    titleAncestor: 'Campaigns',
     ...campaignRecordDialogCommonTexts,
     submit: 'Create form',
     title: 'New form',

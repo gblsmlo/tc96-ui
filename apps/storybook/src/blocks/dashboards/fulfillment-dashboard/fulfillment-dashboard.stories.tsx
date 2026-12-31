@@ -1,7 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { FulfillmentDashboard1 as FulfillmentDashboard1Block } from '@tc96/blocks/dashboards/fulfillment-dashboard/fulfillment-dashboard-1'
 import { fn } from 'storybook/test'
-import { fulfillmentDashboard1PtBr } from './fixtures/fulfillment-dashboard-1-texts.ts'
 import { periodOptions } from '../fixtures/shared.ts'
 import {
   capacity,
@@ -10,6 +9,7 @@ import {
   fulfillmentDashboard1Kpis,
   reasons,
 } from './fixtures/fulfillment-dashboard-1.ts'
+import { fulfillmentDashboard1Labels } from '@tc96/locales/pt-BR/blocks/dashboards/fulfillment-dashboard'
 
 const meta = {
   component: FulfillmentDashboard1Block,
@@ -23,7 +23,7 @@ export const FulfillmentDashboard1: StoryObj<
   typeof FulfillmentDashboard1Block
 > = {
   args: {
-    ...fulfillmentDashboard1PtBr,
+    labels: fulfillmentDashboard1Labels,
     locale: 'pt-BR',
     capacity,
     exceptions,

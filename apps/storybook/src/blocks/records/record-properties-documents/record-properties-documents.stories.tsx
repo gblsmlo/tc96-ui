@@ -5,11 +5,11 @@ import {
 } from '@tc96/blocks/records/record-properties'
 import { fn } from 'storybook/test'
 import { ptBRPropertyLabels } from '../../../patterns/properties/properties-labels.ts'
-import { toPtBr } from '../../../config/translate.ts'
 import { documentProperties } from '../shared/record-properties-values.ts'
 import { inRecordGroupCanvas } from '../shared/record-group-canvas.tsx'
 import { editable } from '../shared/record-properties-story.tsx'
-import { recordPropertiesLabels } from '../shared/record-properties-texts.ts'
+import { withTexts } from '@tc96/core/texts'
+import { recordPropertiesDocuments1Texts } from '@tc96/locales/pt-BR/blocks/records/record-properties-documents'
 
 const meta = {
   argTypes: { icons: { control: false }, schema: { control: false } },
@@ -27,11 +27,13 @@ export const RecordPropertiesDocuments1: Story = {
   args: {
     ariaLabel: 'Propriedades da nota',
     displayLabels: ptBRPropertyLabels,
-    labels: recordPropertiesLabels,
     locale: 'pt-BR',
     onValueChange: fn(),
     ...documentProperties,
-    schema: toPtBr(recordPropertiesDocuments1Schema),
+    schema: withTexts(
+      recordPropertiesDocuments1Schema,
+      recordPropertiesDocuments1Texts,
+    ),
   },
   name: 'RecordPropertiesDocuments1',
   render: editable(RecordPropertiesDocuments1Block),

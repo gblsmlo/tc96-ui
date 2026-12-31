@@ -3,9 +3,11 @@ import type {
   CollectionResource,
   CollectionScreenAction,
 } from '../../shared/collection-resource.ts'
-import { tasks1DefinitionPtBr } from './tasks-1-definition-texts.ts'
-import { tasks2DefinitionPtBr } from './tasks-2-definition-texts.ts'
 import { tasks, tasksKinds } from './tasks.ts'
+import { tasks1Definition } from '@tc96/blocks/data/tasks/tasks-1'
+import { withTexts } from '@tc96/core/texts'
+import { tasks1Texts, tasks2Texts } from '@tc96/locales/pt-BR/blocks/data/tasks'
+import { tasks2Definition } from '@tc96/blocks/data/tasks/tasks-2'
 
 const subtaskOf = (
   parent: TasksTask,
@@ -67,12 +69,12 @@ const tasksResource = {
 
 export const tasks1Resource: CollectionResource<TasksTask> = {
   ...tasksResource,
-  definition: tasks1DefinitionPtBr,
+  definition: withTexts(tasks1Definition, tasks1Texts),
   path: '/api/tasks-1',
 }
 
 export const tasks2Resource: CollectionResource<TasksTask> = {
   ...tasksResource,
-  definition: tasks2DefinitionPtBr,
+  definition: withTexts(tasks2Definition, tasks2Texts),
   path: '/api/tasks-2',
 }

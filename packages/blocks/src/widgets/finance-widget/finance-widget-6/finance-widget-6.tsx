@@ -1,3 +1,4 @@
+import { useLocaleFormat } from '@tc96/primitives/lib/locale'
 import { formatAmount } from '@tc96/core/helpers/format'
 import { cn } from '@tc96/utils'
 import type { ReactElement } from 'react'
@@ -38,7 +39,7 @@ function transactionKind(amount: number): TransactionKind {
 export function TransactionListItem({
   amount,
   className,
-  format,
+  format: formatProp,
   icon,
   kind = transactionKind(amount),
   meta,
@@ -46,6 +47,7 @@ export function TransactionListItem({
   status,
   ...props
 }: Readonly<TransactionListItemProps>): ReactElement {
+  const format = useLocaleFormat(formatProp)
   const credit = kind === 'credit'
 
   return (
@@ -90,7 +92,7 @@ export function FinanceWidget6({
   className,
   error,
   expand,
-  format,
+  format: formatProp,
   labels: labelsProp,
   onRetry,
   pending,
@@ -98,6 +100,7 @@ export function FinanceWidget6({
   transactions,
   ...props
 }: Readonly<FinanceWidget6Props>): ReactElement {
+  const format = useLocaleFormat(formatProp)
   const labels = { ...defaultFinanceWidget6Labels, ...labelsProp }
 
   return (
@@ -122,11 +125,7 @@ export function FinanceWidget6({
             }
           >
             {shown.map(({ id, ...transaction }) => (
-              <TransactionListItem
-                key={id}
-                {...transaction}
-                {...(format ? { format } : {})}
-              />
+              <TransactionListItem key={id} {...transaction} format={format} />
             ))}
           </TransactionList>
         )}

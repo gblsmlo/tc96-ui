@@ -2,7 +2,7 @@ import { formatAmount } from '@tc96/core/helpers/format'
 import { propertyIcons } from '@tc96/primitives/lib/vocabulary'
 import type { CrmWidget8Props } from '@tc96/blocks/widgets/crm-widget/crm-widget-8'
 import { fn } from 'storybook/test'
-import { crmWidget8PtBr } from '../../../widgets/crm-widget/fixtures/crm-widget-8-texts.ts'
+import { crmWidget8Labels } from '@tc96/locales/pt-BR/blocks/widgets/crm-widget'
 
 const ContractIcon = propertyIcons.contract
 const AmountIcon = propertyIcons.amount
@@ -27,7 +27,7 @@ const amounts = [
 
 const summary = {
   labels: {
-    ...crmWidget8PtBr.labels,
+    ...crmWidget8Labels,
     chart: 'Interações por semana',
     items: 'Contratos e valores',
   },

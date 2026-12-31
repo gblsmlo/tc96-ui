@@ -1,3 +1,4 @@
+import { useLocaleTag } from '@tc96/primitives/lib/locale'
 import { getInitials } from '@tc96/core/helpers/initials'
 import {
   RichTextEditor,
@@ -27,12 +28,13 @@ export function ContentEditor2({
   defaultSettings: settingsProp,
   defaultValue,
   labels: labelsProp,
-  locale,
+  locale: localeProp,
   onSave,
   onSettingsChange,
   people = [],
   saveDelay = 800,
 }: Readonly<ContentEditor2Props>) {
+  const locale = useLocaleTag(localeProp)
   const labels = {
     ...defaultContentEditor2Labels,
     ...labelsProp,

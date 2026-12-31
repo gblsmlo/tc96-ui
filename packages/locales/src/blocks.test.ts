@@ -1,0 +1,286 @@
+import { describe, expect, test } from 'bun:test'
+import { join } from 'node:path'
+import { Glob } from 'bun'
+import { defaultChatThreadLabels } from '@tc96/blocks/ai-agents/chat-conversation/shared/labels'
+import { defaultConversationLabels } from '@tc96/blocks/application/customer-conversation/shared/labels'
+import { defaultCustomerConversation2Labels } from '@tc96/blocks/application/customer-conversation/customer-conversation-2/labels'
+import {
+  agentPageLabels,
+  resolveFlowPageLabels,
+  workflowPageLabels,
+} from '@tc96/blocks/application/flow/shared/labels'
+import {
+  projectsQueueDefinition,
+  projectsTasksDefinition,
+} from '@tc96/blocks/data/projects'
+import {
+  recordDialogCalendarDisplayLabels,
+  recordDialogCalendarMessages,
+} from '@tc96/blocks/records/shared/record-dialog/calendar-labels'
+import { defaultCampaignPeriodRecordDialogLabels } from '@tc96/blocks/records/shared/record-dialog/campaign-labels'
+import { defaultRecordDialogDocumentLabels } from '@tc96/blocks/records/shared/record-dialog/document-labels'
+import {
+  financeRecordDialogDisplayLabels,
+  resolveFinanceRecordDialogLabels,
+} from '@tc96/blocks/records/shared/record-dialog/finance-labels'
+import { defaultRecordDialogNoteLabels } from '@tc96/blocks/records/shared/record-dialog/note-labels'
+import { recordDialogTaskDisplayLabels } from '@tc96/blocks/records/shared/record-dialog/task-labels'
+import { recordDialogWeblinkFields } from '@tc96/blocks/records/shared/record-dialog/weblink-labels'
+import {
+  defaultRecordSingleHeadingLabels,
+  defaultRecordSingleLabels,
+} from '@tc96/blocks/records/shared/record-single/labels'
+import { defaultCampaignNumbersLabels } from '@tc96/blocks/widgets/campaign-widget/shared/labels'
+import { defaultContactProposalLabels } from '@tc96/blocks/widgets/crm-widget/shared/contact-proposal-labels'
+import { defaultDeliveryLabels } from '@tc96/blocks/widgets/delivery-widget/shared/labels'
+import { defaultMeetingLabels } from '@tc96/blocks/widgets/productivity-widget/shared/labels'
+import { placeholdersOf, sampleOf, textsByPath, textsOf } from './coverage'
+
+const blocks = join(import.meta.dir, '../../blocks/src')
+
+/** English sets that no numbered constant of a block exports, by the name of the block that shows them. */
+const unnumbered: Readonly<Record<string, object>> = {
+  campaignWidget1Labels: defaultCampaignNumbersLabels,
+  campaignWidget2Labels: defaultCampaignNumbersLabels,
+  chatConversation1Labels: defaultChatThreadLabels,
+  crmWidget6Labels: defaultContactProposalLabels,
+  customerConversation1Labels: defaultConversationLabels,
+  customerConversation2Labels: {
+    ...defaultConversationLabels,
+    ...defaultCustomerConversation2Labels,
+  },
+  deliveryWidget1Labels: defaultDeliveryLabels,
+  deliveryWidget2Labels: defaultDeliveryLabels,
+  flow1Labels: resolveFlowPageLabels(workflowPageLabels),
+  flow2Labels: resolveFlowPageLabels(agentPageLabels),
+  productivityWidget6Labels: defaultMeetingLabels,
+  productivityWidget7Labels: defaultMeetingLabels,
+  projectsQueueTexts: textsOf(projectsQueueDefinition),
+  projectsTasksTexts: textsOf(projectsTasksDefinition),
+  recordDialogCalendar1DisplayLabels: recordDialogCalendarDisplayLabels,
+  recordDialogCalendar1Labels: recordDialogCalendarMessages,
+  recordDialogCampaigns1Labels: defaultCampaignPeriodRecordDialogLabels,
+  recordDialogCampaigns2Labels: defaultCampaignPeriodRecordDialogLabels,
+  recordDialogDocuments1Labels: defaultRecordDialogNoteLabels,
+  recordDialogDocuments2Labels: defaultRecordDialogDocumentLabels,
+  recordDialogDocuments3Labels: recordDialogWeblinkFields,
+  recordDialogFinanceDisplayLabels: financeRecordDialogDisplayLabels,
+  recordDialogFinanceLabels: resolveFinanceRecordDialogLabels(),
+  recordDialogTasks1DisplayLabels: recordDialogTaskDisplayLabels,
+  recordSingleCampaign1Labels: defaultRecordSingleLabels,
+  recordSingleCrm2Labels: defaultRecordSingleHeadingLabels,
+  recordSingleFinance2Labels: defaultRecordSingleHeadingLabels,
+  recordSingleFinance3Labels: defaultRecordSingleHeadingLabels,
+  recordSingleTask1Labels: defaultRecordSingleLabels,
+}
+
+const isTextSet = (value: unknown): value is object =>
+  typeof value === 'object' && value !== null
+
+async function exportsOf(folder: string, pattern: string) {
+  const files = [...new Glob(pattern).scanSync(folder)].sort()
+  const modules = await Promise.all(
+    files.map((file) => import(join(folder, file))),
+  )
+  return modules.flatMap((module) => Object.entries(module))
+}
+
+const nameOf = (name: string) =>
+  name
+    .replace(/^default(.)/, (_, first: string) => first.toLowerCase())
+    .replace(/(Definition|Schemas?)$/, 'Texts')
+
+/** The texts of every block that has a number, by the name its translation takes. */
+async function englishTexts() {
+  const sets = new Map<string, Map<string, unknown>>()
+  for (const [name, value] of [
+    ...(await exportsOf(blocks, '*/*/*/index.ts')),
+    ...(await exportsOf(blocks, '*/*/*/labels.ts')),
+  ]) {
+    if (!isTextSet(value) || !/\d/.test(name)) continue
+    const texts = /(Definition|Schemas?)$/.test(name)
+      ? textsOf(value)
+      : name.endsWith('Labels')
+        ? value
+        : {}
+    if (Object.keys(texts).length > 0)
+      sets.set(nameOf(name), textsByPath(texts))
+  }
+  for (const [name, texts] of Object.entries(unnumbered))
+    sets.set(name, textsByPath(texts))
+  return sets
+}
+
+/** A language may need a plural where English has one text, and the reverse. */
+const singular = (path: string) => path.replace(/\.(one|other)$/, '')
+
+const paths = (texts: Map<string, unknown>) => [
+  ...new Set([...texts.keys()].map(singular)),
+]
+
+/** The words of a text without its placeholders and the sample values, or nothing for symbols, keys and numbers. */
+const wordsOf = (text: string) => {
+  const words = text
+    .split(' | ')[0]
+    .replace(/\{\w+\}|Alfa|Beta|Gama|undefined/g, '')
+    .replace(/^[^\p{L}]+|[^\p{L}]+$/gu, '')
+  return /\p{L}{2,}/u.test(words) ? words : ''
+}
+
+const english = await englishTexts()
+
+type Language = 'pt-BR'
+
+const languages: Language[] = ['pt-BR']
+
+/** Texts equal in both languages: names, codes, symbols and the words Portuguese took from English. */
+const sameInEnglish: Readonly<Record<Language, ReadonlySet<string>>> = {
+  'pt-BR': new Set([
+    'ARR',
+    'App',
+    'Apps',
+    'Audience Network',
+    'Avatar',
+    'Backlog',
+    'Boleto',
+    'CNPJ',
+    'CPC',
+    'CPF',
+    'CTR',
+    'Ctrl',
+    'DJEN',
+    'DataJud',
+    'Enterprise',
+    'Facebook',
+    'Federal',
+    'Final',
+    'Google',
+    'Google Ads',
+    'Host',
+    'ID',
+    'Instagram',
+    'Instagram Direct',
+    'Landing page',
+    'Lead',
+    'Leads',
+    'Link',
+    'LinkedIn',
+    'Logo',
+    'Marketplace',
+    'Messenger',
+    'Meta',
+    'Mid-market',
+    'NRR',
+    'Newsletter',
+    'OAB',
+    'Offline',
+    'Online',
+    'Original',
+    'PDF',
+    'Pix',
+    'Pro',
+    'ROAS',
+    'Runtime',
+    'Runtimes',
+    'SLA',
+    'SLAs',
+    'STF',
+    'Scale',
+    'Shift',
+    'Skills',
+    'Status',
+    'Tag',
+    'Tags',
+    'Threads',
+    'TikTok',
+    'Token',
+    'Total',
+    'URL',
+    'VIP',
+
+    'Webhooks',
+    'Weblink',
+    'Weblinks',
+    'WhatsApp',
+    'Workspace',
+    'app.example.com',
+    'http',
+    'https',
+    'item',
+    'lead',
+    'leads',
+    'stdio',
+    'tag',
+    'tags',
+  ]),
+}
+
+describe.each(languages)('blocks in %s', (language) => {
+  const load = async () =>
+    new Map(
+      (
+        await exportsOf(
+          join(import.meta.dir, language, 'blocks'),
+          '**/!(shared)/*.ts',
+        )
+      )
+        .filter(([, value]) => isTextSet(value))
+        .map(([name, value]) => [name, textsByPath(value)]),
+    )
+
+  test('has the texts of every block, and no other', async () => {
+    expect([...(await load()).keys()].sort()).toEqual(
+      [...english.keys()].sort(),
+    )
+  })
+
+  test('has every text of each block, and no other', async () => {
+    const texts = await load()
+    const wrong = [...english].flatMap(([name, source]) => {
+      const translated = paths(texts.get(name) ?? new Map())
+      const original = paths(source)
+      return [
+        ...original
+          .filter((path) => !translated.includes(path))
+          .map((path) => `missing ${name}.${path}`),
+        ...translated
+          .filter((path) => !original.includes(path))
+          .map((path) => `unknown ${name}.${path}`),
+      ]
+    })
+    expect(wrong).toEqual([])
+  })
+
+  test('keeps the placeholders of each text', async () => {
+    const texts = await load()
+    const broken = [...english].flatMap(([name, source]) =>
+      [...source]
+        .filter(([path, text]) => {
+          const translated = texts.get(name)?.get(path)
+          return (
+            typeof text === 'string' &&
+            translated !== undefined &&
+            placeholdersOf(text).join() !==
+              placeholdersOf(String(translated)).join()
+          )
+        })
+        .map(([path]) => `${name}.${path}`),
+    )
+    expect(broken).toEqual([])
+  })
+
+  test('leaves no text in English', async () => {
+    const texts = await load()
+    const same = [...english].flatMap(([name, source]) =>
+      [...source]
+        .filter(([path]) => !path.endsWith('.id'))
+        .map(([path, text]) => [sampleOf(text), texts.get(name)?.get(path)])
+        .filter(([text, translated]) => sampleOf(translated) === text)
+        .map(([text]) => wordsOf(text as string))
+        .filter((text) => text !== ''),
+    )
+    expect([...new Set(same)].sort()).toEqual(
+      [...sameInEnglish[language]].sort(),
+    )
+  })
+})

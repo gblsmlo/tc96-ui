@@ -2,11 +2,11 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Otp1 as Otp1Block } from '@tc96/blocks/auth/otp/otp-1'
 import { fn } from 'storybook/test'
 import { authLogo } from '../fixtures/auth-data'
-import { otp1PtBr } from './fixtures/otp-1-texts.ts'
+import { otp1Labels } from '@tc96/locales/pt-BR/blocks/auth/otp'
 
 const meta = {
   args: {
-    ...otp1PtBr,
+    labels: otp1Labels,
     destination: 'ana@acme.com',
     logo: authLogo,
     onResend: fn(),

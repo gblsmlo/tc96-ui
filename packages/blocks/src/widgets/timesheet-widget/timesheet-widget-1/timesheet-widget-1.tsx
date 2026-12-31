@@ -1,5 +1,6 @@
 'use client'
 
+import { useLocaleTag } from '@tc96/primitives/lib/locale'
 import { PlayIcon } from '@phosphor-icons/react'
 import { formatDate } from '@tc96/core/helpers/date'
 import { Widget } from '@tc96/patterns/widgets/shared/widget'
@@ -43,7 +44,7 @@ export function TimesheetWidget1({
   entries,
   error,
   labels: labelsProp,
-  locale,
+  locale: localeProp,
   onEntryAdd,
   onEntryChange,
   onEntryRemove,
@@ -63,6 +64,7 @@ export function TimesheetWidget1({
   weekTarget,
   ...props
 }: Readonly<TimesheetWidget1Props>): ReactElement {
+  const locale = useLocaleTag(localeProp)
   const labels = { ...defaultTimesheetWidget1Labels, ...labelsProp }
   const dateOptions = locale ? { locale } : {}
   const errorId = useId()

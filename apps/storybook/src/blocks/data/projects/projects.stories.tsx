@@ -12,18 +12,25 @@ import {
   tasks,
   types,
 } from './fixtures/projects.ts'
-import { projectsQueueDefinitionPtBr } from './fixtures/projects-queue-definition-texts.ts'
-import { projectsTasksDefinitionPtBr } from './fixtures/projects-tasks-definition-texts.ts'
 import { CollectionScreen } from '../shared/collection-screen.tsx'
 import { storedStory } from '../shared/stored-story.ts'
 import { projectTasksResource, queueResource } from './fixtures/projects-api.ts'
 
+import {
+  projectsQueueDefinition,
+  projectsTasksDefinition,
+} from '@tc96/blocks/data/projects'
+import { withTexts } from '@tc96/core/texts'
+import {
+  projectsQueueTexts,
+  projectsTasksTexts,
+} from '@tc96/locales/pt-BR/blocks/data/projects'
 const active = tasks.filter((task) => !task.archived)
 
 const meta = {
   args: {
     context: 'queue',
-    definition: projectsQueueDefinitionPtBr,
+    definition: withTexts(projectsQueueDefinition, projectsQueueTexts),
     defaultState: { expandedIds: queueExpandedIds },
     onAction: fn(),
     onStateChange: fn(),
@@ -80,7 +87,7 @@ export const Default: Story = {
 const tasksArgs = {
   catalogs: { people: assignees, tags, types },
   context: 'tasks',
-  definition: projectsTasksDefinitionPtBr,
+  definition: withTexts(projectsTasksDefinition, projectsTasksTexts),
   defaultState: {},
   pageCount: Math.ceil(active.length / pageSize),
   records: active.slice(0, pageSize),

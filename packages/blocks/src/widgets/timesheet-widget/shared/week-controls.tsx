@@ -1,5 +1,6 @@
 'use client'
 
+import { useLocaleTag } from '@tc96/primitives/lib/locale'
 import { CaretLeftIcon, CaretRightIcon } from '@phosphor-icons/react'
 import {
   addCalendarDays,
@@ -16,7 +17,7 @@ import type { TimesheetDay } from './week'
 export function WeekNav({
   days,
   labels,
-  locale,
+  locale: localeProp,
   onWeekChange,
 }: Readonly<{
   days: readonly TimesheetDay[]
@@ -24,6 +25,7 @@ export function WeekNav({
   locale: string | undefined
   onWeekChange: TimesheetWeekProps['onWeekChange']
 }>): ReactElement | null {
+  const locale = useLocaleTag(localeProp)
   const first = days[0]
   const last = days.at(-1)
   if (!first || !last) return null

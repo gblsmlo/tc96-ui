@@ -1,3 +1,4 @@
+import { useLocaleTag } from '@tc96/primitives/lib/locale'
 import { StatusBadge } from '@tc96/patterns/status-badge/components/status-badge'
 import { BarChart } from '@tc96/patterns/charts/bar-chart'
 import { ChartLegend } from '@tc96/patterns/charts/chart-legend'
@@ -52,7 +53,7 @@ export function FulfillmentDashboard1({
   filterOptions,
   kpis,
   labels: labelsProp,
-  locale,
+  locale: localeProp,
   onExport,
   onFilterChange,
   onPageChange,
@@ -68,6 +69,7 @@ export function FulfillmentDashboard1({
   rowActions,
   search = '',
 }: Readonly<FulfillmentDashboard1Props>) {
+  const locale = useLocaleTag(localeProp)
   const labels = { ...defaultFulfillmentDashboard1Labels, ...labelsProp }
 
   if (pending) {

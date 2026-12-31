@@ -1,9 +1,6 @@
 import type { GamificationWidget2Labels } from './types'
 
-export const defaultGamificationWidget2Labels: Omit<
-  GamificationWidget2Labels,
-  'errorDescription' | 'retry'
-> = {
+export const defaultGamificationWidget2Labels: GamificationWidget2Labels = {
   errorTitle: 'Could not load the level',
   level: (level) => `Level ${level}`,
   loading: 'Loading the level',

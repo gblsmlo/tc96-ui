@@ -14,11 +14,11 @@ import {
   recordDialogLegal1Subjects,
   recordDialogLegal1Venues,
 } from '../fixtures/record-dialog-legal.ts'
-import { recordDialogLegal1PtBr } from './fixtures/record-dialog-legal-1-texts.ts'
+import { recordDialogLegal1Labels } from '@tc96/locales/pt-BR/blocks/records/record-dialog-legal'
 
 const meta = {
   args: {
-    ...recordDialogLegal1PtBr,
+    labels: recordDialogLegal1Labels,
     actions: recordDialogLegal1Actions,
     clients: recordDialogLegal1Clients,
     contracts: recordDialogLegal1Contracts,

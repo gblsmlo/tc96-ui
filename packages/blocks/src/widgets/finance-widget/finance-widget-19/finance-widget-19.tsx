@@ -1,5 +1,6 @@
 'use client'
 
+import { useLocaleFormat } from '@tc96/primitives/lib/locale'
 import {
   type AmountFormatOptions,
   formatAmount,
@@ -29,7 +30,7 @@ export function FinanceWidget19({
   className,
   display = 'bills',
   error,
-  format,
+  format: formatProp,
   labels: labelsProp,
   month,
   onMonthChange,
@@ -40,10 +41,11 @@ export function FinanceWidget19({
   weekStartsOn = 0,
   ...props
 }: Readonly<FinanceWidget19Props>): ReactElement {
+  const format = useLocaleFormat(formatProp)
   const labels = { ...defaultFinanceWidget19Labels, ...labelsProp }
   const titleId = useId()
 
-  const dateOptions = format?.locale ? { locale: format.locale } : {}
+  const dateOptions = { locale: format.locale }
   const amountFormat: AmountFormatOptions = {
     maximumFractionDigits: 0,
     ...format,

@@ -1,3 +1,4 @@
+import { useLocaleTag } from '@tc96/primitives/lib/locale'
 import { DownloadSimpleIcon } from '@phosphor-icons/react'
 import { Button } from '@tc96/primitives/button'
 import { formatAmount } from '@tc96/core/helpers/format'
@@ -47,7 +48,7 @@ export function SettingsAccount6({
   groupBy,
   groupByOptions,
   labels: labelsProp,
-  locale = 'en-US',
+  locale: localeProp,
   onDownloadCsv,
   onGroupByChange,
   onPeriodChange,
@@ -58,6 +59,7 @@ export function SettingsAccount6({
   series,
   total,
 }: Readonly<SettingsAccount6Props>) {
+  const locale = useLocaleTag(localeProp)
   const labels = { ...defaultSettingsAccount6Labels, ...labelsProp }
   const loadState = settingsLoadState({
     error,

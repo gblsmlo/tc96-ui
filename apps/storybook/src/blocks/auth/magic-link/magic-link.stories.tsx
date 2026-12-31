@@ -2,11 +2,11 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { MagicLink6 as MagicLink6Block } from '@tc96/blocks/auth/magic-link/magic-link-6'
 import { fn } from 'storybook/test'
 import { authLogo, authProviders, gradientMedia } from '../fixtures/auth-data'
-import { magicLink6PtBr } from './fixtures/magic-link-6-texts.ts'
+import { magicLink6Labels } from '@tc96/locales/pt-BR/blocks/auth/magic-link'
 
 const meta = {
   args: {
-    ...magicLink6PtBr,
+    labels: magicLink6Labels,
     logo: authLogo,
     media: gradientMedia,
     onProviderSelect: fn(),

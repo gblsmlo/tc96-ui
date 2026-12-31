@@ -1,9 +1,6 @@
 import type { CrmWidget2Labels } from './types'
 
-export const defaultCrmWidget2Labels: Omit<
-  CrmWidget2Labels,
-  'errorDescription' | 'retry'
-> = {
+export const defaultCrmWidget2Labels: CrmWidget2Labels = {
   activities: 'Recent activity',
   email: 'Email',
   empty: 'No activities',

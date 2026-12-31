@@ -1,5 +1,6 @@
 'use client'
 
+import { useLocaleFormat } from '@tc96/primitives/lib/locale'
 import { formatAmount } from '@tc96/core/helpers/format'
 import type { ReactElement } from 'react'
 import { BarChart } from '@tc96/patterns/charts/bar-chart'
@@ -23,7 +24,7 @@ export function ProductivityWidget3({
   color = 'var(--chart-1)',
   data,
   error,
-  format,
+  format: formatProp,
   height = 140,
   labels: labelsProp,
   onRetry,
@@ -33,6 +34,7 @@ export function ProductivityWidget3({
   tone = 'default',
   ...props
 }: Readonly<ProductivityWidget3Props>): ReactElement {
+  const format = useLocaleFormat(formatProp)
   const labels = { ...defaultProductivityWidget3Labels, ...labelsProp }
   const chartName =
     labels.chart ?? (typeof title === 'string' ? title : 'Chart')
@@ -68,7 +70,10 @@ export function ProductivityWidget3({
           ariaLabel={chartName}
           data={data}
           formatValue={(value) =>
-            formatAmount(value, format ?? { style: 'decimal' })
+            formatAmount(
+              value,
+              formatProp ? format : { locale: format.locale, style: 'decimal' },
+            )
           }
           height={height}
           series={[{ color, id: 'tasks', label: chartName, value: pointValue }]}

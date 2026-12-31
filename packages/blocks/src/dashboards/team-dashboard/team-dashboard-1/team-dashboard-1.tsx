@@ -1,3 +1,4 @@
+import { useLocaleTag } from '@tc96/primitives/lib/locale'
 import { Avatar, AvatarFallback, AvatarImage } from '@tc96/primitives/avatar'
 import { Badge } from '@tc96/primitives/badge'
 import { StatusBadge } from '@tc96/patterns/status-badge/components/status-badge'
@@ -47,7 +48,7 @@ export function TeamDashboard1({
   forecast,
   kpis = [],
   labels: labelsProp,
-  locale,
+  locale: localeProp,
   onAction,
   onExport,
   onPageChange,
@@ -61,6 +62,7 @@ export function TeamDashboard1({
   queue,
   search = '',
 }: Readonly<TeamDashboard1Props>) {
+  const locale = useLocaleTag(localeProp)
   const labels = { ...defaultTeamDashboard1Labels, ...labelsProp }
 
   if (pending) {

@@ -111,6 +111,7 @@ export const recordDialogContacts1Schema = defineRecordDialog({
   defaults: ['phones', 'emails', 'documentType', 'document'],
   createMore: true,
   texts: {
+    titleAncestor: 'Contacts',
     cancel: 'Cancel',
     close: 'Close',
     createMore: 'Create more',

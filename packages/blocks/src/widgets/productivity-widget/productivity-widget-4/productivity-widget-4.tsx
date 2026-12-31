@@ -1,5 +1,6 @@
 'use client'
 
+import { useLocaleTag } from '@tc96/primitives/lib/locale'
 import { CopyIcon } from '@phosphor-icons/react'
 import { Button } from '@tc96/primitives/button'
 import { copyToClipboard } from '@tc96/core/helpers/clipboard'
@@ -27,7 +28,7 @@ function EventTimeline({
   end,
   hourCycle,
   label,
-  locale,
+  locale: localeProp,
   start,
   timeZone,
   windowEnd = new Date(end.getTime() + halfHourMs),
@@ -41,9 +42,10 @@ function EventTimeline({
     windowStart?: Date
   }
 >): ReactElement {
+  const locale = useLocaleTag(localeProp)
   const timeOptions: DateFormatOptions = {
     ...(hourCycle ? { hourCycle } : {}),
-    locale: locale ?? 'en-US',
+    locale,
     ...(timeZone ? { timeZone } : {}),
   }
   const format = (instant: Date) => formatDate(instant, 'time', timeOptions)
@@ -126,7 +128,7 @@ export function ProductivityWidget4({
   joinText,
   labels: labelsProp,
   live = false,
-  locale,
+  locale: localeProp,
   onCopy,
   onRetry,
   pending,
@@ -138,6 +140,7 @@ export function ProductivityWidget4({
   windowStart,
   ...props
 }: Readonly<ProductivityWidget4Props>): ReactElement {
+  const locale = useLocaleTag(localeProp)
   const labels = { ...defaultProductivityWidget4Labels, ...labelsProp }
 
   return (

@@ -1,5 +1,6 @@
 'use client'
 
+import { useLocaleTag } from '@tc96/primitives/lib/locale'
 import { ListMagnifyingGlassIcon } from '@phosphor-icons/react'
 import {
   CodePlugin,
@@ -69,11 +70,12 @@ export function ContentEditor3({
   defaultValue,
   formatTime,
   labels: labelsProp,
-  locale,
+  locale: localeProp,
   onChange,
   onDecision,
   onExport,
 }: Readonly<ContentEditor3Props>) {
+  const locale = useLocaleTag(localeProp)
   const labels: ContentEditor3Labels = {
     ...defaultContentEditor3Labels,
     ...labelsProp,

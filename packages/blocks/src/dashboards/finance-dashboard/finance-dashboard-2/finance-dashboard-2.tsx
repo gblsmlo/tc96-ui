@@ -1,3 +1,4 @@
+import { useLocaleTag } from '@tc96/primitives/lib/locale'
 import type { AmountFormatOptions } from '@tc96/core/helpers/format'
 import { CategoryBarChart } from '@tc96/patterns/charts/category-bar-chart'
 import { ChartLegend } from '@tc96/patterns/charts/chart-legend'
@@ -56,7 +57,7 @@ export function FinanceDashboard2({
   error = false,
   labels: labelsProp,
   largestExpenses,
-  locale = defaultDashboardLocale,
+  locale: localeProp,
   months,
   onCategoryOpen,
   onExpenseOpen,
@@ -68,6 +69,7 @@ export function FinanceDashboard2({
   periodOptions,
   totals,
 }: Readonly<FinanceDashboard2Props>) {
+  const locale = useLocaleTag(localeProp)
   const labels = { ...defaultFinanceDashboard2Labels, ...labelsProp }
 
   if (pending) {

@@ -27,7 +27,7 @@ export interface CrmWidget4Labels extends WidgetLoadLabels {
   /** Text shown when there are no stages. */
   empty: ReactNode
   /** Accessible name of the list. Defaults to the title when it is a string, else `Stages`. */
-  list?: string
+  list: string
   /** Caption under the total. */
   total: ReactNode
 }

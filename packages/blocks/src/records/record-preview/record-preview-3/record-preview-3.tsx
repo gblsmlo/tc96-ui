@@ -1,5 +1,6 @@
 'use client'
 
+import { useLocaleTag } from '@tc96/primitives/lib/locale'
 import { FileTextIcon } from '@phosphor-icons/react'
 import { RecordPreviewCover } from '@tc96/patterns/record-preview/composition/record-preview-cover/record-preview-cover'
 import { RecordPreviewView } from '@tc96/patterns/record-preview/composition/record-preview-view/record-preview-view'
@@ -10,8 +11,6 @@ import type {
 } from '@tc96/patterns/record-preview/core'
 import { cn } from '@tc96/utils'
 import type { ReactNode } from 'react'
-import { recordGroupLabels } from '../../shared/record-group/labels'
-import { recordPreviewLabels } from '../shared/labels'
 
 export type RecordPreview3Cover = Omit<RecordPreviewCoverProps, 'fallback'> & {
   /** Defaults to a document icon. */
@@ -30,15 +29,16 @@ export function RecordPreview3<S extends RecordPreviewGroupsDefinition>({
   cover,
   groupLabels,
   labels,
-  locale = 'en-US',
+  locale: localeProp,
   slots,
   ...props
 }: Readonly<RecordPreview3Props<S>>) {
+  const locale = useLocaleTag(localeProp)
   return (
     <RecordPreviewView
       {...props}
-      groupLabels={{ ...recordGroupLabels, ...groupLabels }}
-      labels={{ ...recordPreviewLabels, ...labels }}
+      groupLabels={groupLabels}
+      labels={labels}
       locale={locale}
       slots={
         {

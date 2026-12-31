@@ -48,20 +48,36 @@ import {
   financeRecordDialogTimeZone,
   financeRecordDialogToday,
 } from './fixtures/shared.ts'
-import { recordDialogFinance2PtBr } from './fixtures/record-dialog-finance-2-texts.ts'
-import { recordDialogFinance3PtBr } from './fixtures/record-dialog-finance-3-texts.ts'
-import { recordDialogFinance6PtBr } from './fixtures/record-dialog-finance-6-texts.ts'
-import { recordDialogFinance7PtBr } from './fixtures/record-dialog-finance-7-texts.ts'
-import { recordDialogFinance8PtBr } from './fixtures/record-dialog-finance-8-texts.ts'
-import { recordDialogFinance9PtBr } from './fixtures/record-dialog-finance-9-texts.ts'
 import {
   household,
   householdExpenseCategories,
   householdIncomes,
 } from './fixtures/household.ts'
-import { recordDialogFinance1PtBr } from './fixtures/record-dialog-finance-1-texts.ts'
-import { recordDialogFinance4PtBr } from './fixtures/record-dialog-finance-4-texts.ts'
-import { recordDialogFinance5PtBr } from './fixtures/record-dialog-finance-5-texts.ts'
+import {
+  recordDialogFinanceDisplayLabels,
+  recordDialogFinanceLabels,
+  recordDialogFinance1Texts,
+  recordDialogFinance2Texts,
+  recordDialogFinance3Texts,
+  recordDialogFinance4Texts,
+  recordDialogFinance5Texts,
+  recordDialogFinance6Texts,
+  recordDialogFinance7Texts,
+  recordDialogFinance8Labels,
+  recordDialogFinance8Texts,
+  recordDialogFinance9Labels,
+  recordDialogFinance9Texts,
+} from '@tc96/locales/pt-BR/blocks/records/record-dialog-finance'
+import { recordDialogFinance1Schemas } from '@tc96/blocks/records/record-dialog-finance/record-dialog-finance-1'
+import { withTexts } from '@tc96/core/texts'
+import { recordDialogFinance2Schema } from '@tc96/blocks/records/record-dialog-finance/record-dialog-finance-2'
+import { recordDialogFinance3Schema } from '@tc96/blocks/records/record-dialog-finance/record-dialog-finance-3'
+import { recordDialogFinance4Schemas } from '@tc96/blocks/records/record-dialog-finance/record-dialog-finance-4'
+import { recordDialogFinance5Schemas } from '@tc96/blocks/records/record-dialog-finance/record-dialog-finance-5'
+import { recordDialogFinance6Schema } from '@tc96/blocks/records/record-dialog-finance/record-dialog-finance-6'
+import { recordDialogFinance7Schema } from '@tc96/blocks/records/record-dialog-finance/record-dialog-finance-7'
+import { recordDialogFinance8Schema } from '@tc96/blocks/records/record-dialog-finance/record-dialog-finance-8'
+import { recordDialogFinance9Schema } from '@tc96/blocks/records/record-dialog-finance/record-dialog-finance-9'
 
 type Args = Record<string, unknown>
 
@@ -101,7 +117,12 @@ export const RecordDialogFinance1: Story = {
   name: 'RecordDialogFinance1',
   render: (args) => (
     <RecordDialogFinance1Block
-      {...recordDialogFinance1PtBr('lawtech', 'income')}
+      displayLabels={recordDialogFinanceDisplayLabels}
+      labels={recordDialogFinanceLabels}
+      schema={withTexts(
+        recordDialogFinance1Schemas.lawtech.income,
+        recordDialogFinance1Texts.lawtech.income,
+      )}
       locale="pt-BR"
       {...(args as unknown as RecordDialogFinance1Props)}
     />
@@ -118,7 +139,9 @@ export const RecordDialogFinance2: Story = {
   name: 'RecordDialogFinance2',
   render: (args) => (
     <RecordDialogFinance2Block
-      {...recordDialogFinance2PtBr}
+      displayLabels={recordDialogFinanceDisplayLabels}
+      labels={recordDialogFinanceLabels}
+      schema={withTexts(recordDialogFinance2Schema, recordDialogFinance2Texts)}
       locale="pt-BR"
       {...(args as unknown as RecordDialogFinance2Props)}
     />
@@ -141,7 +164,12 @@ export const RecordDialogFinance3: Story = {
     const [loading, setLoading] = useState(false)
     return (
       <RecordDialogFinance3Block
-        {...recordDialogFinance3PtBr}
+        displayLabels={recordDialogFinanceDisplayLabels}
+        labels={recordDialogFinanceLabels}
+        schema={withTexts(
+          recordDialogFinance3Schema,
+          recordDialogFinance3Texts,
+        )}
         locale="pt-BR"
         {...props}
         division={division}
@@ -173,7 +201,12 @@ export const RecordDialogFinance4: Story = {
   name: 'RecordDialogFinance4',
   render: (args) => (
     <RecordDialogFinance4Block
-      {...recordDialogFinance4PtBr('received')}
+      displayLabels={recordDialogFinanceDisplayLabels}
+      labels={recordDialogFinanceLabels}
+      schema={withTexts(
+        recordDialogFinance4Schemas.received,
+        recordDialogFinance4Texts.received,
+      )}
       locale="pt-BR"
       {...(args as unknown as RecordDialogFinance4Props)}
     />
@@ -185,7 +218,12 @@ export const RecordDialogFinance5: Story = {
   name: 'RecordDialogFinance5',
   render: (args) => (
     <RecordDialogFinance5Block
-      {...recordDialogFinance5PtBr('fintech')}
+      displayLabels={recordDialogFinanceDisplayLabels}
+      labels={recordDialogFinanceLabels}
+      schema={withTexts(
+        recordDialogFinance5Schemas.fintech,
+        recordDialogFinance5Texts.fintech,
+      )}
       locale="pt-BR"
       {...(args as unknown as RecordDialogFinance5Props)}
     />
@@ -203,7 +241,9 @@ export const RecordDialogFinance6: Story = {
   name: 'RecordDialogFinance6',
   render: (args) => (
     <RecordDialogFinance6Block
-      {...recordDialogFinance6PtBr}
+      displayLabels={recordDialogFinanceDisplayLabels}
+      labels={recordDialogFinanceLabels}
+      schema={withTexts(recordDialogFinance6Schema, recordDialogFinance6Texts)}
       locale="pt-BR"
       {...(args as unknown as RecordDialogFinance6Props)}
     />
@@ -215,7 +255,9 @@ export const RecordDialogFinance7: Story = {
   name: 'RecordDialogFinance7',
   render: (args) => (
     <RecordDialogFinance7Block
-      {...recordDialogFinance7PtBr}
+      displayLabels={recordDialogFinanceDisplayLabels}
+      labels={recordDialogFinanceLabels}
+      schema={withTexts(recordDialogFinance7Schema, recordDialogFinance7Texts)}
       locale="pt-BR"
       {...(args as unknown as RecordDialogFinance7Props)}
     />
@@ -236,7 +278,8 @@ export const RecordDialogFinance8: Story = {
   name: 'RecordDialogFinance8',
   render: (args) => (
     <RecordDialogFinance8Block
-      {...recordDialogFinance8PtBr}
+      labels={recordDialogFinance8Labels}
+      schema={withTexts(recordDialogFinance8Schema, recordDialogFinance8Texts)}
       locale="pt-BR"
       {...(args as unknown as RecordDialogFinance8Props)}
     />
@@ -248,7 +291,8 @@ export const RecordDialogFinance9: Story = {
   name: 'RecordDialogFinance9',
   render: (args) => (
     <RecordDialogFinance9Block
-      {...recordDialogFinance9PtBr}
+      labels={recordDialogFinance9Labels}
+      schema={withTexts(recordDialogFinance9Schema, recordDialogFinance9Texts)}
       locale="pt-BR"
       {...(args as unknown as RecordDialogFinance9Props)}
     />

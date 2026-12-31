@@ -1,13 +1,14 @@
 'use client'
 
+import { useLocaleTag } from '@tc96/primitives/lib/locale'
 import { RecordDialogForm } from '@tc96/patterns/record-dialog/composition/record-dialog/record-dialog-form'
 import type {
   RecordDialogDefinition,
   RecordDialogValue,
 } from '@tc96/patterns/record-dialog/core'
 import {
-  financeRecordDialogEditTexts,
   resolveFinanceRecordDialogDisplayLabels,
+  resolveFinanceRecordDialogLabels,
 } from '../../shared/record-dialog/finance-labels'
 import {
   type FinancePaymentRecordDialogSchema,
@@ -26,15 +27,18 @@ export function RecordDialogFinance5<
   category,
   defaultValues,
   displayLabels,
-  locale = 'en-US',
+  labels,
+  locale: localeProp,
   schema,
   texts,
   timeZone,
-  titleAncestor = 'Payments',
+  titleAncestor,
   today,
   values,
   ...props
 }: Readonly<RecordDialogFinance5Props<S>>) {
+  const locale = useLocaleTag(localeProp)
+  const resolved = resolveFinanceRecordDialogLabels(labels)
   const editing = values !== undefined
   const shown: RecordDialogDefinition =
     schema ?? financePaymentRecordDialogSchemas[category]
@@ -61,7 +65,7 @@ export function RecordDialogFinance5<
       locale={locale}
       schema={shown as unknown as S}
       texts={{
-        ...(editing ? financeRecordDialogEditTexts.payment : {}),
+        ...(editing ? resolved.edit.payment : {}),
         ...texts,
       }}
       timeZone={timeZone}

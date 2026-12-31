@@ -1,6 +1,7 @@
 'use client'
 
-import { defaultAmountLocale, formatAmount } from '@tc96/core/helpers/format'
+import { useLocaleFormat } from '@tc96/primitives/lib/locale'
+import { formatAmount } from '@tc96/core/helpers/format'
 import { Widget } from '@tc96/patterns/widgets/shared/widget'
 import {
   widgetTextClassName,
@@ -19,7 +20,7 @@ export function FinanceWidget16({
   categories,
   error,
   expenses,
-  format,
+  format: formatProp,
   labels: labelsProp,
   onAnswer,
   onRetry,
@@ -27,6 +28,7 @@ export function FinanceWidget16({
   title,
   ...props
 }: Readonly<FinanceWidget16Props>): ReactElement {
+  const format = useLocaleFormat(formatProp)
   const labels = { ...defaultFinanceWidget16Labels, ...labelsProp }
   const [answered, setAnswered] = useState<readonly string[]>([])
   const [picked, setPicked] = useState<string | null>(null)
@@ -35,9 +37,7 @@ export function FinanceWidget16({
   const categoryId = picked ?? expense?.categoryId ?? null
   const after = waiting.length - 1
   const form =
-    new Intl.PluralRules(format?.locale ?? defaultAmountLocale).select(
-      after,
-    ) === 'one'
+    new Intl.PluralRules(format.locale).select(after) === 'one'
       ? 'one'
       : 'other'
 

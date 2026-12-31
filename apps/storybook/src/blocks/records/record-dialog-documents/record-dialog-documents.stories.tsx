@@ -9,9 +9,18 @@ import {
 import { fn } from 'storybook/test'
 import { recordDialogDocumentNoteOptions } from '../fixtures/record-dialog-documents.ts'
 import { useEffect, useRef, useState } from 'react'
-import { recordDialogDocuments1PtBr } from './fixtures/record-dialog-documents-1-texts.ts'
-import { recordDialogDocuments2PtBr } from './fixtures/record-dialog-documents-2-texts.ts'
-import { recordDialogDocuments3PtBr } from './fixtures/record-dialog-documents-3-texts.ts'
+import {
+  recordDialogDocuments2Labels,
+  recordDialogDocuments2Texts,
+  recordDialogDocuments3Labels,
+  recordDialogDocuments3Texts,
+  recordDialogDocuments1Labels,
+  recordDialogDocuments1Texts,
+} from '@tc96/locales/pt-BR/blocks/records/record-dialog-documents'
+import { recordDialogDocuments2Schema } from '@tc96/blocks/records/record-dialog-documents/record-dialog-documents-2'
+import { withTexts } from '@tc96/core/texts'
+import { recordDialogDocuments3Schema } from '@tc96/blocks/records/record-dialog-documents/record-dialog-documents-3'
+import { recordDialogDocuments1Schema } from '@tc96/blocks/records/record-dialog-documents/record-dialog-documents-1'
 
 const meta = {
   component: RecordDialogDocuments1Block,
@@ -30,7 +39,11 @@ export const RecordDialogDocuments1: StoryObj<
   typeof RecordDialogDocuments1Block
 > = {
   args: {
-    ...recordDialogDocuments1PtBr,
+    labels: recordDialogDocuments1Labels,
+    schema: withTexts(
+      recordDialogDocuments1Schema,
+      recordDialogDocuments1Texts,
+    ),
     onSave: fn(),
     onOpenChange: fn(),
     open: true,
@@ -51,7 +64,14 @@ export const RecordDialogDocuments2: StoryObj<
   },
   name: 'RecordDialogDocuments2',
   render: (args) => (
-    <RecordDialogDocuments2Block {...recordDialogDocuments2PtBr} {...args} />
+    <RecordDialogDocuments2Block
+      labels={recordDialogDocuments2Labels}
+      schema={withTexts(
+        recordDialogDocuments2Schema,
+        recordDialogDocuments2Texts,
+      )}
+      {...args}
+    />
   ),
 }
 
@@ -78,7 +98,11 @@ function RecordDialogDocuments3Demo(
 
   return (
     <RecordDialogDocuments3Block
-      {...recordDialogDocuments3PtBr}
+      labels={recordDialogDocuments3Labels}
+      schema={withTexts(
+        recordDialogDocuments3Schema,
+        recordDialogDocuments3Texts,
+      )}
       {...props}
       onUrlChange={(url) => {
         props.onUrlChange?.(url)

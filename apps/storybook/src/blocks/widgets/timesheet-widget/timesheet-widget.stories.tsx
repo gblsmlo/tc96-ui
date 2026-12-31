@@ -5,14 +5,16 @@ import { TimesheetWidget3 as TimesheetWidget3Block } from '@tc96/blocks/widgets/
 import { TimesheetWidget4 as TimesheetWidget4Block } from '@tc96/blocks/widgets/timesheet-widget/timesheet-widget-4'
 import { useState } from 'react'
 import { fn } from 'storybook/test'
-import { timesheetWidget1PtBr } from './fixtures/timesheet-widget-1-texts.ts'
 import { timesheetWidget1Args } from './fixtures/timesheet-widget-1.ts'
-import { timesheetWidget2PtBr } from './fixtures/timesheet-widget-2-texts.ts'
 import { timesheetWidget2Args } from './fixtures/timesheet-widget-2.ts'
-import { timesheetWidget3PtBr } from './fixtures/timesheet-widget-3-texts.ts'
 import { timesheetWidget3Args } from './fixtures/timesheet-widget-3.ts'
-import { timesheetWidget4PtBr } from './fixtures/timesheet-widget-4-texts.ts'
 import { timesheetWidget4Args } from './fixtures/timesheet-widget-4.ts'
+import {
+  timesheetWidget1Labels,
+  timesheetWidget2Labels,
+  timesheetWidget3Labels,
+  timesheetWidget4Labels,
+} from '@tc96/locales/pt-BR/blocks/widgets/timesheet-widget'
 
 const meta = {
   component: TimesheetWidget1Block,
@@ -50,7 +52,7 @@ export const TimesheetWidget1: StoryObj<typeof TimesheetWidget1Block> = {
     return (
       <div className="mx-auto w-full max-w-md">
         <TimesheetWidget1Block
-          {...timesheetWidget1PtBr}
+          labels={timesheetWidget1Labels}
           {...args}
           entries={weekStart === args.weekStart ? entries : []}
           onEntryAdd={(entry) => {
@@ -116,7 +118,7 @@ export const TimesheetWidget2: StoryObj<typeof TimesheetWidget2Block> = {
     return (
       <div className="mx-auto w-full max-w-5xl">
         <TimesheetWidget2Block
-          {...timesheetWidget2PtBr}
+          labels={timesheetWidget2Labels}
           {...args}
           activities={activities}
           onMinutesChange={(change) => {
@@ -172,7 +174,7 @@ export const TimesheetWidget3: StoryObj<typeof TimesheetWidget3Block> = {
     return (
       <div className="mx-auto w-full max-w-xs">
         <TimesheetWidget3Block
-          {...timesheetWidget3PtBr}
+          labels={timesheetWidget3Labels}
           {...args}
           days={days}
           onLog={(minutes) => {
@@ -202,7 +204,7 @@ export const TimesheetWidget4: StoryObj<typeof TimesheetWidget4Block> = {
     const [startedAt, setStartedAt] = useState(args.startedAt)
     return (
       <TimesheetWidget4Block
-        {...timesheetWidget4PtBr}
+        labels={timesheetWidget4Labels}
         {...args}
         onTimerStart={() => {
           args.onTimerStart()

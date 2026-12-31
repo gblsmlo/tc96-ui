@@ -1,3 +1,4 @@
+import { useLocaleTag } from '@tc96/primitives/lib/locale'
 import {
   AlertDialog,
   AlertDialogClose,
@@ -46,7 +47,7 @@ export function ContentEditor1({
   defaultValue,
   description,
   labels: labelsProp,
-  locale,
+  locale: localeProp,
   onChange,
   onClear,
   onCopy,
@@ -57,6 +58,7 @@ export function ContentEditor1({
   saveDelay = 800,
   status,
 }: Readonly<ContentEditor1Props>) {
+  const locale = useLocaleTag(localeProp)
   const labels = resolveContentEditor1Labels(labelsProp)
   const editor = useRichTextEditor({
     features,

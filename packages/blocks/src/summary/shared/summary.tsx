@@ -1,3 +1,4 @@
+import { useLocaleFormat } from '@tc96/primitives/lib/locale'
 import { calendarDateKey } from '@tc96/core/helpers/calendar-date'
 import {
   formatRelativeTime,
@@ -72,7 +73,7 @@ function writeText(text: SummaryText, count: number, written: string): string {
 export function Summary<S extends SummaryDefinition>({
   className,
   error = false,
-  format,
+  format: formatProp,
   now: nowProp,
   onRetry,
   pending = false,
@@ -81,11 +82,12 @@ export function Summary<S extends SummaryDefinition>({
   value,
   ...props
 }: Readonly<SummaryProps<S>>): ReactElement {
+  const format = useLocaleFormat(formatProp)
   const [mountedAt] = useState(() => new Date())
   const now = nowProp ?? mountedAt
   const timeZone = resolveTimeZone(timeZoneProp)
   const today = toZonedDateTime(now, timeZone).date
-  const locale = format?.locale ? { locale: format.locale } : {}
+  const locale = { locale: format.locale }
   const labels = { ...schema.labels, title: schema.title }
 
   const numberFormats: Record<SummaryNumberFormat, AmountFormatOptions> = {
@@ -102,7 +104,7 @@ export function Summary<S extends SummaryDefinition>({
       const instant = parseIsoDate(content)
       if (!instant) return content
       return caption.format === 'relativeTime'
-        ? formatRelativeTime(instant, now, format?.locale)
+        ? formatRelativeTime(instant, now, format.locale)
         : dayTime(instant, today, { ...locale, timeZone })
     }
     const kind =

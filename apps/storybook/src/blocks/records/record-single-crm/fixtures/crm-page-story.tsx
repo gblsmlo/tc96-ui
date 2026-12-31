@@ -9,8 +9,6 @@ import {
 } from '@tc96/blocks/records/record-single'
 import { CrmWidget9 } from '@tc96/blocks/widgets/crm-widget/crm-widget-9'
 import { StatefulCrmWidget8 } from '../../../widgets/crm-widget/fixtures/crm-widget-8-story.tsx'
-import { crmWidget8PtBr } from '../../../widgets/crm-widget/fixtures/crm-widget-8-texts.ts'
-import { crmWidget9PtBr } from '../../../widgets/crm-widget/fixtures/crm-widget-9-texts.ts'
 import {
   type PageArgs,
   RecordSingleCanvas,
@@ -18,6 +16,10 @@ import {
 import type { CrmPage } from './crm-page-api.ts'
 import { crm4Stages } from './record-single-crm-4.ts'
 import { useCrmPage } from './use-crm-page.ts'
+import {
+  crmWidget9Labels,
+  crmWidget8Labels,
+} from '@tc96/locales/pt-BR/blocks/widgets/crm-widget'
 
 function Relationship({
   onAction,
@@ -34,7 +36,7 @@ function Relationship({
     <StatefulCrmWidget8
       actionIcon={<PlusIcon />}
       labels={{
-        ...crmWidget8PtBr.labels,
+        ...crmWidget8Labels,
         action: 'Nova oportunidade',
         chart: 'Interações por semana',
       }}
@@ -138,7 +140,7 @@ export function StoredOpportunityPage(args: Readonly<RecordSingleCrm4Props>) {
         },
         summary: (
           <CrmWidget9
-            {...crmWidget9PtBr}
+            labels={crmWidget9Labels}
             onAdvance={(stage) =>
               void change({ properties: { ...page?.properties, stage } })
             }

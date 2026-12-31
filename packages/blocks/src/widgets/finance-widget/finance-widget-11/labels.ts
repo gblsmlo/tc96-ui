@@ -1,9 +1,6 @@
 import type { FinanceWidget11Labels } from './types'
 
-export const defaultFinanceWidget11Labels: Omit<
-  FinanceWidget11Labels,
-  'errorDescription' | 'retry'
-> = {
+export const defaultFinanceWidget11Labels: FinanceWidget11Labels = {
   errorTitle: 'Could not load what is free',
   loading: 'Loading what is free',
   over: 'Passed by {amount}',

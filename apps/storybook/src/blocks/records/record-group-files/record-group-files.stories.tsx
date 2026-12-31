@@ -4,10 +4,10 @@ import {
   recordGroupFiles1Schema,
 } from '@tc96/blocks/records/record-group'
 import { fn } from 'storybook/test'
-import { toPtBr } from '../../../config/translate.ts'
 import { personDocuments } from '../shared/record-group/record-group-values.ts'
 import { inRecordGroupCanvas } from '../shared/record-group-canvas.tsx'
-import { recordGroupLabels } from '../shared/record-group-texts.ts'
+import { withTexts } from '@tc96/core/texts'
+import { recordGroupFiles1Texts } from '@tc96/locales/pt-BR/blocks/records/record-group-files'
 
 const meta = {
   argTypes: {
@@ -25,11 +25,10 @@ export default meta
 
 export const RecordGroupFiles1: StoryObj<typeof RecordGroupFiles1Block> = {
   args: {
-    labels: recordGroupLabels,
     locale: 'pt-BR',
     onAdd: fn(),
     onItemOpen: fn(),
-    schema: toPtBr(recordGroupFiles1Schema),
+    schema: withTexts(recordGroupFiles1Schema, recordGroupFiles1Texts),
     value: personDocuments,
     variant: 'card',
   },

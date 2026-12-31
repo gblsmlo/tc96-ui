@@ -1,5 +1,6 @@
 'use client'
 
+import { useLocaleTag } from '@tc96/primitives/lib/locale'
 import { RecordDialogForm } from '@tc96/patterns/record-dialog/composition/record-dialog/record-dialog-form'
 import type { RecordDialogDefinition } from '@tc96/patterns/record-dialog/core'
 import { visibilityIcons } from '@tc96/primitives/lib/vocabulary'
@@ -15,11 +16,12 @@ export function RecordDialogTasks1<
   S extends RecordDialogDefinition = TaskRecordDialogSchema,
 >({
   displayLabels,
-  locale = 'en-US',
+  locale: localeProp,
   schema,
-  titleAncestor = 'Tasks',
+  titleAncestor,
   ...props
 }: Readonly<RecordDialogTasks1Props<S>>) {
+  const locale = useLocaleTag(localeProp)
   return (
     <RecordDialogForm
       {...props}

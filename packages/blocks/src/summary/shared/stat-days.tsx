@@ -1,3 +1,4 @@
+import { useLocaleTag } from '@tc96/primitives/lib/locale'
 import { parseCalendarDateKey } from '@tc96/core/helpers/calendar-date'
 import { formatDate } from '@tc96/core/helpers/date'
 import { cn } from '@tc96/utils'
@@ -11,13 +12,14 @@ export interface StatDay {
 
 export function StatDays({
   days,
-  locale,
+  locale: localeProp,
   today,
 }: Readonly<{
   days: readonly StatDay[]
   locale?: string | undefined
   today: string
 }>) {
+  const locale = useLocaleTag(localeProp)
   return (
     <ol className="m-0 flex h-12 list-none gap-1.5 p-0">
       {days.map((day) => {

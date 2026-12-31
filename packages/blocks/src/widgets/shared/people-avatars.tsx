@@ -1,3 +1,5 @@
+import { usePatternTexts } from '@tc96/patterns/locale/use-pattern-texts'
+import { defaultWidgetTexts } from '@tc96/patterns/widgets/lib/texts'
 import {
   Avatar,
   AvatarFallback,
@@ -12,7 +14,7 @@ import type { WidgetPerson } from './types'
 
 /** Overlapping avatars of the people, with a `+N` named after the ones past `max`. */
 export function PeopleAvatars({
-  'aria-label': ariaLabel = 'People',
+  'aria-label': ariaLabel,
   className,
   max = 3,
   people,
@@ -29,12 +31,13 @@ export function PeopleAvatars({
   /** Size of every avatar and of the `+N`. */
   size?: AvatarSize
 }>): ReactElement {
+  const texts = usePatternTexts('widgets', defaultWidgetTexts)
   const shown = people.slice(0, max)
   const hidden = people.slice(max)
 
   return (
     <AvatarGroup
-      aria-label={ariaLabel}
+      aria-label={ariaLabel ?? texts.people}
       className={className}
       role="group"
       size={size}

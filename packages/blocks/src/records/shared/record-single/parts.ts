@@ -1,14 +1,9 @@
 import type { ActivityIconMap } from '@tc96/patterns/activity/core'
 import type { RecordGroupViewProps } from '@tc96/patterns/record-group/core'
 import type { RecordPropertiesProps } from '@tc96/patterns/record-properties/core'
-import {
-  defaultRecordPropertiesLocale,
-  resolveRecordPropertiesDisplayLabels,
-} from '../record-properties/labels'
 import { fittedProperties } from '../record-properties/fitted-properties'
 import { recordGroupIcons } from '../record-group/icons'
 import type { RecordGroupActivityProps } from '../record-group/record-group-activity'
-import { defaultRecordSingleGroupLabels } from './labels'
 import type {
   RecordSingleGroupIdOf,
   RecordSingleGroupsValue,
@@ -41,7 +36,7 @@ export function recordSingleParts<
   const {
     addableGroups,
     labels: texts,
-    locale = defaultRecordPropertiesLocale,
+    locale,
     onActivityEntryRead,
     onAdd,
     onGroupsChange,
@@ -55,12 +50,8 @@ export function recordSingleParts<
   } = page
   const groups =
     (pending ? undefined : page.groups) ?? ({} as RecordSingleGroupsValue<S>)
-  const displayLabels = {
-    ...page.displayLabels,
-    ...resolveRecordPropertiesDisplayLabels(page.displayLabels),
-  }
   const icons = { ...recordGroupIcons, ...page.icons }
-  const labels = { ...defaultRecordSingleGroupLabels, ...page.groupLabels }
+  const { displayLabels, groupLabels: labels } = page
 
   const shell = {
     'aria-label': pending ? undefined : title,
@@ -83,7 +74,7 @@ export function recordSingleParts<
   }
 
   const attention = {
-    actionsLabel: labels.itemActions,
+    actionsLabel: labels?.itemActions,
     icons,
     items: pending ? [] : (page.attention ?? []),
     labels: texts,
@@ -91,7 +82,7 @@ export function recordSingleParts<
     onSelect: page.onAttentionSelect,
   }
 
-  const feed: RecordGroupActivityProps<S['activity']> & { locale: string } = {
+  const feed: RecordGroupActivityProps<S['activity']> = {
     collapsible: true,
     defaultOpen: false,
     entries: pending ? [] : (page.activities ?? []),
@@ -124,7 +115,6 @@ export function recordSingleParts<
     copyText: page.propertyCopyText,
     displayLabels,
     icons,
-    labels: { loadingValue: () => labels.loading },
     loading: pending,
     locale,
     onValueChange: page.onPropertiesChange,

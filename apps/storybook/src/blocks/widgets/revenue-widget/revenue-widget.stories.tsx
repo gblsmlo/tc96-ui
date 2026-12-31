@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { RevenueWidget1 as RevenueWidget1Block } from '@tc96/blocks/widgets/revenue-widget/revenue-widget-1'
 import { fn } from 'storybook/test'
-import { revenueWidget1PtBr } from './fixtures/revenue-widget-1-texts.ts'
 import { entries } from './fixtures/revenue-widget-1.ts'
+import { revenueWidget1Labels } from '@tc96/locales/pt-BR/blocks/widgets/revenue-widget'
 
 const meta = {
   component: RevenueWidget1Block,
@@ -28,6 +28,10 @@ export const RevenueWidget1: StoryObj<typeof RevenueWidget1Block> = {
   },
   name: 'RevenueWidget1',
   render: (args) => (
-    <RevenueWidget1Block {...revenueWidget1PtBr} locale="pt-BR" {...args} />
+    <RevenueWidget1Block
+      labels={revenueWidget1Labels}
+      locale="pt-BR"
+      {...args}
+    />
   ),
 }

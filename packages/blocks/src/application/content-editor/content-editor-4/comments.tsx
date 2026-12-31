@@ -1,5 +1,6 @@
 'use client'
 
+import { useLocaleTag } from '@tc96/primitives/lib/locale'
 import { ChatCenteredDotsIcon } from '@phosphor-icons/react'
 import { getCommentKey, getCommentKeyId, isCommentKey } from '@platejs/comment'
 import { CommentPlugin } from '@platejs/comment/react'
@@ -123,7 +124,7 @@ export function useCommentsController({
   doc,
   editor,
   labels,
-  locale,
+  locale: localeProp,
   now,
   onCommentsChange,
   user,
@@ -136,6 +137,7 @@ export function useCommentsController({
   onCommentsChange?: (threads: ContentEditor4Thread[]) => void
   user: ContentEditor4User
 }>) {
+  const locale = useLocaleTag(localeProp)
   const [threads, setThreads] = useState<ContentEditor4Thread[]>([])
   const [popover, setPopover] = useState<PopoverState>(null)
   const counter = useRef(0)

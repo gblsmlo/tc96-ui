@@ -1,3 +1,4 @@
+import { useLocaleTag } from '@tc96/primitives/lib/locale'
 import { ChatCircleIcon, DotsThreeIcon } from '@phosphor-icons/react'
 import { formatDate, parseIsoDate } from '@tc96/core/helpers/date'
 import { RecordGroupActionMenu } from '@tc96/patterns/record-group/composition/record-group-action-menu/record-group-action-menu'
@@ -22,7 +23,7 @@ export function ChatHistory({
   conversations,
   error = false,
   labels,
-  locale,
+  locale: localeProp,
   onConversationAction,
   onRetry,
   pending = false,
@@ -30,6 +31,7 @@ export function ChatHistory({
   timeZone,
   title,
 }: Readonly<ChatHistoryProps>): ReactElement | null {
+  const locale = useLocaleTag(localeProp)
   if (pending) return <ChatHistorySkeleton label={labels.loading} />
   if (error) return <ChatLoadError labels={labels} onRetry={onRetry} />
   if (conversations.length === 0) return null

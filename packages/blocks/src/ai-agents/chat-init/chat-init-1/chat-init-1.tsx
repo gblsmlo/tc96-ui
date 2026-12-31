@@ -1,5 +1,6 @@
 'use client'
 
+import { useLocaleTag } from '@tc96/primitives/lib/locale'
 import type { ComposerValue } from '@tc96/patterns/composer/composer'
 import { List } from '@tc96/patterns/list/composition/list/list'
 import { cn } from '@tc96/utils'
@@ -22,7 +23,7 @@ export function ChatInit1({
   conversations,
   error = false,
   labels: labelsOverride,
-  locale,
+  locale: localeProp,
   onConversationAction,
   onRetry,
   onSend,
@@ -33,6 +34,7 @@ export function ChatInit1({
   timeZone,
   ...composerOptions
 }: Readonly<ChatInit1Props>): ReactElement {
+  const locale = useLocaleTag(localeProp)
   const labels = { ...defaultChatInit1Labels, ...labelsOverride }
   const titleId = useId()
   const [draft, setDraft] = useState<ComposerValue>([])

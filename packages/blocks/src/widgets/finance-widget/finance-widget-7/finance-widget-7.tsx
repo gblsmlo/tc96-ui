@@ -1,3 +1,4 @@
+import { useLocaleTag } from '@tc96/primitives/lib/locale'
 import { FunnelSimpleIcon } from '@phosphor-icons/react'
 import { Badge } from '@tc96/primitives/badge'
 import { StatusBadge } from '@tc96/patterns/status-badge/components/status-badge'
@@ -53,11 +54,12 @@ export function FinanceWidget7({
   className,
   currency = 'BRL',
   labels: labelsProp,
-  locale = 'en-US',
+  locale: localeProp,
   movers,
   onStatusFilterChange,
   statusFilter = [],
 }: Readonly<FinanceWidget7Props>) {
+  const locale = useLocaleTag(localeProp)
   const labels = { ...defaultFinanceWidget7Labels, ...labelsProp }
   const filtered = statusFilter.length > 0
   const loadState = widgetLoadState({

@@ -1,3 +1,4 @@
+import { useLocaleTag } from '@tc96/primitives/lib/locale'
 import { CheckIcon, XIcon } from '@phosphor-icons/react'
 import { Avatar, AvatarFallback } from '@tc96/primitives/avatar'
 import { Badge } from '@tc96/primitives/badge'
@@ -51,12 +52,16 @@ export function SuggestionReviewList({
   changes,
   className,
   labels,
-  locale,
-  formatTime = (date) => formatDate(date, 'dateTimeNumeric', { locale }),
+  locale: localeProp,
+  formatTime: formatTimeProp,
   onAccept,
   onReject,
   onSelect,
 }: Readonly<SuggestionReviewListProps>): ReactElement {
+  const locale = useLocaleTag(localeProp)
+  const formatTime =
+    formatTimeProp ??
+    ((date: Date) => formatDate(date, 'dateTimeNumeric', { locale }))
   if (changes.length === 0)
     return (
       <p

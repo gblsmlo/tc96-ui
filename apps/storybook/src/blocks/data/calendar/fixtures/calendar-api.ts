@@ -5,7 +5,6 @@ import type {
 import { calendarDateKey } from '@tc96/core/helpers/calendar-date'
 import { toZonedDateTime } from '@tc96/core/helpers/zoned-date-time'
 import type { CollectionResource } from '../../shared/collection-resource.ts'
-import { calendar1DefinitionPtBr } from './calendar-1-definition-texts.ts'
 import { rescheduleRefusal } from './calendar-1-server.ts'
 import {
   calendarTimeZone,
@@ -13,6 +12,9 @@ import {
   entriesBetween,
   owners,
 } from './calendar-1.ts'
+import { calendar1Definition } from '@tc96/blocks/data/calendar/calendar-1'
+import { withTexts } from '@tc96/core/texts'
+import { calendar1Texts } from '@tc96/locales/pt-BR/blocks/data/calendar'
 
 type SentReschedule = Omit<CalendarReschedule, 'end' | 'start'> & {
   readonly end: Date | string | null
@@ -30,7 +32,7 @@ const rescheduleOf = (payload: unknown): CalendarReschedule => {
 }
 
 export const calendarResource: CollectionResource<CalendarEntry> = {
-  definition: calendar1DefinitionPtBr,
+  definition: withTexts(calendar1Definition, calendar1Texts),
   events: ['reschedule'],
   fields: {
     day: ({ start }) =>

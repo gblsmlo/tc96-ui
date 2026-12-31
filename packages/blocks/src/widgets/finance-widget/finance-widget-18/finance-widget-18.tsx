@@ -1,5 +1,6 @@
 'use client'
 
+import { useLocaleFormat } from '@tc96/primitives/lib/locale'
 import { parseCalendarDateKey } from '@tc96/core/helpers/calendar-date'
 import { formatDate } from '@tc96/core/helpers/date'
 import {
@@ -49,7 +50,7 @@ export function FinanceWidget18({
   className,
   days,
   error,
-  format,
+  format: formatProp,
   labels: labelsProp,
   month,
   onMonthChange,
@@ -60,11 +61,12 @@ export function FinanceWidget18({
   weekStartsOn = 0,
   ...props
 }: Readonly<FinanceWidget18Props>): ReactElement {
+  const format = useLocaleFormat(formatProp)
   const labels = { ...defaultFinanceWidget18Labels, ...labelsProp }
   const titleId = useId()
   const [picked, setPicked] = useState<string | null>(null)
 
-  const dateOptions = format?.locale ? { locale: format.locale } : {}
+  const dateOptions = { locale: format.locale }
   const amountFormat: AmountFormatOptions = {
     maximumFractionDigits: 0,
     ...format,

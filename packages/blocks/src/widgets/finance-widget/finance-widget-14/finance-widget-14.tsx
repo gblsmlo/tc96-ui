@@ -1,3 +1,4 @@
+import { useLocaleFormat } from '@tc96/primitives/lib/locale'
 import { ArrowRightIcon } from '@phosphor-icons/react'
 import { formatAmount } from '@tc96/core/helpers/format'
 import { Widget } from '@tc96/patterns/widgets/shared/widget'
@@ -17,7 +18,7 @@ import type { FinanceWidget14Props } from './types'
 export function FinanceWidget14({
   action,
   error,
-  format,
+  format: formatProp,
   labels: labelsProp,
   onRetry,
   onSettle,
@@ -26,6 +27,7 @@ export function FinanceWidget14({
   title,
   ...props
 }: Readonly<FinanceWidget14Props>): ReactElement {
+  const format = useLocaleFormat(formatProp)
   const labels = { ...defaultFinanceWidget14Labels, ...labelsProp }
   const written = (amount: number) =>
     formatAmount(amount, { maximumFractionDigits: 0, ...format })

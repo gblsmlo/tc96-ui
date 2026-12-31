@@ -21,6 +21,7 @@ import type {
   FlowLogEntry,
   FlowStepStats,
 } from '@tc96/patterns/flow/inspector/core'
+import { usePatternTexts } from '@tc96/patterns/locale/use-pattern-texts'
 import { defaultFlowRunCardLabels } from '@tc96/patterns/flow/step-library/core'
 import { type ReactElement, type ReactNode, useId } from 'react'
 import { StepForm } from './step-form'
@@ -82,6 +83,7 @@ export function FlowStepInspector({
   variant,
 }: Readonly<FlowStepInspectorProps>): ReactElement {
   const formId = useId()
+  const runCardTexts = usePatternTexts('flowRunCard', defaultFlowRunCardLabels)
   const { closeInspector, mode, setMode } = state
   const creating = mode === 'create'
   const open = state.inspectorOpen && (creating || step !== undefined)
@@ -114,7 +116,7 @@ export function FlowStepInspector({
         }
 
   const runStatuses = {
-    ...defaultFlowRunCardLabels.statuses,
+    ...runCardTexts.statuses,
     ...labels.runCard?.statuses,
   }
   const details: FlowInspectorDetail[] = [

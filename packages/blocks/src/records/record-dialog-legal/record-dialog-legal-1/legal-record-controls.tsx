@@ -1,4 +1,3 @@
-import { defaultPropertyLabels } from '@tc96/patterns/properties/core'
 import { PersonProperty } from '@tc96/patterns/properties/display/person/person-property'
 import { SelectProperty } from '@tc96/patterns/properties/display/select/select-property'
 import { TextProperty } from '@tc96/patterns/properties/display/text/text-property'
@@ -92,7 +91,7 @@ export function LegalRecordControl({
     <TextProperty
       ariaLabel={text.label}
       editing="inline"
-      labels={{ ...defaultPropertyLabels.text, fallback: text.fallback }}
+      labels={{ fallback: text.fallback }}
       onCommit={(next) =>
         onChange(row.mask && next ? formatLegalRecordNumber(next) : next)
       }

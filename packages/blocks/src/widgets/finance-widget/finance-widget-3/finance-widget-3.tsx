@@ -1,3 +1,4 @@
+import { useLocaleFormat } from '@tc96/primitives/lib/locale'
 import { formatAmount } from '@tc96/core/helpers/format'
 import type { ReactElement } from 'react'
 import { Amount } from '@tc96/patterns/widgets/shared/amount'
@@ -23,7 +24,7 @@ export function FinanceWidget3({
   className,
   error,
   expand,
-  format,
+  format: formatProp,
   labels: labelsProp,
   onRetry,
   pending,
@@ -31,6 +32,7 @@ export function FinanceWidget3({
   title,
   ...props
 }: Readonly<FinanceWidget3Props>): ReactElement {
+  const format = useLocaleFormat(formatProp)
   const labels = { ...defaultFinanceWidget3Labels, ...labelsProp }
   const total = statuses.reduce((sum, status) => sum + status.value, 0)
 
@@ -53,7 +55,7 @@ export function FinanceWidget3({
         dimFraction
         label={labels.total}
         value={total}
-        {...(format ? { format } : {})}
+        format={format}
       />
       <ShareBar
         segments={statuses.map((status) => ({
@@ -62,7 +64,7 @@ export function FinanceWidget3({
           label: status.label,
           value: status.value,
         }))}
-        {...(format?.locale ? { locale: format.locale } : {})}
+        locale={format.locale}
       />
       <ExpandableList items={statuses} {...expand}>
         {(shown) => (

@@ -4,9 +4,11 @@ import { ResetPassword2 as ResetPassword2Block } from '@tc96/blocks/auth/reset-p
 import { ResetPassword6 as ResetPassword6Block } from '@tc96/blocks/auth/reset-password/reset-password-6'
 import { fn } from 'storybook/test'
 import { authLogo, gradientMedia } from '../fixtures/auth-data'
-import { resetPassword1PtBr } from './fixtures/reset-password-1-texts.ts'
-import { resetPassword2PtBr } from './fixtures/reset-password-2-texts.ts'
-import { resetPassword6PtBr } from './fixtures/reset-password-6-texts.ts'
+import {
+  resetPassword2Labels,
+  resetPassword6Labels,
+  resetPassword1Labels,
+} from '@tc96/locales/pt-BR/blocks/auth/reset-password'
 
 const meta = {
   args: {
@@ -30,7 +32,7 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 export const ResetPassword1: Story = {
-  args: { ...resetPassword1PtBr },
+  args: { labels: resetPassword1Labels },
   name: 'ResetPassword1',
 }
 
@@ -39,7 +41,7 @@ export const ResetPassword2: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
     <ResetPassword2Block
-      {...resetPassword2PtBr}
+      labels={resetPassword2Labels}
       expiresIn={581}
       loginHref="/login"
       logo={authLogo}
@@ -56,7 +58,7 @@ export const ResetPassword6: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
     <ResetPassword6Block
-      {...resetPassword6PtBr}
+      labels={resetPassword6Labels}
       loginHref="/login"
       logo={authLogo}
       media={gradientMedia}

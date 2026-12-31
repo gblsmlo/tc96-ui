@@ -1,5 +1,6 @@
 'use client'
 
+import { useLocaleTag } from '@tc96/primitives/lib/locale'
 import {
   type CalendarDate,
   calendarDateKey,
@@ -19,10 +20,7 @@ import type {
   CollectionProps,
 } from '@tc96/patterns/collection/parts'
 import { type ReactNode, useMemo, useState } from 'react'
-import {
-  defaultDataCollectionLocale,
-  defaultDataCollectionTimeZone,
-} from '../../shared/collection/labels'
+import { defaultDataCollectionTimeZone } from '../../shared/collection/labels'
 import { orderByGroup } from '../../shared/collection/order-by-group'
 import { useControllable } from '../../shared/collection/use-controllable'
 import { calendar1Definition } from './calendar-1-definition'
@@ -95,7 +93,7 @@ export function Calendar1<
     catalogs,
     defaultState,
     definition,
-    locale = defaultDataCollectionLocale,
+    locale: localeProp,
     now,
     onAction,
     onAnchorChange,
@@ -111,6 +109,7 @@ export function Calendar1<
     weekStartsOn = 1,
     ...rest
   } = props as unknown as Calendar1Props<typeof calendar1Definition>
+  const locale = useLocaleTag(localeProp)
   const activeDefinition = definition ?? calendar1Definition
   const { texts } = activeDefinition
   const [shownState, setShownState] = useState(() => ({
