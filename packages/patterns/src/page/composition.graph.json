@@ -14,6 +14,14 @@
       "from": "@tc96/patterns"
     },
     {
+      "id": "PageFrameGrid",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "PageFrameGridItem",
+      "from": "@tc96/patterns"
+    },
+    {
       "id": "Stack",
       "from": "@tc96/primitives/stack"
     }
@@ -30,6 +38,18 @@
       "child": "SingleShellSections",
       "slot": "children",
       "cardinality": "one"
+    },
+    {
+      "parent": "PageFrame",
+      "child": "PageFrameGrid",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "PageFrameGrid",
+      "child": "PageFrameGridItem",
+      "slot": "children",
+      "cardinality": "many"
     },
     {
       "parent": "PageFrame",
