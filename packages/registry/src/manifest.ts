@@ -80,13 +80,6 @@ export type ItemName = PatternName | BlockName
 /** Items installed together with an item, because a block may not import another block. */
 export const itemCompanions: Partial<Record<ItemName, ItemName[]>> = {
   'calendar-1': ['record-dialog-calendar-1'],
-  'chat-conversation-2': ['chat-init-4'],
-  'chat-init-1': ['chat-conversation-1'],
-  'chat-init-2': ['chat-conversation-1'],
-  'chat-init-3': ['chat-conversation-1'],
-  'chat-init-4': ['chat-conversation-1'],
-  'chat-init-5': ['chat-conversation-1'],
-  'chat-init-6': ['chat-conversation-1'],
   'finance-1': [
     'record-dialog-finance-1',
     'record-dialog-finance-2',
@@ -140,8 +133,6 @@ export const replacedItems: Record<string, BlockName[]> = {
   finance: ['finance-1', 'finance-2', 'finance-3', 'finance-4', 'finance-5'],
   'document-1': ['documents-1'],
   'document-2': ['documents-2'],
-  'ai-chat-1': ['chat-conversation-1'],
-  'chat-1': ['chat-conversation-1'],
   'card-5': ['shortcuts-1'],
   'card-6': ['jobs-1'],
   'card-7': ['crm-widget-5'],

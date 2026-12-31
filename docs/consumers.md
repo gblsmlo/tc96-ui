@@ -97,7 +97,7 @@ The `blocks` alias only needs to resolve when you install a block. When `helpers
 
 ## Blocks
 
-170 blocks, delivered in two ways.
+167 blocks, delivered in two ways.
 
 ### From the package
 
@@ -216,10 +216,8 @@ Import them by kind, whatever the subject: `import { RecordDialogFinance8, Recor
 - `legal-1` Lawsuits And Cases · `legal-2` Legal Deadlines · `legal-3` Court Publications · `legal-4` Court Monitoring · `legal-5` Legal Contracts · `legal-6` Legal Fees · `legal-7` Legal Clients
 - `tasks-1` Task Table And Board · `tasks-2` Task List And Board
 
-### AI & Agents (9)
+### AI & Agents (6)
 
-- `agent-teams-1` Agent Teams
-- `chat-conversation-1` Copilot Conversation · `chat-conversation-2` Copilot Conversation With Chats
 - `chat-init-1` Chat Home · `chat-init-2` Chat Start · `chat-init-3` Chat Start With Actions · `chat-init-4` Chat Start With History · `chat-init-5` Chat Start With Inbox · `chat-init-6` Legal Chat Start With Deadlines
 
 The numbers are those of the current version; `tc96 --help` lists the items of the one you run. Looking for an older name? See [Block names that changed](./migrate-to-package.md#10-block-names-that-changed).

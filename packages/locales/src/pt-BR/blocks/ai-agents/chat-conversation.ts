@@ -1,11 +1,8 @@
-import type { ChatConversation1Labels } from '@tc96/blocks/ai-agents/chat-conversation/chat-conversation-1/types'
-import type { ChatConversation2Labels } from '@tc96/blocks/ai-agents/chat-conversation/chat-conversation-2/types'
-
-export const chatConversation1Labels: ChatConversation1Labels = {
+export const chatConversation1Labels = {
   assistant: 'Assistente',
   attach: 'Anexar contexto',
   chips: 'Contexto anexado',
-  code: (language) => `Código ${language}`,
+  code: (language: string) => `Código ${language}`,
   conversation: 'Conversa com o assistente',
   copy: 'Copiar resposta',
   copyCode: 'Copiar código',
@@ -18,15 +15,15 @@ export const chatConversation1Labels: ChatConversation1Labels = {
   like: 'Boa resposta',
   listening: 'Ouvindo',
   loading: 'Carregando conversa',
-  messageActions: (author) => `Ações da resposta de ${author}`,
+  messageActions: (author: string) => `Ações da resposta de ${author}`,
   microphone: 'Ditado por voz',
   model: 'Modelo',
   prompt: 'Mensagem para o assistente',
   promptPlaceholder: 'Pergunte qualquer coisa',
   regenerate: 'Gerar de novo',
-  removeChip: (label) => `Remover ${label}`,
+  removeChip: (label: string) => `Remover ${label}`,
   retry: 'Tentar novamente',
-  run: (steps, seconds) =>
+  run: (steps: number, seconds: number) =>
     `Executou ${steps} ${steps === 1 ? 'etapa' : 'etapas'} em ${seconds} s`,
   send: 'Enviar',
   sources: 'Fontes',
@@ -39,9 +36,9 @@ export const chatConversation1Labels: ChatConversation1Labels = {
   webSearch: 'Pesquisa na web',
 }
 
-export const chatConversation2Labels: ChatConversation2Labels = {
+export const chatConversation2Labels = {
   ...chatConversation1Labels,
-  chatActions: (title) => `Ações de ${title}`,
+  chatActions: (title: string) => `Ações de ${title}`,
   chats: 'Conversas',
   chatsErrorTitle: 'Não foi possível carregar as suas conversas',
   chatsLoading: 'Carregando conversas',
@@ -51,7 +48,7 @@ export const chatConversation2Labels: ChatConversation2Labels = {
   groupByFolder: 'Pasta',
   groupByNone: 'Nenhum',
   groupByStatus: 'Status',
-  groupSettings: (title) => `Opções de grupo de ${title}`,
+  groupSettings: (title: string) => `Opções de grupo de ${title}`,
   newChat: 'Nova conversa',
   noFolder: 'Sem pasta',
   noStatus: 'Sem status',

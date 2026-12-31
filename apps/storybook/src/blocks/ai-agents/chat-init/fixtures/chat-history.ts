@@ -1,10 +1,10 @@
 import { PencilSimpleIcon, PushPinIcon, TrashIcon } from '@phosphor-icons/react'
-import type {
-  ChatInit4Conversation,
-  ChatInit4ConversationAction,
-} from '@tc96/blocks/ai-agents/chat-init/chat-init-4'
 
-export const historyConversations: ChatInit4Conversation[] = [
+export const homeGreeting = 'Por onde começamos, Marina?'
+
+export const greeting = 'Oi, Marina. O que vamos resolver hoje?'
+
+export const recentConversations = [
   {
     createdAt: '2026-12-26T14:20:00Z',
     href: '#churn',
@@ -91,7 +91,7 @@ export const historyConversations: ChatInit4Conversation[] = [
   },
 ]
 
-export const historyActions: ChatInit4ConversationAction[] = [
+export const conversationActions = [
   { icon: PushPinIcon, id: 'pin', label: 'Fixar' },
   { icon: PencilSimpleIcon, id: 'rename', label: 'Renomear' },
   { destructive: true, icon: TrashIcon, id: 'delete', label: 'Excluir' },

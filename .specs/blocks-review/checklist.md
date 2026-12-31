@@ -1,6 +1,6 @@
 # Revisão dos blocks: checklist
 
-- **Status:** em andamento; grupos 1 e 2 na `main`, menos `finance-widget-18` e `-19`; grupos 3 e 4 na `main`, menos `timesheet-widget`; grupos 13 e 14 na `main`; grupos 10 a 12 na `main`, menos `record-dialog-legal-1`; grupos 6 a 9 prontos; grupos 15 e 17 a 19 em andamento; os outros revistos com o block como referência
+- **Status:** 17 dos 19 grupos revistos com o block como referência. Faltam o 5 (Dashboards), o 16 (Application, demais grupos) e, dentro dos revistos, `finance-widget-18` e `-19`, `timesheet-widget-1` a `-4`, `record-dialog-legal-1` e `content-editor-3` a `-5`
 - **Date:** 2026-12-31
 - **Origin:** pedido do dono em 2026-12-31: revisar os blocks grupo a grupo para remover código escrito à mão e ajustes de `className`, acertar layouts, conferir vocabulário, alinhar decisões e tirar regra de negócio
 - **Rules:** [`docs/foundations/blocks.md`](../../docs/foundations/blocks.md) (`BLOCK-*`), [ADR 0046](../adr/0046-blocks-as-reference.md) e [ADR 0038](../adr/0038-blocks-receive-ready-values.md)
@@ -82,7 +82,7 @@ Peças que já existem, achadas no grupo 1.
 | 15. Application: Content Editor e Flow | 7 | 2 | 134 | - | 1 | ☐ | ☑ | ☑ | ☑ | ☑ | ☐ | ☑ |
 | 16. Application: demais grupos | 9 | 0 | 71 | - | 0 | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ |
 | 17. Auth | 22 | 22 | 115 | - | 2 | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ |
-| 18. AI & Agents | 9 | 6 | 37 | 1 | 0 | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ |
+| 18. AI & Agents | 9 | 6 | 37 | 1 | 0 | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ |
 | 19. Marketing | 4 | 0 | 54 | - | 0 | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ |
 
 "Pontos no código" soma marcação, controle, ajuste e `style`. "Regras de negócio" conta as linhas listadas no grupo; uma linha pode ter mais de um block. "Testes" conta os arquivos de teste do grupo em `packages/blocks`.
@@ -123,6 +123,7 @@ Cada uma é resolvida no primeiro grupo que precisar dela.
 - [ ] Do grupo 17: divisória com texto no meio ("ou continue com", 13 vezes), campo de senha com mostrar e ocultar, lista de requisitos da senha, carrossel de depoimentos, nota em estrelas e `IconFrame` com fundo cheio.
 - [ ] Do grupo 19: `Text` não herda tamanho, não muda de tamanho pela largura e não tem `text-balance`; `Grid` não muda as colunas pela largura; cartão de capa com imagem, sombra e texto por cima (`blog-section-2`).
 - [ ] Do grupo 15: o estado do editor de fluxo, o formulário de um passo, o painel do passo com abas e a confirmação de apagar, que cada app copia da story; `FlowCanvas.onStepAction` não diz qual elemento foi clicado. No editor de texto: o índice de títulos e a barra de tabela.
+- [ ] Do grupo 18: compositor de chat pronto (anexos, conectores, modelo e enviar, 150 linhas repetidas), resposta de um agente com os passos que ele rodou, código e fontes, lista com "ver mais" e um jeito de escrever no `Composer` por código.
 - [ ] Título de cartão que abre o registro, com quatro versões: `agents-2`, `finance-8`, `finance-11` e `agent-teams-1`.
 
 ## Documentos fora de dia
@@ -749,13 +750,13 @@ Ficou em aberto:
 
 Story e entrega:
 
-- [ ] Reescrever as stories como composição, com textos de `@tc96/locales`
-- [ ] Hoje a fixture também monta componente em `chat-conversation`, `chat-init`: deixar só dados
-- [ ] 6 publicados ficam até o app trocar (`chat-init`); os outros 3 saem nesta revisão
+- [x] Reescritas as stories como composição, com textos de `@tc96/locales`, iguais por pixel às de antes em 1280px e 412px
+- [x] As fixtures têm só dados
+- [x] 6 publicados ficam até o app trocar (`chat-init`); os outros 3 saíram do pacote e do catálogo
 
-Regra de negócio:
+Regra de negócio, fora da story (em `chat-init`, ainda no componente):
 
-- [ ] `chat-init-5` e `-6` leem o relógio: [chat-activities.tsx:42](../../packages/blocks/src/ai-agents/chat-init/shared/chat-activities.tsx#L42), [chat-init-6-deadlines.tsx:33](../../packages/blocks/src/ai-agents/chat-init/chat-init-6/chat-init-6-deadlines.tsx#L33). `chat-conversation-2` também: [group-chats.ts:48](../../packages/blocks/src/ai-agents/chat-conversation/chat-conversation-2/group-chats.ts#L48)
+- [x] `chat-init-5` e `-6` leem o relógio: [chat-activities.tsx:42](../../packages/blocks/src/ai-agents/chat-init/shared/chat-activities.tsx#L42), [chat-init-6-deadlines.tsx:33](../../packages/blocks/src/ai-agents/chat-init/chat-init-6/chat-init-6-deadlines.tsx#L33). `chat-conversation-2` também: [group-chats.ts:48](../../packages/blocks/src/ai-agents/chat-conversation/chat-conversation-2/group-chats.ts#L48)
 
 A decidir ou saber antes:
 
@@ -763,15 +764,20 @@ A decidir ou saber antes:
 
 Blocks:
 
-- [ ] `agent-teams-1`: 2 marcações, 1 controle, 2 ajustes
-- [ ] `chat-conversation-1`: 1 marcação
-- [ ] `chat-conversation-2`: 2 marcações, 1 ajuste
-- [ ] `chat-init-1`: 5 marcações, 1 controle
-- [ ] `chat-init-6`: 4 marcações, 2 quebras
-- [ ] pasta `ai-agents/chat-conversation/shared`: 1 marcação, 2 controles, 4 ajustes
-- [ ] pasta `ai-agents/chat-init/shared`: 5 marcações, 1 ajuste, 1 quebra
-- [ ] pasta `ai-agents/shared`: 2 marcações, 2 controles, 1 ajuste
-- [ ] Sem achado na medição: `chat-init-2`, `chat-init-3`, `chat-init-4`, `chat-init-5`
+- [x] `agent-teams-1`: 2 marcações, 1 controle, 2 ajustes
+- [x] `chat-conversation-1`: 1 marcação
+- [x] `chat-conversation-2`: 2 marcações, 1 ajuste
+- [x] `chat-init-1`: 5 marcações, 1 controle
+- [x] `chat-init-6`: 4 marcações, 2 quebras
+- [x] pasta `ai-agents/chat-conversation/shared`: 1 marcação, 2 controles, 4 ajustes
+- [x] pasta `ai-agents/chat-init/shared`: 5 marcações, 1 ajuste, 1 quebra
+- [x] pasta `ai-agents/shared`: 2 marcações, 2 controles, 1 ajuste
+- [x] Sem achado na medição: `chat-init-2`, `chat-init-3`, `chat-init-4`, `chat-init-5`
+
+Ficou em aberto:
+
+- [ ] Copiar e gerar de novo a resposta, "Renomear" e "Fixar" não fazem nada na tela, como antes
+- [ ] Os estados de conversa vazia, digitando, raciocínio, microfone e parar saíram das stories: nenhuma os mostrava
 
 ## 19. Marketing
 

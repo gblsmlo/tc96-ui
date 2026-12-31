@@ -1109,25 +1109,6 @@ export const blockCatalog = {
       'Tasks with their sub-tasks as a list or a board, and a toggle to complete each one.',
     domain: 'tasks',
   },
-  'agent-teams-1': {
-    category: 'ai-agents',
-    title: 'Agent Teams',
-    description:
-      'The teams of AI agents as cards: what each team does, its lead, the other agents with their role and the active runs.',
-    domain: 'agents',
-  },
-  'chat-conversation-1': {
-    category: 'ai-agents',
-    title: 'Copilot Conversation',
-    description:
-      'A conversation with sources and the steps each agent ran, and a composer with context and model.',
-  },
-  'chat-conversation-2': {
-    category: 'ai-agents',
-    title: 'Copilot Conversation With Chats',
-    description:
-      'A page with a conversation and a side panel of the others, pinned or grouped by date, folder or status.',
-  },
   'chat-init-1': {
     category: 'ai-agents',
     title: 'Chat Home',
