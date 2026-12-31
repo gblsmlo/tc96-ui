@@ -1,6 +1,6 @@
 # Revisão dos blocks: checklist
 
-- **Status:** em andamento; grupos 1 e 2 na `main`, menos `finance-widget-18` e `-19`; grupos 3 e 4 na `main`, menos `timesheet-widget`; grupos 13 e 14 prontos; os outros revistos com o block como referência
+- **Status:** em andamento; grupos 1 e 2 na `main`, menos `finance-widget-18` e `-19`; grupos 3 e 4 na `main`, menos `timesheet-widget`; grupos 13 e 14 na `main`; grupos 10 a 12 prontos, menos `record-dialog-legal-1`; os outros revistos com o block como referência
 - **Date:** 2026-12-31
 - **Origin:** pedido do dono em 2026-12-31: revisar os blocks grupo a grupo para remover código escrito à mão e ajustes de `className`, acertar layouts, conferir vocabulário, alinhar decisões e tirar regra de negócio
 - **Rules:** [`docs/foundations/blocks.md`](../../docs/foundations/blocks.md) (`BLOCK-*`), [ADR 0046](../adr/0046-blocks-as-reference.md) e [ADR 0038](../adr/0038-blocks-receive-ready-values.md)
@@ -74,9 +74,9 @@ Peças que já existem, achadas no grupo 1.
 | 7. Data: CRM, Campaigns e Revenue | 8 | 3 | 57 | 5 | 3 | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ |
 | 8. Data: Legal, Documents, Tasks, Projects e Modules | 13 | 11 | 40 | 3 | 5 | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ |
 | 9. Data: Agents, Runtimes, Support, Team, Inbox, Inventory e Calendar | 10 | 1 | 88 | 5 | 7 | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ |
-| 10. Records: Record Dialog | 21 | 21 | 34 | 5 | 11 | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ |
-| 11. Records: Record Group, Record Preview e Record Properties | 20 | 20 | 9 | 1 | 0 | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ |
-| 12. Records: Record Single | 17 | 17 | 5 | 1 | 3 | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ |
+| 10. Records: Record Dialog | 21 | 21 | 34 | 5 | 11 | ☐ | ☑ | ☑ | ☑ | ☑ | ☐ | ☑ |
+| 11. Records: Record Group, Record Preview e Record Properties | 20 | 20 | 9 | 1 | 0 | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ |
+| 12. Records: Record Single | 17 | 17 | 5 | 1 | 3 | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ |
 | 13. Settings: Account, Agent, Workspace, Preference e Security | 25 | 0 | 57 | 1 | 3 | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ |
 | 14. Settings: Catalog, Integration, Module, Notification e Role | 23 | 0 | 37 | - | 0 | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ |
 | 15. Application: Content Editor e Flow | 7 | 2 | 134 | - | 1 | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ |
@@ -118,6 +118,7 @@ Cada uma é resolvida no primeiro grupo que precisar dela.
 - [ ] Mudariam a tela, a decidir: espaço de 20px no lugar dos 16px do `density="medium"` (crm 5 a 7, delivery), moldura de 40px que `IconFrame` não tem (productivity 4), colunas que seguem a janela e não o cartão (gamification 1 e 2).
 - [ ] Do grupo 4, ainda com HTML próprio na story: barras de sete dias, barra dividida em partes e a legenda dela.
 - [ ] Dos grupos 13 e 14, repetidos na story: botão de trocar a foto (3 vezes), menu "…" de uma linha, `Select` com nome e opções em uma linha, logo de um app em `IconFrame` (7 vezes), bolinha das cores de um tema, valor que não se edita alinhado aos `Select` das outras linhas, e uma lista de `SettingsCollapsed` sem divisória. `Grid` só tem colunas iguais e não tem `align`; `TableHead` e `TableCell` não têm `align`.
+- [ ] Dos grupos 10 e 11: campo de comentário e de resposta do `ActivityFeed`, linha de aviso com ícone dentro de um diálogo, prévia de um link e a proporção da capa do `RecordPreview`. Os ícones `task`, `document`, `team`, `campaign`, `objective`, `company`, `moneyIn`, `moneyOut`, `transfer` e outros não estão em `propertyIcons`.
 - [ ] Título de cartão que abre o registro, com quatro versões: `agents-2`, `finance-8`, `finance-11` e `agent-teams-1`.
 
 ## Documentos fora de dia
@@ -455,18 +456,19 @@ Blocks:
 
 Story e entrega:
 
-- [ ] Reescrever as stories como composição, com textos de `@tc96/locales`
+- [x] Reescritas 20 das 21 stories como composição, com textos de `@tc96/locales`, iguais por pixel às de antes em 1280px e 412px
+- [ ] `record-dialog-legal-1` ficou de fora: o PR 1132 redesenha esse diálogo
 - [ ] Todos publicados: os componentes ficam até o app trocar (D10)
-- [ ] Testes que renderizam, a apagar: `records/record-dialog-finance/record-dialog-finance-8.test.tsx`, `records/record-dialog-finance/record-dialog-finance-9.test.tsx`
-- [ ] Testes de conta ou formato, saem com o código que provam: `records/record-dialog-finance/record-dialog-finance-3/alvara-preview.test.ts`, `records/shared/record-dialog/calendar-schedule.test.ts`, `records/shared/record-dialog/campaign-rules.test.ts`, `records/shared/record-dialog/finance-accounts.test.ts`, `records/shared/record-dialog/finance-schema-ui.test.ts`, `records/shared/record-dialog/finance-split.test.ts`, `records/shared/record-dialog/finance-values.test.ts`, `records/shared/record-dialog/note-values.test.ts`, `records/shared/record-dialog/weblink-url.test.ts`
+- [x] Testes que renderizam, apagados: `records/record-dialog-finance/record-dialog-finance-8.test.tsx`, `records/record-dialog-finance/record-dialog-finance-9.test.tsx`
+- [ ] Testes de conta ou formato, ficam enquanto o componente estiver no pacote: `records/record-dialog-finance/record-dialog-finance-3/alvara-preview.test.ts`, `records/shared/record-dialog/calendar-schedule.test.ts`, `records/shared/record-dialog/campaign-rules.test.ts`, `records/shared/record-dialog/finance-accounts.test.ts`, `records/shared/record-dialog/finance-schema-ui.test.ts`, `records/shared/record-dialog/finance-split.test.ts`, `records/shared/record-dialog/finance-values.test.ts`, `records/shared/record-dialog/note-values.test.ts`, `records/shared/record-dialog/weblink-url.test.ts`
 
-Regra de negócio:
+Regra de negócio, fora da story e ainda no componente publicado:
 
-- [ ] `record-dialog-finance-1` exige contrato ou caso na receita, e `-7` exige contas diferentes: [finance-rules.ts:26](../../packages/blocks/src/records/shared/record-dialog/finance-rules.ts#L26)
-- [ ] `record-dialog-finance-1`, `-3`, `-4`, `-6` e `-7` escondem o cartão de crédito da lista de contas: [finance-accounts.ts](../../packages/blocks/src/records/shared/record-dialog/finance-accounts.ts)
-- [ ] `record-dialog-finance-2` trava o reembolso: [record-dialog-finance-2.tsx:60](../../packages/blocks/src/records/record-dialog-finance/record-dialog-finance-2/record-dialog-finance-2.tsx#L60)
-- [ ] `record-dialog-finance-6` separa o sinal do valor: [finance-values.ts:61](../../packages/blocks/src/records/shared/record-dialog/finance-values.ts#L61)
-- [ ] `record-dialog-finance-8` e `-9` dividem a despesa entre as pessoas: [finance-split.ts:6](../../packages/blocks/src/records/shared/record-dialog/finance-split.ts#L6), [record-dialog-finance-9.tsx:42](../../packages/blocks/src/records/record-dialog-finance/record-dialog-finance-9/record-dialog-finance-9.tsx#L42)
+- [x] `record-dialog-finance-1` exige contrato ou caso na receita, e `-7` exige contas diferentes: [finance-rules.ts:26](../../packages/blocks/src/records/shared/record-dialog/finance-rules.ts#L26)
+- [x] `record-dialog-finance-1`, `-3`, `-4`, `-6` e `-7` escondem o cartão de crédito da lista de contas: [finance-accounts.ts](../../packages/blocks/src/records/shared/record-dialog/finance-accounts.ts)
+- [x] `record-dialog-finance-2` trava o reembolso: [record-dialog-finance-2.tsx:60](../../packages/blocks/src/records/record-dialog-finance/record-dialog-finance-2/record-dialog-finance-2.tsx#L60)
+- [x] `record-dialog-finance-6` separa o sinal do valor: [finance-values.ts:61](../../packages/blocks/src/records/shared/record-dialog/finance-values.ts#L61)
+- [x] `record-dialog-finance-8` e `-9` dividem a despesa entre as pessoas: [finance-split.ts:6](../../packages/blocks/src/records/shared/record-dialog/finance-split.ts#L6), [record-dialog-finance-9.tsx:42](../../packages/blocks/src/records/record-dialog-finance/record-dialog-finance-9/record-dialog-finance-9.tsx#L42)
 
 A decidir ou saber antes:
 
@@ -474,11 +476,17 @@ A decidir ou saber antes:
 
 Blocks:
 
-- [ ] `record-dialog-documents-3`: 10 marcações
-- [ ] `record-dialog-finance-8`: 2 marcações
-- [ ] `record-dialog-finance-9`: 3 marcações, 1 `style`
+- [x] `record-dialog-documents-3`: 10 marcações
+- [x] `record-dialog-finance-8`: 2 marcações
+- [x] `record-dialog-finance-9`: 3 marcações, 1 `style`
 - [ ] `record-dialog-legal-1`: 7 marcações, 4 controles, 7 ajustes, 3 quebras
-- [ ] Sem achado na medição: `record-dialog-calendar-1`, `record-dialog-campaigns-1`, `record-dialog-campaigns-2`, `record-dialog-campaigns-3`, `record-dialog-campaigns-4`, `record-dialog-contacts-1`, `record-dialog-documents-1`, `record-dialog-documents-2`, `record-dialog-finance-1`, `record-dialog-finance-2`, `record-dialog-finance-3`, `record-dialog-finance-4`, `record-dialog-finance-5`, `record-dialog-finance-6`, `record-dialog-finance-7`, `record-dialog-leads-1`, `record-dialog-tasks-1`
+- [x] Sem achado na medição: `record-dialog-calendar-1`, `record-dialog-campaigns-1`, `record-dialog-campaigns-2`, `record-dialog-campaigns-3`, `record-dialog-campaigns-4`, `record-dialog-contacts-1`, `record-dialog-documents-1`, `record-dialog-documents-2`, `record-dialog-finance-1`, `record-dialog-finance-2`, `record-dialog-finance-3`, `record-dialog-finance-4`, `record-dialog-finance-5`, `record-dialog-finance-6`, `record-dialog-finance-7`, `record-dialog-leads-1`, `record-dialog-tasks-1`
+
+Ficou em aberto:
+
+- [ ] A divisão de `record-dialog-finance-3`, `-8` e `-9` é a do exemplo: com outro valor, a story não recalcula. No app, a conta é dele
+- [ ] Nome cortado na linha: `record-dialog-finance-3` ("Honorário de ê…") e `-9` ("Parte de Camil…")
+- [ ] `record-dialog-documents-1` fecha sem perguntar quando só o texto foi escrito; `-2` pergunta. O erro do endereço em `-3` só some no próximo envio
 
 ## 11. Records: Record Group, Record Preview e Record Properties
 
@@ -486,13 +494,13 @@ Blocks:
 
 Story e entrega:
 
-- [ ] Reescrever as stories como composição, com textos de `@tc96/locales`
-- [ ] Hoje a fixture também monta componente em `record-preview`: deixar só dados
+- [x] Reescritas as 20 stories como composição, com textos de `@tc96/locales`, iguais por pixel às de antes em 1280px e 412px
+- [x] As fixtures têm só dados
 - [ ] Todos publicados: os componentes ficam até o app trocar (D10)
 
 Regra de negócio:
 
-- [ ] `record-properties-finance-1` decide quais estados oferece: [fitted-properties.ts:6](../../packages/blocks/src/records/shared/record-properties/fitted-properties.ts#L6)
+- [x] Fora da story e ainda no componente publicado: `record-properties-finance-1` decide quais estados oferece: [fitted-properties.ts:6](../../packages/blocks/src/records/shared/record-properties/fitted-properties.ts#L6)
 
 A decidir ou saber antes:
 
@@ -500,9 +508,13 @@ A decidir ou saber antes:
 
 Blocks:
 
-- [ ] `record-preview-3`: 1 ajuste
-- [ ] pasta `records/shared`: 6 marcações, 2 controles
-- [ ] Sem achado na medição: `record-group-activity-1`, `record-group-associations-1`, `record-group-contact-1`, `record-group-files-1`, `record-group-info-1`, `record-group-properties-1`, `record-group-schedule-1`, `record-preview-1`, `record-preview-2`, `record-properties-agents-1`, `record-properties-calendar-1`, `record-properties-campaigns-1`, `record-properties-contacts-1`, `record-properties-documents-1`, `record-properties-finance-1`, `record-properties-leads-1`, `record-properties-legal-1`, `record-properties-projects-1`, `record-properties-tasks-1`
+- [x] `record-preview-3`: 1 ajuste
+- [x] pasta `records/shared`: 6 marcações, 2 controles
+- [x] Sem achado na medição: `record-group-activity-1`, `record-group-associations-1`, `record-group-contact-1`, `record-group-files-1`, `record-group-info-1`, `record-group-properties-1`, `record-group-schedule-1`, `record-preview-1`, `record-preview-2`, `record-properties-agents-1`, `record-properties-calendar-1`, `record-properties-campaigns-1`, `record-properties-contacts-1`, `record-properties-documents-1`, `record-properties-finance-1`, `record-properties-leads-1`, `record-properties-legal-1`, `record-properties-projects-1`, `record-properties-tasks-1`
+
+Ficou em aberto:
+
+- [ ] A mesma propriedade tem dois textos em `@tc96/locales`, um do grupo e um da página do registro: agente "Pausada" e "Pausado", "Sem time" e "Sem equipe"; contato "CPF ou CNPJ" e "CPF"; e-mail "Resposta" e "Respondido"
 
 ## 12. Records: Record Single
 
@@ -510,21 +522,27 @@ Blocks:
 
 Story e entrega:
 
-- [ ] Reescrever as stories como composição, com textos de `@tc96/locales`
-- [ ] Hoje a fixture também monta componente em `record-single-contact`, `record-single-crm`, `record-single-finance`: deixar só dados
+- [x] Reescritas as 17 stories como composição (`SingleShell`, `RecordProperties`, `RecordGroupView`, `ActivityFeed`), iguais por pixel às de antes em 1280px e 412px
+- [x] As fixtures têm só dados, e o servidor simulado da atividade saiu
 - [ ] Todos publicados: os componentes ficam até o app trocar (D10)
-- [ ] Testes que renderizam, a apagar: `records/record-single-crm/record-single-crm.test.tsx`, `records/record-single-finance/record-single-finance.test.tsx`, `records/shared/record-single/record-single-parts.test.tsx`
+- [x] Testes que renderizam, apagados: `records/record-single-crm/record-single-crm.test.tsx`, `records/record-single-finance/record-single-finance.test.tsx`, `records/shared/record-single/record-single-parts.test.tsx`
 
 Regra de negócio:
 
-- [ ] `record-single-finance-1` e `-2` decidem quais estados oferecem: [record-single-finance-1.tsx:77](../../packages/blocks/src/records/record-single-finance/record-single-finance-1/record-single-finance-1.tsx#L77), [record-single-finance-2.tsx:54](../../packages/blocks/src/records/record-single-finance/record-single-finance-2/record-single-finance-2.tsx#L54)
+- [x] Fora da story e ainda no componente publicado: `record-single-finance-1` e `-2` decidem quais estados oferecem: [record-single-finance-1.tsx:77](../../packages/blocks/src/records/record-single-finance/record-single-finance-1/record-single-finance-1.tsx#L77), [record-single-finance-2.tsx:54](../../packages/blocks/src/records/record-single-finance/record-single-finance-2/record-single-finance-2.tsx#L54)
 
 Blocks:
 
-- [ ] `record-single-agent-1`: 3 marcações
-- [ ] `record-single-finance-1`: 1 controle
-- [ ] `record-single-legal-1`: 1 marcação
-- [ ] Sem achado na medição: `record-single-calendar-1`, `record-single-campaign-1`, `record-single-contact-1`, `record-single-contact-2`, `record-single-contract-1`, `record-single-crm-1`, `record-single-crm-2`, `record-single-crm-3`, `record-single-crm-4`, `record-single-document-1`, `record-single-finance-2`, `record-single-finance-3`, `record-single-legal-2`, `record-single-task-1`
+- [x] `record-single-agent-1`: 3 marcações
+- [x] `record-single-finance-1`: 1 controle
+- [x] `record-single-legal-1`: 1 marcação
+- [x] Sem achado na medição: `record-single-calendar-1`, `record-single-campaign-1`, `record-single-contact-1`, `record-single-contact-2`, `record-single-contract-1`, `record-single-crm-1`, `record-single-crm-2`, `record-single-crm-3`, `record-single-crm-4`, `record-single-document-1`, `record-single-finance-2`, `record-single-finance-3`, `record-single-legal-2`, `record-single-task-1`
+
+Ficou em aberto:
+
+- [ ] Títulos ainda escritos na story, sem chave em `@tc96/locales`: "Honorários", "Registrar pagamento", "Referente a", "Saldo em custódia", "Andamento", "Situação da conta", "Subtarefas" e outros de contact, crm, finance e task
+- [ ] `record-single-finance-1`: a data das parcelas em aberto aparece cortada ("10/12…") em 1280px
+- [ ] Peças de página de registro que faltam: a coluna que vira parte do corpo na tela estreita, o título que se edita e a barra de etapas
 
 ## 13. Settings: Account, Agent, Workspace, Preference e Security
 

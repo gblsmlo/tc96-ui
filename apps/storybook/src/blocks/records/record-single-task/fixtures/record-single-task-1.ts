@@ -1,150 +1,304 @@
-import type { RecordSingleTask1Props } from '@tc96/blocks/records/record-single'
+import { FileTextIcon } from '@phosphor-icons/react'
+import { recordSingleTask1Texts } from '@tc96/locales/pt-BR/blocks/records/record-single-task'
 import {
-  bruno,
-  marina,
-  owners,
-} from '../../shared/record-single/record-single-data.ts'
+  type ActivityEntry,
+  type ActivityPersonActor,
+  defineActivity,
+  defineRecordGroup,
+  defineRecordProperties,
+  type RecordGroupListItem,
+  type RecordGroupValue,
+  type RecordPropertiesValue,
+} from '@tc96/patterns'
+import { avatarUrl } from '../../../../test-utils/avatar-url.ts'
 
-export const subtasks = [
-  { completed: true, id: 'message', title: 'Mandar mensagem à cliente' },
-  { completed: true, id: 'september', title: 'Receber o extrato de setembro' },
-  { completed: false, id: 'october', title: 'Receber o extrato de outubro' },
-  { completed: false, id: 'november', title: 'Receber o extrato de novembro' },
-  { completed: false, id: 'months', title: 'Conferir os meses recebidos' },
+const activityTexts = recordSingleTask1Texts.activity
+const groupTexts = recordSingleTask1Texts.groups
+const propertyTexts = recordSingleTask1Texts.properties.properties
+
+const team = [
+  {
+    imageUrl: avatarUrl('Marina Costa'),
+    label: 'Marina Costa',
+    value: 'marina',
+  },
+  { imageUrl: avatarUrl('Bruno Lima'), label: 'Bruno Lima', value: 'bruno' },
 ]
 
-export const taskActivitySeenAt = '2026-11-18T10:00:00.000Z'
+const marina: ActivityPersonActor = {
+  id: 'marina',
+  imageUrl: avatarUrl('Marina Costa'),
+  kind: 'person',
+  label: 'Marina Costa',
+}
 
-export const taskActivities: NonNullable<RecordSingleTask1Props['activities']> =
-  [
+const bruno: ActivityPersonActor = {
+  id: 'bruno',
+  imageUrl: avatarUrl('Bruno Lima'),
+  kind: 'person',
+  label: 'Bruno Lima',
+}
+
+export const taskTitle = 'Pedir extrato atualizado à cliente'
+
+export const taskSchema = defineRecordProperties({
+  properties: [
     {
-      actor: bruno,
-      at: '2026-11-18T13:20:00.000Z',
-      body: 'Setembro chegou completo. Falta outubro e o começo de novembro.',
-      id: 'september-checked',
-      kind: 'comment',
-    },
-    {
-      at: '2026-11-18T12:55:00.000Z',
-      body: 'Bom dia! Segue o extrato de setembro. O de outubro eu consigo baixar hoje à noite.',
-      connector: 'email',
-      id: 'september-received',
-      kind: 'connector',
-      object: 'Extrato de setembro, de Helena Siqueira',
-      state: 'unanswered',
-      verb: 'recebeu',
-    },
-    {
-      actor: marina,
-      at: '2026-11-18T12:40:00.000Z',
-      body: 'Peça também a fatura de outubro.',
-      id: 'invoice',
-      kind: 'comment',
-      replies: [
+      id: 'status',
+      icon: 'status',
+      kind: 'select',
+      label: propertyTexts.status.label,
+      options: [
         {
-          actor: bruno,
-          at: '2026-11-18T12:48:00.000Z',
-          body: 'Pedi junto com os extratos.',
-          id: 'invoice-reply',
-          kind: 'comment',
-          verb: 'respondeu',
+          appearance: { kind: 'status', value: 'todo' },
+          label: propertyTexts.status.options.todo.label,
+          value: 'todo',
+        },
+        {
+          appearance: { kind: 'status', value: 'in-progress' },
+          label: propertyTexts.status.options['in-progress'].label,
+          value: 'in-progress',
+        },
+        {
+          appearance: { kind: 'status', value: 'in-review' },
+          label: propertyTexts.status.options['in-review'].label,
+          value: 'in-review',
+        },
+        {
+          appearance: { kind: 'status', value: 'done' },
+          label: propertyTexts.status.options.done.label,
+          value: 'done',
+        },
+        {
+          appearance: { kind: 'status', value: 'canceled' },
+          label: propertyTexts.status.options.canceled.label,
+          value: 'canceled',
         },
       ],
     },
     {
-      actor: bruno,
-      at: '2026-11-17T20:10:00.000Z',
-      id: 'message-done',
-      kind: 'action',
-      object: 'Mandar mensagem à cliente',
-      verb: 'concluiu',
-    },
-    {
-      at: '2026-11-17T20:05:00.000Z',
-      body: 'Olá, Helena. Para mostrar que a cobrança continua, precisamos dos extratos de setembro a novembro. Pode responder a este e-mail com os arquivos.',
-      connector: 'email',
-      id: 'request-sent',
-      kind: 'connector',
-      object: 'Pedido de extratos, para Helena Siqueira',
-      state: 'answered',
-      verb: 'enviou',
-    },
-    {
-      actor: marina,
-      at: '2026-11-17T19:00:00.000Z',
       id: 'priority',
-      kind: 'action',
-      object: 'Alta',
-      preposition: 'para',
-      subject: 'Prioridade',
-      verb: 'alterou',
+      icon: 'priority',
+      kind: 'select',
+      label: propertyTexts.priority.label,
+      options: [
+        {
+          appearance: { kind: 'priority', value: 'urgent' },
+          label: propertyTexts.priority.options.urgent.label,
+          value: 'urgent',
+        },
+        {
+          appearance: { kind: 'priority', value: 'high' },
+          label: propertyTexts.priority.options.high.label,
+          value: 'high',
+        },
+        {
+          appearance: { kind: 'priority', value: 'medium' },
+          label: propertyTexts.priority.options.medium.label,
+          value: 'medium',
+        },
+        {
+          appearance: { kind: 'priority', value: 'low' },
+          label: propertyTexts.priority.options.low.label,
+          value: 'low',
+        },
+      ],
     },
     {
-      actor: marina,
-      at: '2026-11-17T18:45:00.000Z',
-      id: 'due-date',
-      kind: 'action',
-      object: '19 de nov.',
-      preposition: 'para',
-      subject: 'Prazo',
-      verb: 'alterou',
-    },
-    {
-      actor: marina,
-      at: '2026-11-17T18:35:00.000Z',
       id: 'owner',
-      kind: 'action',
-      object: 'Bruno Lima',
-      preposition: 'para',
-      subject: 'Responsável',
-      verb: 'alterou',
+      icon: 'person',
+      kind: 'person',
+      label: propertyTexts.owner.label,
     },
     {
-      actor: bruno,
-      at: '2026-11-16T17:15:00.000Z',
-      body: 'O banco diz que a cobrança parou em agosto. Precisamos provar o contrário.',
-      id: 'reason',
-      kind: 'comment',
+      id: 'dueDate',
+      calendarDay: true,
+      icon: 'due',
+      kind: 'date',
+      label: propertyTexts.dueDate.label,
     },
-    {
-      actor: marina,
-      at: '2026-11-16T16:50:00.000Z',
-      id: 'august-statements',
-      kind: 'action',
-      object: 'Extratos até agosto.pdf',
-      verb: 'anexou',
-    },
-    {
-      actor: marina,
-      at: '2026-11-16T16:45:00.000Z',
-      id: 'created',
-      kind: 'action',
-      verb: 'criou a tarefa',
-    },
-  ]
+  ],
+})
 
-export const task = {
-  description:
-    'Precisamos dos extratos de setembro a novembro para mostrar que a cobrança continua.',
-  groups: {
-    documents: [
+export const taskOptions = { owner: team }
+
+export const taskProperties: RecordPropertiesValue<typeof taskSchema> = {
+  dueDate: '2026-11-19',
+  owner: 'bruno',
+  priority: 'high',
+  status: 'todo',
+}
+
+export const documentsSchema = defineRecordGroup({
+  add: {},
+  display: 'list',
+  icon: 'document',
+  iconVariant: 'plain',
+  labels: groupTexts.documents.labels,
+  title: groupTexts.documents.title,
+})
+
+export const documentsItems: readonly RecordGroupListItem[] = [
+  {
+    id: 'statements',
+    text: '08/09/2026',
+    title: 'Extratos até agosto.pdf',
+    tone: 'info',
+  },
+]
+
+export const recordSchema = defineRecordGroup({
+  display: 'fields',
+  fields: [
+    {
+      id: 'createdAt',
+      kind: 'dateTime',
+      label: groupTexts.record.fields.createdAt.label,
+      readOnly: true,
+    },
+    {
+      id: 'updatedAt',
+      kind: 'dateTime',
+      label: groupTexts.record.fields.updatedAt.label,
+      readOnly: true,
+    },
+  ],
+  labels: groupTexts.record.labels,
+  title: groupTexts.record.title,
+})
+
+export const recordValue: RecordGroupValue<typeof recordSchema> = {
+  createdAt: '2026-11-16T16:45:00.000Z',
+  updatedAt: '2026-11-18T13:20:00.000Z',
+}
+
+export const activityEntries: readonly ActivityEntry[] = [
+  {
+    id: 'september-checked',
+    actor: bruno,
+    at: '2026-11-18T13:20:00.000Z',
+    body: 'Setembro chegou completo. Falta outubro e o começo de novembro.',
+    kind: 'comment',
+  },
+  {
+    id: 'september-received',
+    at: '2026-11-18T12:55:00.000Z',
+    body: 'Bom dia! Segue o extrato de setembro. O de outubro eu consigo baixar hoje à noite.',
+    connector: 'email',
+    kind: 'connector',
+    object: 'Extrato de setembro, de Helena Siqueira',
+    state: 'unanswered',
+    verb: 'recebeu',
+  },
+  {
+    id: 'invoice',
+    actor: marina,
+    at: '2026-11-18T12:40:00.000Z',
+    body: 'Peça também a fatura de outubro.',
+    kind: 'comment',
+    replies: [
       {
-        id: 'statements',
-        text: '08/09/2026',
-        title: 'Extratos até agosto.pdf',
+        id: 'invoice-reply',
+        actor: bruno,
+        at: '2026-11-18T12:48:00.000Z',
+        body: 'Pedi junto com os extratos.',
+        kind: 'comment',
+        verb: 'respondeu',
       },
     ],
-    record: {
-      createdAt: '2026-11-16T16:45:00.000Z',
-      updatedAt: '2026-11-18T13:20:00.000Z',
+  },
+  {
+    id: 'message-done',
+    actor: bruno,
+    at: '2026-11-17T20:10:00.000Z',
+    kind: 'action',
+    object: 'Mandar mensagem à cliente',
+    verb: 'concluiu',
+  },
+  {
+    id: 'request-sent',
+    at: '2026-11-17T20:05:00.000Z',
+    body: 'Olá, Helena. Para mostrar que a cobrança continua, precisamos dos extratos de setembro a novembro. Pode responder a este e-mail com os arquivos.',
+    connector: 'email',
+    kind: 'connector',
+    object: 'Pedido de extratos, para Helena Siqueira',
+    state: 'answered',
+    verb: 'enviou',
+  },
+]
+
+export const taskDescription =
+  'Precisamos dos extratos de setembro a novembro para mostrar que a cobrança continua.'
+
+export const subtasks = [
+  { id: 'message', completed: true, title: 'Mandar mensagem à cliente' },
+  { id: 'september', completed: true, title: 'Receber o extrato de setembro' },
+  { id: 'october', completed: false, title: 'Receber o extrato de outubro' },
+  { id: 'november', completed: false, title: 'Receber o extrato de novembro' },
+  { id: 'months', completed: false, title: 'Conferir os meses recebidos' },
+]
+
+export const activitySchema = defineActivity({
+  comment: { variant: 'plain' },
+  filters: [
+    {
+      id: 'kind',
+      allLabel: activityTexts.filters.kind.allLabel,
+      label: activityTexts.filters.kind.label,
     },
+    {
+      id: 'actor',
+      allLabel: activityTexts.filters.actor.allLabel,
+      label: activityTexts.filters.actor.label,
+    },
+  ],
+  groupBy: {
+    default: 'none',
+    label: activityTexts.groupBy.label,
+    options: [
+      { label: activityTexts.groupBy.options.none.label, value: 'none' },
+      { label: activityTexts.groupBy.options.day.label, value: 'day' },
+      { label: activityTexts.groupBy.options.actor.label, value: 'actor' },
+      { label: activityTexts.groupBy.options.kind.label, value: 'kind' },
+    ],
   },
-  properties: {
-    dueDate: '2026-11-19',
-    owner: 'bruno',
-    priority: 'high',
-    status: 'todo',
+  sort: {
+    default: 'newest',
+    label: activityTexts.sort.label,
+    options: [
+      { label: activityTexts.sort.options.newest.label, value: 'newest' },
+      { label: activityTexts.sort.options.oldest.label, value: 'oldest' },
+    ],
   },
-  propertyOptions: { owner: owners },
-  title: 'Pedir extrato atualizado à cliente',
-} satisfies RecordSingleTask1Props
+  version: 1,
+  connectors: [
+    { id: 'email', icon: 'email', label: activityTexts.connectors.email.label },
+  ],
+  connectorStates: [
+    {
+      id: 'unanswered',
+      category: 'blocked',
+      label: activityTexts.connectorStates.unanswered.label,
+    },
+    {
+      id: 'answered',
+      category: 'done',
+      label: activityTexts.connectorStates.answered.label,
+    },
+  ],
+  labels: activityTexts.labels,
+})
+
+export const activityNow = new Date('2026-11-18T14:00:00.000Z')
+
+export const activitySeenAt = '2026-11-18T10:00:00.000Z'
+
+export const activityViewer = marina
+
+export const activityPeople = [marina, bruno]
+
+export const activityMentions = [
+  { id: bruno.id, kind: 'person', label: bruno.label },
+]
+
+export const taskIcons = { document: FileTextIcon }

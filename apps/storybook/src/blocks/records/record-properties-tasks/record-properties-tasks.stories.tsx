@@ -1,39 +1,46 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
-import { RecordPropertiesTasks1 as RecordPropertiesTasks1Block } from '@tc96/blocks/records/record-properties'
+import { RecordProperties } from '@tc96/patterns'
+import { useState } from 'react'
 import { fn } from 'storybook/test'
-import { task } from '../record-single-task/fixtures/record-single-task-1.ts'
+import preview from '../../../../.storybook/preview'
 import { inRecordGroupCanvas } from '../shared/record-group-canvas.tsx'
-import { editable } from '../shared/record-properties-story.tsx'
-import { recordSingleTask1Schemas } from '@tc96/blocks/records/record-single-task/record-single-task-1'
-import { withTexts } from '@tc96/core/texts'
-import { recordSingleTask1Texts } from '@tc96/locales/pt-BR/blocks/records/record-single-task'
+import {
+  taskOptions,
+  taskSchema,
+  taskValue,
+} from './fixtures/record-properties-tasks-1.ts'
 
-const recordSingleTask1SchemasPtBr = withTexts(
-  recordSingleTask1Schemas,
-  recordSingleTask1Texts,
-)
-
-const meta = {
-  argTypes: { icons: { control: false }, schema: { control: false } },
-  component: RecordPropertiesTasks1Block,
+/** The properties at the top of the page of a record, a label and a value each, edited in place. */
+const meta = preview.meta({
+  component: RecordProperties,
   decorators: [inRecordGroupCanvas],
-  parameters: { layout: 'padded' },
+  parameters: {
+    controls: { include: ['readOnly', 'variant'] },
+    layout: 'padded',
+  },
   title: 'Blocks/Records/Record Properties',
-} satisfies Meta<typeof RecordPropertiesTasks1Block>
+})
 
-export default meta
-
-type Story = StoryObj<typeof meta>
-
-export const RecordPropertiesTasks1: Story = {
+/** For the properties of a task: status, priority, owner and due date. */
+export const RecordPropertiesTasks1 = meta.story({
   args: {
     ariaLabel: 'Propriedades da tarefa',
-    locale: 'pt-BR',
     onValueChange: fn(),
-    options: task.propertyOptions,
-    schema: recordSingleTask1SchemasPtBr.properties,
-    value: task.properties,
+    options: taskOptions,
+    schema: taskSchema,
+    value: taskValue,
   },
   name: 'RecordPropertiesTasks1',
-  render: editable(RecordPropertiesTasks1Block),
-}
+  render: function Render({ onValueChange, ...args }) {
+    const [value, setValue] = useState(args.value)
+    return (
+      <RecordProperties
+        {...args}
+        onValueChange={(next, details) => {
+          setValue(next)
+          onValueChange?.(next, details)
+        }}
+        value={value}
+      />
+    )
+  },
+})

@@ -1,39 +1,48 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
-import { RecordPropertiesFinance1 as RecordPropertiesFinance1Block } from '@tc96/blocks/records/record-properties'
+import { RecordProperties } from '@tc96/patterns'
+import { useState } from 'react'
 import { fn } from 'storybook/test'
-import { entry } from '../record-single-finance/fixtures/record-single-finance-1.ts'
+import preview from '../../../../.storybook/preview'
 import { inRecordGroupCanvas } from '../shared/record-group-canvas.tsx'
-import { editable } from '../shared/record-properties-story.tsx'
-import { recordSingleFinance1Schemas } from '@tc96/blocks/records/record-single-finance/record-single-finance-1'
-import { withTexts } from '@tc96/core/texts'
-import { recordSingleFinance1Texts } from '@tc96/locales/pt-BR/blocks/records/record-single-finance'
-import { inReais } from '../../../config/in-reais.ts'
+import {
+  entryIcons,
+  entryOptions,
+  entrySchema,
+  entryValue,
+} from './fixtures/record-properties-finance-1.ts'
 
-const recordSingleFinance1SchemasPtBr = inReais(
-  withTexts(recordSingleFinance1Schemas, recordSingleFinance1Texts),
-)
-
-const meta = {
-  argTypes: { icons: { control: false }, schema: { control: false } },
-  component: RecordPropertiesFinance1Block,
+/** The properties at the top of the page of a record, a label and a value each, edited in place. */
+const meta = preview.meta({
+  component: RecordProperties,
   decorators: [inRecordGroupCanvas],
-  parameters: { layout: 'padded' },
+  parameters: {
+    controls: { include: ['readOnly', 'variant'] },
+    layout: 'padded',
+  },
   title: 'Blocks/Records/Record Properties',
-} satisfies Meta<typeof RecordPropertiesFinance1Block>
+})
 
-export default meta
-
-type Story = StoryObj<typeof meta>
-
-export const RecordPropertiesFinance1: Story = {
+/** For the properties of a finance entry, where a property with no value stays hidden. */
+export const RecordPropertiesFinance1 = meta.story({
   args: {
     ariaLabel: 'Propriedades do lançamento',
-    locale: 'pt-BR',
+    icons: entryIcons,
     onValueChange: fn(),
-    options: entry.propertyOptions,
-    schema: recordSingleFinance1SchemasPtBr.properties,
-    value: entry.properties,
+    options: entryOptions,
+    schema: entrySchema,
+    value: entryValue,
   },
   name: 'RecordPropertiesFinance1',
-  render: editable(RecordPropertiesFinance1Block),
-}
+  render: function Render({ onValueChange, ...args }) {
+    const [value, setValue] = useState(args.value)
+    return (
+      <RecordProperties
+        {...args}
+        onValueChange={(next, details) => {
+          setValue(next)
+          onValueChange?.(next, details)
+        }}
+        value={value}
+      />
+    )
+  },
+})

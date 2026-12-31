@@ -1,36 +1,29 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
-import {
-  RecordGroupContact1 as RecordGroupContact1Block,
-  recordGroupContact1Schema,
-} from '@tc96/blocks/records/record-group'
+import { RecordGroupView } from '@tc96/patterns'
 import { fn } from 'storybook/test'
-import { mainContact } from '../shared/record-group/record-group-values.ts'
+import preview from '../../../../.storybook/preview'
 import { inRecordGroupCanvas } from '../shared/record-group-canvas.tsx'
-import { withTexts } from '@tc96/core/texts'
-import { recordGroupContact1Texts } from '@tc96/locales/pt-BR/blocks/records/record-group-contact'
+import {
+  contactSchema,
+  mainContact,
+} from './fixtures/record-group-contact-1.ts'
 
-const meta = {
-  argTypes: {
-    icons: { control: false },
-    schema: { control: false },
-    variant: { control: 'inline-radio', options: ['card', 'plain'] },
-  },
-  component: RecordGroupContact1Block,
+/** One part of a record as a titled group: its values, its people, its files or what is linked to it. */
+const meta = preview.meta({
+  component: RecordGroupView,
   decorators: [inRecordGroupCanvas],
-  parameters: { layout: 'padded' },
+  parameters: { controls: { include: ['variant'] }, layout: 'padded' },
   title: 'Blocks/Records/Record Group',
-} satisfies Meta<typeof RecordGroupContact1Block>
+})
 
-export default meta
-
-export const RecordGroupContact1: StoryObj<typeof RecordGroupContact1Block> = {
+/** For the person behind a record, followed by each way to reach them. */
+export const RecordGroupContact1 = meta.story({
   args: {
-    locale: 'pt-BR',
+    count: false,
     onAdd: fn(),
     onItemOpen: fn(),
-    schema: withTexts(recordGroupContact1Schema, recordGroupContact1Texts),
+    schema: contactSchema,
     value: mainContact,
     variant: 'card',
   },
   name: 'RecordGroupContact1',
-}
+})

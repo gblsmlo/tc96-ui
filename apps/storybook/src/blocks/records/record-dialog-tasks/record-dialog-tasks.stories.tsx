@@ -1,33 +1,40 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
-import { RecordDialogTasks1 as RecordDialogTasks1Block } from '@tc96/blocks/records/record-dialog'
+import { recordDialogTasks1DisplayLabels } from '@tc96/locales/pt-BR/blocks/records/record-dialog-tasks'
+import { RecordDialogForm } from '@tc96/patterns'
+import { visibilityIcons } from '@tc96/primitives/lib/vocabulary'
 import { fn } from 'storybook/test'
-import { recordDialogTaskOptions } from '../fixtures/record-dialog-tasks.ts'
+import preview from '../../../../.storybook/preview'
 import {
-  recordDialogTasks1DisplayLabels,
-  recordDialogTasks1Texts,
-} from '@tc96/locales/pt-BR/blocks/records/record-dialog-tasks'
-import { recordDialogTasks1Schema } from '@tc96/blocks/records/record-dialog-tasks/record-dialog-tasks-1'
-import { withTexts } from '@tc96/core/texts'
+  taskAssignees,
+  taskProjects,
+  taskSchema,
+  taskTags,
+} from './fixtures/record-dialog-tasks-1.ts'
 
-const meta = {
-  component: RecordDialogTasks1Block,
-  parameters: { layout: 'padded' },
+/** The dialog that creates a task. */
+const meta = preview.meta({
+  component: RecordDialogForm,
+  parameters: { controls: { disable: true }, layout: 'padded' },
   tags: ['!autodocs'],
   title: 'Blocks/Records/Record Dialog',
-} satisfies Meta<typeof RecordDialogTasks1Block>
+})
 
-export default meta
-
-export const RecordDialogTasks1: StoryObj<typeof RecordDialogTasks1Block> = {
+/** For a new task with the status, the assignees and the priority on screen, and the other properties in a menu. */
+export const RecordDialogTasks1 = meta.story({
   args: {
-    displayLabels: recordDialogTasks1DisplayLabels,
-    schema: withTexts(recordDialogTasks1Schema, recordDialogTasks1Texts),
     defaultValues: { status: 'todo', visibility: 'workspace' },
+    displayLabels: recordDialogTasks1DisplayLabels,
+    icons: visibilityIcons,
+    layout: 'row',
     onCreate: fn(),
     onOpenChange: fn(),
     onVisibleChange: fn(),
     open: true,
-    options: recordDialogTaskOptions,
+    options: {
+      assigneeIds: taskAssignees,
+      kindId: taskProjects,
+      tagIds: taskTags,
+    },
+    schema: taskSchema,
   },
   name: 'RecordDialogTasks1',
-}
+})

@@ -1,112 +1,183 @@
-import type {
-  RecordSingleContact1Notes,
-  RecordSingleContact1Props,
-} from '@tc96/blocks/records/record-single'
-import { fn } from 'storybook/test'
-import { personDocuments } from '../../shared/record-group/record-group-values.ts'
 import {
-  bruno,
+  BuildingsIcon,
+  CalendarCheckIcon,
+  FileTextIcon,
+  HashIcon,
+  MegaphoneIcon,
+  WarningCircleIcon,
+} from '@phosphor-icons/react'
+import { recordSingleContact1Texts } from '@tc96/locales/pt-BR/blocks/records/record-single-contact'
+import {
+  type ActivityEntry,
+  defineRecordGroup,
+  defineRecordProperties,
+  type RecordGroupListItem,
+  type RecordGroupValue,
+  type RecordPropertiesValue,
+} from '@tc96/patterns'
+import {
   marina,
-  options,
-  overdueAttention,
-} from '../../shared/record-single/record-single-data.ts'
+  bruno,
+  addressSchema,
+  recordSchema,
+  contractIcon,
+  relationshipAmounts,
+} from './contact-page.tsx'
 
-export const personActivitySeenAt = '2026-11-18T10:00:00.000Z'
+const groupTexts = recordSingleContact1Texts.groups
+const propertyTexts = recordSingleContact1Texts.properties.properties
 
-export const personActivities: NonNullable<
-  RecordSingleContact1Props['activities']
-> = [
+export const personTitle = 'Helena Siqueira'
+
+export const personSchema = defineRecordProperties({
+  properties: [
+    {
+      id: 'phone',
+      copyable: true,
+      icon: 'phone',
+      kind: 'phone',
+      label: propertyTexts.phone.label,
+    },
+    {
+      id: 'email',
+      copyable: true,
+      icon: 'email',
+      kind: 'email',
+      label: propertyTexts.email.label,
+    },
+    {
+      id: 'company',
+      allowEmpty: true,
+      icon: 'company',
+      kind: 'select',
+      label: propertyTexts.company.label,
+      placeholder: propertyTexts.company.placeholder,
+      searchable: true,
+    },
+    {
+      id: 'taxId',
+      copyable: true,
+      icon: 'number',
+      kind: 'text',
+      label: propertyTexts.taxId.label,
+    },
+    {
+      id: 'tags',
+      icon: 'tags',
+      display: 'count',
+      kind: 'tags',
+      label: propertyTexts.tags.label,
+    },
+  ],
+})
+
+export const personOptions = {
+  tags: [
+    { label: 'Cliente', value: 'Cliente' },
+    { label: 'Consumidor', value: 'Consumidor' },
+  ],
+}
+
+export const personProperties: RecordPropertiesValue<typeof personSchema> = {
+  company: 'colegio',
+  email: 'helena@exemplo.com',
+  phone: '+5511955550187',
+  tags: ['Cliente'],
+  taxId: '000.000.001-91',
+}
+
+export const personAddressValue: RecordGroupValue<typeof addressSchema> = {
+  city: 'São Paulo',
+  number: '120',
+  postalCode: '04700-000',
+  state: 'SP',
+  street: 'Rua Exemplo',
+}
+
+export const personCampaignsSchema = defineRecordGroup({
+  add: {},
+  display: 'list',
+  icon: 'campaign',
+  iconVariant: 'plain',
+  labels: groupTexts.campaigns.labels,
+  title: groupTexts.campaigns.title,
+})
+
+export const personCampaignsItems: readonly RecordGroupListItem[] = [
   {
+    id: 'card',
+    badge: { label: 'Ganho', status: 'success' },
+    text: '08/09/2026',
+    title: 'Cobrança no cartão',
+  },
+  {
+    id: 'pix',
+    badge: { label: 'Ganho', status: 'success' },
+    text: '14/10/2026',
+    title: 'Golpe do Pix',
+  },
+  {
+    id: 'interest',
+    badge: { label: 'Perdido', status: 'error' },
+    text: '03/11/2026',
+    title: 'Juros abusivos',
+  },
+]
+
+export const personDocumentsItems: readonly RecordGroupListItem[] = [
+  { id: 'id', text: '08/09/2026', title: 'RG e CPF.pdf', tone: 'info' },
+  { id: 'proxy', text: '08/09/2026', title: 'Procuração.pdf', tone: 'info' },
+]
+
+export const personRecordValue: RecordGroupValue<typeof recordSchema> = {
+  createdAt: '2026-09-01T12:00:00.000Z',
+  updatedAt: '2026-11-18T13:05:00.000Z',
+}
+
+export const personActivityEntries: readonly ActivityEntry[] = [
+  {
+    id: 'call',
     actor: bruno,
     at: '2026-11-18T13:05:00.000Z',
     body: 'Liguei para falar da parcela. Ela paga até sexta.',
-    id: 'call',
     kind: 'comment',
   },
   {
+    id: 'installment',
     at: '2026-11-18T11:40:00.000Z',
     body: 'Oi, Marina. Atrasei a parcela deste mês. Posso pagar na sexta?',
     connector: 'email',
-    id: 'installment',
     kind: 'connector',
     object: 'Parcela de novembro, de Helena Siqueira',
     state: 'unanswered',
     verb: 'recebeu',
   },
   {
+    id: 'statement',
     actor: marina,
     at: '2026-11-17T18:30:00.000Z',
     body: 'Pedi a ela os extratos de setembro a novembro.',
-    id: 'statement',
     kind: 'comment',
   },
   {
+    id: 'phone',
     actor: bruno,
     at: '2026-11-12T13:02:00.000Z',
-    id: 'phone',
     kind: 'action',
     subject: 'Telefone',
     verb: 'alterou',
   },
   {
+    id: 'address',
     actor: bruno,
     at: '2026-11-12T12:55:00.000Z',
-    id: 'address',
     kind: 'action',
     subject: 'Endereço',
     verb: 'alterou',
   },
-  {
-    actor: marina,
-    at: '2026-10-30T12:20:00.000Z',
-    body: 'Ela prefere receber as notícias do processo por e-mail.',
-    id: 'reply',
-    kind: 'comment',
-  },
-  {
-    at: '2026-09-08T14:30:00.000Z',
-    body: 'Olá, Helena. Segue a sua cópia do contrato assinado.',
-    connector: 'email',
-    id: 'welcome',
-    kind: 'connector',
-    object: 'Contrato assinado, para Helena Siqueira',
-    state: 'answered',
-    verb: 'enviou',
-  },
-  {
-    actor: marina,
-    at: '2026-09-08T14:10:00.000Z',
-    id: 'contract',
-    kind: 'action',
-    subject: 'Honorários 2026/031',
-    verb: 'assinou',
-  },
-  {
-    actor: bruno,
-    at: '2026-09-08T13:50:00.000Z',
-    id: 'proxy',
-    kind: 'action',
-    object: 'Procuração.pdf',
-    verb: 'anexou',
-  },
-  {
-    actor: bruno,
-    at: '2026-09-08T13:45:00.000Z',
-    id: 'identity',
-    kind: 'action',
-    object: 'RG e CPF.pdf',
-    verb: 'anexou',
-  },
-  {
-    actor: marina,
-    at: '2026-09-01T12:00:00.000Z',
-    id: 'created',
-    kind: 'action',
-    verb: 'criou o contato',
-  },
 ]
 
-const notes: RecordSingleContact1Notes['defaultValue'] = [
+export const personNotes = [
   { children: [{ text: 'Quem é' }], type: 'h2' },
   {
     children: [
@@ -139,63 +210,48 @@ const notes: RecordSingleContact1Notes['defaultValue'] = [
   },
 ]
 
-export const person = {
-  companyHref: (company) => `https://exemplo.com/${company}`,
-  attention: [{ ...overdueAttention, meta: 'R$ 850,00' }],
-  groups: {
-    address: {
-      city: 'São Paulo',
-      number: '120',
-      postalCode: '04700-000',
-      state: 'SP',
-      street: 'Rua Exemplo',
-    },
-    campaigns: [
-      {
-        badge: { label: 'Ganho', status: 'success' },
-        id: 'card',
-        text: '08/09/2026',
-        title: 'Cobrança no cartão',
-      },
-      {
-        badge: { label: 'Ganho', status: 'success' },
-        id: 'pix',
-        text: '14/10/2026',
-        title: 'Golpe do Pix',
-      },
-      {
-        badge: { label: 'Perdido', status: 'error' },
-        id: 'interest',
-        text: '03/11/2026',
-        title: 'Juros abusivos',
-      },
-    ],
-    documents: personDocuments,
-    record: {
-      createdAt: '2026-09-01T12:00:00.000Z',
-      updatedAt: '2026-11-18T13:05:00.000Z',
-    },
+export const personIcons = {
+  company: BuildingsIcon,
+  number: HashIcon,
+  campaign: MegaphoneIcon,
+  document: FileTextIcon,
+  answered: CalendarCheckIcon,
+  overdue: WarningCircleIcon,
+}
+
+export const personInteractions = [
+  { calls: 1, label: '12/10', meetings: 0, messages: 2, tasks: 0 },
+  { calls: 0, label: '19/10', meetings: 0, messages: 3, tasks: 1 },
+  { calls: 1, label: '26/10', meetings: 0, messages: 4, tasks: 0 },
+  { calls: 2, label: '02/11', meetings: 0, messages: 2, tasks: 1 },
+  { calls: 1, label: '09/11', meetings: 1, messages: 3, tasks: 1 },
+  { calls: 2, label: '16/11', meetings: 0, messages: 4, tasks: 2 },
+]
+
+export const personDeals = [
+  {
+    id: 'fees',
+    amount: 8500,
+    icon: contractIcon,
+    label: 'Honorários 2026/031',
   },
-  notes: {
-    'aria-label': 'Anotações',
-    defaultValue: notes,
-    onValueChange: fn(),
-    placeholder: "Escreva sobre esta pessoa ou digite '/' para blocos",
+  ...relationshipAmounts,
+]
+
+export const personCompanies = [
+  {
+    href: 'https://exemplo.com/colegio',
+    label: 'Colégio Exemplo',
+    value: 'colegio',
   },
-  properties: {
-    company: 'colegio',
-    email: 'helena@exemplo.com',
-    phone: '+5511955550187',
-    tags: ['Cliente'],
-    taxId: '000.000.001-91',
+  {
+    href: 'https://exemplo.com/padaria',
+    label: 'Padaria Exemplo Ltda.',
+    value: 'padaria',
   },
-  propertyOptions: {
-    company: [
-      { label: 'Colégio Exemplo', value: 'colegio' },
-      { label: 'Padaria Exemplo Ltda.', value: 'padaria' },
-      { label: 'Clínica Exemplo', value: 'clinica' },
-    ],
-    tags: options(['Cliente', 'Consumidor']),
+  {
+    href: 'https://exemplo.com/clinica',
+    label: 'Clínica Exemplo',
+    value: 'clinica',
   },
-  title: 'Helena Siqueira',
-} satisfies RecordSingleContact1Props
+]

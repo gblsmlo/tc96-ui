@@ -1,133 +1,74 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
 import {
-  RecordDialogCampaigns1 as RecordDialogCampaigns1Block,
-  RecordDialogCampaigns2 as RecordDialogCampaigns2Block,
-  RecordDialogCampaigns3 as RecordDialogCampaigns3Block,
-  RecordDialogCampaigns4 as RecordDialogCampaigns4Block,
-} from '@tc96/blocks/records/record-dialog'
+  recordDialogCampaigns1Labels,
+  recordDialogCampaigns2Labels,
+} from '@tc96/locales/pt-BR/blocks/records/record-dialog-campaigns'
+import { RecordDialogForm } from '@tc96/patterns'
 import { fn } from 'storybook/test'
+import preview from '../../../../.storybook/preview'
+import { campaignSchema } from './fixtures/record-dialog-campaigns-1.ts'
+import { adSetSchema } from './fixtures/record-dialog-campaigns-2.ts'
+import { adSchema } from './fixtures/record-dialog-campaigns-3.ts'
+import { leadFormSchema } from './fixtures/record-dialog-campaigns-4.ts'
 import {
   adSetChoices,
   leadFormChoices,
 } from './fixtures/record-dialog-campaigns.ts'
-import {
-  recordDialogCampaigns1Labels,
-  recordDialogCampaigns1Texts,
-  recordDialogCampaigns2Labels,
-  recordDialogCampaigns2Texts,
-  recordDialogCampaigns3Texts,
-  recordDialogCampaigns4Texts,
-} from '@tc96/locales/pt-BR/blocks/records/record-dialog-campaigns'
-import { recordDialogCampaigns1Schema } from '@tc96/blocks/records/record-dialog-campaigns/record-dialog-campaigns-1'
-import { withTexts } from '@tc96/core/texts'
-import { recordDialogCampaigns2Schema } from '@tc96/blocks/records/record-dialog-campaigns/record-dialog-campaigns-2'
-import { recordDialogCampaigns3Schema } from '@tc96/blocks/records/record-dialog-campaigns/record-dialog-campaigns-3'
-import { recordDialogCampaigns4Schema } from '@tc96/blocks/records/record-dialog-campaigns/record-dialog-campaigns-4'
 
-const dialogArgs = {
-  locale: 'pt-BR',
-  onCreate: fn(),
-  onOpenChange: fn(),
-  open: true,
-  today: '2026-11-18',
-}
-
-const campaignTrail = ['Campanhas', 'Revisão de consignado – Meta']
-
-const meta = {
-  component: RecordDialogCampaigns1Block,
-  parameters: { layout: 'padded' },
-  subcomponents: {
-    RecordDialogCampaigns2: RecordDialogCampaigns2Block,
-    RecordDialogCampaigns3: RecordDialogCampaigns3Block,
-    RecordDialogCampaigns4: RecordDialogCampaigns4Block,
+/** The dialogs that create a campaign and what it holds: ad sets, ads and lead forms. */
+const meta = preview.meta({
+  args: {
+    layout: 'row',
+    onCreate: fn(),
+    onOpenChange: fn(),
+    open: true,
+    titleAncestor: ['Campanhas', 'Revisão de consignado – Meta'],
   },
+  component: RecordDialogForm,
+  parameters: { controls: { disable: true }, layout: 'padded' },
   tags: ['!autodocs'],
   title: 'Blocks/Records/Record Dialog',
-} satisfies Meta<typeof RecordDialogCampaigns1Block>
+})
 
-export default meta
-
-export const RecordDialogCampaigns1: StoryObj<
-  typeof RecordDialogCampaigns1Block
-> = {
+/** For a new campaign in three steps, where the budget asks for its amount and the destination for its page or its form. */
+export const RecordDialogCampaigns1 = meta.story({
   args: {
-    ...dialogArgs,
     defaultValues: { startAt: '2026-11-18', status: 'draft' },
     options: { destinationFormId: leadFormChoices },
+    schema: campaignSchema,
     titleAncestor: 'Campanhas',
+    validate: ({ endAt, startAt }) =>
+      endAt && startAt && endAt < startAt
+        ? { endAt: recordDialogCampaigns1Labels.endBeforeStart }
+        : null,
   },
   name: 'RecordDialogCampaigns1',
-  render: (args) => (
-    <RecordDialogCampaigns1Block
-      labels={recordDialogCampaigns1Labels}
-      schema={withTexts(
-        recordDialogCampaigns1Schema,
-        recordDialogCampaigns1Texts,
-      )}
-      {...args}
-    />
-  ),
-}
+})
 
-export const RecordDialogCampaigns2: StoryObj<
-  typeof RecordDialogCampaigns2Block
-> = {
+/** For a new ad set of a campaign, with a period and a budget that may stay empty. */
+export const RecordDialogCampaigns2 = meta.story({
   args: {
-    ...dialogArgs,
     defaultValues: { status: 'draft' },
-    titleAncestor: campaignTrail,
+    schema: adSetSchema,
+    validate: ({ endAt, startAt }) =>
+      endAt && startAt && endAt < startAt
+        ? { endAt: recordDialogCampaigns2Labels.endBeforeStart }
+        : null,
   },
   name: 'RecordDialogCampaigns2',
-  render: (args) => (
-    <RecordDialogCampaigns2Block
-      labels={recordDialogCampaigns2Labels}
-      schema={withTexts(
-        recordDialogCampaigns2Schema,
-        recordDialogCampaigns2Texts,
-      )}
-      {...args}
-    />
-  ),
-}
+})
 
-export const RecordDialogCampaigns3: StoryObj<
-  typeof RecordDialogCampaigns3Block
-> = {
+/** For a new ad, inside one of the ad sets of the campaign. */
+export const RecordDialogCampaigns3 = meta.story({
   args: {
-    ...dialogArgs,
     defaultValues: { status: 'draft' },
     options: { adSetId: adSetChoices },
-    titleAncestor: campaignTrail,
+    schema: adSchema,
   },
   name: 'RecordDialogCampaigns3',
-  render: (args) => (
-    <RecordDialogCampaigns3Block
-      schema={withTexts(
-        recordDialogCampaigns3Schema,
-        recordDialogCampaigns3Texts,
-      )}
-      {...args}
-    />
-  ),
-}
+})
 
-export const RecordDialogCampaigns4: StoryObj<
-  typeof RecordDialogCampaigns4Block
-> = {
-  args: {
-    ...dialogArgs,
-    defaultValues: { status: 'active' },
-    titleAncestor: campaignTrail,
-  },
+/** For a lead form that a campaign starts to use, of the app, of another site or of the platform. */
+export const RecordDialogCampaigns4 = meta.story({
+  args: { defaultValues: { status: 'active' }, schema: leadFormSchema },
   name: 'RecordDialogCampaigns4',
-  render: (args) => (
-    <RecordDialogCampaigns4Block
-      schema={withTexts(
-        recordDialogCampaigns4Schema,
-        recordDialogCampaigns4Texts,
-      )}
-      {...args}
-    />
-  ),
-}
+})

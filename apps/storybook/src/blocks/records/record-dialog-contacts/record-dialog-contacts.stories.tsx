@@ -1,36 +1,53 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
-import { RecordDialogContacts1 as RecordDialogContacts1Block } from '@tc96/blocks/records/record-dialog'
+import { RecordDialogForm } from '@tc96/patterns'
+import { useState } from 'react'
 import { fn } from 'storybook/test'
-import { useRecordDialogContacts1Options } from '../fixtures/record-dialog-contacts-1.ts'
-import { recordDialogContacts1Schema } from '@tc96/blocks/records/record-dialog-contacts/record-dialog-contacts-1'
-import { withTexts } from '@tc96/core/texts'
-import { recordDialogContacts1Texts } from '@tc96/locales/pt-BR/blocks/records/record-dialog-contacts'
+import preview from '../../../../.storybook/preview'
+import {
+  contactCompanies,
+  contactRoles,
+  contactSchema,
+} from './fixtures/record-dialog-contacts-1.ts'
 
-const meta = {
+/** The dialog that creates a contact. */
+const meta = preview.meta({
+  component: RecordDialogForm,
+  parameters: { controls: { disable: true }, layout: 'padded' },
+  tags: ['!autodocs'],
+  title: 'Blocks/Records/Record Dialog',
+})
+
+/** For a new contact with several phones and emails, whose company and job title can be created in the list itself. */
+export const RecordDialogContacts1 = meta.story({
   args: {
-    schema: withTexts(recordDialogContacts1Schema, recordDialogContacts1Texts),
+    defaultValues: { stage: 'none' },
+    layout: 'inline',
     onCreate: fn(),
     onOpenChange: fn(),
     open: true,
+    schema: contactSchema,
   },
-  component: RecordDialogContacts1Block,
-  parameters: { layout: 'padded' },
-  tags: ['!autodocs'],
-  title: 'Blocks/Records/Record Dialog',
-} satisfies Meta<typeof RecordDialogContacts1Block>
-
-export default meta
-
-type Story = StoryObj<typeof meta>
-
-export const RecordDialogContacts1: Story = {
   name: 'RecordDialogContacts1',
   render: function Render(args) {
+    const [companies, setCompanies] = useState(contactCompanies)
+    const [roles, setRoles] = useState(contactRoles)
+
     return (
-      <RecordDialogContacts1Block
+      <RecordDialogForm
         {...args}
-        {...useRecordDialogContacts1Options()}
+        onCreateOption={{
+          company: (label: string) => {
+            if (!label) return null
+            setCompanies([...companies, { label, value: label }])
+            return label
+          },
+          role: (label: string) => {
+            if (!label) return null
+            setRoles([...roles, { label, value: label }])
+            return label
+          },
+        }}
+        options={{ company: companies, role: roles }}
       />
     )
   },
-}
+})

@@ -1,39 +1,48 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
-import { RecordPropertiesContacts1 as RecordPropertiesContacts1Block } from '@tc96/blocks/records/record-properties'
+import { RecordProperties } from '@tc96/patterns'
+import { useState } from 'react'
 import { fn } from 'storybook/test'
-import { person } from '../record-single-contact/fixtures/record-single-contact-1.ts'
+import preview from '../../../../.storybook/preview'
 import { inRecordGroupCanvas } from '../shared/record-group-canvas.tsx'
-import { editable } from '../shared/record-properties-story.tsx'
-import { recordSingleContact1Schemas } from '@tc96/blocks/records/record-single-contact/record-single-contact-1'
-import { withTexts } from '@tc96/core/texts'
-import { recordSingleContact1Texts } from '@tc96/locales/pt-BR/blocks/records/record-single-contact'
+import {
+  contactIcons,
+  contactOptions,
+  contactSchema,
+  contactValue,
+} from './fixtures/record-properties-contacts-1.ts'
 
-const recordSingleContact1SchemasPtBr = withTexts(
-  recordSingleContact1Schemas,
-  recordSingleContact1Texts,
-)
-
-const meta = {
-  argTypes: { icons: { control: false }, schema: { control: false } },
-  component: RecordPropertiesContacts1Block,
+/** The properties at the top of the page of a record, a label and a value each, edited in place. */
+const meta = preview.meta({
+  component: RecordProperties,
   decorators: [inRecordGroupCanvas],
-  parameters: { layout: 'padded' },
+  parameters: {
+    controls: { include: ['readOnly', 'variant'] },
+    layout: 'padded',
+  },
   title: 'Blocks/Records/Record Properties',
-} satisfies Meta<typeof RecordPropertiesContacts1Block>
+})
 
-export default meta
-
-type Story = StoryObj<typeof meta>
-
-export const RecordPropertiesContacts1: Story = {
+/** For the properties of a contact, with the phone, the email and the tax ID ready to copy. */
+export const RecordPropertiesContacts1 = meta.story({
   args: {
     ariaLabel: 'Propriedades do contato',
-    locale: 'pt-BR',
+    icons: contactIcons,
     onValueChange: fn(),
-    options: person.propertyOptions,
-    schema: recordSingleContact1SchemasPtBr.properties,
-    value: person.properties,
+    options: contactOptions,
+    schema: contactSchema,
+    value: contactValue,
   },
   name: 'RecordPropertiesContacts1',
-  render: editable(RecordPropertiesContacts1Block),
-}
+  render: function Render({ onValueChange, ...args }) {
+    const [value, setValue] = useState(args.value)
+    return (
+      <RecordProperties
+        {...args}
+        onValueChange={(next, details) => {
+          setValue(next)
+          onValueChange?.(next, details)
+        }}
+        value={value}
+      />
+    )
+  },
+})

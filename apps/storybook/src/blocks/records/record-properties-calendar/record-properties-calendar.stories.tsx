@@ -1,38 +1,46 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
-import {
-  RecordPropertiesCalendar1 as RecordPropertiesCalendar1Block,
-  recordPropertiesCalendar1Schema,
-} from '@tc96/blocks/records/record-properties'
+import { RecordProperties } from '@tc96/patterns'
+import { useState } from 'react'
 import { fn } from 'storybook/test'
-import { calendarProperties } from '../shared/record-properties-values.ts'
+import preview from '../../../../.storybook/preview'
 import { inRecordGroupCanvas } from '../shared/record-group-canvas.tsx'
-import { editable } from '../shared/record-properties-story.tsx'
-import { withTexts } from '@tc96/core/texts'
-import { recordPropertiesCalendar1Texts } from '@tc96/locales/pt-BR/blocks/records/record-properties-calendar'
+import {
+  eventOptions,
+  eventSchema,
+  eventValue,
+} from './fixtures/record-properties-calendar-1.ts'
 
-const meta = {
-  argTypes: { icons: { control: false }, schema: { control: false } },
-  component: RecordPropertiesCalendar1Block,
+/** The properties at the top of the page of a record, a label and a value each, edited in place. */
+const meta = preview.meta({
+  component: RecordProperties,
   decorators: [inRecordGroupCanvas],
-  parameters: { layout: 'padded' },
+  parameters: {
+    controls: { include: ['readOnly', 'variant'] },
+    layout: 'padded',
+  },
   title: 'Blocks/Records/Record Properties',
-} satisfies Meta<typeof RecordPropertiesCalendar1Block>
+})
 
-export default meta
-
-type Story = StoryObj<typeof meta>
-
-export const RecordPropertiesCalendar1: Story = {
+/** For the properties of an event, with its format, its place and who takes part. */
+export const RecordPropertiesCalendar1 = meta.story({
   args: {
     ariaLabel: 'Propriedades do compromisso',
-    locale: 'pt-BR',
     onValueChange: fn(),
-    ...calendarProperties,
-    schema: withTexts(
-      recordPropertiesCalendar1Schema,
-      recordPropertiesCalendar1Texts,
-    ),
+    options: eventOptions,
+    schema: eventSchema,
+    value: eventValue,
   },
   name: 'RecordPropertiesCalendar1',
-  render: editable(RecordPropertiesCalendar1Block),
-}
+  render: function Render({ onValueChange, ...args }) {
+    const [value, setValue] = useState(args.value)
+    return (
+      <RecordProperties
+        {...args}
+        onValueChange={(next, details) => {
+          setValue(next)
+          onValueChange?.(next, details)
+        }}
+        value={value}
+      />
+    )
+  },
+})

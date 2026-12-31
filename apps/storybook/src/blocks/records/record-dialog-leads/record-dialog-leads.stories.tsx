@@ -1,29 +1,26 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
-import { RecordDialogLeads1 as RecordDialogLeads1Block } from '@tc96/blocks/records/record-dialog'
+import { RecordDialogForm } from '@tc96/patterns'
 import { fn } from 'storybook/test'
-import { recordDialogPeople } from '../fixtures/record-dialog-people.ts'
-import { recordDialogLeads1Schema } from '@tc96/blocks/records/record-dialog-leads/record-dialog-leads-1'
-import { withTexts } from '@tc96/core/texts'
-import { recordDialogLeads1Texts } from '@tc96/locales/pt-BR/blocks/records/record-dialog-leads'
+import preview from '../../../../.storybook/preview'
+import { leadOwners, leadSchema } from './fixtures/record-dialog-leads-1.ts'
 
-const meta = {
+/** The dialog that creates a lead of the sales funnel. */
+const meta = preview.meta({
+  component: RecordDialogForm,
+  parameters: { controls: { disable: true }, layout: 'padded' },
+  tags: ['!autodocs'],
+  title: 'Blocks/Records/Record Dialog',
+})
+
+/** For a new lead that starts on the first stage, with where it came from, its owner and the next action. */
+export const RecordDialogLeads1 = meta.story({
   args: {
-    schema: withTexts(recordDialogLeads1Schema, recordDialogLeads1Texts),
+    defaultValues: { stage: 'new' },
+    layout: 'row',
     onCreate: fn(),
     onOpenChange: fn(),
     open: true,
-    options: { ownerId: recordDialogPeople },
+    options: { ownerId: leadOwners },
+    schema: leadSchema,
   },
-  component: RecordDialogLeads1Block,
-  parameters: { layout: 'padded' },
-  tags: ['!autodocs'],
-  title: 'Blocks/Records/Record Dialog',
-} satisfies Meta<typeof RecordDialogLeads1Block>
-
-export default meta
-
-type Story = StoryObj<typeof meta>
-
-export const RecordDialogLeads1: Story = {
   name: 'RecordDialogLeads1',
-}
+})

@@ -1,41 +1,30 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
-import {
-  RecordGroupAssociations1 as RecordGroupAssociations1Block,
-  recordGroupAssociations1Schema,
-} from '@tc96/blocks/records/record-group'
+import { RecordGroupView } from '@tc96/patterns'
 import { fn } from 'storybook/test'
-import { leadAssociations } from '../shared/record-group/record-group-values.ts'
+import preview from '../../../../.storybook/preview'
 import { inRecordGroupCanvas } from '../shared/record-group-canvas.tsx'
-import { withTexts } from '@tc96/core/texts'
-import { recordGroupAssociations1Texts } from '@tc96/locales/pt-BR/blocks/records/record-group-associations'
+import {
+  associationsIcons,
+  associationsSchema,
+  leadAssociations,
+} from './fixtures/record-group-associations-1.ts'
 
-const meta = {
-  argTypes: {
-    icons: { control: false },
-    schema: { control: false },
-    variant: { control: 'inline-radio', options: ['card', 'plain'] },
-  },
-  component: RecordGroupAssociations1Block,
+/** One part of a record as a titled group: its values, its people, its files or what is linked to it. */
+const meta = preview.meta({
+  component: RecordGroupView,
   decorators: [inRecordGroupCanvas],
-  parameters: { layout: 'padded' },
+  parameters: { controls: { include: ['variant'] }, layout: 'padded' },
   title: 'Blocks/Records/Record Group',
-} satisfies Meta<typeof RecordGroupAssociations1Block>
+})
 
-export default meta
-
-export const RecordGroupAssociations1: StoryObj<
-  typeof RecordGroupAssociations1Block
-> = {
+/** For what a record relates to, with a subgroup per kind and an add button that asks which kind. */
+export const RecordGroupAssociations1 = meta.story({
   args: {
-    locale: 'pt-BR',
+    icons: associationsIcons,
     onAdd: fn(),
     onItemOpen: fn(),
-    schema: withTexts(
-      recordGroupAssociations1Schema,
-      recordGroupAssociations1Texts,
-    ),
+    schema: associationsSchema,
     value: leadAssociations,
     variant: 'card',
   },
   name: 'RecordGroupAssociations1',
-}
+})
