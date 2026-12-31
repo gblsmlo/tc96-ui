@@ -81,7 +81,7 @@ Peças que já existem, achadas no grupo 1.
 | 14. Settings: Catalog, Integration, Module, Notification e Role | 23 | 0 | 37 | - | 0 | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ |
 | 15. Application: Content Editor e Flow | 7 | 2 | 134 | - | 1 | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ |
 | 16. Application: demais grupos | 9 | 0 | 71 | - | 0 | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ |
-| 17. Auth | 22 | 22 | 115 | - | 2 | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ |
+| 17. Auth | 22 | 22 | 115 | - | 2 | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ |
 | 18. AI & Agents | 9 | 6 | 37 | 1 | 0 | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ |
 | 19. Marketing | 4 | 0 | 54 | - | 0 | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ |
 
@@ -120,6 +120,7 @@ Cada uma é resolvida no primeiro grupo que precisar dela.
 - [ ] Dos grupos 13 e 14, repetidos na story: botão de trocar a foto (3 vezes), menu "…" de uma linha, `Select` com nome e opções em uma linha, logo de um app em `IconFrame` (7 vezes), bolinha das cores de um tema, valor que não se edita alinhado aos `Select` das outras linhas, e uma lista de `SettingsCollapsed` sem divisória. `Grid` só tem colunas iguais e não tem `align`; `TableHead` e `TableCell` não têm `align`.
 - [ ] Dos grupos 10 e 11: campo de comentário e de resposta do `ActivityFeed`, linha de aviso com ícone dentro de um diálogo, prévia de um link e a proporção da capa do `RecordPreview`. Os ícones `task`, `document`, `team`, `campaign`, `objective`, `company`, `moneyIn`, `moneyOut`, `transfer` e outros não estão em `propertyIcons`.
 - [ ] Dos grupos 6 a 9: campo de valor com sinal (`NumberProperty` tira o `+` e o `-`), nome da conta com o ícone do tipo, seletor de faturas, barra com marca da meta, barra de 6px com tom, `TrendIndicator` menor, `DateProperty` sem ícone, área de mídia de um cartão de galeria. Uma célula com `leading-none` corta o pé de letras como g e p. `Amount` não tem peso nem tom.
+- [ ] Do grupo 17: divisória com texto no meio ("ou continue com", 13 vezes), campo de senha com mostrar e ocultar, lista de requisitos da senha, carrossel de depoimentos, nota em estrelas e `IconFrame` com fundo cheio.
 - [ ] Título de cartão que abre o registro, com quatro versões: `agents-2`, `finance-8`, `finance-11` e `agent-teams-1`.
 
 ## Documentos fora de dia
@@ -702,9 +703,9 @@ Blocks:
 
 Story e entrega:
 
-- [ ] Reescrever as stories como composição, com textos de `@tc96/locales`
+- [x] Reescritas as stories como composição, com textos de `@tc96/locales`, iguais por pixel às de antes em 1280px e 412px
 - [ ] Todos publicados: os componentes ficam até o app trocar (D10)
-- [ ] Testes de conta ou formato, saem com o código que provam: `auth/reset-password/reset-password-2/format-countdown.test.ts`, `auth/shared/password-suggestions.test.ts`
+- [ ] Testes de conta ou formato, ficam enquanto o componente estiver no pacote: `auth/reset-password/reset-password-2/format-countdown.test.ts`, `auth/shared/password-suggestions.test.ts`
 
 A decidir ou saber antes:
 
@@ -713,21 +714,26 @@ A decidir ou saber antes:
 
 Blocks:
 
-- [ ] `forgot-password-1`: 1 marcação
-- [ ] `forgot-password-6`: 1 marcação
-- [ ] `login-3`: 1 marcação, 5 quebras
-- [ ] `login-4`: 1 marcação
-- [ ] `login-5`: 1 marcação
-- [ ] `login-7`: 7 marcações, 2 ajustes, 4 quebras
-- [ ] `login-8`: 9 marcações, 4 quebras
-- [ ] `login-9`: 19 marcações, 3 quebras
-- [ ] `login-10`: 28 marcações, 1 controle, 1 `style`, 5 quebras
-- [ ] `magic-link-6`: 1 marcação
-- [ ] `reset-password-2`: 1 marcação
-- [ ] `signup-1`: 1 marcação
-- [ ] `signup-3`: 14 marcações, 2 ajustes, 7 quebras
-- [ ] pasta `auth/shared`: 22 marcações, 2 ajustes, 5 quebras
-- [ ] Sem achado na medição: `forgot-password-2`, `login-1`, `login-2`, `login-6`, `otp-1`, `reset-password-1`, `reset-password-6`, `signup-2`, `signup-6`
+- [x] `forgot-password-1`: 1 marcação
+- [x] `forgot-password-6`: 1 marcação
+- [x] `login-3`: 1 marcação, 5 quebras
+- [x] `login-4`: 1 marcação
+- [x] `login-5`: 1 marcação
+- [x] `login-7`: 7 marcações, 2 ajustes, 4 quebras
+- [x] `login-8`: 9 marcações, 4 quebras
+- [x] `login-9`: 19 marcações, 3 quebras
+- [x] `login-10`: 28 marcações, 1 controle, 1 `style`, 5 quebras
+- [x] `magic-link-6`: 1 marcação
+- [x] `reset-password-2`: 1 marcação
+- [x] `signup-1`: 1 marcação
+- [x] `signup-3`: 14 marcações, 2 ajustes, 7 quebras
+- [x] pasta `auth/shared`: 22 marcações, 2 ajustes, 5 quebras
+- [x] Sem achado na medição: `forgot-password-2`, `login-1`, `login-2`, `login-6`, `otp-1`, `reset-password-1`, `reset-password-6`, `signup-2`, `signup-6`
+
+Ficou em aberto:
+
+- [ ] `login-5`: "E-mail e senha" não abre o formulário, como antes; o passo do e-mail não aparece em nenhuma story
+- [ ] Os estados de enviado, erro e link vencido existem só no componente publicado: nenhuma story mostra
 
 ## 18. AI & Agents
 
