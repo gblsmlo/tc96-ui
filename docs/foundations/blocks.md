@@ -1,7 +1,7 @@
 ---
 title: Blocks
 kind: foundation
-version: 3.0.0
+version: 3.1.0
 description: "What a block is, how it is named, when a new number is born, where it lives, what its story shows and what a published one still promises, with the BLOCK-* rules. Read before adding, renaming, splitting or reviewing a block."
 origin: tc96-ui
 local-changes: []
@@ -64,6 +64,9 @@ delivered as a component, until the review of their group.
   sidebar, breadcrumb or other part of an app shell, and has no slot for one.
   They belong to the layout of the app that holds the page. A control that acts on the
   content of the block stays in it, in a toolbar beside that content.
+  A public page has no app shell, so a story of `marketing/hero` may mount the pattern
+  `Navbar` above its section, as a sibling, when getting into the product is part of the
+  use case. The section still has no navbar inside and no slot for one.
 
 ## 2. Name
 
@@ -232,6 +235,11 @@ copy belongs to the consumer.
   none.
 
 ## 9. History
+
+### 3.1.0
+
+By ADR 0047, `BLOCK-23` lets a story of `marketing/hero` mount the `Navbar` above its
+section (owner, 2026-12-31).
 
 ### 3.0.0
 
