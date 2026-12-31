@@ -1,7 +1,6 @@
 import { PhoneInput } from '@tc96/patterns/properties/display/phone-input/phone-input'
 import { expect, fn, screen, userEvent, waitFor } from 'storybook/test'
 import preview from '../../../../../.storybook/preview'
-import { ptBRPropertyLabels } from '../../properties-labels'
 import { PhoneInputCanvas } from './phone-input-fixtures'
 import { StatefulPhoneInput } from './phone-input-harness'
 
@@ -10,7 +9,6 @@ const PHONE = '+5511987654321'
 const meta = preview.meta({
   args: {
     ariaLabel: 'Telefone',
-    labels: ptBRPropertyLabels.phoneInput,
     onKeyDown: fn(),
     onValueChange: fn(),
     value: null,

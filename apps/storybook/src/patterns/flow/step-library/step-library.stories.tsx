@@ -8,10 +8,6 @@ import {
 import { fn } from 'storybook/test'
 import preview from '../../../../.storybook/preview'
 import {
-  flowRunCardLabels,
-  flowStepLibraryLabels,
-} from '../fixtures/flow-texts.ts'
-import {
   EditorFrame,
   failedRun,
   fullScreen,
@@ -21,9 +17,8 @@ import {
 
 const meta = preview.meta({
   args: {
-    children: <FlowRunCard labels={flowRunCardLabels} run={failedRun} />,
+    children: <FlowRunCard run={failedRun} />,
     groups: workflowStepGroups,
-    labels: flowStepLibraryLabels,
     onAdd: fn(),
   },
   component: FlowStepLibrary,

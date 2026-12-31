@@ -66,7 +66,9 @@ export const SearchFiltersAndStartsOverOnTheNextOpening = meta.story({
     const trigger = canvas.getByRole('button', { name: 'All contacts' })
     await userEvent.click(trigger)
     const dialog = await shownDialog()
-    const search = dialog.getByRole('searchbox', { name: 'Search views' })
+    const search = dialog.getByRole('searchbox', {
+      name: 'Buscar visualizações',
+    })
     await userEvent.type(search, 'REPLY')
     await waitFor(() =>
       expect(dialog.queryByRole('button', { name: /^My contacts/ })).toBeNull(),
@@ -75,7 +77,9 @@ export const SearchFiltersAndStartsOverOnTheNextOpening = meta.story({
       dialog.getByRole('button', { name: /^Waiting for a reply/ }),
     ).toBeVisible()
     await userEvent.type(search, 'zzz')
-    await expect(await dialog.findByText('No views found')).toBeVisible()
+    await expect(
+      await dialog.findByText('Nenhuma visualização encontrada'),
+    ).toBeVisible()
     await userEvent.keyboard('{Escape}')
     await dialogIsGone()
     await userEvent.click(trigger)
@@ -90,10 +94,10 @@ export const ActionReportsItsViewAndCloses = meta.story({
     await userEvent.click(canvas.getByRole('button', { name: 'All contacts' }))
     const dialog = await shownDialog()
     await userEvent.click(
-      dialog.getByRole('button', { name: 'Options for Waiting for a reply' }),
+      dialog.getByRole('button', { name: 'Opções de Waiting for a reply' }),
     )
     await userEvent.click(
-      await screen.findByRole('menuitem', { name: 'Rename' }),
+      await screen.findByRole('menuitem', { name: 'Renomear' }),
     )
     await dialogIsGone()
     await expect(args.onAction).toHaveBeenCalledOnce()
@@ -110,7 +114,7 @@ export const EscapeInTheOptionsKeepsTheSwitcherOpen = meta.story({
     await userEvent.click(canvas.getByRole('button', { name: 'All contacts' }))
     const dialog = await shownDialog()
     await userEvent.click(
-      dialog.getByRole('button', { name: 'Options for Waiting for a reply' }),
+      dialog.getByRole('button', { name: 'Opções de Waiting for a reply' }),
     )
     await waitFor(() => expect(screen.getByRole('menu')).toBeVisible())
     await userEvent.keyboard('{Escape}')
@@ -126,7 +130,9 @@ export const UpdateReportsTheEditedViewAndCloses = meta.story({
       canvas.getByRole('button', { name: 'Contacted this week (edited)' }),
     )
     const dialog = await shownDialog()
-    await userEvent.click(dialog.getByRole('button', { name: 'Update view' }))
+    await userEvent.click(
+      dialog.getByRole('button', { name: 'Atualizar visualização' }),
+    )
     await dialogIsGone()
     await expect(args.onAction).toHaveBeenCalledOnce()
     await expect(args.onAction).toHaveBeenCalledWith('recent', {
@@ -140,7 +146,9 @@ export const CreateCallsItsHandlerAndCloses = meta.story({
   play: async ({ args, canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole('button', { name: 'All contacts' }))
     const dialog = await shownDialog()
-    await userEvent.click(dialog.getByRole('button', { name: 'Create view' }))
+    await userEvent.click(
+      dialog.getByRole('button', { name: 'Criar visualização' }),
+    )
     await dialogIsGone()
     await expect(args.onCreate).toHaveBeenCalledOnce()
   },

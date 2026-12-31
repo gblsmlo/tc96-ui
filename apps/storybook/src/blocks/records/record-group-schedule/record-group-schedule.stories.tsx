@@ -6,7 +6,6 @@ import {
 } from '@tc96/blocks/records/record-group'
 import { useState } from 'react'
 import { fn } from 'storybook/test'
-import { ptBRPropertyLabels } from '../../../patterns/properties/properties-labels.ts'
 import { scheduleValue } from '../shared/record-group/record-group-values.ts'
 import { inRecordGroupCanvas } from '../shared/record-group-canvas.tsx'
 import { withTexts } from '@tc96/core/texts'
@@ -44,7 +43,6 @@ function Schedule(args: Readonly<RecordGroupSchedule1Props>) {
 export const RecordGroupSchedule1: StoryObj<typeof RecordGroupSchedule1Block> =
   {
     args: {
-      displayLabels: ptBRPropertyLabels,
       locale: 'pt-BR',
       onValueChange: fn(),
       schema: withTexts(recordGroupSchedule1Schema, recordGroupSchedule1Texts),

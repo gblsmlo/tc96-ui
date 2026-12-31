@@ -5,7 +5,6 @@ import {
 } from '@tc96/blocks/records/record-preview'
 import { type ComponentType, type ReactElement, useState } from 'react'
 import { fn } from 'storybook/test'
-import { ptBRPropertyLabels } from '../../../patterns/properties/properties-labels.ts'
 import {
   infoValue,
   owners,
@@ -15,7 +14,6 @@ import {
 import { useRecordGroupActivity } from '../shared/record-group-activity.ts'
 
 export const recordPreviewArgs = {
-  displayLabels: ptBRPropertyLabels,
   onExpand: fn(),
   onOpenChange: fn(),
   onValueChange: fn(),

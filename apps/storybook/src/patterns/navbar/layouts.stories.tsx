@@ -9,11 +9,9 @@ import {
   NavbarUserMenu,
 } from '@tc96/patterns'
 import preview from '../../../.storybook/preview'
-import { navbarLabels } from './fixtures/navbar-texts.ts'
 import { searchGroups, user } from './navbar-fixtures'
 
 const meta = preview.meta({
-  args: { labels: navbarLabels },
   component: Navbar,
   parameters: { controls: { disable: true }, layout: 'fullscreen' },
   tags: ['!autodocs'],

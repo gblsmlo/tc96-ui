@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react'
 
+export { header as defaultHeaderLabels } from '@tc96/locales/en/patterns/header'
+
 export interface HeaderBreadcrumbItem {
   href?: string
   icon?: ReactNode
@@ -58,28 +60,4 @@ export interface HeaderLabels {
   themeLight: string
   themeSystem: string
   unread: string
-}
-
-export const defaultHeaderLabels: HeaderLabels = {
-  account: 'Account',
-  breadcrumb: 'Breadcrumb',
-  markAllRead: 'Mark all as read',
-  notifications: 'Notifications',
-  notificationsEmpty: 'No notifications.',
-  notificationsTrigger: (unread) => {
-    if (!unread) return 'Notifications'
-    return `Notifications, ${unread} unread`
-  },
-  search: 'Search',
-  searchClose: 'Close',
-  searchEmpty: 'No results found.',
-  searchNavigate: 'Navigate',
-  searchOpen: 'Open',
-  searchPlaceholder: 'Search…',
-  signOut: 'Sign out',
-  theme: 'Theme',
-  themeDark: 'Dark',
-  themeLight: 'Light',
-  themeSystem: 'System',
-  unread: 'Unread',
 }

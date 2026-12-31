@@ -11,7 +11,6 @@ import {
   NavbarUserMenu,
 } from '@tc96/patterns'
 import type { ReactNode } from 'react'
-import { navbarPtBr } from './fixtures/navbar-texts.ts'
 import { user } from './navbar-fixtures'
 
 export interface ComposedNavbarProps
@@ -39,7 +38,7 @@ export function ComposedNavbar({
   ...navbar
 }: Readonly<ComposedNavbarProps>) {
   return (
-    <Navbar {...navbarPtBr} {...navbar}>
+    <Navbar {...navbar}>
       <NavbarStart>{start}</NavbarStart>
       {center ? <NavbarCenter align={align}>{center}</NavbarCenter> : null}
       <NavbarEnd>{end}</NavbarEnd>

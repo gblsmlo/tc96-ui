@@ -240,7 +240,7 @@ export const RequiredValueHoldsTheStep = meta.story({
       'Fill in the reference.',
     )
     await expect(dialog.getByText('1 of 2')).toBeVisible()
-    await userEvent.click(dialog.getByRole('button', { name: 'No reference' }))
+    await userEvent.click(dialog.getByRole('button', { name: 'Sem reference' }))
     await userEvent.type(
       await screen.findByRole('textbox', { name: 'Reference' }),
       'LA-2041{Enter}',

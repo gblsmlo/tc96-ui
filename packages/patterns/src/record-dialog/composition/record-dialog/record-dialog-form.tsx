@@ -24,6 +24,8 @@ import { RecordGroupRow } from '../../../record-group/composition/record-group-r
 import { DiscardConfirmation } from '../../components/discard-confirmation'
 import { MorePropertiesMenu } from '../../components/more-properties-menu'
 import type { RecordDialogFormProps } from '../../core'
+import { defaultRecordDialogTexts } from '../../lib/texts'
+import { usePatternTexts } from '../../../locale/use-pattern-texts'
 import { useRecordDraft } from '../../hooks/use-record-draft'
 import {
   defaultRecordDialogValue,
@@ -142,6 +144,8 @@ export function RecordDialogForm<S extends RecordDialogDefinition>({
   const [step, setStep] = useState(0)
   const [attempted, setAttempted] = useState(false)
   const texts = { ...schema.texts, ...textsProp }
+  const defaultTexts = usePatternTexts('recordDialog', defaultRecordDialogTexts)
+  const issueTexts = { ...defaultTexts.issues, ...texts.issues }
   const {
     draft,
     latest,
@@ -241,9 +245,7 @@ export function RecordDialogForm<S extends RecordDialogDefinition>({
         values[property.id],
         { today },
       )
-      const message = issue
-        ? (texts.issues?.[issue] ?? issue)
-        : crossed[property.id]
+      const message = issue ? issueTexts[issue] : crossed[property.id]
       if (message) messages[property.id] = message
     }
     return messages
@@ -310,8 +312,8 @@ export function RecordDialogForm<S extends RecordDialogDefinition>({
       const issue = recordPropertyIssue(moneyTitle, value ?? null, { today })
       if (issue === null) return null
       return issue === 'required'
-        ? (texts.titleRequired ?? texts.issues?.required ?? issue)
-        : (texts.issues?.[issue] ?? issue)
+        ? (texts.titleRequired ?? issueTexts.required)
+        : issueTexts[issue]
     }
     return headline?.title.required && value === ''
       ? (texts.titleRequired ?? '')

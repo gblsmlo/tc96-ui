@@ -1,4 +1,6 @@
 import { describe, expect, test } from 'bun:test'
+import { join } from 'node:path'
+import { Glob } from 'bun'
 import { placeholdersOf, sampleOf, textsByPath } from './coverage'
 import { en } from './en/index'
 import { ptBR } from './pt-BR/index'
@@ -63,4 +65,20 @@ describe.each(Object.entries(languages))('%s', (name, locale) => {
       .map(([path]) => path)
     expect(same).toEqual([...sameInEnglish[name as keyof typeof languages]])
   })
+})
+
+test('no other package declares a set of texts', async () => {
+  const declared: string[] = []
+  for (const layer of ['core', 'native', 'patterns', 'primitives']) {
+    const root = join(import.meta.dir, `../../${layer}/src`)
+    for (const file of new Glob('**/*.{ts,tsx}').scanSync(root)) {
+      if (/\.test\.|\/test\//.test(file)) continue
+      const source = await Bun.file(join(root, file)).text()
+      for (const [, name = ''] of source.matchAll(
+        /^(?:export )?const (\w*(?:Labels|Texts))\b[^=]*= \{\s*(?:\/\*.*\*\/\s*)?['\w-]+: (?:'|`|\()/gm,
+      ))
+        declared.push(`${layer}/${file} ${name}`)
+    }
+  }
+  expect(declared).toEqual([])
 })

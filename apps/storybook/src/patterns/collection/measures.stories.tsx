@@ -11,10 +11,6 @@ import { MenuItem } from '@tc96/primitives/menu'
 import { expect, screen, userEvent, waitFor } from 'storybook/test'
 import preview from '../../../.storybook/preview'
 import { metaComponent } from '../../test-utils/meta-component'
-import {
-  collectionToolbarPtBr,
-  viewSettingsPtBr,
-} from './fixtures/collection-texts.ts'
 import { modesOf } from './collection-harness/filters'
 import { Frame } from './collection-harness/outlet'
 import { PinnedDocuments } from './collection-harness/pinned-documents'
@@ -100,10 +96,8 @@ const popups = [
 export const SettingsWidenForTheFourthLayout = meta.story({
   render: () => (
     <CollectionToolbar
-      {...collectionToolbarPtBr}
       right={popups.map(({ label, layouts }) => (
         <ViewSettings
-          {...viewSettingsPtBr}
           key={label}
           label={label}
           mode="mode-1"

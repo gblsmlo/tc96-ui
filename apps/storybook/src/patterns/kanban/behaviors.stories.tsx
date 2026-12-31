@@ -75,7 +75,7 @@ const addButtonIn = (canvasElement: HTMLElement) =>
 
 const handleIn = (canvasElement: HTMLElement, label: string) =>
   column(canvasElement, label).findByRole('button', {
-    name: `Mover card ${firstCard.title}`,
+    name: `Mover ${firstCard.title}`,
   })
 
 const dragOverlay = () => document.querySelector('[data-dnd-overlay]')

@@ -93,7 +93,7 @@ The `blocks` alias only needs to resolve when you install a block. When `helpers
 - **Controlled.** Your app passes prepared data and handles the events. Nothing fetches, filters, sorts, persists or keeps a session.
 - **No CSS, tokens or theme.** Only layout classes on top of the `@tc96/ui` components. A theme is a separate install (`tc96 add --theme`).
 - **Your app chooses the language.** `LocaleProvider` at the root, with `ptBR` from `@tc96/ui/locales/pt-BR`, gives every primitive and pattern its texts and the format of dates, numbers and money. Without it they are in English and `en-US`. A `locale` prop (a BCP 47 tag) changes the format of one component. See [One language for the app](migrate-to-package.md#16-one-language-for-the-app).
-- **Texts in `labels`.** A `labels` or text prop wins over the provider. The texts of a block come by prop: `labels`, or the `schema` or `definition` it takes. Links go through `renderLink`.
+- **Texts in `labels`.** A `labels` or text prop wins over the provider. The texts of a block come by prop: `labels`, or the `schema` or `definition` it takes. In Portuguese they are ready in `@tc96/ui/locales/pt-BR/blocks/<entry>`, the installed blocks included; your app writes only the words of its product. See [The texts of the blocks](migrate-to-package.md#the-texts-of-the-blocks). Links go through `renderLink`.
 
 ## Blocks
 

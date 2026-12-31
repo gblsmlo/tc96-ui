@@ -11,7 +11,6 @@ import {
   updateItem,
 } from '../checklist/checklist-fixtures.tsx'
 import { checklistGroupControls } from './checklist-group-fixtures.tsx'
-import { checklistLabels } from '../checklist/fixtures/checklist-texts.ts'
 import preview from '../../../.storybook/preview'
 
 const meta = preview.meta({
@@ -24,7 +23,6 @@ const meta = preview.meta({
     ariaLabel: 'Etapas',
     authorOptions,
     items: checklistItems,
-    labels: checklistLabels,
     newItemTitle: '',
     onCreate: fn(),
     onItemAuthorChange: fn(),

@@ -11,7 +11,6 @@ import {
 } from '@tc96/patterns'
 import { expect } from 'storybook/test'
 import preview from '../../../.storybook/preview'
-import { checklistPtBr } from '../checklist/fixtures/checklist-texts.ts'
 import {
   contractMetricsSchema,
   contractMetricsValue,
@@ -345,7 +344,6 @@ export const ChecklistItemsTakeTheRowHeight = meta.story({
       <>
         <RecordGroupRow label="Amount">$ 42,000</RecordGroupRow>
         <Checklist
-          {...checklistPtBr}
           ariaLabel="Steps"
           items={[{ completed: true, id: 'review', title: 'Review the terms' }]}
           locale="pt-BR"

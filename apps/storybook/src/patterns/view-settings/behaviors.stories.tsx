@@ -25,7 +25,7 @@ const item = (name: RegExp | string) => screen.getByRole('menuitem', { name })
 
 const openMenu = async (trigger: HTMLElement, user: User) => {
   await user.click(trigger)
-  await waitFor(() => expect(item('Reset')).toBeVisible())
+  await waitFor(() => expect(item('Redefinir')).toBeVisible())
 }
 
 const openSubmenu = async (user: User, row: RegExp | string) => {
@@ -46,7 +46,7 @@ const pick = async (user: User, row: RegExp, option: string) => {
 
 export const PickingALayoutReportsItAndCloses = meta.story({
   play: async ({ args, canvas, userEvent }) => {
-    await openMenu(canvas.getByRole('button', { name: 'Display' }), userEvent)
+    await openMenu(canvas.getByRole('button', { name: 'Exibição' }), userEvent)
     await userEvent.click(screen.getByRole('menuitemradio', { name: 'Board' }))
     await waitFor(() => expect(screen.queryByRole('menu')).toBeNull())
     await expect(args.onValueChange).toHaveBeenCalledOnce()
@@ -59,7 +59,7 @@ export const PickingALayoutReportsItAndCloses = meta.story({
 
 export const EachLayoutKeepsItsOwnGrouping = meta.story({
   play: async ({ canvas, userEvent }) => {
-    const trigger = canvas.getByRole('button', { name: 'Display' })
+    const trigger = canvas.getByRole('button', { name: 'Exibição' })
     await openMenu(trigger, userEvent)
     await expect(item(/^Group by/)).toHaveTextContent('Group byNone')
     await userEvent.click(screen.getByRole('menuitemradio', { name: 'Board' }))
@@ -71,7 +71,7 @@ export const EachLayoutKeepsItsOwnGrouping = meta.story({
 
 export const PickingAnOptionShowsItAndKeepsTheMenuOpen = meta.story({
   play: async ({ args, canvas, userEvent }) => {
-    await openMenu(canvas.getByRole('button', { name: 'Display' }), userEvent)
+    await openMenu(canvas.getByRole('button', { name: 'Exibição' }), userEvent)
     await pick(userEvent, /^Density/, 'Compact')
     await waitFor(() =>
       expect(item(/^Density/)).toHaveTextContent('DensityCompact'),
@@ -83,7 +83,7 @@ export const PickingAnOptionShowsItAndKeepsTheMenuOpen = meta.story({
 
 export const CheckingTwoTagsCountsOneFilter = meta.story({
   play: async ({ canvas, userEvent }) => {
-    await openMenu(canvas.getByRole('button', { name: 'Display' }), userEvent)
+    await openMenu(canvas.getByRole('button', { name: 'Exibição' }), userEvent)
     await openSubmenu(userEvent, 'Tags')
     const lease = await screen.findByRole('menuitemcheckbox', { name: 'Lease' })
     await waitFor(() => expect(lease).toBeVisible())
@@ -99,53 +99,56 @@ export const CheckingTwoTagsCountsOneFilter = meta.story({
       screen.getByRole('menuitemcheckbox', { name: 'Any tag' }),
     ).not.toBeChecked()
     await expect(
-      canvas.getByRole('button', { hidden: true, name: 'Display (1)' }),
+      canvas.getByRole('button', { hidden: true, name: 'Exibição (1)' }),
     ).toBeInTheDocument()
   },
 })
 
 export const ClearFiltersKeepsTheOtherSettings = meta.story({
   play: async ({ canvas, userEvent }) => {
-    await openMenu(canvas.getByRole('button', { name: 'Display' }), userEvent)
+    await openMenu(canvas.getByRole('button', { name: 'Exibição' }), userEvent)
     await pick(userEvent, /^Density/, 'Compact')
     await pick(userEvent, /^Owner/, 'Marina Costa')
     await waitFor(() =>
       expect(item(/^Owner/)).toHaveTextContent('OwnerMarina Costa'),
     )
-    await userEvent.click(item('Clear filters'))
+    await userEvent.click(item('Limpar filtros'))
     await waitFor(() => expect(item(/^Owner/)).toHaveTextContent('OwnerAnyone'))
     await expect(item(/^Density/)).toHaveTextContent('DensityCompact')
-    await expect(item('Clear filters')).toHaveAttribute('aria-disabled', 'true')
+    await expect(item('Limpar filtros')).toHaveAttribute(
+      'aria-disabled',
+      'true',
+    )
   },
 })
 
 export const ResetReturnsToTheDefaultsAndKeepsTheMenuOpen = meta.story({
   play: async ({ canvas, userEvent }) => {
-    await openMenu(canvas.getByRole('button', { name: 'Display' }), userEvent)
-    await expect(item('Reset')).toHaveAttribute('aria-disabled', 'true')
+    await openMenu(canvas.getByRole('button', { name: 'Exibição' }), userEvent)
+    await expect(item('Redefinir')).toHaveAttribute('aria-disabled', 'true')
     await pick(userEvent, /^Density/, 'Compact')
     await waitFor(() =>
-      expect(item('Reset')).not.toHaveAttribute('aria-disabled', 'true'),
+      expect(item('Redefinir')).not.toHaveAttribute('aria-disabled', 'true'),
     )
-    await userEvent.click(item('Reset'))
+    await userEvent.click(item('Redefinir'))
     await waitFor(() =>
       expect(item(/^Density/)).toHaveTextContent('DensityComfortable'),
     )
-    await expect(item('Reset')).toHaveAttribute('aria-disabled', 'true')
+    await expect(item('Redefinir')).toHaveAttribute('aria-disabled', 'true')
   },
 })
 
 export const SavePreferenceReportsTheSettingsAndCloses = meta.story({
   play: async ({ args, canvas, userEvent }) => {
-    await openMenu(canvas.getByRole('button', { name: 'Display' }), userEvent)
+    await openMenu(canvas.getByRole('button', { name: 'Exibição' }), userEvent)
     await pick(userEvent, /^Density/, 'Compact')
     await waitFor(() =>
-      expect(item('Save preference')).not.toHaveAttribute(
+      expect(item('Salvar preferência')).not.toHaveAttribute(
         'aria-disabled',
         'true',
       ),
     )
-    await userEvent.click(item('Save preference'))
+    await userEvent.click(item('Salvar preferência'))
     await waitFor(() => expect(screen.queryByRole('menu')).toBeNull())
     await expect(args.onSavePreference).toHaveBeenCalledOnce()
     await expect(args.onSavePreference).toHaveBeenCalledWith({
@@ -163,14 +166,14 @@ export const HiddenFieldsComeBackWithShowAll = meta.story({
   play: async ({ canvas, userEvent }) => {
     const field = (name: RegExp) =>
       screen.getByRole('menuitemcheckbox', { name })
-    await openMenu(canvas.getByRole('button', { name: 'Display' }), userEvent)
+    await openMenu(canvas.getByRole('button', { name: 'Exibição' }), userEvent)
     await userEvent.click(field(/^Signed on/))
     await expect(field(/^Signed on/)).not.toBeChecked()
     await expect(field(/^Folder/)).not.toBeChecked()
-    await userEvent.click(item('Show all fields'))
+    await userEvent.click(item('Mostrar todos os campos'))
     await expect(field(/^Signed on/)).toBeChecked()
     await expect(field(/^Folder/)).toBeChecked()
-    await expect(item('Show all fields')).toHaveAttribute(
+    await expect(item('Mostrar todos os campos')).toHaveAttribute(
       'aria-disabled',
       'true',
     )

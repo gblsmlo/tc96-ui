@@ -53,25 +53,21 @@ Lido em `tc96-claude`, `415a905`.
 
 ```
 packages/
-├── core/src/
-│   ├── vocabulary.ts            chaves, categorias, ícones e tons; nenhum texto
-│   └── locales/
-│       ├── types.ts             VocabularyLabels
-│       └── en.ts                as palavras em inglês, o padrão da biblioteca
-├── patterns/src/<pattern>/      o texto padrão em inglês continua ao lado do componente
-├── blocks/src/<…>/labels.ts     o mesmo
-└── locales/src/                 pacote novo, depois de blocks na ordem das camadas
-    ├── en/                      só reexporta os padrões
-    └── pt-BR/
-        ├── index.ts             ptBR: tag, vocabulary, primitives, patterns
-        ├── vocabulary.ts        sai de core/vocabulary.ts
-        ├── patterns/<pattern>.ts
+├── core/src/vocabulary.ts       chaves, categorias e tipos; nenhum texto
+├── primitives, patterns         os tipos dos textos, ao lado do componente
+├── blocks/src/<…>/labels.ts     o inglês do block, que o CLI copia para o app
+└── locales/src/                 o único lugar dos textos
+    ├── en/                      o padrão da biblioteca
+    │   ├── vocabulary.ts
+    │   ├── primitives.ts
+    │   └── patterns/<pattern>.ts
+    └── pt-BR/                   os mesmos arquivos, mais os blocks
         └── blocks/<category>/<group>/<block>.ts
 ```
 
-- **Direção:** `locales` importa só tipos de patterns e blocks. Nenhum componente importa `locales`, então não há ciclo.
+- **Direção:** `locales` importa só tipos. `core`, primitives e patterns importam o inglês de `locales/en`, e nenhuma camada importa uma tradução.
 - **Idioma novo:** uma pasta nova. O TypeScript lista o que falta.
-- **Por que o inglês fica no componente:** é o padrão quando nada é passado, e sai junto com ele.
+- **Um lugar só:** a primeira versão deixava o inglês no `core` e nos componentes; o dono pediu tudo junto em 2026-12-30.
 
 ### O que o consumidor importa
 
@@ -135,7 +131,32 @@ A cobertura é da biblioteca. O produto de cada app fica fora da conta.
 | 5. Restante | outros blocks, native, `finple`, CLI, guias e a proposta de regra em `tc96-claude` | a checagem de 100% bloqueia o CI |
 
 - As fases 0 e 1 vêm antes de tudo. Depois da 2, a 3 e a 4 podem correr juntas.
-- A fase 2 vai em um PR por categoria.
+- A fase 2 foi em um PR só, e não em um por categoria: os textos comuns (`records/shared`, `widgets/shared`, `auth/shared`) mudam junto com todas elas, e um PR por categoria deixaria os do meio sem compilar.
+
+### Situação
+
+| Fase | Situação em 2026-12-30 |
+| --- | --- |
+| 0 e 1 | PR aberto: `feat/locales-foundation` |
+| 2 | PR aberto: `feat/locales-blocks`, com todos os blocks, inclusive os que só o CLI instala |
+| 3 | PR aberto: `feat/locales-storybook` |
+| 4 | pronta em uma branch do `lemind`, testada com o pacote gerado localmente; só entra depois da publicação da versão |
+| 5 | trava no CI, native, CLI e guias no mesmo PR da fase 3; `finple` espera trocar a cópia do kit pelo pacote; a regra para `tc96-claude` está abaixo, para o dono decidir |
+
+### A trava de 100%
+
+| O que ela pega | Onde |
+| --- | --- |
+| texto escrito dentro de um componente, sem prop nem provider | `vocabulary:check` (`scripts/fixed-texts.ts`), em primitives, patterns, blocks e native |
+| conjunto de textos declarado fora de `packages/locales` | `packages/locales/src/locales.test.ts` |
+| idioma sem um texto do inglês, com um a mais, com outro marcador ou ainda em inglês | tipos e `locales.test.ts` |
+| block com texto sem português | `packages/locales/src/blocks.test.ts` |
+
+### Regra proposta para `tc96-claude`
+
+Em `feature-architecture.md` § 7, junto de `ARCH-APP-10`:
+
+> **`ARCH-APP-xx` The app never translates its UI library.** The library publishes its texts by language. The app picks the language once, at the root, and `packages/vocabulary` holds only the words of the product. A text of the library that is missing or wrong is fixed in the library.
 
 ## Migração dos consumidores
 

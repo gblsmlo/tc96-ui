@@ -79,7 +79,7 @@ export const AddActionReportsTheGroup = meta.story({
   play: async ({ args, canvasElement }) => {
     await userEvent.click(
       within(canvasElement).getByRole('button', {
-        name: 'Add item to A fazer',
+        name: 'Adicionar item a A fazer',
       }),
     )
 
@@ -109,7 +109,7 @@ export const UntouchedGroupReopensWithItems = meta.story({
     )
 
     await expect(
-      await canvas.findByRole('button', { name: 'Collapse Em andamento' }),
+      await canvas.findByRole('button', { name: 'Recolher Em andamento' }),
     ).toBeVisible()
     await waitFor(() => expect(body.queryByRole('listbox')).toBeNull())
   },
@@ -128,7 +128,7 @@ export const ReportsTheCollapsedGroups = meta.story({
     const canvas = within(canvasElement)
 
     await userEvent.click(
-      canvas.getByRole('button', { name: 'Collapse A fazer' }),
+      canvas.getByRole('button', { name: 'Recolher A fazer' }),
     )
     await expect(args.onCollapsedGroupIdsChange).toHaveBeenCalledOnce()
     await expect(args.onCollapsedGroupIdsChange).toHaveBeenLastCalledWith([
@@ -137,7 +137,7 @@ export const ReportsTheCollapsedGroups = meta.story({
     ])
 
     await userEvent.click(
-      await canvas.findByRole('button', { name: 'Expand Em andamento' }),
+      await canvas.findByRole('button', { name: 'Expandir Em andamento' }),
     )
     await expect(args.onCollapsedGroupIdsChange).toHaveBeenCalledTimes(2)
     await expect(args.onCollapsedGroupIdsChange).toHaveBeenLastCalledWith([
@@ -187,17 +187,17 @@ export const GroupCollapsesAndExpands = meta.story({
 
     await expect(within(todo).getAllByRole('article').length).toBeGreaterThan(0)
     await userEvent.click(
-      canvas.getByRole('button', { name: 'Collapse A fazer' }),
+      canvas.getByRole('button', { name: 'Recolher A fazer' }),
     )
-    await canvas.findByRole('button', { name: 'Expand A fazer' })
+    await canvas.findByRole('button', { name: 'Expandir A fazer' })
     await waitFor(() =>
       expect(within(todo).queryAllByRole('article')).toHaveLength(0),
     )
 
     await userEvent.click(
-      canvas.getByRole('button', { name: 'Expand A fazer' }),
+      canvas.getByRole('button', { name: 'Expandir A fazer' }),
     )
-    await canvas.findByRole('button', { name: 'Collapse A fazer' })
+    await canvas.findByRole('button', { name: 'Recolher A fazer' })
     await waitFor(() =>
       expect(within(todo).getAllByRole('article').length).toBeGreaterThan(0),
     )
@@ -217,7 +217,7 @@ export const GroupToggleTakesTheConsumerLabel = meta.story({
     const canvas = within(canvasElement)
 
     await expect(
-      canvas.queryAllByRole('button', { name: /^(Expand|Collapse) / }),
+      canvas.queryAllByRole('button', { name: /^(Expandir|Recolher) / }),
     ).toHaveLength(0)
     await userEvent.click(
       canvas.getByRole('button', { name: 'Ocultar A fazer' }),
@@ -313,7 +313,7 @@ export const TriggerOpensWithTheKeyboard = meta.story({
     const firstBacklog = initialTasks.find((task) => task.status === 'backlog')
     const backlog = within(canvas.getByRole('region', { name: 'Backlog' }))
 
-    canvas.getByRole('button', { name: 'Collapse Backlog' }).focus()
+    canvas.getByRole('button', { name: 'Recolher Backlog' }).focus()
     await userEvent.tab()
     await expect(
       backlog.getByRole('button', { name: firstBacklog?.title }),

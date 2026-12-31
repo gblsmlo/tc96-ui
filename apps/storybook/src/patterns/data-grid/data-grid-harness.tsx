@@ -34,12 +34,6 @@ import {
   type TaskSource,
   useMockedTasks,
 } from '../collection/collection-harness/mocked-tasks.ts'
-import { actionBarPtBr } from '../action-bar/fixtures/action-bar-texts.ts'
-import {
-  dataGridPaginationPtBr,
-  dataGridPtBr,
-  dataGridSelectColumnPtBr,
-} from './fixtures/data-grid-texts.ts'
 import { propertyLabels } from '../../config/vocabulary.ts'
 import { createDataGridColumns } from '../collection/collection-harness/task-columns'
 import { useTasks } from '../collection/collection-harness/use-tasks'
@@ -96,7 +90,6 @@ const selectionActionBar = <TData,>({
   selectedRows: readonly TData[]
 }>) => (
   <ActionBar
-    {...actionBarPtBr}
     actions={[
       {
         items: [
@@ -148,10 +141,7 @@ const selectionActionBar = <TData,>({
 
 const columnsOf = (selection: boolean): DataGridColumnDef<GridItem>[] =>
   selection
-    ? [
-        createDataGridSelectColumn<GridItem>(dataGridSelectColumnPtBr),
-        ...itemColumns,
-      ]
+    ? [createDataGridSelectColumn<GridItem>(), ...itemColumns]
     : itemColumns
 
 function ItemsGrid({
@@ -219,7 +209,6 @@ function ItemsGrid({
   return (
     <div className="flex min-w-0 flex-col gap-2">
       <DataGrid<GridItem>
-        {...dataGridPtBr}
         aria-label="Itens da coleção"
         emptyMessage={emptyMessage}
         loading={loading}
@@ -284,7 +273,6 @@ export function TasksGrid({
 
   return (
     <DataGrid
-      {...dataGridPtBr}
       aria-label="Tarefas do lançamento"
       emptyMessage="Nenhuma tarefa para exibir."
       loading={loading}
@@ -521,7 +509,6 @@ export function RenewalsGrid({
         operatorLabels={operatorLabels}
       />
       <DataGrid<RenewalRecord>
-        {...dataGridPtBr}
         aria-label="Renovações"
         emptyMessage="Nenhuma renovação encontrada."
         table={table}
@@ -605,7 +592,6 @@ export function InventoryGrid({
 
   return (
     <DataGrid<InventoryRecord>
-      {...dataGridPtBr}
       aria-label="Estoque"
       fillColumn={false}
       table={table}
@@ -653,11 +639,9 @@ export function PageSizeGrid(): ReactElement {
 
   return (
     <DataGrid<ItemRow>
-      {...dataGridPtBr}
       aria-label="Itens"
       footer={
         <DataGridPagination
-          {...dataGridPaginationPtBr}
           pageSizeLabel="Linhas por página"
           pageSizeOptions={PAGE_SIZE_OPTIONS}
           table={table}
@@ -713,7 +697,6 @@ export function LedgerGrid({
 
   return (
     <DataGrid<Transaction>
-      {...dataGridPtBr}
       aria-label="Extrato"
       loadingMore={loadingMore || isFetchingNextPage}
       maxHeight={320}
@@ -771,9 +754,7 @@ export function QueueGrid({
     ...(onExpandedChange ? { onExpandedChange } : {}),
   })
 
-  return (
-    <DataGrid {...dataGridPtBr} aria-label="Fila de tarefas" table={table} />
-  )
+  return <DataGrid aria-label="Fila de tarefas" table={table} />
 }
 
 export function ControlledQueueGrid({
@@ -812,7 +793,7 @@ export function SwappableSubRowsGrid() {
       <Button onClick={() => setWithSubTasks(false)} type="button">
         Remover subtarefas
       </Button>
-      <DataGrid {...dataGridPtBr} aria-label="Fila de tarefas" table={table} />
+      <DataGrid aria-label="Fila de tarefas" table={table} />
     </>
   )
 }
@@ -866,7 +847,7 @@ const accounts: Account[] = [
 const regions = [...new Set(accounts.map((account) => account.region))]
 
 const groupCellsColumns: DataGridColumnDef<Account>[] = [
-  createDataGridSelectColumn<Account>(dataGridSelectColumnPtBr),
+  createDataGridSelectColumn<Account>(),
   {
     accessorKey: 'name',
     header: 'Conta',
@@ -920,7 +901,6 @@ export function AccountsGrid({
 
   return (
     <DataGrid<Account>
-      {...dataGridPtBr}
       aria-label="Contas por região"
       getRowGroup={(account) => account.region}
       table={table}
@@ -1028,7 +1008,6 @@ export function RulesGrid({
 
   return (
     <DataGrid<RoutingRule>
-      {...dataGridPtBr}
       aria-label="Regras de roteamento"
       rowDragAnnouncements={announcements}
       table={table}

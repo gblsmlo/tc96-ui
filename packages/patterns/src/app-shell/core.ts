@@ -1,7 +1,6 @@
 import type { RenderLink } from '@tc96/primitives/render-anchor'
 import type { ReactNode } from 'react'
 import {
-  defaultHeaderLabels,
   type HeaderAction,
   type HeaderBreadcrumbItem,
   type HeaderLabels,
@@ -10,6 +9,8 @@ import {
   type HeaderSearchItem,
   type HeaderTheme,
 } from '../header-shared/core'
+import { shell as defaultShellLabels } from '@tc96/locales/en/patterns/header'
+export { defaultShellLabels }
 
 export type ShellRenderLink = RenderLink
 
@@ -94,21 +95,6 @@ export interface ShellUsage {
   max: number
   value: number
   valueLabel: string
-}
-
-export const defaultShellLabels: ShellLabels = {
-  ...defaultHeaderLabels,
-  backToApp: 'Back to app',
-  itemActions: (title) => `Actions for ${title}`,
-  navigation: 'Main navigation',
-  projects: 'Projects',
-  searchEmpty: 'No pages found.',
-  searchPlaceholder: 'Search pages…',
-  sections: 'Sections',
-  settingsNavigation: 'Settings navigation',
-  switchWorkspace: 'Switch workspace',
-  toggleSidebar: 'Toggle sidebar',
-  workspaces: 'Workspaces',
 }
 
 export function resolveShellLabels(labels?: Partial<ShellLabels>): ShellLabels {

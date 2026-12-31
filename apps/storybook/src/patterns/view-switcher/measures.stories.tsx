@@ -38,7 +38,7 @@ export const LongNameIsCutBeforeItsCountAndOptions = meta.story({
     )
     await expect(count.getBoundingClientRect().right).toBeLessThanOrEqual(
       row
-        .getByRole('button', { name: `Options for ${longLabel}` })
+        .getByRole('button', { name: `Opções de ${longLabel}` })
         .getBoundingClientRect().left,
     )
   },

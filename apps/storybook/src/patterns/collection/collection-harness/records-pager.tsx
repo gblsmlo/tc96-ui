@@ -1,5 +1,4 @@
 import { CollectionPagination } from '@tc96/patterns'
-import { collectionPaginationTextsPtBr } from '../fixtures/collection-texts.ts'
 
 export interface RecordsPagerProps {
   readonly label: string
@@ -19,7 +18,7 @@ export function RecordsPager({
       onPageChange={onPageChange}
       page={page}
       pageCount={pageCount}
-      texts={{ ...collectionPaginationTextsPtBr, pagination: label }}
+      texts={{ pagination: label }}
     />
   )
 }

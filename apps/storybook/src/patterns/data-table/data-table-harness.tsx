@@ -47,20 +47,6 @@ import {
   type TaskSource,
   useMockedTasks,
 } from '../collection/collection-harness/mocked-tasks.ts'
-import { actionBarPtBr } from '../action-bar/fixtures/action-bar-texts.ts'
-import {
-  collectionToolbarPtBr,
-  viewSettingsPtBr,
-} from '../collection/fixtures/collection-texts.ts'
-import {
-  dataGridDensitySubmenuPtBr,
-  dataGridPaginationPtBr,
-  dataGridSortSubmenuPtBr,
-} from '../data-grid/fixtures/data-grid-texts.ts'
-import {
-  dataTableColumnsSubmenuPtBr,
-  dataTablePtBr,
-} from './fixtures/data-table-texts.ts'
 import { propertyLabels } from '../../config/vocabulary.ts'
 import { DescriptionSegments } from '../collection/collection-harness/description-segments'
 import {
@@ -279,7 +265,6 @@ function TasksOverview({
   return (
     <div className="flex min-w-0 flex-col gap-2">
       <DataTable<Task>
-        {...dataTablePtBr}
         aria-label="Tarefas do lançamento"
         bordered={bordered}
         defaultAggregations={footer ? { estimate: 'sum', title: 'count' } : {}}
@@ -291,9 +276,7 @@ function TasksOverview({
         getRowOpenLabel={(row) => `Abrir ${row.original.title}`}
         onRowOpen={ignoreTask}
       />
-      {pagination && !loading ? (
-        <DataGridPagination {...dataGridPaginationPtBr} table={table} />
-      ) : null}
+      {pagination && !loading ? <DataGridPagination table={table} /> : null}
     </div>
   )
 }
@@ -343,7 +326,6 @@ export function TasksTable({
   return (
     <div className="flex min-w-0 flex-col gap-2">
       <DataTable
-        {...dataTablePtBr}
         aria-label="Tarefas do lançamento"
         defaultAggregations={taskTableAggregations}
         emptyMessage="Nenhuma tarefa para exibir."
@@ -355,9 +337,7 @@ export function TasksTable({
         onRowOpen={onRowOpen}
         table={table}
       />
-      {loading ? null : (
-        <DataGridPagination {...dataGridPaginationPtBr} table={table} />
-      )}
+      {loading ? null : <DataGridPagination table={table} />}
     </div>
   )
 }
@@ -420,7 +400,6 @@ export function AccountsTable({
 
   return (
     <DataTable
-      {...dataTablePtBr}
       aria-label="Contas por região"
       getGroupLabel={regionLabel}
       {...(groupIcon ? { getGroupIcon: regionIcon } : {})}
@@ -470,7 +449,7 @@ export function InvoicesTable() {
     getRowId: (invoice) => invoice.id,
   })
 
-  return <DataTable {...dataTablePtBr} aria-label="Faturas" table={table} />
+  return <DataTable aria-label="Faturas" table={table} />
 }
 
 const columns: DataTableColumnDef<Transaction>[] = [
@@ -505,7 +484,6 @@ export function LedgerTable({
   return (
     <div className="flex h-80 flex-col">
       <DataTable<Transaction>
-        {...dataTablePtBr}
         aria-label="Extrato"
         loadingMore={loadingMore || isFetchingNextPage}
         onEndReached={handleEndReached}
@@ -550,9 +528,7 @@ export function QueueTable({
     ...(onExpandedChange ? { onExpandedChange } : {}),
   })
 
-  return (
-    <DataTable {...dataTablePtBr} aria-label="Fila de tarefas" table={table} />
-  )
+  return <DataTable aria-label="Fila de tarefas" table={table} />
 }
 
 export function ControlledQueueTable({
@@ -591,11 +567,7 @@ export function SwappableSubRowsTable() {
       <Button onClick={() => setWithSubTasks(false)} type="button">
         Remover subtarefas
       </Button>
-      <DataTable
-        {...dataTablePtBr}
-        aria-label="Fila de tarefas"
-        table={table}
-      />
+      <DataTable aria-label="Fila de tarefas" table={table} />
     </>
   )
 }
@@ -624,7 +596,6 @@ export function CollapseAllAccounts({
         {allCollapsed ? 'Expandir todos' : 'Recolher todos'}
       </Button>
       <DataTable
-        {...dataTablePtBr}
         aria-label="Contas por região"
         collapsedGroupIds={collapsed}
         getGroupLabel={regionLabel}
@@ -691,7 +662,6 @@ export function RulesTable({
 
   return (
     <DataTable<RoutingRule>
-      {...dataTablePtBr}
       aria-label="Regras de roteamento"
       onRowMove={(move) => {
         onMove(move)
@@ -736,19 +706,12 @@ function MembersToolbar({
 }: Readonly<{ table: DataTableTable<Member> }>) {
   return (
     <CollectionToolbar
-      {...collectionToolbarPtBr}
       right={
-        <ViewSettings {...viewSettingsPtBr} onClearFilters={() => undefined}>
+        <ViewSettings onClearFilters={() => undefined}>
           <ViewSettingsSection label="Organizado por">
-            <DataGridSortSubmenu {...dataGridSortSubmenuPtBr} table={table} />
-            <DataGridDensitySubmenu
-              {...dataGridDensitySubmenuPtBr}
-              table={table}
-            />
-            <DataTableColumnsSubmenu
-              {...dataTableColumnsSubmenuPtBr}
-              table={table}
-            />
+            <DataGridSortSubmenu table={table} />
+            <DataGridDensitySubmenu table={table} />
+            <DataTableColumnsSubmenu table={table} />
           </ViewSettingsSection>
         </ViewSettings>
       }
@@ -792,11 +755,9 @@ export function MembersTable({
     <div className="flex flex-col gap-2">
       <MembersToolbar table={table} />
       <DataTable<Member>
-        {...dataTablePtBr}
         aria-label="Membros"
         selectionActions={({ clearSelection, selectedCount, selectedRows }) => (
           <ActionBar
-            {...actionBarPtBr}
             actions={[{ items: [{ label: 'Arquivar' }] }]}
             clearSelectionLabel="Limpar seleção"
             onClearSelection={clearSelection}
@@ -858,11 +819,7 @@ export function FilteredMembersTable() {
         onConditionsChange={onConditionsChange}
         operatorLabels={operatorLabels}
       />
-      <DataTable<Member>
-        {...dataTablePtBr}
-        aria-label="Membros"
-        table={table}
-      />
+      <DataTable<Member> aria-label="Membros" table={table} />
     </div>
   )
 }
@@ -930,7 +887,5 @@ export function InventoryTable({
     },
   })
 
-  return (
-    <DataTable<Product> {...dataTablePtBr} aria-label="Estoque" table={table} />
-  )
+  return <DataTable<Product> aria-label="Estoque" table={table} />
 }

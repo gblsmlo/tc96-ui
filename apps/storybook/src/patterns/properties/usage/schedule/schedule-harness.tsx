@@ -4,7 +4,6 @@ import {
   type ScheduleValue,
 } from '@tc96/patterns'
 import { useState } from 'react'
-import { ptBRPropertyLabels } from '../../properties-labels'
 
 export function StatefulSchedule({
   onValueChange,
@@ -22,7 +21,7 @@ export function StatefulSchedule({
         onValueChange?.(next)
       }}
       value={value}
-      labels={{ ...ptBRPropertyLabels.schedule, ...props.labels }}
+      labels={props.labels}
     />
   )
 }

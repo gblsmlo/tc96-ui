@@ -40,7 +40,6 @@ import {
   removeItem,
   updateItem,
 } from '../../checklist/checklist-fixtures.tsx'
-import { checklistLabels } from '../../checklist/fixtures/checklist-texts.ts'
 import {
   taskDisplayLabels,
   taskPropertiesLabels,
@@ -122,7 +121,6 @@ function TaskChecklist() {
     <Checklist
       ariaLabel="Subtarefas"
       items={items}
-      labels={checklistLabels}
       locale="pt-BR"
       newItemTitle={newItemTitle}
       onCreate={(title, completed) => {

@@ -30,3 +30,13 @@ export const recordPreview: PatternTexts['recordPreview'] = {
 export const recordProperties: PatternTexts['recordProperties'] = {
   loadingValue: (label) => `Carregando ${label}`,
 }
+
+export const recordDialog: PatternTexts['recordDialog'] = {
+  issues: {
+    future: 'Escolha um dia até hoje.',
+    invalid: 'Informe um valor válido.',
+    pattern: 'O formato não é válido.',
+    range: 'O valor está fora do limite.',
+    required: 'Preencha este campo.',
+  },
+}

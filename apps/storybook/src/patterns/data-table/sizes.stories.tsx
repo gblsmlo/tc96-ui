@@ -35,7 +35,6 @@ import {
   TIME_ZONE,
 } from '../collection/fixtures/tasks'
 import { DataTableCanvas, dataTableControls } from './data-table-fixtures'
-import { dataTablePtBr } from './fixtures/data-table-texts.ts'
 
 const meta = preview.meta({
   args: {
@@ -43,7 +42,6 @@ const meta = preview.meta({
     emptyMessage: 'Nenhuma tarefa para exibir.',
     getRowOpenLabel: (row: { original: Task }) => `Abrir ${row.original.title}`,
     loadingCount: initialTasks.length,
-    loadingLabel: dataTablePtBr.loadingLabel,
     onRowOpen: fn(),
   },
   component: DataTable<Task> as ComponentType<

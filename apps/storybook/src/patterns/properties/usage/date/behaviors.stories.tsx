@@ -2,7 +2,6 @@ import { ptBR } from '@daypicker/react/locale'
 import { DateProperty } from '@tc96/patterns'
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
 import preview from '../../../../../.storybook/preview'
-import { ptBRPropertyLabels } from '../../properties-labels'
 import { DateCanvas } from './date-fixtures'
 import { StatefulDate } from './date-harness'
 
@@ -12,7 +11,6 @@ const FULL_DATE = '13 de novembro de 2026 às 14:07'
 const meta = preview.meta({
   args: {
     ariaLabel: 'Prazo',
-    labels: ptBRPropertyLabels.date,
     locale: 'en-US',
     onValueChange: fn(),
     timeZone: 'UTC',

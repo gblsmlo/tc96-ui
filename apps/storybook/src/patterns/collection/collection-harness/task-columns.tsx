@@ -10,7 +10,6 @@ import {
   TextProperty,
 } from '@tc96/patterns'
 import { Checkbox } from '@tc96/primitives/checkbox'
-import { ptBRPropertyLabels } from '../../properties/properties-labels.ts'
 import {
   isPriority,
   isStatus,
@@ -21,7 +20,6 @@ import {
   TIME_ZONE,
 } from '../fixtures/tasks'
 import { propertyLabels } from '../../../config/vocabulary.ts'
-import { dataGridSelectColumnPtBr } from '../../data-grid/fixtures/data-grid-texts.ts'
 import {
   dueOf,
   moveDue,
@@ -101,7 +99,6 @@ export function DueField({
       timeZone={TIME_ZONE}
       value={dueOf(task)}
       variant={variant}
-      labels={ptBRPropertyLabels.date}
     />
   )
 }
@@ -128,7 +125,6 @@ export function EstimateField({
       }}
       value={`${task.estimate} h`}
       labels={{
-        ...ptBRPropertyLabels.text,
         fallback: 'Sem estimativa',
         inputPlaceholder: 'Ex.: 8 h',
       }}
@@ -161,7 +157,7 @@ export function PriorityField({
 export const createDataGridColumns = (
   onChange: UpdateTask,
 ): DataGridColumnDef<Task>[] => [
-  createDataGridSelectColumn<Task>(dataGridSelectColumnPtBr),
+  createDataGridSelectColumn<Task>(),
   {
     accessorKey: 'title',
     enableHiding: false,

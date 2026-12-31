@@ -4,7 +4,6 @@ import {
   type AssistantPlacement,
   type AssistantSuggestion,
 } from '@tc96/patterns'
-import { assistantPanelPtBr } from './fixtures/assistant-texts.ts'
 import {
   assistantSuggestions,
   failedMessages,
@@ -21,7 +20,7 @@ export interface AssistantStoryArgs {
   attach: boolean
   badge: boolean
   description: string
-  disclaimer: string
+  disclaimer?: string
   end: boolean
   expandToggle: boolean
   expanded: boolean
@@ -29,7 +28,7 @@ export interface AssistantStoryArgs {
   history: boolean
   messages: keyof typeof messageSets
   newChat: boolean
-  placeholder: string
+  placeholder?: string
   placement: AssistantPlacement
   retry: boolean
   suggestions: boolean
@@ -49,7 +48,6 @@ export const assistantArgs: AssistantStoryArgs = {
   attach: true,
   badge: true,
   description: 'Li o fluxo, a última execução e o que você anexar.',
-  disclaimer: assistantPanelPtBr.disclaimer,
   end: true,
   expandToggle: true,
   expanded: false,
@@ -57,7 +55,6 @@ export const assistantArgs: AssistantStoryArgs = {
   history: true,
   messages: 'conversation',
   newChat: true,
-  placeholder: assistantPanelPtBr.placeholder,
   placement: 'docked',
   retry: true,
   suggestions: true,
@@ -101,7 +98,6 @@ export const ComposedAssistant = ({
     expanded={expanded}
     greeting={greeting || undefined}
     labels={{
-      ...assistantPanelPtBr.labels,
       ...(title ? { title } : undefined),
     }}
     messages={messageSets[messages]}

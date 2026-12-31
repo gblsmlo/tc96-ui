@@ -12,7 +12,7 @@ import {
 } from '@tc96/primitives/lib/vocabulary'
 import { useState } from 'react'
 import { propertyLabels } from '../../../config/vocabulary'
-import { ptBRPropertyLabels } from '../properties-labels'
+import { properties as ptBRPropertyLabels } from '@tc96/locales/pt-BR/patterns/properties'
 import {
   people,
   priorityOptions,
@@ -138,7 +138,6 @@ function TaskProperties({
               timeZone="UTC"
               value={dueDate}
               variant={variant}
-              labels={ptBRPropertyLabels.date}
             />
           ),
         },
@@ -155,7 +154,6 @@ function TaskProperties({
               placeholder="Add tag"
               value={tags}
               variant={variant}
-              labels={ptBRPropertyLabels.tags}
             />
           ),
         },
@@ -163,7 +161,7 @@ function TaskProperties({
       loading={loading}
       onRetry={onRetry}
       readOnly={readOnly}
-      labels={{ ...ptBRPropertyLabels.collection, trigger: labelsTrigger }}
+      labels={{ trigger: labelsTrigger }}
     />
   )
 }

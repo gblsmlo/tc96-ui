@@ -11,10 +11,6 @@ import { Toggle } from '@tc96/primitives/toggle'
 import { useState } from 'react'
 import preview from '../../../../.storybook/preview'
 import {
-  flowCanvasLabels,
-  flowShortcutsLabels,
-} from '../fixtures/flow-texts.ts'
-import {
   leadRoutingConnections,
   leadRoutingIn,
   leadRoutingStepTypes,
@@ -30,7 +26,6 @@ const meta = preview.meta({
   args: {
     connections: leadRoutingConnections,
     icons: leadRoutingIcons,
-    labels: flowCanvasLabels,
     stepTypes: leadRoutingStepTypes,
     steps: leadRoutingIn('horizontal'),
   },
@@ -87,7 +82,7 @@ const meta = preview.meta({
           >
             <LockIcon aria-hidden="true" />
           </Toggle>
-          <FlowShortcutsPopover labels={flowShortcutsLabels} />
+          <FlowShortcutsPopover />
         </FlowCanvasControls>
         <FlowCanvasMinimap />
       </FlowCanvas>

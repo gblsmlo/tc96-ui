@@ -189,6 +189,9 @@
     },
     "packages/core": {
       "name": "@tc96/core",
+      "dependencies": {
+        "@tc96/locales": "workspace:*",
+      },
     },
     "packages/locales": {
       "name": "@tc96/locales",
@@ -266,6 +269,7 @@
         "@tanstack/react-table": "9.2.4",
         "@tanstack/react-virtual": "3.14.2",
         "@tc96/core": "workspace:*",
+        "@tc96/locales": "workspace:*",
         "@tc96/primitives": "workspace:*",
         "@tc96/utils": "workspace:*",
         "@xyflow/react": "12.12.0",
@@ -298,6 +302,7 @@
         "@daypicker/react": "10.0.2",
         "@phosphor-icons/react": "2.1.10",
         "@tc96/core": "workspace:*",
+        "@tc96/locales": "workspace:*",
         "@tc96/utils": "workspace:*",
         "class-variance-authority": "0.7.1",
       },

@@ -17,12 +17,6 @@ import {
 } from '@tc96/patterns'
 import { Button } from '@tc96/primitives/button'
 import { useState } from 'react'
-import {
-  collectionFilterSubmenuPtBr,
-  collectionSearchFieldPtBr,
-  collectionToolbarPtBr,
-  viewSettingsPtBr,
-} from '../fixtures/collection-texts.ts'
 
 export function ExternalSearchValue() {
   const [value, setValue] = useState('ana')
@@ -33,10 +27,8 @@ export function ExternalSearchValue() {
         Voltar para a busca salva
       </Button>
       <CollectionToolbar
-        {...collectionToolbarPtBr}
         left={
           <CollectionSearchField
-            {...collectionSearchFieldPtBr}
             label="Buscar contatos"
             onCommit={setValue}
             value={value}
@@ -63,13 +55,11 @@ export function FilterSubmenu({
 }>) {
   return (
     <CollectionToolbar
-      {...collectionToolbarPtBr}
       right={
-        <ViewSettings {...viewSettingsPtBr} onClearFilters={() => undefined}>
+        <ViewSettings onClearFilters={() => undefined}>
           <ViewSettingsSection label="Filtrado por">
             <FilterRadioSubmenu
               icon={RadioButtonIcon}
-              clearLabel={collectionFilterSubmenuPtBr.clearLabel}
               label="Tipo"
               loading={loading}
               onValueChange={onValueChange}
@@ -109,9 +99,8 @@ export function PhaseFilterSubmenu({
   const [value, setValue] = useState(defaultValue)
   return (
     <CollectionToolbar
-      {...collectionToolbarPtBr}
       right={
-        <ViewSettings {...viewSettingsPtBr} onClearFilters={() => undefined}>
+        <ViewSettings onClearFilters={() => undefined}>
           <ViewSettingsSection label="Filtrado por">
             <FilterCheckboxSubmenu
               clearLabel={clearLabel}
@@ -145,9 +134,8 @@ export function DeadlineSortSubmenu({
   const [sort, setSort] = useState<DeadlineSort>('fatal')
   return (
     <CollectionToolbar
-      {...collectionToolbarPtBr}
       right={
-        <ViewSettings {...viewSettingsPtBr}>
+        <ViewSettings>
           <ViewSettingsSection label="Ordenar">
             <SortRadioSubmenu
               icon={ArrowsDownUpIcon}

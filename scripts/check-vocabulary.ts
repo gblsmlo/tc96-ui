@@ -13,6 +13,7 @@ import {
 } from '../packages/primitives/src/lib/vocabulary'
 import { vocabulary as ptBRVocabulary } from '../packages/locales/src/pt-BR/vocabulary'
 import { files } from './files'
+import { fixedTextsOf } from './fixed-texts'
 
 export interface VocabularyViolation {
   file: string
@@ -33,6 +34,8 @@ const roots = [
   'packages/core/src/helpers',
   'apps/storybook/src',
 ]
+const componentRoots =
+  /packages\/(?:blocks|native|patterns|primitives)\/src\/(?!.*(?:\/test\/|-fixtures\.|\.stories\.))/
 const vocabularyFile = 'packages/primitives/src/lib/vocabulary.ts'
 const exceptionsPath = 'scripts/vocabulary-exceptions.json'
 
@@ -404,6 +407,28 @@ export function findInSource(file: string, source: string) {
   return found
 }
 
+export function findFixedTexts(
+  file: string,
+  source: string,
+): VocabularyViolation[] {
+  const path = file.replaceAll('\\', '/')
+  if (!componentRoots.test(path) || !/(?<!\.test)\.tsx$/.test(path)) return []
+  const sourceFile = ts.createSourceFile(
+    file,
+    source,
+    ts.ScriptTarget.Latest,
+    true,
+    ts.ScriptKind.TSX,
+  )
+  return fixedTextsOf(sourceFile).map(({ node, text }) => ({
+    file,
+    line:
+      sourceFile.getLineAndCharacterOfPosition(node.getStart(sourceFile)).line +
+      1,
+    rule: `the text '${text}' is fixed: read it from the labels or the provider`,
+  }))
+}
+
 function canonical(file: string) {
   try {
     return realpathSync(file)
@@ -426,24 +451,25 @@ export function withoutExceptions(
   )
 }
 
+async function sourcesOf(directories: readonly string[]) {
+  const sources = (await Promise.all(directories.map(files)))
+    .flat()
+    .filter((file) => /\.(?:ts|tsx)$/.test(file) && !file.endsWith('.d.ts'))
+  return Promise.all(
+    sources.map(async (file) => ({
+      file,
+      source: await readFile(file, 'utf8'),
+    })),
+  )
+}
+
 export async function findVocabularyViolations(
   directories: readonly string[],
   vocabulary: string,
 ) {
-  const sources = (await Promise.all(directories.map(files)))
-    .flat()
-    .filter(
-      (file) =>
-        /\.(?:ts|tsx)$/.test(file) &&
-        !file.endsWith('.d.ts') &&
-        resolve(file) !== resolve(vocabulary),
-    )
-  const found = await Promise.all(
-    sources.map(async (file) =>
-      findInSource(file, await readFile(file, 'utf8')),
-    ),
-  )
-  return found.flat()
+  return (await sourcesOf(directories))
+    .filter(({ file }) => resolve(file) !== resolve(vocabulary))
+    .flatMap(({ file, source }) => findInSource(file, source))
 }
 
 if (import.meta.main) {
@@ -451,7 +477,12 @@ if (import.meta.main) {
     await readFile(exceptionsPath, 'utf8'),
   ) as VocabularyException[]
   const found = withoutExceptions(
-    await findVocabularyViolations(roots, vocabularyFile),
+    [
+      ...(await findVocabularyViolations(roots, vocabularyFile)),
+      ...(await sourcesOf([...roots, 'packages/native/src'])).flatMap(
+        ({ file, source }) => findFixedTexts(file, source),
+      ),
+    ],
     exceptions,
   )
   for (const { file, line, rule } of found)

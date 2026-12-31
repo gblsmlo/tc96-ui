@@ -9,7 +9,6 @@ import { Button } from '@tc96/primitives/button'
 import { useState } from 'react'
 import { fn } from 'storybook/test'
 import preview from '../../../../.storybook/preview'
-import { flowInspectorLabels } from '../fixtures/flow-texts.ts'
 import {
   flowInspectorControls,
   lastRun,
@@ -21,7 +20,6 @@ import {
 const meta = preview.meta({
   args: {
     badge: 'Visualizando',
-    labels: flowInspectorLabels,
     onClose: fn(),
     onTabChange: fn(),
     open: true,

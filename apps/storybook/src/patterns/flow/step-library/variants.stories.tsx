@@ -2,10 +2,6 @@ import { FlowRunCard, FlowStepLibrary } from '@tc96/patterns'
 import { fn } from 'storybook/test'
 import preview from '../../../../.storybook/preview'
 import {
-  flowRunCardLabels,
-  flowStepLibraryLabels,
-} from '../fixtures/flow-texts.ts'
-import {
   EditorFrame,
   failedRun,
   notRunRun,
@@ -17,9 +13,8 @@ import {
 
 const meta = preview.meta({
   args: {
-    children: <FlowRunCard labels={flowRunCardLabels} run={failedRun} />,
+    children: <FlowRunCard run={failedRun} />,
     groups: workflowStepGroups,
-    labels: flowStepLibraryLabels,
     onAdd: fn(),
   },
   component: FlowStepLibrary,
@@ -35,13 +30,13 @@ export const List = meta.story({ args: { layout: 'list' } })
 /** For a last run that finished every step. */
 export const RunCardSucceeded = meta.story({
   args: {
-    children: <FlowRunCard labels={flowRunCardLabels} run={passedRun} />,
+    children: <FlowRunCard run={passedRun} />,
   },
 })
 
 /** For a flow that never ran. */
 export const RunCardNotRun = meta.story({
   args: {
-    children: <FlowRunCard labels={flowRunCardLabels} run={notRunRun} />,
+    children: <FlowRunCard run={notRunRun} />,
   },
 })

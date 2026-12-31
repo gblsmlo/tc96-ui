@@ -26,7 +26,7 @@
 | D4. Blocks | Os textos são importados por entrada, `@tc96/ui/locales/<idioma>/blocks/<entrada>`, e passados em `labels`, `schema` ou `definition`. Não entram no provider: a tela usa poucos |
 | D5. A tag `locale` | Só formata data, número e dinheiro. Sem a prop, vem do provider; sem ele, `en-US`. Ela não escolhe palavras |
 | D6. Schema e definição | `withTexts(source, texts)` aplica uma árvore de textos pelas chaves e pelo `id` ou `value` do item, nunca pelo texto em inglês |
-| D7. Onde ficam os textos | O inglês, ao lado do componente. Os outros idiomas, em `packages/locales`, que importa patterns e blocks; nada importa `locales` |
+| D7. Onde ficam os textos | Um lugar só: `packages/locales`, uma pasta por idioma, inglês incluído. Ele importa só tipos das camadas; `core`, primitives e patterns leem dele o inglês padrão, e nenhuma camada importa uma tradução. O inglês de um block fica no block, que o CLI copia para o app |
 | D8. Cobertura | Um texto novo sem tradução quebra o tipo, nos patterns, ou o teste de cobertura, nos blocks |
 | D9. Idiomas | inglês e pt-BR |
 | D10. Biblioteca de i18n | nenhuma |
@@ -40,6 +40,7 @@
 | Blocks no provider | Cerca de 49 KB em gzip na primeira carga, para uma tela que usa poucos |
 | A biblioteca escolher pela tag | Leva todos os idiomas a todo app |
 | Manter o vocabulário com os dois idiomas | O mesmo: 1,7 KB em gzip a mais, e cresce a cada idioma |
+| Inglês ao lado do componente e em `core/src/locales`, traduções em `packages/locales` | Primeira versão desta decisão, trocada pelo dono em 2026-12-30: o mesmo assunto em dois lugares |
 
 ## Consequences
 
@@ -52,7 +53,8 @@
 | --- | --- | --- |
 | Todo texto de pattern e primitive existe em cada idioma | type | `bun run typecheck`: `Locale` não tem chave opcional |
 | Todo texto de schema, definição e `labels` de block existe em cada idioma, e não sobra chave | unit | teste de cobertura em `packages/locales` |
-| Nenhum componente importa `packages/locales` | static | `import/no-restricted-paths` em `bunfig.toml` |
+| Nenhum pacote além de `locales` declara um conjunto de textos, fora os blocks | unit | `packages/locales/src/locales.test.ts` |
+| Nenhuma camada importa uma tradução de `packages/locales` | static | `import/no-restricted-paths` em `bunfig.toml` |
 
 ## Reopen when
 

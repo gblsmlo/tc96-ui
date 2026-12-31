@@ -97,6 +97,18 @@ npx @tc96/cli add --theme claude
 - **Type check.** Before copying, the CLI type-checks the blocks. If they do not fit, it prints the diagnostics and exits with code 1, in a `--dry-run` too. Fix them, or pass `--force`.
 - **Theme tokens.** Installing a block never writes to your CSS. Only `add --theme` does, and it asks first.
 
+## Texts of an installed block
+
+A block is copied in English, and no language file is copied with it. Its Portuguese comes from the package, under the category of the block:
+
+```tsx
+import { approval1Labels } from '@tc96/ui/locales/pt-BR/blocks/application'
+
+<Approval1 labels={approval1Labels} />
+```
+
+The full list is in [The texts of the blocks](migrate-to-package.md#the-texts-of-the-blocks).
+
 ## Themes
 
 53 theme presets, each with colors for light and dark, typography, radius and shadows. The tc96 theme is `twincan`. `tc96 --help` lists the names.

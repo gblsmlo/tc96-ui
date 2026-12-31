@@ -1,6 +1,6 @@
-import type { VocabularyLabels } from '../vocabulary'
+import type { VocabularyLabels } from '@tc96/core/vocabulary'
 
-export const enVocabularyLabels: VocabularyLabels = {
+export const vocabulary: VocabularyLabels = {
   accountRole: {
     counterpart: (account) => `Counterpart ${account.toLocaleLowerCase('en')}`,
     destination: (account) => `Destination ${account.toLocaleLowerCase('en')}`,

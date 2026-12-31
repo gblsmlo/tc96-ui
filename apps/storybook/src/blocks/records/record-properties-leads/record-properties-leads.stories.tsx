@@ -1,7 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { RecordPropertiesLeads1 as RecordPropertiesLeads1Block } from '@tc96/blocks/records/record-properties'
 import { fn } from 'storybook/test'
-import { ptBRPropertyLabels } from '../../../patterns/properties/properties-labels.ts'
 import { crmRecord } from '../record-single-crm/fixtures/record-single-crm-1.ts'
 import { inRecordGroupCanvas } from '../shared/record-group-canvas.tsx'
 import { editable } from '../shared/record-properties-story.tsx'
@@ -29,7 +28,6 @@ type Story = StoryObj<typeof meta>
 export const RecordPropertiesLeads1: Story = {
   args: {
     ariaLabel: 'Propriedades do lead',
-    displayLabels: ptBRPropertyLabels,
     locale: 'pt-BR',
     onValueChange: fn(),
     options: crmRecord.propertyOptions,

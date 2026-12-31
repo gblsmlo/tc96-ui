@@ -2,7 +2,6 @@ import { EmailProperty } from '@tc96/patterns'
 import { useState } from 'react'
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
 import preview from '../../../../../.storybook/preview'
-import { ptBRPropertyLabels } from '../../properties-labels'
 import { EmailCanvas } from './email-fixtures'
 
 const ANA = 'ana@example.com'
@@ -14,7 +13,6 @@ const meta = preview.meta({
   args: {
     action: fn(),
     ariaLabel: 'E-mails',
-    labels: ptBRPropertyLabels.email,
     placeholder: 'Sem e-mail',
     value: [],
   },
@@ -79,7 +77,6 @@ export const AddButtonOpensItsPopup = meta.story({
 export const SaveReportsTheTrimmedEntriesAndTheDiff = meta.story({
   args: {
     labels: {
-      ...ptBRPropertyLabels.email,
       entries: ['Principal', 'Secundário', 'Terciário'],
     },
     value: [ANA, BIA],
@@ -147,7 +144,7 @@ export const RemovingADraftKeepsTheOther = meta.story({
     const editor = await openEditor(canvasElement)
 
     await userEvent.click(
-      editor.getByRole('button', { name: 'Remover Principal e-mail' }),
+      editor.getByRole('button', { name: 'Remover e-mail Principal' }),
     )
 
     await expect(draftsOf(editor)).toEqual([BIA])
@@ -232,7 +229,6 @@ const NewValueWhileOpen = () => {
     <div onInput={() => setValue([BIA])}>
       <EmailProperty
         ariaLabel="E-mails"
-        labels={ptBRPropertyLabels.email}
         onValueChange={setValue}
         placeholder="Sem e-mail"
         value={value}
@@ -266,7 +262,7 @@ export const EntriesPastTheLabelsAreNumbered = meta.story({
 
 export const SingleEntryHidesItsLabel = meta.story({
   args: {
-    labels: { ...ptBRPropertyLabels.email, entries: ['Principal'] },
+    labels: { entries: ['Principal'] },
     value: [ANA],
   },
   play: async ({ canvasElement }) => {

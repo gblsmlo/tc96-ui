@@ -34,10 +34,6 @@ import { Text } from '@tc96/primitives/text'
 import gmail from '@thesvg/icons/gmail'
 import { useEffect, useRef, useState } from 'react'
 import {
-  checklistGroupPtBr,
-  checklistPtBr,
-} from '../../checklist/fixtures/checklist-texts.ts'
-import {
   taskDisplayLabels,
   taskPropertiesLabels,
   taskPropertiesOptions,
@@ -175,7 +171,6 @@ function TaskDocumentsCard() {
 function TaskChecklist() {
   return (
     <Checklist
-      {...checklistPtBr}
       {...useTaskSteps()}
       ariaLabel="Subtarefas"
       locale="pt-BR"
@@ -305,7 +300,6 @@ const pendingSteps: readonly ChecklistItem[] = [
 export function TaskChecklistGroup() {
   return (
     <ChecklistGroup
-      {...checklistGroupPtBr}
       {...useTaskSteps(pendingSteps)}
       ariaLabel="Subtarefas"
       locale="pt-BR"

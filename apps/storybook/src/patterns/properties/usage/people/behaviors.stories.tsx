@@ -6,7 +6,6 @@ import {
 import { useState } from 'react'
 import { expect, fn, screen, userEvent, waitFor } from 'storybook/test'
 import preview from '../../../../../.storybook/preview'
-import { ptBRPropertyLabels } from '../../properties-labels'
 import { PeopleCanvas } from './people-fixtures'
 
 const bruno: PersonPropertyOption = { label: 'Bruno Lima', value: 'person-1' }
@@ -35,7 +34,6 @@ const meta = preview.meta({
   args: {
     action: fn(),
     ariaLabel: 'Participantes da tarefa',
-    labels: ptBRPropertyLabels.people,
     options: [bruno, ana],
     placeholder: 'Adicionar pessoa',
     value: ['person-1'],

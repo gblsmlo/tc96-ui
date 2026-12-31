@@ -1,4 +1,4 @@
-import { ptBR } from '@daypicker/react/locale'
+import { enUS, ptBR } from '@daypicker/react/locale'
 import {
   emptyScheduleValue,
   ScheduleProperty,
@@ -6,7 +6,6 @@ import {
 } from '@tc96/patterns'
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
 import preview from '../../../../../.storybook/preview'
-import { ptBRPropertyLabels } from '../../properties-labels'
 import { scheduleToday, timedWeeklySchedule } from './schedule-data'
 import { ScheduleCanvas } from './schedule-fixtures'
 import { StatefulSchedule } from './schedule-harness'
@@ -17,7 +16,6 @@ const meta = preview.meta({
   args: {
     ariaLabel: 'Data',
     calendarLocale: ptBR,
-    labels: ptBRPropertyLabels.schedule,
     locale: 'pt-BR',
     onOpenChange: fn(),
     onValueChange: fn((_value: ScheduleValue) => {}),
@@ -460,9 +458,8 @@ export const CalendarLocaleReachesEveryCalendar = meta.story({
 export const LabelsAndLocaleReplaceTheCopy = meta.story({
   args: {
     ariaLabel: 'Date',
-    calendarLocale: undefined,
+    calendarLocale: enUS,
     labels: {
-      ...ptBRPropertyLabels.schedule,
       addReminder: 'Add reminder',
       allDay: 'All day',
       back: 'Back',

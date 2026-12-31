@@ -24,14 +24,12 @@ import {
   createItemCollection,
   itemSchedule,
 } from '../collection/fixtures/default-collection'
-import { calendarViewPtBr } from './fixtures/calendar-view-texts.ts'
 
 const meta = preview.meta({
   args: {
     anchor: CALENDAR_ANCHOR,
     collection: createItemCollection(collectionItems),
     getRecordSchedule: itemSchedule,
-    labels: calendarViewPtBr.labels,
     locale: 'pt-BR',
     mode: 'week',
     now: CALENDAR_NOW,

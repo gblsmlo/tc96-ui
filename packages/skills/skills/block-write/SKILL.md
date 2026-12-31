@@ -39,7 +39,7 @@ A new case gets its own reference when a block family needs rules the steps do n
 - Wiring that more than one page needs (a state hook, a mapper, a preferences service, a submit helper) is written once in the consumer's shared layer and reused. Before writing one, grep for an existing one and extend it.
 - A feature the consumer does not have is left out and reported. Never fake it with a no-op handler; leave the prop out.
 - A prop carries only what its description says; never bend a label or another prop to make it carry something else.
-- Texts come from the block. `labels` carries only the keys whose text differs, from `labels.ts` of the installed folder.
+- Texts come from the block. In Portuguese, `labels` starts from `@tc96/ui/locales/pt-BR/blocks/<entry>` and a definition or schema goes through `withTexts` of `@tc96/ui/core`; the app adds only the keys whose text differs. Never translate a text the library already has.
 - A test or end-to-end assertion is never loosened to pass. It changes only to follow a new label, field or structure, and that change is listed under behavior changes.
 - Behavior the consumer had and the block does not cover is kept around the block or passed through its props.
 - Temporary files (prompts, logs) go in the temporary folder your instructions name, never in the consumer or tc96-ui.

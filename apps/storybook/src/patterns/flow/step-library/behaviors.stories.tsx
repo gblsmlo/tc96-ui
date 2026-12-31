@@ -10,10 +10,6 @@ import {
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
 import preview from '../../../../.storybook/preview'
 import { metaComponent } from '../../../test-utils/meta-component'
-import {
-  flowStepLibraryPtBr,
-  flowStepPickerPtBr,
-} from '../fixtures/flow-texts.ts'
 import { EditorFrame, fullScreen } from './step-library-fixtures'
 
 const sendEmail: FlowStepType = {
@@ -37,7 +33,7 @@ const groups: FlowStepGroup[] = [
 ]
 
 const meta = preview.type<{ args: FlowStepLibraryProps }>().meta({
-  args: { ...flowStepLibraryPtBr, groups, onAdd: fn() },
+  args: { groups, onAdd: fn() },
   component: metaComponent<FlowStepLibraryProps>(FlowStepLibrary),
   decorators: [EditorFrame],
   parameters: fullScreen,
@@ -171,7 +167,6 @@ export const FilterKeepsTheChosenGroup = meta.story({
 export const PickerAddsTheFirstMatchOnEnter = meta.story({
   render: ({ onAdd }) => (
     <FlowStepPicker
-      {...flowStepPickerPtBr}
       anchor={{ getBoundingClientRect: () => new DOMRect(40, 40, 0, 0) }}
       groups={groups}
       onOpenChange={() => {}}

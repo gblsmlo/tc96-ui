@@ -5,7 +5,6 @@ import {
   ChecklistCanvas,
   checklistArgs,
 } from './checklist-fixtures.tsx'
-import { checklistPtBr } from './fixtures/checklist-texts.ts'
 import preview from '../../../.storybook/preview'
 
 const meta = preview.meta({
@@ -14,7 +13,6 @@ const meta = preview.meta({
   decorators: [ChecklistCanvas],
   tags: ['!autodocs'],
   args: {
-    ...checklistPtBr,
     ...checklistArgs,
     items: bareItems,
     onCreate: fn(),

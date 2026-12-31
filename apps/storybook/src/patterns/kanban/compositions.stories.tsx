@@ -28,7 +28,6 @@ import {
   KanbanCardOpenTrigger,
   type KanbanCardProps,
   KanbanCardTitle,
-  type KanbanColumnData,
   KanbanView,
   PersonProperty,
   SelectProperty,
@@ -62,10 +61,6 @@ import {
   type Task,
   TIME_ZONE,
 } from '../collection/fixtures/tasks'
-import {
-  kanbanColumnActionsPtBr,
-  kanbanViewPtBr,
-} from './fixtures/kanban-texts.ts'
 import { applyCardMove, boardColumns, dealColumns } from './kanban-data.ts'
 import { KanbanCanvas, kanbanControls } from './kanban-fixtures.tsx'
 
@@ -392,13 +387,11 @@ const meta = preview.meta({
   args: {
     columns: boardColumns,
     emptyGroupLabel: 'Nenhum card nesta coluna.',
-    getGroupActions: (column: KanbanColumnData<CollectionItem>) => ({
-      ...kanbanColumnActionsPtBr(column.title),
+    getGroupActions: () => ({
       onRecordAdd: () => undefined,
     }),
     getKey: (card: CollectionItem) => card.id,
     getRecordLabel: (card: CollectionItem) => card.title,
-    getRecordMoveLabel: kanbanViewPtBr.getRecordMoveLabel,
     loadingAnatomy: {
       assignee: true,
       counts: 1,
@@ -407,7 +400,6 @@ const meta = preview.meta({
       menu: true,
     },
     loadingLabel: 'Carregando card',
-    mobileColumnLabel: kanbanViewPtBr.mobileColumnLabel,
     renderRecord: (card: CollectionItem) => <ItemCard card={card} />,
   },
   component: KanbanView<CollectionItem>,
@@ -477,14 +469,11 @@ export const TaskCards = meta.story({
     return (
       <KanbanView<Task>
         columns={projectTaskColumns(tasks)}
-        getGroupActions={(column) => ({
-          ...kanbanColumnActionsPtBr(column.title),
+        getGroupActions={() => ({
           onRecordAdd: () => undefined,
         })}
         getKey={(task) => task.id}
         getRecordLabel={(task) => task.title}
-        getRecordMoveLabel={kanbanViewPtBr.getRecordMoveLabel}
-        mobileColumnLabel={kanbanViewPtBr.mobileColumnLabel}
         onRecordMove={({ card, targetColumnId }) => {
           if (!isStatus(targetColumnId)) return false
           change(card.id, { status: targetColumnId })
@@ -510,14 +499,11 @@ export const DealCards = meta.story({
     return (
       <KanbanView<Deal>
         columns={dealColumns(deals)}
-        getGroupActions={(column) => ({
-          ...kanbanColumnActionsPtBr(column.title),
+        getGroupActions={() => ({
           onRecordAdd: () => undefined,
         })}
         getKey={(deal) => deal.id}
         getRecordLabel={(deal) => deal.company}
-        getRecordMoveLabel={kanbanViewPtBr.getRecordMoveLabel}
-        mobileColumnLabel={kanbanViewPtBr.mobileColumnLabel}
         onRecordMove={({ card, targetColumnId }) => {
           if (!isDealStage(targetColumnId)) return false
           change(card.id, { stage: targetColumnId })

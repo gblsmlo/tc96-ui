@@ -6,7 +6,6 @@ import {
   statusFilter,
 } from './checklist-group-fixtures.tsx'
 import { ChecklistGroupBeforeButton } from './checklist-group-harness.tsx'
-import { checklistGroupPtBr } from '../checklist/fixtures/checklist-texts.ts'
 import preview from '../../../.storybook/preview'
 
 const meta = preview.meta({
@@ -15,7 +14,6 @@ const meta = preview.meta({
   decorators: [ChecklistCanvas],
   tags: ['!autodocs'],
   args: {
-    ...checklistGroupPtBr,
     ...checklistGroupArgs,
     items: bareItems,
     onCreate: fn(),

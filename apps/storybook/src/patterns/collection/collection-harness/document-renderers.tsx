@@ -27,7 +27,6 @@ import {
 } from '@tc96/primitives/menu'
 import { Separator } from '@tc96/primitives/separator'
 import { Text } from '@tc96/primitives/text'
-import { ptBRPropertyLabels } from '../../properties/properties-labels.ts'
 import {
   type DocumentRecord,
   formatCreatedAt,
@@ -130,7 +129,6 @@ export const renderDocumentCard =
           readOnly
           value={document.createdAt.slice(0, 10)}
           variant="plain"
-          labels={ptBRPropertyLabels.date}
         />
         <PersonProperty
           placeholder="Sem responsável"

@@ -1,7 +1,6 @@
 import { type PropertyOption, TagsProperty } from '@tc96/patterns'
 import { expect, fn, screen, userEvent, waitFor } from 'storybook/test'
 import preview from '../../../../../.storybook/preview'
-import { ptBRPropertyLabels } from '../../properties-labels'
 import { TagsCanvas } from './tags-fixtures'
 
 const documents: PropertyOption = { label: 'Documentos', value: 'documents' }
@@ -10,7 +9,6 @@ const returns: PropertyOption = { label: 'Retorno', value: 'return' }
 const meta = preview.meta({
   args: {
     ariaLabel: 'Tags da tarefa',
-    labels: ptBRPropertyLabels.tags,
     onValueChange: fn(),
     options: [documents, returns],
     placeholder: 'Adicionar uma tag',

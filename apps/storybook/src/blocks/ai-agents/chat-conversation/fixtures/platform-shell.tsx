@@ -18,7 +18,6 @@ import {
   type ShellNavGroup,
 } from '@tc96/patterns'
 import type { ReactNode } from 'react'
-import { appShellPtBr } from '../../../../patterns/app-shell/fixtures/app-shell-texts.ts'
 
 const navigation: ShellNavGroup[] = [
   {
@@ -59,7 +58,7 @@ export function PlatformShell({
   page,
 }: Readonly<{ children: ReactNode; page: string }>) {
   return (
-    <AppShell {...appShellPtBr}>
+    <AppShell>
       <AppShellSidebar>
         <AppShellSidebarHeader>
           <AppShellWorkspaceSwitcher

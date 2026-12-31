@@ -237,7 +237,7 @@ export const recordSingleContract1Texts = {
             label: vocabulary.state.active,
           },
           closed: {
-            label: 'Encerrados',
+            label: 'Encerrado',
           },
         },
       },

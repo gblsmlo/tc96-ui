@@ -1,4 +1,4 @@
-import { isAbsolute, normalize } from 'node:path'
+import { isAbsolute, normalize, posix } from 'node:path'
 import ts from 'typescript'
 import { blockFolder, blockNames, type BlockName } from './catalog'
 
@@ -520,6 +520,21 @@ export function rewriteRepoSpecifier(
   if (isPackageLayer(match.alias)) return webEntry
   return config.aliases[match.alias] + match.rest
 }
+/** The registry path of a module that ships in the core folder. */
+function coreFolderModule(specifier: string): string | undefined {
+  const [, layer, rest] =
+    specifier.match(/^@tc96\/(core|locales)\/([^']+)$/) ?? []
+  if (!rest) return undefined
+  if (layer === 'locales') return `core/locales/${rest}`
+  return coreModules.has(rest) ? `core/${rest}` : undefined
+}
+/** Files of the core folder reach each other by path, so the consumer's package needs no export for them. */
+function besideCoreFile(path: string, specifier: string): string | undefined {
+  const module = path.startsWith('core/') && coreFolderModule(specifier)
+  if (!module) return undefined
+  const beside = posix.relative(posix.dirname(path), module)
+  return beside.startsWith('.') ? beside : `./${beside}`
+}
 function isRepoSpecifier(specifier: string) {
   if (repoImportAlias(specifier)) return true
   const coreModule = specifier.match(/^@tc96\/core\/([^/]+)$/)?.[1]
@@ -538,12 +553,15 @@ export function rewriteRepoImports(
       (ts.isImportDeclaration(node) || ts.isExportDeclaration(node)) &&
       node.moduleSpecifier &&
       ts.isStringLiteral(node.moduleSpecifier) &&
-      isRepoSpecifier(node.moduleSpecifier.text)
+      (isRepoSpecifier(node.moduleSpecifier.text) ||
+        besideCoreFile(path, node.moduleSpecifier.text))
     )
       edits.push({
         start: node.moduleSpecifier.getStart(ast) + 1,
         end: node.moduleSpecifier.getEnd() - 1,
-        value: rewriteRepoSpecifier(node.moduleSpecifier.text, config),
+        value:
+          besideCoreFile(path, node.moduleSpecifier.text) ??
+          rewriteRepoSpecifier(node.moduleSpecifier.text, config),
       })
     ts.forEachChild(node, visit)
   }

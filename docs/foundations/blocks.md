@@ -159,7 +159,8 @@ A name is a group and a number: `Tasks2`, `RecordDialogTasks1`.
   empty, then the data.
 - **`BLOCK-14` The consumer chooses the language.** Each visible or announced
   text can be replaced through a prop, the definition or the schema. A text the
-  block brings by default is in English.
+  block brings by default is in English, and each language of the library has
+  it in `packages/locales`.
 - **`BLOCK-15` The look belongs to the pattern.** A block uses the props a
   pattern declares and never restyles its parts. A missing option is added to
   the pattern.
