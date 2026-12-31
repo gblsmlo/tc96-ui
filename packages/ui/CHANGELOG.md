@@ -21,6 +21,17 @@
   - `Amount` takes `density`, which draws it as the main value of a widget.
   - `CrmWidget5` to `CrmWidget8` format money in the language of `LocaleProvider`. `locale` still wins.
   - `email` in the labels of `CrmWidget2` and `CrmWidget8`, and `clearFilters` in the ones of `CrmWidget8`, are optional: the provider has them.
+- The galleries of the data blocks show four cards per row, and a pinned record is a list row above them.
+  
+  - `GalleryView` takes `renderPinnedRecord`. The pinned records leave the grid for an area of their own above it, which stays in place while it covers at most half of its scroll box. Without the prop they are drawn as the other cards. The `data-slot` `gallery-pinned-card` is now `gallery-pinned-area`.
+  - A `Collection` draws each pinned record of its gallery with `CollectionListRow`. `parts.records.list` replaces it, now also in a gallery with no list layout.
+  - `Documents1`, `Finance8` and `Finance11` page by 12, 24 and 48, starting at 12, as `Documents2` does. A saved state with another size keeps it.
+  - The record dialogs draw their properties with `variant="plain"`. The default of `RecordDialogForm` is still `badge`.
+  
+  Also:
+  
+  - An empty `TextProperty` follows its `variant`.
+  - The title of a list row that does not fit ends with an ellipsis.
 - ee47173: `DataGrid`, `DataTable` and `DataList` share their names, their API and their header.
   
   Rename in your code:
