@@ -1,4 +1,6 @@
 import { describe, expect, test } from 'bun:test'
+import { join } from 'node:path'
+import { Glob } from 'bun'
 import { placeholdersOf, sampleOf, textsByPath } from './coverage'
 import { en } from './en/index'
 import { ptBR } from './pt-BR/index'
@@ -63,4 +65,25 @@ describe.each(Object.entries(languages))('%s', (name, locale) => {
       .map(([path]) => path)
     expect(same).toEqual([...sameInEnglish[name as keyof typeof languages]])
   })
+})
+
+test('every English set of a primitive or a pattern is in the provider', async () => {
+  const provided = new Set([...english.values()].map(sampleOf))
+  const missing: string[] = []
+  for (const layer of ['primitives', 'patterns']) {
+    const root = join(import.meta.dir, `../../${layer}/src`)
+    for (const file of new Glob('**/*.{ts,tsx}').scanSync(root)) {
+      const source = await Bun.file(join(root, file)).text()
+      const names = [
+        ...source.matchAll(/^export const (default\w*(?:Labels|Texts))\b/gm),
+      ].map(([, name = '']) => name)
+      if (!names.length) continue
+      const module = await import(join(root, file))
+      for (const name of names)
+        for (const [path, text] of textsByPath(module[name]))
+          if (!provided.has(sampleOf(text)))
+            missing.push(`${layer}/${file} ${name}.${path}`)
+    }
+  }
+  expect(missing).toEqual([])
 })
