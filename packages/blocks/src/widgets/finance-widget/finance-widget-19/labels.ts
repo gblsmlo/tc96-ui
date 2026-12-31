@@ -8,4 +8,5 @@ export const defaultFinanceWidget19Labels: FinanceWidget19Labels = {
   nextMonth: 'Next month',
   previousMonth: 'Previous month',
   total: 'Total',
+  transactions: 'Transactions',
 }
