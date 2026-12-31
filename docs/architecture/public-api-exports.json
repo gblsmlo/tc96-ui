@@ -2452,22 +2452,6 @@
     "wizardStepStatus",
     "wizardStepStatuses"
   ],
-  "block:approval-1": [
-    "Approval1",
-    "Approval1Labels",
-    "Approval1Owner",
-    "Approval1Props",
-    "Approval1Status",
-    "Approval1Step"
-  ],
-  "block:changelog-1": [
-    "Changelog1",
-    "Changelog1ChangeType",
-    "Changelog1Entry",
-    "Changelog1Labels",
-    "Changelog1Props",
-    "Changelog1Release"
-  ],
   "block:content-editor-3": [
     "ContentEditor3",
     "ContentEditor3Author",
@@ -2516,44 +2500,6 @@
     "ContentEditor5Task",
     "planAction"
   ],
-  "block:customer-conversation-1": [
-    "CustomerConversation1",
-    "CustomerConversation1AgentMessage",
-    "CustomerConversation1Channel",
-    "CustomerConversation1Contact",
-    "CustomerConversation1Conversation",
-    "CustomerConversation1CustomerMessage",
-    "CustomerConversation1Delivery",
-    "CustomerConversation1Event",
-    "CustomerConversation1Labels",
-    "CustomerConversation1Message",
-    "CustomerConversation1Mode",
-    "CustomerConversation1Note",
-    "CustomerConversation1Props",
-    "CustomerConversation1Schema",
-    "CustomerConversation1View",
-    "customerConversation1Channels",
-    "customerConversation1Schema"
-  ],
-  "block:customer-conversation-2": [
-    "CustomerConversation2",
-    "CustomerConversation2AgentMessage",
-    "CustomerConversation2Channel",
-    "CustomerConversation2Contact",
-    "CustomerConversation2Conversation",
-    "CustomerConversation2CustomerMessage",
-    "CustomerConversation2Delivery",
-    "CustomerConversation2Event",
-    "CustomerConversation2Labels",
-    "CustomerConversation2Message",
-    "CustomerConversation2Mode",
-    "CustomerConversation2Note",
-    "CustomerConversation2Props",
-    "CustomerConversation2Schema",
-    "CustomerConversation2View",
-    "customerConversation2Channels",
-    "customerConversation2Schema"
-  ],
   "block:flow-1": [
     "AssistantMessage",
     "AssistantSuggestion",
@@ -2593,37 +2539,6 @@
     "FlowStepStats",
     "FlowStepType",
     "FlowStepValues"
-  ],
-  "block:jobs-1": [
-    "Jobs1",
-    "Jobs1Job",
-    "Jobs1Labels",
-    "Jobs1Props",
-    "Jobs1Salary",
-    "Jobs1WorkMode"
-  ],
-  "block:onboarding-1": [
-    "Onboarding1",
-    "Onboarding1Labels",
-    "Onboarding1Props",
-    "OnboardingStep"
-  ],
-  "block:project-start-1": [
-    "ProjectStart1",
-    "ProjectStart1Labels",
-    "ProjectStart1Props",
-    "ProjectStart1Template"
-  ],
-  "block:shortcuts-1": [
-    "Shortcuts1",
-    "Shortcuts1Labels",
-    "Shortcuts1Props",
-    "Shortcuts1Shortcut"
-  ],
-  "block:team-invite-1": [
-    "TeamInvite1",
-    "TeamInvite1Labels",
-    "TeamInvite1Props"
   ],
   "block:forgot-password-1": [
     "AuthBaseProps",

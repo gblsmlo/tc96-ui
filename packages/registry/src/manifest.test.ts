@@ -66,10 +66,9 @@ const built = (name: string): RegistryItem =>
   JSON.parse(readFileSync(join(root, `dist/registry/${name}.json`), 'utf8'))
 
 test('selects blocks once, each with its companions', () => {
-  expect(selectItems(['jobs-1', 'login-1', 'jobs-1'])).toEqual([
-    'jobs-1',
-    'login-1',
-  ])
+  expect(
+    selectItems(['content-editor-3', 'login-1', 'content-editor-3']),
+  ).toEqual(['content-editor-3', 'login-1'])
   expect(selectItems(['legal-1'])).toEqual([
     'legal-1',
     'record-dialog-legal-1',
@@ -165,21 +164,25 @@ test('rewrites ui, hooks, lib and patterns imports to @tc96/ui/web', () => {
 test('maps block files and imports to the blocks destination', () => {
   const result = prepareItem(
     item(
-      'blocks/application/jobs/jobs-1/jobs-1.tsx',
-      'import { Sidebar } from "@tc96/primitives/sidebar"\nimport { ProgressRing } from "@tc96/patterns/widgets/shared/progress-ring"\nimport { NavMain } from "@tc96/blocks/application/jobs/shared/nav-main"\nimport { initials } from "@tc96/core/helpers/initials"\nimport { cn } from "@tc96/utils"\nconst text = "@tc96/primitives/button"\n',
+      'blocks/application/content-editor/content-editor-3/content-editor-3.tsx',
+      'import { Sidebar } from "@tc96/primitives/sidebar"\nimport { ProgressRing } from "@tc96/patterns/widgets/shared/progress-ring"\nimport { NavMain } from "@tc96/blocks/application/content-editor/shared/nav-main"\nimport { initials } from "@tc96/core/helpers/initials"\nimport { cn } from "@tc96/utils"\nconst text = "@tc96/primitives/button"\n',
     ),
     config,
   )
   expect(result.files[0]).toMatchObject({
-    target: '~/apps/web/src/blocks/application/jobs/jobs-1/jobs-1.tsx',
+    target:
+      '~/apps/web/src/blocks/application/content-editor/content-editor-3/content-editor-3.tsx',
     content:
-      'import { Sidebar } from "@tc96/ui/web"\nimport { ProgressRing } from "@tc96/ui/web"\nimport { NavMain } from "@consumer/blocks/application/jobs/shared/nav-main"\nimport { initials } from "@consumer/toolkit/initials"\nimport { cn } from "@consumer/helpers/cn"\nconst text = "@tc96/primitives/button"\n',
+      'import { Sidebar } from "@tc96/ui/web"\nimport { ProgressRing } from "@tc96/ui/web"\nimport { NavMain } from "@consumer/blocks/application/content-editor/shared/nav-main"\nimport { initials } from "@consumer/toolkit/initials"\nimport { cn } from "@consumer/helpers/cn"\nconst text = "@tc96/primitives/button"\n',
   })
   expect(() =>
-    prepareItem(item('blocks/application/jobs/jobs-1/index.ts', ''), {
-      ...config,
-      paths: { ...config.paths, blocks: undefined },
-    }),
+    prepareItem(
+      item('blocks/application/content-editor/content-editor-3/index.ts', ''),
+      {
+        ...config,
+        paths: { ...config.paths, blocks: undefined },
+      },
+    ),
   ).toThrow('Invalid registry path')
 })
 test('maps helpers and core modules to the helpers destination', () => {

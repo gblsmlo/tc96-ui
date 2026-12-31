@@ -1,6 +1,4 @@
-import type { Jobs1Job } from '@tc96/blocks/application/jobs/jobs-1'
-
-export const jobs: Jobs1Job[] = [
+export const jobs = [
   {
     company: 'Atlas Tecnologia',
     id: 'frontend',
@@ -21,7 +19,16 @@ export const jobs: Jobs1Job[] = [
     company: 'Vale Logística',
     id: 'product',
     location: 'Belo Horizonte, MG',
+    salary: null,
     title: 'Gerente de produto',
     workMode: 'onsite',
   },
-]
+] as const
+
+export const savedJobs = ['data']
+
+export const wholeReais = {
+  currency: 'BRL',
+  locale: 'pt-BR',
+  maximumFractionDigits: 0,
+}

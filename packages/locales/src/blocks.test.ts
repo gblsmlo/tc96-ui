@@ -1,8 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 import { join } from 'node:path'
 import { Glob } from 'bun'
-import { defaultConversationLabels } from '@tc96/blocks/application/customer-conversation/shared/labels'
-import { defaultCustomerConversation2Labels } from '@tc96/blocks/application/customer-conversation/customer-conversation-2/labels'
 import {
   agentPageLabels,
   resolveFlowPageLabels,
@@ -33,11 +31,6 @@ const blocks = join(import.meta.dir, '../../blocks/src')
 /** English sets that no numbered constant of a block exports, by the name of the block that shows them. */
 const unnumbered: Readonly<Record<string, object>> = {
   crmWidget6Labels: defaultContactProposalLabels,
-  customerConversation1Labels: defaultConversationLabels,
-  customerConversation2Labels: {
-    ...defaultConversationLabels,
-    ...defaultCustomerConversation2Labels,
-  },
   flow1Labels: resolveFlowPageLabels(workflowPageLabels),
   flow2Labels: resolveFlowPageLabels(agentPageLabels),
   recordDialogCalendar1DisplayLabels: recordDialogCalendarDisplayLabels,
@@ -69,6 +62,7 @@ const storyOnly: ReadonlySet<string> = new Set([
   'agents1Texts',
   'agents2Texts',
   'agentsSummary1Texts',
+  'approval1Labels',
   'blogSection1Labels',
   'blogSection2Labels',
   'campaignWidget1Labels',
@@ -76,11 +70,16 @@ const storyOnly: ReadonlySet<string> = new Set([
   'campaigns1Texts',
   'campaigns2Texts',
   'campaigns3Texts',
+  'changelog1Labels',
   'chatConversation1Labels',
   'chatConversation2Labels',
   'contentEditor1Labels',
   'contentEditor2Labels',
   'crmSummary1Texts',
+  'customerConversation1Labels',
+  'customerConversation1Texts',
+  'customerConversation2Labels',
+  'customerConversation2Texts',
   'deliveryWidget1Labels',
   'deliveryWidget2Labels',
   'financeSummary1Texts',
@@ -93,9 +92,11 @@ const storyOnly: ReadonlySet<string> = new Set([
   'hero2Labels',
   'inbox1Texts',
   'inventory1Texts',
+  'jobs1Labels',
   'kpiWidget1Labels',
   'legalSummary1Texts',
   'modules1Texts',
+  'onboarding1Labels',
   'productivityWidget1Labels',
   'productivityWidget2Labels',
   'productivityWidget3Labels',
@@ -103,6 +104,7 @@ const storyOnly: ReadonlySet<string> = new Set([
   'productivityWidget5Labels',
   'productivityWidget6Labels',
   'productivityWidget7Labels',
+  'projectStart1Labels',
   'projectWidget1Labels',
   'projectWidget2Labels',
   'projectsQueueTexts',
@@ -160,11 +162,13 @@ const storyOnly: ReadonlySet<string> = new Set([
   'settingsWorkspace1Labels',
   'settingsWorkspace2Labels',
   'settingsWorkspace3Labels',
+  'shortcuts1Labels',
   'support1Texts',
   'support2Texts',
   'tasksSummary1Texts',
   'team1Texts',
   'team2Texts',
+  'teamInvite1Labels',
   'teamWidget1Labels',
 ])
 

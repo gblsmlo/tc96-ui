@@ -37,7 +37,7 @@ It writes `components.json` with `ui`, `components` and `patterns` pointing at `
 Installs one or more blocks, with the helpers and npm dependencies they need.
 
 ```bash
-npx @tc96/cli add login-1 jobs-1
+npx @tc96/cli add login-1 finance-1
 ```
 
 Preview before writing:
@@ -102,9 +102,9 @@ npx @tc96/cli add --theme claude
 A block is copied in English, and no language file is copied with it. Its Portuguese comes from the package, under the category of the block:
 
 ```tsx
-import { approval1Labels } from '@tc96/ui/locales/pt-BR/blocks/application'
+import { contentEditor3Labels } from '@tc96/ui/locales/pt-BR/blocks/application'
 
-<Approval1 labels={approval1Labels} />
+<ContentEditor3 labels={contentEditor3Labels} />
 ```
 
 The full list is in [The texts of the blocks](migrate-to-package.md#the-texts-of-the-blocks).

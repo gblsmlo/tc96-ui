@@ -1,6 +1,6 @@
 # Revisão dos blocks: checklist
 
-- **Status:** 17 dos 19 grupos revistos com o block como referência. Faltam o 5 (Dashboards), o 16 (Application, demais grupos) e, dentro dos revistos, `finance-widget-18` e `-19`, `timesheet-widget-1` a `-4`, `record-dialog-legal-1` e `content-editor-3` a `-5`
+- **Status:** 18 dos 19 grupos revistos com o block como referência. Faltam o 5 (Dashboards) e, dentro dos revistos, `finance-widget-18` e `-19`, `timesheet-widget-1` a `-4`, `record-dialog-legal-1` e `content-editor-3` a `-5`
 - **Date:** 2026-12-31
 - **Origin:** pedido do dono em 2026-12-31: revisar os blocks grupo a grupo para remover código escrito à mão e ajustes de `className`, acertar layouts, conferir vocabulário, alinhar decisões e tirar regra de negócio
 - **Rules:** [`docs/foundations/blocks.md`](../../docs/foundations/blocks.md) (`BLOCK-*`), [ADR 0046](../adr/0046-blocks-as-reference.md) e [ADR 0038](../adr/0038-blocks-receive-ready-values.md)
@@ -80,7 +80,7 @@ Peças que já existem, achadas no grupo 1.
 | 13. Settings: Account, Agent, Workspace, Preference e Security | 25 | 0 | 57 | 1 | 3 | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ |
 | 14. Settings: Catalog, Integration, Module, Notification e Role | 23 | 0 | 37 | - | 0 | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ |
 | 15. Application: Content Editor e Flow | 7 | 2 | 134 | - | 1 | ☐ | ☑ | ☑ | ☑ | ☑ | ☐ | ☑ |
-| 16. Application: demais grupos | 9 | 0 | 71 | - | 0 | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ |
+| 16. Application: demais grupos | 9 | 0 | 71 | - | 0 | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ |
 | 17. Auth | 22 | 22 | 115 | - | 2 | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ |
 | 18. AI & Agents | 9 | 6 | 37 | 1 | 0 | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ |
 | 19. Marketing | 4 | 0 | 54 | - | 0 | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ |
@@ -125,6 +125,7 @@ Cada uma é resolvida no primeiro grupo que precisar dela.
 - [ ] Do grupo 15: o estado do editor de fluxo, o formulário de um passo, o painel do passo com abas e a confirmação de apagar, que cada app copia da story; `FlowCanvas.onStepAction` não diz qual elemento foi clicado. No editor de texto: o índice de títulos e a barra de tabela.
 - [ ] Do grupo 18: compositor de chat pronto (anexos, conectores, modelo e enviar, 150 linhas repetidas), resposta de um agente com os passos que ele rodou, código e fontes, lista com "ver mais" e um jeito de escrever no `Composer` por código.
 - [ ] Dos blocks novos de agentes: lista de escolha com colunas alinhadas (`agent-model-1`), link dentro da descrição de uma linha (`agent-memory-1`) e controle segmentado que é um grupo de opções (`agent-tools-1`).
+- [ ] Do grupo 16: etapas em linha com conector (`approval-1`), linha do tempo de versões (`changelog-1`), cartão que é um link ou botão inteiro (`shortcuts-1`), botão de ícone com dica, avatar do contato com a marca do canal, `SidePanel` recolhido e `Text` com a cor primária.
 - [ ] Título de cartão que abre o registro, com quatro versões: `agents-2`, `finance-8`, `finance-11` e `agent-teams-1`.
 
 ## Documentos fora de dia
@@ -691,21 +692,29 @@ Ficou em aberto:
 
 Story e entrega:
 
-- [ ] Reescrever as stories como composição, com textos de `@tc96/locales`
-- [ ] Os 9 blocks saem do pacote e do catálogo nesta revisão
+- [x] Reescritas as stories como composição, com textos de `@tc96/locales`, iguais por pixel às de antes em 1280px e 412px
+- [x] Os 9 blocks saíram do pacote e do catálogo
 
 Blocks:
 
-- [ ] `approval-1`: 13 marcações
-- [ ] `changelog-1`: 13 marcações, 1 quebra
-- [ ] `customer-conversation-1`: 2 marcações
-- [ ] `customer-conversation-2`: 3 marcações, 1 ajuste, 1 `style`
-- [ ] `jobs-1`: 10 marcações, 2 quebras
-- [ ] `onboarding-1`: 10 marcações
-- [ ] `project-start-1`: 4 marcações, 1 controle
-- [ ] `shortcuts-1`: 4 marcações, 1 controle, 2 quebras
-- [ ] pasta `application/customer-conversation/shared`: 4 marcações, 1 controle, 3 ajustes
-- [ ] Sem achado na medição: `team-invite-1`
+- [x] `approval-1`: 13 marcações
+- [x] `changelog-1`: 13 marcações, 1 quebra
+- [x] `customer-conversation-1`: 2 marcações
+- [x] `customer-conversation-2`: 3 marcações, 1 ajuste, 1 `style`
+- [x] `jobs-1`: 10 marcações, 2 quebras
+- [x] `onboarding-1`: 10 marcações
+- [x] `project-start-1`: 4 marcações, 1 controle
+- [x] `shortcuts-1`: 4 marcações, 1 controle, 2 quebras
+- [x] pasta `application/customer-conversation/shared`: 4 marcações, 1 controle, 3 ajustes
+- [x] Sem achado na medição: `team-invite-1`
+
+Ficou em aberto:
+
+- [ ] `customer-conversation`: o painel de detalhes estava em inglês e passou a ler os textos de `@tc96/locales`; ainda não têm chave as frases da linha do tempo, os filtros e as ações do menu
+- [ ] `customer-conversation`: a aba "Contato" abre em um grupo também chamado "Contato"
+- [ ] `onboarding-1` diz duas vezes o título e a descrição do passo atual, na lista e no painel; "Pular" passou a ir para o passo seguinte, porque o block só avisava o app
+- [ ] `approval-1` marca a etapa atual duas vezes, pela borda e por "Etapa atual"
+- [ ] `changelog-1` não mostra o ano das datas
 
 ## 17. Auth
 
