@@ -18,10 +18,6 @@ import {
 import { metaComponent } from '../../test-utils/meta-component'
 import preview from '../../../.storybook/preview'
 import { sleep } from '../../test-utils/sleep'
-import {
-  collectionSearchFieldPtBr,
-  collectionToolbarPtBr,
-} from './fixtures/collection-texts.ts'
 import { CollectionCanvas } from './collection-fixtures'
 import {
   boardParts,
@@ -765,7 +761,7 @@ export const MovingACardCallsOnRecordChange = meta.story({
   render: ({ onRecordChange }) => <Board onRecordChange={onRecordChange} />,
   play: async ({ args, canvasElement }) => {
     within(canvasElement)
-      .getByRole('button', { name: 'Mover card Primeiro item' })
+      .getByRole('button', { name: 'Mover Primeiro item' })
       .focus()
     await userEvent.keyboard('[Space]')
     await waitFor(() => expect(dragOverlay()).not.toBeEmptyDOMElement())
@@ -809,10 +805,8 @@ export const OnRecordMoveTakesTheMoveFromOnRecordChange = meta.story({
 export const EnterCommitsTheTrimmedSearch = meta.story({
   render: ({ onCommit }) => (
     <CollectionToolbar
-      {...collectionToolbarPtBr}
       left={
         <CollectionSearchField
-          {...collectionSearchFieldPtBr}
           label="Buscar contatos"
           onCommit={onCommit}
           placeholder="Buscar contatos"
@@ -833,10 +827,8 @@ export const EnterCommitsTheTrimmedSearch = meta.story({
 export const ClearingTheSearchCommitsAnEmptyValue = meta.story({
   render: ({ onCommit }) => (
     <CollectionToolbar
-      {...collectionToolbarPtBr}
       left={
         <CollectionSearchField
-          {...collectionSearchFieldPtBr}
           label="Buscar contatos"
           onCommit={onCommit}
           placeholder="Buscar contatos"

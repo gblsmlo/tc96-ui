@@ -11,7 +11,6 @@ import {
   within,
 } from 'storybook/test'
 import preview from '../../../../../.storybook/preview'
-import { ptBRPropertyLabels } from '../../properties-labels'
 import { DateRangeCanvas } from './date-range-fixtures'
 
 const march = new Date(2026, 2, 2)
@@ -20,7 +19,6 @@ const april = new Date(2026, 3, 15)
 const meta = preview.meta({
   args: {
     ariaLabel: 'Período',
-    labels: ptBRPropertyLabels.dateRange,
     locale: 'en-US',
     onValueChange: fn((_value: DateRange | undefined) => {}),
     value: { from: march, to: april },

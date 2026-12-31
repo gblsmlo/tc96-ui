@@ -19,7 +19,6 @@ import {
   KanbanCardOpenTrigger,
   type KanbanCardProps,
   KanbanCardTitle,
-  type KanbanColumnData,
   KanbanView,
   PersonProperty,
 } from '@tc96/patterns'
@@ -29,10 +28,6 @@ import { useState } from 'react'
 import preview from '../../../.storybook/preview'
 import type { CollectionItem } from '../collection/fixtures/default-collection'
 import { personOptions } from '../collection/fixtures/task-fields'
-import {
-  kanbanColumnActionsPtBr,
-  kanbanViewPtBr,
-} from './fixtures/kanban-texts.ts'
 import { applyCardMove, boardColumns } from './kanban-data.ts'
 import { KanbanCanvas, kanbanControls } from './kanban-fixtures.tsx'
 
@@ -126,13 +121,11 @@ const meta = preview.meta({
   args: {
     columns: boardColumns,
     emptyGroupLabel: 'Nenhum card nesta coluna.',
-    getGroupActions: (column: KanbanColumnData<CollectionItem>) => ({
-      ...kanbanColumnActionsPtBr(column.title),
+    getGroupActions: () => ({
       onRecordAdd: () => undefined,
     }),
     getKey: (card: CollectionItem) => card.id,
     getRecordLabel: (card: CollectionItem) => card.title,
-    getRecordMoveLabel: kanbanViewPtBr.getRecordMoveLabel,
     loadingAnatomy: {
       assignee: true,
       counts: 1,
@@ -141,7 +134,6 @@ const meta = preview.meta({
       menu: true,
     },
     loadingLabel: 'Carregando card',
-    mobileColumnLabel: kanbanViewPtBr.mobileColumnLabel,
     renderRecord: (card: CollectionItem) => <ItemCard card={card} />,
   },
   component: KanbanView<CollectionItem>,

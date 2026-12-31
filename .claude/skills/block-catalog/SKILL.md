@@ -32,7 +32,7 @@ the report.
 | Folder | `packages/blocks/src/records/record-dialog-tasks/record-dialog-tasks-1/` |
 | Story file | `apps/storybook/src/blocks/records/record-dialog-tasks/record-dialog-tasks.stories.tsx` |
 | Sidebar | `Blocks/Records/Record Dialog`, story `RecordDialogTasks1` |
-| Texts in pt-BR, for the stories | `apps/storybook/src/blocks/records/record-dialog-tasks/fixtures/record-dialog-tasks-1-texts.ts` |
+| Texts in pt-BR, for the stories and the apps | `packages/locales/src/pt-BR/blocks/records/record-dialog-tasks.ts`, `recordDialogTasks1Texts` |
 | Install | `tc96 add record-dialog-tasks-1` |
 
 ## Write

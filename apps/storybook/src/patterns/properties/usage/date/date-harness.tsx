@@ -1,6 +1,5 @@
 import { DateProperty, type DatePropertyProps } from '@tc96/patterns'
 import { useState } from 'react'
-import { ptBRPropertyLabels } from '../../properties-labels'
 
 type StatefulDateProps = Omit<DatePropertyProps, 'onValueChange'> & {
   onPick?: DatePropertyProps['onValueChange']
@@ -21,7 +20,7 @@ export function StatefulDate({
         onPick?.(next)
       }}
       value={value}
-      labels={{ ...ptBRPropertyLabels.date, ...props.labels }}
+      labels={props.labels}
     />
   )
 }

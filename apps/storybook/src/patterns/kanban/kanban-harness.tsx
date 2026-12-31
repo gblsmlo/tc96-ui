@@ -52,10 +52,6 @@ import type { CollectionItem } from '../collection/fixtures/default-collection'
 import { personOptions } from '../collection/fixtures/task-fields'
 import { TIME_ZONE } from '../collection/fixtures/tasks'
 import {
-  kanbanColumnActionsPtBr,
-  kanbanViewPtBr,
-} from './fixtures/kanban-texts.ts'
-import {
   applyCardMove,
   boardColumns,
   columnColorOptions,
@@ -439,7 +435,6 @@ export function ComposedKanban({
 
   return (
     <KanbanView<CollectionItem>
-      {...kanbanViewPtBr}
       collapsedGroupIds={collapsedGroupIds}
       columns={columns.map((column) => ({
         ...column,
@@ -454,10 +449,8 @@ export function ComposedKanban({
           }
         : {})}
       emptyGroupLabel={emptyGroupLabel}
-      getGroupActions={(column) =>
-        addAction || settingsAction
-          ? { ...actions, ...kanbanColumnActionsPtBr(column.title) }
-          : undefined
+      getGroupActions={() =>
+        addAction || settingsAction ? actions : undefined
       }
       getKey={(card) => card.id}
       getRecordLabel={(card) => card.title}
@@ -506,10 +499,8 @@ export function DataMovedKanban({
 
   return (
     <KanbanView<CollectionItem>
-      {...kanbanViewPtBr}
       columns={columns}
-      getGroupActions={(column) => ({
-        ...kanbanColumnActionsPtBr(column.title),
+      getGroupActions={() => ({
         onRecordAdd: ignore,
       })}
       getKey={(card) => card.id}
@@ -579,7 +570,6 @@ export function DealColumn({
 
   return (
     <KanbanView<Deal>
-      {...kanbanViewPtBr}
       columns={[
         { cards: [...deals], count: 1, id: 'deals', title: 'Negócios' },
       ]}

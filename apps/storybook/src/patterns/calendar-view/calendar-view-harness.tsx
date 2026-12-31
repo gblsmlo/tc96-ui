@@ -21,7 +21,6 @@ import {
   firstSample,
   timeLabelOf,
 } from './calendar-view-fixtures'
-import { calendarViewPtBr } from './fixtures/calendar-view-texts.ts'
 
 type ConsumerHandledProps =
   | 'anchor'
@@ -120,7 +119,6 @@ export const StatefulCalendar = ({
 
   return (
     <CalendarView<CalendarSample>
-      {...calendarViewPtBr}
       locale="pt-BR"
       {...props}
       anchor={CALENDAR_ANCHOR}

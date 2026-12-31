@@ -1,7 +1,6 @@
 import { PropertyCollection, type PropertyCollectionItem } from '@tc96/patterns'
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
 import preview from '../../../../.storybook/preview'
-import { ptBRPropertyLabels } from '../properties-labels'
 import { PropertyCollectionCanvas } from './property-collection-fixtures'
 import {
   ComposedPropertyCollection,
@@ -32,7 +31,6 @@ const meta = preview.meta({
   args: {
     ariaLabel: 'Propriedades da tarefa',
     items,
-    labels: ptBRPropertyLabels.collection,
     onVisibleChange: fn(),
   },
   component: PropertyCollection,

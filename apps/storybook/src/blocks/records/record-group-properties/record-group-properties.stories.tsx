@@ -6,7 +6,6 @@ import {
 } from '@tc96/blocks/records/record-group'
 import { useState } from 'react'
 import { fn } from 'storybook/test'
-import { ptBRPropertyLabels } from '../../../patterns/properties/properties-labels.ts'
 import {
   owners,
   propertiesValue,
@@ -48,7 +47,6 @@ export const RecordGroupProperties1: StoryObj<
   typeof RecordGroupProperties1Block
 > = {
   args: {
-    displayLabels: ptBRPropertyLabels,
     locale: 'pt-BR',
     onValueChange: fn(),
     options: { owner: owners },

@@ -19,7 +19,6 @@ import {
 } from '@tc96/patterns'
 import preview from '../../../.storybook/preview'
 import { searchGroups, user } from './navbar-fixtures'
-import { navbarLabels } from './fixtures/navbar-texts.ts'
 
 const meta = preview.meta({
   args: {
@@ -39,7 +38,6 @@ const meta = preview.meta({
         </NavbarEnd>
       </>
     ),
-    labels: navbarLabels,
   },
   component: Navbar,
   parameters: { controls: { disable: true }, layout: 'fullscreen' },

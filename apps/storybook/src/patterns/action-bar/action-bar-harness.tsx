@@ -9,7 +9,6 @@ import {
   type DraftRow,
   draftRows,
 } from './action-bar-fixtures'
-import { actionBarPtBr } from './fixtures/action-bar-texts.ts'
 
 type ActionHandler = (
   action: string,
@@ -56,7 +55,6 @@ export const ComposedActionBar = ({
 
   return (
     <ActionBar
-      {...actionBarPtBr}
       {...props}
       actions={
         onAction

@@ -14,14 +14,10 @@ import {
   queue,
   subtasksOf,
 } from './data-grid-fixtures.tsx'
-import { dataGridPtBr } from './fixtures/data-grid-texts.ts'
 
 const meta = preview.meta({
   args: {
     'aria-label': 'Fila de tarefas',
-    columnMenuLabels: dataGridPtBr.columnMenuLabels,
-    loadingLabel: dataGridPtBr.loadingLabel,
-    paginationLabels: dataGridPtBr.paginationLabels,
   },
   component: DataGrid<QueueTask> as ComponentType<
     Omit<DataGridProps<QueueTask>, 'table'>

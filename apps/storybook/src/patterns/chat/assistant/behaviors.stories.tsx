@@ -2,7 +2,6 @@ import { AssistantComposer, AssistantPanel } from '@tc96/patterns'
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test'
 import preview from '../../../../.storybook/preview'
 import { metaComponent } from '../../../test-utils/meta-component'
-import { assistantComposerPtBr } from './fixtures/assistant-texts.ts'
 import {
   AssistantCanvas,
   assistantSuggestions,
@@ -170,9 +169,7 @@ export const EnterSendsAndClears = meta.story({
 
 export const ShiftEnterBreaksLine = meta.story({
   decorators: [ComposerCanvas],
-  render: ({ onSend }) => (
-    <AssistantComposer {...assistantComposerPtBr} onSend={onSend} />
-  ),
+  render: ({ onSend }) => <AssistantComposer onSend={onSend} />,
   play: async ({ args, canvasElement }) => {
     const input = composerInput(canvasElement)
     await userEvent.type(input, 'Primeira{Shift>}{Enter}{/Shift}Segunda')
@@ -183,9 +180,7 @@ export const ShiftEnterBreaksLine = meta.story({
 
 export const SendTrimsAndClears = meta.story({
   decorators: [ComposerCanvas],
-  render: ({ onSend }) => (
-    <AssistantComposer {...assistantComposerPtBr} onSend={onSend} />
-  ),
+  render: ({ onSend }) => <AssistantComposer onSend={onSend} />,
   play: async ({ args, canvasElement }) => {
     const input = composerInput(canvasElement)
     await userEvent.type(input, '  Por que falhou?  ')
@@ -200,9 +195,7 @@ export const SendTrimsAndClears = meta.story({
 
 export const BlankDraftSendsNothing = meta.story({
   decorators: [ComposerCanvas],
-  render: ({ onSend }) => (
-    <AssistantComposer {...assistantComposerPtBr} onSend={onSend} />
-  ),
+  render: ({ onSend }) => <AssistantComposer onSend={onSend} />,
   play: async ({ args, canvasElement }) => {
     await userEvent.type(composerInput(canvasElement), '   {Enter}')
     await expect(args.onSend).not.toHaveBeenCalled()
@@ -212,11 +205,7 @@ export const BlankDraftSendsNothing = meta.story({
 export const AttachCallsOnAttach = meta.story({
   decorators: [ComposerCanvas],
   render: ({ onAttach, onSend }) => (
-    <AssistantComposer
-      {...assistantComposerPtBr}
-      onAttach={onAttach}
-      onSend={onSend}
-    />
+    <AssistantComposer onAttach={onAttach} onSend={onSend} />
   ),
   play: async ({ args, canvasElement }) => {
     await userEvent.click(

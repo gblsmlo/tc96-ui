@@ -36,10 +36,9 @@ import {
   workspaces,
 } from './app-shell-fixtures'
 import preview from '../../../.storybook/preview'
-import { shellLabels } from './fixtures/app-shell-texts.ts'
 
 const meta = preview.meta({
-  args: { labels: shellLabels, onOpenChange: fn() },
+  args: { onOpenChange: fn() },
   component: AppShell,
   parameters: {
     controls: appShellControls,

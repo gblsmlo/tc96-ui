@@ -19,7 +19,6 @@ import {
 import { type ComponentType, useMemo, useState } from 'react'
 import preview from '../../../.storybook/preview'
 import { propertyLabels } from '../../config/vocabulary.ts'
-import { actionBarPtBr } from '../action-bar/fixtures/action-bar-texts.ts'
 import {
   comparePriority,
   compareStatus,
@@ -47,19 +46,12 @@ import {
   PRICE_NEGATIVE_MESSAGE,
   SKU_REQUIRED_MESSAGE,
 } from './data-grid-fixtures.tsx'
-import {
-  dataGridPtBr,
-  dataGridSelectColumnPtBr,
-} from './fixtures/data-grid-texts.ts'
 
 const meta = preview.meta({
   args: {
     'aria-label': 'Tarefas do lançamento',
-    columnMenuLabels: dataGridPtBr.columnMenuLabels,
     emptyMessage: 'Nenhuma tarefa para exibir.',
     loadingAnatomy: { cell: 'control' },
-    loadingLabel: dataGridPtBr.loadingLabel,
-    paginationLabels: dataGridPtBr.paginationLabels,
   },
   component: DataGrid<Task> as ComponentType<
     Omit<DataGridProps<Task>, 'table'>
@@ -102,7 +94,7 @@ const meta = preview.meta({
 })
 
 const createColumns = (onChange: UpdateTask): DataGridColumnDef<Task>[] => [
-  createDataGridSelectColumn<Task>(dataGridSelectColumnPtBr),
+  createDataGridSelectColumn<Task>(),
   {
     accessorKey: 'title',
     header: 'Tarefa',
@@ -269,10 +261,6 @@ function SelectionBar({
           ],
         },
       ]}
-      clearSelectionLabel={actionBarPtBr.clearSelectionLabel}
-      formatSelection={actionBarPtBr.formatSelection}
-      label={actionBarPtBr.label}
-      moveLabel={actionBarPtBr.moveLabel}
       onClearSelection={clearSelection}
       selectedCount={selectedCount}
       selectedRows={selectedRows}
@@ -394,13 +382,6 @@ export const InvalidCell = meta.story({
           ),
         ),
     })
-    return (
-      <DataGrid
-        aria-label="Estoque"
-        columnMenuLabels={dataGridPtBr.columnMenuLabels}
-        fillColumn={false}
-        table={table}
-      />
-    )
+    return <DataGrid aria-label="Estoque" fillColumn={false} table={table} />
   },
 })

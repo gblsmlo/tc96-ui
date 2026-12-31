@@ -16,11 +16,6 @@ import {
   leadRoutingSteps,
   leadRoutingStepTypes,
 } from '../../../blocks/application/flow/fixtures/lead-routing'
-import {
-  flowCanvasPtBr,
-  flowShortcutsPopoverPtBr,
-  flowStepDockPtBr,
-} from '../fixtures/flow-texts.ts'
 import { stepDockGroupIcons, stepDockGroups } from './step-dock-fixtures'
 
 export interface StepDockStoryArgs {
@@ -96,7 +91,6 @@ export const ComposedStepDock = ({
   return (
     <div className="h-dvh w-full overflow-hidden">
       <FlowCanvas
-        {...flowCanvasPtBr}
         connections={flow.connections}
         icons={leadRoutingIcons}
         locked={disabled}
@@ -114,7 +108,6 @@ export const ComposedStepDock = ({
         steps={flow.steps}
       >
         <FlowStepDock
-          {...flowStepDockPtBr}
           disabled={disabled}
           groupIcons={stepDockGroupIcons}
           groups={stepDockGroups}
@@ -125,7 +118,7 @@ export const ComposedStepDock = ({
           }}
         />
         <FlowCanvasControls>
-          <FlowShortcutsPopover {...flowShortcutsPopoverPtBr} />
+          <FlowShortcutsPopover />
         </FlowCanvasControls>
         <FlowCanvasMinimap />
       </FlowCanvas>

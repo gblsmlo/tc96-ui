@@ -6,7 +6,7 @@ import {
 } from '@tc96/patterns'
 import { useState } from 'react'
 import { propertyLabels } from '../../../../config/vocabulary'
-import { ptBRPropertyLabels } from '../../properties-labels'
+import { properties as ptBRPropertyLabels } from '@tc96/locales/pt-BR/patterns/properties'
 
 type TextEditingControl = 'none' | 'trigger' | 'inline'
 
@@ -60,7 +60,7 @@ const StatefulText = ({
         setValue(next)
       }}
       value={value}
-      labels={{ ...ptBRPropertyLabels.text, ...props.labels }}
+      labels={props.labels}
     />
   )
 }

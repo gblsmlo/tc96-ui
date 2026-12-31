@@ -8,13 +8,11 @@ import { MenuItem } from '@tc96/primitives/menu'
 import { ToolbarButton } from '@tc96/primitives/toolbar'
 import { expect, fn, screen, waitFor } from 'storybook/test'
 import preview from '../../../.storybook/preview'
-import { collectionToolbarPtBr } from '../collection/fixtures/collection-texts.ts'
 import { CollectionToolbarCanvas } from './collection-toolbar-fixtures.tsx'
 
 type ToolbarWithActionArgs = CollectionToolbarProps & { onAction?: () => void }
 
 const meta = preview.type<{ args: ToolbarWithActionArgs }>().meta({
-  args: collectionToolbarPtBr,
   component: CollectionToolbar,
   decorators: [CollectionToolbarCanvas],
   parameters: { layout: 'fullscreen' },

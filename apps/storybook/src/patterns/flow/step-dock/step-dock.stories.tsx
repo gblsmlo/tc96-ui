@@ -19,11 +19,6 @@ import {
 } from '../../../blocks/application/flow/fixtures/lead-routing'
 import { CanvasFrame, fullScreen } from '../canvas/canvas-fixtures'
 import {
-  flowCanvasLabels,
-  flowShortcutsLabels,
-  flowStepDockLabels,
-} from '../fixtures/flow-texts.ts'
-import {
   stepDockControls,
   stepDockGroupIcons,
   stepDockGroups,
@@ -34,7 +29,6 @@ const meta = preview.meta({
     groupIcons: stepDockGroupIcons,
     groups: stepDockGroups,
     icons: leadRoutingIcons,
-    labels: flowStepDockLabels,
     onPick: fn(),
   },
   component: FlowStepDock,
@@ -54,7 +48,6 @@ const meta = preview.meta({
       <FlowCanvas
         connections={connections}
         icons={args.icons}
-        labels={flowCanvasLabels}
         locked={args.disabled}
         onConnectionsChange={setConnections}
         onPlacingChange={setPlacing}
@@ -98,7 +91,7 @@ const meta = preview.meta({
           }}
         />
         <FlowCanvasControls>
-          <FlowShortcutsPopover labels={flowShortcutsLabels} />
+          <FlowShortcutsPopover />
         </FlowCanvasControls>
         <FlowCanvasMinimap />
       </FlowCanvas>

@@ -44,10 +44,6 @@ import {
   typedText,
 } from '../../test-utils/rich-text-typing.ts'
 import {
-  editorTitlePtBr,
-  richTextEditorPtBr,
-} from './fixtures/rich-text-editor-texts.ts'
-import {
   englishLabels,
   paragraph,
   pixel,
@@ -68,7 +64,6 @@ const titleArgs = {
 
 const meta = preview.type<{ args: BehaviorArgs }>().meta({
   args: {
-    ...richTextEditorPtBr,
     'aria-label': 'Nota',
     onExitStart: fn(),
     onValueChange: fn(),
@@ -898,7 +893,7 @@ export const ExitByTheStartCallsOnExitStart = meta.story({
         <button onClick={() => editor.current?.focusStart()} type="button">
           Ir ao início
         </button>
-        <RichTextEditor {...richTextEditorPtBr} {...args} ref={editor} />
+        <RichTextEditor {...args} ref={editor} />
       </div>
     )
   },
@@ -931,14 +926,12 @@ function TitleAndBody() {
   return (
     <>
       <EditorTitle
-        {...editorTitlePtBr}
         autoFocus
         emptyLabel="Nota sem título"
         onEnter={() => body.current?.focusStart()}
         ref={title}
       />
       <RichTextEditor
-        {...richTextEditorPtBr}
         aria-label="Nota"
         onExitStart={() => title.current?.focusEnd()}
         ref={body}
@@ -1038,7 +1031,6 @@ function FixedToolbarEditor(
   const editor = useRichTextEditor({ features })
   return (
     <RichTextEditor
-      {...richTextEditorPtBr}
       aria-label="Nota"
       editor={editor}
       floatingToolbar={false}
@@ -1181,7 +1173,6 @@ function ReplaceableDocument() {
   const editor = useRichTextEditor({ defaultValue: [paragraph('Primeira')] })
   return (
     <RichTextEditor
-      {...richTextEditorPtBr}
       aria-label="Nota"
       editor={editor}
       toolbar={<ReplaceButton editor={editor} />}
@@ -1272,7 +1263,6 @@ function TableActionsEditor(
   const editor = useRichTextEditor({ defaultValue: table })
   return (
     <RichTextEditor
-      {...richTextEditorPtBr}
       aria-label="Nota"
       editor={editor}
       toolbar={
@@ -1351,9 +1341,7 @@ export const MentionWithAvatarShowsItInMenuAndText = meta.story({
 })
 
 export const TitleEnterHandsOffInsteadOfBreakingTheLine = meta.story({
-  render: ({ titleArgs }) => (
-    <EditorTitle {...editorTitlePtBr} {...titleArgs} />
-  ),
+  render: ({ titleArgs }) => <EditorTitle {...titleArgs} />,
   args: { titleArgs: { ...titleArgs, autoFocus: true } },
   play: async ({ args, canvasElement }) => {
     const field = within(canvasElement).getByRole('textbox', { name: 'Título' })
@@ -1369,9 +1357,7 @@ export const TitleEnterHandsOffInsteadOfBreakingTheLine = meta.story({
 })
 
 export const TitleArrowDownAtTheEndHandsOff = meta.story({
-  render: ({ titleArgs }) => (
-    <EditorTitle {...editorTitlePtBr} {...titleArgs} />
-  ),
+  render: ({ titleArgs }) => <EditorTitle {...titleArgs} />,
   args: { titleArgs: { ...titleArgs, autoFocus: true } },
   play: async ({ args, canvasElement }) => {
     const field = within(canvasElement).getByRole('textbox', { name: 'Título' })
@@ -1383,9 +1369,7 @@ export const TitleArrowDownAtTheEndHandsOff = meta.story({
 })
 
 export const EmptyLabelNamesHeadingUntilText = meta.story({
-  render: ({ titleArgs }) => (
-    <EditorTitle {...editorTitlePtBr} {...titleArgs} />
-  ),
+  render: ({ titleArgs }) => <EditorTitle {...titleArgs} />,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     const heading = canvas.getByRole('heading', { level: 1 })
@@ -1399,9 +1383,7 @@ export const EmptyLabelNamesHeadingUntilText = meta.story({
 })
 
 export const PastedLineBreaksFlatten = meta.story({
-  render: ({ titleArgs }) => (
-    <EditorTitle {...editorTitlePtBr} {...titleArgs} />
-  ),
+  render: ({ titleArgs }) => <EditorTitle {...titleArgs} />,
   play: async ({ args, canvasElement }) => {
     const field = within(canvasElement).getByRole('textbox', {
       name: 'Título',
@@ -1415,9 +1397,7 @@ export const PastedLineBreaksFlatten = meta.story({
 })
 
 export const CounterAppearsFromCounterFrom = meta.story({
-  render: ({ titleArgs }) => (
-    <EditorTitle {...editorTitlePtBr} {...titleArgs} />
-  ),
+  render: ({ titleArgs }) => <EditorTitle {...titleArgs} />,
   args: {
     titleArgs: {
       ...titleArgs,
@@ -1440,9 +1420,7 @@ export const CounterAppearsFromCounterFrom = meta.story({
 })
 
 export const MaxStopsTheTitle = meta.story({
-  render: ({ titleArgs }) => (
-    <EditorTitle {...editorTitlePtBr} {...titleArgs} />
-  ),
+  render: ({ titleArgs }) => <EditorTitle {...titleArgs} />,
   args: { titleArgs: { ...titleArgs, max: 5 } },
   play: async ({ canvasElement }) => {
     const field = within(canvasElement).getByRole('textbox', { name: 'Título' })

@@ -22,10 +22,6 @@ import {
 import preview from '../../../../.storybook/preview'
 import { metaComponent } from '../../../test-utils/meta-component'
 import {
-  flowCanvasPtBr,
-  flowShortcutsPopoverPtBr,
-} from '../fixtures/flow-texts.ts'
-import {
   leadRoutingConnections,
   leadRoutingIn,
   leadRoutingSteps,
@@ -62,7 +58,6 @@ const verticalProps = {
 
 const meta = preview.type<{ args: FlowCanvasProps }>().meta({
   args: {
-    ...flowCanvasPtBr,
     ...twoStepsProps,
     onConnectionsChange: fn(),
     onSelect: fn(),
@@ -161,7 +156,6 @@ export const KeyboardSelectsStep = meta.story({
     const [selected, setSelected] = useState<string | null>(null)
     return (
       <FlowCanvas
-        {...flowCanvasPtBr}
         {...twoStepsProps}
         onSelect={(id) => {
           onSelect?.(id)
@@ -323,7 +317,7 @@ export const LockForcesSelectMode = meta.story({
   render: function LockableCanvas() {
     const [locked, setLocked] = useState(false)
     return (
-      <FlowCanvas {...flowCanvasPtBr} {...twoStepsProps} locked={locked}>
+      <FlowCanvas {...twoStepsProps} locked={locked}>
         <FlowCanvasControls>
           <LockToggle locked={locked} onLockedChange={setLocked} />
         </FlowCanvasControls>
@@ -520,7 +514,7 @@ export const IgnoresKeysFromOutsideCanvas = meta.story({
   args: {
     children: (
       <FlowCanvasControls>
-        <FlowShortcutsPopover {...flowShortcutsPopoverPtBr} />
+        <FlowShortcutsPopover />
       </FlowCanvasControls>
     ),
   },
@@ -550,7 +544,7 @@ export const IgnoresKeysFromOutsideCanvas = meta.story({
 })
 
 export const ShortcutsListed = meta.story({
-  render: () => <FlowShortcutsPopover {...flowShortcutsPopoverPtBr} />,
+  render: () => <FlowShortcutsPopover />,
   play: async ({ canvasElement }) => {
     await userEvent.click(
       within(canvasElement).getByRole('button', {

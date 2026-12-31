@@ -14,12 +14,10 @@ import {
   queue,
   subtasksOf,
 } from './data-table-fixtures'
-import { dataTablePtBr } from './fixtures/data-table-texts.ts'
 
 const meta = preview.meta({
   args: {
     'aria-label': 'Fila de tarefas',
-    loadingLabel: dataTablePtBr.loadingLabel,
   },
   component: DataTable<QueueTask> as ComponentType<
     Omit<DataTableProps<QueueTask>, 'table'>

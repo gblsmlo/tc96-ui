@@ -28,15 +28,6 @@ import {
 import { Button } from '@tc96/primitives/button'
 import { MenuItem } from '@tc96/primitives/menu'
 import { useState } from 'react'
-import {
-  collectionToolbarPtBr,
-  viewSettingsPtBr,
-} from '../fixtures/collection-texts.ts'
-import { dataTablePtBr } from '../../data-table/fixtures/data-table-texts.ts'
-import {
-  kanbanColumnActionsPtBr,
-  kanbanViewPtBr,
-} from '../../kanban/fixtures/kanban-texts.ts'
 import { statusLabels } from '../../../config/vocabulary.ts'
 import { layoutModes } from '../fixtures/default-collection'
 
@@ -186,10 +177,8 @@ function LayoutTabs() {
 
   return (
     <CollectionToolbar
-      {...collectionToolbarPtBr}
       right={
         <ViewSettings
-          {...viewSettingsPtBr}
           mode={preferences.layout}
           modes={layoutModes}
           onClearFilters={() => undefined}
@@ -235,7 +224,6 @@ export function Outlet({
       <CollectionLayoutOutlet
         collection={flatCollection}
         datatable={{
-          ...dataTablePtBr,
           'aria-label': 'Itens',
           onRowOpen,
           table,
@@ -262,7 +250,6 @@ export function Board({
         <CollectionLayoutOutlet
           collection={boardCollection}
           kanban={{
-            ...kanbanViewPtBr,
             ...(onRecordMove ? { onRecordMove } : {}),
           }}
           onRecordChange={onRecordChange}
@@ -302,8 +289,7 @@ export function BoardWithColumnSettings() {
           kanban={{
             collapsedGroupIds,
             getColumnState: (group) => states[group.id],
-            getGroupActions: (group) => ({
-              ...kanbanColumnActionsPtBr(group.title),
+            getGroupActions: () => ({
               colorOptions: swatches,
               onColorChange: (columnId, color) => update(columnId, { color }),
             }),

@@ -41,7 +41,6 @@ import {
   userActions,
   workspaces,
 } from './app-shell-fixtures'
-import { appShellPtBr } from './fixtures/app-shell-texts.ts'
 
 const accountArgs = {
   onSignOut: fn(),
@@ -102,7 +101,7 @@ export function ComposedShell({
   ...shell
 }: Readonly<ComposedShellProps>) {
   return (
-    <AppShell {...appShellPtBr} {...shell}>
+    <AppShell {...shell}>
       <AppShellSidebar edgeToggle={edgeToggle} variant={sidebarVariant}>
         <AppShellSidebarHeader>
           {settingsLevel ? (
@@ -170,7 +169,7 @@ export function RailShell({
   ...shell
 }: Readonly<RailShellProps>) {
   return (
-    <AppShell {...appShellPtBr} {...shell} layout="rail">
+    <AppShell {...shell} layout="rail">
       <AppShellSidebar>
         <AppShellSidebarRail>
           <AppShellSidebarHeader>

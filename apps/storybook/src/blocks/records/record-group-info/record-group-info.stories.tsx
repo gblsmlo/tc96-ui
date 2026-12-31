@@ -3,7 +3,6 @@ import {
   RecordGroupInfo1 as RecordGroupInfo1Block,
   recordGroupInfo1Schema,
 } from '@tc96/blocks/records/record-group'
-import { ptBRPropertyLabels } from '../../../patterns/properties/properties-labels.ts'
 import {
   infoValue,
   owners,
@@ -28,7 +27,6 @@ export default meta
 
 export const RecordGroupInfo1: StoryObj<typeof RecordGroupInfo1Block> = {
   args: {
-    displayLabels: ptBRPropertyLabels,
     locale: 'pt-BR',
     options: { createdBy: owners },
     schema: withTexts(recordGroupInfo1Schema, recordGroupInfo1Texts),

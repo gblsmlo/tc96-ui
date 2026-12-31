@@ -41,7 +41,6 @@ import {
   statusOptions,
   type Task,
 } from '../collection/fixtures/tasks'
-import { ptBRPropertyLabels } from '../properties/properties-labels.ts'
 import {
   dataListPtBr,
   type SubTask,
@@ -546,7 +545,6 @@ export function DocumentRow({
                 tooltip
                 value="2026-11-10T13:00:00.000Z"
                 variant="plain"
-                labels={ptBRPropertyLabels.date}
               />
             </DataListRowField>
             <DataListRowAction>

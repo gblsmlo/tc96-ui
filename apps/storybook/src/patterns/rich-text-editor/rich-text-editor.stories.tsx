@@ -10,7 +10,6 @@ import {
 import { ToolbarGroup, ToolbarSeparator } from '@tc96/primitives/toolbar'
 import { fn } from 'storybook/test'
 import preview from '../../../.storybook/preview'
-import { richTextEditorPtBr } from './fixtures/rich-text-editor-texts.ts'
 import {
   RichTextEditorCanvas,
   richTextEditorControls,
@@ -19,13 +18,8 @@ import {
 const meta = preview.meta({
   args: {
     'aria-label': 'Nota',
-    blockLabels: richTextEditorPtBr.blockLabels,
     blockTypeLabel: 'Tipo de bloco',
-    contentLabels: richTextEditorPtBr.contentLabels,
-    extraBlockLabels: richTextEditorPtBr.extraBlockLabels,
     features: { align: true, h1: true },
-    linkLabels: richTextEditorPtBr.linkLabels,
-    markLabels: richTextEditorPtBr.markLabels,
     onValueChange: fn(),
     paragraphLabel: 'Texto',
     placeholder: 'Escreva sua nota, ou digite / para escolher um bloco',

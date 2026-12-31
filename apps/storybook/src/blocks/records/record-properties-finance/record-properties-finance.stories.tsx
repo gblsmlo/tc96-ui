@@ -1,7 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { RecordPropertiesFinance1 as RecordPropertiesFinance1Block } from '@tc96/blocks/records/record-properties'
 import { fn } from 'storybook/test'
-import { ptBRPropertyLabels } from '../../../patterns/properties/properties-labels.ts'
 import { entry } from '../record-single-finance/fixtures/record-single-finance-1.ts'
 import { inRecordGroupCanvas } from '../shared/record-group-canvas.tsx'
 import { editable } from '../shared/record-properties-story.tsx'
@@ -29,7 +28,6 @@ type Story = StoryObj<typeof meta>
 export const RecordPropertiesFinance1: Story = {
   args: {
     ariaLabel: 'Propriedades do lançamento',
-    displayLabels: ptBRPropertyLabels,
     locale: 'pt-BR',
     onValueChange: fn(),
     options: entry.propertyOptions,

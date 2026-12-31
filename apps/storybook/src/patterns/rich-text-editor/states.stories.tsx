@@ -1,7 +1,6 @@
 import { RichTextEditor } from '@tc96/patterns'
 import { fn } from 'storybook/test'
 import preview from '../../../.storybook/preview'
-import { richTextEditorPtBr } from './fixtures/rich-text-editor-texts.ts'
 import {
   fullDocument,
   RichTextEditorCanvas,
@@ -11,12 +10,7 @@ import {
 const meta = preview.meta({
   args: {
     'aria-label': 'Nota',
-    blockLabels: richTextEditorPtBr.blockLabels,
     blockTypeLabel: 'Tipo de bloco',
-    contentLabels: richTextEditorPtBr.contentLabels,
-    extraBlockLabels: richTextEditorPtBr.extraBlockLabels,
-    linkLabels: richTextEditorPtBr.linkLabels,
-    markLabels: richTextEditorPtBr.markLabels,
     onValueChange: fn(),
     paragraphLabel: 'Texto',
     placeholder: 'Escreva sua nota, ou digite / para escolher um bloco',

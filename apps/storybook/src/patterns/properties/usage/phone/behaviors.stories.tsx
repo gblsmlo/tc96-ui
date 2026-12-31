@@ -1,7 +1,6 @@
 import { PhoneProperty } from '@tc96/patterns'
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test'
 import preview from '../../../../../.storybook/preview'
-import { ptBRPhoneCountries, ptBRPropertyLabels } from '../../properties-labels'
 import { PhoneCanvas } from './phone-fixtures'
 
 const PHONE = '+5511987654321'
@@ -10,10 +9,8 @@ const PHONE_LABEL = '+55 11 98765 4321'
 
 const meta = preview.meta({
   args: {
-    ...ptBRPhoneCountries,
     action: fn(),
     ariaLabel: 'Telefones',
-    labels: ptBRPropertyLabels.phone,
     placeholder: 'Sem telefone',
     value: [],
   },
