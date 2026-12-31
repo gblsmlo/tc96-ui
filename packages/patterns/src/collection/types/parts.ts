@@ -252,7 +252,12 @@ export type CollectionPartsInput<D, TOptions = undefined> = {
           ? | CollectionRender<CollectionCalendarRecordProps<D, TOptions>>
             | BaseRecord<D, L, TOptions>
           : CollectionRecordRenderer<D, TOptions> | BaseRecord<D, L, TOptions>
-      }
+      } & ('gallery' extends CollectionLayoutIds<D>
+        ? {
+            /** With `layouts.list` it draws every row of the list. In the gallery it draws each pinned record, as a compact row above the cards whose `fields` hold only the row menu; `CollectionListRow` without it. */
+            readonly list?: CollectionRecordRenderer<D, TOptions>
+          }
+        : unknown)
     }) &
   ('list' extends CollectionLayoutIds<D>
     ? {
