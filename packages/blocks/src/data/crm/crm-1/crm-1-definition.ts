@@ -1,3 +1,4 @@
+import { propertyLabels, stateLabels } from '@tc96/core/vocabulary'
 import {
   collectionType,
   defineCollection,
@@ -64,12 +65,16 @@ export const crm1Definition = defineCollection({
     },
     filters: {
       archived: 'Archived',
-      tags: 'Tags',
+      tags: propertyLabels.tags,
       lead: 'Leads',
     },
     options: {
       archived: { include: 'Include archived', only: 'Archived only' },
-      lead: { open: 'Open', won: 'Won', lost: 'Lost' },
+      lead: {
+        open: stateLabels.open,
+        won: stateLabels.won,
+        lost: stateLabels.lost,
+      },
     },
     anyValue: { archived: 'Hide archived', lead: 'All leads' },
     views: { all: 'All people' },

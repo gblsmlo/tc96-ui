@@ -1,3 +1,4 @@
+import { propertyLabels } from '@tc96/core/vocabulary'
 import {
   collectionType,
   defineCollection,
@@ -5,7 +6,7 @@ import {
 import { crmCompaniesArchivedChoices, crmCompaniesSorts } from './crm-4-options'
 import type { CrmCompaniesRecord } from './types'
 
-const fieldLabels = { owner: 'Owner', sector: 'Industry' } as const
+const fieldLabels = { owner: propertyLabels.owner, sector: 'Industry' } as const
 
 export const crm4Definition = defineCollection({
   key: 'crm-companies',
@@ -75,7 +76,11 @@ export const crm4Definition = defineCollection({
       address: 'Address',
       document: 'CNPJ',
     },
-    filters: { ...fieldLabels, tags: 'Tags', archived: 'Archived' },
+    filters: {
+      ...fieldLabels,
+      tags: propertyLabels.tags,
+      archived: 'Archived',
+    },
     options: {
       archived: { include: 'Include archived', only: 'Archived only' },
     },

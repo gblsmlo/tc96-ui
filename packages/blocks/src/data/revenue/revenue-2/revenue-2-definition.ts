@@ -1,3 +1,4 @@
+import { propertyLabels } from '@tc96/core/vocabulary'
 import {
   collectionType,
   defineCollection,
@@ -34,8 +35,8 @@ export const revenue2Definition = defineCollection({
   defaults: { groupBy: 'region' },
   labels: {
     columns: {
-      account: 'Account',
-      owner: 'Owner',
+      account: propertyLabels.account,
+      owner: propertyLabels.owner,
       health: 'Health',
       arr: 'ARR',
       nrr: 'NRR',

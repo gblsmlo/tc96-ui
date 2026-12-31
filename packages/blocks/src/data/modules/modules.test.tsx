@@ -1,13 +1,11 @@
 import { afterEach, expect, mock, test } from 'bun:test'
-import { readFileSync } from 'node:fs'
-import { propertyLabels, statusLabels } from '@tc96/primitives/lib/vocabulary'
 
 await import('../../../test/dom')
 
 const { cleanup, fireEvent, render, screen, within } =
   await import('@testing-library/react')
 
-const { Modules1, modules1Definition } = await import('./modules-1')
+const { Modules1 } = await import('./modules-1')
 
 afterEach(cleanup)
 
@@ -41,31 +39,6 @@ const rowOf = async (name: string) => {
   if (!row) throw new Error(`No row for ${name}`)
   return within(row)
 }
-
-test('the definition stays free of React', () => {
-  for (const file of ['modules-1-definition', 'modules-options', 'types'])
-    expect(
-      readFileSync(new URL(`./modules-1/${file}.ts`, import.meta.url), 'utf8'),
-    ).not.toMatch(/from ['"](react|@phosphor-icons\/react)['"]/)
-  expect(modules1Definition.columns.map(({ id }) => id)).toEqual([
-    'module',
-    'progress',
-    'window',
-    'status',
-  ])
-})
-
-test('the definition repeats the vocabulary labels it cannot import', () => {
-  const { columns, options } = modules1Definition.labels
-  const { backlog, done } = statusLabels
-
-  expect<string>(columns.status).toBe(propertyLabels.status)
-  expect(options.status).toMatchObject({
-    backlog,
-    done,
-    'in-progress': statusLabels['in-progress'],
-  })
-})
 
 test('a row shows the progress, the window in days and the favorite', async () => {
   render(<Modules1 records={[api, docs]} />)

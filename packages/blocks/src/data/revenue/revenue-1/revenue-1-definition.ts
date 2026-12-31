@@ -1,3 +1,4 @@
+import { propertyLabels } from '@tc96/core/vocabulary'
 import {
   collectionType,
   defineCollection,
@@ -51,19 +52,19 @@ export const revenue1Definition = defineCollection({
   density: true,
   labels: {
     columns: {
-      account: 'Account',
+      account: propertyLabels.account,
       renewal: 'Renewal',
       arr: 'ARR',
       health: 'Health',
-      stage: 'Stage',
+      stage: propertyLabels.stage,
       risk: 'Risk',
     },
     sorts: {
-      account: 'Account',
+      account: propertyLabels.account,
       renewal: 'Renewal',
       arr: 'ARR',
       health: 'Health',
-      stage: 'Stage',
+      stage: propertyLabels.stage,
       risk: 'Risk',
     },
     actions: { assignOwner: 'Assign owner', moveStage: 'Move stage' },
@@ -97,14 +98,14 @@ export const revenue1Definition = defineCollection({
     errorDescription: 'Check your connection and try again.',
     errorTitle: 'Could not load the renewals',
     fields: {
-      account: 'Account',
+      account: propertyLabels.account,
       arr: 'ARR',
       health: 'Health (%)',
-      owner: 'Owner',
+      owner: propertyLabels.owner,
       renewal: 'Renewal date',
       risk: 'Risk',
       segment: 'Segment',
-      stage: 'Stage',
+      stage: propertyLabels.stage,
     },
     health: {
       'at-risk': 'At risk',

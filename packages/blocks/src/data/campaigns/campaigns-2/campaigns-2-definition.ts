@@ -1,4 +1,4 @@
-import { stateLabels } from '@tc96/core/vocabulary'
+import { propertyLabels, stateLabels } from '@tc96/core/vocabulary'
 import {
   collectionType,
   defineCollection,
@@ -13,7 +13,7 @@ import type { MetaCampaign } from './types'
 
 const columnLabels = {
   name: 'Campaign',
-  status: 'Status',
+  status: propertyLabels.status,
   objective: 'Objective',
   budget: 'Budget',
   platforms: 'Platforms',
@@ -28,7 +28,7 @@ const columnLabels = {
 }
 
 const statusLabels = {
-  active: 'Active',
+  active: stateLabels.active,
   paused: stateLabels.paused,
   'in-process': 'In process',
   'with-issues': 'With issues',

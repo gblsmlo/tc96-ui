@@ -1,4 +1,9 @@
 import {
+  priorityLabels,
+  propertyLabels,
+  statusLabels,
+} from '@tc96/core/vocabulary'
+import {
   collectionType,
   defineCollection,
 } from '@tc96/patterns/collection/core'
@@ -62,25 +67,25 @@ export const projectsQueueDefinition = defineCollection({
   labels: {
     columns: {
       task: 'Task',
-      status: 'Status',
-      assignee: 'Owner',
-      priority: 'Priority',
+      status: propertyLabels.status,
+      assignee: propertyLabels.owner,
+      priority: propertyLabels.priority,
       project: 'Project',
     },
     sorts: {
       task: 'Task',
-      status: 'Status',
-      assignee: 'Owner',
-      priority: 'Priority',
+      status: propertyLabels.status,
+      assignee: propertyLabels.owner,
+      priority: propertyLabels.priority,
       project: 'Project',
     },
-    filters: { priority: 'Priority', project: 'Project' },
+    filters: { priority: propertyLabels.priority, project: 'Project' },
     options: {
       priority: {
-        urgent: 'Urgent',
-        high: 'High',
-        medium: 'Medium',
-        low: 'Low',
+        urgent: priorityLabels.urgent,
+        high: priorityLabels.high,
+        medium: priorityLabels.medium,
+        low: priorityLabels.low,
       },
     },
     anyValue: { priority: 'All', project: 'All' },
@@ -100,15 +105,15 @@ export const projectsQueueDefinition = defineCollection({
     showAllColumns: 'Show all columns',
     showSubRecords: 'Show subtasks',
     statuses: {
-      backlog: 'Backlog',
-      todo: 'To do',
-      'in-progress': 'In progress',
-      'in-review': 'In review',
-      done: 'Done',
+      backlog: statusLabels.backlog,
+      todo: statusLabels.todo,
+      'in-progress': statusLabels['in-progress'],
+      'in-review': statusLabels['in-review'],
+      done: statusLabels.done,
     },
     title: 'Task delivery',
     toolbar: 'Task controls',
-    views: { all: 'All', active: 'Active', backlog: 'Backlog' },
+    views: { all: 'All', active: 'Active', backlog: statusLabels.backlog },
     viewsLabel: 'Task views',
   },
 })

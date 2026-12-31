@@ -1,4 +1,9 @@
 import {
+  priorityLabels,
+  propertyLabels,
+  stateLabels,
+} from '@tc96/core/vocabulary'
+import {
   collectionType,
   defineCollection,
 } from '@tc96/patterns/collection/core'
@@ -13,9 +18,9 @@ const columnLabels = {
   ticket: 'Ticket',
   requester: 'Requester',
   queue: 'Queue',
-  priority: 'Priority',
+  priority: propertyLabels.priority,
   sla: 'SLA',
-  status: 'Status',
+  status: propertyLabels.status,
 } as const
 
 const empty = 'No tickets to show.'
@@ -83,7 +88,7 @@ export const support1Definition = defineCollection({
   labels: {
     columns: columnLabels,
     sorts: columnLabels,
-    filters: { queue: 'Queue', status: 'Status' },
+    filters: { queue: 'Queue', status: propertyLabels.status },
     options: {
       queue: {
         authentication: 'Authentication',
@@ -91,7 +96,11 @@ export const support1Definition = defineCollection({
         integrations: 'Integrations',
         platform: 'Platform',
       },
-      status: { open: 'Open', pending: 'Pending', resolved: 'Resolved' },
+      status: {
+        open: stateLabels.open,
+        pending: stateLabels.pending,
+        resolved: 'Resolved',
+      },
     },
     anyValue: { queue: 'All queues', status: 'All statuses' },
     actions: {
@@ -115,10 +124,10 @@ export const support1Definition = defineCollection({
     loading: 'Loading tickets',
     pagination: 'Table pagination',
     priorities: {
-      low: 'Low',
-      medium: 'Medium',
-      high: 'High',
-      urgent: 'Urgent',
+      low: priorityLabels.low,
+      medium: priorityLabels.medium,
+      high: priorityLabels.high,
+      urgent: priorityLabels.urgent,
     },
     retry: 'Try again',
     savePreference: 'Save view',

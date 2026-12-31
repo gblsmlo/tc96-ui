@@ -1,3 +1,4 @@
+import { emptyValueLabels, propertyLabels } from '@tc96/core/vocabulary'
 import {
   collectionType,
   defineCollection,
@@ -56,7 +57,7 @@ export const inbox1Definition = defineCollection({
       area: 'Area',
       origin: 'Source',
       reason: 'Reason',
-      due: 'Due date',
+      due: propertyLabels.dueDate,
       received: 'Received',
     },
     sorts: {
@@ -116,7 +117,7 @@ export const inbox1Definition = defineCollection({
     markError: 'Could not mark the item. Try again.',
     markRead: 'Mark {title} as read',
     markUnread: 'Mark {title} as unread',
-    noDue: 'No due date',
+    noDue: emptyValueLabels.display(propertyLabels.dueDate),
     noDueMark: '—',
     openRecord: 'Open {label}',
     origins: {

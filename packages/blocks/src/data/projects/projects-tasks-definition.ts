@@ -1,4 +1,9 @@
 import {
+  priorityLabels,
+  propertyLabels,
+  statusLabels,
+} from '@tc96/core/vocabulary'
+import {
   collectionType,
   defineCollection,
 } from '@tc96/patterns/collection/core'
@@ -9,19 +14,11 @@ import {
 } from './options'
 import type { ProjectsTasksRow } from './types'
 
-const statusLabels = {
-  todo: 'To do',
-  'in-progress': 'In progress',
-  done: 'Done',
-  canceled: 'Canceled',
-} as const
-
-const priorityLabels = {
-  urgent: 'Urgent',
-  high: 'High',
-  medium: 'Medium',
-  low: 'Low',
-  none: 'No priority',
+const taskStatusLabels = {
+  todo: statusLabels.todo,
+  'in-progress': statusLabels['in-progress'],
+  done: statusLabels.done,
+  canceled: statusLabels.canceled,
 } as const
 
 export const projectsTasksDefinition = defineCollection({
@@ -92,27 +89,27 @@ export const projectsTasksDefinition = defineCollection({
   labels: {
     columns: {
       title: 'Task',
-      type: 'Type',
-      priority: 'Priority',
-      status: 'Status',
+      type: propertyLabels.type,
+      priority: propertyLabels.priority,
+      status: propertyLabels.status,
       start: 'Start',
-      due: 'Due date',
-      assignee: 'Owner',
-      tags: 'Tags',
+      due: propertyLabels.dueDate,
+      assignee: propertyLabels.owner,
+      tags: propertyLabels.tags,
     },
     sorts: {
       newest: 'Newest',
-      due: 'Due date',
-      priority: 'Priority',
+      due: propertyLabels.dueDate,
+      priority: propertyLabels.priority,
     },
     filters: {
-      status: 'Status',
-      assignee: 'Owner',
+      status: propertyLabels.status,
+      assignee: propertyLabels.owner,
       archived: 'Archived',
-      tags: 'Tags',
+      tags: propertyLabels.tags,
     },
     options: {
-      status: statusLabels,
+      status: taskStatusLabels,
       archived: {
         include: 'Include archived',
         only: 'Archived only',
@@ -124,15 +121,15 @@ export const projectsTasksDefinition = defineCollection({
       archived: 'Hide archived',
     },
     groupings: {
-      status: 'Status',
-      priority: 'Priority',
-      assignee: 'Owner',
+      status: propertyLabels.status,
+      priority: propertyLabels.priority,
+      assignee: propertyLabels.owner,
     },
     actions: {
       complete: 'Completed',
-      priority: 'Priority',
-      type: 'Type',
-      assignee: 'Owner',
+      priority: propertyLabels.priority,
+      type: propertyLabels.type,
+      assignee: propertyLabels.owner,
       archive: 'Archive',
     },
     views: { all: 'All tasks' },
