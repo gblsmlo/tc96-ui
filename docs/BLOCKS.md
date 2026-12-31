@@ -87,7 +87,7 @@ needed fails the check until it leaves the list.
 | `BLOCK-19` | a `shared` folder serves its own group or category |
 | `BLOCK-20` | no page below the one of the group, or of the page its groups share |
 | `BLOCK-26` | a title no other block has, and a description |
-| `BLOCK-27` | the group is not `card`, `list`, `table`, `grid`, `board`, `timeline`, `dashboard`, `stats` or `summary`, nor a state such as `empty-state`, `loading` or `error` |
+| `BLOCK-27` | the group is not `card`, `list`, `table`, `grid`, `board`, `timeline`, `stats` or `summary`, nor a state such as `empty-state`, `loading` or `error` |
 | `BLOCK-23` | no import of a navbar, app shell, sidebar or breadcrumb, and no `navbar` or `breadcrumbs` prop |
 | `BLOCK-21` | the composition graph names the block and a story that exists |
 
@@ -126,6 +126,10 @@ owner (2026-12-27).
 `CampaignWidget1` (a strip and rows) and `CampaignWidget2` (a tile per number), which are
 only stories, also differ only in layout, against `BLOCK-10`, by decision of the owner
 (2026-12-27).
+
+`Dashboard1` (a law firm), `Dashboard2` (the money of an office) and `Dashboard3` (the
+money of a home), which are only stories, take numbers that `dashboard-1` to `dashboard-3`
+had before 2026-12-25, against `BLOCK-08`, by decision of the owner (2026-12-31).
 
 ## Skills
 

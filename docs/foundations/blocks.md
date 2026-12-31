@@ -1,7 +1,7 @@
 ---
 title: Blocks
 kind: foundation
-version: 3.1.0
+version: 3.2.0
 description: "What a block is, how it is named, when a new number is born, where it lives, what its story shows and what a published one still promises, with the BLOCK-* rules. Read before adding, renaming, splitting or reviewing a block."
 origin: tc96-ui
 local-changes: []
@@ -63,7 +63,9 @@ delivered as a component, until the review of their group.
 - **`BLOCK-23` No part of the frame inside a block.** A block brings no navbar,
   sidebar, breadcrumb or other part of an app shell, and has no slot for one.
   They belong to the layout of the app that holds the page. A control that acts on the
-  content of the block stays in it, in a toolbar beside that content.
+  content of the block stays in it, in a toolbar beside that content. The story of
+  a whole page, such as a dashboard, mounts the `AppShell` around it, to show the page
+  where the app puts it.
 
 ## 2. Name
 
@@ -89,8 +91,8 @@ A name is a group and a number: `Tasks2`, `RecordDialogTasks1`.
   names it in the singular, since it shows only one: `record-single-contact`,
   never `record-single-contacts`.
 - **`BLOCK-27` The group names a subject.** A layout that fits any subject, such as
-  a card, a list, a table, a grid, a board, a timeline, a dashboard, a row of stats or a summary, is never a group: `jobs`, not
-  `card`. Two blocks that only look alike belong to different groups. A state,
+  a card, a list, a table, a grid, a board, a timeline, a row of stats or a summary, is never a group: `jobs`, not
+  `card`. `dashboard` is the one group with no subject, because a dashboard joins several on one page: `Dashboard1`. Two blocks that only look alike belong to different groups. A state,
   such as empty, loading or error, is never a group either: it belongs to the
   block that shows the data.
 - **`BLOCK-07` Always a number.** The number starts at 1, also when the group
@@ -234,6 +236,12 @@ copy belongs to the consumer.
   none.
 
 ## 9. History
+
+### 3.2.0
+
+`BLOCK-27` takes `dashboard` out of the layouts and makes it one group, in place of a
+group per subject (ADR 0029), and `BLOCK-23` says that the story of a whole page mounts
+the `AppShell` (owner, 2026-12-31).
 
 ### 3.1.0
 

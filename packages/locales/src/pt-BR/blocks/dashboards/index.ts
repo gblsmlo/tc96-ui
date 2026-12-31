@@ -1,5 +1,6 @@
 export * from './agent-dashboard'
 export * from './crm-dashboard'
+export * from './dashboard'
 export * from './finance-dashboard'
 export * from './fulfillment-dashboard'
 export * from './legal-dashboard'
