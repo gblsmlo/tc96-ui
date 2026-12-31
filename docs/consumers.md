@@ -97,7 +97,7 @@ The `blocks` alias only needs to resolve when you install a block. When `helpers
 
 ## Blocks
 
-172 blocks, delivered in two ways.
+170 blocks, delivered in two ways.
 
 ### From the package
 
@@ -128,11 +128,11 @@ import { Login1 } from '@tc96/blocks/auth/login/login-1'
 import { Jobs1 } from '@tc96/blocks/application/jobs/jobs-1'
 ```
 
-### Application (16)
+### Application (14)
 
 - `approval-1` Approval Flow
 - `changelog-1` Version History
-- `content-editor-1` Content Editor · `content-editor-2` Wiki Page Editor · `content-editor-3` Contract Review Editor · `content-editor-4` Collaborative Editor · `content-editor-5` AI Writing Assistant Editor
+- `content-editor-3` Contract Review Editor · `content-editor-4` Collaborative Editor · `content-editor-5` AI Writing Assistant Editor
 - `customer-conversation-1` Customer Support Inbox · `customer-conversation-2` Customer Support Inbox With Collapsible Panels
 - `flow-1` Automation Workflow Editor · `flow-2` AI Agent Tree Builder
 - `jobs-1` Recommended Jobs

@@ -4,26 +4,24 @@ import {
   ListPlusIcon,
   UserPlusIcon,
 } from '@phosphor-icons/react'
-import type { FlowOwner } from '@tc96/blocks/application/flow/flow-1'
 import type {
-  AssistantMessage,
-  AssistantSuggestion,
   FlowConnection,
   FlowLogEntry,
   FlowStep,
   FlowStepStats,
   FlowStepType,
 } from '@tc96/patterns'
-import gmail from '@thesvg/icons/gmail'
-import googleCalendar from '@thesvg/icons/google-calendar'
-import mongodb from '@thesvg/icons/mongodb'
-import mysql from '@thesvg/icons/mysql'
-import postgresql from '@thesvg/icons/postgresql'
-import slack from '@thesvg/icons/slack'
-import supabase from '@thesvg/icons/supabase'
-import whatsapp from '@thesvg/icons/whatsapp'
 import type { ReactNode } from 'react'
-import { brand } from './brand'
+import {
+  gmailLogo,
+  googleCalendarLogo,
+  mongodbLogo,
+  mysqlLogo,
+  postgresqlLogo,
+  slackLogo,
+  supabaseLogo,
+  whatsappLogo,
+} from './logos.ts'
 
 export const leadRoutingStepTypes: FlowStepType[] = [
   {
@@ -143,23 +141,48 @@ export const leadRoutingStepTypes: FlowStepType[] = [
 export const leadRoutingIcons: Record<string, ReactNode> = {
   condition: <GitBranchIcon aria-hidden="true" />,
   crm: <UserPlusIcon aria-hidden="true" />,
-  calendar: brand(googleCalendar),
-  'calendar-free': brand(googleCalendar),
-  email: brand(gmail),
-  'email-draft': brand(gmail),
+  calendar: (
+    <img alt="" className="size-4" draggable={false} src={googleCalendarLogo} />
+  ),
+  'calendar-free': (
+    <img alt="" className="size-4" draggable={false} src={googleCalendarLogo} />
+  ),
+  email: <img alt="" className="size-4" draggable={false} src={gmailLogo} />,
+  'email-draft': (
+    <img alt="" className="size-4" draggable={false} src={gmailLogo} />
+  ),
   form: <FileTextIcon aria-hidden="true" />,
   list: <ListPlusIcon aria-hidden="true" />,
-  mongodb: brand(mongodb),
-  mysql: brand(mysql, true),
-  postgresql: brand(postgresql),
-  slack: brand(slack),
-  'slack-channel': brand(slack),
-  supabase: brand(supabase),
-  whatsapp: brand(whatsapp),
-  'whatsapp-template': brand(whatsapp),
+  mongodb: (
+    <img alt="" className="size-4" draggable={false} src={mongodbLogo} />
+  ),
+  mysql: (
+    <img
+      alt=""
+      className="size-4 invert dark:invert-0"
+      draggable={false}
+      src={mysqlLogo}
+    />
+  ),
+  postgresql: (
+    <img alt="" className="size-4" draggable={false} src={postgresqlLogo} />
+  ),
+  slack: <img alt="" className="size-4" draggable={false} src={slackLogo} />,
+  'slack-channel': (
+    <img alt="" className="size-4" draggable={false} src={slackLogo} />
+  ),
+  supabase: (
+    <img alt="" className="size-4" draggable={false} src={supabaseLogo} />
+  ),
+  whatsapp: (
+    <img alt="" className="size-4" draggable={false} src={whatsappLogo} />
+  ),
+  'whatsapp-template': (
+    <img alt="" className="size-4" draggable={false} src={whatsappLogo} />
+  ),
 }
 
-export const leadRoutingOwners: FlowOwner[] = [
+export const leadRoutingOwners = [
   { id: 'marina', name: 'Marina Costa' },
   { id: 'rafael', name: 'Rafael Lima' },
 ]
@@ -276,11 +299,3 @@ export const leadRoutingStats: Record<string, FlowStepStats> = {
   crm: { completed: 6, entered: 6 },
   slack: { completed: 5, entered: 6 },
 }
-
-export const leadRoutingMessages: AssistantMessage[] = []
-
-export const leadRoutingSuggestions: AssistantSuggestion[] = [
-  { id: 'why', label: 'Por que o passo de Slack falhou?' },
-  { id: 'improve', label: 'Como posso melhorar este workflow?' },
-  { id: 'summary', label: 'Resuma a última execução' },
-]

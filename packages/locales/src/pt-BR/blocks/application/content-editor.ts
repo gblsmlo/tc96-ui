@@ -1,11 +1,9 @@
-import type { ContentEditor1Labels } from '@tc96/blocks/application/content-editor/content-editor-1/types'
-import type { ContentEditor2Labels } from '@tc96/blocks/application/content-editor/content-editor-2/types'
 import type { ContentEditor3Labels } from '@tc96/blocks/application/content-editor/content-editor-3/types'
 import type { ContentEditor4Labels } from '@tc96/blocks/application/content-editor/content-editor-4/types'
 import { vocabulary } from '../../vocabulary'
 import type { ContentEditor5Labels } from '@tc96/blocks/application/content-editor/content-editor-5/types'
 
-export const contentEditor1Labels: ContentEditor1Labels = {
+export const contentEditor1Labels = {
   align: {
     center: 'Centralizar',
     justify: 'Justificar',
@@ -20,7 +18,8 @@ export const contentEditor1Labels: ContentEditor1Labels = {
     paragraph: 'Texto',
   },
   bulletList: 'Lista com marcadores',
-  characters: (count) => `${count} ${count === 1 ? 'caractere' : 'caracteres'}`,
+  characters: (count: number) =>
+    `${count} ${count === 1 ? 'caractere' : 'caracteres'}`,
   clear: {
     cancel: 'Cancelar',
     confirm: 'Limpar documento',
@@ -60,7 +59,7 @@ export const contentEditor1Labels: ContentEditor1Labels = {
   numberedList: 'Lista numerada',
   placeholder: 'Comece a escrever o documento',
   quote: 'Citação',
-  readingTime: (minutes) => `${minutes} min de leitura`,
+  readingTime: (minutes: number) => `${minutes} min de leitura`,
   saveState: { saved: 'Salvo', unsaved: 'Alterações não salvas' },
   shortcuts: {
     markdownRules: [
@@ -91,10 +90,10 @@ export const contentEditor1Labels: ContentEditor1Labels = {
   titleLabel: 'Título do documento',
   toolbar: 'Formatação do documento',
   viewMode: 'Somente leitura',
-  words: (count) => `${count} ${count === 1 ? 'palavra' : 'palavras'}`,
+  words: (count: number) => `${count} ${count === 1 ? 'palavra' : 'palavras'}`,
 }
 
-export const contentEditor2Labels: ContentEditor2Labels = {
+export const contentEditor2Labels = {
   blockKinds: {
     blockquote: 'Citação',
     callout: 'Destaque',

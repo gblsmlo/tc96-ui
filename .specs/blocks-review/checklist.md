@@ -79,7 +79,7 @@ Peças que já existem, achadas no grupo 1.
 | 12. Records: Record Single | 17 | 17 | 5 | 1 | 3 | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ |
 | 13. Settings: Account, Agent, Workspace, Preference e Security | 25 | 0 | 57 | 1 | 3 | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ |
 | 14. Settings: Catalog, Integration, Module, Notification e Role | 23 | 0 | 37 | - | 0 | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ |
-| 15. Application: Content Editor e Flow | 7 | 2 | 134 | - | 1 | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ |
+| 15. Application: Content Editor e Flow | 7 | 2 | 134 | - | 1 | ☐ | ☑ | ☑ | ☑ | ☑ | ☐ | ☑ |
 | 16. Application: demais grupos | 9 | 0 | 71 | - | 0 | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ |
 | 17. Auth | 22 | 22 | 115 | - | 2 | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ |
 | 18. AI & Agents | 9 | 6 | 37 | 1 | 0 | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ |
@@ -122,6 +122,7 @@ Cada uma é resolvida no primeiro grupo que precisar dela.
 - [ ] Dos grupos 6 a 9: campo de valor com sinal (`NumberProperty` tira o `+` e o `-`), nome da conta com o ícone do tipo, seletor de faturas, barra com marca da meta, barra de 6px com tom, `TrendIndicator` menor, `DateProperty` sem ícone, área de mídia de um cartão de galeria. Uma célula com `leading-none` corta o pé de letras como g e p. `Amount` não tem peso nem tom.
 - [ ] Do grupo 17: divisória com texto no meio ("ou continue com", 13 vezes), campo de senha com mostrar e ocultar, lista de requisitos da senha, carrossel de depoimentos, nota em estrelas e `IconFrame` com fundo cheio.
 - [ ] Do grupo 19: `Text` não herda tamanho, não muda de tamanho pela largura e não tem `text-balance`; `Grid` não muda as colunas pela largura; cartão de capa com imagem, sombra e texto por cima (`blog-section-2`).
+- [ ] Do grupo 15: o estado do editor de fluxo, o formulário de um passo, o painel do passo com abas e a confirmação de apagar, que cada app copia da story; `FlowCanvas.onStepAction` não diz qual elemento foi clicado. No editor de texto: o índice de títulos e a barra de tabela.
 - [ ] Título de cartão que abre o registro, com quatro versões: `agents-2`, `finance-8`, `finance-11` e `agent-teams-1`.
 
 ## Documentos fora de dia
@@ -370,7 +371,7 @@ Story e entrega:
 
 - [x] Reescritas as stories como composição de `Collection`, com textos de `@tc96/locales`, iguais às de antes em 1400px e 412px (sobra só a suavização da borda de alguns números)
 - [x] As fixtures têm só dados e contas simples do que o app faz, e o servidor simulado saiu
-- [x] 3 publicados ficam até o app trocar (`crm`); os outros 5 saíram do pacote e do catálogo
+- [x] 3 publicados ficam até o app trocar (`crm`); `content-editor-1` e `-2` saíram do pacote e do catálogo; `-3` a `-5` ficam
 - [ ] Testes de conta ou formato, ficam só os dos blocks publicados: `data/campaigns/campaigns-1/sparkline.test.ts`, `data/crm/crm-definitions.test.ts`, `data/revenue/revenue-2/region-summary.test.ts`
 
 Regra de negócio, fora da story (nos blocks publicados, ainda no componente):
@@ -656,10 +657,10 @@ Ficou em aberto:
 
 Story e entrega:
 
-- [ ] Reescrever as stories como composição, com textos de `@tc96/locales`
-- [ ] Hoje a fixture também monta componente em `flow`: deixar só dados
-- [ ] 2 publicados ficam até o app trocar (`flow`); os outros 5 saem nesta revisão
-- [ ] Testes de conta ou formato, saem com o código que provam: `application/flow/shared/create-flow-editor-handlers.test.ts`
+- [x] Reescritas 4 das 7 stories como composição, iguais por pixel às de antes em 1280px e 412px: `content-editor-1`, `-2`, `flow-1` e `flow-2`
+- [x] As fixtures têm só dados
+- [x] 2 publicados ficam até o app trocar (`flow`); `content-editor-1` e `-2` saíram do pacote e do catálogo; `-3` a `-5` ficam
+- [ ] Testes de conta ou formato, ficam enquanto o componente estiver no pacote: `application/flow/shared/create-flow-editor-handlers.test.ts`
 
 A decidir ou saber antes:
 
@@ -667,14 +668,20 @@ A decidir ou saber antes:
 
 Blocks:
 
-- [ ] `content-editor-1`: 15 marcações
-- [ ] `content-editor-2`: 11 marcações, 2 controles, 4 quebras
+- [x] `content-editor-1`: 15 marcações
+- [x] `content-editor-2`: 11 marcações, 2 controles, 4 quebras
 - [ ] `content-editor-3`: 10 marcações, 1 ajuste, 1 quebra
 - [ ] `content-editor-4`: 39 marcações, 2 controles, 3 ajustes, 3 `style`, 6 quebras
 - [ ] `content-editor-5`: 28 marcações, 1 ajuste, 2 `style`, 1 quebra
 - [ ] pasta `application/content-editor/shared`: 12 marcações, 1 controle
-- [ ] pasta `application/flow/shared`: 3 marcações, 1 ajuste
-- [ ] Sem achado na medição: `flow-1`, `flow-2`
+- [x] pasta `application/flow/shared`: 3 marcações, 1 ajuste
+- [x] Sem achado na medição: `flow-1`, `flow-2`
+
+Ficou em aberto:
+
+- [ ] `content-editor-3`, `-4` e `-5` ainda montam o block e seguem no catálogo. O motor deles (sugestões, comentários e colaboração) é código do editor, e copiar levaria de 1.300 a 2.900 linhas para cada story. Decidir: levar esse motor para o pattern `rich-text-editor`, em um caminho de import próprio, contra o que foi decidido em 2026-11-24 (`docs/architecture/tc96-ui.md`), ou deixar os três no pacote
+- [ ] O assistente saiu das stories de `flow-1` e `flow-2`: estava sempre fechado, e nada na tela o abria. O componente publicado ainda o tem
+- [ ] `flow-1`: "Duplicar" não muda o desenho, desfazer e refazer ficam sempre desligados, e reorganizar usa um espaço diferente de adicionar
 
 ## 16. Application: demais grupos
 

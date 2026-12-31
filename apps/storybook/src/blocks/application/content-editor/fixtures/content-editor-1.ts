@@ -1,11 +1,10 @@
-import type { RichTextValue } from '@tc96/patterns/rich-text-editor'
+import type { RichTextValue } from '@tc96/patterns'
 
-export const launchBriefTitle = 'Briefing de lançamento: app de agendamento'
-
-export const launchBriefDescription =
-  'Plano de comunicação para o lançamento de março.'
-
-export const launchBriefStatus = 'Em revisão'
+export const launch = {
+  description: 'Plano de comunicação para o lançamento de março.',
+  status: 'Em revisão',
+  title: 'Briefing de lançamento: app de agendamento',
+}
 
 export const launchBrief: RichTextValue = [
   {
