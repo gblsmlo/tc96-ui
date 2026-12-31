@@ -7,7 +7,7 @@ The shell of a dashboard widget: the surface (`Widget`, with its variants, heade
 | Folder | Holds |
 | --- | --- |
 | `shared/` | `Widget`, its header, menu and period toggle, the scale and `Amount`, `TrendIndicator`, `ProgressRing` and `StatList` (label and value pairs in a `dl`, the value drawn above its label, in equal columns of one row that never wraps, each marked `data-stat`; `align="center"` centers them and `variant="muted"` puts them in a filled box, both reported as `data-align` and `data-variant`); `shared/index.ts` also re-exports `IconFrame` and `formatAmount`, so a copied pattern gets both from the widgets barrel |
-| `types/` | `TrendDirection`, `WidgetPeriodOption`, `WidgetSurfaceTone`, `WidgetTone`, used by `shared/` and the widget blocks |
+| `types/` | `TrendDirection`, `WidgetPeriodOption`, `WidgetSurfaceTone`, `WidgetTone` and `WidgetEmptySurface` (over the props of `state-surface`), used by `shared/` and the widget blocks |
 
 Import direction: `shared/` → `types/`. `shared/widget-activity-entries.tsx` also imports the `activity` pattern by file path (`components/activity-entry-item.tsx`, `composition/activity-group/`, `hooks/use-activity-now.ts`, `lib/activity-schema.ts` and the types of `core.ts`), and `shared/widget.tsx` imports `state-surface`; the registry ships those files with the `widgets` item.
 
@@ -27,7 +27,7 @@ Surface and regions:
 
 - The surface is `Widget`, with the variants `card` (header inside the card) and `frame` (header on a `CardFrame`, body in an inner `Card`). Nothing themed lives in the pattern.
 - A widget is a `section` and a `region` named by its title (`aria-labelledby` pointing at a `useId()` title); tests query `getByRole('region', { name })`.
-- `Widget` shows one state at a time, in the order `pending`, `error`, `empty`, content (tested). The region is named by `aria-labelledby` when the caller passes it, else by the `title`, else by `aria-label`; while a state replaces the content, a caller's `aria-labelledby` would point at nothing, so the title names the card, or the state when there is no title. The retry button exists only with `onRetry`.
+- `Widget` shows one state at a time, in the order `pending`, `error`, `empty`, content (tested). The region is named by `aria-labelledby` when the caller passes it, else by the `title`, else by `aria-label`; while a state replaces the content, a caller's `aria-labelledby` would point at nothing, so the title names the card, or the state when there is no title. The retry button exists only with `onRetry`. `empty` is a text, or `{ title, description, kind }` drawn as a `StateSurface`; `inlineState` draws loading and error in one row, for a widget with no room for a surface (tested). A block passes its states to `Widget` and never draws them (owner, 2026-12-30).
 - `Widget` wraps its children in the panel: a caller writes no `CardHeader` or `CardPanel`.
 - The header exists only with `title`. It holds the title with the optional `description` under it (tested in both variants), `action`, then the ellipsis menu of `actions`; the three props are optional and the menu renders only with all of them (`actions` not empty), so a block passes its own optional props straight through; `actionsLabel` has no default.
 - A widget sets no width (owner, 2026-12-25): only `min-w-0`, so it shrinks with the column, and the container or the canvas decides how wide it is (tested). The consumer's `className` wins.
