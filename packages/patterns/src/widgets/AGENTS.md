@@ -79,7 +79,7 @@ bun test --isolate ./packages/patterns/src/widgets/
 cd apps/storybook && bunx vitest run --project=storybook src/patterns/widgets
 ```
 
-What a prop gives (a role, a name, a text, a part present or absent, which of two props wins) is a contract test. The stories are in `apps/storybook/src/patterns/widgets/`, all under the one title `Patterns/Widget`: `Default` and a file per group that applies. There is no `Patterns/Widgets` group and no story per shared part: a story with no place is deleted (owner, 2026-12-25). `density` is a prop of `Default`, with no story per value. `Patterns/Widget/Behaviors` proves only what the shell does, such as the actions menu and the retry; what goes inside it, such as the period toggle, is proved in `shared/shared.test.tsx` (owner, 2026-12-30). A set of cards is a block, not a story of this pattern. While editing, run the folder of the widget.
+What a prop gives (a role, a name, a text, a part present or absent, which of two props wins) is a contract test. The stories are in `apps/storybook/src/patterns/widgets/`, all under the one title `Patterns/Widget`: `Default` and a file per group that applies. There is no `Patterns/Widgets` group and no story per shared part: a story with no place is deleted (owner, 2026-12-25). `density` is a prop of `Default`, with no story per value. `Patterns/Widget/Behaviors` proves only what the shell does: the actions menu, and the loading, error and empty states in one flow that starts at the retry, once for every widget; what goes inside it, such as the period toggle, is proved in `shared/shared.test.tsx` (owner, 2026-12-30). A set of cards is a block, not a story of this pattern. While editing, run the folder of the widget.
 
 ## Pointers
 
