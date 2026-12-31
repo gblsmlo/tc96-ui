@@ -341,6 +341,7 @@ import { FinanceWidget1 } from '@tc96/blocks/finance/widget/finance-widget-1'
 - `agents-summary-1`, `crm-summary-1`, `finance-summary-1`, `legal-summary-1`, `projects-summary-1` and `tasks-summary-1` left the catalog, and `defineSummary` with them. A copy you installed keeps working. Their stories, under `Blocks/Summary`, compose the row with `Grid`, `Widget`, `Amount` and `Collapsible`.
 - The 48 `settings-*` blocks left the catalog. A copy you installed keeps working. Their stories, under `Blocks/Settings`, compose each screen with `SettingsSection`, `SettingsFields`, `SettingsRow` and `SettingsCollapsed`.
 - Of the data blocks, those of Agents, Campaigns, Inbox, Inventory, Modules, Projects, Revenue, Runtimes, Support and Team left the catalog. A copy you installed keeps working. Their stories, under `Blocks/Data`, compose each screen with `Collection`: the definition, the cells and what the app does with the state.
+- `hero-1`, `hero-2`, `blog-section-1` and `blog-section-2` left the catalog. A copy you installed keeps working. Their stories, under `Blocks/Marketing`, compose the section with `Container`, `Grid`, `Stack` and `Text`.
 - `CrmWidget4` takes `total`, the amount of the whole funnel, which it used to add up from the stages. To keep the same number, pass `stages.reduce((sum, stage) => sum + Math.max(0, stage.value), 0)`. The share of each stage, which only a screen reader heard, is gone.
 
 ## 14. One widget surface
