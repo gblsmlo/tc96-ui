@@ -173,11 +173,6 @@ A block you already installed keeps working: nothing in your repository changes.
 | `document-2` | `documents-2` |
 | `finance` | `finance-1`, `finance-2`, `finance-3`, `finance-4`, `finance-5` |
 | `legal` | `legal-1`, `legal-2`, `legal-3`, `legal-4`, `legal-5`, `legal-6`, `legal-7` |
-| `dashboard-1` | `fulfillment-dashboard-1` |
-| `dashboard-2` | `revenue-dashboard-1` |
-| `dashboard-3` | `team-dashboard-1` |
-| `dashboard-5` | `legal-dashboard-1` |
-| `dashboard-6` | `crm-dashboard-1` |
 | `dashboard-7` | `finance-dashboard-1` |
 | `list-3` | `finance-widget-6` |
 | `list-6` | `finance-widget-7` |
@@ -333,6 +328,7 @@ import { FinanceWidget1 } from '@tc96/blocks/finance/widget/finance-widget-1'
 - `agent-teams-1`, `chat-conversation-1` (`ai-chat-1` and `chat-1` before) and `chat-conversation-2` left the catalog. A copy you installed keeps working. Their stories, under `Blocks/AI & Agents`, compose the conversation with `ChatConversation`, `Message` and `Composer`.
 - `approval-1`, `changelog-1`, `customer-conversation-1` and `-2`, `jobs-1`, `onboarding-1`, `project-start-1`, `shortcuts-1` and `team-invite-1` left the catalog. A copy you installed keeps working. Their stories, under `Blocks/Application`, compose the screen with the patterns, such as `StateSurface` and the chat parts.
 - `Onboarding1` is another screen since 2026-12-31: one question at a time, in place of the steps beside a `Wizard`. Its texts, `onboarding1Labels` of `@tc96/ui/locales/pt-BR/blocks/application`, lose `errorTitle`, `finish`, `label`, `stepOf`, `steps` and `successDescription`, and `successTitle` is now a function that takes the name of the organization. If your copy of `onboarding-1` imports them, write its texts in your app; the `Wizard` pattern did not change.
+- `agent-dashboard-1`, `crm-dashboard-1` (`dashboard-6` before), `fulfillment-dashboard-1` (`dashboard-1`), `legal-dashboard-1` (`dashboard-5`), `revenue-dashboard-1` (`dashboard-2`) and `team-dashboard-1` (`dashboard-3`) left the catalog. A copy you installed keeps working once the texts it imports from `@tc96/ui/locales` are in your app. `Dashboard1`, under `Blocks/Dashboards`, shows how to compose a dashboard with `PageFrame`, a summary and `Widget`.
 - `CrmWidget4` takes `total`, the amount of the whole funnel, which it used to add up from the stages. To keep the same number, pass `stages.reduce((sum, stage) => sum + Math.max(0, stage.value), 0)`. The share of each stage, which only a screen reader heard, is gone.
 
 ## 14. One widget surface
