@@ -135,7 +135,32 @@ A cobertura é da biblioteca. O produto de cada app fica fora da conta.
 | 5. Restante | outros blocks, native, `finple`, CLI, guias e a proposta de regra em `tc96-claude` | a checagem de 100% bloqueia o CI |
 
 - As fases 0 e 1 vêm antes de tudo. Depois da 2, a 3 e a 4 podem correr juntas.
-- A fase 2 vai em um PR por categoria.
+- A fase 2 foi em um PR só, e não em um por categoria: os textos comuns (`records/shared`, `widgets/shared`, `auth/shared`) mudam junto com todas elas, e um PR por categoria deixaria os do meio sem compilar.
+
+### Situação
+
+| Fase | Situação em 2026-12-30 |
+| --- | --- |
+| 0 e 1 | PR aberto: `feat/locales-foundation` |
+| 2 | PR aberto: `feat/locales-blocks`, com todos os blocks, inclusive os que só o CLI instala |
+| 3 | PR aberto: `feat/locales-storybook` |
+| 4 | pronta em uma branch do `lemind`, testada com o pacote gerado localmente; só entra depois da publicação da versão |
+| 5 | trava no CI, native, CLI e guias no mesmo PR da fase 3; `finple` espera trocar a cópia do kit pelo pacote; a regra para `tc96-claude` está abaixo, para o dono decidir |
+
+### A trava de 100%
+
+| O que ela pega | Onde |
+| --- | --- |
+| texto escrito dentro de um componente, sem prop nem provider | `vocabulary:check` (`scripts/fixed-texts.ts`), em primitives, patterns, blocks e native |
+| texto em inglês de primitive ou pattern fora do provider | `packages/locales/src/locales.test.ts` |
+| idioma sem um texto do inglês, com um a mais, com outro marcador ou ainda em inglês | tipos e `locales.test.ts` |
+| block com texto sem português | `packages/locales/src/blocks.test.ts` |
+
+### Regra proposta para `tc96-claude`
+
+Em `feature-architecture.md` § 7, junto de `ARCH-APP-10`:
+
+> **`ARCH-APP-xx` The app never translates its UI library.** The library publishes its texts by language. The app picks the language once, at the root, and `packages/vocabulary` holds only the words of the product. A text of the library that is missing or wrong is fixed in the library.
 
 ## Migração dos consumidores
 
