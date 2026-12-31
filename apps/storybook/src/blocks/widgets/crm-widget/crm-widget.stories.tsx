@@ -220,7 +220,7 @@ export const CrmWidget3 = meta.story({
               <Text size="sm" truncate weight="medium">
                 {deal.name}
               </Text>
-              <Stack align="center" className="gap-1.5" direction="row">
+              <Stack align="center" className="gap-1.5" gap="0" direction="row">
                 <Text foreground="muted" size="xs" truncate>
                   {deal.company}
                 </Text>
@@ -269,6 +269,7 @@ export const CrmWidget4 = meta.story({
                 <Stack
                   align="baseline"
                   className="min-w-0 gap-1.5"
+                  gap="0"
                   direction="row"
                 >
                   <Text id={`stage-${stage.id}`} size="sm" truncate>

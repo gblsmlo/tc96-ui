@@ -168,12 +168,9 @@ A block you already installed keeps working: nothing in your repository changes.
 | --- | --- |
 | `ai-chat-1` | `chat-conversation-1` |
 | `card-2` | `settings-integration-6` |
-| `card-3` | `team-widget-1` |
-| `card-4` | `productivity-widget-6` |
 | `card-5` | `shortcuts-1` |
 | `card-6` | `jobs-1` |
 | `card-7` | `crm-widget-5` |
-| `card-8` | `productivity-widget-6` |
 | `chat-1` | `chat-conversation-1` |
 | `crm` | `crm-1`, `crm-2`, `crm-4` |
 | `crm-3` | `crm-2` |
@@ -192,8 +189,6 @@ A block you already installed keeps working: nothing in your repository changes.
 | `empty-state-3` | `project-start-1` |
 | `empty-state-4` | `team-invite-1` |
 | `empty-state-5` | `settings-integration-6` |
-| `list-1` | `kpi-widget-1` |
-| `list-2` | `revenue-widget-1` |
 | `list-3` | `finance-widget-6` |
 | `list-4` | `settings-integration-2` |
 | `list-5` | `settings-module-1` |
@@ -337,23 +332,24 @@ import { FinanceWidget1 } from '@tc96/blocks/finance/widget/finance-widget-1'
 | `MarketShareWidget` | `finance-widget-4` | `trendLabels` → `trend` |
 | `RiskScoreWidget` | `finance-widget-5` | `highLabel` → `high`, `lowLabel` → `low`, `meterLabel` → `meter` |
 | `TransactionsWidget` | `finance-widget-6` | `emptyLabel` → `empty`, `listLabel` → `list` |
-| `AchievementsWidget` | `gamification-widget-1` | `countLabel` → `count`, `lockedLabel` → `locked`, `unlockedLabel` → `unlocked` |
-| `LevelWidget` | `gamification-widget-2` | `levelLabel` → `level`, `meterLabel` → `meter`, `remainingLabel` → `remaining`, `ringLabel` → `ring`, `totalLabel` → `total` |
-| `ProgressFooter` | `gamification-widget-3` | none |
-| `ProgressHud` | `gamification-widget-4` | `aria-label` → `title`, `achievementsLabel` → `achievements`, `levelLabel` → `level`, `meterLabel` → `meter`, `streakLabel` → `streak` |
-| `QuestsWidget` | `gamification-widget-5` | `doneLabel` → `done`, now "Done" |
-| `StreakWidget` | `gamification-widget-6` | `activeLabel` → `active`, `daysLabel` → `days`, `inactiveLabel` → `inactive`, `listLabel` → `list`, `todayLabel` → `today`, `weekLabel` → `week` |
-| `AgendaWidget` | `productivity-widget-1` | `emptyLabel` → `empty`, `listLabel` → `list` |
-| `ProjectCardWidget` | `productivity-widget-2` | `peopleLabel` → `people`, `progressLabel` → `progress`, `subtasksLabel` → `subtasks` |
-| `TaskProgressWidget` | `productivity-widget-3` | `chartLabel` → `chart`, `trendLabels` → `trend` |
-| `UpcomingEventWidget` | `productivity-widget-4` | `copyLabel` → `copy`, `joinLabel` → `join`, `timelineLabel` → `timeline` |
-| `WorldClockWidget` | `productivity-widget-5` | `label` → `title` |
+| `AchievementsWidget` | none since 2026-12-31: compose it | none |
+| `LevelWidget` | none since 2026-12-31: compose it | none |
+| `ProgressFooter` | none since 2026-12-31: compose it | none |
+| `ProgressHud` | none since 2026-12-31: compose it | none |
+| `QuestsWidget` | none since 2026-12-31: compose it | none |
+| `StreakWidget` | none since 2026-12-31: compose it | none |
+| `AgendaWidget` | none since 2026-12-31: compose it | none |
+| `ProjectCardWidget` | none since 2026-12-31: compose it | none |
+| `TaskProgressWidget` | none since 2026-12-31: compose it | none |
+| `UpcomingEventWidget` | none since 2026-12-31: compose it | none |
+| `WorldClockWidget` | none since 2026-12-31: compose it | none |
 
 - Props with data keep their names. Texts are keys of `labels`; the keys you leave out stay in English.
 - Every widget takes `pending`, `error` and `onRetry`. A widget with one record (`crm-widget-2`, `finance-widget-5`, `gamification-widget-2` to `-4`, `productivity-widget-4`) also shows its skeleton until the record arrives.
 - A widget sets no width since 2026-12-25 (it was at least 320px wide, `min-w-80`): the column it sits in decides it.
 - `ShareBar` and `XpMeter` ship with the blocks that draw them and are no longer exported by the package.
 - `campaign-widget-1`, `campaign-widget-2`, `delivery-widget-1` and `delivery-widget-2` (`card-9` before) left the catalog: `tc96 add` refuses them. A copy you installed keeps working. To build one, compose `Widget`, `StatList`, `List` and `RecordGroupItem` of `@tc96/ui/web`, with the texts of `@tc96/ui/locales/pt-BR/blocks/widgets`.
+- Every block of `gamification-widget`, `kpi-widget` (`list-1` before), `productivity-widget` (`-6` was `card-4` and `card-8`), `project-widget`, `revenue-widget` (`list-2` before) and `team-widget` (`card-3` before) left the catalog too, and `MetricPill` with them. A copy you installed keeps working. Their stories, under `Blocks/Widgets`, show how to compose each one, and their texts are in `@tc96/ui/locales/pt-BR/blocks/widgets`.
 - `CrmWidget4` takes `total`, the amount of the whole funnel, which it used to add up from the stages. To keep the same number, pass `stages.reduce((sum, stage) => sum + Math.max(0, stage.value), 0)`. The share of each stage, which only a screen reader heard, is gone.
 
 ## 14. One widget surface

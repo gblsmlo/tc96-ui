@@ -1,6 +1,4 @@
-import type { RevenueWidget1Labels } from '@tc96/blocks/widgets/revenue-widget/revenue-widget-1/types'
-
-export const revenueWidget1Labels: RevenueWidget1Labels = {
+export const revenueWidget1Labels = {
   errorTitle: 'Não foi possível carregar o ranking',
   loading: 'Carregando ranking',
   emptyDescription: 'O ranking aparece aqui quando houver vendas no período.',
@@ -11,6 +9,6 @@ export const revenueWidget1Labels: RevenueWidget1Labels = {
     '12m': 'Últimos 12 meses',
     '30d': 'Últimos 30 dias',
   },
-  rank: (position) => `Posição ${position}`,
+  rank: (position: number) => `Posição ${position}`,
   title: 'Ranking de vendedores',
 }

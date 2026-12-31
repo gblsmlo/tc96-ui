@@ -31,7 +31,6 @@ import {
   defaultRecordSingleLabels,
 } from '@tc96/blocks/records/shared/record-single/labels'
 import { defaultContactProposalLabels } from '@tc96/blocks/widgets/crm-widget/shared/contact-proposal-labels'
-import { defaultMeetingLabels } from '@tc96/blocks/widgets/productivity-widget/shared/labels'
 import { placeholdersOf, sampleOf, textsByPath, textsOf } from './coverage'
 
 const blocks = join(import.meta.dir, '../../blocks/src')
@@ -47,8 +46,6 @@ const unnumbered: Readonly<Record<string, object>> = {
   },
   flow1Labels: resolveFlowPageLabels(workflowPageLabels),
   flow2Labels: resolveFlowPageLabels(agentPageLabels),
-  productivityWidget6Labels: defaultMeetingLabels,
-  productivityWidget7Labels: defaultMeetingLabels,
   projectsQueueTexts: textsOf(projectsQueueDefinition),
   projectsTasksTexts: textsOf(projectsTasksDefinition),
   recordDialogCalendar1DisplayLabels: recordDialogCalendarDisplayLabels,
@@ -74,6 +71,24 @@ const storyOnly: ReadonlySet<string> = new Set([
   'campaignWidget2Labels',
   'deliveryWidget1Labels',
   'deliveryWidget2Labels',
+  'gamificationWidget1Labels',
+  'gamificationWidget2Labels',
+  'gamificationWidget3Labels',
+  'gamificationWidget4Labels',
+  'gamificationWidget5Labels',
+  'gamificationWidget6Labels',
+  'kpiWidget1Labels',
+  'productivityWidget1Labels',
+  'productivityWidget2Labels',
+  'productivityWidget3Labels',
+  'productivityWidget4Labels',
+  'productivityWidget5Labels',
+  'productivityWidget6Labels',
+  'productivityWidget7Labels',
+  'projectWidget1Labels',
+  'projectWidget2Labels',
+  'revenueWidget1Labels',
+  'teamWidget1Labels',
 ])
 
 const isTextSet = (value: unknown): value is object =>
