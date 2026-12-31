@@ -1,6 +1,6 @@
 # Revisão dos blocks: checklist
 
-- **Status:** em andamento; grupo 1 no PR [gblsmlo/tc96-ui#1203](https://github.com/gblsmlo/tc96-ui/pull/1203); grupo 2 pronto, menos 18 e 19; grupos 3 a 19 revistos com o block como referência
+- **Status:** em andamento; grupos 1 e 2 na `main`, menos `finance-widget-18` e `-19`; grupo 3 pronto, menos `timesheet-widget`; grupos 4 a 19 revistos com o block como referência
 - **Date:** 2026-12-31
 - **Origin:** pedido do dono em 2026-12-31: revisar os blocks grupo a grupo para remover código escrito à mão e ajustes de `className`, acertar layouts, conferir vocabulário, alinhar decisões e tirar regra de negócio
 - **Rules:** [`docs/foundations/blocks.md`](../../docs/foundations/blocks.md) (`BLOCK-*`), [ADR 0046](../adr/0046-blocks-as-reference.md) e [ADR 0038](../adr/0038-blocks-receive-ready-values.md)
@@ -64,7 +64,7 @@ Peças que já existem, achadas no grupo 1.
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1. Widgets: CRM, Campaign e Delivery | 13 | 9 | 59 | 1 | 4 | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ |
 | 2. Widgets: Finance | 18 | 18 | 145 | 9 | 1 | ☐ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ |
-| 3. Widgets: Gamification, Productivity, Project, Timesheet, Team, KPI e Revenue | 22 | 0 | 167 | 3 | 8 | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ |
+| 3. Widgets: Gamification, Productivity, Project, Timesheet, Team, KPI e Revenue | 22 | 0 | 167 | 3 | 8 | ☐ | ☑ | ☑ | ☐ | ☑ | ☐ | ☐ |
 | 4. Summary | 6 | 0 | 29 | 1 | 3 | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ |
 | 5. Dashboards | 8 | 2 | 124 | 2 | 6 | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ |
 | 6. Data: Finance | 13 | 13 | 103 | 5 | 7 | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ |
@@ -109,6 +109,7 @@ Cada uma é resolvida no primeiro grupo que precisar dela.
 - [ ] Ponto colorido de categoria: `finance-widget-3`, `finance-widget-19`, `productivity-widget-1` e `timesheet-widget`.
 - [ ] Do grupo 1, ainda com HTML ou classe própria na story: divisória entre linhas (CRM 3, 5 a 8 e Campaign 1), barra com uma parte por etapa (CRM 9), moldura da foto (CRM 2), linha de ícone e texto sem nome visível (Delivery) e espaço de 6px e 20px no `Stack`.
 - [ ] Do grupo 2, ainda com HTML próprio na story: mês em grade (18 e 19), barra dividida em partes (3 e 4, e `record-single-finance`), pilha de partes por altura (12), barra com marca da cota (14), coluna que enche (15), escala listrada (5) e ponto de categoria (3).
+- [ ] Do grupo 3, ainda com HTML próprio na story: etiqueta com ícone e número (gamification 3 e 4), linha do tempo de um evento (productivity 4), marcos ligados por uma linha (project 2), caixa de destaque com borda (project 1 e 2), ponto de cor (productivity 1) e medidor em anel de 28px, 40px e 112px, tamanhos que `GaugeRing` não tem.
 - [ ] Título de cartão que abre o registro, com quatro versões: `agents-2`, `finance-8`, `finance-11` e `agent-teams-1`.
 
 ## Documentos fora de dia
@@ -208,47 +209,49 @@ Blocks:
 
 Story e entrega:
 
-- [ ] Reescrever as stories como composição, com textos de `@tc96/locales`
-- [ ] Hoje a fixture também monta componente em `gamification-widget`, `productivity-widget`: deixar só dados
-- [ ] Os 22 blocks saem do pacote e do catálogo nesta revisão
-- [ ] Testes que renderizam, a apagar: `widgets/gamification-widget/gamification-widget.test.tsx`, `widgets/kpi-widget/kpi-widget.test.tsx`, `widgets/productivity-widget/productivity-widget.test.tsx`, `widgets/project-widget/project-widget.test.tsx`, `widgets/revenue-widget/revenue-widget.test.tsx`, `widgets/shared/shared.test.tsx`, `widgets/team-widget/team-widget.test.tsx`, `widgets/timesheet-widget/timesheet-widget.test.tsx`
+- [x] Reescritas 18 stories como composição, com textos de `@tc96/locales`, iguais por pixel às de antes em 480px, 380px e 608px
+- [x] Fixtures só com dados, uma por grupo
+- [x] 18 blocks saíram do pacote e do catálogo
+- [ ] Os 4 de `timesheet-widget` ficaram como estavam: o rascunho [gblsmlo/tc96-ui#1157](https://github.com/gblsmlo/tc96-ui/pull/1157) refaz o layout deles, e refazer a story agora daria conflito com ele
+- [x] Testes apagados, menos o de `timesheet-widget`
 
 Regra de negócio:
 
-- [ ] `gamification-widget-2` calcula o próximo nível e o que falta: [gamification-widget-2.tsx:40](../../packages/blocks/src/widgets/gamification-widget/gamification-widget-2/gamification-widget-2.tsx#L40)
+- [x] `gamification-widget-2` calculava o próximo nível e o que falta: a story recebe pronto
 - [ ] `timesheet-widget-2` soma dia, semana e atividade: [timesheet-widget-2.tsx:84](../../packages/blocks/src/widgets/timesheet-widget/timesheet-widget-2/timesheet-widget-2.tsx#L84), [timesheet-widget-2.tsx:172](../../packages/blocks/src/widgets/timesheet-widget/timesheet-widget-2/timesheet-widget-2.tsx#L172)
-- [ ] O relógio é lido no block em `productivity-widget-1` e `productivity-widget-5`: [productivity-widget-1.tsx:37](../../packages/blocks/src/widgets/productivity-widget/productivity-widget-1/productivity-widget-1.tsx#L37), [productivity-widget-5.tsx:13](../../packages/blocks/src/widgets/productivity-widget/productivity-widget-5/productivity-widget-5.tsx#L13). No cronômetro de [elapsed.tsx:9](../../packages/blocks/src/widgets/timesheet-widget/shared/elapsed.tsx#L9) é esperado.
+- [x] O relógio era lido em `productivity-widget-1` e `-5`: as stories recebem o dia e a hora
 
 A decidir ou saber antes:
 
-- [ ] `gamification-widget-4` tem o texto fixo "XP", que nenhuma prop troca: [gamification-widget-4.tsx:69](../../packages/blocks/src/widgets/gamification-widget/gamification-widget-4/gamification-widget-4.tsx#L69)
+- [ ] "XP" em `gamification-widget-4` e alguns textos das stories (títulos dos cartões) seguem escritos à mão, sem chave em locales
+- [ ] Defeito antigo, mantido: em 380px a lista de `revenue-widget-1` passa da borda do cartão
 - [ ] `timesheet-widget-4` desenha os próprios estados, sem `Widget`. O PR [gblsmlo/tc96-ui#1157](https://github.com/gblsmlo/tc96-ui/issues/1157), em rascunho, mexe nos widgets de timesheet: decidir o destino dele antes.
 
 Blocks:
 
-- [ ] `gamification-widget-1`: 5 marcações, 1 ajuste, 1 quebra
-- [ ] `gamification-widget-2`: 7 marcações, 1 ajuste, 2 quebras
-- [ ] `gamification-widget-3`: 3 marcações, 1 ajuste
-- [ ] `gamification-widget-4`: 6 marcações, 1 ajuste
-- [ ] `gamification-widget-5`: 8 marcações
-- [ ] `gamification-widget-6`: 8 marcações, 2 ajustes
-- [ ] `kpi-widget-1`: 3 marcações, 1 ajuste
-- [ ] `productivity-widget-1`: 5 marcações, 1 `style`
-- [ ] `productivity-widget-2`: 10 marcações, 1 controle, 2 ajustes
-- [ ] `productivity-widget-3`: 1 marcação
-- [ ] `productivity-widget-4`: 12 marcações, 1 controle, 3 `style`
-- [ ] `productivity-widget-5`: 5 marcações
-- [ ] `project-widget-1`: 7 marcações
-- [ ] `project-widget-2`: 7 marcações, 1 ajuste, 1 quebra
-- [ ] `revenue-widget-1`: 6 marcações, 1 ajuste
-- [ ] `team-widget-1`: 5 marcações
+- [x] `gamification-widget-1`: 5 marcações, 1 ajuste, 1 quebra
+- [x] `gamification-widget-2`: 7 marcações, 1 ajuste, 2 quebras
+- [x] `gamification-widget-3`: 3 marcações, 1 ajuste
+- [x] `gamification-widget-4`: 6 marcações, 1 ajuste
+- [x] `gamification-widget-5`: 8 marcações
+- [x] `gamification-widget-6`: 8 marcações, 2 ajustes
+- [x] `kpi-widget-1`: 3 marcações, 1 ajuste
+- [x] `productivity-widget-1`: 5 marcações, 1 `style`
+- [x] `productivity-widget-2`: 10 marcações, 1 controle, 2 ajustes
+- [x] `productivity-widget-3`: 1 marcação
+- [x] `productivity-widget-4`: 12 marcações, 1 controle, 3 `style`
+- [x] `productivity-widget-5`: 5 marcações
+- [x] `project-widget-1`: 7 marcações
+- [x] `project-widget-2`: 7 marcações, 1 ajuste, 1 quebra
+- [x] `revenue-widget-1`: 6 marcações, 1 ajuste
+- [x] `team-widget-1`: 5 marcações
 - [ ] `timesheet-widget-1`: 15 marcações, 3 ajustes, 1 `style`, 2 quebras
 - [ ] `timesheet-widget-2`: 3 marcações, 4 ajustes
 - [ ] `timesheet-widget-3`: 6 marcações
 - [ ] `timesheet-widget-4`: 4 marcações, 2 quebras
-- [ ] pasta `widgets/productivity-widget/shared`: 8 marcações, 1 ajuste
+- [x] pasta `widgets/productivity-widget/shared`: 8 marcações, 1 ajuste
 - [ ] pasta `widgets/timesheet-widget/shared`: 5 marcações, 1 ajuste, 1 `style`
-- [ ] Sem achado na medição: `productivity-widget-6`, `productivity-widget-7`
+- [x] Sem achado na medição: `productivity-widget-6`, `productivity-widget-7`
 
 ## 4. Summary
 
