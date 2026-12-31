@@ -24,6 +24,7 @@ import {
   type CollectionCatalogOption,
   type CollectionCellProps,
   CollectionGalleryCard,
+  CollectionListRow,
   type CollectionProps,
   type CollectionRecordView,
   DateProperty,
@@ -95,7 +96,8 @@ function Creator({ catalogs, labels, record, texts }: CreatorProps) {
   return (
     <PersonProperty
       ariaLabel={labels.columns.createdBy}
-      options={(catalogs.people ?? []).map(({ id, label }) => ({
+      options={(catalogs.people ?? []).map(({ id, imageUrl, label }) => ({
+        imageUrl,
         label,
         value: id,
       }))}
@@ -219,6 +221,15 @@ function DocumentCard(props: DocumentCardProps) {
   )
 }
 
+function DocumentRow(props: CollectionRecordView & { record: DocumentRecord }) {
+  return (
+    <CollectionListRow
+      {...props}
+      leading={<TypeIcon size="xs" type={props.record.type} />}
+    />
+  )
+}
+
 interface CreateMenuProps {
   pending: boolean
   report: (
@@ -313,7 +324,7 @@ const documentCells = {
 const documents1Parts = defineCollectionParts(documents1Collection, {
   cells: documentCells,
   icons: documentIcons,
-  records: { gallery: DocumentCard },
+  records: { gallery: DocumentCard, list: DocumentRow },
   slots: { toolbarEnd: CreateMenu },
 })
 
@@ -323,7 +334,7 @@ const documents2Parts = defineCollectionParts(documents2Collection, {
     type: ({ labels, record }) => labels.options.type[record.type],
   },
   icons: documentIcons,
-  records: { gallery: DocumentCard },
+  records: { gallery: DocumentCard, list: DocumentRow },
   slots: { toolbarEnd: CreateMenu },
 })
 

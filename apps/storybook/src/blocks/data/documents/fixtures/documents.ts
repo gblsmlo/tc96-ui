@@ -1,6 +1,7 @@
 import { GlobeIcon, LockSimpleIcon, UsersIcon } from '@phosphor-icons/react'
 import { documents1Texts } from '@tc96/locales/pt-BR/blocks/data/documents'
 import type { PropertyOption } from '@tc96/patterns'
+import { avatarUrl } from '../../../../test-utils/avatar-url.ts'
 
 export const documentTypes = [
   'note',
@@ -59,7 +60,7 @@ export const documentPeople = [
   { id: 'rafael', label: 'Rafael Antunes' },
   { id: 'camila', label: 'Camila Duarte' },
   { id: 'thiago', label: 'Thiago Freitas' },
-]
+].map((person) => ({ ...person, imageUrl: avatarUrl(person.label) }))
 
 export const documentPinnedGroups = [
   { id: 'true', label: documents1Texts.texts.pinnedGroups.pinned },

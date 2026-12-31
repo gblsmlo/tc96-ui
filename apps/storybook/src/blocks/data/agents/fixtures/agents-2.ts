@@ -29,7 +29,7 @@ export const agents2Collection = defineCollection({
   },
   layouts: {
     gallery: {
-      columns: 3,
+      columns: 4,
       loading: { density: 'compact', eyebrow: false, footerSeparator: false },
     },
   },
@@ -44,9 +44,9 @@ export const agents2Collection = defineCollection({
   filters: { status: { options: agentStatuses, icon: 'status' } },
   events: { startConversation: collectionType<string>() },
   pagination: true,
-  pageSizes: [10, 20, 50],
+  pageSizes: [12, 24, 48],
   savePreference: true,
-  defaults: { pageSize: 20, sort: { id: 'recent', direction: 'desc' } },
+  defaults: { pageSize: 12, sort: { id: 'recent', direction: 'desc' } },
   labels: agents2Texts.labels,
   texts: agents2Texts.texts,
 })

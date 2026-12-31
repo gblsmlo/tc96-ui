@@ -55,6 +55,7 @@ import { ToolbarButton } from '@tc96/primitives/toolbar'
 import { type ComponentType, useState } from 'react'
 import { fn } from 'storybook/test'
 import preview from '../../../../.storybook/preview'
+import { avatarUrl } from '../../../test-utils/avatar-url.ts'
 import {
   applyRecordsAction,
   type CollectionRules,
@@ -183,7 +184,11 @@ function People({ label, names }: { label: string; names: string[] }) {
   return (
     <PeopleProperty
       ariaLabel={label}
-      options={names.map((name) => ({ label: name, value: name }))}
+      options={names.map((name) => ({
+        imageUrl: avatarUrl(name),
+        label: name,
+        value: name,
+      }))}
       readOnly
       value={names}
       variant="plain"

@@ -1,7 +1,6 @@
 import { formatDate, parseDayOrInstant } from '@tc96/core/helpers/date'
 import type { CollectionCellProps } from '@tc96/patterns/collection/parts'
 import { StatusBadge } from '@tc96/patterns/status-badge/components/status-badge'
-import { Badge } from '@tc96/primitives/badge'
 import {
   Meter,
   MeterIndicator,
@@ -68,9 +67,9 @@ function CreditCardLimitLevelMark({
 /** The archived badge beside the name of a card that left daily use. */
 export function CreditCardArchivedMark({ record, texts }: CreditCardCell) {
   return record.archived ? (
-    <Badge className="shrink-0" variant="secondary">
+    <StatusBadge className="shrink-0" status="warning">
       {texts.archived}
-    </Badge>
+    </StatusBadge>
   ) : null
 }
 

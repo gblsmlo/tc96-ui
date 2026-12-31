@@ -2,6 +2,7 @@
 
 import { CollectionCaption } from '@tc96/patterns/collection/composition/collection-record/collection-caption'
 import { CollectionGalleryCard } from '@tc96/patterns/collection/composition/collection-record/collection-gallery-card'
+import { CollectionListRow } from '@tc96/patterns/collection/composition/collection-record/collection-list-row'
 import type { CollectionRecordRenderer } from '@tc96/patterns/collection/parts'
 import { Text } from '@tc96/primitives/text'
 import {
@@ -71,3 +72,14 @@ export const DocumentsCard: CollectionRecordRenderer<
     />
   )
 }
+
+/** Renders a pinned document of the gallery as a list row, with the icon of its type. */
+export const DocumentsRow: CollectionRecordRenderer<
+  typeof documentsDefinition,
+  DocumentsPartsOptions
+> = (props) => (
+  <CollectionListRow
+    {...props}
+    leading={<DocumentsTypeIcon size="xs" type={props.record.type} />}
+  />
+)
