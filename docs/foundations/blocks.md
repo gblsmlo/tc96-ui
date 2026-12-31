@@ -116,7 +116,7 @@ A name is a group and a number: `Tasks2`, `RecordDialogTasks1`.
 - **`BLOCK-24` Three levels, the same everywhere.** A block lives in
   `<category>/<group>/<block>`: in the source, in the stories, in the sidebar and
   in the installed copy. No group has a level more or a level less. A category
-  may have an index, so its blocks are also imported from the category: Summary has
+  may have an index, so its blocks are also imported from the category: Auth has
   one, and Data, Dashboards and Widgets have one with the groups already published. Records has one per kind, such as `records/record-dialog`, with the blocks of
   every subject. AI Agents and Application have one
   per group, such as `ai-agents/chat-init`. In an app,

@@ -67,10 +67,13 @@ const unnumbered: Readonly<Record<string, object>> = {
 
 /** Sets of the blocks that are only a story, which have no English to compare with. */
 const storyOnly: ReadonlySet<string> = new Set([
+  'agentsSummary1Texts',
   'campaignWidget1Labels',
   'campaignWidget2Labels',
+  'crmSummary1Texts',
   'deliveryWidget1Labels',
   'deliveryWidget2Labels',
+  'financeSummary1Texts',
   'gamificationWidget1Labels',
   'gamificationWidget2Labels',
   'gamificationWidget3Labels',
@@ -78,6 +81,7 @@ const storyOnly: ReadonlySet<string> = new Set([
   'gamificationWidget5Labels',
   'gamificationWidget6Labels',
   'kpiWidget1Labels',
+  'legalSummary1Texts',
   'productivityWidget1Labels',
   'productivityWidget2Labels',
   'productivityWidget3Labels',
@@ -87,7 +91,9 @@ const storyOnly: ReadonlySet<string> = new Set([
   'productivityWidget7Labels',
   'projectWidget1Labels',
   'projectWidget2Labels',
+  'projectsSummary1Texts',
   'revenueWidget1Labels',
+  'tasksSummary1Texts',
   'teamWidget1Labels',
 ])
 

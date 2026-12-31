@@ -1,6 +1,6 @@
 # Revisão dos blocks: checklist
 
-- **Status:** em andamento; grupos 1 e 2 na `main`, menos `finance-widget-18` e `-19`; grupo 3 pronto, menos `timesheet-widget`; grupos 4 a 19 revistos com o block como referência
+- **Status:** em andamento; grupos 1 e 2 na `main`, menos `finance-widget-18` e `-19`; grupos 3 e 4 prontos, menos `timesheet-widget`; grupos 5 a 19 revistos com o block como referência
 - **Date:** 2026-12-31
 - **Origin:** pedido do dono em 2026-12-31: revisar os blocks grupo a grupo para remover código escrito à mão e ajustes de `className`, acertar layouts, conferir vocabulário, alinhar decisões e tirar regra de negócio
 - **Rules:** [`docs/foundations/blocks.md`](../../docs/foundations/blocks.md) (`BLOCK-*`), [ADR 0046](../adr/0046-blocks-as-reference.md) e [ADR 0038](../adr/0038-blocks-receive-ready-values.md)
@@ -68,7 +68,7 @@ Peças que já existem, achadas no grupo 1.
 | 1. Widgets: CRM, Campaign e Delivery | 13 | 9 | 59 | 1 | 4 | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ |
 | 2. Widgets: Finance | 18 | 18 | 145 | 9 | 1 | ☐ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ |
 | 3. Widgets: Gamification, Productivity, Project, Timesheet, Team, KPI e Revenue | 22 | 0 | 167 | 3 | 8 | ☐ | ☑ | ☑ | ☐ | ☑ | ☐ | ☐ |
-| 4. Summary | 6 | 0 | 29 | 1 | 3 | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ |
+| 4. Summary | 6 | 0 | 29 | 1 | 3 | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ |
 | 5. Dashboards | 8 | 2 | 124 | 2 | 6 | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ |
 | 6. Data: Finance | 13 | 13 | 103 | 5 | 7 | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ |
 | 7. Data: CRM, Campaigns e Revenue | 8 | 3 | 57 | 5 | 3 | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ |
@@ -116,6 +116,7 @@ Cada uma é resolvida no primeiro grupo que precisar dela.
 - [ ] `List`: `actions` recebe também um valor, que não é ação (dono, 2026-12-31). Proposta: um slot `trailing`, o nome que `Activity`, `RecordGroup` e `SettingSurface` já usam, com o texto alinhado ao fim por padrão, e `actions` só para botões e menus. Muda API pública: PR próprio, com o sim do dono no nome.
 - [ ] `Text` não tem cor de aviso nem de sucesso, e `List` não tem peso do título: as stories usam classe.
 - [ ] Mudariam a tela, a decidir: espaço de 20px no lugar dos 16px do `density="medium"` (crm 5 a 7, delivery), moldura de 40px que `IconFrame` não tem (productivity 4), colunas que seguem a janela e não o cartão (gamification 1 e 2).
+- [ ] Do grupo 4, ainda com HTML próprio na story: barras de sete dias, barra dividida em partes e a legenda dela.
 - [ ] Título de cartão que abre o registro, com quatro versões: `agents-2`, `finance-8`, `finance-11` e `agent-teams-1`.
 
 ## Documentos fora de dia
@@ -265,23 +266,23 @@ Blocks:
 
 Story e entrega:
 
-- [ ] Reescrever as stories como composição, com textos de `@tc96/locales`
-- [ ] Os 6 blocks saem do pacote e do catálogo nesta revisão
-- [ ] Testes que renderizam, a apagar: `summary/shared/stat-card.test.tsx`, `summary/shared/summary.test.tsx`
-- [ ] Testes de conta ou formato, saem com o código que provam: `summary/shared/summary-schema.test.ts`
+- [x] Reescritas as 6 stories como composição, com textos de `@tc96/locales`, iguais por pixel às de antes em 1368px, 768px e 380px
+- [x] Os 6 blocks saíram do pacote e do catálogo, com o `defineSummary`
+- [x] Testes apagados: `summary/shared/stat-card.test.tsx`, `summary/shared/summary.test.tsx`
+- [x] Teste de formato apagado com o código: `summary/shared/summary-schema.test.ts`
 
 Regra de negócio:
 
-- [ ] Lê o relógio para saber que dia é hoje: [summary.tsx:86](../../packages/blocks/src/summary/shared/summary.tsx#L86)
+- [x] Lia o relógio para saber que dia é hoje: a story recebe os dias prontos
 
 A decidir ou saber antes:
 
-- [ ] Os 6 blocks saem de um só componente em `summary/shared`: o trabalho é nele.
+- [ ] O cartão com o detalhe que abre no celular (`Collapsible` com título, número, ícone e desenho) se repete nas 6 stories: decidir se vira peça do pattern `widgets`, que é nome público novo
 
 Blocks:
 
-- [ ] pasta `summary/shared`: 24 marcações, 3 ajustes, 2 `style`
-- [ ] Sem achado na medição: `agents-summary-1`, `crm-summary-1`, `finance-summary-1`, `legal-summary-1`, `projects-summary-1`, `tasks-summary-1`
+- [x] pasta `summary/shared`: 24 marcações, 3 ajustes, 2 `style`
+- [x] Sem achado na medição: `agents-summary-1`, `crm-summary-1`, `finance-summary-1`, `legal-summary-1`, `projects-summary-1`, `tasks-summary-1`
 
 ## 5. Dashboards
 

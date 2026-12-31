@@ -486,29 +486,29 @@ test('--prompt refuses published items, unknown items, items without a prompt an
   }
 })
 
-async function summaryRegistry(root: string) {
+async function authRegistry(root: string) {
   const registry = join(root, 'registry')
   await mkdir(registry)
   const shared = {
-    path: 'blocks/summary/shared/index.ts',
+    path: 'blocks/auth/shared/index.ts',
     type: 'registry:file',
-    content: 'export const Summary = 1\n',
+    content: 'export const Auth = 1\n',
   }
-  for (const [subject, name] of [
-    ['agents', 'AgentsSummary1'],
-    ['legal', 'LegalSummary1'],
+  for (const [group, name] of [
+    ['forgot-password', 'Second1'],
+    ['login', 'Login1'],
   ])
     await writeFile(
-      join(registry, `${subject}-summary-1.json`),
+      join(registry, `${group}-1.json`),
       JSON.stringify({
-        name: `${subject}-summary-1`,
+        name: `${group}-1`,
         type: 'registry:block',
         dependencies: [],
         files: [
           {
-            path: `blocks/summary/${subject}-summary/${subject}-summary-1/index.ts`,
+            path: `blocks/auth/${group}/${group}-1/index.ts`,
             type: 'registry:file',
-            content: `import { Summary } from '../../shared'\nexport const ${name} = Summary\n`,
+            content: `import { Auth } from '../../shared'\nexport const ${name} = Auth\n`,
           },
           shared,
         ],
@@ -517,31 +517,29 @@ async function summaryRegistry(root: string) {
   return registry
 }
 
-const summaryIndex = 'src/blocks/summary/index.ts'
+const authIndex = 'src/blocks/auth/index.ts'
 
 test(
   'the index of a category gains each block as it is installed',
   async () =>
     withConsumer(async (root) => {
-      const registry = await summaryRegistry(root)
-      const index = join(root, summaryIndex)
-      const preview = add(root, registry, 'legal-summary-1', '--dry-run')
-      expect(preview.stdout).toContain(`create: ${summaryIndex}`)
+      const registry = await authRegistry(root)
+      const index = join(root, authIndex)
+      const preview = add(root, registry, 'login-1', '--dry-run')
+      expect(preview.stdout).toContain(`create: ${authIndex}`)
       expect(existsSync(index)).toBe(false)
 
-      expect(add(root, registry, 'legal-summary-1').status).toBe(0)
+      expect(add(root, registry, 'login-1').status).toBe(0)
       const first = await readFile(index, 'utf8')
-      expect(first).toContain("export * from './legal-summary/legal-summary-1'")
+      expect(first).toContain("export * from './login/login-1'")
       expect(first).toContain("export * from './shared'")
-      expect(first).not.toContain('agents')
+      expect(first).not.toContain('forgot-password')
 
-      expect(add(root, registry, 'agents-summary-1').status).toBe(0)
+      expect(add(root, registry, 'forgot-password-1').status).toBe(0)
       const second = await readFile(index, 'utf8')
+      expect(second).toContain("export * from './login/login-1'")
       expect(second).toContain(
-        "export * from './legal-summary/legal-summary-1'",
-      )
-      expect(second).toContain(
-        "export * from './agents-summary/agents-summary-1'",
+        "export * from './forgot-password/forgot-password-1'",
       )
     }),
   40_000,
@@ -551,14 +549,14 @@ test(
   'an index the consumer wrote is kept, and the CLI says what it needs',
   async () =>
     withConsumer(async (root) => {
-      const registry = await summaryRegistry(root)
-      const index = join(root, summaryIndex)
+      const registry = await authRegistry(root)
+      const index = join(root, authIndex)
       await mkdir(join(index, '..'), { recursive: true })
       await writeFile(index, 'export const mine = 1\n')
-      const result = add(root, registry, 'legal-summary-1')
+      const result = add(root, registry, 'login-1')
       expect(result.status).toBe(0)
-      expect(result.stderr).toContain(`Kept ${summaryIndex}`)
-      expect(result.stderr).toContain("'./legal-summary/legal-summary-1'")
+      expect(result.stderr).toContain(`Kept ${authIndex}`)
+      expect(result.stderr).toContain("'./login/login-1'")
       expect(await readFile(index, 'utf8')).toBe('export const mine = 1\n')
     }),
   40_000,

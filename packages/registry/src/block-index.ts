@@ -16,7 +16,6 @@ export const blockIndexes = [
   'records/record-preview',
   'records/record-properties',
   'records/record-single',
-  'summary',
   'widgets',
 ] as const
 
@@ -41,7 +40,7 @@ const split = (index: string) => {
   return { category, kind }
 }
 
-/** Whether the index exports a module of its category, such as `finance-summary/finance-summary-1`. */
+/** Whether the index exports a module of its category, such as `login/login-1`. */
 function exportsModule(index: string, module: string): boolean {
   const { kind } = split(index)
   const [group = '', block] = module.split('/')

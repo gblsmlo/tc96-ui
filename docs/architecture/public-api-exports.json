@@ -3779,13 +3779,6 @@
     "AgentDashboard1SortKey",
     "AgentDashboard1SummaryItem"
   ],
-  "block:agents-summary-1": [
-    "AgentsSummary1",
-    "AgentsSummary1Props",
-    "AgentsSummary1Schema",
-    "AgentsSummary1Value",
-    "agentsSummary1Schema"
-  ],
   "block:crm-dashboard-1": [
     "CrmDashboard1",
     "CrmDashboard1CountSummaryItem",
@@ -3795,13 +3788,6 @@
     "CrmDashboard1Stage",
     "CrmDashboard1Summary",
     "CrmDashboard1Total"
-  ],
-  "block:crm-summary-1": [
-    "CrmSummary1",
-    "CrmSummary1Props",
-    "CrmSummary1Schema",
-    "CrmSummary1Value",
-    "crmSummary1Schema"
   ],
   "block:finance-dashboard-1": [
     "FinanceDashboard1",
@@ -3844,13 +3830,6 @@
     "FinanceDashboard2TotalId",
     "FinanceDashboard2Totals"
   ],
-  "block:finance-summary-1": [
-    "FinanceSummary1",
-    "FinanceSummary1Props",
-    "FinanceSummary1Schema",
-    "FinanceSummary1Value",
-    "financeSummary1Schema"
-  ],
   "block:fulfillment-dashboard-1": [
     "FulfillmentDashboard1",
     "FulfillmentDashboard1CapacityPoint",
@@ -3881,27 +3860,6 @@
     "LegalDashboard1Publication",
     "LegalDashboard1Queue",
     "LegalDashboard1Urgency"
-  ],
-  "block:legal-summary-1": [
-    "LegalSummary1",
-    "LegalSummary1Props",
-    "LegalSummary1Schema",
-    "LegalSummary1Value",
-    "legalSummary1Schema"
-  ],
-  "block:projects-summary-1": [
-    "ProjectsSummary1",
-    "ProjectsSummary1Props",
-    "ProjectsSummary1Schema",
-    "ProjectsSummary1Value",
-    "projectsSummary1Schema"
-  ],
-  "block:tasks-summary-1": [
-    "TasksSummary1",
-    "TasksSummary1Props",
-    "TasksSummary1Schema",
-    "TasksSummary1Value",
-    "tasksSummary1Schema"
   ],
   "block:revenue-dashboard-1": [
     "RevenueDashboard1",

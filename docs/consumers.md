@@ -97,7 +97,7 @@ The `blocks` alias only needs to resolve when you install a block. When `helpers
 
 ## Blocks
 
-246 blocks, delivered in two ways.
+240 blocks, delivered in two ways.
 
 ### From the package
 
@@ -218,17 +218,6 @@ Import them by kind, whatever the subject: `import { RecordDialogFinance8, Recor
 - `legal-dashboard-1` Legal Workload Dashboard
 - `revenue-dashboard-1` Retail Revenue Dashboard
 - `team-dashboard-1` Crew Coverage Dashboard
-
-### Summary (6)
-
-These are also imported from the category: `import { LegalSummary1 } from '@tc96/blocks/summary'`. Each one is a schema, which you may replace, and takes a `value` with one ready value per number.
-
-- `agents-summary-1` Agent Operations Summary
-- `crm-summary-1` Sales Summary
-- `finance-summary-1` Financial Summary
-- `legal-summary-1` Legal Workload Summary
-- `projects-summary-1` Project Portfolio Summary
-- `tasks-summary-1` Task Workload Summary
 
 ### Widgets (31)
 

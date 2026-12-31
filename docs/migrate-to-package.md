@@ -350,6 +350,7 @@ import { FinanceWidget1 } from '@tc96/blocks/finance/widget/finance-widget-1'
 - `ShareBar` and `XpMeter` ship with the blocks that draw them and are no longer exported by the package.
 - `campaign-widget-1`, `campaign-widget-2`, `delivery-widget-1` and `delivery-widget-2` (`card-9` before) left the catalog: `tc96 add` refuses them. A copy you installed keeps working. To build one, compose `Widget`, `StatList`, `List` and `RecordGroupItem` of `@tc96/ui/web`, with the texts of `@tc96/ui/locales/pt-BR/blocks/widgets`.
 - Every block of `gamification-widget`, `kpi-widget` (`list-1` before), `productivity-widget` (`-6` was `card-4` and `card-8`), `project-widget`, `revenue-widget` (`list-2` before) and `team-widget` (`card-3` before) left the catalog too, and `MetricPill` with them. A copy you installed keeps working. Their stories, under `Blocks/Widgets`, show how to compose each one, and their texts are in `@tc96/ui/locales/pt-BR/blocks/widgets`.
+- `agents-summary-1`, `crm-summary-1`, `finance-summary-1`, `legal-summary-1`, `projects-summary-1` and `tasks-summary-1` left the catalog, and `defineSummary` with them. A copy you installed keeps working. Their stories, under `Blocks/Summary`, compose the row with `Grid`, `Widget`, `Amount` and `Collapsible`.
 - `CrmWidget4` takes `total`, the amount of the whole funnel, which it used to add up from the stages. To keep the same number, pass `stages.reduce((sum, stage) => sum + Math.max(0, stage.value), 0)`. The share of each stage, which only a screen reader heard, is gone.
 
 ## 14. One widget surface

@@ -1,26 +1,9 @@
-import type { LegalSummary1Value } from '@tc96/blocks/summary'
+export const deadlineDays = [
+  { date: { day: 10, month: 12, year: 2026 }, height: '75%', value: 3 },
+  { date: { day: 11, month: 12, year: 2026 }, height: '100%', value: 4 },
+  { date: { day: 14, month: 12, year: 2026 }, height: '50%', value: 2 },
+  { date: { day: 15, month: 12, year: 2026 }, height: '25%', value: 1 },
+  { date: { day: 16, month: 12, year: 2026 }, height: '100%', value: 4 },
+]
 
-export const legalSummary1Value: LegalSummary1Value = {
-  cases: { caption: 9, progress: { max: 186, value: 177 }, value: 186 },
-  deadlines: {
-    caption: 2,
-    days: [
-      { date: '2026-12-10', value: 3 },
-      { date: '2026-12-11', value: 4 },
-      { date: '2026-12-14', value: 2 },
-      { date: '2026-12-15', value: 1 },
-      { date: '2026-12-16', value: 4 },
-    ],
-    value: 14,
-  },
-  hearings: {
-    caption: '2026-12-11T17:00:00.000Z',
-    next: { name: '2ª Vara Cível' },
-    value: 5,
-  },
-  publications: {
-    caption: 2,
-    parts: { arrivedToday: 15, late: 2, waiting: 6 },
-    value: 23,
-  },
-}
+export const nextHearing = { court: '2ª Vara Cível', when: 'Amanhã, 14:00' }

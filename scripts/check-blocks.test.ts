@@ -302,7 +302,7 @@ test('a block that imports another fails by either form of import', async () => 
 test('only an index may name its blocks, and no block imports an index', async () => {
   const text = `export * from './notes/notes-1'`
   const allowed = await check({
-    'blocks/summary/index.ts': `export * from '@tc96/blocks/${notes}'`,
+    'blocks/auth/index.ts': `export * from '@tc96/blocks/${notes}'`,
   })
   expect(allowed.failures).toEqual([])
   const refused = await check({ 'blocks/data/index.ts': text })
