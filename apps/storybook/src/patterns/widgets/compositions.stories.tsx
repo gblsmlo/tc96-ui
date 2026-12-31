@@ -5,7 +5,6 @@ import {
   Widget,
   WidgetPeriodToggle,
   widgetTextClassName,
-  widgetValueClassName,
 } from '@tc96/patterns'
 import { Skeleton } from '@tc96/primitives/skeleton'
 import { useState } from 'react'
@@ -15,11 +14,7 @@ import { salesActions, salesRanges, salesStats } from './widget-fixtures.tsx'
 import { WidgetCanvas, widgetControls } from './widgets-fixtures.tsx'
 
 const salesTotal = (
-  <Amount
-    className={widgetValueClassName.comfortable}
-    format={{ style: 'decimal' }}
-    value={1284}
-  />
+  <Amount density="comfortable" format={{ style: 'decimal' }} value={1284} />
 )
 
 function SalesRangeToggle() {
@@ -86,7 +81,7 @@ export const WithAmountLabel = meta.story({
   args: {
     children: (
       <Amount
-        className={widgetValueClassName.comfortable}
+        density="comfortable"
         format={{ style: 'decimal' }}
         label="of 1,500 planned"
         value={1284}

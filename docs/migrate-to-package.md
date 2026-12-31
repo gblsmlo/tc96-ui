@@ -174,7 +174,6 @@ A block you already installed keeps working: nothing in your repository changes.
 | `card-6` | `jobs-1` |
 | `card-7` | `crm-widget-5` |
 | `card-8` | `productivity-widget-6` |
-| `card-9` | `delivery-widget-1` |
 | `chat-1` | `chat-conversation-1` |
 | `crm` | `crm-1`, `crm-2`, `crm-4` |
 | `crm-3` | `crm-2` |
@@ -354,6 +353,8 @@ import { FinanceWidget1 } from '@tc96/blocks/finance/widget/finance-widget-1'
 - Every widget takes `pending`, `error` and `onRetry`. A widget with one record (`crm-widget-2`, `finance-widget-5`, `gamification-widget-2` to `-4`, `productivity-widget-4`) also shows its skeleton until the record arrives.
 - A widget sets no width since 2026-12-25 (it was at least 320px wide, `min-w-80`): the column it sits in decides it.
 - `ShareBar` and `XpMeter` ship with the blocks that draw them and are no longer exported by the package.
+- `campaign-widget-1`, `campaign-widget-2`, `delivery-widget-1` and `delivery-widget-2` (`card-9` before) left the catalog: `tc96 add` refuses them. A copy you installed keeps working. To build one, compose `Widget`, `StatList`, `List` and `RecordGroupItem` of `@tc96/ui/web`, with the texts of `@tc96/ui/locales/pt-BR/blocks/widgets`.
+- `CrmWidget4` takes `total`, the amount of the whole funnel, which it used to add up from the stages. To keep the same number, pass `stages.reduce((sum, stage) => sum + Math.max(0, stage.value), 0)`. The share of each stage, which only a screen reader heard, is gone.
 
 ## 14. One widget surface
 
@@ -366,7 +367,7 @@ import { FinanceWidget1 } from '@tc96/blocks/finance/widget/finance-widget-1'
 | `AvatarStack` | `AvatarGroup`, `Avatar` and `AvatarGroupCount` from `@tc96/ui/web/primitives/avatar` |
 
 - `Widget` has `density="comfortable"` by default. `WidgetFrame` and `MetricWidget` had `medium`.
-- `density` is the only scale. The `size` of `MetricWidget` is gone: size the value with `widgetValueClassName`.
+- `density` is the only scale. The `size` of `MetricWidget` is gone: size the value with the `density` of `Amount`.
 - `ExpandableList` (with `WidgetExpandProps`), `StatList` (with `WidgetStat`) and `MetricPill` (with `MetricPillTone`) left `@tc96/ui`. They are body content, not part of the surface: they ship as source with the widget blocks that use them.
 - `WidgetActivityEntries` stays in the package and lost `expand`: wrap it in `ExpandableList` to collapse the entries.
 - `skeleton` is optional. `Widget` sets no width: its container decides it.

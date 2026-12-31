@@ -1,18 +1,11 @@
 'use client'
 
-import { useLocaleTag } from '@tc96/primitives/lib/locale'
-import {
-  ChatCircleIcon,
-  EnvelopeSimpleIcon,
-  FunnelSimpleIcon,
-  PhoneIcon,
-  WhatsappLogoIcon,
-} from '@phosphor-icons/react'
+import { useLocaleTag, useVocabulary } from '@tc96/primitives/lib/locale'
+import { ChatCircleIcon, FunnelSimpleIcon } from '@phosphor-icons/react'
 import { formatAmount } from '@tc96/core/helpers/format'
 import { BarChart } from '@tc96/patterns/charts/bar-chart'
 import { ChartLegend } from '@tc96/patterns/charts/chart-legend'
 import { Widget } from '@tc96/patterns/widgets/shared/widget'
-import { widgetTextClassName } from '@tc96/patterns/widgets/shared/widget-scale'
 import { Badge } from '@tc96/primitives/badge'
 import { Button } from '@tc96/primitives/button'
 import {
@@ -23,9 +16,11 @@ import {
   MenuSeparator,
   MenuTrigger,
 } from '@tc96/primitives/menu'
+import { Stack } from '@tc96/primitives/stack'
+import { Text } from '@tc96/primitives/text'
 import type { ReactElement } from 'react'
+import { ContactChannels } from '../shared/contact-channels'
 import { ContactFigures } from '../shared/contact-figures'
-import { whatsappHref } from '../shared/whatsapp-href'
 import { CrmWidget8Skeleton } from './crm-widget-8-skeleton'
 import { defaultCrmWidget8Labels } from './labels'
 import type { CrmWidget8Kind, CrmWidget8Period, CrmWidget8Props } from './types'
@@ -62,7 +57,13 @@ export function CrmWidget8({
   ...props
 }: Readonly<CrmWidget8Props>): ReactElement {
   const locale = useLocaleTag(localeProp)
-  const labels = { ...defaultCrmWidget8Labels, ...labelsProp }
+  const { property, viewSettings } = useVocabulary()
+  const labels = {
+    clearFilters: viewSettings.clearFilters,
+    email: property.email,
+    ...defaultCrmWidget8Labels,
+    ...labelsProp,
+  }
   const filtered = kindFilter.length > 0
   const series = kinds
     .filter(({ id }) => !filtered || kindFilter.includes(id))
@@ -75,26 +76,6 @@ export function CrmWidget8({
   const hasInteractions = periods.some((period) =>
     series.some((kind) => kind.value(period) > 0),
   )
-
-  const channels = [
-    phone
-      ? { href: `tel:${phone}`, icon: PhoneIcon, id: 'phone' as const }
-      : null,
-    whatsapp
-      ? {
-          href: whatsappHref(whatsapp),
-          icon: WhatsappLogoIcon,
-          id: 'whatsapp' as const,
-        }
-      : null,
-    email
-      ? {
-          href: `mailto:${email}`,
-          icon: EnvelopeSimpleIcon,
-          id: 'email' as const,
-        }
-      : null,
-  ].filter((channel) => channel !== null)
 
   return (
     <Widget
@@ -159,7 +140,7 @@ export function CrmWidget8({
       {...props}
     >
       {hasInteractions ? (
-        <div className="grid min-w-0 gap-3">
+        <Stack gap="3">
           <BarChart
             ariaLabel={labels.chart}
             data={periods}
@@ -180,9 +161,11 @@ export function CrmWidget8({
             items={series.map(({ color, id, label }) => ({ color, id, label }))}
             layout="row"
           />
-        </div>
+        </Stack>
       ) : (
-        <p className={widgetTextClassName.label}>{labels.empty}</p>
+        <Text foreground="muted" render={<p />} size="sm">
+          {labels.empty}
+        </Text>
       )}
       <ContactFigures
         currency={currency}
@@ -191,32 +174,18 @@ export function CrmWidget8({
         locale={locale}
         stats={stats}
       />
-      <div className="flex gap-2">
+      <Stack direction="row">
         <Button className="min-w-0 flex-1" onClick={onAction}>
           {actionIcon}
           {labels.action}
         </Button>
-        {channels.map((channel) => (
-          <Button
-            aria-label={labels[channel.id]}
-            data-channel={channel.id}
-            key={channel.id}
-            render={
-              <a
-                href={channel.href}
-                {...(channel.id === 'whatsapp'
-                  ? { rel: 'noreferrer', target: '_blank' }
-                  : {})}
-              />
-            }
-            size="icon"
-            title={labels[channel.id]}
-            variant="secondary"
-          >
-            <channel.icon aria-hidden="true" />
-          </Button>
-        ))}
-      </div>
+        <ContactChannels
+          email={email}
+          labels={labels}
+          phone={phone}
+          whatsapp={whatsapp}
+        />
+      </Stack>
     </Widget>
   )
 }

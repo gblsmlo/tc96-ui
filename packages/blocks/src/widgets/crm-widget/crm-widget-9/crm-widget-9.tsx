@@ -1,10 +1,8 @@
 import { StatList } from '@tc96/patterns/widgets/shared/stat-list'
 import { Widget } from '@tc96/patterns/widgets/shared/widget'
-import {
-  widgetTextClassName,
-  widgetValueClassName,
-} from '@tc96/patterns/widgets/shared/widget-scale'
 import { Button } from '@tc96/primitives/button'
+import { Stack } from '@tc96/primitives/stack'
+import { Text } from '@tc96/primitives/text'
 import { cn } from '@tc96/utils'
 import type { ReactElement } from 'react'
 import { CardBadge } from '../../shared/card-badge'
@@ -54,15 +52,21 @@ export function CrmWidget9({
       labels={labels}
       skeleton={<CrmWidget9Skeleton />}
     >
-      <div className="grid gap-3">
-        <div className="grid gap-1">
-          <p className={widgetValueClassName.compact}>
+      <Stack gap="3">
+        <Stack gap="1">
+          <Text
+            leading="tight"
+            render={<p />}
+            size="2xl"
+            tracking="tight"
+            weight="medium"
+          >
             {stages[current]?.label}
-          </p>
-          <p className={widgetTextClassName.label}>
+          </Text>
+          <Text foreground="muted" render={<p />} size="sm">
             {labels.position(current + 1, stages.length)}
-          </p>
-        </div>
+          </Text>
+        </Stack>
         <ol aria-label={labels.stages} className="flex gap-1">
           {stages.map(({ id, label }, index) => (
             <li
@@ -80,7 +84,7 @@ export function CrmWidget9({
             </li>
           ))}
         </ol>
-      </div>
+      </Stack>
       {stats.length > 0 ? (
         <StatList align="center" stats={stats} variant="muted" />
       ) : null}

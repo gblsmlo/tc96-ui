@@ -1,6 +1,6 @@
 # 0044. Blocks são publicados em `@tc96/ui`, categoria por categoria, começando por Auth e Records
 
-- **Status:** Accepted (dono, na conversa de 2026-12-30: "Siga o plano", em resposta ao texto com o wrapper montado na feature)
+- **Status:** Superseded by [ADR 0046](0046-blocks-as-reference.md), que acaba com a entrega em etapas; vale para os blocks publicados até cada um sair. Antes: Accepted (dono, na conversa de 2026-12-30: "Siga o plano", em resposta ao texto com o wrapper montado na feature)
 - **Date:** 2026-12-29
 - **Origin:** pedido do dono em 2026-12-29: o consumidor se afasta do que é definido aqui, lints e testes dos blocks pegam no monorepo dele, e o agent confunde criar um componente com usar a UI que existe
 - **Amends:** [ADR 0016](0016-multiplatform-package.md), em D4 (os blocks eram só fonte copiada); [ADR 0019](0019-blocks-foundation.md), em D4 (o terceiro caminho era editar o arquivo) e D5 (quem responde a um nome antigo); [ADR 0043](0043-one-import-per-kind-of-record.md), no caminho longo, que o pacote não publica

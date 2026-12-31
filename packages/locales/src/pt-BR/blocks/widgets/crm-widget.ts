@@ -18,7 +18,6 @@ export const crmWidget1Labels: CrmWidget1Labels = {
 export const crmWidget2Labels: CrmWidget2Labels = {
   activities: 'Atividade recente',
   empty: 'Sem atividades',
-  email: 'E-mail',
   phone: 'Ligar',
   whatsapp: 'WhatsApp',
   errorTitle: 'Não foi possível carregar o contato',
@@ -71,8 +70,6 @@ export const crmWidget8Labels: CrmWidget8Labels = {
     `Filtrar interações, ${count} ${count === 1 ? 'selecionada' : 'selecionadas'}`,
   calls: 'Ligações',
   chart: 'Interações por mês',
-  clearFilters: 'Limpar filtros',
-  email: 'E-mail',
   empty: 'Nenhuma interação',
   errorTitle: 'Não foi possível carregar o relacionamento',
   filter: 'Filtrar interações',

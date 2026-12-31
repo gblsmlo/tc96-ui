@@ -1,11 +1,8 @@
-import type {
-  DeliveryWidget1Action,
-  DeliveryWidget1Delivery,
-} from '@tc96/blocks/widgets/delivery-widget/delivery-widget-1'
+import type { WidgetAction, WidgetProps } from '@tc96/patterns'
 
-export const delivery: DeliveryWidget1Delivery = {
+export const delivery = {
   address: 'Av. Paulista, 1578 - São Paulo, SP',
-  addressTag: { label: 'Casa' },
+  addressTag: 'Casa',
   duration: '37 min 23 s',
   notes:
     'O entregador confirmou a entrega na portaria principal; a foto foi anexada ao pedido.',
@@ -14,7 +11,16 @@ export const delivery: DeliveryWidget1Delivery = {
   updatedAt: 'há 24 min',
 }
 
-export const deliveryActions: DeliveryWidget1Action[] = [
+export const deliveryActions = [
   { id: 'copy', label: 'Copiar rastreio' },
   { id: 'support', label: 'Falar com o suporte' },
-]
+] satisfies WidgetAction[]
+
+export const deliveryControls = {
+  include: [
+    'density',
+    'variant',
+    'pending',
+    'error',
+  ] satisfies (keyof WidgetProps)[],
+}

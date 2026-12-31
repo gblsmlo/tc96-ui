@@ -5,8 +5,6 @@ export const defaultCrmWidget8Labels: CrmWidget8Labels = {
   activeFilters: (count) => `Filter interactions, ${count} selected`,
   calls: 'Calls',
   chart: 'Interactions by period',
-  clearFilters: 'Clear filters',
-  email: 'Email',
   empty: 'No interactions',
   errorTitle: 'Could not load the relationship',
   filter: 'Filter interactions',

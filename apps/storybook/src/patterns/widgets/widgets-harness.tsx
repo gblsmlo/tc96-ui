@@ -6,7 +6,6 @@ import {
   WidgetPeriodToggle,
   type WidgetProps,
   widgetTextClassName,
-  widgetValueClassName,
 } from '@tc96/patterns'
 import { Button } from '@tc96/primitives/button'
 import { Skeleton } from '@tc96/primitives/skeleton'
@@ -14,11 +13,7 @@ import { type ReactElement, useState } from 'react'
 import { salesActions, salesRanges, salesStats } from './widget-fixtures.tsx'
 
 const salesTotal = (
-  <Amount
-    className={widgetValueClassName.comfortable}
-    format={{ style: 'decimal' }}
-    value={1284}
-  />
+  <Amount density="comfortable" format={{ style: 'decimal' }} value={1284} />
 )
 
 function SalesRangeToggle(): ReactElement {

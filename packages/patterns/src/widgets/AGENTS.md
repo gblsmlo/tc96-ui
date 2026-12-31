@@ -43,7 +43,8 @@ Composition inside a widget:
 
 Numbers:
 
-- Every number goes through `@tc96/core/helpers/format`. Percentages follow Intl semantics (`0.0934` is `9.34%`); with no `format` the tests render currency (`$48,250.75`). `Amount` dims the fraction only with `dimFraction`; what completes the main value goes in its `label`, on the same line, not in a line below (owner, 2026-12-25).
+- The narrowest widget is 380px wide (owner, 2026-12-31): check a layout from there up. The container sets the width.
+- Every number goes through `@tc96/core/helpers/format`. Percentages follow Intl semantics (`0.0934` is `9.34%`); with no `format` the tests render currency (`$48,250.75`). `Amount` dims the fraction only with `dimFraction`, and `density` draws it as the main value of a widget (tested): a block passes no `widgetValueClassName` to it; what completes the main value goes in its `label`, on the same line, not in a line below (owner, 2026-12-25).
 - `TrendIndicator` derives the direction from the sign, renders `Math.abs(value)` and prefixes an `sr-only` label (`Up`, `Down`, `No change`). The color is on the arrow and the text, with no background: a trend is not a status (owner, 2026-12-28). It is the status color mixed 90% with `--foreground`, because `destructive-foreground` alone is below 4.5:1 on `muted` over a card in dark.
 - Derived values are computed in render, never stored.
 
@@ -67,7 +68,7 @@ No class is keyed on a `data-*` attribute (no `data-*:` or `group-data-*:` varia
 | `data-empty` | `[data-slot=progress-ring]` |
 
 - `Card` and `CardFrame` own border and shadow, and `Card` reads its radius from `--card-radius`. Both variants add only `min-w-0`. The `card` variant keeps the border of `Card` (owner, 2026-12-27; it was transparent before): `--card` and `--background` are both white in some presets, and the shadow alone does not draw the edge.
-- Text classes come from `widgetTextClassName`, and the main value from `widgetValueClassName`, one whole string per density: joining a size class after `leading-tight` through `cn` would drop the line height.
+- Inside the pattern, text classes come from `widgetTextClassName`, and the main value from `widgetValueClassName`, one whole string per density: joining a size class after `leading-tight` through `cn` would drop the line height.
 - Colors only from theme tokens and the `--chart-1` to `--chart-5` variables, never palette classes. An item without `color` gets `var(--chart-${(index % 5) + 1})`.
 
 ## Verify

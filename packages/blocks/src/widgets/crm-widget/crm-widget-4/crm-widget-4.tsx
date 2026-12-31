@@ -7,7 +7,6 @@ import { type ReactElement, useId } from 'react'
 import { Amount } from '@tc96/patterns/widgets/shared/amount'
 import { ExpandableList } from '../../shared/expandable-list'
 import { Widget } from '@tc96/patterns/widgets/shared/widget'
-import { widgetValueClassName } from '@tc96/patterns/widgets/shared/widget-scale'
 import { CrmWidget4Skeleton } from './crm-widget-4-skeleton'
 import { defaultCrmWidget4Labels } from './labels'
 import type { CrmWidget4Props, PipelineStage } from './types'
@@ -28,12 +27,12 @@ export function CrmWidget4({
   pending,
   stages,
   title,
+  total,
   ...props
 }: Readonly<CrmWidget4Props>): ReactElement {
   const format = useLocaleFormat(formatProp)
   const labels = { ...defaultCrmWidget4Labels, ...labelsProp }
   const stagesId = useId()
-  const total = stages.reduce((sum, stage) => sum + Math.max(0, stage.value), 0)
   const peak = stages.reduce((max, stage) => Math.max(max, stage.value), 0)
 
   return (
@@ -51,7 +50,7 @@ export function CrmWidget4({
       {...props}
     >
       <Amount
-        className={widgetValueClassName.comfortable}
+        density="comfortable"
         dimFraction
         label={labels.total}
         value={total}
@@ -68,7 +67,6 @@ export function CrmWidget4({
             data-slot="pipeline-stages"
           >
             {shown.map((stage, index) => {
-              const share = total ? Math.max(0, stage.value) / total : 0
               const labelId = `${stagesId}-${stage.id}`
               return (
                 <li
@@ -96,12 +94,6 @@ export function CrmWidget4({
                     max={Math.max(peak, 1)}
                     value={Math.max(0, stage.value)}
                   />
-                  <span className="sr-only">
-                    {formatAmount(share, {
-                      style: 'percent',
-                      locale: format.locale,
-                    })}
-                  </span>
                 </li>
               )
             })}

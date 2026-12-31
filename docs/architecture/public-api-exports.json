@@ -3930,18 +3930,6 @@
     "TeamDashboard1Props",
     "TeamDashboard1QueueItem"
   ],
-  "block:campaign-widget-1": [
-    "CampaignWidget1",
-    "CampaignWidget1Labels",
-    "CampaignWidget1Numbers",
-    "CampaignWidget1Props"
-  ],
-  "block:campaign-widget-2": [
-    "CampaignWidget2",
-    "CampaignWidget2Labels",
-    "CampaignWidget2Numbers",
-    "CampaignWidget2Props"
-  ],
   "block:crm-widget-1": ["CrmWidget1", "CrmWidget1Labels", "CrmWidget1Props"],
   "block:crm-widget-2": [
     "ContactTag",
@@ -4007,20 +3995,6 @@
     "CrmWidget9Props",
     "CrmWidget9Stage",
     "CrmWidget9Stat"
-  ],
-  "block:delivery-widget-1": [
-    "DeliveryWidget1",
-    "DeliveryWidget1Action",
-    "DeliveryWidget1Delivery",
-    "DeliveryWidget1Labels",
-    "DeliveryWidget1Props"
-  ],
-  "block:delivery-widget-2": [
-    "DeliveryWidget2",
-    "DeliveryWidget2Action",
-    "DeliveryWidget2Delivery",
-    "DeliveryWidget2Labels",
-    "DeliveryWidget2Props"
   ],
   "block:finance-widget-1": [
     "BudgetCategory",

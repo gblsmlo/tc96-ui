@@ -1057,20 +1057,6 @@ export const blockCatalog = {
       'KPIs, a supply forecast, a queue of actions and a crew table with coverage progress.',
     domain: 'team',
   },
-  'campaign-widget-1': {
-    category: 'widgets',
-    title: 'Campaign Numbers Widget',
-    description:
-      'A card with what one campaign brought and what it cost: leads, signed contracts and conversion, over the amount spent and the cost of each lead and contract.',
-    domain: 'marketing',
-  },
-  'campaign-widget-2': {
-    category: 'widgets',
-    title: 'Campaign Number Cards',
-    description:
-      'A card with what one campaign brought and what it cost as six tiles, one with an icon per number and two per row.',
-    domain: 'marketing',
-  },
   'crm-widget-1': {
     category: 'widgets',
     title: 'Recent Activity Widget',
@@ -1130,18 +1116,6 @@ export const blockCatalog = {
     title: 'Opportunity Progress Widget',
     description:
       'A card with where one opportunity is in the pipeline: the current stage, a bar with one segment per stage, a strip of figures and a button that moves it to the next stage or wins it.',
-  },
-  'delivery-widget-1': {
-    category: 'widgets',
-    title: 'Delivery Widget',
-    description:
-      'One delivery with address, duration, tracking, optional notes and an actions menu.',
-  },
-  'delivery-widget-2': {
-    category: 'widgets',
-    title: 'Framed Delivery Widget',
-    description:
-      'One delivery with address, duration, tracking, optional notes and an actions menu, with the title on a frame around the card.',
   },
   'finance-widget-1': {
     category: 'widgets',
