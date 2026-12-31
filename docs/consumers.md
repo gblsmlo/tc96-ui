@@ -97,7 +97,7 @@ The `blocks` alias only needs to resolve when you install a block. When `helpers
 
 ## Blocks
 
-192 blocks, delivered in two ways.
+176 blocks, delivered in two ways.
 
 ### From the package
 
@@ -207,24 +207,14 @@ Import them by kind, whatever the subject: `import { RecordDialogFinance8, Recor
 - `finance-widget-1` Budget Widget · `finance-widget-2` Cash Flow Widget · `finance-widget-3` Invoice Status Widget · `finance-widget-4` Market Share Widget · `finance-widget-5` Risk Score Widget · `finance-widget-6` Transactions Widget · `finance-widget-7` Market Movers Widget · `finance-widget-9` Balance History Widget · `finance-widget-10` Asset List Widget · `finance-widget-11` Free to Spend Widget · `finance-widget-12` Month Split Widget · `finance-widget-13` Goal Plan Widget · `finance-widget-14` House Settlement Widget · `finance-widget-15` Allowances Widget · `finance-widget-16` Expense Sorting Widget · `finance-widget-17` Purchase Decision Widget · `finance-widget-18` Daily Results Widget · `finance-widget-19` Bill Calendar Widget
 - `timesheet-widget-1` Daily Timesheet Widget · `timesheet-widget-2` Weekly Timesheet Widget · `timesheet-widget-3` Task Time Widget · `timesheet-widget-4` App Bar Timer Widget
 
-### Data (37)
+### Data (21)
 
-- `agents-1` All Agents · `agents-2` My Agents
 - `calendar-1` Calendar
 - `crm-1` People · `crm-2` Leads · `crm-4` Companies
 - `documents-1` Document Library · `documents-2` Document Gallery
 - `finance-1` Finance Entries · `finance-2` Receivables · `finance-3` Bank Statement · `finance-4` Payment History · `finance-5` Client Money · `finance-6` Card Installments · `finance-7` Account Balances · `finance-8` Credit Cards · `finance-9` Card Invoice · `finance-10` Monthly Budget · `finance-11` Savings Goals · `finance-12` Investment Holdings · `finance-13` Purchase Wishlist
-- `inbox-1` Notification Inbox
-- `inventory-1` Product Inventory
 - `legal-1` Lawsuits And Cases · `legal-2` Legal Deadlines · `legal-3` Court Publications · `legal-4` Court Monitoring · `legal-5` Legal Contracts · `legal-6` Legal Fees · `legal-7` Legal Clients
-- `campaigns-1` Campaign Performance · `campaigns-2` Meta Ads Structure · `campaigns-3` Campaign Leads And Contracts
-- `projects` Project Tasks
-- `modules-1` Module Tracker
-- `revenue-1` Renewals · `revenue-2` Revenue By Region
-- `runtimes-1` All Runtimes
-- `support-1` Support Tickets · `support-2` Routing Rules
 - `tasks-1` Task Table And Board · `tasks-2` Task List And Board
-- `team-1` Team Members · `team-2` Team Workload
 
 ### AI & Agents (9)
 

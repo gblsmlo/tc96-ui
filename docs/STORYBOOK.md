@@ -52,6 +52,10 @@ yet still render the block (`.specs/blocks-review/checklist.md`).
 - The Code panel of a pattern or a block story prints its definition and its sample data too,
   up to `patternInlineLimit` lines (`scripts/story-component.ts`). It never shows an
   import of a local file: when it does, cut the data down.
+  A collection or a whole page that still does not fit sets
+  `parameters.docs.source.inlineLimit` on the story, with the next hundred that fits.
+- A module the panel prints has no generic arrow function (`const f = <T>(…) =>`): it is
+  read as JSX, and the rest of the file is lost. Write a function declaration.
 - A `fixtures/` folder follows the same rule as a `<pattern>-fixtures` file.
 - What the package exports is imported from the package: a text in Portuguese
   from `@tc96/locales/pt-BR`, not from a local file that exports it again. The Code panel then

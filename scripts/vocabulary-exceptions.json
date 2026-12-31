@@ -20,11 +20,6 @@
     "reason": "The column color is the user's pick from the swatch palette of the column settings (Cinza, Vermelho), which the swatch plays assert, not the status tone."
   },
   {
-    "file": "apps/storybook/src/blocks/data/legal/fixtures/legal-1-definition-texts.ts",
-    "match": "'Situação' is not a vocabulary term",
-    "reason": "pt-BR text of the Situação filter of Legal matters (active, archived), a filter of its own and not the lifecycle Status."
-  },
-  {
     "file": "packages/blocks/src/data/legal/shared/legal-labels.ts",
     "match": "'Situação' is not a vocabulary term",
     "reason": "Label of the Situação filter of Legal matters (active, archived), a filter of its own and not the lifecycle Status."
@@ -40,29 +35,9 @@
     "reason": "finance-labels.ts feeds the React-free finance definitions and @tc96/ui/lib/vocabulary imports Phosphor, so the property, empty and state labels are repeated; finance-definitions.test.ts fails when they differ from the vocabulary."
   },
   {
-    "file": "packages/blocks/src/data/modules/modules-1/modules-1-definition.ts",
-    "match": "from the vocabulary",
-    "reason": "modules1Definition is the React-free definition and @tc96/ui/lib/vocabulary imports Phosphor, so the property and status labels are repeated; modules.test.tsx fails when they differ from the vocabulary."
-  },
-  {
     "file": "packages/blocks/src/data/tasks/shared/tasks-definition.ts",
     "match": "status and priority labels come from the vocabulary",
     "reason": "tasksDefinition is the React-free definition and @tc96/ui/lib/vocabulary imports Phosphor, so the status and priority labels are repeated; tasks-definition.test.ts fails when they differ from statusLabels and priorityLabels."
-  },
-  {
-    "file": "packages/blocks/src/data/projects/projects-queue-definition.ts",
-    "match": "from the vocabulary",
-    "reason": "projectsQueueDefinition is the React-free definition and @tc96/ui/lib/vocabulary imports Phosphor, so the status and priority labels are repeated; projects-definition.test.ts fails when they differ from statusLabels and priorityLabels."
-  },
-  {
-    "file": "packages/blocks/src/data/projects/projects-tasks-definition.ts",
-    "match": "status and priority labels come from the vocabulary",
-    "reason": "projectsTasksDefinition is the React-free definition and @tc96/ui/lib/vocabulary imports Phosphor, so the status and priority labels are repeated; projects-definition.test.ts fails when they differ from statusLabels and priorityLabels."
-  },
-  {
-    "file": "packages/blocks/src/data/team/team-1/team-1-definition.ts",
-    "match": "status and priority labels come from the vocabulary",
-    "reason": "team1Definition is the React-free definition and @tc96/ui/lib/vocabulary imports Phosphor, so the priority labels are repeated; team-1-definition.test.ts fails when they differ from propertyLabels and defaultDataPriorityLabels."
   },
   {
     "file": "packages/blocks/src/data/calendar/calendar-1/calendar-1-definition.ts",
@@ -95,74 +70,9 @@
     "reason": "documentsDefinition is the React-free definition and @tc96/ui/lib/vocabulary imports Phosphor, so the Type and Created labels are repeated; documents-1-definition.test.ts fails when they differ from propertyLabels."
   },
   {
-    "file": "packages/blocks/src/data/inbox/inbox-1/inbox-1-definition.ts",
-    "match": "the property label",
-    "reason": "inbox1Definition is the React-free definition and @tc96/ui/lib/vocabulary imports Phosphor, so the Due date and No due date labels are repeated; inbox-1-definition.test.ts fails when they differ from propertyLabels and emptyValueLabels."
-  },
-  {
-    "file": "packages/blocks/src/data/inventory/inventory-1/inventory-1-definition.ts",
-    "match": "the property label",
-    "reason": "inventory1Definition is the React-free definition and @tc96/ui/lib/vocabulary imports Phosphor, so the Category and Status labels are repeated; inventory-1-definition.test.ts fails when they differ from propertyLabels."
-  },
-  {
-    "file": "packages/blocks/src/data/inventory/inventory-1/inventory-1-definition.ts",
-    "match": "the label of 'active'",
-    "reason": "inventory1Definition is the React-free definition and @tc96/ui/lib/vocabulary imports Phosphor, so the Active status option is repeated; inventory-1-definition.test.ts fails when they differ from stateLabels."
-  },
-  {
-    "file": "packages/blocks/src/data/inventory/inventory-1/inventory-1-definition.ts",
-    "match": "the label of 'draft'",
-    "reason": "inventory1Definition is the React-free definition and @tc96/ui/lib/vocabulary imports Phosphor, so the Draft status option is repeated; inventory-1-definition.test.ts fails when they differ from stateLabels."
-  },
-  {
-    "file": "packages/blocks/src/data/campaigns/campaigns-1/campaigns-1-definition.ts",
-    "match": "the property label",
-    "reason": "campaigns1Definition is the React-free definition and @tc96/ui/lib/vocabulary imports Phosphor, so the Status label is repeated; campaigns-1-definition.test.ts fails when they differ from propertyLabels."
-  },
-  {
-    "file": "packages/blocks/src/data/campaigns/campaigns-2/campaigns-2-definition.ts",
-    "match": "the property label",
-    "reason": "campaigns2Definition is the React-free definition and @tc96/ui/lib/vocabulary imports Phosphor, so the Status label is repeated; campaigns-2-definition.test.ts fails when they differ from propertyLabels."
-  },
-  {
-    "file": "packages/blocks/src/data/campaigns/campaigns-3/campaigns-3-definition.ts",
-    "match": "the property label",
-    "reason": "campaigns3Definition is the React-free definition and @tc96/ui/lib/vocabulary imports Phosphor, so the Status label is repeated; campaigns-3-definition.test.ts fails when they differ from propertyLabels."
-  },
-  {
-    "file": "packages/blocks/src/data/projects/projects-tasks-definition.ts",
-    "match": "the property label",
-    "reason": "projectsTasksDefinition is the React-free definition and @tc96/ui/lib/vocabulary imports Phosphor, so the Type, Priority, Status, Due date and Tags labels are repeated; projects-definition.test.ts fails when they differ from propertyLabels."
-  },
-  {
-    "file": "packages/blocks/src/data/revenue/revenue-2/revenue-2-definition.ts",
-    "match": "the property label",
-    "reason": "revenue2Definition is the React-free definition and @tc96/ui/lib/vocabulary imports Phosphor, so the Account and Owner labels are repeated; revenue-definitions.test.ts fails when they differ from propertyLabels."
-  },
-  {
-    "file": "packages/blocks/src/data/revenue/revenue-1/revenue-1-definition.ts",
-    "match": "the property label",
-    "reason": "revenue1Definition is the React-free definition and @tc96/ui/lib/vocabulary imports Phosphor, so the Account, Stage and Owner labels are repeated; revenue-definitions.test.ts fails when they differ from propertyLabels."
-  },
-  {
-    "file": "packages/blocks/src/data/support/support-1/support-1-definition.ts",
-    "match": "the property label",
-    "reason": "support1Definition is the React-free definition and @tc96/ui/lib/vocabulary imports Phosphor, so the Priority and Status labels are repeated; support-definitions.test.ts fails when they differ from propertyLabels."
-  },
-  {
-    "file": "packages/blocks/src/data/support/support-1/support-1-definition.ts",
-    "match": "the label of 'pending'",
-    "reason": "support1Definition is the React-free definition and @tc96/ui/lib/vocabulary imports Phosphor, so the Pending status option is repeated; support-definitions.test.ts fails when they differ from stateLabels."
-  },
-  {
     "file": "packages/blocks/src/data/tasks/shared/tasks-definition.ts",
     "match": "the property label",
     "reason": "tasksDefinition is the React-free definition and @tc96/ui/lib/vocabulary imports Phosphor, so the Priority, Status and Tags labels are repeated; tasks-definition.test.ts fails when they differ from propertyLabels."
-  },
-  {
-    "file": "packages/blocks/src/data/team/team-1/team-1-definition.ts",
-    "match": "the property label",
-    "reason": "team1Definition is the React-free definition and @tc96/ui/lib/vocabulary imports Phosphor, so the Priority label is repeated; team-1-definition.test.ts fails when they differ from propertyLabels."
   },
   {
     "file": "packages/blocks/src/data/calendar/calendar-1/calendar-1-definition.ts",
@@ -171,11 +81,6 @@
   },
   {
     "file": "packages/blocks/src/data/documents/shared/documents-definition.ts",
-    "match": "the label of 'open'",
-    "reason": "Open is the verb of the action that opens the record, not the open state."
-  },
-  {
-    "file": "packages/blocks/src/data/inbox/inbox-1/inbox-1-definition.ts",
     "match": "the label of 'open'",
     "reason": "Open is the verb of the action that opens the record, not the open state."
   },
@@ -198,41 +103,6 @@
     "file": "packages/blocks/src/data/legal/legal-4/legal-4-definition.ts",
     "match": "the label of 'failed'",
     "reason": "Name of a saved view, not a status option."
-  },
-  {
-    "file": "packages/blocks/src/data/revenue/revenue-1/revenue-1-definition.ts",
-    "match": "the label of 'signed'",
-    "reason": "Stage of a renewal, not a status option."
-  },
-  {
-    "file": "packages/blocks/src/data/campaigns/campaigns-1/campaigns-1-definition.ts",
-    "match": "the label of 'active'",
-    "reason": "campaigns1Definition is the React-free definition and @tc96/ui/lib/vocabulary imports Phosphor, so the Active status option is repeated; campaigns-1-definition.test.ts fails when they differ from stateLabels."
-  },
-  {
-    "file": "packages/blocks/src/data/campaigns/campaigns-2/campaigns-2-definition.ts",
-    "match": "the label of 'active'",
-    "reason": "campaigns2Definition is the React-free definition and @tc96/ui/lib/vocabulary imports Phosphor, so the Active status option is repeated; campaigns-2-definition.test.ts fails when they differ from stateLabels."
-  },
-  {
-    "file": "packages/blocks/src/data/campaigns/campaigns-3/campaigns-3-definition.ts",
-    "match": "the label of 'active'",
-    "reason": "campaigns3Definition is the React-free definition and @tc96/ui/lib/vocabulary imports Phosphor, so the Active status option is repeated; campaigns-3-definition.test.ts fails when they differ from stateLabels."
-  },
-  {
-    "file": "packages/blocks/src/data/campaigns/campaigns-3/campaigns-3-definition.ts",
-    "match": "the label of 'draft'",
-    "reason": "campaigns3Definition is the React-free definition and @tc96/ui/lib/vocabulary imports Phosphor, so the Draft status option is repeated; campaigns-3-definition.test.ts fails when they differ from stateLabels."
-  },
-  {
-    "file": "packages/blocks/src/data/support/support-1/support-1-definition.ts",
-    "match": "the label of 'open'",
-    "reason": "support1Definition is the React-free definition and @tc96/ui/lib/vocabulary imports Phosphor, so the Open status option is repeated; support-definitions.test.ts fails when they differ from stateLabels."
-  },
-  {
-    "file": "packages/blocks/src/data/support/support-1/support-1-definition.ts",
-    "match": "status and priority labels come from the vocabulary",
-    "reason": "support1Definition is the React-free definition and @tc96/ui/lib/vocabulary imports Phosphor, so the priority labels are repeated; support-definitions.test.ts fails when they differ from defaultDataPriorityLabels."
   },
   {
     "file": "packages/patterns/src/flow/inspector/lib/labels.ts",

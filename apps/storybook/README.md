@@ -39,19 +39,13 @@ Patterns
 
 `Patterns` reúne Collection Views (com a paginação), Properties, Toolbar e Action Bar.
 
-## Mocks das collections
+## Collections nas stories
 
-Os blocks de dados usam uma API simulada com MSW; os patterns não têm dados
-simulados. Cada block tem um recurso em `src/blocks/data/<grupo>/fixtures/<grupo>-api.ts`,
-e `src/blocks/data/shared` guarda o que é igual em todos: a consulta, as ações, a
-configuração da collection e a tela.
+Uma story de `Blocks/Data` mantém o estado e os registros em memória, como o
+`Default` de `Patterns/Collection`. `src/blocks/data/shared/collection-records.ts`
+tem as duas contas que o app faz: `pageOfRecords`, com a visão, os filtros, a ordem, o
+grupo e a página, e `applyRecordsAction`, com o que uma ação muda nos registros. Cada
+block diz em `rules`, na fixture, os campos que elas leem.
 
-| O que | Onde fica | Chave |
-| --- | --- | --- |
-| Mudança ainda não salva | `localStorage` | `tc96:collection:<key da definição>` |
-| Preferência, visualizações salvas e registros | IndexedDB `tc96-mock-api` | caminho do endpoint |
-
-- A story de um block usa `storedStory(recurso)` e não tem `play`: o comportamento é
-  testado nas stories de `Patterns`.
-- Para voltar aos dados iniciais, limpe os dados do site no navegador. Mudar o
-  dado inicial no código também recomeça a tabela.
+Recarregar a página volta aos dados iniciais. Onde o app guarda a configuração está na
+[Data Flow § 4](../../docs/foundations/data-flow.md#4-read-flow), `DF-16`.

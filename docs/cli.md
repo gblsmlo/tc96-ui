@@ -59,7 +59,7 @@ For a ui item the message reads `button is a ui component published in @tc96/ui;
 A block that left the catalog under its old name is refused too, with the names that took its place:
 
 ```text
-support was replaced by support-1, support-2. Install with: tc96 add <name>
+crm was replaced by crm-1, crm-2, crm-4. Install with: tc96 add <name>
 ```
 
 Every old name is in [Block names that changed](./migrate-to-package.md#10-block-names-that-changed).

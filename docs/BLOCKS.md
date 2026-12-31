@@ -101,7 +101,6 @@ The catalog was not read block by block for this rule, so the list may grow.
 | `finance-8` | what is left of a card and whether it is near or over the limit |
 | `finance-10` | what is left of a budget line, its share and its state |
 | `finance-11` | what is left of a goal and its share |
-| `revenue-2` | the ARR, the NRR and the next renewal of a region |
 | `finance-widget-14` | who pays whom to even the people out |
 | `finance-widget-17` | what is left of the free money after the price |
 | `record-dialog-finance-1` | an income needs a contract or a case |

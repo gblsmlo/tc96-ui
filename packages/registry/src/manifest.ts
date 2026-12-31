@@ -80,11 +80,6 @@ export type ItemName = PatternName | BlockName
 /** Items installed together with an item, because a block may not import another block. */
 export const itemCompanions: Partial<Record<ItemName, ItemName[]>> = {
   'calendar-1': ['record-dialog-calendar-1'],
-  'campaigns-3': [
-    'record-dialog-campaigns-1',
-    'record-preview-1',
-    'record-single-campaign-1',
-  ],
   'chat-conversation-2': ['chat-init-4'],
   'chat-init-1': ['chat-conversation-1'],
   'chat-init-2': ['chat-conversation-1'],
@@ -131,8 +126,6 @@ export const replacedItems: Record<string, BlockName[]> = {
   'record-single-contacts-2': ['record-single-contact-2'],
   'record-single-tasks-1': ['record-single-task-1'],
   tasks: ['tasks-1', 'tasks-2'],
-  support: ['support-1', 'support-2'],
-  revenue: ['revenue-1', 'revenue-2'],
   legal: [
     'legal-1',
     'legal-2',
@@ -145,10 +138,6 @@ export const replacedItems: Record<string, BlockName[]> = {
   crm: ['crm-1', 'crm-2', 'crm-4'],
   'crm-3': ['crm-2'],
   finance: ['finance-1', 'finance-2', 'finance-3', 'finance-4', 'finance-5'],
-  inventory: ['inventory-1'],
-  marketing: ['campaigns-1'],
-  'marketing-1': ['campaigns-1'],
-  team: ['team-1'],
   'document-1': ['documents-1'],
   'document-2': ['documents-2'],
   'ai-chat-1': ['chat-conversation-1'],
@@ -159,7 +148,6 @@ export const replacedItems: Record<string, BlockName[]> = {
   'dashboard-1': ['fulfillment-dashboard-1'],
   'dashboard-2': ['revenue-dashboard-1'],
   'dashboard-3': ['team-dashboard-1'],
-  'dashboard-4': ['modules-1'],
   'dashboard-5': ['legal-dashboard-1'],
   'dashboard-6': ['crm-dashboard-1'],
   'dashboard-7': ['finance-dashboard-1'],

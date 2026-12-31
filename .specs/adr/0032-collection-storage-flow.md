@@ -4,6 +4,7 @@
 - **Date:** 2026-12-26
 - **Origin:** pedido do dono em 2026-12-26: quem sai de uma collection e volta precisa encontrar a configuração que deixou
 - **Supersedes:** —
+- **Amended by:** [ADR 0046](0046-blocks-as-reference.md), na API simulada do Storybook
 
 ## Context
 

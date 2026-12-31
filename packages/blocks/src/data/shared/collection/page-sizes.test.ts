@@ -5,10 +5,9 @@ import type { CollectionDefinition } from '@tc96/patterns/collection/core'
 
 const dataFolder = resolve(import.meta.dir, '../..')
 
-/** The gallery fills its rows of four with multiples of 12, and the subtotals of the regions are those of the whole list. */
+/** The gallery fills its rows of four with multiples of 12. */
 const exceptions: Readonly<Record<string, unknown>> = {
   documents2Definition: { pageSize: 12, pageSizes: [12, 24, 48] },
-  revenue2Definition: { pageSize: undefined, pageSizes: undefined },
 }
 
 const isDefinition = (value: unknown): value is CollectionDefinition =>
@@ -31,7 +30,7 @@ test('every data definition offers 10, 20 or 50 rows per page and starts at 20',
         }
   }
   const standard = { pageSize: 20, pageSizes: [10, 20, 50] }
-  expect(Object.keys(found).length).toBeGreaterThan(30)
+  expect(Object.keys(found).length).toBeGreaterThan(20)
   expect(found).toEqual(
     Object.fromEntries(
       Object.keys(found).map((name) => [name, exceptions[name] ?? standard]),

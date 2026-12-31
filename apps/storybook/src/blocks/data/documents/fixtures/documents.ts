@@ -1,208 +1,103 @@
-import type { StoredCollectionView } from '../../shared/collection-storage.ts'
-import {
-  type DocumentsRecord,
-  type DocumentsType,
-  type DocumentsView,
-  documentsTypeOf,
-  documentsViews,
-  documentsViewTypes,
-} from '@tc96/blocks/data/documents/documents-1'
+import { GlobeIcon, LockSimpleIcon, UsersIcon } from '@phosphor-icons/react'
+import { documents1Texts } from '@tc96/locales/pt-BR/blocks/data/documents'
+import type { PropertyOption } from '@tc96/patterns'
 
-export const people = [
+export const documentTypes = [
+  'note',
+  'document',
+  'link',
+  'image',
+  'video',
+  'audio',
+] as const
+
+export type DocumentType = (typeof documentTypes)[number]
+
+export interface DocumentRecord {
+  access: 'private' | 'public' | 'shared'
+  canDelete?: boolean
+  canEdit?: boolean
+  createdAt: string
+  createdById: string
+  excerpt?: string
+  file: boolean
+  id: string
+  linkedTo: string | null
+  name: string
+  pinned: boolean
+  previewUrl?: string
+  site?: string
+  size?: string
+  type: DocumentType
+}
+
+const accessTexts = documents1Texts.texts.access
+
+export const documentAccessOptions: readonly PropertyOption[] = [
+  {
+    icon: LockSimpleIcon,
+    label: accessTexts.private,
+    tone: 'neutral',
+    value: 'private',
+  },
+  {
+    icon: UsersIcon,
+    label: accessTexts.shared,
+    tone: 'neutral',
+    value: 'shared',
+  },
+  {
+    icon: GlobeIcon,
+    label: accessTexts.public,
+    tone: 'neutral',
+    value: 'public',
+  },
+]
+
+export const documentPeople = [
   { id: 'beatriz', label: 'Beatriz Nogueira' },
   { id: 'rafael', label: 'Rafael Antunes' },
   { id: 'camila', label: 'Camila Duarte' },
   { id: 'thiago', label: 'Thiago Freitas' },
 ]
 
-const preview = (from: string, to: string) =>
-  `data:image/svg+xml,${encodeURIComponent(
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 90"><defs><linearGradient id="g" x2="1" y2="1"><stop offset="0" stop-color="${from}"/><stop offset="1" stop-color="${to}"/></linearGradient></defs><rect width="160" height="90" fill="url(#g)"/></svg>`,
-  )}`
-
-export const records: DocumentsRecord[] = [
-  {
-    access: 'shared',
-    createdAt: '2026-11-24T14:20:00.000Z',
-    createdById: 'beatriz',
-    excerpt: 'Pontos para a reunião com o cliente na quinta.',
-    id: 'note-301',
-    kind: 'note',
-    linkedTo: null,
-    name: 'Pauta da reunião com a Moinho Santa Clara',
-    pinned: true,
-  },
-  {
-    access: 'public',
-    contentType: 'application/pdf',
-    createdAt: '2026-11-24T11:05:00.000Z',
-    createdById: 'rafael',
-    id: 'doc-201',
-    kind: 'file',
-    linkedTo: 'Ação de cobrança contra fornecedor de farinha',
-    name: 'Contrato de fornecimento assinado.pdf',
-    pinned: true,
-    size: '2,4 MB',
-  },
-  {
-    access: 'private',
-    createdAt: '2026-11-23T18:40:00.000Z',
-    createdById: 'camila',
-    excerpt: 'Modelo com as cláusulas de reajuste e rescisão.',
-    id: 'doc-202',
-    kind: 'page',
-    linkedTo: null,
-    name: 'Minuta de aditivo contratual',
-    pinned: false,
-  },
-  {
-    access: 'public',
-    createdAt: '2026-11-23T13:15:00.000Z',
-    createdById: 'thiago',
-    iconUrl: preview('#38bdf8', '#0369a1'),
-    id: 'doc-203',
-    kind: 'link',
-    linkedTo: null,
-    name: 'Consulta processual do TJSP',
-    pinned: false,
-    site: 'esaj.tjsp.jus.br',
-    url: 'https://esaj.tjsp.jus.br/cpopg/open.do',
-  },
-  {
-    access: 'shared',
-    contentType: 'image/jpeg',
-    createdAt: '2026-11-22T16:30:00.000Z',
-    createdById: 'beatriz',
-    id: 'doc-204',
-    kind: 'file',
-    linkedTo: 'Vistoria do imóvel da Rua Augusta',
-    name: 'Foto da fachada do imóvel.jpg',
-    previewUrl: preview('#f9a8d4', '#be185d'),
-    pinned: false,
-    size: '3,1 MB',
-  },
-  {
-    access: 'private',
-    contentType:
-      'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-    createdAt: '2026-11-21T19:10:00.000Z',
-    createdById: 'rafael',
-    id: 'doc-205',
-    kind: 'file',
-    linkedTo: 'Reclamação trabalhista de ex-motorista',
-    name: 'Procuração ad judicia.docx',
-    pinned: false,
-    size: '86 KB',
-  },
-  {
-    access: 'private',
-    createdAt: '2026-11-21T12:00:00.000Z',
-    createdById: 'camila',
-    excerpt: 'Lembrar de pedir as guias de recolhimento ao cliente.',
-    id: 'note-302',
-    kind: 'note',
-    linkedTo: 'Reclamação trabalhista de ex-motorista',
-    name: 'Pendências da audiência',
-    pinned: false,
-  },
-  {
-    access: 'public',
-    contentType: 'video/mp4',
-    createdAt: '2026-11-20T15:45:00.000Z',
-    createdById: 'thiago',
-    id: 'doc-206',
-    kind: 'file',
-    linkedTo: null,
-    name: 'Treinamento do novo sistema.mp4',
-    pinned: false,
-    size: '148 MB',
-  },
-  {
-    access: 'shared',
-    createdAt: '2026-11-19T17:25:00.000Z',
-    createdById: 'beatriz',
-    iconUrl: preview('#fbbf24', '#b45309'),
-    id: 'doc-207',
-    kind: 'link',
-    linkedTo: 'Revisão de contrato de locação comercial',
-    name: 'Índice IGP-M acumulado',
-    pinned: false,
-    previewUrl: preview('#fde68a', '#d97706'),
-    site: 'portalibre.fgv.br',
-    url: 'https://portalibre.fgv.br/igp',
-  },
-  {
-    access: 'private',
-    contentType: 'audio/mpeg',
-    createdAt: '2026-11-18T10:20:00.000Z',
-    createdById: 'rafael',
-    id: 'doc-208',
-    kind: 'file',
-    linkedTo: 'Ação de cobrança contra fornecedor de farinha',
-    name: 'Gravação do depoimento.mp3',
-    pinned: false,
-    size: '24 MB',
-  },
-  {
-    access: 'public',
-    createdAt: '2026-11-17T14:00:00.000Z',
-    createdById: 'camila',
-    excerpt: 'Passo a passo para protocolar petições no PJe.',
-    id: 'doc-209',
-    kind: 'page',
-    linkedTo: null,
-    name: 'Manual de protocolo eletrônico',
-    pinned: false,
-  },
-  {
-    access: 'private',
-    canDelete: false,
-    canEdit: false,
-    contentType: 'application/pdf',
-    createdAt: '2026-11-16T09:30:00.000Z',
-    createdById: 'thiago',
-    id: 'doc-210',
-    kind: 'file',
-    linkedTo: 'Inventário de Lúcia Meireles',
-    name: 'Certidão de óbito.pdf',
-    pinned: false,
-    size: '412 KB',
-  },
+export const documentPinnedGroups = [
+  { id: 'true', label: documents1Texts.texts.pinnedGroups.pinned },
+  { id: 'false', label: documents1Texts.texts.pinnedGroups.recent },
 ]
 
-export const uploads: DocumentsRecord[] = [
-  {
-    access: 'private',
-    contentType: 'application/pdf',
-    createdAt: '2026-11-25T10:00:00.000Z',
-    createdById: 'beatriz',
-    id: 'upload-1',
-    kind: 'file',
-    linkedTo: null,
-    name: 'Laudo pericial.pdf',
-    pinned: false,
-    size: '5,8 MB',
-    upload: { progress: 45, status: 'uploading' },
-  },
-  {
-    access: 'private',
-    contentType: 'video/quicktime',
-    createdAt: '2026-11-25T09:58:00.000Z',
-    createdById: 'beatriz',
-    id: 'upload-2',
-    kind: 'file',
-    linkedTo: null,
-    name: 'Vídeo da vistoria.mov',
-    pinned: false,
-    size: '6,2 GB',
-    upload: {
-      error: 'O arquivo não cabe no seu espaço de armazenamento.',
-      status: 'failed',
-    },
-  },
-]
+const documentViewTypes: Record<string, readonly DocumentType[]> = {
+  documents: ['document'],
+  links: ['link'],
+  media: ['image', 'video', 'audio'],
+  notes: ['note'],
+}
 
-export const savedViews: readonly StoredCollectionView[] = [
+export const documentRules = {
+  fields: { creator: 'createdById', newest: 'createdAt', oldest: 'createdAt' },
+  groups: { pinned: ['true', 'false'] },
+  inView: ({ type }: DocumentRecord, view: string) =>
+    documentViewTypes[view]?.includes(type) ?? true,
+}
+
+export const documentCounts = {
+  all: 12,
+  documents: 5,
+  links: 2,
+  media: 3,
+  notes: 2,
+}
+
+interface DocumentSavedView {
+  id: string
+  label: string
+  settings: {
+    sort?: { direction: 'asc' | 'desc'; id: 'name' }
+    view: 'documents' | 'media'
+  }
+}
+
+export const documentSavedViews: DocumentSavedView[] = [
   {
     id: 'contracts',
     label: 'Contratos do escritório',
@@ -211,21 +106,158 @@ export const savedViews: readonly StoredCollectionView[] = [
   { id: 'evidence', label: 'Provas em mídia', settings: { view: 'media' } },
 ]
 
-export const pageSize = 5
+const gradient = (from: string, to: string) =>
+  `data:image/svg+xml,${encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 90"><defs><linearGradient id="g" x2="1" y2="1"><stop offset="0" stop-color="${from}"/><stop offset="1" stop-color="${to}"/></linearGradient></defs><rect width="160" height="90" fill="url(#g)"/></svg>`,
+  )}`
 
-const inView = (view: DocumentsView, item: DocumentsRecord) =>
-  (documentsViewTypes[view] as readonly DocumentsType[]).includes(
-    documentsTypeOf(item),
-  )
-
-export const countDocuments = (
-  items: readonly DocumentsRecord[],
-): Record<DocumentsView | 'all', number> => ({
-  all: items.length,
-  ...(Object.fromEntries(
-    documentsViews.map((view) => [
-      view,
-      items.filter((item) => inView(view, item)).length,
-    ]),
-  ) as Record<DocumentsView, number>),
-})
+export const documents: DocumentRecord[] = [
+  {
+    access: 'shared',
+    createdAt: '2026-11-24T14:20:00.000Z',
+    createdById: 'beatriz',
+    excerpt: 'Pontos para a reunião com o cliente na quinta.',
+    file: false,
+    id: 'note-301',
+    linkedTo: null,
+    name: 'Pauta da reunião com a Moinho Santa Clara',
+    pinned: true,
+    type: 'note',
+  },
+  {
+    access: 'public',
+    createdAt: '2026-11-24T11:05:00.000Z',
+    createdById: 'rafael',
+    file: true,
+    id: 'doc-201',
+    linkedTo: 'Ação de cobrança contra fornecedor de farinha',
+    name: 'Contrato de fornecimento assinado.pdf',
+    pinned: true,
+    size: '2,4 MB',
+    type: 'document',
+  },
+  {
+    access: 'private',
+    createdAt: '2026-11-23T18:40:00.000Z',
+    createdById: 'camila',
+    excerpt: 'Modelo com as cláusulas de reajuste e rescisão.',
+    file: false,
+    id: 'doc-202',
+    linkedTo: null,
+    name: 'Minuta de aditivo contratual',
+    pinned: false,
+    type: 'document',
+  },
+  {
+    access: 'public',
+    createdAt: '2026-11-23T13:15:00.000Z',
+    createdById: 'thiago',
+    file: false,
+    id: 'doc-203',
+    linkedTo: null,
+    name: 'Consulta processual do TJSP',
+    pinned: false,
+    site: 'esaj.tjsp.jus.br',
+    type: 'link',
+  },
+  {
+    access: 'shared',
+    createdAt: '2026-11-22T16:30:00.000Z',
+    createdById: 'beatriz',
+    file: true,
+    id: 'doc-204',
+    linkedTo: 'Vistoria do imóvel da Rua Augusta',
+    name: 'Foto da fachada do imóvel.jpg',
+    previewUrl: gradient('#f9a8d4', '#be185d'),
+    pinned: false,
+    size: '3,1 MB',
+    type: 'image',
+  },
+  {
+    access: 'private',
+    createdAt: '2026-11-21T19:10:00.000Z',
+    createdById: 'rafael',
+    file: true,
+    id: 'doc-205',
+    linkedTo: 'Reclamação trabalhista de ex-motorista',
+    name: 'Procuração ad judicia.docx',
+    pinned: false,
+    size: '86 KB',
+    type: 'document',
+  },
+  {
+    access: 'private',
+    createdAt: '2026-11-21T12:00:00.000Z',
+    createdById: 'camila',
+    excerpt: 'Lembrar de pedir as guias de recolhimento ao cliente.',
+    file: false,
+    id: 'note-302',
+    linkedTo: 'Reclamação trabalhista de ex-motorista',
+    name: 'Pendências da audiência',
+    pinned: false,
+    type: 'note',
+  },
+  {
+    access: 'public',
+    createdAt: '2026-11-20T15:45:00.000Z',
+    createdById: 'thiago',
+    file: true,
+    id: 'doc-206',
+    linkedTo: null,
+    name: 'Treinamento do novo sistema.mp4',
+    pinned: false,
+    size: '148 MB',
+    type: 'video',
+  },
+  {
+    access: 'shared',
+    createdAt: '2026-11-19T17:25:00.000Z',
+    createdById: 'beatriz',
+    file: false,
+    id: 'doc-207',
+    linkedTo: 'Revisão de contrato de locação comercial',
+    name: 'Índice IGP-M acumulado',
+    pinned: false,
+    previewUrl: gradient('#fde68a', '#d97706'),
+    site: 'portalibre.fgv.br',
+    type: 'link',
+  },
+  {
+    access: 'private',
+    createdAt: '2026-11-18T10:20:00.000Z',
+    createdById: 'rafael',
+    file: true,
+    id: 'doc-208',
+    linkedTo: 'Ação de cobrança contra fornecedor de farinha',
+    name: 'Gravação do depoimento.mp3',
+    pinned: false,
+    size: '24 MB',
+    type: 'audio',
+  },
+  {
+    access: 'public',
+    createdAt: '2026-11-17T14:00:00.000Z',
+    createdById: 'camila',
+    excerpt: 'Passo a passo para protocolar petições no PJe.',
+    file: false,
+    id: 'doc-209',
+    linkedTo: null,
+    name: 'Manual de protocolo eletrônico',
+    pinned: false,
+    type: 'document',
+  },
+  {
+    access: 'private',
+    canDelete: false,
+    canEdit: false,
+    createdAt: '2026-11-16T09:30:00.000Z',
+    createdById: 'thiago',
+    file: true,
+    id: 'doc-210',
+    linkedTo: 'Inventário de Lúcia Meireles',
+    name: 'Certidão de óbito.pdf',
+    pinned: false,
+    size: '412 KB',
+    type: 'document',
+  },
+]

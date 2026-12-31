@@ -176,12 +176,10 @@ A block you already installed keeps working: nothing in your repository changes.
 | `document-1` | `documents-1` |
 | `document-2` | `documents-2` |
 | `finance` | `finance-1`, `finance-2`, `finance-3`, `finance-4`, `finance-5` |
-| `inventory` | `inventory-1` |
 | `legal` | `legal-1`, `legal-2`, `legal-3`, `legal-4`, `legal-5`, `legal-6`, `legal-7` |
 | `dashboard-1` | `fulfillment-dashboard-1` |
 | `dashboard-2` | `revenue-dashboard-1` |
 | `dashboard-3` | `team-dashboard-1` |
-| `dashboard-4` | `modules-1` |
 | `dashboard-5` | `legal-dashboard-1` |
 | `dashboard-6` | `crm-dashboard-1` |
 | `dashboard-7` | `finance-dashboard-1` |
@@ -189,8 +187,6 @@ A block you already installed keeps working: nothing in your repository changes.
 | `empty-state-4` | `team-invite-1` |
 | `list-3` | `finance-widget-6` |
 | `list-6` | `finance-widget-7` |
-| `marketing` | `campaigns-1` |
-| `marketing-1` | `campaigns-1` |
 | `record-dialog-3` | `record-dialog-leads-1` |
 | `record-dialog-4` | `record-dialog-contacts-1` |
 | `record-dialog-document-1` | `record-dialog-documents-1` |
@@ -207,15 +203,12 @@ A block you already installed keeps working: nothing in your repository changes.
 | `record-properties-notes` | `record-properties-documents-1` |
 | `record-properties-notes-1` | `record-properties-documents-1` |
 | `record-properties-projects` | `record-properties-projects-1` |
-| `revenue` | `revenue-1`, `revenue-2` |
 | `rich-text-editor-1` | `content-editor-1` |
 | `rich-text-editor-2` | `content-editor-2` |
 | `rich-text-editor-3` | `content-editor-3` |
 | `rich-text-editor-4` | `content-editor-4` |
 | `rich-text-editor-5` | `content-editor-5` |
-| `support` | `support-1`, `support-2` |
 | `tasks` | `tasks-1`, `tasks-2` |
-| `team` | `team-1` |
 | `document-editor-1` | `content-editor-1` |
 | `document-editor-2` | `content-editor-2` |
 | `document-editor-3` | `content-editor-3` |
@@ -347,6 +340,7 @@ import { FinanceWidget1 } from '@tc96/blocks/finance/widget/finance-widget-1'
 - Every block of `gamification-widget`, `kpi-widget` (`list-1` before), `productivity-widget` (`-6` was `card-4` and `card-8`), `project-widget`, `revenue-widget` (`list-2` before) and `team-widget` (`card-3` before) left the catalog too, and `MetricPill` with them. A copy you installed keeps working. Their stories, under `Blocks/Widgets`, show how to compose each one, and their texts are in `@tc96/ui/locales/pt-BR/blocks/widgets`.
 - `agents-summary-1`, `crm-summary-1`, `finance-summary-1`, `legal-summary-1`, `projects-summary-1` and `tasks-summary-1` left the catalog, and `defineSummary` with them. A copy you installed keeps working. Their stories, under `Blocks/Summary`, compose the row with `Grid`, `Widget`, `Amount` and `Collapsible`.
 - The 48 `settings-*` blocks left the catalog. A copy you installed keeps working. Their stories, under `Blocks/Settings`, compose each screen with `SettingsSection`, `SettingsFields`, `SettingsRow` and `SettingsCollapsed`.
+- Of the data blocks, those of Agents, Campaigns, Inbox, Inventory, Modules, Projects, Revenue, Runtimes, Support and Team left the catalog. A copy you installed keeps working. Their stories, under `Blocks/Data`, compose each screen with `Collection`: the definition, the cells and what the app does with the state.
 - `CrmWidget4` takes `total`, the amount of the whole funnel, which it used to add up from the stages. To keep the same number, pass `stages.reduce((sum, stage) => sum + Math.max(0, stage.value), 0)`. The share of each stage, which only a screen reader heard, is gone.
 
 ## 14. One widget surface

@@ -931,20 +931,6 @@ export const blockCatalog = {
     description:
       'One short line for the bar of an app, with the task, the running time and the button that stops or resumes it.',
   },
-  'agents-1': {
-    category: 'data',
-    title: 'All Agents',
-    description:
-      'Every AI agent of the workspace as a table for who administers them, with status, runtime, model, owner and success rate, and actions to pause or archive the selection.',
-    domain: 'agents',
-  },
-  'agents-2': {
-    category: 'data',
-    title: 'My Agents',
-    description:
-      'The AI agents of one person as a gallery, those they created and those shared with them, each with a pin and a button that starts a conversation.',
-    domain: 'agents',
-  },
   'calendar-1': {
     category: 'data',
     title: 'Calendar',
@@ -1076,19 +1062,6 @@ export const blockCatalog = {
       'The things a person or a house wants to buy by stage of the decision, with the price, who wants it, the votes and when the free money pays for it.',
     domain: 'finance',
   },
-  'inbox-1': {
-    category: 'data',
-    title: 'Notification Inbox',
-    description:
-      'The notifications of a member by category, read or unread, loaded by cursor.',
-  },
-  'inventory-1': {
-    category: 'data',
-    title: 'Product Inventory',
-    description:
-      'Products in a table with price and stock edited in place and saved together.',
-    domain: 'inventory',
-  },
   'legal-1': {
     category: 'data',
     title: 'Lawsuits And Cases',
@@ -1136,73 +1109,6 @@ export const blockCatalog = {
       'The clients of an office, with contact, active cases and contracts.',
     domain: 'legal',
   },
-  'campaigns-1': {
-    category: 'data',
-    title: 'Campaign Performance',
-    description:
-      'Meta, Google and TikTok campaigns in a table with objective, spend against budget, results and return.',
-    domain: 'marketing',
-  },
-  'campaigns-2': {
-    category: 'data',
-    title: 'Meta Ads Structure',
-    description:
-      'The campaigns of a Meta ad account with their ad sets and ads, each level with its own settings and metrics.',
-    domain: 'marketing',
-  },
-  'campaigns-3': {
-    category: 'data',
-    title: 'Campaign Leads And Contracts',
-    description:
-      'The campaigns of a business on any platform, with status, period, budget and the leads and signed contracts each one brought.',
-    domain: 'marketing',
-  },
-  projects: {
-    category: 'data',
-    title: 'Project Tasks',
-    description:
-      'The tasks of the projects, as a delivery queue or as the board of the team.',
-    domain: 'projects',
-  },
-  'modules-1': {
-    category: 'data',
-    title: 'Module Tracker',
-    description:
-      'The modules of a product in a table, with progress, owner, delivery window and favorites.',
-    domain: 'projects',
-  },
-  'revenue-1': {
-    category: 'data',
-    title: 'Renewals',
-    description:
-      'The contracts to renew, with their stage, owner and saved views.',
-    domain: 'revenue',
-  },
-  'revenue-2': {
-    category: 'data',
-    title: 'Revenue By Region',
-    description: 'Accounts grouped by region, with a subtotal per group.',
-    domain: 'revenue',
-  },
-  'runtimes-1': {
-    category: 'data',
-    title: 'All Runtimes',
-    description:
-      'The machines and sandboxes where agents execute, in a table with status, bound agents, running tasks against the limit and last heartbeat.',
-    domain: 'agents',
-  },
-  'support-1': {
-    category: 'data',
-    title: 'Support Tickets',
-    description: 'The queue of tickets, to assign and to change status.',
-    domain: 'support',
-  },
-  'support-2': {
-    category: 'data',
-    title: 'Routing Rules',
-    description: 'The rules that route a ticket, in the order they run.',
-    domain: 'support',
-  },
   'tasks-1': {
     category: 'data',
     title: 'Task Table And Board',
@@ -1216,20 +1122,6 @@ export const blockCatalog = {
     description:
       'Tasks with their sub-tasks as a list or a board, and a toggle to complete each one.',
     domain: 'tasks',
-  },
-  'team-1': {
-    category: 'data',
-    title: 'Team Members',
-    description:
-      'The members with role, team and priority, and a switch for the paused ones.',
-    domain: 'team',
-  },
-  'team-2': {
-    category: 'data',
-    title: 'Team Workload',
-    description:
-      'The people of a team by load: this week against their capacity, the next weeks, time off and tasks with no estimate.',
-    domain: 'team',
   },
   'agent-teams-1': {
     category: 'ai-agents',
@@ -1325,9 +1217,7 @@ export function blockGroup(name: string) {
   return name.replace(/-\d+$/, '')
 }
 
-/** Every folder is <category>/<group>/<block>, but the one of `projects`, which leaves with #845. */
+/** Every folder is <category>/<group>/<block>. */
 export function blockFolder(name: BlockName) {
-  const { category } = blockEntry(name)
-  const group = blockGroup(name)
-  return group === name ? `${category}/${name}` : `${category}/${group}/${name}`
+  return `${blockEntry(name).category}/${blockGroup(name)}/${name}`
 }
