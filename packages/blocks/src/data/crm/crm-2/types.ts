@@ -1,7 +1,7 @@
 import type { StatusCategory } from '@tc96/primitives/lib/vocabulary'
 import type { DataCollectionPerson } from '../../shared/collection/types'
 
-export type CrmLeadsRelatedKind = 'comment' | 'document' | 'task'
+export type CrmLeadsRelatedKind = 'comment' | 'note' | 'task'
 
 export type CrmLeadsRelatedCounts = Readonly<
   Record<CrmLeadsRelatedKind, number>
@@ -52,7 +52,7 @@ export interface CrmLead {
   nextActionOverdue?: boolean
   origin: CrmLeadsOrigin
   ownerId: string | null
-  /** How many comments, documents and tasks the lead has. */
+  /** How many comments, notes and tasks the lead has. */
   relatedCounts: CrmLeadsRelatedCounts
   stageId: string
   status: CrmLeadsStatus
