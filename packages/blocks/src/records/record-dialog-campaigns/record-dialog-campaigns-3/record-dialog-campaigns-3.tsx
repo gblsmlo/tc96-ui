@@ -21,6 +21,7 @@ export function RecordDialogCampaigns3<
   const locale = useLocaleTag(localeProp)
   return (
     <RecordDialogForm
+      variant="plain"
       {...props}
       layout="row"
       locale={locale}

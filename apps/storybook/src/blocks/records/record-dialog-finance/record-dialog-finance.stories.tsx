@@ -99,6 +99,7 @@ const meta = preview.meta({
     onCreate: fn(),
     onOpenChange: fn(),
     open: true,
+    variant: 'plain',
   },
   component: RecordDialogForm,
   parameters: { controls: { disable: true }, layout: 'padded' },
@@ -190,6 +191,7 @@ export const RecordDialogFinance3 = meta.story({
                       }}
                       property={property}
                       value={division[property.id] ?? null}
+                      variant="plain"
                     />
                   </RecordGroupRow>
                 ))

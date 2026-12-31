@@ -89,6 +89,7 @@ export function RecordDialogFinance1<
 
   return (
     <RecordDialogForm
+      variant="plain"
       {...props}
       defaultValues={seed as Partial<RecordDialogValue<S>>}
       displayLabels={resolveFinanceRecordDialogDisplayLabels(displayLabels)}

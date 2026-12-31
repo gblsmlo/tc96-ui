@@ -31,7 +31,7 @@ export function RecordDialogTasks1<
       locale={locale}
       schema={schema ?? (taskRecordDialogSchema as unknown as S)}
       titleAncestor={titleAncestor}
-      variant="badge"
+      variant="plain"
     />
   )
 }

@@ -49,6 +49,7 @@ export function RecordDialogFinance8<
 
   return (
     <RecordDialogForm
+      variant="plain"
       {...props}
       defaultValues={
         { owner: 'mine', ...defaultValues } as unknown as Partial<

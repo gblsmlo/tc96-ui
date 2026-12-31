@@ -10,6 +10,7 @@ import {
 
 /** The dialog that creates a contact. */
 const meta = preview.meta({
+  args: { variant: 'plain' },
   component: RecordDialogForm,
   parameters: { controls: { disable: true }, layout: 'padded' },
   tags: ['!autodocs'],

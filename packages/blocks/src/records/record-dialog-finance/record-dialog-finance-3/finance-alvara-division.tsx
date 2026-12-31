@@ -133,6 +133,7 @@ export function FinanceAlvaraDivision({
         ? rows.map((property) => (
             <RecordGroupRow key={property.id} label={property.label}>
               <RecordPropertyValue
+                variant="plain"
                 labels={
                   property.id === 'reimbursement'
                     ? {

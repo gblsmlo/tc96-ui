@@ -60,6 +60,7 @@ export function RecordDialogDocuments3({
 
   return (
     <RecordDialogForm
+      variant="plain"
       {...props}
       dirty={url !== defaultUrl || name !== ''}
       onCreate={() => {

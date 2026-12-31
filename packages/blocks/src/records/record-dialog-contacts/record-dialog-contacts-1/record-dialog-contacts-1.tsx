@@ -22,6 +22,7 @@ export function RecordDialogContacts1<
 }: Readonly<RecordDialogContacts1Props<S>>) {
   return (
     <RecordDialogForm
+      variant="plain"
       {...props}
       defaultValues={
         { stage: 'none', ...defaultValues } as unknown as Partial<

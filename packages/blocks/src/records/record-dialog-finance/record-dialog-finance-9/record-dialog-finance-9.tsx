@@ -119,6 +119,7 @@ export function RecordDialogFinance9({
 
   return (
     <RecordDialogForm
+      variant="plain"
       {...props}
       defaultValues={{
         mode: defaultMode,

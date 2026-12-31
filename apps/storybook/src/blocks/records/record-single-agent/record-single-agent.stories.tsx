@@ -82,7 +82,7 @@ function AgentProperties() {
       ariaLabel={recordSingleLabels.properties}
       icons={agentIcons}
       labelIcons={false}
-      variant="badge"
+      variant="plain"
       onValueChange={setValue}
       options={agentOptions}
       schema={agentSchema}
