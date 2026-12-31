@@ -97,6 +97,8 @@ const storyOnly: ReadonlySet<string> = new Set([
   'legalSummary1Texts',
   'modules1Texts',
   'onboarding1Labels',
+  'onboarding2Labels',
+  'onboardingInviteLabels',
   'productivityWidget1Labels',
   'productivityWidget2Labels',
   'productivityWidget3Labels',
