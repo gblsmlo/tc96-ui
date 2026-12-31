@@ -3,7 +3,7 @@
 import { usePatternTexts } from '@tc96/patterns/locale/use-pattern-texts'
 import { defaultWidgetTexts } from '@tc96/patterns/widgets/lib/texts'
 import { Button } from '@tc96/primitives/button'
-import { ScrollAreaPrimitive, ScrollBar } from '@tc96/primitives/scroll-area'
+import { ScrollArea } from '@tc96/primitives/scroll-area'
 import { cn } from '@tc96/utils'
 import type { ReactElement, ReactNode } from 'react'
 import { useState } from 'react'
@@ -113,25 +113,13 @@ export function ExpandableList<TItem>({
       data-expanded="true"
       data-slot="expandable-list"
     >
-      <ScrollAreaPrimitive.Root
-        className="relative"
+      <ScrollArea
+        contentProps={{ className: 'pe-3' }}
         data-slot="expandable-list-scroll"
+        viewportProps={{ style: { maxHeight } }}
       >
-        <ScrollAreaPrimitive.Viewport
-          className="rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring"
-          data-slot="scroll-area-viewport"
-          style={{ maxHeight }}
-        >
-          <ScrollAreaPrimitive.Content
-            className="pe-3"
-            data-slot="scroll-area-content"
-            style={{ minWidth: 0 }}
-          >
-            {children(items)}
-          </ScrollAreaPrimitive.Content>
-        </ScrollAreaPrimitive.Viewport>
-        <ScrollBar orientation="vertical" />
-      </ScrollAreaPrimitive.Root>
+        {children(items)}
+      </ScrollArea>
       {collapseLabel ? (
         <Button
           className="justify-self-center"

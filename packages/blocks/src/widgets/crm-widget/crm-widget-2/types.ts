@@ -22,8 +22,8 @@ export interface ContactTag {
 export interface CrmWidget2Labels extends WidgetLoadLabels {
   /** Title of the activity section. */
   activities: string
-  /** Label of the e-mail button. */
-  email: string
+  /** Label of the email button. Defaults to the name of the property in the locale. */
+  email?: string
   /** Text shown when `entries` is empty. */
   empty: ReactNode
   /** Label of the phone button. */
@@ -48,7 +48,7 @@ export interface CrmWidget2Props
    * section is hidden when omitted and shows the empty text when it is `[]`.
    */
   entries?: readonly ActivityEntry[]
-  /** The language of the activity times; `en-US` by default. */
+  /** The language of the activity times. Defaults to the one of `LocaleProvider`, or `en-US`. */
   locale?: string
   /** The reference instant of the relative times; without it, the time of the first render. */
   now?: Date

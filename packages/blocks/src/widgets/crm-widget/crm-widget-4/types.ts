@@ -45,6 +45,8 @@ export interface CrmWidget4Props
   stages: readonly PipelineStage[]
   /** Card heading; also names the card region. */
   title: ReactNode
+  /** Amount of the whole funnel, worked out by the app. */
+  total: number
   /** Texts of the block; any key left out keeps its English default. */
   labels?: Partial<CrmWidget4Labels>
 }

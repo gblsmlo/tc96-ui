@@ -30,9 +30,7 @@ import {
   defaultRecordSingleHeadingLabels,
   defaultRecordSingleLabels,
 } from '@tc96/blocks/records/shared/record-single/labels'
-import { defaultCampaignNumbersLabels } from '@tc96/blocks/widgets/campaign-widget/shared/labels'
 import { defaultContactProposalLabels } from '@tc96/blocks/widgets/crm-widget/shared/contact-proposal-labels'
-import { defaultDeliveryLabels } from '@tc96/blocks/widgets/delivery-widget/shared/labels'
 import { defaultMeetingLabels } from '@tc96/blocks/widgets/productivity-widget/shared/labels'
 import { placeholdersOf, sampleOf, textsByPath, textsOf } from './coverage'
 
@@ -40,8 +38,6 @@ const blocks = join(import.meta.dir, '../../blocks/src')
 
 /** English sets that no numbered constant of a block exports, by the name of the block that shows them. */
 const unnumbered: Readonly<Record<string, object>> = {
-  campaignWidget1Labels: defaultCampaignNumbersLabels,
-  campaignWidget2Labels: defaultCampaignNumbersLabels,
   chatConversation1Labels: defaultChatThreadLabels,
   crmWidget6Labels: defaultContactProposalLabels,
   customerConversation1Labels: defaultConversationLabels,
@@ -49,8 +45,6 @@ const unnumbered: Readonly<Record<string, object>> = {
     ...defaultConversationLabels,
     ...defaultCustomerConversation2Labels,
   },
-  deliveryWidget1Labels: defaultDeliveryLabels,
-  deliveryWidget2Labels: defaultDeliveryLabels,
   flow1Labels: resolveFlowPageLabels(workflowPageLabels),
   flow2Labels: resolveFlowPageLabels(agentPageLabels),
   productivityWidget6Labels: defaultMeetingLabels,
@@ -73,6 +67,14 @@ const unnumbered: Readonly<Record<string, object>> = {
   recordSingleFinance3Labels: defaultRecordSingleHeadingLabels,
   recordSingleTask1Labels: defaultRecordSingleLabels,
 }
+
+/** Sets of the blocks that are only a story, which have no English to compare with. */
+const storyOnly: ReadonlySet<string> = new Set([
+  'campaignWidget1Labels',
+  'campaignWidget2Labels',
+  'deliveryWidget1Labels',
+  'deliveryWidget2Labels',
+])
 
 const isTextSet = (value: unknown): value is object =>
   typeof value === 'object' && value !== null
@@ -224,7 +226,7 @@ describe.each(languages)('blocks in %s', (language) => {
           '**/!(shared)/*.ts',
         )
       )
-        .filter(([, value]) => isTextSet(value))
+        .filter(([name, value]) => isTextSet(value) && !storyOnly.has(name))
         .map(([name, value]) => [name, textsByPath(value)]),
     )
 

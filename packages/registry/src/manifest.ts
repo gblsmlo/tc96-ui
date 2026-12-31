@@ -108,7 +108,6 @@ export const itemCompanions: Partial<Record<ItemName, ItemName[]>> = {
   'finance-13': ['finance-widget-17'],
   'legal-1': ['record-dialog-legal-1', 'record-single-legal-1'],
   'record-single-campaign-1': [
-    'campaign-widget-1',
     'record-dialog-campaigns-2',
     'record-dialog-campaigns-3',
     'record-dialog-campaigns-4',
@@ -162,7 +161,6 @@ export const replacedItems: Record<string, BlockName[]> = {
   'card-6': ['jobs-1'],
   'card-7': ['crm-widget-5'],
   'card-8': ['productivity-widget-6'],
-  'card-9': ['delivery-widget-1'],
   'dashboard-1': ['fulfillment-dashboard-1'],
   'dashboard-2': ['revenue-dashboard-1'],
   'dashboard-3': ['team-dashboard-1'],

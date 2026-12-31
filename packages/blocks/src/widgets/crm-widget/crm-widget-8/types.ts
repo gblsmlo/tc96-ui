@@ -30,10 +30,10 @@ export interface CrmWidget8Labels extends WidgetLoadLabels {
   calls: string
   /** Accessible name of the chart. */
   chart: string
-  /** Command that shows every kind again. */
-  clearFilters: string
-  /** Name of the link that writes an email. */
-  email: string
+  /** Command that shows every kind again. Defaults to the one of the locale. */
+  clearFilters?: string
+  /** Name of the link that writes an email. Defaults to the name of the property in the locale. */
+  email?: string
   /** Text shown in place of the chart when there are no interactions. */
   empty: ReactNode
   /** Accessible name of the filter button. */

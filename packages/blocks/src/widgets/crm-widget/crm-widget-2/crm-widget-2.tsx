@@ -1,4 +1,4 @@
-import { useLocaleTag } from '@tc96/primitives/lib/locale'
+import { useLocaleTag, useVocabulary } from '@tc96/primitives/lib/locale'
 import {
   ChatCircleIcon,
   EnvelopeSimpleIcon,
@@ -41,7 +41,12 @@ export function CrmWidget2({
   ...props
 }: Readonly<CrmWidget2Props>): ReactElement {
   const locale = useLocaleTag(localeProp)
-  const labels = { ...defaultCrmWidget2Labels, ...labelsProp }
+  const { property } = useVocabulary()
+  const labels = {
+    email: property.email,
+    ...defaultCrmWidget2Labels,
+    ...labelsProp,
+  }
   const titleId = useId()
   const channels = [
     email

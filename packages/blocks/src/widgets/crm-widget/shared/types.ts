@@ -45,7 +45,7 @@ export interface ContactDealsProps extends WidgetLoadProps {
   currency?: string
   /** Rows of the list, each with an icon, a label and a raw amount the block formats. */
   items?: readonly ContactDealsItem[]
-  /** Locale used to format amounts. Defaults to `en-US`. */
+  /** Locale used to format amounts. Defaults to the one of `LocaleProvider`, or `en-US`. */
   locale?: string
   /** Figures shown in the strip under the contact, already formatted; the strip is hidden when empty. */
   stats?: readonly ContactDealsStat[]

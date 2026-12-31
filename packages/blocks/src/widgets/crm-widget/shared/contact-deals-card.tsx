@@ -48,7 +48,7 @@ export function ContactDealsCard({
     <Widget
       density="medium"
       aria-labelledby={nameId}
-      className={cn('w-full', className)}
+      className={className}
       error={error}
       labels={labels}
       onRetry={onRetry}

@@ -25,6 +25,7 @@ Import direction: this package imports only types of the other layers. `core`, `
 - The texts of a block are not in the provider: a screen imports the entry it needs.
 - Data is not a text: a currency, a person's name or a sample stays in the app or the story.
 - A set of English texts with no numbered constant is named in `unnumbered` of `blocks.test.ts`.
+- A block that is only a story keeps its texts here, for the story and the app, and is named in `storyOnly` of the same test.
 - A word of the vocabulary is read from `vocabulary.ts`, not written again.
 
 ## Add a text or a language

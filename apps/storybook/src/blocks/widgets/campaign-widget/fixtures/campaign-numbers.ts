@@ -1,12 +1,14 @@
-import type { CampaignWidget1Props } from '@tc96/blocks/widgets/campaign-widget/campaign-widget-1'
+import type { WidgetProps } from '@tc96/patterns'
 
-export const campaignNumbersArgs = {
-  numbers: {
-    contracts: 9,
-    conversion: 0.107,
-    costPerContractCents: 17_222,
-    costPerLeadCents: 1845,
-    leads: 84,
-    spendCents: 155_000,
-  },
-} satisfies CampaignWidget1Props
+export const campaign = {
+  contracts: 9,
+  conversion: 0.107,
+  costPerContract: 172.22,
+  costPerLead: 18.45,
+  leads: 84,
+  spend: 1550,
+}
+
+export const campaignControls = {
+  include: ['variant', 'pending', 'error'] satisfies (keyof WidgetProps)[],
+}

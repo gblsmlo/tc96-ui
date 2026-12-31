@@ -8,7 +8,7 @@ decided in [ADR 0019](../.specs/adr/0019-blocks-foundation.md),
 [ADR 0023](../.specs/adr/0023-blocks-catalog-structure.md),
 [ADR 0024](../.specs/adr/0024-block-groups-name-a-subject.md),
 [ADR 0038](../.specs/adr/0038-blocks-receive-ready-values.md) and
-[ADR 0044](../.specs/adr/0044-blocks-as-a-dependency.md). This map holds what
+[ADR 0046](../.specs/adr/0046-blocks-as-reference.md). This map holds what
 belongs to this project: the categories, which of them are published, and the
 open exceptions.
 Whether a new piece is a block at all:
@@ -40,7 +40,8 @@ Charts, Solutions and eCommerce are planned and enter with their first block.
 
 ## Published categories
 
-`BLOCK-29`, `BLOCK-30`. These blocks are in `@tc96/ui`, under `@tc96/ui/web/blocks/`:
+`BLOCK-29`, `BLOCK-30`. No block enters this list anymore, and each one leaves when no
+app imports it ([ADR 0046](../.specs/adr/0046-blocks-as-reference.md)). These blocks are in `@tc96/ui`, under `@tc96/ui/web/blocks/`:
 
 | Entry | Groups |
 |---|---|
@@ -122,8 +123,9 @@ had left the catalog the same day, against `BLOCK-08`.
 that collapse) also differ only in layout, against `BLOCK-10`, by decision of the
 owner (2026-12-27).
 
-`campaign-widget-1` (a strip and rows) and `campaign-widget-2` (a tile per number) also
-differ only in layout, against `BLOCK-10`, by decision of the owner (2026-12-27).
+`CampaignWidget1` (a strip and rows) and `CampaignWidget2` (a tile per number), which are
+only stories, also differ only in layout, against `BLOCK-10`, by decision of the owner
+(2026-12-27).
 
 ## Skills
 
