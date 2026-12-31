@@ -1,5 +1,106 @@
 # @tc96/ui
 
+## 0.48.0
+
+### Minor Changes
+
+- 8f60ba3: The teams of agents and the copilot conversations are now only stories.
+  
+  Change in your code:
+  
+  - `tc96 add` no longer installs `agent-teams-1`, `chat-conversation-1` and `chat-conversation-2`. A copy you have keeps working; their stories, under `Blocks/AI & Agents`, show what to compose instead.
+- 23ae502: `CrmWidget4` shows the total it receives, and four widgets are now only stories.
+  
+  Change in your code:
+  
+  - `tc96 add` no longer installs `campaign-widget-1`, `campaign-widget-2`, `delivery-widget-1` and `delivery-widget-2`. A copy you have keeps working; the migration guide says what to compose instead.
+  - `CrmWidget4` needs `total`, the amount of the whole funnel: it no longer adds up the stages. The share of each stage, which only a screen reader heard, is gone.
+  
+  Also:
+  
+  - `Amount` takes `density`, which draws it as the main value of a widget.
+  - `CrmWidget5` to `CrmWidget8` format money in the language of `LocaleProvider`. `locale` still wins.
+  - `email` in the labels of `CrmWidget2` and `CrmWidget8`, and `clearFilters` in the ones of `CrmWidget8`, are optional: the provider has them.
+- ee47173: `DataGrid`, `DataTable` and `DataList` share their names, their API and their header.
+  
+  Rename in your code:
+  
+  - `ListView` is `DataList`, and its parts start with `DataList`: `ListRow*` is `DataListRow*`, `ListGroup` is `DataListGroup`, `ListViewHeader*` is `DataListHeader*`, `ListViewColumn` is `DataListColumn`. The `data-slot` values follow: `list-view*`, `list-row*` and `list-group*` are `data-list*`, `data-list-row*` and `data-list-group*`.
+  - `createSelectColumn` is `createDataGridSelectColumn`, `createRowDragColumn` is `createDataGridRowDragColumn` and `PaginatedTable` is `DataGridPaginatedTable`.
+  - `columnMenuLabels.getResizeLabel` of `DataGrid` is the prop `getResizeLabel`, as in `DataTable`. `columnMenuLabels.sortAscending` and `sortDescending` are gone.
+  
+  What changes on the screen:
+  
+  - The title of a sortable column is the same sort button in the three. In `DataGrid` the column menu (move, pin, hide) has its own button.
+  - `useDataTable` sorts by default, as `useDataGrid` does. Pass `enableSorting: false` to keep plain titles, and always when a `header` draws its own button.
+  - `useDataGrid` no longer resizes columns by default. Pass `enableColumnResizing: true` to keep it.
+  - `DataList` resizes columns with `enableColumnResizing`, and takes `columnSizing`, `onColumnSizingChange`, `getResizeLabel`, `className` and `aria-label`.
+  - `DataGrid` takes `getGroupLabel` and `getGroupIcon`, as `DataTable` does, and `meta.align` aligns its cells.
+  - The list layout of `Collection` draws the sort button on a column with `sort`.
+  - The data blocks sort from the title of each column that has a sort, and draw their properties with `variant="plain"`: the values that were badges in Projects, Support, Revenue, Campaigns, CRM, Legal, Finance, Inventory, Modules, Runtimes, Team, Agents and Calendar are plain.
+  - The column titles of `DataGrid` and of the list layout of `Collection` draw no icon. `meta.type`, `DataGridColumnTypeIcon` and `DATA_GRID_COLUMN_TYPE_ICONS` stay exported, for your own use.
+- 5698bcf: Sixteen data blocks are now only stories.
+  
+  Change in your code:
+  
+  - `tc96 add` no longer installs `agents-1` and `-2`, `campaigns-1` to `-3`, `inbox-1`, `inventory-1`, `modules-1`, `projects`, `revenue-1` and `-2`, `runtimes-1`, `support-1` and `-2`, `team-1` and `-2`. A copy you have keeps working; their stories, under `Blocks/Data`, show what to compose with `Collection`.
+  - Their texts stay in `@tc96/ui/locales/pt-BR/blocks/data`.
+- 235e92f: Two content editors are now only stories.
+  
+  Change in your code:
+  
+  - `tc96 add` no longer installs `content-editor-1` and `content-editor-2`. A copy you have keeps working; their stories, under `Blocks/Application/Content Editor`, show what to compose with the `rich-text-editor` pattern.
+- 9d414ab: The blocks in Portuguese, with every text covered by a test.
+  
+  - New entries `@tc96/ui/locales/pt-BR/blocks/<entry>`, one per entry of `web/blocks`, plus the blocks that `tc96 add` installs.
+  - `withTexts(source, texts)` in `@tc96/ui/core` applies them to a definition or a schema, by key and item id. Every other block takes them in `labels`.
+  - Blocks format with the tag of `LocaleProvider`; `locale` still wins.
+  - Widgets, record pages and record dialogs no longer keep English of their own over the provider: loading, error, notes, "View all" and the texts of the properties.
+  - The ancestor title of a record dialog is `texts.titleAncestor` of its schema, and the finance dialogs take the title and the button of an edit in `labels.edit`.
+  - A record dialog whose schema has no `texts.issues` shows a sentence for each error, and no longer its code (`required`).
+  - Gone: `recordDialogNoteDisplayLabels` and `resolveRecordDialogNoteDisplayLabels`. `RecordSingleLabels` has `notes` and `notesPlaceholder`.
+  
+  See [The texts of the blocks](https://github.com/gblsmlo/tc96-ui/blob/main/docs/migrate-to-package.md#the-texts-of-the-blocks).
+- 552f58c: One language for the whole app: `LocaleProvider` with `ptBR` from `@tc96/ui/locales/pt-BR`.
+  
+  - `LocaleProvider`, at the root, gives every primitive and pattern its texts, the vocabulary, the calendar names and the format of dates and numbers. A `labels` or text prop still wins. Without the provider everything stays in English and `en-US`.
+  - New entries `@tc96/ui/locales/en` and `@tc96/ui/locales/pt-BR`.
+  - `Collection`, `ActivityFeed` and the calendars no longer take Portuguese from `locale="pt-BR"`: `locale` only formats. Use the provider.
+  - `ptBRVocabularyLabels` and `ptBRPropertyLabels` are gone: read `ptBR.vocabulary` and `ptBR.patterns.properties`.
+  - The last argument of `resolveCollectionTexts` and `resolveConnectorState` is a vocabulary, not a locale.
+  - `FlowCanvasLabels` takes four texts for screen readers: `edgeInstructions`, `stepInstructions`, `stepLockedInstructions` and `stepMoved`.
+  - What a screen reader hears while dragging, on a number field and on the select-all checkboxes follows the provider too.
+  
+  See [One language for the app](https://github.com/gblsmlo/tc96-ui/blob/main/docs/migrate-to-package.md#16-one-language-for-the-app).
+- efb1675: The four marketing blocks are now only stories.
+  
+  Change in your code:
+  
+  - `tc96 add` no longer installs `hero-1`, `hero-2`, `blog-section-1` and `blog-section-2`. A copy you have keeps working; their stories, under `Blocks/Marketing`, show what to compose instead.
+- 0fce73e: The 48 settings blocks are now only stories.
+  
+  Change in your code:
+  
+  - `tc96 add` no longer installs the `settings-*` blocks. A copy you have keeps working; their stories, under `Blocks/Settings`, show what to compose instead.
+  - `@tc96/ui/locales/pt-BR/blocks/settings` keeps every text, and no longer takes its types from the blocks.
+- eaa63d3: The six summaries are now only stories.
+  
+  Change in your code:
+  
+  - `tc96 add` no longer installs `agents-summary-1`, `crm-summary-1`, `finance-summary-1`, `legal-summary-1`, `projects-summary-1` and `tasks-summary-1`. A copy you have keeps working; their stories show what to compose instead.
+- 44ea3d6: The `twincan` and `lemind` themes trade colors, and each keeps its own primary. `twincan`, the default theme, takes the surfaces, text, borders, chart colors and sidebar that were in `lemind`, and `lemind` takes the ones that were in `twincan`. Status colors, shadows, radius and fonts stay the same, and no other theme changes.
+- 9abc1da: `Widget` draws every state of a widget, so a block no longer has its own.
+  
+  - `empty` also takes `{ title, description, kind }`, drawn as a `StateSurface`; `kind` is `empty` or `no-result`.
+  - `inlineState` draws the loading and error states in one row, for a widget with no room for a surface.
+  - While `pending`, only the title and the description show as they are: a skeleton covers `action` and the `actions` menu, which keep their state and take no click or focus.
+  - `CrmWidget5` to `CrmWidget7` show their error inside the card. `ProductivityWidget6` and `ProductivityWidget7` show loading, error and empty in one card in place of the grid.
+- 7274c6b: 18 widgets are now only stories.
+  
+  Change in your code:
+  
+  - `tc96 add` no longer installs the blocks of `gamification-widget`, `kpi-widget`, `productivity-widget`, `project-widget`, `revenue-widget` and `team-widget`. A copy you have keeps working; their stories show what to compose instead.
+
 ## 0.47.0
 
 ### Minor Changes
