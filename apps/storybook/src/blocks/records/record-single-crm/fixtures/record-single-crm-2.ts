@@ -8,12 +8,15 @@ import {
   type RecordGroupValue,
   type RecordPropertiesValue,
 } from '@tc96/patterns'
+import { avatarUrl, companyLogoUrl } from '../../../../test-utils/avatar-url.ts'
 import { team, marina, bruno, recordSchema } from './crm-page.ts'
 
 const groupTexts = recordSingleCrm2Texts.groups
 const propertyTexts = recordSingleCrm2Texts.properties.properties
 
 export const companyTitle = 'Exemplo Alimentos'
+
+export const companyImageUrl = companyLogoUrl(companyTitle)
 
 export const companySubtitle = 'Indústria de alimentos · São Paulo, SP'
 
@@ -73,14 +76,14 @@ export const companyPeopleItems: readonly RecordGroupListItem[] = [
   {
     id: 'marta-vilela',
     href: '/pessoas/marta-vilela',
-    person: { name: 'Marta Vilela' },
+    person: { imageUrl: avatarUrl('Marta Vilela'), name: 'Marta Vilela' },
     title: 'Marta Vilela',
     text: 'Diretora de operações',
   },
   {
     id: 'rui-prado',
     href: '/pessoas/rui-prado',
-    person: { name: 'Rui Prado' },
+    person: { imageUrl: avatarUrl('Rui Prado'), name: 'Rui Prado' },
     text: 'Gerente financeiro',
     title: 'Rui Prado',
   },

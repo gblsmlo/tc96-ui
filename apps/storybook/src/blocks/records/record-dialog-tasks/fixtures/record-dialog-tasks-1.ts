@@ -1,5 +1,6 @@
 import { recordDialogTasks1Texts } from '@tc96/locales/pt-BR/blocks/records/record-dialog-tasks'
 import { defineRecordDialog, type PropertyOption } from '@tc96/patterns'
+import { avatarUrl } from '../../../../test-utils/avatar-url.ts'
 
 export const taskSchema = defineRecordDialog({
   key: 'tasks',
@@ -127,9 +128,21 @@ export const taskSchema = defineRecordDialog({
 })
 
 export const taskAssignees = [
-  { fallback: 'MP', label: 'Marina Peres', value: 'marina' },
-  { fallback: 'JR', label: 'Jonas Ribeiro', value: 'jonas' },
-  { fallback: 'EN', label: 'Emílio Novaes', value: 'emilio' },
+  {
+    imageUrl: avatarUrl('Marina Peres'),
+    label: 'Marina Peres',
+    value: 'marina',
+  },
+  {
+    imageUrl: avatarUrl('Jonas Ribeiro'),
+    label: 'Jonas Ribeiro',
+    value: 'jonas',
+  },
+  {
+    imageUrl: avatarUrl('Emílio Novaes'),
+    label: 'Emílio Novaes',
+    value: 'emilio',
+  },
 ]
 
 export const taskProjects = [
