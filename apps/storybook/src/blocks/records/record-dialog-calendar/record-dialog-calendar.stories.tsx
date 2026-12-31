@@ -13,6 +13,7 @@ import {
 
 /** The dialog that creates an event of the calendar. */
 const meta = preview.meta({
+  args: { variant: 'plain' },
   component: RecordDialogForm,
   parameters: { controls: { disable: true }, layout: 'padded' },
   tags: ['!autodocs'],

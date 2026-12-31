@@ -7,7 +7,7 @@ import { type ReactNode, useRef } from 'react'
 import { skeletonKeys } from '../../layout-shared/lib/skeleton-keys'
 import type { CollectionRecords } from '../../layout-shared/types/collection-records'
 import type { CollectionViewStatusProps } from '../../layout-shared/types/view-status'
-import { usePinnedCards } from '../hooks/use-pinned-cards'
+import { usePinnedArea } from '../hooks/use-pinned-area'
 import {
   GalleryRowSkeleton,
   type GalleryRowSkeletonAnatomy,
@@ -26,8 +26,8 @@ const pageRowsClassName = {
   12: 'grid-rows-[repeat(12,minmax(13rem,auto))] sm:grid-rows-[repeat(6,minmax(13rem,auto))] lg:grid-rows-[repeat(4,minmax(13rem,auto))]',
 } as const satisfies Record<GalleryPageSize, string>
 
-const pinnedCardClassName =
-  'relative grid min-w-0 data-fixed:sticky data-fixed:z-20 data-fixed:before:pointer-events-none data-fixed:before:absolute data-fixed:before:-inset-x-1.5 data-fixed:before:-top-3 data-fixed:before:-bottom-3 data-fixed:before:-z-10 data-fixed:before:bg-background'
+const pinnedAreaClassName =
+  'pb-3 data-fixed:sticky data-fixed:top-0 data-fixed:z-20 data-fixed:bg-background'
 
 /** Props of `GalleryView`. */
 export interface GalleryViewProps<
@@ -39,13 +39,15 @@ export interface GalleryViewProps<
   columns?: 3 | 4
   /** Size of the page the consumer passes. Reserves the height of a full page and sets the skeleton count while loading; it does not paginate. */
   pageSize?: GalleryPageSize
-  /** Whether a record is pinned: its card comes first and stays in place while the others scroll under it. */
+  /** Whether a record is pinned: it leaves the grid for an area of its own above it, which stays in place while the others scroll under it. */
   getRecordPinned?: (record: TRecord) => boolean
+  /** Renders one pinned record, in the columns of the grid; without it a pinned record is drawn by `renderRecord`. */
+  renderPinnedRecord?: (record: TRecord) => ReactNode
   /** Renders the card of one record. */
   renderRecord: (record: TRecord) => ReactNode
 }
 
-/** Responsive grid of cards (one column, two from `sm`, `columns` from `lg`) over one collection, with loading and empty states. Pinned cards come first and stay in place while the others scroll. Never groups, sorts or paginates. */
+/** Responsive grid of cards (one column, two from `sm`, `columns` from `lg`) over one collection, with loading and empty states. Pinned records take an area of their own above the grid and stay in place while the others scroll. Never groups, sorts or paginates. */
 export function GalleryView<TRecord>({
   collection,
   columns = 3,
@@ -57,72 +59,80 @@ export function GalleryView<TRecord>({
   loadingLabel,
   pageSize,
   renderRecord,
+  renderPinnedRecord = renderRecord,
 }: GalleryViewProps<TRecord>) {
   const { viewStatus: viewStatusLabels } = useVocabulary()
   const emptyMessage = emptyMessageProp ?? viewStatusLabels.empty
-  const gridRef = useRef<HTMLDivElement>(null)
+  const pinnedAreaRef = useRef<HTMLDivElement>(null)
   const pinned: TRecord[] = []
   const rest: TRecord[] = []
   for (const record of collection.records) {
     ;(getRecordPinned?.(record) ? pinned : rest).push(record)
   }
-  usePinnedCards(gridRef, loading ? 0 : pinned.length)
+  const hasPinned = !loading && pinned.length > 0
+  usePinnedArea(pinnedAreaRef, hasPinned)
 
   return (
     <GalleryScrollArea>
-      <div
-        aria-busy={loading ? 'true' : undefined}
-        className={cn(
-          galleryGridClassName[columns],
-          pageSize && (loading || collection.records.length > 0)
-            ? [
-                pageRowsClassName[pageSize],
-                columns === 4 &&
-                  pageSize === 12 &&
-                  'lg:grid-rows-[repeat(3,minmax(13rem,auto))]',
-              ]
-            : undefined,
-        )}
-        data-columns={columns}
-        data-page-size={pageSize}
-        data-slot="gallery-view"
-        ref={gridRef}
-      >
-        {loading ? (
-          skeletonKeys('gallery-loading', pageSize ?? loadingCount).map(
-            (skeletonKey) => (
-              <GalleryRowSkeleton
-                key={skeletonKey}
-                {...loadingAnatomy}
-                {...(loadingLabel ? { label: loadingLabel } : {})}
-              />
-            ),
-          )
-        ) : collection.records.length ? (
-          <>
-            {pinned.map((record) => (
-              <div
-                className={pinnedCardClassName}
-                data-slot="gallery-pinned-card"
-                key={collection.getKey(record)}
-              >
-                <GalleryViewItem record={record} renderRecord={renderRecord} />
-              </div>
-            ))}
-            {rest.map((record) => (
+      {hasPinned ? (
+        <div
+          className={cn(galleryGridClassName[columns], pinnedAreaClassName)}
+          data-slot="gallery-pinned-area"
+          ref={pinnedAreaRef}
+        >
+          {pinned.map((record) => (
+            <GalleryViewItem
+              key={collection.getKey(record)}
+              record={record}
+              renderRecord={renderPinnedRecord}
+            />
+          ))}
+        </div>
+      ) : null}
+      {hasPinned && rest.length === 0 ? null : (
+        <div
+          aria-busy={loading ? 'true' : undefined}
+          className={cn(
+            galleryGridClassName[columns],
+            hasPinned && 'pt-0',
+            pageSize && !hasPinned && (loading || rest.length > 0)
+              ? [
+                  pageRowsClassName[pageSize],
+                  columns === 4 &&
+                    pageSize === 12 &&
+                    'lg:grid-rows-[repeat(3,minmax(13rem,auto))]',
+                ]
+              : undefined,
+          )}
+          data-columns={columns}
+          data-page-size={pageSize}
+          data-slot="gallery-view"
+        >
+          {loading ? (
+            skeletonKeys('gallery-loading', pageSize ?? loadingCount).map(
+              (skeletonKey) => (
+                <GalleryRowSkeleton
+                  key={skeletonKey}
+                  {...loadingAnatomy}
+                  {...(loadingLabel ? { label: loadingLabel } : {})}
+                />
+              ),
+            )
+          ) : rest.length ? (
+            rest.map((record) => (
               <GalleryViewItem
-                record={record}
                 key={collection.getKey(record)}
+                record={record}
                 renderRecord={renderRecord}
               />
-            ))}
-          </>
-        ) : (
-          <Empty className="col-span-full">
-            <EmptyDescription>{emptyMessage}</EmptyDescription>
-          </Empty>
-        )}
-      </div>
+            ))
+          ) : (
+            <Empty className="col-span-full">
+              <EmptyDescription>{emptyMessage}</EmptyDescription>
+            </Empty>
+          )}
+        </div>
+      )}
     </GalleryScrollArea>
   )
 }

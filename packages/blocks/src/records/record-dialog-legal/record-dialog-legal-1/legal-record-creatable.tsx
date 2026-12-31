@@ -84,7 +84,11 @@ export function LegalRecordCreatable({
       <ComboboxTrigger
         aria-label={value ? `${ariaLabel}: ${value}` : ariaLabel}
         render={
-          <PropertySurface muted={!value} render={<button type="button" />} />
+          <PropertySurface
+            muted={!value}
+            render={<button type="button" />}
+            variant="plain"
+          />
         }
       >
         <Icon aria-hidden className="size-3.5" />

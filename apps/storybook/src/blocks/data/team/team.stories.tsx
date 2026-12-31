@@ -31,6 +31,7 @@ import { cn } from '@tc96/utils'
 import { type ComponentType, useState } from 'react'
 import { fn } from 'storybook/test'
 import preview from '../../../../.storybook/preview'
+import { avatarUrl } from '../../../test-utils/avatar-url.ts'
 import {
   type CollectionRules,
   pageOfRecords,
@@ -292,6 +293,7 @@ function PersonCell({ record }: WorkloadCell) {
   return (
     <Stack align="center" className="min-w-0 gap-2.5" direction="row" gap="0">
       <Avatar aria-hidden="true">
+        <AvatarImage alt="" src={avatarUrl(record.name)} />
         <AvatarFallback>{getInitials(record.name)}</AvatarFallback>
       </Avatar>
       <Stack className="min-w-0" gap="0">

@@ -146,6 +146,8 @@ export interface CollectionLayoutOutletProps<
   ) => boolean | Promise<boolean>
   /** Renders one record in the gallery layout. */
   renderGalleryRecord?: (record: TRecord) => ReactNode
+  /** Renders one pinned record of the gallery, as a compact row of the list above the cards; without it a pinned record is a card. */
+  renderPinnedRecord?: (record: TRecord) => ReactNode
   /** Renders one card in the kanban layout. */
   renderKanbanRecord?: (record: TRecord) => ReactNode
   /** Renders one row in the list layout. */
@@ -221,6 +223,7 @@ function CollectionLayout<TRecord extends RowData>({
   renderGalleryRecord,
   renderKanbanRecord,
   renderListRecord,
+  renderPinnedRecord,
 }: Omit<CollectionLayoutOutletProps<TRecord>, 'fallback'>) {
   const { preferences: currentPreferences } = useCollectionPreferences()
   const definitionLabel = useCollectionLoadingLabel()
@@ -362,6 +365,7 @@ function CollectionLayout<TRecord extends RowData>({
       <GalleryView
         collection={collection}
         renderRecord={renderGalleryRecord}
+        renderPinnedRecord={renderPinnedRecord}
         {...gallery}
         emptyMessage={gallery?.emptyMessage ?? emptyMessage}
         {...labelProp(gallery?.loadingLabel)}

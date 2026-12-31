@@ -45,6 +45,7 @@ import {
   CollectionListFields,
   collectionListColumns,
 } from '../../components/collection-list-fields'
+import { CollectionListRow } from '../collection-record/collection-list-row'
 import {
   collectionMarkIcons,
   collectionMarksOf,
@@ -808,9 +809,13 @@ export function Collection<
             renderCell={cellOf(record)}
           />
         ),
-      list: (record: CollectionRow<D>, rowMenu: ReactNode) => (
+      list: (
+        record: CollectionRow<D>,
+        rowMenu: ReactNode,
+        fields = shownListFields,
+      ) => (
         <CollectionListFields
-          fields={shownListFields}
+          fields={fields}
           renderCell={cellOf(record)}
           rowMenu={rowMenuOf === undefined ? undefined : rowMenu}
         />
@@ -874,7 +879,7 @@ export function Collection<
     const renderWith =
       (
         Part: CollectionRecordRenderer<D, TOptions>,
-        layout: 'calendar' | 'gallery' | 'kanban' | 'list',
+        layout: 'calendar' | 'gallery' | 'kanban' | 'list' | 'pinned',
       ) =>
       (
         record: CollectionRow<D>,
@@ -883,12 +888,18 @@ export function Collection<
         const id = String(recordField(record, keyField))
         const label = String(recordField(record, labelField))
         const rowMenu = rowMenuOf?.(record) ?? null
-        const selects = layout !== 'gallery' && Boolean(definition.selection)
+        const selects =
+          layout !== 'gallery' &&
+          layout !== 'pinned' &&
+          Boolean(definition.selection)
         return (
           <Part
             {...(segment === undefined ? {} : { segment })}
             {...(layout === 'list' || layout === 'kanban'
               ? { fields: fieldsOf[layout](record, rowMenu) }
+              : {})}
+            {...(layout === 'pinned'
+              ? { fields: fieldsOf.list(record, rowMenu, []) }
               : {})}
             {...(reportsActions &&
             isAllowedBy(definition.record.openWhen, record)
@@ -926,12 +937,26 @@ export function Collection<
       }
     const calendarPart = recordParts?.calendar as
       CollectionRecordRenderer<D, TOptions> | undefined
+    const drawPinned =
+      pin === undefined
+        ? undefined
+        : renderWith(recordParts?.list ?? CollectionListRow, 'pinned')
     return {
       calendar: calendarPart && renderWith(calendarPart, 'calendar'),
       gallery:
         recordParts?.gallery && renderWith(recordParts.gallery, 'gallery'),
       kanban: recordParts?.kanban && renderWith(recordParts.kanban, 'kanban'),
       list: recordParts?.list && renderWith(recordParts.list, 'list'),
+      pinned:
+        drawPinned &&
+        ((record: CollectionRow<D>) => (
+          <div
+            className="grid min-w-0 content-center rounded-md border bg-background p-1 [&_[data-slot=data-list-row-body]]:min-w-0"
+            data-slot="collection-pinned-record"
+          >
+            {drawPinned(record)}
+          </div>
+        )),
     }
   }, [
     columnIconOf,
@@ -951,6 +976,7 @@ export function Collection<
     marksOf,
     onScreenIds,
     options,
+    pin,
     recordParts,
     report,
     reportsActions,
@@ -1411,6 +1437,7 @@ export function Collection<
                     renderGalleryRecord={renderers.gallery}
                     renderKanbanRecord={renderers.kanban}
                     renderListRecord={renderers.list}
+                    renderPinnedRecord={renderers.pinned}
                   />
                 </CollectionCellContext>
                 {drawnLayout === 'datatable' ||

@@ -25,6 +25,7 @@ const meta = preview.meta({
     onOpenChange: fn(),
     open: true,
     titleAncestor: 'Acme',
+    variant: 'plain',
   },
   component: RecordDialogForm,
   parameters: { controls: { disable: true }, layout: 'padded' },

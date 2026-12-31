@@ -5,6 +5,7 @@ import { leadOwners, leadSchema } from './fixtures/record-dialog-leads-1.ts'
 
 /** The dialog that creates a lead of the sales funnel. */
 const meta = preview.meta({
+  args: { variant: 'plain' },
   component: RecordDialogForm,
   parameters: { controls: { disable: true }, layout: 'padded' },
   tags: ['!autodocs'],

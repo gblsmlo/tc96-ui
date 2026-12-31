@@ -3,19 +3,28 @@ import type {
   RecordDialogLegal1Option,
   RecordDialogLegal1Person,
 } from '@tc96/blocks/records/record-dialog'
+import { avatarUrl } from '../../../test-utils/avatar-url.ts'
 
 export const recordDialogLegal1HeldNumber = '1000890-67.2024.5.02.0011'
 
 export const recordDialogLegal1Clients: readonly RecordDialogLegal1Person[] = [
-  { fallback: 'AL', label: 'Ada Lovelace', value: 'ada' },
-  { fallback: 'GH', label: 'Grace Hopper', value: 'grace' },
-  { fallback: 'KJ', label: 'Katherine Johnson', value: 'katherine' },
+  { imageUrl: avatarUrl('Ada Lovelace'), label: 'Ada Lovelace', value: 'ada' },
+  {
+    imageUrl: avatarUrl('Grace Hopper'),
+    label: 'Grace Hopper',
+    value: 'grace',
+  },
+  {
+    imageUrl: avatarUrl('Katherine Johnson'),
+    label: 'Katherine Johnson',
+    value: 'katherine',
+  },
 ]
 
 export const recordDialogLegal1Owners: readonly RecordDialogLegal1Person[] = [
-  { fallback: 'AA', label: 'Admin Acme', value: 'admin' },
-  { fallback: 'AS', label: 'Ana Souza', value: 'ana' },
-  { fallback: 'BL', label: 'Bruno Lima', value: 'bruno' },
+  { imageUrl: avatarUrl('Admin Acme'), label: 'Admin Acme', value: 'admin' },
+  { imageUrl: avatarUrl('Ana Souza'), label: 'Ana Souza', value: 'ana' },
+  { imageUrl: avatarUrl('Bruno Lima'), label: 'Bruno Lima', value: 'bruno' },
 ]
 
 export const recordDialogLegal1Phases: readonly RecordDialogLegal1Option[] = [

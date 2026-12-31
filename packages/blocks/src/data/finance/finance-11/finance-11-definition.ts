@@ -30,13 +30,13 @@ export const finance11Definition = defineCollection({
   },
   layouts: {
     gallery: {
-      columns: 3,
+      columns: 4,
       loading: {
         action: true,
         density: 'medium',
         descriptionLines: 3,
         eyebrow: false,
-        footerSeparator: false,
+        footer: false,
       },
     },
     datatable: true,
@@ -99,9 +99,9 @@ export const finance11Definition = defineCollection({
   },
   create: {},
   pagination: true,
-  pageSizes: [10, 20, 50],
+  pageSizes: [12, 24, 48],
   savePreference: true,
-  defaults: { pageSize: 20 },
+  defaults: { pageSize: 12 },
   labels: {
     columns: columnLabels,
     sorts: {

@@ -40,7 +40,7 @@ export const cardsCollection = defineCollection({
   record: { type: collectionType<CreditCard>(), key: 'id', label: 'title' },
   layouts: {
     gallery: {
-      columns: 3,
+      columns: 4,
       loading: {
         action: true,
         density: 'compact',
@@ -101,9 +101,9 @@ export const cardsCollection = defineCollection({
   },
   create: {},
   pagination: true,
-  pageSizes: [10, 20, 50],
+  pageSizes: [12, 24, 48],
   savePreference: true,
-  defaults: { pageSize: 20, sort: { id: 'title', direction: 'asc' } },
+  defaults: { pageSize: 12, sort: { id: 'title', direction: 'asc' } },
   labels: finance8Texts.labels,
   texts: finance8Texts.texts,
 })

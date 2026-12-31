@@ -22,9 +22,11 @@ import {
   PersonProperty,
   ProgressRing,
   SelectProperty,
+  CollectionListRow,
+  DataListRowField,
 } from '@tc96/patterns'
 import type { CollectionDefinition } from '@tc96/patterns/collection/core'
-import { Avatar, AvatarFallback } from '@tc96/primitives/avatar'
+import { Avatar, AvatarFallback, AvatarImage } from '@tc96/primitives/avatar'
 import { Button } from '@tc96/primitives/button'
 import {
   Card,
@@ -41,6 +43,7 @@ import { Text } from '@tc96/primitives/text'
 import { type ComponentType, useState } from 'react'
 import { fn } from 'storybook/test'
 import preview from '../../../../.storybook/preview'
+import { avatarUrl } from '../../../test-utils/avatar-url.ts'
 import {
   applyRecordsAction,
   type CollectionRules,
@@ -66,6 +69,7 @@ function AgentNameCell({ record }: AgentCell) {
   return (
     <Stack align="center" className="min-w-0" direction="row" gap="3">
       <Avatar aria-hidden="true">
+        <AvatarImage alt="" src={avatarUrl(record.name)} />
         <AvatarFallback>{getInitials(record.name)}</AvatarFallback>
       </Avatar>
       <Stack className="min-w-0 gap-0.5" gap="0">
@@ -247,6 +251,59 @@ function MyAgentLastConversationCell({
   )
 }
 
+function StartConversation({
+  iconOnly = false,
+  record,
+  report,
+  texts,
+}: Pick<
+  CollectionRecordProps<typeof agents2Collection>,
+  'record' | 'report' | 'texts'
+> & { iconOnly?: boolean }) {
+  return (
+    <Button
+      aria-label={texts.startConversationWith.replace('{label}', record.name)}
+      onClick={() =>
+        report({
+          event: 'startConversation',
+          payload: record.id,
+          type: 'event',
+        })
+      }
+      size={iconOnly ? 'icon-sm' : 'sm'}
+      variant="outline"
+    >
+      <ChatCircleIcon aria-hidden="true" />
+      {iconOnly ? null : (
+        <span className="max-sm:hidden">{texts.startConversation}</span>
+      )}
+    </Button>
+  )
+}
+
+function MyAgentRow(props: CollectionRecordProps<typeof agents2Collection>) {
+  const { fields, record } = props
+  return (
+    <CollectionListRow
+      {...props}
+      fields={
+        <>
+          <DataListRowField always>
+            <StartConversation {...props} iconOnly />
+          </DataListRowField>
+          {fields}
+        </>
+      }
+      leading={
+        <Avatar aria-hidden="true" size="sm">
+          <AvatarImage alt="" src={avatarUrl(record.name)} />
+          <AvatarFallback>{getInitials(record.name)}</AvatarFallback>
+        </Avatar>
+      }
+    />
+  )
+}
+
 function MyAgentCard({
   labels,
   locale,
@@ -267,6 +324,7 @@ function MyAgentCard({
       <CardHeader>
         <Stack align="center" className="min-w-0" direction="row" gap="3">
           <Avatar aria-hidden="true" size="lg">
+            <AvatarImage alt="" src={avatarUrl(name)} />
             <AvatarFallback>{getInitials(name)}</AvatarFallback>
           </Avatar>
           <Stack className="min-w-0" gap="1">
@@ -318,21 +376,7 @@ function MyAgentCard({
       </CardPanel>
       <CardFooter className="flex-wrap justify-between gap-3">
         <MyAgentStatusCell labels={labels} record={record} />
-        <Button
-          aria-label={texts.startConversationWith.replace('{label}', name)}
-          onClick={() =>
-            report({
-              event: 'startConversation',
-              payload: record.id,
-              type: 'event',
-            })
-          }
-          size="sm"
-          variant="outline"
-        >
-          <ChatCircleIcon aria-hidden="true" />
-          {texts.startConversation}
-        </Button>
+        <StartConversation record={record} report={report} texts={texts} />
       </CardFooter>
     </Card>
   )
@@ -358,7 +402,7 @@ const agents2Parts = defineCollectionParts(agents2Collection, {
     shared: UsersIcon,
     status: propertyIcons.status,
   },
-  records: { gallery: MyAgentCard },
+  records: { gallery: MyAgentCard, list: MyAgentRow },
 })
 
 function useAgentRecords<

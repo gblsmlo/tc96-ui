@@ -67,10 +67,10 @@ export const documents1Collection = defineCollection({
   },
   events: { upload: collectionType<readonly File[]>() },
   pagination: true,
-  pageSizes: [10, 20, 50],
+  pageSizes: [12, 24, 48],
   selection: true,
   savePreference: true,
-  defaults: { pageSize: 20, sort: { id: 'newest', direction: 'desc' } },
+  defaults: { pageSize: 12, sort: { id: 'newest', direction: 'desc' } },
   labels: documents1Texts.labels,
   texts: documents1Texts.texts,
 })

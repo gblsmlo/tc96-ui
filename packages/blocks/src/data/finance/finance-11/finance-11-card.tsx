@@ -3,7 +3,6 @@ import {
   Card,
   CardAction,
   CardDescription,
-  CardFooter,
   CardHeader,
   CardPanel,
   CardTitle,
@@ -19,7 +18,7 @@ import {
 } from './finance-11-cells'
 import type { finance11Definition } from './finance-11-definition'
 
-/** A goal as a gallery card: its name, whose it is and the row menu, the meter of what is saved with its numbers, what is left, the amount a month and the date, and the state at the foot. A column hidden in the display menu leaves the card too. */
+/** A goal as a gallery card: its name, whose it is, the state beside the row menu, the meter of what is saved with its numbers, what is left, the amount a month and the date. A column hidden in the display menu leaves the card too. */
 export const SavingsGoalCard: CollectionRecordRenderer<
   typeof finance11Definition,
   FinancePartsOptions
@@ -45,22 +44,29 @@ export const SavingsGoalCard: CollectionRecordRenderer<
           {record.canOpen ? (
             <button
               aria-label={texts.openRecord.replace('{label}', record.title)}
-              className="block max-w-full truncate rounded-sm text-start outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="line-clamp-2 max-w-full rounded-sm text-start outline-none focus-visible:ring-2 focus-visible:ring-ring"
               onClick={() => report({ id: record.id, type: 'open' })}
               type="button"
             >
               {record.title}
             </button>
           ) : (
-            <span className="block truncate">{record.title}</span>
+            <span className="line-clamp-2">{record.title}</span>
           )}
         </CardTitle>
         {shown('owner') ? (
-          <CardDescription>
+          <CardDescription className="min-w-0">
             <SavingsGoalOwnerCell {...props} />
           </CardDescription>
         ) : null}
-        {rowMenu === null ? null : <CardAction>{rowMenu}</CardAction>}
+        {rowMenu === null && !shown('state') ? null : (
+          <CardAction>
+            <span className="flex items-center gap-2">
+              {shown('state') ? <SavingsGoalStateCell {...props} /> : null}
+              {rowMenu}
+            </span>
+          </CardAction>
+        )}
       </CardHeader>
       <CardPanel className="grid content-start gap-4">
         <SavingsGoalSavedCell {...props} />
@@ -80,11 +86,6 @@ export const SavingsGoalCard: CollectionRecordRenderer<
             ))}
         </dl>
       </CardPanel>
-      {shown('state') ? (
-        <CardFooter>
-          <SavingsGoalStateCell {...props} />
-        </CardFooter>
-      ) : null}
     </Card>
   )
 }

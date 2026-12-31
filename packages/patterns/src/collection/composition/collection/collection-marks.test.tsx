@@ -147,3 +147,40 @@ test('the favorites are picked in the view switcher', async () => {
     view: 'favorite',
   })
 })
+
+test('a pinned record of the gallery is a list row with its menu and no select box, and the others are cards', async () => {
+  const galleryDefinition = defineCollection({
+    ...definition,
+    key: 'gallery-marks',
+    layouts: { gallery: true },
+  })
+  const onAction = mock()
+  render(
+    <Collection
+      definition={galleryDefinition}
+      locale="en"
+      onAction={onAction}
+      parts={defineCollectionParts(galleryDefinition, {
+        cells: { name: ({ record }) => record.name },
+        records: {
+          gallery: ({ record }) => <section aria-label={record.name} />,
+        },
+      })}
+      records={records}
+    />,
+  )
+
+  const row = await screen.findByRole('article')
+  expect(row.dataset.slot).toBe('data-list-row')
+  expect(within(row).getByText('Marked')).toBeDefined()
+  expect(within(row).queryByRole('checkbox')).toBeNull()
+  expect(screen.queryByRole('region', { name: 'Marked' })).toBeNull()
+  expect(screen.getByRole('region', { name: 'Plain' })).toBeDefined()
+
+  fireEvent.click(within(row).getByRole('button', { name: /Actions/ }))
+  fireEvent.click(await screen.findByRole('menuitem', { name: 'Unpin' }))
+  expect(onAction.mock.calls.at(-1)?.[0]).toMatchObject({
+    action: 'unpin',
+    ids: ['t2'],
+  })
+})

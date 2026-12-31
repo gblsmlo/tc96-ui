@@ -15,6 +15,7 @@ import {
   AvatarFallback,
   AvatarGroup,
   AvatarGroupCount,
+  AvatarImage,
 } from '@tc96/primitives/avatar'
 import { propertyIcons } from '@tc96/primitives/lib/vocabulary'
 import { Stack } from '@tc96/primitives/stack'
@@ -23,6 +24,7 @@ import { cn } from '@tc96/utils'
 import { useState } from 'react'
 import { fn } from 'storybook/test'
 import preview from '../../../../.storybook/preview'
+import { avatarUrl } from '../../../test-utils/avatar-url.ts'
 import { pageOfRecords } from '../shared/collection-records.ts'
 import {
   runtimeCatalogs,
@@ -76,6 +78,7 @@ function AgentsCell({ record, texts }: RuntimeCell) {
           role="img"
           title={agent.label}
         >
+          <AvatarImage alt="" src={avatarUrl(agent.label)} />
           <AvatarFallback>{resolveInitials(agent)}</AvatarFallback>
         </Avatar>
       ))}

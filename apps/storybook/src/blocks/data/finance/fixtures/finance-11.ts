@@ -1,6 +1,7 @@
 import { finance11Texts } from '@tc96/locales/pt-BR/blocks/data/finance'
 import { collectionType, defineCollection } from '@tc96/patterns'
 import type { CollectionRules } from '../../shared/collection-records.ts'
+import { avatarUrl } from '../../../../test-utils/avatar-url.ts'
 
 const goalStates = ['on_time', 'late', 'reached', 'paused'] as const
 
@@ -27,13 +28,13 @@ export const goalsCollection = defineCollection({
   record: { type: collectionType<SavingsGoal>(), key: 'id', label: 'title' },
   layouts: {
     gallery: {
-      columns: 3,
+      columns: 4,
       loading: {
         action: true,
         density: 'medium',
         descriptionLines: 3,
         eyebrow: false,
-        footerSeparator: false,
+        footer: false,
       },
     },
     datatable: true,
@@ -83,9 +84,9 @@ export const goalsCollection = defineCollection({
   },
   create: {},
   pagination: true,
-  pageSizes: [10, 20, 50],
+  pageSizes: [12, 24, 48],
   savePreference: true,
-  defaults: { pageSize: 20 },
+  defaults: { pageSize: 12 },
   labels: finance11Texts.labels,
   texts: finance11Texts.texts,
 })
@@ -110,8 +111,16 @@ export const goalCatalogs = {
 }
 
 export const goalPersonOptions = [
-  { label: 'Helena Prado', value: 'helena' },
-  { label: 'Rafael Antunes', value: 'rafael' },
+  {
+    imageUrl: avatarUrl('Helena Prado'),
+    label: 'Helena Prado',
+    value: 'helena',
+  },
+  {
+    imageUrl: avatarUrl('Rafael Antunes'),
+    label: 'Rafael Antunes',
+    value: 'rafael',
+  },
 ]
 
 const goal = (

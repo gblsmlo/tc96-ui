@@ -52,6 +52,7 @@ export function PublicationDialog({
 
   return (
     <RecordDialogForm
+      variant="plain"
       onCreate={() => {
         if (canDecide && shown) onDecide(shown.id, 'deadline')
       }}

@@ -33,6 +33,7 @@ export function RecordDialogCampaigns2<
 
   return (
     <RecordDialogForm
+      variant="plain"
       {...props}
       layout="row"
       locale={locale}

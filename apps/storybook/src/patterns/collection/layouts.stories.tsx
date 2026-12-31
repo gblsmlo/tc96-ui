@@ -289,7 +289,7 @@ export const List = meta.story({
   args: { defaultState: { layout: 'list' } },
 })
 
-/** Records as cards in a grid. A pinned card stays in place while the others scroll. */
+/** Records as cards in a grid. A pinned record is a compact list row above the cards and stays in place while they scroll. */
 export const Gallery = meta.story({
   args: { defaultState: { layout: 'gallery', pageSize: 50 } },
 })

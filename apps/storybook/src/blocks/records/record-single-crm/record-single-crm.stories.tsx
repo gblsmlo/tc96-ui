@@ -122,6 +122,7 @@ import {
   companyIcons,
   companyNotes,
   companyOpportunitiesItems,
+  companyImageUrl,
   companyOptions,
   companyPeopleItems,
   companyPeopleSchema,
@@ -954,6 +955,7 @@ export const RecordSingleCrm2 = meta.story({
         <RecordHeading
           avatar={
             <Avatar aria-hidden="true" size="xl">
+              <AvatarImage alt="" src={companyImageUrl} />
               <AvatarFallback>{getInitials(companyTitle)}</AvatarFallback>
             </Avatar>
           }

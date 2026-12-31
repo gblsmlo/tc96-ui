@@ -1,3 +1,4 @@
+import { StatusBadge } from '@tc96/patterns/status-badge/components/status-badge'
 import {
   ArchiveIcon,
   BoxArrowUpIcon,
@@ -11,7 +12,6 @@ import {
   defineCollectionParts,
 } from '@tc96/patterns/collection/parts'
 import { StatList } from '@tc96/patterns/widgets/shared/stat-list'
-import { Badge } from '@tc96/primitives/badge'
 import { directionAppearance } from '@tc96/primitives/lib/vocabulary'
 import { FinanceAccountMark } from '../shared/finance-accounts'
 import {
@@ -39,9 +39,9 @@ function AccountTitleCell({ record, texts }: AccountCell) {
       <FinanceAccountMark texts={texts} type={record.type} />
       <span className="min-w-0 truncate font-medium">{record.title}</span>
       {record.archived ? (
-        <Badge className="shrink-0" variant="secondary">
+        <StatusBadge className="shrink-0" status="warning">
           {texts.archived}
-        </Badge>
+        </StatusBadge>
       ) : null}
     </span>
   )

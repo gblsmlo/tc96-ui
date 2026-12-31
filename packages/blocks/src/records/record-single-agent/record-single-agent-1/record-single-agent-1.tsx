@@ -128,7 +128,7 @@ export function RecordSingleAgent1({
         </>
       }
     >
-      <RecordProperties {...properties} labelIcons={false} variant="badge" />
+      <RecordProperties {...properties} labelIcons={false} variant="plain" />
       <Separator />
       {pending ? <Skeleton className="h-16 w-full" /> : null}
       {description && !pending ? (
