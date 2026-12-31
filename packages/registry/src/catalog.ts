@@ -55,20 +55,6 @@ export const blockCatalog = {
     description:
       'One row per release, with its date and a badge per kind of change.',
   },
-  'content-editor-1': {
-    category: 'application',
-    title: 'Content Editor',
-    description:
-      'A plain document page with a fixed toolbar, counts, shortcuts and a view-only mode.',
-    domain: 'documents',
-  },
-  'content-editor-2': {
-    category: 'application',
-    title: 'Wiki Page Editor',
-    description:
-      'A page with a slash menu, mentions, tables, a heading outline and page settings.',
-    domain: 'documents',
-  },
   'content-editor-3': {
     category: 'application',
     title: 'Contract Review Editor',

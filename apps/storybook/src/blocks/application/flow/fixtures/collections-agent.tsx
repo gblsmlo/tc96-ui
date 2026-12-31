@@ -1,19 +1,18 @@
 import type {
-  AssistantSuggestion,
   FlowConnection,
   FlowLogEntry,
   FlowStep,
   FlowStepStats,
   FlowStepType,
-} from '@tc96/blocks/application/flow/flow-2'
-import { flowStepNodeSize, tidyTree } from '@tc96/patterns/flow/canvas/core'
-import anthropic from '@thesvg/icons/anthropic'
-import clickup from '@thesvg/icons/clickup'
-import neon from '@thesvg/icons/neon'
-import resend from '@thesvg/icons/resend'
-import stripe from '@thesvg/icons/stripe'
+} from '@tc96/patterns'
 import type { ReactNode } from 'react'
-import { brand } from './brand'
+import {
+  anthropicLogo,
+  clickupLogo,
+  neonLogo,
+  resendLogo,
+  stripeLogo,
+} from './logos.ts'
 
 export const collectionsStepTypes: FlowStepType[] = [
   {
@@ -54,21 +53,35 @@ export const collectionsStepTypes: FlowStepType[] = [
 ]
 
 export const collectionsIcons: Record<string, ReactNode> = {
-  customer: brand(neon),
-  decide: brand(anthropic, true),
-  email: brand(resend, true),
-  invoice: brand(stripe),
-  schedule: brand(clickup),
+  customer: <img alt="" className="size-4" draggable={false} src={neonLogo} />,
+  decide: (
+    <img
+      alt=""
+      className="size-4 invert dark:invert-0"
+      draggable={false}
+      src={anthropicLogo}
+    />
+  ),
+  email: (
+    <img
+      alt=""
+      className="size-4 invert dark:invert-0"
+      draggable={false}
+      src={resendLogo}
+    />
+  ),
+  invoice: <img alt="" className="size-4" draggable={false} src={stripeLogo} />,
+  schedule: (
+    <img alt="" className="size-4" draggable={false} src={clickupLogo} />
+  ),
 }
 
-const tokens = ['1.842 tokens', 'US$ 0,031']
-
-const rawSteps: FlowStep[] = [
+export const collectionsSteps: FlowStep[] = [
   {
     description: 'Webhook de cobrança',
     id: 'invoice',
     name: 'Fatura vencida',
-    position: { x: 0, y: 0 },
+    position: { x: 304, y: 0 },
     run: { metrics: ['0,2s'], status: 'success' },
     type: 'invoice',
   },
@@ -76,7 +89,7 @@ const rawSteps: FlowStep[] = [
     description: 'Histórico de pagamentos',
     id: 'customer',
     name: 'Consultar cliente',
-    position: { x: 0, y: 0 },
+    position: { x: 304, y: 188 },
     run: { metrics: ['0,4s', '120 linhas'], status: 'success' },
     type: 'customer',
   },
@@ -84,15 +97,15 @@ const rawSteps: FlowStep[] = [
     description: 'Escolhe o tom da cobrança',
     id: 'decide',
     name: 'Decidir abordagem',
-    position: { x: 0, y: 0 },
-    run: { metrics: tokens, status: 'success' },
+    position: { x: 304, y: 376 },
+    run: { metrics: ['1.842 tokens', 'US$ 0,031'], status: 'success' },
     type: 'decide',
   },
   {
     description: 'Lembrete cordial',
     id: 'reminder',
     name: 'Enviar lembrete',
-    position: { x: 0, y: 0 },
+    position: { x: 0, y: 564 },
     run: { metrics: ['0,6s'], status: 'success' },
     type: 'email',
   },
@@ -100,7 +113,7 @@ const rawSteps: FlowStep[] = [
     description: 'Retorno em três dias',
     id: 'follow-up',
     name: 'Agendar retorno',
-    position: { x: 0, y: 0 },
+    position: { x: 304, y: 564 },
     run: { metrics: ['0,3s'], status: 'success' },
     type: 'schedule',
   },
@@ -108,7 +121,7 @@ const rawSteps: FlowStep[] = [
     description: 'Passa o caso para uma pessoa',
     id: 'dispute',
     name: 'Escalar contestação',
-    position: { x: 0, y: 0 },
+    position: { x: 608, y: 564 },
     run: { status: 'skipped' },
     type: 'email',
   },
@@ -144,12 +157,6 @@ export const collectionsConnections: FlowConnection[] = [
   },
 ]
 
-export const collectionsSteps: FlowStep[] = tidyTree(
-  rawSteps,
-  collectionsConnections,
-  { direction: 'vertical', gap: [48, 88], nodeSize: flowStepNodeSize },
-)
-
 export const collectionsLogs: FlowLogEntry[] = [
   {
     description: 'Aprovado: 1.842 tokens, US$ 0,031',
@@ -173,9 +180,3 @@ export const collectionsStats: Record<string, FlowStepStats> = {
   decide: { completed: 9, entered: 10 },
   reminder: { completed: 6, entered: 6 },
 }
-
-export const collectionsSuggestions: AssistantSuggestion[] = [
-  { id: 'why', label: 'Por que o passo de lembrete falhou?' },
-  { id: 'cost', label: 'Quanto custa cada execução?' },
-  { id: 'branch', label: 'Sugira um novo ramo' },
-]

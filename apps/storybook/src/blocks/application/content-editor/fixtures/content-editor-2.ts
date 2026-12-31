@@ -1,12 +1,22 @@
-import type { ContentEditor2Person } from '@tc96/blocks/application/content-editor/content-editor-2'
-import type { RichTextValue } from '@tc96/patterns/rich-text-editor'
+import {
+  ArrowsHorizontalIcon,
+  LockSimpleIcon,
+  TextAaIcon,
+} from '@phosphor-icons/react'
+import type { RichTextMention, RichTextValue } from '@tc96/patterns'
 
-export const people: ContentEditor2Person[] = [
-  { id: 'ana', name: 'Ana Souza', role: 'Líder de plantão' },
-  { id: 'bruno', name: 'Bruno Lima', role: 'Engenharia' },
-  { id: 'carla', name: 'Carla Prado', role: 'Suporte nível 2' },
-  { id: 'diego', name: 'Diego Alves', role: 'Segurança' },
+export const people: RichTextMention[] = [
+  { avatar: { fallback: 'AS' }, id: 'ana', label: 'Ana Souza' },
+  { avatar: { fallback: 'BL' }, id: 'bruno', label: 'Bruno Lima' },
+  { avatar: { fallback: 'CP' }, id: 'carla', label: 'Carla Prado' },
+  { avatar: { fallback: 'DA' }, id: 'diego', label: 'Diego Alves' },
 ]
+
+export const pageSettings = [
+  { icon: ArrowsHorizontalIcon, id: 'fullWidth', label: 'fullWidth' },
+  { icon: TextAaIcon, id: 'smallText', label: 'smallText' },
+  { icon: LockSimpleIcon, id: 'locked', label: 'lockPage' },
+] as const
 
 const text = (value: string) => ({ children: [{ text: value }], type: 'p' })
 
@@ -104,28 +114,4 @@ export const playbook: RichTextValue = [
     children: [{ text: 'Marque uma revisão em até três dias úteis.' }],
     type: 'p',
   },
-]
-
-export const shortPage: RichTextValue = [
-  { children: [{ text: 'Primeiro bloco' }], type: 'p' },
-  { children: [{ text: 'Segundo bloco' }], type: 'p' },
-  { children: [{ text: 'Terceiro bloco' }], type: 'p' },
-]
-
-export const tablePage: RichTextValue = [
-  { children: [{ text: 'Plantão' }], type: 'p' },
-  {
-    children: [
-      row('th', ['Turno', 'Pessoa']),
-      row('td', ['Manhã', 'Ana']),
-      row('td', ['Tarde', 'Bruno']),
-    ],
-    colSizes: [160, 200],
-    type: 'table',
-  },
-  { children: [{ text: 'Fim' }], type: 'p' },
-]
-
-export const emptyPage: RichTextValue = [
-  { children: [{ text: '' }], type: 'p' },
 ]

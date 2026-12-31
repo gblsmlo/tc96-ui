@@ -2468,23 +2468,6 @@
     "Changelog1Props",
     "Changelog1Release"
   ],
-  "block:content-editor-1": [
-    "ContentEditor1",
-    "ContentEditor1CopyFormat",
-    "ContentEditor1Labels",
-    "ContentEditor1MarkdownRule",
-    "ContentEditor1Props",
-    "ContentEditor1SaveState",
-    "ContentEditor1Shortcut"
-  ],
-  "block:content-editor-2": [
-    "ContentEditor2",
-    "ContentEditor2BlockKind",
-    "ContentEditor2Labels",
-    "ContentEditor2Person",
-    "ContentEditor2Props",
-    "ContentEditor2Settings"
-  ],
   "block:content-editor-3": [
     "ContentEditor3",
     "ContentEditor3Author",

@@ -203,14 +203,10 @@ A block you already installed keeps working: nothing in your repository changes.
 | `record-properties-notes` | `record-properties-documents-1` |
 | `record-properties-notes-1` | `record-properties-documents-1` |
 | `record-properties-projects` | `record-properties-projects-1` |
-| `rich-text-editor-1` | `content-editor-1` |
-| `rich-text-editor-2` | `content-editor-2` |
 | `rich-text-editor-3` | `content-editor-3` |
 | `rich-text-editor-4` | `content-editor-4` |
 | `rich-text-editor-5` | `content-editor-5` |
 | `tasks` | `tasks-1`, `tasks-2` |
-| `document-editor-1` | `content-editor-1` |
-| `document-editor-2` | `content-editor-2` |
 | `document-editor-3` | `content-editor-3` |
 | `document-editor-4` | `content-editor-4` |
 | `document-editor-5` | `content-editor-5` |
@@ -246,7 +242,7 @@ A block you already installed keeps working: nothing in your repository changes.
 - Every layout of a data block keeps its own grouping: a table with none has none again after the board. `state.groupBy` is the grouping of the layout on screen and `state.layoutGroupBy` keeps the others, so store both with the state.
 - The search of the data blocks reports `search` on submit and when emptied, not on every keystroke.
 - The page of one record is in the singular: `record-single-agents-1`, `-campaigns-1`, `-contacts-1`, `-contacts-2` and `-tasks-1` are `record-single-agent-1`, `-campaign-1`, `-contact-1`, `-contact-2` and `-task-1`. The component, its types, its labels and its schemas follow the name: `RecordSingleContacts1` is `RecordSingleContact1`. Nothing else changed.
-- `document-editor-1` to `-5` are `content-editor-1` to `-5`, in Application. The component, its types and its folder follow the name: `DocumentEditor1` is `ContentEditor1`, in `application/content-editor/content-editor-1`. Nothing else changed.
+- `document-editor-3` to `-5` are `content-editor-3` to `-5`, in Application. The component, its types and its folder follow the name: `DocumentEditor3` is `ContentEditor3`, in `application/content-editor/content-editor-3`. Nothing else changed.
 - `content-editor-4` has no replay button: `replay` left its labels and the `room` it takes. The room of `createLocalRoom` still has `replay()`.
 - An item with several new names was one block with several screens. Install the ones you use.
 - The component, its props type, the definition and the parts follow the new name: `Inventory`, `inventoryDefinition` and `inventoryParts` are `Inventory1`, `inventory1Definition` and `inventory1Parts` in `inventory-1`.
@@ -342,6 +338,7 @@ import { FinanceWidget1 } from '@tc96/blocks/finance/widget/finance-widget-1'
 - The 48 `settings-*` blocks left the catalog. A copy you installed keeps working. Their stories, under `Blocks/Settings`, compose each screen with `SettingsSection`, `SettingsFields`, `SettingsRow` and `SettingsCollapsed`.
 - Of the data blocks, those of Agents, Campaigns, Inbox, Inventory, Modules, Projects, Revenue, Runtimes, Support and Team left the catalog. A copy you installed keeps working. Their stories, under `Blocks/Data`, compose each screen with `Collection`: the definition, the cells and what the app does with the state.
 - `hero-1`, `hero-2`, `blog-section-1` and `blog-section-2` left the catalog. A copy you installed keeps working. Their stories, under `Blocks/Marketing`, compose the section with `Container`, `Grid`, `Stack` and `Text`.
+- `content-editor-1` and `content-editor-2` (`document-editor-1` and `-2`, `rich-text-editor-1` and `-2` before) left the catalog. A copy you installed keeps working. Their stories, under `Blocks/Application/Content Editor`, compose the page with the `rich-text-editor` pattern.
 - `CrmWidget4` takes `total`, the amount of the whole funnel, which it used to add up from the stages. To keep the same number, pass `stages.reduce((sum, stage) => sum + Math.max(0, stage.value), 0)`. The share of each stage, which only a screen reader heard, is gone.
 
 ## 14. One widget surface
