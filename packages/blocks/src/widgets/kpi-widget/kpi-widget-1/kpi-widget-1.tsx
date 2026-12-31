@@ -1,11 +1,9 @@
 import { useLocaleTag } from '@tc96/primitives/lib/locale'
 import { getInitials } from '@tc96/core/helpers/initials'
 import { List } from '@tc96/patterns/list/composition/list/list'
-import { StateSurface } from '@tc96/patterns/state-surface/composition/state-surface/state-surface'
 import { Amount } from '@tc96/patterns/widgets/shared/amount'
 import { TrendIndicator } from '@tc96/patterns/widgets/shared/trend-indicator'
 import { Widget } from '@tc96/patterns/widgets/shared/widget'
-import { widgetLoadState } from '../../shared/load-state'
 import { defaultKpiWidget1Labels } from './labels'
 import { KpiWidget1Skeleton } from './kpi-widget-1-skeleton'
 import type { KpiWidget1Metric, KpiWidget1Props } from './types'
@@ -22,7 +20,7 @@ function amountFormat(
   return { locale, style: 'decimal' as const }
 }
 
-/** List of business metrics in a `Widget`: one `List` row per metric with its value as an `Amount` and, when it has a `change`, a `TrendIndicator`. Composes `Widget`, `List`, `Amount`, `TrendIndicator` and `StateSurface`. It never fetches or formats on its own beyond the locale: the app passes prepared metrics. Loading, error and empty are its own; the precedence is `pending`, then `error`, then empty. */
+/** List of business metrics in a `Widget`: one `List` row per metric with its value as an `Amount` and, when it has a `change`, a `TrendIndicator`. Composes `Widget`, `List`, `Amount` and `TrendIndicator`. It never fetches or formats on its own beyond the locale: the app passes prepared metrics. `Widget` shows the states. */
 export function KpiWidget1({
   error,
   onRetry,
@@ -35,35 +33,22 @@ export function KpiWidget1({
 }: Readonly<KpiWidget1Props>) {
   const locale = useLocaleTag(localeProp)
   const labels = { ...defaultKpiWidget1Labels, ...labelsProp }
-  const loadState = widgetLoadState({
-    error,
-    labels,
-    onRetry,
-    pending,
-    skeleton: <KpiWidget1Skeleton label={labels.loading} />,
-  })
-
-  if (loadState)
-    return (
-      <Widget className={className} title={labels.title}>
-        {loadState}
-      </Widget>
-    )
-
-  if (metrics.length === 0) {
-    return (
-      <Widget className={className} title={labels.title}>
-        <StateSurface
-          description={labels.emptyDescription}
-          kind="empty"
-          title={labels.emptyTitle}
-        />
-      </Widget>
-    )
-  }
 
   return (
-    <Widget className={className} title={labels.title}>
+    <Widget
+      className={className}
+      empty={
+        metrics.length
+          ? undefined
+          : { description: labels.emptyDescription, title: labels.emptyTitle }
+      }
+      error={error}
+      labels={labels}
+      onRetry={onRetry}
+      pending={pending}
+      skeleton={<KpiWidget1Skeleton />}
+      title={labels.title}
+    >
       <ul aria-label={labels.title} className="grid list-none gap-2">
         {metrics.map((metric) => (
           <List

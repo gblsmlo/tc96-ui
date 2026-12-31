@@ -159,6 +159,44 @@ test.each(['card', 'frame'] as const)(
   },
 )
 
+test.each(['card', 'frame'] as const)(
+  'a pending %s widget keeps the title and the description, and covers its controls',
+  (variant) => {
+    const widget = (pending: boolean) => (
+      <Widget
+        action={<input aria-label="Period" />}
+        actions={[{ id: 'export', label: 'Export' }]}
+        actionsLabel="More actions"
+        description="Closed orders"
+        onActionSelect={mock()}
+        pending={pending}
+        title="Sales"
+        variant={variant}
+      />
+    )
+    const { container, rerender } = render(widget(false))
+    const cover = () =>
+      container.querySelector('[data-slot="widget-controls-skeleton"]')
+    const period = screen.getByRole('textbox', { name: 'Period' })
+    const menu = screen.getByRole('button', { name: 'More actions' })
+    fireEvent.change(period, { target: { value: '30d' } })
+    expect(period.closest('[inert]')).toBeNull()
+    expect(cover()).toBeNull()
+
+    rerender(widget(true))
+    expect(screen.getByText('Sales').closest('[inert]')).toBeNull()
+    expect(screen.getByText('Closed orders').closest('[inert]')).toBeNull()
+    expect(period.closest('[inert]')).not.toBeNull()
+    expect(menu.closest('[inert]')).not.toBeNull()
+    expect(cover()).not.toBeNull()
+
+    rerender(widget(false))
+    expect(screen.getByRole('textbox', { name: 'Period' })).toBe(period)
+    expect((period as HTMLInputElement).value).toBe('30d')
+    expect(period.closest('[inert]')).toBeNull()
+  },
+)
+
 test('a widget offers to retry only when it receives onRetry', () => {
   const onRetry = mock()
   const { rerender } = render(<Widget error title="Deals" />)
@@ -167,6 +205,64 @@ test('a widget offers to retry only when it receives onRetry', () => {
   rerender(<Widget error onRetry={onRetry} title="Deals" />)
   fireEvent.click(screen.getByRole('button', { name: 'Try again' }))
   expect(onRetry).toHaveBeenCalledTimes(1)
+})
+
+test('an empty widget shows a text, or a surface when it receives a title and a description', () => {
+  const { container, rerender } = render(
+    <Widget empty="No deals" title="Deals" />,
+  )
+  const surface = () => container.querySelector('[data-kind]')
+  expect(screen.getByText('No deals')).toBeTruthy()
+  expect(surface()).toBeNull()
+
+  const empty = { description: 'Create the first one.', title: 'No deals yet' }
+  rerender(
+    <Widget empty={empty} title="Deals">
+      Content
+    </Widget>,
+  )
+  expect(surface()?.getAttribute('data-kind')).toBe('empty')
+  expect(surface()?.getAttribute('role')).toBe('status')
+  expect(screen.getByText('No deals yet')).toBeTruthy()
+  expect(screen.getByText('Create the first one.')).toBeTruthy()
+  expect(screen.queryByText('Content')).toBeNull()
+
+  rerender(<Widget empty={{ ...empty, kind: 'no-result' }} title="Deals" />)
+  expect(surface()?.getAttribute('data-kind')).toBe('no-result')
+
+  rerender(<Widget empty={empty} error title="Deals" />)
+  expect(surface()?.getAttribute('data-kind')).toBe('error')
+})
+
+test('inlineState draws loading and error in a row, with no surface', () => {
+  const onRetry = mock()
+  const labels = {
+    errorDescription: 'Try later.',
+    errorTitle: 'No score loaded',
+    loading: 'Loading the score',
+  }
+  const props = { inlineState: true, labels, onRetry }
+  const { container, rerender } = render(
+    <Widget {...props} error pending skeleton={<span data-slot="shape" />} />,
+  )
+  expect(
+    screen
+      .getByRole('status', { name: 'Loading the score' })
+      .getAttribute('aria-busy'),
+  ).toBe('true')
+  expect(container.querySelector('[data-slot="shape"]')).not.toBeNull()
+  expect(screen.queryByRole('alert')).toBeNull()
+
+  rerender(<Widget {...props} error />)
+  expect(screen.getByRole('alert').textContent).toBe(
+    'No score loadedTry later.',
+  )
+  expect(container.querySelector('[data-kind]')).toBeNull()
+  fireEvent.click(screen.getByRole('button', { name: 'Try again' }))
+  expect(onRetry).toHaveBeenCalledTimes(1)
+
+  rerender(<Widget {...props} error onRetry={undefined} />)
+  expect(screen.queryByRole('button')).toBeNull()
 })
 
 test('a widget is named by its title, or by the state without one', () => {

@@ -71,7 +71,7 @@ const meta = preview.meta({
   title: 'Patterns/Widget/States',
 })
 
-/** The title stays while the data is on its way. */
+/** Only the title and the description stay while the data is on its way. */
 export const Loading = meta.story({ args: { pending: true } })
 
 /** The user can ask for the data again. */

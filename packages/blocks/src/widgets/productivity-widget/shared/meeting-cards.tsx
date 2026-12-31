@@ -2,7 +2,6 @@ import { VideoCameraIcon } from '@phosphor-icons/react'
 import { Badge } from '@tc96/primitives/badge'
 import { Button } from '@tc96/primitives/button'
 import { CardFooter } from '@tc96/primitives/card'
-import { StateSurface } from '@tc96/patterns/state-surface/composition/state-surface/state-surface'
 import {
   Widget,
   type WidgetVariant,
@@ -11,7 +10,6 @@ import { Separator } from '@tc96/primitives/separator'
 import { useId } from 'react'
 import { CardBadge } from '../../shared/card-badge'
 import { PeopleAvatars } from '../../shared/people-avatars'
-import { widgetLoadState } from '../../shared/load-state'
 import { MeetingsSkeleton } from './meetings-skeleton'
 import { defaultMeetingLabels } from './labels'
 import type { MeetingLabels, Meeting, MeetingsProps } from './types'
@@ -99,7 +97,7 @@ function MeetingCard({
   )
 }
 
-/** Grid of meeting cards, each a `Widget` in the `variant` the block picks; an empty list shows an empty state. It never fetches or sorts. */
+/** Grid of meeting cards, each a `Widget` in the `variant` the block picks; one `Widget` takes the place of the grid while it loads, fails or is empty. It never fetches or sorts. */
 export function MeetingCards({
   actions,
   className,
@@ -113,28 +111,23 @@ export function MeetingCards({
   variant,
 }: Readonly<MeetingsProps & { variant: WidgetVariant }>) {
   const labels = { ...defaultMeetingLabels, ...labelsProp }
-  const loadState = widgetLoadState({
-    error,
-    labels,
-    onRetry,
-    pending,
-    skeleton: <MeetingsSkeleton label={labels.loading} />,
-  })
 
-  if (loadState)
+  if (pending || error || meetings.length === 0)
     return (
-      <section aria-label={labels.title} className={className}>
-        {loadState}
-      </section>
-    )
-
-  if (meetings.length === 0)
-    return (
-      <StateSurface
+      <Widget
+        aria-label={labels.title}
         className={className}
-        description={labels.emptyDescription}
-        kind="empty"
-        title={labels.emptyTitle}
+        density="medium"
+        empty={{
+          description: labels.emptyDescription,
+          title: labels.emptyTitle,
+        }}
+        error={error}
+        labels={labels}
+        onRetry={onRetry}
+        pending={pending}
+        skeleton={<MeetingsSkeleton />}
+        variant={variant}
       />
     )
 

@@ -2,11 +2,13 @@ import {
   Amount,
   StatList,
   TrendIndicator,
+  Widget,
   WidgetPeriodToggle,
   type WidgetProps,
   widgetTextClassName,
   widgetValueClassName,
 } from '@tc96/patterns'
+import { Button } from '@tc96/primitives/button'
 import { Skeleton } from '@tc96/primitives/skeleton'
 import { type ReactElement, useState } from 'react'
 import { salesActions, salesRanges, salesStats } from './widget-fixtures.tsx'
@@ -29,6 +31,31 @@ function SalesRangeToggle(): ReactElement {
       options={salesRanges}
       value={range}
     />
+  )
+}
+
+export function ReloadingWidget({
+  onRetry,
+  ...props
+}: Readonly<WidgetProps>): ReactElement {
+  const [state, setState] = useState<'empty' | 'error' | 'pending'>('error')
+
+  return (
+    <div className="grid gap-4">
+      <Widget
+        {...props}
+        empty={state === 'empty' ? 'No sales yet' : undefined}
+        error={state === 'error'}
+        onRetry={() => {
+          onRetry?.()
+          setState('pending')
+        }}
+        pending={state === 'pending'}
+      />
+      <Button onClick={() => setState('empty')} variant="outline">
+        Finish loading
+      </Button>
+    </div>
   )
 }
 

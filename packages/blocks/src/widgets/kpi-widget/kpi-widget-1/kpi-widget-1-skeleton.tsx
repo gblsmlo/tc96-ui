@@ -1,15 +1,6 @@
-import { RowsSkeleton, WidgetSkeleton } from '../../shared/load-state'
+import { RowsSkeleton } from '../../shared/rows-skeleton'
 
-/** Loading placeholder of `KpiWidget1`, with `aria-busy`. */
-export function KpiWidget1Skeleton({
-  label,
-}: Readonly<{
-  /** Accessible name of the busy region. */
-  label: string
-}>) {
-  return (
-    <WidgetSkeleton label={label}>
-      <RowsSkeleton count={4} />
-    </WidgetSkeleton>
-  )
+/** Placeholder shapes of `KpiWidget1`, shown by its `Widget` while `pending`. */
+export function KpiWidget1Skeleton() {
+  return <RowsSkeleton count={4} />
 }

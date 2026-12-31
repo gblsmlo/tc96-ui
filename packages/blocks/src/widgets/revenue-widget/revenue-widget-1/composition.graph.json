@@ -33,10 +33,6 @@
     {
       "id": "Amount",
       "from": "@tc96/patterns"
-    },
-    {
-      "id": "StateSurface",
-      "from": "@tc96/patterns"
     }
   ],
   "edges": [
@@ -79,12 +75,6 @@
     {
       "parent": "RevenueWidget1",
       "child": "Amount",
-      "slot": "children",
-      "cardinality": "many"
-    },
-    {
-      "parent": "RevenueWidget1",
-      "child": "StateSurface",
       "slot": "children",
       "cardinality": "many"
     }

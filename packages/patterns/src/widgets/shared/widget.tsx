@@ -9,10 +9,11 @@ import {
   CardFrameTitle,
   CardPanel,
 } from '@tc96/primitives/card'
+import { Skeleton } from '@tc96/primitives/skeleton'
 import { cn } from '@tc96/utils'
 import type { ComponentProps, ReactElement, ReactNode } from 'react'
 import { useId } from 'react'
-import type { WidgetSurfaceTone } from '../types'
+import type { WidgetEmptySurface, WidgetSurfaceTone } from '../types'
 import { WidgetHeader } from './widget-header'
 import { type WidgetAction, WidgetMenu } from './widget-menu'
 import { widgetGapClassName, widgetTextClassName } from './widget-scale'
@@ -42,7 +43,7 @@ export interface WidgetLoadProps {
   error?: boolean
   /** Called by the retry button of the error state; without it there is no button. */
   onRetry?: () => void
-  /** Shows the skeleton in place of the content. */
+  /** Shows the skeleton in place of the content and of the header controls; the title and the description stay. */
   pending?: boolean
 }
 
@@ -57,8 +58,10 @@ export interface WidgetProps
   actionsLabel?: string
   /** Muted text under the title; needs `title`. */
   description?: ReactNode
-  /** Text shown in place of the content when there is nothing to list. */
-  empty?: ReactNode
+  /** Shown in place of the content when there is nothing to list: a text, or the title and description of a surface. */
+  empty?: ReactNode | WidgetEmptySurface
+  /** Draws the loading and error states in one row, for a widget with no room for a surface. Defaults to `false`. */
+  inlineState?: boolean
   /** Texts of the states; any key left out keeps its English default. */
   labels?: Partial<WidgetLoadLabels>
   /** Called with the id of the chosen action. */
@@ -72,6 +75,11 @@ export interface WidgetProps
   /** Defaults to `card`. */
   variant?: WidgetVariant
 }
+
+const isEmptySurface = (
+  empty: WidgetProps['empty'],
+): empty is WidgetEmptySurface =>
+  typeof empty === 'object' && empty !== null && 'title' in empty
 
 /**
  * The surface of a widget, with an optional header and one state at a time:
@@ -90,6 +98,7 @@ export function Widget({
   description,
   empty,
   error = false,
+  inlineState = false,
   labels: labelsProp,
   onActionSelect,
   onRetry,
@@ -125,9 +134,21 @@ export function Widget({
     ) : null
   const controls =
     action || menu ? (
-      <div className="flex items-center gap-1">
-        {action}
-        {menu}
+      <div className="relative">
+        <div
+          // Unmounting the controls would lose the state they hold, such as the chosen period.
+          className={cn('flex items-center gap-1', pending && 'invisible')}
+          inert={pending}
+        >
+          {action}
+          {menu}
+        </div>
+        {pending ? (
+          <Skeleton
+            className="absolute inset-0"
+            data-slot="widget-controls-skeleton"
+          />
+        ) : null}
       </div>
     ) : null
 
@@ -137,30 +158,47 @@ export function Widget({
         <output
           aria-busy="true"
           aria-label={labels.loading}
-          className="block"
+          className={
+            inlineState ? 'flex items-center justify-between gap-3' : 'block'
+          }
           data-slot="widget-skeleton"
         >
           {skeleton}
         </output>
       )
-    if (error)
+    if (error) {
+      const retry = onRetry ? (
+        <Button onClick={onRetry} size="sm" type="button" variant="outline">
+          {labels.retry}
+        </Button>
+      ) : undefined
+      if (inlineState)
+        return (
+          <div className="flex min-w-0 items-center justify-between gap-3">
+            <p className="min-w-0 text-sm" role="alert">
+              {labels.errorTitle}
+              <span className="block text-muted-foreground text-xs">
+                {labels.errorDescription}
+              </span>
+            </p>
+            {retry}
+          </div>
+        )
       return (
         <StateSurface
-          actions={
-            onRetry ? (
-              <Button
-                onClick={onRetry}
-                size="sm"
-                type="button"
-                variant="outline"
-              >
-                {labels.retry}
-              </Button>
-            ) : undefined
-          }
+          actions={retry}
           description={labels.errorDescription}
           kind="error"
           title={labels.errorTitle}
+        />
+      )
+    }
+    if (isEmptySurface(empty))
+      return (
+        <StateSurface
+          description={empty.description}
+          kind={empty.kind ?? 'empty'}
+          title={empty.title}
         />
       )
     if (empty !== undefined && empty !== null)

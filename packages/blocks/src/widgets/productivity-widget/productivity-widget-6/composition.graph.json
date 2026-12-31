@@ -29,10 +29,6 @@
     {
       "id": "Button",
       "from": "@tc96/primitives/button"
-    },
-    {
-      "id": "StateSurface",
-      "from": "@tc96/patterns"
     }
   ],
   "edges": [
@@ -69,12 +65,6 @@
     {
       "parent": "CardFooter",
       "child": "Button",
-      "slot": "children",
-      "cardinality": "one"
-    },
-    {
-      "parent": "ProductivityWidget6",
-      "child": "StateSurface",
       "slot": "children",
       "cardinality": "one"
     }
