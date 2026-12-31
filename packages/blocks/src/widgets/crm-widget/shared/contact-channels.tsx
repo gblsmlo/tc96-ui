@@ -1,12 +1,17 @@
+import {
+  EnvelopeSimpleIcon,
+  PhoneIcon,
+  WhatsappLogoIcon,
+} from '@phosphor-icons/react'
 import { Button } from '@tc96/primitives/button'
-import { activityIcons, propertyIcons } from '@tc96/primitives/lib/vocabulary'
 import type { ReactElement } from 'react'
 import { whatsappHref } from './whatsapp-href'
 
+// The icon sets of the vocabulary would bring every icon into the bundle of the app.
 const icons = {
-  email: propertyIcons.email,
-  phone: propertyIcons.phone,
-  whatsapp: activityIcons.whatsapp,
+  email: EnvelopeSimpleIcon,
+  phone: PhoneIcon,
+  whatsapp: WhatsappLogoIcon,
 }
 
 /** The channels of a contact; one left out has no link. */
