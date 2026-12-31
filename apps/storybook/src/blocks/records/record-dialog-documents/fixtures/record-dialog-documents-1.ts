@@ -1,5 +1,6 @@
 import { recordDialogDocuments1Texts } from '@tc96/locales/pt-BR/blocks/records/record-dialog-documents'
 import { defineRecordDialog } from '@tc96/patterns'
+import { avatarUrl } from '../../../../test-utils/avatar-url.ts'
 
 export const noteSchema = defineRecordDialog({
   key: 'notes',
@@ -94,6 +95,10 @@ export const noteSchema = defineRecordDialog({
 })
 
 export const noteOwners = [
-  { fallback: 'AS', label: 'Ana Souza', value: 'ana' },
-  { fallback: 'GM', label: 'Gabriel Melo', value: 'gabriel' },
+  { imageUrl: avatarUrl('Ana Souza'), label: 'Ana Souza', value: 'ana' },
+  {
+    imageUrl: avatarUrl('Gabriel Melo'),
+    label: 'Gabriel Melo',
+    value: 'gabriel',
+  },
 ]

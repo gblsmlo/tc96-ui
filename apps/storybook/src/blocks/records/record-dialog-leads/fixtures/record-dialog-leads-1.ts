@@ -1,5 +1,6 @@
 import { recordDialogLeads1Texts } from '@tc96/locales/pt-BR/blocks/records/record-dialog-leads'
 import { defineRecordDialog } from '@tc96/patterns'
+import { avatarUrl } from '../../../../test-utils/avatar-url.ts'
 
 export const leadSchema = defineRecordDialog({
   key: 'leads',
@@ -108,7 +109,11 @@ export const leadSchema = defineRecordDialog({
 })
 
 export const leadOwners = [
-  { fallback: 'AS', label: 'Ana Souza', value: 'ana' },
-  { fallback: 'BL', label: 'Bruno Lima', value: 'bruno' },
-  { fallback: 'CM', label: 'Carla Mendes', value: 'carla' },
+  { imageUrl: avatarUrl('Ana Souza'), label: 'Ana Souza', value: 'ana' },
+  { imageUrl: avatarUrl('Bruno Lima'), label: 'Bruno Lima', value: 'bruno' },
+  {
+    imageUrl: avatarUrl('Carla Mendes'),
+    label: 'Carla Mendes',
+    value: 'carla',
+  },
 ]

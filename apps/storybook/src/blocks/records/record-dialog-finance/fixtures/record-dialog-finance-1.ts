@@ -3,6 +3,7 @@ import {
   recordDialogFinanceLabels,
 } from '@tc96/locales/pt-BR/blocks/records/record-dialog-finance'
 import { defineRecordDialog } from '@tc96/patterns'
+import { avatarUrl } from '../../../../test-utils/avatar-url.ts'
 
 export const incomeSchema = defineRecordDialog({
   key: 'finance-entry-lawtech-income',
@@ -220,8 +221,24 @@ export const incomeCostCenters = [
 ]
 
 export const incomeOwners = [
-  { fallback: 'BN', label: 'Beatriz Nogueira', value: 'beatriz' },
-  { fallback: 'RA', label: 'Rafael Antunes', value: 'rafael' },
-  { fallback: 'CD', label: 'Camila Duarte', value: 'camila' },
-  { fallback: 'TF', label: 'Thiago Freitas', value: 'thiago' },
+  {
+    imageUrl: avatarUrl('Beatriz Nogueira'),
+    label: 'Beatriz Nogueira',
+    value: 'beatriz',
+  },
+  {
+    imageUrl: avatarUrl('Rafael Antunes'),
+    label: 'Rafael Antunes',
+    value: 'rafael',
+  },
+  {
+    imageUrl: avatarUrl('Camila Duarte'),
+    label: 'Camila Duarte',
+    value: 'camila',
+  },
+  {
+    imageUrl: avatarUrl('Thiago Freitas'),
+    label: 'Thiago Freitas',
+    value: 'thiago',
+  },
 ]
