@@ -1,4 +1,4 @@
-import { PageFrame } from '@tc96/patterns'
+import { PageFrame, PageFrameGrid, PageFrameGridItem } from '@tc96/patterns'
 import { expect } from 'storybook/test'
 import preview from '../../../../.storybook/preview'
 import {
@@ -72,6 +72,46 @@ export const SidebarTakes384PixelsAfterTheContent = meta.story({
 
     await expect(content.right).toBeLessThanOrEqual(sidebar.left)
     await expect(sidebar.width).toBe(384)
+  },
+})
+
+const inGrid = (
+  <PageFrameGrid>
+    <PageFrameGridItem span={4}>Main</PageFrameGridItem>
+    <PageFrameGridItem span={2}>Beside</PageFrameGridItem>
+  </PageFrameGrid>
+)
+
+const gridItems = (root: HTMLElement) =>
+  [
+    ...root.querySelectorAll<HTMLElement>('[data-slot="page-frame-grid-item"]'),
+  ].map((item) => item.getBoundingClientRect())
+
+export const TwoGridColumnsKeepTheWidthOfTheSidebar = meta.story({
+  args: { children: inGrid, sidebar: undefined },
+  decorators: [
+    (Story) => (
+      <div className="w-4xl">
+        <Story />
+      </div>
+    ),
+  ],
+  play: async ({ canvasElement }) => {
+    const [main, beside] = gridItems(canvasElement)
+
+    await expect(beside?.width).toBe(384)
+    await expect(beside?.left).toBe((main?.right ?? 0) + 16)
+  },
+})
+
+export const GridIsOneColumnWhenNarrow = meta.story({
+  args: { children: inGrid, sidebar: undefined },
+  globals: mobile,
+  play: async ({ canvasElement }) => {
+    const [main, beside] = gridItems(canvasElement)
+
+    await expect(beside?.width).toBe(main?.width)
+    await expect(beside?.top).toBeGreaterThanOrEqual(main?.bottom ?? 0)
   },
 })
 
