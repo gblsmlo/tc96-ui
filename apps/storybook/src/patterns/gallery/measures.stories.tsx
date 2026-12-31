@@ -82,19 +82,39 @@ export const ScrollsInsideABoundedParent = meta.story({
   },
 })
 
-export const APinnedCardStaysWhileTheOthersScroll = meta.story({
+const pinnedPartsIn = (canvasElement: HTMLElement) => {
+  const gallery = galleryIn(canvasElement)
+  const area = gallery.previousElementSibling
+  const viewport = gallery.closest('[data-slot="scroll-area-viewport"]')
+  const [next] = gallery.children
+  if (!viewport || !area || !next) throw new Error('No card to measure.')
+  return { area, next, viewport }
+}
+
+const topOf = (element: Element) => element.getBoundingClientRect().top
+
+export const APinnedCardStaysAboveWhileTheOthersScroll = meta.story({
   render: () => <BoundedGallery pinnedId={initialDocuments[4]?.id} />,
   play: async ({ canvasElement }) => {
-    const gallery = galleryIn(canvasElement)
-    const viewport = gallery.closest('[data-slot="scroll-area-viewport"]')
-    const [pinned, next] = gallery.children
-    if (!viewport || !pinned || !next) throw new Error('No card to measure.')
-    const topOf = (card: Element) => card.getBoundingClientRect().top
-    const before = { next: topOf(next), pinned: topOf(pinned) }
-    await expect(before.pinned).toBe(before.next)
+    const { area, next, viewport } = pinnedPartsIn(canvasElement)
+    const before = { area: topOf(area), next: topOf(next) }
+    await expect(before.next).toBe(area.getBoundingClientRect().bottom)
 
     viewport.scrollTop = 50
     await waitFor(() => expect(topOf(next)).toBe(before.next - 50))
-    await expect(topOf(pinned)).toBe(before.pinned)
+    await expect(topOf(area)).toBe(before.area)
+  },
+})
+
+export const APinnedAreaOverHalfOfTheBoxScrolls = meta.story({
+  render: () => (
+    <BoundedGallery className="h-96" pinnedId={initialDocuments[4]?.id} />
+  ),
+  play: async ({ canvasElement }) => {
+    const { area, viewport } = pinnedPartsIn(canvasElement)
+    const before = topOf(area)
+
+    viewport.scrollTop = 50
+    await waitFor(() => expect(topOf(area)).toBe(before - 50))
   },
 })

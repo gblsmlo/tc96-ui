@@ -255,9 +255,16 @@ export function DocumentsGallery({
 }
 
 export const BoundedGallery = ({
+  className,
   pinnedId,
-}: Readonly<{ pinnedId?: string }>) => (
-  <div className={cn('flex flex-col gap-3', pinnedId ? 'h-[40rem]' : 'h-96')}>
+}: Readonly<{ className?: string; pinnedId?: string }>) => (
+  <div
+    className={cn(
+      'flex flex-col gap-3',
+      pinnedId ? 'h-[40rem]' : 'h-96',
+      className,
+    )}
+  >
     <GalleryView
       getRecordPinned={
         pinnedId === undefined ? undefined : ({ id }) => id === pinnedId

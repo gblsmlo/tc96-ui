@@ -38,6 +38,9 @@ const drawGallery = (
   return gallery
 }
 
+const titlesOf = (area: Element | null | undefined) =>
+  [...(area?.querySelectorAll('h2') ?? [])].map((title) => title.textContent)
+
 const statusNames = (gallery: HTMLElement) =>
   [...gallery.querySelectorAll('output')].map((status) =>
     status.getAttribute('aria-label'),
@@ -53,19 +56,31 @@ describe('GalleryView', () => {
     expect(gallery.hasAttribute('aria-busy')).toBe(false)
   })
 
-  test('a pinned record comes first, in its own part, and the others keep their order', () => {
+  test('pinned records leave the grid for an area above it, and the others keep their order', () => {
     const gallery = drawGallery([...films, { id: 'f3', title: 'Ran' }], {
+      columns: 4,
       getRecordPinned: ({ id }) => id === 'f1',
     })
+    const area = gallery.previousElementSibling
 
-    expect(
-      [...gallery.querySelectorAll('h2')].map((title) => title.textContent),
-    ).toEqual(['Alien', 'Stalker', 'Ran'])
-    expect(
-      [...gallery.querySelectorAll('[data-slot="gallery-pinned-card"]')].map(
-        (card) => card.textContent,
-      ),
-    ).toEqual(['Alien'])
+    expect(area?.getAttribute('data-slot')).toBe('gallery-pinned-area')
+    expect(titlesOf(area)).toEqual(['Alien'])
+    expect(titlesOf(gallery)).toEqual(['Stalker', 'Ran'])
+    expect(area?.classList.contains('lg:grid-cols-4')).toBe(true)
+  })
+
+  test('a pinned record can have a renderer of its own, in the columns of the grid', () => {
+    const gallery = drawGallery(films, {
+      columns: 4,
+      getRecordPinned: ({ id }) => id === 'f1',
+      renderPinnedRecord: ({ title }) => <p>{title}</p>,
+    })
+    const area = gallery.previousElementSibling
+
+    expect(area?.querySelector('p')?.textContent).toBe('Alien')
+    expect(area?.classList.contains('lg:grid-cols-4')).toBe(true)
+    expect(titlesOf(area)).toEqual([])
+    expect(titlesOf(gallery)).toEqual(['Stalker'])
   })
 
   test('while loading it is busy and draws four named skeletons, no record', () => {
