@@ -93,7 +93,7 @@ export const RevenueWidget1 = meta.story({
         }
         title={revenueWidget1Labels.title}
       >
-        <Stack className="grid" render={<ol />}>
+        <Stack render={<ol />}>
           {rankingByPeriod[period].map((seller, index) => (
             <Stack
               align="center"
@@ -103,8 +103,7 @@ export const RevenueWidget1 = meta.story({
               render={<li />}
             >
               <Text
-                align="center"
-                className="w-6 shrink-0 tabular-nums"
+                className="shrink-0 tabular-nums"
                 foreground="muted"
                 size="sm"
                 weight="medium"
@@ -123,12 +122,7 @@ export const RevenueWidget1 = meta.story({
                         value={seller.amount}
                       />
                     </Text>
-                    <Text
-                      align="end"
-                      className="w-12 tabular-nums"
-                      foreground="muted"
-                      size="sm"
-                    >
+                    <Text className="tabular-nums" foreground="muted" size="sm">
                       {seller.share}
                     </Text>
                   </Stack>

@@ -34,15 +34,15 @@ export const TeamWidget1 = meta.story({
     'aria-label': teamWidget1Labels.title,
     children: (
       <>
-        <Stack align="center" className="text-center" gap="3">
+        <Stack align="center" gap="3">
           <Avatar size="xl">
             <AvatarFallback>{profile.initials}</AvatarFallback>
           </Avatar>
           <Stack className="gap-0.5" gap="0">
-            <Text render={<h3 />} size="lg" weight="medium">
+            <Text align="center" render={<h3 />} size="lg" weight="medium">
               {profile.name}
             </Text>
-            <Text foreground="muted" render={<p />} size="sm">
+            <Text align="center" foreground="muted" render={<p />} size="sm">
               {profile.role}
             </Text>
           </Stack>

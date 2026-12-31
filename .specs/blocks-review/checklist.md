@@ -30,6 +30,9 @@ O resultado de um grupo é a story: ela mostra os patterns montados, com textos 
 2. **Composição.** Escrever o `render` da story com os patterns, sem importar `@tc96/blocks` (`BLOCK-31`, `docs/STORYBOOK.md`). Modelos: Delivery, Campaign e CRM. Abrir o painel de código: não pode sobrar import de arquivo local. Sobra quando duas fixtures usam o mesmo nome, ou quando um `render` com estado usa `fn()`.
 3. **Peça da biblioteca primeiro.** Todo HTML escrito à mão que tem peça vira a peça, até um texto solto. Usar a tabela "Trocas prontas". O que não tem peça vai para "Peças que faltam nos patterns".
 4. **`className` só posiciona** (`BLOCK-15`).
+   - O layout é do `Stack` (ou `Grid`) principal, pelas props dele (dono, 2026-12-31). Um `Stack` não é uma `div`: nunca em volta de um elemento só.
+   - Nunca uma largura, como `min-w-18` ou `w-12`, para alinhar valores (dono, 2026-12-31). A tela muda onde essa largura existia, e o dono já aceitou.
+   - `flex` e `grid` são do `Stack` e do `Grid`, não de um `Text`; `text-center` é `align` do `Text`. Com espaço fora da escala, `gap="0"` e a classe.
 5. **Textos de locales.** Os textos da tela vêm de `@tc96/locales/pt-BR/blocks/...`; nome de propriedade, situação e ação comum vêm do vocabulário; data vem de `formatDate`. Só dado de exemplo (nome, valor, título do registro) fica na fixture.
 6. **Regra de negócio.** A fixture entrega o valor pronto, e o block sai da lista de `docs/BLOCKS.md` (`BLOCK-28`).
 7. **Layout igual ao de antes.** Comparar por pixel os prints de antes e de depois, em 480px e 380px, da story e do componente que fica no pacote. Sem peça que dê o mesmo resultado, fica o HTML de antes, e a falta vai para "Peças que faltam nos patterns". O que parece errado na tela é anotado, não corrigido.
@@ -110,6 +113,9 @@ Cada uma é resolvida no primeiro grupo que precisar dela.
 - [ ] Do grupo 1, ainda com HTML ou classe própria na story: divisória entre linhas (CRM 3, 5 a 8 e Campaign 1), barra com uma parte por etapa (CRM 9), moldura da foto (CRM 2), linha de ícone e texto sem nome visível (Delivery) e espaço de 6px e 20px no `Stack`.
 - [ ] Do grupo 2, ainda com HTML próprio na story: mês em grade (18 e 19), barra dividida em partes (3 e 4, e `record-single-finance`), pilha de partes por altura (12), barra com marca da cota (14), coluna que enche (15), escala listrada (5) e ponto de categoria (3).
 - [ ] Do grupo 3, ainda com HTML próprio na story: etiqueta com ícone e número (gamification 3 e 4), linha do tempo de um evento (productivity 4), marcos ligados por uma linha (project 2), caixa de destaque com borda (project 1 e 2), ponto de cor (productivity 1) e medidor em anel de 28px, 40px e 112px, tamanhos que `GaugeRing` não tem.
+- [ ] `List`: `actions` recebe também um valor, que não é ação (dono, 2026-12-31). Proposta: um slot `trailing`, o nome que `Activity`, `RecordGroup` e `SettingSurface` já usam, com o texto alinhado ao fim por padrão, e `actions` só para botões e menus. Muda API pública: PR próprio, com o sim do dono no nome.
+- [ ] `Text` não tem cor de aviso nem de sucesso, e `List` não tem peso do título: as stories usam classe.
+- [ ] Mudariam a tela, a decidir: espaço de 20px no lugar dos 16px do `density="medium"` (crm 5 a 7, delivery), moldura de 40px que `IconFrame` não tem (productivity 4), colunas que seguem a janela e não o cartão (gamification 1 e 2).
 - [ ] Título de cartão que abre o registro, com quatro versões: `agents-2`, `finance-8`, `finance-11` e `agent-teams-1`.
 
 ## Documentos fora de dia
@@ -224,7 +230,7 @@ Regra de negócio:
 A decidir ou saber antes:
 
 - [ ] "XP" em `gamification-widget-4` e alguns textos das stories (títulos dos cartões) seguem escritos à mão, sem chave em locales
-- [ ] Defeito antigo, mantido: em 380px a lista de `revenue-widget-1` passa da borda do cartão
+- [x] `kpi-widget-1` e `revenue-widget-1` perderam as larguras que alinhavam os valores: a tela mudou, e a lista de `revenue-widget-1` deixou de passar da borda do cartão em 380px
 - [ ] `timesheet-widget-4` desenha os próprios estados, sem `Widget`. O PR [gblsmlo/tc96-ui#1157](https://github.com/gblsmlo/tc96-ui/issues/1157), em rascunho, mexe nos widgets de timesheet: decidir o destino dele antes.
 
 Blocks:

@@ -64,12 +64,7 @@ export const GamificationWidget1 = meta.story({
     children: (
       <Grid className="sm:grid-cols-3" columns={2} gap="4" render={<ul />}>
         {achievements.map((achievement) => (
-          <Stack
-            align="center"
-            className="text-center"
-            key={achievement.id}
-            render={<li />}
-          >
+          <Stack align="center" key={achievement.id} render={<li />}>
             {achievement.unlocked ? (
               <IconFrame
                 color="var(--warning-foreground)"
@@ -88,10 +83,10 @@ export const GamificationWidget1 = meta.story({
                 <LockKeyIcon aria-hidden="true" />
               </IconFrame>
             )}
-            <Text size="sm" weight="medium">
+            <Text align="center" size="sm" weight="medium">
               {achievement.label}
             </Text>
-            <Text foreground="muted" size="xs">
+            <Text align="center" foreground="muted" size="xs">
               {achievement.detail}
               {achievement.progress ? (
                 <Text
@@ -216,15 +211,12 @@ export const GamificationWidget3 = meta.story({
             </Text>
           </li>
         </Stack>
-        <Text
-          className="inline-flex shrink-0 items-center gap-2 tabular-nums"
-          size="sm"
-          weight="medium"
-        >
+        <Stack align="center" className="shrink-0" direction="row">
           <GaugeRing className="size-7" ratio={0.86} strokeWidth={12} />
-          86%
-          <span className="sr-only"> de acerto</span>
-        </Text>
+          <Text className="tabular-nums" size="sm" weight="medium">
+            86%<span className="sr-only"> de acerto</span>
+          </Text>
+        </Stack>
       </Stack>
     ),
     density: 'compact',

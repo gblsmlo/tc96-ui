@@ -27,6 +27,7 @@ import { Grid } from '@tc96/primitives/grid'
 import { IconFrame } from '@tc96/primitives/icon-frame'
 import {
   Meter,
+  MeterFooter,
   MeterIndicator,
   MeterLabel,
   MeterTrack,
@@ -141,12 +142,7 @@ export const ProductivityWidget1 = meta.story({
                   className="size-2 shrink-0 rounded-full"
                   style={{ backgroundColor: event.color }}
                 />
-                <Text
-                  className="min-w-0 flex-1"
-                  size="sm"
-                  truncate
-                  weight="medium"
-                >
+                <Text className="flex-1" size="sm" truncate weight="medium">
                   {event.title}
                 </Text>
                 <Text
@@ -207,12 +203,12 @@ export const ProductivityWidget2 = meta.story({
         </Stack>
         <Stack>
           <Meter value={project.progress}>
-            <Stack align="center" direction="row" gap="3" justify="between">
+            <MeterFooter className="gap-3">
               <MeterLabel className="font-normal text-muted-foreground">
                 {productivityWidget2Labels.progress}
               </MeterLabel>
               <MeterValue className="font-medium" />
-            </Stack>
+            </MeterFooter>
             <MeterTrack>
               <MeterIndicator />
             </MeterTrack>
@@ -402,7 +398,7 @@ export const ProductivityWidget4 = meta.story({
               truncate
               weight="semibold"
             />
-            <Stack align="center" className="min-w-0" direction="row" gap="1">
+            <Stack align="center" direction="row" gap="1">
               <Text foreground="muted" size="sm" truncate>
                 {upcomingEvent.link.text}
               </Text>
@@ -443,9 +439,9 @@ export const ProductivityWidget5 = meta.story({
   args: {
     'aria-label': productivityWidget5Labels.title,
     children: (
-      <div className="grid auto-cols-fr grid-flow-col divide-x divide-border/40">
+      <Grid className="divide-x divide-border/40" columns={2} gap="0">
         {clocks.map((clock) => (
-          <Stack className="min-w-0 px-5" gap="1" key={clock.id}>
+          <Stack className="px-5" gap="1" key={clock.id}>
             <Text
               className="whitespace-nowrap tabular-nums"
               leading="tight"
@@ -467,11 +463,11 @@ export const ProductivityWidget5 = meta.story({
             </Text>
           </Stack>
         ))}
-      </div>
+      </Grid>
     ),
     labels: productivityWidget5Labels,
     skeleton: (
-      <Grid className="gap-5" columns={2}>
+      <Grid className="gap-5" columns={2} gap="0">
         {['a', 'b'].map((id) => (
           <Stack className="gap-1.5" gap="0" key={id}>
             <Skeleton className="h-9 w-24" />

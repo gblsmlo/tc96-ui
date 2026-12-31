@@ -37,12 +37,10 @@ export const KpiWidget1 = meta.story({
                 <Text size="sm" weight="medium">
                   <Amount format={metric.format} value={metric.value} />
                 </Text>
-                <Stack className="min-w-18" direction="row" justify="end">
-                  <TrendIndicator
-                    format={{ maximumFractionDigits: 1, style: 'percent' }}
-                    value={metric.change}
-                  />
-                </Stack>
+                <TrendIndicator
+                  format={{ maximumFractionDigits: 1, style: 'percent' }}
+                  value={metric.change}
+                />
               </Stack>
             }
             description={metric.description}

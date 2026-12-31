@@ -43,6 +43,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '@tc96/primitives/avatar'
 import { Badge } from '@tc96/primitives/badge'
 import { Button } from '@tc96/primitives/button'
 import { Gauge } from '@tc96/primitives/gauge'
+import { Grid } from '@tc96/primitives/grid'
 import { IconFrame } from '@tc96/primitives/icon-frame'
 import {
   Menu,
@@ -207,14 +208,14 @@ export const FinanceWidget1 = meta.story({
     ),
     labels: financeWidget1Labels,
     skeleton: (
-      <Stack className="gap-5">
-        <Stack gap="2" direction="row" align="end" wrap>
+      <Stack className="gap-5" gap="0">
+        <Stack direction="row" align="end" wrap>
           <Skeleton className="h-10 w-40" />
           <Skeleton className="h-4 w-24" />
         </Stack>
         <Stack gap="4">
           {['a', 'b', 'c', 'd'].map((id) => (
-            <Stack gap="2" key={id}>
+            <Stack key={id}>
               <Stack gap="3" direction="row" justify="between">
                 <Skeleton className="h-4 w-24" />
                 <Skeleton className="h-4 w-16" />
@@ -286,7 +287,7 @@ export const FinanceWidget2 = meta.story({
     ),
     labels: financeWidget2Labels,
     skeleton: (
-      <Stack className="gap-5">
+      <Stack className="gap-5" gap="0">
         <Skeleton className="h-10 w-40 max-w-full" />
         <Skeleton className="h-40 w-full" />
         <Skeleton className="mx-auto h-4 w-48 max-w-full" />
@@ -309,12 +310,7 @@ export const FinanceWidget3 = meta.story({
           label={financeWidget3Labels.total}
           value={invoices.total}
         />
-        <Stack
-          className="min-w-0 gap-0.5"
-          direction="row"
-          gap="0"
-          render={<ul />}
-        >
+        <Stack className="gap-0.5" direction="row" gap="0" render={<ul />}>
           {invoices.statuses.map((part) => (
             <li
               className="flex flex-col"
@@ -337,7 +333,7 @@ export const FinanceWidget3 = meta.story({
           {invoices.statuses.map((status) => (
             <Stack
               align="center"
-              className="min-w-0"
+
               direction="row"
               gap="3"
               key={status.id}
@@ -348,7 +344,7 @@ export const FinanceWidget3 = meta.story({
                 className="size-2 shrink-0 rounded-full"
                 style={{ backgroundColor: status.color }}
               />
-              <Text className="min-w-0 flex-1" size="sm" truncate>
+              <Text className="flex-1" size="sm" truncate>
                 {status.label}
                 <Text
                   className="ms-2 tabular-nums"
@@ -368,8 +364,8 @@ export const FinanceWidget3 = meta.story({
     ),
     labels: financeWidget3Labels,
     skeleton: (
-      <Stack className="gap-5">
-        <Stack gap="2" direction="row" align="end" wrap>
+      <Stack className="gap-5" gap="0">
+        <Stack direction="row" align="end" wrap>
           <Skeleton className="h-10 w-40" />
           <Skeleton className="h-4 w-24" />
         </Stack>
@@ -395,12 +391,7 @@ export const FinanceWidget4 = meta.story({
     children: (
       <>
         <Stack>
-          <Stack
-            className="min-w-0 gap-0.5"
-            direction="row"
-            gap="0"
-            render={<ul />}
-          >
+          <Stack className="gap-0.5" direction="row" gap="0" render={<ul />}>
             {marketShare.map((part) => (
               <li
                 className="flex flex-col"
@@ -442,7 +433,7 @@ export const FinanceWidget4 = meta.story({
           {assets.map((asset) => (
             <Stack
               align="center"
-              className="min-w-0 py-3 first:pt-0 last:pb-0"
+              className="py-3 first:pt-0 last:pb-0"
               direction="row"
               gap="3"
               key={asset.id}
@@ -478,13 +469,13 @@ export const FinanceWidget4 = meta.story({
     ),
     labels: financeWidget4Labels,
     skeleton: (
-      <Stack className="gap-5">
+      <Stack className="gap-5" gap="0">
         <Skeleton className="h-7 w-full" />
         <Stack gap="4">
           {['a', 'b'].map((id) => (
             <Stack gap="3" direction="row" align="center" key={id}>
               <Skeleton className="size-8 rounded-full" />
-              <Stack className="flex-1 gap-1.5">
+              <Stack className="flex-1 gap-1.5" gap="0">
                 <Skeleton className="h-4 w-32" />
                 <Skeleton className="h-3 w-24" />
               </Stack>
@@ -522,10 +513,10 @@ export const FinanceWidget5 = meta.story({
     ),
     labels: financeWidget5Labels,
     skeleton: (
-      <Stack className="gap-5">
+      <Stack className="gap-5" gap="0">
         <Stack gap="4" direction="row">
           {['a', 'b', 'c'].map((id) => (
-            <Stack className="flex-1 gap-1.5" key={id}>
+            <Stack className="flex-1 gap-1.5" gap="0" key={id}>
               <Skeleton className="h-4 w-16" />
               <Skeleton className="h-6 w-20" />
             </Stack>
@@ -551,7 +542,7 @@ export const FinanceWidget6 = meta.story({
         {transactions.map((transaction) => (
           <Stack
             align="center"
-            className="min-w-0 py-3 first:pt-0 last:pb-0"
+            className="py-3 first:pt-0 last:pb-0"
             direction="row"
             gap="3"
             key={transaction.id}
@@ -598,7 +589,7 @@ export const FinanceWidget6 = meta.story({
         {['a', 'b', 'c', 'd'].map((id) => (
           <Stack gap="3" direction="row" align="center" key={id}>
             <Skeleton className="size-8 rounded-full" />
-            <Stack className="flex-1 gap-1.5">
+            <Stack className="flex-1 gap-1.5" gap="0">
               <Skeleton className="h-4 w-32" />
               <Skeleton className="h-3 w-24" />
             </Stack>
@@ -688,15 +679,17 @@ export const FinanceWidget7 = meta.story({
         labels={financeWidget7Labels}
         skeleton={
           <>
-            <div className="grid grid-cols-4 gap-4 px-2.5 py-3">
+            <Grid className="px-2.5 py-3" columns={4} gap="4">
               {['name', 'status', 'price', 'change'].map((id) => (
                 <Skeleton className="h-3.5 w-16" key={id} />
               ))}
-            </div>
+            </Grid>
             <div className="divide-y rounded-xl bg-muted px-2.5">
               {['a', 'b', 'c', 'd', 'e'].map((id) => (
-                <div
-                  className="grid grid-cols-4 items-center gap-4 py-2"
+                <Grid
+                  className="items-center py-2"
+                  columns={4}
+                  gap="4"
                   key={id}
                 >
                   <Stack gap="3" direction="row" align="center">
@@ -706,7 +699,7 @@ export const FinanceWidget7 = meta.story({
                   <Skeleton className="h-5 w-16 rounded-full" />
                   <Skeleton className="ms-auto h-4 w-20" />
                   <Skeleton className="ms-auto h-4 w-14" />
-                </div>
+                </Grid>
               ))}
             </div>
           </>
@@ -815,8 +808,8 @@ export const FinanceWidget9 = meta.story({
     ),
     labels: financeWidget9Labels,
     skeleton: (
-      <Stack className="gap-5">
-        <Stack gap="2">
+      <Stack className="gap-5" gap="0">
+        <Stack>
           <Skeleton className="h-10 w-40" />
           <Skeleton className="h-6 w-48" />
         </Stack>
@@ -851,7 +844,7 @@ export const FinanceWidget10 = meta.story({
             {['a', 'b', 'c'].map((id) => (
               <Stack gap="3" direction="row" align="center" key={id}>
                 <Skeleton className="size-9 shrink-0 rounded-lg" />
-                <Stack className="flex-1 gap-1.5">
+                <Stack className="flex-1 gap-1.5" gap="0">
                   <Skeleton className="h-4 w-24" />
                   <Skeleton className="h-4 w-32" />
                 </Stack>
@@ -870,7 +863,7 @@ export const FinanceWidget10 = meta.story({
           {assets.map((asset) => (
             <Stack
               align="center"
-              className="min-w-0 py-3 first:pt-0 last:pb-0"
+              className="py-3 first:pt-0 last:pb-0"
               direction="row"
               gap="3"
               key={asset.id}
@@ -952,7 +945,7 @@ export const FinanceWidget11 = meta.story({
     labels: financeWidget11Labels,
     skeleton: (
       <Stack gap="4">
-        <Stack gap="2">
+        <Stack>
           <Skeleton className="h-10 w-40 max-w-full" />
           <Skeleton className="h-4 w-48 max-w-full" />
         </Stack>
@@ -1029,7 +1022,7 @@ export const FinanceWidget13 = meta.story({
         skeleton={
           <Stack gap="4">
             <Skeleton className="h-1.5 w-full" />
-            <Stack gap="2">
+            <Stack>
               <Skeleton className="h-10 w-40 max-w-full" />
               <Skeleton className="h-4 w-56 max-w-full" />
             </Stack>
@@ -1222,6 +1215,7 @@ export const FinanceWidget15 = meta.story({
         <Stack
           align="center"
           className="gap-x-4 gap-y-3 border-t pt-4"
+          gap="0"
           direction="row"
           justify="between"
           wrap
@@ -1283,7 +1277,7 @@ export const FinanceWidget16 = meta.story({
         labels={financeWidget16Labels}
         skeleton={
           <Stack gap="4">
-            <Stack gap="2">
+            <Stack>
               <Skeleton className="h-10 w-36 max-w-full" />
               <Skeleton className="h-4 w-48 max-w-full" />
             </Stack>
@@ -1328,7 +1322,7 @@ export const FinanceWidget16 = meta.story({
               ))}
             </ToggleGroup>
             <Stack className="border-t pt-4" gap="3">
-              <div className="grid grid-cols-2 gap-2">
+              <Grid columns={2}>
                 <Button
                   onClick={answer}
                   variant={expense.shared === false ? 'default' : 'outline'}
@@ -1341,7 +1335,7 @@ export const FinanceWidget16 = meta.story({
                 >
                   {financeWidget16Labels.shared}
                 </Button>
-              </div>
+              </Grid>
               {after > 0 ? (
                 <Text foreground="muted" render={<p />} size="xs">
                   {financeWidget16Labels.next[
@@ -1431,7 +1425,7 @@ export const FinanceWidget17 = meta.story({
           {voters.map((voter) => (
             <Stack
               align="center"
-              className="min-h-8"
+
               direction="row"
               gap="3"
               justify="between"
@@ -1463,21 +1457,23 @@ export const FinanceWidget17 = meta.story({
                     {financeWidget17Labels.against}
                   </ToggleGroupItem>
                 </ToggleGroup>
-              ) : (
-                <Text
-                  className="flex shrink-0 items-center gap-1.5"
-                  foreground={voter.vote ? 'base' : 'muted'}
-                  size="sm"
+              ) : voter.vote ? (
+                <Stack
+                  align="center"
+                  className="shrink-0 gap-1.5"
+                  direction="row"
+                  gap="0"
                 >
                   {voter.vote === 'for' ? (
                     <ThumbsUpIcon aria-hidden="true" className="size-4" />
-                  ) : null}
-                  {voter.vote === 'against' ? (
+                  ) : (
                     <ThumbsDownIcon aria-hidden="true" className="size-4" />
-                  ) : null}
-                  {voter.vote
-                    ? financeWidget17Labels[voter.vote]
-                    : financeWidget17Labels.notVoted}
+                  )}
+                  <Text size="sm">{financeWidget17Labels[voter.vote]}</Text>
+                </Stack>
+              ) : (
+                <Text className="shrink-0" foreground="muted" size="sm">
+                  {financeWidget17Labels.notVoted}
                 </Text>
               )}
             </Stack>
