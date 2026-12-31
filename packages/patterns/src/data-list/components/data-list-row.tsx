@@ -309,7 +309,7 @@ export function DataListRowOpenTrigger({
   return (
     <button
       className={cn(
-        'min-w-0 truncate text-start outline-none after:absolute after:inset-0 after:rounded-[inherit] focus-visible:after:ring-2 focus-visible:after:ring-ring',
+        'min-w-0 max-w-full truncate text-start outline-none after:absolute after:inset-0 after:rounded-[inherit] focus-visible:after:ring-2 focus-visible:after:ring-ring',
         className,
       )}
       data-slot="data-list-row-open-trigger"
