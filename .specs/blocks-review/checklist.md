@@ -1,6 +1,6 @@
 # Revisão dos blocks: checklist
 
-- **Status:** em andamento; grupo 1 pronto para o PR; grupos 2 a 19 revistos com o block como referência
+- **Status:** em andamento; grupo 1 no PR [gblsmlo/tc96-ui#1203](https://github.com/gblsmlo/tc96-ui/pull/1203); grupo 2 pronto, menos 18 e 19; grupos 3 a 19 revistos com o block como referência
 - **Date:** 2026-12-31
 - **Origin:** pedido do dono em 2026-12-31: revisar os blocks grupo a grupo para remover código escrito à mão e ajustes de `className`, acertar layouts, conferir vocabulário, alinhar decisões e tirar regra de negócio
 - **Rules:** [`docs/foundations/blocks.md`](../../docs/foundations/blocks.md) (`BLOCK-*`), [ADR 0046](../adr/0046-blocks-as-reference.md) e [ADR 0038](../adr/0038-blocks-receive-ready-values.md)
@@ -63,7 +63,7 @@ Peças que já existem, achadas no grupo 1.
 | Grupo | Blocks | Publicados | Pontos no código | Regras de negócio | Testes | Story e peças | `className` | Textos | Regra de negócio | Layout | Entrega | Testes fora |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1. Widgets: CRM, Campaign e Delivery | 13 | 9 | 59 | 1 | 4 | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ |
-| 2. Widgets: Finance | 18 | 18 | 145 | 9 | 1 | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ |
+| 2. Widgets: Finance | 18 | 18 | 145 | 9 | 1 | ☐ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ |
 | 3. Widgets: Gamification, Productivity, Project, Timesheet, Team, KPI e Revenue | 22 | 0 | 167 | 3 | 8 | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ |
 | 4. Summary | 6 | 0 | 29 | 1 | 3 | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ |
 | 5. Dashboards | 8 | 2 | 124 | 2 | 6 | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ |
@@ -97,7 +97,7 @@ Aprovadas pelo dono em 2026-12-31. D1 virou `BLOCK-31`; D2, D3 e D4 estão em `B
 - [x] **D7. Block é vitrine e consulta** (dono, 2026-12-31). O agent lê a story como referência e monta com os patterns do pacote, sem instalar o block. A story de um block segue as regras de story de um pattern: o `render` mostra a composição, e as fixtures guardam só dados. Regra em `docs/STORYBOOK.md`; modelo: Delivery.
 - [x] **D8. O que acontece com os blocks publicados** (dono, 2026-12-31: "Sim, em etapas"). A entrega acaba em etapas, com os publicados por último: [ADR 0046](../adr/0046-blocks-as-reference.md).
 - [x] **D9. Peça da biblioteca e textos de locales** (dono, 2026-12-31). A story troca HTML próprio por peça sempre que existe uma, e não escreve texto de tela: os textos ficam em `packages/locales` mesmo depois que o componente sai. Regra em `BLOCK-31`.
-- [ ] **D10. Limpar o componente de um block publicado?** O ADR 0046 diz que ele fica até o app trocar, sem prop nova. Proposta: nos grupos publicados, rever só a story e não mexer no componente que vai sair. Vale a partir do grupo 2; troca D5 para esses blocks.
+- [ ] **D10. Limpar o componente de um block publicado?** O ADR 0046 diz que ele fica até o app trocar, sem prop nova. Proposta: nos grupos publicados, rever só a story e não mexer no componente que vai sair. O grupo 2 foi feito assim. Se o dono aprovar, vale para os próximos e troca D5 para esses blocks.
 
 ## Peças que faltam nos patterns
 
@@ -108,6 +108,7 @@ Cada uma é resolvida no primeiro grupo que precisar dela.
 - [ ] Barra de progresso desenhada à mão, com `Meter` já pronto nos primitives: `campaigns`, `revenue-1`, `finance-widget-14` e `-15`.
 - [ ] Ponto colorido de categoria: `finance-widget-3`, `finance-widget-19`, `productivity-widget-1` e `timesheet-widget`.
 - [ ] Do grupo 1, ainda com HTML ou classe própria na story: divisória entre linhas (CRM 3, 5 a 8 e Campaign 1), barra com uma parte por etapa (CRM 9), moldura da foto (CRM 2), linha de ícone e texto sem nome visível (Delivery) e espaço de 6px e 20px no `Stack`.
+- [ ] Do grupo 2, ainda com HTML próprio na story: mês em grade (18 e 19), barra dividida em partes (3 e 4, e `record-single-finance`), pilha de partes por altura (12), barra com marca da cota (14), coluna que enche (15), escala listrada (5) e ponto de categoria (3).
 - [ ] Título de cartão que abre o registro, com quatro versões: `agents-2`, `finance-8`, `finance-11` e `agent-teams-1`.
 
 ## Documentos fora de dia
@@ -159,10 +160,13 @@ Ficou em aberto:
 
 Story e entrega:
 
-- [ ] Reescrever as stories como composição, com textos de `@tc96/locales`
-- [ ] Hoje a fixture também monta componente em `finance-widget`: deixar só dados
-- [ ] Todos publicados: os componentes ficam até o app trocar (D10)
-- [ ] Testes que renderizam, a apagar: `widgets/finance-widget/finance-widget.test.tsx`
+- [x] Reescritas 16 stories como composição, com textos de `@tc96/locales`, iguais por pixel às de antes em 480px e 380px
+- [ ] `finance-widget-18` e `-19` ainda montam o componente: são um mês em grade, com cerca de 200 linhas à mão e nenhuma peça igual. Decidir se o mês vira peça do pattern `widgets`, que é nome público novo
+- [x] Fixtures só com dados, em um arquivo
+- [x] Todos publicados: os componentes ficam até o app trocar, sem mudança (D10)
+- [x] Teste apagado: `widgets/finance-widget/finance-widget.test.tsx`
+
+As contas e as marcações abaixo são dos componentes publicados, que não mudaram. As stories recebem o valor pronto e não têm nenhuma dessas contas.
 
 Regra de negócio:
 
