@@ -29,6 +29,7 @@ import type {
   KanbanColumnActions,
   KanbanColumnData,
 } from '../../types'
+import { useDragPlugins } from '../../../layout-shared/hooks/use-drag-texts'
 
 /** Props of `KanbanView`. */
 export interface KanbanViewProps<TCard = unknown>
@@ -238,6 +239,7 @@ export function KanbanView<TCard>({
     if (!focusCard(cardDragId)) focusedCardDragIdRef.current = null
   }, [focusCard, isCardDragging, visibleColumns])
 
+  const dragPlugins = useDragPlugins()
   const handleBoardFocus = (event: FocusEvent<HTMLElement>) => {
     focusedCardDragIdRef.current = event.target.getAttribute(
       'data-kanban-card-drag-id',
@@ -257,6 +259,7 @@ export function KanbanView<TCard>({
         onDragEnd={handleDragEnd}
         onDragOver={handleDragOver}
         onDragStart={handleDragStart}
+        plugins={dragPlugins}
       >
         <div className={KANBAN_STACK_CLASS}>
           <KanbanColumnSelector

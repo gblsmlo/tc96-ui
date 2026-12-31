@@ -9,11 +9,13 @@ import { checklistFilterNarrows } from '../../lib/filter'
 import { defaultChecklistLabels } from '../../lib/labels'
 import { CHECKLIST_ROOT_CLASSNAME } from '../../lib/variants'
 import type { ChecklistGroupProps } from '../../types/index'
+import { usePatternTexts } from '../../../locale/use-pattern-texts'
+import { useLocaleTag } from '@tc96/primitives/lib/locale'
 
 /** A controlled checklist inside a collapsible `RecordGroup`, whose header shows the title, the progress count, `actions`, the `filter` and a `+` that opens and focuses the draft row. With `emptyState="add-button"` an empty list shows only an add button. The consumer owns the items, the draft title and every change: the pattern never fetches, persists or reorders. */
 export function ChecklistGroup({
   actions,
-  addLabel = 'Add steps',
+  addLabel: addLabelProp,
   ariaLabel,
   authorOptions = [],
   chevron,
@@ -25,7 +27,7 @@ export function ChecklistGroup({
   filter,
   items,
   labels: labelsProp,
-  locale = 'en-US',
+  locale: localeProp,
   newItemPlaceholder,
   newItemTitle,
   onCreate,
@@ -43,7 +45,10 @@ export function ChecklistGroup({
   timeZone = resolveTimeZone(),
   ...props
 }: Readonly<ChecklistGroupProps>): ReactElement {
-  const labels = { ...defaultChecklistLabels, ...labelsProp }
+  const texts = usePatternTexts('checklist', defaultChecklistLabels)
+  const addLabel = addLabelProp ?? texts.addSteps
+  const locale = useLocaleTag(localeProp)
+  const labels = { ...texts, ...labelsProp }
   const [composing, setComposing] = useState(false)
   const triggerRef = useRef<HTMLButtonElement>(null)
   const restoreTriggerFocus = useRef(false)

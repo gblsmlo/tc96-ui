@@ -1,6 +1,7 @@
 import { createContext, useContext } from 'react'
 import { defaultFlowInspectorLabels } from '../lib/labels'
 import type { FlowInspectorLabels } from '../types'
+import { usePatternTexts } from '../../../locale/use-pattern-texts'
 
 export const FlowInspectorContext = createContext<
   FlowInspectorLabels | undefined
@@ -9,6 +10,7 @@ export const FlowInspectorContext = createContext<
 export function useFlowInspectorLabels(
   labels?: Partial<FlowInspectorLabels>,
 ): FlowInspectorLabels {
+  const texts = usePatternTexts('flowInspector', defaultFlowInspectorLabels)
   const context = useContext(FlowInspectorContext)
-  return { ...(context ?? defaultFlowInspectorLabels), ...labels }
+  return { ...(context ?? texts), ...labels }
 }

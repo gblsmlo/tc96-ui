@@ -27,14 +27,8 @@ import type {
   RefObject,
 } from 'react'
 import { useEffect, useId, useImperativeHandle, useMemo, useRef } from 'react'
-import { defaultDateLocale } from '@tc96/core/helpers/date'
+import { type BlockDragLabels, selectCurrentBlock } from './block-draggable'
 import {
-  type BlockDragLabels,
-  defaultBlockDragLabels,
-  selectCurrentBlock,
-} from './block-draggable'
-import {
-  defaultContentLabels,
   insertImage,
   RichTextContentContext,
   type RichTextContentLabels,
@@ -62,6 +56,9 @@ import {
   useSlashMenu,
 } from './slash-menu'
 import { useFocusChange } from './use-focus-change'
+import { usePatternTexts } from '../locale/use-pattern-texts'
+import { defaultRichTextEditorTexts } from './texts'
+import { useLocaleTag } from '@tc96/primitives/lib/locale'
 
 /** The editor document: an array of block nodes, without node ids or menu trigger inputs. */
 export type RichTextValue = Value
@@ -109,7 +106,7 @@ export interface RichTextEditorProps {
   'aria-label': string
   /** Moves the caret to the end of the document on mount. Defaults to `false`. */
   autoFocus?: boolean
-  /** Labels of the block types in the block select and the `/` menu; defaults to English. */
+  /** Labels of the block types in the block select and the `/` menu; by default in the language of the `LocaleProvider`, or in English. */
   blockLabels?: Readonly<Record<RichTextBlock, string>>
   /** Labels of the drag handle and its menu; only read when the editor is not passed. */
   blockDragLabels?: BlockDragLabels
@@ -117,7 +114,7 @@ export interface RichTextEditorProps {
   blockTypeLabel?: string
   /** Content rendered inside the editor context, below the content and the floating toolbar. */
   children?: ReactNode
-  /** Labels of the extra blocks (callout, code, date, divider, image, table, to-do) in the `/` menu; defaults to English. */
+  /** Labels of the extra blocks (callout, code, date, divider, image, table, to-do) in the `/` menu; by default in the language of the `LocaleProvider`, or in English. */
   extraBlockLabels?: Readonly<Record<RichTextExtraBlock, string>>
   /** Class names for the editor root. */
   className?: string
@@ -137,13 +134,13 @@ export interface RichTextEditorProps {
   floatingToolbarActions?: ReactNode
   /** Mark buttons the floating toolbar shows; defaults to all marks. */
   floatingToolbarMarks?: readonly RichTextMark[]
-  /** Texts of the to-do checkbox and of the table resize handle. Each one defaults to English. */
+  /** Texts of the to-do checkbox and of the table resize handle. Each one is by default in the language of the `LocaleProvider`, or in English. */
   contentLabels?: Partial<RichTextContentLabels>
-  /** BCP 47 locale of the date blocks. Defaults to `en-US`. */
+  /** BCP 47 locale of the date blocks. Defaults to the tag of the `LocaleProvider`, or `en-US`. */
   locale?: string
-  /** Labels of the link button and its popover; defaults to English. */
+  /** Labels of the link button and its popover; by default in the language of the `LocaleProvider`, or in English. */
   linkLabels?: LinkButtonLabels
-  /** Labels of the mark buttons (bold, italic and so on); defaults to English. */
+  /** Labels of the mark buttons (bold, italic and so on); by default in the language of the `LocaleProvider`, or in English. */
   markLabels?: Readonly<Record<RichTextMark, string>>
   /** Deepest list nesting allowed; ignored when `editor` is passed. Defaults to 4. */
   maxListDepth?: number
@@ -181,40 +178,6 @@ export interface RichTextEditorProps {
 
 /** Default deepest list nesting, used when `maxListDepth` is not set. */
 export const defaultMaxListDepth = 4
-
-const defaultLinkLabels = {
-  apply: 'Apply',
-  button: 'Link',
-  remove: 'Remove',
-  url: 'Link address',
-} as const satisfies LinkButtonLabels
-
-const defaultMarkLabels = {
-  bold: 'Bold',
-  code: 'Code',
-  highlight: 'Highlight',
-  italic: 'Italic',
-  strikethrough: 'Strikethrough',
-  underline: 'Underline',
-} as const satisfies Record<RichTextMark, string>
-
-export const defaultExtraBlockLabels = {
-  callout: 'Callout',
-  code: 'Code block',
-  date: "Today's date",
-  hr: 'Divider',
-  image: 'Image',
-  table: 'Table',
-  todo: 'To-do list',
-} as const satisfies Record<RichTextExtraBlock, string>
-
-const defaultBlockLabels = {
-  blockquote: 'Quote',
-  h2: 'Section heading',
-  h3: 'Subheading',
-  ol: 'Numbered list',
-  ul: 'Bulleted list',
-} as const satisfies Record<RichTextBlock, string>
 
 type PlaceholderProps = Parameters<
   NonNullable<PlateContentProps['renderPlaceholder']>
@@ -462,13 +425,15 @@ function EditorContent({
  * Pass the result as `editor`; `mentions` and `draggableBlocks` must also be passed to the component.
  */
 export function useRichTextEditor({
-  blockDragLabels = defaultBlockDragLabels,
+  blockDragLabels: blockDragLabelsProp,
   defaultValue,
   draggableBlocks = false,
   features,
   maxListDepth = defaultMaxListDepth,
   mentions,
 }: Readonly<RichTextEditorOptions> = {}): RichTextEditorInstance {
+  const texts = usePatternTexts('richTextEditor', defaultRichTextEditorTexts)
+  const blockDragLabels = blockDragLabelsProp ?? texts.blockDrag
   return usePlateEditor({
     ...richTextEditorOptions(
       maxListDepth,
@@ -487,42 +452,55 @@ type EditorViewProps = Omit<RichTextEditorProps, 'editor'> & {
 function RichTextEditorView({
   'aria-label': ariaLabel,
   autoFocus = false,
-  blockLabels = defaultBlockLabels,
-  blockTypeLabel = 'Block type',
+  blockLabels: blockLabelsProp,
+  blockTypeLabel: blockTypeLabelProp,
   children,
   className,
   contentClassName,
   contentLabels,
   draggableBlocks = false,
   editor,
-  extraBlockLabels = defaultExtraBlockLabels,
+  extraBlockLabels: extraBlockLabelsProp,
   floatingToolbar = true,
   floatingToolbarActions,
   floatingToolbarMarks,
-  linkLabels = defaultLinkLabels,
-  locale = defaultDateLocale,
-  markLabels = defaultMarkLabels,
-  mentionEmptyLabel = 'Nobody with that name',
-  mentionLabel = 'People',
+  linkLabels: linkLabelsProp,
+  locale: localeProp,
+  markLabels: markLabelsProp,
+  mentionEmptyLabel: mentionEmptyLabelProp,
+  mentionLabel: mentionLabelProp,
   mentions,
   onExitStart,
   onFocusChange,
   onPickImage,
   onValueChange,
-  paragraphLabel = 'Text',
+  paragraphLabel: paragraphLabelProp,
   placeholder,
   readOnly = false,
   ref,
-  slashMenuEmptyLabel = 'No blocks with that name',
-  slashMenuLabel = 'Blocks',
+  slashMenuEmptyLabel: slashMenuEmptyLabelProp,
+  slashMenuLabel: slashMenuLabelProp,
   toolbar,
-  toolbarLabel = 'Formatting',
+  toolbarLabel: toolbarLabelProp,
 }: Readonly<EditorViewProps>): ReactElement {
+  const texts = usePatternTexts('richTextEditor', defaultRichTextEditorTexts)
+  const blockLabels = blockLabelsProp ?? texts.blocks
+  const blockTypeLabel = blockTypeLabelProp ?? texts.blockType
+  const extraBlockLabels = extraBlockLabelsProp ?? texts.extraBlocks
+  const linkLabels = linkLabelsProp ?? texts.link
+  const locale = useLocaleTag(localeProp)
+  const markLabels = markLabelsProp ?? texts.marks
+  const mentionEmptyLabel = mentionEmptyLabelProp ?? texts.noPeople
+  const mentionLabel = mentionLabelProp ?? texts.people
+  const paragraphLabel = paragraphLabelProp ?? texts.paragraph
+  const slashMenuEmptyLabel = slashMenuEmptyLabelProp ?? texts.noBlocks
+  const slashMenuLabel = slashMenuLabelProp ?? texts.slashMenu
+  const toolbarLabel = toolbarLabelProp ?? texts.toolbar
   const toolbarRef = useRef<HTMLDivElement>(null)
   const focusHandlers = useFocusChange(readOnly ? undefined : onFocusChange)
   const contentContext = useMemo(
-    () => ({ labels: { ...defaultContentLabels, ...contentLabels }, locale }),
-    [contentLabels, locale],
+    () => ({ labels: { ...texts.content, ...contentLabels }, locale }),
+    [contentLabels, locale, texts],
   )
 
   useImperativeHandle(ref, () => ({

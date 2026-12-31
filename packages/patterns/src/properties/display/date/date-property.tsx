@@ -31,12 +31,13 @@ import {
   type PropertyVariant,
 } from '../../shared/property-surface'
 import { PropertyTooltip } from '../../shared/property-tooltip'
-import { calendarLocaleOf } from '../../lib/calendar-locale'
 import {
   formatDateProperty,
   parseDatePropertyValue,
   serializeDatePropertyValue,
 } from './date-value'
+import { usePatternTexts } from '../../../locale/use-pattern-texts'
+import { useLocaleTag } from '@tc96/primitives/lib/locale'
 
 export interface DatePropertyActionContext extends PropertyChangeContext<
   string | null
@@ -93,7 +94,7 @@ export function DateProperty({
   icon,
   isOverdue = false,
   labels: labelOverrides,
-  locale = 'en-US',
+  locale: localeProp,
   onValueChange,
   readOnly = false,
   serializeDate = serializeDatePropertyValue,
@@ -102,13 +103,13 @@ export function DateProperty({
   value,
   variant = 'badge',
 }: Readonly<DatePropertyProps>) {
+  const texts = usePatternTexts('properties', defaultPropertyLabels)
+  const names = usePatternTexts('propertyNames', defaultPropertyAriaLabels)
+  const locale = useLocaleTag(localeProp)
   const [open, setOpen] = useState(false)
   const selectedDate = parseDatePropertyValue(value)
-  const accessibleLabel = ariaLabel ?? defaultPropertyAriaLabels.date
-  const labels = resolvePropertyLabels(
-    defaultPropertyLabels.date,
-    labelOverrides,
-  )
+  const accessibleLabel = ariaLabel ?? names.date
+  const labels = resolvePropertyLabels(texts.date, labelOverrides)
 
   const handleChange = (nextValue: string | null, date: Date | null) => {
     if (nextValue !== value) {
@@ -162,7 +163,7 @@ export function DateProperty({
     >
       <Calendar
         defaultMonth={selectedDate ?? undefined}
-        locale={calendarLocale ?? calendarLocaleOf(locale)}
+        locale={calendarLocale}
         mode="single"
         selected={selectedDate ?? undefined}
         onSelect={(date) => {
@@ -181,7 +182,7 @@ export function DatePropertyBadge({
   displayLabel,
   isOverdue = false,
   labels,
-  locale = 'en-US',
+  locale: localeProp,
   timeZone = defaultDateTimeZone,
   tooltip = false,
   value,
@@ -201,7 +202,9 @@ export function DatePropertyBadge({
     | 'variant'
   >
 >) {
-  const fallback = labels?.fallback ?? defaultPropertyLabels.date.fallback
+  const texts = usePatternTexts('properties', defaultPropertyLabels)
+  const locale = useLocaleTag(localeProp)
+  const fallback = labels?.fallback ?? texts.date.fallback
   const label =
     displayLabel ?? formatDateProperty(value, fallback, locale, timeZone)
   const fullDate = tooltip ? formatFullDate(value, locale, timeZone) : null

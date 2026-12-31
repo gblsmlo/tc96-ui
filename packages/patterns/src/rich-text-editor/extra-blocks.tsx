@@ -28,6 +28,7 @@ import {
 import type { Context, ReactElement, RefObject } from 'react'
 import { createContext, useContext, useRef } from 'react'
 import { MIN_TABLE_COLUMN_WIDTH, setTableColumnWidth } from './table-actions'
+import { defaultRichTextEditorTexts } from './texts'
 
 /** Blocks reachable from the `/` menu and `RichTextExtraBlockButton`, besides the core blocks. */
 export const RICH_TEXT_EXTRA_BLOCKS = [
@@ -114,16 +115,14 @@ export interface RichTextContentLabels {
   todo: string
 }
 
-export const defaultContentLabels: RichTextContentLabels = {
-  resizeColumn: 'Resize column',
-  todo: 'Completed',
-}
-
 /** The locale of the date block and the texts of the content controls, provided by `RichTextEditor`. */
 export const RichTextContentContext: Context<{
   labels: RichTextContentLabels
   locale: string
-}> = createContext({ labels: defaultContentLabels, locale: defaultDateLocale })
+}> = createContext({
+  labels: defaultRichTextEditorTexts.content,
+  locale: defaultDateLocale,
+})
 
 function TodoElement(props: PlateElementProps): ReactElement {
   const { editor, element, path } = props

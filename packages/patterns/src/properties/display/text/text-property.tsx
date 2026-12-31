@@ -24,6 +24,7 @@ import {
 import type { PropertyTrailingVisibility } from '../../shared/property-trailing'
 import { EditableText } from '../editable-text/index'
 import { IconLabelProperty } from '../icon-label/icon-label-property'
+import { usePatternTexts } from '../../../locale/use-pattern-texts'
 
 export type TextPropertyEditing = 'inline' | 'trigger'
 
@@ -66,11 +67,9 @@ export function TextProperty({
   variant = 'badge',
   onCommit,
 }: Readonly<TextPropertyProps>) {
+  const texts = usePatternTexts('properties', defaultPropertyLabels)
   const [editingInline, setEditingInline] = useState(false)
-  const labels = resolvePropertyLabels(
-    defaultPropertyLabels.text,
-    labelOverrides,
-  )
+  const labels = resolvePropertyLabels(texts.text, labelOverrides)
   const { fallback } = labels
   const text = value?.trim() || null
   const copiable = copyable && Boolean(text)

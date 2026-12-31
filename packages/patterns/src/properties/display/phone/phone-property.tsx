@@ -30,6 +30,7 @@ import {
   phoneNumberSchema,
 } from '../phone-input/index'
 import { internationalPhoneLabel } from '../phone-input/phone-number'
+import { usePatternTexts } from '../../../locale/use-pattern-texts'
 
 const PhoneIcon = propertyIcons.phone
 
@@ -62,7 +63,7 @@ export interface PhonePropertyProps {
 export function PhoneProperty({
   action,
   addDisabled = false,
-  ariaLabel = defaultPropertyAriaLabels.phone,
+  ariaLabel: ariaLabelProp,
   className,
   countryNames,
   defaultCountry,
@@ -71,16 +72,21 @@ export function PhoneProperty({
   errorMessage = null,
   labels: labelOverrides,
   onValueChange,
-  placeholder = defaultPropertyPlaceholders.phone,
+  placeholder: placeholderProp,
   readOnly = false,
   sortLocale,
   value,
   variant = 'plain',
 }: Readonly<PhonePropertyProps>) {
-  const labels = resolvePropertyLabels(
-    defaultPropertyLabels.phone,
-    labelOverrides,
+  const texts = usePatternTexts('properties', defaultPropertyLabels)
+  const names = usePatternTexts('propertyNames', defaultPropertyAriaLabels)
+  const placeholders = usePatternTexts(
+    'propertyPlaceholders',
+    defaultPropertyPlaceholders,
   )
+  const ariaLabel = ariaLabelProp ?? names.phone
+  const placeholder = placeholderProp ?? placeholders.phone
+  const labels = resolvePropertyLabels(texts.phone, labelOverrides)
   const parsePhone = createEntryParser(
     phoneNumberSchema({
       invalidMessage: labels.invalid,

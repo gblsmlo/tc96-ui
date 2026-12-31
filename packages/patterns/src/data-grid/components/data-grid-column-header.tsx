@@ -13,19 +13,24 @@ import { DataGridColumnHeaderLabel } from './data-grid-column-header-label'
 import {
   DataGridColumnMenu,
   type DataGridColumnMenuLabels,
-  defaultColumnMenuLabels,
 } from './data-grid-column-menu'
 import { DataGridResizeHandle } from './data-grid-resize-handle'
+import { usePatternTexts } from '../../locale/use-pattern-texts'
+import { defaultDataGridTexts } from '../lib/texts'
+import { defaultCollectionLayoutTexts } from '../../layout-shared/lib/texts'
 
 export function DataGridColumnHeader<TData extends RowData>({
   header,
   columnMenuLabels,
-  getResizeLabel = (columnLabel) => `Resize column ${columnLabel}`,
+  getResizeLabel: getResizeLabelProp,
 }: {
   header: DataGridHeader<TData>
   columnMenuLabels?: DataGridColumnMenuLabels
   getResizeLabel?: (columnLabel: string) => string
 }) {
+  const texts = usePatternTexts('dataGrid', defaultDataGridTexts)
+  const layoutTexts = usePatternTexts('layouts', defaultCollectionLayoutTexts)
+  const getResizeLabel = getResizeLabelProp ?? layoutTexts.resizeColumn
   const { column } = header
   const meta = (column.columnDef.meta ?? {}) as DataGridColumnMeta
   const align = meta.align ?? 'start'
@@ -52,8 +57,7 @@ export function DataGridColumnHeader<TData extends RowData>({
     <Menu modal={false}>
       <MenuTrigger
         aria-label={(
-          columnMenuLabels?.getTriggerLabel ??
-          defaultColumnMenuLabels.getTriggerLabel
+          columnMenuLabels?.getTriggerLabel ?? texts.columnMenu.getTriggerLabel
         )(meta.label ?? column.id)}
         className={cn(
           'absolute z-10 bg-inherit opacity-0 focus-visible:opacity-100 group-hover/column-header:opacity-100 data-popup-open:opacity-100 pointer-coarse:static pointer-coarse:opacity-100',

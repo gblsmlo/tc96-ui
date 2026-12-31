@@ -29,6 +29,7 @@ import {
   type UseComposerEditorOptions,
   useComposerEditor,
 } from './use-composer-editor'
+import { usePrimitiveTexts } from './locale'
 
 type ComposerEditorOptions = Omit<
   UseComposerEditorOptions,
@@ -155,17 +156,13 @@ function useComposerSuggestionsContext(): SuggestionsContextValue | null {
   return useContext(ComposerSuggestionsContext)
 }
 
-function defaultAnnouncement(count: number): string {
-  return `${count} suggestion${count === 1 ? '' : 's'} available. Use the up and down arrow keys to navigate.`
-}
-
 function ComposerSuggestions({
   enabled,
   items,
   open,
   onOpenChange,
   onItemSelect,
-  getSuggestionsAnnouncement = defaultAnnouncement,
+  getSuggestionsAnnouncement: getSuggestionsAnnouncementProp,
   submitOnEmptySuggestions,
   children,
 }: {
@@ -178,6 +175,9 @@ function ComposerSuggestions({
   getSuggestionsAnnouncement?: (count: number) => string
   children?: ReactNode
 }): ReactElement {
+  const texts = usePrimitiveTexts()
+  const getSuggestionsAnnouncement =
+    getSuggestionsAnnouncementProp ?? texts.suggestionsAvailable
   const listId = useId()
   const [highlightedValue, setHighlightedValue] = useState<string>()
   const [registered, setRegistered] = useState<

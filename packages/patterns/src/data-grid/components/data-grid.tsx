@@ -3,7 +3,7 @@
 'use client'
 
 import type { RowData } from '@tanstack/react-table'
-import { viewStatusLabels } from '@tc96/primitives/lib/vocabulary'
+import { useVocabulary } from '@tc96/primitives/lib/locale'
 import { type ReactNode, useMemo, useRef } from 'react'
 import { useCollapsedGroups } from '../../layout-shared/hooks/use-collapsed-groups'
 import { useLatestCallback } from '../../layout-shared/hooks/use-latest-callback'
@@ -63,6 +63,8 @@ import {
   type DataGridSelectionActionsProp,
 } from './data-grid-selection-actions'
 import type { DataGridRowSkeletonAnatomy } from './data-grid-skeleton-rows'
+import { usePatternTexts } from '../../locale/use-pattern-texts'
+import { defaultDataGridTexts } from '../lib/texts'
 
 /**
  * Props of `DataGrid`, a WAI-ARIA grid over the table returned by
@@ -80,7 +82,7 @@ export interface DataGridProps<TData extends RowData>
    * table paginates (`enablePagination`); `footer` replaces it.
    */
   showPagination?: boolean
-  /** Texts of the `DataGridPagination` in the footer; without it they are in English. */
+  /** Texts of the `DataGridPagination` in the footer; without it they are in the language of the `LocaleProvider`, or in English. */
   paginationLabels?: Pick<
     DataGridPaginationProps,
     'buttonLabels' | 'formatRange' | 'label'
@@ -198,12 +200,12 @@ export function DataGrid<TData extends RowData>({
   loading = false,
   loadingAnatomy,
   loadingCount: loadingCountProp,
-  loadingLabel = viewStatusLabels.loadingRow,
+  loadingLabel: loadingLabelProp,
   loadingMore = false,
   loadingMoreRowCount = 3,
   onEndReached,
   endReachedThreshold = DEFAULT_END_REACHED_THRESHOLD,
-  emptyMessage = viewStatusLabels.empty,
+  emptyMessage: emptyMessageProp,
   maxHeight,
   getRowGroup,
   collapsedGroupIds: controlledCollapsedGroupIds,
@@ -219,7 +221,7 @@ export function DataGrid<TData extends RowData>({
   rowDragAnnouncements,
   getRowSelected,
   onRecordAdd,
-  addLabel = 'Add row',
+  addLabel: addLabelProp,
   virtualize = false,
   overscan = 8,
   className,
@@ -227,6 +229,11 @@ export function DataGrid<TData extends RowData>({
   paginationLabels,
   'aria-label': ariaLabel,
 }: DataGridProps<TData>) {
+  const texts = usePatternTexts('dataGrid', defaultDataGridTexts)
+  const { viewStatus: viewStatusLabels } = useVocabulary()
+  const loadingLabel = loadingLabelProp ?? viewStatusLabels.loadingRow
+  const emptyMessage = emptyMessageProp ?? viewStatusLabels.empty
+  const addLabel = addLabelProp ?? texts.addRow
   const gridRef = useRef<HTMLDivElement>(null)
   const scrollAreaRef = useRef<HTMLDivElement>(null)
   const showsPagination = showPagination ?? !table.options.manualPagination

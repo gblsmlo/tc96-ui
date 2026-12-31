@@ -1,3 +1,4 @@
+import { properties as ptBRPropertyLabels } from '@tc96/locales/pt-BR/patterns/properties'
 import {
   DateProperty,
   PersonProperty,
@@ -5,12 +6,11 @@ import {
   RecordPropertyValue,
   SelectProperty,
   TagsProperty,
-  ptBRPropertyLabels,
 } from '@tc96/patterns'
+import { vocabulary as ptBRVocabularyLabels } from '@tc96/locales/pt-BR/vocabulary'
 import {
   enVocabularyLabels,
   propertyIcons,
-  ptBRVocabularyLabels,
 } from '@tc96/primitives/lib/vocabulary'
 import { useState } from 'react'
 import preview from '../../../../.storybook/preview'

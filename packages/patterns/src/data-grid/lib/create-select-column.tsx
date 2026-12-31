@@ -1,7 +1,10 @@
 'use client'
 
 import type { RowData } from '@tanstack/react-table'
-import { Checkbox } from '@tc96/primitives/checkbox'
+import {
+  SelectAllCheckbox,
+  SelectRecordCheckbox,
+} from '../../layout-shared/components/select-checkbox'
 import type { DataGridColumnDef } from './data-grid-features'
 
 /** Options of `createDataGridSelectColumn`. */
@@ -39,8 +42,8 @@ export function createDataGridSelectColumn<TData extends RowData>(
     enableResizing: false,
     header: ({ table }) => (
       <div className="flex items-center justify-center">
-        <Checkbox
-          aria-label={options.selectAllLabel ?? 'Select all records'}
+        <SelectAllCheckbox
+          aria-label={options.selectAllLabel}
           checked={table.getIsAllPageRowsSelected()}
           indeterminate={
             table.getIsSomePageRowsSelected() &&
@@ -63,8 +66,8 @@ export function createDataGridSelectColumn<TData extends RowData>(
             {row.index + 1}
           </span>
         ) : null}
-        <Checkbox
-          aria-label={options.getRowLabel?.(row.original) ?? 'Select record'}
+        <SelectRecordCheckbox
+          aria-label={options.getRowLabel?.(row.original)}
           checked={row.getIsSelected()}
           className={
             showRowNumbers

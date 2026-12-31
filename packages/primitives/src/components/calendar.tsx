@@ -8,6 +8,7 @@ import {
 } from '@phosphor-icons/react'
 import type * as React from 'react'
 import { cn } from '@tc96/utils'
+import { useLocale } from '@tc96/primitives/lib/locale'
 
 const buttonClassNames =
   "relative flex size-(--cell-size) text-base sm:text-sm items-center justify-center rounded-lg text-foreground not-in-data-selected:hover:bg-accent disabled:pointer-events-none disabled:opacity-64 [&_svg:not([class*='opacity-'])]:opacity-80 [&_svg:not([class*='size-'])]:size-4.5 sm:[&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none [&_svg]:shrink-0"
@@ -16,6 +17,7 @@ const buttonClassNames =
  * A month grid for picking a day, several days or a range, built on DayPicker, which supplies every prop.
  * `classNames` entries are merged with the defaults per slot, not replaced; the cell size comes from `--cell-size`.
  * A `mode` decides the selection: `"single"` by default, or `"multiple"` or `"range"`. Outside days show by default.
+ * Its names are in the language of the `LocaleProvider`, or in English; `locale` takes another DayPicker locale.
  */
 export function Calendar({
   className,
@@ -24,11 +26,13 @@ export function Calendar({
   components: userComponents,
   mode = 'single',
   dayShape = 'rounded',
+  locale,
   ...props
 }: React.ComponentProps<typeof DayPicker> & {
   /** The shape of each day button. A range keeps its joined middle either way. */
   dayShape?: 'rounded' | 'circle'
 }): React.ReactElement {
+  const provided = useLocale()?.calendar
   const defaultClassNames = {
     button_next: buttonClassNames,
     button_previous: buttonClassNames,
@@ -131,6 +135,7 @@ export function Calendar({
       formatMonthDropdown: (month: Date, dateLib: DateLib) =>
         dateLib.format(month, 'LLL'),
     } as React.ComponentProps<typeof DayPicker>['formatters'],
+    locale: locale ?? provided,
     mode,
     showOutsideDays,
     ...props,

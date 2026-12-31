@@ -1,7 +1,7 @@
 'use client'
 
 import { flexRender, type Row, type RowData } from '@tanstack/react-table'
-import { viewStatusLabels } from '@tc96/primitives/lib/vocabulary'
+import { useVocabulary } from '@tc96/primitives/lib/locale'
 import { ScrollArea } from '@tc96/primitives/scroll-area'
 import {
   Table,
@@ -78,6 +78,7 @@ import type {
   DataTableTableMeta,
 } from './data-table-types'
 import { useHorizontalOverflow } from './use-horizontal-overflow'
+import { usePatternTexts } from '../locale/use-pattern-texts'
 
 export type { DataTableRowSkeletonAnatomy } from './data-table-skeleton-rows'
 
@@ -165,8 +166,8 @@ export function DataTable<TData extends RowData>({
   loading = false,
   loadingAnatomy = {},
   loadingCount: loadingCountProp,
-  loadingLabel = viewStatusLabels.loadingRow,
-  emptyMessage = viewStatusLabels.empty,
+  loadingLabel: loadingLabelProp,
+  emptyMessage: emptyMessageProp,
   bordered = true,
   aggregations: controlledAggregations,
   defaultAggregations = {},
@@ -197,10 +198,14 @@ export function DataTable<TData extends RowData>({
   style,
   ...props
 }: DataTableProps<TData>): ReactElement {
+  const texts = usePatternTexts('dataTable', defaultAggregationLabels)
+  const { viewStatus: viewStatusLabels } = useVocabulary()
+  const loadingLabel = loadingLabelProp ?? viewStatusLabels.loadingRow
+  const emptyMessage = emptyMessageProp ?? viewStatusLabels.empty
   const [uncontrolledAggregations, setUncontrolledAggregations] =
     useState<DataTableAggregations>(defaultAggregations)
   const aggregations = controlledAggregations ?? uncontrolledAggregations
-  const labels = { ...defaultAggregationLabels, ...aggregationLabels }
+  const labels = { ...texts, ...aggregationLabels }
   const changeAggregation = (
     columnId: string,
     aggregation: DataTableAggregation | null,

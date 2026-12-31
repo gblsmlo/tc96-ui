@@ -1,3 +1,4 @@
+import { useLocaleTag } from '@tc96/primitives/lib/locale'
 import {
   type AmountFormatOptions,
   splitAmountAtDecimal,
@@ -33,7 +34,11 @@ export function Amount({
   value,
   ...props
 }: Readonly<AmountProps>): ReactElement {
-  const { fraction, integer } = splitAmountAtDecimal(value, format)
+  const locale = useLocaleTag()
+  const { fraction, integer } = splitAmountAtDecimal(value, {
+    locale,
+    ...format,
+  })
 
   const amount = (
     <span

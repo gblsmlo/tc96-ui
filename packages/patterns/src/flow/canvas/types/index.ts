@@ -25,8 +25,16 @@ export interface FlowConnectInput {
   sourceHandle?: string
 }
 
-/** Texts of `FlowCanvas`, in English by default. */
+/** Texts of `FlowCanvas`, by default in the language of the `LocaleProvider`, or in English. */
 export interface FlowCanvasLabels {
+  /** What a screen reader hears on a connection: how to select and remove it. */
+  edgeInstructions: string
+  /** What a screen reader hears after the arrow keys move a step. */
+  stepMoved: (direction: string, x: number, y: number) => string
+  /** What a screen reader hears on a step that the arrow keys can move. */
+  stepInstructions: string
+  /** The same, on a step that does not move. */
+  stepLockedInstructions: string
   canvas: string
   stepRoleDescription: string
   statuses: Record<FlowRunStatus, string>
@@ -128,7 +136,7 @@ export interface FlowEdgeData extends Record<string, unknown> {
 export type FlowNodeType = Node<FlowNodeData, 'step'>
 export type FlowEdgeType = Edge<FlowEdgeData, 'step'>
 
-/** Texts of `FlowShortcutsPopover`, in English by default. */
+/** Texts of `FlowShortcutsPopover`, by default in the language of the `LocaleProvider`, or in English. */
 export interface FlowShortcutsLabels {
   trigger: string
   title: string

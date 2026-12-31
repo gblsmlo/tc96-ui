@@ -46,8 +46,8 @@ renders `<FilterableFeed />` from it teaches nothing (owner, 2026-12-30).
   up to `patternInlineLimit` lines (`scripts/story-component.ts`). It never shows an
   import of a local file: when it does, cut the data down.
 - A `fixtures/` folder follows the same rule as a `<pattern>-fixtures` file.
-- What the package exports is imported from the package: `ptBRPropertyLabels` from
-  `@tc96/patterns`, not from a local file that exports it again. The Code panel then
+- What the package exports is imported from the package: a text in Portuguese
+  from `@tc96/locales/pt-BR`, not from a local file that exports it again. The Code panel then
   prints a component that can be pasted.
 
 ### Args and Controls

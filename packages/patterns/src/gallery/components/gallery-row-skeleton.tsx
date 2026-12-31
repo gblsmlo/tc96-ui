@@ -1,5 +1,5 @@
 import { Card, CardFooter, CardHeader } from '@tc96/primitives/card'
-import { viewStatusLabels } from '@tc96/primitives/lib/vocabulary'
+import { useVocabulary } from '@tc96/primitives/lib/locale'
 import { Separator } from '@tc96/primitives/separator'
 import { Skeleton } from '@tc96/primitives/skeleton'
 import { cn } from '@tc96/utils'
@@ -27,10 +27,12 @@ export function GalleryRowSkeleton({
   eyebrow = true,
   footer = true,
   footerSeparator = true,
-  label = viewStatusLabels.loadingItem,
+  label: labelProp,
   media = false,
   titleLines = 1,
 }: GalleryRowSkeletonProps): ReactElement {
+  const { viewStatus: viewStatusLabels } = useVocabulary()
+  const label = labelProp ?? viewStatusLabels.loadingItem
   return (
     <output
       aria-busy="true"

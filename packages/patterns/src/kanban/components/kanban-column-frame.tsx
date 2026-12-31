@@ -17,6 +17,8 @@ import {
   type KanbanCardSkeletonAnatomy,
 } from './kanban-card-skeleton'
 import type { KanbanColumnSettingsProps } from './kanban-column-settings'
+import { usePatternTexts } from '../../locale/use-pattern-texts'
+import { defaultKanbanTexts } from '../lib/texts'
 
 export function KanbanColumnSettingsButton({
   disabled,
@@ -74,8 +76,9 @@ function KanbanColumnHeader<TCard>({
   renderSettings: (props: KanbanColumnSettingsProps) => ReactNode
   titleId: string
 }>) {
+  const texts = usePatternTexts('kanban', defaultKanbanTexts)
   const settingsLabel =
-    actions?.settingsLabel ?? `Configure section ${column.title}`
+    actions?.settingsLabel ?? texts.configureColumn(column.title)
   const settingsPopover = Boolean(
     (actions?.onColorChange && actions.colorOptions?.length) ||
     onCollapsedChange,
@@ -135,9 +138,7 @@ function KanbanColumnHeader<TCard>({
         >
           {!column.collapsed && actions?.onRecordAdd ? (
             <Button
-              aria-label={
-                actions.addLabel ?? `Add item to section ${column.title}`
-              }
+              aria-label={actions.addLabel ?? texts.addItem(column.title)}
               disabled={loading}
               onClick={() => actions.onRecordAdd?.(column.id)}
               size="icon-sm"

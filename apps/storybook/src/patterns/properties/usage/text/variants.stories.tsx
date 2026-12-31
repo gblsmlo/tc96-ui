@@ -1,6 +1,7 @@
 import { ShapesIcon } from '@phosphor-icons/react'
-import { TextProperty, ptBRPropertyLabels } from '@tc96/patterns'
-import { ptBRVocabularyLabels } from '@tc96/primitives/lib/vocabulary'
+import { properties as ptBRPropertyLabels } from '@tc96/locales/pt-BR/patterns/properties'
+import { TextProperty } from '@tc96/patterns'
+import { vocabulary as ptBRVocabularyLabels } from '@tc96/locales/pt-BR/vocabulary'
 import preview from '../../../../../.storybook/preview'
 import { TextCanvas, textControls } from './text-fixtures'
 

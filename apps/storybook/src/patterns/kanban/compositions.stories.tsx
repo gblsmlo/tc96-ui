@@ -11,6 +11,7 @@ import {
 } from '@phosphor-icons/react'
 import { formatDate } from '@tc96/core/helpers/date'
 import { formatAmount } from '@tc96/core/helpers/format'
+import { properties as ptBRPropertyLabels } from '@tc96/locales/pt-BR/patterns/properties'
 import {
   DateProperty,
   KanbanCard,
@@ -31,7 +32,6 @@ import {
   KanbanView,
   PersonProperty,
   SelectProperty,
-  ptBRPropertyLabels,
 } from '@tc96/patterns'
 import { Button } from '@tc96/primitives/button'
 import { propertyIcons } from '@tc96/primitives/lib/vocabulary'

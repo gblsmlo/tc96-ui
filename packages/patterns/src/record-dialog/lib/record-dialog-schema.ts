@@ -72,6 +72,8 @@ export interface RecordDialogTexts {
   readonly discardDescription?: string
   readonly discardConfirm?: string
   readonly discardCancel?: string
+  /** Sets a muted ancestor before the title, as `ancestor › title`; the `titleAncestor` prop wins. */
+  readonly titleAncestor?: string
 }
 
 export interface RecordDialogDefinition {

@@ -3,6 +3,8 @@
 import { EyeIcon } from '@phosphor-icons/react'
 import { MenuItem } from '@tc96/primitives/menu'
 import type { ReactElement } from 'react'
+import { usePatternTexts } from '../../../locale/use-pattern-texts'
+import { defaultCollectionToolbarTexts } from '../../lib/texts'
 
 export interface ViewSettingsShowAllFieldsProps {
   /** Number of hidden fields. */
@@ -16,9 +18,14 @@ export interface ViewSettingsShowAllFieldsProps {
 /** Item that makes every hidden field visible again. */
 export function ViewSettingsShowAllFields({
   hiddenCount,
-  label = 'Show all fields',
+  label: labelProp,
   onShowAll,
 }: Readonly<ViewSettingsShowAllFieldsProps>): ReactElement {
+  const texts = usePatternTexts(
+    'collectionToolbar',
+    defaultCollectionToolbarTexts,
+  )
+  const label = labelProp ?? texts.showAllFields
   return (
     <MenuItem
       closeOnClick={false}

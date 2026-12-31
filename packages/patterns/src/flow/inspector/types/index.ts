@@ -1,7 +1,7 @@
 import type { FlowRunStatus } from '../../canvas/core'
 import type { FlowInspectorTab } from '../core'
 
-/** Texts of the inspector parts, in English by default. */
+/** Texts of the inspector parts, by default in the language of the `LocaleProvider`, or in English. */
 export interface FlowInspectorLabels {
   close: string
   tabsLabel: string

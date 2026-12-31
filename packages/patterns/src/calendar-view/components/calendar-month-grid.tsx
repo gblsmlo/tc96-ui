@@ -18,6 +18,7 @@ import { calendarSkeletonDays } from '../lib/calendar-skeleton'
 import type { CalendarDate } from '../types'
 import { CalendarMonthDayCell } from './calendar-month-day-cell'
 import { CalendarMonthGridFrame } from './calendar-month-grid-frame'
+import { usePatternTexts } from '../../locale/use-pattern-texts'
 
 /** Props of `CalendarMonthGrid`. */
 export interface CalendarMonthGridProps<TRecord> {
@@ -29,7 +30,7 @@ export interface CalendarMonthGridProps<TRecord> {
   dropEnabled: boolean
   /** Screen-reader heading of the grid. */
   gridLabel: string
-  /** Texts of the "+N" button and of its popover. Each one defaults to English. */
+  /** Texts of the "+N" button and of its popover. Each one is by default in the language of the `LocaleProvider`, or in English. */
   labels?: Partial<Pick<CalendarViewLabels, 'showAll' | 'showMore'>>
   /** Shows a skeleton chip in `loadingCount` cells only when no day has a segment; the segments it already has stay on screen. */
   loading: boolean
@@ -71,6 +72,7 @@ export function CalendarMonthGrid<TRecord>({
   today,
   weekdayLabels,
 }: CalendarMonthGridProps<TRecord>) {
+  const texts = usePatternTexts('calendarView', defaultCalendarViewLabels)
   const showSkeletons = loading && !hasCalendarSegments(segmentsByDay)
   const skeletonDays = useMemo(
     () =>
@@ -92,7 +94,7 @@ export function CalendarMonthGrid<TRecord>({
           isOutsideMonth={date.month !== anchorMonth}
           isToday={isSameCalendarDate(date, today)}
           key={calendarDateKey(date)}
-          labels={{ ...defaultCalendarViewLabels, ...labels }}
+          labels={{ ...texts, ...labels }}
           maxVisibleRecords={maxVisibleRecords}
           overflowLabel={(hiddenCount) => `+${hiddenCount}`}
           renderSegment={renderSegment}

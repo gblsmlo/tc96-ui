@@ -15,6 +15,8 @@ import { ToolbarButton } from '@tc96/primitives/toolbar'
 import { cn } from '@tc96/utils'
 import type { ReactElement, ReactNode } from 'react'
 import { createContext, useCallback, useContext, useState } from 'react'
+import { usePatternTexts } from '../../../locale/use-pattern-texts'
+import { defaultCollectionToolbarTexts } from '../../lib/texts'
 
 /*
  * O seletor é um popover, não um menu: ele reúne um campo de busca e, em cada
@@ -85,11 +87,17 @@ interface ViewSwitcherSearchProps {
 
 /** Search box that filters the views listed in the popup. */
 export function ViewSwitcherSearch({
-  label = 'Search views',
+  label: labelProp,
   onValueChange,
-  placeholder = 'Search views...',
+  placeholder: placeholderProp,
   value,
 }: Readonly<ViewSwitcherSearchProps>): ReactElement {
+  const texts = usePatternTexts(
+    'collectionToolbar',
+    defaultCollectionToolbarTexts,
+  )
+  const label = labelProp ?? texts.searchViews
+  const placeholder = placeholderProp ?? texts.searchViewsPlaceholder
   return (
     <div className="pb-1" data-slot="view-switcher-search">
       <Input
@@ -239,9 +247,14 @@ interface ViewSwitcherCreateProps {
 
 /** Action at the end of the popup that creates a new view. */
 export function ViewSwitcherCreate({
-  label = 'Create view',
+  label: labelProp,
   onClick,
 }: Readonly<ViewSwitcherCreateProps>): ReactElement {
+  const texts = usePatternTexts(
+    'collectionToolbar',
+    defaultCollectionToolbarTexts,
+  )
+  const label = labelProp ?? texts.createView
   return (
     <PopoverClose
       data-slot="view-switcher-create"

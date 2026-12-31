@@ -20,6 +20,8 @@ import {
 import { cn } from '@tc96/utils'
 import type { ReactElement, ReactNode } from 'react'
 import { CollectionToolbarMenuTrigger } from '../../components/collection-toolbar-menu-trigger'
+import { usePatternTexts } from '../../../locale/use-pattern-texts'
+import { defaultCollectionToolbarTexts } from '../../lib/texts'
 
 export interface ViewSettingsMode<TMode extends string = string> {
   /** Icon of the layout tab. */
@@ -95,9 +97,9 @@ export function ViewSettings<TMode extends string = string>({
   activeFilterCount = 0,
   children,
   className,
-  clearLabel = 'Clear filters',
+  clearLabel: clearLabelProp,
   formatTriggerLabel = defaultTriggerLabel,
-  label = 'Display',
+  label: labelProp,
   mode,
   modeLayout,
   modes = [],
@@ -106,10 +108,18 @@ export function ViewSettings<TMode extends string = string>({
   onReset,
   onSavePreference,
   resetDisabled = false,
-  resetLabel = 'Reset',
+  resetLabel: resetLabelProp,
   savePreferenceDisabled = false,
-  savePreferenceLabel = 'Save preference',
+  savePreferenceLabel: savePreferenceLabelProp,
 }: Readonly<ViewSettingsProps<TMode>>): ReactElement {
+  const texts = usePatternTexts(
+    'collectionToolbar',
+    defaultCollectionToolbarTexts,
+  )
+  const clearLabel = clearLabelProp ?? texts.clearFilters
+  const label = labelProp ?? texts.display
+  const resetLabel = resetLabelProp ?? texts.reset
+  const savePreferenceLabel = savePreferenceLabelProp ?? texts.savePreference
   const normalizedActiveCount = Math.max(0, activeFilterCount)
   const triggerLabel = normalizedActiveCount
     ? formatTriggerLabel(label, normalizedActiveCount)

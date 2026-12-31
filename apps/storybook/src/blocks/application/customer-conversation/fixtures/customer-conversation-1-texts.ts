@@ -3,7 +3,7 @@ import {
   type CustomerConversation1Labels,
   customerConversation1Schema,
 } from '@tc96/blocks/application/customer-conversation/customer-conversation-1'
-import { ptBRVocabularyLabels } from '@tc96/primitives/lib/vocabulary'
+import { vocabulary as ptBRVocabularyLabels } from '@tc96/locales/pt-BR/vocabulary'
 import { toPtBr } from '../../../../config/translate.ts'
 import { ptBRPropertyLabels } from '../../../../patterns/properties/properties-labels.ts'
 import { recordPreviewLabels } from '../../../records/record-preview/fixtures/record-preview-texts.ts'

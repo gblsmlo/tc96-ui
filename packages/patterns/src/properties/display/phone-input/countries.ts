@@ -24,13 +24,21 @@ export function buildPhoneCountries(
   sortLocale: string = defaultPhoneCountrySortLocale,
 ): readonly PhoneCountry[] {
   const byName = new Intl.Collator(sortLocale)
+  const regions = new Intl.DisplayNames([sortLocale], {
+    fallback: 'none',
+    type: 'region',
+  })
+  const english = sortLocale.toLowerCase().startsWith('en')
 
   return getCountries()
     .map((code) => ({
       callingCode: getCountryCallingCode(code),
       code,
       flag: flags[code],
-      name: names[code] ?? englishCountryNames[code],
+      name:
+        names[code] ??
+        (english ? undefined : regions.of(code)) ??
+        englishCountryNames[code],
     }))
     .sort((first, second) => byName.compare(first.name, second.name))
 }

@@ -1,6 +1,6 @@
 import { CollisionPriority } from '@dnd-kit/abstract'
 import { useDroppable } from '@dnd-kit/react'
-import { viewStatusLabels } from '@tc96/primitives/lib/vocabulary'
+import { useVocabulary } from '@tc96/primitives/lib/locale'
 import { cn } from '@tc96/utils'
 import type { ReactNode } from 'react'
 import { memo, useId } from 'react'
@@ -22,6 +22,8 @@ import {
   type KanbanColumnSettingsProps,
 } from './kanban-column-settings'
 import { SortableKanbanCard } from './sortable-kanban-card'
+import { usePatternTexts } from '../../locale/use-pattern-texts'
+import { defaultKanbanTexts } from '../lib/texts'
 
 /** Props of `KanbanColumn`. */
 export interface KanbanColumnProps<TCard = unknown> {
@@ -234,11 +236,11 @@ export function KanbanColumn<TCard>({
   collapsed = false,
   renderRecord,
   getKey,
-  emptyGroupLabel = viewStatusLabels.emptyColumn,
+  emptyGroupLabel: emptyGroupLabelProp,
   className,
   getCardDragId,
   getRecordLabel = (card) => String(getKey(card)),
-  getRecordMoveLabel = (label) => `Move ${label}`,
+  getRecordMoveLabel: getRecordMoveLabelProp,
   getRecordCanMove,
   getRecordPinned,
   loading = false,
@@ -251,6 +253,10 @@ export function KanbanColumn<TCard>({
   actions,
   onCollapsedChange,
 }: KanbanColumnProps<TCard>) {
+  const texts = usePatternTexts('kanban', defaultKanbanTexts)
+  const { viewStatus: viewStatusLabels } = useVocabulary()
+  const emptyGroupLabel = emptyGroupLabelProp ?? viewStatusLabels.emptyColumn
+  const getRecordMoveLabel = getRecordMoveLabelProp ?? texts.moveRecord
   const column: KanbanBoardColumn<TCard> = collapsed
     ? { ...columnData, collapsed }
     : columnData

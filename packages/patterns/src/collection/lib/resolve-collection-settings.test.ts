@@ -12,6 +12,8 @@ import {
 } from './resolve-collection-settings'
 import { resolveCollectionTexts } from './resolve-collection-texts'
 import { collectionSettingsValue } from './view-settings-bridge'
+import { testVocabulary } from '../../locale/test/vocabulary'
+import { enVocabularyLabels } from '@tc96/primitives/lib/vocabulary'
 
 interface Request {
   readonly id: string
@@ -86,9 +88,12 @@ const layered = {
 
 type Wide = typeof full
 
-function schemaOf(definition: CollectionDefinition, locale = 'pt-BR') {
+function schemaOf(
+  definition: CollectionDefinition,
+  vocabulary = testVocabulary,
+) {
   const wide = definition as Wide
-  const texts = resolveCollectionTexts(wide, locale)
+  const texts = resolveCollectionTexts(wide, vocabulary)
   const schema = resolveCollectionSettings(wide, texts)
   if (!schema) throw new Error('no settings schema')
   return schema
@@ -154,7 +159,9 @@ describe('resolveCollectionSettings: items', () => {
 
   test('offers the sorts, labelled, under the sort item', () => {
     const sort = itemOf(full, 'sort')
-    expect(sort?.label).toBe(resolveCollectionTexts(full, 'pt-BR').sortBy)
+    expect(sort?.label).toBe(
+      resolveCollectionTexts(full, testVocabulary).sortBy,
+    )
     expect(optionsOf(sort)?.map((o) => [o.value, o.label])).toEqual([
       ['newest', 'Newest'],
       ['oldest', 'Oldest'],
@@ -163,7 +170,7 @@ describe('resolveCollectionSettings: items', () => {
 
   test('offers the groupings under the groupBy item with the no-grouping choice', () => {
     const groupBy = itemOf(full, 'groupBy')
-    const texts = resolveCollectionTexts(full, 'pt-BR')
+    const texts = resolveCollectionTexts(full, testVocabulary)
     expect(groupBy?.label).toBe(texts.groupBy)
     expect(groupBy && groupBy.kind !== 'toggle' && groupBy.allLabel).toBe(
       texts.noGrouping,
@@ -176,9 +183,9 @@ describe('resolveCollectionSettings: items', () => {
   })
 
   test('gives a single filter item the any-value choice and a null default', () => {
-    for (const locale of ['pt-BR', 'en']) {
-      const texts = resolveCollectionTexts(full, locale)
-      const schema = schemaOf(full, locale)
+    for (const vocabulary of [testVocabulary, enVocabularyLabels]) {
+      const texts = resolveCollectionTexts(full, vocabulary)
+      const schema = schemaOf(full, vocabulary)
       const status = schema.sections
         .flatMap((section) => section.items)
         .find((item) => item.id === 'filter:status')
@@ -199,7 +206,7 @@ describe('resolveCollectionSettings: items', () => {
         anyValue: { status: 'Every status' },
       },
     } as const satisfies CollectionDefinition
-    const texts = resolveCollectionTexts(named, 'pt-BR')
+    const texts = resolveCollectionTexts(named, testVocabulary)
     const allLabelOf = (id: string) => {
       const item = itemOf(named, id)
       return item && item.kind !== 'toggle' ? item.allLabel : undefined
@@ -251,7 +258,7 @@ describe('resolveCollectionSettings: items', () => {
     const direction = itemOf(full, 'sortDirection')
     expect(direction?.kind).toBe('toggle')
     expect(direction?.label).toBe(
-      resolveCollectionTexts(full, 'pt-BR').sortDescending,
+      resolveCollectionTexts(full, testVocabulary).sortDescending,
     )
     expect(ids.indexOf('sortDirection')).toBe(ids.indexOf('sort') + 1)
     expect(schemaOf(full).defaults.sortDirection).toBe(true)
@@ -274,9 +281,9 @@ describe('resolveCollectionSettings: columns and texts', () => {
   })
 
   test('takes the group, show-all and menu texts from the resolved texts', () => {
-    for (const locale of ['pt-BR', 'en']) {
-      const texts = resolveCollectionTexts(full, locale)
-      const schema = schemaOf(full, locale)
+    for (const vocabulary of [testVocabulary, enVocabularyLabels]) {
+      const texts = resolveCollectionTexts(full, vocabulary)
+      const schema = schemaOf(full, vocabulary)
       expect(schema.fields?.label).toBe(texts.visibleColumns)
       expect(schema.fields?.showAllLabel).toBe(texts.showAllColumns)
       expect(schema.labels?.trigger).toBe(texts.display)
@@ -314,14 +321,14 @@ describe('resolveCollectionSettings: columns and texts', () => {
 
 describe('resolveCollectionSettings: nothing to adjust', () => {
   test('gives no schema when there is no sort, grouping, filter or hideable column', () => {
-    const texts = resolveCollectionTexts(nothing, 'pt-BR')
+    const texts = resolveCollectionTexts(nothing, testVocabulary)
     expect(resolveCollectionSettings(nothing, texts)).toBeNull()
   })
 })
 
 describe('resolveCollectionSettings: layout tabs', () => {
   test('offers one tab per declared layout it draws, labelled, starting at the initial layout', () => {
-    const schema = schemaOf(layered, 'en')
+    const schema = schemaOf(layered, enVocabularyLabels)
     expect(schema.modes?.map(({ label, value }) => [value, label])).toEqual([
       ['datatable', 'Table'],
       ['list', 'List'],
@@ -419,13 +426,13 @@ describe('resolveCollectionSettings: density and the data grid', () => {
     const items = itemsOf(dense).map((item) => item.id)
     expect(items.indexOf('density')).toBe(items.indexOf('groupBy') + 1)
     expect(optionsOf(itemOf(dense, 'density'))).toEqual([
-      { value: 'compact', label: 'Compacta' },
-      { value: 'medium', label: 'Padrão' },
-      { value: 'comfortable', label: 'Confortável' },
+      { value: 'compact', label: '[Compact]' },
+      { value: 'medium', label: '[Default]' },
+      { value: 'comfortable', label: '[Comfortable]' },
     ])
     expect(itemOf(dense, 'density')).toMatchObject({
       kind: 'single',
-      label: 'Altura das linhas',
+      label: '[Row height]',
     })
   })
 
@@ -450,7 +457,9 @@ describe('resolveCollectionSettings: density and the data grid', () => {
 
   test('offers the data grid as a tab with its name and icon', () => {
     expect(
-      schemaOf(dense, 'en').modes?.find((mode) => mode.value === 'datagrid'),
+      schemaOf(dense, enVocabularyLabels).modes?.find(
+        (mode) => mode.value === 'datagrid',
+      ),
     ).toEqual({ icon: 'grid', label: 'Data grid', value: 'datagrid' })
   })
 })
@@ -471,7 +480,7 @@ describe('resolveCollectionSettings: sub-records', () => {
     expect(itemOf(tree, 'subRecords')).toEqual({
       kind: 'toggle',
       id: 'subRecords',
-      label: 'Mostrar sub-registros',
+      label: '[Show sub-records]',
     })
   })
 

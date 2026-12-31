@@ -20,8 +20,6 @@ export interface EditableCellMeta {
   getCellLabel?: (columnLabel: string, displayValue: string) => string
 }
 
-export const DEFAULT_EMPTY_CELL_LABEL = 'No value'
-
 export function resolveEditableCellLabel(
   columnLabel: string,
   displayValue: string,

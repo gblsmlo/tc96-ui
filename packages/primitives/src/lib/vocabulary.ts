@@ -174,7 +174,6 @@ export {
   paymentMethodLabels,
   priorityLevels,
   propertyLabels,
-  ptBRVocabularyLabels,
   statusCategories,
   viewSettingsLabels,
   viewStatusLabels,

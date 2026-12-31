@@ -24,6 +24,7 @@ import { isShown } from '../../lib/is-shown'
 import { defaultRecordGroupViewLabels } from '../../lib/view'
 import { RecordGroup } from '../record-group/record-group'
 import { RecordGroupSubgroup } from '../record-group-subgroup/record-group-subgroup'
+import { usePatternTexts } from '../../../locale/use-pattern-texts'
 
 type ById<T> = Readonly<Record<string, T | undefined>>
 
@@ -31,6 +32,7 @@ function Entries({
   labels,
   props,
 }: Readonly<{ labels: RecordGroupViewLabels; props: RecordGroupViewProps }>) {
+  const texts = usePatternTexts('recordGroup', defaultRecordGroupViewLabels)
   const { icons, loading = false, schema, value } = props
   if (schema.display === 'fields')
     return (
@@ -58,8 +60,8 @@ function Entries({
     <RecordGroupViewItem
       actionOptions={props.options}
       actionsLabel={labels.itemActions}
-      checkLabel={labels.itemCheck ?? defaultRecordGroupViewLabels.itemCheck}
-      emptyLabel={labels.itemEmpty ?? defaultRecordGroupViewLabels.itemEmpty}
+      checkLabel={labels.itemCheck ?? texts.itemCheck}
+      emptyLabel={labels.itemEmpty ?? texts.itemEmpty}
       icons={icons}
       item={item}
       key={item.id}
@@ -98,10 +100,11 @@ function Entries({
 export function RecordGroupView<S extends RecordGroupDefinition>(
   props: Readonly<RecordGroupViewProps<S>>,
 ): ReactElement {
+  const texts = usePatternTexts('recordGroup', defaultRecordGroupViewLabels)
   const { filterValues, icons, loading = false, onAdd, onViewAll } = props
   const { schema, value } = props
   const labels: RecordGroupViewLabels = {
-    ...defaultRecordGroupViewLabels,
+    ...texts,
     ...props.labels,
     ...schema.labels,
   }

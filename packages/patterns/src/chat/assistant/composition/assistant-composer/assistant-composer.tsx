@@ -13,10 +13,11 @@ import {
 import { Button } from '@tc96/primitives/button'
 import { Tooltip, TooltipPopup, TooltipTrigger } from '@tc96/primitives/tooltip'
 import { type ReactElement, useState } from 'react'
-import { assistantDefaultPlaceholder, assistantDraftText } from '../../core'
+import { assistantDefaultTexts, assistantDraftText } from '../../core'
 import { assistantPlaceholderClassName } from '../../lib/variants'
 import { useAssistantLabels } from '../../store/assistant-context'
 import type { AssistantComposerProps } from '../../types'
+import { usePatternTexts } from '../../../../locale/use-pattern-texts'
 
 /** A controlled composer: `Enter` sends the trimmed draft, `Shift + Enter` breaks the line. */
 export function AssistantComposer({
@@ -24,8 +25,10 @@ export function AssistantComposer({
   labels: labelOverrides,
   onAttach,
   onSend,
-  placeholder = assistantDefaultPlaceholder,
+  placeholder: placeholderProp,
 }: Readonly<AssistantComposerProps>): ReactElement {
+  const texts = usePatternTexts('assistant', assistantDefaultTexts)
+  const placeholder = placeholderProp ?? texts.placeholder
   const labels = useAssistantLabels(labelOverrides)
   const [draft, setDraft] = useState<ComposerValue>([])
 

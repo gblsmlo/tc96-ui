@@ -1,6 +1,5 @@
 'use client'
 
-import { defaultDateLocale } from '@tc96/core/helpers/date'
 import { Badge } from '@tc96/primitives/badge'
 import { Skeleton } from '@tc96/primitives/skeleton'
 import { cn } from '@tc96/utils'
@@ -30,6 +29,7 @@ import { ActivityDayLabelContext } from '../../store/activity-title'
 import { ActivityFilter } from '../activity-filter/activity-filter'
 import { ActivityGroup } from '../activity-group/activity-group'
 import { ActivityItem } from '../activity-item/activity-item'
+import { useLocaleTag } from '@tc96/primitives/lib/locale'
 
 const loadingRows = ['first', 'second', 'third'] as const
 
@@ -51,7 +51,7 @@ export function ActivityFeed<D extends ActivityDefinition>({
   footer,
   icons,
   loading = false,
-  locale = defaultDateLocale,
+  locale: localeProp,
   now: nowProp,
   onEntryAction,
   onMarkEntryRead,
@@ -68,6 +68,7 @@ export function ActivityFeed<D extends ActivityDefinition>({
   variant = 'plain',
   viewerId,
 }: Readonly<ActivityFeedProps<D>>): ReactElement {
+  const locale = useLocaleTag(localeProp)
   const root = useRef<HTMLElement>(null)
   const [open, setOpen] = useState(defaultOpen)
   const now = useActivityNow(nowProp)

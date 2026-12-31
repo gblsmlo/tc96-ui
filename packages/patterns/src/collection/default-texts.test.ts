@@ -3,10 +3,8 @@ import { readdirSync, readFileSync } from 'node:fs'
 import { dirname, join, relative, resolve } from 'node:path'
 import ts from 'typescript'
 
-import {
-  enVocabularyLabels,
-  ptBRVocabularyLabels,
-} from '@tc96/primitives/lib/vocabulary'
+import { enVocabularyLabels } from '@tc96/primitives/lib/vocabulary'
+import { testVocabulary } from '../locale/test/vocabulary'
 
 const patternDir = import.meta.dir
 const vocabularyPath = resolve(
@@ -26,7 +24,7 @@ function flatten(value: unknown, into: Set<string>): Set<string> {
 
 const vocabularyValues = flatten(
   enVocabularyLabels,
-  flatten(ptBRVocabularyLabels, new Set<string>()),
+  flatten(testVocabulary, new Set<string>()),
 )
 
 function isTestFile(path: string): boolean {
@@ -124,7 +122,7 @@ function offendersIn(fileName: string, text: string): string[] {
 
 describe('default texts come from the vocabulary', () => {
   test('the scan flags a vocabulary literal, a template head and JSX text', () => {
-    const retry = ptBRVocabularyLabels.viewStatus.retry
+    const retry = testVocabulary.viewStatus.retry
     const offenders = offendersIn(
       'sample.tsx',
       [

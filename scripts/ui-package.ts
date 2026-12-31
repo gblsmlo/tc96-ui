@@ -15,6 +15,7 @@ export const bundledPackages = [
   'primitives',
   'patterns',
   'blocks',
+  'locales',
   'native',
   'themes',
   'tokens',
@@ -106,6 +107,18 @@ export function blockChunks(): Record<string, string> {
   )
 }
 
+/** The languages the package publishes, one entry each. */
+export const publishedLocales = ['en', 'pt-BR'] as const
+
+export function localeEntries(): Record<string, string> {
+  return Object.fromEntries(
+    publishedLocales.map((locale) => [
+      `locales/${locale}`,
+      `packages/locales/src/${locale}/index.ts`,
+    ]),
+  )
+}
+
 /** The import specifier of a primitive entry's source, as the workspace resolves it. */
 export function primitiveSpecifier(source: string) {
   const path = source
@@ -136,6 +149,7 @@ export function uiEntries(): Record<string, string> {
     ...primitiveEntries(),
     ...patternEntries(),
     ...blockEntries(),
+    ...localeEntries(),
   }
 }
 

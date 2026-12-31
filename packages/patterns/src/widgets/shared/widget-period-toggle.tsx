@@ -8,6 +8,8 @@ import { TogglePrimitive } from '@tc96/primitives/toggle'
 import { ToggleGroupPrimitive } from '@tc96/primitives/toggle-group'
 import type { ReactElement } from 'react'
 import type { WidgetPeriodOption } from '../types'
+import { usePatternTexts } from '../../locale/use-pattern-texts'
+import { defaultWidgetTexts } from '../lib/texts'
 
 /** Props of `WidgetPeriodToggle`. */
 export interface WidgetPeriodToggleProps<TPeriod extends string = string> {
@@ -28,12 +30,14 @@ export interface WidgetPeriodToggleProps<TPeriod extends string = string> {
 
 /** Segmented control that picks one period for a widget. */
 export function WidgetPeriodToggle<TPeriod extends string = string>({
-  'aria-label': ariaLabel = 'Period',
+  'aria-label': ariaLabelProp,
   className,
   onValueChange,
   options,
   value,
 }: Readonly<WidgetPeriodToggleProps<TPeriod>>): ReactElement {
+  const texts = usePatternTexts('widgets', defaultWidgetTexts)
+  const ariaLabel = ariaLabelProp ?? texts.period
   return (
     <ToggleGroupPrimitive
       aria-label={ariaLabel}

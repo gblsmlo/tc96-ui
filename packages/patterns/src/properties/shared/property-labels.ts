@@ -259,7 +259,27 @@ export const defaultPropertyLabels: PropertyLabels = {
   text: { copy: 'Copy', fallback: 'Not set', open: 'Open in a new tab' },
 }
 
-export const defaultPropertyAriaLabels = {
+export interface PropertyAriaLabels {
+  assigned: string
+  date: string
+  dateRange: string
+  email: string
+  people: string
+  person: string
+  phone: string
+  tags: string
+}
+
+export interface PropertyPlaceholders {
+  assigned: string
+  email: string
+  people: string
+  person: string
+  phone: string
+  tags: string
+}
+
+export const defaultPropertyAriaLabels: PropertyAriaLabels = {
   assigned: 'Assignee',
   date: 'Date',
   dateRange: 'Period',
@@ -268,16 +288,16 @@ export const defaultPropertyAriaLabels = {
   person: 'Person',
   phone: 'Phones',
   tags: 'Tags',
-} as const
+}
 
-export const defaultPropertyPlaceholders = {
+export const defaultPropertyPlaceholders: PropertyPlaceholders = {
   assigned: 'No assignee',
   email: 'No email',
   people: 'Add person',
   person: 'No assignee',
   phone: 'No phone',
   tags: 'Add a tag',
-} as const
+}
 
 export function resolvePropertyLabels<TLabels extends object>(
   defaults: TLabels,
@@ -291,111 +311,3 @@ export function resolvePropertyLabels<TLabels extends object>(
 
   return resolved
 }
-
-const ptBRPhoneInputLabels = {
-  country: 'País',
-  countryEmpty: 'Nenhum país encontrado.',
-  countryList: 'Selecionar país',
-  countrySearch: 'Buscar país',
-}
-
-export const ptBRPropertyLabels = {
-  attachment: { remove: 'Remover anexo' },
-  files: { add: 'Anexar arquivo', remove: (name: string) => `Remover ${name}` },
-  collection: {
-    error: 'Não foi possível carregar as propriedades.',
-    loading: 'Carregando propriedades…',
-    retry: 'Tentar novamente',
-    trigger: 'Ajustar propriedades',
-  },
-  date: { clear: 'Limpar data', fallback: 'Sem data' },
-  dateRange: {
-    clear: 'Limpar período',
-    fallback: 'Sem período',
-    from: 'A partir de',
-    until: 'Até',
-  },
-  email: {
-    add: 'Adicionar e-mail',
-    addAnother: 'Adicionar outro',
-    duplicate: 'Este e-mail já está na lista.',
-    entries: ['Principal', 'Secundário'],
-    inputPlaceholder: 'nome@exemplo.com',
-    invalid: 'Informe um e-mail válido.',
-    remove: 'Remover e-mail',
-    removeEntry: (entry) => `Remover ${entry} e-mail`,
-    save: 'Salvar',
-  },
-  people: {
-    add: 'Adicionar pessoa',
-    count: (count) => `${count} ${count === 1 ? 'pessoa' : 'pessoas'}`,
-    empty: 'Nenhuma pessoa encontrada.',
-    loading: 'Carregando pessoas…',
-    remove: 'Remover',
-  },
-  phone: {
-    ...ptBRPhoneInputLabels,
-    add: 'Adicionar telefone',
-    addAnother: 'Adicionar outro',
-    duplicate: 'Este telefone já está na lista.',
-    entries: ['Principal', 'Secundário'],
-    invalid: 'Informe um telefone válido.',
-    remove: 'Remover telefone',
-    removeEntry: (entry) => `Remover ${entry} telefone`,
-    required: 'Informe um telefone.',
-    save: 'Salvar',
-  },
-  phoneInput: ptBRPhoneInputLabels,
-  schedule: {
-    addReminder: 'Adicionar lembrete',
-    allDay: 'Dia inteiro',
-    back: 'Voltar',
-    clearUntil: 'Limpar data',
-    daily: 'Diariamente',
-    end: 'Fim',
-    fallback: 'Sem data',
-    frequency: 'Frequência',
-    monthly: 'Mensalmente',
-    nextWeek: 'Próxima semana',
-    noDate: 'Sem data',
-    noReminders: 'Nenhum lembrete encontrado.',
-    noRepeat: 'Não repete',
-    oneDayBefore: '1 dia antes',
-    oneHourBefore: '1 hora antes',
-    presets: 'Atalhos de data',
-    reminders: 'Lembretes',
-    removeReminder: 'Remover lembrete',
-    repeat: 'Repetir',
-    start: 'Início',
-    tenMinutesBefore: '10 min antes',
-    thirtyMinutesBefore: '30 min antes',
-    thisWeekend: 'Este fim de semana',
-    time: 'Hora',
-    today: 'Hoje',
-    tomorrow: 'Amanhã',
-    until: 'Até',
-    untilFallback: 'Sem término',
-    weekdays: 'Dias úteis',
-    weekly: 'Semanalmente',
-    yearly: 'Anualmente',
-  },
-  select: {
-    create: 'Criar',
-    empty: 'Nenhuma opção encontrada.',
-    emptyOption: 'Nenhum',
-    fallback: '—',
-    search: 'Buscar',
-  },
-  tags: {
-    add: 'Adicionar tag',
-    count: (count) => `${count} ${count === 1 ? 'tag' : 'tags'}`,
-    empty: 'Nenhuma tag encontrada.',
-    loading: 'Carregando tags…',
-    remove: 'Remover tag',
-  },
-  text: {
-    copy: 'Copiar',
-    fallback: 'Não informado',
-    open: 'Abrir em nova aba',
-  },
-} satisfies PropertyLabels

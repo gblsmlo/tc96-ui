@@ -79,7 +79,6 @@ export {
   type PropertyCollectionLabels,
   type PropertyEntryListLabels,
   type PropertyLabels,
-  ptBRPropertyLabels,
   type SchedulePropertyLabels,
   type SelectPropertyLabels,
   type TagsPropertyLabels,

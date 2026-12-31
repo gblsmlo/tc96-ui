@@ -96,7 +96,7 @@ export const FailedAnswerRetries = meta.story({
       'true',
     )
     await userEvent.click(
-      canvas.getByRole('button', { name: 'Tentar de novo' }),
+      canvas.getByRole('button', { name: 'Tentar novamente' }),
     )
     await expect(args.onRetry).toHaveBeenCalledOnce()
     await expect(args.onRetry).toHaveBeenLastCalledWith('m-error')

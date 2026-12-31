@@ -22,7 +22,8 @@ export function DetailsGroup({
 
 - A file with a schema goes in the feature that owns the record.
 - The labels of statuses, priorities and properties come from the vocabulary, in
-  English. For Portuguese, read them from `ptBRVocabularyLabels`.
+  English. For Portuguese, read them from `ptBR.vocabulary` of
+  `@tc96/ui/locales/pt-BR`.
 - The action icons `download`, `edit`, `pay` and `remove` come with
   `RecordGroupView`. Any other name goes in its `icons` prop.
 - An item action shows only with `onItemAction` and the add button only with

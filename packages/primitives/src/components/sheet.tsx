@@ -6,6 +6,7 @@ import { useRender } from '@base-ui/react/use-render'
 import { XIcon } from '@phosphor-icons/react'
 import type React from 'react'
 import { cn } from '@tc96/utils'
+import { usePrimitiveTexts } from '@tc96/primitives/lib/locale'
 import { Button } from '@tc96/primitives/button'
 import { ScrollArea } from '@tc96/primitives/scroll-area'
 
@@ -86,7 +87,7 @@ export function SheetViewport({
 }
 
 export interface SheetPopupProps extends SheetPrimitive.Popup.Props {
-  /** Shows the close button at the top end, labelled "Close". */
+  /** Shows the close button at the top end, labelled "Close" or with the text of the `LocaleProvider`. */
   showCloseButton?: boolean
   /**
    * The edge the sheet opens from. `right` and `left` span the full height at up to 448px wide, leaving 48px of page visible on mobile. `top` and `bottom` span the full width and stop 48px short of the opposite edge.
@@ -115,6 +116,7 @@ export function SheetPopup({
   portalProps,
   ...props
 }: SheetPopupProps): React.ReactElement {
+  const texts = usePrimitiveTexts()
   return (
     <SheetPortal {...portalProps}>
       <SheetBackdrop />
@@ -140,7 +142,7 @@ export function SheetPopup({
           {children}
           {showCloseButton && (
             <SheetPrimitive.Close
-              aria-label="Close"
+              aria-label={texts.close}
               className="absolute end-2 top-2"
               data-slot="sheet-close-button"
               render={<Button size="icon" variant="ghost" />}

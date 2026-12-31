@@ -2,7 +2,6 @@
 
 import {
   dayOffsetInTimeZone,
-  defaultDateLocale,
   formatDate,
   formatRelativeTime,
   parseIsoDate,
@@ -13,16 +12,18 @@ import { type ReactElement, useContext } from 'react'
 import type { ActivityTimeProps } from '../../core'
 import { useActivityNow } from '../../hooks/use-activity-now'
 import { ActivityDayLabelContext } from '../../store/activity-title'
+import { useLocaleTag } from '@tc96/primitives/lib/locale'
 
 /** A `time` element with the instant as `dateTime` and the full date in `title`. On the same day as `now` it reads relative (`há 12 min`); on any other day it reads the time (`18:20`) inside a labeled `ActivityGroup`, which already shows the day, and the day with the time (`19 de jun., 14:30`) anywhere else. */
 export function ActivityTime({
   at,
   className,
-  locale = defaultDateLocale,
+  locale: localeProp,
   now: nowProp,
   timeZone: timeZoneProp,
   ...props
 }: Readonly<ActivityTimeProps>): ReactElement {
+  const locale = useLocaleTag(localeProp)
   const now = useActivityNow(nowProp)
   const dayShown = useContext(ActivityDayLabelContext)
   const instant = parseIsoDate(at)

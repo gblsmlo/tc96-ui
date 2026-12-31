@@ -3,6 +3,8 @@
 import { Button } from '@tc96/primitives/button'
 import { ToolbarButton } from '@tc96/primitives/toolbar'
 import type { ReactElement } from 'react'
+import { usePatternTexts } from '../../../locale/use-pattern-texts'
+import { defaultCollectionToolbarTexts } from '../../../collection-toolbar/lib/texts'
 
 export interface ActionProps {
   /** Extra classes for the button. */
@@ -19,9 +21,14 @@ export interface ActionProps {
 export function Action({
   className,
   disabled = false,
-  label = 'Add',
+  label: labelProp,
   onClick,
 }: Readonly<ActionProps>): ReactElement {
+  const texts = usePatternTexts(
+    'collectionToolbar',
+    defaultCollectionToolbarTexts,
+  )
+  const label = labelProp ?? texts.add
   return (
     <ToolbarButton
       disabled={disabled}

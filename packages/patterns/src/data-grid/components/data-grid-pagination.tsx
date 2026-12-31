@@ -25,6 +25,8 @@ import { cn } from '@tc96/utils'
 import type React from 'react'
 import { useId } from 'react'
 import { clampPage, pageRange } from '../../layout-shared/lib/page-range'
+import { usePatternTexts } from '../../locale/use-pattern-texts'
+import { defaultDataGridTexts } from '../lib/texts'
 
 export interface DataGridPaginationButtonLabels {
   readonly first: string
@@ -32,16 +34,6 @@ export interface DataGridPaginationButtonLabels {
   readonly next: string
   readonly previous: string
 }
-
-const defaultButtonLabels: DataGridPaginationButtonLabels = {
-  first: 'First page',
-  last: 'Last page',
-  next: 'Next page',
-  previous: 'Previous page',
-}
-
-const defaultFormatRange = (first: number, last: number, total: number) =>
-  total === 0 ? '0 of 0' : `${first}–${last} of ${total}`
 
 /** Structural table `DataGridPagination` reads. */
 export interface DataGridPaginatedTable {
@@ -88,16 +80,19 @@ export interface DataGridPaginationProps extends Omit<
 export function DataGridPagination({
   buttonLabels: buttonLabelsProp,
   className,
-  formatRange = defaultFormatRange,
-  label = 'Table pagination',
+  formatRange: formatRangeProp,
+  label: labelProp,
   loading = false,
   pageSizeLabel,
   pageSizeOptions,
   table,
   ...props
 }: DataGridPaginationProps): React.ReactElement {
+  const texts = usePatternTexts('dataGrid', defaultDataGridTexts)
+  const formatRange = formatRangeProp ?? texts.paginationRange
+  const label = labelProp ?? texts.pagination
   const pageSizeLabelId = useId()
-  const buttonLabels = { ...defaultButtonLabels, ...buttonLabelsProp }
+  const buttonLabels = { ...texts.paginationButtons, ...buttonLabelsProp }
   const { pageIndex, pageSize } = table.store.state.pagination
   const { lastPage, page } = clampPage(pageIndex + 1, table.getPageCount())
   const range = pageRange(page, pageSize, table.getRowCount())

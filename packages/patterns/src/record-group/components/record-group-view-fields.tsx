@@ -24,6 +24,7 @@ import { recordGroupIconElement } from './record-group-icon-element'
 import { RecordGroupLongText } from './record-group-long-text'
 import { RecordGroupMutedText } from './record-group-muted-text'
 import { RecordGroupTimeSlot } from './record-group-time-slot'
+import { useLocaleTag } from '@tc96/primitives/lib/locale'
 
 type Icons = RecordGroupViewProps['icons']
 
@@ -61,6 +62,7 @@ function FieldValue({
   value: RecordGroupRawFieldValue | undefined
   onChange?: (next: RecordGroupRawFieldValue) => void
 }>) {
+  const locale = useLocaleTag(props.locale)
   if (field.kind === 'badge') {
     const badge = value as RecordGroupBadgeValue | null | undefined
     return badge ? <BadgeAndText {...badge} /> : null
@@ -98,7 +100,7 @@ function FieldValue({
         value={
           instant
             ? formatDate(instant, 'dateTimeNumeric', {
-                locale: props.locale,
+                locale,
                 timeZone: props.timeZone,
               })
             : null

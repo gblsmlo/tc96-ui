@@ -13,6 +13,7 @@ import { type FlowInspectorTab, flowInspectorTabs } from '../../core'
 import { defaultFlowInspectorLabels } from '../../lib/labels'
 import { FlowInspectorContext } from '../../store/flow-inspector-context'
 import type { FlowInspectorLabels } from '../../types'
+import { usePatternTexts } from '../../../../locale/use-pattern-texts'
 
 /** Props of `FlowInspector`. */
 export interface FlowInspectorProps {
@@ -67,9 +68,10 @@ export function FlowInspector({
   title,
   unconnected = false,
 }: FlowInspectorProps) {
+  const texts = usePatternTexts('flowInspector', defaultFlowInspectorLabels)
   const labels = useMemo(
-    () => ({ ...defaultFlowInspectorLabels, ...labelOverrides }),
-    [labelOverrides],
+    () => ({ ...texts, ...labelOverrides }),
+    [labelOverrides, texts],
   )
   const panels: Record<FlowInspectorTab, ReactNode> = { build, logs, status }
 

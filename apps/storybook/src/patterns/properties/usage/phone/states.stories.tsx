@@ -1,4 +1,5 @@
-import { PhoneProperty, ptBRPropertyLabels } from '@tc96/patterns'
+import { properties as ptBRPropertyLabels } from '@tc96/locales/pt-BR/patterns/properties'
+import { PhoneProperty } from '@tc96/patterns'
 import { useState } from 'react'
 import ptBRCountryNames from 'react-phone-number-input/locale/pt-BR.json'
 import { fn } from 'storybook/test'

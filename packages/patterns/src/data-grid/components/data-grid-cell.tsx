@@ -16,6 +16,10 @@ import type { DataGridFeatures } from '../lib/data-grid-features'
 import type { DataGridColumnMeta, DataGridSelectOption } from '../types'
 import { DataGridInputCell } from './data-grid-input-cell'
 import { DataGridValueBadge } from './data-grid-value-badge'
+import { useLocaleTag } from '@tc96/primitives/lib/locale'
+import { defaultCollectionLayoutTexts } from '../../layout-shared/lib/texts'
+import { usePatternTexts } from '../../locale/use-pattern-texts'
+import { defaultDataGridTexts } from '../lib/texts'
 
 const optionToLabel = (option: DataGridSelectOption) => option.label
 const optionToValue = (option: DataGridSelectOption) => option.value
@@ -30,6 +34,9 @@ export function DataGridCell<TData extends RowData>({
 }: {
   context: CellContext<DataGridFeatures, TData, unknown>
 }) {
+  const texts = usePatternTexts('dataGrid', defaultDataGridTexts)
+  const layoutTexts = usePatternTexts('layouts', defaultCollectionLayoutTexts)
+  const localeTag = useLocaleTag()
   const { column, getValue, row, table } = context
   const meta = (column.columnDef.meta ?? {}) as DataGridColumnMeta
   const variant = meta.variant ?? 'text'
@@ -51,8 +58,8 @@ export function DataGridCell<TData extends RowData>({
           )}
           <span className="sr-only">
             {checked
-              ? (meta.checkedLabel ?? 'Checked')
-              : (meta.uncheckedLabel ?? 'Not checked')}
+              ? (meta.checkedLabel ?? texts.checked)
+              : (meta.uncheckedLabel ?? texts.unchecked)}
           </span>
         </span>
       )
@@ -70,7 +77,7 @@ export function DataGridCell<TData extends RowData>({
           selectedOption?.label ??
           meta.placeholder ??
           meta.emptyLabel ??
-          'No value'
+          layoutTexts.noValue
         return (
           <Select
             itemToStringLabel={optionToLabel}
@@ -104,7 +111,7 @@ export function DataGridCell<TData extends RowData>({
             >
               <SelectValue
                 className="min-w-0"
-                placeholder={meta.placeholder ?? 'Select'}
+                placeholder={meta.placeholder ?? texts.select}
               />
             </SelectPrimitive.Trigger>
             <SelectPopup alignItemWithTrigger={false}>
@@ -129,7 +136,7 @@ export function DataGridCell<TData extends RowData>({
       return (
         <span className={cn('block truncate', align)}>
           {formatDate(value, {
-            locale: meta.locale,
+            locale: meta.locale ?? localeTag,
             timeZone: meta.timeZone,
           })}
         </span>

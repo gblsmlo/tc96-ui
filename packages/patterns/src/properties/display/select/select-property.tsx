@@ -26,6 +26,7 @@ import {
   propertySelectItemClassName,
 } from '../../shared/property-select-shell'
 import type { PropertyVariant } from '../../shared/property-surface'
+import { usePatternTexts } from '../../../locale/use-pattern-texts'
 
 export interface SelectPropertyGroup {
   label: string
@@ -91,10 +92,8 @@ export function SelectProperty({
   value,
   variant = 'badge',
 }: Readonly<SelectPropertyProps>) {
-  const labels = resolvePropertyLabels(
-    defaultPropertyLabels.select,
-    labelOverrides,
-  )
+  const texts = usePatternTexts('properties', defaultPropertyLabels)
+  const labels = resolvePropertyLabels(texts.select, labelOverrides)
   const catalog = groups ? groups.flatMap((group) => group.options) : options
   const selectedOption =
     value === null ? undefined : catalog.find((o) => o.value === value)

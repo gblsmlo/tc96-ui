@@ -1,5 +1,7 @@
 [
   "./core",
+  "./locales/en",
+  "./locales/pt-BR",
   "./native",
   "./native/router",
   "./native/theme.css",
@@ -48,6 +50,7 @@
   "./web/patterns/kanban",
   "./web/patterns/kanban-card",
   "./web/patterns/list",
+  "./web/patterns/locale",
   "./web/patterns/navbar",
   "./web/patterns/page",
   "./web/patterns/properties",
@@ -98,6 +101,7 @@
   "./web/primitives/input-group",
   "./web/primitives/kbd",
   "./web/primitives/label",
+  "./web/primitives/locale",
   "./web/primitives/menu",
   "./web/primitives/meter",
   "./web/primitives/number-field",

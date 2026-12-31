@@ -16,22 +16,24 @@ import type { WidgetSurfaceTone } from '../types'
 import { WidgetHeader } from './widget-header'
 import { type WidgetAction, WidgetMenu } from './widget-menu'
 import { widgetGapClassName, widgetTextClassName } from './widget-scale'
+import { usePatternTexts } from '../../locale/use-pattern-texts'
+import { defaultWidgetTexts } from '../lib/texts'
 
 export type { WidgetAction }
 
 /** `card` keeps the header inside the card; `frame` puts it on a frame around the card. */
 export type WidgetVariant = 'card' | 'frame'
 
-/** Texts of the loading and error states of a `Widget`. */
+/** Texts of the loading and error states of a `Widget`; the optional ones come from the locale. */
 export interface WidgetLoadLabels {
   /** Text under the error title. */
-  errorDescription: string
+  errorDescription?: string
   /** Title of the error state. */
   errorTitle: string
   /** Accessible name of the loading state. */
   loading: string
   /** Text of the retry button. */
-  retry: string
+  retry?: string
 }
 
 /** Props that put a widget in its loading or error state. */
@@ -71,13 +73,6 @@ export interface WidgetProps
   variant?: WidgetVariant
 }
 
-const defaultLabels: WidgetLoadLabels = {
-  errorDescription: 'Check your connection and try again.',
-  errorTitle: 'Could not load the data',
-  loading: 'Loading',
-  retry: 'Try again',
-}
-
 /**
  * The surface of a widget, with an optional header and one state at a time:
  * loading, error, empty or the content. It sets no width: the container it
@@ -106,8 +101,9 @@ export function Widget({
   variant = 'card',
   ...props
 }: Readonly<WidgetProps>): ReactElement {
+  const texts = usePatternTexts('widgets', defaultWidgetTexts)
   const titleId = useId()
-  const labels = { ...defaultLabels, ...labelsProp }
+  const labels = { ...texts.load, ...labelsProp }
   const hasTitle = title !== undefined && title !== null
   const stateName = pending
     ? labels.loading

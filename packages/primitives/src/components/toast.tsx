@@ -10,6 +10,7 @@ import {
 } from '@phosphor-icons/react'
 import type React from 'react'
 import { cn } from '@tc96/utils'
+import { usePrimitiveTexts } from '@tc96/primitives/lib/locale'
 import { buttonVariants } from '@tc96/primitives/button'
 
 const TOAST_ICONS = {
@@ -74,12 +75,14 @@ function Toasts({
   portalProps?: React.ComponentProps<typeof Toast.Portal>
   viewportProps?: ToastViewportProps
 }): React.ReactElement {
+  const texts = usePrimitiveTexts()
   const { toasts } = Toast.useToastManager()
   const swipeDirection = getSwipeDirection(position)
 
   return (
     <Toast.Portal data-slot="toast-portal" {...portalProps}>
       <Toast.Viewport
+        aria-label={texts.notifications}
         className={cn(
           'fixed z-toast mx-auto flex w-[calc(100%-var(--toast-inset)*2)] max-w-90 [--toast-inset:--spacing(4)] sm:[--toast-inset:--spacing(8)]',
           'data-[position*=top]:top-(--toast-inset)',
@@ -189,12 +192,13 @@ function AnchoredToasts({
   portalProps?: React.ComponentProps<typeof Toast.Portal>
   viewportProps?: ToastViewportProps
 }): React.ReactElement {
+  const texts = usePrimitiveTexts()
   const { toasts } = Toast.useToastManager()
 
   return (
     <Toast.Portal data-slot="toast-portal-anchored" {...portalProps}>
       <Toast.Viewport
-        aria-label="Anchored notifications"
+        aria-label={texts.anchoredNotifications}
         className="outline-none"
         data-slot="toast-viewport-anchored"
         {...viewportProps}

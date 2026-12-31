@@ -97,6 +97,7 @@
         "@tanstack/react-query": "5.108.4",
         "@tc96/blocks": "workspace:*",
         "@tc96/core": "workspace:*",
+        "@tc96/locales": "workspace:*",
         "@tc96/patterns": "workspace:*",
         "@tc96/primitives": "workspace:*",
         "@tc96/themes": "workspace:*",
@@ -188,6 +189,20 @@
     },
     "packages/core": {
       "name": "@tc96/core",
+    },
+    "packages/locales": {
+      "name": "@tc96/locales",
+      "dependencies": {
+        "@daypicker/react": "10.0.2",
+        "@tc96/blocks": "workspace:*",
+        "@tc96/core": "workspace:*",
+        "@tc96/patterns": "workspace:*",
+        "@tc96/primitives": "workspace:*",
+      },
+      "peerDependencies": {
+        "react": "^19.1.1",
+        "react-dom": "^19.1.1",
+      },
     },
     "packages/native": {
       "name": "@tc96/native",
@@ -316,6 +331,7 @@
       "version": "0.47.0",
       "devDependencies": {
         "@tc96/core": "workspace:*",
+        "@tc96/locales": "workspace:*",
         "@tc96/native": "workspace:*",
         "@tc96/patterns": "workspace:*",
         "@tc96/primitives": "workspace:*",
@@ -1314,6 +1330,8 @@
     "@tc96/docs": ["@tc96/docs@workspace:apps/docs"],
 
     "@tc96/example": ["@tc96/example@workspace:apps/example"],
+
+    "@tc96/locales": ["@tc96/locales@workspace:packages/locales"],
 
     "@tc96/native": ["@tc96/native@workspace:packages/native"],
 

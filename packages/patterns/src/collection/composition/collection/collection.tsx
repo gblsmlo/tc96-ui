@@ -1,7 +1,7 @@
 'use client'
 
 import type { ExpandedState } from '@tanstack/react-table'
-import { defaultDateLocale, resolveTimeZone } from '@tc96/core/helpers/date'
+import { resolveTimeZone } from '@tc96/core/helpers/date'
 import { cn } from '@tc96/utils'
 import {
   type ReactNode,
@@ -120,6 +120,7 @@ import {
   type CollectionKanbanCardMove,
   CollectionLayoutOutlet,
 } from '../collection-layout-outlet'
+import { useLocaleTag, useVocabulary } from '@tc96/primitives/lib/locale'
 
 interface LooseListHeader {
   readonly selection?: Pick<
@@ -209,7 +210,7 @@ export function Collection<
     definition: declared,
     error = false,
     filtered = false,
-    locale = defaultDateLocale,
+    locale: localeProp,
     onAction,
     onStateChange,
     pageCount,
@@ -246,9 +247,11 @@ export function Collection<
     >
   }
 
+  const locale = useLocaleTag(localeProp)
+  const vocabulary = useVocabulary()
   const texts = useMemo(
-    () => resolveCollectionTexts(declared, locale),
-    [declared, locale],
+    () => resolveCollectionTexts(declared, vocabulary),
+    [declared, vocabulary],
   )
   const resolved: CollectionTexts = texts
   const definition = useMemo(

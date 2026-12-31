@@ -18,6 +18,7 @@ import { type ReactElement, useId } from 'react'
 import { flowStatusTypes } from '../../../canvas/core'
 import { defaultFlowRunCardLabels } from '../../core'
 import type { FlowRunCardProps } from '../../types'
+import { usePatternTexts } from '../../../../locale/use-pattern-texts'
 
 /** Card with the status and progress of the last run. */
 export function FlowRunCard({
@@ -26,10 +27,11 @@ export function FlowRunCard({
   labels,
   run,
 }: Readonly<FlowRunCardProps>): ReactElement {
+  const texts = usePatternTexts('flowRunCard', defaultFlowRunCardLabels)
   const text = {
-    ...defaultFlowRunCardLabels,
+    ...texts,
     ...labels,
-    statuses: { ...defaultFlowRunCardLabels.statuses, ...labels?.statuses },
+    statuses: { ...texts.statuses, ...labels?.statuses },
   }
   const titleId = useId()
   const percent = run.total ? Math.round((run.completed / run.total) * 100) : 0

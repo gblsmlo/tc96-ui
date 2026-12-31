@@ -14,6 +14,7 @@ The ui components and the patterns are no longer copied into your repository. Th
 - [10. Block names that changed](#10-block-names-that-changed)
 - [11. Default locale](#11-default-locale)
 - [12. Texts in English](#12-texts-in-english)
+- [16. One language for the app](#16-one-language-for-the-app)
 - [Checklist](#checklist)
 
 For the package entries and the styles, see the [`@tc96/ui` README](../packages/ui/README.md).
@@ -289,38 +290,22 @@ Dates, numbers and money are now written in `en-US` when no `locale` is passed. 
 <DateProperty locale="pt-BR" onValueChange={setDue} value={due} />
 ```
 
-- `Collection` and the data blocks also take their built-in texts from `locale`: Portuguese when it starts with `pt`, English otherwise.
-- The calendar grid follows `locale` for Portuguese and English. For another language, pass `calendarLocale` too.
 - The default currency is still `BRL`.
 - An empty property of a `RecordDialogForm` shows "No status". Set `texts.emptyValue` in the schema (`'Sem {property}'`), or a `placeholder` in the property, and `texts.close` for the name of the close button.
-- A card in a `Collection` with `locale="pt-BR"` is dragged by "Mover {label}"; before, the name was "Mover card {label}". A test that finds it by name changes.
+- `locale` only formats. The language of the texts, and the default of `locale`, come from [`LocaleProvider`](#16-one-language-for-the-app).
+- In Portuguese a card of a `Collection` is dragged by "Mover {label}"; before, the name was "Mover card {label}". A test that finds it by name changes.
 - Installed copies of a block keep their own default, but the components they import from `@tc96/ui` change. Pass `locale` to them.
 
 ## 12. Texts in English
 
-Every text a pattern or a block brings is now in English. Before, most were in Brazilian Portuguese. An app in Portuguese passes its own texts, and every text can be replaced:
+Every text a pattern or a block brings is in English. An app in another language passes one `Locale` to `LocaleProvider`, which covers every primitive and pattern ([One language for the app](#16-one-language-for-the-app)). What the provider does not cover:
 
 | Where the text is | What to pass |
 |---|---|
-| a component with `labels` (`AppShell`, `Navbar`, `Checklist`, `CalendarView`, `AssistantPanel`, the flow components, most blocks) | `labels`; the keys you leave out stay in English |
-| a component with one prop per text (`DataGrid`, `DataTable`, `KanbanView`, the widgets) | that prop, such as `emptyLabel` or `trendLabels` |
-| a data block built on `Collection` | `locale="pt-BR"` for the fixed texts, and `definition` for the columns, filters and actions |
-| a block built on a schema (`RecordGroup`, `RecordPreview`, `RecordProperties`, `RecordDialog`) | `schema`, and `labels` for the texts around it |
-
-```tsx
-<AppShell labels={shellLabels} />
-<Login1 labels={loginLabels} onSubmit={signIn} />
-<Tasks2 definition={tasksDefinition} locale="pt-BR" records={tasks} />
-```
-
-The Portuguese texts that were the defaults are in the `*-texts.ts` files next to the stories, in [`apps/storybook/src`](https://github.com/gblsmlo/tc96-ui/tree/main/apps/storybook/src). Copy the ones you use. Statuses, priorities, properties and the other shared words come ready from `@tc96/ui`:
-
-```ts
-import { ptBRVocabularyLabels } from '@tc96/ui/core'
-
-export const { status: statusLabels, priority: priorityLabels } =
-  ptBRVocabularyLabels
-```
+| one component that must say something else | its `labels` or text prop, which wins over the provider |
+| a block with `labels` | `labels` |
+| a data block built on `Collection` | `definition` for the columns, filters and actions |
+| a block built on a schema (`RecordGroup`, `RecordPreview`, `RecordProperties`, `RecordDialog`) | `schema` |
 
 - `statusLabels`, `priorityLabels`, `propertyLabels` and the other constants imported straight from the package are now in English.
 - Installed copies of a block keep the texts they were installed with. The components they import from `@tc96/ui` change, so pass the texts to them.
@@ -412,6 +397,32 @@ The badge at the end of a row of `RecordGroup` and in a `badge` field is a `Stat
 
 Every status but `default` shows its icon. The `tone` of a list item stays: it colors the icon at the start of the row.
 
+## 16. One language for the app
+
+Put `LocaleProvider` once, at the root:
+
+```tsx
+import { ptBR } from '@tc96/ui/locales/pt-BR'
+import { LocaleProvider } from '@tc96/ui/web/primitives/locale'
+
+<LocaleProvider locale={ptBR}>{children}</LocaleProvider>
+```
+
+It gives every primitive and pattern its texts, the vocabulary, the calendar names and the tag that formats dates and numbers. Without it everything is in English and `en-US`. The languages are `en` and `pt-BR`; nothing detects the one of the visitor, your app chooses.
+
+| Before | Now |
+|---|---|
+| `<Collection locale="pt-BR">` for the texts | `LocaleProvider`; `locale` only formats |
+| `ptBRVocabularyLabels` from `@tc96/ui/core` | `ptBR.vocabulary` from `@tc96/ui/locales/pt-BR`, or `useVocabulary()` in a component |
+| `ptBRPropertyLabels` from `@tc96/ui/web` | nothing to pass; `ptBR.patterns.properties` when you need the object |
+| `calendarLocale` for Portuguese | nothing to pass; it stays for a calendar in another language |
+| `resolveCollectionTexts(definition, 'pt-BR')`, `resolveConnectorState(schema, state, 'pt-BR')` | the last argument is a vocabulary: `ptBR.vocabulary` |
+| your own copy of the Portuguese texts of a pattern | delete it, or pass only the texts you change |
+
+- To change a text everywhere, pass your own object: `{ ...ptBR, primitives: { ...ptBR.primitives, close: 'Voltar' } }`. Keep it outside the render.
+- `statusLabels`, `propertyLabels` and the other constants stay in English: a constant cannot follow the provider.
+- `FlowCanvasLabels` has four new texts for screen readers: `edgeInstructions`, `stepInstructions`, `stepLockedInstructions` and `stepMoved`, and `ChecklistLabels` has `addSteps`.
+
 ## Checklist
 
 - [ ] `@tc96/ui` is a dependency of every package that imports it
@@ -420,7 +431,6 @@ Every status but `default` shows its icon. The `tone` of a list item stays: it c
 - [ ] the stylesheet imports `theme.css` and `tokens.css` (or `styles.css`), with no `@source` for the old folders
 - [ ] `components.json` points `ui`, `components` and `patterns` at `@tc96/ui/web`
 - [ ] no `xs` size is left on `Button`, `IconFrame` or `PersonProperty`, and no `Avatar` is sized by class
-- [ ] every component that writes a date, a number or money receives the `locale` of the app
-- [ ] an app that is not in English passes its texts to every component that brings one
+- [ ] an app that is not in English has `LocaleProvider` at the root, and passes its texts to the blocks
 - [ ] no widget listed in [Widgets are blocks](#13-widgets-are-blocks) is imported from `@tc96/ui`
 - [ ] the typecheck passes

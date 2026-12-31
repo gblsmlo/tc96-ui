@@ -21,6 +21,7 @@ import { RowReorderContext } from '../hooks/use-row-reorder'
 import { type RowDragAnnouncements, resolveRowMove } from '../lib/row-reorder'
 import type { RowDragHandleProps } from './row-drag-handle'
 import type { ActiveRowReorderProviderProps } from './row-reorder-provider'
+import { useDragPlugins, useDragTexts } from '../hooks/use-drag-texts'
 
 const ROW_DRAG_SENSORS = [
   PointerSensor,
@@ -45,6 +46,7 @@ export function SortableRowDragHandle({
   rowSelector,
   slot,
 }: RowDragHandleProps & { index: number }) {
+  const { roleDescription } = useDragTexts()
   const { handleRef, isDragSource, ref } = useSortable({
     accept: dragType,
     data: { type: dragType },
@@ -66,6 +68,7 @@ export function SortableRowDragHandle({
   return (
     <Button
       aria-label={label}
+      aria-roledescription={roleDescription}
       className="cursor-grab touch-none"
       data-dragging={isDragSource || undefined}
       data-slot={slot}
@@ -104,7 +107,9 @@ export function ActiveRowReorderProvider({
   const getRowCount = useLatestCallback(() => rowIds.length)
   const hasAnnouncements = Boolean(announcements)
   const hasOverAnnouncement = Boolean(announcements?.over)
-  const instructions = announcements?.instructions
+  const dragPlugins = useDragPlugins()
+  const texts = useDragTexts()
+  const instructions = announcements?.instructions ?? texts.instructions
   const plugins = useMemo(
     () =>
       hasAnnouncements
@@ -114,8 +119,9 @@ export function ActiveRowReorderProvider({
             hasOverAnnouncement,
             instructions,
           })
-        : undefined,
+        : dragPlugins,
     [
+      dragPlugins,
       getAnnouncements,
       getRowCount,
       hasAnnouncements,
@@ -137,7 +143,7 @@ interface CreatePluginsInput {
   getAnnouncements: () => RowDragAnnouncements | undefined
   getRowCount: () => number
   hasOverAnnouncement: boolean
-  instructions: string | undefined
+  instructions: string
 }
 
 function createPlugins({
@@ -184,9 +190,7 @@ function createPlugins({
         })
       },
     },
-    ...(instructions
-      ? { screenReaderInstructions: { draggable: instructions } }
-      : {}),
+    screenReaderInstructions: { draggable: instructions },
   })
   return (defaults: Plugins): Plugins =>
     defaults.map((plugin) => (plugin === Accessibility ? configured : plugin))

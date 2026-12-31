@@ -1,9 +1,11 @@
 'use client'
 
 import type { RowData } from '@tanstack/react-table'
-import { Checkbox } from '@tc96/primitives/checkbox'
 import { Skeleton } from '@tc96/primitives/skeleton'
-import { CollectionHeaderSelect } from '../layout-shared/components/collection-header-select'
+import {
+  SelectAllCheckbox,
+  SelectRecordCheckbox,
+} from '../layout-shared/components/select-checkbox'
 import type { DataTableColumnDef } from './data-table-features'
 
 /** Options of `createDataTableSelectColumn`. */
@@ -33,8 +35,9 @@ export function createDataTableSelectColumn<TData extends RowData>(
     enableResizing: false,
     meta: { skeleton: checkboxSkeleton },
     header: ({ table }) => (
-      <CollectionHeaderSelect
-        aria-label={options.selectAllLabel ?? 'Select all records'}
+      <SelectAllCheckbox
+        aria-label={options.selectAllLabel}
+        header
         checked={table.getIsAllPageRowsSelected()}
         indeterminate={
           table.getIsSomePageRowsSelected() && !table.getIsAllPageRowsSelected()
@@ -45,8 +48,8 @@ export function createDataTableSelectColumn<TData extends RowData>(
       />
     ),
     cell: ({ row }) => (
-      <Checkbox
-        aria-label={options.getRowLabel?.(row.original) ?? 'Select record'}
+      <SelectRecordCheckbox
+        aria-label={options.getRowLabel?.(row.original)}
         checked={row.getIsSelected()}
         disabled={!row.getCanSelect()}
         onCheckedChange={(checked) => row.toggleSelected(Boolean(checked))}

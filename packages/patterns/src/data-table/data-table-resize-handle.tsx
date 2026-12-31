@@ -5,6 +5,8 @@ import { cn } from '@tc96/utils'
 import type { KeyboardEvent, ReactElement } from 'react'
 import type { DataTableColumnMeta } from './data-table-aggregation'
 import type { DataTableFeatures, DataTableTable } from './data-table-features'
+import { usePatternTexts } from '../locale/use-pattern-texts'
+import { defaultCollectionLayoutTexts } from '../layout-shared/lib/texts'
 
 const RESIZE_STEP_PX = 8
 const DEFAULT_MIN_COLUMN_SIZE = 20
@@ -17,10 +19,12 @@ export interface DataTableResizeHandleProps<TData extends RowData> {
 }
 
 export function DataTableResizeHandle<TData extends RowData>({
-  getLabel = (columnLabel) => `Resize column ${columnLabel}`,
+  getLabel: getLabelProp,
   header,
   table,
 }: DataTableResizeHandleProps<TData>): ReactElement {
+  const texts = usePatternTexts('layouts', defaultCollectionLayoutTexts)
+  const getLabel = getLabelProp ?? texts.resizeColumn
   const { column } = header
   const min = column.columnDef.minSize ?? DEFAULT_MIN_COLUMN_SIZE
   const max = column.columnDef.maxSize ?? DEFAULT_MAX_COLUMN_SIZE

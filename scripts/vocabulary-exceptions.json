@@ -240,7 +240,7 @@
     "reason": "Count of the runs that completed the step, not a task status."
   },
   {
-    "file": "packages/patterns/src/rich-text-editor/extra-blocks.tsx",
+    "file": "packages/patterns/src/rich-text-editor/texts.ts",
     "match": "the label of 'todo'",
     "reason": "Name of the checkbox of a to-do block, not a task status."
   },

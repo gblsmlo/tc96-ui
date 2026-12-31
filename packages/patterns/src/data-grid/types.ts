@@ -106,7 +106,7 @@ export interface DataGridColumnMeta extends ColumnWidthMeta {
    * column id.
    */
   label?: string
-  /** Locale of the `date` variant. Defaults to `en-US`. */
+  /** Locale of the `date` variant. Defaults to the tag of the `LocaleProvider`, or `en-US`. */
   locale?: string
   /** Hidden text of a checked `checkbox` cell. Defaults to `Checked`. */
   checkedLabel?: string

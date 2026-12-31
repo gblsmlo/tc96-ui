@@ -1,16 +1,13 @@
-import { defaultDateLocale } from '@tc96/core/helpers/date'
 import { cn } from '@tc96/utils'
-import type { ReactElement, ReactNode } from 'react'
+import { type ReactElement, type ReactNode, useMemo } from 'react'
 import { ActivityEntryItem } from '../../activity/components/activity-entry-item'
 import { ActivityGroup } from '../../activity/composition/activity-group/activity-group'
 import type { ActivityDefinition, ActivityEntry } from '../../activity/core'
 import { useActivityNow } from '../../activity/hooks/use-activity-now'
 import { defineActivity } from '../../activity/lib/activity-schema'
-
-const widgetActivitySchema = defineActivity({
-  labels: { empty: 'No activities', filter: 'Filter', title: 'Activities' },
-  version: 1,
-})
+import { usePatternTexts } from '../../locale/use-pattern-texts'
+import { defaultWidgetTexts } from '../lib/texts'
+import { useLocaleTag } from '@tc96/primitives/lib/locale'
 
 /** Props of `WidgetActivityEntries`. */
 export interface WidgetActivityEntriesProps {
@@ -35,13 +32,29 @@ export interface WidgetActivityEntriesProps {
 export function WidgetActivityEntries({
   'aria-label': ariaLabel,
   className,
-  emptyLabel = 'No activities',
+  emptyLabel: emptyLabelProp,
   entries,
-  locale = defaultDateLocale,
+  locale: localeProp,
   now: nowProp,
-  schema = widgetActivitySchema,
+  schema: schemaProp,
   timeZone,
 }: Readonly<WidgetActivityEntriesProps>): ReactElement {
+  const texts = usePatternTexts('widgets', defaultWidgetTexts)
+  const emptyLabel = emptyLabelProp ?? texts.noActivities
+  const locale = useLocaleTag(localeProp)
+  const schema = useMemo(
+    () =>
+      schemaProp ??
+      defineActivity({
+        labels: {
+          empty: texts.noActivities,
+          filter: texts.filterActivities,
+          title: texts.activities,
+        },
+        version: 1,
+      }),
+    [schemaProp, texts],
+  )
   const now = useActivityNow(nowProp)
 
   if (!entries.length)

@@ -1,4 +1,3 @@
-import { defaultDateLocale } from '@tc96/core/helpers/date'
 import type { StatusCategory } from '@tc96/primitives/lib/vocabulary'
 import { cn } from '@tc96/utils'
 import type { ReactElement } from 'react'
@@ -9,6 +8,7 @@ import type {
   ActivityDefinition,
 } from '../../core'
 import { resolveConnectorState } from '../../lib/activity-schema'
+import { useVocabulary } from '@tc96/primitives/lib/locale'
 
 const statusTypes: Readonly<Record<StatusCategory, StatusType>> = {
   backlog: 'plan',
@@ -24,12 +24,13 @@ const statusTypes: Readonly<Record<StatusCategory, StatusType>> = {
 export function ActivityConnectorStatus<D extends ActivityDefinition>({
   className,
   detail,
-  locale = defaultDateLocale,
+  locale: _locale,
   schema,
   state,
   ...props
 }: Readonly<ActivityConnectorStatusProps<D>>): ReactElement {
-  const { category, label } = resolveConnectorState(schema, state, locale)
+  const vocabulary = useVocabulary()
+  const { category, label } = resolveConnectorState(schema, state, vocabulary)
 
   return (
     <div

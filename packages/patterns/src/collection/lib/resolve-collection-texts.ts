@@ -1,6 +1,5 @@
 import {
   enVocabularyLabels,
-  ptBRVocabularyLabels,
   type VocabularyLabels,
 } from '@tc96/primitives/lib/vocabulary'
 import type {
@@ -171,11 +170,8 @@ export function collectionDefaultTexts(
 
 export function resolveCollectionTexts<const D extends CollectionDefinition>(
   definition: D,
-  locale?: string,
+  vocabulary: CollectionVocabulary = enVocabularyLabels,
 ): CollectionTextsOf<D> {
-  const vocabulary = locale?.toLowerCase().startsWith('pt')
-    ? ptBRVocabularyLabels
-    : enVocabularyLabels
   const defaults = collectionDefaultTexts(vocabulary)
   const override = (definition as CollectionDefinition).texts
   const merged =

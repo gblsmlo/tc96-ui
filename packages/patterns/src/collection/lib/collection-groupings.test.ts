@@ -4,6 +4,8 @@ import { projectCollection } from '../../layout-shared/lib/project-collection'
 import type { CollectionDefinition, CollectionType } from '../types/definition'
 import { collectionGroupings } from './collection-groupings'
 import { resolveCollectionTexts } from './resolve-collection-texts'
+import { enVocabularyLabels } from '@tc96/primitives/lib/vocabulary'
+import { testVocabulary } from '../../locale/test/vocabulary'
 
 interface Request {
   readonly id: string
@@ -48,8 +50,8 @@ const records: Request[] = [
   { area: 'finance', id: 'r4', owner: 'ana', tier: 2, title: 'Four' },
 ]
 
-function project(groupBy: string, locale = 'pt-BR') {
-  const texts = resolveCollectionTexts(definition, locale)
+function project(groupBy: string, vocabulary = testVocabulary) {
+  const texts = resolveCollectionTexts(definition, vocabulary)
   return projectCollection(
     {
       getKey: (record: Request) => record.id,
@@ -58,7 +60,7 @@ function project(groupBy: string, locale = 'pt-BR') {
         definition,
         catalogs,
         texts.noGroupValue,
-        locale,
+        'pt-BR',
       ),
       records,
     },
@@ -78,7 +80,7 @@ describe('collectionGroupings: whole groups from the definition', () => {
     expect(summary(project('area'))).toEqual([
       { label: 'Jurídico', records: ['r3'], value: 'legal' },
       { label: 'Financeiro', records: ['r1', 'r4'], value: 'finance' },
-      { label: 'Sem área', records: ['r2'], value: null },
+      { label: '[No área]', records: ['r2'], value: null },
     ])
   })
 
@@ -86,7 +88,7 @@ describe('collectionGroupings: whole groups from the definition', () => {
     expect(summary(project('owner'))).toEqual([
       { label: 'Ana Souza', records: ['r3', 'r4'], value: 'ana' },
       { label: 'Bia Lima', records: ['r1'], value: 'bia' },
-      { label: 'Sem responsável', records: ['r2'], value: null },
+      { label: '[No responsável]', records: ['r2'], value: null },
     ])
   })
 
@@ -98,8 +100,8 @@ describe('collectionGroupings: whole groups from the definition', () => {
     ])
   })
 
-  test('the group of records without a value follows the locale', () => {
-    expect(project('area', 'en').at(-1)?.label).toBe('No área')
+  test('the group of records without a value follows the vocabulary', () => {
+    expect(project('area', enVocabularyLabels).at(-1)?.label).toBe('No área')
   })
 
   test('no record without a value, no group for it', () => {

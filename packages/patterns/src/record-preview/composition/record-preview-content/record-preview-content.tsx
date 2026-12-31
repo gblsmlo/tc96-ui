@@ -23,15 +23,17 @@ import type {
 } from '../../lib/record-preview-schema'
 import { resolveRecordGroupIcon } from '../../../record-group/lib/view'
 import { defaultRecordPreviewViewLabels } from '../../lib/view'
+import { usePatternTexts } from '../../../locale/use-pattern-texts'
 
 /** The body of a record preview without the sheet, for a panel that stays on the page: the groups or the tabs of a schema made with `defineRecordPreview` and a value. The surface around it has the title and the actions. While `status` is `"loading"` every group keeps its labels and shows skeletons; `"error"`, `"not-found"` and a `null` value replace the content with that state. */
 export function RecordPreviewContent<S extends RecordPreviewDefinition>(
   props: Readonly<RecordPreviewContentProps<S>>,
 ): ReactElement {
+  const texts = usePatternTexts('recordPreview', defaultRecordPreviewViewLabels)
   const { onRetry, onTabChange, onValueChange, schema, value } = props
   const { status = 'ready' } = props
   const labels: RecordPreviewViewLabels = {
-    ...defaultRecordPreviewViewLabels,
+    ...texts,
     ...props.labels,
     ...schema.labels,
   }

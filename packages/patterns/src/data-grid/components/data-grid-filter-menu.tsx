@@ -8,6 +8,8 @@ import { Popover, PopoverPopup, PopoverTrigger } from '@tc96/primitives/popover'
 import type React from 'react'
 import type { DataGridTable } from '../lib/data-grid-features'
 import type { DataGridColumnMeta } from '../types'
+import { usePatternTexts } from '../../locale/use-pattern-texts'
+import { defaultDataGridTexts } from '../lib/texts'
 
 /** Texts of the `DataGridFilterMenu` popover. */
 export interface DataGridFilterMenuLabels {
@@ -23,19 +25,11 @@ export interface DataGridFilterMenuLabels {
   title: string
 }
 
-const defaultLabels: DataGridFilterMenuLabels = {
-  clear: 'Clear filters',
-  description: 'Fill in one or more fields.',
-  filterColumn: (columnLabel) => `Filter ${columnLabel}`,
-  placeholder: (columnLabel) => `Search ${columnLabel}…`,
-  title: 'Filter by',
-}
-
 /** Props of `DataGridFilterMenu`. */
 export interface DataGridFilterMenuProps<TData extends RowData> {
   /** Class on the trigger button. */
   className?: string
-  /** Texts of the popover. Each one defaults to English. */
+  /** Texts of the popover. Each one is by default in the language of the `LocaleProvider`, or in English. */
   labels?: Partial<DataGridFilterMenuLabels>
   /** Trigger label. Defaults to `Filter`. */
   label?: string
@@ -50,11 +44,13 @@ export interface DataGridFilterMenuProps<TData extends RowData> {
  */
 export function DataGridFilterMenu<TData extends RowData>({
   className,
-  label = 'Filter',
+  label: labelProp,
   labels,
   table,
 }: DataGridFilterMenuProps<TData>): React.ReactElement | null {
-  const texts = { ...defaultLabels, ...labels }
+  const gridTexts = usePatternTexts('dataGrid', defaultDataGridTexts)
+  const label = labelProp ?? gridTexts.filter
+  const texts = { ...gridTexts.filterMenu, ...labels }
   const columns = table
     .getAllLeafColumns()
     .filter((column) => column.getCanFilter())

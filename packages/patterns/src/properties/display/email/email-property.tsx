@@ -27,6 +27,7 @@ import {
 import { EditableText } from '../editable-text/index'
 import { IconLabelProperty } from '../icon-label/icon-label-property'
 import { emailAddressSchema } from './email-address'
+import { usePatternTexts } from '../../../locale/use-pattern-texts'
 
 const EmailIcon = propertyIcons.email
 
@@ -56,7 +57,7 @@ export interface EmailPropertyProps {
 export function EmailProperty({
   action,
   addDisabled = false,
-  ariaLabel = defaultPropertyAriaLabels.email,
+  ariaLabel: ariaLabelProp,
   className,
   disabled = false,
   display = 'chips',
@@ -64,18 +65,23 @@ export function EmailProperty({
   errorMessage = null,
   labels: labelOverrides,
   onValueChange,
-  placeholder = defaultPropertyPlaceholders.email,
+  placeholder: placeholderProp,
   readOnly = false,
   value,
   variant = 'plain',
 }: Readonly<EmailPropertyProps>) {
+  const texts = usePatternTexts('properties', defaultPropertyLabels)
+  const names = usePatternTexts('propertyNames', defaultPropertyAriaLabels)
+  const placeholders = usePatternTexts(
+    'propertyPlaceholders',
+    defaultPropertyPlaceholders,
+  )
+  const ariaLabel = ariaLabelProp ?? names.email
+  const placeholder = placeholderProp ?? placeholders.email
   const [editingInline, setEditingInline] = useState(false)
   const [inlineDraft, setInlineDraft] = useState<string | null>(null)
   const [formatError, setFormatError] = useState<string | null>(null)
-  const labels = resolvePropertyLabels(
-    defaultPropertyLabels.email,
-    labelOverrides,
-  )
+  const labels = resolvePropertyLabels(texts.email, labelOverrides)
   const parseEmail = createEntryParser(
     emailAddressSchema(labels.invalid),
     labels.invalid,

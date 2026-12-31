@@ -19,6 +19,8 @@ import {
   type DataListRowSkeletonAnatomy,
 } from './data-list-row-skeleton'
 import { DataListItem } from './data-list-item'
+import { usePatternTexts } from '../../locale/use-pattern-texts'
+import { defaultCollectionLayoutTexts } from '../../layout-shared/lib/texts'
 
 /** Header actions of one group. */
 export interface DataListGroupActions {
@@ -72,9 +74,6 @@ const GROUP_TITLE_START = 32
 const GROUP_ICON_SIZE = 16
 const GROUP_GAP = 8
 
-const defaultGroupToggleLabel = (group: string, collapsed: boolean) =>
-  `${collapsed ? 'Expand' : 'Collapse'} ${group}`
-
 /**
  * One group of the list: a sticky header with count and actions, then its
  * rows or the empty label.
@@ -85,7 +84,7 @@ export function DataListGroup<TRecord>({
   collapsed,
   separated = false,
   emptyGroupLabel,
-  getGroupToggleLabel = defaultGroupToggleLabel,
+  getGroupToggleLabel: getGroupToggleLabelProp,
   getKey,
   group,
   loading = false,
@@ -99,6 +98,11 @@ export function DataListGroup<TRecord>({
   iconStart,
   titleStart,
 }: DataListGroupProps<TRecord>) {
+  const texts = usePatternTexts('layouts', defaultCollectionLayoutTexts)
+  const getGroupToggleLabel =
+    getGroupToggleLabelProp ??
+    ((name: string, isCollapsed: boolean) =>
+      isCollapsed ? texts.expandGroup(name) : texts.collapseGroup(name))
   const instanceId = useId()
   const titleId = `data-list-group-title-${instanceId}`
   const groupLabel = typeof group.label === 'string' ? group.label : group.id
@@ -183,7 +187,7 @@ export function DataListGroup<TRecord>({
           />
           {actions?.onRecordAdd ? (
             <Button
-              aria-label={actions.addLabel ?? `Add item to ${groupLabel}`}
+              aria-label={actions.addLabel ?? texts.addItem(groupLabel)}
               disabled={loading}
               onClick={() => actions.onRecordAdd?.(group.id)}
               size="icon-sm"

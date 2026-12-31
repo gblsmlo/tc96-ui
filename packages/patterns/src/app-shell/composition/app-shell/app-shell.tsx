@@ -11,7 +11,7 @@ import {
   useState,
 } from 'react'
 import {
-  resolveShellLabels,
+  defaultShellLabels,
   type ShellLabels,
   type ShellRenderLink,
 } from '../../core'
@@ -23,6 +23,7 @@ import {
   PageActionsContext,
   type PageActionsContextValue,
 } from '../../store/page-actions-context'
+import { usePatternTexts } from '../../../locale/use-pattern-texts'
 
 export interface AppShellProps {
   /** An `AppShellSidebar` followed by an `AppShellMain`. */
@@ -69,9 +70,10 @@ export function AppShell({
   open,
   renderLink = renderAnchor,
 }: Readonly<AppShellProps>): ReactElement {
+  const texts = usePatternTexts('shell', defaultShellLabels)
   const context = useMemo<AppShellContextValue>(
-    () => ({ labels: resolveShellLabels(labels), layout, renderLink }),
-    [labels, layout, renderLink],
+    () => ({ labels: { ...texts, ...labels }, layout, renderLink }),
+    [labels, layout, renderLink, texts],
   )
   const [slots, setSlots] = useState(emptySlots)
   const setSlot = useCallback<PageActionsContextValue['setSlot']>(

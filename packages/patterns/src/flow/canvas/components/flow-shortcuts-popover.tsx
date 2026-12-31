@@ -11,6 +11,7 @@ import type { ReactElement } from 'react'
 import { defaultFlowShortcutsLabels } from '../lib/labels'
 import { flowShortcutRowClassName } from '../lib/variants'
 import type { FlowShortcutsLabels } from '../types'
+import { usePatternTexts } from '../../../locale/use-pattern-texts'
 
 /** Props of `FlowShortcutsPopover`. */
 export interface FlowShortcutsPopoverProps {
@@ -22,7 +23,8 @@ export interface FlowShortcutsPopoverProps {
 export function FlowShortcutsPopover({
   labels: labelsProp,
 }: Readonly<FlowShortcutsPopoverProps>): ReactElement {
-  const labels = { ...defaultFlowShortcutsLabels, ...labelsProp }
+  const texts = usePatternTexts('flowShortcuts', defaultFlowShortcutsLabels)
+  const labels = { ...texts, ...labelsProp }
   const shortcuts: readonly (readonly [string, readonly string[]])[] = [
     [labels.select, ['V']],
     [labels.pan, ['H']],

@@ -9,6 +9,8 @@ import { useId } from 'react'
 
 import { defaultColumnColor } from '../lib/column-color'
 import type { KanbanBoardColumn, KanbanColumnActions } from '../types'
+import { usePatternTexts } from '../../locale/use-pattern-texts'
+import { defaultKanbanTexts } from '../lib/texts'
 
 /** Props of `KanbanColumnSettings`. */
 export interface KanbanColumnSettingsProps {
@@ -34,6 +36,7 @@ export function KanbanColumnSettings({
   label,
   onCollapsedChange,
 }: Readonly<KanbanColumnSettingsProps>): ReactElement {
+  const texts = usePatternTexts('kanban', defaultKanbanTexts)
   const colorName = useId()
   const collapseId = useId()
   const colorOptions =
@@ -65,7 +68,7 @@ export function KanbanColumnSettings({
           {colorOptions ? (
             <fieldset className="flex flex-col gap-2">
               <legend className="mb-2 text-muted-foreground text-xs">
-                {actions.colorLabel ?? 'Color'}
+                {actions.colorLabel ?? texts.color}
               </legend>
               <div
                 className="flex flex-wrap gap-2"
@@ -107,7 +110,7 @@ export function KanbanColumnSettings({
               data-slot="kanban-column-collapse"
             >
               <label className="text-sm" htmlFor={collapseId}>
-                {actions.collapseLabel ?? 'Collapse column'}
+                {actions.collapseLabel ?? texts.collapseColumn}
               </label>
               <Switch
                 checked={Boolean(column.collapsed)}

@@ -8,6 +8,7 @@ import {
   type FilesPropertyLabels,
   resolvePropertyLabels,
 } from '../../shared/property-labels'
+import { usePatternTexts } from '../../../locale/use-pattern-texts'
 
 const sameFile = (a: File, b: File) =>
   a.name === b.name && a.size === b.size && a.lastModified === b.lastModified
@@ -28,11 +29,9 @@ export function FilesProperty({
   onValueChange,
   value,
 }: Readonly<FilesPropertyProps>) {
+  const texts = usePatternTexts('properties', defaultPropertyLabels)
   const input = useRef<HTMLInputElement>(null)
-  const labels = resolvePropertyLabels(
-    defaultPropertyLabels.files,
-    labelOverrides,
-  )
+  const labels = resolvePropertyLabels(texts.files, labelOverrides)
 
   return (
     <div className="flex min-w-0 flex-col items-start gap-1">

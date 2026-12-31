@@ -27,6 +27,7 @@ import {
   PersonOptionContent,
   type PersonPropertyOption,
 } from '../person/person-option-content'
+import { usePatternTexts } from '../../../locale/use-pattern-texts'
 
 export interface PeoplePropertyProps<TValue extends string = string> {
   value: readonly TValue[]
@@ -52,7 +53,7 @@ export interface PeoplePropertyProps<TValue extends string = string> {
 
 export function PeopleProperty<TValue extends string = string>({
   action,
-  ariaLabel = defaultPropertyAriaLabels.people,
+  ariaLabel: ariaLabelProp,
   className,
   disabled = false,
   display = 'chips',
@@ -61,15 +62,20 @@ export function PeopleProperty<TValue extends string = string>({
   labels: labelOverrides,
   onValueChange,
   options,
-  placeholder = defaultPropertyPlaceholders.people,
+  placeholder: placeholderProp,
   readOnly = false,
   value,
   variant = 'plain',
 }: Readonly<PeoplePropertyProps<TValue>>) {
-  const labels = resolvePropertyLabels(
-    defaultPropertyLabels.people,
-    labelOverrides,
+  const texts = usePatternTexts('properties', defaultPropertyLabels)
+  const names = usePatternTexts('propertyNames', defaultPropertyAriaLabels)
+  const placeholders = usePatternTexts(
+    'propertyPlaceholders',
+    defaultPropertyPlaceholders,
   )
+  const ariaLabel = ariaLabelProp ?? names.people
+  const placeholder = placeholderProp ?? placeholders.people
+  const labels = resolvePropertyLabels(texts.people, labelOverrides)
   const selectedOptions = useMemo(
     () => resolveOptions(options, value),
     [options, value],

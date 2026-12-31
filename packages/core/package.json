@@ -5,8 +5,10 @@
   "exports": {
     "./contracts/*": "./src/contracts/*.ts",
     "./helpers/*": "./src/helpers/*.ts",
+    "./locales/*": "./src/locales/*.ts",
     "./property-tone": "./src/property-tone.ts",
     "./composer-query": "./src/composer-query.ts",
+    "./texts": "./src/texts.ts",
     "./vocabulary": "./src/vocabulary.ts"
   },
   "scripts": {

@@ -115,7 +115,7 @@ Rendering:
 
 Texts:
 
-- Every default text comes from `@tc96/primitives/lib/vocabulary` through `resolveCollectionTexts(definition, locale)` (English unless the locale starts with `pt`; `locale` defaults to `en-US`); `definition.texts` deep-merges over it. No default text is written as a literal or a JSX text node in a non-test file of this folder outside `shared/` and `store/`, which keep the toolbar pieces' own English defaults (`Search`) from before the merge.
+- Every default text comes from the vocabulary of the `LocaleProvider` (English without one) through `resolveCollectionTexts(definition, vocabulary)`; `locale` only formats. `definition.texts` deep-merges over it. No default text is written as a literal or a JSX text node in a non-test file of this folder outside `shared/` and `store/`, whose pieces read `collectionToolbar` of the provider.
 - The `sortDirection` switch follows the shown sort: turning it on reports a `sort` change with the current sort id (else the default, else the first sort) and `desc`, off reports `asc`. Picking another sort still reports the default direction for the default sort and `asc` for any other: the format has no per-sort direction (owner, #761).
 - The any-value choice of a single filter in the display menu is `labels.anyValue[<filter id>]`, else `texts.anyValue`: filter names mix genders, so one shared text reads wrong on half of them. A multiple filter shows the choice only when `labels.anyValue[<filter id>]` names it.
 - `Collection` passes every text prop explicitly to the pattern it mounts, so the defaults those patterns keep for themselves never show here. A new mounted pattern with a text prop needs a vocabulary key and an explicit pass.

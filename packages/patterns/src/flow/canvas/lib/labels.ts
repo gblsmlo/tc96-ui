@@ -18,6 +18,8 @@ export const defaultFlowCanvasLabels: FlowCanvasLabels = {
     label
       ? `Remove the connection of the ${label} path`
       : 'Remove this connection',
+  edgeInstructions:
+    'Press enter or space to select a connection. Press delete to remove it or escape to cancel.',
   emptyDescription: 'Add the first step to start the flow.',
   emptyTitle: 'No steps yet',
   menuActions: {
@@ -45,7 +47,13 @@ export const defaultFlowCanvasLabels: FlowCanvasLabels = {
     skipped: 'Skipped',
     success: 'Success',
   },
+  stepInstructions:
+    'Press enter or space to select a step. Use the arrow keys to move it. Press delete to remove it and escape to cancel.',
+  stepLockedInstructions:
+    'Press enter or space to select a step. Press delete to remove it and escape to cancel.',
   stepMenu: (name) => `Actions for ${name}`,
+  stepMoved: (direction, x, y) =>
+    `Moved the selected step ${direction}. New position, x: ${x}, y: ${y}`,
   stepName: (name, type, status) => `${name}, ${type}, ${status}`,
   stepRoleDescription: 'step',
   stepToolbar: (name) => `Actions for ${name}`,
@@ -65,10 +73,4 @@ export const defaultFlowShortcutsLabels: FlowShortcutsLabels = {
   trigger: 'Keyboard shortcuts',
   zoomIn: 'Zoom in',
   zoomOut: 'Zoom out',
-}
-
-export function resolveFlowCanvasLabels(
-  labels: Partial<FlowCanvasLabels> | undefined,
-): FlowCanvasLabels {
-  return { ...defaultFlowCanvasLabels, ...labels }
 }

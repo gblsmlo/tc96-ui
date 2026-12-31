@@ -1,10 +1,7 @@
 'use client'
 
 import { Empty, EmptyDescription } from '@tc96/primitives/empty'
-import {
-  enVocabularyLabels,
-  viewStatusLabels,
-} from '@tc96/primitives/lib/vocabulary'
+import { useVocabulary } from '@tc96/primitives/lib/locale'
 import { ScrollArea } from '@tc96/primitives/scroll-area'
 import { Separator } from '@tc96/primitives/separator'
 import { cn } from '@tc96/utils'
@@ -56,6 +53,8 @@ import {
   type DataListTree,
   DataListTreeContext,
 } from './data-list-item'
+import { usePatternTexts } from '../../locale/use-pattern-texts'
+import { defaultCollectionLayoutTexts } from '../../layout-shared/lib/texts'
 
 export type { DataListColumn }
 
@@ -137,11 +136,6 @@ export interface DataListProps<
 
 const NO_COLUMN_SIZING: DataListColumnSizing = {}
 
-const defaultResizeLabel = (columnLabel: string) =>
-  `Resize column ${columnLabel}`
-
-const { collapseRecord, expandRecord } = enVocabularyLabels.collection
-
 /**
  * A flat or grouped list of one collection. Controlled: the consumer passes
  * the collection, the grouping and `renderRecord`.
@@ -153,8 +147,8 @@ export function DataList<TRecord>({
   collapseEmptyGroups = false,
   defaultCollapsedGroupIds = [],
   separated = false,
-  emptyGroupLabel = viewStatusLabels.emptyGroup,
-  emptyMessage = viewStatusLabels.empty,
+  emptyGroupLabel: emptyGroupLabelProp,
+  emptyMessage: emptyMessageProp,
   getGroupActions,
   getGroupToggleLabel,
   columns,
@@ -177,10 +171,18 @@ export function DataList<TRecord>({
   columnSizing: controlledColumnSizing,
   defaultColumnSizing = NO_COLUMN_SIZING,
   onColumnSizingChange,
-  getResizeLabel = defaultResizeLabel,
+  getResizeLabel: getResizeLabelProp,
   className,
   'aria-label': ariaLabel,
 }: DataListProps<TRecord>) {
+  const texts = usePatternTexts('layouts', defaultCollectionLayoutTexts)
+  const {
+    collection: { collapseRecord, expandRecord },
+    viewStatus: viewStatusLabels,
+  } = useVocabulary()
+  const emptyGroupLabel = emptyGroupLabelProp ?? viewStatusLabels.emptyGroup
+  const emptyMessage = emptyMessageProp ?? viewStatusLabels.empty
+  const getResizeLabel = getResizeLabelProp ?? texts.resizeColumn
   const flatLoadingCount = useLoadingRowCount({
     explicit: loadingCount,
     fallback: DEFAULT_LOADING_ROWS,
@@ -196,8 +198,10 @@ export function DataList<TRecord>({
   const groups = useMemo(
     () =>
       preparedGroups ??
-      (grouping === null ? [] : projectCollection(collection, grouping)),
-    [collection, grouping, preparedGroups],
+      (grouping === null
+        ? []
+        : projectCollection(collection, grouping, texts.noValue)),
+    [collection, grouping, preparedGroups, texts.noValue],
   )
   const flat = grouping === null && preparedGroups === undefined
   const flatRecords = flat ? collection.records : []
@@ -264,7 +268,9 @@ export function DataList<TRecord>({
             setExpanded,
           },
     [
+      collapseRecord,
       expandedIds,
+      expandRecord,
       getExpandToggleLabel,
       getKey,
       getLabel,

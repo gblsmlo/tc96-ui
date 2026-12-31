@@ -14,6 +14,8 @@ import {
   resolveConnectorState,
   setActivitySort,
 } from './activity-schema'
+import { testVocabulary } from '../../locale/test/vocabulary'
+import { enVocabularyLabels } from '@tc96/primitives/lib/vocabulary'
 
 const schema = defineActivity({
   version: 1,
@@ -294,33 +296,28 @@ describe('resolveConnectorState', () => {
     })
   })
 
-  test('falls back to the vocabulary label of the category in pt-BR', () => {
-    expect(resolveConnectorState(schema, 'running', 'pt-BR')).toEqual({
+  test('falls back to the vocabulary label of the category', () => {
+    expect(resolveConnectorState(schema, 'running', testVocabulary)).toEqual({
       category: 'in-progress',
-      label: 'Em andamento',
+      label: '[In progress]',
     })
   })
 
-  test('falls back to the vocabulary label of the category in English', () => {
+  test('falls back to English without a vocabulary', () => {
     expect(resolveConnectorState(schema, 'running').label).toBe('In progress')
-    expect(resolveConnectorState(schema, 'running', 'en')).toEqual({
-      category: 'in-progress',
-      label: 'In progress',
-    })
-    expect(resolveConnectorState(schema, 'running', 'en-GB').label).toBe(
-      'In progress',
-    )
   })
 
   test('maps a domain state to its category and keeps its own label', () => {
-    expect(resolveConnectorState(schema, 'failed', 'pt-BR')).toEqual({
+    expect(resolveConnectorState(schema, 'failed', testVocabulary)).toEqual({
       category: 'blocked',
-      label: 'Falhou',
+      label: '[Failed]',
     })
-    expect(resolveConnectorState(schema, 'failed', 'en')).toEqual({
-      category: 'blocked',
-      label: 'Failed',
-    })
+    expect(resolveConnectorState(schema, 'failed', enVocabularyLabels)).toEqual(
+      {
+        category: 'blocked',
+        label: 'Failed',
+      },
+    )
   })
 
   test('gives the neutral todo category and the id to a state the schema lacks', () => {

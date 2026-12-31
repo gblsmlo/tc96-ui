@@ -18,6 +18,8 @@ import type {
   DataGridColumn,
   DataGridFeatures,
 } from '../lib/data-grid-features'
+import { usePatternTexts } from '../../locale/use-pattern-texts'
+import { defaultCollectionLayoutTexts } from '../../layout-shared/lib/texts'
 
 /** Argument of `renderGroupCell`, describing one cell of a group row. */
 export interface DataGridGroupCellContext<TData extends RowData> {
@@ -49,13 +51,10 @@ export interface DataGridGroupRowProps<TData extends RowData> {
   rows?: readonly Row<DataGridFeatures, TData>[]
 }
 
-const defaultGroupToggleLabel = (group: string, collapsed: boolean) =>
-  collapsed ? `Expand ${group}` : `Collapse ${group}`
-
 function DataGridGroupToggle({
   className,
   collapsed,
-  getGroupToggleLabel = defaultGroupToggleLabel,
+  getGroupToggleLabel: getGroupToggleLabelProp,
   group,
   label,
   onToggle,
@@ -63,6 +62,11 @@ function DataGridGroupToggle({
   DataGridGroupRowProps<RowData>,
   'collapsed' | 'getGroupToggleLabel' | 'group' | 'label' | 'onToggle'
 > & { className?: string }) {
+  const texts = usePatternTexts('layouts', defaultCollectionLayoutTexts)
+  const getGroupToggleLabel =
+    getGroupToggleLabelProp ??
+    ((name: string, isCollapsed: boolean) =>
+      isCollapsed ? texts.expandGroup(name) : texts.collapseGroup(name))
   return (
     <Button
       aria-expanded={!collapsed}

@@ -4,6 +4,8 @@ import type { RowData } from '@tanstack/react-table'
 import { Input } from '@tc96/primitives/input'
 import { cn } from '@tc96/utils'
 import type React from 'react'
+import { usePatternTexts } from '../../locale/use-pattern-texts'
+import { defaultDataGridTexts } from '../lib/texts'
 
 /** Structural table `DataGridSearch` reads and writes. */
 export interface DataGridSearchTable {
@@ -33,10 +35,12 @@ export interface DataGridSearchProps<
 export function DataGridSearch<TData extends RowData>({
   'aria-label': ariaLabel,
   className,
-  placeholder = 'Search…',
+  placeholder: placeholderProp,
   table,
   ...props
 }: DataGridSearchProps<TData>): React.ReactElement {
+  const texts = usePatternTexts('dataGrid', defaultDataGridTexts)
+  const placeholder = placeholderProp ?? texts.search
   const accessibleName = ariaLabel ?? placeholder
 
   return (

@@ -2,7 +2,6 @@ import { describe, expect, test } from 'bun:test'
 
 import {
   enVocabularyLabels,
-  ptBRVocabularyLabels,
   type VocabularyLabels,
 } from '@tc96/primitives/lib/vocabulary'
 import type { CollectionDefinition, CollectionType } from '../types/definition'
@@ -12,6 +11,7 @@ import {
   pluralCollectionText,
   resolveCollectionTexts,
 } from './resolve-collection-texts'
+import { testVocabulary } from '../../locale/test/vocabulary'
 
 interface Request {
   readonly id: string
@@ -168,31 +168,33 @@ function expectedTexts(labels: VocabularyLabels) {
 }
 
 describe('resolveCollectionTexts: no texts in the definition', () => {
-  test('gives the English vocabulary when no locale is given', () => {
+  test('gives the English vocabulary by default', () => {
     expect(resolveCollectionTexts(bare)).toEqual(
       expectedTexts(enVocabularyLabels),
     )
   })
 
-  test('gives the Portuguese vocabulary for pt-BR', () => {
-    expect(resolveCollectionTexts(bare, 'pt-BR')).toEqual(
-      expectedTexts(ptBRVocabularyLabels),
+  test('gives the vocabulary it receives', () => {
+    expect(resolveCollectionTexts(bare, testVocabulary)).toEqual(
+      expectedTexts(testVocabulary),
     )
   })
 
   test('gives the English vocabulary for en', () => {
-    expect(resolveCollectionTexts(bare, 'en')).toEqual(
+    expect(resolveCollectionTexts(bare, enVocabularyLabels)).toEqual(
       expectedTexts(enVocabularyLabels),
     )
   })
 
   test('shows no heading because the title belongs to the domain', () => {
-    expect(resolveCollectionTexts(bare, 'pt-BR').title).toBeUndefined()
-    expect(resolveCollectionTexts(bare, 'en').title).toBeUndefined()
+    expect(resolveCollectionTexts(bare, testVocabulary).title).toBeUndefined()
+    expect(
+      resolveCollectionTexts(bare, enVocabularyLabels).title,
+    ).toBeUndefined()
   })
 
   test('names only the layouts the pattern draws', () => {
-    const texts = resolveCollectionTexts(bare, 'en')
+    const texts = resolveCollectionTexts(bare, enVocabularyLabels)
     expect(Object.keys(texts.layouts).sort()).toEqual([
       'calendar',
       'datagrid',
@@ -206,8 +208,8 @@ describe('resolveCollectionTexts: no texts in the definition', () => {
 
 describe('resolveCollectionTexts: a texts override', () => {
   test('replaces only the fields it names', () => {
-    const base = expectedTexts(ptBRVocabularyLabels)
-    expect(resolveCollectionTexts(overridden, 'pt-BR')).toEqual({
+    const base = expectedTexts(testVocabulary)
+    expect(resolveCollectionTexts(overridden, testVocabulary)).toEqual({
       ...base,
       title: 'Requests',
       empty: 'Nothing to see',
@@ -218,7 +220,7 @@ describe('resolveCollectionTexts: a texts override', () => {
   })
 
   test('wins over the vocabulary in English too', () => {
-    const texts = resolveCollectionTexts(overridden, 'en')
+    const texts = resolveCollectionTexts(overridden, enVocabularyLabels)
     const base = expectedTexts(enVocabularyLabels)
     expect(texts.empty).toBe('Nothing to see')
     expect(texts.retry).toBe(base.retry)
@@ -230,15 +232,15 @@ describe('resolveCollectionTexts: a texts override', () => {
       ...overridden,
       texts: { ...overridden.texts },
     })
-    expect(() => resolveCollectionTexts(frozen, 'pt-BR')).not.toThrow()
+    expect(() => resolveCollectionTexts(frozen, testVocabulary)).not.toThrow()
     expect(frozen.texts.empty).toBe('Nothing to see')
   })
 })
 
 describe('collectionDefaultTexts', () => {
   test('maps every text to its vocabulary key', () => {
-    expect(collectionDefaultTexts(ptBRVocabularyLabels)).toEqual(
-      expectedTexts(ptBRVocabularyLabels),
+    expect(collectionDefaultTexts(testVocabulary)).toEqual(
+      expectedTexts(testVocabulary),
     )
     expect(collectionDefaultTexts(enVocabularyLabels)).toEqual(
       expectedTexts(enVocabularyLabels),

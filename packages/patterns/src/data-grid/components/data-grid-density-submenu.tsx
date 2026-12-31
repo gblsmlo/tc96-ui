@@ -16,17 +16,18 @@ import {
 import type React from 'react'
 import type { DataGridTableMeta } from '../lib/data-grid-features'
 import type { CollectionDensity } from '../types'
+import { usePatternTexts } from '../../locale/use-pattern-texts'
+import { defaultDataGridTexts } from '../lib/texts'
 
 interface DensityOption {
   icon: React.ComponentType<React.ComponentProps<'svg'>>
-  label: string
   value: CollectionDensity
 }
 
 const DENSITIES: [DensityOption, ...DensityOption[]] = [
-  { icon: MinusIcon, label: 'Compact', value: 'compact' },
-  { icon: EqualsIcon, label: 'Default', value: 'medium' },
-  { icon: ArrowsVerticalIcon, label: 'Comfortable', value: 'comfortable' },
+  { icon: MinusIcon, value: 'compact' },
+  { icon: EqualsIcon, value: 'medium' },
+  { icon: ArrowsVerticalIcon, value: 'comfortable' },
 ]
 
 /**
@@ -58,10 +59,12 @@ export interface DataGridDensitySubmenuProps<_TData extends RowData = RowData> {
  * `onDataGridDensityChange`.
  */
 export function DataGridDensitySubmenu<TData extends RowData>({
-  label = 'Row height',
+  label: labelProp,
   densityLabels,
   table,
 }: DataGridDensitySubmenuProps<TData>): React.ReactElement {
+  const texts = usePatternTexts('dataGrid', defaultDataGridTexts)
+  const label = labelProp ?? texts.density
   const density = table.options.meta?.dataGridDensity ?? 'medium'
   const selected =
     DENSITIES.find((option) => option.value === density) ?? DENSITIES[0]
@@ -85,7 +88,7 @@ export function DataGridDensitySubmenu<TData extends RowData>({
           {DENSITIES.map((option) => (
             <MenuRadioItem key={option.value} value={option.value}>
               <option.icon aria-hidden="true" />
-              {densityLabels?.[option.value] ?? option.label}
+              {densityLabels?.[option.value] ?? texts.densities[option.value]}
             </MenuRadioItem>
           ))}
         </MenuRadioGroup>

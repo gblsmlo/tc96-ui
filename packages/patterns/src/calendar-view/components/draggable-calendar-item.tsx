@@ -12,6 +12,7 @@ import type { CSSProperties, KeyboardEvent, ReactNode } from 'react'
 
 import type { CalendarItemDragData } from '../lib/drag-and-drop'
 import type { CalendarResizeDirection, CalendarResizeEdge } from '../lib/resize'
+import { useDragTexts } from '../../layout-shared/hooks/use-drag-texts'
 
 const OWN_GESTURE_TARGETS = [
   'input:not([disabled])',
@@ -87,6 +88,7 @@ export function DraggableCalendarItem({
   onResizeStep,
   style,
 }: DraggableCalendarItemProps) {
+  const { roleDescription } = useDragTexts()
   const { handleRef, isDragSource, ref } = useDraggable({
     data: recordData,
     disabled,
@@ -124,6 +126,7 @@ export function DraggableCalendarItem({
         <button
           aria-keyshortcuts={onResizeStep ? RESIZE_KEY_SHORTCUTS : undefined}
           aria-label={dragLabel}
+          aria-roledescription={roleDescription}
           className="absolute inset-y-0 start-0 z-20 flex w-4 items-center justify-center rounded-s-md bg-background text-muted-foreground opacity-0 outline-none focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-ring"
           data-calendar-item-drag-handle=""
           data-calendar-item-drag-id={id}

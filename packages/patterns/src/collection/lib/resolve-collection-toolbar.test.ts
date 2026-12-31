@@ -3,6 +3,8 @@ import { describe, expect, test } from 'bun:test'
 import type { CollectionDefinition, CollectionType } from '../types/definition'
 import { resolveCollectionTexts } from './resolve-collection-texts'
 import { resolveCollectionToolbar } from './resolve-collection-toolbar'
+import { testVocabulary } from '../../locale/test/vocabulary'
+import { enVocabularyLabels } from '@tc96/primitives/lib/vocabulary'
 
 interface Request {
   readonly id: string
@@ -62,13 +64,13 @@ function groupIds(
 
 describe('resolveCollectionToolbar: saved views', () => {
   test('has no saved group without views.saved', () => {
-    const texts = resolveCollectionTexts(withViews, 'pt-BR')
+    const texts = resolveCollectionTexts(withViews, testVocabulary)
     const toolbar = resolveCollectionToolbar(withViews, texts)
     expect(groupIds(toolbar)).not.toContain('saved')
   })
 
   test('has a saved group offering rename, duplicate, delete and update with views.saved', () => {
-    const texts = resolveCollectionTexts(withSavedViews, 'pt-BR')
+    const texts = resolveCollectionTexts(withSavedViews, testVocabulary)
     const toolbar = resolveCollectionToolbar(withSavedViews, texts)
     const saved = toolbar.switcher?.groups.find((group) => group.id === 'saved')
     expect(saved).toBeDefined()
@@ -81,7 +83,7 @@ describe('resolveCollectionToolbar: saved views', () => {
   })
 
   test('keeps the fixed views group when saved views are offered', () => {
-    const texts = resolveCollectionTexts(withSavedViews, 'pt-BR')
+    const texts = resolveCollectionTexts(withSavedViews, testVocabulary)
     const toolbar = resolveCollectionToolbar(withSavedViews, texts)
     expect(groupIds(toolbar)).toContain('views')
   })
@@ -89,7 +91,7 @@ describe('resolveCollectionToolbar: saved views', () => {
 
 describe('resolveCollectionToolbar: fixed views', () => {
   test('lists all first when views.all is set, then the declared views, with their labels', () => {
-    const texts = resolveCollectionTexts(withViews, 'pt-BR')
+    const texts = resolveCollectionTexts(withViews, testVocabulary)
     const toolbar = resolveCollectionToolbar(withViews, texts)
     const fixed = toolbar.switcher?.groups.find((group) => group.id === 'views')
     expect(fixed?.views?.map((view) => [view.id, view.label])).toEqual([
@@ -100,7 +102,7 @@ describe('resolveCollectionToolbar: fixed views', () => {
   })
 
   test('lists only the declared views when views.all is not set', () => {
-    const texts = resolveCollectionTexts(withoutAll, 'pt-BR')
+    const texts = resolveCollectionTexts(withoutAll, testVocabulary)
     const toolbar = resolveCollectionToolbar(withoutAll, texts)
     const fixed = toolbar.switcher?.groups.find((group) => group.id === 'views')
     expect(fixed?.views?.map((view) => view.id)).toEqual(['mine', 'team'])
@@ -112,32 +114,32 @@ describe('resolveCollectionToolbar: fixed views', () => {
       views: { all: true },
       labels: { ...withViews.labels, views: { all: 'Everything' } },
     } as const satisfies CollectionDefinition
-    const texts = resolveCollectionTexts(allOnly, 'pt-BR')
+    const texts = resolveCollectionTexts(allOnly, testVocabulary)
     const toolbar = resolveCollectionToolbar(allOnly, texts)
     const fixed = toolbar.switcher?.groups.find((group) => group.id === 'views')
     expect(fixed?.views?.map((view) => view.id)).toEqual(['all'])
   })
 
   test('has no switcher when the definition declares no views', () => {
-    const texts = resolveCollectionTexts(minimal, 'pt-BR')
+    const texts = resolveCollectionTexts(minimal, testVocabulary)
     expect(resolveCollectionToolbar(minimal, texts).switcher).toBeNull()
   })
 })
 
 describe('resolveCollectionToolbar: heading, settings and preference', () => {
   test('shows the heading the texts carry', () => {
-    const texts = resolveCollectionTexts(withViews, 'pt-BR')
+    const texts = resolveCollectionTexts(withViews, testVocabulary)
     expect(resolveCollectionToolbar(withViews, texts).title).toBe('Requests')
   })
 
   test('shows no heading when the texts carry none', () => {
-    const texts = resolveCollectionTexts(minimal, 'pt-BR')
+    const texts = resolveCollectionTexts(minimal, testVocabulary)
     expect(resolveCollectionToolbar(minimal, texts).title).toBeFalsy()
   })
 
   test('offers the preference save only when the definition asks for it', () => {
-    const asked = resolveCollectionTexts(withSavedViews, 'pt-BR')
-    const notAsked = resolveCollectionTexts(withViews, 'pt-BR')
+    const asked = resolveCollectionTexts(withSavedViews, testVocabulary)
+    const notAsked = resolveCollectionTexts(withViews, testVocabulary)
     expect(resolveCollectionToolbar(withSavedViews, asked).savePreference).toBe(
       true,
     )
@@ -149,7 +151,7 @@ describe('resolveCollectionToolbar: heading, settings and preference', () => {
 
 describe('resolveCollectionToolbar: create', () => {
   test('offers no create button without definition.create', () => {
-    const texts = resolveCollectionTexts(minimal, 'pt-BR')
+    const texts = resolveCollectionTexts(minimal, testVocabulary)
     expect(resolveCollectionToolbar(minimal, texts).create).toBeNull()
   })
 
@@ -159,7 +161,7 @@ describe('resolveCollectionToolbar: create', () => {
       create: {},
       texts: { create: 'New request' },
     } as const satisfies CollectionDefinition
-    const texts = resolveCollectionTexts(plain, 'pt-BR')
+    const texts = resolveCollectionTexts(plain, testVocabulary)
     expect(resolveCollectionToolbar(plain, texts).create).toEqual({
       label: 'New request',
       options: [],
@@ -172,7 +174,7 @@ describe('resolveCollectionToolbar: create', () => {
       create: { options: ['bug', 'idea'] },
       labels: { ...minimal.labels, create: { bug: 'Bug report' } },
     } as const satisfies CollectionDefinition
-    const texts = resolveCollectionTexts(withOptions, 'en')
+    const texts = resolveCollectionTexts(withOptions, enVocabularyLabels)
     expect(resolveCollectionToolbar(withOptions, texts).create).toEqual({
       label: 'New',
       options: [
