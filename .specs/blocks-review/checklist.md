@@ -83,7 +83,7 @@ Peças que já existem, achadas no grupo 1.
 | 16. Application: demais grupos | 9 | 0 | 71 | - | 0 | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ |
 | 17. Auth | 22 | 22 | 115 | - | 2 | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ |
 | 18. AI & Agents | 9 | 6 | 37 | 1 | 0 | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ |
-| 19. Marketing | 4 | 0 | 54 | - | 0 | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ |
+| 19. Marketing | 4 | 0 | 54 | - | 0 | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ |
 
 "Pontos no código" soma marcação, controle, ajuste e `style`. "Regras de negócio" conta as linhas listadas no grupo; uma linha pode ter mais de um block. "Testes" conta os arquivos de teste do grupo em `packages/blocks`.
 
@@ -121,6 +121,7 @@ Cada uma é resolvida no primeiro grupo que precisar dela.
 - [ ] Dos grupos 10 e 11: campo de comentário e de resposta do `ActivityFeed`, linha de aviso com ícone dentro de um diálogo, prévia de um link e a proporção da capa do `RecordPreview`. Os ícones `task`, `document`, `team`, `campaign`, `objective`, `company`, `moneyIn`, `moneyOut`, `transfer` e outros não estão em `propertyIcons`.
 - [ ] Dos grupos 6 a 9: campo de valor com sinal (`NumberProperty` tira o `+` e o `-`), nome da conta com o ícone do tipo, seletor de faturas, barra com marca da meta, barra de 6px com tom, `TrendIndicator` menor, `DateProperty` sem ícone, área de mídia de um cartão de galeria. Uma célula com `leading-none` corta o pé de letras como g e p. `Amount` não tem peso nem tom.
 - [ ] Do grupo 17: divisória com texto no meio ("ou continue com", 13 vezes), campo de senha com mostrar e ocultar, lista de requisitos da senha, carrossel de depoimentos, nota em estrelas e `IconFrame` com fundo cheio.
+- [ ] Do grupo 19: `Text` não herda tamanho, não muda de tamanho pela largura e não tem `text-balance`; `Grid` não muda as colunas pela largura; cartão de capa com imagem, sombra e texto por cima (`blog-section-2`).
 - [ ] Título de cartão que abre o registro, com quatro versões: `agents-2`, `finance-8`, `finance-11` e `agent-teams-1`.
 
 ## Documentos fora de dia
@@ -771,14 +772,19 @@ Blocks:
 
 Story e entrega:
 
-- [ ] Reescrever as stories como composição, com textos de `@tc96/locales`
-- [ ] Hoje a fixture também monta componente em `hero`: deixar só dados
-- [ ] Os 4 blocks saem do pacote e do catálogo nesta revisão
+- [x] Reescritas as stories como composição, com textos de `@tc96/locales`, iguais por pixel às de antes em 1280px e 412px
+- [x] As fixtures têm só dados
+- [x] Os 4 blocks saíram do pacote e do catálogo
 
 Blocks:
 
-- [ ] `blog-section-1`: 14 marcações, 2 ajustes, 3 quebras
-- [ ] `blog-section-2`: 13 marcações, 1 ajuste, 6 quebras
-- [ ] `hero-1`: 10 marcações, 1 ajuste, 6 quebras
-- [ ] `hero-2`: 11 marcações, 1 ajuste, 7 quebras
-- [ ] pasta `marketing/hero/shared`: 1 marcação
+- [x] `blog-section-1`: 14 marcações, 2 ajustes, 3 quebras
+- [x] `blog-section-2`: 13 marcações, 1 ajuste, 6 quebras
+- [x] `hero-1`: 10 marcações, 1 ajuste, 6 quebras
+- [x] `hero-2`: 11 marcações, 1 ajuste, 7 quebras
+- [x] pasta `marketing/hero/shared`: 1 marcação
+
+Ficou em aberto:
+
+- [ ] O desenho do produto em `hero-1` e a grade de ferramentas em `hero-2` são HTML da story: são a arte da página, não uma peça
+

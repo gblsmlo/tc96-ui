@@ -1179,30 +1179,6 @@ export const blockCatalog = {
       'The first screen of the chat of a law firm, with one line at the top for the deadlines that expire today, to see them or add them to the chat.',
     domain: 'legal',
   },
-  'blog-section-1': {
-    category: 'marketing',
-    title: 'Post Index',
-    description:
-      'A grid of posts with cover, date, reading time, excerpt and author.',
-  },
-  'blog-section-2': {
-    category: 'marketing',
-    title: 'Cover Stories',
-    description:
-      'A row of posts drawn as square covers with the title over them.',
-  },
-  'hero-1': {
-    category: 'marketing',
-    title: 'Product Pitch Hero',
-    description:
-      'Opens a landing page with the pitch beside a picture of the product.',
-  },
-  'hero-2': {
-    category: 'marketing',
-    title: 'Integrations Hero',
-    description:
-      'Opens a landing page with what the product connects to, as tiles on a grid.',
-  },
 } as const satisfies Record<string, BlockEntry>
 export type BlockName = keyof typeof blockCatalog
 

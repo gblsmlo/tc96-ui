@@ -1,10 +1,16 @@
-import type { BlogSection2Story } from '@tc96/blocks/marketing/blog-section/blog-section-2'
 import { gradientCover } from './covers.ts'
 
-export const stories: BlogSection2Story[] = [
+export const journal = {
+  description:
+    'Notas originais sobre experiência, lançamentos e estratégia para produtos que duram.',
+  eyebrow: 'Diário de campo',
+  title: 'Ideias e notas de campo.',
+}
+
+export const stories = [
   {
     category: 'Experiência',
-    cover: { src: gradientCover('#0f172a', '#334155', '#94a3b8') },
+    cover: gradientCover('#0f172a', '#334155', '#94a3b8'),
     href: '#sinais-de-interface',
     id: 'interface',
     kicker: 'Camada de clareza',
@@ -12,7 +18,7 @@ export const stories: BlogSection2Story[] = [
   },
   {
     category: 'Lançamentos',
-    cover: { src: gradientCover('#052e16', '#15803d', '#bef264') },
+    cover: gradientCover('#052e16', '#15803d', '#bef264'),
     href: '#rituais-de-entrega',
     id: 'shipping',
     kicker: 'Sala de construção',
@@ -20,7 +26,7 @@ export const stories: BlogSection2Story[] = [
   },
   {
     category: 'Crescimento',
-    cover: { src: gradientCover('#431407', '#c2410c', '#fdba74') },
+    cover: gradientCover('#431407', '#c2410c', '#fdba74'),
     href: '#ciclos-sem-codigo',
     id: 'growth',
     kicker: 'Mapa de escala',
