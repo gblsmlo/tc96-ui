@@ -15,6 +15,10 @@
       "from": "@tc96/patterns"
     },
     {
+      "id": "Meter",
+      "from": "@tc96/primitives/meter"
+    },
+    {
       "id": "Badge",
       "from": "@tc96/primitives/badge"
     },
@@ -34,6 +38,12 @@
       "parent": "Widget",
       "child": "Badge",
       "slot": "action",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Widget",
+      "child": "Meter",
+      "slot": "children",
       "cardinality": "one"
     },
     {
