@@ -2,6 +2,7 @@
 export const blockCategories = {
   application: 'Application',
   auth: 'Auth',
+  emails: 'Emails',
   settings: 'Settings',
   records: 'Records',
   dashboards: 'Dashboards',

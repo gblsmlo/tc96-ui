@@ -25,6 +25,7 @@ true:
 
 | Category | Folder | The block is for |
 |---|---|---|
+| Emails | `emails` | a message sent by e-mail, whatever its subject |
 | Marketing | `marketing` | a public page: hero, pricing, blog |
 | Auth | `auth` | getting into the app |
 | Settings | `settings` | changing how the app or the account works |
@@ -78,7 +79,7 @@ needed fails the check until it leaves the list.
 | Rule | What the script compares |
 |---|---|
 | `BLOCK-03` | no import of another block |
-| `BLOCK-05` | the group in words is the page of the sidebar; a settings screen, a dashboard, a summary and a widget show only their subject; the groups of a record share the page `Record Group`, `Record Properties`, `Record Dialog` or `Record Single` |
+| `BLOCK-05` | the group in words is the page of the sidebar; a settings screen, a dashboard, a summary, a widget and an e-mail show only their subject; the groups of a record share the page `Record Group`, `Record Properties`, `Record Dialog` or `Record Single` |
 | `BLOCK-07` | the name ends with a number |
 | `BLOCK-09` | component, props type, definition and parts, main file and story |
 | `BLOCK-24`, `BLOCK-25` | the folder, the story file and the page of the sidebar |
