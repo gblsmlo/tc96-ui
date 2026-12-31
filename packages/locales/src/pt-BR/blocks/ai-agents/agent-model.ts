@@ -1,0 +1,15 @@
+export const agentModel1Labels = {
+  capabilities: 'Recursos',
+  contextWindow: 'Contexto',
+  emptyDescription: 'Conecte um provedor para escolher o modelo do agente.',
+  emptyTitle: 'Nenhum modelo disponível',
+  errorDescription: 'Verifique sua conexão e tente novamente.',
+  errorTitle: 'Não foi possível carregar os modelos',
+  inputPrice: 'Entrada / 1 mi',
+  loading: 'Carregando modelos',
+  model: 'Modelo',
+  noPrice: 'Sem preço',
+  outputPrice: 'Saída / 1 mi',
+  retry: 'Tentar novamente',
+  title: 'Modelo do agente',
+}

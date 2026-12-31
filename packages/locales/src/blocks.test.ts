@@ -59,7 +59,13 @@ const unnumbered: Readonly<Record<string, object>> = {
 
 /** Sets of the blocks that are only a story, which have no English to compare with. */
 const storyOnly: ReadonlySet<string> = new Set([
+  'agentMemory1Labels',
+  'agentMemory2Labels',
+  'agentMemory3Labels',
+  'agentModel1Labels',
   'agentTeams1Labels',
+  'agentTools1Labels',
+  'agentTools2Labels',
   'agents1Texts',
   'agents2Texts',
   'agentsSummary1Texts',

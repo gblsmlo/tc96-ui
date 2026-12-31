@@ -4,7 +4,7 @@
 - **Date:** 2026-12-31
 - **Origin:** pedido do dono em 2026-12-31: revisar os blocks grupo a grupo para remover código escrito à mão e ajustes de `className`, acertar layouts, conferir vocabulário, alinhar decisões e tirar regra de negócio
 - **Rules:** [`docs/foundations/blocks.md`](../../docs/foundations/blocks.md) (`BLOCK-*`), [ADR 0046](../adr/0046-blocks-as-reference.md) e [ADR 0038](../adr/0038-blocks-receive-ready-values.md)
-- **Scope:** 268 blocks em 19 grupos, medidos no commit `ecc629e70`. Os 6 blocks de agentes que outra sessão cria (`agent-model`, `agent-tools`, `agent-memory`) entram no grupo 18 quando chegarem na `main`
+- **Scope:** 268 blocks em 19 grupos, medidos no commit `ecc629e70`. Os 6 blocks novos de agentes (`agent-model`, `agent-tools`, `agent-memory`) entraram depois, no grupo 18
 
 ## Como ler os números
 
@@ -124,6 +124,7 @@ Cada uma é resolvida no primeiro grupo que precisar dela.
 - [ ] Do grupo 19: `Text` não herda tamanho, não muda de tamanho pela largura e não tem `text-balance`; `Grid` não muda as colunas pela largura; cartão de capa com imagem, sombra e texto por cima (`blog-section-2`).
 - [ ] Do grupo 15: o estado do editor de fluxo, o formulário de um passo, o painel do passo com abas e a confirmação de apagar, que cada app copia da story; `FlowCanvas.onStepAction` não diz qual elemento foi clicado. No editor de texto: o índice de títulos e a barra de tabela.
 - [ ] Do grupo 18: compositor de chat pronto (anexos, conectores, modelo e enviar, 150 linhas repetidas), resposta de um agente com os passos que ele rodou, código e fontes, lista com "ver mais" e um jeito de escrever no `Composer` por código.
+- [ ] Dos blocks novos de agentes: lista de escolha com colunas alinhadas (`agent-model-1`), link dentro da descrição de uma linha (`agent-memory-1`) e controle segmentado que é um grupo de opções (`agent-tools-1`).
 - [ ] Título de cartão que abre o registro, com quatro versões: `agents-2`, `finance-8`, `finance-11` e `agent-teams-1`.
 
 ## Documentos fora de dia
@@ -760,7 +761,7 @@ Regra de negócio, fora da story (em `chat-init`, ainda no componente):
 
 A decidir ou saber antes:
 
-- [ ] `agent-model-1`, `agent-tools-1`, `-2` e `agent-memory-1` a `-3` estão neste checkout sem commit. Não foram medidos e entram quando estiverem no `main`.
+- [x] `agent-model-1`, `agent-tools-1` e `-2` e `agent-memory-1` a `-3` entraram só como story, como pede o ADR 0046 para um block novo: sem componente e sem catálogo
 
 Blocks:
 
@@ -778,6 +779,10 @@ Ficou em aberto:
 
 - [ ] Copiar e gerar de novo a resposta, "Renomear" e "Fixar" não fazem nada na tela, como antes
 - [ ] Os estados de conversa vazia, digitando, raciocínio, microfone e parar saíram das stories: nenhuma os mostrava
+- [ ] Os textos dos 6 blocks novos estão em `packages/locales`, mas o pacote `@tc96/ui` ainda não os publica: são três entradas públicas novas, que pedem o sim do dono
+- [ ] `agent-memory-2`: o bloco "Políticas" é só leitura, mas o menu ainda o apaga; a barra não muda de cor quando o texto passa do limite, e o aviso do limite não tem chave em `@tc96/locales`
+- [ ] `agent-tools-1`: "Financeiro" continua "Variadas" depois de escolher uma permissão para todas, porque uma ferramenta está travada
+- [ ] Fato dito duas vezes na tela: a permissão travada em `agent-tools-1`, a ação destrutiva em `agent-tools-2` e o limite em `agent-memory-2`
 
 ## 19. Marketing
 
