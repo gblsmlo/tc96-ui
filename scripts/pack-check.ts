@@ -35,6 +35,7 @@ async function checkUi(root: string, names: string[]) {
   for (const name of [
     '@rn-primitives/checkbox',
     'expo-router',
+    'react-email',
     'react-native',
     'react-native-screens',
     'uniwind',

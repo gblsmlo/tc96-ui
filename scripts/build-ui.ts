@@ -34,12 +34,15 @@ const nativePeers = [
   'react-native-screens',
   'uniwind',
 ]
+// Only an app that builds the e-mails of Blocks/Emails needs it (BLOCK-31).
+const emailPeers = ['react-email']
+const optionalPeers = [...nativePeers, ...emailPeers]
 const peers = [
   'react',
   'react-dom',
   '@base-ui/react',
   '@thesvg/icons',
-  ...nativePeers,
+  ...optionalPeers,
 ]
 
 // A bundled chunk loses the directives of the modules inside it, so a chunk
@@ -167,10 +170,10 @@ await writeFile(
       dependencies: pick([...imported].filter((name) => !peers.includes(name))),
       peerDependencies: {
         ...pick(peers.filter((name) => imported.has(name))),
-        ...pick([...nativePeers]),
+        ...pick([...optionalPeers]),
       },
       peerDependenciesMeta: Object.fromEntries(
-        nativePeers.map((name) => [name, { optional: true }]),
+        optionalPeers.map((name) => [name, { optional: true }]),
       ),
     },
     null,
