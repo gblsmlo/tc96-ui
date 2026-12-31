@@ -29,6 +29,7 @@ import {
   defaultPropertyLabels,
   defaultPropertyPlaceholders,
 } from '../properties/shared/property-labels'
+import { defaultRecordDialogTexts } from '../record-dialog/lib/texts'
 import { defaultRecordGroupViewLabels } from '../record-group/lib/view'
 import { defaultRecordPreviewViewLabels } from '../record-preview/lib/view'
 import { defaultRecordPropertiesLabels } from '../record-properties/lib/labels'
@@ -58,6 +59,7 @@ export const defaultPatternTexts: PatternTexts = {
   properties: defaultPropertyLabels,
   propertyNames: defaultPropertyAriaLabels,
   propertyPlaceholders: defaultPropertyPlaceholders,
+  recordDialog: defaultRecordDialogTexts,
   recordGroup: defaultRecordGroupViewLabels,
   recordPreview: defaultRecordPreviewViewLabels,
   recordProperties: defaultRecordPropertiesLabels,

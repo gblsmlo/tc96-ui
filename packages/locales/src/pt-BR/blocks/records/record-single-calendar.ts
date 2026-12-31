@@ -134,7 +134,7 @@ export const recordSingleCalendar1Texts = {
             label: vocabulary.property.phone,
           },
         },
-        placeholder: 'Sem formato',
+        placeholder: 'Sem modalidade',
       },
       location: {
         label: vocabulary.property.location,

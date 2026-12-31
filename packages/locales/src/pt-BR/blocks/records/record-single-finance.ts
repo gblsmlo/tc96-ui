@@ -581,7 +581,7 @@ export const recordSingleFinance3Texts = {
             label: 'Valor recebido',
           },
           transfer: {
-            label: 'Repasse à cliente',
+            label: 'Repasse ao cliente',
           },
         },
       },

@@ -17,7 +17,12 @@ import {
 import { navbar, shell } from './header'
 import { kanban } from './kanban'
 import { properties, propertyNames, propertyPlaceholders } from './properties'
-import { recordGroup, recordPreview, recordProperties } from './record'
+import {
+  recordDialog,
+  recordGroup,
+  recordPreview,
+  recordProperties,
+} from './record'
 import { richTextEditor } from './rich-text-editor'
 import { widgets } from './widgets'
 
@@ -43,6 +48,7 @@ export const patterns: PatternTexts = {
   properties,
   propertyNames,
   propertyPlaceholders,
+  recordDialog,
   recordGroup,
   recordPreview,
   recordProperties,

@@ -29,6 +29,7 @@ import type {
   PropertyLabels,
   PropertyPlaceholders,
 } from '../properties/shared/property-labels'
+import type { RecordDialogDefaultTexts } from '../record-dialog/lib/texts'
 import type { RecordGroupViewLabels } from '../record-group/core'
 import type { RecordPreviewViewLabels } from '../record-preview/core'
 import type { RecordPropertiesLabels } from '../record-properties/core'
@@ -58,6 +59,7 @@ export interface PatternTexts {
   properties: PropertyLabels
   propertyNames: PropertyAriaLabels
   propertyPlaceholders: PropertyPlaceholders
+  recordDialog: RecordDialogDefaultTexts
   recordGroup: Required<RecordGroupViewLabels>
   recordPreview: RecordPreviewViewLabels
   recordProperties: RecordPropertiesLabels

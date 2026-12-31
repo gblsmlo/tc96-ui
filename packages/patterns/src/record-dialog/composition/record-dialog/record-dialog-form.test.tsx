@@ -453,3 +453,16 @@ test('an option created in the list is picked', async () => {
   expect(onCreateOption.mock.calls).toEqual([['Globex']])
   expect(onCreate.mock.calls).toEqual([[{ company: 'globex' }]])
 })
+
+test('an error the schema does not word shows a sentence, not its code', async () => {
+  const required = defineRecordDialog({
+    ...schema,
+    headline: undefined,
+    properties: [
+      { id: 'reference', kind: 'text', label: 'Reference', required: true },
+    ],
+  })
+  await show({ layout: 'row', schema: required })
+  await submit()
+  expect(screen.getByRole('alert').textContent).toBe('Fill in this field.')
+})
