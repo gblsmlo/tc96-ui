@@ -276,7 +276,7 @@ export const ItemMenuReportsTheItemAndTheAction = meta.story({
   play: async ({ args, canvas, userEvent }) => {
     const menu = await openMenu(
       userEvent,
-      canvas.getByRole('button', { name: 'Actions: Invoice 118' }),
+      canvas.getByRole('button', { name: 'Ações: Invoice 118' }),
     )
     await userEvent.click(menu.getByRole('menuitem', { name: 'Unlink' }))
     await waitFor(() => expect(screen.queryByRole('menu')).toBeNull())
@@ -296,13 +296,13 @@ export const RowReportsItsCheckboxAndTheChosenOption = meta.story({
   ),
   play: async ({ args, canvas, userEvent }) => {
     await userEvent.click(
-      canvas.getByRole('checkbox', { name: 'Complete: Review the draft' }),
+      canvas.getByRole('checkbox', { name: 'Concluir: Review the draft' }),
     )
     await expect(args.onItemCheckedChange).toHaveBeenCalledWith('draft', true)
 
     const menu = await openMenu(
       userEvent,
-      canvas.getByRole('button', { name: 'Actions: Review the draft' }),
+      canvas.getByRole('button', { name: 'Ações: Review the draft' }),
     )
     const choices = await openSubmenu(
       userEvent,

@@ -59,8 +59,8 @@ export const CalendarOpensOnTheTwoMonths = meta.story({
       await openCalendar(canvasElement, 'Mar 2 – Apr 15'),
     ).toHaveLength(2)
 
-    await expect(screen.getByText('March 2026')).toBeInTheDocument()
-    await expect(screen.getByText('April 2026')).toBeInTheDocument()
+    await expect(screen.getByText('março 2026')).toBeInTheDocument()
+    await expect(screen.getByText('abril 2026')).toBeInTheDocument()
     await closeCalendar()
   },
 })

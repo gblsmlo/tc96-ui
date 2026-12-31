@@ -29,7 +29,9 @@ export const SendsTheIdOfTheChosenAction = meta.story({
 export const RetriesFromTheErrorState = meta.story({
   args: { error: true },
   play: async ({ args, canvas, userEvent }) => {
-    await userEvent.click(canvas.getByRole('button', { name: 'Try again' }))
+    await userEvent.click(
+      canvas.getByRole('button', { name: 'Tentar novamente' }),
+    )
     await expect(args.onRetry).toHaveBeenCalledOnce()
   },
 })

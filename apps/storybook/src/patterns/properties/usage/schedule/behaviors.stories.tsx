@@ -1,4 +1,4 @@
-import { ptBR } from '@daypicker/react/locale'
+import { enUS, ptBR } from '@daypicker/react/locale'
 import {
   emptyScheduleValue,
   ScheduleProperty,
@@ -458,7 +458,7 @@ export const CalendarLocaleReachesEveryCalendar = meta.story({
 export const LabelsAndLocaleReplaceTheCopy = meta.story({
   args: {
     ariaLabel: 'Date',
-    calendarLocale: undefined,
+    calendarLocale: enUS,
     labels: {
       addReminder: 'Add reminder',
       allDay: 'All day',

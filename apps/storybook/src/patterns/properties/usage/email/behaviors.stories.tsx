@@ -144,7 +144,7 @@ export const RemovingADraftKeepsTheOther = meta.story({
     const editor = await openEditor(canvasElement)
 
     await userEvent.click(
-      editor.getByRole('button', { name: 'Remover Principal e-mail' }),
+      editor.getByRole('button', { name: 'Remover e-mail Principal' }),
     )
 
     await expect(draftsOf(editor)).toEqual([BIA])

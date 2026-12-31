@@ -14,7 +14,7 @@ const meta = preview.meta({
 
 export const ThreeLayoutNamesFitOnOneLine = meta.story({
   play: async ({ canvas, userEvent }) => {
-    await userEvent.click(canvas.getByRole('button', { name: 'Display' }))
+    await userEvent.click(canvas.getByRole('button', { name: 'Exibição' }))
     const table = await screen.findByRole('menuitemradio', { name: 'Table' })
     await waitFor(() => expect(table).toBeVisible())
     const tabs = ['Table', 'List', 'Board'].map((name) =>
