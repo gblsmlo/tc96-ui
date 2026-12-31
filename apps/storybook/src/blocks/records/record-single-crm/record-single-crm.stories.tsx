@@ -65,6 +65,7 @@ import {
   MenuSeparator,
   MenuTrigger,
 } from '@tc96/primitives/menu'
+import { Meter } from '@tc96/primitives/meter'
 import { ScrollArea } from '@tc96/primitives/scroll-area'
 import { Separator } from '@tc96/primitives/separator'
 import { Stack } from '@tc96/primitives/stack'
@@ -554,11 +555,11 @@ const WhatsappIcon = activityIcons.whatsapp
 
 type Outcome = 'lost' | 'won'
 
-const reachedColors = {
-  lost: 'bg-destructive',
-  open: 'bg-primary',
-  won: 'bg-success',
-}
+const outcomeTones = {
+  lost: 'destructive',
+  open: 'primary',
+  won: 'success',
+} as const
 
 interface StageProgressProps {
   onAdvance: (stage: string) => void
@@ -604,21 +605,18 @@ function StageProgress({
             {crmWidget9Labels.position(current + 1, opportunityStages.length)}
           </Text>
         </Stack>
-        <Stack
-          direction="row"
-          gap="1"
-          render={<ol aria-label={crmWidget9Labels.stages} />}
-        >
-          {opportunityStages.map(({ label, value }, index) => (
-            <li
-              aria-current={index === current ? 'step' : undefined}
-              className={`h-1.5 flex-1 rounded-full ${index > reached ? 'bg-input' : reachedColors[outcome ?? 'open']}`}
-              key={value}
-            >
-              <span className="sr-only">{label}</span>
-            </li>
-          ))}
-        </Stack>
+        <Meter
+          aria-label={crmWidget9Labels.stages}
+          getAriaValueText={() =>
+            crmWidget9Labels.position(current + 1, opportunityStages.length)
+          }
+          max={opportunityStages.length}
+          segments={opportunityStages.length}
+          size="sm"
+          tone={outcomeTones[outcome ?? 'open']}
+          value={reached + 1}
+          variant="segmented"
+        />
       </Stack>
       <StatList
         align="center"

@@ -1,20 +1,20 @@
 import { StatList } from '@tc96/patterns/widgets/shared/stat-list'
 import { Widget } from '@tc96/patterns/widgets/shared/widget'
 import { Button } from '@tc96/primitives/button'
+import { Meter } from '@tc96/primitives/meter'
 import { Stack } from '@tc96/primitives/stack'
 import { Text } from '@tc96/primitives/text'
-import { cn } from '@tc96/utils'
 import type { ReactElement } from 'react'
 import { CardBadge } from '../../shared/card-badge'
 import { CrmWidget9Skeleton } from './crm-widget-9-skeleton'
 import { defaultCrmWidget9Labels } from './labels'
 import type { CrmWidget9Outcome, CrmWidget9Props } from './types'
 
-const reachedClassName: Record<CrmWidget9Outcome | 'open', string> = {
-  lost: 'bg-destructive',
-  open: 'bg-primary',
-  won: 'bg-success',
-}
+const outcomeTones = {
+  lost: 'destructive',
+  open: 'primary',
+  won: 'success',
+} as const satisfies Record<CrmWidget9Outcome | 'open', string>
 
 /** Card with where one opportunity is in the pipeline: the current stage, a bar with one segment per stage, a strip of figures and a button that moves it to the next stage, or wins it in the last one. A won or a lost opportunity shows its result and has no button. */
 export function CrmWidget9({
@@ -67,23 +67,16 @@ export function CrmWidget9({
             {labels.position(current + 1, stages.length)}
           </Text>
         </Stack>
-        <ol aria-label={labels.stages} className="flex gap-1">
-          {stages.map(({ id, label }, index) => (
-            <li
-              aria-current={index === current ? 'step' : undefined}
-              className={cn(
-                'h-1.5 flex-1 rounded-full',
-                index <= reached
-                  ? reachedClassName[outcome ?? 'open']
-                  : 'bg-input',
-              )}
-              data-reached={index <= reached}
-              key={id}
-            >
-              <span className="sr-only">{label}</span>
-            </li>
-          ))}
-        </ol>
+        <Meter
+          aria-label={labels.stages}
+          getAriaValueText={() => labels.position(current + 1, stages.length)}
+          max={stages.length}
+          segments={stages.length}
+          size="sm"
+          tone={outcomeTones[outcome ?? 'open']}
+          value={reached + 1}
+          variant="segmented"
+        />
       </Stack>
       {stats.length > 0 ? (
         <StatList align="center" stats={stats} variant="muted" />
