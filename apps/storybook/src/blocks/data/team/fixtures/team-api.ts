@@ -1,13 +1,15 @@
 import type { TeamMember } from '@tc96/blocks/data/team/team-1'
 import type { TeamWorkload } from '@tc96/blocks/data/team/team-2'
 import type { CollectionResource } from '../../shared/collection-resource.ts'
-import { team1DefinitionPtBr } from './team-1-definition-texts.ts'
-import { team2DefinitionPtBr } from './team-2-definition-texts.ts'
 import { teamWorkload } from './team-2.ts'
 import { members } from './team.ts'
+import { team1Definition } from '@tc96/blocks/data/team/team-1'
+import { withTexts } from '@tc96/core/texts'
+import { team1Texts, team2Texts } from '@tc96/locales/pt-BR/blocks/data/team'
+import { team2Definition } from '@tc96/blocks/data/team/team-2'
 
 export const membersResource: CollectionResource<TeamMember> = {
-  definition: team1DefinitionPtBr,
+  definition: withTexts(team1Definition, team1Texts),
   fields: {
     member: 'name',
     role: ({ role }) => role.label,
@@ -29,7 +31,7 @@ function loadLevel(member: TeamWorkload) {
 }
 
 export const workloadResource: CollectionResource<TeamWorkload> = {
-  definition: team2DefinitionPtBr,
+  definition: withTexts(team2Definition, team2Texts),
   fields: { load: weekLoad, member: 'name' },
   matches: (member, _filter, value) => loadLevel(member) === value,
   path: '/api/team/workload',

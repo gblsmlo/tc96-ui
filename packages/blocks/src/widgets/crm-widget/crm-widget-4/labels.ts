@@ -1,9 +1,7 @@
 import type { CrmWidget4Labels } from './types'
 
-export const defaultCrmWidget4Labels: Omit<
-  CrmWidget4Labels,
-  'errorDescription' | 'retry'
-> = {
+export const defaultCrmWidget4Labels: CrmWidget4Labels = {
+  list: 'Stages',
   count: (count) => `${count}`,
   empty: 'No stages',
   errorTitle: 'Could not load the pipeline',

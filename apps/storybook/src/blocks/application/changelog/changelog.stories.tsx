@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Changelog1 as Changelog1Block } from '@tc96/blocks/application/changelog/changelog-1'
 import { fn } from 'storybook/test'
-import { changelog1PtBr } from './fixtures/changelog-1-texts.ts'
 import { releases } from './fixtures/changelog-1.ts'
+import { changelog1Labels } from '@tc96/locales/pt-BR/blocks/application/changelog'
 
 const meta = {
   component: Changelog1Block,
@@ -13,6 +13,6 @@ const meta = {
 export default meta
 
 export const Changelog1: StoryObj<typeof Changelog1Block> = {
-  args: { ...changelog1PtBr, locale: 'pt-BR', onRetry: fn(), releases },
+  args: { labels: changelog1Labels, locale: 'pt-BR', onRetry: fn(), releases },
   name: 'Changelog1',
 }

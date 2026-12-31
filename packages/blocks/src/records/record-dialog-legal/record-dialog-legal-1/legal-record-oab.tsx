@@ -1,3 +1,4 @@
+import { useLocaleTag } from '@tc96/primitives/lib/locale'
 import { MagnifyingGlassIcon, UsersIcon } from '@phosphor-icons/react'
 import { Alert, AlertDescription } from '@tc96/primitives/alert'
 import { Avatar, AvatarFallback, AvatarImage } from '@tc96/primitives/avatar'
@@ -50,7 +51,7 @@ export function LegalRecordOab({
   className,
   labels,
   lawyers,
-  locale,
+  locale: localeProp,
   oab,
   oabLimit = 50,
   onBack,
@@ -60,6 +61,7 @@ export function LegalRecordOab({
   open,
   timeZone,
 }: Readonly<LegalRecordOabProps>) {
+  const locale = useLocaleTag(localeProp)
   const titleId = useId()
   const [lawyerId, setLawyerId] = useState<string | null>(null)
   const [selected, setSelected] = useState<readonly string[]>([])

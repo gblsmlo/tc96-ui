@@ -1,3 +1,4 @@
+import { useLocaleTag } from '@tc96/primitives/lib/locale'
 import { formatAmount } from '@tc96/core/helpers/format'
 import { getInitials } from '@tc96/core/helpers/initials'
 import { List } from '@tc96/patterns/list/composition/list/list'
@@ -27,11 +28,12 @@ export function RevenueWidget1({
   currency = 'BRL',
   entries,
   labels: labelsProp,
-  locale = 'en-US',
+  locale: localeProp,
   onRangeChange,
   range,
   ranges = defaultRanges,
 }: Readonly<RevenueWidget1Props>) {
+  const locale = useLocaleTag(localeProp)
   const labels = { ...defaultRevenueWidget1Labels, ...labelsProp }
   const loadState = widgetLoadState({
     error,

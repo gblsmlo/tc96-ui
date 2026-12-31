@@ -1,3 +1,4 @@
+import { useLocaleTag } from '@tc96/primitives/lib/locale'
 import { getInitials } from '@tc96/core/helpers/initials'
 import { List } from '@tc96/patterns/list/composition/list/list'
 import { StateSurface } from '@tc96/patterns/state-surface/composition/state-surface/state-surface'
@@ -29,9 +30,10 @@ export function KpiWidget1({
   className,
   currency = 'BRL',
   labels: labelsProp,
-  locale = 'en-US',
+  locale: localeProp,
   metrics,
 }: Readonly<KpiWidget1Props>) {
+  const locale = useLocaleTag(localeProp)
   const labels = { ...defaultKpiWidget1Labels, ...labelsProp }
   const loadState = widgetLoadState({
     error,

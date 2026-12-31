@@ -1,5 +1,6 @@
 'use client'
 
+import { useLocaleTag } from '@tc96/primitives/lib/locale'
 import { cn } from '@tc96/utils'
 import type { ReactElement } from 'react'
 import { ChatActivities } from '../shared/chat-activities'
@@ -22,7 +23,7 @@ export function ChatInit6({
   deadlinesHref,
   error,
   labels: labelsOverride,
-  locale,
+  locale: localeProp,
   now,
   onActivityAction,
   onDeadlinesAdd,
@@ -34,6 +35,7 @@ export function ChatInit6({
   timeZone,
   ...options
 }: Readonly<ChatInit6Props>): ReactElement {
+  const locale = useLocaleTag(localeProp)
   const labels = { ...defaultChatInit6Labels, ...labelsOverride }
 
   return (

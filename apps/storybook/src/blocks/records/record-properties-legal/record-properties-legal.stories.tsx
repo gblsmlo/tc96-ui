@@ -3,10 +3,16 @@ import { RecordPropertiesLegal1 as RecordPropertiesLegal1Block } from '@tc96/blo
 import { fn } from 'storybook/test'
 import { ptBRPropertyLabels } from '../../../patterns/properties/properties-labels.ts'
 import { lawsuit } from '../record-single-legal/fixtures/record-single-legal-1.ts'
-import { recordSingleLegal1SchemasPtBr } from '../record-single-legal/fixtures/record-single-legal-1-texts.ts'
 import { inRecordGroupCanvas } from '../shared/record-group-canvas.tsx'
 import { editable } from '../shared/record-properties-story.tsx'
-import { recordPropertiesLabels } from '../shared/record-properties-texts.ts'
+import { recordSingleLegal1Schemas } from '@tc96/blocks/records/record-single-legal/record-single-legal-1'
+import { withTexts } from '@tc96/core/texts'
+import { recordSingleLegal1Texts } from '@tc96/locales/pt-BR/blocks/records/record-single-legal'
+import { inReais } from '../../../config/in-reais.ts'
+
+const recordSingleLegal1SchemasPtBr = inReais(
+  withTexts(recordSingleLegal1Schemas, recordSingleLegal1Texts),
+)
 
 const meta = {
   argTypes: { icons: { control: false }, schema: { control: false } },
@@ -24,7 +30,6 @@ export const RecordPropertiesLegal1: Story = {
   args: {
     ariaLabel: 'Propriedades do processo',
     displayLabels: ptBRPropertyLabels,
-    labels: recordPropertiesLabels,
     locale: 'pt-BR',
     onValueChange: fn(),
     options: lawsuit.propertyOptions,

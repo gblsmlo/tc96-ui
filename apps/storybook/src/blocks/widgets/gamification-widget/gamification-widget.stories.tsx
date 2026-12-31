@@ -5,18 +5,20 @@ import { GamificationWidget3 as GamificationWidget3Block } from '@tc96/blocks/wi
 import { GamificationWidget4 as GamificationWidget4Block } from '@tc96/blocks/widgets/gamification-widget/gamification-widget-4'
 import { GamificationWidget5 as GamificationWidget5Block } from '@tc96/blocks/widgets/gamification-widget/gamification-widget-5'
 import { GamificationWidget6 as GamificationWidget6Block } from '@tc96/blocks/widgets/gamification-widget/gamification-widget-6'
-import { gamificationWidget1PtBr } from './fixtures/gamification-widget-1-texts.ts'
-import { gamificationWidget2PtBr } from './fixtures/gamification-widget-2-texts.ts'
-import { gamificationWidget3PtBr } from './fixtures/gamification-widget-3-texts.ts'
-import { gamificationWidget4PtBr } from './fixtures/gamification-widget-4-texts.ts'
-import { gamificationWidget5PtBr } from './fixtures/gamification-widget-5-texts.ts'
-import { gamificationWidget6PtBr } from './fixtures/gamification-widget-6-texts.ts'
 import { gamificationWidget1Args } from './fixtures/gamification-widget-1.tsx'
 import { gamificationWidget2Args } from './fixtures/gamification-widget-2.tsx'
 import { gamificationWidget3Args } from './fixtures/gamification-widget-3.tsx'
 import { gamificationWidget4Args } from './fixtures/gamification-widget-4.tsx'
 import { gamificationWidget5Args } from './fixtures/gamification-widget-5.tsx'
 import { gamificationWidget6Args } from './fixtures/gamification-widget-6.tsx'
+import {
+  gamificationWidget1Labels,
+  gamificationWidget2Labels,
+  gamificationWidget3Labels,
+  gamificationWidget4Labels,
+  gamificationWidget5Labels,
+  gamificationWidget6Labels,
+} from '@tc96/locales/pt-BR/blocks/widgets/gamification-widget'
 
 const meta = {
   component: GamificationWidget1Block,
@@ -44,7 +46,7 @@ export const GamificationWidget1: StoryObj<typeof GamificationWidget1Block> = {
   args: gamificationWidget1Args,
   name: 'GamificationWidget1',
   render: (args) => (
-    <GamificationWidget1Block {...gamificationWidget1PtBr} {...args} />
+    <GamificationWidget1Block labels={gamificationWidget1Labels} {...args} />
   ),
 }
 
@@ -52,7 +54,7 @@ export const GamificationWidget2: StoryObj<typeof GamificationWidget2Block> = {
   args: gamificationWidget2Args,
   name: 'GamificationWidget2',
   render: (args) => (
-    <GamificationWidget2Block {...gamificationWidget2PtBr} {...args} />
+    <GamificationWidget2Block labels={gamificationWidget2Labels} {...args} />
   ),
 }
 
@@ -60,7 +62,7 @@ export const GamificationWidget3: StoryObj<typeof GamificationWidget3Block> = {
   args: gamificationWidget3Args,
   name: 'GamificationWidget3',
   render: (args) => (
-    <GamificationWidget3Block {...gamificationWidget3PtBr} {...args} />
+    <GamificationWidget3Block labels={gamificationWidget3Labels} {...args} />
   ),
 }
 
@@ -68,7 +70,7 @@ export const GamificationWidget4: StoryObj<typeof GamificationWidget4Block> = {
   args: gamificationWidget4Args,
   name: 'GamificationWidget4',
   render: (args) => (
-    <GamificationWidget4Block {...gamificationWidget4PtBr} {...args} />
+    <GamificationWidget4Block labels={gamificationWidget4Labels} {...args} />
   ),
 }
 
@@ -76,7 +78,7 @@ export const GamificationWidget5: StoryObj<typeof GamificationWidget5Block> = {
   args: gamificationWidget5Args,
   name: 'GamificationWidget5',
   render: (args) => (
-    <GamificationWidget5Block {...gamificationWidget5PtBr} {...args} />
+    <GamificationWidget5Block labels={gamificationWidget5Labels} {...args} />
   ),
 }
 
@@ -84,6 +86,6 @@ export const GamificationWidget6: StoryObj<typeof GamificationWidget6Block> = {
   args: gamificationWidget6Args,
   name: 'GamificationWidget6',
   render: (args) => (
-    <GamificationWidget6Block {...gamificationWidget6PtBr} {...args} />
+    <GamificationWidget6Block labels={gamificationWidget6Labels} {...args} />
   ),
 }

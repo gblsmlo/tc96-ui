@@ -1,3 +1,4 @@
+import { recordSingleLabels } from '@tc96/locales/pt-BR/blocks/records/shared/record-single'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import {
   RecordGroupActivity1 as RecordGroupActivity1Block,
@@ -8,7 +9,6 @@ import {
   recordGroupActivityArgs,
   useRecordGroupActivity,
 } from '../shared/record-group-activity.ts'
-import { recordSingleLabels } from '../shared/record-single/record-single-texts.ts'
 import { inRecordGroupCanvas } from '../shared/record-group-canvas.tsx'
 
 const meta = {

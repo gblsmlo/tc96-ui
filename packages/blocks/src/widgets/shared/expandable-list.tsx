@@ -1,5 +1,7 @@
 'use client'
 
+import { usePatternTexts } from '@tc96/patterns/locale/use-pattern-texts'
+import { defaultWidgetTexts } from '@tc96/patterns/widgets/lib/texts'
 import { Button } from '@tc96/primitives/button'
 import { ScrollAreaPrimitive, ScrollBar } from '@tc96/primitives/scroll-area'
 import { cn } from '@tc96/utils'
@@ -47,10 +49,6 @@ const defaultVisibleCount = 5
 /** Default height in pixels of an expanded list before it scrolls. */
 const defaultExpandMaxHeight = 420
 
-function defaultExpandLabel(hidden: number): ReactNode {
-  return `View all (+${hidden})`
-}
-
 /**
  * Shows the first rows of a list with a fade and a button to reveal the rest
  * in a scroll area.
@@ -58,15 +56,18 @@ function defaultExpandLabel(hidden: number): ReactNode {
 export function ExpandableList<TItem>({
   children,
   className,
-  collapseLabel = 'View less',
+  collapseLabel: collapseLabelProp,
   defaultExpanded = false,
-  expandLabel = defaultExpandLabel,
+  expandLabel: expandLabelProp,
   expanded: controlledExpanded,
   items,
   maxHeight = defaultExpandMaxHeight,
   onExpandedChange,
   visibleCount = defaultVisibleCount,
 }: Readonly<ExpandableListProps<TItem>>): ReactElement {
+  const texts = usePatternTexts('widgets', defaultWidgetTexts)
+  const collapseLabel = collapseLabelProp ?? texts.viewLess
+  const expandLabel = expandLabelProp ?? texts.viewAll
   const [uncontrolledExpanded, setUncontrolledExpanded] =
     useState(defaultExpanded)
   const expanded = controlledExpanded ?? uncontrolledExpanded

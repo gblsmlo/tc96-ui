@@ -1,5 +1,6 @@
 'use client'
 
+import { useLocaleFormat } from '@tc96/primitives/lib/locale'
 import { CaretLeftIcon, CaretRightIcon } from '@phosphor-icons/react'
 import { calendarDateKey } from '@tc96/core/helpers/calendar-date'
 import { type DateFormatOptions, formatDate } from '@tc96/core/helpers/date'
@@ -63,7 +64,7 @@ export function MonthName({
 export function MonthTitle({
   amount,
   children,
-  format,
+  format: formatProp,
   id,
   label,
 }: Readonly<{
@@ -73,6 +74,7 @@ export function MonthTitle({
   id: string
   label: ReactNode
 }>) {
+  const format = useLocaleFormat(formatProp)
   return (
     <span className="flex flex-wrap items-baseline gap-x-2">
       <span id={id}>{children}</span>

@@ -1,3 +1,4 @@
+import { useLocaleTag } from '@tc96/primitives/lib/locale'
 import { BookmarkSimpleIcon } from '@phosphor-icons/react'
 import { Badge } from '@tc96/primitives/badge'
 import { Button } from '@tc96/primitives/button'
@@ -111,11 +112,12 @@ export function Jobs1({
   currency = 'BRL',
   jobs,
   labels: labelsProp,
-  locale = 'en-US',
+  locale: localeProp,
   onApply,
   onSaveChange,
   saved = [],
 }: Readonly<Jobs1Props>) {
+  const locale = useLocaleTag(localeProp)
   const labels = { ...defaultJobs1Labels, ...labelsProp }
   const loadState = sectionLoadState({
     error,

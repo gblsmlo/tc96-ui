@@ -1,5 +1,4 @@
 import type { RecordPropertyDisplayLabels } from '@tc96/patterns/properties/composition/record-property-value/record-property-value'
-import { defaultPropertyLabels } from '@tc96/patterns/properties/core'
 import type { RecordDialogTexts } from '@tc96/patterns/record-dialog/core'
 import {
   type AccountType,
@@ -163,15 +162,9 @@ export const financeRecordDialogDivisionLabels = {
 } as const
 
 export const financeRecordDialogDisplayLabels = {
-  date: defaultPropertyLabels.date,
   files: {
-    ...defaultPropertyLabels.files,
     add: 'Attach receipt',
   },
-  people: defaultPropertyLabels.people,
-  select: defaultPropertyLabels.select,
-  tags: defaultPropertyLabels.tags,
-  text: defaultPropertyLabels.text,
 } satisfies RecordPropertyDisplayLabels
 
 export function resolveFinanceRecordDialogDisplayLabels(
@@ -179,13 +172,13 @@ export function resolveFinanceRecordDialogDisplayLabels(
 ): RecordPropertyDisplayLabels {
   const base = financeRecordDialogDisplayLabels
   return {
-    date: { ...base.date, ...labels?.date },
+    date: labels?.date,
     files: { ...base.files, ...labels?.files },
-    people: { ...base.people, ...labels?.people },
+    people: labels?.people,
     schedule: labels?.schedule,
-    select: { ...base.select, ...labels?.select },
-    tags: { ...base.tags, ...labels?.tags },
-    text: { ...base.text, ...labels?.text },
+    select: labels?.select,
+    tags: labels?.tags,
+    text: labels?.text,
   }
 }
 
@@ -196,6 +189,11 @@ export interface FinanceRecordDialogLabels {
   anchor: string
   /** Texts of the court payout split. */
   division: Record<keyof typeof financeRecordDialogDivisionLabels, string>
+  /** Title and submit button of each dialog when it edits. */
+  edit: Record<
+    keyof typeof financeRecordDialogEditTexts,
+    Partial<RecordDialogTexts>
+  >
   /** Fee types offered on a saved success fee. */
   feeTypes: Record<FinanceRecordDialogFeeType, string>
   /** Hint of a reimbursement locked by a case with no contract. */
@@ -205,10 +203,14 @@ export interface FinanceRecordDialogLabels {
 }
 
 export type FinanceRecordDialogLabelsInput = Partial<
-  Omit<FinanceRecordDialogLabels, 'accountTypes' | 'division' | 'feeTypes'>
+  Omit<
+    FinanceRecordDialogLabels,
+    'accountTypes' | 'division' | 'edit' | 'feeTypes'
+  >
 > & {
   accountTypes?: Partial<FinanceRecordDialogLabels['accountTypes']>
   division?: Partial<FinanceRecordDialogLabels['division']>
+  edit?: Partial<FinanceRecordDialogLabels['edit']>
   feeTypes?: Partial<FinanceRecordDialogLabels['feeTypes']>
 }
 
@@ -222,5 +224,6 @@ export const resolveFinanceRecordDialogLabels = (
   sameAccount: labels?.sameAccount ?? financeRecordDialogMessages.sameAccount,
   accountTypes: { ...accountTypeLabels, ...labels?.accountTypes },
   division: { ...financeRecordDialogDivisionLabels, ...labels?.division },
+  edit: { ...financeRecordDialogEditTexts, ...labels?.edit },
   feeTypes: { ...financeRecordDialogFeeTypeLabels, ...labels?.feeTypes },
 })

@@ -1,3 +1,4 @@
+import { useLocaleTag } from '@tc96/primitives/lib/locale'
 import { CheckIcon, WarningCircleIcon } from '@phosphor-icons/react'
 import {
   formatDate,
@@ -28,10 +29,11 @@ interface DeadlineTimeOptions {
 
 function DeadlineTime({
   dueAt,
-  locale,
+  locale: localeProp,
   now = new Date(),
   timeZone,
 }: Readonly<DeadlineTimeOptions & Pick<ChatInit6Deadline, 'dueAt'>>) {
+  const locale = useLocaleTag(localeProp)
   const date = parseIsoDate(dueAt)
   if (!date) return null
   return (

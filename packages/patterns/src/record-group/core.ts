@@ -423,3 +423,4 @@ export {
   type RecordGroupTone,
   type RecordGroupValue,
 } from './lib/record-group-schema'
+export { defaultRecordGroupViewLabels } from './lib/view'

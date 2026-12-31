@@ -1,3 +1,4 @@
+import { useLocaleTag } from '@tc96/primitives/lib/locale'
 import { BankIcon, StarIcon, WalletIcon } from '@phosphor-icons/react'
 import { Button } from '@tc96/primitives/button'
 import { formatDate } from '@tc96/core/helpers/date'
@@ -117,10 +118,11 @@ export function SettingsCatalog8({
   currency = 'BRL',
   defaultAccountId,
   labels: labelsProp,
-  locale = 'en-US',
+  locale: localeProp,
   onAccountAction,
   onCreate,
 }: Readonly<SettingsCatalog8Props>) {
+  const locale = useLocaleTag(localeProp)
   const labels = { ...defaultSettingsCatalog8Labels, ...labelsProp }
   const loadState = settingsLoadState({
     error,

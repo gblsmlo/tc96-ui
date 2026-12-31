@@ -1,7 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { LegalDashboard1 as LegalDashboard1Block } from '@tc96/blocks/dashboards/legal-dashboard/legal-dashboard-1'
 import { fn } from 'storybook/test'
-import { legalDashboard1PtBr } from './fixtures/legal-dashboard-1-texts.ts'
 import {
   appointments,
   deadlines,
@@ -12,6 +11,7 @@ import {
   publications,
   queues,
 } from './fixtures/legal-dashboard-1.ts'
+import { legalDashboard1Labels } from '@tc96/locales/pt-BR/blocks/dashboards/legal-dashboard'
 
 const meta = {
   component: LegalDashboard1Block,
@@ -23,7 +23,7 @@ export default meta
 
 export const LegalDashboard1: StoryObj<typeof LegalDashboard1Block> = {
   args: {
-    ...legalDashboard1PtBr,
+    labels: legalDashboard1Labels,
     locale: 'pt-BR',
     appointments,
     deadlines,

@@ -615,9 +615,11 @@
     "WidgetPeriodToggleProps",
     "WidgetProps",
     "WidgetStat",
+    "WidgetTexts",
     "WidgetTone",
     "WidgetVariant",
     "clampRatio",
+    "defaultWidgetTexts",
     "formatAmount",
     "widgetGapClassName",
     "widgetTextClassName",
@@ -842,6 +844,7 @@
     "assistantDefaultDisclaimer",
     "assistantDefaultLabels",
     "assistantDefaultPlaceholder",
+    "assistantDefaultTexts",
     "mergeAssistantLabels"
   ],
   "chat-conversation": [
@@ -2278,6 +2281,7 @@
     "WidgetPeriodToggleProps",
     "WidgetProps",
     "WidgetStat",
+    "WidgetTexts",
     "WidgetTone",
     "WidgetVariant",
     "Wizard",
@@ -2302,6 +2306,7 @@
     "assistantDefaultDisclaimer",
     "assistantDefaultLabels",
     "assistantDefaultPlaceholder",
+    "assistantDefaultTexts",
     "calendarDateKey",
     "calendarRange",
     "changeConditionOperator",
@@ -2341,6 +2346,7 @@
     "defaultShellLabels",
     "defaultViewSettingsValue",
     "defaultViewSwitcherValue",
+    "defaultWidgetTexts",
     "defineActivity",
     "defineCollection",
     "defineCollectionParts",
@@ -2437,6 +2443,7 @@
     "useComposerFilter",
     "useDataGrid",
     "useDataTable",
+    "usePatternTexts",
     "useRecordDraft",
     "useRichTextEditor",
     "widgetGapClassName",
@@ -3302,9 +3309,7 @@
     "RecordDialogDocuments1Schema",
     "RecordDialogDocuments1Values",
     "recordDialogDocuments1Schema",
-    "recordDialogNoteDisplayLabels",
-    "recordDialogNoteEditTexts",
-    "resolveRecordDialogNoteDisplayLabels"
+    "recordDialogNoteEditTexts"
   ],
   "block:record-dialog-documents-2": [
     "RecordDialogDocuments2",

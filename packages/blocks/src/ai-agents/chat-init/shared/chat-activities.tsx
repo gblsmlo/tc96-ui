@@ -1,3 +1,4 @@
+import { useLocaleTag } from '@tc96/primitives/lib/locale'
 import {
   DotsThreeIcon,
   EnvelopeOpenIcon,
@@ -37,7 +38,7 @@ export function ChatActivities({
   activityTypes,
   error = false,
   labels,
-  locale,
+  locale: localeProp,
   now = new Date(),
   onActivityAction,
   onRetry,
@@ -45,6 +46,7 @@ export function ChatActivities({
   pending = false,
   renderLink = renderAnchor,
 }: Readonly<ChatActivitiesProps>): ReactElement | null {
+  const locale = useLocaleTag(localeProp)
   const [filterValues, setFilterValues] = useState<RecordGroupFilterValues>({})
 
   if (pending) return <ChatHistorySkeleton label={labels.loading} />

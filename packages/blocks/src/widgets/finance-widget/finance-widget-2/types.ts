@@ -18,7 +18,7 @@ export interface CashFlowPoint {
 /** Texts of `FinanceWidget2`; every key has an English default. */
 export interface FinanceWidget2Labels extends WidgetLoadLabels {
   /** Accessible name of the chart. Defaults to the title when it is a string, else `Chart`. */
-  chart?: string
+  chart: string
   /** Text shown when there are no periods. */
   empty: ReactNode
   /** Name of the expenses series. */

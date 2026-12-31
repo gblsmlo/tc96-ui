@@ -1,9 +1,6 @@
 import type { FinanceWidget17Labels } from './types'
 
-export const defaultFinanceWidget17Labels: Omit<
-  FinanceWidget17Labels,
-  'errorDescription' | 'retry'
-> = {
+export const defaultFinanceWidget17Labels: FinanceWidget17Labels = {
   against: 'Against',
   buy: 'Buy now',
   covered: 'The free money pays for it and {amount} stays free',

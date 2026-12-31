@@ -1,3 +1,4 @@
+import { useLocaleTag } from '@tc96/primitives/lib/locale'
 import { RecordGroupMetric } from '@tc96/patterns/record-group/composition/record-group-metric/record-group-metric'
 import { RecordGroupMetrics } from '@tc96/patterns/record-group/composition/record-group-metrics/record-group-metrics'
 import { Widget } from '@tc96/patterns/widgets/shared/widget'
@@ -12,10 +13,11 @@ import type { CampaignWidget2Props } from './types'
 export function CampaignWidget2({
   currency = 'BRL',
   labels: labelsProp,
-  locale = 'en-US',
+  locale: localeProp,
   numbers = {},
   ...props
 }: Readonly<CampaignWidget2Props>): ReactElement {
+  const locale = useLocaleTag(localeProp)
   const labels = { ...defaultCampaignNumbersLabels, ...labelsProp }
   const { costs, results } = campaignFiguresOf(numbers, {
     currency,

@@ -51,6 +51,7 @@ export const campaignAdSetRecordDialogSchema = defineRecordDialog({
     },
   ],
   texts: {
+    titleAncestor: 'Campaigns',
     ...campaignRecordDialogCommonTexts,
     submit: 'Create ad set',
     title: 'New ad set',

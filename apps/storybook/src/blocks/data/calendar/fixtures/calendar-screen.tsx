@@ -12,7 +12,6 @@ import {
 } from '@tc96/blocks/records/record-dialog'
 import { ToastProvider, toastManager } from '@tc96/primitives/toast'
 import { useMemo, useState } from 'react'
-import { recordDialogCalendar1PtBr } from '../../../records/record-dialog-calendar/fixtures/record-dialog-calendar-1-texts.ts'
 import type { CollectionScreenAction } from '../../shared/collection-resource.ts'
 import { useCollectionScreen } from '../../shared/collection-screen.tsx'
 import {
@@ -25,6 +24,13 @@ import {
 } from './calendar-1-server.ts'
 import { calendarAnchor, calendarTimeZone, owners } from './calendar-1.ts'
 import { calendarResource } from './calendar-api.ts'
+import {
+  recordDialogCalendar1DisplayLabels,
+  recordDialogCalendar1Labels,
+  recordDialogCalendar1Texts,
+} from '@tc96/locales/pt-BR/blocks/records/record-dialog-calendar'
+import { recordDialogCalendar1Schema } from '@tc96/blocks/records/record-dialog-calendar/record-dialog-calendar-1'
+import { withTexts } from '@tc96/core/texts'
 
 const people = dialogPeopleOf(owners)
 
@@ -110,7 +116,12 @@ export function CalendarScreen(props: Omit<Calendar1Props, 'records'>) {
         period={period}
       />
       <RecordDialogCalendar1
-        {...recordDialogCalendar1PtBr}
+        displayLabels={recordDialogCalendar1DisplayLabels}
+        labels={recordDialogCalendar1Labels}
+        schema={withTexts(
+          recordDialogCalendar1Schema,
+          recordDialogCalendar1Texts,
+        )}
         key={slot === null || slot === 'toolbar' ? String(slot) : slot.start}
         locale="pt-BR"
         onCreate={create}
@@ -127,7 +138,12 @@ export function CalendarScreen(props: Omit<Calendar1Props, 'records'>) {
         timeZone={calendarTimeZone}
       />
       <RecordDialogCalendar1
-        {...recordDialogCalendar1PtBr}
+        displayLabels={recordDialogCalendar1DisplayLabels}
+        labels={recordDialogCalendar1Labels}
+        schema={withTexts(
+          recordDialogCalendar1Schema,
+          recordDialogCalendar1Texts,
+        )}
         draft={editing ? dialogDraftOf(editing) : undefined}
         key={editing?.id ?? 'closed'}
         locale="pt-BR"

@@ -3,19 +3,26 @@ import type {
   ProjectsTask,
 } from '@tc96/blocks/data/projects'
 import type { CollectionResource } from '../../shared/collection-resource.ts'
-import { projectsQueueDefinitionPtBr } from './projects-queue-definition-texts.ts'
-import { projectsTasksDefinitionPtBr } from './projects-tasks-definition-texts.ts'
 import { assignees, queueTasks, savedViews, tasks } from './projects.ts'
+import {
+  projectsQueueDefinition,
+  projectsTasksDefinition,
+} from '@tc96/blocks/data/projects'
+import { withTexts } from '@tc96/core/texts'
+import {
+  projectsQueueTexts,
+  projectsTasksTexts,
+} from '@tc96/locales/pt-BR/blocks/data/projects'
 
 export const queueResource: CollectionResource<ProjectsQueueTask> = {
-  definition: projectsQueueDefinitionPtBr,
+  definition: withTexts(projectsQueueDefinition, projectsQueueTexts),
   fields: { assignee: ({ assignee }) => assignee.label, task: 'title' },
   path: '/api/projects/queue',
   records: queueTasks,
 }
 
 export const projectTasksResource: CollectionResource<ProjectsTask> = {
-  definition: projectsTasksDefinitionPtBr,
+  definition: withTexts(projectsTasksDefinition, projectsTasksTexts),
   fields: {
     assignee: 'assigneeId',
     due: 'dueAt',

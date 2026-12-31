@@ -1,13 +1,13 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { CrmDashboard1 as CrmDashboard1Block } from '@tc96/blocks/dashboards/crm-dashboard/crm-dashboard-1'
 import { fn } from 'storybook/test'
-import { crmDashboard1PtBr } from './fixtures/crm-dashboard-1-texts.ts'
 import {
   crmPeriodOptions,
   lossReasons,
   stages,
   summary,
 } from './fixtures/crm-dashboard-1.ts'
+import { crmDashboard1Labels } from '@tc96/locales/pt-BR/blocks/dashboards/crm-dashboard'
 
 const meta = {
   component: CrmDashboard1Block,
@@ -19,7 +19,7 @@ export default meta
 
 export const CrmDashboard1: StoryObj<typeof CrmDashboard1Block> = {
   args: {
-    ...crmDashboard1PtBr,
+    labels: crmDashboard1Labels,
     locale: 'pt-BR',
     lossReasons,
     onPeriodChange: fn(),

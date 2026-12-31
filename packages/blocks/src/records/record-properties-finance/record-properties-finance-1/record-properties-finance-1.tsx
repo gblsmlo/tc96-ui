@@ -1,5 +1,6 @@
 'use client'
 
+import { useLocaleTag } from '@tc96/primitives/lib/locale'
 import type { RecordPropertiesDefinition } from '@tc96/patterns/properties/core'
 import { RecordProperties } from '@tc96/patterns/record-properties/composition/record-properties/record-properties'
 import { recordGroupIcons } from '../../shared/record-group/icons'
@@ -7,11 +8,6 @@ import {
   fittedProperties,
   offersEntryState,
 } from '../../shared/record-properties/fitted-properties'
-import {
-  defaultRecordPropertiesLocale,
-  recordPropertiesLabels,
-  resolveRecordPropertiesDisplayLabels,
-} from '../../shared/record-properties/labels'
 import type { DomainRecordPropertiesProps } from '../../shared/record-properties/types'
 import {
   type RecordPropertiesFinance1Schema,
@@ -29,16 +25,17 @@ export function RecordPropertiesFinance1<
   displayLabels,
   icons,
   labels,
-  locale = defaultRecordPropertiesLocale,
+  locale: localeProp,
   schema,
   ...props
 }: Readonly<RecordPropertiesFinance1Props<S>>) {
+  const locale = useLocaleTag(localeProp)
   return (
     <RecordProperties
       {...props}
-      displayLabels={resolveRecordPropertiesDisplayLabels(displayLabels)}
+      displayLabels={displayLabels}
       icons={{ ...recordGroupIcons, ...icons }}
-      labels={{ ...recordPropertiesLabels, ...labels }}
+      labels={labels}
       locale={locale}
       schema={fittedProperties(
         schema ?? (recordPropertiesFinance1Schema as unknown as S),

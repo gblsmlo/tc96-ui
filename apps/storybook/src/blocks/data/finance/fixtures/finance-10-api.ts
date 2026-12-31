@@ -5,7 +5,9 @@ import {
   householdBudgetLines,
   householdBudgetPreviousPlanned,
 } from './finance-10-budget.ts'
-import { finance10DefinitionPtBr } from './finance-10-definition-texts.ts'
+import { finance10Definition } from '@tc96/blocks/data/finance/finance-10'
+import { withTexts } from '@tc96/core/texts'
+import { finance10Texts } from '@tc96/locales/pt-BR/blocks/data/finance'
 
 /** The planned amounts not yet saved, by the id of the line. */
 export type BudgetDrafts = Readonly<Record<string, number>>
@@ -14,7 +16,7 @@ const usedOf = ({ plannedCents, spentCents }: BudgetLine) =>
   plannedCents > 0 ? spentCents / plannedCents : null
 
 export const budgetResource: CollectionResource<BudgetLine> = {
-  definition: finance10DefinitionPtBr,
+  definition: withTexts(finance10Definition, finance10Texts),
   events: ['copyPrevious', 'save'],
   fields: {
     left: ({ plannedCents, spentCents }) => plannedCents - spentCents,

@@ -423,6 +423,42 @@ It gives every primitive and pattern its texts, the vocabulary, the calendar nam
 - `statusLabels`, `propertyLabels` and the other constants stay in English: a constant cannot follow the provider.
 - `FlowCanvasLabels` has four new texts for screen readers: `edgeInstructions`, `stepInstructions`, `stepLockedInstructions` and `stepMoved`, and `ChecklistLabels` has `addSteps`.
 
+### The texts of the blocks
+
+A screen uses few blocks, so their texts stay out of the provider. Import them from the entry with the name of the block's, `@tc96/ui/web/blocks/data` with `@tc96/ui/locales/pt-BR/blocks/data`:
+
+```tsx
+import { withTexts } from '@tc96/ui/core'
+import { login1Labels } from '@tc96/ui/locales/pt-BR/blocks/auth'
+import { tasks1Texts } from '@tc96/ui/locales/pt-BR/blocks/data'
+import { Login1 } from '@tc96/ui/web/blocks/auth'
+import { Tasks1, tasks1Definition } from '@tc96/ui/web/blocks/data'
+
+const definition = withTexts(tasks1Definition, tasks1Texts)
+
+<Login1 labels={login1Labels} />
+<Tasks1 definition={definition} {...props} />
+```
+
+| The block takes | The export |
+|---|---|
+| `labels` | `<block>Labels`: `login1Labels`, `crmWidget3Labels` |
+| `definition`, `schema` or `schemas` | `<block>Texts`, for `withTexts`: `tasks1Texts`, `recordSingleCrm1Texts` |
+| `displayLabels` of a dialog | `recordDialogCalendar1DisplayLabels`, `recordDialogTasks1DisplayLabels` and, for every finance dialog, `recordDialogFinanceDisplayLabels` |
+| `labels` of a finance dialog, 1 to 7 | `recordDialogFinanceLabels` |
+
+- `withTexts` finds each text by its key and each list item by `id` or `value`, never by the English text, so new English copy does not lose a translation. Run it on your own extension of a schema too: a key that your schema removed is ignored by the block.
+- The currency of a money field is data: set it in your schema.
+- The blocks that `tc96 add` installs have their texts in `locales/pt-BR/blocks/application`, `marketing`, `settings`, `summary`, `ai-agents/chat-conversation` and `ai-agents/agent-teams`.
+
+| Before | Now |
+|---|---|
+| `locale="pt-BR"` on each block | nothing: the tag comes from the provider |
+| `errorDescription` and `retry` in the `labels` of each widget | optional; the provider has them |
+| `titleAncestor` on a record dialog for another language | `texts.titleAncestor` of the schema, which `<block>Texts` translates; the prop still wins |
+| `recordDialogNoteDisplayLabels`, `resolveRecordDialogNoteDisplayLabels` | gone: nothing to pass |
+| `labels` typed as the whole `RecordSingleLabels` | add `notes` and `notesPlaceholder` |
+
 ## Checklist
 
 - [ ] `@tc96/ui` is a dependency of every package that imports it

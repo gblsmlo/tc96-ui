@@ -1,7 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Hero1 as Hero1Block } from '@tc96/blocks/marketing/hero/hero-1'
 import { Hero2 as Hero2Block } from '@tc96/blocks/marketing/hero/hero-2'
-import { hero2PtBr } from './fixtures/hero-2-texts.ts'
 import {
   hero1Actions,
   hero1Announcement,
@@ -13,6 +12,7 @@ import {
   hero2Features,
   hero2Integrations,
 } from './fixtures/hero-2.tsx'
+import { hero2Labels } from '@tc96/locales/pt-BR/blocks/marketing/hero'
 
 const meta = {
   component: Hero1Block,
@@ -49,5 +49,5 @@ export const Hero2: StoryObj<typeof Hero2Block> = {
     title: 'Conecte as ferramentas do seu time',
   },
   name: 'Hero2',
-  render: (args) => <Hero2Block {...hero2PtBr} {...args} />,
+  render: (args) => <Hero2Block labels={hero2Labels} {...args} />,
 }

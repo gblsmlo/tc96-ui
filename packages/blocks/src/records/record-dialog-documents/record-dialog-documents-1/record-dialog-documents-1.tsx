@@ -1,15 +1,13 @@
 'use client'
 
+import { useLocaleTag } from '@tc96/primitives/lib/locale'
 import { LinkIcon } from '@phosphor-icons/react'
 import { RecordDialogForm } from '@tc96/patterns/record-dialog/composition/record-dialog/record-dialog-form'
 import type { RichTextValue } from '@tc96/patterns/rich-text-editor/rich-text-editor'
 import { RichTextEditor } from '@tc96/patterns/rich-text-editor/rich-text-editor'
 import { Button } from '@tc96/primitives/button'
 import { useMemo, useState } from 'react'
-import {
-  defaultRecordDialogNoteLabels,
-  resolveRecordDialogNoteDisplayLabels,
-} from '../../shared/record-dialog/note-labels'
+import { defaultRecordDialogNoteLabels } from '../../shared/record-dialog/note-labels'
 import {
   type NoteRecordDialogSchema,
   noteRecordDialogSchema,
@@ -25,15 +23,16 @@ export function RecordDialogDocuments1({
   displayLabels,
   editorLabels,
   labels,
-  locale = 'en-US',
+  locale: localeProp,
   note = null,
   onCopyLink,
   onOpenChange,
   onSave,
   schema,
-  titleAncestor = 'Notes',
+  titleAncestor,
   ...props
 }: Readonly<RecordDialogNoteProps>) {
+  const locale = useLocaleTag(localeProp)
   const texts = { ...defaultRecordDialogNoteLabels, ...labels }
   const [shownNote, setShownNote] = useState(note)
   const [body, setBody] = useState<RichTextValue>(note?.body ?? [])
@@ -68,7 +67,7 @@ export function RecordDialogDocuments1({
       }
       bodyWidth="readable"
       defaultValues={defaultValues}
-      displayLabels={resolveRecordDialogNoteDisplayLabels(displayLabels)}
+      displayLabels={displayLabels}
       layout="inline"
       locale={locale}
       onCreate={(values) => onSave(recordDialogNoteValues(values, body))}

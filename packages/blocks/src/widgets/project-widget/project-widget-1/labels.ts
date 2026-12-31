@@ -1,9 +1,6 @@
 import type { ProjectWidget1Labels } from './types'
 
-export const defaultProjectWidget1Labels: Omit<
-  ProjectWidget1Labels,
-  'errorDescription' | 'retry'
-> = {
+export const defaultProjectWidget1Labels: ProjectWidget1Labels = {
   decision: 'Decision needed',
   empty: 'No update yet',
   errorTitle: 'Could not load the update',

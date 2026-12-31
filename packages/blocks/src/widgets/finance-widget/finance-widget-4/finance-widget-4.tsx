@@ -1,5 +1,6 @@
 'use client'
 
+import { useLocaleTag } from '@tc96/primitives/lib/locale'
 import type { ReactElement } from 'react'
 import { ShareBar } from '../shared/share-bar'
 import { Widget } from '@tc96/patterns/widgets/shared/widget'
@@ -16,7 +17,7 @@ export function FinanceWidget4({
   endLabel,
   error,
   labels: labelsProp,
-  locale,
+  locale: localeProp,
   onRetry,
   pending,
   segments,
@@ -24,6 +25,7 @@ export function FinanceWidget4({
   title,
   ...props
 }: Readonly<FinanceWidget4Props>): ReactElement {
+  const locale = useLocaleTag(localeProp)
   const labels = { ...defaultFinanceWidget4Labels, ...labelsProp }
 
   return (

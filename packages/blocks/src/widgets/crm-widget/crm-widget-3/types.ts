@@ -58,7 +58,7 @@ export interface CrmWidget3Labels extends WidgetLoadLabels {
   /** Text shown when there are no deals. */
   empty: ReactNode
   /** Accessible name of the list. Defaults to the title when it is a string, else `Deals`. */
-  list?: string
+  list: string
 }
 
 /** Props of `CrmWidget3`. */

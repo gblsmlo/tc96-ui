@@ -1,10 +1,7 @@
 import { defaultTimesheetWeekLabels } from '../shared/labels'
 import type { TimesheetWidget2Labels } from './types'
 
-export const defaultTimesheetWidget2Labels: Omit<
-  TimesheetWidget2Labels,
-  'errorDescription' | 'retry'
-> = {
+export const defaultTimesheetWidget2Labels: TimesheetWidget2Labels = {
   ...defaultTimesheetWeekLabels,
   activity: 'Activity',
   addActivity: 'Add activity',

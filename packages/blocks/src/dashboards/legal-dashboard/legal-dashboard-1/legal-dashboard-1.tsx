@@ -1,3 +1,4 @@
+import { useLocaleTag } from '@tc96/primitives/lib/locale'
 import { Badge } from '@tc96/primitives/badge'
 import { StatusBadge } from '@tc96/patterns/status-badge/components/status-badge'
 import { BarChart } from '@tc96/patterns/charts/bar-chart'
@@ -56,7 +57,7 @@ export function LegalDashboard1({
   error = false,
   labels: labelsProp,
   links = {},
-  locale,
+  locale: localeProp,
   metrics = {},
   onRetry,
   pending = false,
@@ -65,6 +66,7 @@ export function LegalDashboard1({
   renderLink = renderAnchor,
   timeZone,
 }: Readonly<LegalDashboard1Props>) {
+  const locale = useLocaleTag(localeProp)
   const labels = { ...defaultLegalDashboard1Labels, ...labelsProp }
   const numbers = createMoneyFormatter({ currency, locale })
   const dates = createDateFormatter({ locale, timeZone })

@@ -1,10 +1,12 @@
 import type { AccountBalance } from '@tc96/blocks/data/finance/finance-7'
 import type { CollectionResource } from '../../shared/collection-resource.ts'
 import { accountTotalsOf, householdAccounts } from './finance-7-accounts.ts'
-import { finance7DefinitionPtBr } from './finance-7-definition-texts.ts'
+import { finance7Definition } from '@tc96/blocks/data/finance/finance-7'
+import { withTexts } from '@tc96/core/texts'
+import { finance7Texts } from '@tc96/locales/pt-BR/blocks/data/finance'
 
 export const accountBalancesResource: CollectionResource<AccountBalance> = {
-  definition: finance7DefinitionPtBr,
+  definition: withTexts(finance7Definition, finance7Texts),
   fields: {
     balance: 'balanceCents',
     expected: 'expectedBalanceCents',

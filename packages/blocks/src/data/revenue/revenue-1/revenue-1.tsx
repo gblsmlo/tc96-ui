@@ -1,5 +1,6 @@
 'use client'
 
+import { useLocaleTag } from '@tc96/primitives/lib/locale'
 import { Collection } from '@tc96/patterns/collection/composition/collection/collection'
 import type { CollectionDefinition } from '@tc96/patterns/collection/core'
 import type {
@@ -56,13 +57,14 @@ export function Revenue1<
     currency = 'BRL',
     definition = revenue1Definition,
     error,
-    locale = 'en-US',
+    locale: localeProp,
     owners: ownersProp,
     parts = revenue1Parts,
     pending,
     records,
     ...rest
   } = props as unknown as Revenue1Props
+  const locale = useLocaleTag(localeProp)
   const stageLabels = definition.texts.stages
   const owners = useMemo(
     () => ownersProp ?? uniqueOwners(records),

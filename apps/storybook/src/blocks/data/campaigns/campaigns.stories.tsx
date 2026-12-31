@@ -14,7 +14,6 @@ import {
 import { fn } from 'storybook/test'
 import { metaComponent } from '../../../test-utils/meta-component.ts'
 import { campaigns, pageSize } from './fixtures/campaigns.ts'
-import { campaigns1DefinitionPtBr } from './fixtures/campaigns-1-definition-texts.ts'
 import { CollectionScreen } from '../shared/collection-screen.tsx'
 import { storedStory } from '../shared/stored-story.ts'
 import { metaCampaigns } from './fixtures/campaigns-2.ts'
@@ -26,6 +25,14 @@ import {
   metaCampaignsResource,
 } from './fixtures/campaigns-api.ts'
 
+import { campaigns1Definition } from '@tc96/blocks/data/campaigns/campaigns-1'
+import { withTexts } from '@tc96/core/texts'
+import { campaigns1Texts } from '@tc96/locales/pt-BR/blocks/data/campaigns'
+
+const campaigns1DefinitionPtBr = withTexts(
+  campaigns1Definition,
+  campaigns1Texts,
+)
 const meta = {
   args: {
     onAction: fn(),

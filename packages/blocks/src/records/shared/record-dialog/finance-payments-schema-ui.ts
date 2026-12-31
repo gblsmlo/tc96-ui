@@ -77,6 +77,7 @@ const headline = {
 
 const texts = {
   ...financeRecordDialogCommonTexts,
+  titleAncestor: 'Payments',
   submit: 'Record payment',
   submitting: 'Saving…',
   title: 'New payment',

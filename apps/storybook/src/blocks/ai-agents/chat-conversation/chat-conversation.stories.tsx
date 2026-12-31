@@ -13,7 +13,6 @@ import { fn } from 'storybook/test'
 import { metaComponent } from '../../../test-utils/meta-component.ts'
 import { platformActions } from '../chat-init/fixtures/chat-actions.tsx'
 import { startConnectors } from '../chat-init/fixtures/chat-init-2.tsx'
-import { chatInit4PtBr } from '../chat-init/fixtures/chat-init-4-texts.ts'
 import {
   copilotAttachActions,
   copilotModels,
@@ -25,7 +24,6 @@ import {
   copilotReply,
   copilotStarters,
 } from './fixtures/chat-conversation-1.tsx'
-import { chatConversation1PtBr } from './fixtures/chat-conversation-1-texts.ts'
 import {
   copilotChatActions,
   copilotChats,
@@ -36,8 +34,12 @@ import {
   copilotToday,
   otherThread,
 } from './fixtures/chat-conversation-2.tsx'
-import { chatConversation2PtBr } from './fixtures/chat-conversation-2-texts.ts'
 import { PlatformShell } from './fixtures/platform-shell.tsx'
+import { chatInit4Labels } from '@tc96/locales/pt-BR/blocks/ai-agents/chat-init'
+import {
+  chatConversation1Labels,
+  chatConversation2Labels,
+} from '@tc96/locales/pt-BR/blocks/ai-agents/chat-conversation'
 
 const meta = {
   args: {
@@ -71,7 +73,7 @@ const meta = {
 export default meta
 
 export const ChatConversation1: StoryObj<ChatConversation1Props> = {
-  args: chatConversation1PtBr,
+  args: { labels: chatConversation1Labels },
   decorators: [
     (Story) => (
       <div className="flex h-svh flex-col">
@@ -84,7 +86,7 @@ export const ChatConversation1: StoryObj<ChatConversation1Props> = {
 
 export const ChatConversation2: StoryObj<ChatConversation2Props> = {
   args: {
-    ...chatConversation2PtBr,
+    labels: chatConversation2Labels,
     activeChatId: 'churn',
     chatActions: copilotChatActions,
     chats: copilotChats,
@@ -181,7 +183,7 @@ function CopilotPage({
         messages={messages}
         newChat={
           <ChatInit4
-            {...chatInit4PtBr}
+            labels={chatInit4Labels}
             actions={platformActions}
             attachActions={props.attachActions}
             connectors={connectors}

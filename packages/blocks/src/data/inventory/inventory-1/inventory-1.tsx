@@ -1,5 +1,6 @@
 'use client'
 
+import { useLocaleTag } from '@tc96/primitives/lib/locale'
 import { Collection } from '@tc96/patterns/collection/composition/collection/collection'
 import type { CollectionDefinition } from '@tc96/patterns/collection/core'
 import type {
@@ -38,7 +39,7 @@ export function Inventory1<
   const {
     currency = 'BRL',
     definition,
-    locale = 'en-US',
+    locale: localeProp,
     lowStockThreshold,
     parts,
     records,
@@ -47,6 +48,7 @@ export function Inventory1<
     unsavedCount,
     ...rest
   } = props as unknown as Inventory1Props<typeof inventory1Definition>
+  const locale = useLocaleTag(localeProp)
   const base = parts ?? inventory1Parts
   const format = useMemo(
     () => createInventoryFormat(currency, locale),

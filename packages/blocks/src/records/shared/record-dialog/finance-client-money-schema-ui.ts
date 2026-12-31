@@ -101,6 +101,7 @@ export const financeClientMoneyReceivedRecordDialogSchema = defineRecordDialog({
   defaults,
   groups,
   texts: {
+    titleAncestor: 'Client money',
     ...texts,
     submit: 'Record receipt',
     title: 'Client money received',
@@ -128,6 +129,7 @@ export const financeClientMoneyTransferRecordDialogSchema = defineRecordDialog({
   defaults,
   groups,
   texts: {
+    titleAncestor: 'Client money',
     ...texts,
     submit: 'Record payout',
     title: 'Payout to client',

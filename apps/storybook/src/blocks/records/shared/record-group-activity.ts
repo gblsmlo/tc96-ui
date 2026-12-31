@@ -1,17 +1,15 @@
+import { recordSingleLabels } from '@tc96/locales/pt-BR/blocks/records/shared/record-single'
+import { recordSingleContact1Texts } from '@tc96/locales/pt-BR/blocks/records/record-single-contact'
+import { withTexts } from '@tc96/core/texts'
 import type { ActivityDefinition } from '@tc96/patterns'
 import type { RecordGroupActivityProps } from '@tc96/blocks/records/shared/record-group/record-group-activity'
 import { emailActivitySchema } from '@tc96/blocks/records/shared/record-single/schemas'
 import { fn } from 'storybook/test'
-import { toPtBr } from '../../../config/translate.ts'
 import { avatarUrl } from '../../../test-utils/avatar-url.ts'
 import {
   type PageArgs,
   useRecordSingle,
 } from './record-single/record-single-story.tsx'
-import {
-  emailActivityTexts,
-  recordSingleLabels,
-} from './record-single/record-single-texts.ts'
 
 const gabriel = {
   id: 'gabriel',
@@ -91,8 +89,7 @@ export const recordGroupActivityArgs: ActivityArgs = {
   onReply: fn(),
   people: [gabriel, ana],
   timeZone: 'America/Sao_Paulo',
-  schema: toPtBr({ activity: emailActivitySchema }, emailActivityTexts)
-    .activity,
+  schema: withTexts(emailActivitySchema, recordSingleContact1Texts.activity),
   viewer: {
     id: gabriel.id,
     imageUrl: gabriel.imageUrl,

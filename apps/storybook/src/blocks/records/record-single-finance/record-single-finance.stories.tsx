@@ -1,3 +1,5 @@
+import { recordSingleFinance1Labels } from '@tc96/locales/pt-BR/blocks/records/record-single-finance'
+import { recordSingleHeadingLabels } from '@tc96/locales/pt-BR/blocks/records/shared/record-single'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import {
   RecordSingleFinance1 as RecordSingleFinance1Block,
@@ -16,22 +18,26 @@ import {
   EntryPage,
   PaymentPage,
 } from './fixtures/finance-page-story.tsx'
-import { financeLabels, financeSeenAt } from './fixtures/finance-record-data.ts'
+import { financeSeenAt } from './fixtures/finance-record-data.ts'
 import { entry, entryActivities } from './fixtures/record-single-finance-1.ts'
-import {
-  recordSingleFinance1Labels,
-  recordSingleFinance1SchemasPtBr,
-} from './fixtures/record-single-finance-1-texts.ts'
 import {
   payment,
   paymentActivities,
 } from './fixtures/record-single-finance-2.ts'
-import { recordSingleFinance2SchemasPtBr } from './fixtures/record-single-finance-2-texts.ts'
 import {
   clientMoney,
   clientMoneyActivities,
 } from './fixtures/record-single-finance-3.ts'
-import { recordSingleFinance3SchemasPtBr } from './fixtures/record-single-finance-3-texts.ts'
+import { recordSingleFinance1Schemas } from '@tc96/blocks/records/record-single-finance/record-single-finance-1'
+import { withTexts } from '@tc96/core/texts'
+import {
+  recordSingleFinance1Texts,
+  recordSingleFinance2Texts,
+  recordSingleFinance3Texts,
+} from '@tc96/locales/pt-BR/blocks/records/record-single-finance'
+import { inReais } from '../../../config/in-reais.ts'
+import { recordSingleFinance2Schemas } from '@tc96/blocks/records/record-single-finance/record-single-finance-2'
+import { recordSingleFinance3Schemas } from '@tc96/blocks/records/record-single-finance/record-single-finance-3'
 
 const meta = {
   component: RecordSingleFinance1Block,
@@ -48,7 +54,7 @@ export default meta
 
 const financeArgs = {
   ...recordSingleArgs,
-  labels: financeLabels,
+  labels: recordSingleHeadingLabels,
   onMoreAction: fn(),
 }
 const financeArgTypes = {
@@ -69,7 +75,9 @@ export const RecordSingleFinance1: StoryObj<typeof RecordSingleFinance1Block> =
       labels: recordSingleFinance1Labels,
       onItemAction: fn(),
       onTitleChange: fn(),
-      schemas: recordSingleFinance1SchemasPtBr,
+      schemas: inReais(
+        withTexts(recordSingleFinance1Schemas, recordSingleFinance1Texts),
+      ),
     },
     argTypes: financeArgTypes,
     name: 'RecordSingleFinance1',
@@ -85,7 +93,9 @@ export const RecordSingleFinance2: StoryObj<typeof RecordSingleFinance2Block> =
     args: {
       ...financeArgs,
       ...payment,
-      schemas: recordSingleFinance2SchemasPtBr,
+      schemas: inReais(
+        withTexts(recordSingleFinance2Schemas, recordSingleFinance2Texts),
+      ),
     },
     argTypes: financeArgTypes,
     name: 'RecordSingleFinance2',
@@ -101,7 +111,10 @@ export const RecordSingleFinance3: StoryObj<typeof RecordSingleFinance3Block> =
     args: {
       ...financeArgs,
       ...clientMoney,
-      schemas: recordSingleFinance3SchemasPtBr,
+      schemas: withTexts(
+        recordSingleFinance3Schemas,
+        recordSingleFinance3Texts,
+      ),
     },
     argTypes: financeArgTypes,
     name: 'RecordSingleFinance3',

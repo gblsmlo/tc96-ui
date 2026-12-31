@@ -12,6 +12,7 @@ export const documentRecordDialogSchema = defineRecordDialog({
   properties: [],
   defaults: [],
   texts: {
+    titleAncestor: 'Documents',
     discardCancel: 'Keep editing',
     discardConfirm: 'Discard',
     discardDescription: 'What you wrote will be lost.',

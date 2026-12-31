@@ -1,5 +1,6 @@
 'use client'
 
+import { useLocaleTag } from '@tc96/primitives/lib/locale'
 import { formatAmount } from '@tc96/core/helpers/format'
 import { RecordDialogForm } from '@tc96/patterns/record-dialog/composition/record-dialog/record-dialog-form'
 import {
@@ -69,12 +70,13 @@ export function RecordDialogFinance9({
   currency = 'BRL',
   defaultMode = 'equal',
   labels: labelsProp,
-  locale = 'en-US',
+  locale: localeProp,
   onSave,
   people,
   schema = recordDialogFinance9Schema,
   ...props
 }: Readonly<RecordDialogFinance9Props>) {
+  const locale = useLocaleTag(localeProp)
   const labels = { ...defaultRecordDialogFinance9Labels, ...labelsProp }
   const { incomeOf, percentOf } = labels
   const shown = useMemo<RecordDialogDefinition>(

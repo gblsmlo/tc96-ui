@@ -2,7 +2,6 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { RecordSingleCampaign1 as RecordSingleCampaign1Block } from '@tc96/blocks/records/record-single'
 import { CampaignWidget1 } from '@tc96/blocks/widgets/campaign-widget/campaign-widget-1'
 import { fn } from 'storybook/test'
-import { campaignNumbersPtBr } from '../../widgets/campaign-widget/fixtures/campaign-numbers-texts.ts'
 import { campaignNumbersArgs } from '../../widgets/campaign-widget/fixtures/campaign-numbers.ts'
 import { recordActivityStory } from '../shared/record-single/record-activity-story.ts'
 import {
@@ -16,7 +15,10 @@ import {
   campaignActivities,
   campaignActivitySeenAt,
 } from './fixtures/record-single-campaign-1.ts'
-import { recordSingleCampaign1SchemasPtBr } from './fixtures/record-single-campaign-1-texts.ts'
+import { campaignWidget1Labels } from '@tc96/locales/pt-BR/blocks/widgets/campaign-widget'
+import { recordSingleCampaign1Schemas } from '@tc96/blocks/records/record-single-campaign/record-single-campaign-1'
+import { withTexts } from '@tc96/core/texts'
+import { recordSingleCampaign1Texts } from '@tc96/locales/pt-BR/blocks/records/record-single-campaign'
 
 const meta = {
   component: RecordSingleCampaign1Block,
@@ -38,7 +40,10 @@ export const RecordSingleCampaign1: StoryObj<
     ...recordSingleArgs,
     ...campaign,
     onItemAction: fn(),
-    schemas: recordSingleCampaign1SchemasPtBr,
+    schemas: withTexts(
+      recordSingleCampaign1Schemas,
+      recordSingleCampaign1Texts,
+    ),
   },
   argTypes: { ...recordSingleArgTypes, summary: { control: false } },
   name: 'RecordSingleCampaign1',
@@ -48,7 +53,7 @@ export const RecordSingleCampaign1: StoryObj<
         ...args,
         summary: (
           <CampaignWidget1
-            {...campaignNumbersPtBr}
+            labels={campaignWidget1Labels}
             {...campaignNumbersArgs}
             pending={args.pending}
           />

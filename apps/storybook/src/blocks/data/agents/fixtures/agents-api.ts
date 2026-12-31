@@ -1,12 +1,17 @@
 import type { Agent } from '@tc96/blocks/data/agents/agents-1'
 import type { MyAgent } from '@tc96/blocks/data/agents/agents-2'
 import type { CollectionResource } from '../../shared/collection-resource.ts'
-import { agents1DefinitionPtBr } from './agents-1-definition-texts.ts'
-import { agents2DefinitionPtBr } from './agents-2-definition-texts.ts'
 import { agents, myAgents } from './agents.ts'
+import { agents1Definition } from '@tc96/blocks/data/agents/agents-1'
+import { withTexts } from '@tc96/core/texts'
+import {
+  agents1Texts,
+  agents2Texts,
+} from '@tc96/locales/pt-BR/blocks/data/agents'
+import { agents2Definition } from '@tc96/blocks/data/agents/agents-2'
 
 export const agentsResource: CollectionResource<Agent> = {
-  definition: agents1DefinitionPtBr,
+  definition: withTexts(agents1Definition, agents1Texts),
   fields: {
     agent: 'name',
     lastRun: 'lastRunAt',
@@ -26,7 +31,7 @@ export const agentsResource: CollectionResource<Agent> = {
 
 export const myAgentsResource: CollectionResource<MyAgent> = {
   countedViews: ['all', 'created', 'shared'],
-  definition: agents2DefinitionPtBr,
+  definition: withTexts(agents2Definition, agents2Texts),
   fields: { recent: 'lastConversationAt' },
   inView: ({ sharedBy }, { view }) =>
     view === null || (view === 'shared') === (sharedBy !== null),

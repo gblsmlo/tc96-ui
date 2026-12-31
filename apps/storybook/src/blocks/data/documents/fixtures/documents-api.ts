@@ -6,9 +6,14 @@ import {
   documentsViewTypes,
 } from '@tc96/blocks/data/documents/documents-1'
 import type { CollectionResource } from '../../shared/collection-resource.ts'
-import { documents1DefinitionPtBr } from './documents-1-definition-texts.ts'
-import { documents2DefinitionPtBr } from './documents-2-definition-texts.ts'
 import { records, savedViews } from './documents.ts'
+import { documents1Definition } from '@tc96/blocks/data/documents/documents-1'
+import { withTexts } from '@tc96/core/texts'
+import {
+  documents1Texts,
+  documents2Texts,
+} from '@tc96/locales/pt-BR/blocks/data/documents'
+import { documents2Definition } from '@tc96/blocks/data/documents/documents-2'
 
 const documentsResource = {
   countedViews: ['all', ...documentsViews],
@@ -30,12 +35,12 @@ const documentsResource = {
 
 export const documentsTableResource: CollectionResource<DocumentsRecord> = {
   ...documentsResource,
-  definition: documents1DefinitionPtBr,
+  definition: withTexts(documents1Definition, documents1Texts),
   path: '/api/documents-1',
 }
 
 export const documentsGalleryResource: CollectionResource<DocumentsRecord> = {
   ...documentsResource,
-  definition: documents2DefinitionPtBr,
+  definition: withTexts(documents2Definition, documents2Texts),
   path: '/api/documents-2',
 }

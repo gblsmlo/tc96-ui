@@ -1,7 +1,7 @@
 'use client'
 
+import { useLocaleTag } from '@tc96/primitives/lib/locale'
 import { CircleIcon, WarningCircleIcon } from '@phosphor-icons/react'
-import { defaultAmountLocale } from '@tc96/core/helpers/format'
 import { propertyToneClassName } from '@tc96/core/property-tone'
 import { Widget } from '@tc96/patterns/widgets/shared/widget'
 import { widgetTextClassName } from '@tc96/patterns/widgets/shared/widget-scale'
@@ -27,7 +27,7 @@ export function ProjectWidget2({
   action,
   error,
   labels: labelsProp,
-  locale,
+  locale: localeProp,
   milestones,
   onMilestoneOpen,
   onRetry,
@@ -35,8 +35,9 @@ export function ProjectWidget2({
   title,
   ...props
 }: Readonly<ProjectWidget2Props>): ReactElement {
+  const locale = useLocaleTag(localeProp)
   const labels = { ...defaultProjectWidget2Labels, ...labelsProp }
-  const plural = new Intl.PluralRules(locale ?? defaultAmountLocale)
+  const plural = new Intl.PluralRules(locale)
 
   return (
     <Widget

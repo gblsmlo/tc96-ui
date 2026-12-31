@@ -1,5 +1,6 @@
 'use client'
 
+import { useLocaleTag } from '@tc96/primitives/lib/locale'
 import { parseCalendarDateKey } from '@tc96/core/helpers/calendar-date'
 import { formatDate, formatRelativeDay } from '@tc96/core/helpers/date'
 import { Widget } from '@tc96/patterns/widgets/shared/widget'
@@ -27,7 +28,7 @@ export function TimesheetWidget3({
   estimate,
   expand,
   labels: labelsProp,
-  locale,
+  locale: localeProp,
   onLog,
   onRetry,
   onTimerStart,
@@ -38,6 +39,7 @@ export function TimesheetWidget3({
   today,
   ...props
 }: Readonly<TimesheetWidget3Props>): ReactElement {
+  const locale = useLocaleTag(localeProp)
   const labels = { ...defaultTimesheetWidget3Labels, ...labelsProp }
   const errorId = useId()
   const total = sumMinutes(days)

@@ -1,3 +1,4 @@
+import { recordSingleAgent1Labels } from '@tc96/locales/pt-BR/blocks/records/record-single-agent'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import {
   RecordSingleAgent1 as RecordSingleAgent1Block,
@@ -11,12 +12,10 @@ import {
   recordSingleArgTypes,
   recordSingleParameters,
 } from '../shared/record-single/record-single-story.tsx'
-import { recordSinglePtBr } from '../shared/record-single/record-single-texts.ts'
 import { supportTriage } from './fixtures/record-single-agent-1.ts'
-import {
-  recordSingleAgent1Labels,
-  recordSingleAgent1SchemasPtBr,
-} from './fixtures/record-single-agent-1-texts.ts'
+import { recordSingleAgent1Schemas } from '@tc96/blocks/records/record-single-agent/record-single-agent-1'
+import { withTexts } from '@tc96/core/texts'
+import { recordSingleAgent1Texts } from '@tc96/locales/pt-BR/blocks/records/record-single-agent'
 
 const meta = {
   component: RecordSingleAgent1Block,
@@ -55,7 +54,7 @@ function StatefulAgentPage(props: Readonly<RecordSingleAgent1Props>) {
 
 export const RecordSingleAgent1: StoryObj<typeof RecordSingleAgent1Block> = {
   args: {
-    ...recordSinglePtBr,
+    timeZone: 'America/Sao_Paulo',
     ...supportTriage,
     labels: recordSingleAgent1Labels,
     now,
@@ -69,7 +68,7 @@ export const RecordSingleAgent1: StoryObj<typeof RecordSingleAgent1Block> = {
     onRunOpen: fn(),
     onRunsLoadMore: fn(),
     onStartConversation: fn(),
-    schemas: recordSingleAgent1SchemasPtBr,
+    schemas: withTexts(recordSingleAgent1Schemas, recordSingleAgent1Texts),
   },
   argTypes: recordSingleArgTypes,
   name: 'RecordSingleAgent1',

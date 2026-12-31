@@ -1,3 +1,4 @@
+import { useLocaleFormat } from '@tc96/primitives/lib/locale'
 import {
   type AmountFormatOptions,
   formatAmount,
@@ -24,16 +25,17 @@ const defaultFormat: AmountFormatOptions = {
 }
 
 function LevelSummary({
-  format,
+  format: formatProp,
   labels,
   level,
   xp,
 }: Readonly<{
   format: AmountFormatOptions
-  labels: Omit<GamificationWidget2Labels, 'errorDescription' | 'retry'>
+  labels: GamificationWidget2Labels
   level: number
   xp: XpProgress
 }>): ReactElement {
+  const format = useLocaleFormat(formatProp)
   const nextLevel = level + 1
   const remaining = Math.max(xp.target - xp.current, 0)
 
@@ -76,7 +78,7 @@ export function GamificationWidget2({
   action,
   className,
   error,
-  format = defaultFormat,
+  format: formatProp,
   labels: labelsProp,
   level,
   onRetry,
@@ -85,6 +87,7 @@ export function GamificationWidget2({
   xp,
   ...props
 }: Readonly<GamificationWidget2Props>): ReactElement {
+  const format = useLocaleFormat(formatProp ?? defaultFormat)
   const labels = { ...defaultGamificationWidget2Labels, ...labelsProp }
   const loaded = level !== undefined && xp !== undefined
 

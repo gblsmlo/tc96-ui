@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Shortcuts1 as Shortcuts1Block } from '@tc96/blocks/application/shortcuts/shortcuts-1'
 import { fn } from 'storybook/test'
-import { shortcuts1PtBr } from './fixtures/shortcuts-1-texts.ts'
 import { shortcuts } from './fixtures/shortcuts-1.ts'
+import { shortcuts1Labels } from '@tc96/locales/pt-BR/blocks/application/shortcuts'
 
 const meta = {
   component: Shortcuts1Block,
@@ -18,5 +18,5 @@ export const Shortcuts1: StoryObj<typeof Shortcuts1Block> = {
     shortcuts,
   },
   name: 'Shortcuts1',
-  render: (args) => <Shortcuts1Block {...shortcuts1PtBr} {...args} />,
+  render: (args) => <Shortcuts1Block labels={shortcuts1Labels} {...args} />,
 }

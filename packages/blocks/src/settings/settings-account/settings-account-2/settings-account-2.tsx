@@ -1,3 +1,4 @@
+import { useLocaleTag } from '@tc96/primitives/lib/locale'
 import { Button } from '@tc96/primitives/button'
 import { Meter } from '@tc96/primitives/meter'
 import { formatAmount } from '@tc96/core/helpers/format'
@@ -25,11 +26,12 @@ export function SettingsAccount2({
   className,
   currency = 'BRL',
   labels: labelsProp,
-  locale = 'en-US',
+  locale: localeProp,
   onChangePlan,
   plan,
   usage,
 }: Readonly<SettingsAccount2Props>) {
+  const locale = useLocaleTag(localeProp)
   const labels = { ...defaultSettingsAccount2Labels, ...labelsProp }
   const loadState = settingsLoadState({
     error,

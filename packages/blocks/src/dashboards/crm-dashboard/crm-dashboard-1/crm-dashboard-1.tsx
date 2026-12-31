@@ -1,3 +1,4 @@
+import { useLocaleTag } from '@tc96/primitives/lib/locale'
 import { CategoryBarChart } from '@tc96/patterns/charts/category-bar-chart'
 import { StateSurface } from '@tc96/patterns/state-surface/composition/state-surface/state-surface'
 import { renderAnchor } from '@tc96/primitives/render-anchor'
@@ -30,7 +31,7 @@ export function CrmDashboard1({
   currency,
   error = false,
   labels: labelsProp,
-  locale,
+  locale: localeProp,
   lossReasons,
   onPeriodChange,
   onRetry,
@@ -41,6 +42,7 @@ export function CrmDashboard1({
   stages,
   summary,
 }: Readonly<CrmDashboard1Props>) {
+  const locale = useLocaleTag(localeProp)
   const labels = { ...defaultCrmDashboard1Labels, ...labelsProp }
 
   if (pending) {

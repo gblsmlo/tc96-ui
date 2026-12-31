@@ -20,7 +20,7 @@ export interface KpiWidget1Labels extends WidgetLoadLabels {
   emptyDescription: string
   emptyTitle: string
   title: string
-  trend: { down: string; flat: string; up: string }
+  trend?: { down: string; flat: string; up: string }
 }
 
 export interface KpiWidget1Props extends WidgetLoadProps {

@@ -1,5 +1,6 @@
 'use client'
 
+import { useLocaleTag } from '@tc96/primitives/lib/locale'
 import { RecordDialogForm } from '@tc96/patterns/record-dialog/composition/record-dialog/record-dialog-form'
 import type {
   RecordDialogDefinition,
@@ -15,7 +16,6 @@ import {
   financeClientMoneyRecordDialogSchemas,
 } from '../../shared/record-dialog/finance-client-money-schema-ui'
 import {
-  financeRecordDialogEditTexts,
   resolveFinanceRecordDialogDisplayLabels,
   resolveFinanceRecordDialogLabels,
 } from '../../shared/record-dialog/finance-labels'
@@ -34,16 +34,17 @@ export function RecordDialogFinance4<
   displayLabels,
   kind,
   labels,
-  locale = 'en-US',
+  locale: localeProp,
   options,
   schema,
   texts,
   timeZone,
-  titleAncestor = 'Client money',
+  titleAncestor,
   today,
   values,
   ...props
 }: Readonly<RecordDialogFinance4Props<S>>) {
+  const locale = useLocaleTag(localeProp)
   const resolved = resolveFinanceRecordDialogLabels(labels)
   const editing = values !== undefined
   const shown: RecordDialogDefinition =
@@ -61,8 +62,8 @@ export function RecordDialogFinance4<
   )
   const editTexts =
     kind === 'received'
-      ? financeRecordDialogEditTexts.clientReceived
-      : financeRecordDialogEditTexts.clientTransfer
+      ? resolved.edit.clientReceived
+      : resolved.edit.clientTransfer
 
   return (
     <RecordDialogForm

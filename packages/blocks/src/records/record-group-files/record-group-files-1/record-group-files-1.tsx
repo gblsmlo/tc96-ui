@@ -1,8 +1,8 @@
 'use client'
 
+import { useLocaleTag } from '@tc96/primitives/lib/locale'
 import type { RecordGroupListDefinition } from '@tc96/patterns/record-group/core'
 import { recordGroupIcons } from '../../shared/record-group/icons'
-import { recordGroupLabels } from '../../shared/record-group/labels'
 import {
   RecordGroupFiles,
   type RecordGroupFilesProps,
@@ -26,13 +26,13 @@ export function RecordGroupFiles1<
 >({
   defaultOpen = true,
   icons,
-  labels: labelsProp,
-  locale = 'en-US',
+  labels,
+  locale: localeProp,
   schema,
   variant = 'card',
   ...props
 }: Readonly<RecordGroupFiles1Props<S>>) {
-  const labels = { ...recordGroupLabels, ...labelsProp }
+  const locale = useLocaleTag(localeProp)
 
   return (
     <RecordGroupFiles
@@ -43,7 +43,7 @@ export function RecordGroupFiles1<
       locale={locale}
       schema={schema ?? (recordGroupFiles1Schema as unknown as S)}
       variant={variant}
-      viewAllLabel={labels.viewAll}
+      viewAllLabel={labels?.viewAll}
     />
   )
 }

@@ -5,7 +5,7 @@ import { useMemo } from 'react'
 import type { RecordSingleAttentionItem, RecordSingleLabels } from './types'
 
 interface RecordSingleAttentionProps {
-  actionsLabel: string
+  actionsLabel?: string
   icons: Readonly<Record<string, PropertyIcon>>
   items: readonly RecordSingleAttentionItem[]
   labels: RecordSingleLabels
@@ -17,7 +17,7 @@ const actionKey = (item: string, action: string) => `${item}/${action}`
 
 const attentionSchema = (
   title: string,
-  itemActions: string,
+  itemActions: string | undefined,
   items: readonly RecordSingleAttentionItem[],
 ) =>
   defineRecordGroup({
@@ -26,7 +26,7 @@ const attentionSchema = (
     ),
     display: 'list',
     iconVariant: 'plain',
-    labels: { itemActions },
+    ...(itemActions ? { labels: { itemActions } } : {}),
     title,
   })
 

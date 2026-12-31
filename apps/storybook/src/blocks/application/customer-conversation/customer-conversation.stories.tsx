@@ -10,8 +10,6 @@ import {
 import { useState } from 'react'
 import { fn } from 'storybook/test'
 import { metaComponent } from '../../../test-utils/meta-component.ts'
-import { customerConversation1PtBr } from './fixtures/customer-conversation-1-texts.ts'
-import { customerConversation2PtBr } from './fixtures/customer-conversation-2-texts.ts'
 import { customerConversationStory } from './fixtures/customer-conversation-api.ts'
 import {
   inboxChannels,
@@ -20,6 +18,10 @@ import {
   now,
 } from './fixtures/customer-conversation-data.ts'
 import { useCustomerInbox } from './fixtures/use-customer-inbox.ts'
+import {
+  customerConversation1Labels,
+  customerConversation2Labels,
+} from '@tc96/locales/pt-BR/blocks/application/customer-conversation'
 
 const inboxArgs = {
   channels: inboxChannels,
@@ -68,7 +70,7 @@ export default meta
 export const CustomerConversation1: StoryObj<CustomerConversation1Props> = {
   ...customerConversationStory,
   args: {
-    ...customerConversation1PtBr,
+    labels: customerConversation1Labels,
     ...inboxArgs,
   },
   name: 'CustomerConversation1',
@@ -78,7 +80,7 @@ export const CustomerConversation1: StoryObj<CustomerConversation1Props> = {
 export const CustomerConversation2: StoryObj<CustomerConversation2Props> = {
   ...customerConversationStory,
   args: {
-    ...customerConversation2PtBr,
+    labels: customerConversation2Labels,
     ...inboxArgs,
     onDetailsOpenChange: fn(),
     onListOpenChange: fn(),

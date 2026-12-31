@@ -1,7 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { AgentDashboard1 as AgentDashboard1Block } from '@tc96/blocks/dashboards/agent-dashboard/agent-dashboard-1'
 import { fn } from 'storybook/test'
-import { agentDashboard1PtBr } from './fixtures/agent-dashboard-1-texts.ts'
 import {
   agentActions,
   agentDashboard1InitialSort,
@@ -11,6 +10,7 @@ import {
   days,
   models,
 } from './fixtures/agent-dashboard-1.ts'
+import { agentDashboard1Labels } from '@tc96/locales/pt-BR/blocks/dashboards/agent-dashboard'
 
 const meta = {
   component: AgentDashboard1Block,
@@ -22,7 +22,7 @@ export default meta
 
 export const AgentDashboard1: StoryObj<typeof AgentDashboard1Block> = {
   args: {
-    ...agentDashboard1PtBr,
+    labels: agentDashboard1Labels,
     agents,
     currency: 'USD',
     days,

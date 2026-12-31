@@ -12,15 +12,34 @@ import {
 import { useRecordDialogContacts1Options } from '../../../records/fixtures/record-dialog-contacts-1.ts'
 import { recordDialogDocumentNoteOptions } from '../../../records/fixtures/record-dialog-documents.ts'
 import { recordDialogTaskOptions } from '../../../records/fixtures/record-dialog-tasks.ts'
-import { recordDialogCalendar1PtBr } from '../../../records/record-dialog-calendar/fixtures/record-dialog-calendar-1-texts.ts'
-import { recordDialogContacts1PtBr } from '../../../records/record-dialog-contacts/fixtures/record-dialog-contacts-1-texts.ts'
-import { recordDialogDocuments1PtBr } from '../../../records/record-dialog-documents/fixtures/record-dialog-documents-1-texts.ts'
 import {
   household,
   householdExpenseCategories,
 } from '../../../records/record-dialog-finance/fixtures/household.ts'
-import { recordDialogFinance8PtBr } from '../../../records/record-dialog-finance/fixtures/record-dialog-finance-8-texts.ts'
-import { recordDialogTasks1PtBr } from '../../../records/record-dialog-tasks/fixtures/record-dialog-tasks-1-texts.ts'
+import {
+  recordDialogFinance8Labels,
+  recordDialogFinance8Texts,
+} from '@tc96/locales/pt-BR/blocks/records/record-dialog-finance'
+import { recordDialogFinance8Schema } from '@tc96/blocks/records/record-dialog-finance/record-dialog-finance-8'
+import { withTexts } from '@tc96/core/texts'
+import {
+  recordDialogTasks1DisplayLabels,
+  recordDialogTasks1Texts,
+} from '@tc96/locales/pt-BR/blocks/records/record-dialog-tasks'
+import { recordDialogTasks1Schema } from '@tc96/blocks/records/record-dialog-tasks/record-dialog-tasks-1'
+import {
+  recordDialogCalendar1DisplayLabels,
+  recordDialogCalendar1Labels,
+  recordDialogCalendar1Texts,
+} from '@tc96/locales/pt-BR/blocks/records/record-dialog-calendar'
+import { recordDialogCalendar1Schema } from '@tc96/blocks/records/record-dialog-calendar/record-dialog-calendar-1'
+import { recordDialogContacts1Schema } from '@tc96/blocks/records/record-dialog-contacts/record-dialog-contacts-1'
+import { recordDialogContacts1Texts } from '@tc96/locales/pt-BR/blocks/records/record-dialog-contacts'
+import {
+  recordDialogDocuments1Labels,
+  recordDialogDocuments1Texts,
+} from '@tc96/locales/pt-BR/blocks/records/record-dialog-documents'
+import { recordDialogDocuments1Schema } from '@tc96/blocks/records/record-dialog-documents/record-dialog-documents-1'
 
 /** The dialogs of the catalog an app opens from `onAction`, one per action of `platformActions`. */
 export function PlatformDialogs({
@@ -37,7 +56,11 @@ export function PlatformDialogs({
   return (
     <>
       <RecordDialogFinance8
-        {...recordDialogFinance8PtBr}
+        labels={recordDialogFinance8Labels}
+        schema={withTexts(
+          recordDialogFinance8Schema,
+          recordDialogFinance8Texts,
+        )}
         {...dialog('expense')}
         freeCents={77_000}
         house={household}
@@ -46,14 +69,20 @@ export function PlatformDialogs({
         options={{ categoryId: householdExpenseCategories }}
       />
       <RecordDialogTasks1
-        {...recordDialogTasks1PtBr}
+        displayLabels={recordDialogTasks1DisplayLabels}
+        schema={withTexts(recordDialogTasks1Schema, recordDialogTasks1Texts)}
         {...dialog('task')}
         defaultValues={{ status: 'todo', visibility: 'workspace' }}
         onCreate={() => undefined}
         options={recordDialogTaskOptions}
       />
       <RecordDialogCalendar1
-        {...recordDialogCalendar1PtBr}
+        displayLabels={recordDialogCalendar1DisplayLabels}
+        labels={recordDialogCalendar1Labels}
+        schema={withTexts(
+          recordDialogCalendar1Schema,
+          recordDialogCalendar1Texts,
+        )}
         {...dialog('event')}
         locale="pt-BR"
         onCreate={() => undefined}
@@ -62,13 +91,20 @@ export function PlatformDialogs({
         timeZone="America/Sao_Paulo"
       />
       <RecordDialogContacts1
-        {...recordDialogContacts1PtBr}
+        schema={withTexts(
+          recordDialogContacts1Schema,
+          recordDialogContacts1Texts,
+        )}
         {...dialog('contact')}
         {...contactOptions}
         onCreate={() => undefined}
       />
       <RecordDialogDocuments1
-        {...recordDialogDocuments1PtBr}
+        labels={recordDialogDocuments1Labels}
+        schema={withTexts(
+          recordDialogDocuments1Schema,
+          recordDialogDocuments1Texts,
+        )}
         {...dialog('note')}
         onSave={() => undefined}
         options={recordDialogDocumentNoteOptions}

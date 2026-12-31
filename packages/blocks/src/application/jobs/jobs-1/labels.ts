@@ -1,8 +1,6 @@
-import { defaultSectionLoadLabels } from '../../shared/labels'
 import type { Jobs1Labels } from './types'
 
 export const defaultJobs1Labels: Jobs1Labels = {
-  ...defaultSectionLoadLabels,
   errorTitle: 'Could not load the jobs',
   loading: 'Loading jobs',
   apply: 'Apply',

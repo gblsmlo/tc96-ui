@@ -1,3 +1,4 @@
+import { useLocaleFormat } from '@tc96/primitives/lib/locale'
 import { FireIcon, TrophyIcon } from '@phosphor-icons/react'
 import {
   type AmountFormatOptions,
@@ -26,7 +27,7 @@ export function GamificationWidget4({
   achievements,
   className,
   error,
-  format = defaultFormat,
+  format: formatProp,
   labels: labelsProp,
   level,
   onRetry,
@@ -35,6 +36,7 @@ export function GamificationWidget4({
   xp,
   ...props
 }: Readonly<GamificationWidget4Props>): ReactElement {
+  const format = useLocaleFormat(formatProp ?? defaultFormat)
   const labels = { ...defaultGamificationWidget4Labels, ...labelsProp }
 
   return (

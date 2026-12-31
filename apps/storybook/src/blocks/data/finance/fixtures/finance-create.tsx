@@ -15,11 +15,20 @@ import type {
 } from '@tc96/blocks/data/finance/finance-1'
 import type { FinanceDataset } from './dataset.ts'
 import type { CollectionCreateDialog } from '../../shared/collection-screen.tsx'
-import { recordDialogFinance6PtBr } from '../../../records/record-dialog-finance/fixtures/record-dialog-finance-6-texts.ts'
-import { recordDialogFinance1PtBr } from '../../../records/record-dialog-finance/fixtures/record-dialog-finance-1-texts.ts'
-import { recordDialogFinance4PtBr } from '../../../records/record-dialog-finance/fixtures/record-dialog-finance-4-texts.ts'
-import { recordDialogFinance5PtBr } from '../../../records/record-dialog-finance/fixtures/record-dialog-finance-5-texts.ts'
 import { financeRecordDialogAdjustmentReasonLabels } from './finance-labels-texts.ts'
+import {
+  recordDialogFinanceDisplayLabels,
+  recordDialogFinanceLabels,
+  recordDialogFinance1Texts,
+  recordDialogFinance6Texts,
+  recordDialogFinance5Texts,
+  recordDialogFinance4Texts,
+} from '@tc96/locales/pt-BR/blocks/records/record-dialog-finance'
+import { recordDialogFinance1Schemas } from '@tc96/blocks/records/record-dialog-finance/record-dialog-finance-1'
+import { withTexts } from '@tc96/core/texts'
+import { recordDialogFinance6Schema } from '@tc96/blocks/records/record-dialog-finance/record-dialog-finance-6'
+import { recordDialogFinance5Schemas } from '@tc96/blocks/records/record-dialog-finance/record-dialog-finance-5'
+import { recordDialogFinance4Schemas } from '@tc96/blocks/records/record-dialog-finance/record-dialog-finance-4'
 
 const today = '2026-11-30'
 
@@ -74,7 +83,12 @@ function entryDialog(dataset: FinanceDataset) {
   ) {
     return (
       <RecordDialogFinance1
-        {...recordDialogFinance1PtBr('lawtech', 'income')}
+        displayLabels={recordDialogFinanceDisplayLabels}
+        labels={recordDialogFinanceLabels}
+        schema={withTexts(
+          recordDialogFinance1Schemas.lawtech.income,
+          recordDialogFinance1Texts.lawtech.income,
+        )}
         locale="pt-BR"
         accounts={dataset.accounts}
         categories={dataset.categories}
@@ -130,7 +144,12 @@ export function createFinanceAdjustment(dataset: FinanceDataset) {
   return function AdjustmentDialog(dialog: CollectionCreateDialog) {
     return (
       <RecordDialogFinance6
-        {...recordDialogFinance6PtBr}
+        displayLabels={recordDialogFinanceDisplayLabels}
+        labels={recordDialogFinanceLabels}
+        schema={withTexts(
+          recordDialogFinance6Schema,
+          recordDialogFinance6Texts,
+        )}
         locale="pt-BR"
         accounts={dataset.accounts}
         onCreate={(values) => {
@@ -176,7 +195,12 @@ export function createFinancePayment() {
   return function PaymentDialog(dialog: CollectionCreateDialog) {
     return (
       <RecordDialogFinance5
-        {...recordDialogFinance5PtBr('fintech')}
+        displayLabels={recordDialogFinanceDisplayLabels}
+        labels={recordDialogFinanceLabels}
+        schema={withTexts(
+          recordDialogFinance5Schemas.fintech,
+          recordDialogFinance5Texts.fintech,
+        )}
         locale="pt-BR"
         category="fintech"
         onCreate={(values) => {
@@ -207,7 +231,12 @@ export function createFinanceClientMoney(dataset: FinanceDataset) {
   return function ClientMoneyDialog(dialog: CollectionCreateDialog) {
     return (
       <RecordDialogFinance4
-        {...recordDialogFinance4PtBr('received')}
+        displayLabels={recordDialogFinanceDisplayLabels}
+        labels={recordDialogFinanceLabels}
+        schema={withTexts(
+          recordDialogFinance4Schemas.received,
+          recordDialogFinance4Texts.received,
+        )}
         locale="pt-BR"
         accounts={dataset.accounts}
         defaultValues={{ ownerId: dataset.owners[0]?.id ?? null }}

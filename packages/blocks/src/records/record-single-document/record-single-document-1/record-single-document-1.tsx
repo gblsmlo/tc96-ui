@@ -48,6 +48,7 @@ export function RecordSingleDocument1({
       <RecordProperties {...properties} />
       <Separator />
       <RecordSingleNotes
+        labels={labels}
         locale={feed.locale}
         notes={notes && { contentClassName: 'min-h-96', ...notes }}
         pending={pending}

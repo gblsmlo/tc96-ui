@@ -6,14 +6,23 @@ import {
   RecordDialogCampaigns4 as RecordDialogCampaigns4Block,
 } from '@tc96/blocks/records/record-dialog'
 import { fn } from 'storybook/test'
-import { recordDialogCampaigns1PtBr } from './fixtures/record-dialog-campaigns-1-texts.ts'
-import { recordDialogCampaigns2PtBr } from './fixtures/record-dialog-campaigns-2-texts.ts'
-import { recordDialogCampaigns3PtBr } from './fixtures/record-dialog-campaigns-3-texts.ts'
-import { recordDialogCampaigns4PtBr } from './fixtures/record-dialog-campaigns-4-texts.ts'
 import {
   adSetChoices,
   leadFormChoices,
 } from './fixtures/record-dialog-campaigns.ts'
+import {
+  recordDialogCampaigns1Labels,
+  recordDialogCampaigns1Texts,
+  recordDialogCampaigns2Labels,
+  recordDialogCampaigns2Texts,
+  recordDialogCampaigns3Texts,
+  recordDialogCampaigns4Texts,
+} from '@tc96/locales/pt-BR/blocks/records/record-dialog-campaigns'
+import { recordDialogCampaigns1Schema } from '@tc96/blocks/records/record-dialog-campaigns/record-dialog-campaigns-1'
+import { withTexts } from '@tc96/core/texts'
+import { recordDialogCampaigns2Schema } from '@tc96/blocks/records/record-dialog-campaigns/record-dialog-campaigns-2'
+import { recordDialogCampaigns3Schema } from '@tc96/blocks/records/record-dialog-campaigns/record-dialog-campaigns-3'
+import { recordDialogCampaigns4Schema } from '@tc96/blocks/records/record-dialog-campaigns/record-dialog-campaigns-4'
 
 const dialogArgs = {
   locale: 'pt-BR',
@@ -50,7 +59,14 @@ export const RecordDialogCampaigns1: StoryObj<
   },
   name: 'RecordDialogCampaigns1',
   render: (args) => (
-    <RecordDialogCampaigns1Block {...recordDialogCampaigns1PtBr} {...args} />
+    <RecordDialogCampaigns1Block
+      labels={recordDialogCampaigns1Labels}
+      schema={withTexts(
+        recordDialogCampaigns1Schema,
+        recordDialogCampaigns1Texts,
+      )}
+      {...args}
+    />
   ),
 }
 
@@ -64,7 +80,14 @@ export const RecordDialogCampaigns2: StoryObj<
   },
   name: 'RecordDialogCampaigns2',
   render: (args) => (
-    <RecordDialogCampaigns2Block {...recordDialogCampaigns2PtBr} {...args} />
+    <RecordDialogCampaigns2Block
+      labels={recordDialogCampaigns2Labels}
+      schema={withTexts(
+        recordDialogCampaigns2Schema,
+        recordDialogCampaigns2Texts,
+      )}
+      {...args}
+    />
   ),
 }
 
@@ -79,7 +102,13 @@ export const RecordDialogCampaigns3: StoryObj<
   },
   name: 'RecordDialogCampaigns3',
   render: (args) => (
-    <RecordDialogCampaigns3Block {...recordDialogCampaigns3PtBr} {...args} />
+    <RecordDialogCampaigns3Block
+      schema={withTexts(
+        recordDialogCampaigns3Schema,
+        recordDialogCampaigns3Texts,
+      )}
+      {...args}
+    />
   ),
 }
 
@@ -93,6 +122,12 @@ export const RecordDialogCampaigns4: StoryObj<
   },
   name: 'RecordDialogCampaigns4',
   render: (args) => (
-    <RecordDialogCampaigns4Block {...recordDialogCampaigns4PtBr} {...args} />
+    <RecordDialogCampaigns4Block
+      schema={withTexts(
+        recordDialogCampaigns4Schema,
+        recordDialogCampaigns4Texts,
+      )}
+      {...args}
+    />
   ),
 }

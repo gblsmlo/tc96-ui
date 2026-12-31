@@ -1,7 +1,8 @@
 'use client'
 
+import { useLocaleFormat } from '@tc96/primitives/lib/locale'
 import { ThumbsDownIcon, ThumbsUpIcon } from '@phosphor-icons/react'
-import { defaultAmountLocale, formatAmount } from '@tc96/core/helpers/format'
+import { formatAmount } from '@tc96/core/helpers/format'
 import { StatList } from '@tc96/patterns/widgets/shared/stat-list'
 import { Widget } from '@tc96/patterns/widgets/shared/widget'
 import { widgetValueClassName } from '@tc96/patterns/widgets/shared/widget-scale'
@@ -35,7 +36,7 @@ export function FinanceWidget17({
   action,
   delay,
   error,
-  format,
+  format: formatProp,
   free,
   labels: labelsProp,
   name,
@@ -53,10 +54,11 @@ export function FinanceWidget17({
   voters = [],
   ...props
 }: Readonly<FinanceWidget17Props>): ReactElement {
+  const format = useLocaleFormat(formatProp)
   const labels = { ...defaultFinanceWidget17Labels, ...labelsProp }
   const written = (amount: number) =>
     formatAmount(amount, { maximumFractionDigits: 0, ...format })
-  const plural = new Intl.PluralRules(format?.locale ?? defaultAmountLocale)
+  const plural = new Intl.PluralRules(format.locale)
   const counted = (text: FinanceWidget17Count, count: number) =>
     text[plural.select(count) === 'one' ? 'one' : 'other'].replace(
       '{count}',

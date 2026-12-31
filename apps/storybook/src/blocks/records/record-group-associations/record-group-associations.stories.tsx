@@ -4,13 +4,10 @@ import {
   recordGroupAssociations1Schema,
 } from '@tc96/blocks/records/record-group'
 import { fn } from 'storybook/test'
-import { toPtBr } from '../../../config/translate.ts'
 import { leadAssociations } from '../shared/record-group/record-group-values.ts'
 import { inRecordGroupCanvas } from '../shared/record-group-canvas.tsx'
-import {
-  recordGroupLabels,
-  associationsTexts,
-} from '../shared/record-group-texts.ts'
+import { withTexts } from '@tc96/core/texts'
+import { recordGroupAssociations1Texts } from '@tc96/locales/pt-BR/blocks/records/record-group-associations'
 
 const meta = {
   argTypes: {
@@ -30,11 +27,13 @@ export const RecordGroupAssociations1: StoryObj<
   typeof RecordGroupAssociations1Block
 > = {
   args: {
-    labels: recordGroupLabels,
     locale: 'pt-BR',
     onAdd: fn(),
     onItemOpen: fn(),
-    schema: toPtBr(recordGroupAssociations1Schema, associationsTexts),
+    schema: withTexts(
+      recordGroupAssociations1Schema,
+      recordGroupAssociations1Texts,
+    ),
     value: leadAssociations,
     variant: 'card',
   },

@@ -6,11 +6,11 @@ import {
 } from '@tc96/blocks/records/record-group'
 import { useState } from 'react'
 import { fn } from 'storybook/test'
-import { toPtBr } from '../../../config/translate.ts'
 import { ptBRPropertyLabels } from '../../../patterns/properties/properties-labels.ts'
 import { scheduleValue } from '../shared/record-group/record-group-values.ts'
-import { recordGroupLabels } from '../shared/record-group-texts.ts'
 import { inRecordGroupCanvas } from '../shared/record-group-canvas.tsx'
+import { withTexts } from '@tc96/core/texts'
+import { recordGroupSchedule1Texts } from '@tc96/locales/pt-BR/blocks/records/record-group-schedule'
 
 const meta = {
   argTypes: {
@@ -45,10 +45,9 @@ export const RecordGroupSchedule1: StoryObj<typeof RecordGroupSchedule1Block> =
   {
     args: {
       displayLabels: ptBRPropertyLabels,
-      labels: recordGroupLabels,
       locale: 'pt-BR',
       onValueChange: fn(),
-      schema: toPtBr(recordGroupSchedule1Schema),
+      schema: withTexts(recordGroupSchedule1Schema, recordGroupSchedule1Texts),
       timeZone: 'America/Sao_Paulo',
       value: scheduleValue,
       variant: 'card',

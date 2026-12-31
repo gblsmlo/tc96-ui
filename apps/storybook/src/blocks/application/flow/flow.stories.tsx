@@ -22,8 +22,10 @@ import {
   collectionsSuggestions,
 } from './fixtures/collections-agent'
 import { LiveFlow } from './fixtures/live-flow'
-import { flow1PtBr } from './fixtures/flow-1-texts.ts'
-import { flow2PtBr } from './fixtures/flow-2-texts.ts'
+import {
+  flow1Labels,
+  flow2Labels,
+} from '@tc96/locales/pt-BR/blocks/application/flow'
 
 const meta = {
   component: Flow1Block,
@@ -43,7 +45,7 @@ type Flow1Story = StoryObj<typeof Flow1Block>
 
 const flow1Story = {
   args: {
-    ...flow1PtBr,
+    labels: flow1Labels,
     assistant: {
       description: 'Li o workflow, a última execução e o que você anexar.',
       greeting: 'Oi, Marina',
@@ -123,7 +125,7 @@ const flow2Story = {
   render: (args) => (
     <LiveFlow
       block={Flow2Block}
-      blockProps={{ ...flow2PtBr, ...args }}
+      blockProps={{ labels: flow2Labels, ...args }}
       direction="vertical"
     />
   ),

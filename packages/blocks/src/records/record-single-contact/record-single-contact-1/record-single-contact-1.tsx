@@ -93,11 +93,9 @@ export function RecordSingleContact1({
       />
       <Separator />
       <RecordSingleNotes
+        labels={labels}
         locale={feed.locale}
-        notes={{
-          placeholder: "Write about this person, or type '/' for blocks",
-          ...notes,
-        }}
+        notes={notes}
         pending={pending}
       />
       <SingleShellSections>

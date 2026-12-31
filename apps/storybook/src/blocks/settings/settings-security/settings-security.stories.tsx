@@ -9,14 +9,16 @@ import {
   settingsSecurity2Passkeys,
 } from '../fixtures/settings-security-2.ts'
 import { settingsSecurity3Sessions } from '../fixtures/settings-security-3.ts'
-import { settingsSecurity1PtBr } from './fixtures/settings-security-1-texts.ts'
-import { settingsSecurity2PtBr } from './fixtures/settings-security-2-texts.ts'
-import { settingsSecurity3PtBr } from './fixtures/settings-security-3-texts.ts'
 import { withSettingsPage } from '../shared/settings-page.tsx'
+import {
+  settingsSecurity2Labels,
+  settingsSecurity3Labels,
+  settingsSecurity1Labels,
+} from '@tc96/locales/pt-BR/blocks/settings/settings-security'
 
 const meta = {
   args: {
-    ...settingsSecurity1PtBr,
+    labels: settingsSecurity1Labels,
     controls: privacyControls,
     onAction: fn(),
     onCheckedChange: fn(),
@@ -43,7 +45,7 @@ export const SettingsSecurity2: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
     <SettingsSecurity2Block
-      {...settingsSecurity2PtBr}
+      labels={settingsSecurity2Labels}
       methods={settingsSecurity2Methods}
       onAddPasskey={() => undefined}
       onChangePassword={() => undefined}
@@ -63,7 +65,7 @@ export const SettingsSecurity3: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
     <SettingsSecurity3Block
-      {...settingsSecurity3PtBr}
+      labels={settingsSecurity3Labels}
       onRevoke={() => undefined}
       onSignOutOthers={() => undefined}
       sessions={settingsSecurity3Sessions}

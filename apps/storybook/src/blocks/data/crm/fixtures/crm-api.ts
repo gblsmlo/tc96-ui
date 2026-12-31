@@ -6,9 +6,6 @@ import type {
   CollectionResource,
   CollectionScreenAction,
 } from '../../shared/collection-resource.ts'
-import { crm1DefinitionPtBr } from './crm-1-definition-texts.ts'
-import { crm2DefinitionPtBr } from './crm-2-definition-texts.ts'
-import { crm4DefinitionPtBr } from './crm-4-definition-texts.ts'
 import { companies } from './crm-companies.ts'
 import { people, personLead } from './crm-people.ts'
 import {
@@ -19,6 +16,15 @@ import {
   stages,
   stageValuesOf,
 } from './crm.ts'
+import { crm1Definition } from '@tc96/blocks/data/crm/crm-1'
+import { withTexts } from '@tc96/core/texts'
+import {
+  crm1Texts,
+  crm4Texts,
+  crm2Texts,
+} from '@tc96/locales/pt-BR/blocks/data/crm'
+import { crm4Definition } from '@tc96/blocks/data/crm/crm-4'
+import { crm2Definition } from '@tc96/blocks/data/crm/crm-2'
 
 /** One more task, comment or document in the record the `createRelated` event names. */
 const createRelated = (
@@ -39,7 +45,7 @@ const createRelated = (
 
 export const peopleResource: CollectionResource<CrmContactsRecord> = {
   countedViews: ['all'],
-  definition: crm1DefinitionPtBr,
+  definition: withTexts(crm1Definition, crm1Texts),
   fields: { created: 'id', lead: personLead, tags: 'tagIds' },
   path: '/api/crm/people',
   records: people,
@@ -48,7 +54,7 @@ export const peopleResource: CollectionResource<CrmContactsRecord> = {
 
 export const companiesResource: CollectionResource<CrmCompaniesRecord> = {
   countedViews: ['all'],
-  definition: crm4DefinitionPtBr,
+  definition: withTexts(crm4Definition, crm4Texts),
   fields: {
     created: 'id',
     owner: 'ownerId',
@@ -62,7 +68,7 @@ export const companiesResource: CollectionResource<CrmCompaniesRecord> = {
 
 export const leadsResource: CollectionResource<CrmLead> = {
   countedViews: ['all'],
-  definition: crm2DefinitionPtBr,
+  definition: withTexts(crm2Definition, crm2Texts),
   events: ['createRelated'],
   fields: {
     'close-date': 'closeDate',

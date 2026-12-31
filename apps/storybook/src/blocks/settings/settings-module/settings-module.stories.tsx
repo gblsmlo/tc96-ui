@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { SettingsModule1 as SettingsModule1Block } from '@tc96/blocks/settings/settings-module/settings-module-1'
 import { fn } from 'storybook/test'
-import { settingsModule1PtBr } from './fixtures/settings-module-1-texts.ts'
 import { modules } from '../fixtures/settings-module-1.ts'
 import { withSettingsPage } from '../shared/settings-page.tsx'
+import { settingsModule1Labels } from '@tc96/locales/pt-BR/blocks/settings/settings-module'
 
 const meta = {
   component: SettingsModule1Block,
@@ -23,5 +23,7 @@ export const SettingsModule1: StoryObj<typeof SettingsModule1Block> = {
     onRetry: fn(),
   },
   name: 'SettingsModule1',
-  render: (args) => <SettingsModule1Block {...settingsModule1PtBr} {...args} />,
+  render: (args) => (
+    <SettingsModule1Block labels={settingsModule1Labels} {...args} />
+  ),
 }

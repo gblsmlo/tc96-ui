@@ -3,10 +3,16 @@ import { RecordPropertiesContacts1 as RecordPropertiesContacts1Block } from '@tc
 import { fn } from 'storybook/test'
 import { ptBRPropertyLabels } from '../../../patterns/properties/properties-labels.ts'
 import { person } from '../record-single-contact/fixtures/record-single-contact-1.ts'
-import { recordSingleContact1SchemasPtBr } from '../record-single-contact/fixtures/record-single-contact-1-texts.ts'
 import { inRecordGroupCanvas } from '../shared/record-group-canvas.tsx'
 import { editable } from '../shared/record-properties-story.tsx'
-import { recordPropertiesLabels } from '../shared/record-properties-texts.ts'
+import { recordSingleContact1Schemas } from '@tc96/blocks/records/record-single-contact/record-single-contact-1'
+import { withTexts } from '@tc96/core/texts'
+import { recordSingleContact1Texts } from '@tc96/locales/pt-BR/blocks/records/record-single-contact'
+
+const recordSingleContact1SchemasPtBr = withTexts(
+  recordSingleContact1Schemas,
+  recordSingleContact1Texts,
+)
 
 const meta = {
   argTypes: { icons: { control: false }, schema: { control: false } },
@@ -24,7 +30,6 @@ export const RecordPropertiesContacts1: Story = {
   args: {
     ariaLabel: 'Propriedades do contato',
     displayLabels: ptBRPropertyLabels,
-    labels: recordPropertiesLabels,
     locale: 'pt-BR',
     onValueChange: fn(),
     options: person.propertyOptions,

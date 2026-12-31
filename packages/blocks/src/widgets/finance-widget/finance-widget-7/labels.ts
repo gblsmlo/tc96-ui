@@ -1,9 +1,7 @@
 import { propertyLabels } from '@tc96/primitives/lib/vocabulary'
-import { defaultWidgetLoadLabels } from '../../shared/labels'
 import type { FinanceWidget7Labels } from './types'
 
 export const defaultFinanceWidget7Labels: FinanceWidget7Labels = {
-  ...defaultWidgetLoadLabels,
   errorTitle: 'Could not load the assets',
   loading: 'Loading assets',
   columnChange: 'Change',

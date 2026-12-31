@@ -3,14 +3,14 @@ import {
   RecordGroupInfo1 as RecordGroupInfo1Block,
   recordGroupInfo1Schema,
 } from '@tc96/blocks/records/record-group'
-import { toPtBr } from '../../../config/translate.ts'
 import { ptBRPropertyLabels } from '../../../patterns/properties/properties-labels.ts'
 import {
   infoValue,
   owners,
 } from '../shared/record-group/record-group-values.ts'
-import { recordGroupLabels } from '../shared/record-group-texts.ts'
 import { inRecordGroupCanvas } from '../shared/record-group-canvas.tsx'
+import { withTexts } from '@tc96/core/texts'
+import { recordGroupInfo1Texts } from '@tc96/locales/pt-BR/blocks/records/record-group-info'
 
 const meta = {
   argTypes: {
@@ -29,10 +29,9 @@ export default meta
 export const RecordGroupInfo1: StoryObj<typeof RecordGroupInfo1Block> = {
   args: {
     displayLabels: ptBRPropertyLabels,
-    labels: recordGroupLabels,
     locale: 'pt-BR',
     options: { createdBy: owners },
-    schema: toPtBr(recordGroupInfo1Schema),
+    schema: withTexts(recordGroupInfo1Schema, recordGroupInfo1Texts),
     timeZone: 'America/Sao_Paulo',
     value: infoValue,
     variant: 'card',

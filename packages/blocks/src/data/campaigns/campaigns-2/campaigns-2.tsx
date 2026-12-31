@@ -1,5 +1,6 @@
 'use client'
 
+import { useLocaleTag } from '@tc96/primitives/lib/locale'
 import { Collection } from '@tc96/patterns/collection/composition/collection/collection'
 import type { CollectionDefinition } from '@tc96/patterns/collection/core'
 import type {
@@ -30,11 +31,12 @@ export function Campaigns2<
   const {
     currency = 'BRL',
     definition,
-    locale = 'en-US',
+    locale: localeProp,
     parts,
     records,
     ...rest
   } = props as unknown as Campaigns2Props<typeof campaigns2Definition>
+  const locale = useLocaleTag(localeProp)
   const base = parts ?? campaigns2Parts
   const format = useMemo(
     () => createCampaignFormat(currency, locale),

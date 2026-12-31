@@ -4,11 +4,13 @@ import {
   inboxKindsByCategory,
 } from '@tc96/blocks/data/inbox/inbox-1'
 import type { CollectionResource } from '../../shared/collection-resource.ts'
-import { inbox1DefinitionPtBr } from './inbox-1-definition-texts.ts'
 import { entries, type InboxFixtureEntry, receivedLimit } from './inbox.ts'
+import { inbox1Definition } from '@tc96/blocks/data/inbox/inbox-1'
+import { withTexts } from '@tc96/core/texts'
+import { inbox1Texts } from '@tc96/locales/pt-BR/blocks/data/inbox'
 
 export const inboxResource: CollectionResource<InboxFixtureEntry> = {
-  definition: inbox1DefinitionPtBr,
+  definition: withTexts(inbox1Definition, inbox1Texts),
   fields: {
     newest: ({ minutesAgo }) => -minutesAgo,
     oldest: ({ minutesAgo }) => -minutesAgo,

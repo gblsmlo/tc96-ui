@@ -4,10 +4,7 @@ import {
 } from '../shared/labels'
 import type { TimesheetWidget1Labels } from './types'
 
-export const defaultTimesheetWidget1Labels: Omit<
-  TimesheetWidget1Labels,
-  'errorDescription' | 'retry'
-> = {
+export const defaultTimesheetWidget1Labels: TimesheetWidget1Labels = {
   ...defaultTimesheetTimeLabels,
   ...defaultTimesheetWeekLabels,
   days: 'Days of the week',

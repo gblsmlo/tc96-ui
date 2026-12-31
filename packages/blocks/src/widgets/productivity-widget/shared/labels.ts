@@ -1,8 +1,6 @@
-import { defaultWidgetLoadLabels } from '../../shared/labels'
 import type { MeetingLabels } from './types'
 
 export const defaultMeetingLabels: MeetingLabels = {
-  ...defaultWidgetLoadLabels,
   emptyDescription: 'Upcoming meetings appear here.',
   emptyTitle: 'No meetings scheduled',
   errorTitle: 'Could not load the meetings',

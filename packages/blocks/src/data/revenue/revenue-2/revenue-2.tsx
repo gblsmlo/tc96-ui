@@ -1,5 +1,6 @@
 'use client'
 
+import { useLocaleTag } from '@tc96/primitives/lib/locale'
 import { Collection } from '@tc96/patterns/collection/composition/collection/collection'
 import type { CollectionDefinition } from '@tc96/patterns/collection/core'
 import type {
@@ -44,7 +45,7 @@ export function Revenue2<
   const {
     currency = 'BRL',
     definition = revenue2Definition,
-    locale = 'en-US',
+    locale: localeProp,
     onAction,
     parts = revenue2Parts,
     records,
@@ -53,6 +54,7 @@ export function Revenue2<
     state,
     ...rest
   } = props as unknown as Revenue2Props
+  const locale = useLocaleTag(localeProp)
   const rows = useMemo(
     () =>
       orderByGroup(

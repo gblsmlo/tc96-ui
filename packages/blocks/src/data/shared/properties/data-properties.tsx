@@ -1,5 +1,6 @@
 'use client'
 
+import { useLocaleTag } from '@tc96/primitives/lib/locale'
 import { formatDate, resolveTimeZone } from '@tc96/core/helpers/date'
 import type { PropertyOption } from '@tc96/patterns/properties/core'
 import { DateProperty } from '@tc96/patterns/properties/display/date/date-property'
@@ -11,7 +12,6 @@ import type {
   DataPropertyVariant as PropertyVariant,
 } from './types'
 
-const defaultDataLocale = 'en-US'
 const defaultDataTimeZone = resolveTimeZone()
 
 export function dataSelectOptions<TValue extends string>(
@@ -148,13 +148,14 @@ export function DataDate({
   ariaLabel,
   displayLabel,
   fallback,
-  locale = defaultDataLocale,
+  locale: localeProp,
   overdue = false,
   timeZone = defaultDataTimeZone,
   value,
   variant = 'plain',
   withTime = false,
 }: Readonly<DataDateProps>) {
+  const locale = useLocaleTag(localeProp)
   return (
     <DateProperty
       ariaLabel={ariaLabel}

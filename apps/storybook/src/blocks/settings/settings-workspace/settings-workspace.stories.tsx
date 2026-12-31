@@ -6,11 +6,13 @@ import { type ComponentProps, useState } from 'react'
 import { fn } from 'storybook/test'
 import { timeZones, workspace } from '../fixtures/settings-workspace-1.ts'
 import { roles, seats, team } from '../fixtures/settings-workspace-2.ts'
-import { settingsWorkspace1PtBr } from './fixtures/settings-workspace-1-texts.ts'
-import { settingsWorkspace2PtBr } from './fixtures/settings-workspace-2-texts.ts'
 import { settingsWorkspace3Data } from './fixtures/settings-workspace-3.ts'
-import { settingsWorkspace3PtBr } from './fixtures/settings-workspace-3-texts.ts'
 import { withSettingsPage } from '../shared/settings-page.tsx'
+import {
+  settingsWorkspace2Labels,
+  settingsWorkspace3Labels,
+  settingsWorkspace1Labels,
+} from '@tc96/locales/pt-BR/blocks/settings/settings-workspace'
 
 const meta = {
   args: {
@@ -43,7 +45,7 @@ function Team(props: Readonly<ComponentProps<typeof SettingsWorkspace2Block>>) {
 
   return (
     <SettingsWorkspace2Block
-      {...settingsWorkspace2PtBr}
+      labels={settingsWorkspace2Labels}
       {...props}
       members={members}
       onRoleChange={(id, role) =>
@@ -67,7 +69,7 @@ function HomeAndPrivate() {
 
   return (
     <SettingsWorkspace3Block
-      {...settingsWorkspace3PtBr}
+      labels={settingsWorkspace3Labels}
       defaultWorkspaceId={defaultWorkspaceId}
       locale="pt-BR"
       onCreate={() => undefined}
@@ -90,7 +92,7 @@ function HomeAndPrivate() {
 type Story = StoryObj<typeof meta>
 
 export const SettingsWorkspace1: Story = {
-  args: { ...settingsWorkspace1PtBr },
+  args: { labels: settingsWorkspace1Labels },
   name: 'SettingsWorkspace1',
 }
 

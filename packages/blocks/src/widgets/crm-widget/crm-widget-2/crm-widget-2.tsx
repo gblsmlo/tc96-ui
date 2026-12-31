@@ -1,3 +1,4 @@
+import { useLocaleTag } from '@tc96/primitives/lib/locale'
 import {
   ChatCircleIcon,
   EnvelopeSimpleIcon,
@@ -27,7 +28,7 @@ export function CrmWidget2({
   expand,
   jobTitle,
   labels: labelsProp,
-  locale,
+  locale: localeProp,
   now,
   onRetry,
   pending,
@@ -39,6 +40,7 @@ export function CrmWidget2({
   whatsapp,
   ...props
 }: Readonly<CrmWidget2Props>): ReactElement {
+  const locale = useLocaleTag(localeProp)
   const labels = { ...defaultCrmWidget2Labels, ...labelsProp }
   const titleId = useId()
   const channels = [

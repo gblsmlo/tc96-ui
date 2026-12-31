@@ -4,9 +4,11 @@ import { ForgotPassword2 as ForgotPassword2Block } from '@tc96/blocks/auth/forgo
 import { ForgotPassword6 as ForgotPassword6Block } from '@tc96/blocks/auth/forgot-password/forgot-password-6'
 import { fn } from 'storybook/test'
 import { authLogo, gradientMedia } from '../fixtures/auth-data'
-import { forgotPassword1PtBr } from './fixtures/forgot-password-1-texts.ts'
-import { forgotPassword2PtBr } from './fixtures/forgot-password-2-texts.ts'
-import { forgotPassword6PtBr } from './fixtures/forgot-password-6-texts.ts'
+import {
+  forgotPassword2Labels,
+  forgotPassword6Labels,
+  forgotPassword1Labels,
+} from '@tc96/locales/pt-BR/blocks/auth/forgot-password'
 
 const meta = {
   args: {
@@ -29,7 +31,7 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 export const ForgotPassword1: Story = {
-  args: { ...forgotPassword1PtBr },
+  args: { labels: forgotPassword1Labels },
   name: 'ForgotPassword1',
 }
 
@@ -37,7 +39,10 @@ export const ForgotPassword2: Story = {
   name: 'ForgotPassword2',
   parameters: { controls: { disable: true } },
   render: () => (
-    <ForgotPassword2Block {...forgotPassword2PtBr} onSubmit={() => undefined} />
+    <ForgotPassword2Block
+      labels={forgotPassword2Labels}
+      onSubmit={() => undefined}
+    />
   ),
 }
 
@@ -46,7 +51,7 @@ export const ForgotPassword6: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
     <ForgotPassword6Block
-      {...forgotPassword6PtBr}
+      labels={forgotPassword6Labels}
       loginHref="/login"
       logo={authLogo}
       media={gradientMedia}

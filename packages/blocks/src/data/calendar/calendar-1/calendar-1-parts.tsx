@@ -3,10 +3,7 @@
 import { ArrowSquareOutIcon, XCircleIcon } from '@phosphor-icons/react'
 import { toZonedDateTime } from '@tc96/core/helpers/zoned-date-time'
 import { defineCollectionParts } from '@tc96/patterns/collection/parts'
-import {
-  defaultDataCollectionLocale,
-  defaultDataCollectionTimeZone,
-} from '../../shared/collection/labels'
+import { defaultDataCollectionTimeZone } from '../../shared/collection/labels'
 import { calendar1Definition } from './calendar-1-definition'
 import {
   CalendarKindCell,
@@ -43,7 +40,7 @@ export const calendar1Parts = defineCollectionParts<
   options: {
     anchor: today,
     formatters: createCalendarFormatters(
-      defaultDataCollectionLocale,
+      'en-US',
       defaultDataCollectionTimeZone,
       1,
     ),

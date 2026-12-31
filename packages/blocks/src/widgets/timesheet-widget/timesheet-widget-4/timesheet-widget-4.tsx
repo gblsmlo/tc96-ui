@@ -2,6 +2,8 @@
 
 import { PlayIcon, StopIcon } from '@phosphor-icons/react'
 import { Button } from '@tc96/primitives/button'
+import { usePatternTexts } from '@tc96/patterns/locale/use-pattern-texts'
+import { defaultWidgetTexts } from '@tc96/patterns/widgets/lib/texts'
 import { Skeleton } from '@tc96/primitives/skeleton'
 import { cn } from '@tc96/utils'
 import type { ReactElement } from 'react'
@@ -23,6 +25,7 @@ export function TimesheetWidget4({
   task,
   ...props
 }: Readonly<TimesheetWidget4Props>): ReactElement {
+  const texts = usePatternTexts('widgets', defaultWidgetTexts).load
   const labels = { ...defaultTimesheetWidget4Labels, ...labelsProp }
 
   function content(): ReactElement {
@@ -40,7 +43,7 @@ export function TimesheetWidget4({
           </span>
           {onRetry ? (
             <Button onClick={onRetry} size="sm" variant="ghost">
-              {labels.retry}
+              {labels.retry ?? texts.retry}
             </Button>
           ) : null}
         </>

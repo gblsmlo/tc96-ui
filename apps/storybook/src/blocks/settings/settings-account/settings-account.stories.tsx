@@ -25,13 +25,15 @@ import {
   settingsAccount6Series,
   settingsAccount6Total,
 } from '../fixtures/settings-account-6.ts'
-import { settingsAccount1PtBr } from './fixtures/settings-account-1-texts.ts'
-import { settingsAccount2PtBr } from './fixtures/settings-account-2-texts.ts'
-import { settingsAccount3PtBr } from './fixtures/settings-account-3-texts.ts'
-import { settingsAccount4PtBr } from './fixtures/settings-account-4-texts.ts'
-import { settingsAccount5PtBr } from './fixtures/settings-account-5-texts.ts'
-import { settingsAccount6PtBr } from './fixtures/settings-account-6-texts.ts'
 import { withSettingsPage } from '../shared/settings-page.tsx'
+import {
+  settingsAccount1Labels,
+  settingsAccount2Labels,
+  settingsAccount3Labels,
+  settingsAccount5Labels,
+  settingsAccount6Labels,
+  settingsAccount4Labels,
+} from '@tc96/locales/pt-BR/blocks/settings/settings-account'
 
 const meta = {
   args: {
@@ -63,7 +65,7 @@ export const SettingsAccount1: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
     <SettingsAccount1Block
-      {...settingsAccount1PtBr}
+      labels={settingsAccount1Labels}
       {...settingsAccount1Profile}
       onFieldCommit={() => undefined}
       onUploadAvatar={() => undefined}
@@ -76,7 +78,7 @@ export const SettingsAccount2: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
     <SettingsAccount2Block
-      {...settingsAccount2PtBr}
+      labels={settingsAccount2Labels}
       locale="pt-BR"
       onChangePlan={() => undefined}
       plan={settingsAccount2Plan}
@@ -90,7 +92,7 @@ export const SettingsAccount3: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
     <SettingsAccount3Block
-      {...settingsAccount3PtBr}
+      labels={settingsAccount3Labels}
       locale="pt-BR"
       invoices={settingsAccount3Invoices}
       onDownload={() => undefined}
@@ -99,7 +101,7 @@ export const SettingsAccount3: Story = {
 }
 
 export const SettingsAccount4: Story = {
-  args: { ...settingsAccount4PtBr },
+  args: { labels: settingsAccount4Labels },
   name: 'SettingsAccount4',
 }
 
@@ -108,7 +110,7 @@ export const SettingsAccount5: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
     <SettingsAccount5Block
-      {...settingsAccount5PtBr}
+      labels={settingsAccount5Labels}
       autoReload={settingsAccount5AutoReload}
       balance={312.4}
       grants={settingsAccount5Grants}
@@ -126,7 +128,7 @@ export const SettingsAccount6: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
     <SettingsAccount6Block
-      {...settingsAccount6PtBr}
+      labels={settingsAccount6Labels}
       days={settingsAccount6Days}
       groupBy="product"
       groupByOptions={settingsAccount6GroupByOptions}

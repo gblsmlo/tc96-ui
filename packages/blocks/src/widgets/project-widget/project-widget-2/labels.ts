@@ -1,10 +1,7 @@
 import { statusLabels } from '@tc96/primitives/lib/vocabulary'
 import type { ProjectWidget2Labels } from './types'
 
-export const defaultProjectWidget2Labels: Omit<
-  ProjectWidget2Labels,
-  'errorDescription' | 'retry'
-> = {
+export const defaultProjectWidget2Labels: ProjectWidget2Labels = {
   days: { one: '{count} day', other: '{count} days' },
   empty: 'No milestones yet',
   errorTitle: 'Could not load the milestones',

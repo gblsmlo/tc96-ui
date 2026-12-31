@@ -1,5 +1,6 @@
 'use client'
 
+import { useLocaleTag } from '@tc96/primitives/lib/locale'
 import { splitTimeOfDay } from '@tc96/core/helpers/time'
 import { cn } from '@tc96/utils'
 import { type ReactElement, useEffect, useState } from 'react'
@@ -27,13 +28,14 @@ export function ProductivityWidget5({
   error,
   hourCycle,
   labels: labelsProp,
-  locale,
+  locale: localeProp,
   now,
   onRetry,
   pending,
   showSeconds = true,
   ...props
 }: Readonly<ProductivityWidget5Props>): ReactElement {
+  const locale = useLocaleTag(localeProp)
   const labels = { ...defaultProductivityWidget5Labels, ...labelsProp }
   const instant = useTickingNow(now)
   const dateTime = instant.toISOString()

@@ -1,3 +1,4 @@
+import { useLocaleFormat } from '@tc96/primitives/lib/locale'
 import { StatusBadge } from '@tc96/patterns/status-badge/components/status-badge'
 import { formatAmount } from '@tc96/core/helpers/format'
 import { cn } from '@tc96/utils'
@@ -36,12 +37,13 @@ export function DealListItem({
   className,
   meta,
   company,
-  format,
+  format: formatProp,
   name,
   stage,
   value,
   ...props
 }: Readonly<DealListItemProps>): ReactElement {
+  const format = useLocaleFormat(formatProp)
   return (
     <li
       className={cn(
@@ -86,13 +88,14 @@ export function CrmWidget3({
   deals,
   error,
   expand,
-  format,
+  format: formatProp,
   labels: labelsProp,
   onRetry,
   pending,
   title,
   ...props
 }: Readonly<CrmWidget3Props>): ReactElement {
+  const format = useLocaleFormat(formatProp)
   const labels = { ...defaultCrmWidget3Labels, ...labelsProp }
 
   return (
@@ -113,15 +116,12 @@ export function CrmWidget3({
         {(shown) => (
           <DealList
             aria-label={
-              labels.list ?? (typeof title === 'string' ? title : 'Deals')
+              labelsProp?.list ??
+              (typeof title === 'string' ? title : labels.list)
             }
           >
             {shown.map(({ id, ...deal }) => (
-              <DealListItem
-                key={id}
-                {...deal}
-                {...(format ? { format } : {})}
-              />
+              <DealListItem key={id} {...deal} format={format} />
             ))}
           </DealList>
         )}

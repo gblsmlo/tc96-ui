@@ -11,13 +11,6 @@ import {
   type CollectionResource,
   rankOf,
 } from '../../shared/collection-resource.ts'
-import { legal1DefinitionPtBr } from './legal-1-definition-texts.ts'
-import { legal2DefinitionPtBr } from './legal-2-definition-texts.ts'
-import { legal3DefinitionPtBr } from './legal-3-definition-texts.ts'
-import { legal4DefinitionPtBr } from './legal-4-definition-texts.ts'
-import { legal5DefinitionPtBr } from './legal-5-definition-texts.ts'
-import { legal6DefinitionPtBr } from './legal-6-definition-texts.ts'
-import { legal7DefinitionPtBr } from './legal-7-definition-texts.ts'
 import {
   clients,
   contracts,
@@ -31,6 +24,23 @@ import {
   publications,
 } from './legal.ts'
 import { legalOwners } from './owners.ts'
+import { legal1Definition } from '@tc96/blocks/data/legal/legal-1'
+import { withTexts } from '@tc96/core/texts'
+import {
+  legal1Texts,
+  legal2Texts,
+  legal3Texts,
+  legal4Texts,
+  legal5Texts,
+  legal6Texts,
+  legal7Texts,
+} from '@tc96/locales/pt-BR/blocks/data/legal'
+import { legal2Definition } from '@tc96/blocks/data/legal/legal-2'
+import { legal3Definition } from '@tc96/blocks/data/legal/legal-3'
+import { legal4Definition } from '@tc96/blocks/data/legal/legal-4'
+import { legal5Definition } from '@tc96/blocks/data/legal/legal-5'
+import { legal6Definition } from '@tc96/blocks/data/legal/legal-6'
+import { legal7Definition } from '@tc96/blocks/data/legal/legal-7'
 
 const today = '2026-11-30'
 const endOfWeek = '2026-12-06'
@@ -44,7 +54,7 @@ const clientIds = ({ clients: names }: { readonly clients: string[] }) =>
 
 export const mattersResource: CollectionResource<LegalMatter> = {
   countedViews: ['all', 'lawsuit', 'matter'],
-  definition: legal1DefinitionPtBr,
+  definition: withTexts(legal1Definition, legal1Texts),
   fields: {
     client: clientIds,
     phase: rankOf('phaseId', phaseIds),
@@ -78,7 +88,7 @@ const deadlineViews: Readonly<
 
 export const deadlinesResource: CollectionResource<LegalDeadline> = {
   countedViews: ['all', 'overdue', 'proposed', 'unassigned'],
-  definition: legal2DefinitionPtBr,
+  definition: withTexts(legal2Definition, legal2Texts),
   fields: { client: clientIds },
   groups: { owner: ownerIds },
   inView: (deadline, { view }) =>
@@ -88,7 +98,7 @@ export const deadlinesResource: CollectionResource<LegalDeadline> = {
 }
 
 export const publicationsResource: CollectionResource<LegalPublication> = {
-  definition: legal3DefinitionPtBr,
+  definition: withTexts(legal3Definition, legal3Texts),
   inView: ({ lawsuitTitle }, { view }) =>
     view === null ||
     view === 'all' ||
@@ -99,7 +109,7 @@ export const publicationsResource: CollectionResource<LegalPublication> = {
 
 export const monitoringsResource: CollectionResource<LegalMonitoring> = {
   countedViews: ['all', 'failed', 'unread'],
-  definition: legal4DefinitionPtBr,
+  definition: withTexts(legal4Definition, legal4Texts),
   fields: { client: clientIds, lastChecked: 'lastCheckedAt' },
   groups: { owner: ownerIds },
   inView: ({ state, unreadMovements }, { view }) => {
@@ -111,7 +121,7 @@ export const monitoringsResource: CollectionResource<LegalMonitoring> = {
 }
 
 export const contractsResource: CollectionResource<LegalContract> = {
-  definition: legal5DefinitionPtBr,
+  definition: withTexts(legal5Definition, legal5Texts),
   fields: { amount: 'amountCents', client: clientIds },
   groups: { owner: ownerIds },
   path: '/api/legal/contracts',
@@ -119,7 +129,7 @@ export const contractsResource: CollectionResource<LegalContract> = {
 }
 
 export const feesResource: CollectionResource<LegalFee> = {
-  definition: legal6DefinitionPtBr,
+  definition: withTexts(legal6Definition, legal6Texts),
   fields: { amount: 'amountCents', client: clientIds },
   groups: { owner: ownerIds },
   path: '/api/legal/fees',
@@ -127,7 +137,7 @@ export const feesResource: CollectionResource<LegalFee> = {
 }
 
 export const firmClientsResource: CollectionResource<LegalClient> = {
-  definition: legal7DefinitionPtBr,
+  definition: withTexts(legal7Definition, legal7Texts),
   fields: { since: 'clientSince' },
   groups: { owner: ownerIds },
   inView: ({ kind }, { view }) =>

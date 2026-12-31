@@ -10,6 +10,7 @@ export {
   assistantDefaultDisclaimer,
   assistantDefaultLabels,
   assistantDefaultPlaceholder,
+  assistantDefaultTexts,
   mergeAssistantLabels,
 } from './core'
 export type {

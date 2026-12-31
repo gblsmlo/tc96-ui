@@ -1,3 +1,4 @@
+import { recordSingleCalendar1Labels } from '@tc96/locales/pt-BR/blocks/records/record-single-calendar'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import {
   RecordSingleCalendar1 as RecordSingleCalendar1Block,
@@ -20,10 +21,9 @@ import {
   appointmentActivities,
   appointmentActivitySeenAt,
 } from './fixtures/record-single-calendar-1.ts'
-import {
-  recordSingleCalendar1Labels,
-  recordSingleCalendar1SchemasPtBr,
-} from './fixtures/record-single-calendar-1-texts.ts'
+import { recordSingleCalendar1Schemas } from '@tc96/blocks/records/record-single-calendar/record-single-calendar-1'
+import { withTexts } from '@tc96/core/texts'
+import { recordSingleCalendar1Texts } from '@tc96/locales/pt-BR/blocks/records/record-single-calendar'
 
 const meta = {
   component: RecordSingleCalendar1Block,
@@ -74,7 +74,10 @@ export const RecordSingleCalendar1: StoryObj<
     onDescriptionChange: fn(),
     onMoreAction: fn(),
     onTitleChange: fn(),
-    schemas: recordSingleCalendar1SchemasPtBr,
+    schemas: withTexts(
+      recordSingleCalendar1Schemas,
+      recordSingleCalendar1Texts,
+    ),
   },
   argTypes: { ...recordSingleArgTypes, moreActions: { control: false } },
   name: 'RecordSingleCalendar1',

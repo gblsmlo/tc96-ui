@@ -3,8 +3,10 @@ import type {
   PurchaseWishVote,
 } from '@tc96/blocks/data/finance/finance-13'
 import type { CollectionResource } from '../../shared/collection-resource.ts'
-import { finance13DefinitionPtBr } from './finance-13-definition-texts.ts'
 import { householdPeople, householdWishes } from './finance-13-wishes.ts'
+import { finance13Definition } from '@tc96/blocks/data/finance/finance-13'
+import { withTexts } from '@tc96/core/texts'
+import { finance13Texts } from '@tc96/locales/pt-BR/blocks/data/finance'
 
 const count = (vote: PurchaseWishVote | null, of: PurchaseWishVote) =>
   Number(vote === of)
@@ -22,7 +24,7 @@ const voted = (
 })
 
 export const wishlistResource: CollectionResource<PurchaseWish> = {
-  definition: finance13DefinitionPtBr,
+  definition: withTexts(finance13Definition, finance13Texts),
   fields: {
     added: 'addedOn',
     affordable: 'affordableOn',

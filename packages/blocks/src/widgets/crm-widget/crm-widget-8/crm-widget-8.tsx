@@ -1,5 +1,6 @@
 'use client'
 
+import { useLocaleTag } from '@tc96/primitives/lib/locale'
 import {
   ChatCircleIcon,
   EnvelopeSimpleIcon,
@@ -48,7 +49,7 @@ export function CrmWidget8({
   items,
   kindFilter = [],
   labels: labelsProp,
-  locale = 'en-US',
+  locale: localeProp,
   onAction,
   onKindFilterChange,
   onRetry,
@@ -60,6 +61,7 @@ export function CrmWidget8({
   whatsapp,
   ...props
 }: Readonly<CrmWidget8Props>): ReactElement {
+  const locale = useLocaleTag(localeProp)
   const labels = { ...defaultCrmWidget8Labels, ...labelsProp }
   const filtered = kindFilter.length > 0
   const series = kinds

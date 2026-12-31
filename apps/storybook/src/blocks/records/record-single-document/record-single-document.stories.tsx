@@ -1,3 +1,4 @@
+import { recordSingleDocument1Labels } from '@tc96/locales/pt-BR/blocks/records/record-single-document'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { RecordSingleDocument1 as RecordSingleDocument1Block } from '@tc96/blocks/records/record-single'
 import { fn } from 'storybook/test'
@@ -13,10 +14,9 @@ import {
   noteActivities,
   noteActivitySeenAt,
 } from './fixtures/record-single-document-1.ts'
-import {
-  recordSingleDocument1Labels,
-  recordSingleDocument1SchemasPtBr,
-} from './fixtures/record-single-document-1-texts.ts'
+import { recordSingleDocument1Schemas } from '@tc96/blocks/records/record-single-document/record-single-document-1'
+import { withTexts } from '@tc96/core/texts'
+import { recordSingleDocument1Texts } from '@tc96/locales/pt-BR/blocks/records/record-single-document'
 
 const meta = {
   component: RecordSingleDocument1Block,
@@ -42,7 +42,10 @@ export const RecordSingleDocument1: StoryObj<
     labels: recordSingleDocument1Labels,
     onMoreAction: fn(),
     onTitleChange: fn(),
-    schemas: recordSingleDocument1SchemasPtBr,
+    schemas: withTexts(
+      recordSingleDocument1Schemas,
+      recordSingleDocument1Texts,
+    ),
   },
   argTypes: {
     ...recordSingleArgTypes,

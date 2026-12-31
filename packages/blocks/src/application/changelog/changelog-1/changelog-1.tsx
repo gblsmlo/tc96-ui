@@ -1,3 +1,4 @@
+import { useLocaleTag } from '@tc96/primitives/lib/locale'
 import { Badge } from '@tc96/primitives/badge'
 import { Button } from '@tc96/primitives/button'
 import { formatDate, parseIsoDate } from '@tc96/core/helpers/date'
@@ -20,11 +21,12 @@ export function Changelog1({
   className,
   error = false,
   labels: labelsProp,
-  locale = 'en-US',
+  locale: localeProp,
   onRetry,
   pending = false,
   releases,
 }: Readonly<Changelog1Props>) {
+  const locale = useLocaleTag(localeProp)
   const labels = {
     ...defaultChangelog1Labels,
     ...labelsProp,

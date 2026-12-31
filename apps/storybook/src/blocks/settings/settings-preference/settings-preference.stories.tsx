@@ -11,12 +11,14 @@ import {
 } from '../fixtures/settings-preference-1.ts'
 import { settingsPreference2Data } from '../fixtures/settings-preference-2.ts'
 import { settingsPreference3Data } from '../fixtures/settings-preference-3.ts'
-import { settingsPreference1PtBr } from './fixtures/settings-preference-1-texts.ts'
-import { settingsPreference2PtBr } from './fixtures/settings-preference-2-texts.ts'
-import { settingsPreference3PtBr } from './fixtures/settings-preference-3-texts.ts'
 import { settingsPreference4Data } from './fixtures/settings-preference-4.ts'
-import { settingsPreference4PtBr } from './fixtures/settings-preference-4-texts.ts'
 import { withSettingsPage } from '../shared/settings-page.tsx'
+import {
+  settingsPreference4Labels,
+  settingsPreference2Labels,
+  settingsPreference3Labels,
+  settingsPreference1Labels,
+} from '@tc96/locales/pt-BR/blocks/settings/settings-preference'
 
 const meta = {
   args: {
@@ -43,7 +45,7 @@ function MoneyPreferences() {
 
   return (
     <SettingsPreference4Block
-      {...settingsPreference4PtBr}
+      labels={settingsPreference4Labels}
       {...values}
       currencies={settingsPreference4Data.currencies}
       locale="pt-BR"
@@ -70,7 +72,7 @@ function MoneyPreferences() {
 type Story = StoryObj<typeof meta>
 
 export const SettingsPreference1: Story = {
-  args: { ...settingsPreference1PtBr },
+  args: { labels: settingsPreference1Labels },
   name: 'SettingsPreference1',
 }
 
@@ -79,7 +81,7 @@ export const SettingsPreference2: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
     <SettingsPreference2Block
-      {...settingsPreference2PtBr}
+      labels={settingsPreference2Labels}
       {...settingsPreference2Data}
       onValueChange={() => undefined}
     />
@@ -91,7 +93,7 @@ export const SettingsPreference3: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
     <SettingsPreference3Block
-      {...settingsPreference3PtBr}
+      labels={settingsPreference3Labels}
       {...settingsPreference3Data}
       onColorThemeChange={() => undefined}
       onModeChange={() => undefined}

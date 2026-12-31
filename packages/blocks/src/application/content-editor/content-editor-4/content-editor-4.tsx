@@ -1,5 +1,6 @@
 'use client'
 
+import { useLocaleTag } from '@tc96/primitives/lib/locale'
 import { HighlightPlugin } from '@platejs/basic-nodes/react'
 import { YjsPlugin } from '@platejs/yjs/react'
 import { Label } from '@tc96/primitives/label'
@@ -91,12 +92,13 @@ function CollaborativeEditor({
   className,
   defaultValue = emptyValue,
   labels: labelsInput,
-  locale,
+  locale: localeProp,
   now = Date.now,
   onCommentsChange,
   room,
   user,
 }: Readonly<ContentEditor4Props>): ReactElement {
+  const locale = useLocaleTag(localeProp)
   const labels = useMemo(() => mergeLabels(labelsInput), [labelsInput])
   const valueRef = useRef(defaultValue)
   const rootRef = useRef<HTMLElement>(null)

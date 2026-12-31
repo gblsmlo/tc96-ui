@@ -3,15 +3,9 @@ import type {
   WidgetLoadLabels,
   WidgetLoadProps,
 } from '@tc96/patterns/widgets/shared/widget'
+import { usePatternTexts } from '@tc96/patterns/locale/use-pattern-texts'
+import { defaultWidgetTexts } from '@tc96/patterns/widgets/lib/texts'
 import type { ReactElement, ReactNode } from 'react'
-
-export const defaultInlineLoadLabels: Pick<
-  WidgetLoadLabels,
-  'errorDescription' | 'retry'
-> = {
-  errorDescription: 'Check your connection and try again.',
-  retry: 'Try again',
-}
 
 /** Loading and error states of a one-line widget, which has no room for the error surface of a card. */
 export function InlineLoadState({
@@ -27,6 +21,7 @@ export function InlineLoadState({
     skeleton: ReactNode
   }
 >): ReactElement {
+  const texts = usePatternTexts('widgets', defaultWidgetTexts).load
   if (!error)
     return (
       <output
@@ -44,12 +39,12 @@ export function InlineLoadState({
       <p className="min-w-0 text-sm" role="alert">
         {labels.errorTitle}
         <span className="block text-muted-foreground text-xs">
-          {labels.errorDescription}
+          {labels.errorDescription ?? texts.errorDescription}
         </span>
       </p>
       {onRetry ? (
         <Button onClick={onRetry} size="sm" type="button" variant="outline">
-          {labels.retry}
+          {labels.retry ?? texts.retry}
         </Button>
       ) : null}
     </div>

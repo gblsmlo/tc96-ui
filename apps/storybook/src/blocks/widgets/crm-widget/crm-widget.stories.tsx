@@ -9,15 +9,6 @@ import { CrmWidget6 as CrmWidget6Block } from '@tc96/blocks/widgets/crm-widget/c
 import { CrmWidget7 as CrmWidget7Block } from '@tc96/blocks/widgets/crm-widget/crm-widget-7'
 import { CrmWidget8 as CrmWidget8Block } from '@tc96/blocks/widgets/crm-widget/crm-widget-8'
 import { CrmWidget9 as CrmWidget9Block } from '@tc96/blocks/widgets/crm-widget/crm-widget-9'
-import { crmWidget1PtBr } from './fixtures/crm-widget-1-texts.ts'
-import { crmWidget2PtBr } from './fixtures/crm-widget-2-texts.ts'
-import { crmWidget3PtBr } from './fixtures/crm-widget-3-texts.ts'
-import { crmWidget4PtBr } from './fixtures/crm-widget-4-texts.ts'
-import { crmWidget5PtBr } from './fixtures/crm-widget-5-texts.ts'
-import { crmWidget6PtBr } from './fixtures/crm-widget-6-texts.ts'
-import { crmWidget7PtBr } from './fixtures/crm-widget-7-texts.ts'
-import { crmWidget8PtBr } from './fixtures/crm-widget-8-texts.ts'
-import { crmWidget9PtBr } from './fixtures/crm-widget-9-texts.ts'
 import {
   contact,
   items,
@@ -33,6 +24,17 @@ import { StatefulCrmWidget8 } from './fixtures/crm-widget-8-story.tsx'
 import { crmWidget9Data } from './fixtures/crm-widget-9.ts'
 import { activityClock } from './fixtures/activity-entries.ts'
 import { crmWidgetStory, StoredCrmWidget } from './fixtures/crm-widget-api.tsx'
+import {
+  crmWidget1Labels,
+  crmWidget2Labels,
+  crmWidget3Labels,
+  crmWidget4Labels,
+  crmWidget5Labels,
+  crmWidget6Labels,
+  crmWidget7Labels,
+  crmWidget8Labels,
+  crmWidget9Labels,
+} from '@tc96/locales/pt-BR/blocks/widgets/crm-widget'
 
 const meta = {
   component: CrmWidget1Block,
@@ -65,7 +67,7 @@ export const CrmWidget1: StoryObj<typeof CrmWidget1Block> = {
   name: 'CrmWidget1',
   render: (args) => (
     <StoredCrmWidget
-      args={{ ...crmWidget1PtBr, ...args }}
+      args={{ labels: crmWidget1Labels, ...args }}
       block={CrmWidget1Block}
       complete={() => ({ now: activityClock.now })}
       empty={{ entries: [] }}
@@ -80,7 +82,7 @@ export const CrmWidget2: StoryObj<typeof CrmWidget2Block> = {
   name: 'CrmWidget2',
   render: (args) => (
     <StoredCrmWidget
-      args={{ ...crmWidget2PtBr, ...args }}
+      args={{ labels: crmWidget2Labels, ...args }}
       block={CrmWidget2Block}
       complete={() => ({ now: activityClock.now })}
       empty={{ entries: [], person: crmWidget2Args.person }}
@@ -95,7 +97,7 @@ export const CrmWidget3: StoryObj<typeof CrmWidget3Block> = {
   name: 'CrmWidget3',
   render: (args) => (
     <StoredCrmWidget
-      args={{ ...crmWidget3PtBr, ...args }}
+      args={{ labels: crmWidget3Labels, ...args }}
       block={CrmWidget3Block}
       empty={{ deals: [] }}
       widget="crm-widget-3"
@@ -109,7 +111,7 @@ export const CrmWidget4: StoryObj<typeof CrmWidget4Block> = {
   name: 'CrmWidget4',
   render: (args) => (
     <StoredCrmWidget
-      args={{ ...crmWidget4PtBr, ...args }}
+      args={{ labels: crmWidget4Labels, ...args }}
       block={CrmWidget4Block}
       empty={{ stages: [] }}
       widget="crm-widget-4"
@@ -123,7 +125,7 @@ export const CrmWidget5: StoryObj<typeof CrmWidget5Block> = {
   name: 'CrmWidget5',
   render: (args) => (
     <StoredCrmWidget
-      args={{ ...crmWidget5PtBr, locale: 'pt-BR', ...args }}
+      args={{ labels: crmWidget5Labels, locale: 'pt-BR', ...args }}
       block={CrmWidget5Block}
       complete={(data) => ({ items: withItemIcons(data.items) })}
       empty={{ contact, items: [], stats: [] }}
@@ -142,7 +144,7 @@ export const CrmWidget6: StoryObj<typeof CrmWidget6Block> = {
   name: 'CrmWidget6',
   render: (args) => (
     <StoredCrmWidget
-      args={{ ...crmWidget6PtBr, locale: 'pt-BR', ...args }}
+      args={{ labels: crmWidget6Labels, locale: 'pt-BR', ...args }}
       block={CrmWidget6Block}
       complete={(data) => ({ items: withItemIcons(data.items) })}
       empty={{ contact, items: [], stats: [] }}
@@ -168,7 +170,7 @@ export const CrmWidget7: StoryObj<typeof CrmWidget7Block> = {
   name: 'CrmWidget7',
   render: (args) => (
     <StoredCrmWidget
-      args={{ ...crmWidget7PtBr, locale: 'pt-BR', ...args }}
+      args={{ labels: crmWidget7Labels, locale: 'pt-BR', ...args }}
       block={CrmWidget7Block}
       complete={(data) => ({ items: withItemIcons(data.items) })}
       empty={{ contact, items: [], stats: [] }}
@@ -187,7 +189,7 @@ export const CrmWidget8: StoryObj<typeof CrmWidget8Block> = {
   name: 'CrmWidget8',
   render: (args) => (
     <StoredCrmWidget
-      args={{ ...crmWidget8PtBr, locale: 'pt-BR', ...args }}
+      args={{ labels: crmWidget8Labels, locale: 'pt-BR', ...args }}
       block={StatefulCrmWidget8}
       complete={(data) => ({ items: withDealIcons(data.items) })}
       empty={{ periods: [], stats: [] }}
@@ -202,7 +204,7 @@ export const CrmWidget9: StoryObj<typeof CrmWidget9Block> = {
   name: 'CrmWidget9',
   render: (args) => (
     <StoredCrmWidget
-      args={{ ...crmWidget9PtBr, ...args }}
+      args={{ labels: crmWidget9Labels, ...args }}
       block={CrmWidget9Block}
       complete={(data, save) => ({
         alert: data.outcome ? undefined : data.alert,

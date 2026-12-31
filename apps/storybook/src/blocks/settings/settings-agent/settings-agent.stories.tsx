@@ -18,16 +18,18 @@ import { settingsAgent6Capabilities } from '../fixtures/settings-agent-6.ts'
 import { settingsAgent7Skills } from '../fixtures/settings-agent-7.ts'
 import { settingsAgent8Servers } from '../fixtures/settings-agent-8.ts'
 import { settingsAgent9Apps } from '../fixtures/settings-agent-9.ts'
-import { settingsAgent1PtBr } from './fixtures/settings-agent-1-texts.ts'
-import { settingsAgent2PtBr } from './fixtures/settings-agent-2-texts.ts'
-import { settingsAgent3PtBr } from './fixtures/settings-agent-3-texts.ts'
-import { settingsAgent4PtBr } from './fixtures/settings-agent-4-texts.ts'
-import { settingsAgent5PtBr } from './fixtures/settings-agent-5-texts.ts'
-import { settingsAgent6PtBr } from './fixtures/settings-agent-6-texts.ts'
-import { settingsAgent7PtBr } from './fixtures/settings-agent-7-texts.ts'
-import { settingsAgent8PtBr } from './fixtures/settings-agent-8-texts.ts'
-import { settingsAgent9PtBr } from './fixtures/settings-agent-9-texts.ts'
 import { withSettingsPage } from '../shared/settings-page.tsx'
+import {
+  settingsAgent2Labels,
+  settingsAgent3Labels,
+  settingsAgent4Labels,
+  settingsAgent5Labels,
+  settingsAgent6Labels,
+  settingsAgent7Labels,
+  settingsAgent8Labels,
+  settingsAgent9Labels,
+  settingsAgent1Labels,
+} from '@tc96/locales/pt-BR/blocks/settings/settings-agent'
 
 const meta = {
   args: {
@@ -60,7 +62,7 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 export const SettingsAgent1: Story = {
-  args: { ...settingsAgent1PtBr },
+  args: { labels: settingsAgent1Labels },
   name: 'SettingsAgent1',
 }
 
@@ -69,7 +71,7 @@ export const SettingsAgent2: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
     <SettingsAgent2Block
-      {...settingsAgent2PtBr}
+      labels={settingsAgent2Labels}
       {...settingsAgent2Execution}
       onConcurrencyChange={() => undefined}
       onModelChange={() => undefined}
@@ -83,7 +85,7 @@ export const SettingsAgent3: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
     <SettingsAgent3Block
-      {...settingsAgent3PtBr}
+      labels={settingsAgent3Labels}
       {...settingsAgent3Access}
       onAdd={() => undefined}
       onGrantAction={() => undefined}
@@ -98,7 +100,7 @@ export const SettingsAgent4: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
     <SettingsAgent4Block
-      {...settingsAgent4PtBr}
+      labels={settingsAgent4Labels}
       onAdd={() => undefined}
       onCopy={() => undefined}
       onVariableAction={() => undefined}
@@ -112,7 +114,7 @@ export const SettingsAgent5: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
     <SettingsAgent5Block
-      {...settingsAgent5PtBr}
+      labels={settingsAgent5Labels}
       {...settingsAgent5Arguments}
       onAdd={() => undefined}
       onArgumentAction={() => undefined}
@@ -126,7 +128,7 @@ export const SettingsAgent6: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
     <SettingsAgent6Block
-      {...settingsAgent6PtBr}
+      labels={settingsAgent6Labels}
       {...settingsAgent6Capabilities}
       onApprovalChange={() => undefined}
       onEnabledChange={() => undefined}
@@ -139,7 +141,7 @@ export const SettingsAgent7: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
     <SettingsAgent7Block
-      {...settingsAgent7PtBr}
+      labels={settingsAgent7Labels}
       onAdd={() => undefined}
       onEnabledChange={() => undefined}
       onSkillAction={() => undefined}
@@ -153,7 +155,7 @@ export const SettingsAgent8: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
     <SettingsAgent8Block
-      {...settingsAgent8PtBr}
+      labels={settingsAgent8Labels}
       onAdd={() => undefined}
       onEnabledChange={() => undefined}
       onServerAction={() => undefined}
@@ -167,7 +169,7 @@ export const SettingsAgent9: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
     <SettingsAgent9Block
-      {...settingsAgent9PtBr}
+      labels={settingsAgent9Labels}
       {...settingsAgent9Apps}
       onEnabledChange={() => undefined}
       onPermissionChange={() => undefined}

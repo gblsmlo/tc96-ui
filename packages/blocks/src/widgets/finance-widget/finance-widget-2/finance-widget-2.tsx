@@ -1,5 +1,6 @@
 'use client'
 
+import { useLocaleFormat } from '@tc96/primitives/lib/locale'
 import { formatAmount } from '@tc96/core/helpers/format'
 import type { ReactElement, ReactNode } from 'react'
 import { BarChart } from '@tc96/patterns/charts/bar-chart'
@@ -26,7 +27,7 @@ export function FinanceWidget2({
   data,
   error,
   expensesColor = 'var(--chart-2)',
-  format,
+  format: formatProp,
   height = 160,
   incomeColor = 'var(--chart-1)',
   labels: labelsProp,
@@ -35,6 +36,7 @@ export function FinanceWidget2({
   title,
   ...props
 }: Readonly<FinanceWidget2Props>): ReactElement {
+  const format = useLocaleFormat(formatProp)
   const labels = { ...defaultFinanceWidget2Labels, ...labelsProp }
   const income = data.reduce((sum, point) => sum + point.income, 0)
   const expenses = data.reduce((sum, point) => sum + point.expenses, 0)
@@ -69,7 +71,8 @@ export function FinanceWidget2({
         <div className="min-w-0" data-slot="cash-flow-widget-chart">
           <BarChart
             ariaLabel={
-              labels.chart ?? (typeof title === 'string' ? title : 'Chart')
+              labelsProp?.chart ??
+              (typeof title === 'string' ? title : labels.chart)
             }
             data={data}
             formatValue={(value) => formatAmount(value, format)}

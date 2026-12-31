@@ -1,3 +1,4 @@
+import { useLocaleTag } from '@tc96/primitives/lib/locale'
 import { ArrowDownIcon, ArrowUpIcon } from '@phosphor-icons/react'
 import { getInitials } from '@tc96/core/helpers/initials'
 import { BarChart } from '@tc96/patterns/charts/bar-chart'
@@ -70,7 +71,7 @@ export function AgentDashboard1({
   error = false,
   kpis,
   labels: labelsProp,
-  locale,
+  locale: localeProp,
   models,
   onExport,
   onPeriodChange,
@@ -83,6 +84,7 @@ export function AgentDashboard1({
   rowActions,
   sort,
 }: Readonly<AgentDashboard1Props>) {
+  const locale = useLocaleTag(localeProp)
   const labels = { ...defaultAgentDashboard1Labels, ...labelsProp }
 
   if (pending) {

@@ -3,7 +3,6 @@ import type {
   RecordSingleContact1Props,
 } from '@tc96/blocks/records/record-single'
 import { fn } from 'storybook/test'
-import { richTextEditorPtBr } from '../../../../patterns/rich-text-editor/fixtures/rich-text-editor-texts.ts'
 import { personDocuments } from '../../shared/record-group/record-group-values.ts'
 import {
   bruno,
@@ -178,7 +177,6 @@ export const person = {
     },
   },
   notes: {
-    ...richTextEditorPtBr,
     'aria-label': 'Anotações',
     defaultValue: notes,
     onValueChange: fn(),

@@ -23,6 +23,7 @@
     "./collection-toolbar/view-settings/components": "./src/collection-toolbar/view-settings/components/index.ts",
     "./collection-toolbar/view-switcher/components": "./src/collection-toolbar/view-switcher/components/index.ts",
     "./record-dialog/hooks/*": "./src/record-dialog/hooks/*.ts",
+    "./widgets/lib/texts": "./src/widgets/lib/texts.ts",
     "./widgets/shared/widget-scale": "./src/widgets/shared/widget-scale.ts",
     "./*": "./src/*.tsx"
   },

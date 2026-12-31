@@ -8,7 +8,6 @@ import {
   recordPreview3DocumentSchema,
 } from '@tc96/blocks/records/record-preview'
 import { fn } from 'storybook/test'
-import { toPtBr } from '../../../config/translate.ts'
 import { recordGroupActivityArgs } from '../shared/record-group-activity.ts'
 import {
   documentThumbnail,
@@ -17,6 +16,12 @@ import {
   StatefulRecordPreview2,
   taskArgs,
 } from './record-preview-story.tsx'
+import { withTexts } from '@tc96/core/texts'
+import {
+  recordPreview1TaskTexts,
+  recordPreview2TaskTexts,
+  recordPreview3DocumentTexts,
+} from '@tc96/locales/pt-BR/blocks/records/record-preview'
 
 const meta = {
   argTypes: recordPreviewArgTypes,
@@ -32,7 +37,10 @@ const meta = {
 export default meta
 
 export const RecordPreview1: StoryObj<typeof RecordPreview1Block> = {
-  args: { ...taskArgs, schema: toPtBr(recordPreview1TaskSchema) },
+  args: {
+    ...taskArgs,
+    schema: withTexts(recordPreview1TaskSchema, recordPreview1TaskTexts),
+  },
   name: 'RecordPreview1',
   render: (args) => (
     <StatefulRecordPreview args={args} block={RecordPreview1Block} />
@@ -44,7 +52,7 @@ export const RecordPreview2: StoryObj<typeof RecordPreview2Block> = {
     ...taskArgs,
     activity: recordGroupActivityArgs,
     onTabChange: fn(),
-    schema: toPtBr(recordPreview2TaskSchema),
+    schema: withTexts(recordPreview2TaskSchema, recordPreview2TaskTexts),
   },
   argTypes: { activity: { control: false } },
   name: 'RecordPreview2',
@@ -59,7 +67,10 @@ export const RecordPreview3: StoryObj<typeof RecordPreview3Block> = {
       src: documentThumbnail,
     },
     description: 'PDF, 12 páginas',
-    schema: toPtBr(recordPreview3DocumentSchema),
+    schema: withTexts(
+      recordPreview3DocumentSchema,
+      recordPreview3DocumentTexts,
+    ),
     title: 'Contrato de honorários.pdf',
   },
   argTypes: { cover: { control: false } },

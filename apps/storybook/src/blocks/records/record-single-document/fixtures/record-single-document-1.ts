@@ -1,6 +1,5 @@
 import type { RecordSingleDocument1Props } from '@tc96/blocks/records/record-single'
 import { fn } from 'storybook/test'
-import { richTextEditorPtBr } from '../../../../patterns/rich-text-editor/fixtures/rich-text-editor-texts.ts'
 import {
   bruno,
   marina,
@@ -49,7 +48,6 @@ export const note = {
     },
   ],
   notes: {
-    ...richTextEditorPtBr,
     'aria-label': 'Conteúdo da nota',
     defaultValue: [
       paragraph(

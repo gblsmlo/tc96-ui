@@ -1,5 +1,6 @@
 'use client'
 
+import { useLocaleTag } from '@tc96/primitives/lib/locale'
 import type { ActivityDefinition } from '@tc96/patterns/activity/core'
 import { RecordPreviewView } from '@tc96/patterns/record-preview/composition/record-preview-view/record-preview-view'
 import type {
@@ -12,8 +13,6 @@ import {
 } from '../../shared/record-group/record-group-activity'
 import { emailActivitySchema } from '../../shared/record-single/schemas'
 import { recordGroupIcons } from '../../shared/record-group/icons'
-import { recordGroupLabels } from '../../shared/record-group/labels'
-import { recordPreviewLabels } from '../shared/labels'
 import { recordPreviewTabIcons } from './tab-icons'
 
 export interface RecordPreview2Activity extends Omit<
@@ -37,18 +36,19 @@ export function RecordPreview2<S extends RecordPreviewTabsDefinition>({
   groupLabels,
   icons,
   labels,
-  locale = 'en-US',
+  locale: localeProp,
   slots,
   ...props
 }: Readonly<RecordPreview2Props<S>>) {
+  const locale = useLocaleTag(localeProp)
   const loading = props.status === 'loading'
 
   return (
     <RecordPreviewView
       {...props}
-      groupLabels={{ ...recordGroupLabels, ...groupLabels }}
+      groupLabels={groupLabels}
       icons={{ ...recordGroupIcons, ...recordPreviewTabIcons, ...icons }}
-      labels={{ ...recordPreviewLabels, ...labels }}
+      labels={labels}
       locale={locale}
       slots={
         {

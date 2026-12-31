@@ -25,8 +25,6 @@ import { Button } from '@tc96/primitives/button'
 import { directionAppearance } from '@tc96/primitives/lib/vocabulary'
 import { Separator } from '@tc96/primitives/separator'
 import { useState } from 'react'
-import { financeWidget4PtBr } from '../../../widgets/finance-widget/fixtures/finance-widget-4-texts.ts'
-import { financeWidget9PtBr } from '../../../widgets/finance-widget/fixtures/finance-widget-9-texts.ts'
 import {
   type PageArgs,
   RecordSingleCanvas,
@@ -44,7 +42,18 @@ import {
 import { PaymentReferences } from './payment-references.tsx'
 import { paymentSplit, refund } from './record-single-finance-2.ts'
 import { balanceHistory } from './record-single-finance-3.ts'
-import { recordSingleFinance3SchemasPtBr } from './record-single-finance-3-texts.ts'
+import {
+  financeWidget4Labels,
+  financeWidget9Labels,
+} from '@tc96/locales/pt-BR/blocks/widgets/finance-widget'
+import { recordSingleFinance3Schemas } from '@tc96/blocks/records/record-single-finance/record-single-finance-3'
+import { withTexts } from '@tc96/core/texts'
+import { recordSingleFinance3Texts } from '@tc96/locales/pt-BR/blocks/records/record-single-finance'
+
+const recordSingleFinance3SchemasPtBr = withTexts(
+  recordSingleFinance3Schemas,
+  recordSingleFinance3Texts,
+)
 
 const { movements } = recordSingleFinance3SchemasPtBr.groups
 
@@ -254,7 +263,7 @@ export function PaymentPage(args: Readonly<RecordSingleFinance2Props>) {
                 />
               )
             }
-            labels={financeWidget4PtBr.labels}
+            labels={financeWidget4Labels}
             locale="pt-BR"
             pending={page.pending}
             segments={[
@@ -315,7 +324,11 @@ export function ClientMoneyPage(args: Readonly<RecordSingleFinance3Props>) {
             }
             data={balanceHistory}
             format={amountFormat}
-            labels={financeWidget9PtBr.labels}
+            labels={{
+              ...financeWidget9Labels,
+              change: 'nos últimos 6 meses',
+              chart: 'Saldo por mês',
+            }}
             pending={page.pending}
             title="Saldo em custódia"
             value={balance}

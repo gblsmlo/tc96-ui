@@ -105,6 +105,10 @@ export interface RecordSingleLabels extends RecordGroupActivityLabels {
   errorTitle: string
   /** Announced while the record loads. */
   loading: string
+  /** Accessible name of the free text about the record. */
+  notes: string
+  /** Placeholder of that text while it is empty. */
+  notesPlaceholder: string
   /** Accessible name of the properties. */
   properties: string
   /** Text of the retry button. */

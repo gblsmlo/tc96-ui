@@ -11,8 +11,6 @@ import { RecordPreview1 } from '@tc96/blocks/records/record-preview'
 import { formatAmount } from '@tc96/core/helpers/format'
 import { useState } from 'react'
 import { leadFormChoices } from '../../../records/record-dialog-campaigns/fixtures/record-dialog-campaigns.ts'
-import { recordDialogCampaigns1PtBr } from '../../../records/record-dialog-campaigns/fixtures/record-dialog-campaigns-1-texts.ts'
-import { recordPreview1CampaignSchemaPtBr } from '../../../records/record-preview/fixtures/record-preview-1-campaign-schema-ui-texts.ts'
 import { recordPreviewArgs } from '../../../records/record-preview/record-preview-story.tsx'
 import type { CollectionScreenAction } from '../../shared/collection-resource.ts'
 import {
@@ -21,6 +19,19 @@ import {
 } from '../../shared/collection-screen.tsx'
 import { marketingCampaignsResource } from './campaigns-api.ts'
 import { marketingCampaigns } from './campaigns-3.ts'
+import {
+  recordDialogCampaigns1Labels,
+  recordDialogCampaigns1Texts,
+} from '@tc96/locales/pt-BR/blocks/records/record-dialog-campaigns'
+import { recordDialogCampaigns1Schema } from '@tc96/blocks/records/record-dialog-campaigns/record-dialog-campaigns-1'
+import { withTexts } from '@tc96/core/texts'
+import { recordPreview1CampaignSchema } from '@tc96/blocks/records/record-preview/record-preview-1'
+import { recordPreview1CampaignTexts } from '@tc96/locales/pt-BR/blocks/records/record-preview'
+
+const recordPreview1CampaignSchemaPtBr = withTexts(
+  recordPreview1CampaignSchema,
+  recordPreview1CampaignTexts,
+)
 
 const today = '2026-11-18'
 
@@ -49,7 +60,11 @@ const createCampaign = ({
   open,
 }: CollectionCreateDialog) => (
   <RecordDialogCampaigns1
-    {...recordDialogCampaigns1PtBr}
+    labels={recordDialogCampaigns1Labels}
+    schema={withTexts(
+      recordDialogCampaigns1Schema,
+      recordDialogCampaigns1Texts,
+    )}
     defaultValues={{ startAt: today, status: 'draft' }}
     locale="pt-BR"
     onCreate={(values) => add(campaignOf(values))}

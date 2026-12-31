@@ -1,3 +1,4 @@
+import { useLocaleTag } from '@tc96/primitives/lib/locale'
 import { DownloadSimpleIcon } from '@phosphor-icons/react'
 import { StatusBadge } from '@tc96/patterns/status-badge/components/status-badge'
 import { Button } from '@tc96/primitives/button'
@@ -46,9 +47,10 @@ export function SettingsAccount3({
   currency = 'BRL',
   invoices,
   labels: labelsProp,
-  locale = 'en-US',
+  locale: localeProp,
   onDownload,
 }: Readonly<SettingsAccount3Props>) {
+  const locale = useLocaleTag(localeProp)
   const labels = { ...defaultSettingsAccount3Labels, ...labelsProp }
   const loadState = settingsLoadState({
     error,

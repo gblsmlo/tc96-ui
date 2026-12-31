@@ -2,12 +2,12 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { SettingsRolePermission1 as SettingsRolePermission1Block } from '@tc96/blocks/settings/settings-role-permission/settings-role-permission-1'
 import { fn } from 'storybook/test'
 import { capabilities, roles } from '../fixtures/settings-role-permission-1.ts'
-import { settingsRolePermission1PtBr } from './fixtures/settings-role-permission-1-texts.ts'
 import { withSettingsPage } from '../shared/settings-page.tsx'
+import { settingsRolePermission1Labels } from '@tc96/locales/pt-BR/blocks/settings/settings-role-permission'
 
 const meta = {
   args: {
-    ...settingsRolePermission1PtBr,
+    labels: settingsRolePermission1Labels,
     capabilities,
     onCapabilityChange: fn(),
     onRoleChange: fn(),

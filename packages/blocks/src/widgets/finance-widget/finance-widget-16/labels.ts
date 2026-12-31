@@ -1,9 +1,6 @@
 import type { FinanceWidget16Labels } from './types'
 
-export const defaultFinanceWidget16Labels: Omit<
-  FinanceWidget16Labels,
-  'errorDescription' | 'retry'
-> = {
+export const defaultFinanceWidget16Labels: FinanceWidget16Labels = {
   category: 'Category',
   empty: 'Everything is sorted',
   errorTitle: 'Could not load the expenses',

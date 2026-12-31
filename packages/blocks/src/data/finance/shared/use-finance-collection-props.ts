@@ -1,5 +1,6 @@
 'use client'
 
+import { useLocaleTag } from '@tc96/primitives/lib/locale'
 import {
   type CollectionDefinition,
   type CollectionState,
@@ -67,13 +68,14 @@ export function useFinanceCollectionProps<D extends CollectionDefinition>({
   definition,
   exportError = false,
   exporting = false,
-  locale = 'en-US',
+  locale: localeProp,
   onStateChange,
   parts,
   records,
   truncated = false,
   ...rest
 }: FinanceCollectionInput<D>): CollectionProps<D, FinancePartsOptions> {
+  const locale = useLocaleTag(localeProp)
   const [shown, setShown] = useState<CollectionState>(() => ({
     ...initialCollectionState(definition as CollectionDefinition),
     ...(rest.defaultState as Partial<CollectionState> | undefined),

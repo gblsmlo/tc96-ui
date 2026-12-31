@@ -1,5 +1,6 @@
 'use client'
 
+import { useLocaleTag } from '@tc96/primitives/lib/locale'
 import { cn } from '@tc96/utils'
 import type { ReactElement } from 'react'
 import { ChatActivities } from '../shared/chat-activities'
@@ -17,7 +18,7 @@ export function ChatInit5({
   className,
   error,
   labels: labelsOverride,
-  locale,
+  locale: localeProp,
   now,
   onActivityAction,
   onRetry,
@@ -26,6 +27,7 @@ export function ChatInit5({
   renderLink,
   ...options
 }: Readonly<ChatInit5Props>): ReactElement {
+  const locale = useLocaleTag(localeProp)
   const labels = { ...defaultChatInit5Labels, ...labelsOverride }
 
   return (

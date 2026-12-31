@@ -8,13 +8,15 @@ import {
   settingsNotificationChannel1Matrix,
 } from '../fixtures/settings-notification-channel-1.ts'
 import { settingsNotificationChannel2Channels } from '../fixtures/settings-notification-channel-2.ts'
-import { settingsNotificationChannel1PtBr } from './fixtures/settings-notification-channel-1-texts.ts'
-import { settingsNotificationChannel2PtBr } from './fixtures/settings-notification-channel-2-texts.ts'
 import { withSettingsPage } from '../shared/settings-page.tsx'
+import {
+  settingsNotificationChannel2Labels,
+  settingsNotificationChannel1Labels,
+} from '@tc96/locales/pt-BR/blocks/settings/settings-notification-channel'
 
 const meta = {
   args: {
-    ...settingsNotificationChannel1PtBr,
+    labels: settingsNotificationChannel1Labels,
     categories: settingsNotificationChannel1Categories,
     channels: settingsNotificationChannel1Channels,
     matrix: settingsNotificationChannel1Matrix,
@@ -43,7 +45,7 @@ export const SettingsNotificationChannel2: Story = {
   parameters: { controls: { disable: true } },
   render: ({ onChange }) => (
     <SettingsNotificationChannel2Block
-      {...settingsNotificationChannel2PtBr}
+      labels={settingsNotificationChannel2Labels}
       categories={settingsNotificationChannel1Categories}
       channels={settingsNotificationChannel2Channels}
       matrix={settingsNotificationChannel1Matrix}

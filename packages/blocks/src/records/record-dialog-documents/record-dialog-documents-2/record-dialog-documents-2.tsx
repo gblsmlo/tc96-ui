@@ -1,5 +1,6 @@
 'use client'
 
+import { useLocaleTag } from '@tc96/primitives/lib/locale'
 import { LinkIcon } from '@phosphor-icons/react'
 import { RecordDialogForm } from '@tc96/patterns/record-dialog/composition/record-dialog/record-dialog-form'
 import type { RichTextValue } from '@tc96/patterns/rich-text-editor/rich-text-editor'
@@ -18,14 +19,15 @@ export function RecordDialogDocuments2({
   document = null,
   editorLabels,
   labels,
-  locale = 'en-US',
+  locale: localeProp,
   onCopyLink,
   onOpenChange,
   onSave,
   schema,
-  titleAncestor = 'Documents',
+  titleAncestor,
   ...props
 }: Readonly<RecordDialogDocumentProps>) {
+  const locale = useLocaleTag(localeProp)
   const texts = { ...defaultRecordDialogDocumentLabels, ...labels }
   const [shownDocument, setShownDocument] = useState(document)
   const [body, setBody] = useState<RichTextValue>(document?.body ?? [])

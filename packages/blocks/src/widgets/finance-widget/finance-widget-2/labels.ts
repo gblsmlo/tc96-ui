@@ -1,9 +1,7 @@
 import type { FinanceWidget2Labels } from './types'
 
-export const defaultFinanceWidget2Labels: Omit<
-  FinanceWidget2Labels,
-  'errorDescription' | 'retry'
-> = {
+export const defaultFinanceWidget2Labels: FinanceWidget2Labels = {
+  chart: 'Chart',
   empty: 'No movements',
   errorTitle: 'Could not load the cash flow',
   expenses: 'Outflow',

@@ -1,10 +1,12 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { BlogSection1 as BlogSection1Block } from '@tc96/blocks/marketing/blog-section/blog-section-1'
 import { BlogSection2 as BlogSection2Block } from '@tc96/blocks/marketing/blog-section/blog-section-2'
-import { blogSection1PtBr } from './fixtures/blog-section-1-texts.ts'
-import { blogSection2PtBr } from './fixtures/blog-section-2-texts.ts'
 import { posts } from './fixtures/blog-section-1.ts'
 import { stories } from './fixtures/blog-section-2.ts'
+import {
+  blogSection1Labels,
+  blogSection2Labels,
+} from '@tc96/locales/pt-BR/blocks/marketing/blog-section'
 
 const meta = {
   component: BlogSection1Block,
@@ -25,7 +27,7 @@ export const BlogSection1: StoryObj<typeof BlogSection1Block> = {
   },
   name: 'BlogSection1',
   render: (args) => (
-    <BlogSection1Block {...blogSection1PtBr} locale="pt-BR" {...args} />
+    <BlogSection1Block labels={blogSection1Labels} locale="pt-BR" {...args} />
   ),
 }
 
@@ -38,5 +40,5 @@ export const BlogSection2: StoryObj<typeof BlogSection2Block> = {
     title: 'Ideias e notas de campo.',
   },
   name: 'BlogSection2',
-  render: (args) => <BlogSection2Block {...blogSection2PtBr} {...args} />,
+  render: (args) => <BlogSection2Block labels={blogSection2Labels} {...args} />,
 }

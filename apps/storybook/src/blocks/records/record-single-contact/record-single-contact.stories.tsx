@@ -1,3 +1,4 @@
+import { recordSingleContact1Labels } from '@tc96/locales/pt-BR/blocks/records/record-single-contact'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import {
   RecordSingleContact1 as RecordSingleContact1Block,
@@ -19,15 +20,17 @@ import {
   personActivitySeenAt,
 } from './fixtures/record-single-contact-1.ts'
 import {
-  recordSingleContact1Labels,
-  recordSingleContact1SchemasPtBr,
-} from './fixtures/record-single-contact-1-texts.ts'
-import {
   company,
   companyActivities,
   companyActivitySeenAt,
 } from './fixtures/record-single-contact-2.ts'
-import { recordSingleContact2SchemasPtBr } from './fixtures/record-single-contact-2-texts.ts'
+import { recordSingleContact1Schemas } from '@tc96/blocks/records/record-single-contact/record-single-contact-1'
+import { withTexts } from '@tc96/core/texts'
+import {
+  recordSingleContact1Texts,
+  recordSingleContact2Texts,
+} from '@tc96/locales/pt-BR/blocks/records/record-single-contact'
+import { recordSingleContact2Schemas } from '@tc96/blocks/records/record-single-contact/record-single-contact-2'
 
 const meta = {
   component: RecordSingleContact1Block,
@@ -50,7 +53,10 @@ export const RecordSingleContact1: StoryObj<typeof RecordSingleContact1Block> =
       ...person,
       labels: recordSingleContact1Labels,
       onTitleChange: fn(),
-      schemas: recordSingleContact1SchemasPtBr,
+      schemas: withTexts(
+        recordSingleContact1Schemas,
+        recordSingleContact1Texts,
+      ),
     },
     argTypes: { ...recordSingleArgTypes, summary: { control: false } },
     name: 'RecordSingleContact1',
@@ -79,7 +85,10 @@ export const RecordSingleContact2: StoryObj<typeof RecordSingleContact2Block> =
       ...company,
       labels: { ...recordSingleArgs.labels, title: 'Título' },
       onTitleChange: fn(),
-      schemas: recordSingleContact2SchemasPtBr,
+      schemas: withTexts(
+        recordSingleContact2Schemas,
+        recordSingleContact2Texts,
+      ),
     },
     argTypes: { ...recordSingleArgTypes, summary: { control: false } },
     name: 'RecordSingleContact2',

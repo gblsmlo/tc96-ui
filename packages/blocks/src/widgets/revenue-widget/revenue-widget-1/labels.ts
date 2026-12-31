@@ -1,8 +1,6 @@
-import { defaultWidgetLoadLabels } from '../../shared/labels'
 import type { RevenueWidget1Labels } from './types'
 
 export const defaultRevenueWidget1Labels: RevenueWidget1Labels = {
-  ...defaultWidgetLoadLabels,
   errorTitle: 'Could not load the ranking',
   loading: 'Loading ranking',
   emptyDescription:

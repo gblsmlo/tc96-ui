@@ -1,8 +1,4 @@
-export {
-  recordDialogNoteDisplayLabels,
-  recordDialogNoteEditTexts,
-  resolveRecordDialogNoteDisplayLabels,
-} from '../../shared/record-dialog/note-labels'
+export { recordDialogNoteEditTexts } from '../../shared/record-dialog/note-labels'
 export {
   type NoteRecordDialogSchema as RecordDialogDocuments1Schema,
   noteRecordDialogSchema as recordDialogDocuments1Schema,
