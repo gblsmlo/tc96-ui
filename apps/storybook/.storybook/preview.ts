@@ -4,6 +4,7 @@ import { definePreview } from '@storybook/react-vite'
 import { setupWorker } from 'msw/browser'
 import { mswLoader } from 'msw-storybook-addon/csf3'
 import { GLOBALS_UPDATED, SET_GLOBALS } from 'storybook/internal/core-events'
+import { definePreviewAddon } from 'storybook/internal/csf'
 import { addons } from 'storybook/preview-api'
 import '../../example/packages/ui/src/styles.css'
 import '@xyflow/react/dist/base.css'
@@ -92,8 +93,13 @@ const mockedNetwork = mswLoader(async () => {
   return worker
 })
 
+/** The parameter `scripts/story-component.ts` reads, which the types of the docs addon do not have. */
+interface CodePanelTypes {
+  parameters: { docs?: { source?: { inlineLimit?: number } } }
+}
+
 export default definePreview({
-  addons: [addonDocs(), addonA11y()],
+  addons: [addonDocs(), addonA11y(), definePreviewAddon<CodePanelTypes>({})],
   decorators: [
     (Story, context) => {
       applyGlobals(context.globals)

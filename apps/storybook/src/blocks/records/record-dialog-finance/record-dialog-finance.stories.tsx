@@ -1,300 +1,434 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
+import { InfoIcon, WarningIcon } from '@phosphor-icons/react'
+import { formatAmount } from '@tc96/core/helpers/format'
 import {
-  RecordDialogFinance1 as RecordDialogFinance1Block,
-  type RecordDialogFinance1Props,
-  RecordDialogFinance2 as RecordDialogFinance2Block,
-  type RecordDialogFinance2Props,
-  RecordDialogFinance3 as RecordDialogFinance3Block,
-  type RecordDialogFinance3Props,
-  RecordDialogFinance4 as RecordDialogFinance4Block,
-  type RecordDialogFinance4Props,
-  RecordDialogFinance5 as RecordDialogFinance5Block,
-  type RecordDialogFinance5Props,
-  RecordDialogFinance6 as RecordDialogFinance6Block,
-  type RecordDialogFinance6Props,
-  RecordDialogFinance7 as RecordDialogFinance7Block,
-  type RecordDialogFinance7Props,
-  RecordDialogFinance8 as RecordDialogFinance8Block,
-  type RecordDialogFinance8Props,
-  RecordDialogFinance9 as RecordDialogFinance9Block,
-  type RecordDialogFinance9Props,
-} from '@tc96/blocks/records/record-dialog'
-import { useState } from 'react'
-import { fn } from 'storybook/test'
-import { metaComponent } from '../../../test-utils/meta-component.ts'
-import {
-  fintechAccounts,
-  fintechAdjustmentCategories,
-  fintechAdjustmentEntries,
-} from './fixtures/fintech.ts'
-import {
-  lawtechAccounts,
-  lawtechAlvaraDivision,
-  lawtechAlvaraDivisionFor,
-  lawtechAlvaraValues,
-  lawtechCases,
-  lawtechCaseTarget,
-  lawtechCategories,
-  lawtechClients,
-  lawtechContracts,
-  lawtechCostCenters,
-  lawtechCurrentUserId,
-  lawtechLawsuit,
-  lawtechOwners,
-  lawtechSucumbenciaPayers,
-  lawtechTransferAccounts,
-} from './fixtures/lawtech.ts'
-import {
-  financeRecordDialogTimeZone,
-  financeRecordDialogToday,
-} from './fixtures/shared.ts'
-import {
-  household,
-  householdExpenseCategories,
-  householdIncomes,
-} from './fixtures/household.ts'
-import {
+  recordDialogFinance8Labels,
+  recordDialogFinance9Labels,
   recordDialogFinanceDisplayLabels,
   recordDialogFinanceLabels,
-  recordDialogFinance1Texts,
-  recordDialogFinance2Texts,
-  recordDialogFinance3Texts,
-  recordDialogFinance4Texts,
-  recordDialogFinance5Texts,
-  recordDialogFinance6Texts,
-  recordDialogFinance7Texts,
-  recordDialogFinance8Labels,
-  recordDialogFinance8Texts,
-  recordDialogFinance9Labels,
-  recordDialogFinance9Texts,
 } from '@tc96/locales/pt-BR/blocks/records/record-dialog-finance'
-import { recordDialogFinance1Schemas } from '@tc96/blocks/records/record-dialog-finance/record-dialog-finance-1'
-import { withTexts } from '@tc96/core/texts'
-import { recordDialogFinance2Schema } from '@tc96/blocks/records/record-dialog-finance/record-dialog-finance-2'
-import { recordDialogFinance3Schema } from '@tc96/blocks/records/record-dialog-finance/record-dialog-finance-3'
-import { recordDialogFinance4Schemas } from '@tc96/blocks/records/record-dialog-finance/record-dialog-finance-4'
-import { recordDialogFinance5Schemas } from '@tc96/blocks/records/record-dialog-finance/record-dialog-finance-5'
-import { recordDialogFinance6Schema } from '@tc96/blocks/records/record-dialog-finance/record-dialog-finance-6'
-import { recordDialogFinance7Schema } from '@tc96/blocks/records/record-dialog-finance/record-dialog-finance-7'
-import { recordDialogFinance8Schema } from '@tc96/blocks/records/record-dialog-finance/record-dialog-finance-8'
-import { recordDialogFinance9Schema } from '@tc96/blocks/records/record-dialog-finance/record-dialog-finance-9'
+import {
+  Amount,
+  RecordDialogForm,
+  RecordGroup,
+  RecordGroupRow,
+  type RecordPropertyRawValue,
+  RecordPropertyValue,
+} from '@tc96/patterns'
+import { Stack } from '@tc96/primitives/stack'
+import { Text } from '@tc96/primitives/text'
+import { useState } from 'react'
+import { fn } from 'storybook/test'
+import preview from '../../../../.storybook/preview'
+import { householdExpenseCategories } from './fixtures/household.ts'
+import {
+  incomeAccounts,
+  incomeCases,
+  incomeCategories,
+  incomeClients,
+  incomeContracts,
+  incomeCostCenters,
+  incomeOwners,
+  incomeSchema,
+  incomeValues,
+} from './fixtures/record-dialog-finance-1.ts'
+import {
+  caseExpenseAccounts,
+  caseExpenseCase,
+  caseExpenseCategories,
+  caseExpenseCostCenters,
+  caseExpenseSchema,
+  caseExpenseToday,
+} from './fixtures/record-dialog-finance-2.ts'
+import {
+  alvaraAccounts,
+  alvaraDivision,
+  alvaraDivisionSchema,
+  alvaraLawsuit,
+  alvaraPayers,
+  alvaraReimbursedDivision,
+  alvaraSchema,
+  alvaraToday,
+  alvaraValues,
+} from './fixtures/record-dialog-finance-3.ts'
+import {
+  clientMoneyAccounts,
+  clientMoneyCases,
+  clientMoneyClients,
+  clientMoneyOwners,
+  clientMoneySchema,
+  clientMoneyToday,
+  clientMoneyValues,
+} from './fixtures/record-dialog-finance-4.ts'
+import {
+  paymentSchema,
+  paymentToday,
+  paymentValues,
+} from './fixtures/record-dialog-finance-5.ts'
+import {
+  adjustmentAccounts,
+  adjustmentCategories,
+  adjustmentEntries,
+  adjustmentSchema,
+  adjustmentToday,
+  adjustmentValues,
+} from './fixtures/record-dialog-finance-6.ts'
+import {
+  transferCategories,
+  transferDestinations,
+  transferOrigins,
+  transferSchema,
+  transferToday,
+  transferValues,
+} from './fixtures/record-dialog-finance-7.ts'
+import {
+  expenseSchema,
+  expenseValues,
+  houseExpense,
+  ownExpense,
+} from './fixtures/record-dialog-finance-8.ts'
+import {
+  agreementPeople,
+  agreementSchema,
+  agreementValues,
+} from './fixtures/record-dialog-finance-9.ts'
 
-type Args = Record<string, unknown>
-
-const meta = {
+/** The dialogs that record money: an entry, an expense, a court payout, a payment, a transfer or the agreement of a house. */
+const meta = preview.meta({
   args: {
+    layout: 'row',
     onCreate: fn(),
     onOpenChange: fn(),
     open: true,
-    timeZone: financeRecordDialogTimeZone,
-    today: financeRecordDialogToday,
   },
-  component: metaComponent<Args>(RecordDialogFinance1Block),
-  parameters: { layout: 'padded' },
+  component: RecordDialogForm,
+  parameters: { controls: { disable: true }, layout: 'padded' },
   tags: ['!autodocs'],
   title: 'Blocks/Records/Record Dialog',
-} satisfies Meta<Args>
+})
 
-export default meta
-
-type Story = StoryObj<typeof meta>
-
-export const RecordDialogFinance1: Story = {
+/** For the revenue of a law firm, in steps, tied to a contract or to a case, with the fee type once there is a contract. */
+export const RecordDialogFinance1 = meta.story({
   args: {
-    accounts: lawtechAccounts,
-    categories: lawtechCategories,
-    category: 'lawtech',
-    defaultValues: { ownerId: lawtechCurrentUserId },
+    defaultValues: incomeValues,
     options: {
-      caseId: lawtechCases,
-      clientId: lawtechClients,
-      contractId: lawtechContracts,
-      costCenterId: lawtechCostCenters,
-      ownerId: lawtechOwners,
+      accountId: incomeAccounts,
+      caseId: incomeCases,
+      categoryId: incomeCategories,
+      clientId: incomeClients,
+      contractId: incomeContracts,
+      costCenterId: incomeCostCenters,
+      ownerId: incomeOwners,
     },
-    type: 'income',
+    schema: incomeSchema,
+    validate: ({ caseId, contractId }) =>
+      caseId || contractId
+        ? null
+        : { caseId: recordDialogFinanceLabels.anchor },
   },
   name: 'RecordDialogFinance1',
-  render: (args) => (
-    <RecordDialogFinance1Block
-      displayLabels={recordDialogFinanceDisplayLabels}
-      labels={recordDialogFinanceLabels}
-      schema={withTexts(
-        recordDialogFinance1Schemas.lawtech.income,
-        recordDialogFinance1Texts.lawtech.income,
-      )}
-      locale="pt-BR"
-      {...(args as unknown as RecordDialogFinance1Props)}
-    />
-  ),
-}
+})
 
-export const RecordDialogFinance2: Story = {
+/** For an expense paid for one case, which the client may reimburse, with its receipts attached. */
+export const RecordDialogFinance2 = meta.story({
   args: {
-    accounts: lawtechAccounts,
-    categories: lawtechCategories,
-    options: { costCenterId: lawtechCostCenters },
-    target: lawtechCaseTarget,
+    defaultValues: { accountId: 'itau', dueOn: caseExpenseToday },
+    displayLabels: recordDialogFinanceDisplayLabels,
+    options: {
+      accountId: caseExpenseAccounts,
+      categoryId: caseExpenseCategories,
+      costCenterId: caseExpenseCostCenters,
+    },
+    schema: caseExpenseSchema,
+    titleAncestor: caseExpenseCase,
+    today: caseExpenseToday,
   },
   name: 'RecordDialogFinance2',
-  render: (args) => (
-    <RecordDialogFinance2Block
-      displayLabels={recordDialogFinanceDisplayLabels}
-      labels={recordDialogFinanceLabels}
-      schema={withTexts(recordDialogFinance2Schema, recordDialogFinance2Texts)}
-      locale="pt-BR"
-      {...(args as unknown as RecordDialogFinance2Props)}
-    />
-  ),
-}
+})
 
-export const RecordDialogFinance3: Story = {
+const isAnswered = (values: Readonly<Record<string, unknown>>) =>
+  Object.entries(alvaraValues).every(([id, value]) => values[id] === value)
+
+/** For a court payout whose last step shows the split the app calculated, which the person adjusts before confirming. */
+export const RecordDialogFinance3 = meta.story({
   args: {
-    accounts: lawtechAccounts,
-    defaultValues: lawtechAlvaraValues,
-    division: lawtechAlvaraDivision,
-    lawsuit: lawtechLawsuit,
-    onPreview: fn(),
-    options: { sucumbenciaPayerId: lawtechSucumbenciaPayers },
+    defaultValues: alvaraValues,
+    options: { accountId: alvaraAccounts, sucumbenciaPayerId: alvaraPayers },
+    schema: alvaraSchema,
+    submitDisabled: (values) => !isAnswered(values),
+    titleAncestor: alvaraLawsuit,
+    today: alvaraToday,
   },
   name: 'RecordDialogFinance3',
   render: function Render(args) {
-    const props = args as unknown as RecordDialogFinance3Props
-    const [division, setDivision] = useState(props.division)
-    const [loading, setLoading] = useState(false)
+    const [division, setDivision] =
+      useState<Readonly<Record<string, RecordPropertyRawValue>>>(alvaraDivision)
+
     return (
-      <RecordDialogFinance3Block
-        displayLabels={recordDialogFinanceDisplayLabels}
-        labels={recordDialogFinanceLabels}
-        schema={withTexts(
-          recordDialogFinance3Schema,
-          recordDialogFinance3Texts,
+      <RecordDialogForm {...args}>
+        {(values) => (
+          <RecordGroup
+            collapsible={false}
+            loading={!isAnswered(values)}
+            loadingLabel={recordDialogFinanceLabels.division.loading}
+            title={recordDialogFinanceLabels.division.heading}
+          >
+            {isAnswered(values)
+              ? alvaraDivisionSchema.properties.map((property) => (
+                  <RecordGroupRow key={property.id} label={property.label}>
+                    <RecordPropertyValue
+                      labels={{
+                        select: {
+                          emptyOption:
+                            recordDialogFinanceLabels.division.noReimbursement,
+                        },
+                      }}
+                      onValueChange={(value) => {
+                        if (property.id !== 'reimbursement')
+                          setDivision({ ...division, [property.id]: value })
+                        else if (value) setDivision(alvaraReimbursedDivision)
+                        else setDivision(alvaraDivision)
+                      }}
+                      property={property}
+                      value={division[property.id] ?? null}
+                    />
+                  </RecordGroupRow>
+                ))
+              : null}
+          </RecordGroup>
         )}
-        locale="pt-BR"
-        {...props}
-        division={division}
-        divisionLoading={loading}
-        onPreview={(input) => {
-          props.onPreview?.(input)
-          setLoading(true)
-          setTimeout(() => {
-            setDivision(lawtechAlvaraDivisionFor(input))
-            setLoading(false)
-          }, 400)
-        }}
-      />
+      </RecordDialogForm>
     )
   },
-}
+})
 
-export const RecordDialogFinance4: Story = {
+/** For money received that belongs to a client, kept apart from the revenue of the firm. */
+export const RecordDialogFinance4 = meta.story({
   args: {
-    accounts: lawtechAccounts,
-    defaultValues: { ownerId: lawtechCurrentUserId },
-    kind: 'received',
+    defaultValues: clientMoneyValues,
     options: {
-      caseId: lawtechCases,
-      clientId: lawtechClients,
-      ownerId: lawtechOwners,
+      accountId: clientMoneyAccounts,
+      caseId: clientMoneyCases,
+      clientId: clientMoneyClients,
+      ownerId: clientMoneyOwners,
     },
+    schema: clientMoneySchema,
+    today: clientMoneyToday,
   },
   name: 'RecordDialogFinance4',
-  render: (args) => (
-    <RecordDialogFinance4Block
-      displayLabels={recordDialogFinanceDisplayLabels}
-      labels={recordDialogFinanceLabels}
-      schema={withTexts(
-        recordDialogFinance4Schemas.received,
-        recordDialogFinance4Texts.received,
-      )}
-      locale="pt-BR"
-      {...(args as unknown as RecordDialogFinance4Props)}
-    />
-  ),
-}
+})
 
-export const RecordDialogFinance5: Story = {
-  args: { category: 'fintech' },
-  name: 'RecordDialogFinance5',
-  render: (args) => (
-    <RecordDialogFinance5Block
-      displayLabels={recordDialogFinanceDisplayLabels}
-      labels={recordDialogFinanceLabels}
-      schema={withTexts(
-        recordDialogFinance5Schemas.fintech,
-        recordDialogFinance5Texts.fintech,
-      )}
-      locale="pt-BR"
-      {...(args as unknown as RecordDialogFinance5Props)}
-    />
-  ),
-}
-
-export const RecordDialogFinance6: Story = {
+/** For a payment noted by hand, which asks for the end of the card only when it was paid by card. */
+export const RecordDialogFinance5 = meta.story({
   args: {
-    accounts: fintechAccounts,
+    defaultValues: paymentValues,
+    schema: paymentSchema,
+    today: paymentToday,
+  },
+  name: 'RecordDialogFinance5',
+})
+
+/** For a line that corrects the statement of an account, with its reason and the entry it answers to. */
+export const RecordDialogFinance6 = meta.story({
+  args: {
+    defaultValues: adjustmentValues,
     options: {
-      categoryId: fintechAdjustmentCategories,
-      entryId: fintechAdjustmentEntries,
+      accountId: adjustmentAccounts,
+      categoryId: adjustmentCategories,
+      entryId: adjustmentEntries,
     },
+    schema: adjustmentSchema,
+    today: adjustmentToday,
   },
   name: 'RecordDialogFinance6',
-  render: (args) => (
-    <RecordDialogFinance6Block
-      displayLabels={recordDialogFinanceDisplayLabels}
-      labels={recordDialogFinanceLabels}
-      schema={withTexts(recordDialogFinance6Schema, recordDialogFinance6Texts)}
-      locale="pt-BR"
-      {...(args as unknown as RecordDialogFinance6Props)}
-    />
-  ),
-}
+})
 
-export const RecordDialogFinance7: Story = {
-  args: { accounts: lawtechTransferAccounts, categories: lawtechCategories },
-  name: 'RecordDialogFinance7',
-  render: (args) => (
-    <RecordDialogFinance7Block
-      displayLabels={recordDialogFinanceDisplayLabels}
-      labels={recordDialogFinanceLabels}
-      schema={withTexts(recordDialogFinance7Schema, recordDialogFinance7Texts)}
-      locale="pt-BR"
-      {...(args as unknown as RecordDialogFinance7Props)}
-    />
-  ),
-}
-
-export const RecordDialogFinance8: Story = {
+/** For a transfer between two accounts of the same owner, with the amount as the title of the dialog. */
+export const RecordDialogFinance7 = meta.story({
   args: {
-    defaultValues: {
-      amountCents: 4200,
-      categoryId: 'market',
-      owner: 'house',
+    defaultValues: transferValues,
+    options: {
+      accountId: transferOrigins,
+      categoryId: transferCategories,
+      counterpartAccountId: transferDestinations,
     },
-    freeCents: 77_000,
-    house: household,
+    schema: transferSchema,
+    today: transferToday,
+    validate: ({ accountId, counterpartAccountId }) =>
+      counterpartAccountId && accountId === counterpartAccountId
+        ? { counterpartAccountId: recordDialogFinanceLabels.sameAccount }
+        : null,
+  },
+  name: 'RecordDialogFinance7',
+})
+
+/** For an expense noted with two answers, how much and what for, which says what is still free and what each person of the house pays. */
+export const RecordDialogFinance8 = meta.story({
+  args: {
+    children: ({ amountCents, owner }) => {
+      if (amountCents !== expenseValues.amountCents) return null
+      const { leftCents, parts } = owner === 'house' ? houseExpense : ownExpense
+      return (
+        <Stack gap="1">
+          <Stack
+            align="start"
+            direction="row"
+            gap="2"
+            render={<p />}
+            role="status"
+          >
+            <InfoIcon
+              aria-hidden="true"
+              className="mt-0.5 size-4 shrink-0 text-muted-foreground"
+            />
+            <Text size="sm">
+              {recordDialogFinance8Labels.left.replace(
+                '{amount}',
+                formatAmount(leftCents / 100, {
+                  currency: 'BRL',
+                  locale: 'pt-BR',
+                }),
+              )}
+            </Text>
+          </Stack>
+          {parts.length > 0 ? (
+            <Text foreground="muted" render={<p />} role="status" size="sm">
+              {parts
+                .map((part) =>
+                  recordDialogFinance8Labels.part
+                    .replace('{name}', part.name)
+                    .replace(
+                      '{amount}',
+                      formatAmount(part.amountCents / 100, {
+                        currency: 'BRL',
+                        locale: 'pt-BR',
+                      }),
+                    ),
+                )
+                .join(' · ')}
+            </Text>
+          ) : null}
+        </Stack>
+      )
+    },
+    defaultValues: expenseValues,
     options: { categoryId: householdExpenseCategories },
+    schema: expenseSchema,
+    submitDisabled: ({ amountCents, categoryId }) =>
+      !amountCents || !categoryId,
   },
   name: 'RecordDialogFinance8',
-  render: (args) => (
-    <RecordDialogFinance8Block
-      labels={recordDialogFinance8Labels}
-      schema={withTexts(recordDialogFinance8Schema, recordDialogFinance8Texts)}
-      locale="pt-BR"
-      {...(args as unknown as RecordDialogFinance8Props)}
-    />
-  ),
-}
+})
 
-export const RecordDialogFinance9: Story = {
-  args: { defaultMode: 'income', onSave: fn(), people: householdIncomes },
+const missingPercent = (values: Readonly<Record<string, unknown>>) =>
+  values.mode === 'custom'
+    ? agreementPeople.reduce(
+        (missing, { id }) => missing - (Number(values[`part-${id}`]) || 0),
+        100,
+      )
+    : 0
+
+const isIncomeKnown = (values: Readonly<Record<string, unknown>>) =>
+  values.mode !== 'income' ||
+  agreementPeople.every(
+    ({ id, incomeCents }) => values[`income-${id}`] === incomeCents,
+  )
+
+/** For the way a house splits its expenses, in equal parts, by income or by parts the people choose, with what each one pays of every hundred. */
+export const RecordDialogFinance9 = meta.story({
+  args: {
+    children: (values) => {
+      const missing = missingPercent(values)
+      if (missing !== 0)
+        return (
+          <Stack
+            align="start"
+            direction="row"
+            gap="2"
+            render={<p />}
+            role="status"
+          >
+            <WarningIcon
+              aria-hidden="true"
+              className="mt-0.5 size-4 shrink-0 text-warning-foreground"
+            />
+            <Text size="sm">
+              {recordDialogFinance9Labels[
+                missing > 0 ? 'missing' : 'over'
+              ].replace(
+                '{percent}',
+                formatAmount(Math.abs(missing) / 100, {
+                  locale: 'pt-BR',
+                  maximumFractionDigits: 0,
+                  style: 'percent',
+                }),
+              )}
+            </Text>
+          </Stack>
+        )
+      if (!isIncomeKnown(values)) return null
+      const title = recordDialogFinance9Labels.result.replace(
+        '{amount}',
+        formatAmount(100, {
+          currency: 'BRL',
+          locale: 'pt-BR',
+          maximumFractionDigits: 0,
+        }),
+      )
+      return (
+        <Stack
+          aria-label={title}
+          className="mt-2 border-t py-4"
+          gap="3"
+          render={<section />}
+        >
+          <Text render={<p />} size="sm" weight="medium">
+            {title}
+          </Text>
+          <Stack className="min-h-40" gap="1" render={<ul />}>
+            {agreementPeople.map((person) => {
+              const agreedShare =
+                values.mode === 'income'
+                  ? person.incomeShare
+                  : person.equalShare
+              const share =
+                values.mode === 'custom'
+                  ? Number(values[`part-${person.id}`])
+                  : agreedShare
+              return (
+                <Stack
+                  align="center"
+                  className="min-h-11 basis-0 rounded-lg bg-secondary px-4 text-secondary-foreground"
+                  direction="row"
+                  gap="4"
+                  justify="between"
+                  key={person.id}
+                  render={<li />}
+                  style={{ flexGrow: share }}
+                >
+                  <Text foreground="inherit" size="sm" truncate weight="medium">
+                    {person.name}
+                  </Text>
+                  <Text foreground="inherit" size="sm">
+                    <Amount
+                      format={{
+                        currency: 'BRL',
+                        maximumFractionDigits: 0,
+                        style: 'currency',
+                      }}
+                      value={share}
+                    />
+                  </Text>
+                </Stack>
+              )
+            })}
+          </Stack>
+        </Stack>
+      )
+    },
+    defaultValues: agreementValues,
+    schema: agreementSchema,
+    submitDisabled: (values) =>
+      missingPercent(values) !== 0 || !isIncomeKnown(values),
+  },
   name: 'RecordDialogFinance9',
-  render: (args) => (
-    <RecordDialogFinance9Block
-      labels={recordDialogFinance9Labels}
-      schema={withTexts(recordDialogFinance9Schema, recordDialogFinance9Texts)}
-      locale="pt-BR"
-      {...(args as unknown as RecordDialogFinance9Props)}
-    />
-  ),
-}
+})

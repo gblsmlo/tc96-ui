@@ -1,39 +1,48 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
-import { RecordPropertiesAgents1 as RecordPropertiesAgents1Block } from '@tc96/blocks/records/record-properties'
+import { RecordProperties } from '@tc96/patterns'
+import { useState } from 'react'
 import { fn } from 'storybook/test'
-import { supportTriage } from '../record-single-agent/fixtures/record-single-agent-1.ts'
+import preview from '../../../../.storybook/preview'
 import { inRecordGroupCanvas } from '../shared/record-group-canvas.tsx'
-import { editable } from '../shared/record-properties-story.tsx'
-import { recordSingleAgent1Schemas } from '@tc96/blocks/records/record-single-agent/record-single-agent-1'
-import { withTexts } from '@tc96/core/texts'
-import { recordSingleAgent1Texts } from '@tc96/locales/pt-BR/blocks/records/record-single-agent'
+import {
+  agentIcons,
+  agentOptions,
+  agentSchema,
+  agentValue,
+} from './fixtures/record-properties-agents-1.ts'
 
-const recordSingleAgent1SchemasPtBr = withTexts(
-  recordSingleAgent1Schemas,
-  recordSingleAgent1Texts,
-)
-
-const meta = {
-  argTypes: { icons: { control: false }, schema: { control: false } },
-  component: RecordPropertiesAgents1Block,
+/** The properties at the top of the page of a record, a label and a value each, edited in place. */
+const meta = preview.meta({
+  component: RecordProperties,
   decorators: [inRecordGroupCanvas],
-  parameters: { layout: 'padded' },
+  parameters: {
+    controls: { include: ['readOnly', 'variant'] },
+    layout: 'padded',
+  },
   title: 'Blocks/Records/Record Properties',
-} satisfies Meta<typeof RecordPropertiesAgents1Block>
+})
 
-export default meta
-
-type Story = StoryObj<typeof meta>
-
-export const RecordPropertiesAgents1: Story = {
+/** For the properties of an AI agent, with a state the person reads and cannot change. */
+export const RecordPropertiesAgents1 = meta.story({
   args: {
     ariaLabel: 'Propriedades do agente',
-    locale: 'pt-BR',
+    icons: agentIcons,
     onValueChange: fn(),
-    options: supportTriage.propertyOptions,
-    schema: recordSingleAgent1SchemasPtBr.properties,
-    value: supportTriage.properties,
+    options: agentOptions,
+    schema: agentSchema,
+    value: agentValue,
   },
   name: 'RecordPropertiesAgents1',
-  render: editable(RecordPropertiesAgents1Block),
-}
+  render: function Render({ onValueChange, ...args }) {
+    const [value, setValue] = useState(args.value)
+    return (
+      <RecordProperties
+        {...args}
+        onValueChange={(next, details) => {
+          setValue(next)
+          onValueChange?.(next, details)
+        }}
+        value={value}
+      />
+    )
+  },
+})

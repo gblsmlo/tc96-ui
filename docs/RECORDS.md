@@ -487,8 +487,6 @@ loading state.
 
 ### In the stories
 
-`recordGroupActivityArgs` and `useRecordGroupActivity`, in
-`apps/storybook/src/blocks/records/shared/record-group-activity.ts`, are the
-example data and its state. A story that shows a `RecordGroupActivity` imports
-them and writes no entries of its own; the pages of a record keep theirs, which
-tell the story of that record.
+The story `RecordGroupActivity1` (`Blocks/Records/Record Group`) composes this
+group with `ActivityFeed`: its entries are in its own `fixtures/`, and the comment,
+the reply, the sort and the filter are state of the story.

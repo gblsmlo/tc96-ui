@@ -1,62 +1,43 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
-import {
-  RecordGroupProperties1 as RecordGroupProperties1Block,
-  type RecordGroupProperties1Props,
-  recordGroupProperties1Schema,
-} from '@tc96/blocks/records/record-group'
+import { RecordGroupView } from '@tc96/patterns'
 import { useState } from 'react'
 import { fn } from 'storybook/test'
-import {
-  owners,
-  propertiesValue,
-} from '../shared/record-group/record-group-values.ts'
+import preview from '../../../../.storybook/preview'
 import { inRecordGroupCanvas } from '../shared/record-group-canvas.tsx'
-import { withTexts } from '@tc96/core/texts'
-import { recordGroupProperties1Texts } from '@tc96/locales/pt-BR/blocks/records/record-group-properties'
+import {
+  propertiesSchema,
+  propertiesValue,
+  teamMembers,
+} from './fixtures/record-group-properties-1.ts'
 
-const meta = {
-  argTypes: {
-    icons: { control: false },
-    schema: { control: false },
-    variant: { control: 'inline-radio', options: ['card', 'plain'] },
-  },
-  component: RecordGroupProperties1Block,
+/** One part of a record as a titled group: its values, its people, its files or what is linked to it. */
+const meta = preview.meta({
+  component: RecordGroupView,
   decorators: [inRecordGroupCanvas],
-  parameters: { layout: 'padded' },
+  parameters: { controls: { include: ['variant'] }, layout: 'padded' },
   title: 'Blocks/Records/Record Group',
-} satisfies Meta<typeof RecordGroupProperties1Block>
+})
 
-export default meta
-
-function Properties(args: Readonly<RecordGroupProperties1Props>) {
-  const [value, setValue] = useState(args.value)
-
-  return (
-    <RecordGroupProperties1Block
-      {...args}
-      onValueChange={(next, details) => {
-        setValue(next)
-        args.onValueChange?.(next, details)
-      }}
-      value={value}
-    />
-  )
-}
-
-export const RecordGroupProperties1: StoryObj<
-  typeof RecordGroupProperties1Block
-> = {
+/** For the properties of a task, each edited in its own row. */
+export const RecordGroupProperties1 = meta.story({
   args: {
-    locale: 'pt-BR',
     onValueChange: fn(),
-    options: { owner: owners },
-    schema: withTexts(
-      recordGroupProperties1Schema,
-      recordGroupProperties1Texts,
-    ),
+    options: { owner: teamMembers },
+    schema: propertiesSchema,
     value: propertiesValue,
     variant: 'card',
   },
   name: 'RecordGroupProperties1',
-  render: (args) => <Properties {...(args as RecordGroupProperties1Props)} />,
-}
+  render: function Render({ onValueChange, ...args }) {
+    const [value, setValue] = useState(args.value)
+    return (
+      <RecordGroupView
+        {...args}
+        onValueChange={(next, details) => {
+          setValue(next)
+          onValueChange?.(next, details)
+        }}
+        value={value}
+      />
+    )
+  },
+})

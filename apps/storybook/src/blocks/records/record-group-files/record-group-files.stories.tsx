@@ -1,36 +1,30 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
-import {
-  RecordGroupFiles1 as RecordGroupFiles1Block,
-  recordGroupFiles1Schema,
-} from '@tc96/blocks/records/record-group'
+import { RecordGroupView } from '@tc96/patterns'
 import { fn } from 'storybook/test'
-import { personDocuments } from '../shared/record-group/record-group-values.ts'
+import preview from '../../../../.storybook/preview'
 import { inRecordGroupCanvas } from '../shared/record-group-canvas.tsx'
-import { withTexts } from '@tc96/core/texts'
-import { recordGroupFiles1Texts } from '@tc96/locales/pt-BR/blocks/records/record-group-files'
+import {
+  documentsIcons,
+  documentsSchema,
+  personDocuments,
+} from './fixtures/record-group-files-1.ts'
 
-const meta = {
-  argTypes: {
-    icons: { control: false },
-    schema: { control: false },
-    variant: { control: 'inline-radio', options: ['card', 'plain'] },
-  },
-  component: RecordGroupFiles1Block,
+/** One part of a record as a titled group: its values, its people, its files or what is linked to it. */
+const meta = preview.meta({
+  component: RecordGroupView,
   decorators: [inRecordGroupCanvas],
-  parameters: { layout: 'padded' },
+  parameters: { controls: { include: ['variant'] }, layout: 'padded' },
   title: 'Blocks/Records/Record Group',
-} satisfies Meta<typeof RecordGroupFiles1Block>
+})
 
-export default meta
-
-export const RecordGroupFiles1: StoryObj<typeof RecordGroupFiles1Block> = {
+/** For the documents of a record, one row per file with its date. */
+export const RecordGroupFiles1 = meta.story({
   args: {
-    locale: 'pt-BR',
+    icons: documentsIcons,
     onAdd: fn(),
     onItemOpen: fn(),
-    schema: withTexts(recordGroupFiles1Schema, recordGroupFiles1Texts),
+    schema: documentsSchema,
     value: personDocuments,
     variant: 'card',
   },
   name: 'RecordGroupFiles1',
-}
+})

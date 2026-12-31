@@ -1,38 +1,46 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
-import {
-  RecordPropertiesDocuments1 as RecordPropertiesDocuments1Block,
-  recordPropertiesDocuments1Schema,
-} from '@tc96/blocks/records/record-properties'
+import { RecordProperties } from '@tc96/patterns'
+import { useState } from 'react'
 import { fn } from 'storybook/test'
-import { documentProperties } from '../shared/record-properties-values.ts'
+import preview from '../../../../.storybook/preview'
 import { inRecordGroupCanvas } from '../shared/record-group-canvas.tsx'
-import { editable } from '../shared/record-properties-story.tsx'
-import { withTexts } from '@tc96/core/texts'
-import { recordPropertiesDocuments1Texts } from '@tc96/locales/pt-BR/blocks/records/record-properties-documents'
+import {
+  noteOptions,
+  noteSchema,
+  noteValue,
+} from './fixtures/record-properties-documents-1.ts'
 
-const meta = {
-  argTypes: { icons: { control: false }, schema: { control: false } },
-  component: RecordPropertiesDocuments1Block,
+/** The properties at the top of the page of a record, a label and a value each, edited in place. */
+const meta = preview.meta({
+  component: RecordProperties,
   decorators: [inRecordGroupCanvas],
-  parameters: { layout: 'padded' },
+  parameters: {
+    controls: { include: ['readOnly', 'variant'] },
+    layout: 'padded',
+  },
   title: 'Blocks/Records/Record Properties',
-} satisfies Meta<typeof RecordPropertiesDocuments1Block>
+})
 
-export default meta
-
-type Story = StoryObj<typeof meta>
-
-export const RecordPropertiesDocuments1: Story = {
+/** For the properties of a note, with its author, its tags and its dates. */
+export const RecordPropertiesDocuments1 = meta.story({
   args: {
     ariaLabel: 'Propriedades da nota',
-    locale: 'pt-BR',
     onValueChange: fn(),
-    ...documentProperties,
-    schema: withTexts(
-      recordPropertiesDocuments1Schema,
-      recordPropertiesDocuments1Texts,
-    ),
+    options: noteOptions,
+    schema: noteSchema,
+    value: noteValue,
   },
   name: 'RecordPropertiesDocuments1',
-  render: editable(RecordPropertiesDocuments1Block),
-}
+  render: function Render({ onValueChange, ...args }) {
+    const [value, setValue] = useState(args.value)
+    return (
+      <RecordProperties
+        {...args}
+        onValueChange={(next, details) => {
+          setValue(next)
+          onValueChange?.(next, details)
+        }}
+        value={value}
+      />
+    )
+  },
+})

@@ -1,55 +1,42 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
-import {
-  RecordGroupSchedule1 as RecordGroupSchedule1Block,
-  type RecordGroupSchedule1Props,
-  recordGroupSchedule1Schema,
-} from '@tc96/blocks/records/record-group'
+import { RecordGroupView } from '@tc96/patterns'
 import { useState } from 'react'
 import { fn } from 'storybook/test'
-import { scheduleValue } from '../shared/record-group/record-group-values.ts'
+import preview from '../../../../.storybook/preview'
 import { inRecordGroupCanvas } from '../shared/record-group-canvas.tsx'
-import { withTexts } from '@tc96/core/texts'
-import { recordGroupSchedule1Texts } from '@tc96/locales/pt-BR/blocks/records/record-group-schedule'
+import {
+  scheduleSchema,
+  scheduleValue,
+} from './fixtures/record-group-schedule-1.ts'
 
-const meta = {
-  argTypes: {
-    icons: { control: false },
-    schema: { control: false },
-    variant: { control: 'inline-radio', options: ['card', 'plain'] },
-  },
-  component: RecordGroupSchedule1Block,
+/** One part of a record as a titled group: its values, its people, its files or what is linked to it. */
+const meta = preview.meta({
+  component: RecordGroupView,
   decorators: [inRecordGroupCanvas],
-  parameters: { layout: 'padded' },
+  parameters: { controls: { include: ['variant'] }, layout: 'padded' },
   title: 'Blocks/Records/Record Group',
-} satisfies Meta<typeof RecordGroupSchedule1Block>
+})
 
-export default meta
-
-function Schedule(args: Readonly<RecordGroupSchedule1Props>) {
-  const [value, setValue] = useState(args.value)
-
-  return (
-    <RecordGroupSchedule1Block
-      {...args}
-      onValueChange={(next, details) => {
-        setValue(next)
-        args.onValueChange?.(next, details)
-      }}
-      value={value}
-    />
-  )
-}
-
-export const RecordGroupSchedule1: StoryObj<typeof RecordGroupSchedule1Block> =
-  {
-    args: {
-      locale: 'pt-BR',
-      onValueChange: fn(),
-      schema: withTexts(recordGroupSchedule1Schema, recordGroupSchedule1Texts),
-      timeZone: 'America/Sao_Paulo',
-      value: scheduleValue,
-      variant: 'card',
-    },
-    name: 'RecordGroupSchedule1',
-    render: (args) => <Schedule {...(args as RecordGroupSchedule1Props)} />,
-  }
+/** For when a task starts, is due and repeats, with its reminders. */
+export const RecordGroupSchedule1 = meta.story({
+  args: {
+    onValueChange: fn(),
+    schema: scheduleSchema,
+    timeZone: 'America/Sao_Paulo',
+    value: scheduleValue,
+    variant: 'card',
+  },
+  name: 'RecordGroupSchedule1',
+  render: function Render({ onValueChange, ...args }) {
+    const [value, setValue] = useState(args.value)
+    return (
+      <RecordGroupView
+        {...args}
+        onValueChange={(next, details) => {
+          setValue(next)
+          onValueChange?.(next, details)
+        }}
+        value={value}
+      />
+    )
+  },
+})

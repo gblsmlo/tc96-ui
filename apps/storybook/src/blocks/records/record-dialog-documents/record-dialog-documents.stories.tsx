@@ -1,143 +1,195 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
 import {
-  RecordDialogDocuments1 as RecordDialogDocuments1Block,
-  RecordDialogDocuments2 as RecordDialogDocuments2Block,
-  RecordDialogDocuments3 as RecordDialogDocuments3Block,
-  type RecordDialogDocuments3PreviewState,
-  type RecordDialogDocuments3Props,
-} from '@tc96/blocks/records/record-dialog'
-import { fn } from 'storybook/test'
-import { recordDialogDocumentNoteOptions } from '../fixtures/record-dialog-documents.ts'
-import { useEffect, useRef, useState } from 'react'
-import {
-  recordDialogDocuments2Labels,
-  recordDialogDocuments2Texts,
-  recordDialogDocuments3Labels,
-  recordDialogDocuments3Texts,
   recordDialogDocuments1Labels,
-  recordDialogDocuments1Texts,
+  recordDialogDocuments2Labels,
+  recordDialogDocuments3Labels,
 } from '@tc96/locales/pt-BR/blocks/records/record-dialog-documents'
-import { recordDialogDocuments2Schema } from '@tc96/blocks/records/record-dialog-documents/record-dialog-documents-2'
-import { withTexts } from '@tc96/core/texts'
-import { recordDialogDocuments3Schema } from '@tc96/blocks/records/record-dialog-documents/record-dialog-documents-3'
-import { recordDialogDocuments1Schema } from '@tc96/blocks/records/record-dialog-documents/record-dialog-documents-1'
+import { RecordDialogForm, RichTextEditor } from '@tc96/patterns'
+import { Field, FieldLabel } from '@tc96/primitives/field'
+import { Input } from '@tc96/primitives/input'
+import { Stack } from '@tc96/primitives/stack'
+import { Text } from '@tc96/primitives/text'
+import { useState } from 'react'
+import { fn } from 'storybook/test'
+import preview from '../../../../.storybook/preview'
+import { noteOwners, noteSchema } from './fixtures/record-dialog-documents-1.ts'
+import { documentSchema } from './fixtures/record-dialog-documents-2.ts'
+import {
+  weblinkPreviewOf,
+  weblinkSchema,
+} from './fixtures/record-dialog-documents-3.ts'
 
-const meta = {
-  component: RecordDialogDocuments1Block,
-  parameters: { layout: 'padded' },
-  subcomponents: {
-    RecordDialogDocuments2: RecordDialogDocuments2Block,
-    RecordDialogDocuments3: RecordDialogDocuments3Block,
+/** The dialogs that create a note, a document page and a weblink. */
+const meta = preview.meta({
+  args: {
+    onCreate: fn(),
+    onOpenChange: fn(),
+    open: true,
+    titleAncestor: 'Acme',
   },
+  component: RecordDialogForm,
+  parameters: { controls: { disable: true }, layout: 'padded' },
   tags: ['!autodocs'],
   title: 'Blocks/Records/Record Dialog',
-} satisfies Meta<typeof RecordDialogDocuments1Block>
+})
 
-export default meta
-
-export const RecordDialogDocuments1: StoryObj<
-  typeof RecordDialogDocuments1Block
-> = {
+/** For a note with a rich text body and its status, priority and owner under it. */
+export const RecordDialogDocuments1 = meta.story({
   args: {
-    labels: recordDialogDocuments1Labels,
-    schema: withTexts(
-      recordDialogDocuments1Schema,
-      recordDialogDocuments1Texts,
-    ),
-    onSave: fn(),
-    onOpenChange: fn(),
-    open: true,
-    options: recordDialogDocumentNoteOptions,
-    titleAncestor: 'Acme',
+    bodyWidth: 'readable',
+    defaultValues: { status: 'todo' },
+    layout: 'inline',
+    options: { responsible: noteOwners },
+    schema: noteSchema,
+    size: 'large',
   },
   name: 'RecordDialogDocuments1',
-}
+  render: function Render({ onOpenChange, ...args }) {
+    const [editorKey, setEditorKey] = useState(0)
 
-export const RecordDialogDocuments2: StoryObj<
-  typeof RecordDialogDocuments2Block
-> = {
+    return (
+      <RecordDialogForm
+        {...args}
+        onOpenChange={(open) => {
+          onOpenChange(open)
+          if (!open) setEditorKey(editorKey + 1)
+        }}
+      >
+        <RichTextEditor
+          aria-label={recordDialogDocuments1Labels.bodyLabel}
+          key={editorKey}
+          placeholder={recordDialogDocuments1Labels.bodyPlaceholder}
+        />
+      </RecordDialogForm>
+    )
+  },
+})
+
+/** For a document page with only a title and a rich text body, which asks before it discards what was written. */
+export const RecordDialogDocuments2 = meta.story({
   args: {
-    onSave: fn(),
-    onOpenChange: fn(),
-    open: true,
-    titleAncestor: 'Acme',
+    bodyWidth: 'readable',
+    layout: 'inline',
+    schema: documentSchema,
+    size: 'large',
   },
   name: 'RecordDialogDocuments2',
-  render: (args) => (
-    <RecordDialogDocuments2Block
-      labels={recordDialogDocuments2Labels}
-      schema={withTexts(
-        recordDialogDocuments2Schema,
-        recordDialogDocuments2Texts,
-      )}
-      {...args}
-    />
-  ),
-}
+  render: function Render({ onOpenChange, ...args }) {
+    const [editorKey, setEditorKey] = useState(0)
+    const [edited, setEdited] = useState(false)
 
-const svgDataUrl = (svg: string) =>
-  `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`
-
-const thumbnailUrl = svgDataUrl(
-  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6366f1"/><stop offset="1" stop-color="#ec4899"/></linearGradient></defs><rect width="64" height="64" fill="url(#g)"/><rect x="12" y="16" width="40" height="6" rx="3" fill="#fff" opacity=".9"/><rect x="12" y="28" width="28" height="4" rx="2" fill="#fff" opacity=".7"/><rect x="12" y="38" width="34" height="4" rx="2" fill="#fff" opacity=".7"/></svg>',
-)
-
-const faviconUrl = svgDataUrl(
-  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" fill="#6366f1"/></svg>',
-)
-
-function RecordDialogDocuments3Demo(
-  props: Readonly<RecordDialogDocuments3Props>,
-) {
-  const [preview, setPreview] = useState<RecordDialogDocuments3PreviewState>({
-    status: 'idle',
-  })
-  const timer = useRef<ReturnType<typeof setTimeout>>(undefined)
-
-  useEffect(() => () => clearTimeout(timer.current), [])
-
-  return (
-    <RecordDialogDocuments3Block
-      labels={recordDialogDocuments3Labels}
-      schema={withTexts(
-        recordDialogDocuments3Schema,
-        recordDialogDocuments3Texts,
-      )}
-      {...props}
-      onUrlChange={(url) => {
-        props.onUrlChange?.(url)
-        clearTimeout(timer.current)
-        setPreview({ status: 'loading' })
-        timer.current = setTimeout(() => {
-          const site = new URL(url).hostname.replace(/^www\./, '')
-          setPreview({
-            preview: {
-              description:
-                'Resumo da página que o app leu do endereço, mostrado sob o campo.',
-              faviconUrl,
-              imageUrl: thumbnailUrl,
-              siteName: site,
-              title: `Página de ${site}`,
-            },
-            status: 'ready',
-          })
-        }, 600)
-      }}
-      preview={preview}
-    />
-  )
-}
-
-export const RecordDialogDocuments3: StoryObj<
-  typeof RecordDialogDocuments3Block
-> = {
-  args: {
-    onSave: fn(),
-    onOpenChange: fn(),
-    onUrlChange: fn(),
-    open: true,
-    titleAncestor: 'Acme',
+    return (
+      <RecordDialogForm
+        {...args}
+        dirty={edited}
+        onOpenChange={(open) => {
+          onOpenChange(open)
+          if (open) return
+          setEditorKey(editorKey + 1)
+          setEdited(false)
+        }}
+      >
+        <RichTextEditor
+          aria-label={recordDialogDocuments2Labels.bodyLabel}
+          key={editorKey}
+          onValueChange={() => setEdited(true)}
+          placeholder={recordDialogDocuments2Labels.bodyPlaceholder}
+        />
+      </RecordDialogForm>
+    )
   },
-  name: 'RecordDialogDocuments3',
-  render: (args) => <RecordDialogDocuments3Demo {...args} />,
+})
+
+const siteOf = (text: string) => {
+  const url = /^[a-z][a-z\d+.-]*:\/\//i.test(text) ? text : `https://${text}`
+  if (!/^https?:/i.test(url) || !URL.canParse(url)) return null
+  const { hostname } = new URL(url)
+  return hostname.includes('.') ? hostname.replace(/^www\./, '') : null
 }
+
+/** For the address of a page to keep, with its preview under the field and a name that follows the title of the page. */
+export const RecordDialogDocuments3 = meta.story({
+  args: { schema: weblinkSchema, size: 'small' },
+  name: 'RecordDialogDocuments3',
+  render: function Render({ onCreate, onOpenChange, ...args }) {
+    const [url, setUrl] = useState('')
+    const [name, setName] = useState<string | null>(null)
+    const [invalid, setInvalid] = useState(false)
+    const site = siteOf(url.trim())
+    const page = site ? weblinkPreviewOf(site) : null
+
+    return (
+      <RecordDialogForm
+        {...args}
+        dirty={url !== '' || Boolean(name)}
+        onCreate={(values) => {
+          if (page) return onCreate(values)
+          setInvalid(true)
+          throw new Error(recordDialogDocuments3Labels.urlInvalid)
+        }}
+        onOpenChange={(open) => {
+          onOpenChange(open)
+          if (open) return
+          setUrl('')
+          setName(null)
+          setInvalid(false)
+        }}
+      >
+        <Stack gap="4">
+          <Field name="name">
+            <FieldLabel>{recordDialogDocuments3Labels.name}</FieldLabel>
+            <Input
+              onChange={(event) => setName(event.target.value)}
+              placeholder={site ?? recordDialogDocuments3Labels.namePlaceholder}
+              value={name ?? page?.title ?? ''}
+            />
+          </Field>
+          <Field invalid={invalid} name="url">
+            <FieldLabel>{recordDialogDocuments3Labels.url}</FieldLabel>
+            <Input
+              inputMode="url"
+              onChange={(event) => {
+                setInvalid(false)
+                setUrl(event.target.value)
+              }}
+              placeholder={recordDialogDocuments3Labels.urlPlaceholder}
+              value={url}
+            />
+          </Field>
+          {page ? (
+            <Stack className="rounded-lg border p-3" direction="row" gap="3">
+              <img
+                alt=""
+                className="size-16 shrink-0 rounded-md object-cover"
+                src={page.imageUrl}
+              />
+              <Stack className="min-w-0 flex-1" gap="1" justify="center">
+                <Text render={<p />} size="sm" truncate weight="medium">
+                  {page.title}
+                </Text>
+                <Text
+                  className="line-clamp-2"
+                  foreground="muted"
+                  render={<p />}
+                  size="xs"
+                >
+                  {page.description}
+                </Text>
+                <Stack
+                  align="center"
+                  className="gap-1.5"
+                  direction="row"
+                  gap="0"
+                >
+                  <img alt="" className="size-3.5" src={page.faviconUrl} />
+                  <Text foreground="muted" size="xs" truncate>
+                    {page.site}
+                  </Text>
+                </Stack>
+              </Stack>
+            </Stack>
+          ) : null}
+        </Stack>
+      </RecordDialogForm>
+    )
+  },
+})

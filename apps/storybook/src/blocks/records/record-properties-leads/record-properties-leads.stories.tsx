@@ -1,39 +1,46 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
-import { RecordPropertiesLeads1 as RecordPropertiesLeads1Block } from '@tc96/blocks/records/record-properties'
+import { RecordProperties } from '@tc96/patterns'
+import { useState } from 'react'
 import { fn } from 'storybook/test'
-import { crmRecord } from '../record-single-crm/fixtures/record-single-crm-1.ts'
+import preview from '../../../../.storybook/preview'
 import { inRecordGroupCanvas } from '../shared/record-group-canvas.tsx'
-import { editable } from '../shared/record-properties-story.tsx'
-import { recordSingleCrm1Schemas } from '@tc96/blocks/records/record-single-crm/record-single-crm-1'
-import { withTexts } from '@tc96/core/texts'
-import { recordSingleCrm1Texts } from '@tc96/locales/pt-BR/blocks/records/record-single-crm'
-import { inReais } from '../../../config/in-reais.ts'
+import {
+  leadOptions,
+  leadSchema,
+  leadValue,
+} from './fixtures/record-properties-leads-1.ts'
 
-const recordSingleCrm1SchemasPtBr = inReais(
-  withTexts(recordSingleCrm1Schemas, recordSingleCrm1Texts),
-)
-
-const meta = {
-  argTypes: { icons: { control: false }, schema: { control: false } },
-  component: RecordPropertiesLeads1Block,
+/** The properties at the top of the page of a record, a label and a value each, edited in place. */
+const meta = preview.meta({
+  component: RecordProperties,
   decorators: [inRecordGroupCanvas],
-  parameters: { layout: 'padded' },
+  parameters: {
+    controls: { include: ['readOnly', 'variant'] },
+    layout: 'padded',
+  },
   title: 'Blocks/Records/Record Properties',
-} satisfies Meta<typeof RecordPropertiesLeads1Block>
+})
 
-export default meta
-
-type Story = StoryObj<typeof meta>
-
-export const RecordPropertiesLeads1: Story = {
+/** For the properties of a lead, with its stage, its owner and where it came from. */
+export const RecordPropertiesLeads1 = meta.story({
   args: {
     ariaLabel: 'Propriedades do lead',
-    locale: 'pt-BR',
     onValueChange: fn(),
-    options: crmRecord.propertyOptions,
-    schema: recordSingleCrm1SchemasPtBr.properties,
-    value: crmRecord.properties,
+    options: leadOptions,
+    schema: leadSchema,
+    value: leadValue,
   },
   name: 'RecordPropertiesLeads1',
-  render: editable(RecordPropertiesLeads1Block),
-}
+  render: function Render({ onValueChange, ...args }) {
+    const [value, setValue] = useState(args.value)
+    return (
+      <RecordProperties
+        {...args}
+        onValueChange={(next, details) => {
+          setValue(next)
+          onValueChange?.(next, details)
+        }}
+        value={value}
+      />
+    )
+  },
+})
