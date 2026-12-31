@@ -97,7 +97,7 @@ The `blocks` alias only needs to resolve when you install a block. When `helpers
 
 ## Blocks
 
-158 blocks, delivered in two ways.
+152 blocks, delivered in two ways.
 
 ### From the package
 
@@ -183,15 +183,9 @@ Import them by kind, whatever the subject: `import { RecordDialogFinance8, Recor
 - `record-single-legal-1` Lawsuit Page · `record-single-legal-2` Case Page
 - `record-single-task-1` Task Page
 
-### Dashboards (8)
+### Dashboards (2)
 
-- `agent-dashboard-1` Agent Analytics Dashboard
-- `crm-dashboard-1` CRM Summary Dashboard
 - `finance-dashboard-1` Finance Dashboard · `finance-dashboard-2` Personal Finance Report Dashboard
-- `fulfillment-dashboard-1` Fulfillment Exceptions Dashboard
-- `legal-dashboard-1` Legal Workload Dashboard
-- `revenue-dashboard-1` Retail Revenue Dashboard
-- `team-dashboard-1` Crew Coverage Dashboard
 
 ### Widgets (31)
 

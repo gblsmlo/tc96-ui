@@ -299,29 +299,19 @@ Blocks:
 
 Story e entrega:
 
-- [ ] Reescrever as stories como composição, com textos de `@tc96/locales`
-- [ ] 2 publicados ficam até o app trocar (`finance-dashboard`); os outros 6 saem nesta revisão
-- [ ] Testes que renderizam, a apagar: `dashboards/crm-dashboard/crm-dashboard.test.tsx`, `dashboards/finance-dashboard/finance-dashboard.test.tsx`, `dashboards/fulfillment-dashboard/fulfillment-dashboard.test.tsx`, `dashboards/legal-dashboard/legal-dashboard.test.tsx`, `dashboards/revenue-dashboard/revenue-dashboard.test.tsx`, `dashboards/team-dashboard/team-dashboard.test.tsx`
-
-Regra de negócio:
-
-- [ ] `revenue-dashboard-1` soma as vendas por canal: [revenue-dashboard-1.tsx:114](../../packages/blocks/src/dashboards/revenue-dashboard/revenue-dashboard-1/revenue-dashboard-1.tsx#L114)
-- [ ] `agent-dashboard-1` soma as execuções para o resumo do gráfico: [agent-dashboard-1.tsx:249](../../packages/blocks/src/dashboards/agent-dashboard/agent-dashboard-1/agent-dashboard-1.tsx#L249)
+- [x] Três stories novas, aprovadas pelo dono em 2026-12-31: `Dashboard1` (escritório de advocacia), `Dashboard2` (dinheiro do escritório) e `Dashboard3` (dinheiro da casa)
+- [x] `agent`, `crm`, `fulfillment`, `legal`, `revenue` e `team-dashboard-1` apagados, com stories, textos e testes, a pedido do dono (2026-12-31)
+- [ ] 2 publicados ficam até o app trocar (`finance-dashboard`)
+- [ ] Teste que renderiza, a apagar com os blocks: `dashboards/finance-dashboard/finance-dashboard.test.tsx`
 
 A decidir ou saber antes:
 
-- [ ] A grade de indicadores e a de gráficos são escritas à mão em quase todos: candidatas a uma peça só em `dashboards/shared` ou no pattern.
+- [x] A grade de indicadores e a de gráficos eram escritas à mão em quase todos: a peça é o `PageFrameGrid`, de 6 colunas, no pattern `page`.
 
 Blocks:
 
-- [ ] `agent-dashboard-1`: 12 marcações, 3 quebras
-- [ ] `crm-dashboard-1`: 8 marcações, 3 quebras
 - [ ] `finance-dashboard-1`: 29 marcações, 2 ajustes, 6 quebras
 - [ ] `finance-dashboard-2`: 18 marcações, 4 quebras
-- [ ] `fulfillment-dashboard-1`: 4 marcações, 1 ajuste, 3 quebras
-- [ ] `legal-dashboard-1`: 7 marcações, 3 quebras
-- [ ] `revenue-dashboard-1`: 5 marcações, 1 ajuste, 3 quebras
-- [ ] `team-dashboard-1`: 17 marcações, 3 quebras
 - [ ] pasta `dashboards/shared`: 20 marcações, 1 quebra
 
 ## 6. Data: Finance
