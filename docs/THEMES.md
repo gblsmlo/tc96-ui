@@ -10,7 +10,7 @@ A theme, or preset, gives every token of [TOKENS.md](TOKENS.md) a value for ligh
 |---|---|---|
 | Default | twincan | the tc96 design system: a stone primary over the stone recipe, an off-white page with white cards and a darker sidebar in light, and earthy chart colors; every other preset falls back to it |
 | Product | finple, finple-lime, finple-forest, finple-lagoon, finple-ocean, finple-plum | family finance, one tone each: Figtree, the same radius and shadows, red and amber kept for warnings; each defines every token |
-| Product | lemind | the Lemind app for law firms: a brown primary in light and a cream one in dark, over softer stone tones that set the sidebar, the page and the card apart in both modes |
+| Product | lemind | the Lemind app for law firms: a ruby primary in light and a petal one in dark, over wine-tinted tones that set the sidebar, the page and the card apart in both modes |
 | Grays | neutral, slate, stone, zinc | the Tailwind gray of the same name, on the design system core |
 | References | 42 presets | tweakcn themes, kept as references |
 
