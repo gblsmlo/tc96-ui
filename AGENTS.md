@@ -35,6 +35,7 @@ Interface, in every layer (owner, 2026-12-28; the rule is this line):
 - Install: `bun install`
 - Storybook: `bun run storybook` · React Native Storybook, on a phone: `bun run storybook:native` · Docs site: `bun run docs:dev`
 - Scoped tests: `bun run test:scope <pattern>`, or the script of the layer: `test:helpers`, `test:primitives`, `test:patterns`, `test:blocks`, `test:themes`, `test:registry`, `test:native` (Jest)
+- Story tests of what the branch changed, as CI runs them: `bun run stories:affected` (`--list` only names the folders)
 - Typecheck: `bun run typecheck`, and `bun run native:typecheck` for React Native · Core without DOM: `bun run core:check`
 - Static checks: `bun run ci:static` · Full gate: `bun run check` (slow; CI runs its parts across `.github/workflows/`)
 - Consumer tests: `bun run test:consumer:registry`, `bun run test:consumer:ssr`

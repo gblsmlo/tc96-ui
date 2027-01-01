@@ -2,11 +2,27 @@
 
 import { Meter as MeterPrimitive } from '@base-ui/react/meter'
 import type React from 'react'
+import { createContext, useContext } from 'react'
 import { cn } from '@tc96/utils'
 
-type MeterVariant = 'default' | 'motion'
+type MeterVariant = 'default' | 'motion' | 'segmented'
 type MeterMotionType = 'shimmer' | 'sweep' | 'glow' | 'stripes'
+type MeterSize = 'default' | 'sm'
 type MeterTextVariant = 'default' | 'caption'
+type MeterTone = 'primary' | 'success' | 'destructive'
+
+const MeterRatioContext = createContext(0)
+
+const trackSizeClasses: Record<MeterSize, string> = {
+  default: 'h-2',
+  sm: 'h-1.5',
+}
+
+const toneClasses: Record<MeterTone, string> = {
+  primary: 'bg-primary',
+  success: 'bg-success',
+  destructive: 'bg-destructive',
+}
 
 const labelClasses: Record<MeterTextVariant, string> = {
   default: 'font-medium text-foreground text-sm',
@@ -68,8 +84,8 @@ const overlays = {
  * With no children it renders a `MeterTrack` holding a `MeterIndicator`; children replace that default, so compose `MeterLabel`, `MeterValue` and the track yourself, with `MeterFooter` to put the label and value below the track.
  * `value` is clamped to `[min, max]`, also for `getAriaValueText` and the children of `MeterValue`.
  * Name it with `MeterLabel` or `aria-label`; the value text is announced through `aria-valuetext`.
- * `variant` and `motionType` set the default indicator; with children, set them on `MeterIndicator`.
- * `percent` writes the share of the range on the default bar, `inside` the fill or at its `tip`; children replace it.
+ * `variant`, `motionType`, `segments` and `tone` set the default indicator, and `size` the default track; with children, set them on `MeterIndicator` and `MeterTrack`.
+ * `percent` writes the share of the range on the default bar, `inside` the fill or at its `tip`; children replace it, and `variant="segmented"` ignores it. It has a height of its own, so `size` does not change a bar with the share `inside`.
  */
 export function Meter({
   className,
@@ -79,14 +95,21 @@ export function Meter({
   value,
   motionType,
   percent,
+  segments,
+  size,
+  tone,
   variant = 'default',
   ...props
 }: MeterPrimitive.Root.Props & {
   motionType?: MeterMotionType
   percent?: 'inside' | 'tip'
+  segments?: number
+  size?: MeterSize
+  tone?: MeterTone
   variant?: MeterVariant
 }): React.ReactElement {
   const clamped = Math.min(Math.max(value, min), max)
+  const ratio = max > min ? (clamped - min) / (max - min) : 0
 
   return (
     <MeterPrimitive.Root
@@ -96,16 +119,19 @@ export function Meter({
       value={clamped}
       {...props}
     >
-      {children ?? (
-        <DefaultBar
-          motionType={motionType}
-          percent={percent}
-          share={
-            max > min ? Math.round(((clamped - min) / (max - min)) * 100) : 0
-          }
-          variant={variant}
-        />
-      )}
+      <MeterRatioContext value={ratio}>
+        {children ?? (
+          <DefaultBar
+            motionType={motionType}
+            percent={variant === 'segmented' ? undefined : percent}
+            segments={segments}
+            share={Math.round(ratio * 100)}
+            size={size}
+            tone={tone}
+            variant={variant}
+          />
+        )}
+      </MeterRatioContext>
     </MeterPrimitive.Root>
   )
 }
@@ -113,12 +139,18 @@ export function Meter({
 function DefaultBar({
   motionType,
   percent,
+  segments,
   share,
+  size,
+  tone,
   variant,
 }: Readonly<{
   motionType?: MeterMotionType
   percent?: 'inside' | 'tip'
+  segments?: number
   share: number
+  size?: MeterSize
+  tone?: MeterTone
   variant: MeterVariant
 }>): React.ReactElement {
   if (percent === 'inside')
@@ -128,6 +160,7 @@ function DefaultBar({
           className="flex items-center justify-end pe-2"
           variant={variant}
           motionType={motionType}
+          tone={tone}
         >
           <span
             aria-hidden="true"
@@ -143,8 +176,12 @@ function DefaultBar({
   if (percent === 'tip')
     return (
       <div className="relative flex h-5 items-center">
-        <MeterTrack>
-          <MeterIndicator motionType={motionType} variant={variant} />
+        <MeterTrack size={size}>
+          <MeterIndicator
+            motionType={motionType}
+            tone={tone}
+            variant={variant}
+          />
         </MeterTrack>
         <span
           aria-hidden="true"
@@ -160,8 +197,13 @@ function DefaultBar({
     )
 
   return (
-    <MeterTrack>
-      <MeterIndicator motionType={motionType} variant={variant} />
+    <MeterTrack size={size}>
+      <MeterIndicator
+        motionType={motionType}
+        segments={segments}
+        tone={tone}
+        variant={variant}
+      />
     </MeterTrack>
   )
 }
@@ -184,15 +226,17 @@ export function MeterLabel({
   )
 }
 
-/** The full-range bar, 8px high and fully rounded with `bg-input`; holds the `MeterIndicator`. */
+/** The full-range bar, 8px high (6px with `size="sm"`) and fully rounded with `bg-input`; holds the `MeterIndicator`. Around a segmented indicator it drops its own background, so the gaps show. */
 export function MeterTrack({
   className,
+  size = 'default',
   ...props
-}: MeterPrimitive.Track.Props): React.ReactElement {
+}: MeterPrimitive.Track.Props & { size?: MeterSize }): React.ReactElement {
   return (
     <MeterPrimitive.Track
       className={cn(
-        'block h-2 w-full overflow-hidden rounded-full bg-input',
+        'block w-full overflow-hidden rounded-full bg-input has-data-[variant=segmented]:rounded-none has-data-[variant=segmented]:bg-transparent',
+        trackSizeClasses[size],
         className,
       )}
       data-slot="meter-track"
@@ -202,19 +246,52 @@ export function MeterTrack({
 }
 
 /**
- * The filled part of the track, as wide as the share of the range, in `bg-primary`.
- * With `variant="motion"` it grows from zero to the value and moves as `motionType` says: `shimmer` (the default, a wide band of shade), `sweep` (one narrow band), `glow` (the tip lights up) or `stripes`. The track never moves, and under `prefers-reduced-motion` the fill stands still.
+ * The filled part of the track, as wide as the share of the range, in the color of `tone`, `primary` by default.
+ * With `variant="motion"` it grows from zero to the value and moves as `motionType` says: `shimmer` (the default, a wide band of shade), `sweep` (one narrow band), `glow` (the tip lights up) or `stripes`. The motion is always in `primary`, the track never moves, and under `prefers-reduced-motion` the fill stands still.
+ * With `variant="segmented"` it splits the track into `segments` equal steps and fills the nearest whole number of them. For a process with named steps, pass the same number to `segments` and to the `max` of the `Meter`. `className` goes to the filled steps, and `children` are not drawn.
  */
 export function MeterIndicator({
   children,
   className,
   motionType = 'shimmer',
+  segments = 10,
+  tone = 'primary',
   variant = 'default',
   ...props
 }: MeterPrimitive.Indicator.Props & {
   motionType?: MeterMotionType
+  segments?: number
+  tone?: MeterTone
   variant?: MeterVariant
 }): React.ReactElement {
+  const ratio = useContext(MeterRatioContext)
+
+  if (variant === 'segmented') {
+    const filled = Math.round(ratio * segments)
+
+    return (
+      <MeterPrimitive.Indicator
+        className="flex min-w-full gap-1"
+        data-slot="meter-indicator"
+        data-variant={variant}
+        {...props}
+      >
+        {Array.from({ length: segments }, (_, segment) => (
+          <span
+            aria-hidden="true"
+            className={cn(
+              'h-full flex-1 rounded-full',
+              segment < filled ? [toneClasses[tone], className] : 'bg-input',
+            )}
+            data-filled={segment < filled}
+            data-slot="meter-segment"
+            key={segment}
+          />
+        ))}
+      </MeterPrimitive.Indicator>
+    )
+  }
+
   const moving = variant === 'motion'
   const overlay =
     moving && motionType !== 'shimmer' ? overlays[motionType] : undefined
@@ -222,7 +299,8 @@ export function MeterIndicator({
   return (
     <MeterPrimitive.Indicator
       className={cn(
-        'rounded-full bg-primary transition-[width] duration-slow',
+        'rounded-full transition-[width] duration-slow',
+        toneClasses[moving ? 'primary' : tone],
         moving && 'starting:w-0! motion-reduce:transition-none',
         moving &&
           motionType === 'shimmer' &&

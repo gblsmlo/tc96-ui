@@ -29,7 +29,7 @@ const meta = preview.meta({
 export const KpiWidget1 = meta.story({
   args: {
     children: (
-      <Stack render={<ul aria-label={kpiWidget1Labels.title} />}>
+      <Stack gap="0" render={<ul aria-label={kpiWidget1Labels.title} />}>
         {metrics.map((metric) => (
           <List
             actions={
@@ -52,17 +52,18 @@ export const KpiWidget1 = meta.story({
             key={metric.id}
             render={<li />}
             title={metric.name}
+            variant="grouped"
           />
         ))}
       </Stack>
     ),
     labels: kpiWidget1Labels,
     skeleton: (
-      <Stack>
+      <Stack className="divide-y rounded-lg border" gap="0">
         {['a', 'b', 'c', 'd'].map((id) => (
           <Stack
             align="center"
-            className="rounded-lg border px-3 py-3"
+            className="px-3 py-3"
             direction="row"
             gap="3"
             key={id}

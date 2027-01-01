@@ -1,8 +1,9 @@
 import { List } from '@tc96/patterns'
 import { Checkbox } from '@tc96/primitives/checkbox'
+import { Radio, RadioGroup } from '@tc96/primitives/radio-group'
 import { expect } from 'storybook/test'
 import preview from '../../../.storybook/preview'
-import { ListCanvas, listControls } from './list-fixtures.tsx'
+import { ListCanvas, listControls, reports } from './list-fixtures.tsx'
 import { listArgs } from './list-harness.tsx'
 
 const meta = preview.meta({
@@ -77,4 +78,70 @@ export const LeadingControlSitsBeforeTheIcon = meta.story({
       box(icon as Element).left,
     )
   },
+})
+
+const expectOneFrame = async (group: Element) => {
+  const rows = [...group.querySelectorAll('[data-slot="list"]')]
+  const radius = getComputedStyle(rows[0] as Element).borderTopLeftRadius
+
+  await expect(rows).toHaveLength(reports.length)
+  await expect(Number.parseFloat(radius)).toBeGreaterThan(0)
+  for (const [index, row] of rows.entries()) {
+    const first = index === 0
+    const last = index === rows.length - 1
+    const previous = rows[index - 1]
+
+    if (previous) await expect(box(row).top).toBeCloseTo(box(previous).bottom)
+    await expect(row).toHaveStyle({
+      borderBottomLeftRadius: last ? radius : '0px',
+      borderBottomRightRadius: last ? radius : '0px',
+      borderBottomWidth: '1px',
+      borderLeftWidth: '1px',
+      borderRightWidth: '1px',
+      borderTopLeftRadius: first ? radius : '0px',
+      borderTopRightRadius: first ? radius : '0px',
+      borderTopWidth: first ? '1px' : '0px',
+    })
+  }
+}
+
+export const GroupedItemsShareOneFrame = meta.story({
+  args: { actions: undefined, variant: 'grouped' },
+  play: async ({ canvas }) => {
+    await expectOneFrame(canvas.getByRole('list', { name: 'Reports' }))
+  },
+  render: (args) => (
+    <ul aria-label="Reports">
+      {reports.map(({ title }) => (
+        <List {...args} key={title} render={<li />} title={title} />
+      ))}
+    </ul>
+  ),
+})
+
+export const GroupedChoicesShareOneFrame = meta.story({
+  args: { variant: 'grouped' },
+  play: async ({ canvas }) => {
+    await expectOneFrame(canvas.getByRole('radiogroup', { name: 'Reports' }))
+  },
+  render: (args) => (
+    <RadioGroup
+      aria-label="Reports"
+      className="gap-0"
+      defaultValue="Sales forecast"
+    >
+      {reports.map(({ title }) => (
+        <List
+          {...args}
+          actions={<Radio value={title} />}
+          key={title}
+          render={(props) => (
+            // oxlint-disable-next-line jsx-a11y/label-has-associated-control -- the Radio in actions is the control
+            <label {...props} />
+          )}
+          title={title}
+        />
+      ))}
+    </RadioGroup>
+  ),
 })

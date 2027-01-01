@@ -41,6 +41,7 @@
     "storybook:build": "bun run --cwd apps/storybook build",
     "storybook:typecheck": "bun run --cwd apps/storybook typecheck",
     "storybook:lint": "bun run --cwd apps/storybook lint:ci",
+    "stories:affected": "bun scripts/affected-stories.ts",
     "story:source": "bun scripts/story-source.ts",
     "assembly:prompt": "bun scripts/assembly-prompt.ts",
     "docs:build": "bun run --cwd apps/docs build",

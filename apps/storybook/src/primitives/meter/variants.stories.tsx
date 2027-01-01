@@ -35,3 +35,9 @@ export const Stripes = meta.story({
     <LabeledMeter {...args} variant="motion" motionType="stripes" />
   ),
 })
+
+/** For a process read as a number of steps, with one piece of the bar per step. */
+export const Segmented = meta.story({
+  args: { max: 5, value: 3 },
+  render: (args) => <LabeledMeter {...args} segments={5} variant="segmented" />,
+})

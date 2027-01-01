@@ -3,9 +3,11 @@ import type { ReactNode } from 'react'
 
 /**
  * Row looks: `outline` draws its own border and radius; `plain` draws none,
- * for a list that draws the border and the dividers.
+ * for a list that draws the border and the dividers; `grouped` joins the rows
+ * of one parent in one frame with a line between them, and needs a parent with
+ * no gap. In a `ul`, each row is the item: `render={<li />}`.
  */
-export const listVariants = ['outline', 'plain'] as const
+export const listVariants = ['outline', 'plain', 'grouped'] as const
 
 export type ListVariant = (typeof listVariants)[number]
 

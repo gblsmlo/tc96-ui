@@ -76,6 +76,7 @@ mindmap
       Categorias
         Application
         Auth
+        Emails
         Settings
         Records
         Widgets

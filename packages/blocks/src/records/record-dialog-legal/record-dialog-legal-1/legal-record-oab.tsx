@@ -242,39 +242,36 @@ export function LegalRecordOab({
                 {text.lawyersSubtitle}
               </Text>
             </div>
-            <div className="overflow-hidden rounded-lg border">
-              <RadioGroup
-                aria-labelledby={titleId}
-                className="gap-0"
-                disabled={loading}
-                onValueChange={(next) => setLawyerId(String(next))}
-                value={lawyerId ?? ''}
-              >
-                {lawyers.map((item) => (
-                  <List
-                    className="not-last:border-b has-data-checked:bg-muted/50 has-focus-visible:ring-inset"
-                    description={text.lawyerOab(item.oabNumber, item.uf)}
-                    key={item.id}
-                    leading={<Radio id={item.id} value={item.id} />}
-                    media={
-                      <Avatar aria-hidden>
-                        {item.avatarUrl ? (
-                          <AvatarImage alt="" src={item.avatarUrl} />
-                        ) : null}
-                        <AvatarFallback>{initials(item.name)}</AvatarFallback>
-                      </Avatar>
-                    }
-                    render={({ children, ...props }) => (
-                      <label {...props} htmlFor={item.id}>
-                        {children}
-                      </label>
-                    )}
-                    title={item.name}
-                    variant="plain"
-                  />
-                ))}
-              </RadioGroup>
-            </div>
+            <RadioGroup
+              aria-labelledby={titleId}
+              className="gap-0"
+              disabled={loading}
+              onValueChange={(next) => setLawyerId(String(next))}
+              value={lawyerId ?? ''}
+            >
+              {lawyers.map((item) => (
+                <List
+                  description={text.lawyerOab(item.oabNumber, item.uf)}
+                  key={item.id}
+                  leading={<Radio id={item.id} value={item.id} />}
+                  media={
+                    <Avatar aria-hidden>
+                      {item.avatarUrl ? (
+                        <AvatarImage alt="" src={item.avatarUrl} />
+                      ) : null}
+                      <AvatarFallback>{initials(item.name)}</AvatarFallback>
+                    </Avatar>
+                  }
+                  render={({ children, ...props }) => (
+                    <label {...props} htmlFor={item.id}>
+                      {children}
+                    </label>
+                  )}
+                  title={item.name}
+                  variant="grouped"
+                />
+              ))}
+            </RadioGroup>
           </div>
         )}
         {loading ? (

@@ -6,6 +6,8 @@ export const listRootVariants = cva(
     defaultVariants: { variant: 'outline' },
     variants: {
       variant: {
+        grouped:
+          'rounded-lg border focus-visible:ring-inset not-first:rounded-t-none not-first:border-t-0 not-last:rounded-b-none [label&]:has-data-checked:bg-muted/50',
         outline: 'rounded-lg border [label&]:has-data-checked:border-primary',
         plain: '',
       },

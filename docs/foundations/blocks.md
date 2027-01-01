@@ -76,9 +76,9 @@ A name is a group and a number: `Tasks2`, `RecordDialogTasks1`.
   belongs to the group `record-dialog-tasks`. The catalog sidebar shows the group
   in full words, in the same singular or plural: `Content Editor`. An acronym
   counts as a word: `CRM` is `crm`. A `settings-<subject>`, a
-  `<subject>-dashboard`, a `<subject>-summary` and a `<subject>-widget` group
+  `<subject>-dashboard`, a `<subject>-summary`, a `<subject>-widget` and a `<subject>-email` group
   show only the subject, `Settings / Account`, `Dashboards / Finance`,
-  `Summary / Finance` and `Widgets / Finance`, and the story below keeps the full
+  `Summary / Finance`, `Widgets / Finance` and `Emails / Task`, and the story below keeps the full
   name, `FinanceWidget1`. The groups of a record show only what they are: every
   `record-group-<subject>` is on `Records / Record Group`, every
   `record-properties-<subject>` on `Records / Record Properties`, every
@@ -183,7 +183,9 @@ A name is a group and a number: `Tasks2`, `RecordDialogTasks1`.
   the meaning of the page (`section`, `ul`, `dl`), with the classes that place its
   children. A story uses the piece of the library for everything that has one, a loose
   text included, and takes its texts from `packages/locales`. A look two groups draw
-  follows `BLOCK-19`.
+  follows `BLOCK-19`. An e-mail is the exception: a mail client reads no stylesheet of the
+  library and no CSS variable, so its story mounts the parts of React Email, with the
+  colors of the theme written as hex.
 
 ## 6. What the consumer changes
 
@@ -240,6 +242,8 @@ copy belongs to the consumer.
 
 By ADR 0047, `BLOCK-23` lets a story of `marketing/hero` mount the `Navbar` above its
 section (owner, 2026-12-31).
+`BLOCK-31` says how an e-mail is drawn: with React Email. `BLOCK-05` also shortens
+`<subject>-email`, by the new category Emails (owner, 2026-12-31).
 
 ### 3.0.0
 

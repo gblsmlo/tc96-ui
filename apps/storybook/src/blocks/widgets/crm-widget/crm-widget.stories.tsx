@@ -38,6 +38,7 @@ import {
   MenuSeparator,
   MenuTrigger,
 } from '@tc96/primitives/menu'
+import { Meter } from '@tc96/primitives/meter'
 import { Skeleton } from '@tc96/primitives/skeleton'
 import { Stack } from '@tc96/primitives/stack'
 import { Text } from '@tc96/primitives/text'
@@ -730,21 +731,18 @@ export const CrmWidget9 = meta.story({
               {crmWidget9Labels.position(current + 1, stages.length)}
             </Text>
           </Stack>
-          <Stack
-            direction="row"
-            gap="1"
-            render={<ol aria-label={crmWidget9Labels.stages} />}
-          >
-            {stages.map((stage, index) => (
-              <li
-                aria-current={index === current ? 'step' : undefined}
-                className={`h-1.5 flex-1 rounded-full ${index > current ? 'bg-input' : won ? 'bg-success' : 'bg-primary'}`}
-                key={stage}
-              >
-                <span className="sr-only">{stage}</span>
-              </li>
-            ))}
-          </Stack>
+          <Meter
+            aria-label={crmWidget9Labels.stages}
+            getAriaValueText={() =>
+              crmWidget9Labels.position(current + 1, stages.length)
+            }
+            max={stages.length}
+            segments={stages.length}
+            size="sm"
+            tone={won ? 'success' : 'primary'}
+            value={current + 1}
+            variant="segmented"
+          />
         </Stack>
         <StatList align="center" stats={stageStats} variant="muted" />
         {won ? null : next ? (

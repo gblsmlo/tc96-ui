@@ -1,0 +1,112 @@
+name: Stories
+
+# The stories a pull request changes, in the light theme. Both themes and every story run in storybook.yml, on a release
+# branch. Apart from that file because its `labeled` trigger would cancel a run in progress here and replace it with none.
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: stories-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  select:
+    if: ${{ !startsWith(github.head_ref, 'chore/release-') }}
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 5
+    outputs:
+      filters: ${{ steps.select.outputs.filters }}
+      matrix: ${{ steps.select.outputs.matrix }}
+      shards: ${{ steps.select.outputs.shards }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.5.0
+
+      - uses: actions/cache@v4
+        with:
+          path: ~/.bun/install/cache
+          key: bun-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('bun.lock') }}
+          restore-keys: bun-${{ runner.os }}-${{ runner.arch }}-
+
+      - run: bun install --frozen-lockfile
+
+      - run: bun test --isolate scripts/affected-stories.test.ts
+
+      - id: select
+        env:
+          BASE: origin/${{ github.base_ref }}
+        run: |
+          bun run stories:affected --base="$BASE" --list
+          selection=$(bun run --silent stories:affected --base="$BASE" --json)
+          {
+            echo "filters=$(jq -r '.filters | join(" ")' <<< "$selection")"
+            echo "matrix=$(jq -c '[range(1; .shards + 1)]' <<< "$selection")"
+            echo "shards=$(jq -r '.shards' <<< "$selection")"
+          } >> "$GITHUB_OUTPUT"
+
+  play:
+    needs: select
+    if: needs.select.outputs.shards != '0'
+    name: stories (${{ matrix.shard }}/${{ needs.select.outputs.shards }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON(needs.select.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.5.0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - uses: actions/cache@v4
+        with:
+          path: ~/.bun/install/cache
+          key: bun-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('bun.lock') }}
+          restore-keys: bun-${{ runner.os }}-${{ runner.arch }}-
+
+      - run: bun install --frozen-lockfile
+
+      - name: Read the Playwright version
+        id: playwright
+        run: echo "version=$(bunx playwright --version | awk '{print $2}')" >> "$GITHUB_OUTPUT"
+        working-directory: apps/storybook
+
+      - id: playwright-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ runner.arch }}-${{ steps.playwright.outputs.version }}
+
+      - run: bunx playwright install --with-deps --only-shell chromium
+        working-directory: apps/storybook
+
+      - env:
+          FILTERS: ${{ needs.select.outputs.filters }}
+          SHARD: ${{ matrix.shard }}/${{ needs.select.outputs.shards }}
+        # Unquoted on purpose: one argument per story folder, and a folder name has no space.
+        run: bun run test --project=storybook --shard="$SHARD" $FILTERS
+        working-directory: apps/storybook
+
+  stories-ok:
+    if: always()
+    needs: [select, play]
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 2
+    steps:
+      - if: ${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') }}
+        run: exit 1

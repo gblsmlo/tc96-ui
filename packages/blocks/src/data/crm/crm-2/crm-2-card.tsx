@@ -2,7 +2,7 @@
 
 import {
   ChatCircleIcon,
-  FileTextIcon,
+  NotepadIcon,
   type Icon,
   ListChecksIcon,
 } from '@phosphor-icons/react'
@@ -32,14 +32,14 @@ export const useOnCrmCard = () => useContext(OnCardContext)
 export interface CrmKanbanCardTexts {
   readonly comments: string
   readonly createComment: string
-  readonly createDocument: string
+  readonly createNote: string
   readonly createTask: string
-  readonly documents: string
   readonly noOwner: string
+  readonly notes: string
   readonly owner: string
   readonly tasks: string
   readonly viewComments: string
-  readonly viewDocuments: string
+  readonly viewNotes: string
   readonly viewTasks: string
 }
 
@@ -59,11 +59,11 @@ const relatedItems = [
     view: 'viewComments',
   },
   {
-    create: 'createDocument',
-    icon: FileTextIcon,
-    kind: 'document',
-    label: 'documents',
-    view: 'viewDocuments',
+    create: 'createNote',
+    icon: NotepadIcon,
+    kind: 'note',
+    label: 'notes',
+    view: 'viewNotes',
   },
 ] as const satisfies readonly {
   create: keyof CrmKanbanCardTexts
@@ -94,7 +94,7 @@ export interface CrmKanbanCardProps {
   readonly title: string
 }
 
-/** The kanban card of a lead: the title that opens it, its summary, the row menu, the fields, the counts of its tasks, comments and documents, each with a menu, and the avatar of its owner. */
+/** The kanban card of a lead: the title that opens it, its summary, the row menu, the fields, the counts of its tasks, comments and notes, each with a menu, and the avatar of its owner. */
 export function CrmKanbanCard({
   fields,
   onCreateRelated,

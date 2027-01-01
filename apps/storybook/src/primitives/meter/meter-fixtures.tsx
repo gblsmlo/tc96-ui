@@ -21,6 +21,7 @@ export const MeterCanvas: Decorator = (Story) => (
 
 export const LabeledMeter = ({
   motionType,
+  segments,
   valueText,
   variant,
   ...props
@@ -33,7 +34,11 @@ export const LabeledMeter = ({
       <MeterValue className="ms-auto">{valueText}</MeterValue>
     </div>
     <MeterTrack>
-      <MeterIndicator motionType={motionType} variant={variant} />
+      <MeterIndicator
+        motionType={motionType}
+        segments={segments}
+        variant={variant}
+      />
     </MeterTrack>
   </Meter>
 )
