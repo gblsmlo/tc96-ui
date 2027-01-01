@@ -87,6 +87,7 @@ Where each runs:
 - `.github/workflows/tooling.yml`, job `static`, on every pull request: `ui-registry:check`, `vocabulary:check`, `dates:check`, `motion:check`, `domains:check`, `blocks:check`, `skills:check`, `core:check`, `typecheck`, `native:typecheck`, `format:check`, `lint:ci`, `storybook:typecheck`, `storybook:lint`, `build`, `ui:build` and `public-api:check`. Job `package`: `test:consumer:package`, `test:consumer:native` and `ui:pack:check`.
 - `.github/workflows/tooling.yml`, job `release`, on a `chore/release-*` branch or by hand: `build`, `test:consumer:registry`, `test:consumer:ssr`, `bench:views` and `pack:check`.
 - `.github/workflows/unit.yml`, every pull request: `test:helpers`, `test:primitives`, `test:patterns`, `test:blocks`, `test:registry` and `test:native`. `test:themes` is not in it.
+- `.github/workflows/stories.yml`, every pull request: the story tests of the folders the change reaches, in the light theme. `scripts/affected-stories.ts` picks them from the runtime imports between folders.
 - `.github/workflows/storybook.yml`: the story tests and the Storybook and docs builds, only on a `chore/release-*` branch or by hand.
 - `.github/workflows/publish.yml`, on a push to `main` that changes `packages/ui/package.json` or by hand: the publish gates of both packages (`typecheck`, `test`, `public-api:check`, `test:consumer:package`, `pack:check` and `ui:pack:check`).
 - `themes:check` runs in the pre-push hook, and in no workflow.
