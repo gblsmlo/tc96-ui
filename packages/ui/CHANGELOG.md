@@ -1,5 +1,26 @@
 # @tc96/ui
 
+## 0.50.0
+
+### Minor Changes
+
+- fb72027: A dashboard is composed on six columns, and six dashboards left the catalog.
+  
+  - `PageFrameGrid` and `PageFrameGridItem` lay the content of a `PageFrame` on six columns, such as `span={4}` beside `span={2}`. The last two columns never go below the width of the side panel.
+  - The stories `Dashboard1`, `Dashboard2` and `Dashboard3`, under `Blocks/Dashboards`, show a whole page with `AppShell`, a summary and widgets.
+  - `FinanceWidget19` has the header of `Calendar1`: the buttons that change the month, the month as the title and the total, then `filter` and the `actions` menu. `title` is no longer drawn: it names the card for a screen reader. A month with no bill keeps its days, and `transactions` marks what was spent besides the bills and adds it to the totals.
+  
+  Change in your code:
+  
+  - `tc96 add` no longer installs `agent-dashboard-1`, `crm-dashboard-1`, `fulfillment-dashboard-1`, `legal-dashboard-1`, `revenue-dashboard-1` and `team-dashboard-1`, and their texts, such as `crmDashboard1Labels`, left `@tc96/ui/locales/pt-BR/blocks/dashboards`. A copy you have keeps working once its texts are in the app.
+- 43557cb: `Hero3` and `Hero4` are new stories under `Blocks/Marketing/Hero`: a centered message over dots that light up under the pointer, and a centered message with the screen of the product below. `Hero1` and `Hero2` have a new layout, and the four show the `Navbar` above the section. The texts of the bar are `heroNavbarLabels`, in `@tc96/ui/locales/pt-BR/blocks/marketing`.
+- fb5418c: The `lemind` theme takes a brass primary in both modes, in place of the brown and the cream. No other token changes.
+
+### Patch Changes
+
+- 43557cb: `Button` with `variant="outline"`, `"secondary"` or `"destructive-outline"` has a solid fill, so a pattern or an image behind it no longer shows through. The tint of each variant is drawn over that fill, so its tone can change slightly on some surfaces. `ghost` and `link` stay transparent.
+- 43557cb: A submenu of `NavbarLinks` with one group of links is 18rem wide, where it took the width of two columns. With two groups or more it does not change.
+
 ## 0.49.0
 
 ### Minor Changes
