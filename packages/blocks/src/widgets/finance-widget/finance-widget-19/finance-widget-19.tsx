@@ -9,17 +9,16 @@ import { ChartLegend } from '@tc96/patterns/charts/chart-legend'
 import { Amount } from '@tc96/patterns/widgets/shared/amount'
 import { Widget } from '@tc96/patterns/widgets/shared/widget'
 import { widgetValueClassName } from '@tc96/patterns/widgets/shared/widget-scale'
+import { Text } from '@tc96/primitives/text'
 import { cn } from '@tc96/utils'
 import { type ReactElement, useId } from 'react'
 import { monthGrid } from '../shared/month'
 import {
-  MonthName,
-  MonthNav,
+  MonthHeading,
   MonthSkeleton,
-  MonthTitle,
   MonthWeekdays,
 } from '../shared/month-parts'
-import { FinanceWidget19Day } from './finance-widget-19-day'
+import { FinanceWidget19Day, transactionColor } from './finance-widget-19-day'
 import { defaultFinanceWidget19Labels } from './labels'
 import type { FinanceWidget19Bill, FinanceWidget19Props } from './types'
 
@@ -30,6 +29,7 @@ export function FinanceWidget19({
   className,
   display = 'bills',
   error,
+  filter,
   format: formatProp,
   labels: labelsProp,
   month,
@@ -38,6 +38,7 @@ export function FinanceWidget19({
   pending,
   showTotal = true,
   title,
+  transactions = [],
   weekStartsOn = 0,
   ...props
 }: Readonly<FinanceWidget19Props>): ReactElement {
@@ -55,7 +56,14 @@ export function FinanceWidget19({
   const monthBills = grid
     ? bills.filter((bill) => bill.date.startsWith(`${month}-`))
     : []
-  const total = monthBills.reduce((sum, bill) => sum + bill.amount, 0)
+  const monthTransactions = grid
+    ? transactions.filter(({ date }) => date.startsWith(`${month}-`))
+    : []
+  const hasEntries = monthBills.length > 0 || monthTransactions.length > 0
+  const total = [...monthBills, ...monthTransactions].reduce(
+    (sum, { amount }) => sum + amount,
+    0,
+  )
   const colored = categories.map((category, index) => ({
     ...category,
     color: category.color ?? `var(--chart-${(index % 5) + 1})`,
@@ -63,29 +71,24 @@ export function FinanceWidget19({
   const categoryById = new Map(
     colored.map((category) => [category.id, category]),
   )
-  const categoryOf = ({ categoryId }: FinanceWidget19Bill) =>
+  const categoryOf = ({
+    categoryId,
+  }: Pick<FinanceWidget19Bill, 'categoryId'>) =>
     categoryById.get(categoryId) ?? {
       color: 'var(--muted-foreground)',
       id: categoryId,
       label: '',
     }
   const used = new Set(monthBills.map((bill) => bill.categoryId))
-  const hasTotal = showTotal && monthBills.length > 0 && !pending && !error
+  const hasTotal = showTotal && hasEntries && !pending && !error
 
   return (
     <Widget
-      action={
-        grid && onMonthChange ? (
-          <MonthNav grid={grid} labels={labels} onMonthChange={onMonthChange} />
-        ) : undefined
-      }
+      action={filter}
       aria-labelledby={titleId}
       className={cn('@container', className)}
       data-widget="bill-calendar"
-      description={
-        grid ? <MonthName dateOptions={dateOptions} grid={grid} /> : undefined
-      }
-      empty={monthBills.length ? undefined : labels.empty}
+      empty={grid ? undefined : labels.empty}
       error={error}
       labels={labels}
       onRetry={onRetry}
@@ -94,14 +97,21 @@ export function FinanceWidget19({
         <MonthSkeleton dayClassName="h-10 @2xl:h-20" showAmount={showTotal} />
       }
       title={
-        <MonthTitle
-          amount={hasTotal ? total : undefined}
-          format={amountFormat}
-          id={titleId}
-          label={labels.total}
-        >
-          {title}
-        </MonthTitle>
+        grid ? (
+          <MonthHeading
+            amount={hasTotal ? total : undefined}
+            dateOptions={dateOptions}
+            format={amountFormat}
+            grid={grid}
+            id={titleId}
+            label={labels.total}
+            labels={labels}
+            onMonthChange={onMonthChange}
+            title={title}
+          />
+        ) : (
+          <span id={titleId}>{title}</span>
+        )
       }
       {...props}
     >
@@ -121,6 +131,9 @@ export function FinanceWidget19({
           <ol className="grid grid-cols-7 gap-1">
             {grid.days.map(({ column, date, key }) => {
               const dayBills = monthBills.filter((bill) => bill.date === key)
+              const dayTransactions = monthTransactions.filter(
+                (transaction) => transaction.date === key,
+              )
               return (
                 <li
                   className="min-w-0"
@@ -128,13 +141,14 @@ export function FinanceWidget19({
                   key={key}
                   style={{ gridColumnStart: column }}
                 >
-                  {dayBills.length ? (
+                  {dayBills.length || dayTransactions.length ? (
                     <FinanceWidget19Day
                       bills={dayBills}
                       categoryOf={categoryOf}
                       date={date}
                       dateOptions={dateOptions}
                       display={display}
+                      transactions={dayTransactions}
                       written={(amount) => formatAmount(amount, amountFormat)}
                     />
                   ) : (
@@ -148,11 +162,28 @@ export function FinanceWidget19({
           </ol>
         </div>
       ) : null}
-      <ChartLegend
-        aria-label={labels.categories}
-        className="justify-center"
-        items={colored.filter(({ id }) => used.has(id))}
-      />
+      {hasEntries ? (
+        <ChartLegend
+          aria-label={labels.categories}
+          className="justify-center"
+          items={[
+            ...colored.filter(({ id }) => used.has(id)),
+            ...(monthTransactions.length
+              ? [
+                  {
+                    color: transactionColor,
+                    id: 'transactions',
+                    label: labels.transactions,
+                  },
+                ]
+              : []),
+          ]}
+        />
+      ) : (
+        <Text align="center" foreground="muted" render={<p />} size="sm">
+          {labels.empty}
+        </Text>
+      )}
     </Widget>
   )
 }

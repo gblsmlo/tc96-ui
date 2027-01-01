@@ -1,4 +1,4 @@
-import { PageFrame } from '@tc96/patterns'
+import { PageFrame, PageFrameGrid, PageFrameGridItem } from '@tc96/patterns'
 import { Stack } from '@tc96/primitives/stack'
 import type { ReactNode } from 'react'
 import preview from '../../../../.storybook/preview'
@@ -71,6 +71,23 @@ export const SidebarOnLeft = meta.story({ args: { sidebarSide: 'left' } })
 
 /** For a panel that belongs to the whole page and starts at its top. */
 export const HeaderOverContent = meta.story({ args: { headerSpan: 'content' } })
+
+/** For a page of cards, such as a dashboard: the main ones in four of the six columns and the others beside them. */
+export const WithGrid = meta.story({
+  args: {
+    children: (
+      <PageFrameGrid>
+        <PageFrameGridItem span={4}>
+          <Placeholder>Main cards</Placeholder>
+        </PageFrameGridItem>
+        <PageFrameGridItem span={2}>
+          <Placeholder>Cards beside them</Placeholder>
+        </PageFrameGridItem>
+      </PageFrameGrid>
+    ),
+    sidebar: undefined,
+  },
+})
 
 /** On a phone or a tablet, for a panel that completes the content, such as details and activity. */
 export const NarrowSidebarOnBottom = meta.story({ globals: mobile })

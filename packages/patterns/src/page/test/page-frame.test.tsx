@@ -4,6 +4,10 @@ import {
   PageFrame,
   type PageFrameProps,
 } from '../composition/page-frame/page-frame'
+import {
+  PageFrameGrid,
+  PageFrameGridItem,
+} from '../composition/page-frame-grid/page-frame-grid'
 
 const slotsOf = (props: PageFrameProps) =>
   [
@@ -33,4 +37,24 @@ test('leaves the main landmark to the shell around it', () => {
   expect(renderToStaticMarkup(<PageFrame>Content</PageFrame>)).not.toContain(
     '<main',
   )
+})
+
+test('gives each item of the grid its columns', () => {
+  const markup = renderToStaticMarkup(
+    <PageFrame>
+      <PageFrameGrid>
+        <PageFrameGridItem span={4}>Main</PageFrameGridItem>
+        <PageFrameGridItem span={2}>Beside</PageFrameGridItem>
+      </PageFrameGrid>
+    </PageFrame>,
+  )
+
+  expect(
+    [...markup.matchAll(/col-span-(\d)[^>]*>([^<]+)</g)].map(
+      ([, span, text]) => [text, span],
+    ),
+  ).toEqual([
+    ['Main', '4'],
+    ['Beside', '2'],
+  ])
 })

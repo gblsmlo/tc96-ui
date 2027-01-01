@@ -8,17 +8,6 @@ export interface DashboardBadgeData {
 
 export type DashboardValueFormat = 'currency' | 'number' | 'percent'
 
-export interface DashboardKpi {
-  delta?: number
-  format?: DashboardValueFormat
-  id: string
-  label: string
-  /** Colors a rise as bad and a fall as good, for a number that should go down. */
-  lowerIsBetter?: boolean
-  sparkline?: number[]
-  value: number
-}
-
 export interface DashboardFormatProps {
   /** ISO 4217 currency code used to format money values. */
   currency?: string
@@ -33,12 +22,6 @@ export interface DashboardOption {
 
 export interface DashboardFilterOption extends DashboardOption {
   count?: number
-}
-
-export interface DashboardRowAction {
-  destructive?: boolean
-  id: string
-  label: string
 }
 
 export interface DashboardPagination {
@@ -72,17 +55,4 @@ export interface DashboardHeaderLabels {
   export: string
   period: string
   title: string
-}
-
-/**
- * User-visible and screen-reader strings of DashboardTable; pass a partial
- * object to override the English defaults.
- */
-export interface DashboardTableLabels {
-  firstPage: string
-  lastPage: string
-  nextPage: string
-  pagination: string
-  previousPage: string
-  search: string
 }

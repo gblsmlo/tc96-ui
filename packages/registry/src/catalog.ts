@@ -594,20 +594,6 @@ export const blockCatalog = {
       'The page of one task on a single screen: properties, sub-tasks and activity with comments, with documents in the sidebar.',
     domain: 'tasks',
   },
-  'agent-dashboard-1': {
-    category: 'dashboards',
-    title: 'Agent Analytics Dashboard',
-    description:
-      'KPIs of the runs of every AI agent, runs per day by status, cost per model and a sortable table of agents.',
-    domain: 'agents',
-  },
-  'crm-dashboard-1': {
-    category: 'dashboards',
-    title: 'CRM Summary Dashboard',
-    description:
-      'Summary metrics, the pipeline funnel, the loss reasons and a table of stages.',
-    domain: 'crm',
-  },
   'finance-dashboard-1': {
     category: 'dashboards',
     title: 'Finance Dashboard',
@@ -621,33 +607,6 @@ export const blockCatalog = {
     description:
       'Income, expenses and what was saved in a period, the months side by side, the expenses by category against the period before and the largest expenses.',
     domain: 'finance',
-  },
-  'fulfillment-dashboard-1': {
-    category: 'dashboards',
-    title: 'Fulfillment Exceptions Dashboard',
-    description:
-      'KPIs, warehouse capacity, exception reasons and a filterable table of exceptions.',
-  },
-  'legal-dashboard-1': {
-    category: 'dashboards',
-    title: 'Legal Workload Dashboard',
-    description:
-      'The queue by bucket, the due days and lists of appointments, deadlines and publications.',
-    domain: 'legal',
-  },
-  'revenue-dashboard-1': {
-    category: 'dashboards',
-    title: 'Retail Revenue Dashboard',
-    description:
-      'KPIs with sparklines, sales against plan, channel mix and a sortable table of orders.',
-    domain: 'revenue',
-  },
-  'team-dashboard-1': {
-    category: 'dashboards',
-    title: 'Crew Coverage Dashboard',
-    description:
-      'KPIs, a supply forecast, a queue of actions and a crew table with coverage progress.',
-    domain: 'team',
   },
   'crm-widget-1': {
     category: 'widgets',

@@ -13,9 +13,12 @@ import type {
   FinanceWidget19Bill,
   FinanceWidget19Category,
   FinanceWidget19Display,
+  FinanceWidget19Transaction,
 } from './types'
 
 const visibleBills = 2
+
+export const transactionColor = 'var(--foreground)'
 
 function CategoryDot({ color }: Readonly<{ color: string }>) {
   return (
@@ -34,19 +37,30 @@ export function FinanceWidget19Day({
   date,
   dateOptions,
   display,
+  transactions,
   written,
 }: Readonly<{
   bills: readonly FinanceWidget19Bill[]
-  categoryOf: (bill: FinanceWidget19Bill) => Required<FinanceWidget19Category>
+  categoryOf: (
+    entry: Pick<FinanceWidget19Bill, 'categoryId'>,
+  ) => Required<FinanceWidget19Category>
   date: CalendarDate
   dateOptions: DateFormatOptions
   display: FinanceWidget19Display
+  transactions: readonly FinanceWidget19Transaction[]
   written: (amount: number) => string
 }>) {
   const fullDate = formatDate(date, 'dayFull', dateOptions)
-  const total = written(bills.reduce((sum, bill) => sum + bill.amount, 0))
-  const names = bills.map((bill) => bill.name).join(', ')
-  const colors = [...new Set(bills.map((bill) => categoryOf(bill).color))]
+  const entries = [
+    ...bills.map((bill) => ({ ...bill, color: categoryOf(bill).color })),
+    ...transactions.map((transaction) => ({
+      ...transaction,
+      color: transactionColor,
+    })),
+  ]
+  const total = written(entries.reduce((sum, { amount }) => sum + amount, 0))
+  const names = entries.map(({ name }) => name).join(', ')
+  const colors = [...new Set(entries.map(({ color }) => color))]
   const listed =
     bills.length > visibleBills ? bills.slice(0, visibleBills - 1) : bills
   const hidden = bills.length - listed.length
@@ -61,7 +75,17 @@ export function FinanceWidget19Day({
         openOnHover
       >
         <span className="flex min-w-0 items-baseline justify-between gap-1">
-          <span className="font-medium">{date.day}</span>
+          <span className="flex items-center gap-1 font-medium">
+            {date.day}
+            {transactions.length && display === 'bills' ? (
+              <span
+                className="hidden @2xl:inline-flex"
+                data-slot="day-transactions"
+              >
+                <CategoryDot color={transactionColor} />
+              </span>
+            ) : null}
+          </span>
           <span className="hidden @2xl:inline truncate text-muted-foreground">
             {total}
           </span>
@@ -109,24 +133,21 @@ export function FinanceWidget19Day({
         <div className="grid grid-cols-1 gap-3">
           <PopoverTitle className="text-sm">{fullDate}</PopoverTitle>
           <ul className="grid grid-cols-1 gap-2.5">
-            {bills.map((bill) => {
-              const category = categoryOf(bill)
-              return (
-                <li
-                  className="grid grid-cols-[auto_1fr_auto] items-center gap-x-2 text-sm"
-                  key={bill.id}
-                >
-                  <CategoryDot color={category.color} />
-                  <span className="truncate">{bill.name}</span>
-                  <span className="font-medium tabular-nums">
-                    {written(bill.amount)}
-                  </span>
-                  <span className="col-start-2 text-muted-foreground text-xs">
-                    {category.label}
-                  </span>
-                </li>
-              )
-            })}
+            {entries.map((entry) => (
+              <li
+                className="grid grid-cols-[auto_1fr_auto] items-center gap-x-2 text-sm"
+                key={entry.id}
+              >
+                <CategoryDot color={entry.color} />
+                <span className="truncate">{entry.name}</span>
+                <span className="font-medium tabular-nums">
+                  {written(entry.amount)}
+                </span>
+                <span className="col-start-2 text-muted-foreground text-xs">
+                  {categoryOf(entry).label}
+                </span>
+              </li>
+            ))}
           </ul>
         </div>
       </PopoverPopup>

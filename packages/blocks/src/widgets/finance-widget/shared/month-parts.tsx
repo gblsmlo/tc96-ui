@@ -61,6 +61,63 @@ export function MonthName({
   )
 }
 
+export function MonthHeading({
+  amount,
+  dateOptions,
+  format,
+  grid,
+  id,
+  label,
+  labels,
+  onMonthChange,
+  title,
+}: Readonly<{
+  amount?: number
+  dateOptions: DateFormatOptions
+  format: AmountFormatOptions
+  grid: MonthGrid
+  id: string
+  label: ReactNode
+  labels: MonthNavLabels
+  onMonthChange?: (month: string) => void
+  title: ReactNode
+}>) {
+  return (
+    <span className="flex min-w-0 items-center gap-2">
+      <span className="sr-only" id={id}>
+        {title}
+      </span>
+      {onMonthChange ? (
+        <span className="-ms-1.5 flex shrink-0 items-center gap-1">
+          <MonthNav grid={grid} labels={labels} onMonthChange={onMonthChange} />
+        </span>
+      ) : null}
+      <span
+        aria-live="polite"
+        className="whitespace-nowrap first-letter:uppercase"
+        data-slot="month-name"
+      >
+        <span className="@2xl:hidden">
+          {formatDate(grid.first, 'month', dateOptions)}
+        </span>
+        <span className="hidden @2xl:inline">
+          {formatDate(grid.first, 'monthLong', dateOptions)}
+        </span>
+      </span>
+      {amount === undefined ? null : (
+        <span className="hidden @2xl:inline" data-slot="title-result">
+          <Amount
+            className={widgetTextClassName.statValue}
+            format={format}
+            label={label}
+            value={amount}
+          />
+        </span>
+      )}
+    </span>
+  )
+}
+
 export function MonthTitle({
   amount,
   children,

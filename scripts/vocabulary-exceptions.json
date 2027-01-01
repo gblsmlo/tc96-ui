@@ -10,11 +10,6 @@
     "reason": "Icon of the theme mode row (light, dark, system), not a status."
   },
   {
-    "file": "apps/storybook/src/blocks/dashboards/team-dashboard/fixtures/team-dashboard-1.ts",
-    "match": "the tone of",
-    "reason": "Free badge content of DashboardBadgeData: the tone is a Badge variant, not a priority property."
-  },
-  {
     "file": "apps/storybook/src/patterns/kanban/kanban-data.ts",
     "match": "the tone of",
     "reason": "The column color is the user's pick from the swatch palette of the column settings (Cinza, Vermelho), which the swatch plays assert, not the status tone."

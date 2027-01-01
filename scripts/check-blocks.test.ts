@@ -158,7 +158,6 @@ test.each([
   'list',
   'table',
   'timeline',
-  'dashboard',
   'stats',
   'summary',
 ])('a group named after the layout %s fails', async (group) => {

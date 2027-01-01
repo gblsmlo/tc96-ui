@@ -76,7 +76,6 @@ const layouts = new Set([
   'list',
   'table',
   'timeline',
-  'dashboard',
   'stats',
   'summary',
 ])

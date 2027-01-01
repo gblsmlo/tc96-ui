@@ -27,13 +27,6 @@ const CaseIcon = propertyIcons.case
 /** The row of numbers on top of a page of lawsuits. While the numbers load, each card takes `pending`; on an error, one `Widget` takes the place of the row. */
 const meta = preview.meta({
   component: Widget,
-  decorators: [
-    (Story) => (
-      <div className="mx-auto w-full max-w-7xl">
-        <Story />
-      </div>
-    ),
-  ],
   parameters: { controls: { disable: true }, layout: 'padded' },
   title: 'Blocks/Summary/Legal',
 })
