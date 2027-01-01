@@ -66,6 +66,9 @@ delivered as a component, until the review of their group.
   content of the block stays in it, in a toolbar beside that content. The story of
   a whole page, such as a dashboard, mounts the `AppShell` around it, to show the page
   where the app puts it.
+  A public page has no app shell, so a story of `marketing/hero` may mount the pattern
+  `Navbar` above its section, as a sibling, to show the first screen of the page. The
+  section still has no navbar inside and no slot for one.
 
 ## 2. Name
 
@@ -245,6 +248,8 @@ the `AppShell` (owner, 2026-12-31).
 
 ### 3.1.0
 
+By ADR 0047, `BLOCK-23` lets a story of `marketing/hero` mount the `Navbar` above its
+section (owner, 2026-12-31).
 `BLOCK-31` says how an e-mail is drawn: with React Email. `BLOCK-05` also shortens
 `<subject>-email`, by the new category Emails (owner, 2026-12-31).
 

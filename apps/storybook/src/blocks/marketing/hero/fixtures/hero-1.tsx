@@ -1,13 +1,12 @@
 import { CodeIcon, PlugsConnectedIcon } from '@phosphor-icons/react'
 
 export const product = {
-  announcement: { href: '#novidades', label: 'A versão 2 está no ar' },
   description:
     'Blocks prontos para produção, patterns reutilizáveis e um registro para montar interfaces bem acabadas em menos tempo.',
   highlights: [
     {
       icon: (
-        <CodeIcon aria-hidden="true" className="size-5 text-muted-foreground" />
+        <CodeIcon aria-hidden="true" className="size-4 text-muted-foreground" />
       ),
       id: 'source',
       label: 'Instalado como código-fonte',
@@ -16,7 +15,7 @@ export const product = {
       icon: (
         <PlugsConnectedIcon
           aria-hidden="true"
-          className="size-5 text-muted-foreground"
+          className="size-4 text-muted-foreground"
         />
       ),
       id: 'agents',
@@ -25,18 +24,6 @@ export const product = {
   ],
   primaryAction: { href: '#planos', label: 'Começar agora' },
   secondaryAction: { href: '#blocks', label: 'Ver os blocks' },
-  title: 'Interfaces de produto',
-  titleAccent: 'feitas para agentes',
+  title: 'UX & UI de produto',
+  titleAccent: 'feitas para agents de IA',
 }
-
-export const artworkStats = ['a', 'b', 'c']
-
-export const artworkBars = [
-  'h-10',
-  'h-16',
-  'h-12',
-  'h-20',
-  'h-14',
-  'h-24',
-  'h-18',
-]

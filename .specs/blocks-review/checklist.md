@@ -803,5 +803,5 @@ Blocks:
 
 Ficou em aberto:
 
-- [ ] O desenho do produto em `hero-1` e a grade de ferramentas em `hero-2` são HTML da story: são a arte da página, não uma peça
+- [ ] A grade de ferramentas em `hero-1` e `hero-2` e o fundo animado de `hero-3` são HTML da story: são a arte da página, não uma peça
 

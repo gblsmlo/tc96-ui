@@ -97,6 +97,7 @@ const storyOnly: ReadonlySet<string> = new Set([
   'gamificationWidget5Labels',
   'gamificationWidget6Labels',
   'hero2Labels',
+  'heroNavbarLabels',
   'inbox1Texts',
   'inventory1Texts',
   'inviteEmail1Labels',
