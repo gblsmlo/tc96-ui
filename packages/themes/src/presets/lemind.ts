@@ -1,117 +1,124 @@
 import type { ThemePreset } from '../schema/theme'
 
+const FG_LIGHT =
+  'color-mix(in srgb, var(--color-stone-800) 60%, var(--color-stone-700))'
+
 export const lemind = {
   name: 'lemind',
   title: 'Lemind',
   source: 'tc96',
   light: {
     primary: {
-      primary: '#9b1b3a',
-      'primary-foreground': '#faf7f6',
+      primary: '#c79a4b',
+      'primary-foreground': '#33281f',
     },
     secondary: {
-      secondary: '--alpha(#3a0f1c / 5%)',
-      'secondary-foreground': '#3a0f1c',
+      secondary: '--alpha(var(--color-stone-900) / 5%)',
+      'secondary-foreground': FG_LIGHT,
     },
     accent: {
-      accent: '--alpha(#3a0f1c / 5%)',
-      'accent-foreground': '#3a0f1c',
+      accent: '--alpha(var(--color-stone-900) / 5%)',
+      'accent-foreground': FG_LIGHT,
     },
     base: {
-      background: '#faf7f6',
-      foreground: '#3a0f1c',
+      background: 'var(--color-stone-50)',
+      foreground: FG_LIGHT,
     },
     card: {
       card: 'var(--color-white)',
-      'card-foreground': '#3a0f1c',
+      'card-foreground': FG_LIGHT,
     },
     popover: {
       popover: 'var(--color-white)',
-      'popover-foreground': '#3a0f1c',
+      'popover-foreground': FG_LIGHT,
     },
     muted: {
-      muted: '--alpha(#3a0f1c / 5%)',
-      'muted-foreground': '#6f5a60',
+      muted: '--alpha(var(--color-stone-900) / 5%)',
+      'muted-foreground':
+        'color-mix(in srgb, var(--color-stone-500) 90%, var(--color-black))',
     },
     destructive: {
       destructive: 'var(--color-red-600)',
     },
     'border-input': {
-      border: '--alpha(#3a0f1c / 11%)',
-      input: '--alpha(#3a0f1c / 16%)',
-      ring: '#9b1b3a',
+      border: '--alpha(var(--color-stone-900) / 9%)',
+      input: '--alpha(var(--color-stone-900) / 12%)',
+      ring: 'var(--color-stone-500)',
     },
     chart: {
-      'chart-1': '#2b9bb3',
-      'chart-2': '#8a3362',
-      'chart-3': '#9477dd',
-      'chart-4': '#84630e',
-      'chart-5': '#6d9d2d',
+      'chart-1': 'var(--color-orange-600)',
+      'chart-2': 'var(--color-teal-600)',
+      'chart-3': 'var(--color-cyan-900)',
+      'chart-4': 'var(--color-amber-400)',
+      'chart-5': 'var(--color-amber-500)',
     },
     sidebar: {
-      sidebar: '#f3e8e5',
-      'sidebar-foreground': '#5f474e',
-      'sidebar-primary': '#9b1b3a',
-      'sidebar-primary-foreground': '#faf7f6',
-      'sidebar-accent': '--alpha(#3a0f1c / 8%)',
-      'sidebar-accent-foreground': '#3a0f1c',
-      'sidebar-border': '--alpha(#3a0f1c / 11%)',
-      'sidebar-ring': '#9b1b3a',
+      sidebar:
+        'color-mix(in srgb, var(--color-stone-100) 60%, var(--color-stone-200))',
+      'sidebar-foreground': 'var(--color-stone-600)',
+      'sidebar-primary': '#c79a4b',
+      'sidebar-primary-foreground': '#33281f',
+      'sidebar-accent': '--alpha(var(--color-stone-900) / 7%)',
+      'sidebar-accent-foreground': 'var(--color-stone-800)',
+      'sidebar-border': '--alpha(var(--color-stone-900) / 9%)',
+      'sidebar-ring': 'var(--color-stone-500)',
     },
   },
   dark: {
     primary: {
-      primary: '#f0dcd8',
-      'primary-foreground': '#3a0f1c',
+      primary: '#c79a4b',
+      'primary-foreground': '#33281f',
     },
     secondary: {
-      secondary: '--alpha(#f0dcd8 / 7%)',
-      'secondary-foreground': '#f0e4e1',
+      secondary: '--alpha(var(--color-stone-100) / 6%)',
+      'secondary-foreground': 'var(--color-stone-200)',
     },
     accent: {
-      accent: '--alpha(#f0dcd8 / 7%)',
-      'accent-foreground': '#f0e4e1',
+      accent: '--alpha(var(--color-stone-100) / 6%)',
+      'accent-foreground': 'var(--color-stone-200)',
     },
     base: {
-      background: '#1c0f13',
-      foreground: '#f0e4e1',
+      background:
+        'color-mix(in srgb, var(--color-stone-900) 60%, var(--color-stone-800))',
+      foreground: 'var(--color-stone-200)',
     },
     card: {
-      card: '#26161b',
-      'card-foreground': '#f0e4e1',
+      card: 'color-mix(in srgb, var(--background) 96%, var(--color-white))',
+      'card-foreground': 'var(--color-stone-200)',
     },
     popover: {
-      popover: '#2b191e',
-      'popover-foreground': '#f0e4e1',
+      popover: 'color-mix(in srgb, var(--background) 96%, var(--color-white))',
+      'popover-foreground': 'var(--color-stone-200)',
     },
     muted: {
-      muted: '--alpha(#f0dcd8 / 7%)',
-      'muted-foreground': '#b59ea4',
+      muted: '--alpha(var(--color-stone-100) / 6%)',
+      'muted-foreground': 'var(--color-stone-400)',
     },
     destructive: {
       destructive: 'var(--color-red-600)',
     },
     'border-input': {
-      border: '--alpha(#f0dcd8 / 11%)',
-      input: '--alpha(#f0dcd8 / 17%)',
-      ring: '#e0879b',
+      border: '--alpha(var(--color-stone-100) / 8%)',
+      input: '--alpha(var(--color-stone-100) / 11%)',
+      ring: 'var(--color-stone-400)',
     },
     chart: {
-      'chart-1': '#26aec9',
-      'chart-2': '#c04d6e',
-      'chart-3': '#9477dd',
-      'chart-4': '#84630e',
-      'chart-5': '#8eab2e',
+      'chart-1': 'var(--color-blue-700)',
+      'chart-2': 'var(--color-emerald-500)',
+      'chart-3': 'var(--color-amber-500)',
+      'chart-4': 'var(--color-purple-500)',
+      'chart-5': 'var(--color-rose-500)',
     },
     sidebar: {
-      sidebar: '#150a0d',
-      'sidebar-foreground': '#c9b4b9',
-      'sidebar-primary': '#f0dcd8',
-      'sidebar-primary-foreground': '#3a0f1c',
-      'sidebar-accent': '--alpha(#f0dcd8 / 9%)',
-      'sidebar-accent-foreground': '#f0e4e1',
-      'sidebar-border': '--alpha(#f0dcd8 / 11%)',
-      'sidebar-ring': '#e0879b',
+      sidebar:
+        'color-mix(in srgb, var(--color-stone-950) 40%, var(--color-stone-900))',
+      'sidebar-foreground': 'var(--color-stone-400)',
+      'sidebar-primary': '#c79a4b',
+      'sidebar-primary-foreground': '#33281f',
+      'sidebar-accent': '--alpha(var(--color-stone-100) / 7%)',
+      'sidebar-accent-foreground': 'var(--color-stone-100)',
+      'sidebar-border': '--alpha(var(--color-stone-100) / 7%)',
+      'sidebar-ring': 'var(--color-stone-400)',
     },
   },
 } satisfies ThemePreset
