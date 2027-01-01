@@ -77,6 +77,7 @@ const storyOnly: ReadonlySet<string> = new Set([
   'confirmationEmail1Labels',
   'editor1Labels',
   'editor2Labels',
+  'editor6Labels',
   'crmSummary1Texts',
   'customerConversation1Labels',
   'customerConversation1Texts',

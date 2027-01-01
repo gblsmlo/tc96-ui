@@ -4,6 +4,7 @@ import {
   ColumnsPlusRightIcon,
   CopyIcon,
   EyeIcon,
+  ImageIcon,
   KeyboardIcon,
   ListBulletsIcon,
   PencilSimpleIcon,
@@ -29,13 +30,18 @@ import {
   editor3Labels,
   editor4Labels,
   editor5Labels,
+  editor6Labels,
 } from '@tc96/locales/pt-BR/blocks/application/editor'
 import {
   addTableColumn,
   addTableRow,
+  DateProperty,
   EditorTitle,
+  type EditorTitleHandle,
   hasTableHeaderRow,
+  insertImage,
   isInTable,
+  PageFrame,
   removeTable,
   removeTableColumn,
   removeTableRow,
@@ -45,10 +51,12 @@ import {
   RichTextEditor,
   RichTextExtraBlockButton,
   RichTextHistoryButton,
+  type RichTextImage,
   RichTextLinkButton,
   RichTextMarkButton,
   RichTextToolbar,
   type RichTextValue,
+  SidePanel,
   toggleTableHeaderRow,
   useRichTextEditor,
 } from '@tc96/patterns'
@@ -63,7 +71,21 @@ import {
 } from '@tc96/primitives/alert-dialog'
 import { Badge } from '@tc96/primitives/badge'
 import { Button } from '@tc96/primitives/button'
+import {
+  Field,
+  FieldDescription,
+  FieldError,
+  FieldLabel,
+} from '@tc96/primitives/field'
+import { Form } from '@tc96/primitives/form'
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupInput,
+  InputGroupText,
+} from '@tc96/primitives/input-group'
 import { Kbd, KbdGroup } from '@tc96/primitives/kbd'
+import { Label } from '@tc96/primitives/label'
 import {
   Menu,
   MenuItem,
@@ -79,8 +101,27 @@ import {
   PopoverPopup,
   PopoverTrigger,
 } from '@tc96/primitives/popover'
+import { Radio, RadioGroup } from '@tc96/primitives/radio-group'
+import { ScrollArea } from '@tc96/primitives/scroll-area'
+import {
+  Select,
+  SelectItem,
+  SelectPopup,
+  SelectTrigger,
+  SelectValue,
+} from '@tc96/primitives/select'
+import {
+  Sheet,
+  SheetDescription,
+  SheetFooter,
+  SheetHeader,
+  SheetPanel,
+  SheetPopup,
+  SheetTitle,
+} from '@tc96/primitives/sheet'
 import { Stack } from '@tc96/primitives/stack'
 import { Text } from '@tc96/primitives/text'
+import { Textarea } from '@tc96/primitives/textarea'
 import { ToastProvider, toastManager } from '@tc96/primitives/toast'
 import { Toggle } from '@tc96/primitives/toggle'
 import {
@@ -97,7 +138,7 @@ import {
   useEditorRef,
   useEditorSelector,
 } from 'platejs/react'
-import { type MouseEvent, useEffect, useRef, useState } from 'react'
+import { type MouseEvent, useEffect, useId, useRef, useState } from 'react'
 import { fn } from 'storybook/test'
 import preview from '../../../../.storybook/preview'
 import { launch, launchBrief } from './fixtures/editor-1.ts'
@@ -119,9 +160,17 @@ import {
   rolloutTime,
   rolloutValue,
 } from './fixtures/editor-5.ts'
+import {
+  article,
+  articleBody,
+  articleCategories,
+  blogAddress,
+  summaryLimit,
+  today,
+} from './fixtures/editor-6.ts'
 import { plannerData } from './fixtures/planner-data-texts.ts'
 
-/** Pages where a person or a team writes: a document, a wiki page, a contract under review, a shared specification and a plan with an assistant. */
+/** Pages where a person or a team writes: a document, a wiki page, a contract under review, a shared specification, a plan with an assistant and an article to publish. */
 const meta = preview.meta({
   component: RichTextEditor,
   parameters: { controls: { disable: true }, layout: 'fullscreen' },
@@ -204,15 +253,16 @@ export const Editor1 = meta.story({
           readOnly={readOnly}
           toolbar={
             <>
-              <Stack
-                align="center"
-                className="sticky top-0 z-10 bg-background px-3 py-2"
-                direction="row"
+              <RichTextToolbar
+                aria-label={editor1Labels.toolbar}
+                className="sticky top-0 z-10 mx-3 my-1 flex-nowrap"
               >
                 {readOnly ? null : (
-                  <RichTextToolbar
-                    aria-label={editor1Labels.toolbar}
-                    className="min-w-0 flex-1 flex-nowrap overflow-x-auto"
+                  <Stack
+                    align="center"
+                    className="min-w-0 flex-1 gap-0.5 overflow-x-auto overflow-y-hidden"
+                    direction="row"
+                    gap="0"
                   >
                     <ToolbarGroup>
                       <RichTextHistoryButton
@@ -305,12 +355,15 @@ export const Editor1 = meta.story({
                         label={editor1Labels.align.justify}
                       />
                     </ToolbarGroup>
-                  </RichTextToolbar>
+                  </Stack>
                 )}
                 <Menu>
-                  <MenuTrigger
+                  <ToolbarButton
+                    className="ms-auto"
                     render={
-                      <Button className="ms-auto" size="sm" variant="ghost" />
+                      <MenuTrigger
+                        render={<Button size="sm" variant="ghost" />}
+                      />
                     }
                   >
                     {readOnly ? (
@@ -320,7 +373,7 @@ export const Editor1 = meta.story({
                     )}
                     {readOnly ? editor1Labels.viewMode : editor1Labels.editMode}
                     <CaretDownIcon aria-hidden="true" />
-                  </MenuTrigger>
+                  </ToolbarButton>
                   <MenuPopup align="end">
                     <MenuRadioGroup
                       onValueChange={(mode) => setReadOnly(mode === 'view')}
@@ -367,7 +420,7 @@ export const Editor1 = meta.story({
                     </MenuItem>
                   </MenuPopup>
                 </Menu>
-              </Stack>
+              </RichTextToolbar>
               <Stack className="px-6 pt-6 pb-2" gap="1">
                 <Stack align="center" direction="row" gap="3">
                   {readOnly ? (
@@ -885,4 +938,404 @@ export const Editor5 = meta.story({
       stepDelay={0}
     />
   ),
+})
+
+type ArticleStatus = keyof typeof editor6Labels.status
+type ArticleDetails = typeof article.details
+
+function pickImage(): Promise<RichTextImage | null> {
+  return new Promise((resolve) => {
+    const input = document.createElement('input')
+    input.accept = 'image/*'
+    input.type = 'file'
+    input.addEventListener('cancel', () => resolve(null))
+    input.addEventListener('change', () => {
+      const file = input.files?.[0]
+      resolve(file ? { url: URL.createObjectURL(file) } : null)
+    })
+    input.click()
+  })
+}
+
+function InsertImageButton() {
+  const editor = useEditorRef()
+  return (
+    <ToolbarButton
+      aria-label={editor6Labels.image}
+      onClick={async () => {
+        const image = await pickImage()
+        if (image) insertImage(editor, image)
+        editor.tf.focus()
+      }}
+      render={<Button size="icon-sm" variant="ghost" />}
+    >
+      <ImageIcon aria-hidden="true" />
+    </ToolbarButton>
+  )
+}
+
+function ArticleCover({
+  cover,
+  onCoverChange,
+}: Readonly<{
+  cover: string | null
+  onCoverChange: (cover: string | null) => void
+}>) {
+  const pickCover = async () => {
+    const image = await pickImage()
+    if (image) onCoverChange(image.url)
+  }
+
+  if (!cover)
+    return (
+      <Button
+        className="self-start"
+        onClick={pickCover}
+        size="sm"
+        variant="outline"
+      >
+        <ImageIcon aria-hidden="true" />
+        {editor6Labels.addCover}
+      </Button>
+    )
+
+  return (
+    <Stack className="relative" gap="0">
+      <img
+        alt=""
+        className="aspect-5/2 w-full rounded-xl object-cover"
+        src={cover}
+      />
+      <Stack className="absolute inset-e-2 bottom-2" direction="row">
+        <Button onClick={pickCover} size="sm" variant="secondary">
+          {editor6Labels.changeCover}
+        </Button>
+        <Button
+          aria-label={editor6Labels.removeCover}
+          onClick={() => onCoverChange(null)}
+          size="icon-sm"
+          variant="secondary"
+        >
+          <TrashIcon aria-hidden="true" />
+        </Button>
+      </Stack>
+    </Stack>
+  )
+}
+
+function PublishForm({
+  details,
+  id,
+  onDetailsChange,
+  onPublish,
+  status,
+}: Readonly<{
+  details: ArticleDetails
+  id: string
+  onDetailsChange: (details: ArticleDetails) => void
+  onPublish: () => void
+  status: ArticleStatus
+}>) {
+  const change = (next: Partial<ArticleDetails>) =>
+    onDetailsChange({ ...details, ...next })
+
+  return (
+    <Form className="gap-5" id={id} onFormSubmit={onPublish}>
+      <Field name="slug">
+        <FieldLabel>{editor6Labels.address}</FieldLabel>
+        <InputGroup>
+          <InputGroupAddon>
+            <InputGroupText>{blogAddress}</InputGroupText>
+          </InputGroupAddon>
+          <InputGroupInput
+            onChange={(event) => change({ slug: event.target.value })}
+            required
+            value={details.slug}
+          />
+        </InputGroup>
+        <FieldError match="valueMissing">
+          {editor6Labels.addressMissing}
+        </FieldError>
+      </Field>
+      <Field name="summary">
+        <FieldLabel>{editor6Labels.summary}</FieldLabel>
+        <Textarea
+          maxLength={summaryLimit}
+          onChange={(event) => change({ summary: event.target.value })}
+          required
+          value={details.summary}
+        />
+        <Stack
+          align="start"
+          className="w-full"
+          direction="row"
+          justify="between"
+        >
+          <FieldDescription>{editor6Labels.summaryHint}</FieldDescription>
+          <Text className="tabular-nums" foreground="muted" size="xs">
+            {details.summary.length}/{summaryLimit}
+          </Text>
+        </Stack>
+        <FieldError match="valueMissing">
+          {editor6Labels.summaryMissing}
+        </FieldError>
+      </Field>
+      <Field name="category">
+        <FieldLabel>{editor6Labels.category}</FieldLabel>
+        <Select
+          items={articleCategories}
+          onValueChange={(category) => category && change({ category })}
+          value={details.category}
+        >
+          <SelectTrigger>
+            <SelectValue />
+          </SelectTrigger>
+          <SelectPopup>
+            {articleCategories.map(({ label, value }) => (
+              <SelectItem key={value} value={value}>
+                {label}
+              </SelectItem>
+            ))}
+          </SelectPopup>
+        </Select>
+      </Field>
+      {status === 'published' ? null : (
+        <Stack gap="3">
+          <Label id={`${id}-when`} render={<span />}>
+            {editor6Labels.when}
+          </Label>
+          <RadioGroup
+            aria-labelledby={`${id}-when`}
+            onValueChange={(when) => change({ when })}
+            value={details.when}
+          >
+            {(['now', 'scheduled'] as const).map((when) => (
+              <Label key={when}>
+                <Radio value={when} />
+                {editor6Labels.whenOptions[when]}
+              </Label>
+            ))}
+          </RadioGroup>
+          {details.when === 'scheduled' ? (
+            <DateProperty
+              allowClear={false}
+              ariaLabel={editor6Labels.date}
+              calendarProps={{ disabled: { before: today } }}
+              className="ms-6 self-start"
+              onValueChange={(date) => date && change({ date })}
+              value={details.date}
+            />
+          ) : null}
+        </Stack>
+      )}
+    </Form>
+  )
+}
+
+const articleHandlers = { onPublish: fn() }
+
+/** For an article of a blog: the cover, the title and the text, and beside them the address, the summary and when it goes live. */
+export const Editor6 = meta.story({
+  name: 'Editor6',
+  render: function Render() {
+    const editor = useRichTextEditor({ defaultValue: articleBody })
+    const titleField = useRef<EditorTitleHandle>(null)
+    const formId = useId()
+    const [cover, setCover] = useState<string | null>(article.cover)
+    const [title, setTitle] = useState(article.title)
+    const [details, setDetails] = useState(article.details)
+    const [status, setStatus] = useState<ArticleStatus>('draft')
+    const [changed, setChanged] = useState(false)
+    const [sheetOpen, setSheetOpen] = useState(false)
+
+    const publish = () => {
+      setSheetOpen(false)
+      if (!title.trim()) {
+        toastManager.add({ title: editor6Labels.titleMissing, type: 'error' })
+        titleField.current?.focusEnd()
+        return
+      }
+      const next =
+        status === 'published' || details.when === 'now'
+          ? 'published'
+          : 'scheduled'
+      articleHandlers.onPublish({
+        ...details,
+        body: editor.children,
+        cover,
+        status: next,
+        title,
+      })
+      setStatus(next)
+      setChanged(false)
+      toastManager.add({
+        title: editor6Labels.done[status === 'published' ? 'updated' : next],
+        type: 'success',
+      })
+    }
+
+    const form = (id: string) => (
+      <PublishForm
+        details={details}
+        id={id}
+        onDetailsChange={(next) => {
+          setDetails(next)
+          setChanged(true)
+        }}
+        onPublish={publish}
+        status={status}
+      />
+    )
+    const submit = (id: string) => (
+      <Button
+        className="w-full"
+        disabled={status !== 'draft' && !changed}
+        form={id}
+        type="submit"
+      >
+        {status === 'published'
+          ? editor6Labels.submit.update
+          : details.when === 'now'
+            ? editor6Labels.submit.now
+            : editor6Labels.submit.scheduled}
+      </Button>
+    )
+
+    return (
+      <ToastProvider
+        position="bottom-center"
+        viewportProps={{ 'aria-label': editor6Labels.notifications }}
+      >
+        <Stack className="h-svh" gap="0">
+          <PageFrame>
+            <Stack className="min-h-0 flex-1" direction="row" gap="0">
+              <ScrollArea className="min-w-0 flex-1">
+                <RichTextEditor
+                  aria-label={editor6Labels.body}
+                  className="mx-auto max-w-3xl"
+                  contentClassName="min-h-96 px-6 pt-2 pb-16"
+                  editor={editor}
+                  floatingToolbar={false}
+                  onPickImage={pickImage}
+                  onValueChange={() => setChanged(true)}
+                  placeholder={editor6Labels.placeholder}
+                  toolbar={
+                    <>
+                      <RichTextToolbar
+                        aria-label={editor6Labels.toolbar}
+                        className="sticky top-0 z-10 mx-3 my-1 flex-nowrap"
+                      >
+                        <Stack
+                          align="center"
+                          className="min-w-0 gap-0.5 overflow-x-auto overflow-y-hidden"
+                          direction="row"
+                          gap="0"
+                        >
+                          <ToolbarGroup>
+                            <RichTextHistoryButton
+                              action="undo"
+                              label={editor1Labels.history.undo}
+                            />
+                            <RichTextHistoryButton
+                              action="redo"
+                              label={editor1Labels.history.redo}
+                            />
+                          </ToolbarGroup>
+                          <ToolbarSeparator />
+                          <RichTextBlockSelect
+                            blockLabels={editor1Labels.blocks}
+                            blocks={['h2', 'h3']}
+                            label={editor1Labels.blockType}
+                            paragraphLabel={editor1Labels.blocks.paragraph}
+                          />
+                          <ToolbarSeparator />
+                          <ToolbarGroup>
+                            {(['bold', 'italic', 'underline'] as const).map(
+                              (mark) => (
+                                <RichTextMarkButton
+                                  key={mark}
+                                  label={editor1Labels.marks[mark]}
+                                  mark={mark}
+                                />
+                              ),
+                            )}
+                            <RichTextLinkButton labels={editor1Labels.link} />
+                          </ToolbarGroup>
+                          <ToolbarSeparator />
+                          <ToolbarGroup>
+                            <RichTextBlockButton
+                              block="ul"
+                              label={editor1Labels.bulletList}
+                            />
+                            <RichTextBlockButton
+                              block="ol"
+                              label={editor1Labels.numberedList}
+                            />
+                            <RichTextBlockButton
+                              block="blockquote"
+                              label={editor1Labels.quote}
+                            />
+                            <InsertImageButton />
+                          </ToolbarGroup>
+                        </Stack>
+                        <ToolbarButton
+                          className="ms-auto @4xl/page-frame:hidden"
+                          onClick={() => setSheetOpen(true)}
+                          render={<Button size="sm" variant="ghost" />}
+                        >
+                          {editor6Labels.panel}
+                        </ToolbarButton>
+                      </RichTextToolbar>
+                      <Stack className="px-6 pt-4 pb-2" gap="6">
+                        <ArticleCover
+                          cover={cover}
+                          onCoverChange={(next) => {
+                            setCover(next)
+                            setChanged(true)
+                          }}
+                        />
+                        <EditorTitle
+                          defaultValue={title}
+                          emptyLabel={editor6Labels.emptyTitle}
+                          label={editor6Labels.title}
+                          onChange={(next) => {
+                            setTitle(next)
+                            setChanged(true)
+                          }}
+                          ref={titleField}
+                        />
+                      </Stack>
+                    </>
+                  }
+                />
+              </ScrollArea>
+              <SidePanel
+                className="hidden @4xl/page-frame:flex"
+                defaultSize={340}
+                description={editor6Labels.status[status]}
+                footer={submit(formId)}
+                title={editor6Labels.panel}
+              >
+                {form(formId)}
+              </SidePanel>
+              <Sheet onOpenChange={setSheetOpen} open={sheetOpen}>
+                <SheetPopup
+                  closeProps={{ 'aria-label': editor6Labels.closePanel }}
+                >
+                  <SheetHeader>
+                    <SheetTitle>{editor6Labels.panel}</SheetTitle>
+                    <SheetDescription>
+                      {editor6Labels.status[status]}
+                    </SheetDescription>
+                  </SheetHeader>
+                  <SheetPanel>{form(`${formId}-sheet`)}</SheetPanel>
+                  <SheetFooter>{submit(`${formId}-sheet`)}</SheetFooter>
+                </SheetPopup>
+              </Sheet>
+            </Stack>
+          </PageFrame>
+        </Stack>
+      </ToastProvider>
+    )
+  },
 })
