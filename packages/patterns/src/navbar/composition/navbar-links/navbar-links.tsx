@@ -109,8 +109,10 @@ export function NavbarLinks({
                 >
                   <div
                     className={cn(
-                      'grid w-[34rem] max-w-full gap-x-4 gap-y-3',
-                      item.groups.length > 1 ? 'grid-cols-2' : 'grid-cols-1',
+                      'grid max-w-full gap-x-4 gap-y-3',
+                      item.groups.length > 1
+                        ? 'w-[34rem] grid-cols-2'
+                        : 'w-72 grid-cols-1',
                     )}
                   >
                     {item.groups.map((group) => (
