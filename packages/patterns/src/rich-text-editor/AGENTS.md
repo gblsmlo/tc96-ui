@@ -59,7 +59,7 @@ Menus:
 
 Toolbar and focus:
 
-- The toolbar is Base UI's unstyled `ToolbarPrimitive.Root`, not the COSS `Toolbar`, whose border, radius and background would duplicate the popup frame and need an override.
+- Both toolbars are the `Toolbar` primitive. `RichTextToolbar` takes its `variant`: `default` has the frame of the primitive, `plain` has none. The floating one is `plain`, because its popup already draws the frame.
 - It opens only while the selection is expanded with text, the pointer is up and focus is inside the editable, the toolbar, a `[data-slot=select-popup]` or a `[data-slot=popover-popup]`, so the block `Select` and link popover count as inside. Escape dismisses it for that selection; `Alt+F10` focuses the first `[data-slot=toolbar-button]`.
 - `onFocusChange` counts the popups as inside through the React tree: a portal bubbles its focus to the root of the editor. The blur waits a turn, because it comes before the focus of the popup and brings no sign of it.
 - The editable is looked up on every focus and pointer event, not once on mount: with Yjs (`skipInitialization`) it renders after the toolbar's effect runs, and a stored reference left the toolbar closed for good.

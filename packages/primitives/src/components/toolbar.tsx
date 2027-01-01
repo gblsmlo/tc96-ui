@@ -7,12 +7,18 @@ import { cn } from '@tc96/utils'
 /** Controls that share one tab stop, in a row or, when `orientation="vertical"`, in a column: arrow keys move focus between them. Built on Base UI Toolbar. */
 export function Toolbar({
   className,
+  variant = 'default',
   ...props
-}: ToolbarPrimitive.Root.Props): React.ReactElement {
+}: ToolbarPrimitive.Root.Props & {
+  /** `default` draws a card with a border, a background and its own padding; `plain` leaves the controls on the surface around them. */
+  variant?: 'default' | 'plain'
+}): React.ReactElement {
   return (
     <ToolbarPrimitive.Root
       className={cn(
-        'relative flex gap-2 rounded-xl border bg-card not-dark:bg-clip-padding p-1 text-card-foreground data-[orientation=vertical]:flex-col',
+        'relative flex gap-2 data-[orientation=vertical]:flex-col',
+        variant === 'default' &&
+          'rounded-xl border bg-card not-dark:bg-clip-padding p-1 text-card-foreground',
         className,
       )}
       data-slot="toolbar"
