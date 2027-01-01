@@ -1,42 +1,17 @@
-import {
-  ArrowRightIcon,
-  ArrowUpRightIcon,
-  CalendarBlankIcon,
-  CheckCircleIcon,
-  CheckSquareIcon,
-  FileTextIcon,
-  PencilSimpleIcon,
-  PlugsConnectedIcon,
-  SquaresFourIcon,
-} from '@phosphor-icons/react'
+import { CheckCircleIcon } from '@phosphor-icons/react'
 import { formatDate } from '@tc96/core/helpers/date'
-import { authCommonLabels } from '@tc96/locales/pt-BR/blocks/auth/shared/auth'
 import {
   hero2Labels,
-  hero3Labels,
-  hero4Labels,
-  hero5Labels,
+  heroNavbarLabels,
 } from '@tc96/locales/pt-BR/blocks/marketing/hero'
 import { vocabulary } from '@tc96/locales/pt-BR/vocabulary'
 import {
-  CalendarView,
-  Composer,
-  ComposerActionGroup,
-  ComposerActions,
-  ComposerInput,
-  ComposerSubmit,
-  type ComposerValue,
-  EventChip,
-  EventChipTime,
-  EventChipTitle,
-  getComposerText,
   KanbanCard,
   KanbanCardControl,
   KanbanCardFooter,
   KanbanCardHeader,
   KanbanCardTitle,
   KanbanView,
-  List,
   Navbar,
   NavbarBrand,
   NavbarCenter,
@@ -45,58 +20,31 @@ import {
   NavbarLinksMenu,
   NavbarStart,
   PersonProperty,
-  RichTextEditor,
 } from '@tc96/patterns'
-import { Avatar, AvatarFallback, AvatarImage } from '@tc96/primitives/avatar'
-import { Badge } from '@tc96/primitives/badge'
 import { Button } from '@tc96/primitives/button'
-import {
-  Card,
-  CardDescription,
-  CardHeader,
-  CardPanel,
-  CardTitle,
-} from '@tc96/primitives/card'
 import { Container } from '@tc96/primitives/container'
-import { Field, FieldError, FieldLabel } from '@tc96/primitives/field'
-import { Form } from '@tc96/primitives/form'
 import { Frame, FrameHeader, FramePanel } from '@tc96/primitives/frame'
 import { Grid } from '@tc96/primitives/grid'
-import { useIsMobile } from '@tc96/primitives/hooks/use-media-query'
-import { Input } from '@tc96/primitives/input'
 import {
   propertyIcons,
   statusAppearance,
   statusColor,
 } from '@tc96/primitives/lib/vocabulary'
-import { Separator } from '@tc96/primitives/separator'
 import { Stack } from '@tc96/primitives/stack'
-import { Tabs, TabsList, TabsPanel, TabsTab } from '@tc96/primitives/tabs'
 import { Text } from '@tc96/primitives/text'
-import { useState } from 'react'
+import type { PointerEvent } from 'react'
 import preview from '../../../../.storybook/preview'
-import { providers } from '../../auth/fixtures/auth.tsx'
-import { artworkBars, artworkStats, product } from './fixtures/hero-1.tsx'
+import { product } from './fixtures/hero-1.tsx'
 import { ecosystem, integrations } from './fixtures/hero-2.ts'
+import { interfaceKit } from './fixtures/hero-3.ts'
 import {
-  documentTaskIds,
-  launch,
-  launchDocument,
-  launchEvents,
-  launchNow,
-  launchPeople,
-  type LaunchTask,
-  launchStatuses,
-  launchTasks,
-  launchTimeZone,
-} from './fixtures/hero-3.ts'
-import { booking, freeHours } from './fixtures/hero-4.ts'
-import { examples, request } from './fixtures/hero-5.ts'
+  board,
+  boardPeople,
+  boardStatuses,
+  type BoardTask,
+  boardTasks,
+} from './fixtures/hero-4.ts'
 import { site, siteLinks } from './fixtures/site.tsx'
-
-const DueIcon = propertyIcons.due
-
-const google = providers[0]
 
 /** The opening section of a landing page: what the product is, the first action and a picture of it. */
 const meta = preview.meta({
@@ -105,108 +53,150 @@ const meta = preview.meta({
   title: 'Blocks/Marketing/Hero',
 })
 
-/** For a product that shows its own screen beside the pitch. */
+function SiteNavbar() {
+  return (
+    <Container padded={false} size="xl">
+      <Navbar>
+        <NavbarStart>
+          <NavbarBrand href={site.href} logo={site.logo} name={site.name} />
+        </NavbarStart>
+        <NavbarCenter>
+          <NavbarLinks items={siteLinks} />
+        </NavbarCenter>
+        <NavbarEnd>
+          <Button
+            className="max-md:hidden"
+            render={<a href={site.loginHref} />}
+            size="sm"
+            variant="ghost"
+          >
+            {heroNavbarLabels.login}
+          </Button>
+          <Button
+            render={<a href={site.signupHref} />}
+            size="sm"
+            variant="outline"
+          >
+            {heroNavbarLabels.signup}
+          </Button>
+          <NavbarLinksMenu
+            items={[
+              ...siteLinks,
+              { href: site.loginHref, label: heroNavbarLabels.login },
+            ]}
+          />
+        </NavbarEnd>
+      </Navbar>
+    </Container>
+  )
+}
+
+function IntegrationsPlane({
+  caption,
+  className,
+}: Readonly<{ caption?: string; className: string }>) {
+  return (
+    <div
+      className={`absolute top-1/2 size-144 -translate-x-1/2 -translate-y-1/2 rotate-x-55 -rotate-z-45 transform-3d bg-[linear-gradient(to_right,var(--border)_1px,transparent_1px),linear-gradient(to_bottom,var(--border)_1px,transparent_1px)] bg-size-[calc(100%/6)_calc(100%/6)] ${className}`}
+    >
+      <ul
+        aria-label={hero2Labels.integrations}
+        className="absolute inset-0 grid grid-cols-6 grid-rows-6 transform-3d"
+      >
+        {integrations.map((integration) => (
+          <li
+            className={`m-2 flex translate-z-6 items-center justify-center rounded-2xl border bg-card shadow-lg ${integration.cell}`}
+            key={integration.name}
+          >
+            <img
+              alt={integration.name}
+              className="size-10"
+              src={integration.logoUrl}
+            />
+          </li>
+        ))}
+      </ul>
+      {caption ? (
+        <p className="absolute inset-x-0 bottom-0 flex h-1/6 items-center whitespace-nowrap ps-4 text-3xl text-muted-foreground">
+          {caption}
+        </p>
+      ) : null}
+    </div>
+  )
+}
+
+/** For a product whose picture runs off the edge of the page beside the pitch. */
 export const Hero1 = meta.story({
   name: 'Hero1',
   render: () => (
-    <Container
-      className="py-12 lg:py-24"
-      render={<section aria-labelledby="hero-1-title" />}
-      size="xl"
-    >
-      <Grid className="items-center gap-10 lg:grid-cols-2 lg:gap-16" gap="0">
-        <Stack align="start" gap="6">
-          <Badge
-            className="rounded-full"
-            render={<a href={product.announcement.href} />}
-            size="large"
-            variant="outline"
-          >
-            <span
-              aria-hidden="true"
-              className="size-1.5 rounded-full bg-success"
-            />
-            {product.announcement.label}
-            <ArrowUpRightIcon aria-hidden="true" />
-          </Badge>
-          <Text
-            className="text-balance sm:text-5xl lg:text-6xl"
-            id="hero-1-title"
-            render={<h1 />}
-            size="4xl"
-            tracking="tight"
-            weight="semibold"
-          >
-            {product.title}
-            <span className="block text-muted-foreground">
-              {product.titleAccent}
-            </span>
-          </Text>
-          <Text
-            className="max-w-xl text-pretty"
-            foreground="muted"
-            render={<p />}
-            size="lg"
-          >
-            {product.description}
-          </Text>
-          <Stack gap="3" render={<ul />}>
-            {product.highlights.map((highlight) => (
-              <Stack
-                align="center"
-                direction="row"
-                key={highlight.id}
-                render={<li />}
-              >
-                {highlight.icon}
-                <Text foreground="muted">{highlight.label}</Text>
-              </Stack>
-            ))}
-          </Stack>
-          <Stack direction="row" wrap>
-            <Button render={<a href={product.primaryAction.href} />} size="lg">
-              {product.primaryAction.label}
-            </Button>
-            <Button
-              render={<a href={product.secondaryAction.href} />}
-              size="lg"
-              variant="outline"
+    <>
+      <SiteNavbar />
+      <main>
+        <section aria-labelledby="hero-1-title" className="overflow-hidden">
+          <Container className="px-4 py-12 lg:py-24" padded={false} size="xl">
+            <Grid
+              className="items-center gap-10 lg:grid-cols-2 lg:gap-16"
+              gap="0"
             >
-              {product.secondaryAction.label}
-            </Button>
-          </Stack>
-        </Stack>
-        <div
-          aria-hidden="true"
-          className="overflow-hidden rounded-2xl border bg-muted"
-        >
-          <div className="bg-linear-to-br from-primary/70 via-primary/30 to-muted p-6 sm:p-10">
-            <div className="grid gap-4 rounded-xl border bg-card p-5 shadow-lg">
-              <div className="flex items-center justify-between">
-                <div className="h-3 w-28 rounded-full bg-muted-foreground/40" />
-                <div className="h-6 w-20 rounded-md bg-muted" />
+              <Stack align="start" gap="6">
+                <Text
+                  className="text-balance sm:text-5xl"
+                  id="hero-1-title"
+                  render={<h1 />}
+                  size="3xl"
+                  tracking="tight"
+                  weight="semibold"
+                >
+                  {product.title}
+                  <span className="block text-muted-foreground">
+                    {product.titleAccent}
+                  </span>
+                </Text>
+                <Text
+                  className="max-w-xl text-pretty"
+                  foreground="muted"
+                  render={<p />}
+                  size="lg"
+                >
+                  {product.description}
+                </Text>
+                <Stack gap="3" render={<ul />}>
+                  {product.highlights.map((highlight) => (
+                    <Stack
+                      align="center"
+                      direction="row"
+                      key={highlight.id}
+                      render={<li />}
+                    >
+                      {highlight.icon}
+                      <Text foreground="muted">{highlight.label}</Text>
+                    </Stack>
+                  ))}
+                </Stack>
+                <Stack direction="row" wrap>
+                  <Button
+                    render={<a href={product.primaryAction.href} />}
+                    size="lg"
+                  >
+                    {product.primaryAction.label}
+                  </Button>
+                  <Button
+                    render={<a href={product.secondaryAction.href} />}
+                    size="lg"
+                    variant="outline"
+                  >
+                    {product.secondaryAction.label}
+                  </Button>
+                </Stack>
+              </Stack>
+              <div className="relative -mx-4 h-88 sm:h-120 lg:-my-24 lg:ms-0 lg:-me-[50vw] lg:h-160 lg:mask-[linear-gradient(to_right,transparent,black_8rem)]">
+                <IntegrationsPlane className="left-3/5 scale-70 sm:scale-100 lg:left-88 xl:left-112 xl:scale-130" />
               </div>
-              <div className="grid grid-cols-3 gap-3">
-                {artworkStats.map((stat) => (
-                  <div className="grid gap-2 rounded-lg border p-3" key={stat}>
-                    <div className="h-2 w-12 rounded-full bg-muted-foreground/30" />
-                    <div className="h-4 w-16 rounded-full bg-foreground/70" />
-                  </div>
-                ))}
-              </div>
-              <div className="flex h-28 items-end gap-2 rounded-lg border p-3">
-                {artworkBars.map((height) => (
-                  <div
-                    className={`flex-1 rounded-sm bg-primary/60 ${height}`}
-                    key={height}
-                  />
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </Grid>
-    </Container>
+            </Grid>
+          </Container>
+        </section>
+      </main>
+    </>
   ),
 })
 
@@ -214,110 +204,176 @@ export const Hero1 = meta.story({
 export const Hero2 = meta.story({
   name: 'Hero2',
   render: () => (
-    <Container
-      className="overflow-hidden py-12 lg:py-24"
-      render={<section aria-labelledby="hero-2-title" />}
-      size="xl"
-    >
-      <Grid
-        className="items-center gap-10 lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)] lg:gap-16"
-        gap="0"
-      >
-        <Stack align="start" gap="6">
-          <Badge className="rounded-full" size="large" variant="outline">
-            {ecosystem.eyebrow}
-          </Badge>
-          <Text
-            className="text-balance sm:text-5xl"
-            id="hero-2-title"
-            render={<h1 />}
-            size="4xl"
-            tracking="tight"
-            weight="semibold"
-          >
-            {ecosystem.title}
-          </Text>
-          <Text
-            className="text-pretty"
-            foreground="muted"
-            render={<p />}
-            size="lg"
-          >
-            {ecosystem.description}
-          </Text>
-          <Stack direction="row" wrap>
-            <Button
-              render={<a href={ecosystem.primaryAction.href} />}
-              size="lg"
-            >
-              <PlugsConnectedIcon aria-hidden="true" />
-              {ecosystem.primaryAction.label}
-            </Button>
-            <Button
-              render={<a href={ecosystem.secondaryAction.href} />}
-              size="lg"
-              variant="outline"
-            >
-              <SquaresFourIcon aria-hidden="true" />
-              {ecosystem.secondaryAction.label}
-            </Button>
-          </Stack>
-          <Separator />
-          <Stack
-            className="gap-x-5 gap-y-2"
-            direction="row"
+    <>
+      <SiteNavbar />
+      <main>
+        <Container
+          className="overflow-hidden px-4 py-12 lg:py-24"
+          padded={false}
+          render={<section aria-labelledby="hero-2-title" />}
+          size="xl"
+        >
+          <Grid
+            className="items-center gap-10 lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)] xl:grid-cols-[minmax(0,35rem)_minmax(0,1fr)] lg:gap-16"
             gap="0"
-            render={<ul />}
-            wrap
           >
-            {ecosystem.features.map((feature) => (
-              <Stack
-                align="center"
-                className="gap-1.5"
-                direction="row"
-                gap="0"
-                key={feature}
-                render={<li />}
+            <Stack align="start" gap="6">
+              <Text
+                className="text-balance sm:text-5xl lg:text-4xl xl:text-5xl"
+                id="hero-2-title"
+                render={<h1 />}
+                size="3xl"
+                tracking="tight"
+                weight="semibold"
               >
-                <CheckCircleIcon
-                  aria-hidden="true"
-                  className="size-4 text-success-foreground"
-                />
-                <Text size="sm">{feature}</Text>
+                {ecosystem.title}
+                <span className="block text-muted-foreground">
+                  {ecosystem.titleAccent}
+                </span>
+              </Text>
+              <Text
+                className="text-pretty"
+                foreground="muted"
+                render={<p />}
+                size="lg"
+              >
+                {ecosystem.description}
+              </Text>
+              <Stack gap="3" render={<ul />}>
+                {ecosystem.features.map((feature) => (
+                  <Stack
+                    align="center"
+                    direction="row"
+                    key={feature}
+                    render={<li />}
+                  >
+                    <CheckCircleIcon
+                      aria-hidden="true"
+                      className="size-4 text-muted-foreground"
+                    />
+                    <Text foreground="muted">{feature}</Text>
+                  </Stack>
+                ))}
               </Stack>
-            ))}
-          </Stack>
-        </Stack>
-        <div className="relative h-80 mask-[radial-gradient(closest-side,black_70%,transparent)] sm:h-112">
-          <div className="absolute top-1/2 left-1/2 size-144 -translate-x-1/2 -translate-y-1/2 scale-60 rotate-x-55 -rotate-z-45 transform-3d bg-[linear-gradient(to_right,var(--border)_1px,transparent_1px),linear-gradient(to_bottom,var(--border)_1px,transparent_1px)] bg-size-[calc(100%/6)_calc(100%/6)] sm:scale-100">
-            <ul
-              aria-label={hero2Labels.integrations}
-              className="absolute inset-0 grid grid-cols-6 grid-rows-6 transform-3d"
-            >
-              {integrations.map((integration) => (
-                <li
-                  className={`m-2 flex translate-z-6 items-center justify-center rounded-2xl border bg-card shadow-lg ${integration.cell}`}
-                  key={integration.name}
+              <Stack direction="row" wrap>
+                <Button
+                  render={<a href={ecosystem.primaryAction.href} />}
+                  size="lg"
                 >
-                  <img
-                    alt={integration.name}
-                    className="size-10"
-                    src={integration.logoUrl}
-                  />
-                </li>
-              ))}
-            </ul>
-            <p className="absolute inset-x-0 bottom-0 flex h-1/6 items-center whitespace-nowrap ps-4 text-3xl text-muted-foreground">
-              {ecosystem.caption}
-            </p>
-          </div>
-        </div>
-      </Grid>
-    </Container>
+                  {ecosystem.primaryAction.label}
+                </Button>
+                <Button
+                  render={<a href={ecosystem.secondaryAction.href} />}
+                  size="lg"
+                  variant="outline"
+                >
+                  {ecosystem.secondaryAction.label}
+                </Button>
+              </Stack>
+            </Stack>
+            <div className="relative h-80 mask-[radial-gradient(closest-side,black_88%,transparent)] sm:h-112">
+              <IntegrationsPlane
+                caption={ecosystem.caption}
+                className="left-1/2 scale-42 sm:scale-90 lg:scale-60 xl:scale-75"
+              />
+            </div>
+          </Grid>
+        </Container>
+      </main>
+    </>
   ),
 })
 
-function LaunchTaskCard({ task }: Readonly<{ task: LaunchTask }>) {
+const dots =
+  'absolute inset-y-0 mask-[radial-gradient(circle,black_1px,transparent_1.5px)] mask-size-[0.875rem_0.875rem] mask-center'
+
+const followPointer = ({
+  clientX,
+  clientY,
+  currentTarget,
+}: PointerEvent<HTMLElement>) => {
+  const { left, top } = currentTarget.getBoundingClientRect()
+  currentTarget.style.setProperty('--pointer-x', `${clientX - left}px`)
+  currentTarget.style.setProperty('--pointer-y', `${clientY - top}px`)
+}
+
+/** For a product with one message: nothing sits beside it, and the dots behind it light up under the pointer. */
+export const Hero3 = meta.story({
+  name: 'Hero3',
+  render: () => (
+    <div className="flex min-h-svh flex-col">
+      <SiteNavbar />
+      <main className="grid flex-1">
+        <section
+          aria-labelledby="hero-3-title"
+          className="group/hero relative isolate grid items-center overflow-hidden"
+          onPointerMove={followPointer}
+        >
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 -z-10 mask-[radial-gradient(ellipse,--alpha(black/20%)_45%,black_75%)] sm:mask-[radial-gradient(ellipse,--alpha(black/25%)_25%,black_60%,transparent)]"
+          >
+            <div
+              className={`${dots} left-1/2 w-[max(100%,120rem)] -translate-x-1/2 bg-primary/8`}
+            />
+            <div
+              className={`${dots} left-1/2 w-[max(100%,120rem)] -translate-x-1/2 animate-skeleton bg-[linear-gradient(115deg,transparent_25%,--alpha(var(--primary)/14%)_50%,transparent_75%)] bg-size-[50%_100%] [animation-direction:reverse] [animation-duration:16s] motion-reduce:animate-none`}
+            />
+            <div className={`${dots} inset-x-0 motion-reduce:hidden`}>
+              <div className="-ms-56 -mt-56 size-112 bg-[radial-gradient(closest-side,--alpha(var(--primary)/60%),transparent)] opacity-0 transition-[translate,opacity] duration-slow ease-out [translate:var(--pointer-x,50vw)_var(--pointer-y,20rem)] group-hover/hero:opacity-100" />
+            </div>
+          </div>
+          <Container className="px-4 py-24" padded={false} size="xl">
+            <Stack align="center" gap="6">
+              <Text
+                align="center"
+                className="text-balance sm:text-5xl"
+                id="hero-3-title"
+                render={<h1 />}
+                size="3xl"
+                tracking="tight"
+                weight="semibold"
+              >
+                {interfaceKit.title}
+                <span className="block text-muted-foreground">
+                  {interfaceKit.titleAccent}
+                </span>
+              </Text>
+              <Text
+                align="center"
+                className="max-w-xl text-pretty"
+                foreground="muted"
+                render={<p />}
+                size="lg"
+              >
+                {interfaceKit.description}
+              </Text>
+              <Stack direction="row" justify="center" wrap>
+                <Button
+                  render={<a href={interfaceKit.primaryAction.href} />}
+                  size="lg"
+                >
+                  {interfaceKit.primaryAction.label}
+                </Button>
+                <Button
+                  render={<a href={interfaceKit.secondaryAction.href} />}
+                  size="lg"
+                  variant="outline"
+                >
+                  {interfaceKit.secondaryAction.label}
+                </Button>
+              </Stack>
+            </Stack>
+          </Container>
+        </section>
+      </main>
+    </div>
+  ),
+})
+
+const DueIcon = propertyIcons.due
+
+function BoardTaskCard({ task }: Readonly<{ task: BoardTask }>) {
   return (
     <KanbanCard>
       <KanbanCardHeader>
@@ -339,7 +395,7 @@ function LaunchTaskCard({ task }: Readonly<{ task: LaunchTask }>) {
           <PersonProperty
             avatarSize="sm"
             display="avatar"
-            options={launchPeople}
+            options={boardPeople}
             readOnly
             value={task.assignee}
             variant="plain"
@@ -350,622 +406,97 @@ function LaunchTaskCard({ task }: Readonly<{ task: LaunchTask }>) {
   )
 }
 
-/** For a product with several modules: the visitor changes the module and sees its screen. Signing in and signing up are links of the header. */
-export const Hero3 = meta.story({
-  name: 'Hero3',
-  parameters: { docs: { source: { inlineLimit: 800 } } },
-  render: function Render() {
-    const isMobile = useIsMobile()
-    return (
-      <>
-        <Navbar>
-          <NavbarStart>
-            <NavbarBrand href={site.href} logo={site.logo} name={site.name} />
-          </NavbarStart>
-          <NavbarCenter align="start">
-            <NavbarLinks items={siteLinks} />
-          </NavbarCenter>
-          <NavbarEnd>
-            <Button
-              className="max-sm:hidden"
-              render={<a href={site.loginHref} />}
-              size="sm"
-              variant="ghost"
-            >
-              {hero3Labels.login}
-            </Button>
-            <Button
-              render={<a href={site.signupHref} />}
-              size="sm"
-              variant="outline"
-            >
-              {hero3Labels.signup}
-            </Button>
-            <NavbarLinksMenu
-              items={[
-                ...siteLinks,
-                { href: site.loginHref, label: hero3Labels.login },
-              ]}
-            />
-          </NavbarEnd>
-        </Navbar>
-        <main>
-          <Container
-            className="px-4 py-10 lg:py-14"
-            padded={false}
-            render={<section aria-labelledby="hero-3-title" />}
-            size="xl"
-          >
-            <Stack className="gap-10" gap="0">
-              <Grid
-                className="items-end gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:gap-10"
-                gap="0"
-              >
-                <Text
-                  className="text-balance sm:text-6xl lg:text-7xl"
-                  id="hero-3-title"
-                  leading="none"
-                  render={<h1 />}
-                  size="4xl"
-                  tracking="tight"
-                  weight="semibold"
-                >
-                  {launch.title}
-                </Text>
-                <Stack align="start" gap="4">
-                  <Text
-                    className="text-pretty"
-                    foreground="muted"
-                    render={<p />}
-                    size="lg"
-                  >
-                    {launch.description}
-                  </Text>
-                  <Button render={<a href={launch.action.href} />} size="xl">
-                    {launch.action.label}
-                  </Button>
-                </Stack>
-              </Grid>
-              <Tabs className="min-w-0 gap-4" defaultValue="tasks">
-                <TabsList aria-label={hero3Labels.modules} size="lg">
-                  <TabsTab value="tasks">
-                    <CheckSquareIcon
-                      aria-hidden="true"
-                      className="max-sm:hidden"
-                    />
-                    {hero3Labels.tasks}
-                  </TabsTab>
-                  <TabsTab value="documents">
-                    <FileTextIcon
-                      aria-hidden="true"
-                      className="max-sm:hidden"
-                    />
-                    {hero3Labels.documents}
-                  </TabsTab>
-                  <TabsTab value="calendar">
-                    <CalendarBlankIcon
-                      aria-hidden="true"
-                      className="max-sm:hidden"
-                    />
-                    {hero3Labels.calendar}
-                  </TabsTab>
-                </TabsList>
-                <Frame className="h-148 min-w-0">
-                  <FrameHeader>
-                    <Text render={<h2 />} size="sm" weight="semibold">
-                      {launch.project}
-                    </Text>
-                  </FrameHeader>
-                  <FramePanel className="min-h-0 flex-1 overflow-hidden">
-                    <TabsPanel className="h-full" value="tasks">
-                      <KanbanView
-                        columns={launchStatuses.map((status) => {
-                          const { icon: StatusIcon } = statusAppearance[status]
-                          const cards = launchTasks.filter(
-                            (task) => task.status === status,
-                          )
-                          return {
-                            cards,
-                            count: cards.length,
-                            icon: (
-                              <StatusIcon
-                                color={statusColor(status)}
-                                weight="fill"
-                              />
-                            ),
-                            id: status,
-                            title: vocabulary.status[status],
-                          }
-                        })}
-                        getKey={(task) => task.id}
-                        renderRecord={(task) => <LaunchTaskCard task={task} />}
-                      />
-                    </TabsPanel>
-                    <TabsPanel
-                      className="h-full overflow-y-auto"
-                      value="documents"
-                    >
-                      <Grid
-                        className="gap-8 lg:grid-cols-[minmax(0,40rem)_minmax(0,22rem)] lg:justify-between lg:px-6 lg:py-4"
-                        gap="0"
-                      >
-                        <RichTextEditor
-                          aria-label={hero3Labels.documents}
-                          defaultValue={launchDocument}
-                          readOnly
-                        />
-                        <Stack gap="3">
-                          <Text render={<h3 />} size="sm" weight="medium">
-                            {hero3Labels.documentTasks}
-                          </Text>
-                          {launchTasks
-                            .filter(({ id }) => documentTaskIds.includes(id))
-                            .map((task) => (
-                              <LaunchTaskCard key={task.id} task={task} />
-                            ))}
-                        </Stack>
-                      </Grid>
-                    </TabsPanel>
-                    <TabsPanel className="h-full" value="calendar">
-                      <CalendarView
-                        anchor={launchNow}
-                        collection={{
-                          getKey: (event) => event.id,
-                          getLabel: (event) => event.title,
-                          groupings: [],
-                          records: launchEvents,
-                        }}
-                        getRecordSchedule={(event) => ({
-                          end: new Date(event.end),
-                          isAllDay: false,
-                          start: new Date(event.start),
-                        })}
-                        mode={isMobile ? 'day' : 'week'}
-                        now={launchNow}
-                        renderRecord={(event) => (
-                          <EventChip display="block" tone={event.tone}>
-                            <EventChipTime dateTime={event.start}>
-                              {formatDate(new Date(event.start), 'time', {
-                                locale: 'pt-BR',
-                                timeZone: launchTimeZone,
-                              })}
-                            </EventChipTime>
-                            <EventChipTitle>{event.title}</EventChipTitle>
-                          </EventChip>
-                        )}
-                        timeZone={launchTimeZone}
-                        weekStartsOn={1}
-                      />
-                    </TabsPanel>
-                  </FramePanel>
-                </Frame>
-              </Tabs>
-            </Stack>
-          </Container>
-        </main>
-      </>
-    )
-  },
-})
-
-/** For a product that starts with an account: one e-mail field for who is new and who is back, so the header repeats neither action. */
+/** For a product that convinces by its own screen: the message on top, the screen in full width below. */
 export const Hero4 = meta.story({
   name: 'Hero4',
+  parameters: { docs: { source: { inlineLimit: 800 } } },
   render: () => (
     <>
-      <Navbar>
-        <NavbarStart>
-          <NavbarBrand href={site.href} logo={site.logo} name={site.name} />
-        </NavbarStart>
-        <NavbarCenter>
-          <NavbarLinks items={siteLinks} />
-        </NavbarCenter>
-        <NavbarEnd>
-          <NavbarLinksMenu items={siteLinks} />
-        </NavbarEnd>
-      </Navbar>
+      <SiteNavbar />
       <main>
-        <section
-          aria-labelledby="hero-4-title"
-          className="dark overflow-hidden bg-background text-foreground"
+        <Container
+          className="px-4 pt-12 lg:pt-20"
+          padded={false}
+          render={<section aria-labelledby="hero-4-title" />}
+          size="xl"
         >
-          <Container className="px-4 pt-12 lg:pt-16" padded={false} size="xl">
-            <Stack className="gap-10 lg:gap-14" gap="0">
+          <Stack className="gap-10 lg:gap-16" gap="0">
+            <Stack align="center" gap="6">
               <Text
-                className="sm:text-8xl xl:text-9xl"
+                align="center"
+                className="text-balance sm:text-5xl"
                 id="hero-4-title"
-                leading="none"
                 render={<h1 />}
-                size="5xl"
+                size="3xl"
                 tracking="tight"
                 weight="semibold"
               >
-                {booking.title}
-                <br />
-                {booking.titleEnd}
+                {board.title}
+                <span className="block text-muted-foreground">
+                  {board.titleAccent}
+                </span>
               </Text>
-              <Grid className="items-start gap-6 lg:grid-cols-2" gap="0">
-                <Text
-                  className="max-w-md text-pretty"
-                  foreground="muted"
-                  render={<p />}
-                  size="xl"
-                >
-                  {booking.description}
-                </Text>
-                <Stack gap="3">
-                  <Form>
-                    <Field name="email">
-                      <FieldLabel>{hero4Labels.email}</FieldLabel>
-                      <Stack className="w-full max-sm:flex-col" direction="row">
-                        <Input
-                          autoComplete="email"
-                          placeholder={hero4Labels.emailPlaceholder}
-                          required
-                          size="lg"
-                          type="email"
-                        />
-                        <Button size="lg" type="submit">
-                          {hero4Labels.submit}
-                        </Button>
-                      </Stack>
-                      <FieldError />
-                    </Field>
-                  </Form>
-                  <Button size="lg" variant="outline">
-                    {google.icon}
-                    {authCommonLabels.providerContinue(google.label)}
-                  </Button>
-                  <Text foreground="muted" render={<p />} size="sm">
-                    {hero4Labels.termsLead}{' '}
-                    <a className="underline" href={site.termsHref}>
-                      {hero4Labels.terms}
-                    </a>{' '}
-                    {hero4Labels.termsAnd}{' '}
-                    <a className="underline" href={site.privacyHref}>
-                      {hero4Labels.privacy}
-                    </a>
-                    .
-                  </Text>
-                </Stack>
-              </Grid>
-              <Grid
-                aria-hidden="true"
-                className="h-60 mask-[linear-gradient(black_55%,transparent)] grid-cols-3 gap-2 sm:gap-4 lg:grid-cols-6"
-                gap="0"
+              <Text
+                align="center"
+                className="max-w-xl text-pretty"
+                foreground="muted"
+                render={<p />}
+                size="lg"
               >
-                {freeHours.map(({ chosen, day, hours }) => (
-                  <Stack
-                    className="max-lg:nth-[-n+2]:hidden max-lg:nth-[n+6]:hidden"
-                    key={day}
-                  >
-                    <Text foreground="muted" size="sm" weight="medium">
-                      {day}
-                    </Text>
-                    {hours.map((hour) => (
-                      <div
-                        className={`rounded-lg px-3.5 py-3 ${
-                          hour === chosen
-                            ? 'bg-primary text-primary-foreground'
-                            : 'bg-muted text-muted-foreground'
-                        }`}
-                        key={hour}
-                      >
-                        <Text
-                          className="tabular-nums"
-                          foreground="inherit"
-                          render={<p />}
-                          weight="medium"
-                        >
-                          {hour}
-                        </Text>
-                      </div>
-                    ))}
-                  </Stack>
-                ))}
-              </Grid>
+                {board.description}
+              </Text>
+              <Stack direction="row" justify="center" wrap>
+                <Button
+                  render={<a href={board.primaryAction.href} />}
+                  size="lg"
+                >
+                  {board.primaryAction.label}
+                </Button>
+                <Button
+                  render={<a href={board.secondaryAction.href} />}
+                  size="lg"
+                  variant="outline"
+                >
+                  {board.secondaryAction.label}
+                </Button>
+              </Stack>
             </Stack>
-          </Container>
-        </section>
+            <div className="min-w-0 mask-b-from-60%" inert>
+              <Frame className="h-128">
+                <FrameHeader>
+                  <Text size="sm" weight="semibold">
+                    {board.project}
+                  </Text>
+                </FrameHeader>
+                <FramePanel className="min-h-0 flex-1 overflow-hidden">
+                  <KanbanView
+                    columns={boardStatuses.map((status) => {
+                      const { icon: StatusIcon } = statusAppearance[status]
+                      const cards = boardTasks.filter(
+                        (task) => task.status === status,
+                      )
+                      return {
+                        cards,
+                        count: cards.length,
+                        icon: (
+                          <StatusIcon
+                            color={statusColor(status)}
+                            weight="fill"
+                          />
+                        ),
+                        id: status,
+                        title: vocabulary.status[status],
+                      }
+                    })}
+                    getKey={(task) => task.id}
+                    renderRecord={(task) => <BoardTaskCard task={task} />}
+                  />
+                </FramePanel>
+              </Frame>
+            </div>
+          </Stack>
+        </Container>
       </main>
     </>
   ),
-})
-
-const focusOnMount = (heading: HTMLHeadingElement | null) => heading?.focus()
-
-function RequestForm({
-  draft,
-  onDraftChange,
-  onSend,
-}: Readonly<{
-  draft: ComposerValue
-  onDraftChange: (draft: ComposerValue) => void
-  onSend: () => void
-}>) {
-  return (
-    <Stack className="gap-10 lg:gap-12" gap="0">
-      <Text
-        className="max-w-4xl text-balance sm:text-7xl lg:text-8xl"
-        id="hero-5-title"
-        leading="none"
-        render={<h1 />}
-        size="5xl"
-        tracking="tight"
-        weight="semibold"
-      >
-        {request.title}
-      </Text>
-      <Grid
-        className="items-start gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] lg:gap-12"
-        gap="0"
-      >
-        <Stack gap="3">
-          <Composer
-            className="[--composer-min-rows:4] [--composer-padding:--spacing(3)]"
-            onSubmit={onSend}
-            onValueChange={onDraftChange}
-            submitOnEnter="desktop"
-            value={draft}
-          >
-            <ComposerInput
-              aria-labelledby="hero-5-title"
-              placeholder={request.placeholder}
-              render={<Text render={<textarea />} size="lg" />}
-            />
-            <ComposerActions>
-              <ComposerActionGroup align="end">
-                <ComposerSubmit
-                  render={
-                    <Button size="lg">
-                      {hero5Labels.submit}
-                      <ArrowRightIcon aria-hidden="true" />
-                    </Button>
-                  }
-                />
-              </ComposerActionGroup>
-            </ComposerActions>
-          </Composer>
-        </Stack>
-        <Stack gap="3">
-          <Text
-            className="text-pretty"
-            foreground="muted"
-            render={<p />}
-            size="lg"
-          >
-            {request.description}
-          </Text>
-          <Text className="text-pretty" render={<p />} size="lg">
-            {request.promise}
-          </Text>
-        </Stack>
-      </Grid>
-      <Stack gap="3">
-        <Text foreground="muted" render={<h2 />} size="sm" weight="medium">
-          {hero5Labels.suggestions}
-        </Text>
-        <Grid className="gap-3 md:grid-cols-3" gap="0" render={<ul />}>
-          {examples.map(({ icon: ExampleIcon, id, label, prompt }) => (
-            <li key={id}>
-              <List
-                className="h-full"
-                description={prompt}
-                icon={<ExampleIcon aria-hidden="true" />}
-                render={
-                  <button
-                    onClick={() =>
-                      onDraftChange([{ text: prompt, type: 'text' }])
-                    }
-                    type="button"
-                  />
-                }
-                title={label}
-              />
-            </li>
-          ))}
-        </Grid>
-      </Stack>
-    </Stack>
-  )
-}
-
-function PlannedProject({
-  onChange,
-  project,
-  prompt,
-}: Readonly<{
-  onChange: () => void
-  project: (typeof examples)[number]['project']
-  prompt: string
-}>) {
-  return (
-    <Grid
-      className="items-start gap-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] lg:gap-12"
-      gap="0"
-    >
-      <Stack className="min-w-0" gap="6">
-        <Stack align="start">
-          <Stack
-            align="baseline"
-            className="gap-x-3"
-            direction="row"
-            gap="0"
-            wrap
-          >
-            <Text foreground="muted" render={<p />}>
-              {prompt}
-            </Text>
-            <Button onClick={onChange} size="sm" variant="link">
-              <PencilSimpleIcon aria-hidden="true" />
-              {hero5Labels.changeRequest}
-            </Button>
-          </Stack>
-          <Text
-            className="text-balance outline-none sm:text-5xl lg:text-6xl"
-            id="hero-5-title"
-            leading="tight"
-            ref={focusOnMount}
-            render={<h1 />}
-            size="3xl"
-            tabIndex={-1}
-            tracking="tight"
-            weight="semibold"
-          >
-            {project.title}
-          </Text>
-        </Stack>
-        <Card>
-          <ul className="divide-y">
-            {project.tasks.map(({ assignee, dueAt, id, title }) => (
-              <li key={id}>
-                <List
-                  actions={
-                    <Text
-                      className="tabular-nums"
-                      foreground="muted"
-                      render={<time dateTime={dueAt} />}
-                      size="sm"
-                    >
-                      {formatDate(new Date(dueAt), 'day', {
-                        locale: 'pt-BR',
-                        timeZone: 'America/Sao_Paulo',
-                      })}
-                    </Text>
-                  }
-                  description={assignee.name}
-                  media={
-                    <Avatar>
-                      <AvatarImage alt="" src={assignee.imageUrl} />
-                      <AvatarFallback>{assignee.name[0]}</AvatarFallback>
-                    </Avatar>
-                  }
-                  title={title}
-                  variant="plain"
-                />
-              </li>
-            ))}
-          </ul>
-        </Card>
-      </Stack>
-      <Card>
-        <CardHeader>
-          <CardTitle render={<h2 />}>{hero5Labels.saveTitle}</CardTitle>
-          <CardDescription>{hero5Labels.saveDescription}</CardDescription>
-        </CardHeader>
-        <CardPanel>
-          <Stack gap="4">
-            <Button size="lg" variant="outline">
-              {google.icon}
-              {authCommonLabels.providerContinue(google.label)}
-            </Button>
-            <Stack align="center" aria-hidden="true" direction="row" gap="3">
-              <Separator className="flex-1" />
-              <Text foreground="muted" size="xs">
-                {hero5Labels.providersSeparator}
-              </Text>
-              <Separator className="flex-1" />
-            </Stack>
-            <Form>
-              <Field name="email">
-                <FieldLabel>{hero5Labels.email}</FieldLabel>
-                <Input
-                  autoComplete="email"
-                  placeholder={hero5Labels.emailPlaceholder}
-                  required
-                  size="lg"
-                  type="email"
-                />
-                <FieldError />
-              </Field>
-              <Button size="lg" type="submit">
-                {hero5Labels.submitEmail}
-              </Button>
-            </Form>
-            <Text foreground="muted" render={<p />} size="sm">
-              {hero5Labels.termsLead}{' '}
-              <a className="underline" href={site.termsHref}>
-                {hero5Labels.terms}
-              </a>{' '}
-              {hero5Labels.termsAnd}{' '}
-              <a className="underline" href={site.privacyHref}>
-                {hero5Labels.privacy}
-              </a>
-              .
-            </Text>
-          </Stack>
-        </CardPanel>
-      </Card>
-    </Grid>
-  )
-}
-
-/** For a product people try first: the request comes before the account, and signing in only saves the project it made. */
-export const Hero5 = meta.story({
-  name: 'Hero5',
-  parameters: { docs: { source: { inlineLimit: 600 } } },
-  render: function Render() {
-    const [draft, setDraft] = useState<ComposerValue>([])
-    const [sent, setSent] = useState(false)
-    const prompt = getComposerText(draft)
-    const example =
-      examples.find((item) => item.prompt === prompt) ?? examples[0]
-    return (
-      <>
-        <Navbar>
-          <NavbarStart>
-            <NavbarBrand href={site.href} logo={site.logo} name={site.name} />
-          </NavbarStart>
-          <NavbarCenter align="start">
-            <NavbarLinks items={siteLinks} />
-          </NavbarCenter>
-          <NavbarEnd>
-            <Button
-              className="max-sm:hidden"
-              render={<a href={site.loginHref} />}
-              size="sm"
-              variant="ghost"
-            >
-              {hero5Labels.login}
-            </Button>
-            <Button
-              render={<a href={site.signupHref} />}
-              size="sm"
-              variant="outline"
-            >
-              {hero5Labels.signup}
-            </Button>
-            <NavbarLinksMenu
-              items={[
-                ...siteLinks,
-                { href: site.loginHref, label: hero5Labels.login },
-              ]}
-            />
-          </NavbarEnd>
-        </Navbar>
-        <main>
-          <Container
-            className="px-4 py-10 lg:py-18"
-            padded={false}
-            render={<section aria-labelledby="hero-5-title" />}
-            size="xl"
-          >
-            {sent ? (
-              <PlannedProject
-                onChange={() => setSent(false)}
-                project={example.project}
-                prompt={prompt}
-              />
-            ) : (
-              <RequestForm
-                draft={draft}
-                onDraftChange={setDraft}
-                onSend={() => setSent(true)}
-              />
-            )}
-          </Container>
-        </main>
-      </>
-    )
-  },
 })

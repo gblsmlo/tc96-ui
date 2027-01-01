@@ -803,7 +803,5 @@ Blocks:
 
 Ficou em aberto:
 
-- [ ] O desenho do produto em `hero-1` e a grade de ferramentas em `hero-2` são HTML da story: são a arte da página, não uma peça
-- [ ] `hero-4`: os horários da semana são HTML da story. A seção escura é o escopo `dark` do tema, como o `tone="inverted"` do `Widget`; não há uma peça para uma seção invertida
-- [ ] `hero-3`, `hero-4` e `hero-5`: o `Navbar` não tem largura máxima, e acima de 1280px a barra passa do conteúdo
+- [ ] A grade de ferramentas em `hero-1` e `hero-2` e o fundo animado de `hero-3` são HTML da story: são a arte da página, não uma peça
 

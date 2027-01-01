@@ -67,8 +67,8 @@ delivered as a component, until the review of their group.
   a whole page, such as a dashboard, mounts the `AppShell` around it, to show the page
   where the app puts it.
   A public page has no app shell, so a story of `marketing/hero` may mount the pattern
-  `Navbar` above its section, as a sibling, when getting into the product is part of the
-  use case. The section still has no navbar inside and no slot for one.
+  `Navbar` above its section, as a sibling, to show the first screen of the page. The
+  section still has no navbar inside and no slot for one.
 
 ## 2. Name
 

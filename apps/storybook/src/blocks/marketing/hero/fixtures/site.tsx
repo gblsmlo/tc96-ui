@@ -12,9 +12,7 @@ export const site = {
   logo: <HexagonIcon className="size-5" weight="fill" />,
   loginHref: '#entrar',
   name: 'Orbit',
-  privacyHref: '#privacidade',
   signupHref: '#cadastro',
-  termsHref: '#termos',
 }
 
 export const siteLinks: NavbarLinksItem[] = [
