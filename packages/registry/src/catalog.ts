@@ -44,21 +44,21 @@ export interface BlockEntry {
 }
 
 export const blockCatalog = {
-  'content-editor-3': {
+  'editor-3': {
     category: 'application',
     title: 'Contract Review Editor',
     description:
       'Tracks changes as suggestions, with a panel to accept, reject and export them.',
     domain: 'legal',
   },
-  'content-editor-4': {
+  'editor-4': {
     category: 'application',
     title: 'Collaborative Editor',
     description:
       'A shared page with presence, remote carets, comment threads and an offline queue.',
     domain: 'documents',
   },
-  'content-editor-5': {
+  'editor-5': {
     category: 'application',
     title: 'AI Writing Assistant Editor',
     description:

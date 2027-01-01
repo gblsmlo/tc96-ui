@@ -102,9 +102,9 @@ npx @tc96/cli add --theme claude
 A block is copied in English, and no language file is copied with it. Its Portuguese comes from the package, under the category of the block:
 
 ```tsx
-import { contentEditor3Labels } from '@tc96/ui/locales/pt-BR/blocks/application'
+import { editor3Labels } from '@tc96/ui/locales/pt-BR/blocks/application'
 
-<ContentEditor3 labels={contentEditor3Labels} />
+<Editor3 labels={editor3Labels} />
 ```
 
 The full list is in [The texts of the blocks](migrate-to-package.md#the-texts-of-the-blocks).

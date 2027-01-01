@@ -1,7 +1,7 @@
 ---
 title: Blocks
 kind: foundation
-version: 3.2.0
+version: 3.2.1
 description: "What a block is, how it is named, when a new number is born, where it lives, what its story shows and what a published one still promises, with the BLOCK-* rules. Read before adding, renaming, splitting or reviewing a block."
 origin: tc96-ui
 local-changes: []
@@ -76,7 +76,7 @@ A name is a group and a number: `Tasks2`, `RecordDialogTasks1`.
 
 - **`BLOCK-05` The group is the name without its number.** `record-dialog-tasks-1`
   belongs to the group `record-dialog-tasks`. The catalog sidebar shows the group
-  in full words, in the same singular or plural: `Content Editor`. An acronym
+  in full words, in the same singular or plural: `Customer Conversation`. An acronym
   counts as a word: `CRM` is `crm`. A `settings-<subject>`, a
   `<subject>-dashboard`, a `<subject>-summary`, a `<subject>-widget` and a `<subject>-email` group
   show only the subject, `Settings / Account`, `Dashboards / Finance`,
@@ -239,6 +239,11 @@ copy belongs to the consumer.
   none.
 
 ## 9. History
+
+### 3.2.1
+
+By ADR 0048, `Content Editor` is `Editor`, so the example of a group in full words is
+`Customer Conversation` (owner, 2027-01-01).
 
 ### 3.2.0
 
