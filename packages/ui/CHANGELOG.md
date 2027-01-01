@@ -1,5 +1,27 @@
 # @tc96/ui
 
+## 0.49.0
+
+### Minor Changes
+
+- 8d9203c: Nine application blocks are now only stories.
+
+  Change in your code:
+  - `tc96 add` no longer installs `approval-1`, `changelog-1`, `customer-conversation-1` and `-2`, `jobs-1`, `onboarding-1`, `project-start-1`, `shortcuts-1` and `team-invite-1`. A copy you have keeps working; their stories, under `Blocks/Application`, show what to compose instead.
+  - Their texts stay in `@tc96/ui/locales/pt-BR/blocks/application`.
+- edf8728: The kanban card of `Crm2` counts the notes of a lead where it counted its documents.
+
+  Change in your code:
+  - `relatedCounts` takes `note`, and no longer `document`. `createRelated` and `viewRelated` report `kind: 'note'`.
+  - The texts `createDocument`, `documents` and `viewDocuments` of `crm2Definition` are `createNote`, `notes` and `viewNotes`.
+- bd8939b: Emails is a new category of blocks: invite, confirmation, password, task, notification, comment and mailing, as stories built with React Email. `react-email` is an optional peer dependency: install it only in the app that builds these e-mails.
+- 9010aba: `List` has a `grouped` variant: the rows of one parent share one frame, with a line between them, instead of one card each. Put them in a parent with no gap, such as a `Stack` with `gap="0"`; in a `ul`, make each row the item with `render={<li />}`. It is not in `@tc96/ui/native`.
+- 00e75c4: `Onboarding1` is another screen, with one question at a time, and `Onboarding2` is new.
+
+  Change in your code:
+  - `onboarding1Labels` of `@tc96/ui/locales/pt-BR/blocks/application` loses `errorTitle`, `finish`, `label`, `stepOf`, `steps` and `successDescription`, and `successTitle` is now a function that takes the name of the organization. If your copy of `onboarding-1` imports them, write its texts in your app.
+- bae5f67: `Meter` has a `segmented` variant: the bar is split into `segments` equal steps, for a process read as a number of steps. `Meter` and `MeterIndicator` also take `tone` (`primary`, `success` or `destructive`), and `Meter` and `MeterTrack` take `size="sm"`, a bar of 6px. `CrmWidget9` draws its stages with it, so a screen reader hears the position in the pipeline in place of the list of stages.
+
 ## 0.48.0
 
 ### Minor Changes
