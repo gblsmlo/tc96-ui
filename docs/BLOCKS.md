@@ -33,8 +33,8 @@ true:
 | Dashboards | `dashboards` | watching one area of the business, as a whole page |
 | Summary | `summary` | reading the main numbers of one subject side by side, as a row of a dashboard |
 | Widgets | `widgets` | reading one subject at a glance, as a card of a dashboard |
-| Records | `records` | creating, editing or reading one record; the editor of a free text is Application |
-| Data | `data` | working on a collection of records, on `Collection` |
+| Records | `records` | creating, editing or reading one record. Only for the components already published: their stories are in Data, and no new block enters |
+| Data | `data` | working with the records of one entity: the collection, the page of one record and its dialogs |
 | Application | `application` | any other part of a page of the app, such as the editor of a text |
 
 Charts, Solutions and eCommerce are planned and enter with their first block.
@@ -72,8 +72,8 @@ keeps the full name, such as `FinanceWidget1`.
 | `<subject>-summary` | `Summary / Finance` |
 | `<subject>-widget` | `Widgets / Finance` |
 | `<subject>-email` | `Emails / Task` |
-| `record-dialog-<subject>` | `Records / Record Dialog`, for every subject |
-| `record-single-<subject>` | `Records / Record Single`, for every subject |
+| `single-<entity>` | the page of the entity: `SingleTask1` on `Data / Tasks`, `SingleContact1` on `Data / CRM`, `SingleContract1` on `Data / Legal` |
+| `record-dialog-<entity>`, `record-preview-<entity>` | the page of the entity, as `RecordDialogTasks1` on `Data / Tasks` |
 
 ## Decisions
 
@@ -86,6 +86,7 @@ What the owner decided for the blocks of Data and Flow. It holds for a story too
 | A kanban drop always reports `move`: the app refuses a stage the record does not take, and the card goes back | 2026-12-10 |
 | `Flow1` and `Flow2` of Application draw only the editor, with no bar, name or run button, and fill the space they are given | 2026-12-24, 2026-12-25 |
 | One value with its change is a stat, not a widget | 2026-12-25 |
+| A record is not an entity: the page of one record is `Single<Entity><n>`, on the page of its entity. A published component keeps the name `RecordSingle<Entity><n>` until it leaves the package, against `BLOCK-09` | 2027-01-02 |
 
 ## Exceptions
 
@@ -101,7 +102,7 @@ needed fails the check until it leaves the list.
 | Rule | What the script compares |
 |---|---|
 | `BLOCK-03` | no import of another block |
-| `BLOCK-05` | the group in words is the page of the sidebar; a settings screen, a dashboard, a summary, a widget and an e-mail show only their subject; the groups of a record share the page `Record Dialog` or `Record Single` |
+| `BLOCK-05` | the group in words is the page of the sidebar; a settings screen, a dashboard, a summary, a widget and an e-mail show only their subject; what shows one record is on the page of its entity, in Data |
 | `BLOCK-07` | the name ends with a number |
 | `BLOCK-09` | component, props type, definition and parts, main file and story |
 | `BLOCK-24`, `BLOCK-25` | the folder, the story file and the page of the sidebar |
@@ -155,7 +156,7 @@ had before 2026-12-25, against `BLOCK-08`, by decision of the owner (2026-12-31)
 
 `Flow1` of `Blocks/Data/Flow`, which is only a story, has the name of the published
 `flow-1` of Application, against `BLOCK-06`, by decision of the owner (2027-01-01). It
-lists the requests a flow makes to the connected services, and `RecordSingleFlow1` is
+lists the requests a flow makes to the connected services, and `SingleFlow1` is
 the page of one of them.
 
 ## Skills

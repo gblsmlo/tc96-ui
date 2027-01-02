@@ -70,10 +70,6 @@ test('a block that follows the foundation passes', async () => {
 })
 
 test.each<[string, string, string, BlockRule[]]>([
-  ['records', 'record-dialog-notes', 'Records/Record Dialog', []],
-  ['records', 'record-dialog-notes', 'Records/Notes', ['group']],
-  ['records', 'record-single-notes', 'Records/Record Single', []],
-  ['records', 'record-single-notes', 'Records/Notes', ['group']],
   ['dashboards', 'notes-dashboard', 'Dashboards/Notes', []],
   ['dashboards', 'notes-dashboard', 'Dashboards/Notes Dashboard', ['group']],
   ['summary', 'notes-summary', 'Summary/Notes', []],
@@ -106,6 +102,65 @@ test.each<[string, string, string, BlockRule[]]>([
         [`stories/${category}/${group}/${group}.stories.tsx`]: story(
           `Blocks/${page}`,
           component,
+        ),
+      },
+      { [item]: path },
+    )
+    expect(rulesOf(report)).toEqual(rules)
+  },
+)
+
+test.each<[string, string, string, string, BlockRule[]]>([
+  ['record-single-task', 'single-task', 'Data/Tasks', 'SingleTask1', []],
+  [
+    'record-single-task',
+    'single-task',
+    'Data/Tasks',
+    'RecordSingleTask1',
+    ['story'],
+  ],
+  [
+    'record-single-task',
+    'single-task',
+    'Data/People',
+    'SingleTask1',
+    ['group'],
+  ],
+  [
+    'record-dialog-people',
+    'record-dialog-people',
+    'Data/People',
+    'RecordDialogPeople1',
+    [],
+  ],
+  [
+    'record-dialog-people',
+    'record-dialog-people',
+    'Records/People',
+    'RecordDialogPeople1',
+    ['category'],
+  ],
+])(
+  'the story of %s is in %s, on %s as %s',
+  async (group, folder, page, name, rules) => {
+    const item = `${group}-1`
+    const path = `records/${group}/${item}`
+    const component = item
+      .split('-')
+      .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+      .join('')
+    const report = await check(
+      {
+        [`blocks/${path}/index.ts`]: `export * from './${item}'\n`,
+        [`blocks/${path}/${item}.tsx`]: `export type ${component}Props = object\nexport const ${component} = () => null\n`,
+        [`blocks/${path}/composition.graph.json`]: graph(
+          path,
+          component,
+          `blocks-${page.toLowerCase().replaceAll(/[ /]/g, '-')}--default`,
+        ),
+        [`stories/data/${folder}/${folder}.stories.tsx`]: story(
+          `Blocks/${page}`,
+          name,
         ),
       },
       { [item]: path },

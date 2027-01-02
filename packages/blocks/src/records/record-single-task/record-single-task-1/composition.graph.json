@@ -191,5 +191,5 @@
       "cardinality": "one"
     }
   ],
-  "reference": "blocks-records-record-single--record-single-task-1"
+  "reference": "blocks-data-tasks--single-task-1"
 }

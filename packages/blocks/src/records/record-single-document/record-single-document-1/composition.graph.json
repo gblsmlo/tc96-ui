@@ -161,5 +161,5 @@
       "cardinality": "one"
     }
   ],
-  "reference": "blocks-records-record-single--record-single-document-1"
+  "reference": "blocks-data-documents--single-document-1"
 }

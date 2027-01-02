@@ -193,5 +193,5 @@
       "cardinality": "one"
     }
   ],
-  "reference": "blocks-records-record-single--record-single-calendar-1"
+  "reference": "blocks-data-calendar--single-calendar-1"
 }
