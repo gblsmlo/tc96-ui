@@ -17,7 +17,8 @@ export type Dependents = Map<string, Set<string>>
 const root = path.resolve(import.meta.dir, '..')
 const storybook = path.join(root, 'apps/storybook')
 
-export const FILES_PER_SHARD = 70
+// A test page of Chromium closes by itself on the CI runner after 32 or more files of patterns and blocks.
+export const FILES_PER_SHARD = 30
 export const MAX_SHARDS = 12
 
 const DRAWS_EVERY_STORY = [
