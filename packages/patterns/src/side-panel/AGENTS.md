@@ -14,7 +14,7 @@ A panel beside the content that leaves the content usable: a list of links next 
 
 ## Dependents
 
-`packages/patterns/src/index.ts`; `patternSources` in `packages/registry/src/manifest.ts`; the stories `ChatConversation2`, `CustomerConversation1` and `CustomerConversation2`.
+`packages/patterns/src/index.ts`; `patternSources` in `packages/registry/src/manifest.ts`; the stories `ChatConversation2`, `Chat1` and `Chat2`.
 
 ## Verify
 

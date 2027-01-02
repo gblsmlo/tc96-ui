@@ -119,9 +119,10 @@ follows `BLOCK-10`.
 layout, by decision of the owner (2026-12-26). `tasks-1` takes back a number that
 had left the catalog the same day, against `BLOCK-08`.
 
-`CustomerConversation1` (fixed panels) and `CustomerConversation2` (panels that
-collapse), which are only stories, also differ only in layout, against `BLOCK-10`, by decision of the
-owner (2026-12-27).
+`Chat1` (fixed panels) and `Chat2` (panels that collapse), which are only stories, also
+differ only in layout, against `BLOCK-10`, by decision of the owner (2026-12-27). They
+were `CustomerConversation1` and `CustomerConversation2` until 2027-01-01, when the owner
+gave them a name that `chat-conversation-1` once had, against `BLOCK-08`.
 
 `CampaignWidget1` (a strip and rows) and `CampaignWidget2` (a tile per number), which are
 only stories, also differ only in layout, against `BLOCK-10`, by decision of the owner
@@ -130,6 +131,11 @@ only stories, also differ only in layout, against `BLOCK-10`, by decision of the
 `Dashboard1` (a law firm), `Dashboard2` (the money of an office) and `Dashboard3` (the
 money of a home), which are only stories, take numbers that `dashboard-1` to `dashboard-3`
 had before 2026-12-25, against `BLOCK-08`, by decision of the owner (2026-12-31).
+
+`Flow1` of `Blocks/Data/Flow`, which is only a story, has the name of the published
+`flow-1` of Application, against `BLOCK-06`, by decision of the owner (2027-01-01). It
+lists the requests a flow makes to the connected services, and `RecordSingleFlow1` is
+the page of one of them.
 
 ## Skills
 
