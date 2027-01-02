@@ -16,8 +16,8 @@ import type {
   RecordGroupValue,
   RecordGroupViewLabels,
   RecordGroupViewProps,
-} from '@tc96/patterns/record-group/core'
-import type { RecordPropertiesProps } from '@tc96/patterns/record-properties/core'
+} from '@tc96/patterns/records/record-group/core'
+import type { RecordPropertiesProps } from '@tc96/patterns/records/record-properties/core'
 import type { RichTextEditorProps } from '@tc96/patterns/rich-text-editor/rich-text-editor'
 import type { RecordGroupActivityViewer } from '../record-group/record-group-activity'
 import type { RecordGroupActivityLabels } from '../record-group/record-group-activity-labels'

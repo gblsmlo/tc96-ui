@@ -1,6 +1,6 @@
 import { defineActivity } from '@tc96/patterns/activity/core'
 import { defineRecordProperties } from '@tc96/patterns/properties/core'
-import { defineRecordGroup } from '@tc96/patterns/record-group/core'
+import { defineRecordGroup } from '@tc96/patterns/records/record-group/core'
 import {
   emptyValueLabels,
   paymentMethodLabels,

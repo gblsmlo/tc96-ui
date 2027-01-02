@@ -1,4 +1,4 @@
-import { defineRecordGroup } from '@tc96/patterns/record-group/core'
+import { defineRecordGroup } from '@tc96/patterns/records/record-group/core'
 import { documentRecordPropertiesSchema } from '../../shared/record-properties/document-schema-ui'
 
 export const recordGroupProperties1DocumentsSchema = defineRecordGroup({

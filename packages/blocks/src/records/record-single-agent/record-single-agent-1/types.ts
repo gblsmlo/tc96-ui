@@ -1,5 +1,5 @@
 import type { ConnectorIdOf } from '@tc96/patterns/activity/core'
-import type { RecordGroupListItem } from '@tc96/patterns/record-group/core'
+import type { RecordGroupListItem } from '@tc96/patterns/records/record-group/core'
 import type {
   RecordSingleGroupIdOf,
   RecordSingleGroupsValue,

@@ -2,8 +2,8 @@
 
 import { useLocaleTag } from '@tc96/primitives/lib/locale'
 import { formatDate, parseDayOrInstant } from '@tc96/core/helpers/date'
-import { RecordDialogForm } from '@tc96/patterns/record-dialog/composition/record-dialog/record-dialog-form'
-import { defineRecordDialog } from '@tc96/patterns/record-dialog/core'
+import { RecordDialogForm } from '@tc96/patterns/records/record-dialog/composition/record-dialog/record-dialog-form'
+import { defineRecordDialog } from '@tc96/patterns/records/record-dialog/core'
 import { Skeleton } from '@tc96/primitives/skeleton'
 import { Text } from '@tc96/primitives/text'
 import { useState } from 'react'

@@ -1,4 +1,4 @@
-import type { RecordDialogProps } from '@tc96/patterns/record-dialog/core'
+import type { RecordDialogProps } from '@tc96/patterns/records/record-dialog/core'
 import type { SchemaDialogProps } from '../../shared/record-dialog/schema-dialog-props'
 import type { RecordDialogFinance9Schema } from './record-dialog-finance-9-schema-ui'
 

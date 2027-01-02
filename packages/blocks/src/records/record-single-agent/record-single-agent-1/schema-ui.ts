@@ -1,5 +1,5 @@
 import { defineActivity } from '@tc96/patterns/activity/core'
-import { defineRecordGroup } from '@tc96/patterns/record-group/core'
+import { defineRecordGroup } from '@tc96/patterns/records/record-group/core'
 import { stateLabels, statusLabels } from '@tc96/primitives/lib/vocabulary'
 import { agentRecordPropertiesSchema } from '../../shared/record-properties/agent-schema-ui'
 

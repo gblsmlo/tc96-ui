@@ -1,8 +1,8 @@
 'use client'
 
 import type { PropertyIcon } from '@tc96/patterns/properties/core'
-import { RecordGroupView } from '@tc96/patterns/record-group/composition/record-group-view/record-group-view'
-import type { RecordGroupViewProps } from '@tc96/patterns/record-group/core'
+import { RecordGroupView } from '@tc96/patterns/records/record-group/composition/record-group-view/record-group-view'
+import type { RecordGroupViewProps } from '@tc96/patterns/records/record-group/core'
 import { useMemo } from 'react'
 import type { RecordSingleAgent1Schemas } from './schema-ui'
 import type { RecordSingleAgent1App } from './types'

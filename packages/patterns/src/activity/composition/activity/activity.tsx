@@ -3,7 +3,7 @@
 import { Card } from '@tc96/primitives/card'
 import { cn } from '@tc96/utils'
 import { type ReactElement, useId, useMemo, useState } from 'react'
-import { recordGroupShellClassName } from '../../../record-group/lib/variants'
+import { recordGroupShellClassName } from '../../../records/record-group/lib/variants'
 import type { ActivityProps } from '../../core'
 import { ActivityTitleContext } from '../../store/activity-title'
 

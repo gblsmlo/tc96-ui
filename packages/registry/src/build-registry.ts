@@ -7,6 +7,7 @@ import ts from 'typescript'
 import { collectPrompt } from '../../../scripts/assembly-prompt'
 import {
   patternEntries,
+  patternEntry,
   primitiveEntries,
   uiPackageRoot,
   webBarrelPath,
@@ -314,12 +315,12 @@ const patternPublished: PublishedItem[] = [
   ['view', 'collection'] as const,
 ].map(([name, owner]) => {
   const folder = patternSources[owner]
-  const barrel = patternBarrels[`web/patterns/${folder}`]
+  const barrel = patternBarrels[patternEntry(folder)]
   const source = barrel ?? `packages/patterns/src/${folder}/index.ts`
   return {
     name,
     layer: 'patterns',
-    subpath: `${uiPackage}/web/patterns${barrel ? `/${folder}` : ''}`,
+    subpath: `${uiPackage}/${barrel ? patternEntry(folder) : 'web/patterns'}`,
     example: example(graphRoot(folder) ?? pascal(name), source),
   }
 })

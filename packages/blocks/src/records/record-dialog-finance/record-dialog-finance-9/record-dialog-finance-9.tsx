@@ -2,12 +2,12 @@
 
 import { useLocaleTag } from '@tc96/primitives/lib/locale'
 import { formatAmount } from '@tc96/core/helpers/format'
-import { RecordDialogForm } from '@tc96/patterns/record-dialog/composition/record-dialog/record-dialog-form'
+import { RecordDialogForm } from '@tc96/patterns/records/record-dialog/composition/record-dialog/record-dialog-form'
 import {
   extendRecordDialog,
   type RecordDialogDefinition,
   type RecordDialogProperty,
-} from '@tc96/patterns/record-dialog/core'
+} from '@tc96/patterns/records/record-dialog/core'
 import { useMemo } from 'react'
 import { DialogNote } from '../../shared/record-dialog/dialog-note'
 import { DialogSection } from '../../shared/record-dialog/dialog-section'

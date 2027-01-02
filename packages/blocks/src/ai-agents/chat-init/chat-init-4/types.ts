@@ -1,4 +1,4 @@
-import type { RecordGroupActionMenuItem } from '@tc96/patterns/record-group/core'
+import type { RecordGroupActionMenuItem } from '@tc96/patterns/records/record-group/core'
 import type {
   ChatAction,
   ChatHistoryConversation,

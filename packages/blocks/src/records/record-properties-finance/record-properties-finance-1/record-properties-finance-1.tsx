@@ -2,7 +2,7 @@
 
 import { useLocaleTag } from '@tc96/primitives/lib/locale'
 import type { RecordPropertiesDefinition } from '@tc96/patterns/properties/core'
-import { RecordProperties } from '@tc96/patterns/record-properties/composition/record-properties/record-properties'
+import { RecordProperties } from '@tc96/patterns/records/record-properties/composition/record-properties/record-properties'
 import { recordGroupIcons } from '../../shared/record-group/icons'
 import {
   fittedProperties,

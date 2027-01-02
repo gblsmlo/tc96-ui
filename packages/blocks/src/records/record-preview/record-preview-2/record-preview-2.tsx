@@ -2,11 +2,11 @@
 
 import { useLocaleTag } from '@tc96/primitives/lib/locale'
 import type { ActivityDefinition } from '@tc96/patterns/activity/core'
-import { RecordPreviewView } from '@tc96/patterns/record-preview/composition/record-preview-view/record-preview-view'
+import { RecordPreviewView } from '@tc96/patterns/records/record-preview/composition/record-preview-view/record-preview-view'
 import type {
   RecordPreviewTabsDefinition,
   RecordPreviewViewProps,
-} from '@tc96/patterns/record-preview/core'
+} from '@tc96/patterns/records/record-preview/core'
 import {
   RecordGroupActivity,
   type RecordGroupActivityProps,

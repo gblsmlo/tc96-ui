@@ -1,11 +1,11 @@
 'use client'
 
 import { useLocaleTag } from '@tc96/primitives/lib/locale'
-import { RecordPreviewView } from '@tc96/patterns/record-preview/composition/record-preview-view/record-preview-view'
+import { RecordPreviewView } from '@tc96/patterns/records/record-preview/composition/record-preview-view/record-preview-view'
 import type {
   RecordPreviewGroupsDefinition,
   RecordPreviewViewProps,
-} from '@tc96/patterns/record-preview/core'
+} from '@tc96/patterns/records/record-preview/core'
 import { recordGroupIcons } from '../../shared/record-group/icons'
 
 export type RecordPreview1Props<

@@ -1,4 +1,4 @@
-import { defineRecordGroup } from '@tc96/patterns/record-group/core'
+import { defineRecordGroup } from '@tc96/patterns/records/record-group/core'
 import { calendarEventRecordPropertiesSchema } from '../../shared/record-properties/calendar-event-schema-ui'
 
 export const recordGroupProperties1CalendarSchema = defineRecordGroup({

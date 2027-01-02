@@ -2,7 +2,7 @@ import type {
   RecordDialogDefinition,
   RecordDialogFormProps,
   RecordDialogValue,
-} from '@tc96/patterns/record-dialog/core'
+} from '@tc96/patterns/records/record-dialog/core'
 import type { RichTextValue } from '@tc96/patterns/rich-text-editor/rich-text-editor'
 import type { RecordDialogEditorLabels } from './editor-labels'
 import type { RecordDialogNoteLabels } from './note-labels'

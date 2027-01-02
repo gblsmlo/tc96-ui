@@ -2,11 +2,11 @@
 
 import { useLocaleTag } from '@tc96/primitives/lib/locale'
 import { formatAmount } from '@tc96/core/helpers/format'
-import { RecordDialogForm } from '@tc96/patterns/record-dialog/composition/record-dialog/record-dialog-form'
+import { RecordDialogForm } from '@tc96/patterns/records/record-dialog/composition/record-dialog/record-dialog-form'
 import type {
   RecordDialogDefinition,
   RecordDialogValue,
-} from '@tc96/patterns/record-dialog/core'
+} from '@tc96/patterns/records/record-dialog/core'
 import { DialogNote } from '../../shared/record-dialog/dialog-note'
 import { splitByWeight } from '../../shared/record-dialog/finance-split'
 import { defaultRecordDialogFinance8Labels } from './labels'

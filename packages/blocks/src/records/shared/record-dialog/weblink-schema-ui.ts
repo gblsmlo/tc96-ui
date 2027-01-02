@@ -1,4 +1,4 @@
-import { defineRecordDialog } from '@tc96/patterns/record-dialog/core'
+import { defineRecordDialog } from '@tc96/patterns/records/record-dialog/core'
 
 export const weblinkRecordDialogSchema = defineRecordDialog({
   key: 'weblinks',

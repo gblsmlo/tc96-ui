@@ -1,5 +1,5 @@
 import type { RecordPropertyDisplayLabels } from '@tc96/patterns/properties/composition/record-property-value/record-property-value'
-import type { RecordDialogTexts } from '@tc96/patterns/record-dialog/core'
+import type { RecordDialogTexts } from '@tc96/patterns/records/record-dialog/core'
 import {
   type AccountType,
   accountRoleLabels,

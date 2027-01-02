@@ -1,4 +1,4 @@
-import type { RecordDialogDefinition } from '@tc96/patterns/record-dialog/core'
+import type { RecordDialogDefinition } from '@tc96/patterns/records/record-dialog/core'
 import type { TaskRecordDialogSchema } from '../../shared/record-dialog/task-schema-ui'
 import type {
   RecordDialogTaskProps,

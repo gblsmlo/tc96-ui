@@ -517,7 +517,7 @@ async function main(): Promise<void> {
     console.error(
       primitive
         ? 'Usage: bun run test:primitive <one primitive, e.g. button> [--dark]\nFor the unit tests of the whole layer: bun run test:primitives'
-        : 'Usage: bun run test:scope <pattern folder, e.g. collection or record-dialog> [--dark] [--deps] [--scenario=declared,watch] [--poll]',
+        : 'Usage: bun run test:scope <pattern folder, e.g. collection or records/record-dialog> [--dark] [--deps] [--scenario=declared,watch] [--poll]',
     )
     process.exit(1)
   }

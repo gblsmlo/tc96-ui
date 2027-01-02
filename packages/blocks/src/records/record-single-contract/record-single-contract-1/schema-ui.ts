@@ -1,4 +1,4 @@
-import { defineRecordGroup } from '@tc96/patterns/record-group/core'
+import { defineRecordGroup } from '@tc96/patterns/records/record-group/core'
 import { propertyLabels } from '@tc96/primitives/lib/vocabulary'
 import { infoRecordGroupSchema } from '../../shared/record-group/fields/info-schema-ui'
 import { installmentsRecordGroupSchema } from '../../shared/record-group/list/installments-schema-ui'

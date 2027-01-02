@@ -1,4 +1,4 @@
-import { defineRecordGroup } from '@tc96/patterns/record-group/core'
+import { defineRecordGroup } from '@tc96/patterns/records/record-group/core'
 import { stateLabels } from '@tc96/primitives/lib/vocabulary'
 
 export const feesRecordGroupSchema = defineRecordGroup({

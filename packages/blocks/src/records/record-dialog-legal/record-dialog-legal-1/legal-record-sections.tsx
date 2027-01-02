@@ -6,8 +6,8 @@ import {
 } from '@tc96/primitives/accordion'
 import { StatusBadge } from '@tc96/patterns/status-badge/components/status-badge'
 import { IconFrame } from '@tc96/primitives/icon-frame'
-import { RecordGroup } from '@tc96/patterns/record-group/composition/record-group/record-group'
-import { RecordGroupRow } from '@tc96/patterns/record-group/composition/record-group-row/record-group-row'
+import { RecordGroup } from '@tc96/patterns/records/record-group/composition/record-group/record-group'
+import { RecordGroupRow } from '@tc96/patterns/records/record-group/composition/record-group-row/record-group-row'
 import type {
   RecordDialogLegal1Row,
   RecordDialogLegal1Section,

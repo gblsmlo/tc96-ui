@@ -1,11 +1,11 @@
 'use client'
 
 import { useLocaleTag } from '@tc96/primitives/lib/locale'
-import { RecordGroupView } from '@tc96/patterns/record-group/composition/record-group-view/record-group-view'
+import { RecordGroupView } from '@tc96/patterns/records/record-group/composition/record-group-view/record-group-view'
 import type {
   RecordGroupFieldsDefinition,
   RecordGroupViewProps,
-} from '@tc96/patterns/record-group/core'
+} from '@tc96/patterns/records/record-group/core'
 import { recordGroupIcons } from '../../shared/record-group/icons'
 import {
   type RecordGroupProperties1Schema,

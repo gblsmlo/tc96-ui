@@ -1,5 +1,5 @@
 import { defineActivity } from '@tc96/patterns/activity/core'
-import { defineRecordGroup } from '@tc96/patterns/record-group/core'
+import { defineRecordGroup } from '@tc96/patterns/records/record-group/core'
 import { documentsRecordGroupSchema } from '../../shared/record-group/list/documents-schema-ui'
 import { infoRecordGroupSchema } from '../../shared/record-group/fields/info-schema-ui'
 import { lawsuitRecordGroupSchema } from '../../shared/record-group/fields/lawsuit-schema-ui'

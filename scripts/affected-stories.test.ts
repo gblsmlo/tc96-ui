@@ -98,7 +98,7 @@ describe('readDependents', () => {
   it('reads the folders that import another at runtime', async () => {
     const dependents = await readDependents()
     expect([...(dependents.get('patterns/properties') ?? [])]).toContain(
-      'patterns/record-dialog',
+      'patterns/records',
     )
     expect([...(dependents.get('patterns/collection') ?? [])]).toContain(
       'patterns/activity',

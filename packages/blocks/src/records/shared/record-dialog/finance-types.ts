@@ -3,7 +3,7 @@ import type {
   RecordDialogDefinition,
   RecordDialogFormProps,
   RecordDialogValue,
-} from '@tc96/patterns/record-dialog/core'
+} from '@tc96/patterns/records/record-dialog/core'
 import type { AccountType } from '@tc96/primitives/lib/vocabulary'
 import type { FinanceRecordDialogLabelsInput } from './finance-labels'
 

@@ -1,4 +1,4 @@
-import { defineRecordGroup } from '@tc96/patterns/record-group/core'
+import { defineRecordGroup } from '@tc96/patterns/records/record-group/core'
 import { addressRecordGroupSchema } from '../../shared/record-group/fields/address-schema-ui'
 import { documentsRecordGroupSchema } from '../../shared/record-group/list/documents-schema-ui'
 import { infoRecordGroupSchema } from '../../shared/record-group/fields/info-schema-ui'

@@ -1,4 +1,4 @@
-import { defineRecordDialog } from '@tc96/patterns/record-dialog/core'
+import { defineRecordDialog } from '@tc96/patterns/records/record-dialog/core'
 import { recordDialogDocumentUntitled } from './document-labels'
 
 export const documentRecordDialogSchema = defineRecordDialog({

@@ -1,4 +1,4 @@
-import { defineRecordGroup } from '@tc96/patterns/record-group/core'
+import { defineRecordGroup } from '@tc96/patterns/records/record-group/core'
 import { emptyValueLabels } from '@tc96/primitives/lib/vocabulary'
 import { documentsRecordGroupSchema } from '../../shared/record-group/list/documents-schema-ui'
 import { associationsRecordGroupSchema } from '../../shared/record-group/list/associations-schema-ui'

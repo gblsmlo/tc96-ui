@@ -1,12 +1,12 @@
 import { PlusIcon } from '@phosphor-icons/react'
-import { RecordGroupAction } from '@tc96/patterns/record-group/composition/record-group-action/record-group-action'
-import { RecordGroupMetric } from '@tc96/patterns/record-group/composition/record-group-metric/record-group-metric'
-import { RecordGroupMetrics } from '@tc96/patterns/record-group/composition/record-group-metrics/record-group-metrics'
+import { RecordGroupAction } from '@tc96/patterns/records/record-group/composition/record-group-action/record-group-action'
+import { RecordGroupMetric } from '@tc96/patterns/records/record-group/composition/record-group-metric/record-group-metric'
+import { RecordGroupMetrics } from '@tc96/patterns/records/record-group/composition/record-group-metrics/record-group-metrics'
 import type {
   RecordGroupMetricsDefinition,
   RecordGroupMetricValue,
   RecordGroupViewProps,
-} from '@tc96/patterns/record-group/core'
+} from '@tc96/patterns/records/record-group/core'
 import { Widget } from '@tc96/patterns/widgets/shared/widget'
 import { Skeleton } from '@tc96/primitives/skeleton'
 

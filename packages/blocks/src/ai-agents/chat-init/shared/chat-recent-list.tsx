@@ -1,4 +1,4 @@
-import { RecordGroup } from '@tc96/patterns/record-group/composition/record-group/record-group'
+import { RecordGroup } from '@tc96/patterns/records/record-group/composition/record-group/record-group'
 import { Button } from '@tc96/primitives/button'
 import { ScrollArea } from '@tc96/primitives/scroll-area'
 import { type ReactElement, type ReactNode, useState } from 'react'

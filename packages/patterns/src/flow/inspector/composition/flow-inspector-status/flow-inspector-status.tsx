@@ -1,8 +1,8 @@
 'use client'
 
 import { StatusBadge } from '@tc96/patterns/status-badge/components/status-badge'
-import { RecordGroup } from '@tc96/patterns/record-group/composition/record-group/record-group'
-import { RecordGroupRow } from '@tc96/patterns/record-group/composition/record-group-row/record-group-row'
+import { RecordGroup } from '@tc96/patterns/records/record-group/composition/record-group/record-group'
+import { RecordGroupRow } from '@tc96/patterns/records/record-group/composition/record-group-row/record-group-row'
 import { cn } from '@tc96/utils'
 import { type FlowRunStatus, flowStatusTypes } from '../../../canvas/core'
 import {

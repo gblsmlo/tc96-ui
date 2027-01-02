@@ -1,13 +1,13 @@
 'use client'
 
 import { useLocaleTag } from '@tc96/primitives/lib/locale'
-import { RecordDialogForm } from '@tc96/patterns/record-dialog/composition/record-dialog/record-dialog-form'
+import { RecordDialogForm } from '@tc96/patterns/records/record-dialog/composition/record-dialog/record-dialog-form'
 import {
   extendRecordDialog,
   type RecordDialogDefinition,
   type RecordDialogFormProps,
   type RecordDialogValue,
-} from '@tc96/patterns/record-dialog/core'
+} from '@tc96/patterns/records/record-dialog/core'
 import { useMemo } from 'react'
 import {
   accountOptions,

@@ -2,7 +2,7 @@ import type {
   RecordDialogDefinition,
   RecordDialogFormProps,
   RecordDialogValue,
-} from '@tc96/patterns/record-dialog/core'
+} from '@tc96/patterns/records/record-dialog/core'
 import type { TaskRecordDialogSchema } from './task-schema-ui'
 
 export type RecordDialogTaskProps<

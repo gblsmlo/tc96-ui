@@ -1,7 +1,7 @@
 import {
   countActiveRecordGroupFilters,
   type RecordGroupFilterProps,
-} from '../../record-group/core'
+} from '../../records/record-group/core'
 
 export function checklistFilterNarrows(
   filter: RecordGroupFilterProps | undefined,

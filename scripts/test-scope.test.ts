@@ -54,12 +54,12 @@ describe('scopes.json', () => {
 
 describe('derived scopes', () => {
   it('derives a pattern folder that scopes.json does not list', () => {
-    expect(resolveScope(scopes, 'record-dialog')).toEqual({
-      bun: ['packages/patterns/src/record-dialog'],
-      stories: ['src/patterns/record-dialog/'],
+    expect(resolveScope(scopes, 'records/record-dialog')).toEqual({
+      bun: ['packages/patterns/src/records/record-dialog'],
+      stories: ['src/patterns/records/record-dialog/'],
       lint: [
-        'packages/patterns/src/record-dialog',
-        'apps/storybook/src/patterns/record-dialog',
+        'packages/patterns/src/records/record-dialog',
+        'apps/storybook/src/patterns/records/record-dialog',
       ],
       dependents: [],
     })

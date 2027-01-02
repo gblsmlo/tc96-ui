@@ -1,7 +1,7 @@
 'use client'
 
 import { useLocaleTag } from '@tc96/primitives/lib/locale'
-import type { RecordGroupListDefinition } from '@tc96/patterns/record-group/core'
+import type { RecordGroupListDefinition } from '@tc96/patterns/records/record-group/core'
 import { recordGroupIcons } from '../../shared/record-group/icons'
 import {
   RecordGroupFiles,

@@ -1,5 +1,5 @@
 import { propertyLabels } from '@tc96/primitives/lib/vocabulary'
-import { defineRecordGroup } from '@tc96/patterns/record-group/core'
+import { defineRecordGroup } from '@tc96/patterns/records/record-group/core'
 import { stateSchemaOptions } from '../../shared/record-properties/options'
 
 export const recordGroupProperties1LeadsSchema = defineRecordGroup({

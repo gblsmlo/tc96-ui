@@ -1,9 +1,9 @@
 'use client'
 
 import { Empty, EmptyDescription } from '@tc96/primitives/empty'
-import { RecordGroupHeader } from '@tc96/patterns/record-group/components/record-group-header'
-import { RecordGroupFilter } from '@tc96/patterns/record-group/composition/record-group-filter/record-group-filter'
-import type { RecordGroupFilterValues } from '@tc96/patterns/record-group/core'
+import { RecordGroupHeader } from '@tc96/patterns/records/record-group/components/record-group-header'
+import { RecordGroupFilter } from '@tc96/patterns/records/record-group/composition/record-group-filter/record-group-filter'
+import type { RecordGroupFilterValues } from '@tc96/patterns/records/record-group/core'
 import { ScrollArea } from '@tc96/primitives/scroll-area'
 import { ToggleGroup, ToggleGroupItem } from '@tc96/primitives/toggle-group'
 import { viewSettingsIcons } from '@tc96/primitives/lib/vocabulary'

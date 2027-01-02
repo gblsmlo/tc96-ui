@@ -2,7 +2,7 @@ import { calendarDateKey } from '@tc96/core/helpers/calendar-date'
 import { parseIsoDate, resolveTimeZone } from '@tc96/core/helpers/date'
 import { formatAmount } from '@tc96/core/helpers/format'
 import { toZonedDateTime } from '@tc96/core/helpers/zoned-date-time'
-import type { RecordDialogDefinition } from '@tc96/patterns/record-dialog/core'
+import type { RecordDialogDefinition } from '@tc96/patterns/records/record-dialog/core'
 import type {
   FinanceRecordDialogClientMoneyKind,
   FinanceRecordDialogEntryKind,

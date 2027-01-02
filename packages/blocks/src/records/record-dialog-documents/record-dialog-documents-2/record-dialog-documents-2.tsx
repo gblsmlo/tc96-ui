@@ -2,7 +2,7 @@
 
 import { useLocaleTag } from '@tc96/primitives/lib/locale'
 import { LinkIcon } from '@phosphor-icons/react'
-import { RecordDialogForm } from '@tc96/patterns/record-dialog/composition/record-dialog/record-dialog-form'
+import { RecordDialogForm } from '@tc96/patterns/records/record-dialog/composition/record-dialog/record-dialog-form'
 import type { RichTextValue } from '@tc96/patterns/rich-text-editor/rich-text-editor'
 import { RichTextEditor } from '@tc96/patterns/rich-text-editor/rich-text-editor'
 import { Button } from '@tc96/primitives/button'

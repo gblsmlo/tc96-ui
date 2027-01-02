@@ -1,7 +1,7 @@
 import type {
   RecordDialogDefinition,
   RecordDialogFormProps,
-} from '@tc96/patterns/record-dialog/core'
+} from '@tc96/patterns/records/record-dialog/core'
 import type { RichTextValue } from '@tc96/patterns/rich-text-editor/rich-text-editor'
 import type { RecordDialogDocumentLabels } from './document-labels'
 import type { DocumentRecordDialogSchema } from './document-schema-ui'

@@ -2,7 +2,7 @@
 
 import { SingleShell } from '@tc96/patterns/page/composition/single-shell/single-shell'
 import { SingleShellSections } from '@tc96/patterns/page/composition/single-shell-sections/single-shell-sections'
-import { RecordProperties } from '@tc96/patterns/record-properties/composition/record-properties/record-properties'
+import { RecordProperties } from '@tc96/patterns/records/record-properties/composition/record-properties/record-properties'
 import { Separator } from '@tc96/primitives/separator'
 import { RecordGroupActivity } from '../../shared/record-group/record-group-activity'
 import { recordSingleParts } from '../../shared/record-single/parts'

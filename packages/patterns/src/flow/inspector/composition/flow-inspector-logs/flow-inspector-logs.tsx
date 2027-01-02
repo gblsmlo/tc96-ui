@@ -5,11 +5,11 @@ import {
   SkipForwardIcon,
   XCircleIcon,
 } from '@phosphor-icons/react'
-import { RecordGroupView } from '@tc96/patterns/record-group/composition/record-group-view/record-group-view'
+import { RecordGroupView } from '@tc96/patterns/records/record-group/composition/record-group-view/record-group-view'
 import {
   defineRecordGroup,
   type RecordGroupTone,
-} from '@tc96/patterns/record-group/core'
+} from '@tc96/patterns/records/record-group/core'
 import { Button } from '@tc96/primitives/button'
 import { statusAppearance } from '@tc96/primitives/lib/vocabulary'
 import { cn } from '@tc96/utils'
