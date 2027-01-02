@@ -48,18 +48,11 @@ export const buttonVariants = cva(
 )
 
 export interface ButtonProps extends useRender.ComponentProps<'button'> {
-  /** Visual weight: `default` is the filled primary action, `destructive` a filled irreversible one, `outline`, `secondary` and `ghost` lower the emphasis, and `link` looks like text. */
   variant?: VariantProps<typeof buttonVariants>['variant']
-  /** Height and padding; the `icon*` sizes are square for a button that holds only an icon. */
   size?: VariantProps<typeof buttonVariants>['size']
-  /** Shows a spinner over the label, which turns transparent so the width does not change. The button keeps its focus and its place in the tab order, but ignores clicks and does not submit its form. */
   loading?: boolean
 }
 
-/**
- * A button for an action. Renders a `button` with `type="button"` unless `render` swaps the element, such as a link, and then no `type` is set.
- * Inside a disabled `InputGroup` it is disabled too.
- */
 export function Button({
   className,
   variant,
