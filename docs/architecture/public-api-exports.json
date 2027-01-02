@@ -392,10 +392,7 @@
     "ChecklistProps",
     "ChecklistVariant"
   ],
-  "checkbox-card": [
-    "CheckboxCard",
-    "CheckboxCardProps"
-  ],
+  "checkbox-card": ["CheckboxCard", "CheckboxCardProps"],
   "command": [
     "Command",
     "CommandCollection",
@@ -684,11 +681,7 @@
     "toggleTableHeaderRow",
     "useRichTextEditor"
   ],
-  "state-surface": [
-    "StateSurface",
-    "StateSurfaceKind",
-    "StateSurfaceProps"
-  ],
+  "state-surface": ["StateSurface", "StateSurfaceKind", "StateSurfaceProps"],
   "settings": [
     "AnySettingsSchema",
     "SettingsChangeDetails",
@@ -910,12 +903,7 @@
     "useChatPopupDismissal",
     "useChatScroll"
   ],
-  "list": [
-    "List",
-    "ListProps",
-    "ListVariant",
-    "listVariants"
-  ],
+  "list": ["List", "ListProps", "ListVariant", "listVariants"],
   "charts": [
     "AreaChart",
     "AreaChartProps",
@@ -3243,11 +3231,7 @@
     "FinanceDashboard2TotalId",
     "FinanceDashboard2Totals"
   ],
-  "block:crm-widget-1": [
-    "CrmWidget1",
-    "CrmWidget1Labels",
-    "CrmWidget1Props"
-  ],
+  "block:crm-widget-1": ["CrmWidget1", "CrmWidget1Labels", "CrmWidget1Props"],
   "block:crm-widget-2": [
     "ContactTag",
     "CrmWidget2",
