@@ -1,6 +1,7 @@
 import { Slider } from '@tc96/primitives/slider'
 import { expect, fn, waitFor } from 'storybook/test'
 import preview from '../../../.storybook/preview'
+import { hasForcedColorsOutline } from '../../test-utils/forced-colors.ts'
 import {
   ComposedSlider,
   ControlledSlider,
@@ -284,11 +285,13 @@ export const ShowsFocusRingFromKeyboard = meta.story({
     const thumb = canvasElement.querySelector('[data-slot="slider-thumb"]')
     if (!thumb) throw new Error('The slider renders no thumb')
     const restingShadow = getComputedStyle(thumb).boxShadow
+    await expect(hasForcedColorsOutline(thumb)).toBe(false)
     await userEvent.tab()
     await expect(canvas.getByRole('slider', { name: 'Opacity' })).toHaveFocus()
     await waitFor(() =>
       expect(getComputedStyle(thumb).boxShadow).toMatch(/0px 0px 0px 3px/),
     )
     await expect(getComputedStyle(thumb).boxShadow).not.toBe(restingShadow)
+    await expect(hasForcedColorsOutline(thumb)).toBe(true)
   },
 })

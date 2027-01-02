@@ -1,6 +1,7 @@
 import { Checkbox } from '@tc96/primitives/checkbox'
 import { expect, fireEvent, fn } from 'storybook/test'
 import preview from '../../../.storybook/preview'
+import { hasForcedColorsOutline } from '../../test-utils/forced-colors.ts'
 import {
   CheckboxBeforeNeighbour,
   CheckboxForm,
@@ -68,6 +69,16 @@ export const TogglesOnSpace = meta.story({
       expect.anything(),
     )
     await expect(checkbox).not.toBeChecked()
+  },
+})
+
+export const OnlyTheFocusedHasAnOutlineInForcedColors = meta.story({
+  play: async ({ canvas, userEvent }) => {
+    const checkbox = canvas.getByRole('checkbox', { name: checkboxLabel })
+    await expect(hasForcedColorsOutline(checkbox)).toBe(false)
+    await userEvent.tab()
+    await expect(checkbox).toHaveFocus()
+    await expect(hasForcedColorsOutline(checkbox)).toBe(true)
   },
 })
 

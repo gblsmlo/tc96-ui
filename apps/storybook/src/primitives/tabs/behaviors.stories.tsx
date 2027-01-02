@@ -1,6 +1,7 @@
 import { Tabs } from '@tc96/primitives/tabs'
 import { expect, fireEvent, fn, waitFor } from 'storybook/test'
 import preview from '../../../.storybook/preview'
+import { hasForcedColorsOutline } from '../../test-utils/forced-colors.ts'
 import {
   panelCopy,
   ProjectTabs,
@@ -315,11 +316,13 @@ export const ShowsFocusRingFromKeyboard = meta.story({
   play: async ({ canvas, userEvent }) => {
     const tab = canvas.getByRole('tab', { name: first })
     await expect(getComputedStyle(tab).boxShadow).toBe('none')
+    await expect(hasForcedColorsOutline(tab)).toBe(false)
     await userEvent.tab()
     await expect(tab).toHaveFocus()
     await expect(tab.matches(':focus-visible')).toBe(true)
     await waitFor(() =>
       expect(getComputedStyle(tab).boxShadow).not.toBe('none'),
     )
+    await expect(hasForcedColorsOutline(tab)).toBe(true)
   },
 })

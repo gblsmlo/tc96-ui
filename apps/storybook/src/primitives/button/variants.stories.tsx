@@ -1,7 +1,7 @@
 import { Button } from '@tc96/primitives/button'
 import { fn } from 'storybook/test'
 import preview from '../../../.storybook/preview'
-import { ButtonVariantRow, buttonArgs } from './button-fixtures.tsx'
+import { buttonArgs, buttonVariantNames } from './button-fixtures.ts'
 
 const meta = preview.meta({
   title: 'Primitives/Button/Variants',
@@ -13,7 +13,15 @@ const meta = preview.meta({
 
 export const All = meta.story({
   tags: ['!test', '!manifest'],
-  render: (args) => <ButtonVariantRow {...args} />,
+  render: (args) => (
+    <div className="flex flex-wrap items-center gap-3">
+      {buttonVariantNames.map((variant) => (
+        <Button {...args} key={variant} variant={variant}>
+          {variant}
+        </Button>
+      ))}
+    </div>
+  ),
 })
 
 /** For an action next to the primary one that should weigh less. */

@@ -1,6 +1,7 @@
 import { Switch } from '@tc96/primitives/switch'
 import { expect, fireEvent, fn, waitFor } from 'storybook/test'
 import preview from '../../../.storybook/preview'
+import { hasForcedColorsOutline } from '../../test-utils/forced-colors.ts'
 import {
   LabeledSwitch,
   RequiredSwitchForm,
@@ -113,12 +114,14 @@ export const ShowsFocusRingFromKeyboard = meta.story({
   play: async ({ canvas, userEvent }) => {
     const control = canvas.getByRole('switch', { name: 'Email notifications' })
     const restingShadow = getComputedStyle(control).boxShadow
+    await expect(hasForcedColorsOutline(control)).toBe(false)
     await userEvent.tab()
     await expect(control).toHaveFocus()
     await waitFor(() =>
       expect(getComputedStyle(control).boxShadow).toMatch(/0px 0px 0px 3px/),
     )
     await expect(getComputedStyle(control).boxShadow).not.toBe(restingShadow)
+    await expect(hasForcedColorsOutline(control)).toBe(true)
   },
 })
 

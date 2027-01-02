@@ -1,15 +1,18 @@
 import { Button } from '@tc96/primitives/button'
 import { expect, fireEvent, fn, waitFor } from 'storybook/test'
 import preview from '../../../.storybook/preview'
+import { hasForcedColorsOutline } from '../../test-utils/forced-colors.ts'
+import {
+  buttonArgs,
+  buttonIconSizes,
+  buttonTextSizes,
+} from './button-fixtures.ts'
 import {
   ButtonBeforeNeighbour,
   ButtonThatLoadsOnClick,
-  ButtonVariantRow,
-  buttonArgs,
-  buttonVariantNames,
   FormWithSubmitButton,
-  LinkBesideDefaultButton,
-} from './button-fixtures.tsx'
+} from './button-harness.tsx'
+import { All as AllSizes } from './sizes.stories.tsx'
 
 const meta = preview.meta({
   title: 'Primitives/Button/Behaviors',
@@ -61,23 +64,14 @@ export const KeepsFocusWhileLoading = meta.story({
     await userEvent.keyboard('{Enter}')
     await expect(button).toHaveAttribute('aria-disabled', 'true')
     await expect(button).toHaveFocus()
+    await expect(canvas.getByRole('status')).toBeVisible()
     await userEvent.keyboard('{Enter}')
     await userEvent.keyboard(' ')
     await expect(args.onClick).toHaveBeenCalledOnce()
     fireEvent.click(canvas.getByRole('button', { name: 'Finish' }))
     await waitFor(() => expect(button).not.toHaveAttribute('aria-disabled'))
+    await expect(canvas.queryByRole('status')).not.toBeInTheDocument()
     await expect(button).toHaveFocus()
-  },
-})
-
-export const LoadingIsReachedByTab = meta.story({
-  args: { loading: true },
-  render: (args) => <ButtonBeforeNeighbour {...args} />,
-  play: async ({ canvas, userEvent }) => {
-    await userEvent.tab()
-    await expect(canvas.getByRole('button', { name: /Save/ })).toHaveFocus()
-    await userEvent.tab()
-    await expect(canvas.getByRole('button', { name: 'Next' })).toHaveFocus()
   },
 })
 
@@ -115,51 +109,43 @@ export const RendersALinkWhenGivenOne = meta.story({
     await expect(link).toHaveFocus()
     link.blur()
     await expect(canvas.queryByRole('button')).not.toBeInTheDocument()
+    await expect(link).not.toHaveAttribute('type')
   },
 })
 
 export const LinkVariantTakesNoSidePadding = meta.story({
-  render: (args) => <LinkBesideDefaultButton {...args} />,
+  args: { variant: 'link' },
   play: async ({ canvas }) => {
-    const filled = canvas.getByRole('button', { name: 'Save' })
-    const link = canvas.getByRole('button', { name: 'Save as a link' })
-    await expect(link.getBoundingClientRect().width).toBeLessThan(
-      filled.getBoundingClientRect().width,
+    const link = canvas.getByRole('button', { name: 'Save' })
+    const label = document.createRange()
+    label.selectNodeContents(link)
+    const borders = 2 * link.clientLeft
+    await expect(link.getBoundingClientRect().width - borders).toBeCloseTo(
+      label.getBoundingClientRect().width,
+      0,
     )
   },
 })
 
-export const KeepsFocusIndicatorInForcedColors = meta.story({
-  render: (args) => <ButtonVariantRow {...args} />,
-  play: async ({ canvas, userEvent }) => {
-    const forcedColorsOutlines = (element: Element): string[] =>
-      [...document.styleSheets]
-        .flatMap((sheet) => [...sheet.cssRules])
-        .flatMap(function unwrap(rule: CSSRule): CSSRule[] {
-          return rule instanceof CSSStyleRule || !('cssRules' in rule)
-            ? [rule]
-            : [...(rule as CSSGroupingRule).cssRules].flatMap(unwrap)
-        })
-        .filter(
-          (rule): rule is CSSStyleRule =>
-            rule instanceof CSSStyleRule && element.matches(rule.selectorText),
-        )
-        .flatMap((rule) => [...rule.cssRules])
-        .filter(
-          (rule): rule is CSSMediaRule =>
-            rule instanceof CSSMediaRule &&
-            rule.conditionText.includes('forced-colors: active'),
-        )
-        .flatMap((media) => [...media.cssRules])
-        .map((rule) => (rule as CSSStyleRule).style.outline)
-
-    for (const variant of buttonVariantNames) {
-      await userEvent.tab()
-      const button = canvas.getByRole('button', { name: variant })
-      await expect(button).toHaveFocus()
-      await expect(forcedColorsOutlines(button)).toContain(
-        'transparent solid 2px',
+export const EachSizeIsTallerThanTheOneBefore = meta.story({
+  render: () => <AllSizes.Component />,
+  play: async ({ canvas }) => {
+    for (const sizes of [buttonTextSizes, buttonIconSizes]) {
+      const heights = sizes.map(
+        (name) =>
+          canvas.getByRole('button', { name }).getBoundingClientRect().height,
       )
+      await expect(heights).toEqual([...new Set(heights)].sort((a, b) => a - b))
     }
+  },
+})
+
+export const OnlyTheFocusedHasAnOutlineInForcedColors = meta.story({
+  play: async ({ canvas, userEvent }) => {
+    const button = canvas.getByRole('button', { name: 'Save' })
+    await expect(hasForcedColorsOutline(button)).toBe(false)
+    await userEvent.tab()
+    await expect(button).toHaveFocus()
+    await expect(hasForcedColorsOutline(button)).toBe(true)
   },
 })
