@@ -153,8 +153,8 @@ source that `tc96 add` copies ([blocks.md](../../../../docs/foundations/blocks.m
 | a ready record of the catalog fits, or is a good start | the block, with its schema | the installed copy |
 | the block is installed and the app has another record | the same block, with a schema of the app in `schema` | both |
 
-- Installing a block is not a step to use a pattern. `RecordPreview1`
-  and `RecordPreview2` are thin wrappers that add default texts.
+- Installing a block is not a step to use a pattern. `RecordPreview1` is a thin wrapper
+  that adds default texts.
 - `RecordGroup` and `RecordProperties` have no block: each was only a schema, and the
   app passes its own to `RecordGroupView` or `RecordProperties`. The ready schemas are in
   [RECORD_GROUP_SCHEMAS.md](RECORD_GROUP_SCHEMAS.md), to copy into the app, and the

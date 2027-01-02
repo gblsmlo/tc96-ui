@@ -142,19 +142,16 @@ import { Finance1 } from '@tc96/blocks/data/finance/finance-1'
 - `reset-password-1` Reset Password · `reset-password-2` Reset Password With Expiry · `reset-password-6` Split Reset Password
 - `signup-1` Card Sign Up · `signup-2` Minimal Sign Up · `signup-3` Trial Sign Up · `signup-6` Split Sign Up
 
-### Records (41)
+### Records (34)
 
 Import them by kind, whatever the subject: `import { RecordDialogFinance8, RecordDialogTasks1 } from '@tc96/blocks/records/record-dialog'`. The other kinds are `records/record-preview` and `records/record-single`.
 
 - `record-dialog-calendar-1` Calendar Event Dialog
-- `record-dialog-campaigns-1` Campaign Dialog · `record-dialog-campaigns-2` Ad Set Dialog · `record-dialog-campaigns-3` Ad Dialog · `record-dialog-campaigns-4` Lead Form Dialog
-- `record-dialog-contacts-1` Contact Dialog
 - `record-dialog-documents-1` Note Dialog · `record-dialog-documents-2` Page Dialog · `record-dialog-documents-3` Weblink Dialog
 - `record-dialog-finance-1` Finance Entry Dialog · `record-dialog-finance-2` Case Expense Dialog · `record-dialog-finance-3` Court Payout Dialog · `record-dialog-finance-4` Client Money Dialog · `record-dialog-finance-5` Payment Dialog · `record-dialog-finance-6` Statement Adjustment Dialog · `record-dialog-finance-7` Account Transfer Dialog · `record-dialog-finance-8` Quick Expense Dialog · `record-dialog-finance-9` House Agreement Dialog
-- `record-dialog-leads-1` Lead Dialog
 - `record-dialog-legal-1` Legal Matter Dialog
 - `record-dialog-tasks-1` Task Dialog With Rows
-- `record-preview-1` Stacked Record Preview · `record-preview-2` Tabbed Record Preview · `record-preview-3` Document Preview
+- `record-preview-1` Stacked Record Preview · `record-preview-3` Document Preview
 - `record-single-agent-1` Agent Page
 - `record-single-calendar-1` Appointment Page
 - `record-single-campaign-1` Campaign Page

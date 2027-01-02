@@ -2806,45 +2806,6 @@
     "recordDialogCalendarSlotFromCalendar",
     "resolveRecordDialogCalendarDisplayLabels"
   ],
-  "block:record-dialog-campaigns-1": [
-    "RecordDialogCampaigns1",
-    "RecordDialogCampaigns1Labels",
-    "RecordDialogCampaigns1Props",
-    "RecordDialogCampaigns1Schema",
-    "RecordDialogCampaigns1Values",
-    "defaultRecordDialogCampaigns1Labels",
-    "recordDialogCampaigns1Schema"
-  ],
-  "block:record-dialog-campaigns-2": [
-    "RecordDialogCampaigns2",
-    "RecordDialogCampaigns2Labels",
-    "RecordDialogCampaigns2Props",
-    "RecordDialogCampaigns2Schema",
-    "RecordDialogCampaigns2Values",
-    "defaultRecordDialogCampaigns2Labels",
-    "recordDialogCampaigns2Schema"
-  ],
-  "block:record-dialog-campaigns-3": [
-    "RecordDialogCampaigns3",
-    "RecordDialogCampaigns3Props",
-    "RecordDialogCampaigns3Schema",
-    "RecordDialogCampaigns3Values",
-    "recordDialogCampaigns3Schema"
-  ],
-  "block:record-dialog-campaigns-4": [
-    "RecordDialogCampaigns4",
-    "RecordDialogCampaigns4Props",
-    "RecordDialogCampaigns4Schema",
-    "RecordDialogCampaigns4Values",
-    "recordDialogCampaigns4Schema"
-  ],
-  "block:record-dialog-contacts-1": [
-    "RecordDialogContacts1",
-    "RecordDialogContacts1Props",
-    "RecordDialogContacts1Schema",
-    "RecordDialogContacts1Values",
-    "recordDialogContacts1Schema"
-  ],
   "block:record-dialog-documents-1": [
     "RecordDialogDocuments1",
     "RecordDialogDocuments1Props",
@@ -2986,13 +2947,6 @@
     "RecordDialogFinance9Values",
     "recordDialogFinance9Schema"
   ],
-  "block:record-dialog-leads-1": [
-    "RecordDialogLeads1",
-    "RecordDialogLeads1Props",
-    "RecordDialogLeads1Schema",
-    "RecordDialogLeads1Values",
-    "recordDialogLeads1Schema"
-  ],
   "block:record-dialog-legal-1": [
     "RecordDialogLegal1",
     "RecordDialogLegal1FieldId",
@@ -3045,15 +2999,6 @@
     "recordPreview1FinanceSchema",
     "recordPreview1MatterSchema",
     "recordPreview1TaskSchema"
-  ],
-  "block:record-preview-2": [
-    "RecordPreview2",
-    "RecordPreview2Activity",
-    "RecordPreview2MatterSchema",
-    "RecordPreview2Props",
-    "RecordPreview2TaskSchema",
-    "recordPreview2MatterSchema",
-    "recordPreview2TaskSchema"
   ],
   "block:record-preview-3": [
     "RecordPreview3",

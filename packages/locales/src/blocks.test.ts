@@ -10,7 +10,6 @@ import {
   recordDialogCalendarDisplayLabels,
   recordDialogCalendarMessages,
 } from '@tc96/blocks/records/shared/record-dialog/calendar-labels'
-import { defaultCampaignPeriodRecordDialogLabels } from '@tc96/blocks/records/shared/record-dialog/campaign-labels'
 import { defaultRecordDialogDocumentLabels } from '@tc96/blocks/records/shared/record-dialog/document-labels'
 import {
   financeRecordDialogDisplayLabels,
@@ -35,8 +34,6 @@ const unnumbered: Readonly<Record<string, object>> = {
   flow2Labels: resolveFlowPageLabels(agentPageLabels),
   recordDialogCalendar1DisplayLabels: recordDialogCalendarDisplayLabels,
   recordDialogCalendar1Labels: recordDialogCalendarMessages,
-  recordDialogCampaigns1Labels: defaultCampaignPeriodRecordDialogLabels,
-  recordDialogCampaigns2Labels: defaultCampaignPeriodRecordDialogLabels,
   recordDialogDocuments1Labels: defaultRecordDialogNoteLabels,
   recordDialogDocuments2Labels: defaultRecordDialogDocumentLabels,
   recordDialogDocuments3Labels: recordDialogWeblinkFields,
@@ -272,7 +269,6 @@ const sameInEnglish: Readonly<Record<Language, ReadonlySet<string>>> = {
     'Link',
     'LinkedIn',
     'Meta',
-    'Newsletter',
     'OAB',
     'Online',
     'Original',
@@ -287,7 +283,6 @@ const sameInEnglish: Readonly<Record<Language, ReadonlySet<string>>> = {
     'TikTok',
     'Total',
     'URL',
-    'VIP',
 
     'Weblink',
     'Weblinks',
