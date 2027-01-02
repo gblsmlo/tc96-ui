@@ -3,14 +3,9 @@ import { spawnSync } from 'node:child_process'
 import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
-import { normalizeImports, uiSourcePath } from './coss'
+import { uiSourcePath } from './coss'
 
 const script = join(import.meta.dir, 'check-coss.ts')
-const upstream = `"use client";
-
-import { cn } from "@/registry/default/lib/utils";
-import { Spinner } from "@/registry/default/ui/spinner";
-`
 let root = ''
 
 const chatFiles = {
@@ -40,24 +35,8 @@ async function workspace(
 
 afterEach(() => rm(root, { recursive: true, force: true }))
 
-test('rewrites only the registry aliases to the workspace packages', () => {
-  expect(normalizeImports(upstream)).toBe(`"use client";
-
-import { cn } from "@tc96/utils";
-import { Spinner } from "@tc96/primitives/spinner";
-`)
-  expect(normalizeImports('import { cn } from "@/lib/utils";')).toBe(
-    'import { cn } from "@tc96/utils";',
-  )
-})
-
-test('accepts an item edited by hand', async () => {
-  const result = await workspace({
-    'button.tsx': normalizeImports(upstream).replace(
-      '"use client"',
-      "'use client'",
-    ),
-  })
+test('accepts a manifest item that has its file', async () => {
+  const result = await workspace({ 'button.tsx': 'export {}\n' })
   expect(result.status).toBe(0)
 })
 

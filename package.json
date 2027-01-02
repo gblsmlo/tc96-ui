@@ -15,7 +15,6 @@
     "blocks:check": "bun scripts/check-blocks.ts",
     "skills:check": "bun scripts/check-skills.ts",
     "ui-registry:check": "bun scripts/check-coss.ts",
-    "sync:coss": "bun scripts/sync-coss.ts",
     "themes:build": "bun packages/themes/scripts/build-themes.ts",
     "themes:check": "bun packages/themes/scripts/build-themes.ts --check",
     "typecheck": "NODE_OPTIONS=--max-old-space-size=5120 tsc --noEmit",
