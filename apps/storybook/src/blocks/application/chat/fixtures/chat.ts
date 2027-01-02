@@ -4,7 +4,7 @@ import {
   UserIcon,
   UsersThreeIcon,
 } from '@phosphor-icons/react'
-import { customerConversation1Texts } from '@tc96/locales/pt-BR/blocks/application/customer-conversation'
+import { chat1Texts } from '@tc96/locales/pt-BR/blocks/application/chat'
 import { vocabulary } from '@tc96/locales/pt-BR/vocabulary'
 import {
   type ChatsPanelItemProps,
@@ -150,11 +150,11 @@ export const inboxEvents = {
       : 'tirou a conversa da equipe',
 }
 
-const contactTexts = customerConversation1Texts.tabs.contact
+const contactTexts = chat1Texts.tabs.contact
 const contactGroupTexts = contactTexts.sections.contact.group
 const conversationGroupTexts = contactTexts.sections.conversation.group
 const priorityTexts = conversationGroupTexts.fields.priority
-const historyTexts = customerConversation1Texts.tabs.history
+const historyTexts = chat1Texts.tabs.history
 
 export const detailsIcons = {
   conversation: ChatTextIcon,

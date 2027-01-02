@@ -15,9 +15,9 @@ import {
 } from '@tc96/core/helpers/date'
 import { getInitials } from '@tc96/core/helpers/initials'
 import {
-  customerConversation1Labels,
-  customerConversation2Labels,
-} from '@tc96/locales/pt-BR/blocks/application/customer-conversation'
+  chat1Labels,
+  chat2Labels,
+} from '@tc96/locales/pt-BR/blocks/application/chat'
 import {
   ChatConversation,
   ChatDatePill,
@@ -96,7 +96,7 @@ import {
   inboxTeams,
   type InboxView,
   inboxViewer,
-} from './fixtures/customer-conversation.ts'
+} from './fixtures/chat.ts'
 import { type CustomerInbox, useCustomerInbox } from './use-customer-inbox.ts'
 import { usePanelOpen } from './use-panel-open.ts'
 
@@ -115,7 +115,7 @@ const meta = preview.meta({
     docs: { source: { inlineLimit: 1800 } },
     layout: 'fullscreen',
   },
-  title: 'Blocks/Application/Customer Conversation',
+  title: 'Blocks/Application/Chat',
 })
 
 type Conversation = NonNullable<CustomerInbox['conversation']>
@@ -218,17 +218,13 @@ function LastMessage({
       {message.kind === 'reply' ? (
         <>
           <ArrowBendUpLeftIcon aria-hidden="true" className="shrink-0" />
-          <span className="sr-only">
-            {customerConversation1Labels.sentByTeam}
-          </span>
+          <span className="sr-only">{chat1Labels.sentByTeam}</span>
         </>
       ) : null}
       {message.kind === 'note' ? (
         <>
           <LockSimpleIcon aria-hidden="true" className="shrink-0" />
-          <span className="sr-only">
-            {customerConversation1Labels.modes.note}:
-          </span>
+          <span className="sr-only">{chat1Labels.modes.note}:</span>
         </>
       ) : null}
       <Text className="min-w-0" foreground="inherit" size="sm" truncate>
@@ -244,9 +240,7 @@ function LastMessage({
           <Badge aria-hidden="true" className="shrink-0" variant="outline">
             +{others.length}
           </Badge>
-          <span className="sr-only">
-            {customerConversation1Labels.moreTags(others)}
-          </span>
+          <span className="sr-only">{chat1Labels.moreTags(others)}</span>
         </>
       ) : null}
     </Stack>
@@ -261,7 +255,7 @@ function ConversationList({
     <>
       <Stack align="center" direction="row" wrap>
         <ToggleGroupPrimitive
-          aria-label={customerConversation1Labels.view}
+          aria-label={chat1Labels.view}
           className="flex-1"
           onValueChange={([next]) => {
             if (next) inbox.setView(next)
@@ -275,7 +269,7 @@ function ConversationList({
               render={<SegmentedControlItem className="flex-auto" />}
               value={view}
             >
-              {customerConversation1Labels.views[view]}
+              {chat1Labels.views[view]}
               <Text className="tabular-nums" foreground="inherit" size="xs">
                 {inbox.viewCounts[view]}
               </Text>
@@ -283,21 +277,21 @@ function ConversationList({
           ))}
         </ToggleGroupPrimitive>
         <RecordGroupFilter
-          clearLabel={customerConversation1Labels.clearFilters}
-          filterLabel={customerConversation1Labels.filterBy}
+          clearLabel={chat1Labels.clearFilters}
+          filterLabel={chat1Labels.filterBy}
           filters={inboxFilters}
           filterValues={inbox.filterValues}
-          label={customerConversation1Labels.filter}
+          label={chat1Labels.filter}
           onFilterValuesChange={inbox.setFilterValues}
           onSortChange={inbox.setSort}
-          sortLabel={customerConversation1Labels.sort}
+          sortLabel={chat1Labels.sort}
           sortOptions={inboxSorts}
           sortValue={inbox.sort}
         />
       </Stack>
       <div className="-mx-2 pt-2">
         {inbox.conversations.length > 0 ? (
-          <ChatsPanelList aria-label={customerConversation1Labels.title}>
+          <ChatsPanelList aria-label={chat1Labels.title}>
             {inbox.conversations.map((conversation) => {
               const { contact, id, lastMessage, tags, unreadCount } =
                 conversation
@@ -325,16 +319,16 @@ function ConversationList({
                     </time>
                   }
                   unreadCount={unreadCount}
-                  unreadLabel={customerConversation1Labels.unread(unreadCount)}
+                  unreadLabel={chat1Labels.unread(unreadCount)}
                 />
               )
             })}
           </ChatsPanelList>
         ) : (
           <ChatEmptyState
-            description={customerConversation1Labels.listEmptyDescription}
+            description={chat1Labels.listEmptyDescription}
             icon={<ChatsIcon aria-hidden="true" />}
-            title={customerConversation1Labels.listEmptyTitle}
+            title={chat1Labels.listEmptyTitle}
           />
         )}
       </div>
@@ -356,11 +350,11 @@ function ConversationListSheet({
     <Sheet onOpenChange={setOpen} open={open}>
       <SheetTrigger render={trigger}>{children}</SheetTrigger>
       <SheetPopup
-        closeProps={{ 'aria-label': customerConversation1Labels.closeList }}
+        closeProps={{ 'aria-label': chat1Labels.closeList }}
         side="left"
       >
         <SheetHeader>
-          <SheetTitle>{customerConversation1Labels.title}</SheetTitle>
+          <SheetTitle>{chat1Labels.title}</SheetTitle>
         </SheetHeader>
         <SheetPanel>
           <ConversationList
@@ -402,9 +396,7 @@ function ConversationIdentity({
             {contact.name}
           </Text>
           {closed ? (
-            <StatusBadge status="success">
-              {customerConversation1Labels.closed}
-            </StatusBadge>
+            <StatusBadge status="success">{chat1Labels.closed}</StatusBadge>
           ) : null}
         </Stack>
         <Stack align="center" direction="row" gap="1">
@@ -429,9 +421,7 @@ function ConversationCommands({
   inbox,
 }: Readonly<{ conversation: Conversation; inbox: CustomerInbox }>) {
   const ClosingIcon = closed ? ArrowCounterClockwiseIcon : CheckIcon
-  const closingLabel = closed
-    ? customerConversation1Labels.reopen
-    : customerConversation1Labels.resolve
+  const closingLabel = closed ? chat1Labels.reopen : chat1Labels.resolve
   const closing = {
     onClick: () => inbox.setClosed(!closed),
     variant: closed ? 'outline' : 'default',
@@ -444,7 +434,7 @@ function ConversationCommands({
           ...action,
           disabled: action.id === 'assign' && owner === inboxViewer.value,
         }))}
-        label={customerConversation1Labels.moreActions}
+        label={chat1Labels.moreActions}
         onSelect={(action) => {
           if (action === 'assign') inbox.assignToMe()
           if (action === 'unread') inbox.markAsUnread()
@@ -514,7 +504,7 @@ function TimelineEntry({
         <Stack align="center" direction="row" gap="1">
           <LockSimpleIcon aria-hidden="true" />
           <Text foreground="inherit" size="xs" weight="medium">
-            {customerConversation1Labels.modes.note}
+            {chat1Labels.modes.note}
           </Text>
         </Stack>
         <ChatMessageText text={message.text} />
@@ -529,7 +519,7 @@ function TimelineEntry({
             {message.author} · {time}
           </span>
           <ChatDeliveryIndicator
-            label={customerConversation1Labels.delivery[message.delivery]}
+            label={chat1Labels.delivery[message.delivery]}
             status={message.delivery}
           />
         </>
@@ -566,11 +556,11 @@ function ConversationComposer({
       value={drafts[mode]}
     >
       <ComposerInput
-        aria-label={customerConversation1Labels.modes[mode]}
+        aria-label={chat1Labels.modes[mode]}
         placeholder={
           mode === 'note'
-            ? customerConversation1Labels.notePlaceholder
-            : customerConversation1Labels.replyPlaceholder
+            ? chat1Labels.notePlaceholder
+            : chat1Labels.replyPlaceholder
         }
         render={<textarea />}
       />
@@ -579,15 +569,13 @@ function ConversationComposer({
           <Menu>
             <MenuTrigger render={<Button size="sm" variant="ghost" />}>
               <ModeIcon aria-hidden="true" />
-              <span className="sr-only">
-                {customerConversation1Labels.mode}
-              </span>
-              {customerConversation1Labels.modes[mode]}
+              <span className="sr-only">{chat1Labels.mode}</span>
+              {chat1Labels.modes[mode]}
               <CaretUpDownIcon aria-hidden="true" />
             </MenuTrigger>
             <MenuPopup align="start" side="top">
               <MenuRadioGroup
-                aria-label={customerConversation1Labels.mode}
+                aria-label={chat1Labels.mode}
                 onValueChange={setMode}
                 value={mode}
               >
@@ -596,7 +584,7 @@ function ConversationComposer({
                   return (
                     <MenuRadioItem closeOnClick key={id} value={id}>
                       <Icon aria-hidden="true" />
-                      {customerConversation1Labels.modes[id]}
+                      {chat1Labels.modes[id]}
                     </MenuRadioItem>
                   )
                 })}
@@ -608,9 +596,7 @@ function ConversationComposer({
           <ComposerSubmit
             render={
               <Button size="sm">
-                {mode === 'note'
-                  ? customerConversation1Labels.noteSend
-                  : customerConversation1Labels.replySend}
+                {mode === 'note' ? chat1Labels.noteSend : chat1Labels.replySend}
               </Button>
             }
           />
@@ -631,8 +617,8 @@ function ConversationThread({
   return (
     <>
       <ChatConversation
-        jumpLabel={customerConversation1Labels.jump}
-        label={customerConversation1Labels.thread(contact.name)}
+        jumpLabel={chat1Labels.jump}
+        label={chat1Labels.thread(contact.name)}
         scroll={scroll}
       >
         <Container
@@ -673,9 +659,9 @@ function NoConversation() {
   return (
     <div className="flex min-h-0 flex-1 flex-col justify-center">
       <ChatEmptyState
-        description={customerConversation1Labels.selectDescription}
+        description={chat1Labels.selectDescription}
         icon={<ChatsIcon aria-hidden="true" />}
-        title={customerConversation1Labels.selectTitle}
+        title={chat1Labels.selectTitle}
       />
     </div>
   )
@@ -698,7 +684,7 @@ function ConversationDock({
           <div className="sticky top-0 z-10 -mx-1 -mt-4 bg-popover px-1 pt-4 pb-1">
             <IconButton
               aria-expanded={false}
-              label={customerConversation2Labels.expandList}
+              label={chat2Labels.expandList}
               onClick={panel.toggle}
               ref={panel.controlRef}
               tooltipSide="right"
@@ -707,10 +693,7 @@ function ConversationDock({
             </IconButton>
           </div>
           {inbox.conversations.length > 0 ? (
-            <Stack
-              aria-label={customerConversation2Labels.title}
-              render={<ul />}
-            >
+            <Stack aria-label={chat2Labels.title} render={<ul />}>
               {inbox.conversations.map((conversation) => {
                 const { contact, id, unreadCount } = conversation
                 const channel = inboxChannels[conversation.channel]
@@ -724,7 +707,7 @@ function ConversationDock({
                         contact.name,
                         channel?.label,
                         unreadCount > 0
-                          ? customerConversation2Labels.unread(unreadCount)
+                          ? chat2Labels.unread(unreadCount)
                           : undefined,
                       ]
                         .filter(Boolean)
@@ -761,8 +744,8 @@ function ConversationDock({
 }
 
 /** For a team that answers customers on WhatsApp, Instagram, Messenger, email and the website in one page, with the list and the details always beside the conversation. */
-export const CustomerConversation1 = meta.story({
-  name: 'CustomerConversation1',
+export const Chat1 = meta.story({
+  name: 'Chat1',
   render: function Render() {
     const inbox = useCustomerInbox('camila-entrega')
     const [previewOpen, setPreviewOpen] = useState(false)
@@ -792,12 +775,12 @@ export const CustomerConversation1 = meta.story({
             className="hidden @4xl/page-frame:flex"
             defaultSize={360}
             resize={{
-              label: customerConversation1Labels.resizeList,
+              label: chat1Labels.resizeList,
               maxSize: 460,
               minSize: 320,
             }}
             side="left"
-            title={customerConversation1Labels.title}
+            title={chat1Labels.title}
           >
             <ConversationList inbox={inbox} onOpen={inbox.open} />
           </SidePanel>
@@ -808,7 +791,7 @@ export const CustomerConversation1 = meta.story({
                 trigger={<Button size="sm" variant="ghost" />}
               >
                 <ChatsIcon aria-hidden="true" />
-                {customerConversation1Labels.title}
+                {chat1Labels.title}
               </ConversationListSheet>
             </div>
             {conversation ? (
@@ -836,7 +819,7 @@ export const CustomerConversation1 = meta.story({
                     gap="1"
                   >
                     <Button
-                      aria-label={customerConversation1Labels.details}
+                      aria-label={chat1Labels.details}
                       className="@6xl/page-frame:hidden"
                       onClick={() => setPreviewOpen(true)}
                       size="icon-sm"
@@ -865,11 +848,11 @@ export const CustomerConversation1 = meta.story({
               className="hidden @6xl/page-frame:flex"
               defaultSize={340}
               resize={{
-                label: customerConversation1Labels.resizeDetails,
+                label: chat1Labels.resizeDetails,
                 maxSize: 460,
                 minSize: 300,
               }}
-              title={customerConversation1Labels.details}
+              title={chat1Labels.details}
             >
               <RecordPreviewContent {...details} />
             </SidePanel>
@@ -888,8 +871,8 @@ export const CustomerConversation1 = meta.story({
 })
 
 /** For the same inbox when the conversation needs more room: the list collapses to a dock of avatars and the details to a rail with the icon of each tab. */
-export const CustomerConversation2 = meta.story({
-  name: 'CustomerConversation2',
+export const Chat2 = meta.story({
+  name: 'Chat2',
   render: function Render() {
     const inbox = useCustomerInbox('camila-entrega')
     const detailsPanel = usePanelOpen()
@@ -922,12 +905,12 @@ export const CustomerConversation2 = meta.story({
             defaultSize={360}
             open={listPanel.open}
             resize={{
-              label: customerConversation2Labels.resizeList,
+              label: chat2Labels.resizeList,
               maxSize: 460,
               minSize: 320,
             }}
             side="left"
-            title={customerConversation2Labels.title}
+            title={chat2Labels.title}
           >
             <ConversationList inbox={inbox} onOpen={inbox.open} />
           </SidePanel>
@@ -955,7 +938,7 @@ export const CustomerConversation2 = meta.story({
                 <IconButton
                   aria-expanded
                   className="hidden @4xl/page-frame:inline-flex"
-                  label={customerConversation2Labels.collapseList}
+                  label={chat2Labels.collapseList}
                   onClick={listPanel.toggle}
                   ref={listPanel.controlRef}
                 >
@@ -967,7 +950,7 @@ export const CustomerConversation2 = meta.story({
                 trigger={
                   <IconButton
                     className="@4xl/page-frame:hidden"
-                    label={customerConversation2Labels.title}
+                    label={chat2Labels.title}
                   >
                     <SidebarSimpleIcon aria-hidden="true" />
                   </IconButton>
@@ -993,7 +976,7 @@ export const CustomerConversation2 = meta.story({
                       <IconButton
                         aria-expanded
                         className="hidden @6xl/page-frame:inline-flex"
-                        label={customerConversation2Labels.collapseDetails}
+                        label={chat2Labels.collapseDetails}
                         onClick={detailsPanel.toggle}
                         ref={detailsPanel.controlRef}
                       >
@@ -1004,7 +987,7 @@ export const CustomerConversation2 = meta.story({
                       aria-expanded={previewOpen}
                       aria-haspopup="dialog"
                       className="@6xl/page-frame:hidden"
-                      label={customerConversation2Labels.details}
+                      label={chat2Labels.details}
                       onClick={() => setPreviewOpen(true)}
                     >
                       <SidebarSimpleIcon aria-hidden="true" mirrored />
@@ -1029,11 +1012,11 @@ export const CustomerConversation2 = meta.story({
               defaultSize={340}
               open={detailsPanel.open}
               resize={{
-                label: customerConversation2Labels.resizeDetails,
+                label: chat2Labels.resizeDetails,
                 maxSize: 460,
                 minSize: 300,
               }}
-              title={customerConversation2Labels.details}
+              title={chat2Labels.details}
             >
               <RecordPreviewContent {...details} />
             </SidePanel>
@@ -1043,17 +1026,14 @@ export const CustomerConversation2 = meta.story({
               <Stack align="center">
                 <IconButton
                   aria-expanded={false}
-                  label={customerConversation2Labels.expandDetails}
+                  label={chat2Labels.expandDetails}
                   onClick={detailsPanel.toggle}
                   ref={detailsPanel.controlRef}
                   tooltipSide="left"
                 >
                   <SidebarSimpleIcon aria-hidden="true" mirrored />
                 </IconButton>
-                <Stack
-                  aria-label={customerConversation2Labels.details}
-                  render={<ul />}
-                >
+                <Stack aria-label={chat2Labels.details} render={<ul />}>
                   {detailsSchema.tabs.map(({ icon, id, label }) => {
                     const Icon = detailsIcons[icon]
                     return (

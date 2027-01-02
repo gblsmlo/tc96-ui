@@ -16,7 +16,7 @@ import {
   inboxNow,
   type InboxView,
   inboxViewer,
-} from './fixtures/customer-conversation.ts'
+} from './fixtures/chat.ts'
 
 type InboxDetails = RecordPreviewValue<typeof detailsSchema>
 

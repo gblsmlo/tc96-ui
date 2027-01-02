@@ -1,7 +1,7 @@
 import type { TextTree } from '@tc96/core/texts'
 import { vocabulary } from '../../vocabulary'
 
-export const customerConversation1Texts = {
+export const chat1Texts = {
   tabs: {
     contact: {
       label: 'Contato',
@@ -81,7 +81,7 @@ export const customerConversation1Texts = {
   },
 } satisfies TextTree
 
-export const customerConversation1Labels = {
+export const chat1Labels = {
   clearFilters: vocabulary.viewSettings.clearFilters,
   closed: vocabulary.state.closed,
   closeList: 'Fechar conversas',
@@ -130,12 +130,12 @@ export const customerConversation1Labels = {
   views: { all: 'Todas', mine: 'Minhas', unassigned: 'Sem agente' },
 }
 
-export const customerConversation2Labels = {
-  ...customerConversation1Labels,
+export const chat2Labels = {
+  ...chat1Labels,
   collapseDetails: 'Recolher detalhes',
   collapseList: 'Recolher conversas',
   expandDetails: 'Expandir detalhes',
   expandList: 'Expandir conversas',
 }
 
-export const customerConversation2Texts = customerConversation1Texts
+export const chat2Texts = chat1Texts
