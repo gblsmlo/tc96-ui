@@ -2,6 +2,12 @@ import { type ChildProcess, spawn } from 'node:child_process'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
+import {
+  manifestPath,
+  manifestPaths,
+  type UiManifest,
+  uiSourcePath,
+} from './coss'
 
 export interface Scope {
   bun: string[]
@@ -38,10 +44,34 @@ export function readScopes(): Record<string, Partial<Scope>> {
   )
 }
 
+function resolvePrimitive(name: string): Scope {
+  const { items } = JSON.parse(
+    readFileSync(path.join(root, manifestPath), 'utf8'),
+  ) as UiManifest
+  const item = items[name]
+  const source = item
+    ? manifestPaths(name, item)
+        .filter((file) => /\.tsx?$/.test(file))
+        .map((file) => uiSourcePath(file))
+    : []
+  const stories = `apps/storybook/src/primitives/${name}`
+  const hasStories =
+    /^[a-z0-9-]+$/.test(name) && existsSync(path.join(root, stories))
+  if (!item && !hasStories) throw new Error(`Unknown primitive: ${name}`)
+  return {
+    bun: [],
+    stories: hasStories ? [`src/primitives/${name}/`] : [],
+    lint: hasStories ? [...source, stories] : source,
+    dependents: [],
+  }
+}
+
 export function resolveScope(
   scopes: Record<string, Partial<Scope>>,
   name: string,
 ): Scope {
+  if (name.startsWith('primitives/'))
+    return resolvePrimitive(name.slice('primitives/'.length))
   const declared = scopes[name]
   const folder = name.startsWith('blocks/') ? name : `patterns/${name}`
   const source = name.startsWith('blocks/')
@@ -184,6 +214,7 @@ async function step(
 function vitestRun(
   scenario: string,
   name: string,
+  project: string,
   args: string[],
 ): Promise<StepResult> {
   const json = path.join(tmp, `${scenario}-${name.replace(/\W+/g, '-')}.json`)
@@ -194,7 +225,7 @@ function vitestRun(
       'bunx',
       'vitest',
       'run',
-      '--project=storybook',
+      `--project=${project}`,
       '--maxWorkers=2',
       '--passWithNoTests',
       '--reporter=dot',
@@ -214,6 +245,7 @@ async function declared(
   scopes: Record<string, Partial<Scope>>,
   name: string,
   deps: boolean,
+  project: string,
 ): Promise<StepResult[]> {
   const scope = resolveScope(scopes, name)
   const id = deps ? 'declared+deps' : 'declared'
@@ -227,9 +259,15 @@ async function declared(
       ? await step(id, 'bun test', ['bun', 'test', '--isolate', ...scope.bun], {
           parse: parseBunTest,
         })
-      : skipped(id, 'bun test', 'no bun tests in scope'),
+      : skipped(
+          id,
+          'bun test',
+          name.startsWith('primitives/')
+            ? 'the layer runs with test:primitives'
+            : 'no bun tests in scope',
+        ),
     stories.length > 0
-      ? await vitestRun(id, 'plays', stories)
+      ? await vitestRun(id, 'plays', project, stories)
       : skipped(id, 'plays', 'no story folder in scope'),
   ]
 }
@@ -311,6 +349,7 @@ async function watch(
   scopes: Record<string, Partial<Scope>>,
   name: string,
   poll: boolean,
+  project: string,
 ): Promise<StepResult[]> {
   const scope = resolveScope(scopes, name)
   const id = 'watch'
@@ -322,7 +361,7 @@ async function watch(
       'bunx',
       'vitest',
       '--watch',
-      '--project=storybook',
+      `--project=${project}`,
       '--maxWorkers=2',
       ...scope.stories,
     ],
@@ -463,16 +502,22 @@ export function table(results: StepResult[]): string {
 
 async function main(): Promise<void> {
   const args = process.argv.slice(2)
-  const name = args.find((arg) => !arg.startsWith('--'))
+  const primitive = args.includes('--primitive')
+  const names = args.filter((arg) => !arg.startsWith('--'))
+  const name = primitive && names[0] ? `primitives/${names[0]}` : names[0]
   const flag = (key: string) =>
     args.find((arg) => arg.startsWith(`--${key}=`))?.split('=')[1]
   const scenarios = (flag('scenario') ?? 'declared').split(',')
   const deps = args.includes('--deps')
   const poll = args.includes('--poll')
+  const dark = args.includes('--dark')
+  const project = dark ? 'storybook-dark' : 'storybook'
   const scopes = readScopes()
-  if (!name || !isScope(scopes, name)) {
+  if (!name || names.length > 1 || !isScope(scopes, name)) {
     console.error(
-      `Usage: bun run test:scope <pattern folder, e.g. collection or record-dialog> [--deps] [--scenario=declared,watch] [--poll]`,
+      primitive
+        ? 'Usage: bun run test:primitive <one primitive, e.g. button> [--dark]\nFor the unit tests of the whole layer: bun run test:primitives'
+        : 'Usage: bun run test:scope <pattern folder, e.g. collection or record-dialog> [--dark] [--deps] [--scenario=declared,watch] [--poll]',
     )
     process.exit(1)
   }
@@ -481,12 +526,12 @@ async function main(): Promise<void> {
   const results: StepResult[] = []
   for (const scenario of scenarios) {
     console.log(
-      `\n== ${scenario} (${name}${deps && scenario === 'declared' ? ', deps' : ''}) ==`,
+      `\n== ${scenario} (${name}${deps && scenario === 'declared' ? ', deps' : ''}${dark ? ', dark' : ''}) ==`,
     )
     if (scenario === 'declared')
-      results.push(...(await declared(scopes, name, deps)))
+      results.push(...(await declared(scopes, name, deps, project)))
     else if (scenario === 'watch')
-      results.push(...(await watch(scopes, name, poll)))
+      results.push(...(await watch(scopes, name, poll, project)))
     else throw new Error(`Unknown scenario: ${scenario}`)
   }
 

@@ -24,6 +24,7 @@
     "test:primitives": "bun test --isolate packages/primitives/src",
     "test:patterns": "bun scripts/test-patterns.ts",
     "test:scope": "bun scripts/test-scope.ts",
+    "test:primitive": "bun scripts/test-scope.ts --primitive",
     "test:registry": "bun test --isolate packages/registry/src",
     "test:blocks": "bun test --isolate packages/blocks/src",
     "test:locales": "bun test --isolate packages/locales/src",
