@@ -198,4 +198,4 @@ What a part below owns (the menu's keys and focus, the `Gauge` limits, the filte
 
 - When to use it, and in which layer: `docs/RECORDS.md`.
 - Public API: `index.ts` and the `record-group` entry of `docs/architecture/public-api-exports.json`. Props are in `core.ts`.
-- Decisions: `docs/architecture/tc96-ui.md`, section "Estrutura interna dos patterns" (`record-group/`). Proposal: issue #81.
+- Proposal: issue #81.

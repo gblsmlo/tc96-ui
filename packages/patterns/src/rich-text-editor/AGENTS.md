@@ -101,5 +101,5 @@ Interface tests are the `play` functions of `behaviors.stories.tsx` in `apps/sto
 
 ## Pointers
 
-- Public API: `index.ts` and the `rich-text-editor` entry of `docs/architecture/public-api-exports.json`. Props and defaults are in `rich-text-editor.tsx` and `editor-title.tsx`. The registry ships every file the barrel reaches, so a new file must be imported from one of them; exporting an internal name needs a reason recorded in the architecture doc.
-- Decisions: `docs/architecture/tc96-ui.md`, sections "Estrutura interna dos patterns" (the Plate port, toolbar, `/` menu, node ids, drag, what was left out), "Registro de decisões" (Plate over Tiptap, Lexical or an own `contenteditable`; COSS UI instead of Plate's component layer); accessibility: `docs/accessibility.md`, section "Boas práticas" (handle visibility, highlight token, caret as focus indicator).
+- Public API: `index.ts` and the `rich-text-editor` entry of `docs/architecture/public-api-exports.json`. Props and defaults are in `rich-text-editor.tsx` and `editor-title.tsx`. The registry ships every file the barrel reaches, so a new file must be imported from one of them; exporting an internal name needs a reason recorded in this guide.
+- Accessibility: `docs/accessibility.md`, section "Boas práticas" (handle visibility, highlight token, caret as focus indicator).

@@ -162,4 +162,3 @@ bun scripts/bench/data-grid.bench.ts --compare scripts/bench/results/data-grid.b
 
 - Parent: `collection/AGENTS.md`, for bench rules and imports leaving the view.
 - Public API: this folder's `index.ts` and the `collection` entry of `docs/architecture/public-api-exports.json`. Usage is in `README.md`.
-- Decisions: `docs/architecture/tc96-ui.md`, sections "Data Grid: linhas memoizadas e estado derivado", "Data Grid: um commit por interação" and "Collection layouts: benchmark por layout".

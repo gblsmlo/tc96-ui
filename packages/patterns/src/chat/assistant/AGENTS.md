@@ -44,7 +44,7 @@ Import direction: `composition/` → `components/`, `lib/`, `store/`, `types/`, 
 | `data-slot="assistant-suggestions"`, `assistant-suggestion` | the list section and each button |
 | `data-error="true"` | the `ChatMessage` of an errored assistant message |
 
-- Colors come from tokens only. The one override here is `ComposerInput` with `placeholder:text-muted-foreground`, because the COSS placeholder (`muted-foreground/72`) measured 3,08:1 in light and 3,15:1 in dark. The ratios are in `docs/architecture/tc96-ui.md`, section "Patterns: Chat Assistant".
+- Colors come from tokens only. The one override here is `ComposerInput` with `placeholder:text-muted-foreground`, because the COSS placeholder (`muted-foreground/72`) measured 3,08:1 in light and 3,15:1 in dark.
 - The `ChatConversation` edge fades come from `popover` and the `Card` is `card`; they match in the example theme. A consumer theme where the two differ sees a faint band at the list edges.
 
 ## Verify
@@ -62,4 +62,4 @@ The stories are in `apps/storybook/src/patterns/chat/assistant/` (`Patterns/Chat
 ## Pointers
 
 - Public API: `index.ts` and the `chat-assistant` entry of `docs/architecture/public-api-exports.json`. Props are in `types/index.ts`, the data types in `core.ts`.
-- Decisions: ADR 0006 D9 and `docs/architecture/tc96-ui.md`, section "Patterns: Chat Assistant". UX: `.specs/flow-editors/user-experience.md` §2 "Assistente".
+- Decisions: ADR 0006 D9. UX: `.specs/flow-editors/user-experience.md` §2 "Assistente".

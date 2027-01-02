@@ -69,4 +69,3 @@ The stories are in `apps/storybook/src/patterns/wizard/`, on `Patterns/Wizard`: 
 ## Pointers
 
 - Public API: `index.ts` and the `wizard` entry of `docs/architecture/public-api-exports.json`. Props are in `core.ts`.
-- Decisions: `docs/architecture/tc96-ui.md`, section "Estrutura interna dos patterns" (`wizard/`).

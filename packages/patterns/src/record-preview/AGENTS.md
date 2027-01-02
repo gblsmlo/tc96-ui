@@ -22,7 +22,7 @@ Import direction: `composition/` → `components/`, `lib/` and `core.ts`; `compo
 - `packages/patterns/src/index.ts` re-exports `record-preview/index`.
 - `packages/registry/src/manifest.ts` maps the registry item `record-preview` to the folder `record-preview` in `patternSources`, and `scripts/test-patterns.ts` lists that folder.
 - Blocks import files of this pattern by path; which ones is in `packages/blocks/src/AGENTS.md`, Dependents.
-- There is one sheet, `RecordPreview`, and one schema renderer, `RecordPreviewContent`, which `RecordPreviewView` mounts in that sheet and a page mounts in a fixed panel. A preview composed by hand passes `status` from its own lookup and a loading `RecordGroup` as `children` while the record loads; a register is a `fields` group and the decisions go in `footer`. `RecordPreviewFrame`, `RecordPreviewRegister` and `RecordPreviewDecisions` were removed on 2026-12-24: nothing mounted them. The pattern replaced the former detail sheet pattern; see the break note in `docs/architecture/tc96-ui.md`.
+- There is one sheet, `RecordPreview`, and one schema renderer, `RecordPreviewContent`, which `RecordPreviewView` mounts in that sheet and a page mounts in a fixed panel. A preview composed by hand passes `status` from its own lookup and a loading `RecordGroup` as `children` while the record loads; a register is a `fields` group and the decisions go in `footer`. `RecordPreviewFrame`, `RecordPreviewRegister` and `RecordPreviewDecisions` were removed on 2026-12-24: nothing mounted them. The pattern replaced the former detail sheet pattern.
 
 ## Invariants
 
@@ -78,4 +78,4 @@ The stories are in `apps/storybook/src/patterns/record-preview/`, a file per gro
 
 - When to use it, and in which layer: `docs/RECORDS.md`.
 - Public API: `index.ts` and the `record-preview` entry of `docs/architecture/public-api-exports.json`. Props are in `core.ts`.
-- Decisions and the break note: `docs/architecture/tc96-ui.md`; contrast: `docs/accessibility.md`.
+- Contrast: `docs/accessibility.md`.

@@ -1,6 +1,6 @@
 # Acessibilidade e usabilidade
 
-Fonte única das regras, boas práticas e uso de acessibilidade e usabilidade do tc96-parttens. O [doc de arquitetura](architecture/tc96-ui.md) e os `AGENTS.md` apontam para cá; o `AGENTS.md` de um pattern guarda só os invariantes de ARIA e foco daquele pattern.
+Fonte única das regras, boas práticas e uso de acessibilidade e usabilidade do tc96-parttens. Os `AGENTS.md` apontam para cá; o `AGENTS.md` de um pattern guarda só os invariantes de ARIA e foco daquele pattern.
 
 ## Camadas e responsabilidades
 

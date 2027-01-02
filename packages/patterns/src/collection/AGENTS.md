@@ -194,4 +194,4 @@ cd apps/storybook && bunx vitest run --project=storybook src/patterns/collection
 - The rows per page selector, its one change and "Salvar preferência" and "Redefinir" with a page size are played in `Patterns/Collection/Behaviors` (`behaviors.stories.tsx`).
 - The screen is shown in `Patterns/Collection`, `Patterns/Collection/Layouts` and `Patterns/Collection/States`, each with its own render over the entries of `apps/storybook/src/patterns/collection/fixtures/entries.ts`.
 - The frame, the outlet and the toolbar pieces are played in `Patterns/Collection/Behaviors` (`behaviors.stories.tsx`); heights, widths and sticky rows are in `measures.stories.tsx`, hidden from the sidebar. Each demo collection of those two files is one file in `collection-harness/`; `fixtures/` holds the sample data.
-- Decisions: `.specs/collection/design.md`, ADR 0014; `docs/architecture/tc96-ui.md`, "Collection layouts: benchmark por layout" and "Collection: `CollectionFrame` separa toolbar, coleção e rodapé"; accessibility in `docs/accessibility.md`.
+- Decisions: `.specs/collection/design.md`, ADR 0014; accessibility in `docs/accessibility.md`.
