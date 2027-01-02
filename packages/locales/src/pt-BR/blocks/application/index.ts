@@ -1,6 +1,6 @@
 export * from './approval'
 export * from './changelog'
-export * from './content-editor'
+export * from './editor'
 export * from './customer-conversation'
 export * from './jobs'
 export * from './onboarding'

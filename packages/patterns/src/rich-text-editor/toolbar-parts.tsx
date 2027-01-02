@@ -38,7 +38,7 @@ import {
   SelectValue,
 } from '@tc96/primitives/select'
 import { Toggle } from '@tc96/primitives/toggle'
-import { ToolbarButton, ToolbarPrimitive } from '@tc96/primitives/toolbar'
+import { Toolbar, ToolbarButton } from '@tc96/primitives/toolbar'
 import { cn } from '@tc96/utils'
 import {
   useEditorRef,
@@ -103,17 +103,23 @@ const extraBlockNodeType = {
   todo: 'action_item',
 } as const satisfies Record<RichTextExtraBlock, string>
 
-/** Unstyled toolbar root with roving focus, for a fixed toolbar built inside the editor. */
+/** Root of a fixed toolbar built inside the editor, on `Toolbar`. `variant="plain"` takes the frame away. */
 export function RichTextToolbar({
   className,
+  variant = 'default',
   ...props
 }: Readonly<
-  ComponentProps<typeof ToolbarPrimitive.Root> & { 'aria-label': string }
+  ComponentProps<typeof Toolbar> & { 'aria-label': string }
 >): ReactElement {
   return (
-    <ToolbarPrimitive.Root
-      className={cn('flex flex-wrap items-center gap-1', className)}
+    <Toolbar
+      className={cn(
+        'flex-wrap items-center',
+        variant === 'plain' && 'gap-1',
+        className,
+      )}
       data-slot="rich-text-toolbar"
+      variant={variant}
       {...props}
     />
   )

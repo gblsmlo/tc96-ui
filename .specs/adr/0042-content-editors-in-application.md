@@ -4,6 +4,7 @@
 - **Date:** 2026-12-29
 - **Origin:** pedido do dono em 2026-12-29: tirar `Document Editor` de Records
 - **Supersedes:** [ADR 0025](0025-document-editors-in-records.md), no nome e na categoria
+- **Amended by:** [ADR 0048](0048-editor-group.md): o grupo passa a ser `editor`
 
 ## Context
 

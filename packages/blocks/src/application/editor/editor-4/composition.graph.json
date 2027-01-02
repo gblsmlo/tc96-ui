@@ -1,0 +1,53 @@
+{
+  "block": "application/editor/editor-4",
+  "domains": ["saas"],
+  "nodes": [
+    {
+      "id": "Editor4",
+      "from": "@tc96/blocks/application/editor/editor-4"
+    },
+    {
+      "id": "RichTextEditor",
+      "from": "@tc96/patterns"
+    },
+    {
+      "id": "Popover",
+      "from": "@tc96/primitives/popover"
+    },
+    {
+      "id": "PopoverPopup",
+      "from": "@tc96/primitives/popover"
+    },
+    {
+      "id": "Avatar",
+      "from": "@tc96/primitives/avatar"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "Editor4",
+      "child": "RichTextEditor",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Editor4",
+      "child": "Popover",
+      "slot": "children",
+      "cardinality": "many"
+    },
+    {
+      "parent": "Popover",
+      "child": "PopoverPopup",
+      "slot": "children",
+      "cardinality": "one"
+    },
+    {
+      "parent": "Editor4",
+      "child": "Avatar",
+      "slot": "children",
+      "cardinality": "many"
+    }
+  ],
+  "reference": "blocks-application-editor--editor-4"
+}
