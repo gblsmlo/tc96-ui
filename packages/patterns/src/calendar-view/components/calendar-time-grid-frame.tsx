@@ -7,7 +7,7 @@ import {
 import { ScrollArea } from '@tc96/primitives/scroll-area'
 import { cn } from '@tc96/utils'
 import type { HTMLAttributes, ReactNode, Ref } from 'react'
-import { useId, useLayoutEffect, useRef } from 'react'
+import { useId, useLayoutEffect, useRef, useState } from 'react'
 import { defaultCalendarViewLabels } from '../lib/calendar-labels'
 import { timeGridPosition } from '../lib/calendar-layout'
 import type { CalendarSkeletonBlock } from '../lib/calendar-skeleton'
@@ -17,7 +17,6 @@ import { usePatternTexts } from '../../locale/use-pattern-texts'
 
 /** Altura fixa por hora: layout determinístico, sem medir o container. */
 const HOUR_HEIGHT_REM = 3
-const INITIAL_SCROLL_HOUR = 7
 
 /**
  * The header, all-day row, hour gutter and scroll box of the time grid,
@@ -28,6 +27,7 @@ export function CalendarTimeGridFrame({
   dayNumberLabels,
   gridLabel,
   hourLabels,
+  initialScrollHour,
   range,
   renderAllDayCell,
   renderDayColumn,
@@ -38,6 +38,7 @@ export function CalendarTimeGridFrame({
   dayNumberLabels: readonly { label: string; weekday: string }[]
   gridLabel: string
   hourLabels: readonly string[]
+  initialScrollHour: number
   range: readonly CalendarDate[]
   renderAllDayCell: (date: CalendarDate) => ReactNode
   renderDayColumn: (date: CalendarDate) => ReactNode
@@ -47,10 +48,9 @@ export function CalendarTimeGridFrame({
   const texts = usePatternTexts('calendarView', defaultCalendarViewLabels)
   const allDayLabel = allDayLabelProp ?? texts.allDay
   const viewportRef = useRef<HTMLDivElement | null>(null)
+  const [openingHour] = useState(initialScrollHour)
   const columnsTemplate = `4rem repeat(${range.length}, minmax(0, 1fr))`
 
-  // O dia útil começa bem depois da meia-noite; abrir a grade já em ~07h evita
-  // um scroll manual a cada visita.
   useLayoutEffect(() => {
     const viewport = viewportRef.current?.querySelector(
       '[data-slot=scroll-area-viewport]',
@@ -60,8 +60,8 @@ export function CalendarTimeGridFrame({
     const rem =
       Number.parseFloat(getComputedStyle(document.documentElement).fontSize) ||
       16
-    viewport.scrollTop = INITIAL_SCROLL_HOUR * HOUR_HEIGHT_REM * rem
-  }, [])
+    viewport.scrollTop = openingHour * HOUR_HEIGHT_REM * rem
+  }, [openingHour])
 
   return (
     <div
