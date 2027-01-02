@@ -15,7 +15,10 @@ import {
 import { cn } from '@tc96/utils'
 import { type ReactNode, useState } from 'react'
 import type { PropertySelectDropdownPlacement } from './property-catalog'
-import { propertySelectItemClassName } from './property-select-shell'
+import {
+  propertyComboboxPopupClassName,
+  propertySelectItemClassName,
+} from './property-select-shell'
 import { PropertySurface, type PropertyVariant } from './property-surface'
 
 export interface PropertySearchableSelectShellProps<
@@ -93,7 +96,7 @@ export function PropertySearchableSelectShell<
       <ComboboxPopup
         {...dropdownPlacement}
         aria-label={listLabel}
-        className="w-max max-w-[calc(100vw-2rem)]"
+        className={propertyComboboxPopupClassName}
       >
         <ComboboxInput
           aria-label={searchLabel}
