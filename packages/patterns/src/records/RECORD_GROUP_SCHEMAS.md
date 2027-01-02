@@ -655,7 +655,7 @@ export const metricsGroupSchema = defineRecordGroup({
 ## 4. Properties at the top of a page
 
 `defineRecordProperties`, for `RecordProperties`. The ones of the other records are in
-the story of each page, under `Blocks/Records/Record Single`.
+the story of each page, under `Blocks/Data`, as `SingleTask1`.
 
 ### Properties of a project
 

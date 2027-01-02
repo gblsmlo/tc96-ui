@@ -46,7 +46,7 @@ reads, not code the app imports.
 
 ## 2. Name
 
-A name is a group and a number: `Tasks2`, `RecordDialogTasks1`.
+A name is a group and a number: `Tasks2`, `SingleTask1`.
 
 ### The group
 
@@ -59,13 +59,14 @@ A name is a group and a number: `Tasks2`, `RecordDialogTasks1`.
   another group, the new group opens with what it does with that entity:
   `record-dialog-tasks` beside `tasks`, `finance-widget` beside `finance`. The category
   is never part of the name to be installed. The page of one record names it in the
-  singular: `record-single-contact`.
+  singular: `single-contact`.
 - **`BLOCK-27` The group names a subject.** A layout that fits any subject, such as a
   card, a list, a table, a grid, a board, a timeline, a row of stats or a summary, is
   never a group: `jobs`, not `card`. A state, such as empty, loading or error, is never
   one either: it belongs to the block that shows the data. Two blocks that only look
   alike belong to different groups. `dashboard` is the one group with no subject,
-  because a dashboard joins several on one page.
+  because a dashboard joins several on one page. A record is a way to show an entity, not
+  an entity: the page of one is `single-<entity>`, and it sits with its entity.
 
 ### The number
 
@@ -280,7 +281,8 @@ no title and no description apart from its story, and the catalog file is gone (
 2027-01-02). `BLOCK-25` no longer has a business domain as a label. `BLOCK-01` says that
 a schema alone is not a block, so the groups `record-group-*` and `record-properties-*`
 left, and with them `record-dialog-leads`, `-contacts`, `-campaigns` and
-`record-preview-2` (owner, 2027-01-02).
+`record-preview-2` (owner, 2027-01-02). `BLOCK-27` says that a record is not an entity: its
+page is `Single<Entity><n>` in Data, and the sidebar has no Records.
 
 ### 3.2.3
 

@@ -209,5 +209,5 @@
       "cardinality": "one"
     }
   ],
-  "reference": "blocks-records-record-single--record-single-legal-1"
+  "reference": "blocks-data-legal--single-legal-1"
 }

@@ -101,14 +101,38 @@ const kebab = (text: string) =>
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, '-')
 
-/** The page of a group in the sidebar: the record dialogs share one, as do the record pages, and a settings screen, a dashboard, a summary, a widget and an e-mail show only their subject. */
+/** The page of Data that shows each published record block, whose component keeps the folder and the name it was published with. */
+const recordPages: Readonly<Record<string, string>> = {
+  agent: 'agents',
+  campaign: 'campaigns',
+  contact: 'crm',
+  contract: 'legal',
+  document: 'documents',
+  task: 'tasks',
+}
+
+/** Where the story of a block is, and its name. */
+function storyOf(item: string, category: string, group: string) {
+  const [, kind, subject = ''] =
+    /^record-(dialog|single|preview)(?:-(.+))?$/.exec(group) ?? []
+  if (!kind)
+    return { category, folder: group, name: pascal(item), page: pageOf(group) }
+  const entity =
+    kind === 'preview' ? (item.endsWith('-1') ? 'tasks' : 'documents') : subject
+  return {
+    category: 'data',
+    folder: kind === 'single' ? `single-${entity}` : `record-${kind}-${entity}`,
+    name: pascal(item).replace(/^RecordSingle/, 'Single'),
+    page: recordPages[entity] ?? entity,
+  }
+}
+
+/** The page of a group in the sidebar: a settings screen, a dashboard, a summary, a widget and an e-mail show only their subject. */
 const pageOf = (group: string) =>
-  group
-    .replace(/^(record-(?:dialog|single))-.+$/, '$1')
-    .replace(
-      /^settings-|-(?:dashboard|widget|email)$|(?<!^record)-summary$/,
-      '',
-    )
+  group.replace(
+    /^settings-|-(?:dashboard|widget|email)$|(?<!^record)-summary$/,
+    '',
+  )
 
 const parsed = new Map<string, ts.SourceFile>()
 
@@ -312,20 +336,21 @@ export function checkBlocks({
     if (!story)
       fail('story', `the graph names no story: ${graph.reference}`, graphFile)
     else {
-      if (story.name !== component)
+      const expected = storyOf(item, category, group)
+      if (story.name !== expected.name)
         fail('story', `the story shows "${story.name}"`, story.file)
       const [, label = '', word = '', page] = story.title.split('/')
       if (page !== undefined)
         fail('page', `the page "${story.title}" has a level more`, story.file)
-      if (label !== Reflect.get(blockCategories, category))
+      if (label !== Reflect.get(blockCategories, expected.category))
         fail('category', `the sidebar says "${label}"`, story.file)
-      if (kebab(word) !== pageOf(group))
+      if (kebab(word) !== expected.page)
         fail(
           'group',
-          `the page is "${pageOf(group)}", the sidebar "${word}"`,
+          `the page is "${expected.page}", the sidebar "${word}"`,
           story.file,
         )
-      const file = `${category}/${group}/${group}.stories.tsx`
+      const file = `${expected.category}/${expected.folder}/${expected.folder}.stories.tsx`
       if (relative(storiesRoot, story.file).split(sep).join('/') !== file)
         fail('story-file', `the story file is not ${file}`, story.file)
     }

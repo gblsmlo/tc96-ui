@@ -158,7 +158,7 @@ source that `tc96 add` copies ([blocks.md](../../../../docs/foundations/blocks.m
 - `RecordGroup` and `RecordProperties` have no block: each was only a schema, and the
   app passes its own to `RecordGroupView` or `RecordProperties`. The ready schemas are in
   [RECORD_GROUP_SCHEMAS.md](RECORD_GROUP_SCHEMAS.md), to copy into the app, and the
-  properties of a kind of record are in the story of its page (`Blocks/Records/Record Single`).
+  properties of a kind of record are in the story of its page (`Blocks/Data`, as `SingleTask1`).
 - One block serves many records. Another record is another schema, not another
   copy of the block.
 - What to change first in an installed block is `BLOCK-16`: its props, then the
@@ -509,7 +509,7 @@ Take the first row that solves the case.
 The comments, the changes and the emails of a record are two patterns together:
 `ActivityFeed`, which draws the entries, and `Composer`, the field of a comment and of
 an answer. `Patterns/Activity/Compositions` shows the answers under each comment, and the
-pages of `Blocks/Records/Record Single` show the field, the mentions and the filters.
+pages of `Blocks/Data`, as `SingleTask1` show the field, the mentions and the filters.
 
 ### Build it
 

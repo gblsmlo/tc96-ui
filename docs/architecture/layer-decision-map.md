@@ -131,7 +131,7 @@ Regras de desempate, na ordem:
 
 ## Categorias de block
 
-Caminho da story: `apps/storybook/src/blocks/<categoria>/<grupo>/`; o de um block que ainda tem componente: `packages/blocks/src/<categoria>/<grupo>/<block>/` (`BLOCK-24`), onde o grupo é o nome do block sem o número (`BLOCK-05`). A sidebar repete: `Blocks/<Categoria>/<Grupo>`, uma página por grupo, com uma story por block (`BLOCK-20`); os grupos `<assunto>-dashboard` e `<assunto>-summary` mostram só o assunto, e os de um registro ficam em `Record Preview`, `Record Dialog` ou `Record Single` (`BLOCK-05`). O nome no registry não leva a categoria e é único (`BLOCK-06`).
+Caminho da story: `apps/storybook/src/blocks/<categoria>/<grupo>/`; o de um block que ainda tem componente: `packages/blocks/src/<categoria>/<grupo>/<block>/` (`BLOCK-24`), onde o grupo é o nome do block sem o número (`BLOCK-05`). A sidebar repete: `Blocks/<Categoria>/<Grupo>`, uma página por grupo, com uma story por block (`BLOCK-20`); os grupos `<assunto>-dashboard` e `<assunto>-summary` mostram só o assunto, e o que mostra um registro fica na página da entidade, em Data (`BLOCK-05`). O nome no registry não leva a categoria e é único (`BLOCK-06`).
 
 As categorias, e como escolher uma, estão em [`docs/BLOCKS.md`](../BLOCKS.md#categories). Os blocks que ainda têm componente, com a pasta de cada um, estão em `blockSources`, de `packages/registry/src/manifest.ts`.
 

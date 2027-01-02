@@ -213,5 +213,5 @@
       "cardinality": "one"
     }
   ],
-  "reference": "blocks-records-record-single--record-single-contact-1"
+  "reference": "blocks-data-crm--single-contact-1"
 }
