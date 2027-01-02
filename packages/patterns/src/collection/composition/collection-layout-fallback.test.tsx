@@ -99,24 +99,44 @@ describe('CollectionLayoutOutlet fallback', () => {
     expect(container.textContent).toContain('Code')
   })
 
-  test('the calendar shows skeleton rows until its own skeleton loads', async () => {
-    const { container } = render(
-      <CollectionProvider
-        collection={collection}
-        defaultPreferences={{ groupBy: null, layout: 'calendar' }}
-      >
-        <CollectionLayoutFallback />
-      </CollectionProvider>,
-    )
-    const busy = () => container.querySelectorAll('output[aria-busy="true"]')
+  test.each(['day', 'week', 'month'] as const)(
+    'the %s calendar shows no list rows, then the loading of CalendarView',
+    async (mode) => {
+      const { container } = render(
+        <CollectionProvider
+          collection={{ ...collection, records: [] }}
+          defaultPreferences={{ groupBy: null, layout: 'calendar' }}
+        >
+          <CollectionLayoutOutlet
+            calendar={{
+              anchor: new Date('2027-01-04T12:00:00Z'),
+              getRecordSchedule: () => null,
+              mode,
+              renderRecord: () => null,
+              timeZone: 'UTC',
+            }}
+            collection={{ ...collection, records: [] }}
+            loading
+          />
+        </CollectionProvider>,
+      )
+      const count = (selector: string) =>
+        container.querySelectorAll(selector).length
 
-    expect(busy().length).toBeGreaterThan(0)
+      expect(count('[data-slot="collection-layout-fallback"]')).toBe(1)
+      expect(count('output[aria-busy="true"]')).toBe(1)
+      expect(count('[data-slot="skeleton"]')).toBe(0)
 
-    await waitFor(() =>
-      expect(container.querySelector('[data-calendar-mode]')).not.toBeNull(),
-    )
-    expect(busy().length).toBeGreaterThan(0)
-  })
+      await waitFor(() =>
+        expect(
+          count(
+            `[data-calendar-mode="${mode}"] [data-slot="calendar-item-skeleton"]`,
+          ),
+        ).toBeGreaterThan(0),
+      )
+      expect(count('[data-slot="collection-layout-fallback"]')).toBe(0)
+    },
+  )
 
   test.each(['datagrid', 'datatable'] as const)(
     'the %s shows its header before the table engine is here',

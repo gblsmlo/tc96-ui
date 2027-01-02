@@ -6,8 +6,7 @@ import type { CalendarDate } from '../types'
 
 /**
  * The weekday header and weekly rows of the month grid, without drag and drop
- * or the overflow popover, so the collection's loading fallback draws the
- * same geometry before the calendar's code loads.
+ * or the overflow popover.
  */
 export function CalendarMonthGridFrame({
   gridLabel,
