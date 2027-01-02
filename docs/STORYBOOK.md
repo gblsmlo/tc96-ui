@@ -57,6 +57,10 @@ yet still render the block (`.specs/blocks-review/checklist.md`).
 - A module the panel prints has no generic arrow function (`const f = <T>(…) =>`): it is
   read as JSX, and the rest of the file is lost. Write a function declaration.
 - A `fixtures/` folder follows the same rule as a `<pattern>-fixtures` file.
+- A block story keeps its records and its state in memory, in the `render`, and never
+  mocks the network (owner, 2027-01-02). MSW stays in the Behaviors and Measures of a
+  pattern: a request in the `render` would be copied with the code, and reading data is
+  the part of the app.
 - What the package exports is imported from the package: a text in Portuguese
   from `@tc96/locales/pt-BR`, not from a local file that exports it again. The Code panel then
   prints a component that can be pasted.

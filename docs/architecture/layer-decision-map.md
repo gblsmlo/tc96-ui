@@ -131,9 +131,9 @@ Regras de desempate, na ordem:
 
 ## Categorias de block
 
-Caminho da story: `apps/storybook/src/blocks/<categoria>/<grupo>/`; o de um block que ainda tem componente: `packages/blocks/src/<categoria>/<grupo>/<block>/` (`BLOCK-24`), onde o grupo é o nome do block sem o número (`BLOCK-05`). A sidebar repete: `Blocks/<Categoria>/<Grupo>`, uma página por grupo, com uma story por block (`BLOCK-20`); os grupos `<assunto>-dashboard` e `<assunto>-summary` mostram só o assunto, e os de um registro ficam em `Record Group`, `Record Preview`, `Record Dialog` ou `Record Single` (`BLOCK-05`). O nome no registry não leva a categoria e é único (`BLOCK-06`).
+Caminho da story: `apps/storybook/src/blocks/<categoria>/<grupo>/`; o de um block que ainda tem componente: `packages/blocks/src/<categoria>/<grupo>/<block>/` (`BLOCK-24`), onde o grupo é o nome do block sem o número (`BLOCK-05`). A sidebar repete: `Blocks/<Categoria>/<Grupo>`, uma página por grupo, com uma story por block (`BLOCK-20`); os grupos `<assunto>-dashboard` e `<assunto>-summary` mostram só o assunto, e os de um registro ficam em `Record Preview`, `Record Dialog` ou `Record Single` (`BLOCK-05`). O nome no registry não leva a categoria e é único (`BLOCK-06`).
 
-As categorias, e como escolher uma, estão em [`docs/BLOCKS.md`](../BLOCKS.md#categories). Os blocks de cada uma, que ainda têm componente, com título e descrição, estão em `packages/registry/src/catalog.ts`.
+As categorias, e como escolher uma, estão em [`docs/BLOCKS.md`](../BLOCKS.md#categories). Os blocks que ainda têm componente, com a pasta de cada um, estão em `blockSources`, de `packages/registry/src/manifest.ts`.
 
 O restante desta seção descreve os blocks de Data que ainda têm componente. Um block novo é só a story, que monta `Collection` com a definição e as partes no próprio arquivo e nos dados de exemplo.
 
@@ -183,7 +183,7 @@ O `bun run lint` (zonas de `bunfig.toml`) impede que `patterns` importe `blocks`
 
 1. **"Pode consumir" não é "deve consumir".** Um block pode usar só `ui`; os blocks de auth vão usar `form`, `field`, `otp-field` e `card`, sem nenhum pattern.
 2. **Import por arquivo, não pelo barrel** (ADR 0005 D3). Pelo barrel, o item levaria todos os patterns.
-3. **Lacuna: os blocks entram no interior dos patterns.** Os editores de fluxo importam `flow/canvas/composition/flow-canvas/flow-canvas`, `flow/canvas/core` e outros caminhos internos (`packages/ui/src/blocks/AGENTS.md`, Dependents). Renomear um arquivo interno de um pattern quebra o block. Proposta: um block só importa o `index.ts` do pattern, o `core.ts` ou `composition/<nome>/index.ts`, e a revisão passa a recusar os demais caminhos.
+3. **Lacuna: os blocks entram no interior dos patterns.** Os editores de fluxo importam `flow/canvas/composition/flow-canvas/flow-canvas`, `flow/canvas/core` e outros caminhos internos. Renomear um arquivo interno de um pattern quebra o block. Proposta: um block só importa o `index.ts` do pattern, o `core.ts` ou `composition/<nome>/index.ts`, e a revisão passa a recusar os demais caminhos.
 4. **A atualização de um pattern checa os blocks instalados.** Ao instalar ou atualizar um pattern, a checagem de compatibilidade do CLI compila também os arquivos `.ts` e `.tsx` da pasta de blocks do consumidor (`packages/registry/src/check-compatibility.ts`, `dependents`) e relata só os erros que a atualização causa: o que o block já tinha de errado antes não aparece. Quando o consumidor atualiza `flow-canvas`, o `flow-2` que ele já tem é compilado junto.
 5. **Um pattern não sabe que blocks existem:** nenhum slot, default ou label pensado para um block específico. Se um pattern precisa de algo que só um block tem, isso desce para o pattern ou para `ui`.
 6. **O block é controlado** (`BLOCK-12`). No auth, isso quer dizer `onSubmit(values)`, `pending`, `error` e `renderLink`, sem provider de autenticação dentro do block.

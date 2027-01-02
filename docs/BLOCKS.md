@@ -20,7 +20,7 @@ The old and new name of each item:
 ## Categories
 
 `BLOCK-25`. The list, its folders and its labels are `blockCategories` in
-`packages/registry/src/catalog.ts`. To choose one, take the first row that is
+`scripts/check-blocks.ts`. To choose one, take the first row that is
 true:
 
 | Category | Folder | The block is for |
@@ -60,10 +60,32 @@ The list of entries is `publishedBlocks` in `scripts/ui-package.ts`; the groups 
 of [the plan](../.specs/blocks-package/plan.md) lasts, and it is the only way to get
 the others.
 
-## Domains
+## Sidebar pages
 
-`BLOCK-25`. The label of the business subject, `domain` in the catalog entry. It
-is optional: a block that serves any subject has none.
+`BLOCK-05`. The page of a group is its name in words, but for these. The story below
+keeps the full name, such as `FinanceWidget1`.
+
+| Group | Page |
+|---|---|
+| `settings-<subject>` | `Settings / Account` |
+| `<subject>-dashboard` | `Dashboards / Finance` |
+| `<subject>-summary` | `Summary / Finance` |
+| `<subject>-widget` | `Widgets / Finance` |
+| `<subject>-email` | `Emails / Task` |
+| `record-dialog-<subject>` | `Records / Record Dialog`, for every subject |
+| `record-single-<subject>` | `Records / Record Single`, for every subject |
+
+## Decisions
+
+What the owner decided for the blocks of Data and Flow. It holds for a story too.
+
+| Decision | Date |
+|---|---|
+| A property in a table, a grid, a list or a card has `variant="plain"` | 2026-12-30 |
+| A data block pages by 10, 20 and 50, and starts at 20. With a gallery, by 12, 24 and 48, and starts at 12 | 2026-12-26, 2026-12-31 |
+| A kanban drop always reports `move`: the app refuses a stage the record does not take, and the card goes back | 2026-12-10 |
+| `Flow1` and `Flow2` of Application draw only the editor, with no bar, name or run button, and fill the space they are given | 2026-12-24, 2026-12-25 |
+| One value with its change is a stat, not a widget | 2026-12-25 |
 
 ## Exceptions
 
@@ -79,14 +101,13 @@ needed fails the check until it leaves the list.
 | Rule | What the script compares |
 |---|---|
 | `BLOCK-03` | no import of another block |
-| `BLOCK-05` | the group in words is the page of the sidebar; a settings screen, a dashboard, a summary, a widget and an e-mail show only their subject; the groups of a record share the page `Record Group`, `Record Properties`, `Record Dialog` or `Record Single` |
+| `BLOCK-05` | the group in words is the page of the sidebar; a settings screen, a dashboard, a summary, a widget and an e-mail show only their subject; the groups of a record share the page `Record Dialog` or `Record Single` |
 | `BLOCK-07` | the name ends with a number |
 | `BLOCK-09` | component, props type, definition and parts, main file and story |
 | `BLOCK-24`, `BLOCK-25` | the folder, the story file and the page of the sidebar |
 | `BLOCK-11` | no `context` in the props |
 | `BLOCK-19` | a `shared` folder serves its own group or category |
 | `BLOCK-20` | no page below the one of the group, or of the page its groups share |
-| `BLOCK-26` | a title no other block has, and a description |
 | `BLOCK-27` | the group is not `card`, `list`, `table`, `grid`, `board`, `timeline`, `stats` or `summary`, nor a state such as `empty-state`, `loading` or `error` |
 | `BLOCK-23` | no import of a navbar, app shell, sidebar or breadcrumb, and no `navbar` or `breadcrumbs` prop. It reads the blocks that still have a component, so the `Navbar` of a hero story is checked in review |
 | `BLOCK-21` | the composition graph names the block and a story that exists |
@@ -138,9 +159,6 @@ lists the requests a flow makes to the connected services, and `RecordSingleFlow
 the page of one of them.
 
 ## Skills
-
-To write or audit a block in this repository, use the `block-catalog` skill
-(`.claude/skills/block-catalog/SKILL.md`).
 
 The skills `block-write` and `template-assembly` in `packages/skills` were
 written before the foundation and say that a consumer does not edit a block.

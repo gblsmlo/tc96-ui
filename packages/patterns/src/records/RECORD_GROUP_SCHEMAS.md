@@ -3,9 +3,9 @@
 - Status: verified
 - Applies to: apps that use `RecordGroup` from `@tc96/ui`
 
-Thirteen schemas ready to copy into the app. Nothing is installed: copy one,
+Sixteen schemas ready to copy into the app. Nothing is installed: copy one,
 change its fields, texts and options, and pass it to `RecordGroupView`. How a
-schema works is in [RECORDS.md](RECORDS.md#6-recordgroup).
+schema works is in [README.md](README.md#6-recordgroup).
 
 ```tsx
 import { RecordGroupView, type RecordGroupValue } from '@tc96/ui/web'
@@ -36,6 +36,7 @@ export function DetailsGroup({
 1. Fields
 2. List
 3. Metrics
+4. Properties at the top of a page
 
 ## 1. Fields
 
@@ -453,6 +454,62 @@ export const activityGroupSchema = defineRecordGroup({
 })
 ```
 
+### Contact
+
+```ts
+import { defineRecordGroup } from '@tc96/ui/web'
+
+export const contactGroupSchema = defineRecordGroup({
+  add: {},
+  display: 'list',
+  icon: 'person',
+  iconVariant: 'plain',
+  labels: {
+    add: 'New contact',
+    empty: 'No contact yet',
+    loading: 'Loading contact',
+  },
+  title: 'Contact',
+})
+```
+
+### Associations
+
+What a record relates to, with a subgroup for each kind.
+
+```ts
+import { defineRecordGroup } from '@tc96/ui/web'
+
+export const associationsGroupSchema = defineRecordGroup({
+  add: {
+    items: [
+      { icon: 'person', id: 'contact', label: 'Contact' },
+      { icon: 'task', id: 'task', label: 'Task' },
+      { icon: 'schedule', id: 'appointment', label: 'Appointment' },
+    ],
+  },
+  display: 'list',
+  icon: 'link',
+  iconVariant: 'plain',
+  labels: {
+    add: 'New association',
+    empty: 'No associations yet',
+    loading: 'Loading associations',
+  },
+  sections: [
+    { collapsible: false, count: false, id: 'contacts', label: 'Contacts' },
+    { collapsible: false, count: false, id: 'tasks', label: 'Tasks' },
+    {
+      collapsible: false,
+      count: false,
+      id: 'appointments',
+      label: 'Appointments',
+    },
+  ],
+  title: 'Associations',
+})
+```
+
 ### Documents
 
 ```ts
@@ -591,5 +648,84 @@ export const metricsGroupSchema = defineRecordGroup({
     loading: 'Loading indicators',
   },
   title: 'Indicators',
+})
+```
+
+## 4. Properties at the top of a page
+
+`defineRecordProperties`, for `RecordProperties`. The ones of the other records are in
+the story of each page, under `Blocks/Records/Record Single`.
+
+### Properties of a project
+
+```ts
+import {
+  defineRecordProperties,
+  priorityLabels,
+  propertyLabels,
+  statusLabels,
+} from '@tc96/ui/web'
+
+const status = (value: keyof typeof statusLabels) => ({
+  appearance: { kind: 'status', value } as const,
+  label: statusLabels[value],
+  value,
+})
+const priority = (value: keyof typeof priorityLabels) => ({
+  appearance: { kind: 'priority', value } as const,
+  label: priorityLabels[value],
+  value,
+})
+
+export const projectPropertiesSchema = defineRecordProperties({
+  properties: [
+    {
+      icon: 'status',
+      id: 'status',
+      kind: 'select',
+      label: propertyLabels.status,
+      options: [
+        status('backlog'),
+        status('todo'),
+        status('in-progress'),
+        status('in-review'),
+        status('done'),
+      ],
+    },
+    {
+      icon: 'priority',
+      id: 'priority',
+      kind: 'select',
+      label: propertyLabels.priority,
+      options: [
+        priority('urgent'),
+        priority('high'),
+        priority('medium'),
+        priority('low'),
+      ],
+    },
+    { icon: 'person', id: 'owner', kind: 'person', label: propertyLabels.owner },
+    {
+      display: 'stack',
+      icon: 'meeting',
+      id: 'members',
+      kind: 'people',
+      label: 'Members',
+    },
+    {
+      calendarDay: true,
+      icon: 'due',
+      id: 'dueDate',
+      kind: 'date',
+      label: propertyLabels.dueDate,
+    },
+    {
+      display: 'count',
+      icon: 'tags',
+      id: 'tags',
+      kind: 'tags',
+      label: propertyLabels.tags,
+    },
+  ],
 })
 ```

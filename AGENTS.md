@@ -3,7 +3,7 @@
 UI library in a Bun monorepo: `@tc96/ui` (tokens, core and web entries, with the published blocks of `docs/BLOCKS.md`) and the `@tc96/cli` that installs blocks and themes as source with `tc96 add`.
 
 ## Before you create or change anything
-1. Read this file, then the `AGENTS.md` of every folder you will touch (`packages/blocks/src/AGENTS.md`, `packages/patterns/src/<pattern>/AGENTS.md`), its Invariants and Guardrails included.
+1. Read this file, then the foundation of the layer you will touch (`docs/foundations/primitives.md`, `patterns.md` or `blocks.md`), the decisions of the owner (`docs/PATTERNS.md`, `packages/patterns/src/records/README.md` § 12, `docs/BLOCKS.md`) and the tests of the component.
 2. Find the row of what you are deciding in `docs/index.md` and read that doc in full.
 3. Create only what the person asked for. An extra story, example, variation, test or file is a question first.
 4. The rule wins over the code around it. Code that breaks a rule is never a model: do not copy it, say where it is.
@@ -12,7 +12,7 @@ UI library in a Bun monorepo: `@tc96/ui` (tokens, core and web entries, with the
 ## Guardrails
 One line each; the rule and its reason are in the doc named.
 
-Blocks (`docs/foundations/blocks.md`, `packages/blocks/src/AGENTS.md`):
+Blocks (`docs/foundations/blocks.md`):
 - A block is a real use case with mock data, a reference to read and build with the patterns, never to install (`BLOCK-01`, `BLOCK-32`). A new one is only a story. It applies patterns to one entity.
 - A block has no test: no `play`, no hidden test story, no story of a state or a behavior, no unit test that renders it (`BLOCK-20`). Those are tested in Patterns.
 - Call a block by its id, `tasks-2`, never by its title. The number is permanent (`BLOCK-07` to `BLOCK-09`).
@@ -100,8 +100,9 @@ A skill whose rules differ from this project's foundation (another major version
 - Feature specs: `.specs/<feature>/`
 - Where new code goes (primitive, pattern or block): `docs/architecture/layer-decision-map.md`
 - Primitives and patterns (what each one is, what it owns, contract): `docs/foundations/primitives.md`, `docs/foundations/patterns.md`; to audit a primitive or its tests: the `primitive-audit` and `primitive-test-audit` skills
-- Blocks (what one is, its name and number, contract): `docs/foundations/blocks.md`; categories and exceptions: `docs/BLOCKS.md`; to write or audit one: the `block-catalog` skill
-- Showing or editing one record (`RecordGroup`, `RecordPreview`, `RecordDialog`: which one, schema or parts, package or block): `docs/RECORDS.md`
+- Blocks (what one is, its name, its architecture): `docs/foundations/blocks.md`; categories and exceptions: `docs/BLOCKS.md`
+- What the owner decided for each pattern: `docs/PATTERNS.md`
+- Showing or editing one record (`RecordGroup`, `RecordPreview`, `RecordDialog`: which one, schema or parts, package or block): `packages/patterns/src/records/README.md`
 - Using the packages: `docs/consumers.md` · The CLI: `docs/cli.md`
 - Architecture (layers, direction, boundaries): `ARCHITECTURE.md`
 - Frontend map (layers, placement, state): `docs/FRONTEND.md`
@@ -117,4 +118,4 @@ A skill whose rules differ from this project's foundation (another major version
 - Security (topics; registries): `docs/SECURITY.md`
 - Reliability (practices; registries): `docs/RELIABILITY.md`
 - Apps, packages and folders: `docs/STRUCTURE.md`
-- Workspace rules: `AGENTS.md` in each workspace, for example `packages/blocks/src/AGENTS.md`
+- Workspace rules: the `AGENTS.md` of `packages/ui`, `packages/native`, `packages/locales`, `packages/themes`, `packages/tokens` and `packages/skills`

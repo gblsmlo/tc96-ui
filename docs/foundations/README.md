@@ -32,8 +32,8 @@ foundation".
 | Documentation | [../README.md](../README.md) | `DOC-*` | 1.1.0 | always | none |
 | Writing | [writing.md](writing.md) | `WRITE-*` | 1.0.0 | always | none |
 | Primitives | [primitives.md](primitives.md) | `PRIMITIVE-*` | 1.0.0 | adding or changing a primitive, or giving a component a new look | none |
-| Patterns | [patterns.md](patterns.md) | `PATTERN-*` | 1.0.0 | adding or changing a pattern, or deciding where a piece or a fix goes | none |
-| Blocks | [blocks.md](blocks.md) | `BLOCK-*` | 3.2.2 | adding, renaming, splitting or reviewing a block | none |
+| Patterns | [patterns.md](patterns.md) | `PATTERN-*` | 1.0.1 | adding or changing a pattern, or deciding where a piece or a fix goes | none |
+| Blocks | [blocks.md](blocks.md) | `BLOCK-*` | 4.0.0 | adding, renaming, splitting or reviewing a block | none |
 
 Words used across them: [glossary.md](glossary.md).
 

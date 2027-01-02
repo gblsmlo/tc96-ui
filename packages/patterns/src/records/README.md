@@ -4,10 +4,13 @@
 - Applies to: `RecordGroup`, `RecordPreview` and `RecordDialog` in `packages/patterns`, the blocks of `packages/blocks` that use them, and the apps that install `@tc96/ui`
 
 How to choose and use the three patterns that show or edit one record. The props
-are in the `core.ts` of each pattern; the behavior and its reasons are in the
-`AGENTS.md` of each pattern folder.
+are in the `core.ts` of each pattern, and the behavior is in its tests.
 
 ## Contents
+
+- [Install](#install)
+- [System prompt](#system-prompt)
+- [Composition](#composition)
 
 1. Which pattern to use
 2. Pattern as a dependency, or block
@@ -19,7 +22,108 @@ are in the `core.ts` of each pattern; the behavior and its reasons are in the
 8. RecordDialog
 9. Texts, options and handlers
 10. When the schema does not cover a case
-11. RecordGroupActivity: the activity with a comment field
+11. The activity with a comment field
+12. Decisions
+
+## Install
+
+The patterns come from the npm package. `tc96 add` installs only blocks and refuses
+`record-group`, `record-preview`, `record-dialog` and `record-properties`.
+
+| To | Run |
+|---|---|
+| use the four patterns | `bun add @tc96/ui` |
+| prepare the repository for blocks, once | `npx @tc96/cli init` |
+| see what a record block would write | `npx @tc96/cli add record-dialog-tasks-1 --dry-run` |
+| read what a record block mounts, and its props | `npx @tc96/cli add record-dialog-tasks-1 --prompt` |
+| install a record block | `npx @tc96/cli add record-dialog-tasks-1 --yes` |
+| list the names of the blocks | `npx @tc96/cli --help` |
+
+Every option is in [cli.md](../../../../docs/cli.md), and the prompts for any pattern or
+block in [install-with-ai-agent.md](../../../../docs/install-with-ai-agent.md). Start with the
+pattern and a schema: a block is for a record that is already close to yours.
+
+## System prompt
+
+For the instructions of an agent that builds screens of records in an app.
+
+````text
+You build screens that show or edit one record with the patterns of `@tc96/ui`.
+
+Choose the pattern by what the person does:
+- reads or edits values in place: `RecordGroupView`, with `defineRecordGroup`.
+- looks at a record without leaving the list: `RecordPreviewView`, with `defineRecordPreview`.
+- creates a record, or edits it and saves at the end: `RecordDialogForm`, with `defineRecordDialog`.
+- reads the properties at the top of the page of a record: `RecordProperties`, with `defineRecordProperties`.
+
+Install:
+1. If `@tc96/ui` is missing, add it with the package manager of the repository. Check that `react`, `react-dom` and `@base-ui/react` are installed.
+2. If the stylesheet does not import the CSS of the package, propose the change and wait.
+3. Never run `tc96 add` for a pattern. For a block, run `--dry-run` first, then `--yes`. Never use `--overwrite` or `--force`.
+
+Build:
+1. Import from `@tc96/ui/web`. Never copy or edit a file of the package.
+2. Write one schema per record, in the feature that owns it. A schema is data: labels, kinds of field, icons and options. It has no component, no function and no record.
+3. Use one id per property in every schema of the same record: a due date is not `due` in one and `dueDate` in another.
+4. Pass the data in `value` (in `RecordDialogForm`, `defaultValues` to create and `values` to edit) and the lists of the app in `options`. Save in the callbacks. The pattern never fetches or saves.
+5. Before composing a part by hand, check that the schema does not cover the case.
+6. Do not restyle a part with `className`: it only places the piece.
+7. For an app that is not in English, use `LocaleProvider` at the root.
+
+Finish: run the typecheck and the lint of the workspace, and report the files changed and any error. If a prop or a type does not exist, stop and say so. Do not invent one.
+````
+
+## Composition
+
+What each pattern mounts, read as folders: what is inside a line is drawn by it. A name
+with `()` is the schema it comes from.
+
+```
+records/
+├── RecordGroupView                    defineRecordGroup()
+│   └── RecordGroup                    the surface, the title and the count
+│       ├── actions
+│       │   ├── RecordGroupFilter      with filters or sortOptions
+│       │   ├── RecordGroupAction      one command, or the add button
+│       │   └── RecordGroupActionMenu  two or more
+│       └── one of, by display
+│           ├── fields
+│           │   └── RecordGroupRow     a label and its value
+│           │       └── RecordPropertyValue, DateProperty or StatusBadge
+│           ├── list
+│           │   ├── RecordGroupItem    an icon, a title, a badge, a text
+│           │   ├── RecordGroupCollapsibleItem    an item with items
+│           │   └── RecordGroupSubgroup           one per section
+│           └── metrics
+│               └── RecordGroupMetrics
+│                   └── RecordGroupMetric
+│
+├── RecordPreviewView                  defineRecordPreview()
+│   └── RecordPreview                  the sheet: title, commands, footer
+│       └── RecordPreviewContent       alone, it is a panel of the page
+│           ├── Tabs                   with display: 'tabs'
+│           └── RecordPreviewBody
+│               ├── RecordGroupView    one per section of kind group
+│               └── slots              what the app passes, such as the activity
+│
+├── RecordDialogForm                   defineRecordDialog()
+│   └── RecordDialog                   the dialog, the submit button, the error
+│       ├── RecordDialogHeadline       title and description
+│       ├── one of, by layout
+│       │   ├── RecordDialogInlineShell    values in a line
+│       │   ├── RecordDialogRowShell       RecordGroupRow per property
+│       │   └── RecordDialogBarShell       values in a bar at the end
+│       │       └── RecordPropertyValue
+│       └── RecordDialogCreateMore     with createMore
+│
+└── RecordProperties                   defineRecordProperties()
+    └── RecordGroupRow                 one per property
+        └── RecordPropertyValue
+```
+
+- `RecordGroupRow` and `RecordPropertyValue` are the two pieces the patterns share: a fix
+  in one reaches all of them.
+- A page of a record is not here: it is a block that puts these patterns side by side.
 
 ## 1. Which pattern to use
 
@@ -41,7 +145,7 @@ are in the `core.ts` of each pattern; the behavior and its reasons are in the
 ## 2. Pattern as a dependency, or block
 
 The three patterns come from the npm package. The blocks built on them are
-source that `tc96 add` copies ([blocks.md](foundations/blocks.md), § 1).
+source that `tc96 add` copies ([blocks.md](../../../../docs/foundations/blocks.md), § 4).
 
 | Situation | Use | Import |
 |---|---|---|
@@ -51,16 +155,10 @@ source that `tc96 add` copies ([blocks.md](foundations/blocks.md), § 1).
 
 - Installing a block is not a step to use a pattern. `RecordPreview1`
   and `RecordPreview2` are thin wrappers that add default texts.
-- `RecordGroup` has seven blocks: the properties of a record,
-  `RecordGroupProperties1`, with a schema per subject, its schedule,
-  `RecordGroupSchedule1`, its data (ID, dates, who created it),
-  `RecordGroupInfo1`, its documents, `RecordGroupFiles1`, its contact,
-  `RecordGroupContact1`, its associations, `RecordGroupAssociations1`, and its
-  activity, `RecordGroupActivity1` (§ 11). The grid of properties at the top of a
-  page has a block per subject on `RecordProperties`, such as
-  `RecordPropertiesContacts1`, with the schema the page of that record uses. The
-  other ready schemas are in
-  [RECORD_GROUP_SCHEMAS.md](RECORD_GROUP_SCHEMAS.md), to copy into the app.
+- `RecordGroup` and `RecordProperties` have no block: each was only a schema, and the
+  app passes its own to `RecordGroupView` or `RecordProperties`. The ready schemas are in
+  [RECORD_GROUP_SCHEMAS.md](RECORD_GROUP_SCHEMAS.md), to copy into the app, and the
+  properties of a kind of record are in the story of its page (`Blocks/Records/Record Single`).
 - One block serves many records. Another record is another schema, not another
   copy of the block.
 - What to change first in an installed block is `BLOCK-16`: its props, then the
@@ -89,7 +187,7 @@ as the chat history of `ChatConversation2`. § 10 lists what to try before that.
 | App | the app adds its schemas, its data, permissions and saving | a feature folder with its own preview schema |
 
 - Inside this repository, patterns and blocks import the file of the part
-  (`@tc96/patterns/record-group/composition/…`), so a registry item ships what
+  (`@tc96/patterns/records/record-group/composition/…`), so a registry item ships what
   it uses. The CLI rewrites that path to `@tc96/ui/web` in the installed copy.
 - An app imports from `@tc96/ui/web`.
 - A block that needs something the pattern lacks takes it to the pattern
@@ -379,7 +477,7 @@ export function MatterDialog({
 - An add, a view all or an item action appears when its handler is passed.
 - `labels`, `displayLabels` and `locale` default to the language of
   `LocaleProvider`, and the vocabulary comes from it too
-  ([migrate-to-package.md](migrate-to-package.md#16-one-language-for-the-app)).
+  ([migrate-to-package.md](../../../../docs/migrate-to-package.md#16-one-language-for-the-app)).
 - None of the three fetches or saves. The app passes the data and handles the
   events.
 
@@ -406,56 +504,21 @@ Take the first row that solves the case.
 | content that is not a value, such as rich text or an upload | a `slot` in a preview, `children` in a dialog |
 | a look or an option the pattern lacks | open an issue for the pattern; a `className` that restyles its parts breaks with the next version |
 
-## 11. RecordGroupActivity: the activity with a comment field
+## 11. The activity with a comment field
 
-`RecordGroupActivity` is the group with the comments, the changes and the emails
-of a record. It joins two patterns: `ActivityFeed`, which draws the entries, and
-`Composer`, the field of a comment and of an answer.
-
-| Where | Use |
-|---|---|
-| alone, in a page or a sidebar | the block `record-group-activity-1` |
-| in a tab of a preview | `RecordPreview2` with the `activity` prop |
-| in the page of a record | the `record-single-*` blocks, which already mount it |
-
-It is one component, in `records/shared/record-group/record-group-activity.tsx`,
-and comes with each of these blocks. Another block never imports
-`RecordGroupActivity1` (`BLOCK-03`): it imports the shared component.
+The comments, the changes and the emails of a record are two patterns together:
+`ActivityFeed`, which draws the entries, and `Composer`, the field of a comment and of
+an answer. `Patterns/Activity/Compositions` shows the answers under each comment, and the
+pages of `Blocks/Records/Record Single` show the field, the mentions and the filters.
 
 ### Build it
 
-1. Install it: `tc96 add record-group-activity-1`.
-2. Define the activity with `defineActivity`: the texts, the connectors, the
-   filters, the grouping and the sort. `recordGroupActivity1Schema`, in the
-   `schema-ui.ts` of the block, is the default and the file to edit.
-3. Pass the `entries`, already filtered and sorted. The component does neither:
+1. Define the activity with `defineActivity`: the texts, the connectors, the filters,
+   the grouping and the sort.
+2. Pass the `entries`, already filtered and sorted. The feed does neither:
    `onValueChange` gives the filters, the grouping and the sort chosen.
-4. Pass `viewer`, who writes, and `people`, who can be mentioned with `@`.
-5. Pass the handlers. A part shows only with its handler.
-
-```tsx
-<RecordGroupActivity1
-  entries={entries}
-  error={isError}
-  onComment={(body) => sendComment(body)}
-  onLoadMore={hasMore ? loadMore : undefined}
-  onReply={(commentId, body) => sendReply(commentId, body)}
-  onRetry={refetch}
-  onValueChange={setView}
-  people={people}
-  pending={isPending}
-  value={view}
-  viewer={{ id: user.id, imageUrl: user.photo, name: user.name }}
-/>
-```
-
-| Prop | Without it |
-|---|---|
-| `onComment` | no comment field |
-| `onReply` | no reply command in the comments |
-| `onLoadMore` | no "See more" button |
-| `people` | no mention button |
-| `seenAt` | no count of what is new |
+3. Put an `ActivityComposer` with a `Composer` in `composer`, and the field of an answer
+   in `renderReply`.
 
 An entry has one of three kinds:
 
@@ -465,14 +528,9 @@ An entry has one of three kinds:
 | `action` | a change in the record, in one sentence | `actor`, `verb`, `subject`, `preposition`, `object` |
 | `connector` | something from another system, such as an email | `connector` and `state`, ids of the schema, `verb`, `object`, `body` |
 
-- `onComment` and `onReply` may return a promise. The field empties at once, and
-  gets the text back when the promise rejects.
-- The texts of the feed are in the `labels` of the schema; the ones of the fields
-  are in the `labels` prop.
-
 ### In a preview
 
-The schema keeps the place and the block fills it:
+The schema keeps the place, and the `slots` of the preview fill it:
 
 ```ts
 {
@@ -482,11 +540,24 @@ The schema keeps the place and the block fills it:
 }
 ```
 
-`RecordPreview2` takes the props above in `activity`. Its `status` gives the
-loading state.
+## 12. Decisions
 
-### In the stories
+What the owner decided and the code alone does not explain. Changing one is a question
+to the owner first.
 
-The story `RecordGroupActivity1` (`Blocks/Records/Record Group`) composes this
-group with `ActivityFeed`: its entries are in its own `fixtures/`, and the comment,
-the reply, the sort and the filter are state of the story.
+| Where | Decision | Date |
+|---|---|---|
+| `RecordGroup` | the surface is the plain `Card`, as in `Widget`; a metric tile has no border, only the muted fill | 2026-12-27, 2026-10-20 |
+| `RecordGroup` | the count sits after the title, in a `secondary` `Badge`, never in the color of a status | 2026-12-27 |
+| `RecordGroup` | a button that shows more, such as "View history", is a `secondary` button in the footer | 2026-12-27 |
+| `RecordGroup` | the badge comes before the text, in a field and in a list item | 2026-12-06, 2026-12-27 |
+| `RecordGroup` | the badge of a row is a `StatusBadge`: a text and a `status`, never a color | 2026-12-27 |
+| `RecordGroup` | the actions of an item are data, in the `actions` of the schema | 2026-12-06 |
+| `RecordGroup` | a `schedule` field edits only the day and the times; repeat and reminders are fields of their own | 2026-12-06 |
+| `RecordGroupSubgroup` | starts closed, and with `collapsible: false` has no trigger and stays open | 2026-12-29 |
+| `RecordGroupCollapsibleItem` | is for a record that holds others, starts closed and shows no count of them | 2026-12-27 |
+| `RecordPreview` | every group is a `card` by default, and `variant` changes all of them at once | 2026-12-06 |
+| `RecordPreview` | the tabs are a `SegmentedControl` of full width, with equal shares | 2026-12-06 |
+| `RecordProperties` | a property with `hideEmpty` has no row while it is empty; zero is a value | 2026-12-29 |
+| `RecordDialog` | the values are `plain` in every dialog | 2026-12-31 |
+| a group schema several records share | is imported from `records/shared/record-group/`, never copied | 2026-12-29 |

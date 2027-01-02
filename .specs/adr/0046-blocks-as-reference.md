@@ -5,7 +5,7 @@
 - **Origin:** pedido do dono em 2026-12-31: "Blocks serão vitrines e consulta, por isso precisamos deixá-lo seguindo docs do storybook, assim como fizemos em patterns, pois o agent irá visualizar a referência e montar com o patterns dependency e não instalar o block"
 - **Supersedes:** [ADR 0044](0044-blocks-as-a-dependency.md), na decisão de entregar o block como dependência. D3 (onde o wrapper fica no app) continua valendo, e D4 (API pública) vale para os blocks publicados até cada um sair
 - **Amends:** [ADR 0016](0016-multiplatform-package.md), em D4, e [ADR 0019](0019-blocks-foundation.md), em D4
-- **Amends:** [ADR 0032](0032-collection-storage-flow.md), só na API simulada do Storybook: a story de uma collection mantém o estado e os registros em memória, como o `Default` do pattern, e não guarda nada ao recarregar. O fluxo do app (`DF-16`) continua igual. Aplicado na revisão de Data, 2026-12-31, a confirmar pelo dono
+- **Amends:** [ADR 0032](0032-collection-storage-flow.md), só na API simulada do Storybook: a story de uma collection mantém o estado e os registros em memória, como o `Default` do pattern, e não guarda nada ao recarregar. O fluxo do app (`DF-16`) continua igual. Aplicado na revisão de Data, 2026-12-31, e confirmado pelo dono em 2027-01-02
 - **Andamento:** [`.specs/blocks-review/checklist.md`](../blocks-review/checklist.md), grupo por grupo
 
 ## Context

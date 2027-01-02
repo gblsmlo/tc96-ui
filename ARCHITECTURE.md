@@ -98,7 +98,7 @@ Where each runs:
 |---|---|
 | Layers and where a new piece goes | [Layer decision map](docs/architecture/layer-decision-map.md) |
 | Blocks above patterns, one use case per number | [ADR 0019](.specs/adr/0019-blocks-foundation.md) |
-| One address per block: category, group and number, from one catalog; the group names a subject | [ADR 0023](.specs/adr/0023-blocks-catalog-structure.md), [ADR 0024](.specs/adr/0024-block-groups-name-a-subject.md) |
+| One address per block: category, group and number; the group names a subject | [ADR 0023](.specs/adr/0023-blocks-catalog-structure.md), [ADR 0024](.specs/adr/0024-block-groups-name-a-subject.md) |
 | `@tc96/ui` is the published package; the CLI installs blocks and themes | [ADR 0016](.specs/adr/0016-multiplatform-package.md), [Installation contract](docs/architecture/installation-contract.md) |
 | `@tc96/ui` and `@tc96/cli` share one version and one release | [ADR 0034](.specs/adr/0034-one-version.md) |
 | The versions, the peers and the order of the `native` pilot | [ADR 0035](.specs/adr/0035-native-pilot-baseline.md) |

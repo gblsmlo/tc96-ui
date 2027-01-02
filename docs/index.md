@@ -41,8 +41,9 @@ their versions: `foundations/README.md`.
 | which layer holds a piece of interface | `architecture/layer-decision-map.md` | `architecture/layer-decision-map.md` | `architecture/layer-decision-map.md` |
 | a primitive: what it is, its look, its options | `foundations/primitives.md` | `foundations/primitives.md` | `foundations/primitives.md` |
 | a pattern: what it owns, and where a fix goes | `foundations/patterns.md` | `foundations/patterns.md` | `foundations/patterns.md` |
+| what the owner decided for a pattern | `PATTERNS.md` | `PATTERNS.md` | `PATTERNS.md` |
 | a block: name, number, contract, exception | `foundations/blocks.md`, `BLOCKS.md` | `foundations/blocks.md`, `BLOCKS.md` | `foundations/blocks.md`, `BLOCKS.md` |
-| how to show or edit one record: `RecordGroup`, `RecordPreview`, `RecordDialog` | `RECORDS.md` | `RECORDS.md` | `RECORDS.md` |
+| how to show or edit one record: `RecordGroup`, `RecordPreview`, `RecordDialog` | `/packages/patterns/src/records/README.md` | `/packages/patterns/src/records/README.md` | `/packages/patterns/src/records/README.md` |
 | a design token: name, layer, Tailwind mapping | `TOKENS.md` | `TOKENS.md` | `TOKENS.md` |
 | a theme preset: values, fallback, CSS outputs, contrast | `THEMES.md` | `THEMES.md` | `THEMES.md` |
 | a security control | `SECURITY.md` | `SECURITY.md` | `SECURITY.md` |

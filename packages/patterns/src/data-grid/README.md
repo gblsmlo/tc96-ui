@@ -114,7 +114,7 @@ const columns: DataGridColumnDef<Task>[] = [
 ## Performance notes
 
 - Rows are `memo` components. Focus and cell selection are passed as primitives to the one row that owns them, so a focus move or a click re-renders that row only, not the grid. Sorting re-renders only rows whose `aria-rowindex` changed.
-- Cells are `memo` too; the pointer, click and key handlers are one stable set shared by every cell (see `AGENTS.md`).
+- Cells are `memo` too; the pointer, click and key handlers are one stable set shared by every cell.
 - Keep `columns`, `data` and `getRowGroup` referentially stable (`useMemo` or module scope). A new `columns` array re-creates the columns and re-renders every row; an inline `getRowGroup` recomputes the group model on every render.
 - `onCellValueChange` may be inline: `useDataGrid` exposes a stable wrapper that calls the latest function. `tableOptions.meta` should be stable, since a new object re-renders every row.
 - A cell renderer must derive from its `row`, `column`, `cell` and `table.options.meta`. A custom cell that reads other table state (sorting, filters, pagination) during render is not re-rendered when that state changes, because the row is memoized.
