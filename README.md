@@ -210,7 +210,7 @@ These rules are enforced by scripts, all part of `bun run check`:
 
 Further reading, mostly in Portuguese:
 
-- [Architecture and decisions](docs/architecture/tc96-ui.md)
+- [Foundations](docs/foundations/README.md), what each layer is and its rules, in English
 - [Installation contract](docs/architecture/installation-contract.md), what the CLI promises a consumer
 - [Accessibility and usability](docs/accessibility.md), the contrast rules and every measured ratio
 - [ADRs](.specs/adr), one file per lasting decision
@@ -228,6 +228,7 @@ bun run lint                  # lint:ci and storybook:lint
 bun run format:check          # bun fmt --check
 bun run test                  # bun tests: helpers, primitives, patterns, blocks, themes, registry
 bun run test:scope <pattern>  # one pattern: format, lint, bun tests, checks and its stories' plays
+bun run test:primitive <name> # one primitive: format, lint and its stories' plays
 bun run storybook:test        # every story's play in a browser, with axe
 bun run build                 # the registry and the CLI, into dist/
 bun run ui:build              # the @tc96/ui package, into dist/ui

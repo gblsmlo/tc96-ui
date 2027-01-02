@@ -51,7 +51,8 @@ The parts come from COSS on top of Base UI `Menu` and are owned by this repo (AD
 bun run typecheck && bun run storybook:typecheck
 bun run ui-registry:check && bun run lint
 bun test scripts/ui-tokens.test.ts   # TOKENS.md against the class strings
-cd apps/storybook && bunx vitest run --project=storybook --project=storybook-dark src/ui/menu
+bun run test:primitive menu
+bun run test:primitive menu --dark
 ```
 
 An edit of a class a pattern or template relies on runs the whole Storybook suite.
@@ -61,4 +62,4 @@ An edit of a class a pattern or template relies on runs the whole Storybook suit
 - `ACCESSIBILITY.md` (this folder): the menu's accessibility decisions and measures.
 - `TOKENS.md` (this folder): the blueprint of every part.
 - Stories: `apps/storybook/src/primitives/menu/`, one file per group, with the generated `Doc` page; the compositions the stories share are in `menu-fixtures.tsx`.
-- Decision and history: `docs/architecture/tc96-ui.md` (`Itens de menu do COSS ficam em packages/ui`), `.specs/adr/0008-ui-owned-source.md`.
+- Decision and history: `.specs/adr/0008-ui-owned-source.md`.

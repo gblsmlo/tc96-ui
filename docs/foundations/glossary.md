@@ -30,6 +30,14 @@ a project's business terms under "Domain language".
 | Provider | the unit that wraps an external SDK and translates its errors | [feature-architecture.md § 7](feature-architecture.md#workspace-types) |
 | Scale | monorepo (`apps/`, `packages/`) or app (inside one app); the same pattern at each | [feature-architecture.md § 6](feature-architecture.md#6-two-scales-one-pattern) |
 
+## Layers of the interface
+
+| Term | Means | Defined in |
+|---|---|---|
+| Primitive | one single piece of interface, with no domain, that owns its look | [primitives.md § 1](primitives.md#1-what-a-primitive-is) |
+| Pattern | a composed piece that works the same for any entity, imported as a dependency | [patterns.md § 1](patterns.md#1-what-a-pattern-is) |
+| Block | one entity shown for one use, read as a reference to build the screen | [blocks.md § 1](blocks.md#1-what-a-block-is) |
+
 ## Data flow
 
 | Term | Means | Defined in |
