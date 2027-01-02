@@ -96,18 +96,11 @@ jobs:
         working-directory: apps/storybook
 
       - env:
-          DEBUG: vitest:browser:api
           FILTERS: ${{ needs.select.outputs.filters }}
           SHARD: ${{ matrix.shard }}/${{ needs.select.outputs.shards }}
         # Unquoted on purpose: one argument per story folder, and a folder name has no space.
         run: bun run test --project=storybook --shard="$SHARD" $FILTERS
         working-directory: apps/storybook
-
-      - if: failure()
-        run: |
-          nproc && free -m
-          sudo dmesg -T | tail -60
-          sudo journalctl -k --no-pager | grep -iE 'trap|segfault|oom|killed|seccomp|chrome' | tail -20 || true
 
   stories-ok:
     if: always()
