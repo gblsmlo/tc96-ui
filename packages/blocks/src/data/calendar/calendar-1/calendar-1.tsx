@@ -66,6 +66,8 @@ export type Calendar1Props<
   onPeriodChange?: (period: CalendarPeriod) => void
   /** Instant treated as now, as an ISO string; defaults to the mount time. */
   now?: string
+  /** Where the day and the week open: an hour of the day or `now`. Defaults to 7. */
+  initialScroll?: number | 'now'
   /** Owner catalog for the Owner cells. */
   owners?: readonly CalendarPerson[]
   /** First day of the week: `0` Sunday, `1` Monday. */
@@ -91,6 +93,7 @@ export function Calendar1<
     catalogs,
     defaultState,
     definition,
+    initialScroll,
     locale: localeProp,
     now,
     onAction,
@@ -215,6 +218,7 @@ export function Calendar1<
       isAllDay: entry.allDay,
       start: new Date(entry.start),
     }),
+    initialScroll,
     mode: period,
     now: now ? new Date(now) : undefined,
     onDaySelect: (date) => {

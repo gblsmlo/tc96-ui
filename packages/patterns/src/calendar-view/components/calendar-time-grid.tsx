@@ -15,6 +15,7 @@ import {
   type CalendarSkeletonBlock,
   calendarSkeletonBlocks,
 } from '../lib/calendar-skeleton'
+import { DEFAULT_INITIAL_SCROLL_HOUR } from '../lib/initial-scroll'
 import type { CalendarDate, CalendarSlot } from '../types'
 import { CalendarAllDayCell } from './calendar-all-day-cell'
 import { CalendarDayColumn } from './calendar-day-column'
@@ -38,6 +39,8 @@ export interface CalendarTimeGridProps<TRecord> {
   gridLabel: string
   /** Label of each of the 24 hours, from midnight. */
   hourLabels: readonly string[]
+  /** Hour at the top of the grid when it opens, such as `9.5`. Read once. Defaults to 7. */
+  initialScrollHour?: number
   /** Lane layout of overlapping timed segments, by day key then record key. */
   lanesByDay: ReadonlyMap<string, ReadonlyMap<string, TimeGridLane>>
   /** Shows skeleton cards across the day columns only when no day has a segment; the segments it already has stay on screen. */
@@ -64,7 +67,7 @@ export interface CalendarTimeGridProps<TRecord> {
   today: CalendarDate
 }
 
-/** Day or week time grid: day headers, an all-day strip and 24 hour rows. Opens scrolled to about 07:00. */
+/** Day or week time grid: day headers, an all-day strip and 24 hour rows. Opens scrolled to `initialScrollHour`. */
 export function CalendarTimeGrid<TRecord>({
   allDayLabel,
   allDaySegmentsByDay,
@@ -73,6 +76,7 @@ export function CalendarTimeGrid<TRecord>({
   dropEnabled,
   gridLabel,
   hourLabels,
+  initialScrollHour = DEFAULT_INITIAL_SCROLL_HOUR,
   lanesByDay,
   loading,
   loadingLabel,
@@ -101,6 +105,7 @@ export function CalendarTimeGrid<TRecord>({
       dayNumberLabels={dayNumberLabels}
       gridLabel={gridLabel}
       hourLabels={hourLabels}
+      initialScrollHour={initialScrollHour}
       range={range}
       renderAllDayCell={(date) => (
         <CalendarAllDayCell

@@ -34,6 +34,10 @@ import {
   defaultCalendarViewLabels,
 } from '../../lib/calendar-labels'
 import { DEFAULT_CALENDAR_LOADING_COUNT } from '../../lib/calendar-skeleton'
+import {
+  DEFAULT_INITIAL_SCROLL_HOUR,
+  initialScrollHourOf,
+} from '../../lib/initial-scroll'
 import { createCalendarRecordDragId } from '../../lib/drag-and-drop'
 import {
   type CalendarResizeDirection,
@@ -66,6 +70,8 @@ export interface CalendarViewProps<
   getRecordLabel?: (record: TRecord) => string
   /** `null` = item sem lugar no calendário; a view não o renderiza. */
   getRecordSchedule: (record: TRecord) => CalendarRecordSchedule | null
+  /** Where the day and the week open: an hour of the day, such as `9.5`, or `now`, one hour before the current time, or 07:00 when today is not in the period. Read when the time grid opens, so the scroll never moves by itself later. Defaults to 7. */
+  initialScroll?: number | 'now'
   /** Texts of the calendar. Each one is by default in the language of the `LocaleProvider`, or in English. */
   labels?: Partial<CalendarViewLabels>
   /** Localidade dos rótulos de data e hora. */
@@ -104,6 +110,7 @@ export function CalendarView<TRecord>({
   collection,
   getRecordLabel,
   getRecordSchedule,
+  initialScroll = DEFAULT_INITIAL_SCROLL_HOUR,
   labels: labelsProp,
   loading = false,
   loadingCount = DEFAULT_CALENDAR_LOADING_COUNT,
@@ -337,6 +344,11 @@ export function CalendarView<TRecord>({
             dropEnabled={dragEnabled && !loading}
             gridLabel={labels.rangeTitle(range)}
             hourLabels={CALENDAR_HOUR_LABELS}
+            initialScrollHour={initialScrollHourOf(
+              initialScroll,
+              range,
+              zonedNow,
+            )}
             lanesByDay={timeGrid.lanesByDay}
             loading={loading}
             nowMinutes={zonedNow.minutes}
