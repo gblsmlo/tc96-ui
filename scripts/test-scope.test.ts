@@ -77,13 +77,55 @@ describe('derived scopes', () => {
     ])
   })
 
+  it('derives a primitive without the ones that start with its name', () => {
+    expect(resolveScope(scopes, 'primitives/input')).toEqual({
+      bun: [],
+      stories: ['src/primitives/input/'],
+      lint: [
+        'packages/primitives/src/components/input.tsx',
+        'apps/storybook/src/primitives/input',
+      ],
+      dependents: [],
+    })
+  })
+
+  it('derives a primitive that is a folder, with only its code', () => {
+    expect(resolveScope(scopes, 'primitives/text').lint).toEqual([
+      'packages/primitives/src/components/text/index.ts',
+      'packages/primitives/src/components/text/text.tsx',
+      'apps/storybook/src/primitives/text',
+    ])
+  })
+
+  it('derives stories with no primitive of their name', () => {
+    expect(resolveScope(scopes, 'primitives/gauge-ring')).toEqual({
+      bun: [],
+      stories: ['src/primitives/gauge-ring/'],
+      lint: ['apps/storybook/src/primitives/gauge-ring'],
+      dependents: [],
+    })
+  })
+
+  it('derives a primitive with no stories', () => {
+    const scope = resolveScope(scopes, 'primitives/locale')
+    expect(scope.stories).toEqual([])
+    expect(scope.lint).toEqual(['packages/primitives/src/lib/locale.ts'])
+  })
+
+  it('rejects a name that is not a primitive', () => {
+    for (const name of ['', 'nope', 'collection', '../patterns/collection'])
+      expect(isScope(scopes, `primitives/${name}`)).toBe(false)
+  })
+
   it('rejects a folder that is not a pattern', () => {
     expect(isScope(scopes, 'nope')).toBe(false)
   })
 
   it('tells whether a scope has bun tests', () => {
     expect(hasBunTests(['packages/patterns/src/collection'])).toBe(true)
-    expect(hasBunTests(['packages/patterns/src/composer'])).toBe(false)
+    expect(hasBunTests(['packages/patterns/src/collection-pagination'])).toBe(
+      false,
+    )
   })
 })
 

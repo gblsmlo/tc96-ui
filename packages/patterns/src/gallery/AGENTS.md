@@ -58,6 +58,5 @@ The `Patterns/Gallery` plays (`Behaviors` and `Measures`) read `collection/fixtu
 ## Pointers
 
 - Public API: `index.ts` and the `patterns` entry of `docs/architecture/public-api-exports.json`.
-- Section "Gallery: grid controlado para registros" of the architecture doc.
-- Decisions: `docs/architecture/tc96-ui.md`; accessibility: `docs/accessibility.md`, sections "Regras" and "Boas práticas".
+- Accessibility: `docs/accessibility.md`, sections "Regras" and "Boas práticas".
 - The collection outlet that mounts this layout, and the shared code it imports: `packages/patterns/src/collection/AGENTS.md`.

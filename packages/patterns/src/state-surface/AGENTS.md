@@ -45,4 +45,4 @@ The stories are in `apps/storybook/src/patterns/state-surface/`: `Default` is `e
 ## Pointers
 
 - Public API: `index.ts` and the `state-surface` entry of `docs/architecture/public-api-exports.json`.
-- Decisions: `docs/architecture/tc96-ui.md`; measured contrast: `docs/accessibility.md`.
+- Measured contrast: `docs/accessibility.md`.

@@ -47,7 +47,8 @@ The parts come from COSS and are owned by this repo (ADR 0008): every change to 
 bun run typecheck && bun run storybook:typecheck
 bun run ui-registry:check && bun run lint
 bun test scripts/ui-tokens.test.ts   # TOKENS.md against the class strings
-cd apps/storybook && bunx vitest run --project=storybook --project=storybook-dark src/primitives/alert
+bun run test:primitive alert
+bun run test:primitive alert --dark
 ```
 
 An edit of a class the flow inspector relies on runs `src/patterns/flow` as well.
@@ -57,4 +58,4 @@ An edit of a class the flow inspector relies on runs `src/patterns/flow` as well
 - `ACCESSIBILITY.md` (this folder): the alert's accessibility decisions and measures.
 - `TOKENS.md` (this folder): the blueprint of every part.
 - Stories: `apps/storybook/src/primitives/alert/`, one file per group, with the generated `Doc` page.
-- Decision and history: `docs/architecture/tc96-ui.md` (`Alert em pasta própria em packages/ui`), `.specs/adr/0008-ui-owned-source.md`.
+- Decision and history: `.specs/adr/0008-ui-owned-source.md`.

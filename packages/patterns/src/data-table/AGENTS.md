@@ -88,6 +88,5 @@ The `Patterns/DataTable` plays read `collection/fixtures/tasks.ts`.
 ## Pointers
 
 - Public API: `index.ts` and the `patterns` entry of `docs/architecture/public-api-exports.json`.
-- Section "Data Table: `onRowOpen` com um gatilho esticado na linha" of the architecture doc.
-- Decisions: `docs/architecture/tc96-ui.md`; accessibility: `docs/accessibility.md`, sections "Regras" and "Boas práticas".
+- Accessibility: `docs/accessibility.md`, sections "Regras" and "Boas práticas".
 - The collection outlet that mounts this layout, and the shared code it imports: `packages/patterns/src/collection/AGENTS.md`.

@@ -38,6 +38,9 @@ their versions: `foundations/README.md`.
 | where a piece of client state is kept | `STORAGE.md` | `STORAGE.md` | `STORAGE.md` |
 | the level of a test and where it lives | `TESTING.md` | `TESTING.md` | `TESTING.md` |
 | which stories a component has | `STORYBOOK.md` | `STORYBOOK.md` | `STORYBOOK.md` |
+| which layer holds a piece of interface | `architecture/layer-decision-map.md` | `architecture/layer-decision-map.md` | `architecture/layer-decision-map.md` |
+| a primitive: what it is, its look, its options | `foundations/primitives.md` | `foundations/primitives.md` | `foundations/primitives.md` |
+| a pattern: what it owns, and where a fix goes | `foundations/patterns.md` | `foundations/patterns.md` | `foundations/patterns.md` |
 | a block: name, number, contract, exception | `foundations/blocks.md`, `BLOCKS.md` | `foundations/blocks.md`, `BLOCKS.md` | `foundations/blocks.md`, `BLOCKS.md` |
 | how to show or edit one record: `RecordGroup`, `RecordPreview`, `RecordDialog` | `RECORDS.md` | `RECORDS.md` | `RECORDS.md` |
 | a design token: name, layer, Tailwind mapping | `TOKENS.md` | `TOKENS.md` | `TOKENS.md` |

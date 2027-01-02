@@ -1,7 +1,7 @@
 import { Button } from '@tc96/primitives/button'
 import { fn } from 'storybook/test'
 import preview from '../../../.storybook/preview'
-import { buttonArgs } from './button-fixtures.tsx'
+import { buttonArgs } from './button-fixtures.ts'
 
 const meta = preview.meta({
   title: 'Primitives/Button',

@@ -78,4 +78,3 @@ The stories are in `apps/storybook/src/patterns/chat/chats-panel/` (`Patterns/Ch
 ## Pointers
 
 - Public API: `index.ts` and the `chats-panel` entry of `docs/architecture/public-api-exports.json`. Props are in `core.ts`.
-- Decisions: `docs/architecture/tc96-ui.md`, section "Estrutura interna dos patterns" (`chat/chats-panel/`), and the Avatar note of 2026-10-19.

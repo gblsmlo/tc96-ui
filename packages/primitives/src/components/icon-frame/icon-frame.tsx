@@ -44,16 +44,9 @@ export type IconFrameVariant = (typeof iconFrameVariantNames)[number]
 type IconFrameVariantProps = VariantProps<typeof iconFrameVariants>
 
 export interface IconFrameProps extends useRender.ComponentProps<'span'> {
-  /**
-   * Brand or status color as any CSS color. It sets the icon color and, in `variant="color"`, a 6% tint of it as the background.
-   * Without it the frame uses `bg-muted text-foreground`.
-   */
   color?: string
-  /** Outline of the frame: a circle or a rounded square. */
   shape?: IconFrameShape
-  /** Side of the frame, and the default size of an icon inside it. An icon with its own `size-*` class keeps it. */
   size?: IconFrameSize
-  /** `"color"` fills the frame with a tint; `"plain"` keeps the background transparent and only colors the icon. */
   variant?: IconFrameVariant
 }
 

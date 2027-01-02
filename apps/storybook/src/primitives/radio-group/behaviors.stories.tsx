@@ -1,6 +1,7 @@
 import { RadioGroup } from '@tc96/primitives/radio-group'
 import { expect, fireEvent, fn } from 'storybook/test'
 import preview from '../../../.storybook/preview'
+import { hasForcedColorsOutline } from '../../test-utils/forced-colors.ts'
 import {
   ComposedRadioGroup,
   FieldRadioGroup,
@@ -154,6 +155,18 @@ export const IsASingleTabStopOnTheSelectedRadio = meta.story({
     await expect(
       canvas.getByRole('button', { name: 'Next step' }),
     ).toHaveFocus()
+  },
+})
+
+export const OnlyTheFocusedHasAnOutlineInForcedColors = meta.story({
+  play: async ({ canvas, userEvent }) => {
+    const next = canvas.getByRole('radio', { name: 'Next.js' })
+    const vite = canvas.getByRole('radio', { name: 'Vite' })
+    await expect(hasForcedColorsOutline(next)).toBe(false)
+    await userEvent.tab()
+    await expect(next).toHaveFocus()
+    await expect(hasForcedColorsOutline(next)).toBe(true)
+    await expect(hasForcedColorsOutline(vite)).toBe(false)
   },
 })
 

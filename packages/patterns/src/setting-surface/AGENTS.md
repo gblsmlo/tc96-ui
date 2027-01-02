@@ -82,4 +82,4 @@ The schema functions are tested by `lib/settings-schema.test.ts`, and what a pro
 ## Pointers
 
 - Public API: `index.ts` and the `settings` entry of `docs/architecture/public-api-exports.json`. Props are in `core.ts`.
-- Decisions: `docs/architecture/tc96-ui.md`, the `settings/` paragraphs; measured contrast: `docs/accessibility.md`. Source: Lemind `packages/patterns/src/settings/`.
+- Measured contrast: `docs/accessibility.md`. Source: Lemind `packages/patterns/src/settings/`.

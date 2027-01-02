@@ -66,5 +66,5 @@ The stories are in `apps/storybook/src/patterns/flow/step-library/` (`Patterns/F
 ## Pointers
 
 - Public API: `index.ts` and the `flow-step-library` entry of `docs/architecture/public-api-exports.json`.
-- Decisions: `docs/architecture/tc96-ui.md`, section "Patterns: Flow Step Library"; contrast audit: `docs/accessibility.md`.
+- Contrast audit: `docs/accessibility.md`.
 - The family decisions: `.specs/adr/0006-flow-family-on-react-flow.md` (D2, D7, D10) and `.specs/flow-editors/user-experience.md` §2 and §4.

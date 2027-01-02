@@ -1,6 +1,7 @@
 import { Toggle } from '@tc96/primitives/toggle'
 import { expect, fn, waitFor } from 'storybook/test'
 import preview from '../../../.storybook/preview'
+import { hasForcedColorsOutline } from '../../test-utils/forced-colors.ts'
 import {
   ToggleBeforeNeighbour,
   ToggleInForm,
@@ -61,12 +62,14 @@ export const ShowsFocusRingFromKeyboard = meta.story({
   play: async ({ canvas, userEvent }) => {
     const toggle = canvas.getByRole('button', { name: 'Bold' })
     const restingShadow = getComputedStyle(toggle).boxShadow
+    await expect(hasForcedColorsOutline(toggle)).toBe(false)
     await userEvent.tab()
     await expect(toggle).toHaveFocus()
     await waitFor(() =>
       expect(getComputedStyle(toggle).boxShadow).toMatch(/0px 0px 0px 3px/),
     )
     await expect(getComputedStyle(toggle).boxShadow).not.toBe(restingShadow)
+    await expect(hasForcedColorsOutline(toggle)).toBe(true)
   },
 })
 

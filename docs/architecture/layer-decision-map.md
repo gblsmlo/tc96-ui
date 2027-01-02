@@ -1,7 +1,7 @@
 # Mapa de decisão das camadas
 
-- **Status:** Draft; a decisão está no [ADR 0019](../../.specs/adr/0019-blocks-foundation.md)
-- **Regras de block:** [`docs/foundations/blocks.md`](../foundations/blocks.md) (`BLOCK-*`), que vale sobre este mapa; prefixos e exceções em [`docs/BLOCKS.md`](../BLOCKS.md).
+- **Status:** Draft
+- **O que é cada camada e as regras dela:** [primitives](../foundations/primitives.md) (`PRIMITIVE-*`), [patterns](../foundations/patterns.md) (`PATTERN-*`) e [blocks](../foundations/blocks.md) (`BLOCK-*`). As três valem sobre este mapa. Categorias e exceções de block: [`docs/BLOCKS.md`](../BLOCKS.md).
 - **Date:** 2026-11-22
 - **Decidido pelo dono na conversa de 2026-11-22:** `elements` deixa de existir (Avatar, IconFrame e Text vão para `ui`); as páginas de auth são blocks (o app-shell também era, até o ADR 0019); blocks vivem em categorias (Application, Data, Charts, Solutions, AI & Agents, eCommerce, Marketing); blocks consomem patterns, nunca o inverso
 - **Ainda em aberto:** ver [Decisões pendentes](#decisões-pendentes)
@@ -34,7 +34,7 @@ Primitives/              Button, Input, Box, Stack, Slot, Grid, Container
 Patterns/
   Page/                  Main
   <outros patterns>/
-Blocks/                  partes de página com conteúdo realista, para copiar
+Blocks/                  partes de página com conteúdo realista, para consulta
 ```
 
 | Ordem | Raiz | Critério de entrada | Pode usar |
@@ -43,12 +43,12 @@ Blocks/                  partes de página com conteúdo realista, para copiar
 | 2 | `Foundations` | Tokens: cor, tipografia, espaçamento, raio, sombra, movimento, grid | nada |
 | 3 | `Primitives` | Uma peça única, construída sobre a Base UI ou de layout, sem nenhum domínio do produto: `Button`, `Input`, `Box`, `Stack`, `Slot`, `Grid`, `Container` | Foundations |
 | 4 | `Patterns` | Junta dois ou mais primitivos, é importado como componente (tem API e props) e serve a mais de um caso. O miolo da página fica no grupo `Patterns/Page` | Primitives |
-| 5 | `Blocks` | Uma parte de página com conteúdo realista, copiada e adaptada, não importada | Primitives, Patterns |
+| 5 | `Blocks` | Uma entidade para um uso, com conteúdo realista: a referência que se lê para montar a tela no app (`BLOCK-32`) | Primitives, Patterns |
 
 ### Regras que fecham a estrutura
 
 - Cada raiz usa só as que vêm antes dela.
-- Um componente importado e configurado por props vai para `Patterns`; uma peça copiada e editada vai para `Blocks`.
+- O que serviria igual a outra entidade vai para `Patterns`; o que nomeia campos, textos ou ações de uma entidade vai para `Blocks` (`PATTERN-03`).
 - A ordem da barra lateral fica só em `storySorts`, em `apps/storybook/.storybook/main.ts`; a documentação não a repete.
 
 ## Mapa mental
@@ -70,8 +70,8 @@ mindmap
     blocks
       Uma entidade para um uso, com conteúdo real
       Um número por caso de uso: team-1, team-2
-      O consumidor edita depois de instalar
-      Importa patterns por arquivo, ui e helpers
+      Uma story que o app lê e monta com os patterns
+      Usa patterns, ui e helpers
       Nunca importa outro block
       Categorias
         Application
@@ -89,50 +89,53 @@ mindmap
 
 ```mermaid
 flowchart TD
-  Q1{"Junta mais de um componente com um propósito?"}
-  Q1 -->|não| UI["ui"]
-  Q1 -->|sim| Q2{"Quem decide onde ele aparece é outro componente ou página,<br/>e ele aparece em mais de um lugar?"}
-  Q2 -->|sim| Q3{"Muda por props sem mudar a estrutura?"}
+  Q1{"Lê dados, rota, sessão ou permissão,<br/>ou aplica uma regra de negócio?"}
+  Q1 -->|sim| TPL["app consumidor"]
+  Q1 -->|não| Q2{"É uma peça única, sem propósito de produto?"}
+  Q2 -->|sim| UI["ui"]
+  Q2 -->|não| Q3{"Serviria igual a uma tela de outra entidade,<br/>ou cada app teria de escrever de novo?"}
   Q3 -->|sim| PAT["pattern"]
-  Q3 -->|não, cada forma é outra estrutura| BLK
-  Q2 -->|não, ele define a página ou a seção| Q4{"É para o consumidor instalar e editar?"}
-  Q4 -->|sim, com conteúdo real| BLK["block"]
-  Q4 -->|não, junta blocks em uma rota, com dados| TPL["page do app consumidor"]
+  Q3 -->|não, nomeia os campos, textos e ações de uma entidade| BLK["block"]
+  Q3 -->|ainda não dá para saber| BLK
   BLK --> CAT{"Categoria: ver docs/BLOCKS.md"}
 ```
 
 Regras de desempate, na ordem:
 
 1. **Tamanho não decide.** `collection` e `wizard` são grandes e são patterns; um `login-1` é pequeno e é block.
-2. **Prop ou variação?** Se a mudança pede uma prop que troca a estrutura (duas colunas em vez de uma, imagem ao lado), é um pattern novo ou uma opção do pattern. Um número novo de block segue `BLOCK-10`. Se troca conteúdo ou comportamento, é uma prop de pattern.
-3. **Dois blocks de grupos diferentes precisam da mesma peça:** `BLOCK-19`. Exceção: uma peça que o consumidor não deve editar é pattern mesmo com um só grupo, como as do `app-shell` ([ADR 0017](../../.specs/adr/0017-app-shell-pattern.md)) e as do `navbar` ([ADR 0018](../../.specs/adr/0018-navbar-pattern.md)).
+2. **Prop ou variação?** Se a mudança troca a estrutura (duas colunas em vez de uma, imagem ao lado), ela é composta com as partes do pattern (`PATTERN-09`); se falta uma parte, ela entra no pattern. Um número novo de block segue `BLOCK-10`. Se troca conteúdo ou comportamento, é uma prop de pattern.
+3. **Dois blocks precisam da mesma peça, ou cada app a escreveria de novo:** ela vira parte de um pattern (`PATTERN-04`). `BLOCK-19` vale só para o código dos blocks que ainda têm componente. A moldura do app, como `app-shell` e `navbar`, é sempre pattern (`BLOCK-02`).
 4. **Uma peça sem domínio** (moldura de ícone, texto, avatar) é `ui`, não pattern.
-5. **Na dúvida entre pattern e block, comece como block.** Promover um block a pattern é extrair código; rebaixar um pattern a block quebra a API pública.
+5. **Na dúvida entre pattern e block, fica na story do block** (`PATTERN-05`).
+6. **Uma correção vai na camada dona do problema, e só nela** (`PATTERN-06`).
 
 ## Matriz de decisão
 
 | Critério | `ui` | pattern | block | page |
 | --- | --- | --- | --- | --- |
 | Pergunta que responde | "como é esta peça?" | "como funciona este pedaço de produto?" | "como mostro esta entidade, para este uso?" | "quais blocks esta tela junta, e com quais dados?" |
-| Quem decide onde aparece | quem o usa | quem o usa | o próprio block | a rota |
+| Quem decide onde aparece | quem o usa | quem o usa | o app que monta a tela | a rota |
 | Instâncias | muitas por tela | uma ou mais, em várias telas | uma por rota ou por seção | uma |
 | Como varia | `variant`, `size` | props, slots, compound | um número por caso de uso (`BLOCK-10`) | não varia |
-| Depois de instalar | o consumidor pode editar; o CLI reaproveita o arquivo dele | o consumidor usa pela API; atualiza com `--diff` | `BLOCK-16`: props, depois definição ou schema (em `data`, com `extendCollection`), depois a cópia | não se instala; o CLI entrega os blocks dela e o roteiro |
-| Contrato público | props do componente | `index.ts` no `public-api-exports.json` | `index.ts` no `public-api-exports.json` como `block:<nome>` | nenhum |
-| Pode importar | `utils` | `ui`, `helpers`, outro pattern por caminho | `ui`, `helpers`, patterns por arquivo | tudo |
+| Como chega ao app | dependência, `@tc96/ui` (`PRIMITIVE-06`) | dependência, `@tc96/ui` (`PATTERN-07`) | story que se lê; a tela é montada no app (`BLOCK-32`). Os que ainda têm componente: [`docs/BLOCKS.md`](../BLOCKS.md#published-categories) | é do app |
+| Como uma correção chega ao app | atualizando o pacote | atualizando o pacote | só mudando a tela do app | é do app |
+| Contrato público | props do componente | `index.ts` no `public-api-exports.json` | nenhum; num block que ainda tem componente, `block:<nome>` no `public-api-exports.json` | nenhum |
+| Pode importar | `utils`, `core`, outro `ui` | `ui`, `helpers`, outro pattern por caminho | `ui`, `helpers`, patterns | tudo |
 | Nunca importa | pattern, block | block | outro block | outra page, `AppShell` |
 | Regra de negócio | nenhuma | nenhuma | nenhuma: recebe o valor pronto (`BLOCK-28`) | do app |
-| Estado | só de interação | só de interação | só de interação (inspector aberto, aba) | os dados da tela e o que está aberto |
-| Textos (padrão em inglês; o consumidor troca cada um) | do consumidor | do consumidor ou `labels` | `labels`, schema ou definição (`BLOCK-14`) | do app |
-| Testes | `play` no Storybook | `play` mais `bun test` em `core.ts` e `lib/` | axe em cada story, sem `play` (`BLOCK-20`), e o teste do item no registry | testes do app, com axe |
+| Estado | só de interação | só de interação | na story, o que o app guardaria, com dados de exemplo | os dados da tela e o que está aberto |
+| Textos (padrão em inglês; o consumidor troca cada um) | do consumidor | do consumidor ou `labels` | em `packages/locales`, lidos pela story e pelo app | do app |
+| Testes | `play` no Storybook | `play` mais `bun test` em `core.ts` e `lib/` | nenhum (`BLOCK-20`); o axe roda em cada story | testes do app, com axe |
 | Nome no registry | nome do COSS | domínio (`record-dialog`) | `BLOCK-05` a `BLOCK-09` (`login-1`) | — |
 | Exemplo | `Button`, `IconFrame` | `collection`, `wizard`, `settings`, `app-shell` | `tasks-1`, `login-1` | `PageTasks` |
 
 ## Categorias de block
 
-Caminho: `packages/blocks/src/<categoria>/<grupo>/<block>/` (`BLOCK-24`), onde o grupo é o nome do block sem o número (`BLOCK-05`). A sidebar repete: `Blocks/<Categoria>/<Grupo>`, uma página por grupo, com uma story por block (`BLOCK-20`); os grupos `<assunto>-dashboard` e `<assunto>-summary` mostram só o assunto, e os de um registro ficam em `Record Group`, `Record Preview`, `Record Dialog` ou `Record Single` (`BLOCK-05`). O nome no registry não leva a categoria e é único (`BLOCK-06`).
+Caminho da story: `apps/storybook/src/blocks/<categoria>/<grupo>/`; o de um block que ainda tem componente: `packages/blocks/src/<categoria>/<grupo>/<block>/` (`BLOCK-24`), onde o grupo é o nome do block sem o número (`BLOCK-05`). A sidebar repete: `Blocks/<Categoria>/<Grupo>`, uma página por grupo, com uma story por block (`BLOCK-20`); os grupos `<assunto>-dashboard` e `<assunto>-summary` mostram só o assunto, e os de um registro ficam em `Record Group`, `Record Preview`, `Record Dialog` ou `Record Single` (`BLOCK-05`). O nome no registry não leva a categoria e é único (`BLOCK-06`).
 
-As categorias, e como escolher uma, estão em [`docs/BLOCKS.md`](../BLOCKS.md#categories). Os blocks de cada uma, com título e descrição, estão em `packages/registry/src/catalog.ts`. Decisão: [ADR 0023](../../.specs/adr/0023-blocks-catalog-structure.md).
+As categorias, e como escolher uma, estão em [`docs/BLOCKS.md`](../BLOCKS.md#categories). Os blocks de cada uma, que ainda têm componente, com título e descrição, estão em `packages/registry/src/catalog.ts`.
+
+O restante desta seção descreve os blocks de Data que ainda têm componente. Um block novo é só a story, que monta `Collection` com a definição e as partes no próprio arquivo e nos dados de exemplo.
 
 **Um domínio de dados é uma definição, não um block montado à mão** ([ADR 0013](../../.specs/adr/0013-data-domain-as-collection-view-definition.md)). A pergunta de D1, "variação estrutural ou configuração por props?", tem aqui a segunda resposta: o domínio configura o pattern `collection` (`packages/patterns/src/collection`; era `collection-view` até o [ADR 0014](../../.specs/adr/0014-collection-as-single-source.md), 2026-12-12) e não monta toolbar, colunas, ações de seleção nem view settings. Em `packages/blocks/src/data/<domínio>/` moram:
 
@@ -156,12 +159,12 @@ Esta seção responde pela literatura e pelo mercado, não pelo projeto. O proje
 | Design System Tiers (Nathan Curtis, EightShapes) | tier core → tiers de produto | o produto adota o core; o core tem a qualidade mais alta e um grupo dono | tier de produto | tier core |
 | shadcn/ui | components (`registry:ui`) → blocks (`registry:block`) | o block declara os componentes em `registryDependencies` | block | component |
 | COSS | primitives → particles → atoms | particles juntam primitives; atoms acrescentam integrações externas sobre particles | particle ou atom | primitive ou particle |
-| Stable Dependencies Principle (Robert C. Martin) | do mais volátil para o mais estável | dependa na direção da estabilidade; o que muda muito fica em cima e depende do que muda pouco | volátil: o consumidor edita | estável: API pública |
+| Stable Dependencies Principle (Robert C. Martin) | do mais volátil para o mais estável | dependa na direção da estabilidade; o que muda muito fica em cima e depende do que muda pouco | volátil: muda com o caso de uso | estável: API pública |
 | Acyclic Dependencies Principle (Robert C. Martin) | — | o grafo de dependências entre componentes publicados não pode ter ciclo | — | — |
 
 ### Conclusão
 
-**Sim: block consome pattern, e o inverso é um erro em todas as fontes.** Em todos os modelos, o nível composto e específico é feito do nível genérico e reutilizável. O block é uma composição de página com escopo de produto e editável pelo consumidor, ou seja, volátil. O pattern é reutilizável e tem API, ou seja, estável. Um pattern que importasse um block violaria o SDP (dependeria de algo menos estável) e, como blocks já importam patterns, também o ADP (criaria um ciclo).
+**Sim: block consome pattern, e o inverso é um erro em todas as fontes.** Em todos os modelos, o nível composto e específico é feito do nível genérico e reutilizável. O block é uma composição com escopo de produto, que muda com o caso de uso, ou seja, volátil. O pattern é reutilizável e tem API, ou seja, estável. Um pattern que importasse um block violaria o SDP (dependeria de algo menos estável) e, como blocks já importam patterns, também o ADP (criaria um ciclo).
 
 ### Ressalvas da literatura
 
@@ -190,6 +193,7 @@ O `bun run lint` (zonas de `bunfig.toml`) impede que `patterns` importe `blocks`
 | # | Decisão | Recomendação | Alternativa |
 | --- | --- | --- | --- |
 | 2 | Página de Marketing feita de seções | a página copia as seções que usa (block não importa block) | permitir que um block de página importe blocks de seção da mesma categoria |
+| 4 | A navegação de período do calendário (hoje, anterior, próximo, título e a troca entre dia, semana e mês) está escrita no `Calendar1`, na story dele e em um app, contra `PATTERN-04` | levar para o pattern do calendário, como partes | deixar em cada tela |
 | 3 | Lacuna 3: blocks importando o interior dos patterns | a revisão aceita só `index.ts`, `core.ts` e `composition/<nome>/index.ts` | ficar como está |
 
 Já decidido: os editores de fluxo são blocks; em 2026-11-24 o dono os moveu de `ai-agents/flow/` para `application/flow/` (`flow-1..4`), como no ReUI. Já feito na remoção de `elements`: os patterns dimensionam o Avatar do COSS por `--avatar-size`. Já feito no refactor do CLI: o alias é `blocks`, e quem ainda usa `aliases.templates`, o caminho `templates` do tsconfig ou `elements` recebe um aviso e continua funcionando.

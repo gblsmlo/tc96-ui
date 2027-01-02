@@ -50,4 +50,3 @@ The card has no story title of its own (owner, 2026-12-24): its stories are in `
 ## Pointers
 
 - Public API: `index.ts` and the `patterns` entry of `docs/architecture/public-api-exports.json`.
-- Decisions: `docs/architecture/tc96-ui.md`, the collection layouts entry.

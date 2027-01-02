@@ -1,11 +1,12 @@
 ---
 title: Blocks
 kind: foundation
-version: 3.2.1
+version: 3.2.2
 description: "What a block is, how it is named, when a new number is born, where it lives, what its story shows and what a published one still promises, with the BLOCK-* rules. Read before adding, renaming, splitting or reviewing a block."
 origin: tc96-ui
 local-changes: []
 defines: BLOCK
+rules: [PRIMITIVE, PATTERN]
 aliases:
   - block naming
   - block catalog
@@ -31,7 +32,9 @@ busy each one is.
 ## 1. What a block is
 
 A block answers "show me this entity, for this use". A pattern answers "how
-does this piece work", and has no entity.
+does this piece work", and has no entity ([patterns.md](patterns.md)). A primitive is
+a single piece, such as a button ([primitives.md](primitives.md)). Which of the three
+owns a piece of code, and where a fix goes: `PATTERN-03` to `PATTERN-06`.
 
 | Piece | Has an entity and content | Delivered as | Example |
 |---|---|---|---|
@@ -39,8 +42,8 @@ does this piece work", and has no entity.
 | Pattern | no | dependency | `Collection` |
 | Block | yes | reference: a story that is read, and built in the app with the patterns | `Tasks2` |
 
-A block is not installed (`BLOCK-32`). The project says which blocks are still
-delivered as a component, until the review of their group.
+A block is not installed (`BLOCK-32`). Some blocks published before that rule still
+have a component; [BLOCKS.md](../BLOCKS.md#published-categories) lists them.
 
 - **`BLOCK-01` One use case.** A block renders one entity for one use, with its
   real fields, texts and actions.
@@ -49,7 +52,7 @@ delivered as a component, until the review of their group.
   screen copies that composition into the app. A new block is only a story: no
   component, no catalog entry and no package entry. A published block keeps its component,
   with no new prop, until no app imports it. What two blocks repeat and an app should not
-  build again becomes a part of a pattern.
+  build again becomes a part of a pattern (`PATTERN-04`).
 - **`BLOCK-02` A frame is not a block.** A component whose only job is to place
   the consumer's content in empty regions, such as an app shell or a page
   layout made of slots, never enters the catalog.
@@ -70,13 +73,28 @@ delivered as a component, until the review of their group.
   `Navbar` above its section, as a sibling, to show the first screen of the page. The
   section still has no navbar inside and no slot for one.
 
+Some rules speak of a component, its props or its files. They apply only to a block
+that still has one:
+
+| Subject | Rules |
+|---|---|
+| the catalog entry, and entering or leaving whole | `BLOCK-21`, `BLOCK-26` |
+| the folder and the main file | `BLOCK-17`, `BLOCK-18` |
+| the props, the states and the default texts | `BLOCK-13`, `BLOCK-14`, `BLOCK-16` |
+| the package | `BLOCK-29`, `BLOCK-30` |
+
+In the table of `BLOCK-09`, a block that is only a story has the name of the story,
+its page in the sidebar and its texts in `packages/locales`, and no other row. Its
+`render` does the part of the app, with sample data: it keeps the state and answers the
+callbacks of the patterns.
+
 ## 2. Name
 
 A name is a group and a number: `Tasks2`, `RecordDialogTasks1`.
 
 - **`BLOCK-05` The group is the name without its number.** `record-dialog-tasks-1`
   belongs to the group `record-dialog-tasks`. The catalog sidebar shows the group
-  in full words, in the same singular or plural: `Customer Conversation`. An acronym
+  in full words, in the same singular or plural: `Chat Init`. An acronym
   counts as a word: `CRM` is `crm`. A `settings-<subject>`, a
   `<subject>-dashboard`, a `<subject>-summary`, a `<subject>-widget` and a `<subject>-email` group
   show only the subject, `Settings / Account`, `Dashboards / Finance`,
@@ -240,27 +258,32 @@ copy belongs to the consumer.
 
 ## 9. History
 
+### 3.2.2
+
+Section 1 says which rules apply only to a block that still has a component, and points
+to the foundations of the other two layers. No rule changed meaning (owner, 2027-01-01).
+
 ### 3.2.1
 
-By ADR 0048, `Content Editor` is `Editor`, so the example of a group in full words is
+`Content Editor` is `Editor`, so the example of a group in full words is
 `Customer Conversation` (owner, 2027-01-01).
 
 ### 3.2.0
 
 `BLOCK-27` takes `dashboard` out of the layouts and makes it one group, in place of a
-group per subject (ADR 0029), and `BLOCK-23` says that the story of a whole page mounts
+group per subject, and `BLOCK-23` says that the story of a whole page mounts
 the `AppShell` (owner, 2026-12-31).
 
 ### 3.1.0
 
-By ADR 0047, `BLOCK-23` lets a story of `marketing/hero` mount the `Navbar` above its
+`BLOCK-23` lets a story of `marketing/hero` mount the `Navbar` above its
 section (owner, 2026-12-31).
 `BLOCK-31` says how an e-mail is drawn: with React Email. `BLOCK-05` also shortens
 `<subject>-email`, by the new category Emails (owner, 2026-12-31).
 
 ### 3.0.0
 
-`BLOCK-32` added: by ADR 0046 a block is a reference read in Storybook, and its
+`BLOCK-32` added: a block is a reference read in Storybook, and its
 delivery as a component ends group by group. The rules on the folder, the catalog
 entry, the contract and the public API hold for a block that still has a component.
 
@@ -268,8 +291,7 @@ entry, the contract and the public API hold for a block that still has a compone
 
 `BLOCK-31` added, `BLOCK-15` covers the primitives, and `BLOCK-28` names the check
 between two fields and the clock, and leaves the length of a bar and the color of a
-negative number to the library (owner, 2026-12-31). It closes the question
-ADR 0038 had left open about the validation of a form. `BLOCK-20` also covers unit
+negative number to the library (owner, 2026-12-31). `BLOCK-20` also covers unit
 tests: a block has none (owner, 2026-12-31).
 
 ### 2.16.0
@@ -279,45 +301,45 @@ tests: a block has none (owner, 2026-12-31).
 
 ### 2.15.5
 
-`BLOCK-24` names the index of a group of Application too, by ADR 0044, D1.
+`BLOCK-24` names the index of a group of Application too.
 
 ### 2.15.4
 
-`BLOCK-24` gives Dashboards and Widgets one index each, as Data, by ADR 0044, D1.
+`BLOCK-24` gives Dashboards and Widgets one index each, as Data.
 
 ### 2.15.3
 
-`BLOCK-24` gives Data one index, with the groups already published, by ADR 0044, D1.
+`BLOCK-24` gives Data one index, with the groups already published.
 
 ### 2.15.2
 
-`BLOCK-24` names the index of a group of AI Agents too, by ADR 0044, D1.
+`BLOCK-24` names the index of a group of AI Agents too.
 
 ### 2.15.1
 
-`BLOCK-24` names the index of a group of Data, by ADR 0044, D1.
+`BLOCK-24` names the index of a group of Data.
 
 ### 2.15.0
 
-By ADR 0044, a block may be a dependency: the table of section 1, `BLOCK-16`,
+A block may be a dependency: the table of section 1, `BLOCK-16`,
 `BLOCK-21` and `BLOCK-24` follow, and `BLOCK-29` and `BLOCK-30` are new.
 
 ### 2.14.0
 
-By ADR 0041, `BLOCK-05` puts the dialogs of a record on one page, the pages of a
+`BLOCK-05` puts the dialogs of a record on one page, the pages of a
 record on another and its properties on a third, as it did with the record groups,
 and `BLOCK-20` follows.
-By ADR 0042, the example of a group in full words is `Content Editor`.
-By ADR 0043, each kind of record has an index (`BLOCK-24`).
+The example of a group in full words is `Content Editor`.
+Each kind of record has an index (`BLOCK-24`).
 
 ### 2.13.0
 
-By ADR 0040, a category may have an index (`BLOCK-24`), which `BLOCK-03` allows to
+A category may have an index (`BLOCK-24`), which `BLOCK-03` allows to
 name its blocks.
 
 ### 2.12.0
 
-By ADR 0039, `BLOCK-05` shortens `<subject>-summary` in place of `<subject>-stats`,
+`BLOCK-05` shortens `<subject>-summary` in place of `<subject>-stats`,
 and `BLOCK-27` also names the summary among the layouts: `finance-summary`.
 
 ### 2.11.0
@@ -327,12 +349,12 @@ and `BLOCK-27` also names the summary among the layouts: `finance-summary`.
 
 ### 2.10.0
 
-`BLOCK-28` added, by ADR 0038: a block receives ready values and holds no
+`BLOCK-28` added: a block receives ready values and holds no
 business rule.
 
 ### 2.9.0
 
-By ADR 0037, `BLOCK-05` also shortens the page of a row of stats to its subject,
+`BLOCK-05` also shortens the page of a row of stats to its subject,
 and `BLOCK-27` names the stats among the layouts: `finance-stats`, not `stats`.
 
 ### 2.8.1
@@ -343,7 +365,7 @@ The example of `BLOCK-20` follows the catalog: `RecordSingleLeads1` became
 ### 2.8.0
 
 `BLOCK-05` also shortens `record-single-<subject>`, the page of one record, to its
-subject, so it joins the page its subject already has by ADR 0030.
+subject, so it joins the page its subject already has.
 
 ### 2.7.1
 
@@ -352,44 +374,44 @@ The examples follow the catalog: `Tasks1` left it, so the model is `Team1` and
 
 ### 2.7.0
 
-By ADR 0033, `BLOCK-20` no longer lets a block have a story of a state or a
+`BLOCK-20` no longer lets a block have a story of a state or a
 behavior, nor a `play`.
 
 ### 2.6.0
 
-By ADR 0031, `BLOCK-05` also shortens the page of a widget and of a settings
+`BLOCK-05` also shortens the page of a widget and of a settings
 screen to its subject.
 
 ### 2.5.0
 
-By ADR 0030, `BLOCK-05` also shortens the page of the properties of a record, and
+`BLOCK-05` also shortens the page of the properties of a record, and
 `BLOCK-20` lets the groups of one subject share a page.
 
 ### 2.4.0
 
-By ADR 0029, `BLOCK-05` also shortens the page of a dashboard to its subject,
+`BLOCK-05` also shortens the page of a dashboard to its subject,
 and `BLOCK-27` names the dashboard among the layouts: `finance-dashboard`, not
 `dashboard`.
 
 ### 2.3.0
 
-`BLOCK-05` shortens the sidebar page of a record dialog to its subject, by ADR 0028.
+`BLOCK-05` shortens the sidebar page of a record dialog to its subject.
 
 ### 2.2.1
 
-`BLOCK-27` names the timeline among the layouts, by ADR 0027.
+`BLOCK-27` names the timeline among the layouts.
 
 ### 2.2.0
 
-`BLOCK-27` also refuses a state, by ADR 0026.
+`BLOCK-27` also refuses a state.
 
 ### 2.1.0
 
-`BLOCK-27` added, by ADR 0024: a layout is never a group.
+`BLOCK-27` added: a layout is never a group.
 
 ### 2.0.0
 
-One address per block, by ADR 0023. `BLOCK-05` and `BLOCK-06` change meaning:
+One address per block. `BLOCK-05` and `BLOCK-06` change meaning:
 the group is the name without its number, and the table of prefixes ends.
 `BLOCK-24` (three levels), `BLOCK-25` (categories and domains) and `BLOCK-26`
 (title and description) are new. `BLOCK-09`, `BLOCK-19`, `BLOCK-20` and

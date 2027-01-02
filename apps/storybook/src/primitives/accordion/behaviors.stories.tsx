@@ -1,6 +1,7 @@
 import { Accordion, type AccordionPrimitive } from '@tc96/primitives/accordion'
 import { expect, fireEvent, fn, isInaccessible, waitFor } from 'storybook/test'
 import preview from '../../../.storybook/preview'
+import { hasForcedColorsOutline } from '../../test-utils/forced-colors.ts'
 import {
   AccordionCanvas,
   accordionItems,
@@ -307,11 +308,13 @@ export const ShowsFocusRingFromKeyboard = meta.story({
   play: async ({ canvas, userEvent }) => {
     const trigger = canvas.getByRole('button', { name: first.title })
     await expect(getComputedStyle(trigger).boxShadow).toBe('none')
+    await expect(hasForcedColorsOutline(trigger)).toBe(false)
     await userEvent.tab()
     await expect(trigger).toHaveFocus()
     await expect(trigger.matches(':focus-visible')).toBe(true)
     await waitFor(() =>
       expect(getComputedStyle(trigger).boxShadow).not.toBe('none'),
     )
+    await expect(hasForcedColorsOutline(trigger)).toBe(true)
   },
 })

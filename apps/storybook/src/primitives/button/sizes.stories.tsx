@@ -1,7 +1,12 @@
+import { PlusIcon } from '@phosphor-icons/react'
 import { Button } from '@tc96/primitives/button'
 import { fn } from 'storybook/test'
 import preview from '../../../.storybook/preview'
-import { AddIcon, ButtonSizeRow, buttonArgs } from './button-fixtures.tsx'
+import {
+  buttonArgs,
+  buttonIconSizes,
+  buttonTextSizes,
+} from './button-fixtures.ts'
 
 const meta = preview.meta({
   title: 'Primitives/Button/Sizes',
@@ -11,11 +16,24 @@ const meta = preview.meta({
   argTypes: { render: { control: false } },
 })
 
-const iconOnly = { 'aria-label': 'Add', children: <AddIcon /> }
+const iconOnly = { 'aria-label': 'Add', children: <PlusIcon /> }
 
 export const All = meta.story({
   tags: ['!test', '!manifest'],
-  render: (args) => <ButtonSizeRow {...args} />,
+  render: (args) => (
+    <div className="flex flex-wrap items-center gap-3">
+      {buttonTextSizes.map((size) => (
+        <Button {...args} key={size} size={size}>
+          {size}
+        </Button>
+      ))}
+      {buttonIconSizes.map((size) => (
+        <Button {...args} aria-label={size} key={size} size={size}>
+          <PlusIcon />
+        </Button>
+      ))}
+    </div>
+  ),
 })
 
 export const Small = meta.story({ args: { size: 'sm' } })

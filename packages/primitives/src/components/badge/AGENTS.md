@@ -49,7 +49,8 @@ The component comes from COSS, built on the Base UI `useRender` hook, and is own
 bun run typecheck && bun run storybook:typecheck
 bun run ui-registry:check && bun run lint
 bun test scripts/ui-tokens.test.ts   # TOKENS.md against the class strings
-cd apps/storybook && bunx vitest run --project=storybook --project=storybook-dark src/primitives/badge
+bun run test:primitive badge
+bun run test:primitive badge --dark
 ```
 
 An edit of a class a pattern or template relies on runs the whole Storybook suite.
@@ -59,4 +60,4 @@ An edit of a class a pattern or template relies on runs the whole Storybook suit
 - `ACCESSIBILITY.md` (this folder): the badge's accessibility decisions and measures.
 - `TOKENS.md` (this folder): the blueprint of the base, sizes and variants.
 - Stories: `apps/storybook/src/primitives/badge/`, one file per group, with the generated `Doc` page.
-- Decision and history: `docs/architecture/tc96-ui.md` (`Badge em pasta própria em packages/ui`), `.specs/adr/0008-ui-owned-source.md`.
+- Decision and history: `.specs/adr/0008-ui-owned-source.md`.

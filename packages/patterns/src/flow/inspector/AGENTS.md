@@ -44,7 +44,7 @@ Renderers:
 | `data-slot="flow-inspector-logs"`, `flow-inspector-log-list`, `flow-inspector-log-entry` (`data-status`), `flow-inspector-logs-empty` | the logs renderer |
 
 - The tabs are the COSS `SegmentedControl` over the Base UI `Tabs`, as in `RecordPreviewView`. The details, the status groups and the log list are `card` record groups. Colors are theme tokens only: status icons use `--*-foreground` (4.5:1 or more on `background`), never a palette class.
-- The `Alert` icon takes `[&>svg]:text-warning-foreground` because COSS `--warning` is 1.99:1 on the light background. The ratios are in `docs/architecture/tc96-ui.md`, section "Patterns: Flow Inspector".
+- The `Alert` icon takes `[&>svg]:text-warning-foreground` because COSS `--warning` is 1.99:1 on the light background.
 - The owner initials of `AvatarFallback` in `flow-inspector-details` use `text-foreground`, the same fix as the canvas node (`muted-foreground` on `bg-border` is 4,25:1 in the dark theme).
 
 ## Verify
@@ -61,4 +61,3 @@ The stories are in `apps/storybook/src/patterns/flow/inspector/` (`Patterns/Flow
 ## Pointers
 
 - Public API: `index.ts` and the `flow-inspector` entry of `docs/architecture/public-api-exports.json`. Props are in each composition file; labels in `types/index.ts`.
-- Decisions: `docs/architecture/tc96-ui.md`, section "Patterns: Flow Inspector".

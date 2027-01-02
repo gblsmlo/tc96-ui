@@ -19,7 +19,8 @@ Blocks (`docs/foundations/blocks.md`, `packages/blocks/src/AGENTS.md`):
 - A block never imports another block, never copies a pattern and never restyles its parts (`BLOCK-03`, `BLOCK-04`, `BLOCK-15`). What is missing goes into the pattern.
 - A block never fetches, stores, or reads a route or a session (`BLOCK-12`).
 
-Patterns and primitives (`docs/architecture/layer-decision-map.md`, `ARCHITECTURE.md`):
+Patterns and primitives (`docs/foundations/patterns.md`, `docs/foundations/primitives.md`):
+- A fix goes in the layer that owns the problem, and only there; a block or an app never works around a pattern (`PATTERN-06`).
 - A layer imports only the layers before it: primitives, patterns, blocks.
 - A pattern has no domain and no mocked data. Its behavior, states and measures are tested in its own stories and unit tests.
 - A label, an icon of a property or a status comes from the vocabulary, and a date from `formatDate`; neither is written by hand.
@@ -34,7 +35,7 @@ Interface, in every layer (owner, 2026-12-28; the rule is this line):
 ## Commands
 - Install: `bun install`
 - Storybook: `bun run storybook` · React Native Storybook, on a phone: `bun run storybook:native` · Docs site: `bun run docs:dev`
-- Scoped tests: `bun run test:scope <pattern>`, or the script of the layer: `test:helpers`, `test:primitives`, `test:patterns`, `test:blocks`, `test:themes`, `test:registry`, `test:native` (Jest)
+- Scoped tests: `bun run test:scope <pattern>`, `bun run test:primitive <name>` (`--dark` for the dark theme), or the script of the layer: `test:helpers`, `test:primitives`, `test:patterns`, `test:blocks`, `test:themes`, `test:registry`, `test:native` (Jest)
 - Story tests of what the branch changed, as CI runs them: `bun run stories:affected` (`--list` only names the folders)
 - Typecheck: `bun run typecheck`, and `bun run native:typecheck` for React Native · Core without DOM: `bun run core:check`
 - Static checks: `bun run ci:static` · Full gate: `bun run check` (slow; CI runs its parts across `.github/workflows/`)
@@ -98,6 +99,7 @@ A skill whose rules differ from this project's foundation (another major version
 - Product decisions (ADRs): `.specs/adr/`
 - Feature specs: `.specs/<feature>/`
 - Where new code goes (primitive, pattern or block): `docs/architecture/layer-decision-map.md`
+- Primitives and patterns (what each one is, what it owns, contract): `docs/foundations/primitives.md`, `docs/foundations/patterns.md`; to audit a primitive or its tests: the `primitive-audit` and `primitive-test-audit` skills
 - Blocks (what one is, its name and number, contract): `docs/foundations/blocks.md`; categories and exceptions: `docs/BLOCKS.md`; to write or audit one: the `block-catalog` skill
 - Showing or editing one record (`RecordGroup`, `RecordPreview`, `RecordDialog`: which one, schema or parts, package or block): `docs/RECORDS.md`
 - Using the packages: `docs/consumers.md` · The CLI: `docs/cli.md`
