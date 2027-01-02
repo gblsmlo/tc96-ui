@@ -82,8 +82,6 @@ const calendarGroupings = {
   calendar: { catalog: 'calendars', field: 'calendar' },
 } as const
 
-const noRows: readonly CalendarRecord[] = []
-
 /** Calendar window of a person or a team: appointments, tasks, due dates and deadlines as Calendar (Day, Week or Month), List or Table, built on `Collection` with `calendar1Definition` and `calendar1Parts` by default. The period and its anchor stay with the consumer; a drag reports the `reschedule` event, in the selection bar of List and Table, Open runs the `open` action on one selected entry and Cancel the `cancel` action on the selected appointments not yet done, and a click on an empty slot the `createAt` event. Controlled: it never fetches, filters or pages `records`. */
 export function Calendar1<
   const D extends CollectionDefinition = typeof calendar1Definition,
@@ -101,7 +99,6 @@ export function Calendar1<
     onStateChange,
     owners = noOwners,
     parts,
-    pending,
     period: periodProp,
     records,
     state,
@@ -260,8 +257,7 @@ export function Calendar1<
       onStateChange?.(next, change)
     },
     parts: mountedParts,
-    pending,
-    records: pending && layout === 'calendar' ? noRows : orderedRows,
+    records: orderedRows,
     state,
     timeZone,
   } as unknown as CollectionProps<

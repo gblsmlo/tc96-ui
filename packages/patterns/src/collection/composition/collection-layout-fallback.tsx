@@ -8,7 +8,9 @@ import {
   TableHeader,
   TableRow,
 } from '@tc96/primitives/table'
+import { cn } from '@tc96/utils'
 import { Suspense } from 'react'
+import type { CalendarViewProps } from '../../calendar-view/composition/calendar-view/calendar-view'
 import type { DataTableProps } from '../../data-table/data-table'
 import {
   DataTableColGroup,
@@ -59,17 +61,11 @@ import {
   createKanbanColumns,
   type KanbanColumnStateGetter,
 } from './kanban-columns'
-import type { FallbackCalendarProps } from './collection-calendar-fallback'
 import type { FallbackDataGridProps } from './collection-data-grid-fallback'
 import { lazyLayout } from './lazy-layout'
 import { usePatternTexts } from '../../locale/use-pattern-texts'
 import { defaultCollectionLayoutTexts } from '../../layout-shared/lib/texts'
 
-const CalendarFallback = lazyLayout(() =>
-  import('./collection-calendar-fallback').then(
-    (module) => module.CalendarFallback,
-  ),
-)
 const DataGridFallback = lazyLayout(() =>
   import('./collection-data-grid-fallback').then(
     (module) => module.DataGridFallback,
@@ -77,6 +73,9 @@ const DataGridFallback = lazyLayout(() =>
 )
 
 const PLACEHOLDER_KANBAN_COLUMNS = 3
+
+const TIME_GRID_HEIGHT_CLASS = 'h-308'
+const MONTH_GRID_HEIGHT_CLASS = 'h-152'
 
 const labelProp = (label: string | undefined) => (label ? { label } : {})
 
@@ -118,7 +117,7 @@ interface TableSource<TRecord extends RowData> {
 }
 
 interface CollectionLayoutFallbackProps<TRecord extends RowData> {
-  calendar?: FallbackCalendarProps<TRecord>
+  calendar?: Pick<CalendarViewProps<TRecord>, 'loadingLabel' | 'mode'>
   collection?: CollectionRecords<TRecord>
   datagrid?: FallbackDataGridProps<TRecord>
   datatable?: Pick<
@@ -135,7 +134,7 @@ interface CollectionLayoutFallbackProps<TRecord extends RowData> {
   list?: FallbackListProps<TRecord>
 }
 
-/** The skeleton of the active layout, shown while its code loads. The one of the data grid and the one of the calendar are heavier than the others, so they load on demand too: until then the grid shows the table of its columns and the calendar plain rows. */
+/** The skeleton of the active layout, shown while its code loads. The one of the data grid is heavier than the others, so it loads on demand too: until then the grid shows the table of its columns. The calendar has none here: its loading state is the one of `CalendarView`, and until that arrives the area is empty and busy. */
 export function CollectionLayoutFallback<TRecord extends RowData>({
   calendar,
   collection,
@@ -212,28 +211,32 @@ export function CollectionLayoutFallback<TRecord extends RowData>({
   }
 
   if (layout === 'calendar') {
-    const label = calendar?.loadingLabel ?? definitionLabel
     return (
-      <Suspense
-        fallback={
-          <ListFallback
-            label={label ?? viewStatusLabels.loadingAppointment}
-            layout={layout}
-            list={undefined}
-          />
-        }
+      <div
+        className="h-full min-h-0 min-w-0 overflow-hidden"
+        data-layout={layout}
+        data-slot="collection-layout-fallback"
       >
-        <CalendarFallback calendar={calendar} label={label} />
-      </Suspense>
+        <output
+          aria-busy="true"
+          aria-label={
+            calendar?.loadingLabel ??
+            definitionLabel ??
+            viewStatusLabels.loadingAppointment
+          }
+          className={cn(
+            'block',
+            calendar?.mode === 'month'
+              ? MONTH_GRID_HEIGHT_CLASS
+              : TIME_GRID_HEIGHT_CLASS,
+          )}
+        />
+      </div>
     )
   }
 
   return (
-    <ListFallback
-      label={list?.loadingLabel ?? definitionLabel}
-      layout={layout}
-      list={list}
-    />
+    <ListFallback label={list?.loadingLabel ?? definitionLabel} list={list} />
   )
 }
 
@@ -366,17 +369,15 @@ function DataTableFallback<TRecord extends RowData>({
 
 function ListFallback<TRecord>({
   label,
-  layout,
   list,
 }: Readonly<{
   label: string | undefined
-  layout: 'calendar' | 'list'
   list: FallbackListProps<TRecord> | undefined
 }>) {
   return (
     <div
       className="min-w-0 flex-1 rounded-md border bg-background"
-      data-layout={layout}
+      data-layout="list"
       data-slot="collection-layout-fallback"
     >
       {list?.header ? (

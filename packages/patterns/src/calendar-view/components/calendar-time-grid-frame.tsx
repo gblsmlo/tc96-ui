@@ -21,8 +21,7 @@ const INITIAL_SCROLL_HOUR = 7
 
 /**
  * The header, all-day row, hour gutter and scroll box of the time grid,
- * without drag and drop, so the collection's loading fallback draws the same
- * geometry and opening scroll before the calendar's code loads.
+ * without drag and drop.
  */
 export function CalendarTimeGridFrame({
   allDayLabel: allDayLabelProp,
