@@ -130,7 +130,7 @@ import { Finance1 } from '@tc96/blocks/data/finance/finance-1'
 
 ### Application (5)
 
-- `content-editor-3` Contract Review Editor · `content-editor-4` Collaborative Editor · `content-editor-5` AI Writing Assistant Editor
+- `editor-3` Contract Review Editor · `editor-4` Collaborative Editor · `editor-5` AI Writing Assistant Editor
 - `flow-1` Automation Workflow Editor · `flow-2` AI Agent Tree Builder
 
 ### Auth (22)

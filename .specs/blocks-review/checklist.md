@@ -1,6 +1,6 @@
 # Revisão dos blocks: checklist
 
-- **Status:** 18 dos 19 grupos revistos com o block como referência. Faltam o 5 (Dashboards) e, dentro dos revistos, `finance-widget-18` e `-19`, `timesheet-widget-1` a `-4`, `record-dialog-legal-1` e `content-editor-3` a `-5`
+- **Status:** 18 dos 19 grupos revistos com o block como referência. Faltam o 5 (Dashboards) e, dentro dos revistos, `finance-widget-18` e `-19`, `timesheet-widget-1` a `-4`, `record-dialog-legal-1` e `editor-3` a `-5`
 - **Date:** 2026-12-31
 - **Origin:** pedido do dono em 2026-12-31: revisar os blocks grupo a grupo para remover código escrito à mão e ajustes de `className`, acertar layouts, conferir vocabulário, alinhar decisões e tirar regra de negócio
 - **Rules:** [`docs/foundations/blocks.md`](../../docs/foundations/blocks.md) (`BLOCK-*`), [ADR 0046](../adr/0046-blocks-as-reference.md) e [ADR 0038](../adr/0038-blocks-receive-ready-values.md)
@@ -79,7 +79,7 @@ Peças que já existem, achadas no grupo 1.
 | 12. Records: Record Single | 17 | 17 | 5 | 1 | 3 | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ |
 | 13. Settings: Account, Agent, Workspace, Preference e Security | 25 | 0 | 57 | 1 | 3 | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ |
 | 14. Settings: Catalog, Integration, Module, Notification e Role | 23 | 0 | 37 | - | 0 | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ |
-| 15. Application: Content Editor e Flow | 7 | 2 | 134 | - | 1 | ☐ | ☑ | ☑ | ☑ | ☑ | ☐ | ☑ |
+| 15. Application: Editor e Flow | 7 | 2 | 134 | - | 1 | ☐ | ☑ | ☑ | ☑ | ☑ | ☐ | ☑ |
 | 16. Application: demais grupos | 9 | 0 | 71 | - | 0 | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ |
 | 17. Auth | 22 | 22 | 115 | - | 2 | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ |
 | 18. AI & Agents | 9 | 6 | 37 | 1 | 0 | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ |
@@ -364,7 +364,7 @@ Story e entrega:
 
 - [x] Reescritas as stories como composição de `Collection`, com textos de `@tc96/locales`, iguais às de antes em 1400px e 412px (sobra só a suavização da borda de alguns números)
 - [x] As fixtures têm só dados e contas simples do que o app faz, e o servidor simulado saiu
-- [x] 3 publicados ficam até o app trocar (`crm`); `content-editor-1` e `-2` saíram do pacote e do catálogo; `-3` a `-5` ficam
+- [x] 3 publicados ficam até o app trocar (`crm`); `editor-1` e `-2` saíram do pacote e do catálogo; `-3` a `-5` ficam
 - [ ] Testes de conta ou formato, ficam só os dos blocks publicados: `data/campaigns/campaigns-1/sparkline.test.ts`, `data/crm/crm-definitions.test.ts`, `data/revenue/revenue-2/region-summary.test.ts`
 
 Regra de negócio, fora da story (nos blocks publicados, ainda no componente):
@@ -644,35 +644,35 @@ Ficou em aberto:
 - [ ] O diálogo de `settings-catalog-4` não tem texto para o botão de fechar
 - [ ] Datas prontas na fixture ("12 mar 2026"): `formatDate` escreve "12 de mar. de 2026", o que mudaria a tela
 
-## 15. Application: Content Editor e Flow
+## 15. Application: Editor e Flow
 
 7 blocks. Publicados: Flow. Textos iguais aos do vocabulário: 8.
 
 Story e entrega:
 
-- [x] Reescritas 4 das 7 stories como composição, iguais por pixel às de antes em 1280px e 412px: `content-editor-1`, `-2`, `flow-1` e `flow-2`
+- [x] Reescritas 4 das 7 stories como composição, iguais por pixel às de antes em 1280px e 412px: `editor-1`, `-2`, `flow-1` e `flow-2`
 - [x] As fixtures têm só dados
-- [x] 2 publicados ficam até o app trocar (`flow`); `content-editor-1` e `-2` saíram do pacote e do catálogo; `-3` a `-5` ficam
+- [x] 2 publicados ficam até o app trocar (`flow`); `editor-1` e `-2` saíram do pacote e do catálogo; `-3` a `-5` ficam
 - [ ] Testes de conta ou formato, ficam enquanto o componente estiver no pacote: `application/flow/shared/create-flow-editor-handlers.test.ts`
 
 A decidir ou saber antes:
 
-- [ ] Content Editor é a maior concentração de marcação própria fora de Finance. Parte dela desenha o próprio editor (cursores, seleção, comentários) e pode ter de descer para `rich-text-editor`.
+- [ ] Editor é a maior concentração de marcação própria fora de Finance. Parte dela desenha o próprio editor (cursores, seleção, comentários) e pode ter de descer para `rich-text-editor`.
 
 Blocks:
 
-- [x] `content-editor-1`: 15 marcações
-- [x] `content-editor-2`: 11 marcações, 2 controles, 4 quebras
-- [ ] `content-editor-3`: 10 marcações, 1 ajuste, 1 quebra
-- [ ] `content-editor-4`: 39 marcações, 2 controles, 3 ajustes, 3 `style`, 6 quebras
-- [ ] `content-editor-5`: 28 marcações, 1 ajuste, 2 `style`, 1 quebra
-- [ ] pasta `application/content-editor/shared`: 12 marcações, 1 controle
+- [x] `editor-1`: 15 marcações
+- [x] `editor-2`: 11 marcações, 2 controles, 4 quebras
+- [ ] `editor-3`: 10 marcações, 1 ajuste, 1 quebra
+- [ ] `editor-4`: 39 marcações, 2 controles, 3 ajustes, 3 `style`, 6 quebras
+- [ ] `editor-5`: 28 marcações, 1 ajuste, 2 `style`, 1 quebra
+- [ ] pasta `application/editor/shared`: 12 marcações, 1 controle
 - [x] pasta `application/flow/shared`: 3 marcações, 1 ajuste
 - [x] Sem achado na medição: `flow-1`, `flow-2`
 
 Ficou em aberto:
 
-- [ ] `content-editor-3`, `-4` e `-5` ainda montam o block e seguem no catálogo. O motor deles (sugestões, comentários e colaboração) é código do editor, e copiar levaria de 1.300 a 2.900 linhas para cada story. Decidir: levar esse motor para o pattern `rich-text-editor`, em um caminho de import próprio, contra o que foi decidido em 2026-11-24 (`docs/architecture/tc96-ui.md`), ou deixar os três no pacote
+- [ ] `editor-3`, `-4` e `-5` ainda montam o block e seguem no catálogo. O motor deles (sugestões, comentários e colaboração) é código do editor, e copiar levaria de 1.300 a 2.900 linhas para cada story. Decidir: levar esse motor para o pattern `rich-text-editor`, em um caminho de import próprio, contra o que foi decidido em 2026-11-24 (`docs/architecture/tc96-ui.md`), ou deixar os três no pacote
 - [ ] O assistente saiu das stories de `flow-1` e `flow-2`: estava sempre fechado, e nada na tela o abria. O componente publicado ainda o tem
 - [ ] `flow-1`: "Duplicar" não muda o desenho, desfazer e refazer ficam sempre desligados, e reorganizar usa um espaço diferente de adicionar
 

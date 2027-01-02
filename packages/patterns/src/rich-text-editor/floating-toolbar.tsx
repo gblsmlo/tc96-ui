@@ -2,8 +2,8 @@
 
 import { Popover, PopoverPopup } from '@tc96/primitives/popover'
 import {
+  Toolbar,
   ToolbarGroup,
-  ToolbarPrimitive,
   ToolbarSeparator,
 } from '@tc96/primitives/toolbar'
 import { RangeApi, type SlateEditor, type TRange } from 'platejs'
@@ -138,9 +138,9 @@ export function FloatingToolbar({
         sideOffset={8}
         tooltipStyle
       >
-        <ToolbarPrimitive.Root
+        <Toolbar
           aria-label={label}
-          className="relative flex items-center gap-1 text-foreground"
+          className="items-center gap-1 text-foreground"
           data-slot="floating-toolbar"
           onKeyDown={(event) => {
             if (event.key !== 'Escape') return
@@ -148,6 +148,7 @@ export function FloatingToolbar({
             dismiss()
           }}
           ref={toolbarRef}
+          variant="plain"
         >
           <BlockTypeSelect
             blockLabels={blockLabels}
@@ -179,7 +180,7 @@ export function FloatingToolbar({
               <ToolbarGroup className="gap-0.5">{actions}</ToolbarGroup>
             </>
           ) : null}
-        </ToolbarPrimitive.Root>
+        </Toolbar>
       </PopoverPopup>
     </Popover>
   )

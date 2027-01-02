@@ -190,13 +190,16 @@ A block you already installed keeps working: nothing in your repository changes.
 | `record-properties-notes` | `record-properties-documents-1` |
 | `record-properties-notes-1` | `record-properties-documents-1` |
 | `record-properties-projects` | `record-properties-projects-1` |
-| `rich-text-editor-3` | `content-editor-3` |
-| `rich-text-editor-4` | `content-editor-4` |
-| `rich-text-editor-5` | `content-editor-5` |
+| `rich-text-editor-3` | `editor-3` |
+| `rich-text-editor-4` | `editor-4` |
+| `rich-text-editor-5` | `editor-5` |
 | `tasks` | `tasks-1`, `tasks-2` |
-| `document-editor-3` | `content-editor-3` |
-| `document-editor-4` | `content-editor-4` |
-| `document-editor-5` | `content-editor-5` |
+| `content-editor-3` | `editor-3` |
+| `content-editor-4` | `editor-4` |
+| `content-editor-5` | `editor-5` |
+| `document-editor-3` | `editor-3` |
+| `document-editor-4` | `editor-4` |
+| `document-editor-5` | `editor-5` |
 | `timeline-1` | `record-group-activity-1` |
 | `timeline-4` | `record-group-activity-1` |
 | `record-activity-1` | `record-group-activity-1` |
@@ -228,8 +231,8 @@ A block you already installed keeps working: nothing in your repository changes.
 - Every layout of a data block keeps its own grouping: a table with none has none again after the board. `state.groupBy` is the grouping of the layout on screen and `state.layoutGroupBy` keeps the others, so store both with the state.
 - The search of the data blocks reports `search` on submit and when emptied, not on every keystroke.
 - The page of one record is in the singular: `record-single-agents-1`, `-campaigns-1`, `-contacts-1`, `-contacts-2` and `-tasks-1` are `record-single-agent-1`, `-campaign-1`, `-contact-1`, `-contact-2` and `-task-1`. The component, its types, its labels and its schemas follow the name: `RecordSingleContacts1` is `RecordSingleContact1`. Nothing else changed.
-- `document-editor-3` to `-5` are `content-editor-3` to `-5`, in Application. The component, its types and its folder follow the name: `DocumentEditor3` is `ContentEditor3`, in `application/content-editor/content-editor-3`. Nothing else changed.
-- `content-editor-4` has no replay button: `replay` left its labels and the `room` it takes. The room of `createLocalRoom` still has `replay()`.
+- `content-editor-3` to `-5` (`document-editor-3` to `-5` before) are `editor-3` to `-5`, in Application. The component, its types and its folder follow the name: `ContentEditor3` is `Editor3`, in `application/editor/editor-3`. So do the texts: `contentEditor3Labels` is `editor3Labels`, in `@tc96/ui/locales/pt-BR/blocks/application`. Nothing else changed.
+- `editor-4` has no replay button: `replay` left its labels and the `room` it takes. The room of `createLocalRoom` still has `replay()`.
 - An item with several new names was one block with several screens. Install the ones you use.
 - The component, its props type, the definition and the parts follow the new name: `Inventory`, `inventoryDefinition` and `inventoryParts` are `Inventory1`, `inventory1Definition` and `inventory1Parts` in `inventory-1`.
 - The Auth blocks keep their names and move into the folder of their group: `auth/login-1` is `auth/login/login-1`.
@@ -324,7 +327,7 @@ import { FinanceWidget1 } from '@tc96/blocks/finance/widget/finance-widget-1'
 - The 48 `settings-*` blocks left the catalog. A copy you installed keeps working. Their stories, under `Blocks/Settings`, compose each screen with `SettingsSection`, `SettingsFields`, `SettingsRow` and `SettingsCollapsed`.
 - Of the data blocks, those of Agents, Campaigns, Inbox, Inventory, Modules, Projects, Revenue, Runtimes, Support and Team left the catalog. A copy you installed keeps working. Their stories, under `Blocks/Data`, compose each screen with `Collection`: the definition, the cells and what the app does with the state.
 - `hero-1`, `hero-2`, `blog-section-1` and `blog-section-2` left the catalog. A copy you installed keeps working. Their stories, under `Blocks/Marketing`, compose the section with `Container`, `Grid`, `Stack` and `Text`.
-- `content-editor-1` and `content-editor-2` (`document-editor-1` and `-2`, `rich-text-editor-1` and `-2` before) left the catalog. A copy you installed keeps working. Their stories, under `Blocks/Application/Content Editor`, compose the page with the `rich-text-editor` pattern.
+- `editor-1` and `editor-2` (`content-editor-1` and `-2`, `document-editor-1` and `-2`, `rich-text-editor-1` and `-2` before) left the catalog. A copy you installed keeps working. Their stories, under `Blocks/Application/Editor`, compose the page with the `rich-text-editor` pattern.
 - `agent-teams-1`, `chat-conversation-1` (`ai-chat-1` and `chat-1` before) and `chat-conversation-2` left the catalog. A copy you installed keeps working. Their stories, under `Blocks/AI & Agents`, compose the conversation with `ChatConversation`, `Message` and `Composer`.
 - `approval-1`, `changelog-1`, `customer-conversation-1` and `-2`, `jobs-1`, `onboarding-1`, `project-start-1`, `shortcuts-1` and `team-invite-1` left the catalog. A copy you installed keeps working. Their stories, under `Blocks/Application`, compose the screen with the patterns, such as `StateSurface` and the chat parts.
 - The stories `CustomerConversation1` and `CustomerConversation2` are `Chat1` and `Chat2`, under `Blocks/Application/Chat`, since 2027-01-01. In `@tc96/ui/locales/pt-BR/blocks/application`, `customerConversation1Labels`, `customerConversation1Texts`, `customerConversation2Labels` and `customerConversation2Texts` are now `chat1Labels`, `chat1Texts`, `chat2Labels` and `chat2Texts`. The texts did not change.

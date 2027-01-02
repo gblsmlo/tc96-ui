@@ -1,0 +1,128 @@
+import type {
+  RichTextContentLabels,
+  RichTextValue,
+} from '@tc96/patterns/rich-text-editor'
+import type { Awareness } from 'y-protocols/awareness'
+import type * as Y from 'yjs'
+
+export type Editor4Color =
+  'chart-1' | 'chart-2' | 'chart-3' | 'chart-4' | 'chart-5' | 'primary'
+
+export type Editor4Status = 'editing' | 'idle' | 'viewing'
+
+export interface Editor4User {
+  color: Editor4Color
+  id: string
+  name: string
+}
+
+export interface Editor4Room {
+  awareness: Awareness
+  connect?: () => Promise<void> | void
+  disconnect?: () => void
+  doc: Y.Doc
+}
+
+export interface Editor4Message {
+  author: Editor4User
+  body: string
+  createdAt: number
+  id: string
+}
+
+export interface Editor4Thread {
+  anchored: boolean
+  createdAt: number
+  id: string
+  messages: Editor4Message[]
+  quote: string
+  resolved: boolean
+  resolvedBy?: Editor4User
+}
+
+export interface Editor4Labels {
+  /** Texts of the to-do checkbox and of the table resize handle; each one defaults to English. */
+  content?: Partial<RichTextContentLabels>
+  blocks: { blockquote: string; h2: string; h3: string }
+  comments: {
+    cancel: string
+    composer: string
+    empty: string
+    list: string
+    new: string
+    newThread: string
+    open: string
+    openThread: (quote: string) => string
+    reopen: string
+    reopened: string
+    replies: (count: number) => string
+    reply: string
+    replyComposer: string
+    resolve: string
+    resolved: string
+    resolvedBadge: string
+    send: string
+    showResolved: string
+    thread: string
+    undo: string
+    unanchored: string
+  }
+  editor: string
+  online: {
+    label: string
+    merged: (names: string[]) => string
+    offline: (queued: number) => string
+    synced: string
+  }
+  presence: {
+    follow: (name: string) => string
+    following: (name: string) => string
+    group: string
+    person: (name: string, status: string) => string
+    status: Record<Editor4Status, string>
+    stopFollowing: string
+    summary: (counts: Record<Editor4Status, number>) => string
+    you: string
+  }
+  placeholder: string
+  slashMenu: string
+  slashMenuEmpty: string
+  title: string
+  tools: {
+    blockType: string
+    bulletList: string
+    comment: string
+    format: string
+    numberedList: string
+    paragraph: string
+  }
+}
+
+export type Editor4LabelsInput = {
+  [Key in keyof Editor4Labels]?: Editor4Labels[Key] extends string
+    ? string
+    : Partial<Editor4Labels[Key]>
+}
+
+export interface Editor4Props {
+  /** Merged into the root classes. */
+  className?: string
+  /**
+   * The initial document; the editor owns it afterwards and reports changes through `onChange`.
+   */
+  defaultValue?: RichTextValue
+  /** BCP 47 locale of the dates and times. Defaults to `en-US`. */
+  locale?: string
+  /** Overrides the texts of the block, merged group by group. */
+  labels?: Editor4LabelsInput
+  /** Clock used to stamp comments; defaults to `Date.now`. */
+  now?: () => number
+  /** Called with every comment thread whenever they change. */
+  onCommentsChange?: (threads: Editor4Thread[]) => void
+  /**
+   * The collaboration room: a Yjs document and awareness. The block never opens a connection on its own.
+   */
+  room: Editor4Room
+  /** The local person, shown in presence and stamped on comments. */
+  user: Editor4User
+}
