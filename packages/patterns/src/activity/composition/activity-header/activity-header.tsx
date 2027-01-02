@@ -1,7 +1,7 @@
 'use client'
 
 import { type ReactElement, useContext, useEffect } from 'react'
-import { RecordGroupHeader } from '../../../record-group/components/record-group-header'
+import { RecordGroupHeader } from '../../../records/record-group/components/record-group-header'
 import type { ActivityHeaderProps } from '../../core'
 import { ActivityTitleContext } from '../../store/activity-title'
 

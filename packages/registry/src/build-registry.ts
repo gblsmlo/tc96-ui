@@ -7,11 +7,11 @@ import ts from 'typescript'
 import { collectPrompt } from '../../../scripts/assembly-prompt'
 import {
   patternEntries,
+  patternEntry,
   primitiveEntries,
   uiPackageRoot,
   webBarrelPath,
 } from '../../../scripts/ui-package'
-import { blockEntry } from './catalog'
 import {
   blockNames,
   blockSources,
@@ -137,13 +137,9 @@ for (const { name, entry } of entries) {
       }
     }
   }
-  const { category, description, domain, title } = blockEntry(name)
   items.set(name, {
     name,
     type: 'registry:block',
-    title,
-    description,
-    categories: domain ? [category, domain] : [category],
     files: sources.sort((a, b) => a.path.localeCompare(b.path)),
     dependencies: [...external].sort().map((name) => {
       const version = versions[name]
@@ -319,12 +315,12 @@ const patternPublished: PublishedItem[] = [
   ['view', 'collection'] as const,
 ].map(([name, owner]) => {
   const folder = patternSources[owner]
-  const barrel = patternBarrels[`web/patterns/${folder}`]
+  const barrel = patternBarrels[patternEntry(folder)]
   const source = barrel ?? `packages/patterns/src/${folder}/index.ts`
   return {
     name,
     layer: 'patterns',
-    subpath: `${uiPackage}/web/patterns${barrel ? `/${folder}` : ''}`,
+    subpath: `${uiPackage}/${barrel ? patternEntry(folder) : 'web/patterns'}`,
     example: example(graphRoot(folder) ?? pascal(name), source),
   }
 })

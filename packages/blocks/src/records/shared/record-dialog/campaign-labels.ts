@@ -1,4 +1,4 @@
-import type { RecordDialogTexts } from '@tc96/patterns/record-dialog/core'
+import type { RecordDialogTexts } from '@tc96/patterns/records/record-dialog/core'
 
 export const campaignRecordDialogCommonTexts = {
   cancel: 'Cancel',

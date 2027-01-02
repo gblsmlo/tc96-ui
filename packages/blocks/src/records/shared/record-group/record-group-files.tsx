@@ -1,13 +1,13 @@
 'use client'
 
-import { RecordGroupView } from '@tc96/patterns/record-group/composition/record-group-view/record-group-view'
+import { RecordGroupView } from '@tc96/patterns/records/record-group/composition/record-group-view/record-group-view'
 import {
   type RecordGroupListDefinition,
   type RecordGroupListItem,
   type RecordGroupViewProps,
-} from '@tc96/patterns/record-group/core'
+} from '@tc96/patterns/records/record-group/core'
 import { Button } from '@tc96/primitives/button'
-import { defaultRecordGroupViewLabels } from '@tc96/patterns/record-group/core'
+import { defaultRecordGroupViewLabels } from '@tc96/patterns/records/record-group/core'
 import { usePatternTexts } from '@tc96/patterns/locale/use-pattern-texts'
 import { useState } from 'react'
 import { documentsGroup } from './documents'

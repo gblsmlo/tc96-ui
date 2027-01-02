@@ -9,13 +9,13 @@ import {
   useRef,
   useState,
 } from 'react'
-import { RecordGroup } from '../../record-group/composition/record-group/record-group'
-import { RecordGroupAction } from '../../record-group/composition/record-group-action/record-group-action'
-import { RecordGroupFilter } from '../../record-group/composition/record-group-filter/record-group-filter'
+import { RecordGroup } from '../../records/record-group/composition/record-group/record-group'
+import { RecordGroupAction } from '../../records/record-group/composition/record-group-action/record-group-action'
+import { RecordGroupFilter } from '../../records/record-group/composition/record-group-filter/record-group-filter'
 import type {
   RecordGroupFilterProps,
   RecordGroupProps,
-} from '../../record-group/core'
+} from '../../records/record-group/core'
 import { ChecklistBody, type ChecklistBodyProps } from './checklist-body'
 import { ChecklistCount } from './checklist-count'
 

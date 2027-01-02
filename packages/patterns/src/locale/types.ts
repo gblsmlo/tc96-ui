@@ -29,10 +29,10 @@ import type {
   PropertyLabels,
   PropertyPlaceholders,
 } from '../properties/shared/property-labels'
-import type { RecordDialogDefaultTexts } from '../record-dialog/lib/texts'
-import type { RecordGroupViewLabels } from '../record-group/core'
-import type { RecordPreviewViewLabels } from '../record-preview/core'
-import type { RecordPropertiesLabels } from '../record-properties/core'
+import type { RecordDialogDefaultTexts } from '../records/record-dialog/lib/texts'
+import type { RecordGroupViewLabels } from '../records/record-group/core'
+import type { RecordPreviewViewLabels } from '../records/record-preview/core'
+import type { RecordPropertiesLabels } from '../records/record-properties/core'
 import type { RichTextEditorTexts } from '../rich-text-editor/texts'
 import type { WidgetTexts } from '../widgets/lib/texts'
 

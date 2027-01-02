@@ -10,7 +10,7 @@ import type { PropertyIcon } from '@tc96/patterns/properties/core'
 import type {
   RecordGroupListItem,
   RecordGroupTone,
-} from '@tc96/patterns/record-group/core'
+} from '@tc96/patterns/records/record-group/core'
 
 const documentIcons: Readonly<Record<string, PropertyIcon>> = {
   audio: WaveformIcon,

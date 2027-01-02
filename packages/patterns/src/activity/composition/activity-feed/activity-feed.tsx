@@ -8,7 +8,7 @@ import {
   formatCollectionText,
   pluralCollectionText,
 } from '../../../collection/lib/resolve-collection-texts'
-import { RecordGroupShell } from '../../../record-group/components/record-group-shell'
+import { RecordGroupShell } from '../../../records/record-group/components/record-group-shell'
 import { ActivityEntryItem } from '../../components/activity-entry-item'
 import { ActivityUpdates } from '../../components/activity-updates'
 import type {

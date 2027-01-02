@@ -47,7 +47,7 @@ import {
   taskPropertiesSchema,
   type TaskPropertiesValue,
   taskPropertiesValue,
-} from '../../record-properties/fixtures/task-properties.tsx'
+} from '../../records/record-properties/fixtures/task-properties.tsx'
 import {
   applyTaskActivityValue,
   documentLinks,

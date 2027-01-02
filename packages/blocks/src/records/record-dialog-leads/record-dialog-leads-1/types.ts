@@ -1,7 +1,7 @@
 import type {
   RecordDialogDefinition,
   RecordDialogValue,
-} from '@tc96/patterns/record-dialog/core'
+} from '@tc96/patterns/records/record-dialog/core'
 import type { SchemaDialogProps } from '../../shared/record-dialog/schema-dialog-props'
 import type { RecordDialogLeads1Schema } from './record-dialog-leads-1-schema-ui'
 

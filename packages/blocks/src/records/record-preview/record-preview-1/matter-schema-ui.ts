@@ -1,4 +1,4 @@
-import { defineRecordPreview } from '@tc96/patterns/record-preview/core'
+import { defineRecordPreview } from '@tc96/patterns/records/record-preview/core'
 import { financeRecordGroupSchema as feesRecordGroupSchema } from '../../shared/record-group/fields/finance-schema-ui'
 import { infoRecordGroupSchema } from '../../shared/record-group/fields/info-schema-ui'
 import { lawsuitRecordGroupSchema } from '../../shared/record-group/fields/lawsuit-schema-ui'

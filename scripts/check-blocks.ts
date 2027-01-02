@@ -1,16 +1,25 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { dirname, join, relative, resolve, sep } from 'node:path'
 import ts from 'typescript'
-import {
-  blockCatalog,
-  blockCategories,
-  type BlockEntry,
-  blockGroup,
-} from '../packages/registry/src/catalog'
 import { blockIndexes } from '../packages/registry/src/block-index'
 import { blockSources } from '../packages/registry/src/manifest'
 import { isDirectoryEntry } from './files'
 import { storyIndex } from './story-reference'
+
+/** The categories of the blocks: the folder and the word the sidebar shows. */
+export const blockCategories = {
+  application: 'Application',
+  auth: 'Auth',
+  emails: 'Emails',
+  settings: 'Settings',
+  records: 'Records',
+  dashboards: 'Dashboards',
+  summary: 'Summary',
+  widgets: 'Widgets',
+  data: 'Data',
+  'ai-agents': 'AI & Agents',
+  marketing: 'Marketing',
+} as const
 
 export const blockRules = {
   number: 'BLOCK-07',
@@ -25,7 +34,6 @@ export const blockRules = {
   story: 'BLOCK-09',
   'story-file': 'BLOCK-24',
   category: 'BLOCK-25',
-  title: 'BLOCK-26',
   graph: 'BLOCK-21',
   page: 'BLOCK-20',
   'use-case-prop': 'BLOCK-11',
@@ -55,8 +63,6 @@ export interface BlockCheckOptions {
   storiesRoot: string
   /** The folder of each registry item, relative to `blocksRoot`. */
   sources: Record<string, string>
-  /** The catalog entry of each registry item. */
-  catalog: Record<string, BlockEntry>
 }
 
 export interface BlockReport {
@@ -95,10 +101,10 @@ const kebab = (text: string) =>
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, '-')
 
-/** The page of a group in the sidebar: the record dialogs share one, as do the record groups, the record properties and the record pages, and a settings screen, a dashboard, a summary, a widget and an e-mail show only their subject. */
+/** The page of a group in the sidebar: the record dialogs share one, as do the record pages, and a settings screen, a dashboard, a summary, a widget and an e-mail show only their subject. */
 const pageOf = (group: string) =>
   group
-    .replace(/^(record-(?:dialog|group|properties|single))-.+$/, '$1')
+    .replace(/^(record-(?:dialog|single))-.+$/, '$1')
     .replace(
       /^settings-|-(?:dashboard|widget|email)$|(?<!^record)-summary$/,
       '',
@@ -246,14 +252,12 @@ interface Graph {
 
 export function checkBlocks({
   blocksRoot,
-  catalog,
   sources,
   storiesRoot,
 }: BlockCheckOptions): BlockReport {
   const failures: BlockFailure[] = []
   const stories = storyIndex(storiesRoot)
   const items = Object.entries(sources)
-  const titles = new Map<string, string>()
   const inside = (path: string, folder: string) =>
     path === folder || path.startsWith(`${folder}/`)
   const ownerOf = (path: string) =>
@@ -265,22 +269,14 @@ export function checkBlocks({
     const fail = (rule: BlockRule, message: string, file = folder) =>
       failures.push({ block: item, rule, file, message })
 
-    const entry = catalog[item]
-    const category = entry?.category ?? ''
-    const group = blockGroup(item)
+    const [category = ''] = path.split('/')
+    const group = item.replace(/-\d+$/, '')
     if (!/-[1-9]\d*$/.test(item)) fail('number', 'the name has no number')
     if (layouts.has(group))
       fail('layout', `"${group}" is a layout, not a subject`)
     if (states.has(group)) fail('state', `"${group}" is a state, not a subject`)
     if (path !== `${category}/${group}/${item}`)
       fail('folder', `the folder is not ${category}/${group}/${item}`)
-    if (!entry?.title.trim() || !entry.description.trim())
-      fail('title', 'the catalog entry has no title or no description')
-    else {
-      const twin = titles.get(entry.title.toLowerCase())
-      if (twin) fail('title', `"${entry.title}" is also the title of ${twin}`)
-      else titles.set(entry.title.toLowerCase(), item)
-    }
 
     if (!existsSync(join(folder, `${item}.tsx`)))
       fail('main-file', `there is no ${item}.tsx in the folder`)
@@ -475,7 +471,6 @@ export function formatReport(
 if (import.meta.main) {
   const report = checkBlocks({
     blocksRoot: 'packages/blocks/src',
-    catalog: blockCatalog,
     sources: blockSources,
     storiesRoot: 'apps/storybook/src/blocks',
   })

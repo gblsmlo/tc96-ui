@@ -1,4 +1,4 @@
-import { defineRecordGroup } from '@tc96/patterns/record-group/core'
+import { defineRecordGroup } from '@tc96/patterns/records/record-group/core'
 import { propertyLabels } from '@tc96/primitives/lib/vocabulary'
 
 export const clientGroupSchema = defineRecordGroup({

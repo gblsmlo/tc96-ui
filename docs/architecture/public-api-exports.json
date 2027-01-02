@@ -3032,61 +3032,6 @@
     "recordDialogTasks1Schema",
     "resolveRecordDialogTaskDisplayLabels"
   ],
-  "block:record-group-activity-1": [
-    "RecordGroupActivity1",
-    "RecordGroupActivity1Labels",
-    "RecordGroupActivity1Props",
-    "RecordGroupActivity1Schema",
-    "recordGroupActivity1Schema"
-  ],
-  "block:record-group-associations-1": [
-    "RecordGroupAssociations1",
-    "RecordGroupAssociations1Props",
-    "RecordGroupAssociations1Schema",
-    "recordGroupAssociations1Schema"
-  ],
-  "block:record-group-contact-1": [
-    "RecordGroupContact1",
-    "RecordGroupContact1Props",
-    "RecordGroupContact1Schema",
-    "recordGroupContact1Schema"
-  ],
-  "block:record-group-files-1": [
-    "RecordGroupFiles1",
-    "RecordGroupFiles1Props",
-    "RecordGroupFiles1Schema",
-    "recordGroupFiles1Schema"
-  ],
-  "block:record-group-info-1": [
-    "RecordGroupInfo1",
-    "RecordGroupInfo1Props",
-    "RecordGroupInfo1Schema",
-    "recordGroupInfo1Schema"
-  ],
-  "block:record-group-properties-1": [
-    "RecordGroupProperties1",
-    "RecordGroupProperties1CalendarSchema",
-    "RecordGroupProperties1ContactsSchema",
-    "RecordGroupProperties1DocumentsSchema",
-    "RecordGroupProperties1LeadsSchema",
-    "RecordGroupProperties1LegalSchema",
-    "RecordGroupProperties1ProjectsSchema",
-    "RecordGroupProperties1Props",
-    "RecordGroupProperties1Schema",
-    "recordGroupProperties1CalendarSchema",
-    "recordGroupProperties1ContactsSchema",
-    "recordGroupProperties1DocumentsSchema",
-    "recordGroupProperties1LeadsSchema",
-    "recordGroupProperties1LegalSchema",
-    "recordGroupProperties1ProjectsSchema",
-    "recordGroupProperties1Schema"
-  ],
-  "block:record-group-schedule-1": [
-    "RecordGroupSchedule1",
-    "RecordGroupSchedule1Props",
-    "RecordGroupSchedule1Schema",
-    "recordGroupSchedule1Schema"
-  ],
   "block:record-preview-1": [
     "RecordPreview1",
     "RecordPreview1CampaignSchema",
@@ -3118,66 +3063,6 @@
     "RecordPreview3Props",
     "recordPreview3DocumentDetailsSchema",
     "recordPreview3DocumentSchema"
-  ],
-  "block:record-properties-agents-1": [
-    "RecordPropertiesAgents1",
-    "RecordPropertiesAgents1Props",
-    "RecordPropertiesAgents1Schema",
-    "recordPropertiesAgents1Schema"
-  ],
-  "block:record-properties-calendar-1": [
-    "RecordPropertiesCalendar1",
-    "RecordPropertiesCalendar1Props",
-    "RecordPropertiesCalendar1Schema",
-    "recordPropertiesCalendar1Schema"
-  ],
-  "block:record-properties-campaigns-1": [
-    "RecordPropertiesCampaigns1",
-    "RecordPropertiesCampaigns1Props",
-    "RecordPropertiesCampaigns1Schema",
-    "recordPropertiesCampaigns1Schema"
-  ],
-  "block:record-properties-contacts-1": [
-    "RecordPropertiesContacts1",
-    "RecordPropertiesContacts1Props",
-    "RecordPropertiesContacts1Schema",
-    "recordPropertiesContacts1Schema"
-  ],
-  "block:record-properties-documents-1": [
-    "RecordPropertiesDocuments1",
-    "RecordPropertiesDocuments1Props",
-    "RecordPropertiesDocuments1Schema",
-    "recordPropertiesDocuments1Schema"
-  ],
-  "block:record-properties-finance-1": [
-    "RecordPropertiesFinance1",
-    "RecordPropertiesFinance1Props",
-    "RecordPropertiesFinance1Schema",
-    "recordPropertiesFinance1Schema"
-  ],
-  "block:record-properties-leads-1": [
-    "RecordPropertiesLeads1",
-    "RecordPropertiesLeads1Props",
-    "RecordPropertiesLeads1Schema",
-    "recordPropertiesLeads1Schema"
-  ],
-  "block:record-properties-legal-1": [
-    "RecordPropertiesLegal1",
-    "RecordPropertiesLegal1Props",
-    "RecordPropertiesLegal1Schema",
-    "recordPropertiesLegal1Schema"
-  ],
-  "block:record-properties-projects-1": [
-    "RecordPropertiesProjects1",
-    "RecordPropertiesProjects1Props",
-    "RecordPropertiesProjects1Schema",
-    "recordPropertiesProjects1Schema"
-  ],
-  "block:record-properties-tasks-1": [
-    "RecordPropertiesTasks1",
-    "RecordPropertiesTasks1Props",
-    "RecordPropertiesTasks1Schema",
-    "recordPropertiesTasks1Schema"
   ],
   "block:record-single-agent-1": [
     "RecordSingleAgent1",

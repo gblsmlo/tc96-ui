@@ -1,6 +1,6 @@
 ---
 name: primitive-audit
-description: Audits one component of packages/primitives against the PRIMITIVE-* rules, read-only, and returns findings with file:line. Use when someone says "audit the Button", "review this primitive", "is this component right" or "check the accessibility of Tabs". Not for its stories and tests (primitive-test-audit), a pattern or a block (block-catalog), or fixing what it finds.
+description: Audits one component of packages/primitives against the PRIMITIVE-* rules, read-only, and returns findings with file:line. Use when someone says "audit the Button", "review this primitive", "is this component right" or "check the accessibility of Tabs". Not for its stories and tests (primitive-test-audit), a pattern or a block, or fixing what it finds.
 ---
 
 # Audit a primitive
@@ -10,7 +10,7 @@ them in. Change no file.
 
 ## Steps
 
-1. **Read** the foundation, the component, its `AGENTS.md` when it has one, and its
+1. **Read** the foundation, the component, and its
    stories. `git log --oneline -5 -- <file>` says why a strange line is there.
 2. **Run** `bun run ui-registry:check`.
 3. **Answer each question**, with the line that proves it:

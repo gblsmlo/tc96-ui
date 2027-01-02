@@ -1,8 +1,8 @@
 'use client'
 
 import { useLocaleTag } from '@tc96/primitives/lib/locale'
-import { RecordDialogForm } from '@tc96/patterns/record-dialog/composition/record-dialog/record-dialog-form'
-import type { RecordDialogDefinition } from '@tc96/patterns/record-dialog/core'
+import { RecordDialogForm } from '@tc96/patterns/records/record-dialog/composition/record-dialog/record-dialog-form'
+import type { RecordDialogDefinition } from '@tc96/patterns/records/record-dialog/core'
 import { visibilityIcons } from '@tc96/primitives/lib/vocabulary'
 import { resolveRecordDialogTaskDisplayLabels } from '../../shared/record-dialog/task-labels'
 import {

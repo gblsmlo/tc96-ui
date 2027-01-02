@@ -1,8 +1,8 @@
 'use client'
 
 import { Avatar, AvatarFallback, AvatarImage } from '@tc96/primitives/avatar'
-import { RecordGroup } from '@tc96/patterns/record-group/composition/record-group/record-group'
-import { RecordGroupRow } from '@tc96/patterns/record-group/composition/record-group-row/record-group-row'
+import { RecordGroup } from '@tc96/patterns/records/record-group/composition/record-group/record-group'
+import { RecordGroupRow } from '@tc96/patterns/records/record-group/composition/record-group-row/record-group-row'
 import type { ReactNode } from 'react'
 import { useFlowInspectorLabels } from '../../store/flow-inspector-context'
 import type { FlowInspectorLabels } from '../../types'

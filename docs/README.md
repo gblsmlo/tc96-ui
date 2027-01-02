@@ -118,7 +118,7 @@ place its text is written.
 | [foundations/writing.md](foundations/writing.md) | frontmatter, stable IDs, self-contained sections, descriptions, errors | `WRITE-*` |
 | [foundations/primitives.md](foundations/primitives.md) | what a primitive is, the look it owns, how it varies, its contract | `PRIMITIVE-*` |
 | [foundations/patterns.md](foundations/patterns.md) | what a pattern is, what stays in a block or in the app, where a fix goes, its contract | `PATTERN-*` |
-| [foundations/blocks.md](foundations/blocks.md) | what a block is, its name and number, its place in the catalog, its contract, what the consumer changes | `BLOCK-*` |
+| [foundations/blocks.md](foundations/blocks.md) | what a block is, its name and number, its architecture: files, layers and limits | `BLOCK-*` |
 | [foundations/glossary.md](foundations/glossary.md) | the words the docs use | none |
 
 This file is the foundation for documentation itself (`DOC-*`).
@@ -157,8 +157,7 @@ docs/
 ├── TESTING.md             # levels in use, by unit; registries
 ├── STORYBOOK.md           # story groups in use; registries
 ├── BLOCKS.md              # prefix of each block group; exceptions
-├── RECORDS.md             # RecordGroup, RecordPreview, RecordDialog: which one, schema or parts
-├── RECORD_GROUP_SCHEMAS.md # ready RecordGroup schemas to copy into an app
+├── PATTERNS.md            # what the owner decided, pattern by pattern
 ├── QUALITY_SCORE.md       # scale, dimensions; scoreboard, gaps, history
 ├── SECURITY.md            # topics in use; registries
 ├── RELIABILITY.md         # practices in use; registries

@@ -1,7 +1,7 @@
 import type { useRender } from '@base-ui/react/use-render'
 import type { IconModule } from '@thesvg/icons'
 import type { ComponentProps, ReactNode } from 'react'
-import type { RecordGroupActionMenuItem } from '../record-group/core'
+import type { RecordGroupActionMenuItem } from '../records/record-group/core'
 import type { ActivityIconMap } from './lib/activity-icons'
 import type {
   ActivityCommentEntry,

@@ -1,10 +1,10 @@
 'use client'
 
-import { RecordDialogForm } from '@tc96/patterns/record-dialog/composition/record-dialog/record-dialog-form'
+import { RecordDialogForm } from '@tc96/patterns/records/record-dialog/composition/record-dialog/record-dialog-form'
 import type {
   RecordDialogDefinition,
   RecordDialogValue,
-} from '@tc96/patterns/record-dialog/core'
+} from '@tc96/patterns/records/record-dialog/core'
 import {
   type RecordDialogLeads1Schema,
   recordDialogLeads1Schema,

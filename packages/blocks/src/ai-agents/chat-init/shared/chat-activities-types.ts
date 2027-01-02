@@ -1,5 +1,5 @@
 import type { PropertyTone } from '@tc96/core/property-tone'
-import type { RecordGroupActionMenuItem } from '@tc96/patterns/record-group/core'
+import type { RecordGroupActionMenuItem } from '@tc96/patterns/records/record-group/core'
 import type { StatusType } from '@tc96/patterns/status-badge/core'
 import type { RenderLink } from '@tc96/primitives/render-anchor'
 import type { ReactNode } from 'react'

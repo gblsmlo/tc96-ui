@@ -1,4 +1,4 @@
-import { defineRecordDialog } from '@tc96/patterns/record-dialog/core'
+import { defineRecordDialog } from '@tc96/patterns/records/record-dialog/core'
 import { emptyValueLabels } from '@tc96/primitives/lib/vocabulary'
 import { campaignFieldLabels } from '../record-properties/campaign-options'
 import { campaignRecordDialogCommonTexts } from './campaign-labels'

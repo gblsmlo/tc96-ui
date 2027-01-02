@@ -1,4 +1,4 @@
-import { defineRecordGroup } from '@tc96/patterns/record-group/core'
+import { defineRecordGroup } from '@tc96/patterns/records/record-group/core'
 
 export const metricsRecordGroupSchema = defineRecordGroup({
   display: 'metrics',

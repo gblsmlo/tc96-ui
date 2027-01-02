@@ -1,7 +1,7 @@
 import type {
   RecordDialogDefinition,
   RecordDialogFormProps,
-} from '@tc96/patterns/record-dialog/core'
+} from '@tc96/patterns/records/record-dialog/core'
 import type { RecordDialogWeblinkLabels } from './weblink-labels'
 import type { WeblinkRecordDialogSchema } from './weblink-schema-ui'
 

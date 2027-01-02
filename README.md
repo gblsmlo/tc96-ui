@@ -108,7 +108,7 @@ If the repository blocks `npx`, use `bunx @tc96/cli ...` or `pnpm dlx @tc96/cli 
 | --- | --- | --- | --- |
 | Patterns | 23 | `@tc96/ui` | `collection`, `properties`, `editable`, `record-dialog`, `record-preview`, `rich-text-editor`, `wizard`, `widgets` |
 | ui components | 74 | `@tc96/ui` | `Button`, `Dialog`, `Menu`, `Sidebar`, `Text`, `IconFrame` |
-| Blocks | 152 | `tc96 add` | 22 auth pages, dashboards, 31 widgets, record pages, dialogs and previews, flow editors, and data blocks for 6 domains, one per kind of record (`crm-1`, `finance-1`, `legal-1`) |
+| Blocks | 135 | `tc96 add` | 22 auth pages, dashboards, 31 widgets, record pages, dialogs and previews, flow editors, and data blocks for 6 domains, one per kind of record (`crm-1`, `finance-1`, `legal-1`) |
 | Themes | 54 | `tc96 add --theme` | `twincan` (the tc96 theme), `finple`, `lemind`, `claude`, `vercel`, `supabase`, `catppuccin` |
 
 A block is imported from its own folder:
@@ -214,7 +214,7 @@ Further reading, mostly in Portuguese:
 - [Installation contract](docs/architecture/installation-contract.md), what the CLI promises a consumer
 - [Accessibility and usability](docs/accessibility.md), the contrast rules and every measured ratio
 - [ADRs](.specs/adr), one file per lasting decision
-- [AGENTS.md](AGENTS.md), the full working guide, in English; each pattern has its own `AGENTS.md` next to its code
+- [AGENTS.md](AGENTS.md), the full working guide, in English
 
 ### Commands
 
@@ -255,7 +255,7 @@ bun run test:scope record-dialog
 
 1. Look for an existing [issue](https://github.com/gblsmlo/tc96-ui/issues) or open one that describes the change.
 2. Branch from `main` (`feat/...`, `fix/...`, `refactor/...`).
-3. Read the `AGENTS.md` of the pattern or block group you are about to change; it lists the behavior that is intentional.
+3. Read the foundation of the layer you are about to change (`docs/foundations/`) and the tests of the component; they say the behavior that is intentional.
 4. Follow the conventions: bun fmt formatting (2 spaces, single quotes, no semicolons), no inline comments in pattern or component code.
 5. A new or changed export changes the public API baseline. Regenerate it with `bun scripts/verify-public-api.ts --record` and say so in the pull request.
 6. Run `bun run check` before opening the pull request.

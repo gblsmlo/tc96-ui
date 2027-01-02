@@ -4,9 +4,6 @@ import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import {
   blockCategories,
-  type BlockEntry,
-} from '../packages/registry/src/catalog'
-import {
   type BlockRule,
   checkBlocks,
   formatReport,
@@ -49,17 +46,9 @@ const conforming: Record<string, string> = {
   [notesStory]: story('Blocks/Data/Notes', 'Notes1'),
 }
 
-const entry = (values: Partial<BlockEntry> = {}): BlockEntry => ({
-  category: 'data',
-  title: 'Notes',
-  description: 'The notes of a person.',
-  ...values,
-})
-
 async function check(
   files: Record<string, string>,
   sources: Record<string, string> = { 'notes-1': notes },
-  catalog: Record<string, BlockEntry> = { 'notes-1': entry() },
 ) {
   for (const [name, text] of Object.entries({ ...conforming, ...files })) {
     const file = join(root, name)
@@ -68,7 +57,6 @@ async function check(
   }
   return checkBlocks({
     blocksRoot: join(root, 'blocks'),
-    catalog,
     sources,
     storiesRoot: join(root, 'stories'),
   })
@@ -84,10 +72,6 @@ test('a block that follows the foundation passes', async () => {
 test.each<[string, string, string, BlockRule[]]>([
   ['records', 'record-dialog-notes', 'Records/Record Dialog', []],
   ['records', 'record-dialog-notes', 'Records/Notes', ['group']],
-  ['records', 'record-group-notes', 'Records/Record Group', []],
-  ['records', 'record-group-notes', 'Records/Notes', ['group']],
-  ['records', 'record-properties-notes', 'Records/Record Properties', []],
-  ['records', 'record-properties-notes', 'Records/Notes', ['group']],
   ['records', 'record-single-notes', 'Records/Record Single', []],
   ['records', 'record-single-notes', 'Records/Notes', ['group']],
   ['dashboards', 'notes-dashboard', 'Dashboards/Notes', []],
@@ -125,7 +109,6 @@ test.each<[string, string, string, BlockRule[]]>([
         ),
       },
       { [item]: path },
-      { [item]: entry({ category: category as BlockEntry['category'] }) },
     )
     expect(rulesOf(report)).toEqual(rules)
   },
@@ -138,17 +121,28 @@ test('a block without a number fails', async () => {
 
 test.each([
   ['a level more', 'data/notes/personal/notes-1'],
-  ['another category', 'records/notes/notes-1'],
+  ['another group', 'data/people/notes-1'],
 ])('a folder with %s fails', async (_, path) => {
   expect(rulesOf(await check({}, { 'notes-1': path }))).toContain('folder')
 })
 
-test.each([
-  ['no description', { 'notes-1': entry({ description: ' ' }) }],
-  ['no entry', {}],
-])('a block with %s in the catalog fails', async (_, catalog) => {
-  const report = await check({}, { 'notes-1': notes }, catalog)
-  expect(rulesOf(report)).toContain('title')
+test('a category the list does not have fails', async () => {
+  const path = 'people/notes/notes-1'
+  const report = await check(
+    {
+      [`blocks/${path}/composition.graph.json`]: graph(
+        path,
+        'Notes1',
+        'blocks-people-notes--default',
+      ),
+      'stories/people/notes/notes.stories.tsx': story(
+        'Blocks/People/Notes',
+        'Notes1',
+      ),
+    },
+    { 'notes-1': path },
+  )
+  expect(rulesOf(report)).toContain('category')
 })
 
 test.each([
@@ -175,17 +169,6 @@ test.each(['empty', 'empty-state', 'error', 'loading', 'skeleton'])(
     expect(rulesOf(report)).toContain('state')
   },
 )
-
-test('two blocks with one title fail', async () => {
-  const report = await check(
-    {},
-    { 'notes-1': notes, 'notes-2': 'data/notes/notes-2' },
-    { 'notes-1': entry(), 'notes-2': entry({ title: 'notes' }) },
-  )
-  expect(report.failures.filter(({ rule }) => rule === 'title')).toMatchObject([
-    { block: 'notes-2' },
-  ])
-})
 
 const broken: [BlockRule, Record<string, string>][] = [
   [
@@ -378,7 +361,7 @@ test.each([
   expect(readExceptions(exception(values)).problems).toHaveLength(1)
 })
 
-test('docs/BLOCKS.md lists the categories of the catalog', async () => {
+test('docs/BLOCKS.md lists the categories of the check', async () => {
   const map = await readFile('docs/BLOCKS.md', 'utf8')
   const rows = [...map.matchAll(/^\| ([^|]+) \| `([a-z-]+)` \|/gm)].map(
     ([, label = '', folder = '']) => [folder, label],

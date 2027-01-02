@@ -3,7 +3,7 @@
 import { type ReactNode, useState } from 'react'
 import { Checklist } from '../../checklist/composition/checklist/checklist'
 import type { ChecklistItem } from '../../checklist/types'
-import { RecordDialog } from '../../record-dialog/composition/record-dialog/record-dialog'
+import { RecordDialog } from '../../records/record-dialog/composition/record-dialog/record-dialog'
 
 export interface CollectionSubRecordListTexts {
   readonly addSubRecord: string

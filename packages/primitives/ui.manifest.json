@@ -27,7 +27,6 @@
       },
       "paths": [
         "alert/ACCESSIBILITY.md",
-        "alert/AGENTS.md",
         "alert/TOKENS.md",
         "alert/alert.tsx",
         "alert/index.ts"
@@ -66,7 +65,6 @@
       },
       "paths": [
         "badge/ACCESSIBILITY.md",
-        "badge/AGENTS.md",
         "badge/TOKENS.md",
         "badge/badge.tsx",
         "badge/index.ts"
@@ -163,7 +161,6 @@
       "origin": "own",
       "paths": [
         "gauge/ACCESSIBILITY.md",
-        "gauge/AGENTS.md",
         "gauge/TOKENS.md",
         "gauge/gauge.tsx",
         "gauge/index.ts"
@@ -179,7 +176,6 @@
       "origin": "own",
       "paths": [
         "icon-frame/ACCESSIBILITY.md",
-        "icon-frame/AGENTS.md",
         "icon-frame/TOKENS.md",
         "icon-frame/icon-frame.tsx",
         "icon-frame/index.ts"
@@ -209,7 +205,6 @@
       },
       "paths": [
         "menu/ACCESSIBILITY.md",
-        "menu/AGENTS.md",
         "menu/TOKENS.md",
         "menu/index.ts",
         "menu/menu.tsx"
@@ -323,7 +318,6 @@
       "origin": "own",
       "paths": [
         "text/ACCESSIBILITY.md",
-        "text/AGENTS.md",
         "text/TOKENS.md",
         "text/index.ts",
         "text/text.tsx"

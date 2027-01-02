@@ -1,4 +1,4 @@
-import type { RecordGroupActionMenuItem } from '@tc96/patterns/record-group/core'
+import type { RecordGroupActionMenuItem } from '@tc96/patterns/records/record-group/core'
 import type { RenderLink } from '@tc96/primitives/render-anchor'
 import type { ReactNode } from 'react'
 import type {

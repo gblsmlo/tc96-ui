@@ -52,6 +52,10 @@ export function primitiveEntries(): Record<string, string> {
   return entries
 }
 
+// The record patterns were published before the `records` folder, so their public path leaves it out.
+export const patternEntry = (folder: string) =>
+  `web/patterns/${folder.replace(/^records\//, '')}`
+
 /** The patterns aggregate and every barrel it re-exports. */
 export function patternEntries(): Record<string, string> {
   const aggregate = 'packages/patterns/src/index.ts'
@@ -60,8 +64,7 @@ export function patternEntries(): Record<string, string> {
     .importedFiles) {
     const folder = fileName.match(/^\.\/(.+)\/index$/)?.[1]
     if (folder)
-      entries[`web/patterns/${folder}`] =
-        `packages/patterns/src/${folder}/index.ts`
+      entries[patternEntry(folder)] = `packages/patterns/src/${folder}/index.ts`
   }
   return entries
 }
@@ -74,9 +77,7 @@ export const publishedBlocks = [
   'dashboards',
   'data',
   'records/record-dialog',
-  'records/record-group',
   'records/record-preview',
-  'records/record-properties',
   'records/record-single',
   'widgets',
 ] as const satisfies readonly (typeof blockIndexes)[number][]

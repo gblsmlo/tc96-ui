@@ -1,6 +1,6 @@
 import type { ActivityIconMap } from '@tc96/patterns/activity/core'
-import type { RecordGroupViewProps } from '@tc96/patterns/record-group/core'
-import type { RecordPropertiesProps } from '@tc96/patterns/record-properties/core'
+import type { RecordGroupViewProps } from '@tc96/patterns/records/record-group/core'
+import type { RecordPropertiesProps } from '@tc96/patterns/records/record-properties/core'
 import { fittedProperties } from '../record-properties/fitted-properties'
 import { recordGroupIcons } from '../record-group/icons'
 import type { RecordGroupActivityProps } from '../record-group/record-group-activity'

@@ -1,7 +1,7 @@
 import type {
   RecordDialogDefinition,
   RecordDialogFormProps,
-} from '@tc96/patterns/record-dialog/core'
+} from '@tc96/patterns/records/record-dialog/core'
 
 /** The props of a dialog drawn from its own schema: the ones of `RecordDialogForm`, with the schema optional and the body taken by the block. */
 export type SchemaDialogProps<S extends RecordDialogDefinition> = Omit<

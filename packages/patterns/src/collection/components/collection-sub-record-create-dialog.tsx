@@ -1,10 +1,10 @@
 'use client'
 
 import { type ReactNode, useState } from 'react'
-import { RecordDialog } from '../../record-dialog/composition/record-dialog/record-dialog'
-import { RecordDialogHeadline } from '../../record-dialog/composition/record-dialog/record-dialog-headline'
-import { RecordDialogRowShell } from '../../record-dialog/composition/record-dialog/record-dialog-shells'
-import { RecordGroupRow } from '../../record-group/composition/record-group-row/record-group-row'
+import { RecordDialog } from '../../records/record-dialog/composition/record-dialog/record-dialog'
+import { RecordDialogHeadline } from '../../records/record-dialog/composition/record-dialog/record-dialog-headline'
+import { RecordDialogRowShell } from '../../records/record-dialog/composition/record-dialog/record-dialog-shells'
+import { RecordGroupRow } from '../../records/record-group/composition/record-group-row/record-group-row'
 
 export interface CollectionSubRecordDraft {
   readonly description?: string

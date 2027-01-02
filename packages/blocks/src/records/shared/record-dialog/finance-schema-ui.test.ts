@@ -4,7 +4,7 @@ import {
   recordPropertyIssues,
   recordPropertyLabel,
 } from '@tc96/patterns/properties/lib/record-property-rules'
-import type { RecordDialogDefinition } from '@tc96/patterns/record-dialog/core'
+import type { RecordDialogDefinition } from '@tc96/patterns/records/record-dialog/core'
 import { financeAlvaraRecordDialogSchema } from './finance-alvaras-schema-ui'
 import { financeCaseExpenseRecordDialogSchema } from './finance-case-expenses-schema-ui'
 import { financeClientMoneyRecordDialogSchemas } from './finance-client-money-schema-ui'

@@ -1,5 +1,5 @@
 import { defineRecordProperties } from '@tc96/patterns/properties/core'
-import { defineRecordGroup } from '@tc96/patterns/record-group/core'
+import { defineRecordGroup } from '@tc96/patterns/records/record-group/core'
 import { propertyLabels } from '@tc96/primitives/lib/vocabulary'
 import { addressRecordGroupSchema } from '../../shared/record-group/fields/address-schema-ui'
 import { documentsRecordGroupSchema } from '../../shared/record-group/list/documents-schema-ui'

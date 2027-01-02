@@ -2,7 +2,6 @@ import { beforeAll, expect, test } from 'bun:test'
 import { type SpawnSyncReturns, spawnSync } from 'node:child_process'
 import { existsSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
-import { blockEntry } from './catalog'
 import { blockIndexes } from './block-index'
 import {
   assertDistributable,
@@ -296,7 +295,6 @@ test('lists every block folder in blockSources', () => {
     .filter((path) => !path.endsWith('/shared') && !indexes.has(path))
     .sort()
   expect(folders).toEqual(Object.values(blockSources).sort())
-  expect(Object.keys(blockSources).sort()).toEqual([...blockNames].sort())
 })
 
 test('builds every block importing ui and patterns from @tc96/ui/web, with the package as a dependency', () => {
@@ -317,9 +315,6 @@ test('builds every block importing ui and patterns from @tc96/ui/web, with the p
       block.dependencies.filter((name) => name.startsWith('@tc96/ui')),
     ).toEqual(usesPackage ? [`@tc96/ui@${uiVersion}`] : [])
     expect(block).not.toHaveProperty('registryDependencies')
-    const { category, description, domain, title } = blockEntry(name)
-    expect(block).toMatchObject({ title, description })
-    expect(block.categories).toEqual(domain ? [category, domain] : [category])
   }
 })
 

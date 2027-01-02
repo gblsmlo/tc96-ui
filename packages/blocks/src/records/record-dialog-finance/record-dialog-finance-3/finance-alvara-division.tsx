@@ -5,8 +5,8 @@ import {
   type RecordPropertyRawValue,
   RecordPropertyValue,
 } from '@tc96/patterns/properties/composition/record-property-value/record-property-value'
-import { RecordGroup } from '@tc96/patterns/record-group/composition/record-group/record-group'
-import { RecordGroupRow } from '@tc96/patterns/record-group/composition/record-group-row/record-group-row'
+import { RecordGroup } from '@tc96/patterns/records/record-group/composition/record-group/record-group'
+import { RecordGroupRow } from '@tc96/patterns/records/record-group/composition/record-group-row/record-group-row'
 import { useEffect, useRef } from 'react'
 import type { FinanceRecordDialogLabels } from '../../shared/record-dialog/finance-labels'
 import type {

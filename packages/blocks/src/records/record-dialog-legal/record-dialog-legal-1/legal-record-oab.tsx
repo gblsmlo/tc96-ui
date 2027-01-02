@@ -12,7 +12,7 @@ import {
 import { formatDate, parseDayOrInstant } from '@tc96/core/helpers/date'
 import { IconFrame } from '@tc96/primitives/icon-frame'
 import { List } from '@tc96/patterns/list/composition/list/list'
-import { RecordDialog } from '@tc96/patterns/record-dialog/composition/record-dialog/record-dialog'
+import { RecordDialog } from '@tc96/patterns/records/record-dialog/composition/record-dialog/record-dialog'
 import { Radio, RadioGroup } from '@tc96/primitives/radio-group'
 import { Spinner } from '@tc96/primitives/spinner'
 import { Text } from '@tc96/primitives/text'

@@ -1,4 +1,4 @@
-import { defineRecordPreview } from '@tc96/patterns/record-preview/core'
+import { defineRecordPreview } from '@tc96/patterns/records/record-preview/core'
 import {
   campaignBudgetRecordGroupSchema,
   campaignDestinationRecordGroupSchema,

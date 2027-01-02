@@ -1,7 +1,7 @@
 'use client'
 
 import { WarningIcon } from '@phosphor-icons/react'
-import { RecordPreview } from '@tc96/patterns/record-preview/composition/record-preview/record-preview'
+import { RecordPreview } from '@tc96/patterns/records/record-preview/composition/record-preview/record-preview'
 import { Alert, AlertDescription, AlertTitle } from '@tc96/primitives/alert'
 import {
   SegmentedControl,

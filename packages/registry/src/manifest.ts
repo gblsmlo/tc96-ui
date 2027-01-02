@@ -1,8 +1,5 @@
 import { isAbsolute, normalize, posix } from 'node:path'
 import ts from 'typescript'
-import { blockFolder, blockNames, type BlockName } from './catalog'
-
-export { blockNames, type BlockName }
 
 export const patternNames = [
   'activity',
@@ -48,10 +45,10 @@ export const patternSources: Record<PatternName, string> = {
   'checkbox-card': 'checkbox-card',
   command: 'command',
   composer: 'composer',
-  'record-dialog': 'record-dialog',
-  'record-preview': 'record-preview',
-  'record-group': 'record-group',
-  'record-properties': 'record-properties',
+  'record-dialog': 'records/record-dialog',
+  'record-preview': 'records/record-preview',
+  'record-group': 'records/record-group',
+  'record-properties': 'records/record-properties',
   'record-status-list': 'status-list',
   widgets: 'widgets',
   charts: 'charts',
@@ -73,9 +70,172 @@ export const patternSources: Record<PatternName, string> = {
   navbar: 'navbar',
 }
 /** Folder under packages/blocks/src, kept as the path in the consumer. */
-export const blockSources = Object.fromEntries(
-  blockNames.map((name) => [name, blockFolder(name)]),
-) as Record<BlockName, string>
+export const blockSources = {
+  'editor-3': 'application/editor/editor-3',
+  'editor-4': 'application/editor/editor-4',
+  'editor-5': 'application/editor/editor-5',
+  'flow-1': 'application/flow/flow-1',
+  'flow-2': 'application/flow/flow-2',
+  'forgot-password-1': 'auth/forgot-password/forgot-password-1',
+  'forgot-password-2': 'auth/forgot-password/forgot-password-2',
+  'forgot-password-6': 'auth/forgot-password/forgot-password-6',
+  'login-1': 'auth/login/login-1',
+  'login-2': 'auth/login/login-2',
+  'login-3': 'auth/login/login-3',
+  'login-4': 'auth/login/login-4',
+  'login-5': 'auth/login/login-5',
+  'login-6': 'auth/login/login-6',
+  'login-7': 'auth/login/login-7',
+  'login-8': 'auth/login/login-8',
+  'login-9': 'auth/login/login-9',
+  'login-10': 'auth/login/login-10',
+  'magic-link-6': 'auth/magic-link/magic-link-6',
+  'otp-1': 'auth/otp/otp-1',
+  'reset-password-1': 'auth/reset-password/reset-password-1',
+  'reset-password-2': 'auth/reset-password/reset-password-2',
+  'reset-password-6': 'auth/reset-password/reset-password-6',
+  'signup-1': 'auth/signup/signup-1',
+  'signup-2': 'auth/signup/signup-2',
+  'signup-3': 'auth/signup/signup-3',
+  'signup-6': 'auth/signup/signup-6',
+  'record-dialog-calendar-1':
+    'records/record-dialog-calendar/record-dialog-calendar-1',
+  'record-dialog-campaigns-1':
+    'records/record-dialog-campaigns/record-dialog-campaigns-1',
+  'record-dialog-campaigns-2':
+    'records/record-dialog-campaigns/record-dialog-campaigns-2',
+  'record-dialog-campaigns-3':
+    'records/record-dialog-campaigns/record-dialog-campaigns-3',
+  'record-dialog-campaigns-4':
+    'records/record-dialog-campaigns/record-dialog-campaigns-4',
+  'record-dialog-contacts-1':
+    'records/record-dialog-contacts/record-dialog-contacts-1',
+  'record-dialog-documents-1':
+    'records/record-dialog-documents/record-dialog-documents-1',
+  'record-dialog-documents-2':
+    'records/record-dialog-documents/record-dialog-documents-2',
+  'record-dialog-documents-3':
+    'records/record-dialog-documents/record-dialog-documents-3',
+  'record-dialog-finance-1':
+    'records/record-dialog-finance/record-dialog-finance-1',
+  'record-dialog-finance-2':
+    'records/record-dialog-finance/record-dialog-finance-2',
+  'record-dialog-finance-3':
+    'records/record-dialog-finance/record-dialog-finance-3',
+  'record-dialog-finance-4':
+    'records/record-dialog-finance/record-dialog-finance-4',
+  'record-dialog-finance-5':
+    'records/record-dialog-finance/record-dialog-finance-5',
+  'record-dialog-finance-6':
+    'records/record-dialog-finance/record-dialog-finance-6',
+  'record-dialog-finance-7':
+    'records/record-dialog-finance/record-dialog-finance-7',
+  'record-dialog-finance-8':
+    'records/record-dialog-finance/record-dialog-finance-8',
+  'record-dialog-finance-9':
+    'records/record-dialog-finance/record-dialog-finance-9',
+  'record-dialog-leads-1': 'records/record-dialog-leads/record-dialog-leads-1',
+  'record-dialog-legal-1': 'records/record-dialog-legal/record-dialog-legal-1',
+  'record-dialog-tasks-1': 'records/record-dialog-tasks/record-dialog-tasks-1',
+  'record-preview-1': 'records/record-preview/record-preview-1',
+  'record-preview-2': 'records/record-preview/record-preview-2',
+  'record-preview-3': 'records/record-preview/record-preview-3',
+  'record-single-agent-1': 'records/record-single-agent/record-single-agent-1',
+  'record-single-calendar-1':
+    'records/record-single-calendar/record-single-calendar-1',
+  'record-single-campaign-1':
+    'records/record-single-campaign/record-single-campaign-1',
+  'record-single-contact-1':
+    'records/record-single-contact/record-single-contact-1',
+  'record-single-contact-2':
+    'records/record-single-contact/record-single-contact-2',
+  'record-single-contract-1':
+    'records/record-single-contract/record-single-contract-1',
+  'record-single-crm-1': 'records/record-single-crm/record-single-crm-1',
+  'record-single-crm-2': 'records/record-single-crm/record-single-crm-2',
+  'record-single-crm-3': 'records/record-single-crm/record-single-crm-3',
+  'record-single-crm-4': 'records/record-single-crm/record-single-crm-4',
+  'record-single-document-1':
+    'records/record-single-document/record-single-document-1',
+  'record-single-finance-1':
+    'records/record-single-finance/record-single-finance-1',
+  'record-single-finance-2':
+    'records/record-single-finance/record-single-finance-2',
+  'record-single-finance-3':
+    'records/record-single-finance/record-single-finance-3',
+  'record-single-legal-1': 'records/record-single-legal/record-single-legal-1',
+  'record-single-legal-2': 'records/record-single-legal/record-single-legal-2',
+  'record-single-task-1': 'records/record-single-task/record-single-task-1',
+  'finance-dashboard-1': 'dashboards/finance-dashboard/finance-dashboard-1',
+  'finance-dashboard-2': 'dashboards/finance-dashboard/finance-dashboard-2',
+  'crm-widget-1': 'widgets/crm-widget/crm-widget-1',
+  'crm-widget-2': 'widgets/crm-widget/crm-widget-2',
+  'crm-widget-3': 'widgets/crm-widget/crm-widget-3',
+  'crm-widget-4': 'widgets/crm-widget/crm-widget-4',
+  'crm-widget-5': 'widgets/crm-widget/crm-widget-5',
+  'crm-widget-6': 'widgets/crm-widget/crm-widget-6',
+  'crm-widget-7': 'widgets/crm-widget/crm-widget-7',
+  'crm-widget-8': 'widgets/crm-widget/crm-widget-8',
+  'crm-widget-9': 'widgets/crm-widget/crm-widget-9',
+  'finance-widget-1': 'widgets/finance-widget/finance-widget-1',
+  'finance-widget-2': 'widgets/finance-widget/finance-widget-2',
+  'finance-widget-3': 'widgets/finance-widget/finance-widget-3',
+  'finance-widget-4': 'widgets/finance-widget/finance-widget-4',
+  'finance-widget-5': 'widgets/finance-widget/finance-widget-5',
+  'finance-widget-6': 'widgets/finance-widget/finance-widget-6',
+  'finance-widget-7': 'widgets/finance-widget/finance-widget-7',
+  'finance-widget-9': 'widgets/finance-widget/finance-widget-9',
+  'finance-widget-10': 'widgets/finance-widget/finance-widget-10',
+  'finance-widget-11': 'widgets/finance-widget/finance-widget-11',
+  'finance-widget-12': 'widgets/finance-widget/finance-widget-12',
+  'finance-widget-13': 'widgets/finance-widget/finance-widget-13',
+  'finance-widget-14': 'widgets/finance-widget/finance-widget-14',
+  'finance-widget-15': 'widgets/finance-widget/finance-widget-15',
+  'finance-widget-16': 'widgets/finance-widget/finance-widget-16',
+  'finance-widget-17': 'widgets/finance-widget/finance-widget-17',
+  'finance-widget-18': 'widgets/finance-widget/finance-widget-18',
+  'finance-widget-19': 'widgets/finance-widget/finance-widget-19',
+  'timesheet-widget-1': 'widgets/timesheet-widget/timesheet-widget-1',
+  'timesheet-widget-2': 'widgets/timesheet-widget/timesheet-widget-2',
+  'timesheet-widget-3': 'widgets/timesheet-widget/timesheet-widget-3',
+  'timesheet-widget-4': 'widgets/timesheet-widget/timesheet-widget-4',
+  'calendar-1': 'data/calendar/calendar-1',
+  'crm-1': 'data/crm/crm-1',
+  'crm-2': 'data/crm/crm-2',
+  'crm-4': 'data/crm/crm-4',
+  'documents-1': 'data/documents/documents-1',
+  'documents-2': 'data/documents/documents-2',
+  'finance-1': 'data/finance/finance-1',
+  'finance-2': 'data/finance/finance-2',
+  'finance-3': 'data/finance/finance-3',
+  'finance-4': 'data/finance/finance-4',
+  'finance-5': 'data/finance/finance-5',
+  'finance-6': 'data/finance/finance-6',
+  'finance-7': 'data/finance/finance-7',
+  'finance-8': 'data/finance/finance-8',
+  'finance-9': 'data/finance/finance-9',
+  'finance-10': 'data/finance/finance-10',
+  'finance-11': 'data/finance/finance-11',
+  'finance-12': 'data/finance/finance-12',
+  'finance-13': 'data/finance/finance-13',
+  'legal-1': 'data/legal/legal-1',
+  'legal-2': 'data/legal/legal-2',
+  'legal-3': 'data/legal/legal-3',
+  'legal-4': 'data/legal/legal-4',
+  'legal-5': 'data/legal/legal-5',
+  'legal-6': 'data/legal/legal-6',
+  'legal-7': 'data/legal/legal-7',
+  'tasks-1': 'data/tasks/tasks-1',
+  'tasks-2': 'data/tasks/tasks-2',
+  'chat-init-1': 'ai-agents/chat-init/chat-init-1',
+  'chat-init-2': 'ai-agents/chat-init/chat-init-2',
+  'chat-init-3': 'ai-agents/chat-init/chat-init-3',
+  'chat-init-4': 'ai-agents/chat-init/chat-init-4',
+  'chat-init-5': 'ai-agents/chat-init/chat-init-5',
+  'chat-init-6': 'ai-agents/chat-init/chat-init-6',
+} as const satisfies Record<string, string>
+export type BlockName = keyof typeof blockSources
+export const blockNames = Object.keys(blockSources) as BlockName[]
 export type ItemName = PatternName | BlockName
 /** Items installed together with an item, because a block may not import another block. */
 export const itemCompanions: Partial<Record<ItemName, ItemName[]>> = {
@@ -111,7 +271,7 @@ export const itemCompanions: Partial<Record<ItemName, ItemName[]>> = {
   'tasks-1': ['record-dialog-tasks-1'],
   'tasks-2': ['record-dialog-tasks-1'],
 }
-/** The blocks that answer for an item that left the catalog under its old name. */
+/** The blocks that answer for an item that left the registry under its old name. */
 export const replacedItems: Record<string, BlockName[]> = {
   'record-single-agents-1': ['record-single-agent-1'],
   'record-single-campaigns-1': ['record-single-campaign-1'],
@@ -146,9 +306,6 @@ export const replacedItems: Record<string, BlockName[]> = {
   'rich-text-editor-3': ['editor-3'],
   'rich-text-editor-4': ['editor-4'],
   'rich-text-editor-5': ['editor-5'],
-  'timeline-1': ['record-group-activity-1'],
-  'timeline-4': ['record-group-activity-1'],
-  'record-activity-1': ['record-group-activity-1'],
   'record-dialog-3': ['record-dialog-leads-1'],
   'record-dialog-4': ['record-dialog-contacts-1'],
   'record-dialog-legal': ['record-dialog-legal-1'],
@@ -156,13 +313,6 @@ export const replacedItems: Record<string, BlockName[]> = {
   'record-dialog-document-2': ['record-dialog-documents-2'],
   'record-dialog-document-3': ['record-dialog-documents-3'],
   'record-dialog-task-1': ['record-dialog-tasks-1'],
-  'record-properties-calendar': ['record-properties-calendar-1'],
-  'record-properties-contacts': ['record-properties-contacts-1'],
-  'record-properties-leads': ['record-properties-leads-1'],
-  'record-properties-legal': ['record-properties-legal-1'],
-  'record-properties-notes': ['record-properties-documents-1'],
-  'record-properties-notes-1': ['record-properties-documents-1'],
-  'record-properties-projects': ['record-properties-projects-1'],
 }
 export function isBlock(name: string): name is BlockName {
   return blockNames.includes(name as BlockName)
@@ -259,10 +409,6 @@ export interface PromptSource {
 export interface RegistryItem {
   name: string
   type: string
-  title?: string
-  description?: string
-  /** The category of the block, then its domain when it has one. */
-  categories?: string[]
   files: RegistryFile[]
   dependencies: string[]
   /** A block's assembly prompt, still written with the tc96-ui aliases. */

@@ -3,7 +3,7 @@ import type { PersonPropertyOption } from '../../properties/display/person/perso
 import type {
   RecordGroupFilterProps,
   RecordGroupProps,
-} from '../../record-group/core'
+} from '../../records/record-group/core'
 import type { ChecklistLabels } from '../lib/labels'
 import type { ChecklistDensity, ChecklistVariant } from '../lib/variants'
 

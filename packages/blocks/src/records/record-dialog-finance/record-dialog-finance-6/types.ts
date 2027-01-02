@@ -1,7 +1,7 @@
 import type {
   RecordDialogDefinition,
   RecordDialogValue,
-} from '@tc96/patterns/record-dialog/core'
+} from '@tc96/patterns/records/record-dialog/core'
 import type { FinanceStatementAdjustmentRecordDialogSchema } from '../../shared/record-dialog/finance-statement-adjustments-schema-ui'
 import type {
   FinanceRecordDialogAccount,

@@ -12,9 +12,7 @@ export const blockIndexes = [
   'dashboards',
   'data',
   'records/record-dialog',
-  'records/record-group',
   'records/record-preview',
-  'records/record-properties',
   'records/record-single',
   'widgets',
 ] as const

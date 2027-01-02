@@ -1,7 +1,7 @@
 import { DotsThreeIcon } from '@phosphor-icons/react'
 import { getInitials } from '@tc96/core/helpers/initials'
 import type { PropertyIcon } from '@tc96/patterns/properties/core'
-import { RecordGroupActionMenu } from '@tc96/patterns/record-group/composition/record-group-action-menu/record-group-action-menu'
+import { RecordGroupActionMenu } from '@tc96/patterns/records/record-group/composition/record-group-action-menu/record-group-action-menu'
 import { Avatar, AvatarFallback, AvatarImage } from '@tc96/primitives/avatar'
 import { Text } from '@tc96/primitives/text'
 import {

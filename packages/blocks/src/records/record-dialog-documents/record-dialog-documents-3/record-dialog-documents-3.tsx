@@ -1,6 +1,6 @@
 'use client'
 
-import { RecordDialogForm } from '@tc96/patterns/record-dialog/composition/record-dialog/record-dialog-form'
+import { RecordDialogForm } from '@tc96/patterns/records/record-dialog/composition/record-dialog/record-dialog-form'
 import { Field, FieldLabel } from '@tc96/primitives/field'
 import { Input } from '@tc96/primitives/input'
 import { useEffect, useRef, useState } from 'react'
