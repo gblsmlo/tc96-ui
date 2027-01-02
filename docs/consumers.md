@@ -10,7 +10,7 @@ A consumer is the repository that uses tc96 ui. The ui components and the patter
 - [The contract of every piece](#the-contract-of-every-piece)
 - [Blocks](#blocks)
 
-To show or edit one record, and to choose between the package and a block for it, see [Record patterns](./RECORDS.md). For the commands and their options, see [CLI](./cli.md). If your repository has ui components or patterns copied by an older `tc96 add`, see [Migrate to the package](./migrate-to-package.md).
+To show or edit one record, and to choose between the package and a block for it, see [Record patterns](../packages/patterns/src/records/README.md). For the commands and their options, see [CLI](./cli.md). If your repository has ui components or patterns copied by an older `tc96 add`, see [Migrate to the package](./migrate-to-package.md).
 
 ## Requirements
 
@@ -142,9 +142,9 @@ import { Finance1 } from '@tc96/blocks/data/finance/finance-1'
 - `reset-password-1` Reset Password · `reset-password-2` Reset Password With Expiry · `reset-password-6` Split Reset Password
 - `signup-1` Card Sign Up · `signup-2` Minimal Sign Up · `signup-3` Trial Sign Up · `signup-6` Split Sign Up
 
-### Records (58)
+### Records (41)
 
-Import them by kind, whatever the subject: `import { RecordDialogFinance8, RecordDialogTasks1 } from '@tc96/blocks/records/record-dialog'`. The other kinds are `records/record-group`, `records/record-preview`, `records/record-properties` and `records/record-single`.
+Import them by kind, whatever the subject: `import { RecordDialogFinance8, RecordDialogTasks1 } from '@tc96/blocks/records/record-dialog'`. The other kinds are `records/record-preview` and `records/record-single`.
 
 - `record-dialog-calendar-1` Calendar Event Dialog
 - `record-dialog-campaigns-1` Campaign Dialog · `record-dialog-campaigns-2` Ad Set Dialog · `record-dialog-campaigns-3` Ad Dialog · `record-dialog-campaigns-4` Lead Form Dialog
@@ -154,24 +154,7 @@ Import them by kind, whatever the subject: `import { RecordDialogFinance8, Recor
 - `record-dialog-leads-1` Lead Dialog
 - `record-dialog-legal-1` Legal Matter Dialog
 - `record-dialog-tasks-1` Task Dialog With Rows
-- `record-group-activity-1` Record Activity
-- `record-group-associations-1` Record Associations
-- `record-group-contact-1` Record Contact
-- `record-group-files-1` Record Files
-- `record-group-info-1` Record Info
-- `record-group-properties-1` Record Properties
-- `record-group-schedule-1` Record Schedule
 - `record-preview-1` Stacked Record Preview · `record-preview-2` Tabbed Record Preview · `record-preview-3` Document Preview
-- `record-properties-agents-1` Agent Properties
-- `record-properties-calendar-1` Calendar Event Properties
-- `record-properties-campaigns-1` Campaign Properties
-- `record-properties-contacts-1` Contact Properties
-- `record-properties-documents-1` Note Properties
-- `record-properties-finance-1` Finance Entry Properties
-- `record-properties-leads-1` Lead Properties
-- `record-properties-legal-1` Legal Case Properties
-- `record-properties-projects-1` Project Properties
-- `record-properties-tasks-1` Task Properties
 - `record-single-agent-1` Agent Page
 - `record-single-calendar-1` Appointment Page
 - `record-single-campaign-1` Campaign Page

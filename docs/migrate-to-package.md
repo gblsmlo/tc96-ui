@@ -183,13 +183,6 @@ A block you already installed keeps working: nothing in your repository changes.
 | `record-dialog-document-3` | `record-dialog-documents-3` |
 | `record-dialog-legal` | `record-dialog-legal-1` |
 | `record-dialog-task-1` | `record-dialog-tasks-1` |
-| `record-properties-calendar` | `record-properties-calendar-1` |
-| `record-properties-contacts` | `record-properties-contacts-1` |
-| `record-properties-leads` | `record-properties-leads-1` |
-| `record-properties-legal` | `record-properties-legal-1` |
-| `record-properties-notes` | `record-properties-documents-1` |
-| `record-properties-notes-1` | `record-properties-documents-1` |
-| `record-properties-projects` | `record-properties-projects-1` |
 | `rich-text-editor-3` | `editor-3` |
 | `rich-text-editor-4` | `editor-4` |
 | `rich-text-editor-5` | `editor-5` |
@@ -200,9 +193,6 @@ A block you already installed keeps working: nothing in your repository changes.
 | `document-editor-3` | `editor-3` |
 | `document-editor-4` | `editor-4` |
 | `document-editor-5` | `editor-5` |
-| `timeline-1` | `record-group-activity-1` |
-| `timeline-4` | `record-group-activity-1` |
-| `record-activity-1` | `record-group-activity-1` |
 | `record-single-agents-1` | `record-single-agent-1` |
 | `record-single-campaigns-1` | `record-single-campaign-1` |
 | `record-single-contacts-1` | `record-single-contact-1` |
@@ -210,7 +200,7 @@ A block you already installed keeps working: nothing in your repository changes.
 | `record-single-tasks-1` | `record-single-task-1` |
 
 - `card-*` and `list-*` were named after a layout. Four of them repeated another block and point to it: `card-2`, `card-4`, `list-3` and `list-4`. The texts and props of the new block are its own.
-- `record-properties-contacts-1`, `-leads-1` and `-legal-1` have the properties of the page of the same record. Contact: `taxId` is new, `company` is a choice, and `owner` and `createdAt` left. Lead: `phone` is new, `amount` is money in cents, `origin` is `source`, and `status` and `createdAt` left. Legal: `plaintiff`, `defendant` and `contract` take the place of `lawsuit`, `client` and `dueDate`. To keep the old properties, pass them in `schema`. Installed copies do not change.
+- The seven `record-group-*` blocks and the ten `record-properties-*` blocks left the registry and `@tc96/ui` on 2027-01-02, with the entries `web/blocks/records/record-group` and `web/blocks/records/record-properties` and their texts in `locales/pt-BR`. Each one was a schema on a pattern: pass the schema to `RecordGroupView` or `RecordProperties` of `@tc96/ui/web`. The schemas to copy are in [RECORD_GROUP_SCHEMAS.md](../packages/patterns/src/records/RECORD_GROUP_SCHEMAS.md), and the properties of a contact, a lead or a lawsuit are in the story of its page, under `Blocks/Records/Record Single`. `RecordGroupActivity1` is `ActivityFeed` with a `Composer`, as in `Patterns/Activity/Compositions`. Their former names (`record-properties-notes`, `timeline-1`, `timeline-4`, `record-activity-1` and the others) have no new name either. Installed copies do not change.
 - `record-dialog-goals-1` and `-2`, `record-dialog-projects-1` (`record-dialog-7` before) and `-2`, and `record-dialog-tasks-2` (`record-dialog-task-2` before) left the catalog with no new name. Installed copies do not change.
 - `record-dialog-leads-1`, `record-dialog-contacts-1`, `record-dialog-finance-8` and `record-dialog-finance-9` are built from a schema. The texts of the fields, their options and the buttons are in `schema` (`recordDialogLeads1Schema` and so on), not in `labels`. The lists of the app go in `options`, by property id: `people` is `options.ownerId`, `companies` and `roles` are `options.company` and `options.role`, and the `categories` of the expense are `options.categoryId`, each one an option with `label` and `value`. `titleAncestor` is a prop.
   - Lead: the values are the same.
@@ -218,8 +208,7 @@ A block you already installed keeps working: nothing in your repository changes.
   - Expense: `shared` is `owner`, `mine` or `house`. The currency is in the title of the schema.
   - Expense and agreement: the save no longer returns `true` or `false`. Reject to keep the dialog open; its message shows.
 - The group `associations` takes the place of `contact` and `related` in `record-single-crm-1`, and of `people` in `record-single-contact-2`: put each person in `groups.associations` with `section: 'contacts'`, beside the tasks (`tasks`) and the appointments (`appointments`). `onAdd` receives `associations` and the kind. Installed copies do not change.
-- `record-activity-1` (`timeline-1` before) is `record-group-activity-1`, with comments, answers, filters and a comment field. `events` is `entries`, where an event is an entry of `kind: 'action'` with `at` in ISO 8601 in place of `time`. It has no attachments and no status per event: build those with `ActivityGroup` and `ActivityItem` of `@tc96/ui`. Installed copies do not change.
-- `timeline-4` was the activity of `timeline-1` in a side panel: put `record-group-activity-1` in a `Sheet`. `onboarding-2` and `onboarding-3` were the steps of `onboarding-1` in a card and in a dialog.
+- `timeline-4` was the activity of `timeline-1` in a side panel: put an `ActivityFeed` in a `Sheet`. `onboarding-2` and `onboarding-3` were the steps of `onboarding-1` in a card and in a dialog.
 - The dashboards take `lowerIsBetter` in each item of `kpis`, not `trend`, and their labels have `firstPage`, `lastPage` and `trend`, not `pageOf`.
 - `modules-1` is `dashboard-4` on `Collection`, without the metric cards: put them above it, each one a `Widget` with `Amount` and `TrendIndicator`. A module has `startsOn`, `endsOn` and a fixed list of `status`, and its search, filter, order and page follow the contract of the other data blocks.
 - Every data block pages with 10, 20 or 50 rows and starts at 20, except the blocks with a gallery (`agents-2`, `documents-1`, `documents-2`, `finance-8` and `finance-11`: 12, 24 and 48, from 12) and `revenue-2` (no pages). `crm-1`, `crm-2`, `inventory-1`, `legal-1` to `legal-7`, `revenue-1` and the `tasks` context of `projects` no longer take `pageSize`: read `state.pageSize` and fetch that many. A saved state with another size keeps it until the person picks one.
@@ -243,7 +232,7 @@ A block you already installed keeps working: nothing in your repository changes.
 - `finance-widget-8` (Asset Value Widget) left the catalog with no new name: one value with its change is a stat, not a widget. Build it as a `Widget` with `Amount` and `TrendIndicator` ([One widget surface](#14-one-widget-surface)). The numbers `finance-widget-9` and `-10` keep their names. Installed copies do not change.
 - `tasks-1` is now the tasks as a table and a board, and `tasks-2` as a list and a board. Both take the same props, show the sub-tasks of `subtasks` in every layout and have a toggle to complete each task in the table and the list; on the board, a task changes status by moving its card. The table that was in `tasks-2` is in `tasks-1`: `Tasks2`, `tasks2Definition` and `tasks2Parts` are `Tasks1`, `tasks1Definition` and `tasks1Parts` there. The list that was in `tasks-1` is in `tasks-2`. The view switcher has no icon. A stored state that names a layout the block no longer has starts from its default. Installed copies do not change.
 - `tasks-3` (Unassigned Tasks) left the catalog with no new name. `tasks-1` and `tasks-2` show a task with no one on it, but not the people who could take it, nor the `propose` and `withdraw` events. Installed copies do not change.
-- `record-group-1`, `record-group-2` and `record-group-3` left the catalog with no new name: use `RecordGroupView` of `@tc96/ui` with a schema. The schemas they brought are in [RECORD_GROUP_SCHEMAS.md](RECORD_GROUP_SCHEMAS.md), ready to copy, and the action icons `download`, `edit`, `pay` and `remove` come with the component. Two default texts differ: pass `labels={{ filters: 'Filtered by', viewAll: 'See all' }}` to keep the ones of the blocks. Installed copies do not change.
+- `record-group-1`, `record-group-2` and `record-group-3` left the catalog with no new name: use `RecordGroupView` of `@tc96/ui` with a schema. The schemas they brought are in [RECORD_GROUP_SCHEMAS.md](../packages/patterns/src/records/RECORD_GROUP_SCHEMAS.md), ready to copy, and the action icons `download`, `edit`, `pay` and `remove` come with the component. Two default texts differ: pass `labels={{ filters: 'Filtered by', viewAll: 'See all' }}` to keep the ones of the blocks. Installed copies do not change.
 - `record-summary-1` (`card-1` before) left the catalog with no new name: use `RecordGroupView` of `@tc96/ui` with a `fields` schema, where a `badge` field shows the state and a `people` field the team. Installed copies do not change.
 - `view-settings-1` to `view-settings-5` left the catalog with no new name: the display menu is the `ViewSettings` pattern of `@tc96/ui`. Build `-1`, `-2` and `-4` with `ViewSettingsMenu` and a schema (no `modes` for the first, an `icon` or `appearance` in each option for the last), `-3` with `ViewSettings` and `modeLayout="stacked"`, and `-5` with `ViewSettingsMenuButton` and `ViewSettingsRadioMenu`. `Patterns/ViewSettings/Layouts` in Storybook shows the last three. A data block on `Collection` already draws the menu from its definition. Installed copies do not change.
 

@@ -1,7 +1,0 @@
-export * from '../record-group-activity'
-export * from '../record-group-associations'
-export * from '../record-group-contact'
-export * from '../record-group-files'
-export * from '../record-group-info'
-export * from '../record-group-properties'
-export * from '../record-group-schedule'

@@ -72,10 +72,6 @@ test('a block that follows the foundation passes', async () => {
 test.each<[string, string, string, BlockRule[]]>([
   ['records', 'record-dialog-notes', 'Records/Record Dialog', []],
   ['records', 'record-dialog-notes', 'Records/Notes', ['group']],
-  ['records', 'record-group-notes', 'Records/Record Group', []],
-  ['records', 'record-group-notes', 'Records/Notes', ['group']],
-  ['records', 'record-properties-notes', 'Records/Record Properties', []],
-  ['records', 'record-properties-notes', 'Records/Notes', ['group']],
   ['records', 'record-single-notes', 'Records/Record Single', []],
   ['records', 'record-single-notes', 'Records/Notes', ['group']],
   ['dashboards', 'notes-dashboard', 'Dashboards/Notes', []],

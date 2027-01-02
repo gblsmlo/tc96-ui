@@ -24,7 +24,7 @@ Every import names its platform; there is no root entry.
 | `@tc96/ui/web/blocks/data` | the collections of the calendar, CRM, documents, finance, legal and tasks, such as `Tasks1`, with their definitions, parts and types |
 | `@tc96/ui/web/blocks/dashboards` | the finance dashboards: `FinanceDashboard1` and `FinanceDashboard2` |
 | `@tc96/ui/web/blocks/widgets` | the CRM and finance widgets, such as `CrmWidget8` and `FinanceWidget9` |
-| `@tc96/ui/web/blocks/records/<kind>` | the blocks of one record, by kind: `record-dialog`, `record-group`, `record-preview`, `record-properties` or `record-single` |
+| `@tc96/ui/web/blocks/records/<kind>` | the blocks of one record, by kind: `record-dialog`, `record-preview` or `record-single` |
 | `@tc96/ui/web/styles.css` | precompiled CSS for apps without Tailwind, with the default preset |
 | `@tc96/ui/web/theme.css` | for apps that run Tailwind v4: theme, variants and the package sources |
 | `@tc96/ui/native` | React Native components, a pilot: `Alert`, `AlertDialog`, `Badge`, `Button`, `Card`, `Checkbox`, `Empty`, `Field`, `Input`, `Select`, `Spinner`, `Switch`, `Tabs`, `Text` and `ToggleGroup`, and the patterns `Activity`, `Chat`, `CheckboxCard`, `Checklist`, `Composer`, `List`, `RecordDialog`, `RecordGroup`, `RecordStatusList`, `SearchInput`, `SelectProperty`, `SettingsSection`, `StateSurface`, `StatusBadge` and `Wizard` |

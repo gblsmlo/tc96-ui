@@ -137,41 +137,9 @@ export const blockSources = {
   'record-dialog-leads-1': 'records/record-dialog-leads/record-dialog-leads-1',
   'record-dialog-legal-1': 'records/record-dialog-legal/record-dialog-legal-1',
   'record-dialog-tasks-1': 'records/record-dialog-tasks/record-dialog-tasks-1',
-  'record-group-activity-1':
-    'records/record-group-activity/record-group-activity-1',
-  'record-group-associations-1':
-    'records/record-group-associations/record-group-associations-1',
-  'record-group-contact-1':
-    'records/record-group-contact/record-group-contact-1',
-  'record-group-files-1': 'records/record-group-files/record-group-files-1',
-  'record-group-info-1': 'records/record-group-info/record-group-info-1',
-  'record-group-properties-1':
-    'records/record-group-properties/record-group-properties-1',
-  'record-group-schedule-1':
-    'records/record-group-schedule/record-group-schedule-1',
   'record-preview-1': 'records/record-preview/record-preview-1',
   'record-preview-2': 'records/record-preview/record-preview-2',
   'record-preview-3': 'records/record-preview/record-preview-3',
-  'record-properties-agents-1':
-    'records/record-properties-agents/record-properties-agents-1',
-  'record-properties-calendar-1':
-    'records/record-properties-calendar/record-properties-calendar-1',
-  'record-properties-campaigns-1':
-    'records/record-properties-campaigns/record-properties-campaigns-1',
-  'record-properties-contacts-1':
-    'records/record-properties-contacts/record-properties-contacts-1',
-  'record-properties-documents-1':
-    'records/record-properties-documents/record-properties-documents-1',
-  'record-properties-finance-1':
-    'records/record-properties-finance/record-properties-finance-1',
-  'record-properties-leads-1':
-    'records/record-properties-leads/record-properties-leads-1',
-  'record-properties-legal-1':
-    'records/record-properties-legal/record-properties-legal-1',
-  'record-properties-projects-1':
-    'records/record-properties-projects/record-properties-projects-1',
-  'record-properties-tasks-1':
-    'records/record-properties-tasks/record-properties-tasks-1',
   'record-single-agent-1': 'records/record-single-agent/record-single-agent-1',
   'record-single-calendar-1':
     'records/record-single-calendar/record-single-calendar-1',
@@ -338,9 +306,6 @@ export const replacedItems: Record<string, BlockName[]> = {
   'rich-text-editor-3': ['editor-3'],
   'rich-text-editor-4': ['editor-4'],
   'rich-text-editor-5': ['editor-5'],
-  'timeline-1': ['record-group-activity-1'],
-  'timeline-4': ['record-group-activity-1'],
-  'record-activity-1': ['record-group-activity-1'],
   'record-dialog-3': ['record-dialog-leads-1'],
   'record-dialog-4': ['record-dialog-contacts-1'],
   'record-dialog-legal': ['record-dialog-legal-1'],
@@ -348,13 +313,6 @@ export const replacedItems: Record<string, BlockName[]> = {
   'record-dialog-document-2': ['record-dialog-documents-2'],
   'record-dialog-document-3': ['record-dialog-documents-3'],
   'record-dialog-task-1': ['record-dialog-tasks-1'],
-  'record-properties-calendar': ['record-properties-calendar-1'],
-  'record-properties-contacts': ['record-properties-contacts-1'],
-  'record-properties-leads': ['record-properties-leads-1'],
-  'record-properties-legal': ['record-properties-legal-1'],
-  'record-properties-notes': ['record-properties-documents-1'],
-  'record-properties-notes-1': ['record-properties-documents-1'],
-  'record-properties-projects': ['record-properties-projects-1'],
 }
 export function isBlock(name: string): name is BlockName {
   return blockNames.includes(name as BlockName)
