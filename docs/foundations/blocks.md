@@ -279,7 +279,8 @@ The page is about the name and the architecture of a block. `BLOCK-26` left: a b
 no title and no description apart from its story, and the catalog file is gone (owner,
 2027-01-02). `BLOCK-25` no longer has a business domain as a label. `BLOCK-01` says that
 a schema alone is not a block, so the groups `record-group-*` and `record-properties-*`
-left (owner, 2027-01-02).
+left, and with them `record-dialog-leads`, `-contacts`, `-campaigns` and
+`record-preview-2` (owner, 2027-01-02).
 
 ### 3.2.3
 

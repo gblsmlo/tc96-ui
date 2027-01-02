@@ -1,11 +1,5 @@
 import {
-  ClockCounterClockwiseIcon,
-  IdentificationCardIcon,
-  SquaresFourIcon,
-} from '@phosphor-icons/react'
-import {
   recordPreview1TaskTexts,
-  recordPreview2TaskTexts,
   recordPreview3DocumentTexts,
 } from '@tc96/locales/pt-BR/blocks/records/record-preview'
 import { defineRecordGroup, defineRecordPreview } from '@tc96/patterns'
@@ -276,42 +270,6 @@ export const taskPreviewSchema = defineRecordPreview({
     { id: 'info', group: infoGroup, kind: 'group' },
   ],
 })
-
-const tabsTexts = recordPreview2TaskTexts.tabs
-
-export const taskTabsPreviewSchema = defineRecordPreview({
-  display: 'tabs',
-  labels: recordPreview2TaskTexts.labels,
-  tabs: [
-    {
-      id: 'overview',
-      icon: 'overview',
-      label: tabsTexts.overview.label,
-      sections: [
-        { id: 'properties', group: propertiesGroup, kind: 'group' },
-        { id: 'schedule', group: scheduleGroup, kind: 'group' },
-      ],
-    },
-    {
-      id: 'activity',
-      icon: 'activity',
-      label: tabsTexts.activity.label,
-      sections: [{ id: 'activity', keepWhileLoading: true, kind: 'slot' }],
-    },
-    {
-      id: 'record',
-      icon: 'record',
-      label: tabsTexts.record.label,
-      sections: [{ id: 'info', group: infoGroup, kind: 'group' }],
-    },
-  ],
-})
-
-export const taskTabsIcons = {
-  activity: ClockCounterClockwiseIcon,
-  overview: SquaresFourIcon,
-  record: IdentificationCardIcon,
-}
 
 export const documentPreviewSchema = defineRecordPreview({
   display: 'groups',

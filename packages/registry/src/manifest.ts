@@ -100,16 +100,6 @@ export const blockSources = {
   'signup-6': 'auth/signup/signup-6',
   'record-dialog-calendar-1':
     'records/record-dialog-calendar/record-dialog-calendar-1',
-  'record-dialog-campaigns-1':
-    'records/record-dialog-campaigns/record-dialog-campaigns-1',
-  'record-dialog-campaigns-2':
-    'records/record-dialog-campaigns/record-dialog-campaigns-2',
-  'record-dialog-campaigns-3':
-    'records/record-dialog-campaigns/record-dialog-campaigns-3',
-  'record-dialog-campaigns-4':
-    'records/record-dialog-campaigns/record-dialog-campaigns-4',
-  'record-dialog-contacts-1':
-    'records/record-dialog-contacts/record-dialog-contacts-1',
   'record-dialog-documents-1':
     'records/record-dialog-documents/record-dialog-documents-1',
   'record-dialog-documents-2':
@@ -134,11 +124,9 @@ export const blockSources = {
     'records/record-dialog-finance/record-dialog-finance-8',
   'record-dialog-finance-9':
     'records/record-dialog-finance/record-dialog-finance-9',
-  'record-dialog-leads-1': 'records/record-dialog-leads/record-dialog-leads-1',
   'record-dialog-legal-1': 'records/record-dialog-legal/record-dialog-legal-1',
   'record-dialog-tasks-1': 'records/record-dialog-tasks/record-dialog-tasks-1',
   'record-preview-1': 'records/record-preview/record-preview-1',
-  'record-preview-2': 'records/record-preview/record-preview-2',
   'record-preview-3': 'records/record-preview/record-preview-3',
   'record-single-agent-1': 'records/record-single-agent/record-single-agent-1',
   'record-single-calendar-1':
@@ -255,11 +243,6 @@ export const itemCompanions: Partial<Record<ItemName, ItemName[]>> = {
   'finance-8': ['finance-9'],
   'finance-13': ['finance-widget-17'],
   'legal-1': ['record-dialog-legal-1', 'record-single-legal-1'],
-  'record-single-campaign-1': [
-    'record-dialog-campaigns-2',
-    'record-dialog-campaigns-3',
-    'record-dialog-campaigns-4',
-  ],
   'record-single-contact-1': ['crm-widget-8'],
   'record-single-contact-2': ['crm-widget-8'],
   'record-single-crm-2': ['crm-widget-8'],
@@ -306,8 +289,6 @@ export const replacedItems: Record<string, BlockName[]> = {
   'rich-text-editor-3': ['editor-3'],
   'rich-text-editor-4': ['editor-4'],
   'rich-text-editor-5': ['editor-5'],
-  'record-dialog-3': ['record-dialog-leads-1'],
-  'record-dialog-4': ['record-dialog-contacts-1'],
   'record-dialog-legal': ['record-dialog-legal-1'],
   'record-dialog-document-1': ['record-dialog-documents-1'],
   'record-dialog-document-2': ['record-dialog-documents-2'],
