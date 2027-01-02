@@ -95,13 +95,6 @@ jobs:
       - run: bunx playwright install --with-deps --only-shell chromium
         working-directory: apps/storybook
 
-      - name: Log the network of the browser
-        run: |
-          shell=$(find ~/.cache/ms-playwright -type f -perm -u+x -name 'chrome-headless-shell' | head -1)
-          printf '#!/bin/bash\nexec "%s" --log-net-log="%s" "$@"\n' "$shell" "$RUNNER_TEMP/net.json" > "$RUNNER_TEMP/chrome.sh"
-          chmod +x "$RUNNER_TEMP/chrome.sh"
-          echo "TC96_CHROMIUM_EXECUTABLE=$RUNNER_TEMP/chrome.sh" >> "$GITHUB_ENV"
-
       - env:
           DEBUG: vitest:browser:api
           FILTERS: ${{ needs.select.outputs.filters }}
@@ -111,11 +104,10 @@ jobs:
         working-directory: apps/storybook
 
       - if: failure()
-        uses: actions/upload-artifact@v4
-        with:
-          name: net-log-${{ matrix.shard }}
-          path: ${{ runner.temp }}/net.json
-          retention-days: 2
+        run: |
+          nproc && free -m
+          sudo dmesg -T | tail -60
+          sudo journalctl -k --no-pager | grep -iE 'trap|segfault|oom|killed|seccomp|chrome' | tail -20 || true
 
   stories-ok:
     if: always()
