@@ -132,6 +132,11 @@ only stories, also differ only in layout, against `BLOCK-10`, by decision of the
 money of a home), which are only stories, take numbers that `dashboard-1` to `dashboard-3`
 had before 2026-12-25, against `BLOCK-08`, by decision of the owner (2026-12-31).
 
+`Flow1` of `Blocks/Data/Flow`, which is only a story, has the name of the published
+`flow-1` of Application, against `BLOCK-06`, by decision of the owner (2027-01-01). It
+lists the requests a flow makes to the connected services, and `RecordSingleFlow1` is
+the page of one of them.
+
 ## Skills
 
 To write or audit a block in this repository, use the `block-catalog` skill
