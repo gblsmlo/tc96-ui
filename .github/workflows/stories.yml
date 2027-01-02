@@ -96,6 +96,7 @@ jobs:
         working-directory: apps/storybook
 
       - env:
+          DEBUG: pw:browser*
           FILTERS: ${{ needs.select.outputs.filters }}
           SHARD: ${{ matrix.shard }}/${{ needs.select.outputs.shards }}
         # Unquoted on purpose: one argument per story folder, and a folder name has no space.
