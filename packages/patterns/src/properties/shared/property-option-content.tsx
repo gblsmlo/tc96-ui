@@ -36,7 +36,9 @@ export function PropertyOptionContent({
           weight={option?.weight}
         />
       ) : null}
-      <span className="truncate">{label}</span>
+      <span className="truncate" title={label}>
+        {label}
+      </span>
     </span>
   )
 }

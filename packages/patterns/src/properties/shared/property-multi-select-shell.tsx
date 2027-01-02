@@ -25,7 +25,10 @@ import type {
   PropertyListChangeContext,
   PropertyMultiSelectDropdownPlacement,
 } from './property-catalog'
-import { propertySelectItemClassName } from './property-select-shell'
+import {
+  propertyComboboxPopupClassName,
+  propertySelectItemClassName,
+} from './property-select-shell'
 import { PropertySurface, type PropertyVariant } from './property-surface'
 
 export interface PropertyMultiSelectShellProps<TOption extends OptionLike> {
@@ -152,7 +155,10 @@ export function PropertyMultiSelectShell<TOption extends OptionLike>({
         anchor={renderTrigger ? triggerRef : undefined}
         align={dropdownPlacement?.align ?? 'end'}
         aria-label={ariaLabel}
-        className="w-max min-w-0! max-w-[calc(100vw-2rem)]"
+        className={cn(
+          propertyComboboxPopupClassName,
+          !renderTrigger && 'min-w-0!',
+        )}
       >
         {isLoading ? <ComboboxStatus>{loadingLabel}</ComboboxStatus> : null}
         <ComboboxEmpty>{emptyLabel}</ComboboxEmpty>

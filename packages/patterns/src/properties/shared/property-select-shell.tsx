@@ -81,6 +81,7 @@ export function PropertySelectShell<
       </SelectPrimitive.Trigger>
       <SelectPopup
         {...dropdownPlacement}
+        className="max-w-[calc(max(var(--anchor-width),min(18rem,100vw-2rem))-2px)]"
         listProps={{ 'aria-label': ariaLabel }}
       >
         {children}
@@ -88,6 +89,9 @@ export function PropertySelectShell<
     </Select>
   )
 }
+
+export const propertyComboboxPopupClassName =
+  'w-max min-w-[min(var(--anchor-width),100vw-2rem)] max-w-[min(18rem,100vw-2rem)]'
 
 export const propertySelectItemClassName =
   'grid-cols-[minmax(0,1fr)_.75rem] gap-4 pe-2.5 *:row-start-1 [&>div]:col-start-1 [&>span]:col-start-2 [&>span]:-me-0.5'

@@ -52,9 +52,14 @@ export function PersonOptionContent({
   return (
     <span className="flex min-w-0 items-center gap-1.5">
       <PersonAvatar option={option} size={size} />
-      <span className="min-w-0 truncate">{option.label}</span>
+      <span className="min-w-0 truncate" title={option.label}>
+        {option.label}
+      </span>
       {option.supportingLabel ? (
-        <span className="hidden text-muted-foreground text-xs in-data-[slot=combobox-chip]:text-foreground/72 sm:inline">
+        <span
+          className="hidden min-w-0 shrink-[999] truncate text-muted-foreground text-xs in-data-[slot=combobox-chip]:text-foreground/72 sm:inline"
+          title={option.supportingLabel}
+        >
           {option.supportingLabel}
         </span>
       ) : null}
